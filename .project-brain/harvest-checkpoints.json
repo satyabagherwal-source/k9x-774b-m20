@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T20:46:49.766Z",
+  "last_updated": "2026-11-28T20:59:40.886Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "376637165d26a52c99b579fb98ebcabab0274708c8c9c2ca3969cdb86c80410a",
-      "verified_at": "2026-11-27T17:19:20.168Z",
+      "content_hash": "310bfe7ffdbf23d01744e61e8494a6fff20c0bddaa2e22134daf362363c1ebc2",
+      "verified_at": "2026-11-28T20:59:35.968Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T17:19:20.168Z"
+      "last_updated": "2026-11-28T20:59:35.968Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -15801,14 +15801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-recursivesi-flint",
-      "content_hash": "26aa5c7c8fb97b34eace158732e831827ef3767ba0382ed572491780625a8d32",
-      "verified_at": "2026-11-25T06:47:39.902Z",
+      "content_hash": "e3e43ff8a62c7ee00ea9ee5f593a3f48c5498e38df951b65fd595c37f193562b",
+      "verified_at": "2026-11-28T20:59:34.468Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T06:47:39.902Z"
+      "last_updated": "2026-11-28T20:59:34.468Z"
     },
     "Qwen/Qwen3-14B": {
       "repository": "Qwen/Qwen3-14B",
@@ -18936,14 +18936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jithin-sabu-purge-app",
-      "content_hash": "fa4cf232c4d5209c8946f6d2d9c096d6547400c00f9f874cb3dc2acc8e67f3ff",
-      "verified_at": "2026-11-26T14:33:44.021Z",
+      "content_hash": "ba7a1500daa5ae8f2b46f38410a6247c39ec3135a3588b479a7be2d2b9bad9fa",
+      "verified_at": "2026-11-28T20:59:40.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T14:33:44.021Z"
+      "last_updated": "2026-11-28T20:59:40.886Z"
     },
     "autotrust/AutoTrust-Decider-Pro-Vision-27B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",

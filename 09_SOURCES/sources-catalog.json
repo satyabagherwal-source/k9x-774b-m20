@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "078e9839",
+    "sourceVersion": "d41783f2",
     "license": "GPL-3.0",
-    "contentHash": "376637165d26a52c99b579fb98ebcabab0274708c8c9c2ca3969cdb86c80410a",
-    "lastHarvestedAt": "2026-11-27T17:19:20.153Z",
+    "contentHash": "310bfe7ffdbf23d01744e61e8494a6fff20c0bddaa2e22134daf362363c1ebc2",
+    "lastHarvestedAt": "2026-11-28T20:59:35.960Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -10515,8 +10515,8 @@
     "sourceUrl": "https://huggingface.co/RecursiveSI/flint",
     "sourceVersion": "hf-recursivesi-flint",
     "license": "Open-Source",
-    "contentHash": "26aa5c7c8fb97b34eace158732e831827ef3767ba0382ed572491780625a8d32",
-    "lastHarvestedAt": "2026-11-25T06:47:39.887Z",
+    "contentHash": "e3e43ff8a62c7ee00ea9ee5f593a3f48c5498e38df951b65fd595c37f193562b",
+    "lastHarvestedAt": "2026-11-28T20:59:34.460Z",
     "learningId": "learn-huggingface-recursivesi-flint"
   },
   "hf-qwen-qwen3-14b": {
@@ -12583,10 +12583,10 @@
     "repository": "jithin-sabu/purge-app",
     "platform": "github",
     "sourceUrl": "https://github.com/jithin-sabu/purge-app",
-    "sourceVersion": "1a3e8d35",
+    "sourceVersion": "3415e2ae",
     "license": "MIT",
-    "contentHash": "fa4cf232c4d5209c8946f6d2d9c096d6547400c00f9f874cb3dc2acc8e67f3ff",
-    "lastHarvestedAt": "2026-11-26T14:33:43.992Z",
+    "contentHash": "ba7a1500daa5ae8f2b46f38410a6247c39ec3135a3588b479a7be2d2b9bad9fa",
+    "lastHarvestedAt": "2026-11-28T20:59:40.877Z",
     "learningId": "learn-github-jithin-sabu-purge-app"
   },
   "hf-conceptcountry-qwen-concept-27b": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-28T20:37:05.144Z",
+  "updated_at": "2026-11-28T20:59:46.569Z",
   "stats": {
-    "total_discovered": 11068,
-    "approved_pending_harvest": 10505,
+    "total_discovered": 11070,
+    "approved_pending_harvest": 10507,
     "harvested_count": 0,
     "rejected_count": 563,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10525,
+      "COMMUNITY_AND_EXPERT": 10527,
       "OFFICIAL_DOCUMENTATION": 300,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -239582,6 +239582,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
         "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-8138800B9EF6": {
+      "id": "SRC-8138800B9EF6",
+      "url": "https://github.com/user-attachments/assets/5515bf80-8bff-4cbd-99a1-2f95eb20a498",
+      "title": "https://github.com/user-attachments/assets/5515bf80-8bff-4cbd-99a1-2f95eb20a498",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T20:59:46.492Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
+      }
+    },
+    "SRC-EDFF0317DA84": {
+      "id": "SRC-EDFF0317DA84",
+      "url": "https://code.claude.com/docs/en/sessions",
+      "title": "https://code.claude.com/docs/en/sessions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T20:59:46.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
       }
     }
   }

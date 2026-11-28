@@ -4,22 +4,22 @@
 {
   "source_repository": "jithin-sabu/purge-app",
   "source_url": "https://github.com/jithin-sabu/purge-app",
-  "source_version": "1a3e8d35",
+  "source_version": "3415e2ae",
   "license": "MIT",
-  "timestamp": "2026-11-26T14:33:44.349Z",
+  "timestamp": "2026-11-28T20:59:41.145Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jithin-sabu-purge-app",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `1a3e8d35`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T14:33:44.349Z`  
+> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `3415e2ae`).  
+> **License**: MIT | **Timestamp**: `2026-11-28T20:59:41.145Z`  
 > **Learning ID**: `learn-github-jithin-sabu-purge-app`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `jithin-sabu/purge-app` (Commit: `1a3e8d35`)
+- **Target Repository**: `jithin-sabu/purge-app` (Commit: `3415e2ae`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T14:33:42.289Z  
+> **Harvest Timestamp**: 2026-11-28T20:59:39.635Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Free up your Mac. Safely. A free, open-source native Mac app that clears the cache and junk your Mac piles up on its own. Files go to the Trash by default, so you can put them back.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2028 stars
+- **Stars / Engagement**: 2044 stars
 
 ---
 
@@ -887,6 +887,23 @@ nonisolated func formatBytes(_ bytes: Int64) -> String {
     return byteCountFormatter.string(fromByteCount: bytes)
 }
 
+/// Writes a figure with zero or one fraction digit and no grouping, in the locale's own
+/// digits and decimal separator. A `NumberFormatter`, not a `FormatStyle`: only the
+/// formatter follows a separator the user picked in System Settings, the way
+/// `formatBytes` does (#460).
+nonisolated private func makeOneDecimalFormatter(_ locale: Locale) -> NumberFormatter {
+    let formatter = NumberFormatter()
+    formatter.locale = locale
+    formatter.numberStyle = .decimal
+    formatter.minimumFractionDigits = 0
+    formatter.maximumFractionDigits = 1
+    formatter.usesGroupingSeparator = false
+    return formatter
+}
+
+/// Made once, like `byteCountFormatter`: storage figures run per row per render.
+nonisolated(unsafe) private let oneDecimalFormatter = makeOneDecimalFormatter(.autoupdatingCurrent)
+
 /// Formats volume figures for the storage sidebar — one decimal at most (e.g. "313.4 GB").
 func formatStorageBytes(_ bytes: Int64) -> String {
     formatOneDecimal(bytes, roundingDown: false)
@@ -902,12 +919,12 @@ nonisolated func formatBytesRoundedDown(_ bytes: Int64) -> String {
 }
 
 /// Decimal units with one decimal at most, rounded to nearest or truncated.
-/// `decimalSeparator` is injected so the tests can check both ways of writing a
-/// fraction without touching the process-wide locale.
+/// `locale` is injected so the tests can check other regions and digit settings
+/// without touching the process-wide locale; `nil` means the user's own.
 nonisolated func formatOneDecimal(
     _ bytes: Int64,
     roundingDown: Bool,
-    decimalSeparator: String = Locale.current.decimalSeparator ?? "."
+    locale: Locale? = nil
 ) -> String {
     guard bytes > 0 else { return String(localized: "0 bytes") }
 
@@ -921,11 +938,15 @@ nonisolated func formatOneDecimal(
     ]
 
     for unit in units where bytes >= unit.threshold {
+        // The rounding is done here in whole tenths, so the formatter below never
+        // rounds again and a ceiling stays rounded down.
         let tenths = (bytes * 10 + (roundingDown ? 0 : unit.threshold / 2)) / unit.threshold
-        let whole = tenths / 10
-        let fraction = tenths % 10
-        guard fraction > 0 else { return "\(whole) \(unit.suffix)" }
-        return "\(whole)\(decimalSeparator)\(fraction) \(unit.suffix)"
+        let value = NSDecimalNumber(mantissa: UInt64(tenths), exponent: -1, isNegative: false)
+        // The locale writes the digits and the separator, so an Arabic or Persian Mac
+        // gets its own digits here, the same as `formatBytes` and the counts (#460).
+        let formatter = locale.map(makeOneDecimalFormatter) ?? oneDecimalFormatter
+        let figure = formatter.string(from: value) ?? "\(value)"
+        return "\(figure) \(unit.suffix)"
     }
 
     return String(localized: "\(bytes) bytes")
@@ -1326,11 +1347,11 @@ nonisolated enum ContainerAccessGate {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #443** (2026-11-23): **Count a Chromium HTTP cache only when its marker is real, not a link or a folder**
-  *Symptoms*: `CacheDiscoveryPaths.hasChromiumHTTPCacheLayout` decides whether a folder named `Cache` is Chromium's HTTP cache. It looks for `Cache_Data`, or for `index` and `data_0`, with `FileManager.fileExists`. That follows links and accepts a folder named `index` or `data_0`.  So a `Cache` folder in a Chromium data folder passes when `Cache_Data` is a link to a folder anywhere, or when `index` and `data_0` are folders or links. The name is then the only evidence left. The Application Support and `User Data` cache rules use this check, in discovery (`applicationSupportCacheURLs`, `chromiumUserDataCacheURLs`) and in `DeletionSafetyPolicy`'s shape rules.  No move goes through the link. #424 already refuses a row when the named folder or a folder above it is a link, and a link inside the folder moves to the Trash as a link. This is about what counts as evidence.  PR #441 added a strict copy, `hasRealChromiumHTTPCacheLayout`, for its own `~/Library/Caches` rule only, and left the shared check alone. CodeRabbit raised it there and agreed to defer it.  Fix: count `Cache_Data` only as a real folder, and `index` and `data_0` only as regular files. Once #441 is in, the two checks become one. Check that no real Application Support cache row on a Mac disappears; real Chromium caches never link these. 
+- **Issue #464** (2026-11-28): **io.getpurge.watch repeatedly launches Purge.app unexpectedly without manually uninstalling/deleting an app**
+  *Symptoms*: ### What happened?  Purge.app keeps opening on its own even though I am not manually deleting or uninstalling applications. This happens seemingly at random.   I tried using an LLM to troubleshoot further, and it told me " io.getpurge.watch (Contents/Library/LaunchAgents/io.getpurge.watch.plist, RunAtLoad = true, KeepAlive = true) stays running in the background and keeps open directory descriptors (kqueue) on /Applications, ~/Applications, and each .app bundle inside them.  ApplicationsFolderWatcher may be triggering purge://removed-apps (-removedApps.launchedForReview) on normal app updates, bundle replacements, or spurious filesystem events, or re-triggering unexpectedly"  ### What did you expect to happen?  I expect purge not to startup  ### Steps to reproduce  _No response_  ### Purge version  1.18.0  ### macOS version  macos 26  ### Logs, screenshots, or screen recording  _No response_
 
-- **Issue #438** (2026-11-23): **Hide Dock icon stops working after a deleted-app review**
-  *Symptoms*: ## What happens  With Keep Purge in the menu bar and Hide Dock icon both on, Purge shows up in the Dock after a deleted-app review and stays there. Quitting and reopening Purge is the only way to hide it again. Reported in discussion #160 on 1.18.0.  ## Steps  1. Turn on Keep Purge in the menu bar and Hide Dock icon. Close the window. 2. Move an app with leftover files to the Trash. 3. The leftovers review opens. Purge now has a Dock icon. 4. Keep or remove the files. The window closes, and the Dock icon stays.  ## Why  Purge has no `LSUIElement` in its Info.plist. It hides the Dock icon by setting `.accessory` at runtime (`DockIconPolicy`). When LaunchServices opens a copy that is already running, it switches the app to a regular app. The watcher opens Purge that way (`NSWorkspace.open(_:withApplicationAt:configuration:)`), and so do `open -a`, Spotlight and Finder.  Measured on macOS 27.0 with `lsappinfo`:  - Installed 1.18.0 went from `UIElement` to `Foreground` the moment the review opened, before any file was touched. - A small test app set to `.accessory` went to `Foreground` from the watcher's call with or without its arguments, with `activates = false`, from `openApplication(at:)`, and from `open -a`. - By the time `application(_:open:)` or `applicationShouldHandleReopen` runs, the policy already reads `.regular`. Setting `.accessory` again there holds. KVO on `NSRunningApplication.current.activationPolicy` never fires.  ## Fix  Apply the Dock setting again in `applic
+- **Issue #461** (2026-11-27): **Cleanup ledger names its files by the user's calendar**
+  *Symptoms*: The cleanup ledger names its yearly files by the user's calendar, not the Gregorian one. A Mac set to a non-Gregorian calendar writes to a file named after that calendar's year.  Found while capturing shots for #458. A launch with `-AppleLocale ar_SA` (Islamic calendar) wrote `ledger/1448.jsonl` next to `ledger/2026.jsonl`, and copied every History clean into it.  ## Cause  `CleanupLedgerStore` takes `calendar: Calendar = .current` and uses it for the file name (`"\(year).jsonl"`) and for `sessionsMissing`. `sessionsMissing` looks for known sessions in the files for year - 1, year and year + 1. In the Islamic calendar those are 1447 to 1449, which don't exist, so it treats all of History as missing and imports it again into 1448.jsonl.  `CleanupYearTotals` in `purge/Models/CleanupLedger.swift` also defaults to `.current`, so the recap's year, months and days follow the user's calendar too.  ## Who it hits  Anyone whose calendar is not Gregorian: Islamic (ar_SA and others), Buddhist (th_TH), Japanese (ja_JP with the Japanese calendar), Persian (fa_IR), Hebrew. Their cleans go into a separate file per calendar year, and a user who switches calendar gets the same cleans in two files.  ## Fix  Pin the ledger to `Calendar(identifier: .gregorian)` for file names, the missing-sessions check and the year totals. Keep the user's time zone. Add a test that runs the store with an Islamic calendar set as current and checks it writes `2026.jsonl` and imports nothing twice.  Existing stray
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1347,946 +1368,1153 @@ nonisolated enum ContainerAccessGate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e229dc5d` (2026-11-25)
-**Commit Message**: feat: guide every trip to System Settings with one redesigned panel (#450) (#455)
+### Incident Patch 1: `9ffe6fc8` (2026-11-28)
+**Commit Message**: fix: stop the watcher opening Purge for apps an installer replaces (#464) (#469)
 
-* feat: guide every trip to System Settings with one panel (#450)
+* fix: wait for the installer before reporting a deleted app (#464)
 
-The guide panel now shows a copy of the row to switch on, says it is
-waiting, and turns into a check when the change lands, then closes and
-brings Purge back. It shows only while System Settings is in front,
-follows the window ten times a second, and points at it from whichever
-side it sits on.
+A pkg update whose preinstall removes the old app builds the new one in a
+PackageKit sandbox outside /Applications, so /Applications stays quiet.
+The watcher took that quiet as a deletion after 2 s and opened Purge,
+which then found the app back and closed again.
 
-Full Disk Access and the secure removal helper now get the guide too.
-Look Deeper and the clean failure card share one wait through
-FullDiskAccessGuide, and the rows that failed for lack of access retry
-once it lands.
+The watcher now keeps following a deleted app while a <UUID>.activeSandbox
+folder exists in /Library/InstallerSandboxes/.PKInstallSandboxManager* or
+in the per-user PKInstallSandboxManager under DARWIN_USER_CACHE_DIR, for up
+to 10 minutes. The Trash path and the 2 s report for a plain delete are
+unchanged.
 
-* fix: draw the guide's switch in the accent colour (#450)
+Reproduced on 1.18.1 before the fix: deleting a probe app and putting it
+back 5 s later opened Purge in 6 of 6 runs, and a real per-user pkg did the
+same. After the fix a real pkg install reported nothing, and a plain delete
+afterwards was still reported.
 
-A real Toggle drew dimmed, because the guide panel is never the key
-window. The profile name now wraps instead of being cut off.
+The agent and watcher also log each departure and its outcome under the
+io.getpurge.watch subsystem, so a report like this can be traced.
 
-* test: a Full Disk Access row retried after a grant still meets the gate (#450)
+* fix: quit a review launch when its waiting review is withdrawn (#464)
 
-* fix: show Purge's icon once in the guide (#450)
+When t
 
-The header icon is gone, and the Full Disk Access row is now the thing
-to drag onto the list, so the separate drag tile and its icon are gone
-too. A line under the steps says the row can be dragged.
-
-* fix: show
-
-**File**: `PurgeTests/FullDiskAccessGuideTests.swift` (added, +157/-0)
+**File**: `PurgeTests/RemovedAppWatchPolicyTests.swift` (modified, +158/-2)
 ```diff
-@@ -0,0 +1,157 @@
-+import Foundation
-+import Testing
-+@testable import Purge
-+
-+/// Every Full Disk Access ask waits through one guide (#450). A grant runs each
-+/// caller's follow-up once; a cancel or a replaced guide runs none.
-+@Suite("The Full Disk Access guide waits for the grant")
-+@MainActor
-+struct FullDiskAccessGuideTests {
-+    /// A probe the test flips, read from the guide's background checks.
-+    private final class Access: @unchecked Sendable {
-+        private let lock = NSLock()
-+        private var value = false
-+        var granted: Bool {
-+            get { lock.withLock { value } }
-+            set { lock.withLock { value = newValue } }
-+        }
-+    }
-+
-+    private func makeGuide(panel: SettingsGuidePanel, access: Access, limit: TimeInterval = 60) -> (FullDiskAccessGuide, () -> Int) {
-+        var opens = 0
-+        let guide = FullDiskAccessGuide(
-+            panel: panel,
-+            probe: { access.granted },
-+            openPane: { opens += 1 },
-+            pollInterval: .milliseconds(20),
-+            limit: limit
-+        )
-+        return (guide, { opens })
-+    }
-+
-+    private func settle(until condition: () -> Bool) async {
-+        for _ in 0..<200 where !condition() {
-+            try? await Task.sleep(for: .milliseconds(10))
-+        }
-+    }
-+
-+    @Test func aGrantRunsEachFollowUpOnceAndClosesTheGuide() async {
-+        let panel = SettingsGuidePanel()
-+        defer { panel.hide() }
-+        let access = Access()
-+        let (guide, opens) = makeGuide(panel: panel, access: access)
-+        var first = 0
-+        var second = 0
-+        guide.open { first += 1 }
-+        guide.open { second += 1 }
-+        #expect(opens() == 2)
-+        #expect(panel.shown == .fullDiskAccess)
-+        #expect(guide.isWaiting)
-+
-+        access.granted = true
-+        await settle { !guide.isWaiting }
-+        try? await Task.sleep(for: .milliseconds(60))
-+        #expect(first == 1)
-+        #expect(second == 1)
-+        #expect(panel.shown == nil)
-+    }
-+
-+    @Test func cancelEndsTheWaitWithoutAGrant() async {
-+        let panel = SettingsGuidePanel()
-+        defer { panel.hide() }
-+        let access = Access()
-+        let (guide, _) = makeGuide(panel: panel, access: access)
-+        var granted = 0
-+        let request = guide.open { granted += 1 }
-+        guide.cancel(request)
-+        #expect(!guide.isWaiting)
-+        #expect(panel.shown == nil)
-+
-+        access.granted = true
-+        try? await Task.sleep(for: .milliseconds(100))
-+        #expect(granted == 0)
-+    }
-+
-+    /// Another flow's guide takes the panel: this wait stops, as Not Now stops it.
-+    @Test func aReplacedGuideStopsTheWait() async {
-+        let panel = SettingsGuidePanel()
-+        defer { panel.hide() }
-+        let access = Access()
-+        let (guide, _) = makeGuide(panel: panel, access: access)
-+        var granted = 0
-+        let other = NSObject()
-+        guide.open { granted += 1 }
-+        panel.show(.removeProfile, owner: other) {}
-+        #expect(!guide.isWaiting)
-+
-+        access.granted = true
-+        try? await Task.sleep(for: .milliseconds(100))
-+        #expect(granted == 0)
-+        #expect(panel.shown == .removeProfile)
-+    }
-+
-+    @Test func theWaitGivesUp() async {
-+        let panel = SettingsGuidePanel()
-+        defer { panel.hide() }
-+        let access = Access()
-+        let (guide, _) = makeGuide(panel: panel, access: access, limit: 0.1)
-+        guide.open()
-+        await settle { !guide.isWaiting }
-+        #expect(!guide.isWaiting)
-+        #expect(panel.shown == nil)
-+    }
-+
-+    /// Cancelling with nothing waiting leaves another flow's guide alone.
-+    @Test func cancelWithNoWaitTouchesNothing() {
-+        let panel = SettingsGuidePanel()
-+        defer { panel.hide() }
-+        let (guide, _) = makeGuide(panel: panel, access: Access())
-+        let other = NSObject()
-+        panel.show(.allowInBackground, owner: other) {}
-+        guide.cancel(FullDiskAccessGuide.Request())
-+        #expect(panel.shown == .allowInBackground)
-+    }
-+
-+    /// A second click replaces the screen's request: opening the new one before
-+    /// cancelling the old keeps the wait and the guide, and a grant runs only
-+    /// the new follow-up.
-+    @Test func replacingARequestKeepsTheWait() async {
-+        let panel = SettingsGuidePanel()
-+        defer { panel.hide() }
-+        let access = Access()
-+        let (guide, _) = makeGuide(panel: panel, access: access)
-+        var first = 0
-+        var second = 0
-+        let old = guide.open { first += 1 }
-+        guide.open { second += 1 }
-+        guide.cancel(old)
-+        #expect(guide.isWaiting)
-+        #expect(panel.shown == .fullDiskAccess)
-+
-+        access.granted = true
-+        await settle { !guide.isWaiting }
-+        #expect(first == 0)
-+        #expect(second == 1)
-+    }
-+
-+    /// The failure card closing ends only its own request. Look Deeper's wait
-+    /// goes on, and a grant runs Look Deeper's follo
-```
-
-**File**: `PurgeTests/PurgeStoreRetryTests.swift` (modified, +86/-0)
-```diff
-@@ -99,6 +99,92 @@ struct PurgeStoreRetryTests {
-         #expect(session.movedToTrashCount == 0)
-     }
- 
-+    // MARK: Full Disk Access granted from the guide (#450)
-+
-+    /// After the user opens Full Disk Access from the completion screen and the
-+    /// guide sees the grant, only rows that failed for lack of access go again,
-+    /// and only on a route that can't reach the root helper or start its setup.
-+    @Test("A Full Disk Access grant retries only plain access rows")
-+    func fullDiskAccessRetryTargets() {
-+        func row(_ path: String, _ reason: CleanFailureReason, _ route: DeletionRoute) -> CleanFailureItem {
-+            CleanFailureItem(path: path, displayName: "", reason: reason, route: route)
-+        }
-+        let cache = row("/Users/x/Library/Caches/a", .needsFullDiskAccess, .cache)
-+        let largeFile = row("/Users/x/Downloads/b", .needsFullDiskAccess, .userSelected(isAIModel: false, privilegedEligible: false))
-+        let model = row("/Users/x/models/c", .needsFullDiskAccess, .userSelected(isAIModel: true, privilegedEligible: false))
-+        let helperLeftover = row("/Library/Application Support/d", .needsFullDiskAccess, .userSelected(isAIModel: false, privilegedEligible: true))
-+        let heldApp = row("/Applications/E.app", .needsFullDiskAccess, .lockedUninstall)
-+        let installLeftover = row("/System/Volumes/Data/macOS Install Data/Cryptexes", .needsFullDiskAccess, .cache)
-+        let inUse = row("/Users/x/Library/Caches/f", .inUse, .cache)
-+        #expect(installLeftover.isMacOSInstallLeftover)
-+
-+        let targets = PurgeStore.fullDiskAccessRetryTargets(
-+            in: [cache, largeFile, model, helperLeftover, heldApp, installLeftover, inUse]
-+        )
-+
-+        #expect(targets.map(\.id) == [cache.id, largeFile.id, model.id])
-+    }
-+
-+    /// A user-picked row retried after a grant meets its own gate again: one
-+    /// `LargeFileScanPolicy` and `AppUninstallScanPolicy` both refuse stays on
-+    /// disk and becomes a safety skip.
-+    @Test("A user-picked Full Disk Access row retried after a grant still meets its gate")
-+    func fullDiskAccessUserSelectedRetryMeetsTheGate() async throws {
-+        let home = try Home()
-+        defer { home.remove() }
-+        let keychains = home.url.appendingPathComponent("Library/Keychains", isDirectory: true)
-+        try FileManager.default.createDirectory(at: keychains, withIntermediateDirectories: true)
-+        let keychain = keychains.appendingPathComponent("login.keychain-db")
-+        try Data(repeating: 0xCD, count: 2048).write(to: keychain)
-+        let trash = FakeTrash()
-+        let scans = FakeScans()
-+        defer { scans.cleanUp() }
-+        let store = scans.makeStore(fileDeleter: FileDeleter(home: home.url, trash: trash.trash))
-+        let failure = CleanFailureItem(
-+            path: keychain.standardizedFileURL.path,
-+            displayName: "login.keychain-db",
-+            reason: .needsFullDiskAccess,
-+            sizeBytes: 2048,
-+            route: .userSelected(isAIModel: false, privilegedEligible: false)
-+        )
-+        #expect(PurgeStore.fullDiskAccessRetryTargets(in: [failure]).count == 1)
-+        let session = Self.finishedRun(with: failure)
-+
-+        let moved = await store.retryCleanFailure(failure, session: session)
-+
-+        #expect(moved == nil)
-+        #expect(trash.trashedPaths.isEmpty)
-+        #expect(FileManager.default.fileExists(atPath: keychain.path))
-+        #expect(session.failedItems.first?.reason == .safetySkipped)
-+    }
-+
-+    /// The same for a cache-route row: the allowlist refuses a file in Downloads,
-+    /// so it stays on disk and becomes a safety skip.
-+    @Test("A Full Disk Access row retried after a grant still meets the gate")
-+    func fullDiskAccessRetryMeetsTheGate() async throws {
-+        let home = try Home()
-+        defer { home.remove() }
-+        let trash = FakeTrash()
-+        let scans = FakeScans()
-+        defer { scans.cleanUp() }
-+        let store = scans.makeStore(fileDeleter: FileDeleter(home: home.url, trash: trash.trash))
-+        let failure = CleanFailureItem(
-+            path: home.payload.standardizedFileURL.path,
-+            displayName: "payload.bin",
-+            reason: .needsFullDiskAccess,
-+            sizeBytes: 2048,
-+            route: .cache
-+        )
-+        let session = Self.finishedRun(with: failure)
-+
-+        let moved = await store.retryCleanFailure(failure, session: session)
-+
-+        #expect(moved == nil)
-+        #expect(trash.trashedPaths.isEmpty)
-+        #expect(FileManager.default.fileExists(atPath: home.payload.path))
-+        #expect(session.failedItems.first?.reason == .safetySkipped)
-+    }
-+
-     @Test("A row for a file that is already gone is dropped and credited nothing")
-     func goneRowIsDropped() async throws {
-         let home = try Home()
-```
-
-**File**: `PurgeTests/SettingsGuidePanelTests.swift` (modified, +165/-8)
-```diff
-@@ -1,3 +1,4 @@
-+import AppKit
+@@ -1,5 +1,6 @@
+ import CoreServices
  import Foundation
++import os
+ import ServiceManagement
  import Testing
  @testable import Purge
-@@ -17,8 +18,9 @@ struct SettingsGuidePanelTests {
-     @Test func aReplacedProfileGuideStopsTheProfileWait() async {
-         let panel = SettingsGuidePanel()
-         let store = AppleIntelligenceModelStore(defaults: defaults.defaults)
--        panel.show(.removeProfile) { store.cancelWaiting() }
--        panel.show(.allowInBackground) {}
-+        let watcher = NSObject()
-+        panel.show(.removeProfile, owner: store) { store.cancelWaiting() }
-+        panel.show(.allowInBackground, owner: watcher) {}
-         defer { panel.hide() }
- 
-         #expect(panel.shown == .allowInBackground)
-@@ -31,25 +33,180 @@ struct SettingsGuidePanelTests {
-     /// Showing the same guide again is not a replacement: its owner keeps waiting.
-     @Test func showingTheSameGuideAgainCancelsNothing() {
-         let panel = SettingsGuidePanel()
-+        let owner = NSObject()
-         var cancels = 0
--        panel.show(.allowInBackground) { cancels += 1 }
--        panel.show(.allowInBackground) { cancels += 1 }
-+        panel.show(.allowInBackground, owner: owner) { cancels += 1 }
-+        panel.show(.allowInBackground, owner: owner) { cancels += 1 }
-         defer { panel.hide() }
-         #expect(cancels == 0)
-         #expect(panel.shown == .allowInBackground)
-+        #expect(panel.ownerCount == 1)
+@@ -273,6 +274,72 @@ struct RemovedAppWatchPolicyTests {
+         #expect(decide(.trashed, back: true) == .drop)
      }
  
-     /// Each flow hides only its own guide.
-     @Test func eachFlowHidesOnlyItsOwnGuide() {
-         let panel = SettingsGuidePanel()
--        panel.show(.allowInBackground) {}
-+        let owner = NSObject()
-+        panel.show(.allowInBackground, owner: owner) {}
-         defer { panel.hide() }
- 
--        panel.hide(.installProfile)
--        panel.hide(.removeProfile)
-+        panel.hide(.installProfile, owner: owner)
-+        panel.hide(.removeProfile, owner: owner)
-         #expect(panel.shown == .allowInBackground)
- 
--        panel.hide(.allowInBackground)
-+        panel.hide(.allowInBackground, owner: owner)
-         #expect(panel.shown == nil)
-     }
-+
-+    /// A finished guide is no longer the one shown, so its owner's later hide
-+    /// and another flow's show both behave as if it were gone.
-+    @Test func finishingAGuideClearsIt() {
-+        let panel = SettingsGuidePanel()
-+        let owner = NSObject()
-+        var cancels = 0
-+        panel.show(.fullDiskAccess, owner: owner) { cancels += 1 }
-+        defer { panel.hide() }
-+        panel.finish(.fullDiskAccess, owner: owner)
-+        #expect(panel.shown == nil)
-+        panel.show(.installProfile, owner: NSObject()) {}
-+        #expect(cancels == 0)
-+    }
-+
-+    /// One flow can't finish another's guide.
-+    @Test func finishingAnotherGuideDoesNothing() {
-+        let panel = SettingsGuidePanel()
-+        let owner = NSObject()
-+        panel.show(.allowInBackground, owner: owner) {}
-+        defer { panel.hide() }
-+        panel.finish(.fullDiskAccess, owner: owner)
-+        panel.finish(.removeProfile, owner: owner)
-+        #expect(panel.shown == .allowInBackground)
-+    }
-+
-+    // MARK: Two flows on one guide
-+
-+    /// The helper and the deleted-apps watcher both wait on Allow in the
-+    /// Background. One giving up leaves the guide up for the other.
-+    @Test func oneOwnerHidingKeepsTheGuideForTheOther() {
-+        let panel = SettingsGuidePanel()
-+        let helper = NSObject()
-+        let watcher = NSObject()
-+        var cancels = 0
-+        panel.show(.allowInBackground, owner: watcher) { cancels += 1 }
-+        panel.show(.allowInBackground, owner: helper) { cancels += 1 }
-+        defer { panel.hide() }
-+
-+        panel.hide(.allowInBackground, owner: helper)
-+        #expect(panel.shown == .allowInBackground)
-+        #expect(panel.ownerCount == 1)
-+        #expect(cancels == 0)
-+
-+        panel.hide(.allowInBackground, owner: helper)
-+        #expect(panel.ownerCount == 1)
-+
-+        panel.hide(.allowInBackground, owner: watcher)
-+        #expect(panel.shown == nil)
-+    }
-+
-+    /// One owner's change landing does not finish the guide while the other
-+    /// still waits; the last one does.
-+    @Test func theGuideFinishesWithItsLastOwner() {
-+        let panel = SettingsGuidePanel()
-+        let helper = NSObject()
-+        let watcher = NSObject()
-+        panel.show(.allowInBackground, owner: watcher) {}
-+        panel.show(.allowInBackground, owner: helper) {}
-+        defer { panel.hide() }
-+
-+        panel.finish(.allowInBackground, owner: helper)
-+        #expect(panel.shown == .allowInBackground)
-+        #expect(panel.ownerCount == 1)
-+
-+        panel.finish(.allowInBackground, owner: watcher)
-+        #expect(panel.shown == nil)
-+    }
-+
-+    /// A flow that went away without hiding never holds the guide open for
-+    /// the one still there.
-+    @Test func aGoneOwnerDoesNotHoldTheGuide() {
-+        let panel = SettingsGuidePanel()
-+        let helper = NSObject()
-+        do {
-+            let watcher = NSObject()
-+           
-```
-
-**File**: `docs/design-system.md` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ Tokens are named by job. The neutrals are a warm graphite: low-chroma greys lean
- 
- Hover and pressed shades exist for `actionPrimary` and `actionDestructive` too. `AppColors.Chart` holds the Overview breakdown colours (Okabe and Ito, colour-blind safe) and the warm greys for "everything else" and free space, and `purgeableStripe`, the stripes drawn over free space to mark purgeable space. It also holds the four Everything else page colours (#159), named for what the user can do: `managedInApps` blue, `yourFiles` amber, `leftAlone` coral and `managedByMacOS` grey. They differ in lightness as well as hue. Text on them is `bucketLabel`, except on the grey tile, which uses `managedByMacOSLabel`.
- 
--The cleanup celebration follows the app's appearance and draws on `surfaceBase`, so it uses the ordinary tokens in both modes. Plain white and black are only for shadows, masks, glyphs on coloured chart tiles, and the menu bar dropdown's native selection highlight.
-+The cleanup celebration follows the app's appearance and draws on `surfaceBase`, so it uses the ordinary tokens in both modes. Plain white and black are only for shadows, masks, glyphs on coloured chart tiles, and the menu bar dropdown's native selection highlight. `systemControlAccent` and `systemControlKnob` are the user's macOS accent and white, only for copies of macOS's own controls, like the switch in the System Settings guide.
- 
- ## Buttons
- 
-```
-
-**File**: `purge/PrivilegedHelper/PrivilegedHelperPreferenceStore.swift` (modified, +48/-8)
-```diff
-@@ -63,7 +63,7 @@ final class PrivilegedHelperPreferenceStore: ObservableObject {
-     func setEnabled(_ enabled: Bool) {
-         desiredEnabled = enabled
-         lastRegistrationFailed = false
--        if !enabled { approvalMonitorTask?.cancel() }
-+        if !enabled { stopWaitingForApproval() }
-         let previous = applyTask
-         applyTask = Task { @MainActor in
-             _ = await previous?.value
-@@ -73,12 +73,11 @@ final class PrivilegedHelperPreferenceStore: ObservableObject {
-                 switch manager.register() {
-                 case .enabled:
-                     approvalMonitorTask?.cancel()
--                    break
-+                    SettingsGuidePanel.shared.finish(.allowInBackground, owner: self)
-                 case .needsApproval:
--                    monitorPendingApproval()
--                    manager.openLoginItemsSettings()
-+                    guideApproval()
-                 case .failed(let detail):
--                    approvalMonitorTask?.cancel()
-+                    stopWaitingForApproval()
-                     lastRegistrationFailed = true
-                     NSLog("Purge: helper registration failed — %@", detail)
-                 }
-@@ -109,16 +108,57 @@ final class PrivilegedHelperPreferenceStore: ObservableObject {
-                 } catch {
-                     return
-                 }
--                guard desiredEnabled == true else { return }
-+                guard desiredEnabled == true else { break }
-                 let latest = await manager.statusOffMain()
--                guard desiredEnabled == true, !Task.isCancelled else { return }
-+                guard !Task.isCancelled else { return }
-+                guard desiredEnabled == true else { break }
-                 apply(latest)
--                if isEnabled || !needsApproval { return }
-+                if isEnabled {
-+                    SettingsGuidePanel.shared.finish(.allowInBackground, owner: self)
-+                    return
-+                }
-+                if !needsApproval { break }
-             }
-+            guard !Task.isCancelled else { return }
-+            SettingsGuidePanel.shared.hide(.allowInBackground, owner: self)
-         }
-     }
- 
-+    /// Opens Login Items and nothing else. Uninstall Purge uses it to help the
-+    /// user switch background parts off, so it never shows the guide that asks
-+    /// to switch the helper on.
-     func openLoginItemsSettings() {
-         manager.openLoginItemsSettings()
-     }
-+
-+    /// Settings' "Open System Settings" for a helper waiting for approval. The
-+    /// guide shows beside Login Items and Purge watches for the switch (#450).
-+    func openApprovalSettings() {
-+        if needsApproval {
-+            guideApproval()
-+        } else {
-+            manager.openLoginItemsSettings()
++    /// A package update removes the old copy, then builds the new one in a
++    /// sandbox outside the roots, so the roots stay quiet. While the installer
++    /// runs, a deletion waits for it, past both the quiet period and the cap
++    /// (#464). Moves and Trash moves are not affected.
++    @Test
++    func aDeletionWaitsWhileAnInstallerRuns() {
++        let timing = RemovedAppWatchPolicy.FollowTiming.standard
++        func decide(
++            _ kind: RemovedAppWatchPolicy.DepartureKind = .deleted,
++            back: Bool = false,
++            deleted: Duration,
++            installer: Bool = true
++        ) -> RemovedAppWatchPolicy.FollowDecision {
++            RemovedAppWatchPolicy.followDecision(
++                kind: kind,
++                appIsBack: back,
++                sinceDeparture: deleted,
++                sinceDeleted: kind == .deleted ? deleted : nil,
++                sinceActivity: deleted,
++                installerActive: installer,
++                timing: timing
++            )
 +        }
++        #expect(decide(deleted: .seconds(3)) == .keepFollowing)
++        #expect(decide(deleted: .seconds(45)) == .keepFollowing)
++        #expect(decide(deleted: timing.maxInstallerWait - .seconds(1)) == .keepFollowing)
++        // An installer that never finishes does not hold a removal forever.
++        #expect(decide(deleted: timing.maxInstallerWait) == .report)
++        // The installer moved the new copy in.
++        #expect(decide(back: true, deleted: .seconds(45)) == .drop)
++        // Once it ends with the app still gone (an uninstaller package), the
++        // usual rules report it.
++        #expect(decide(deleted: .seconds(45), installer: false) == .report)
++        #expect(decide(.trashed, deleted: .seconds(1)) == .report)
++        #expect(decide(.movedElsewhere, deleted: timing.movedFollowWindow) == .drop)
 +    }
 +
-+    private func guideApproval() {
-+        // The user asked for the helper off: never guide them to switch it on.
-+        guard desiredEnabled != false else {
-+            manager.openLoginItemsSettings()
++    @Test
++    func installerSandboxesShowAnInstallUnderWay() {
++        #expect(!RemovedAppWatchPolicy.installerSandboxIsActive(entries: []))
++        #expect(!RemovedAppWatchPolicy.installerSandboxIsActive(entries: [".metadata_never_index", "Old.sandbox"]))
++        #expect(RemovedAppWatchPolicy.installerSandboxIsActive(
++            entries: ["998A1EB0-E3AF-4C9B-8B42-77A36E0FE359.activeSandbox"]
++        ))
++    }
++
++    /// Both places PackageKit builds installs: every manager folder under the
++    /// system root, and the one in the user's cache folder. A system root that
++    /// cannot be listed adds nothing.
++    @Test
++    func installerSandboxFoldersCoverTheMacAndTheUser() throws {
++        let fm = FileManager.default
++        let system = fm.temporaryDirectory.appendingPathComponent("purge-sandboxes-\(UUID().uuidString)")
++        defer { try? fm.removeItem(at: system) }
++        for name in [".PKInstallSandboxManager", ".PKInstallSandboxManager-SystemSoftware", "Unrelated"] {
++            try fm.createDirectory(at: system.appendingPathComponent(name), withIntermediateDirectories: true)
++        }
++        let folders = RemovedAppWatchPolicy.installerSandboxFolders(systemRoot: system.path, userCacheFolder: "/var/folders/xx/C/")
++        #expect(Set(folders) == [
++            system.appendingPathComponent(".PKInstallSandboxManager").path,
++            system.appendingPathComponent(".PKInstallSandboxManager-SystemSoftware").path,
++            "/var/folders/xx/C/PKInstallSandboxManager"
++        ])
++        #expect(RemovedAppWatchPolicy.installerSandboxFolders(systemRoot: "/purge-nowhere-\(UUID().uuidString)", userCacheFolder: nil).isEmpty)
++    }
++
+     // MARK: Review decision
+ 
+     @Test
+@@ -819,7 +886,14 @@ struct ApplicationsFolderWatcherTests {
+             movedFollowWindow: .seconds(5),
+             pollInterval: .milliseconds(50)
+         )
+-        let watcher = ApplicationsFolderWatcher(roots: [root], tracksDestinations: true, timing: timing)
++        // No real installer state: a package install running on this Mac
++        // would hold the deleted departure for `maxInstallerWait`.
++        let watcher = ApplicationsFolderWatcher(
++            roots: [root],
++            tracksDestinations: true,
++            timing: timing,
++            installerActivity: { false }
++        )
+         let clock = ContinuousClock()
+         var departures: [(at: ContinuousClock.Instant, departure: ApplicationsFolderWatcher.Departure)] = []
+         var indexes: [ApplicationsFolderWatcher.Index] = []
+@@ -914,6 +988,81 @@ struct ApplicationsFolderWatcherTests {
+         #expect(reported("com.test.upgraded") == nil)
+     }
+ 
++    /// A pkg update whose preinstall removes the old copy builds the new one in
++    /// an installer sandbox outside the roots, so the roots stay quiet until it
++    /// moves in. That gap used
+```
+
+**File**: `PurgeWatch/PurgeWatchMain.swift` (modified, +14/-3)
+```diff
+@@ -1,5 +1,6 @@
+ import AppKit
+ import Foundation
++import os
+ import Security
+ 
+ /// Background agent that watches Applications folders when Purge itself is not
+@@ -26,6 +27,9 @@ enum PurgeWatchMain {
+     private static var replacedChecks = 0
+     /// Nil while dormant.
+     private static var watcher: ApplicationsFolderWatcher?
++    /// Shares its subsystem with the watcher's own lines, so one `log show`
++    /// predicate gives a departure from start to end (#464).
++    private static let log = Logger(subsystem: "io.getpurge.watch", category: "agent")
+     /// The folders `watcher` was started on.
+     private static var watchedRoots: [String] = []
+ 
+@@ -57,14 +61,19 @@ enum PurgeWatchMain {
+ 
+     private static func handle(_ departure: ApplicationsFolderWatcher.Departure) {
+         guard watcher != nil else { return }
++        let id = departure.app.bundleID ?? "none"
+         guard RemovedAppWatchPolicy.shouldOfferReview(
+             for: departure.app,
+             bundleStillExists: departure.bundleStillExists,
+             installedBundleIDs: departure.installedBundleIDs,
+             otherCopyExists: RemovedAppWatchPolicy.otherCopyExists(of: departure.app),
+             removedByPurge: RemovedAppHandoff.isIgnored(path: departure.app.id)
+-        ) else { return }
++        ) else {
++            log.notice("\(id, privacy: .public) not offered: still installed, removed by Purge, or no identifier")
 +            return
 +        }
-+        // Approval pending from an earlier launch: the switch already reads on,
-+        // so going to approve it is asking for it on.
-+        if desiredEnabled == nil { desiredEnabled = true }
-+        manager.openLoginItemsSettings()
-+        SettingsGuidePanel.shared.show(.allowInBackground, owner: self) { [weak self] in
-+            self?.approvalMonitorTask?.cancel()
-+        }
-+        monitorPendingApproval()
-+    }
-+
-+    private func stopWaitingForApproval() {
-+        approvalMonitorTask?.cancel()
-+        SettingsGuidePanel.shared.hide(.allowInBackground, owner: self)
-+    }
- }
+         guard let bundleID = departure.app.bundleID, let appURL = containingApp() else { return }
++        log.notice("\(bundleID, privacy: .public) removed: opening Purge to review its leftovers")
+ 
+         RemovedAppHandoff.enqueue(
+             RemovedAppHandoff.Record(
+@@ -121,7 +130,8 @@ enum PurgeWatchMain {
+         // Dormant: its Purge is gone, and it watches nothing.
+         guard let current = watcher else { return }
+         guard RemovedAppWatchPolicy.installedAppRoots().map(\.path) != watchedRoots else { return }
+-        // A removal being followed is reported within a minute; let it finish.
++        // A removal being followed is decided within a minute, or once an
++        // installer it waits for ends (#464); let it finish.
+         guard !current.isFollowing else {
+             Timer.scheduledTimer(withTimeInterval: 30, repeats: false) { _ in
+                 MainActor.assumeIsolated { appFoldersMayHaveChanged() }
+@@ -191,7 +201,8 @@ enum PurgeWatchMain {
+             break
+         case .replaced:
+             replacedChecks += 1
+-            // A removal being followed is reported within a minute; wait for it.
++            // A removal being followed is decided within a minute, or once an
++            // installer it waits for ends (#464); wait for it.
+             guard watcher?.isFollowing != true else { return }
+             // Finder copies a bundle file by file, and launchd waits minutes
+             // before retrying a start that failed on a half-copied one. A valid
 ```
 
-**File**: `purge/Services/AppleIntelligenceModelStore.swift` (modified, +14/-6)
+**File**: `purge/Services/ApplicationsFolderWatcher.swift` (modified, +24/-1)
 ```diff
-@@ -437,8 +437,8 @@ final class AppleIntelligenceModelStore: ObservableObject {
+@@ -1,5 +1,6 @@
+ import CoreServices
+ import Foundation
++import os
  
-     func cancelWaiting() {
-         waitCancelled = true
--        SettingsGuidePanel.shared.hide(.installProfile)
--        SettingsGuidePanel.shared.hide(.removeProfile)
-+        SettingsGuidePanel.shared.hide(.installProfile, owner: self)
-+        SettingsGuidePanel.shared.hide(.removeProfile, owner: self)
+ /// Watches the app roots for bundles leaving them (issue #65).
+ ///
+@@ -80,6 +81,13 @@ final class ApplicationsFolderWatcher {
+     private let rootPaths: [String]
+     private let tracksDestinations: Bool
+     private let timing: RemovedAppWatchPolicy.FollowTiming
++    /// Whether macOS's installer is running, read on each check of a followed
++    /// departure (`RemovedAppWatchPolicy.installerIsRunning`). Tests pass their own.
++    private let installerActivity: @Sendable () -> Bool
++    /// Departures and what became of them, for the background agent only, so a
++    /// report of Purge opening by itself can be traced (#464). Identifiers are
++    /// public; paths stay private.
++    private static let log = Logger(subsystem: "io.getpurge.watch", category: "departures")
+     /// The last time anything changed under the roots, for the quiet period.
+     private var lastActivity = ContinuousClock.now
+     /// Event-only descriptors on each indexed bundle, keyed like `index.apps`.
+@@ -104,12 +112,14 @@ final class ApplicationsFolderWatcher {
+     init(
+         roots: [URL] = RemovedAppWatchPolicy.installedAppRoots(),
+         tracksDestinations: Bool = false,
+-        timing: RemovedAppWatchPolicy.FollowTiming = .standard
++        timing: RemovedAppWatchPolicy.FollowTiming = .standard,
++        installerActivity: @escaping @Sendable () -> Bool = RemovedAppWatchPolicy.installerIsRunning
+     ) {
+         self.roots = roots
+         rootPaths = roots.map(Self.eventPath(for:))
+         self.tracksDestinations = tracksDestinations
+         self.timing = timing
++        self.installerActivity = installerActivity
      }
  
-     /// Stops a removal before its next request to the service.
-@@ -526,13 +526,17 @@ final class AppleIntelligenceModelStore: ObservableObject {
-             phase = .waitingForProfileInstall
-             try? await Task.sleep(for: .seconds(1))
-             openProfilesPane()
--            SettingsGuidePanel.shared.show(.installProfile) { [weak self] in self?.cancelWaiting() }
-+            SettingsGuidePanel.shared.show(.installProfile, owner: self) { [weak self] in self?.cancelWaiting() }
-             let readBlocks = services.installedBlocks
-             let installed = await waitUntil {
-                 let now = readBlocks()
-                 return blockTypes.allSatisfy { now.contains($0) }
+     /// The form FSEvents reports a root in. `realpath` rather than
+@@ -394,19 +404,24 @@ final class ApplicationsFolderWatcher {
+             currentPath: handle.flatMap(Self.currentPath(of:)),
+             fileNumber: fileNumber
+         )
++        let bundleID = app.bundleID ?? "none"
+         if kind == .trashed {
++            Self.log.notice("\(bundleID, privacy: .public) went to the Trash: reported")
+             handle.map { _ = close($0) }
+             report(app, fileNumber: fileNumber, kind: .trashed)
+             return
+         }
++        Self.log.notice("\(bundleID, privacy: .public) left (\(String(describing: kind), privacy: .public)): following")
+         followTasks[app.id]?.cancel()
+         let current = generation
+         let timing = timing
++        let installerActivity = installerActivity
+         followTasks[app.id] = Task { [weak self] in
+             defer { handle.map { _ = close($0) } }
+             let clock = ContinuousClock()
+             let departedAt = clock.now
+             var deletedAt: ContinuousClock.Instant?
++            var sawInstaller = false
+             while true {
+                 try? await Task.sleep(for: timing.pollInterval)
+                 guard !Task.isCancelled, let self, self.generation == current else { return }
+@@ -416,21 +431,29 @@ final class ApplicationsFolderWatcher {
+                 )
+                 if kind == .deleted, deletedAt == nil { deletedAt = clock.now }
+                 let now = clock.now
++                let installerActive = kind == .deleted && installerActivity()
++                if installerActive, !sawInstaller {
++                    sawInstaller = true
++                    Self.log.notice("\(bundleID, privacy: .public) deleted while an installer runs: waiting for it")
++                }
+                 let decision = RemovedAppWatchPolicy.followDecision(
+                     kind: kind,
+                     appIsBack: self.isBack(app),
+                     sinceDeparture: now - departedAt,
+                     sinceDeleted: deletedAt.map { now - $0 },
+                     sinceActivity: now - self.lastActivity,
++                    installerActive: installerActive,
+                     timing: timing
+                 )
+                 switch decision {
+                 case .keepFollowing:
+                     continue
+                 case .drop:
++                    Self.log.notice("\(bundleID, privacy: .public) dropped after \(String(describing: now - departedAt), privacy: .public): back, or only moved")
+                     self.followTasks[app.id] = nil
+                     return
+                 case .report:
++                    Self.log.notice("\(bundleID, privacy: .public) reported (\(String(describing: kind), privacy: .public)) after \(String(describing: now - departedAt), privacy: .public), quiet for \(String(describing: now - self.lastActivity), privacy: .public)")
+                     self.followTasks[app.id] = nil
+                     self.report(app, fileNumber: fileNumber, kind: kind)
+                     return
+```
+
+**File**: `purge/Services/RemovedAppMonitor.swift` (modified, +41/-3)
+```diff
+@@ -2,6 +2,7 @@ import AppKit
+ import Combine
+ import Foundation
+ import ServiceManagement
++import os
+ 
+ /// Offers a leftovers review when an app leaves the Applications folders outside
+ /// Purge, usually a Finder drag to the Trash (issue #65).
+@@ -22,6 +23,11 @@ import ServiceManagement
+ final class RemovedAppMonitor: ObservableObject {
+     static let shared = RemovedAppMonitor()
+ 
++    /// Each step of a review the watcher asked for, so a report of Purge
++    /// opening or staying open by itself can be traced (#464). Identifiers
++    /// are public; paths stay private.
++    private static let log = Logger(subsystem: "io.getpurge.app", category: "deleted-app-review")
++
+     private enum UDKeys {
+         static let isEnabled = "removedApps.offerLeftoverReview"
+     }
+@@ -587,6 +593,7 @@ final class RemovedAppMonitor: ObservableObject {
+                 // it must not open that review a second time.
+                 let stillPending = Set(RemovedAppHandoff.pending().map(\.path))
+                 for entry in checked where stillPending.contains(entry.record.path) {
++                    Self.log.notice("Record for \(entry.record.bundleID, privacy: .public): \(entry.stillRemoved ? "still removed" : "not a removal", privacy: .public)")
+                     if entry.stillRemoved {
+                         self.enqueue(entry.record)
+                     } else {
+@@ -626,16 +633,24 @@ final class RemovedAppMonitor: ObservableObject {
+         }
+         // Keep the queue. Onboarding finishing or Full Disk Access being granted
+         // calls back into here.
+-        guard FirstRunGate.hasCompletedOnboarding else { return }
++        guard FirstRunGate.hasCompletedOnboarding else {
++            Self.log.notice("Review waits for onboarding")
++            return
++        }
+         // Closing it runs the queue again (see `attach`).
+-        guard !store.isLookDeeperPresented else { return }
++        guard !store.isLookDeeperPresented else {
++            Self.log.notice("Review waits for the access sheet")
++            return
++        }
+         guard !store.isShowingReviewOrCleaning else {
++            Self.log.notice("Review waits for the window to be free")
+             waitForWindow(in: store)
+             return
+         }
+         if !store.hasFullDiskAccess {
+             store.refreshPermission()
+             guard store.hasFullDiskAccess else {
++                Self.log.notice("Review waits for Full Disk Access")
+                 showWindowForAccess()
+                 return
              }
--            SettingsGuidePanel.shared.hide(.installProfile)
-+            if installed {
-+                SettingsGuidePanel.shared.finish(.installProfile, owner: self)
-+            } else {
-+                SettingsGuidePanel.shared.hide(.installProfile, owner: self)
-+            }
-             // System Settings keeps its own copy once opened; the file would only
-             // linger. Only Purge's own regular file goes, nothing that replaced it.
-             AppleIntelligenceDownloadBlock.removeProfile(at: profileURL)
-@@ -755,10 +759,14 @@ final class AppleIntelligenceModelStore: ObservableObject {
-             waitCancelled = false
-             phase = .waitingForProfileRemoval
-             openProfilesPane()
--            SettingsGuidePanel.shared.show(.removeProfile) { [weak self] in self?.cancelWaiting() }
-+            SettingsGuidePanel.shared.show(.removeProfile, owner: self) { [weak self] in self?.cancelWaiting() }
-             let readBlocks = services.installedBlocks
-             let removed = await waitUntil { readBlocks().isEmpty }
--            SettingsGuidePanel.shared.hide(.removeProfile)
-+            if removed {
-+                SettingsGuidePanel.shared.finish(.removeProfile, owner: self)
-+            } else {
-+                SettingsGuidePanel.shared.hide(.removeProfile, owner: self)
-+            }
-             installedBlocks = services.installedBlocks()
-             guard removed else {
-                 phase = .idle
+@@ -651,6 +666,7 @@ final class RemovedAppMonitor: ObservableObject {
+         Task {
+             let context = await RemovedAppPresence.reviewContext(for: next.app, fileNumber: next.fileNumber)
+             guard phase == .preparing, current?.app.id == next.app.id else { return }
++            Self.log.notice("Preparing review of \(next.app.bundleID ?? "none", privacy: .public), still removed: \(context.stillRemoved, privacy: .public)")
+             guard context.stillRemoved,
+                   let plan = await store.removedAppLeftoverPlan(
+                       for: next.app,
+@@ -659,6 +675,7 @@ final class RemovedAppMonitor: ObservableObject {
+                   )
+             else {
+                 guard phase == .preparing, current?.app.id == next.app.id else { return }
++                Self.log.notice("Nothing to review for \(next.app.bundleID ?? "none", privacy: .public)")
+                 finishReview()
+                 return
+             }
+@@ -692,6 +709,7 @@ final class RemovedAppMonitor: ObservableObject {
+         }
+         guard !revealedForBlockedReview, !store.isAnyCleanInProgress, !Self.appWindowIsOnScreen else { return }
+         revealedForBlockedReview = true
++        Self.log.notice("Showing the window for what blocks the review")
+         // Closed again with the review once it is over, like a window opened for
+         // the review itself.
+         openedWindowForReview = true
+@@ -704,6 +722,7 @@ final class RemovedAppMonitor: ObservableObject {
+     }
+ 
+     private func present(_ plan: RemovedAppLeftoverPlan, in store: PurgeStore) {
++        Self.log.notice("Showing review of \(plan.app.bundleID ?? "none", privacy: .public)")
+         if !openedWindowForReview {
+             openedWindowForReview = !Self.appWindowIsOnScreen
+         }
+@@ -761,6 +780,7 @@ final class RemovedAppMonitor: ObservableObject {
+                 installedBundleIDs: installedBundleIDs
+             )
+             guard !returned.isEmpty else { return }
++            Self.log.notice("Withdrew \(returned.count, privacy: .public) review(s): the app is back; phase \(String(describing: self.phase), privacy: .public)")
+             queue.removeAll { returned.contains($0.app.id) }
+             returned.forEach { RemovedAppHandoff.discard(path: $0) }
+             if let current, returned.contains(current.app.id) {
+@@ -773,6 +793,18 @@ final class RemovedAppMonitor: ObservableObject {
+                 case .idle, .cleaning:
+  
 ```
 
-**File**: `purge/Services/FullDiskAccessGuide.swift` (added, +105/-0)
+**File**: `purge/Services/RemovedAppWatchPolicy.swift` (modified, +54/-1)
 ```diff
-@@ -0,0 +1,105 @@
-+import Foundation
-+
-+/// Opens Full Disk Access in System Settings with the guide panel beside it, and
-+/// waits for the grant (#450). Every place that asks for access goes through
-+/// here: Look Deeper in onboarding and in the main window, and a clean that
-+/// failed for lack of access.
-+///
-+/// macOS grants access to a running process without telling it, so the only way
-+/// to notice is to keep probing. The probe runs off the main actor, once a
-+/// second, for at most `wait`. On a grant the guide shows its check and each
-+/// caller's `onGranted` runs once. Not Now on the guide ends the wait without
-+/// running them. Each caller cancels only its own request: the wait and the
-+/// guide end with the last one.
-+@MainActor
-+final class FullDiskAccessGuide {
-+    static let shared = FullDiskAccessGuide(
-+        panel: .shared,
-+        probe: { await Task.detached(priority: .utility) { PermissionChecker().hasFullDiskAccess() }.value },
-+        openPane: openFullDiskAccessSettings
-+    )
-+
-+    /// As long as the other guides wait (`AppleIntelligenceModelStore.settingsWait`).
-+    nonisolated static let wait: TimeInterval = 10 * 60
-+
-+    private let panel: SettingsGuidePanel
-+    private let probe: @Sendable () async -> Bool
-+    private let openPane: () -> Void
-+    private let pollInterval: Duration
-+    private let limit: TimeInterval
-+    private var task: Task<Void, Never>?
-+    private var grantHandlers: [(request: Request, run: () -> Void)] = []
-+
-+    /// One caller's place in the wait, for `cancel(_:)`.
-+    struct Request: Hashable {
-+        let id = UUID()
-+    }
-+
-+    init(
-+        panel: SettingsGuidePanel,
-+        probe: @escaping @Sendable () async -> Bool,
-+        openPane: @escaping () -> Void,
-+        pollInterval: Duration = .seconds(1),
-+        limit: TimeInterval = wait
-+    ) {
-+        self.panel = panel
-+        self.probe = probe
-+        self.openPane = openPane
-+        self.pollInterval = pollInterval
-+        self.limit = limit
-+    }
-+
-+    var isWaiting: Bool { task != nil }
-+
-+    /// Opens the pane and shows the guide. A second call while one wait runs adds
-+    /// its `onGranted` to the same wait.
-+    @discardableResult
-+    func open(onGranted: @escaping () -> Void = {}) -> Request {
-+        openPane()
-+        let request = Request()
-+        grantHandlers.append((request, onGranted))
-+        panel.show(.fullDiskAccess, owner: self) { [weak self] in self?.stopWaiting(hideGuide: false) }
-+        if task == nil {
-+            task = Task { [weak self] in await self?.waitForGrant() }
-+        }
-+        return request
-+    }
-+
-+    /// The screen that made `request` went away: its `onGranted` never runs.
-+    /// When no other caller waits, the wait stops and the guide closes. A
-+    /// request that already ran or ended does nothing.
-+    func cancel(_ request: Request) {
-+        guard let index = grantHandlers.firstIndex(where: { $0.request == request }) else { return }
-+        grantHandlers.remove(at: index)
-+        if grantHandlers.isEmpty { stopWaiting(hideGuide: true) }
-+    }
-+
-+    private func waitForGrant() async {
-+        let deadline = Date().addingTimeInterval(limit)
-+        while Date() < deadline {
-+            let granted = await probe()
-+            guard !Task.isCancelled else { return }
-+            if granted {
-+                let handlers = grantHandlers
-+                grantHandlers = []
-+                task = nil
-+                panel.finish(.fullDiskAccess, owner: self)
-+                handlers.forEach { $0.run() }
-+                return
-+            }
-+            do {
-+                try await Task.sleep(for: pollInterval)
-+            } catch {
-+                return
-+            }
-+        }
-+        stopWaiting(hideGuide: true)
-+    }
-+
-+    private func stopWaiting(hideGuide: Bool) {
-+        task?.cancel()
-+        task = nil
-+        grantHandlers = []
-+        if hideGuide { panel.hide(.fullDiskAccess, owner: self) }
-+    }
-+}
-```
-
-**File**: `purge/Services/PurgeStore.swift` (modified, +17/-0)
-```diff
-@@ -1726,6 +1726,23 @@ final class PurgeStore: ObservableObject {
+@@ -45,6 +45,11 @@ nonisolated enum RemovedAppWatchPolicy {
+         /// outside the roots being deleted, so it is polled; one `fcntl` and one
+         /// `lstat` per check, only while a departure is being followed.
+         var pollInterval: Duration
++        /// How long a deleted bundle waits while macOS's installer is running.
++        /// A package that removes the old copy first builds the new one in a
++        /// sandbox outside the roots, so the roots stay quiet until it moves in
++        /// (#464). Long enough for a large suite; past it, the usual rules apply.
++        var maxInstallerWait: Duration = .seconds(600)
+ 
+         static let standard = FollowTiming(
+             quietPeriod: .seconds(2),
+@@ -62,13 +67,17 @@ nonisolated enum RemovedAppWatchPolicy {
+ 
+     /// What to do with a departure that did not go straight to the Trash, at one
+     /// check. `sinceDeleted` is how long the bundle has been known to be deleted
+-    /// (nil while it still exists somewhere).
++    /// (nil while it still exists somewhere). `installerActive` is whether
++    /// macOS's installer is running (`installerIsRunning()`): a deletion waits
++    /// that out, since a package update removes the old copy before it moves
++    /// the new one in (#464).
+     static func followDecision(
+         kind: DepartureKind,
+         appIsBack: Bool,
+         sinceDeparture: Duration,
+         sinceDeleted: Duration?,
+         sinceActivity: Duration,
++        installerActive: Bool = false,
+         timing: FollowTiming
+     ) -> FollowDecision {
+         // The update landed, or the app was put back: nothing was removed.
+@@ -79,12 +88,56 @@ nonisolated enum RemovedAppWatchPolicy {
+         case .movedElsewhere:
+             return sinceDeparture >= timing.movedFollowWindow ? .drop : .keepFollowing
+         case .deleted:
++            if installerActive, (sinceDeleted ?? .zero) < timing.maxInstallerWait { return .keepFollowing }
+             if sinceActivity >= timing.quietPeriod { return .report }
+             if let sinceDeleted, sinceDeleted >= timing.maxDeletedWait { return .report }
+             return .keepFollowing
          }
      }
  
-+    /// The rows a Full Disk Access grant retries by itself (#450): those that
-+    /// failed only for lack of access, on a route that can't reach the root
-+    /// helper. A leftover the helper may move, a held app and leftover macOS
-+    /// update files keep their own Retry, since retrying them can hand them to
-+    /// the helper or start its setup.
-+    static func fullDiskAccessRetryTargets(in failures: [CleanFailureItem]) -> [CleanFailureItem] {
-+        failures.filter { item in
-+            guard item.reason == .needsFullDiskAccess, !item.isMacOSInstallLeftover else { return false }
-+            switch item.route {
-+            case .cache, .userSelected(isAIModel: _, privilegedEligible: false):
-+                return true
-+            case .userSelected(isAIModel: _, privilegedEligible: true), .lockedUninstall:
-+                return false
-+            }
++    // MARK: Installer
++
++    /// Whether a sandbox folder's entries show a package install under way.
++    /// PackageKit builds each install in a `<UUID>.activeSandbox` folder and
++    /// removes it once the payload has moved into place.
++    static func installerSandboxIsActive(entries: [String]) -> Bool {
++        entries.contains { $0.hasSuffix(".activeSandbox") }
++    }
++
++    /// The folders PackageKit keeps its install sandboxes in: every
++    /// `.PKInstallSandboxManager*` folder under `/Library/InstallerSandboxes`
++    /// for installs to the whole Mac, and `PKInstallSandboxManager` in the
++    /// user's cache folder for installs to the home folder. Both can be listed
++    /// without any privilege.
++    static func installerSandboxFolders(
++        systemRoot: String = "/Library/InstallerSandboxes",
++        userCacheFolder: String? = userCacheFolder()
++    ) -> [String] {
++        let system = ((try? FileManager.default.contentsOfDirectory(atPath: systemRoot)) ?? [])
++            .filter { $0.hasPrefix(".PKInstallSandboxManager") }
++            .map { (systemRoot as NSString).appendingPathComponent($0) }
++        let user = userCacheFolder.map { [($0 as NSString).appendingPathComponent("PKInstallSandboxManager")] } ?? []
++        return system + user
++    }
++
++    /// Whether macOS's installer is running a package install right now. A
++    /// folder that cannot be listed counts as no install, so a Mac where these
++    /// cannot be read behaves as before.
++    static func installerIsRunning() -> Bool {
++        installerSandboxFolders().contains { folder in
++            installerSandboxIsActive(entries: (try? FileManager.default.contentsOfDirectory(atPath: folder)) ?? [])
 +        }
 +    }
 +
-     /// Retries leftover macOS update files in one helper request (#127). Retrying them
-     /// one by one would fail after the first: every move changes the folder's date,
-     /// and the helper refuses the rest of the folder after that. If the helper is not
++    /// `DARWIN_USER_CACHE_DIR`, the per-user folder under `/var/folders`.
++    private static func userCacheFolder() -> String? {
++        let length = confstr(_CS_DARWIN_USER_CACHE_DIR, nil, 0)
++        guard length > 0 else { return nil }
++        var buffer = [CChar](repeating: 0, count: length)
++        guard confstr(_CS_DARWIN_USER_CACHE_DIR, &buffer, length) > 0 else { return nil }
++        return String(cString: buffer)
++    }
++
+     /// How long an unhandled removal record stays worth acting on. A record only
+     /// waits when Purge cannot show it yet (onboarding, Full Disk Access), and a
+     /// review about an app removed more than a week ago would read as a bug.
 ```
 
 ---
 
-### Incident Patch 2: `db58c413` (2026-11-24)
-**Commit Message**: fix: read the Chromium shape again before every move (#452) (#454)
+### Incident Patch 2: `27ef28bd` (2026-11-27)
+**Commit Message**: fix: name ledger files by the Gregorian year (#461) (#466)
 
-* fix: read the Chromium shape again before every move, not only for folders this session rated (#452)
+* fix: name ledger files by the Gregorian year (#461)
 
-The move check for a folder directly in ~/Library/Caches read the Chromium
-shape again only when a scan in the same process had rated it by that shape.
-A clean of rows this process did not rate, such as saved last-scan rows or an
-App Intent, skipped it.
+The ledger used Calendar.current for its file names, the History import
+check and the year totals. On a Mac set to the Islamic calendar a clean
+went to 1448.jsonl, and the import looked in 1447 to 1449, found nothing,
+and copied all of History in a second time.
 
-The check now works it out from the folder's name, the bundled entries and the
-tier rules. A folder that only the shape could rate Safe, unlisted or marked
-needs_chromium_shape like Yab, moves only while it still has the shape. The
-in-memory set is gone.
+The store and CleanupYearTotals now take a time zone instead of a
+calendar and always count in a Gregorian calendar in that zone, so no
+caller can pass the user's calendar again.
 
-Also: a Service Worker folder fails the shape in any case, and Yab's entry
-applies only when the shape holds and the tier is Safe, not when another rule
-rates the folder Safe.
+At launch the store merges files an older build named by another
+calendar. A file is stray when every clean in it is more than a year
+from its name in Gregorian terms; a one-year gap is a time-zone change
+and stays. Its cleans go into their Gregorian year file once each, and
+the file is deleted only after every id in it reads back from there.
 
-Clean tests whose made-up rows sat in ~/Library/Caches with names no rule
-knows now use .ShipIt names, which the tier list rates.
+* fix: keep a stray file unless every clean in it is safely merged (#461)
 
-* fix: let the updater entry exempt only an updater layout from the shape check
+Review fixes for the stray calendar-year merge.
 
-A -updater folder the Chromium shape rated Safe could gain a pending folder
-before the clean. It then moved under the Electron u
+- A History import in a Gregorian file no longer counts as holding a
+  clean whose own line is in a stray file. The own line is copied, and
+  loadYear and the year totals k
 
-**File**: `PurgeTests/FileDeleterOffMainTests.swift` (modified, +3/-1)
+**File**: `PurgeTests/CleanupLedgerTests.swift` (modified, +243/-4)
 ```diff
-@@ -39,8 +39,10 @@ struct FileDeleterOffMainTests {
-         // The cache allowlist only offers paths under the real home, so the folder
-         // is named there. It is never made, and the fake Trash moves nothing, so
-         // nothing on disk is written or moved (#171).
-+        // Named so the tier list rates it (`.ShipIt`): before a move, a folder in
-+        // `~/Library/Caches` no rule knows must have a browser cache's shape (#452).
-         let dir = FileManager.default.homeDirectoryForCurrentUser
--            .appendingPathComponent("Library/Caches/PurgeOffMainTests-\(UUID().uuidString)", isDirectory: true)
-+            .appendingPathComponent("Library/Caches/PurgeOffMainTests-\(UUID().uuidString).ShipIt", isDirectory: true)
-         try #require(!FileManager.default.fileExists(atPath: dir.path))
- 
-         let flag = MainThreadFlag()
-```
-
-**File**: `PurgeTests/IntentRouterTests.swift` (modified, +3/-1)
-```diff
-@@ -137,7 +137,9 @@ struct IntentRouterTests {
-     @Test("Safe rows the scan found are cleaned, and nothing else")
-     func cleanMovesOnlySafeRows() async {
-         func row(_ level: SafetyLevel) -> CacheItem {
--            let folder = "com.purge.test.intent-\(UUID().uuidString)"
-+            // Named so the tier list rates it (`.ShipIt`): before a move, a folder in
-+            // `~/Library/Caches` no rule knows must have a browser cache's shape (#452).
-+            let folder = "com.purge.test.intent-\(UUID().uuidString).ShipIt"
-             return CacheItem(
-                 definitionKey: nil,
-                 location: CacheLocation(
-```
-
-**File**: `PurgeTests/KeyboardDeletionStoreTests.swift` (modified, +7/-5)
-```diff
-@@ -77,12 +77,14 @@ struct KeyboardDeletionStoreTests {
-     /// Only the one row reaches the Trash, and the user's other ticks stay;
-     /// Clean Selected would have cleared them all. The gate reads the real home,
-     /// so both rows are folders under `~/Library/Caches` that are never made, as
--    /// in `FileDeleterCacheRouteTests`, and the fake Trash moves nothing.
-+    /// in `FileDeleterCacheRouteTests`, and the fake Trash moves nothing. Their
-+    /// `.ShipIt` names are ones the tier list rates, so the move check lets them
-+    /// go without a browser cache's shape (#452).
-     @Test func aOneRowCleanKeepsTheOtherTicks() async throws {
-         let caches = URL(fileURLWithPath: DeletionSafetyPolicy.cachedHomePath)
-             .appendingPathComponent("Library/Caches", isDirectory: true)
--        let picked = cacheRow(caches.appendingPathComponent("com.purge.test.picked-\(UUID().uuidString)", isDirectory: true))
--        let ticked = cacheRow(caches.appendingPathComponent("com.purge.test.ticked-\(UUID().uuidString)", isDirectory: true))
-+        let picked = cacheRow(caches.appendingPathComponent("com.purge.test.picked-\(UUID().uuidString).ShipIt", isDirectory: true))
-+        let ticked = cacheRow(caches.appendingPathComponent("com.purge.test.ticked-\(UUID().uuidString).ShipIt", isDirectory: true))
-         let scans = FakeScans()
-         scans.hasAccess = true
-         defer { scans.cleanUp() }
-@@ -107,8 +109,8 @@ struct KeyboardDeletionStoreTests {
-     @Test func aSecondConfirmAddsNothing() async throws {
-         let caches = URL(fileURLWithPath: DeletionSafetyPolicy.cachedHomePath)
-             .appendingPathComponent("Library/Caches", isDirectory: true)
--        let picked = cacheRow(caches.appendingPathComponent("com.purge.test.picked-\(UUID().uuidString)", isDirectory: true))
--        let ticked = cacheRow(caches.appendingPathComponent("com.purge.test.ticked-\(UUID().uuidString)", isDirectory: true))
-+        let picked = cacheRow(caches.appendingPathComponent("com.purge.test.picked-\(UUID().uuidString).ShipIt", isDirectory: true))
-+        let ticked = cacheRow(caches.appendingPathComponent("com.purge.test.ticked-\(UUID().uuidString).ShipIt", isDirectory: true))
-         let scans = FakeScans()
-         scans.hasAccess = true
-         defer { scans.cleanUp() }
-```
-
-**File**: `PurgeTests/LibraryCachesBrowserShapeTests.swift` (modified, +196/-11)
-```diff
-@@ -351,9 +351,9 @@ struct LibraryCachesBrowserShapeTests {
-         #expect(!check(worker))
+@@ -13,6 +13,15 @@ struct CleanupLedgerTests {
+         return calendar
      }
  
--    /// Only a folder rated Safe by its shape is read again. A folder rated by
--    /// its name or by another rule, and any path outside the home's Caches,
--    /// passes as before.
-+    /// Only a folder that nothing but its shape could rate Safe is read again.
-+    /// A folder rated by its name, a bundle ID or another rule, and any path
-+    /// outside the home's Caches, passes as before.
-     @Test
-     func moveCheckLeavesOtherPathsAlone() throws {
-         let (caches, cleanup) = try makeCaches()
-@@ -363,16 +363,164 @@ struct LibraryCachesBrowserShapeTests {
-         try lay(chrome, folders: ["Chrome/Default/Cache/Cache_Data"], files: ["Chrome/Default/Local State"])
-         let support = cleanup.appendingPathComponent("Library/Application Support/NewBrowser/Cache", isDirectory: true)
-         try lay(support, folders: [], files: ["file"])
-+        let homebrew = caches.appendingPathComponent("Homebrew", isDirectory: true)
-+        try lay(homebrew, folders: ["downloads"], files: ["downloads/wget.bottle.tar.gz"])
-+        let slack = caches.appendingPathComponent("com.tinyspeck.slackmacgap", isDirectory: true)
-+        try lay(slack, folders: [], files: ["Cache.db"])
-+        let dropbox = caches.appendingPathComponent("com.dropbox.client2", isDirectory: true)
-+        try lay(dropbox, folders: [], files: ["data.db"])
-+        // An Electron updater cache, which the scan rates under its own entry.
-+        let updater = caches.appendingPathComponent("example-updater", isDirectory: true)
-+        try lay(updater, folders: ["pending"], files: ["pending/installer.zip"])
-+
-+        for url in [chrome, support, homebrew, slack, dropbox, updater] {
-+            #expect(!SafetyTierList.dependsOnChromiumShape(url, home: home), "\(url.lastPathComponent)")
-+            #expect(SafetyTierList.passesChromiumShapeBoundary(url, home: home), "\(url.lastPathComponent)")
-+        }
-+        #expect(FileDeleter.defaultImmediateMoveCheck(home: home)(updater))
-+    }
- 
--        // A folder no rule rated by its shape, such as an Electron updater cache
--        // the scan rates under another name.
--        let unrated = caches.appendingPathComponent("com.example.app.updater", isDirectory: true)
--        try lay(unrated, folders: [], files: ["installer.zip"])
-+    /// The move check holds nothing in memory (#452). A scan in one session
-+    /// rates the folder Safe. The clean runs in another, from a saved row, an
-+    /// App Intent or another process, where nothing rated it. Here that is a
-+    /// second home this test process never rated. The folder there gains
-+    /// profile data before the move, and the move is refused.
-+    @Test
-+    func moveReadsTheShapeForAFolderAnotherSessionRated() throws {
-+        let (sessionOneCaches, sessionOneCleanup) = try makeCaches()
-+        defer { try? FileManager.default.removeItem(at: sessionOneCleanup) }
-+        let rated = sessionOneCaches.appendingPathComponent("NewBrowser", isDirectory: true)
-+        try lay(rated, folders: Self.yabFolders)
-+        #expect(tier(rated) == .safe)
- 
--        #expect(SafetyTierList.passesChromiumShapeBoundary(chrome, home: home))
--        #expect(SafetyTierList.passesChromiumShapeBoundary(support, home: home))
--        #expect(SafetyTierList.passesChromiumShapeBoundary(unrated, home: home))
--        #expect(FileDeleter.defaultImmediateMoveCheck(home: home)(unrated))
-+        let (caches, cleanup) = try makeCaches()
-+        defer { try? FileManager.default.removeItem(at: cleanup) }
-+        let home = cleanup.path
-+        let check = FileDeleter.defaultImmediateMoveCheck(home: home)
-+        let browser = caches.appendingPathComponent("NewBrowser", isDirectory: true)
-+        try lay(browser, folders: Self.yabFolders)
-+        #expect(SafetyTierList.dependsOnChromiumShape(browser, home: home))
-+        #expect(check(browser))
-+
-+        try lay(browser, folders: [], files: ["Chromium/Default/Local State"])
-+        #expect(!SafetyTierList.passesChromiumShapeBoundary(browser, home: home))
-+        #expect(!check(browser))
-+
-+        // The folder session one rated is read again the same way.
-+        try lay(rated, folders: ["Chromium/Default/Service Worker/CacheStorage"])
-+        #expect(!SafetyTierList.passesChromiumShapeBoundary(rated, home: self.home(of: rated)))
++    /// What the ledger is handed as the user's calendar in these tests. A Mac on
++    /// the Islamic calendar wrote `1448.jsonl` (#461), so every store and total
++    /// here fails if the ledger ever counts in the calendar it is given.
++    private static var islamicUTC: Calendar {
++        var calendar = Calendar(identifier: .islamicUmmAlQura)
++        calendar.timeZone = TimeZone(identifier: "UTC")!
++        return calendar
 +    }
 +
-+    /// A folder directly in the home's Caches that no entry or rule knows can
-+    /// only have been rated Safe by its shape. Without the shape it never moves,
-+    /// whatever row asked for it.
-+    @Test
-+    func moveRefusesAnUnlistedFolderWithoutTheShape() throws {
-+        let (caches, cleanup) = try makeCaches()
-+        defer { try? FileManager.default.removeItem(at: cleanup) }
-+        let home = cleanup.path
-+        let unlisted = caches.appendingPathComponent("com.example.app.updater", isDirectory: true)
-+        try lay(unlisted, folders: [], files:
-```
-
-**File**: `PurgeTests/MenuCleanOutcomeTests.swift` (modified, +3/-1)
-```diff
-@@ -13,7 +13,9 @@ import Testing
- @Suite("The menu's clean outcome")
- struct MenuCleanOutcomeTests {
-     private static func row() -> CacheItem {
--        let folder = "com.purge.test.menu-clean-\(UUID().uuidString)"
-+        // Named so the tier list rates it (`.ShipIt`): before a move, a folder in
-+        // `~/Library/Caches` no rule knows must have a browser cache's shape (#452).
-+        let folder = "com.purge.test.menu-clean-\(UUID().uuidString).ShipIt"
-         return CacheItem(
-             definitionKey: folder,
-             location: CacheLocation(
-```
-
-**File**: `PurgeTests/PyenvPythonVersionTests.swift` (modified, +1/-1)
-```diff
-@@ -347,7 +347,7 @@ struct PyenvPythonVersionShapeTests {
-             )
-         }
-         #expect(check(PY.context())(path("\(PY.root)/\(PY.old)")))
--        #expect(check(PY.context())(path("Library/Caches/something")))
-+        #expect(check(PY.context())(path("Library/Caches/Homebrew")))
-         #expect(!check(PY.context(environment: ["3.11.9"]))(path("\(PY.root)/\(PY.old)")), "pyenv's part runs")
-         #expect(!check(PY.context(lsof: nil))(path("\(PY.root)/\(PY.old)")))
+     private static func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
+         utc.date(from: DateComponents(year: year, month: month, day: day, hour: 12))!
      }
-```
-
-**File**: `PurgeTests/RustupToolchainTests.swift` (modified, +1/-1)
-```diff
-@@ -366,7 +366,7 @@ struct RustupToolchainShapeTests {
-         func path(_ relative: String) -> URL { home.appendingPathComponent(relative) }
-         let check = FileDeleter.defaultImmediateMoveCheck(home: home.path, nvm: nvm, vitePlus: vitePlus, rustup: RT.context())
-         #expect(check(path("\(RT.root)/\(RT.old)")))
--        #expect(check(path("Library/Caches/something")))
-+        #expect(check(path("Library/Caches/Homebrew")))
-         let pinned = FileDeleter.defaultImmediateMoveCheck(
-             home: home.path, nvm: nvm, vitePlus: vitePlus, rustup: RT.context(environment: ["1.84.0"])
+@@ -21,7 +30,7 @@ struct CleanupLedgerTests {
+         CleanupLedgerStore(
+             directory: directory,
+             homePath: home,
+-            calendar: utc,
++            calendar: islamicUTC,
+             resolveBundleID: { ["company.thebrowser.dia": "Dia", "ru.keepcoder.Telegram": "Telegram"][$0] }
          )
+     }
+@@ -391,6 +400,236 @@ struct CleanupLedgerTests {
+         #expect(store.sessions(inYear: 2026).isEmpty)
+     }
+ 
++    // MARK: - Gregorian years (#461)
++
++    private static func ledgerSession(
++        id: UUID = UUID(),
++        _ date: Date,
++        bytes: Int64 = 10,
++        removedDirectly: Int64 = 0,
++        imported: Bool = false
++    ) -> CleanupLedgerSession {
++        CleanupLedgerSession(
++            id: id,
++            date: date,
++            trigger: .manual,
++            source: .clean,
++            bytesMovedToTrash: bytes,
++            bytesRemovedDirectly: removedDirectly,
++            bytesReclaimedOnVolume: nil,
++            skippedForSafetyCount: 0,
++            failedCount: 0,
++            importedFromHistory: imported,
++            items: [CleanupLedgerItem(path: "~/.npm", bytes: bytes, label: "npm", movedToTrash: true)]
++        )
++    }
++
++    /// Writes ledger lines the way an older build did, under any file name.
++    private static func writeLedgerFile(
++        _ name: String,
++        _ sessions: [CleanupLedgerSession],
++        extraLines: [String] = [],
++        in directory: URL
++    ) throws {
++        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++        let encoder = JSONEncoder()
++        encoder.dateEncodingStrategy = .iso8601
++        var data = Data()
++        for session in sessions {
++            data.append(try encoder.encode(session))
++            data.append(UInt8(ascii: "\n"))
++        }
++        for line in extraLines {
++            data.append(Data(line.utf8))
++            data.append(UInt8(ascii: "\n"))
++        }
++        try data.write(to: directory.appendingPathComponent(name))
++    }
++
++    private static func jsonlFiles(in directory: URL) -> [String] {
++        ((try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? [])
++            .filter { $0.hasSuffix(".jsonl") }
++            .sorted()
++    }
++
++    /// A Mac on the Islamic calendar wrote `1447.jsonl` and `1448.jsonl` before
++    /// #461, and copied History into them. Launch moves every clean into the
++    /// Gregorian file once, then removes the stray files.
++    @Test
++    func strayCalendarFilesMergeIntoTheirGregorianYear() async throws {
++        let directory = Self.tempDirectory()
++        defer { try? FileManager.default.removeItem(at: directory) }
++
++        let inBoth = UUID()
++        let inHistory = UUID()
++        let onlyInLedger = UUID()
++        try Self.writeLedgerFile("1447.jsonl", [
++            Self.ledgerSession(id: inBoth, Self.date(2026, 5, 20)),
++            Self.ledgerSession(id: onlyInLedger, Self.date(2026, 6, 1), bytes: 30),
++        ], in: directory)
++        try Self.writeLedgerFile("1448.jsonl", [
++            Self.ledgerSession(id: inBoth, Self.date(2026, 5, 20)),
++            Self.ledgerSession(id: inHistory, Self.date(2026, 7, 1), bytes: 20),
++        ], in: directory)
++
++        let store = Self.makeStore(directory)
++        let history = [Self.historyEntry(id: inHistory, Self.date(2026, 7, 1), [("/Users/me/.npm", 20)])]
++        await store.reconcile(with: Self.legacy(history, lifetime: 60)).value
++
++        #expect(Self.jsonlFiles(in: directory) == ["2026.jsonl"])
++        let ids = store.sessions(inYear: 2026).map(\.id)
++        #expect(ids.count == 3)
++        #expect(Set(ids) == [inBoth, inHistory, onlyInLedger])
++        // The History clean kept the ledger's own line, not a second import.
++        #expect(store.sessions(inYear: 2026).allSatisfy { !$0.importedFromHistory })
++
++        await store.reconcile(with: Self.legacy(history, lifetime: 60)).value
++        #expect(store.sessions(inYear: 2026).count == 3)
++        #expect(await store.yearTotals(2026).bytesCleared == 60)
++    }
++
++    /// A clean filed under the next year after a time-zone change is not stray.
++    @Test
++    func neighbourYearFileIsNotStray() async throws {
++        let directory = Self.tempDirectory()
++        d
 ```
 
-**File**: `PurgeTests/TrashPendingAccountingTests.swift` (modified, +3/-1)
+**File**: `purge/Models/CleanupLedger.swift` (modified, +43/-5)
 ```diff
-@@ -69,8 +69,10 @@ struct TrashPendingAccountingTests {
-     /// from one cache folder it moves and one runtime it removes outright. The folder
-     /// is never made, and the fake Trash moves nothing.
-     @Test func directRemovalsAreNotCountedAsPendingInTrash() async throws {
-+        // Named so the tier list rates it (`.ShipIt`): before a move, a folder in
-+        // `~/Library/Caches` no rule knows must have a browser cache's shape (#452).
-         let cache = FileManager.default.homeDirectoryForCurrentUser
--            .appendingPathComponent("Library/Caches/PurgeTrashPendingTests-\(UUID().uuidString)", isDirectory: true)
-+            .appendingPathComponent("Library/Caches/PurgeTrashPendingTests-\(UUID().uuidString).ShipIt", isDirectory: true)
-         let runtime = URL(fileURLWithPath: "/Library/Developer/CoreSimulator/Volumes/iOS_TEST1", isDirectory: true)
-         let cacheKey = cache.standardizedFileURL.path
-         let runtimeKey = runtime.standardizedFileURL.path
+@@ -1,5 +1,21 @@
+ import Foundation
+ 
++/// The calendar every ledger year, month and day is counted in (#461).
++///
++/// Always Gregorian, whatever calendar the Mac is set to. A Mac on the Islamic,
++/// Buddhist, Japanese, Persian or Hebrew calendar would otherwise file its cleans
++/// as `1448.jsonl` or `2569.jsonl` and split the year. Only the time zone is
++/// taken from the user's calendar, so a clean on New Year's Eve counts on the day
++/// the user saw it. Callers pass the user's calendar rather than a time zone, so
++/// tests can hand in an Islamic one and prove it is never used as is.
++nonisolated enum CleanupLedgerCalendar {
++    static func gregorian(from userCalendar: Calendar = .current) -> Calendar {
++        var calendar = Calendar(identifier: .gregorian)
++        calendar.timeZone = userCalendar.timeZone
++        return calendar
++    }
++}
++
+ /// Which part of Purge a clean came from. Stored with every ledger session so a
+ /// year's totals can be split by feature later.
+ nonisolated enum CleanupSource: String, Codable, Hashable, CaseIterable {
+@@ -57,6 +73,26 @@ nonisolated struct CleanupLedgerSession: Codable, Identifiable, Hashable {
+     let items: [CleanupLedgerItem]
+ 
+     var bytesCleared: Int64 { bytesMovedToTrash + bytesRemovedDirectly }
++
++    /// One line per clean, in the order first seen. When a clean has both its
++    /// own line and a History import of it, the own line wins: the import has no
++    /// direct-removal bytes, a guessed source, and labels derived from paths.
++    /// Both can exist after a stray calendar-year file is merged (#461).
++    nonisolated static func onePerClean(_ sessions: [CleanupLedgerSession]) -> [CleanupLedgerSession] {
++        var result: [CleanupLedgerSession] = []
++        var indexByID: [UUID: Int] = [:]
++        for session in sessions {
++            guard let index = indexByID[session.id] else {
++                indexByID[session.id] = result.count
++                result.append(session)
++                continue
++            }
++            if result[index].importedFromHistory, !session.importedFromHistory {
++                result[index] = session
++            }
++        }
++        return result
++    }
+ }
+ 
+ // MARK: - Baseline
+@@ -106,7 +142,8 @@ nonisolated struct CleanupLedgerBaseline: Codable, Equatable {
+     /// The untracked bytes that belong to `year`. Exact when the window sits in
+     /// one year, which is always true for 2026. A window that crosses a new year
+     /// is split by days and flagged as an estimate.
+-    func untrackedBytes(inYear year: Int, calendar: Calendar) -> (bytes: Int64, isEstimate: Bool) {
++    func untrackedBytes(inYear year: Int, calendar userCalendar: Calendar) -> (bytes: Int64, isEstimate: Bool) {
++        let calendar = CleanupLedgerCalendar.gregorian(from: userCalendar)
+         let window = untrackedWindow
+         guard untrackedBytes > 0,
+               let yearInterval = calendar.dateInterval(of: .year, for: calendar.date(
+@@ -232,6 +269,7 @@ nonisolated struct CleanupYearTotals: Equatable {
+         let bytes: Int64
+     }
+ 
++    /// A Gregorian year, whatever calendar the Mac uses (#461).
+     let year: Int
+     /// The first clean on record for the year. When imported history is the
+     /// oldest data, this is where the record starts, not January 1.
+@@ -276,8 +314,9 @@ nonisolated struct CleanupYearTotals: Equatable {
+         year: Int,
+         sessions: [CleanupLedgerSession],
+         baseline: CleanupLedgerBaseline? = nil,
+-        calendar: Calendar = .current
++        calendar userCalendar: Calendar = .current
+     ) -> CleanupYearTotals {
++        let calendar = CleanupLedgerCalendar.gregorian(from: userCalendar)
+         var totals = CleanupYearTotals(year: year)
+         if let baseline {
+             let untracked = baseline.untrackedBytes(inYear: year, calendar: calendar)
+@@ -290,9 +329,8 @@ nonisolated struct CleanupYearTotals: Equatable {
+ 
+         // A clean can sit in a neighbouring year's file when the time zone changed
+         // since it was written, so callers pass several files. Ids keep it single.
+-        var seenIDs = Set<UUID>()
+-        let ordered = sessions
+-            .filter { calendar.component(.year, from: $0.date) == year && seenIDs.insert($0.id).inserted }
++        let ordered = CleanupLedgerSession
++            .onePerClean(sessions.filter { calendar.component(.year, from: $0.date) == year })
+             .sorted { $0.date < $1.date }
+ 
+         for session in ordered {
+```
+
+**File**: `purge/Services/CleanupLedgerStore.swift` (modified, +127/-18)
+```diff
+@@ -1,7 +1,7 @@
+ import Foundation
+ 
+ /// The permanent record of every clean, one JSON line per clean in a file per
+-/// calendar year (`ledger/2026.jsonl`).
++/// Gregorian year (`ledger/2026.jsonl`), whatever calendar the Mac is set to.
+ ///
+ /// `CleanupHistoryStore` keeps only the last 100 cleans, which can be a few weeks
+ /// for a heavy user, so it cannot answer "what did this year add up to". The
+@@ -31,12 +31,14 @@ final class CleanupLedgerStore {
+     init(
+         directory: URL,
+         homePath: String = FileManager.default.homeDirectoryForCurrentUser.path,
+-        calendar: Calendar = .current,
++        calendar userCalendar: Calendar = .current,
+         resolveBundleID: @escaping @Sendable (String) -> String? = { appDisplayName(forBundleID: $0) }
+     ) {
+         self.directory = directory
+         self.homePath = homePath
+-        self.calendar = calendar
++        // Never `Calendar.current`: on the Islamic calendar that named the file
++        // `1448.jsonl` and imported all of History into it a second time (#461).
++        self.calendar = CleanupLedgerCalendar.gregorian(from: userCalendar)
+         self.resolveBundleID = resolveBundleID
+     }
+ 
+@@ -98,11 +100,12 @@ final class CleanupLedgerStore {
+         var now = Date()
+     }
+ 
+-    /// Run at every launch. The first time, saves the baseline. Every time, copies
+-    /// in History cleans the ledger lacks: all of them on first run, and after
+-    /// that only cleans an older version made following a downgrade, or a ledger
+-    /// write that failed. History lines share their id with the ledger, so nothing
+-    /// is counted twice. Reading and naming run off the main thread.
++    /// Run at every launch. The first time, saves the baseline. Every time, moves
++    /// cleans out of files an older build named by the Mac's own calendar, then
++    /// copies in History cleans the ledger lacks: all of them on first run, and
++    /// after that only cleans an older version made following a downgrade, or a
++    /// ledger write that failed. History lines share their id with the ledger, so
++    /// nothing is counted twice. Reading and naming run off the main thread.
+     @discardableResult
+     func reconcile(with legacy: LegacyRecord) -> Task<Void, Never> {
+         captureBaselineIfNeeded(legacy)
+@@ -116,10 +119,21 @@ final class CleanupLedgerStore {
+         let startGeneration = generation
+         let task = Task { [weak self] in
+             await previous?.value
++            let strays = await Self.strayFiles(in: directory, calendar: calendar)
++            guard let self, self.generation == startGeneration else { return }
++            if !strays.files.isEmpty {
++                self.append(strays.missing)
++                let merged = await Self.filesFullyMerged(strays.files, directory: directory, calendar: calendar)
++                guard self.generation == startGeneration else { return }
++                for file in merged {
++                    try? FileManager.default.removeItem(at: file)
++                }
++            }
++
+             let missing = await Self.sessionsMissing(
+                 from: snapshot, directory: directory, calendar: calendar, homePath: homePath, resolve: resolve
+             )
+-            guard let self, self.generation == startGeneration else { return }
++            guard self.generation == startGeneration else { return }
+             self.append(missing)
+         }
+         pendingReconcile = task
+@@ -241,11 +255,7 @@ final class CleanupLedgerStore {
+         let candidates = snapshot.filter { $0.belongsInLedger && !$0.items.isEmpty }
+         guard !candidates.isEmpty else { return [] }
+ 
+-        let years = Set(candidates.flatMap { entry -> [Int] in
+-            let year = calendar.component(.year, from: entry.date)
+-            return [year - 1, year, year + 1]
+-        })
+-        let known = Set(years.flatMap { loadSessions(fileURL(forYear: $0, in: directory)) }.map(\.id))
++        let known = Set(gregorianSessions(near: candidates.map(\.date), directory: directory, calendar: calendar).map(\.id))
+ 
+         // One lookup per bundle ID: History repeats the same folders clean after clean.
+         var names: [String: String?] = [:]
+@@ -262,6 +272,104 @@ final class CleanupLedgerStore {
+             .map { importedSession($0, homePath: homePath, resolve: cachedResolve) }
+     }
+ 
++    /// Every line in the year files that could hold a clean dated `dates`: each
++    /// date's year and the years either side, for time-zone changes.
++    nonisolated private static func gregorianSessions(
++        near dates: [Date],
++        directory: URL,
++        calendar: Calendar
++    ) -> [CleanupLedgerSession] {
++        let years = Set(dates.flatMap { date -> [Int] in
++            let year = calendar.component(.year, from: date)
++            return [year - 1, year, year + 1]
++        })
++        return years.flatMap { loadSessions(fileURL(forYear: $0, in: directory)) }
++    }
++
++    // MARK: - Files named b
+```
+
+---
+
+### Incident Patch 3: `b0703385` (2026-11-28)
+**Commit Message**: feat: find Xcode build folders outside DerivedData (#480) (#482)
+
+* feat: find Xcode build folders outside DerivedData (#480)
+
+xcodebuild -derivedDataPath puts build files wherever it is told, and Purge
+only looked in ~/Library/Developer/Xcode/DerivedData. On the Mac this was
+built on, ~/Developer held 113 such folders, about 88 GB.
+
+A folder is known by what is inside it, never by its name: Xcode's
+info.plist with an absolute WorkspacePath, real Build and Logs folders, and
+no name Xcode doesn't make. A folder holding a log or anything else someone
+put there is not offered. The walk covers the folders Dev Projects walks,
+three levels down, never follows a link, and skips hidden folders, bundles,
+archives, a project's own build output and ~/Library.
+
+Each folder is its own Check First row in Dev Tools, named after the folder,
+with the project it was built from and the date Xcode last used it. A row
+whose project is gone says so. A folder a process has open, or a LaunchAgent
+starts a program from, is left off the list, and FileDeleter checks both
+again right before the move. evaluate allows a marked folder below home and
+outside ~/Library, with every link resolved.
+
+On this Mac the s
+
+**File**: `.github/workflows/site-safety-page.yml` (modified, +2/-0)
+```diff
+@@ -22,6 +22,7 @@ on:
+       - purge/Services/CursorAgentLeftoverScanPolicy.swift
+       - purge/Services/AgentWorktreeScanPolicy.swift
+       - purge/Services/GoModuleCacheScanPolicy.swift
++      - purge/Services/XcodeBuildFolderScanPolicy.swift
+       - purge/PrivilegedHelper/MacOSInstallLeftovers.swift
+       - purge/Resources/explanations.json
+       - purge/Models/ProjectArtifactCatalog.swift
+@@ -43,6 +44,7 @@ on:
+       - purge/Services/CursorAgentLeftoverScanPolicy.swift
+       - purge/Services/AgentWorktreeScanPolicy.swift
+       - purge/Services/GoModuleCacheScanPolicy.swift
++      - purge/Services/XcodeBuildFolderScanPolicy.swift
+       - purge/PrivilegedHelper/MacOSInstallLeftovers.swift
+       - purge/Resources/explanations.json
+       - purge/Models/ProjectArtifactCatalog.swift
+```
+
+**File**: `PurgeTests/XcodeBuildFolderGroupTests.swift` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
++import Foundation
++import Testing
++@testable import Purge
++
++/// The Xcode build folders card in Dev Tools (#480): its parts, the state of
++/// each checkbox, and what a click ticks.
++@Suite("Xcode build folders card")
++struct XcodeBuildFolderGroupTests {
++    private typealias Group = XcodeBuildFolderGroup
++
++    private func member(
++        _ id: String, _ part: Group.Part, selected: Bool = false, bytes: Int64 = 100
++    ) -> Group.Member {
++        Group.Member(id: id, bytes: bytes, isSelected: selected, part: part)
++    }
++
++    @Test("no folders, no card")
++    func emptyIsNil() {
++        #expect(Group(members: []) == nil)
++    }
++
++    @Test("parts hold their folders, gone first, and empty parts are left out")
++    func partsSplitByProject() throws {
++        let group = try #require(Group(members: [
++            member("a", .projectHere, bytes: 300),
++            member("b", .projectGone, bytes: 200),
++            member("c", .projectHere, bytes: 100),
++        ]))
++        #expect(group.parts == [.projectGone, .projectHere])
++        #expect(group.members(in: .projectGone).map(\.id) == ["b"])
++        #expect(group.members(in: .projectHere).map(\.id) == ["a", "c"])
++        #expect(group.bytes == 600)
++        #expect(group.bytes(in: .projectHere) == 400)
++
++        let onlyHere = try #require(Group(members: [member("a", .projectHere)]))
++        #expect(onlyHere.parts == [.projectHere])
++    }
++
++    @Test("the card's checkbox reads every folder, a part's only its own")
++    func triStates() throws {
++        let group = try #require(Group(members: [
++            member("gone1", .projectGone, selected: true),
++            member("gone2", .projectGone, selected: true),
++            member("here", .projectHere),
++        ]))
++        #expect(group.state == .mixed)
++        #expect(group.state(in: .projectGone) == .all)
++        #expect(group.state(in: .projectHere) == .none)
++    }
++
++    @Test("a part's checkbox ticks only that part, and clears it once all are ticked")
++    func partToggleStaysInPart() throws {
++        let none = try #require(Group(members: [
++            member("gone1", .projectGone),
++            member("gone2", .projectGone, selected: true),
++            member("here", .projectHere),
++        ]))
++        #expect(none.toggled(part: .projectGone) == Group.Change(select: ["gone1"]))
++
++        let all = try #require(Group(members: [
++            member("gone1", .projectGone, selected: true),
++            member("here", .projectHere),
++        ]))
++        #expect(all.toggled(part: .projectGone) == Group.Change(deselect: ["gone1"]))
++    }
++
++    @Test("the card's checkbox ticks every folder, then clears them all")
++    func cardToggle() throws {
++        let mixed = try #require(Group(members: [
++            member("gone", .projectGone, selected: true),
++            member("here", .projectHere),
++        ]))
++        #expect(mixed.toggled() == Group.Change(select: ["here"]))
++
++        let all = try #require(Group(members: [
++            member("gone", .projectGone, selected: true),
++            member("here", .projectHere, selected: true),
++        ]))
++        #expect(all.toggled() == Group.Change(deselect: ["gone", "here"]))
++    }
++}
+```
+
+**File**: `PurgeTests/XcodeBuildFolderTests.swift` (added, +579/-0)
+```diff
+@@ -0,0 +1,579 @@
++import Foundation
++import Testing
++@testable import Purge
++
++/// Xcode build folders outside DerivedData (#480). Every fixture is a
++/// throwaway home folder, laid out as `xcodebuild -derivedDataPath` lays one out.
++private enum Fixture {
++    typealias Policy = XcodeBuildFolderScanPolicy
++
++    static func makeHome() throws -> URL {
++        let url = FileManager.default.temporaryDirectory
++            .appendingPathComponent("purge-test-480-\(UUID().uuidString)", isDirectory: true)
++        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
++        return url.standardizedFileURL
++    }
++
++    static func infoPlist(workspace: String?, lastAccessed: Date? = Date(timeIntervalSince1970: 1_793_000_000)) throws -> Data {
++        var plist: [String: Any] = [:]
++        if let workspace { plist["WorkspacePath"] = workspace }
++        if let lastAccessed { plist["LastAccessedDate"] = lastAccessed }
++        return try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
++    }
++
++    /// A build folder as Xcode 26 leaves one, at `relative` below `home`.
++    @discardableResult
++    static func buildFolder(
++        _ home: URL,
++        _ relative: String,
++        workspace: String? = nil,
++        extraFiles: [String] = []
++    ) throws -> URL {
++        let folder = home.appendingPathComponent(relative, isDirectory: true)
++        let fm = FileManager.default
++        for name in ["Build/Products/Debug", "Logs/Build", "ModuleCache.noindex", "Index.noindex", "SourcePackages"] {
++            try fm.createDirectory(at: folder.appendingPathComponent(name), withIntermediateDirectories: true)
++        }
++        try Data(repeating: 1, count: 4096).write(to: folder.appendingPathComponent("Build/Products/Debug/App"))
++        let workspacePath = workspace ?? home.appendingPathComponent("Developer/App/App.xcodeproj").path
++        try infoPlist(workspace: workspacePath).write(to: folder.appendingPathComponent("info.plist"))
++        for name in extraFiles {
++            try Data("x".utf8).write(to: folder.appendingPathComponent(name))
++        }
++        return folder.standardizedFileURL
++    }
++
++    static let noOpenFiles: OpenFileCheck.Lister = { "" }
++
++    static func walk(_ home: URL, access: ScanAccess = .full) -> [String] {
++        Policy.buildFolders(
++            in: Policy.searchRoots(home: home), home: home, access: access, lister: noOpenFiles
++        ).map(\.path)
++    }
++}
++
++@Suite("Xcode build folders outside DerivedData (#480)")
++struct XcodeBuildFolderTests {
++    typealias Policy = XcodeBuildFolderScanPolicy
++
++    // MARK: The mark
++
++    @Test("a folder xcodebuild made is known by what is in it, whatever its name")
++    func markReadsXcodesInfoPlist() throws {
++        let home = try Fixture.makeHome()
++        let folder = try Fixture.buildFolder(home, "Developer/dd-460.noindex")
++        let mark = try #require(Policy.mark(at: folder.path))
++        #expect(mark.workspacePath == home.appendingPathComponent("Developer/App/App.xcodeproj").path)
++        #expect(mark.lastAccessed == Date(timeIntervalSince1970: 1_793_000_000))
++    }
++
++    @Test("a folder holding anything Xcode doesn't make is not a build folder")
++    func extraFileRemovesTheMark() throws {
++        let home = try Fixture.makeHome()
++        let withLog = try Fixture.buildFolder(home, "Developer/a", extraFiles: ["test.log"])
++        let withResult = try Fixture.buildFolder(home, "Developer/b")
++        try FileManager.default.createDirectory(
++            at: withResult.appendingPathComponent("run.xcresult"), withIntermediateDirectories: true
++        )
++        #expect(Policy.mark(at: withLog.path) == nil)
++        #expect(Policy.mark(at: withResult.path) == nil)
++        // Finder's own file doesn't count.
++        let withDSStore = try Fixture.buildFolder(home, "Developer/c", extraFiles: [".DS_Store"])
++        #expect(Policy.mark(at: withDSStore.path) != nil)
++    }
++
++    @Test("no info.plist, no WorkspacePath, a relative path or no Build folder means no mark")
++    func incompleteFoldersHaveNoMark() throws {
++        let home = try Fixture.makeHome()
++        let fm = FileManager.default
++
++        let noPlist = try Fixture.buildFolder(home, "Developer/no-plist")
++        try fm.removeItem(at: noPlist.appendingPathComponent("info.plist"))
++        #expect(Policy.mark(at: noPlist.path) == nil)
++
++        let noWorkspace = try Fixture.buildFolder(home, "Developer/no-workspace")
++        try Fixture.infoPlist(workspace: nil).write(to: noWorkspace.appendingPathComponent("info.plist"))
++        #expect(Policy.mark(at: noWorkspace.path) == nil)
++
++        let relative = try Fixture.buildFolder(home, "Developer/relative")
++        try Fixture.infoPlist(workspace: "App.xcodeproj").write(to: relative.appendingPathComponent("info.plist"))
++        #expect(Policy.mark(at: relative.path) == nil)
++
++        let noBuild = try Fixture.buildFolder(home, "De
+```
+
+**File**: `README.ar.md` (modified, +1/-0)
+```diff
+@@ -80,6 +80,7 @@
+ خمس مجموعات في عرض واحد:
+ 
+ - **ذاكرة التخزين المؤقت العامة لأدوات المطوّرين**: Xcode (Derived Data وArchives وDeviceSupport)، وHomebrew، وnpm، وpnpm، وYarn، وCocoaPods، وGradle، وذاكرة pub المؤقتة لـ Dart وFlutter، وDocker Desktop، وVS Code، وCursor، وJetBrains، وCargo، وTerraform، وغيرها
++- **مجلدات بناء Xcode في أماكن أخرى**: ملفات البناء التي وضعها `xcodebuild -derivedDataPath` خارج مجلد Xcode نفسه. يتعرّف عليها Purge من ملف `info.plist` الخاص بـ Xcode داخلها، لا من اسمها أبدًا. لكل مجلد صف خاص به بعلامة «افحص أولًا» يذكر المشروع الذي بُني منه. لا يلمس Purge مجلدًا في أعلاه شيء لا يصنعه Xcode، أو يفتحه برنامج قيد التشغيل، أو يشغّل منه LaunchAgent برنامجًا
+ - **أجهزة محاكاة iOS**: كل جهاز محاكاة متوقف عن العمل، بصف لكل منها. يُدرج جهاز المحاكاة قيد التشغيل كي تُحسب مساحته، لكن لا يمكن تحديده
+ - **بيئات تشغيل المحاكاة**: صف لكل بيئة تشغيل يعدّها `simctl` قابلة للحذف
+ - **مكوّنات Xcode**: Metal Toolchain الاختياري في Xcode (نحو 900 MB)، ويُزال بالأمر `xcodebuild -deleteComponent` عندما يذكر Xcode كامل أنه مثبّت
+```
+
+**File**: `README.md` (modified, +1/-0)
+```diff
+@@ -78,6 +78,7 @@ Scans `~/Library/Caches`, sandbox container caches (these need Full Disk Access)
+ Five groups in one view:
+ 
+ - **Global dev tool caches**: Xcode (Derived Data, Archives, DeviceSupport), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, the Dart and Flutter pub cache, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform, and more
++- **Xcode build folders elsewhere**: build files that `xcodebuild -derivedDataPath` put outside Xcode's own folder, found by Xcode's `info.plist` inside them, never by name. Each folder is its own Check First row naming the project it was built from. A folder holding anything at its top that Xcode doesn't make, one a running program has open, or one a LaunchAgent starts a program from is left alone
+ - **iOS Simulators**: every simulator that is shut down, one row each. A running simulator is listed so its space is counted, but it can't be selected
+ - **Simulator Runtimes**: one row per runtime that `simctl` reports as deletable
+ - **Xcode Components**: Xcode's optional Metal Toolchain (about 900 MB), removed with `xcodebuild -deleteComponent` when a full Xcode lists it as installed
+```
+
+**File**: `README.ru.md` (modified, +1/-0)
+```diff
+@@ -78,6 +78,7 @@
+ Пять разделов в одном окне:
+ 
+ - **Общие кэши инструментов разработчика**: Xcode (Derived Data, Archives, DeviceSupport), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, кэш pub для Dart и Flutter, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform и другие
++- **Папки сборки Xcode в других местах**: файлы сборки, которые `xcodebuild -derivedDataPath` положил вне папки самого Xcode. Purge узнаёт их по `info.plist` Xcode внутри, а не по имени. Каждая папка идёт отдельной строкой «Сначала проверить» с названием проекта, из которого её собрали. Папку, где на верхнем уровне есть что-то, чего Xcode не создаёт, которую держит открытой запущенная программа или из которой LaunchAgent запускает программу, Purge не трогает
+ - **Симуляторы iOS**: каждый выключенный симулятор, по строке на каждый. Запущенный симулятор тоже показан, чтобы его место было учтено, но выбрать его нельзя
+ - **Среды выполнения симулятора**: по строке на каждую среду, которую `simctl` помечает как удаляемую
+ - **Компоненты Xcode**: необязательный Metal Toolchain для Xcode (около 900 МБ); удаляется через `xcodebuild -deleteComponent`, когда полная версия Xcode показывает его как установленный
+```
+
+**File**: `README.uk.md` (modified, +1/-0)
+```diff
+@@ -81,6 +81,7 @@
+ П'ять груп в одному вікні:
+ 
+ - **Глобальні кеші інструментів розробника**: Xcode (Derived Data, Archives, DeviceSupport), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, кеш pub для Dart і Flutter, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform тощо
++- **Теки збірки Xcode в інших місцях**: файли збірки, які `xcodebuild -derivedDataPath` поклав поза текою самого Xcode. Purge розпізнає їх за `info.plist` Xcode всередині, а не за назвою. Кожна тека йде окремим рядком «Спершу перевірте» з назвою проєкту, з якого її зібрано. Теку, де на верхньому рівні є щось, чого Xcode не створює, яку тримає відкритою запущена програма або з якої LaunchAgent запускає програму, Purge не чіпає
+ - **Симулятори iOS**: кожен вимкнений симулятор, по рядку на кожен. Запущений симулятор показано, щоб його місце врахувалося, але вибрати його не можна
+ - **Середовища виконання симуляторів**: рядок для кожного середовища, яке `simctl` позначає як придатне до видалення
+ - **Компоненти Xcode**: необов'язковий Metal Toolchain для Xcode (близько 900 МБ), який видаляється через `xcodebuild -deleteComponent`, коли повний Xcode показує його як встановлений
+```
+
+**File**: `README.zh-CN.md` (modified, +1/-0)
+```diff
+@@ -82,6 +82,7 @@
+ 一个视图中包含五个部分：
+ 
+ - **全局开发工具缓存**：Xcode（Derived Data、Archives、DeviceSupport）、Homebrew、npm、pnpm、Yarn、CocoaPods、Gradle、Dart 和 Flutter 的 pub 缓存、Docker Desktop、VS Code、Cursor、JetBrains、Cargo、Terraform 等
++- **其他位置的 Xcode 构建文件夹**：`xcodebuild -derivedDataPath` 放在 Xcode 自己文件夹之外的构建文件。Purge 靠文件夹里 Xcode 的 `info.plist` 认出它们，从不靠名称。每个文件夹单独一行，标为“先检查”，并写明它是从哪个项目构建的。文件夹顶层有 Xcode 不会创建的东西、正被运行中的程序打开，或有 LaunchAgent 从中启动程序时，Purge 不会动它
+ - **iOS 模拟器**：每个已关闭的模拟器各占一行。正在运行的模拟器也会列出，以便计入它占用的空间，但无法选中
+ - **模拟器运行时**：`simctl` 标记为可删除的运行时，每个一行
+ - **Xcode 组件**：Xcode 可选的 Metal 工具链（约 900 MB），在完整的 Xcode 列出它已安装时，通过 `xcodebuild -deleteComponent` 移除
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #459** (2026-11-25): perf: stop hidden loading animations and repeated disk checks (#457) (@jithin-sabu)
-- **PR #455** (2026-11-25): feat: guide every trip to System Settings with one redesigned panel (#450) (@jithin-sabu)
-- **PR #454** (2026-11-24): fix: read the Chromium shape again before every move (#452) (@jithin-sabu)
-- **PR #453** (2026-11-24): feat: list each Time Machine snapshot before removing it (#331) (@jithin-sabu)
-- **PR #451** (2026-11-24): feat: show the first scheduled clean's list before it moves anything (#331) (@jithin-sabu)
-- **PR #448** (2026-11-23): feat: show paused deleted-app reviews as a sidebar row with a Login Items guide (#447) (@jithin-sabu)
+- **PR #486** (2026-11-28): feat: show a simulator runtime's dyld cache size (#473) (@jithin-sabu)
+- **PR #485** (2026-11-28): feat: offer Claude's Cowork VM disk as Check First (#468) (@jithin-sabu)
+- **PR #484** (2026-11-28): perf: update one uninstaller row at a time (#457) (@jithin-sabu)
+- **PR #482** (2026-11-28): feat: find Xcode build folders outside DerivedData (#480) (@jithin-sabu)
+- **PR #481** (2026-11-28): feat: list VirtualBox and Tart VMs in Large Files (#475) (@jithin-sabu)
+- **PR #479** (2026-11-28): feat: add a language picker in Settings (#465) (@jithin-sabu)
 
 ---
 
@@ -2306,64 +2534,57 @@ before the clean. It then moved under the Electron u
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. guide every trip to System Settings with one redesigned panel
+## X. stop the watcher opening Purge for apps an installer replaces
 
 **RULE**:
-When implementing operations in `PurgeTests/FullDiskAccessGuideTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `PurgeTests/RemovedAppWatchPolicyTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e229dc5d`: guide every trip to System Settings with one redesigned panel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ffe6fc8`: stop the watcher opening Purge for apps an installer replaces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/FullDiskAccessGuideTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/RemovedAppWatchPolicyTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-import Foundation
-import Testing
-@testable import Purge
-
-/// Every Full Disk Access ask waits through one guide (#450). A grant runs each
-/// caller's follow-up once; a cancel or a replaced guide runs none.
-@Suite("The Full Disk Access guide waits for the grant")
-@MainActor
-struct FullDiskAccessGuideTests {
-    /// A probe the test flips, read from the guide's background checks.
-    private final class Access: @unchecked Sendable {
-        private let lock = NSLock()
-        private var value = false
-        var granted: Bool {
-            get { lock.withLock { value } }
-            set { lock.withLock { value = newValue } }
+import os
+    /// A package update removes the old copy, then builds the new one in a
+    /// sandbox outside the roots, so the roots stay quiet. While the installer
+    /// runs, a deletion waits for it, past both the quiet period and the cap
+    /// (#464). Moves and Trash moves are not affected.
+    @Test
+    func aDeletionWaitsWhileAnInstallerRuns() {
+        let timing = RemovedAppWatchPolicy.FollowTiming.standard
+        func decide(
+            _ kind: RemovedAppWatchPolicy.DepartureKind = .deleted,
+            back: Bool = false,
+            deleted: Duration,
+            installer: Bool = true
+        ) -> RemovedAppWatchPolicy.FollowDecision {
+            RemovedAppWatchPolicy.followDecision(
+                kind: kind,
+                appIsBack: back,
+                sinceDeparture: deleted,
+                sinceDeleted: kind == .deleted ? deleted : nil,
+                sinceActivity: deleted,
+                installerActive: installer,
+                timing: timing
+            )
         }
-    }
-
-    private func makeGuide(panel: SettingsGuidePanel, access: Access, limit: TimeInterval = 60) -> (FullDiskAccessGuide, () -> Int) {
-        var opens = 0
-        let guide = FullDiskAccessGuide(
-            panel: panel,
-            probe: { access.granted },
-            openPane: { opens += 1 },
-            pollInterval: .milliseconds(20),
-            limit: limit
-        )
-        return (guide, { opens })
-    }
-
-    private func settle(until condition: () -> Bool) async {
-        for _ in 0..<200 where !condition() {
-            try? await
+        #expect(decide(deleted: .seconds(3)) == .keepFollowing)
+        #expect(decide(deleted: .seconds(45)) == .keepFollowing)
+        #expect(decide(deleted: timing.maxInstallerWai
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let watcher = ApplicationsFolderWatcher(roots: [root], tracksDestinations: true, timing: timing)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e229dc5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ffe6fc8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

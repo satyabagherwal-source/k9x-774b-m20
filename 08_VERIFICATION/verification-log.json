@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-2QWH",
-    "timestamp": "2026-11-26T23:11:40.721Z",
-    "repository": "BuilderIO/builder",
-    "learningId": "learn-github-builderio-builder",
-    "contentHash": "8033e7264ab93c06f3b8d98247b98d7c5c2c73e4cf24fdc654437068ef64802c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-2WQA",
-    "timestamp": "2026-11-26T23:11:48.274Z",
-    "repository": "SeekStorm/SeekStorm",
-    "learningId": "learn-github-seekstorm-seekstorm",
-    "contentHash": "0911e5de1ff9523495058647c3321cb041cd9ab909d3f0bcdfb54011948a2ca3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-IM7M",
-    "timestamp": "2026-11-26T23:24:01.138Z",
-    "repository": "BAAI/bge-reranker-v2-m3",
-    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
-    "contentHash": "81286dbd2a7205c7a9472c1ca28c541ab4ec2791f99a0e1d26cf49bd82192341",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261126-ITZG",
     "timestamp": "2026-11-26T23:24:11.212Z",
     "repository": "linkerd/linkerd2",
@@ -7490,6 +7445,51 @@
     "repository": "lingyired/status-trio",
     "learningId": "learn-github-lingyired-status-trio",
     "contentHash": "598993ba48cd5cd63b6c77871d4a2620c12e25801fbebf5983f5b0aa6f9f3e86",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-8KAG",
+    "timestamp": "2026-11-28T20:59:34.456Z",
+    "repository": "RecursiveSI/flint",
+    "learningId": "learn-huggingface-recursivesi-flint",
+    "contentHash": "e3e43ff8a62c7ee00ea9ee5f593a3f48c5498e38df951b65fd595c37f193562b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-8LG3",
+    "timestamp": "2026-11-28T20:59:35.955Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "310bfe7ffdbf23d01744e61e8494a6fff20c0bddaa2e22134daf362363c1ebc2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-8P8O",
+    "timestamp": "2026-11-28T20:59:40.872Z",
+    "repository": "jithin-sabu/purge-app",
+    "learningId": "learn-github-jithin-sabu-purge-app",
+    "contentHash": "ba7a1500daa5ae8f2b46f38410a6247c39ec3135a3588b479a7be2d2b9bad9fa",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

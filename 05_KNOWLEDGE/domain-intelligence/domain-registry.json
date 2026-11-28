@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T20:46:55.434Z",
-  "total_records": 2928,
+  "last_updated": "2026-11-28T20:59:48.483Z",
+  "total_records": 2930,
   "domains": {
     "A": {
       "total": 29,
@@ -2760,7 +2760,7 @@
       ]
     },
     "K": {
-      "total": 190,
+      "total": 192,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -2951,7 +2951,9 @@
         "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant",
         "domain_intelligence-quality-verification-intelligence-lxml-lxml-learnings-core-invariants",
         "DOM-K-287B8757",
-        "DOM-K-F963465A"
+        "DOM-K-F963465A",
+        "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants"
       ]
     },
     "L": {
@@ -28899,8 +28901,8 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-research-knowledge-intelligence-recursivesi-flint-core-inva.md",
       "repository": "RecursiveSI/flint",
-      "content_hash": "2d5c86cb24c3099b2bc387b2a09913440c9cbea76658ffe491433103e3913504",
-      "created_at": "2026-11-25T06:47:40.112Z"
+      "content_hash": "80ee235d8a0292c739c9b35f36146af8e31a39cc3e5a2f64fb2b13839251b76c",
+      "created_at": "2026-11-28T20:59:34.697Z"
     },
     "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants",
@@ -28917,8 +28919,8 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-learnings-research-knowledge-intelligence-hf-recursivesi-fl.md",
       "repository": "hf-recursivesi-flint-learnings",
-      "content_hash": "1f12ad2b08320f3237e893d5344f2db1de0af9ab6aad075389a59947a17a6dfe",
-      "created_at": "2026-11-25T06:47:58.583Z"
+      "content_hash": "b39075dfe18af2e0aa793510a26ef655a60778fa3edbac1313046d79259a6ac0",
+      "created_at": "2026-11-28T20:59:47.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants",
@@ -29959,8 +29961,8 @@
       "title": "Technical Construction Intelligence: jithin-sabu/purge-app Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jithin-sabu-purge-app-technical-construction-intelligence-jithin-sabu-purge-app-.md",
       "repository": "jithin-sabu/purge-app",
-      "content_hash": "09ce0d39251a104f2b5e9db110701bd3c7dfbb629a0980635bc10c3bc0cd016a",
-      "created_at": "2026-11-21T07:05:13.537Z"
+      "content_hash": "d495586997c1ed83db821c2c8e648b0515ca744973fae6564483f313f14653d3",
+      "created_at": "2026-11-28T20:59:41.369Z"
     },
     "domain_intelligence-research-knowledge-intelligence-moonshotai-kimi-k3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-moonshotai-kimi-k3-core-invariants",
@@ -29986,8 +29988,8 @@
       "title": "Technical Construction Intelligence: jithin-sabu-purge-app-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jithin-sabu-purge-app-learnings-technical-construction-intelligence-jithin-sabu-.md",
       "repository": "jithin-sabu-purge-app-learnings",
-      "content_hash": "5a298c618bc13847974b023beb3df40b1d5bf9ecee82f4e979d5921ab2952a01",
-      "created_at": "2026-11-21T07:10:36.746Z"
+      "content_hash": "b6a6a1bf8e6dce83a7a5afc65bac0e5ed2ff1b4fb2301e98145ee4f7db9cec23",
+      "created_at": "2026-11-28T20:59:48.483Z"
     },
     "domain_intelligence-technical-construction-intelligence-stabilityai-stable-diffusion-xl-base-1-0-cor": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stabilityai-stable-diffusion-xl-base-1-0-cor",
@@ -49712,6 +49714,24 @@
       "repository": "kubeedge/kubeedge",
       "content_hash": "3b36776a1147a5390b808fdf957cd601be68401fd8206464373656093f63f94f",
       "created_at": "2026-11-28T20:36:56.718Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: Kuddev/pebrel Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-quality-verification-intelligence-kuddev-pebrel-core-invariants.md",
+      "repository": "Kuddev/pebrel",
+      "content_hash": "b474183513205cc054924c42a0c39aec7896622ccb530709248b0556fe1fcf27",
+      "created_at": "2026-11-28T20:59:36.467Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: kuddev-pebrel-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-learnings-quality-verification-intelligence-kuddev-pebrel-learning.md",
+      "repository": "kuddev-pebrel-learnings",
+      "content_hash": "f3aaac4d8a8d4413f92304957070de1877ec4d0b227943e0635471aecebecf78",
+      "created_at": "2026-11-28T20:59:47.081Z"
     }
   }
 }

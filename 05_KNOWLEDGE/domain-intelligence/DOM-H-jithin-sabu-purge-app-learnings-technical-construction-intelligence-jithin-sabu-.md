@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T07:10:36.462Z",
+  "timestamp": "2026-11-28T20:59:48.125Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jithin-sabu-purge-app-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jithin-sabu-purge-app-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T07:10:36.462Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T20:59:48.125Z`  
 > **Learning ID**: `LEARN-EVO-jithin-sabu-purge-app-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jithin-sabu-purge-app-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source**: github ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
-> **Source Version**: `384b5b6c`  
+> **Source Version**: `3415e2ae`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T07:05:12.104Z  
+> **Timestamp**: 2026-11-28T20:59:39.641Z  
 > **Learning ID**: `learn-github-jithin-sabu-purge-app`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T07:05:11.987Z  
+> **Harvest Timestamp**: 2026-11-28T20:59:39.635Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free up your Mac. Safely. A free, open-source native Mac app that clears the cache and junk your Mac piles up on its own. Files go to the Trash by default, so you can put them back.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1991 stars
+- **Stars / Engagement**: 2044 stars
 
 ---
 
@@ -904,6 +904,23 @@ nonisolated func formatBytes(_ bytes: Int64) -> String {
     return byteCountFormatter.string(fromByteCount: bytes)
 }
 
+/// Writes a figure with zero or one fraction digit and no grouping, in the locale's own
+/// digits and decimal separator. A `NumberFormatter`, not a `FormatStyle`: only the
+/// formatter follows a separator the user picked in System Settings, the way
+/// `formatBytes` does (#460).
+nonisolated private func makeOneDecimalFormatter(_ locale: Locale) -> NumberFormatter {
+    let formatter = NumberFormatter()
+    formatter.locale = locale
+    formatter.numberStyle = .decimal
+    formatter.minimumFractionDigits = 0
+    formatter.maximumFractionDigits = 1
+    formatter.usesGroupingSeparator = false
+    return formatter
+}
+
+/// Made once, like `byteCountFormatter`: storage figures run per row per render.
+nonisolated(unsafe) private let oneDecimalFormatter = makeOneDecimalFormatter(.autoupdatingCurrent)
+
 /// Formats volume figures for the storage sidebar — one decimal at most (e.g. "313.4 GB").
 func formatStorageBytes(_ bytes: Int64) -> String {
     formatOneDecimal(bytes, roundingDown: false)
@@ -919,12 +936,12 @@ nonisolated func formatBytesRoundedDown(_ bytes: Int64) -> String {
 }
 
 /// Decimal units with one decimal at most, rounded to nearest or truncated.
-/// `decimalSeparator` is injected so the tests can check both ways of writing a
-/// fraction without touching the process-wide locale.
+/// `locale` is injected so the tests can check other regions and digit settings
+/// without touching the process-wide locale; `nil` means the user's own.
 nonisolated func formatOneDecimal(
     _ bytes: Int64,
     roundingDown: Bool,
-    decimalSeparator: String = Locale.current.decimalSeparator ?? "."
+    locale: Locale? = nil
 ) -> String {
     guard bytes > 0 else { return String(localized: "0 bytes") }
 
@@ -938,11 +955,15 @@ nonisolated func formatOneDecimal(
     ]
 
     for unit in units where bytes >= unit.threshold {
+        // The rounding is done here in whole tenths, so the formatter below never
+        // rounds again and a ceiling stays rounded down.
         let tenths = (bytes * 10 + (roundingDown ? 0 : unit.threshold / 2)) / unit.threshold
-        let whole = tenths / 10
-        let fraction = tenths % 10
-        guard fraction > 0 else { return "\(whole) \(unit.suffix)" }
-        return "\(whole)\(decimalSeparator)\(fraction) \(unit.suffix)"
+        let value = NSDecimalNumber(mantissa: UInt64(tenths), exponent: -1, isNegative: false)
+        // The locale writes the digits and the separator, so an Arabic or Persian Mac
+        // gets its own digits here, the same as `formatBytes` and the counts (#460).
+        let formatter = locale.map(makeOneDecimalFormatter) ?? oneDecimalFormatter
+        let figure = formatter.string(from: value) ?? "\(value)"
+        return "\(figure) \(unit.suffix)"
     }
 
     return String(localized: "\(bytes) bytes")
@@ -1343,11 +1364,11 @@ nonisolated enum ContainerAccessGate {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #428** (2026-11-21): **Purge 1.17.0 — Homebrew upgrade leaves application running**
-  *Symptoms*: ### What happened?  Hi,  I recently upgraded Purge from 1.16.2 to 1.17.0 through Homebrew on my Apple Silicon Mac.  The upgrade completed successfully, including unloading the 2 background services and replacing the application bundle. However, Purge remained running and was never automatically restarted. I had to quit and relaunch it manually.  Both Homebrew and the installed application report version 1.17.0, and Terminal already has App Management permission.  Could you confirm whether Purge should automatically quit and relaunch during updates? It looks like the Homebrew cask might be missing the appropriate quit: lifecycle directive.  Ideally, upgrades should gracefully stop the application, replace it, and restore its running state afterward.  Would you be able to coordinate the necessary change with the Homebrew maintainers?  Thanks!  ### What did you expect to happen?  I expected Purge to be quit and relaunched after brew updated it.  ### Steps to reproduce  _No response_  ### Purge version  1.17.0 (47)  ### macOS version  macOS 27.2.1, Apple silicon  ### Logs, screenshots, or screen recording  _No response_
+- **Issue #464** (2026-11-28): **io.getpurge.watch repeatedly launches Purge.app unexpectedly without manually uninstalling/deleting an app**
+  *Symptoms*: ### What happened?  Purge.app keeps opening on its own even though I am not manually deleting or uninstalling applications. This happens seemingly at random.   I tried using an LLM to troubleshoot further, and it told me " io.getpurge.watch (Contents/Library/LaunchAgents/io.getpurge.watch.plist, RunAtLoad = true, KeepAlive = true) stays running in the background and keeps open directory descriptors (kqueue) on /Applications, ~/Applications, and each .app bundle inside them.  ApplicationsFolderWatcher may be triggering purge://removed-apps (-removedApps.launchedForReview) on normal app updates, bundle replacements, or spurious filesystem events, or re-triggering unexpectedly"  ### What did you expect to happen?  I expect purge not to startup  ### Steps to reproduce  _No response_  ### Purge version  1.18.0  ### macOS version  macos 26  ### Logs, screenshots, or screen recording  _No response_
 
-- **Issue #422** (2026-11-20): **Allowlisted rows outside ~/.cache follow a link to another folder**
-  *Symptoms*: ## The gap  The allowlist in `purge/Services/DeletionSafetyPolicy.swift` (`whitelistedAbsolutePrefixes(home:)`) compares path text. #420 closed this for the entries under `~/.cache`. Every other entry still has it.  If `~/.gradle` is a link to `~/Developer`, the row names `~/.gradle/caches`, the text matches, and the move takes `~/Developer/caches`. Found while fixing #420. No report from a user.  ## What each case really moves  Checked in the scanners, the sizing code and `FileDeleter`:  | Where the link is | Example | What a clean does today | | --- | --- | --- | | A folder above the row | `~/.gradle` for `~/.gradle/caches`, `~/.npm` for `~/.npm/_cacache` | Moves the real folder behind the link. The scan sizes it through the link, so the row looks normal. | | The entry itself, and the row is the entry | `~/.npm`, `DerivedData` | Moves only the link. The scan reads the link with `lstat`, so the row is sized at zero. Nothing is freed and the tool makes a new folder on the startup disk. | | A link inside the row's folder | `~/.npm/_cacache/some-link` | Goes to the Trash with the folder, as a link. Its target stays. | | A child of `~/Library/Caches` that is a link | `~/Library/Caches/com.foo` | App Caches never lists it (`isDirectoryKey` is false for a link). A Dev Tools row there is sized at zero and moves as a link. | | `~/Library/Caches` or `~/Library/Logs` itself | | The scan and the entry by entry clean list nothing (`contentsOfDirectory` fails on a linked folder). Dev Too
+- **Issue #461** (2026-11-27): **Cleanup ledger names its files by the user's calendar**
+  *Symptoms*: The cleanup ledger names its yearly files by the user's calendar, not the Gregorian one. A Mac set to a non-Gregorian calendar writes to a file named after that calendar's year.  Found while capturing shots for #458. A launch with `-AppleLocale ar_SA` (Islamic calendar) wrote `ledger/1448.jsonl` next to `ledger/2026.jsonl`, and copied every History clean into it.  ## Cause  `CleanupLedgerStore` takes `calendar: Calendar = .current` and uses it for the file name (`"\(year).jsonl"`) and for `sessionsMissing`. `sessionsMissing` looks for known sessions in the files for year - 1, year and year + 1. In the Islamic calendar those are 1447 to 1449, which don't exist, so it treats all of History as missing and imports it again into 1448.jsonl.  `CleanupYearTotals` in `purge/Models/CleanupLedger.swift` also defaults to `.current`, so the recap's year, months and days follow the user's calendar too.  ## Who it hits  Anyone whose calendar is not Gregorian: Islamic (ar_SA and others), Buddhist (th_TH), Japanese (ja_JP with the Japanese calendar), Persian (fa_IR), Hebrew. Their cleans go into a separate file per calendar year, and a user who switches calendar gets the same cleans in two files.  ## Fix  Pin the ledger to `Calendar(identifier: .gregorian)` for file names, the missing-sessions check and the year totals. Keep the user's time zone. Add a test that runs the store with an Islamic calendar set as current and checks it writes `2026.jsonl` and imports nothing twice.  Existing stray
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1364,1078 +1385,1153 @@ nonisolated enum ContainerAccessGate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `09c6920d` (2026-11-20)
-**Commit Message**: fix: send Apple Intelligence requests through siriknowledged when macOS 27.3 refuses them (#343) (#418)
+### Incident Patch 1: `9ffe6fc8` (2026-11-28)
+**Commit Message**: fix: stop the watcher opening Purge for apps an installer replaces (#464) (#469)
 
-* fix: send Apple Intelligence model requests through siriknowledged on macOS 27.3
+* fix: wait for the installer before reporting a deleted app (#464)
 
-macOS 27.3 (from beta 1, 26C5035r) puts an anchor apple code-signing
-requirement on assetsubscriptiond's com.apple.siri.uaf.subscription.service,
-so the asset worker's requests are dropped with NSCocoaErrorDomain 4097 and
-removing or downloading the models again does nothing.
+A pkg update whose preinstall removes the old app builds the new one in a
+PackageKit sandbox outside /Applications, so /Applications stays quiet.
+The watcher took that quiet as a deletion after 2 s and opened Purge,
+which then found the app back and closed again.
 
-siriknowledged serves com.apple.siri.uaf.service with the same interface and
-passes operationWithConfig: on unchanged. When the first connection is
-refused or dropped (4097 or 4099), the worker now sends the same request once
-more through it. Both tries share the original timeout. Error replies from the
-service and timeouts are never resent. The first try is unchanged, so older
-macOS behaves as before.
+The watcher now keeps following a deleted app while a <UUID>.activeSandbox
+folder exists in /Library/InstallerSandboxes/.PKInstallSandboxManager* or
+in the per-user PKInstallSandboxManager under DARWIN_USER_CACHE_DIR, for up
+to 10 minutes. The Trash path and the 2 s report for a plain delete are
+unchanged.
 
-Found by pdfux and shipped first by RemoveMacAI (MIT):
-https://github.com/omlahore/RemoveMacAI/issues/123
-https://github.com/omlahore/RemoveMacAI/commit/84d3da06c69cbfbcc9ccd9b315c10e8142760d59
+Reproduced on 1.18.1 before the fix: deleting a probe app and putting it
+back 5 s later opened Purge in 6 of 6 runs, and a real per-user pkg did the
+same. After the fix a real pkg install reported nothing, and a plain delete
+afterwards was still reported.
 
-Written and reviewed on Linux, not built or run on a Mac.
+The agent and watcher also log each departure and its outcome under the
+io.getpurge.watch subsystem, so a report like this can be traced.
 
-* test: cover the second-service retry rule (#343)
+* fix: quit a review launch when its waiting review is withdrawn (#464)
 
-The retry rule lived
+When t
 
-**File**: `PurgeAssetWorker/UnifiedAssetCalls.swift` (modified, +22/-3)
+**File**: `PurgeTests/RemovedAppWatchPolicyTests.swift` (modified, +158/-2)
 ```diff
-@@ -14,7 +14,6 @@ enum UnifiedAssetCalls {
+@@ -1,5 +1,6 @@
+ import CoreServices
+ import Foundation
++import os
+ import ServiceManagement
+ import Testing
+ @testable import Purge
+@@ -273,6 +274,72 @@ struct RemovedAppWatchPolicyTests {
+         #expect(decide(.trashed, back: true) == .drop)
+     }
  
-     static let frameworkPath =
-         "/System/Library/PrivateFrameworks/UnifiedAssetFramework.framework/UnifiedAssetFramework"
--    static let serviceName = "com.apple.siri.uaf.subscription.service"
++    /// A package update removes the old copy, then builds the new one in a
++    /// sandbox outside the roots, so the roots stay quiet. While the installer
++    /// runs, a deletion waits for it, past both the quiet period and the cap
++    /// (#464). Moves and Trash moves are not affected.
++    @Test
++    func aDeletionWaitsWhileAnInstallerRuns() {
++        let timing = RemovedAppWatchPolicy.FollowTiming.standard
++        func decide(
++            _ kind: RemovedAppWatchPolicy.DepartureKind = .deleted,
++            back: Bool = false,
++            deleted: Duration,
++            installer: Bool = true
++        ) -> RemovedAppWatchPolicy.FollowDecision {
++            RemovedAppWatchPolicy.followDecision(
++                kind: kind,
++                appIsBack: back,
++                sinceDeparture: deleted,
++                sinceDeleted: kind == .deleted ? deleted : nil,
++                sinceActivity: deleted,
++                installerActive: installer,
++                timing: timing
++            )
++        }
++        #expect(decide(deleted: .seconds(3)) == .keepFollowing)
++        #expect(decide(deleted: .seconds(45)) == .keepFollowing)
++        #expect(decide(deleted: timing.maxInstallerWait - .seconds(1)) == .keepFollowing)
++        // An installer that never finishes does not hold a removal forever.
++        #expect(decide(deleted: timing.maxInstallerWait) == .report)
++        // The installer moved the new copy in.
++        #expect(decide(back: true, deleted: .seconds(45)) == .drop)
++        // Once it ends with the app still gone (an uninstaller package), the
++        // usual rules report it.
++        #expect(decide(deleted: .seconds(45), installer: false) == .report)
++        #expect(decide(.trashed, deleted: .seconds(1)) == .report)
++        #expect(decide(.movedElsewhere, deleted: timing.movedFollowWindow) == .drop)
++    }
++
++    @Test
++    func installerSandboxesShowAnInstallUnderWay() {
++        #expect(!RemovedAppWatchPolicy.installerSandboxIsActive(entries: []))
++        #expect(!RemovedAppWatchPolicy.installerSandboxIsActive(entries: [".metadata_never_index", "Old.sandbox"]))
++        #expect(RemovedAppWatchPolicy.installerSandboxIsActive(
++            entries: ["998A1EB0-E3AF-4C9B-8B42-77A36E0FE359.activeSandbox"]
++        ))
++    }
++
++    /// Both places PackageKit builds installs: every manager folder under the
++    /// system root, and the one in the user's cache folder. A system root that
++    /// cannot be listed adds nothing.
++    @Test
++    func installerSandboxFoldersCoverTheMacAndTheUser() throws {
++        let fm = FileManager.default
++        let system = fm.temporaryDirectory.appendingPathComponent("purge-sandboxes-\(UUID().uuidString)")
++        defer { try? fm.removeItem(at: system) }
++        for name in [".PKInstallSandboxManager", ".PKInstallSandboxManager-SystemSoftware", "Unrelated"] {
++            try fm.createDirectory(at: system.appendingPathComponent(name), withIntermediateDirectories: true)
++        }
++        let folders = RemovedAppWatchPolicy.installerSandboxFolders(systemRoot: system.path, userCacheFolder: "/var/folders/xx/C/")
++        #expect(Set(folders) == [
++            system.appendingPathComponent(".PKInstallSandboxManager").path,
++            system.appendingPathComponent(".PKInstallSandboxManager-SystemSoftware").path,
++            "/var/folders/xx/C/PKInstallSandboxManager"
++        ])
++        #expect(RemovedAppWatchPolicy.installerSandboxFolders(systemRoot: "/purge-nowhere-\(UUID().uuidString)", userCacheFolder: nil).isEmpty)
++    }
++
+     // MARK: Review decision
  
-     static func load() throws {
-         guard dlopen(frameworkPath, RTLD_NOW) != nil else {
-@@ -78,6 +77,10 @@ enum UnifiedAssetCalls {
-     /// Sends one operation to the subscription service and waits for its reply.
-     /// `config` carries "Operation" and its arguments. Throws on a missing
-     /// interface, a transport error, a timeout, or an error reply.
-+    ///
-+    /// `AppleIntelligenceModelRoute` picks the service. When the subscription
-+    /// service refuses or drops the connection, as it does from macOS 27.3,
-+    /// the same request goes out once more through siriknowledged's service.
-     static func send(_ config: [String: Any], timeout: TimeInterval) throws {
-         try load()
-         guard let interfaceClass = NSClassFromString("UAFXPCProxyServiceInterface"),
-@@ -89,7 +92,23 @@ enum UnifiedAssetCalls {
-             || protocol_getMethodDescription(interface.protocol, selector, false, true).name != nil
-         guard described else { throw CallError("the service interface no longer has operationWithConfig:completion:") }
+     @Test
+@@ -819,7 +886,14 @@ struct ApplicationsFolderWatcherTests {
+             movedFollowWindow: .seconds(5),
+             pollInterval: .milliseconds(50)
+         )
+-        let watcher = ApplicationsFolderWatcher(roots: [root], tracksDestinations: true, timing: timing)
++        // No real installer state: a package install running on this Mac
++        // would hold the deleted departure for `maxInstallerWait`.
++        let watcher = ApplicationsFolderWatcher(
++            roots: [root],
++            tracksDestinations: true,
++            timing: timing,
++            installerActivity: { false }
++        )
+         let clock = ContinuousClock()
+         var departures: [(at: ContinuousClock.Instant, departure: ApplicationsFolderWatcher.Departure)] = []
+         var indexes: [ApplicationsFolderWatcher.Index] = []
+@@ -914,6 +988,81 @@ struct ApplicationsFolderWatcherTests {
+         #expect(reported("com.test.upgraded") == nil)
+     }
  
--        let connection = NSXPCConnection(machServiceName: serviceName, options: [])
-+        do {
-+            try AppleIntelligenceModelRoute.send(timeout: timeout) { service, timeout in
-+                try send(config, to: service, interface: interface, selector: selector, timeout: timeout)
-+            }
-+        } catch let failure as AppleIntelligenceModelRoute.SecondTryFailure {
-+            // A worker refusal has no domain or code, so the first try joins its text.
-+            if let second = failure.error as? CallError {
-+                throw CallError("\(second.description); \(failure.firstTry)")
-+            }
-+            throw failure.withFirstTry
++    /// A pkg update whose preinstall removes the old copy builds the new one in
++    /// an installer sandbox outside the roots, so the roots stay quiet until it
++    /// moves in. That gap used
+```
+
+**File**: `PurgeWatch/PurgeWatchMain.swift` (modified, +14/-3)
+```diff
+@@ -1,5 +1,6 @@
+ import AppKit
+ import Foundation
++import os
+ import Security
+ 
+ /// Background agent that watches Applications folders when Purge itself is not
+@@ -26,6 +27,9 @@ enum PurgeWatchMain {
+     private static var replacedChecks = 0
+     /// Nil while dormant.
+     private static var watcher: ApplicationsFolderWatcher?
++    /// Shares its subsystem with the watcher's own lines, so one `log show`
++    /// predicate gives a departure from start to end (#464).
++    private static let log = Logger(subsystem: "io.getpurge.watch", category: "agent")
+     /// The folders `watcher` was started on.
+     private static var watchedRoots: [String] = []
+ 
+@@ -57,14 +61,19 @@ enum PurgeWatchMain {
+ 
+     private static func handle(_ departure: ApplicationsFolderWatcher.Departure) {
+         guard watcher != nil else { return }
++        let id = departure.app.bundleID ?? "none"
+         guard RemovedAppWatchPolicy.shouldOfferReview(
+             for: departure.app,
+             bundleStillExists: departure.bundleStillExists,
+             installedBundleIDs: departure.installedBundleIDs,
+             otherCopyExists: RemovedAppWatchPolicy.otherCopyExists(of: departure.app),
+             removedByPurge: RemovedAppHandoff.isIgnored(path: departure.app.id)
+-        ) else { return }
++        ) else {
++            log.notice("\(id, privacy: .public) not offered: still installed, removed by Purge, or no identifier")
++            return
++        }
+         guard let bundleID = departure.app.bundleID, let appURL = containingApp() else { return }
++        log.notice("\(bundleID, privacy: .public) removed: opening Purge to review its leftovers")
+ 
+         RemovedAppHandoff.enqueue(
+             RemovedAppHandoff.Record(
+@@ -121,7 +130,8 @@ enum PurgeWatchMain {
+         // Dormant: its Purge is gone, and it watches nothing.
+         guard let current = watcher else { return }
+         guard RemovedAppWatchPolicy.installedAppRoots().map(\.path) != watchedRoots else { return }
+-        // A removal being followed is reported within a minute; let it finish.
++        // A removal being followed is decided within a minute, or once an
++        // installer it waits for ends (#464); let it finish.
+         guard !current.isFollowing else {
+             Timer.scheduledTimer(withTimeInterval: 30, repeats: false) { _ in
+                 MainActor.assumeIsolated { appFoldersMayHaveChanged() }
+@@ -191,7 +201,8 @@ enum PurgeWatchMain {
+             break
+         case .replaced:
+             replacedChecks += 1
+-            // A removal being followed is reported within a minute; wait for it.
++            // A removal being followed is decided within a minute, or once an
++            // installer it waits for ends (#464); wait for it.
+             guard watcher?.isFollowing != true else { return }
+             // Finder copies a bundle file by file, and launchd waits minutes
+             // before retrying a start that failed on a half-copied one. A valid
+```
+
+**File**: `purge/Services/ApplicationsFolderWatcher.swift` (modified, +24/-1)
+```diff
+@@ -1,5 +1,6 @@
+ import CoreServices
+ import Foundation
++import os
+ 
+ /// Watches the app roots for bundles leaving them (issue #65).
+ ///
+@@ -80,6 +81,13 @@ final class ApplicationsFolderWatcher {
+     private let rootPaths: [String]
+     private let tracksDestinations: Bool
+     private let timing: RemovedAppWatchPolicy.FollowTiming
++    /// Whether macOS's installer is running, read on each check of a followed
++    /// departure (`RemovedAppWatchPolicy.installerIsRunning`). Tests pass their own.
++    private let installerActivity: @Sendable () -> Bool
++    /// Departures and what became of them, for the background agent only, so a
++    /// report of Purge opening by itself can be traced (#464). Identifiers are
++    /// public; paths stay private.
++    private static let log = Logger(subsystem: "io.getpurge.watch", category: "departures")
+     /// The last time anything changed under the roots, for the quiet period.
+     private var lastActivity = ContinuousClock.now
+     /// Event-only descriptors on each indexed bundle, keyed like `index.apps`.
+@@ -104,12 +112,14 @@ final class ApplicationsFolderWatcher {
+     init(
+         roots: [URL] = RemovedAppWatchPolicy.installedAppRoots(),
+         tracksDestinations: Bool = false,
+-        timing: RemovedAppWatchPolicy.FollowTiming = .standard
++        timing: RemovedAppWatchPolicy.FollowTiming = .standard,
++        installerActivity: @escaping @Sendable () -> Bool = RemovedAppWatchPolicy.installerIsRunning
+     ) {
+         self.roots = roots
+         rootPaths = roots.map(Self.eventPath(for:))
+         self.tracksDestinations = tracksDestinations
+         self.timing = timing
++        self.installerActivity = installerActivity
+     }
+ 
+     /// The form FSEvents reports a root in. `realpath` rather than
+@@ -394,19 +404,24 @@ final class ApplicationsFolderWatcher {
+             currentPath: handle.flatMap(Self.currentPath(of:)),
+             fileNumber: fileNumber
+         )
++        let bundleID = app.bundleID ?? "none"
+         if kind == .trashed {
++            Self.log.notice("\(bundleID, privacy: .public) went to the Trash: reported")
+             handle.map { _ = close($0) }
+             report(app, fileNumber: fileNumber, kind: .trashed)
+             return
+         }
++        Self.log.notice("\(bundleID, privacy: .public) left (\(String(describing: kind), privacy: .public)): following")
+         followTasks[app.id]?.cancel()
+         let current = generation
+         let timing = timing
++        let installerActivity = installerActivity
+         followTasks[app.id] = Task { [weak self] in
+             defer { handle.map { _ = close($0) } }
+             let clock = ContinuousClock()
+             let departedAt = clock.now
+             var deletedAt: ContinuousClock.Instant?
++            var sawInstaller = false
+             while true {
+                 try? await Task.sleep(for: timing.pollInterval)
+                 guard !Task.isCancelled, let self, self.generation == current else { return }
+@@ -416,21 +431,29 @@ final class ApplicationsFolderWatcher {
+                 )
+                 if kind == .deleted, deletedAt == nil { deletedAt = clock.now }
+                 let now = clock.now
++                let installerActive = kind == .deleted && installerActivity()
++                if installerActive, !sawInstaller {
++                    sawInstaller = true
++                    Self.log.notice("\(bundleID, privacy: .public) deleted while an installer runs: waiting for it")
++                }
+                 let decision = RemovedAppWatchPolicy.followDecision(
+                     kind: kind,
+                     appIsBack: self.isBack(app),
+                     sinceDeparture: now - departedAt,
+                     sinceDeleted: deletedAt.map { now - $0 },
+                     sinceActivity: now - self.lastActivity,
++                    installerActive: installerActive,
+                     timing: timing
+                 )
+                 switch decision {
+                 case .keepFollowing:
+                     continue
+                 case .drop:
++                    Self.log.notice("\(bundleID, privacy: .public) dropped after \(String(describing: now - departedAt), privacy: .public): back, or only moved")
+                     self.followTasks[app.id] = nil
+                     return
+                 case .report:
++                    Self.log.notice("\(bundleID, privacy: .public) reported (\(String(describing: kind), privacy: .public)) after \(String(describing: now - departedAt), privacy: .public), quiet for \(String(describing: now - self.lastActivity), privacy: .public)")
+                     self.followTasks[app.id] = nil
+                     self.report(app, fileNumber: fileNumber, kind: kind)
+                     return
+```
+
+**File**: `purge/Services/RemovedAppMonitor.swift` (modified, +41/-3)
+```diff
+@@ -2,6 +2,7 @@ import AppKit
+ import Combine
+ import Foundation
+ import ServiceManagement
++import os
+ 
+ /// Offers a leftovers review when an app leaves the Applications folders outside
+ /// Purge, usually a Finder drag to the Trash (issue #65).
+@@ -22,6 +23,11 @@ import ServiceManagement
+ final class RemovedAppMonitor: ObservableObject {
+     static let shared = RemovedAppMonitor()
+ 
++    /// Each step of a review the watcher asked for, so a report of Purge
++    /// opening or staying open by itself can be traced (#464). Identifiers
++    /// are public; paths stay private.
++    private static let log = Logger(subsystem: "io.getpurge.app", category: "deleted-app-review")
++
+     private enum UDKeys {
+         static let isEnabled = "removedApps.offerLeftoverReview"
+     }
+@@ -587,6 +593,7 @@ final class RemovedAppMonitor: ObservableObject {
+                 // it must not open that review a second time.
+                 let stillPending = Set(RemovedAppHandoff.pending().map(\.path))
+                 for entry in checked where stillPending.contains(entry.record.path) {
++                    Self.log.notice("Record for \(entry.record.bundleID, privacy: .public): \(entry.stillRemoved ? "still removed" : "not a removal", privacy: .public)")
+                     if entry.stillRemoved {
+                         self.enqueue(entry.record)
+                     } else {
+@@ -626,16 +633,24 @@ final class RemovedAppMonitor: ObservableObject {
+         }
+         // Keep the queue. Onboarding finishing or Full Disk Access being granted
+         // calls back into here.
+-        guard FirstRunGate.hasCompletedOnboarding else { return }
++        guard FirstRunGate.hasCompletedOnboarding else {
++            Self.log.notice("Review waits for onboarding")
++            return
++        }
+         // Closing it runs the queue again (see `attach`).
+-        guard !store.isLookDeeperPresented else { return }
++        guard !store.isLookDeeperPresented else {
++            Self.log.notice("Review waits for the access sheet")
++            return
++        }
+         guard !store.isShowingReviewOrCleaning else {
++            Self.log.notice("Review waits for the window to be free")
+             waitForWindow(in: store)
+             return
+         }
+         if !store.hasFullDiskAccess {
+             store.refreshPermission()
+             guard store.hasFullDiskAccess else {
++                Self.log.notice("Review waits for Full Disk Access")
+                 showWindowForAccess()
+                 return
+             }
+@@ -651,6 +666,7 @@ final class RemovedAppMonitor: ObservableObject {
+         Task {
+             let context = await RemovedAppPresence.reviewContext(for: next.app, fileNumber: next.fileNumber)
+             guard phase == .preparing, current?.app.id == next.app.id else { return }
++            Self.log.notice("Preparing review of \(next.app.bundleID ?? "none", privacy: .public), still removed: \(context.stillRemoved, privacy: .public)")
+             guard context.stillRemoved,
+                   let plan = await store.removedAppLeftoverPlan(
+                       for: next.app,
+@@ -659,6 +675,7 @@ final class RemovedAppMonitor: ObservableObject {
+                   )
+             else {
+                 guard phase == .preparing, current?.app.id == next.app.id else { return }
++                Self.log.notice("Nothing to review for \(next.app.bundleID ?? "none", privacy: .public)")
+                 finishReview()
+                 return
+             }
+@@ -692,6 +709,7 @@ final class RemovedAppMonitor: ObservableObject {
+         }
+         guard !revealedForBlockedReview, !store.isAnyCleanInProgress, !Self.appWindowIsOnScreen else { return }
+         revealedForBlockedReview = true
++        Self.log.notice("Showing the window for what blocks the review")
+         // Closed again with the review once it is over, like a window opened for
+         // the review itself.
+         openedWindowForReview = true
+@@ -704,6 +722,7 @@ final class RemovedAppMonitor: ObservableObject {
+     }
+ 
+     private func present(_ plan: RemovedAppLeftoverPlan, in store: PurgeStore) {
++        Self.log.notice("Showing review of \(plan.app.bundleID ?? "none", privacy: .public)")
+         if !openedWindowForReview {
+             openedWindowForReview = !Self.appWindowIsOnScreen
+         }
+@@ -761,6 +780,7 @@ final class RemovedAppMonitor: ObservableObject {
+                 installedBundleIDs: installedBundleIDs
+             )
+             guard !returned.isEmpty else { return }
++            Self.log.notice("Withdrew \(returned.count, privacy: .public) review(s): the app is back; phase \(String(describing: self.phase), privacy: .public)")
+             queue.removeAll { returned.contains($0.app.id) }
+             returned.forEach { RemovedAppHandoff.discard(path: $0) }
+             if let current, returned.contains(current.app.id) {
+@@ -773,6 +793,18 @@ final class RemovedAppMonitor: ObservableObject {
+                 case .idle, .cleaning:
+  
+```
+
+**File**: `purge/Services/RemovedAppWatchPolicy.swift` (modified, +54/-1)
+```diff
+@@ -45,6 +45,11 @@ nonisolated enum RemovedAppWatchPolicy {
+         /// outside the roots being deleted, so it is polled; one `fcntl` and one
+         /// `lstat` per check, only while a departure is being followed.
+         var pollInterval: Duration
++        /// How long a deleted bundle waits while macOS's installer is running.
++        /// A package that removes the old copy first builds the new one in a
++        /// sandbox outside the roots, so the roots stay quiet until it moves in
++        /// (#464). Long enough for a large suite; past it, the usual rules apply.
++        var maxInstallerWait: Duration = .seconds(600)
+ 
+         static let standard = FollowTiming(
+             quietPeriod: .seconds(2),
+@@ -62,13 +67,17 @@ nonisolated enum RemovedAppWatchPolicy {
+ 
+     /// What to do with a departure that did not go straight to the Trash, at one
+     /// check. `sinceDeleted` is how long the bundle has been known to be deleted
+-    /// (nil while it still exists somewhere).
++    /// (nil while it still exists somewhere). `installerActive` is whether
++    /// macOS's installer is running (`installerIsRunning()`): a deletion waits
++    /// that out, since a package update removes the old copy before it moves
++    /// the new one in (#464).
+     static func followDecision(
+         kind: DepartureKind,
+         appIsBack: Bool,
+         sinceDeparture: Duration,
+         sinceDeleted: Duration?,
+         sinceActivity: Duration,
++        installerActive: Bool = false,
+         timing: FollowTiming
+     ) -> FollowDecision {
+         // The update landed, or the app was put back: nothing was removed.
+@@ -79,12 +88,56 @@ nonisolated enum RemovedAppWatchPolicy {
+         case .movedElsewhere:
+             return sinceDeparture >= timing.movedFollowWindow ? .drop : .keepFollowing
+         case .deleted:
++            if installerActive, (sinceDeleted ?? .zero) < timing.maxInstallerWait { return .keepFollowing }
+             if sinceActivity >= timing.quietPeriod { return .report }
+             if let sinceDeleted, sinceDeleted >= timing.maxDeletedWait { return .report }
+             return .keepFollowing
+         }
+     }
+ 
++    // MARK: Installer
++
++    /// Whether a sandbox folder's entries show a package install under way.
++    /// PackageKit builds each install in a `<UUID>.activeSandbox` folder and
++    /// removes it once the payload has moved into place.
++    static func installerSandboxIsActive(entries: [String]) -> Bool {
++        entries.contains { $0.hasSuffix(".activeSandbox") }
++    }
++
++    /// The folders PackageKit keeps its install sandboxes in: every
++    /// `.PKInstallSandboxManager*` folder under `/Library/InstallerSandboxes`
++    /// for installs to the whole Mac, and `PKInstallSandboxManager` in the
++    /// user's cache folder for installs to the home folder. Both can be listed
++    /// without any privilege.
++    static func installerSandboxFolders(
++        systemRoot: String = "/Library/InstallerSandboxes",
++        userCacheFolder: String? = userCacheFolder()
++    ) -> [String] {
++        let system = ((try? FileManager.default.contentsOfDirectory(atPath: systemRoot)) ?? [])
++            .filter { $0.hasPrefix(".PKInstallSandboxManager") }
++            .map { (systemRoot as NSString).appendingPathComponent($0) }
++        let user = userCacheFolder.map { [($0 as NSString).appendingPathComponent("PKInstallSandboxManager")] } ?? []
++        return system + user
++    }
++
++    /// Whether macOS's installer is running a package install right now. A
++    /// folder that cannot be listed counts as no install, so a Mac where these
++    /// cannot be read behaves as before.
++    static func installerIsRunning() -> Bool {
++        installerSandboxFolders().contains { folder in
++            installerSandboxIsActive(entries: (try? FileManager.default.contentsOfDirectory(atPath: folder)) ?? [])
 +        }
 +    }
 +
-+    /// One try at one Mach service.
-+    private static func send(_ config: [String: Any], to service: String, interface: NSXPCInterface,
-+                             selector: Selector, timeout: TimeInterval) throws {
-+        let connection = NSXPCConnection(machServiceName: service, options: [])
-         connection.remoteObjectInterface = interface
-         connection.resume()
- 
-@@ -115,7 +134,7 @@ enum UnifiedAssetCalls {
-         let waited = done.wait(timeout: .now() + timeout)
-         connection.invalidate()
-         guard waited == .success else {
--            throw CallError("no reply from \(serviceName) in \(Int(timeout)) seconds; the request may still have run")
-+            throw CallError("no reply from \(service) in \(Int(timeout)) seconds; the request may still have run")
-         }
-         if let replyError { throw replyError }
-     }
++    /// `DARWIN_USER_CACHE_DIR`, the per-user folder under `/var/folders`.
++    private static func userCacheFolder() -> String? {
++        let length = confstr(_CS_DARWIN_USER_CACHE_DIR, nil, 0)
++        guard length > 0 else { return nil }
++        var buffer = [CChar](repeating: 0, count: length)
++        guard confstr(_CS_DARWIN_USER_CACHE_DIR, &buffer, length) > 0 else { return nil }
++        return String(cString: buffer)
++    }
++
+     /// How long an unhandled removal record stays worth acting on. A record only
+     /// waits when Purge cannot show it yet (onboarding, Full Disk Access), and a
+     /// review about an app removed more than a week ago would read as a bug.
 ```
 
-**File**: `PurgeTests/AppleIntelligenceModelRouteTests.swift` (added, +173/-0)
+---
+
+### Incident Patch 2: `27ef28bd` (2026-11-27)
+**Commit Message**: fix: name ledger files by the Gregorian year (#461) (#466)
+
+* fix: name ledger files by the Gregorian year (#461)
+
+The ledger used Calendar.current for its file names, the History import
+check and the year totals. On a Mac set to the Islamic calendar a clean
+went to 1448.jsonl, and the import looked in 1447 to 1449, found nothing,
+and copied all of History in a second time.
+
+The store and CleanupYearTotals now take a time zone instead of a
+calendar and always count in a Gregorian calendar in that zone, so no
+caller can pass the user's calendar again.
+
+At launch the store merges files an older build named by another
+calendar. A file is stray when every clean in it is more than a year
+from its name in Gregorian terms; a one-year gap is a time-zone change
+and stays. Its cleans go into their Gregorian year file once each, and
+the file is deleted only after every id in it reads back from there.
+
+* fix: keep a stray file unless every clean in it is safely merged (#461)
+
+Review fixes for the stray calendar-year merge.
+
+- A History import in a Gregorian file no longer counts as holding a
+  clean whose own line is in a stray file. The own line is copied, and
+  loadYear and the year totals k
+
+**File**: `PurgeTests/CleanupLedgerTests.swift` (modified, +243/-4)
 ```diff
-@@ -0,0 +1,173 @@
+@@ -13,6 +13,15 @@ struct CleanupLedgerTests {
+         return calendar
+     }
+ 
++    /// What the ledger is handed as the user's calendar in these tests. A Mac on
++    /// the Islamic calendar wrote `1448.jsonl` (#461), so every store and total
++    /// here fails if the ledger ever counts in the calendar it is given.
++    private static var islamicUTC: Calendar {
++        var calendar = Calendar(identifier: .islamicUmmAlQura)
++        calendar.timeZone = TimeZone(identifier: "UTC")!
++        return calendar
++    }
++
+     private static func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
+         utc.date(from: DateComponents(year: year, month: month, day: day, hour: 12))!
+     }
+@@ -21,7 +30,7 @@ struct CleanupLedgerTests {
+         CleanupLedgerStore(
+             directory: directory,
+             homePath: home,
+-            calendar: utc,
++            calendar: islamicUTC,
+             resolveBundleID: { ["company.thebrowser.dia": "Dia", "ru.keepcoder.Telegram": "Telegram"][$0] }
+         )
+     }
+@@ -391,6 +400,236 @@ struct CleanupLedgerTests {
+         #expect(store.sessions(inYear: 2026).isEmpty)
+     }
+ 
++    // MARK: - Gregorian years (#461)
++
++    private static func ledgerSession(
++        id: UUID = UUID(),
++        _ date: Date,
++        bytes: Int64 = 10,
++        removedDirectly: Int64 = 0,
++        imported: Bool = false
++    ) -> CleanupLedgerSession {
++        CleanupLedgerSession(
++            id: id,
++            date: date,
++            trigger: .manual,
++            source: .clean,
++            bytesMovedToTrash: bytes,
++            bytesRemovedDirectly: removedDirectly,
++            bytesReclaimedOnVolume: nil,
++            skippedForSafetyCount: 0,
++            failedCount: 0,
++            importedFromHistory: imported,
++            items: [CleanupLedgerItem(path: "~/.npm", bytes: bytes, label: "npm", movedToTrash: true)]
++        )
++    }
++
++    /// Writes ledger lines the way an older build did, under any file name.
++    private static func writeLedgerFile(
++        _ name: String,
++        _ sessions: [CleanupLedgerSession],
++        extraLines: [String] = [],
++        in directory: URL
++    ) throws {
++        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++        let encoder = JSONEncoder()
++        encoder.dateEncodingStrategy = .iso8601
++        var data = Data()
++        for session in sessions {
++            data.append(try encoder.encode(session))
++            data.append(UInt8(ascii: "\n"))
++        }
++        for line in extraLines {
++            data.append(Data(line.utf8))
++            data.append(UInt8(ascii: "\n"))
++        }
++        try data.write(to: directory.appendingPathComponent(name))
++    }
++
++    private static func jsonlFiles(in directory: URL) -> [String] {
++        ((try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? [])
++            .filter { $0.hasSuffix(".jsonl") }
++            .sorted()
++    }
++
++    /// A Mac on the Islamic calendar wrote `1447.jsonl` and `1448.jsonl` before
++    /// #461, and copied History into them. Launch moves every clean into the
++    /// Gregorian file once, then removes the stray files.
++    @Test
++    func strayCalendarFilesMergeIntoTheirGregorianYear() async throws {
++        let directory = Self.tempDirectory()
++        defer { try? FileManager.default.removeItem(at: directory) }
++
++        let inBoth = UUID()
++        let inHistory = UUID()
++        let onlyInLedger = UUID()
++        try Self.writeLedgerFile("1447.jsonl", [
++            Self.ledgerSession(id: inBoth, Self.date(2026, 5, 20)),
++            Self.ledgerSession(id: onlyInLedger, Self.date(2026, 6, 1), bytes: 30),
++        ], in: directory)
++        try Self.writeLedgerFile("1448.jsonl", [
++            Self.ledgerSession(id: inBoth, Self.date(2026, 5, 20)),
++            Self.ledgerSession(id: inHistory, Self.date(2026, 7, 1), bytes: 20),
++        ], in: directory)
++
++        let store = Self.makeStore(directory)
++        let history = [Self.historyEntry(id: inHistory, Self.date(2026, 7, 1), [("/Users/me/.npm", 20)])]
++        await store.reconcile(with: Self.legacy(history, lifetime: 60)).value
++
++        #expect(Self.jsonlFiles(in: directory) == ["2026.jsonl"])
++        let ids = store.sessions(inYear: 2026).map(\.id)
++        #expect(ids.count == 3)
++        #expect(Set(ids) == [inBoth, inHistory, onlyInLedger])
++        // The History clean kept the ledger's own line, not a second import.
++        #expect(store.sessions(inYear: 2026).allSatisfy { !$0.importedFromHistory })
++
++        await store.reconcile(with: Self.legacy(history, lifetime: 60)).value
++        #expect(store.sessions(inYear: 2026).count == 3)
++        #expect(await store.yearTotals(2026).bytesCleared == 60)
++    }
++
++    /// A clean filed under the next year after a time-zone change is not stray.
++    @Test
++    func neighbourYearFileIsNotStray() async throws {
++        let directory = Self.tempDirectory()
++        d
+```
+
+**File**: `purge/Models/CleanupLedger.swift` (modified, +43/-5)
+```diff
+@@ -1,5 +1,21 @@
+ import Foundation
+ 
++/// The calendar every ledger year, month and day is counted in (#461).
++///
++/// Always Gregorian, whatever calendar the Mac is set to. A Mac on the Islamic,
++/// Buddhist, Japanese, Persian or Hebrew calendar would otherwise file its cleans
++/// as `1448.jsonl` or `2569.jsonl` and split the year. Only the time zone is
++/// taken from the user's calendar, so a clean on New Year's Eve counts on the day
++/// the user saw it. Callers pass the user's calendar rather than a time zone, so
++/// tests can hand in an Islamic one and prove it is never used as is.
++nonisolated enum CleanupLedgerCalendar {
++    static func gregorian(from userCalendar: Calendar = .current) -> Calendar {
++        var calendar = Calendar(identifier: .gregorian)
++        calendar.timeZone = userCalendar.timeZone
++        return calendar
++    }
++}
++
+ /// Which part of Purge a clean came from. Stored with every ledger session so a
+ /// year's totals can be split by feature later.
+ nonisolated enum CleanupSource: String, Codable, Hashable, CaseIterable {
+@@ -57,6 +73,26 @@ nonisolated struct CleanupLedgerSession: Codable, Identifiable, Hashable {
+     let items: [CleanupLedgerItem]
+ 
+     var bytesCleared: Int64 { bytesMovedToTrash + bytesRemovedDirectly }
++
++    /// One line per clean, in the order first seen. When a clean has both its
++    /// own line and a History import of it, the own line wins: the import has no
++    /// direct-removal bytes, a guessed source, and labels derived from paths.
++    /// Both can exist after a stray calendar-year file is merged (#461).
++    nonisolated static func onePerClean(_ sessions: [CleanupLedgerSession]) -> [CleanupLedgerSession] {
++        var result: [CleanupLedgerSession] = []
++        var indexByID: [UUID: Int] = [:]
++        for session in sessions {
++            guard let index = indexByID[session.id] else {
++                indexByID[session.id] = result.count
++                result.append(session)
++                continue
++            }
++            if result[index].importedFromHistory, !session.importedFromHistory {
++                result[index] = session
++            }
++        }
++        return result
++    }
+ }
+ 
+ // MARK: - Baseline
+@@ -106,7 +142,8 @@ nonisolated struct CleanupLedgerBaseline: Codable, Equatable {
+     /// The untracked bytes that belong to `year`. Exact when the window sits in
+     /// one year, which is always true for 2026. A window that crosses a new year
+     /// is split by days and flagged as an estimate.
+-    func untrackedBytes(inYear year: Int, calendar: Calendar) -> (bytes: Int64, isEstimate: Bool) {
++    func untrackedBytes(inYear year: Int, calendar userCalendar: Calendar) -> (bytes: Int64, isEstimate: Bool) {
++        let calendar = CleanupLedgerCalendar.gregorian(from: userCalendar)
+         let window = untrackedWindow
+         guard untrackedBytes > 0,
+               let yearInterval = calendar.dateInterval(of: .year, for: calendar.date(
+@@ -232,6 +269,7 @@ nonisolated struct CleanupYearTotals: Equatable {
+         let bytes: Int64
+     }
+ 
++    /// A Gregorian year, whatever calendar the Mac uses (#461).
+     let year: Int
+     /// The first clean on record for the year. When imported history is the
+     /// oldest data, this is where the record starts, not January 1.
+@@ -276,8 +314,9 @@ nonisolated struct CleanupYearTotals: Equatable {
+         year: Int,
+         sessions: [CleanupLedgerSession],
+         baseline: CleanupLedgerBaseline? = nil,
+-        calendar: Calendar = .current
++        calendar userCalendar: Calendar = .current
+     ) -> CleanupYearTotals {
++        let calendar = CleanupLedgerCalendar.gregorian(from: userCalendar)
+         var totals = CleanupYearTotals(year: year)
+         if let baseline {
+             let untracked = baseline.untrackedBytes(inYear: year, calendar: calendar)
+@@ -290,9 +329,8 @@ nonisolated struct CleanupYearTotals: Equatable {
+ 
+         // A clean can sit in a neighbouring year's file when the time zone changed
+         // since it was written, so callers pass several files. Ids keep it single.
+-        var seenIDs = Set<UUID>()
+-        let ordered = sessions
+-            .filter { calendar.component(.year, from: $0.date) == year && seenIDs.insert($0.id).inserted }
++        let ordered = CleanupLedgerSession
++            .onePerClean(sessions.filter { calendar.component(.year, from: $0.date) == year })
+             .sorted { $0.date < $1.date }
+ 
+         for session in ordered {
+```
+
+**File**: `purge/Services/CleanupLedgerStore.swift` (modified, +127/-18)
+```diff
+@@ -1,7 +1,7 @@
+ import Foundation
+ 
+ /// The permanent record of every clean, one JSON line per clean in a file per
+-/// calendar year (`ledger/2026.jsonl`).
++/// Gregorian year (`ledger/2026.jsonl`), whatever calendar the Mac is set to.
+ ///
+ /// `CleanupHistoryStore` keeps only the last 100 cleans, which can be a few weeks
+ /// for a heavy user, so it cannot answer "what did this year add up to". The
+@@ -31,12 +31,14 @@ final class CleanupLedgerStore {
+     init(
+         directory: URL,
+         homePath: String = FileManager.default.homeDirectoryForCurrentUser.path,
+-        calendar: Calendar = .current,
++        calendar userCalendar: Calendar = .current,
+         resolveBundleID: @escaping @Sendable (String) -> String? = { appDisplayName(forBundleID: $0) }
+     ) {
+         self.directory = directory
+         self.homePath = homePath
+-        self.calendar = calendar
++        // Never `Calendar.current`: on the Islamic calendar that named the file
++        // `1448.jsonl` and imported all of History into it a second time (#461).
++        self.calendar = CleanupLedgerCalendar.gregorian(from: userCalendar)
+         self.resolveBundleID = resolveBundleID
+     }
+ 
+@@ -98,11 +100,12 @@ final class CleanupLedgerStore {
+         var now = Date()
+     }
+ 
+-    /// Run at every launch. The first time, saves the baseline. Every time, copies
+-    /// in History cleans the ledger lacks: all of them on first run, and after
+-    /// that only cleans an older version made following a downgrade, or a ledger
+-    /// write that failed. History lines share their id with the ledger, so nothing
+-    /// is counted twice. Reading and naming run off the main thread.
++    /// Run at every launch. The first time, saves the baseline. Every time, moves
++    /// cleans out of files an older build named by the Mac's own calendar, then
++    /// copies in History cleans the ledger lacks: all of them on first run, and
++    /// after that only cleans an older version made following a downgrade, or a
++    /// ledger write that failed. History lines share their id with the ledger, so
++    /// nothing is counted twice. Reading and naming run off the main thread.
+     @discardableResult
+     func reconcile(with legacy: LegacyRecord) -> Task<Void, Never> {
+         captureBaselineIfNeeded(legacy)
+@@ -116,10 +119,21 @@ final class CleanupLedgerStore {
+         let startGeneration = generation
+         let task = Task { [weak self] in
+             await previous?.value
++            let strays = await Self.strayFiles(in: directory, calendar: calendar)
++            guard let self, self.generation == startGeneration else { return }
++            if !strays.files.isEmpty {
++                self.append(strays.missing)
++                let merged = await Self.filesFullyMerged(strays.files, directory: directory, calendar: calendar)
++                guard self.generation == startGeneration else { return }
++                for file in merged {
++                    try? FileManager.default.removeItem(at: file)
++                }
++            }
++
+             let missing = await Self.sessionsMissing(
+                 from: snapshot, directory: directory, calendar: calendar, homePath: homePath, resolve: resolve
+             )
+-            guard let self, self.generation == startGeneration else { return }
++            guard self.generation == startGeneration else { return }
+             self.append(missing)
+         }
+         pendingReconcile = task
+@@ -241,11 +255,7 @@ final class CleanupLedgerStore {
+         let candidates = snapshot.filter { $0.belongsInLedger && !$0.items.isEmpty }
+         guard !candidates.isEmpty else { return [] }
+ 
+-        let years = Set(candidates.flatMap { entry -> [Int] in
+-            let year = calendar.component(.year, from: entry.date)
+-            return [year - 1, year, year + 1]
+-        })
+-        let known = Set(years.flatMap { loadSessions(fileURL(forYear: $0, in: directory)) }.map(\.id))
++        let known = Set(gregorianSessions(near: candidates.map(\.date), directory: directory, calendar: calendar).map(\.id))
+ 
+         // One lookup per bundle ID: History repeats the same folders clean after clean.
+         var names: [String: String?] = [:]
+@@ -262,6 +272,104 @@ final class CleanupLedgerStore {
+             .map { importedSession($0, homePath: homePath, resolve: cachedResolve) }
+     }
+ 
++    /// Every line in the year files that could hold a clean dated `dates`: each
++    /// date's year and the years either side, for time-zone changes.
++    nonisolated private static func gregorianSessions(
++        near dates: [Date],
++        directory: URL,
++        calendar: Calendar
++    ) -> [CleanupLedgerSession] {
++        let years = Set(dates.flatMap { date -> [Int] in
++            let year = calendar.component(.year, from: date)
++            return [year - 1, year, year + 1]
++        })
++        return years.flatMap { loadSessions(fileURL(forYear: $0, in: directory)) }
++    }
++
++    // MARK: - Files named b
+```
+
+---
+
+### Incident Patch 3: `b0703385` (2026-11-28)
+**Commit Message**: feat: find Xcode build folders outside DerivedData (#480) (#482)
+
+* feat: find Xcode build folders outside DerivedData (#480)
+
+xcodebuild -derivedDataPath puts build files wherever it is told, and Purge
+only looked in ~/Library/Developer/Xcode/DerivedData. On the Mac this was
+built on, ~/Developer held 113 such folders, about 88 GB.
+
+A folder is known by what is inside it, never by its name: Xcode's
+info.plist with an absolute WorkspacePath, real Build and Logs folders, and
+no name Xcode doesn't make. A folder holding a log or anything else someone
+put there is not offered. The walk covers the folders Dev Projects walks,
+three levels down, never follows a link, and skips hidden folders, bundles,
+archives, a project's own build output and ~/Library.
+
+Each folder is its own Check First row in Dev Tools, named after the folder,
+with the project it was built from and the date Xcode last used it. A row
+whose project is gone says so. A folder a process has open, or a LaunchAgent
+starts a program from, is left off the list, and FileDeleter checks both
+again right before the move. evaluate allows a marked folder below home and
+outside ~/Library, with every link resolved.
+
+On this Mac the s
+
+**File**: `.github/workflows/site-safety-page.yml` (modified, +2/-0)
+```diff
+@@ -22,6 +22,7 @@ on:
+       - purge/Services/CursorAgentLeftoverScanPolicy.swift
+       - purge/Services/AgentWorktreeScanPolicy.swift
+       - purge/Services/GoModuleCacheScanPolicy.swift
++      - purge/Services/XcodeBuildFolderScanPolicy.swift
+       - purge/PrivilegedHelper/MacOSInstallLeftovers.swift
+       - purge/Resources/explanations.json
+       - purge/Models/ProjectArtifactCatalog.swift
+@@ -43,6 +44,7 @@ on:
+       - purge/Services/CursorAgentLeftoverScanPolicy.swift
+       - purge/Services/AgentWorktreeScanPolicy.swift
+       - purge/Services/GoModuleCacheScanPolicy.swift
++      - purge/Services/XcodeBuildFolderScanPolicy.swift
+       - purge/PrivilegedHelper/MacOSInstallLeftovers.swift
+       - purge/Resources/explanations.json
+       - purge/Models/ProjectArtifactCatalog.swift
+```
+
+**File**: `PurgeTests/XcodeBuildFolderGroupTests.swift` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
 +import Foundation
 +import Testing
 +@testable import Purge
 +
-+/// The asset worker sends each request through `AppleIntelligenceModelRoute`
-+/// (#343). A reset names the model sets to release, so what matters here is
-+/// that a request is repeated only after a refused or dropped connection,
-+/// only once, and only through the second service.
-+@Suite("A refused Apple Intelligence request goes once through the second service, and nothing else is sent again")
-+struct AppleIntelligenceModelRouteTests {
-+    private typealias Route = AppleIntelligenceModelRoute
++/// The Xcode build folders card in Dev Tools (#480): its parts, the state of
++/// each checkbox, and what a click ticks.
++@Suite("Xcode build folders card")
++struct XcodeBuildFolderGroupTests {
++    private typealias Group = XcodeBuildFolderGroup
 +
-+    /// Stands in for the worker's own refusals and its timeout, which are
-+    /// Swift errors.
-+    private struct WorkerRefusal: Error {}
-+
-+    /// Plays one outcome per try, on a clock that only the tries move.
-+    private final class Tries {
-+        struct Outcome {
-+            var error: Error?
-+            var seconds: TimeInterval = 0
-+        }
-+
-+        private(set) var services: [String] = []
-+        private(set) var timeouts: [TimeInterval] = []
-+        private var clock = Date(timeIntervalSinceReferenceDate: 0)
-+        private var outcomes: [Outcome]
-+
-+        init(_ outcomes: [Outcome]) { self.outcomes = outcomes }
-+
-+        /// The error the route threw, or nil when the request went through.
-+        func send(timeout: TimeInterval) -> Error? {
-+            do {
-+                try Route.send(timeout: timeout, now: { self.clock }) { service, timeout in
-+                    self.services.append(service)
-+                    self.timeouts.append(timeout)
-+                    let outcome = self.outcomes.isEmpty ? Outcome() : self.outcomes.removeFirst()
-+                    self.clock = self.clock.addingTimeInterval(outcome.seconds)
-+                    if let error = outcome.error { throw error }
-+                }
-+                return nil
-+            } catch {
-+                return error
-+            }
-+        }
++    private func member(
++        _ id: String, _ part: Group.Part, selected: Bool = false, bytes: Int64 = 100
++    ) -> Group.Member {
++        Group.Member(id: id, bytes: bytes, isSelected: selected, part: part)
 +    }
 +
-+    private func connectionError(_ code: Int) -> NSError {
-+        NSError(domain: NSCocoaErrorDomain, code: code)
++    @Test("no folders, no card")
++    func emptyIsNil() {
++        #expect(Group(members: []) == nil)
 +    }
 +
-+    private var lockReply: NSError {
-+        NSError(domain: "com.apple.UnifiedAssetFramework", code: -1,
-+                userInfo: [NSLocalizedDescriptionKey: "Could not eliminate as there are current locks"])
++    @Test("parts hold their folders, gone first, and empty parts are left out")
++    func partsSplitByProject() throws {
++        let group = try #require(Group(members: [
++            member("a", .projectHere, bytes: 300),
++            member("b", .projectGone, bytes: 200),
++            member("c", .projectHere, bytes: 100),
++        ]))
++        #expect(group.parts == [.projectGone, .projectHere])
++        #expect(group.members(in: .projectGone).map(\.id) == ["b"])
++        #expect(group.members(in: .projectHere).map(\.id) == ["a", "c"])
++        #expect(group.bytes == 600)
++        #expect(group.bytes(in: .projectHere) == 400)
++
++        let onlyHere = try #require(Group(members: [member("a", .projectHere)]))
++        #expect(onlyHere.parts == [.projectHere])
 +    }
 +
-+    /// The names are Apple's. A change here is a change to where a release goes.
-+    @Test func theTwoServicesAreApplesAssetServices() {
-+        #expect(Route.subscriptionService == "com.apple.siri.uaf.subscription.service")
-+        #expect(Route.forwardingService == "com.apple.siri.uaf.service")
++    @Test("the card's checkbox reads every folder, a part's only its own")
++    func triStates() throws {
++        let group = try #require(Group(members: [
++            member("gone1", .projectGone, selected: true),
++            member("gone2", .projectGone, selected: true),
++            member("here", .projectHere),
++        ]))
++        #expect(group.state == .mixed)
++        #expect(group.state(in: .projectGone) == .all)
++        #expect(group.state(in: .projectHere) == .none)
 +    }
 +
-+    /// macOS 26 and 27.0 to 27.2: the first service takes the request, and
-+    /// the second is never asked.
-+    @Test func aRequestTheFirstServiceTakesGoesOutOnce() {
-+        let tries = Tries([.init()])
-+        #expect(tries.send(timeout: 120) == nil)
-+        #expect(tries.services == [Route.subscriptionService])
-+        #expect(tries.timeouts == [120])
++    @Test("a part's checkbox ticks only that part, and clears it once all are ticked")
++    func partToggleStaysInPart() throws {
++        let none = try #require(Group(members: [
++            member("gone1", .projectGone),
++            member("gone2", .projectGone, selected: true),
++            member("here", .projectHere),
++        ]))
++        #expect(none.toggled(part: .projectGone) == Group.Change(select: ["gone1"]))
++
++        let all = try #require(Group(members: [
++            member("gone1", .projectGone, selected: true),
++            member("here", .projectHere),
++        ]))
++        #expect(all.toggled(part: .projectGone) == Group.Change(deselect: ["gone1"]))
 +    }
 +
-+    /// 4097 is what macOS 27.3 answers Purge with, and 4099 is a service that
-+    /// could not be reached.
-+    @Test(arguments: [NSXPCConnectionInterrupted, NSXPCConnectionInvalid])
-+    func aRefusedOrDroppedConnectionGoesOnceThroughTheSecondService(code: Int) {
-+        let tries = Tries([.init(error: connectionError(code)), .init()])
-+        #expect(tries.send(timeout: 120) == nil)
-+        #expect(tries.services == [Route.subscriptionService, Route.forwardingService])
-+    }
++    @Test("the card's checkbox ticks every folder, then clears them all")
++    func cardToggle() throws {
++        let mixed = try #require(Group(members: [
++            member("gone", .projectGone, selected: true),
++            member("here", .projectHere),
++        ]))
++        #expect(mixed.toggled() == Group.Change(select: ["here"]))
 +
-+    /// The second service is the last one. Its failure keeps its own domain
-+    /// and code and carries the first refusal for the details.
-+    @Test func nothingIsSentAThirdTime() throws {
-+        let tries = Tries([
-+            .init(error: connectionError(NSXPCConnectionInterrupted)),
-+            .init(error: connectionError(NSXPCConnectionInvalid)),
-+            .init(),
-+        ])
-+        let failure = try #require(tries.send(timeout: 120) as? Route.SecondTryFailure)
-+        #expect(tries.services == [Route.subscriptionService, Route.forwardingService])
-+        #expect(failure.firstTry
-+            == "com.apple.siri.uaf.subscription.service refused the connection first (NSCocoaErrorDomain 4097)")
-+        let reported = failure.withFirstTry
-+        #expect(reported.domain == NSCocoaErrorDomain)
-+        #expect(reported.code == NSXPCConnectionInvalid)
-+        #expect(reported.userInfo[Route.firstTryKey] as? String == failure.firstTry)
-+    }
-+
-+    /// An error reply is the service's answer to this request. The lock reply
-+    /// is the one Purge reads, and a second service would only repeat it.
-+    @Test func theServicesOwnAnswerIsNeverSentAgain() throws {
-+        let tries = Tries([.init(error: lockReply), .init()])
-+        let error = try #require(tries.send(timeout: 120)) as NSError
-+        #expect(tries.services == [Route.subscriptionService])
-+        #expect(error.domain == "com.apple.UnifiedAssetFramework")
-+        #expect(error.code == -1)
-+    }
-+
-+ 
-```
-
-**File**: `PurgeTests/AppleIntelligenceModelStoreTests.swift` (modified, +29/-0)
-```diff
-@@ -535,6 +535,35 @@ struct AppleIntelligenceModelStoreTests {
-         #expect(fine.result["assetType"] as? String == "x")
-     }
- 
-+    /// From macOS 27.3 the worker sends a refused request once more through
-+    /// siriknowledged. When that fails too, the reply carries the second
-+    /// error's domain and code and names the first try somewhere in its text,
-+    /// so the row and the lock check read the service's own answer and the
-+    /// details include the first try.
-+    @Test func aReplyAfterTheSecondServiceReadsAsThatServicesAnswer() {
-+        let firstTry = "PurgeFirstTry: com.apple.siri.uaf.subscription.service refused the connection first (NSCocoaErrorDomain 4097)"
-+        let locked = AppleIntelligenceWorker.outcome(fromReply: [
-+            "ok": false,
-+            "error": "com.apple.UnifiedAssetFramework -1: Could not eliminate as there are current locks; \(firstTry)",
-+            "errorDomain": "com.apple.UnifiedAssetFramework",
-+            "errorCode": -1,
-+            "errorSummary": "com.apple.UnifiedAssetFramework -1: Could not eliminate as there are current locks",
-+        ])
-+        #expect(!locked.isConnectionDrop)
-+        #expect(locked.problem == "com.apple.UnifiedAssetFramework -1: Could not eliminate as there are current locks")
-+        #expect(locked.detailLine(op: "reset", subject: "a").contains(firstTry))
-+
-+        let refusedTwice = AppleIntelligenceWorker.outcome(fromReply: [
-+            "ok": false,
-+            "error": "NSCocoaErrorDomain 4099: x; \(firstTry)",
-+            "errorDomain": NSCocoaErrorDomain,
-+            "errorCode": 4099,
-+            "errorSummary": "NSCocoaErrorDomain 4099: x",
-+        ])
-+        #expect(refusedTwice.isConnectionDrop)
-+        #expect(refusedTwice.problem == String(localized: "macOS's asset service couldn't be reached"))
-+    }
-+
-     /// The row has room for one short reason. The three ways the connection to
-     /// the service fails get plain words; any other error keeps its own first
-     /// part and drops the userInfo, which is in the details.
-```
-
-**File**: `SECURITY.md` (modified, +4/-0)
-```diff
-@@ -143,6 +143,10 @@ and the one change it makes that outlasts the app:
-   it to release the model sets, the other asks for them back. They run in a
-   separate helper, `io.getpurge.assetworker`, started once per call and gone
-   after it, so a change in a future macOS crashes that helper and not Purge.
-+  When that service refuses or drops the connection, the helper sends the
-+  same request once more through Apple's `com.apple.siri.uaf.service`, which
-+  passes it on. From macOS 27.3 the first service refuses every app Apple
-+  didn't sign, so there each request takes the second route.
-   Purge checks that macOS still names each set as expected before sending
-   anything, and never sends a release with an empty list, which macOS would
-   read as every asset on the Mac.
-```
-
-**File**: `purge.xcodeproj/project.pbxproj` (modified, +4/-0)
-```diff
-@@ -26,6 +26,7 @@
- 		957945A658563B63C6ADC1D7 /* HelperSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A21D7856EC3D4A4B450ABCB /* HelperSupport.swift */; };
- 		AA10C0DE0001000000000005 /* PurgeAssetWorkerMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA10C0DE0001000000000002 /* PurgeAssetWorkerMain.swift */; };
- 		AA10C0DE0001000000000006 /* UnifiedAssetCalls.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA10C0DE0001000000000003 /* UnifiedAssetCalls.swift */; };
-+		AA10C0DE0001000000000020 /* AppleIntelligenceModelRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA10C0DE0001000000000021 /* AppleIntelligenceModelRoute.swift */; };
- 		AA10C0DE0001000000000007 /* io.getpurge.assetworker in Embed Asset Worker */ = {isa = PBXBuildFile; fileRef = AA10C0DE0001000000000001 /* io.getpurge.assetworker */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
- 		AB099A00000000000000B001 /* AppFolders.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB099A00000000000000F001 /* AppFolders.swift */; };
- 		AB127A00000000000000B001 /* MacOSInstallLeftovers.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB127A00000000000000F001 /* MacOSInstallLeftovers.swift */; };
-@@ -142,6 +143,7 @@
- 		AA10C0DE0001000000000002 /* PurgeAssetWorkerMain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PurgeAssetWorkerMain.swift; sourceTree = "<group>"; };
- 		AA10C0DE0001000000000003 /* UnifiedAssetCalls.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UnifiedAssetCalls.swift; sourceTree = "<group>"; };
- 		AA10C0DE0001000000000004 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-+		AA10C0DE0001000000000021 /* AppleIntelligenceModelRoute.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppleIntelligenceModelRoute.swift; path = purge/Services/AppleIntelligenceModelRoute.swift; sourceTree = SOURCE_ROOT; };
- 		AB099A00000000000000F001 /* AppFolders.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppFolders.swift; path = purge/Services/AppFolders.swift; sourceTree = SOURCE_ROOT; };
- 		AB127A00000000000000F001 /* MacOSInstallLeftovers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MacOSInstallLeftovers.swift; path = purge/PrivilegedHelper/MacOSInstallLeftovers.swift; sourceTree = "<group>"; };
- 		AB143A00000000000000F001 /* AppBundleReach.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppBundleReach.swift; path = purge/Services/AppBundleReach.swift; sourceTree = SOURCE_ROOT; };
-@@ -294,6 +296,7 @@
- 			children = (
- 				AA10C0DE0001000000000002 /* PurgeAssetWorkerMain.swift */,
- 				AA10C0DE0001000000000003 /* UnifiedAssetCalls.swift */,
-+				AA10C0DE0001000000000021 /* AppleIntelligenceModelRoute.swift */,
- 				AA10C0DE0001000000000004 /* Info.plist */,
- 			);
- 			path = PurgeAssetWorker;
-@@ -533,6 +536,7 @@
- 			files = (
- 				AA10C0DE0001000000000005 /* PurgeAssetWorkerMain.swift in Sources */,
- 				AA10C0DE0001000000000006 /* UnifiedAssetCalls.swift in Sources */,
-+				AA10C0DE0001000000000020 /* AppleIntelligenceModelRoute.swift in Sources */,
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
-```
-
-**File**: `purge/Services/AppleIntelligenceModelRoute.swift` (added, +90/-0)
-```diff
-@@ -0,0 +1,90 @@
-+import Foundation
-+
-+/// Which of Apple's two asset services a request for the Apple Intelligence
-+/// models goes to, and when it is sent a second time (#343).
-+///
-+/// From macOS 27.3 the subscription service takes connections only from
-+/// clients Apple signed and drops Purge's. siriknowledged's service has the
-+/// same interface and passes `operationWithConfig:` on unchanged, so a
-+/// refused request goes out once more through it. Found by pdfux and shipped
-+/// first by RemoveMacAI (github.com/omlahore/RemoveMacAI, MIT, its issue 123).
-+/// On macOS 27.0 siriknowledged logs each request as "proxying to
-+/// subscription service", and the subscription service then logs the same
-+/// subscriber and names it was sent.
-+///
-+/// The second try is not limited to 27.3. On any macOS it follows a refused
-+/// or dropped first connection, and it sends the same request, so it can
-+/// never name more than the first try did.
-+///
-+/// The rule is kept here, apart from the private calls in `PurgeAssetWorker/`,
-+/// so the unit tests can run it. The asset worker compiles this file too, so
-+/// it uses Foundation only.
-+nonisolated enum AppleIntelligenceModelRoute {
-+    /// assetsubscriptiond's service, which does the work.
-+    static let subscriptionService = "com.apple.siri.uaf.subscription.service"
-+    /// siriknowledged's service, which passes each operation on to `subscriptionService`.
-+    static let forwardingService = "com.apple.siri.uaf.service"
-+
-+    /// A second try is not started with less time left than this.
-+    static let leastSecondsForSecondTry: TimeInterval = 1
-+
-+    /// The userInfo key that carries the first refusal on a second failure.
-+    static let firstTryKey = "PurgeFirstTry"
-+
-+    /// Both services failed. `error` is the second service's and `firstTry`
-+    /// says how the first refused.
-+    nonisolated struct SecondTryFailure: Error {
-+        let error: Error
-+        let firstTry: String
-+
-+        /// The second error with its own domain and code, which Purge reads,
-+        /// and the first try in its userInfo for the details.
-+        var withFirstTry: NSError {
-+            let second = error as NSError
-+            var userInfo = second.userInfo
-+            userInfo[AppleIntelligenceModelRoute.firstTryKey] = firstTry
-+            return NSError(domain: second.domain, code: second.code, userInfo: userInfo)
-+        }
-+    }
-+
-+    /// Whether `error` says the connection was dropped or never made, rather
-+    /// than the service answering or the wait running out. The worker's own
-+    /// refusals and its timeout are Swift errors, which are never in
-+    /// `NSCocoaErrorDomain`.
-+    static func isRefusedConnection(_ error: Error) -> Bool {
-+        let nsError = error as NSError
-+        return nsError.domain == NSCocoaErrorDomain
-+            && (nsError.code == NSXPCConnectionInterrupted || nsError.code == NSXPCConnectionInvalid)
-+    }
-+
-+    /// Runs `attempt` on the subscription service. When that connection is
-+    /// refused or dropped, runs it once more on the forwarding service with
-+    /// the time that is left, and never a third time.
-+    ///
-+    /// Both tries share `timeout`, so the wait is no longer than one try's.
-+    /// An error reply is the service's own answer and is not sent again. A
-+    /// timeout is not sent again either, because the request may still be
-+    /// running. A dropped connection can also mean the request ran. It is
-+    /// sent again all the same, because a reset, an unsubscribe and a
-+    /// subscribe are each safe to repeat.
-+    ///
-+    /// Throws the first error when there is no second try, and a
-+    /// `SecondTryFailure` when the second try fails too.
-+    static func send(timeout: TimeInterval, now: () -> Date = { Date() },
-+                     attempt: (_ service: String, _ timeout: TimeInterval) throws -> Void) throws {
-+        let deadline = now().addingTimeInterval(timeout)
-+        do {
-+            try attempt(subscriptionService, timeout)
-+        } catch {
-+            let remaining = deadline.timeIntervalSince(now())
-+            guard isRefusedConnection(error), remaining >= leastSecondsForSecondTry else { throw error }
-+            let refused = error as NSError
-+            let firstTry = "\(subscriptionService) refused the connection first (\(refused.domain) \(refused.code))"
-+            do {
-+                try attempt(forwardingService, remaining)
-+            } catch {
-+                throw SecondTryFailure(error: error, firstTry: firstTry)
-+            }
-+        }
++        let all = try #require(Group(members: [
++            member("gone", .projectGone, selected: true),
++            member("here", .projectHere, selected: true),
++        ]))
++        #expect(all.toggled() == Group.Change(deselect: ["gone", "here"]))
 +    }
 +}
 ```
 
----
-
-### Incident Patch 2: `61e8c011` (2026-11-20)
-**Commit Message**: fix: refuse shape-matched cache rows reached through a link (#424) (#425)
-
-* fix: refuse shape-matched cache rows reached through a link (#424)
-
-Nine rules in DeletionSafetyPolicy.evaluate allow a path by its shape and
-have no allowlist entry, so the link check from #422 did not cover them:
-Application Support caches, Chromium caches in ~/.gemini, container
-caches, Telegram media, gem downloads, unfinished downloads, editor
-workspace storage, old CLI versions and Gradle leftovers. With an app's
-Crashpad folder a link to ~/Documents, the row named Crashpad/completed
-and the move took ~/Documents/completed.
-
-shapeLinkRefusesDeletion refuses such a path when the folder its rule
-names, or any folder above the path up to home, is a link. It is the #422
-rule with the named folder in place of the entry. isOfferedForCleanup
-asks it before its saved answers, so the scan drops the row and
-FileDeleter refuses the move.
-
-The links macOS makes in an app container are not on the way to
-Data/Library/Caches, so a Mac with no link of the user's own is offered
-what it was. Telegram's media folder is emptied entry by entry, so it is
-read itself.
-
-Cost per row in a Release build: 0.24 to 0.40 µs on th
-
-**File**: `CLAUDE.md` (modified, +2/-1)
+**File**: `PurgeTests/XcodeBuildFolderTests.swift` (added, +579/-0)
 ```diff
-@@ -48,7 +48,8 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
-   - `.unknown` is "Not Sure". It never appears in scan results, but the delete confirmation sheets can still list it.
- - Mark a path `.safe` only when it holds nothing but data its app rebuilds by itself. If it can hold settings, installed tools, keys, history, databases, projects, or offline downloads, it is `.medium` or not offered at all.
- - Every cache and Dev Tools removal goes through `DeletionSafetyPolicy.evaluate(_:)`. Never add a delete path that skips it.
--  - The allowlist compares path text, so `isOfferedForCleanup` also asks `DeletionSafetyPolicy.allowlistLinkRefusesDeletion` (#420, #422). A path in an allowlist entry is refused when the entry, or any folder above the path up to home, is a link, even a link to another drive. A link below that moves to the Trash as a link, except a folder emptied entry by entry (`~/Library/Logs/DiagnosticReports`), which is refused when it is a link itself. A simulator device is left alone, because `simctl` removes it by its UDID. A new entry is covered when it is added. The rules in `evaluate` that match by shape, like container caches, have no such check. `AllowlistLinkTests` in `PurgeTests/AllowlistAuditTests.swift` checks each case.
-+  - The allowlist compares path text, so `isOfferedForCleanup` also asks `DeletionSafetyPolicy.allowlistLinkRefusesDeletion` (#420, #422). A path in an allowlist entry is refused when the entry, or any folder above the path up to home, is a link, even a link to another drive. A link below that moves to the Trash as a link, except a folder emptied entry by entry (`~/Library/Logs/DiagnosticReports`), which is refused when it is a link itself. A simulator device is left alone, because `simctl` removes it by its UDID. A new entry is covered when it is added. `AllowlistLinkTests` in `PurgeTests/AllowlistAuditTests.swift` checks each case.
-+  - Nine rules in `evaluate` allow a path by its shape and have no entry: Application Support caches, Chromium caches outside it, container caches, Telegram media, gem downloads, unfinished downloads, editor workspace storage, old CLI versions and Gradle leftovers. `isOfferedForCleanup` asks `DeletionSafetyPolicy.shapeLinkRefusesDeletion` for them (#424). The rule is the same, with the folder the shape names in place of the entry (`shapeMatchedFolder`): the cache folder, a container's `Data/Library/Caches`, Telegram's `media`, a gem `cache` folder, or the entry itself. The links macOS makes in an app container are not on the way to `Caches`, so they refuse nothing. A new shape rule, or a new shape in an old one, needs a row in `shapeMatchedFolder` and in `ShapeLinkTests`. The shape rules outside home (old browser frameworks, macOS installers, the clang module cache) and the project rules, which follow #190, have no such check.
-   - Items the user picks one by one have their own gate instead, because they are the user's own files and `evaluate` refuses those by design. Large Files, AI models, the uninstaller, and command-line tools go through `FileDeleter.deleteUserSelectedFiles`, which checks `LargeFileScanPolicy`, `AIModelScanPolicy`, `AppUninstallScanPolicy`, and `CommandLineToolScanPolicy`. Those gates are deletion-safety code too. They never feed Clean Safe Items or scheduled cleans.
-   - Folders the user adds in Settings for Large Files and Dev Projects (#318, `ScanFolders`) follow `AppFolders.refusal(forPicked:)`, except that a whole drive may be added when it holds no `System`, `Users`, `Backups.backupdb` or APFS Time Machine backup. Only local disks count (`AppFolders.isOnLocalDisk`), so never a network share or a macFUSE mount. They widen two gates and nothing else: `LargeFileScanPolicy.isEligibleForDeletion`, which reads the list from disk at delete time and also needs the file on a local disk, and the catalog rule in `isWhitelistedProjectArtifactPath`, which reads `ScanFolders.snapshot`, refreshed at each project scan and at the start of `FileDeleter.deleteItems`. The name-only rule and agent worktrees stay home only. Below an added folder, both walks and both gates skip a copy of a Mac, a home folder (`Library` beside `Desktop`, `Documents` or `Downloads`) or a Time Machine backup, and a folder another sync service keeps (`ScanFolders.isOffLimits`); the project rule also refuses a `Library` folder or a bundle between the added folder and the project, and the project walk never enters a bundle. A pick in or above another sync service's folder is refused like iCloud Drive. Projects in a folder added outside the home folder are Check First (`ProjectCheckFirstReason.addedFolder`), judged by real path too, so a home folder linked onto an added drive counts, `countsAsSafeCleanup` refuses them even when overridden to Safe, and `manualSafeCleanupCandidates` drops any path inside such a saved folder, plugged in or not, so Clean Safe Items and scheduled cleans never reach them. A folder added insid
-```
-
-**File**: `PurgeTests/AllowlistAuditTests.swift` (modified, +495/-0)
-```diff
-@@ -1741,6 +1741,501 @@ struct AllowlistLinkTests {
-     }
- }
- 
-+// MARK: - Shape-matched rows reached through a link (#424)
+@@ -0,0 +1,579 @@
++import Foundation
++import Testing
++@testable import Purge
 +
-+/// The rules in `evaluate` that allow a path by its shape compare text, like
-+/// the allowlist. With an app's `Crashpad` folder a link to `~/Documents`, a
-+/// move would take `~/Documents/completed`, so only
-+/// `shapeLinkRefusesDeletion` catches it. Every test builds its own home.
-+@Suite("Shape-matched rows reached through a link (#424)")
-+struct ShapeLinkTests {
-+    private static let appSupport = "Library/Application Support"
-+    private static let container = "Library/Containers/com.example.app/Data/Library/Caches"
-+    private static let telegram = CacheDiscoveryPaths.telegramGroupContainerRelative
-+    private static let profile = DeletionSafetyPolicy.chromiumUserDataStores[0].relative
-+    private static let workerVersions = "\(DeletionSafetyPolicy.cursorAgentWorkerCLI)/.local/share/cursor-agent/versions"
++/// Xcode build folders outside DerivedData (#480). Every fixture is a
++/// throwaway home folder, laid out as `xcodebuild -derivedDataPath` lays one out.
++private enum Fixture {
++    typealias Policy = XcodeBuildFolderScanPolicy
 +
-+    /// One path per shape a rule allows, relative to home, with the folder the
-+    /// rule names for it. `readsDisk` marks the two rules that also look at
-+    /// what is in the folder, so their text can't be asked without one.
-+    private static let rows: [(row: String, folder: String, readsDisk: Bool)] = [
-+        ("\(appSupport)/Foo/Cache", "\(appSupport)/Foo/Cache", true),
-+        ("\(appSupport)/Foo/Code Cache", "\(appSupport)/Foo/Code Cache", true),
-+        ("\(appSupport)/Foo/Crashpad/completed", "\(appSupport)/Foo/Crashpad/completed", true),
-+        ("\(appSupport)/Foo/web/Crashpad/pending", "\(appSupport)/Foo/web/Crashpad/pending", true),
-+        ("\(appSupport)/Foo/User Data/GPUCache", "\(appSupport)/Foo/User Data/GPUCache", true),
-+        ("\(appSupport)/Foo/User Data/Default/Code Cache", "\(appSupport)/Foo/User Data/Default/Code Cache", true),
-+        ("\(appSupport)/Google/Chrome Beta/Default/Cache", "\(appSupport)/Google/Chrome Beta/Default/Cache", true),
-+        ("\(profile)/GPUCache", "\(profile)/GPUCache", true),
-+        ("\(profile)/GPUCache/data_0", "\(profile)/GPUCache", true),
-+        ("\(profile)/Default/Cache", "\(profile)/Default/Cache", true),
-+        ("\(profile)/Default/Cache/Cache_Data/f_0001", "\(profile)/Default/Cache", true),
-+        (container, container, false),
-+        ("\(container)/com.example.app", container, false),
-+        ("\(container)/com.example.app/fsCachedData/a", container, false),
-+        ("\(telegram)/stable/account-1/postbox/media", "\(telegram)/stable/account-1/postbox/media", false),
-+        ("\(telegram)/stable/account-1/postbox/media/photo.jpg", "\(telegram)/stable/account-1/postbox/media", false),
-+        ("\(telegram)/account-2/postbox/media/a/b", "\(telegram)/account-2/postbox/media", false),
-+        (".gem/ruby/3.3.0/cache", ".gem/ruby/3.3.0/cache", false),
-+        (".gem/ruby/3.3.0/cache/rake-13.0.6.gem", ".gem/ruby/3.3.0/cache", false),
-+        ("Downloads/movie.mkv.crdownload", "Downloads/movie.mkv.crdownload", false),
-+        ("Downloads/archive.zip.part", "Downloads/archive.zip.part", false),
-+        ("Downloads/Big.dmg.download", "Downloads/Big.dmg.download", false),
-+        ("Downloads/Big.dmg.download/Info.plist", "Downloads/Big.dmg.download", false),
-+        ("\(appSupport)/Code/User/workspaceStorage/0a1b2c3d", "\(appSupport)/Code/User/workspaceStorage/0a1b2c3d", false),
-+        ("\(appSupport)/Cursor/User/workspaceStorage/4e5f6a7b", "\(appSupport)/Cursor/User/workspaceStorage/4e5f6a7b", false),
-+        (".local/share/claude/versions/2.0.1", ".local/share/claude/versions/2.0.1", false),
-+        (".local/share/cursor-agent/versions/2026.01.02-abc/node_modules", ".local/share/cursor-agent/versions/2026.01.02-abc", false),
-+        ("\(workerVersions)/2026.01.02-abc", "\(workerVersions)/2026.01.02-abc", false),
-+        (".grok/downloads/grok-1.0.13", ".grok/downloads/grok-1.0.13", false),
-+        (".gradle/daemon/8.10.2", ".gradle/daemon/8.10.2", false),
-+        (".gradle/.tmp", ".gradle/.tmp", false),
-+    ]
-+
-+    /// A temporary home, with a `Developer` folder beside it for links to point at.
-+    private static func makeHome() throws -> (base: URL, home: URL, elsewhere: URL) {
-+        let fm = FileManager.default
-+        let base = fm.temporaryDirectory.appendingPathComponent("shape-link-\(UUID().uuidString)", isDirectory: true)
-+        let home = base.appendingPathComponent("home", isDirectory: true)
-+        let elsewhere = base.appendingPathComponent("Developer", isDirectory: true)
-+        try fm.createDirectory(at: home, withIntermediateDirectories: true)
-+        try fm.createDirectory(at: elsewhere, withIntermediateDirectories: true)
-+        return (base, home, elsewhere)
-+    }
-+
-+    private static func refuses(_ relative: String, home: URL, reuseRecentRead: Bool = false) -> Bool {
-+        DeletionSafetyPolicy.shapeLinkRefusesDeletion(
-+            standardizedPath: home.appendingPathComponent(relative).standardizedFileURL.path,
-+            home: ho
-```
-
-**File**: `docs/safety-notes.md` (modified, +72/-0)
-```diff
-@@ -11,6 +11,78 @@ that belongs here, [SECURITY.md](../SECURITY.md) says how to report it.
- 
- Newest first.
- 
-+## 2026-11-20: Shape-matched cache rows followed a link to another folder
-+
-+**Found internally** while fixing [#422](https://github.com/jithin-sabu/purge-app/issues/422) ([#424](https://github.com/jithin-sabu/purge-app/issues/424)), no report. **Fixed:** [#425](https://github.com/jithin-sabu/purge-app/pull/425), not shipped yet. **Affected:** v1.1.2 to v1.16.2.
-+
-+### What happened
-+
-+The fix for #422 covered the entries in the allowlist. Nine rules allow a path
-+by its shape and have no entry, so they kept the same gap: Application Support
-+caches, Chromium caches in `~/.gemini`, container caches, Telegram media, gem
-+downloads, unfinished downloads, editor workspace storage, old CLI versions and
-+Gradle's daemon logs. Each compares path text and never checked whether a
-+folder on the way was a link.
-+
-+If an app's `Crashpad` folder in Application Support was a link to
-+`~/Documents`, the row named `Crashpad/completed`, the name matched, and the
-+move took `~/Documents/completed`. A container whose `Data` folder was a link,
-+a linked `~/.gem`, or VS Code's `User` folder kept in a dotfiles folder did the
-+same: the scan listed rows through the link and the move took what was behind
-+it.
-+
-+Where the scan lists a folder itself, as it does `~/Downloads` and
-+`Application Support`, a link there gave no rows. The gate still allowed the
-+path by its text, so a link made after the scan was followed.
-+
-+Gradle's daemon logs and temp folder were the one group already safe:
-+`gradleLeftoverRefusesDeletion` asks for real folders at every step.
-+
-+### Who was affected
-+
-+Nobody reported a loss. It took a link on the way to a row, and macOS makes
-+none there. The links it puts in every app container (`Data/Desktop`,
-+`Data/Library/Fonts` and the rest) are not on the way to `Data/Library/Caches`:
-+on the Mac this was checked on, all 788 containers had a real `Data`,
-+`Data/Library` and `Data/Library/Caches`. A link of the user's own usually led
-+to the real cache on another drive. Anything moved went to the Trash and could
-+be put back.
-+
-+### What changed
-+
-+`DeletionSafetyPolicy.shapeLinkRefusesDeletion` refuses a path one of the nine
-+rules can allow when the folder the rule names, or any folder above the path up
-+to home, is a link. `shapeMatchedFolder` finds that folder by text: the cache
-+folder, a container's `Caches`, Telegram's `media`, a gem `cache` folder, or
-+the entry itself for a download, a workspace or a CLI version.
-+`isOfferedForCleanup` asks it outside its saved answers, next to the allowlist
-+guard, so the scan drops the row and `FileDeleter` refuses the move even when
-+the link appeared after the scan.
-+
-+A link lower down refuses nothing, because it moves to the Trash as a link.
-+Telegram's `media` folder is emptied entry by entry and never moved, so it is
-+refused when it is a link itself. Folders above a row are found as bytes, as
-+in #423, so a name that starts with a combining mark hides none of them.
-+
-+A Mac with a link on the way to one of these rows no longer gets that row. The
-+issue lists them. Nothing changes for unfinished downloads or Gradle, which
-+were not offered through a link before.
-+
-+### What would have caught it earlier
-+
-+The #422 fixture, run for the rules that have no allowlist entry.
-+`ShapeLinkTests` in
-+[`PurgeTests/AllowlistAuditTests.swift`](../PurgeTests/AllowlistAuditTests.swift)
-+builds a temporary home and checks each rule with a folder above the row
-+linked, the named folder linked, a link inside it and nothing linked.
-+`everyDiscoveredApplicationSupportCacheIsGuarded` and
-+`everyDiscoveredChromiumUserDataCacheIsGuarded` fail if the scan lists a cache
-+the guard does not read, and `everyPathATextRuleAllowsIsGuarded` fails if a
-+text rule allows a path the guard has no folder for.
-+`theLinksMacOSMakesInAContainerRefuseNothing` keeps the guard off a normal Mac.
-+`aNameThatStartsWithACombiningMarkHidesNoFolder` checks the byte walk for each
-+rule.
-+
- ## 2026-11-19: Allowlisted rows followed a link to another folder
- 
- **Found internally** while fixing [#420](https://github.com/jithin-sabu/purge-app/issues/420) ([#422](https://github.com/jithin-sabu/purge-app/issues/422)), no report. **Fixed:** [#423](https://github.com/jithin-sabu/purge-app/pull/423), not shipped yet. **Affected:** v1.1.0 to v1.16.2.
-```
-
-**File**: `purge/Services/DeletionSafetyPolicy.swift` (modified, +219/-1)
-```diff
-@@ -519,6 +519,8 @@ enum DeletionSafetyPolicy {
-         // the scan (#420, #422). Same split as Playwright: the on-screen filter may
-         // reuse a read from the last few seconds, and a move reads the disk again.
-         if allowlistLinkRefusesDeletion(standardizedPath: key, reuseRecentRead: Thread.isMainThread) { return false }
-+        // The rules that allow a path by its shape compare text too (#424).
-+        if shapeLinkRefusesDeletion(standardizedPath: key, reuseRecentRead: Thread.isMainThread) { return false }
-         if prekToolsRefuseDeletion(url) { return false }
-         if mailRunningRefusesDeletion(url) { return false }
-         // A daemon's log stays while it runs, and a temp file until it is old.
-@@ -698,7 +700,25 @@ enum DeletionSafetyPolicy {
-         // The lowest folder that has to be real: the row itself when it is the
-         // entry or is emptied entry by entry, else the folder the row sits in.
-         let contentsOnly = home == cachedHomePath ? cachedContentsOnlyPrefixes : contentsOnlyPrefixes(home: home)
--        let folder = path == entry || contentsOnly.contains(path) ? path : PathContainment.parentFolder(of: path)
-+        return rowReachesThroughLink(
-+            path,
-+            readsRowItself: path == entry || contentsOnly.contains(path),
-+            home: home,
-+            reuseRecentRead: reuseRecentRead
-+        )
-+    }
-+
-+    /// The walk both link guards share. `readsRowItself` is true for a row that
-+    /// is the folder its rule names, an allowlist entry or the folder a shape
-+    /// rule matched, and for a folder emptied entry by entry. Any other row
-+    /// may be a link itself, so the walk stops at the folder it sits in.
-+    private nonisolated static func rowReachesThroughLink(
-+        _ path: String,
-+        readsRowItself: Bool,
-+        home: String,
-+        reuseRecentRead: Bool
-+    ) -> Bool {
-+        let folder = readsRowItself ? path : PathContainment.parentFolder(of: path)
-         guard reuseRecentRead else { return PathContainment.reachesThroughLink(folder, home: home) }
- 
-         let now = ProcessInfo.processInfo.systemUptime
-@@ -715,6 +735,204 @@ enum DeletionSafetyPolicy {
-         return refuses
-     }
- 
-+    // MARK: - Shape-matched rows reached through a link (#424)
-+
-+    /// The folders the shape rules below look in, relative to home and ending
-+    /// in `/`. A path under none of them matches none of the rules. The stores
-+    /// come from their own lists, so a new one is covered when it is added.
-+    nonisolated static let shapeRuleRoots: [String] = [
-+        "Library/Application Support/",
-+        "Library/Containers/",
-+        "\(CacheDiscoveryPaths.telegramGroupContainerRelative)/",
-+        "Downloads/",
-+        ".gem/ruby/",
-+        ".gradle/"
-+    ]
-+        + chromiumUserDataStores.map { "\($0.relative)/" }
-+        + cliVersionStores.map { "\($0.versions)/" }
-+        + EditorWorkspaceStoragePolicy.relativeRoots.map { "\($0.relative)/" }
-+
-+    /// `shapeRuleRoots` by their first folder, so a row in `~/Library/Caches` or
-+    /// in a project costs one lookup and three comparisons. A root inside
-+    /// another is left out.
-+    private nonisolated static let shapeRuleRootsByFirstFolder: [Substring: [String]] = {
-+        var index: [Substring: [String]] = [:]
-+        for root in shapeRuleRoots where !shapeRuleRoots.contains(where: { $0 != root && root.hasPrefix($0) }) {
-+            index[Substring(String(firstFolder(of: root[...]))), default: []].append(root)
-+        }
-+        return index
-+    }()
-+
-+    /// Every name an Application Support cache row can end in: the cache names
-+    /// `CacheDiscoveryPaths.isApplicationSupportCachePath` accepts. Crash report
-+    /// folders are matched by their last two names, and the fixed paths in
-+    /// `applicationSupportRelativeCachePaths` whole.
-+    private nonisolated static let applicationSupportCacheFolderNames: Set<String> =
-+        CacheDiscoveryPaths.applicationSupportDirectCacheNames.union(CacheDiscoveryPaths.chromiumProfileCacheNames)
-+
-+    /// `path` when it could be a row of `isWhitelistedApplicationSupportCachePath`,
-+    /// by its names alone. That rule reads the disk and allows only the cache or
-+    /// crash report folder itself, never a path inside one, so the row is the
-+    /// folder the rule names. Wider than the rule on purpose: it never reads.
-+    private nonisolated static func applicationSupportCacheFolder(_ path: String, home: String) -> String? {
-+        let prefix = "\(home)/Library/Application Support/"
-+        guard path.hasPrefix(prefix) else { return nil }
-+        // Split as the rule splits it: the app's folder, then the names it judges.
-+        let parts = path.dropFirst(prefix.count).split(separator: "/")
-+        guard parts.count >= 2, let name = parts.last else { return nil }
-+        if applicationSupportCacheFolderNames.contains(String(name)) { return path }
-+        if CacheDiscoveryPaths.applicationSupp
-```
-
----
-
-### Incident Patch 3: `f4d9fcc0` (2026-11-20)
-**Commit Message**: fix: refuse allowlisted rows reached through a link (#422) (#423)
-
-* fix: refuse allowlisted rows reached through a link (#422)
-
-The allowlist compares path text. #420 closed the gap for the entries
-under ~/.cache. Every other entry still had it: with ~/.gradle a link to
-~/Developer, the row named ~/.gradle/caches and the move took
-~/Developer/caches.
-
-allowlistLinkRefusesDeletion refuses a path in an allowlist entry when
-the entry, or any folder above the path up to home, is a link.
-isOfferedForCleanup asks it outside its saved answers, so the scan drops
-the row and FileDeleter refuses the move. It replaces the ~/.cache and
-prek checks, which now ask it for their own folders.
-
-A link lower down refuses nothing: it moves to the Trash as a link. A
-simulator device is left alone, because simctl removes it by its UDID.
-A folder that can't be read is refused.
-
-A path in no entry costs a dictionary lookup. Any other is read with
-lstat: 1.2 µs for a row in ~/Library/Caches, against 12.5 µs through
-URL. On the main thread a read from the last 10 s is reused. A move
-always reads again.
-
-A Mac with no link on the way to a row is offered what it was before.
-A cache linked to another drive is
-
-**File**: `CLAUDE.md` (modified, +1/-0)
-```diff
-@@ -48,6 +48,7 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
-   - `.unknown` is "Not Sure". It never appears in scan results, but the delete confirmation sheets can still list it.
- - Mark a path `.safe` only when it holds nothing but data its app rebuilds by itself. If it can hold settings, installed tools, keys, history, databases, projects, or offline downloads, it is `.medium` or not offered at all.
- - Every cache and Dev Tools removal goes through `DeletionSafetyPolicy.evaluate(_:)`. Never add a delete path that skips it.
-+  - The allowlist compares path text, so `isOfferedForCleanup` also asks `DeletionSafetyPolicy.allowlistLinkRefusesDeletion` (#420, #422). A path in an allowlist entry is refused when the entry, or any folder above the path up to home, is a link, even a link to another drive. A link below that moves to the Trash as a link, except a folder emptied entry by entry (`~/Library/Logs/DiagnosticReports`), which is refused when it is a link itself. A simulator device is left alone, because `simctl` removes it by its UDID. A new entry is covered when it is added. The rules in `evaluate` that match by shape, like container caches, have no such check. `AllowlistLinkTests` in `PurgeTests/AllowlistAuditTests.swift` checks each case.
-   - Items the user picks one by one have their own gate instead, because they are the user's own files and `evaluate` refuses those by design. Large Files, AI models, the uninstaller, and command-line tools go through `FileDeleter.deleteUserSelectedFiles`, which checks `LargeFileScanPolicy`, `AIModelScanPolicy`, `AppUninstallScanPolicy`, and `CommandLineToolScanPolicy`. Those gates are deletion-safety code too. They never feed Clean Safe Items or scheduled cleans.
-   - Folders the user adds in Settings for Large Files and Dev Projects (#318, `ScanFolders`) follow `AppFolders.refusal(forPicked:)`, except that a whole drive may be added when it holds no `System`, `Users`, `Backups.backupdb` or APFS Time Machine backup. Only local disks count (`AppFolders.isOnLocalDisk`), so never a network share or a macFUSE mount. They widen two gates and nothing else: `LargeFileScanPolicy.isEligibleForDeletion`, which reads the list from disk at delete time and also needs the file on a local disk, and the catalog rule in `isWhitelistedProjectArtifactPath`, which reads `ScanFolders.snapshot`, refreshed at each project scan and at the start of `FileDeleter.deleteItems`. The name-only rule and agent worktrees stay home only. Below an added folder, both walks and both gates skip a copy of a Mac, a home folder (`Library` beside `Desktop`, `Documents` or `Downloads`) or a Time Machine backup, and a folder another sync service keeps (`ScanFolders.isOffLimits`); the project rule also refuses a `Library` folder or a bundle between the added folder and the project, and the project walk never enters a bundle. A pick in or above another sync service's folder is refused like iCloud Drive. Projects in a folder added outside the home folder are Check First (`ProjectCheckFirstReason.addedFolder`), judged by real path too, so a home folder linked onto an added drive counts, `countsAsSafeCleanup` refuses them even when overridden to Safe, and `manualSafeCleanupCandidates` drops any path inside such a saved folder, plugged in or not, so Clean Safe Items and scheduled cleans never reach them. A folder added inside home keeps the home rules. The project walk goes 12 levels below an added folder, and 4 below the built-in roots, 1 below the home folder itself (#392). Right before each project artifact moves, and again on Retry, `FileDeleter` asks `ScanFolders.permitsProjectArtifactMove`, which refuses an artifact under a saved folder that left the snapshot or now has a link in its path, and `ProjectActivityPolicy.artifactBelongsToActiveProject`, which refuses it while a process works in the project or git holds a lock there. `PurgeTests/ProjectScanDepthTests.swift` checks both. `OLLAMA_MODELS` naming `/`, home or above is ignored, and under the Ollama root the gate takes only `manifests/` files and `blobs/sha256-*`. `PurgeTests/ScanFoldersTests.swift` and `ProjectAddedFolderTests.swift` check each rule.
-   - The Go Module Cache row (#397) offers Go's whole module cache, found the way Go finds it: `GOMODCACHE`, else the first `GOPATH` entry plus `pkg/mod`, else `~/go/pkg/mod`, each read from Purge's environment, then launchd, then Go's env file. Purge can't see a value set only in a shell profile, so it may offer the default folder while Go uses another; that folder still has to pass every check below. Nothing about it is in the static allowlist: `GoModuleCacheScanPolicy` is the gate, and `evaluate` allows only the folder it found. The folder must be a real local folder reached through no link. It must not be home or above, `/System` or `/private` (other spellings of real folders), under a never-delete prefix or one of the exact folders, in iCloud (Drive, CloudStorage, o
-```
-
-**File**: `PurgeTests/AllowlistAuditTests.swift` (modified, +399/-0)
-```diff
-@@ -1342,6 +1342,405 @@ struct OpencodeCacheTests {
-     }
- }
- 
-+// MARK: - Allowlisted rows reached through a link (#422)
-+
-+/// The allowlist accepts `.gradle/caches` by its text. With `~/.gradle` a link
-+/// to `~/Developer`, a move would take `~/Developer/caches`, so only
-+/// `allowlistLinkRefusesDeletion` catches it. Every test builds its own home.
-+@Suite("Allowlisted rows reached through a link (#422)")
-+struct AllowlistLinkTests {
-+    /// A temporary home, with a `Developer` folder beside it for links to point at.
-+    private static func makeHome() throws -> (base: URL, home: URL, elsewhere: URL) {
-+        let fm = FileManager.default
-+        let base = fm.temporaryDirectory.appendingPathComponent("allowlist-link-\(UUID().uuidString)", isDirectory: true)
-+        let home = base.appendingPathComponent("home", isDirectory: true)
-+        let elsewhere = base.appendingPathComponent("Developer", isDirectory: true)
-+        try fm.createDirectory(at: home, withIntermediateDirectories: true)
-+        try fm.createDirectory(at: elsewhere, withIntermediateDirectories: true)
-+        return (base, home, elsewhere)
-+    }
-+
-+    /// Every allowlist entry, relative to home.
-+    private static func entries(_ home: URL) -> [String] {
-+        DeletionSafetyPolicy.whitelistedAbsolutePrefixes(home: home.path).map { String($0.dropFirst(home.path.count + 1)) }
-+    }
-+
-+    private static func refuses(_ relative: String, home: URL) -> Bool {
-+        DeletionSafetyPolicy.allowlistLinkRefusesDeletion(home.appendingPathComponent(relative), home: home.path)
-+    }
-+
-+    private static func makeFolder(_ url: URL) throws {
++    static func makeHome() throws -> URL {
++        let url = FileManager.default.temporaryDirectory
++            .appendingPathComponent("purge-test-480-\(UUID().uuidString)", isDirectory: true)
 +        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
++        return url.standardizedFileURL
 +    }
 +
-+    /// Where `relative` lands when `link`, a folder at or above it, points at `target`.
-+    private static func behind(_ relative: String, link: String, target: URL) -> URL {
-+        let rest = relative.dropFirst(link.count).drop { $0 == "/" }
-+        return rest.isEmpty ? target : target.appendingPathComponent(String(rest), isDirectory: true)
++    static func infoPlist(workspace: String?, lastAccessed: Date? = Date(timeIntervalSince1970: 1_793_000_000)) throws -> Data {
++        var plist: [String: Any] = [:]
++        if let workspace { plist["WorkspacePath"] = workspace }
++        if let lastAccessed { plist["LastAccessedDate"] = lastAccessed }
++        return try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
 +    }
 +
-+    /// The guard starts from the list itself, so a new entry is covered the day
-+    /// it is added.
-+    @Test
-+    func everyEntryIsFoundByItsText() {
-+        let home = "/Users/someone"
-+        let entries = DeletionSafetyPolicy.whitelistedAbsolutePrefixes(home: home)
-+        #expect(entries.count > 80)
-+        for entry in entries {
-+            #expect(DeletionSafetyPolicy.allowlistEntry(containing: entry, home: home) == entry, "\(entry)")
-+            #expect(DeletionSafetyPolicy.allowlistEntry(containing: "\(entry)/a/b", home: home) == entry, "\(entry)")
-+            #expect(DeletionSafetyPolicy.allowlistEntry(containing: "\(entry)-old", home: home) == nil, "\(entry)")
-+        }
-+        for other in [
-+            home, "\(home)/", "\(home)/.gradle", "\(home)/.gradle/jdks", "\(home)/Library", "\(home)/Library/CachesX/a",
-+            "\(home)/.cache/unknown", "\(home)2/.npm", "/Users/other/.npm", "/Library/Caches/a", "",
-+        ] {
-+            #expect(DeletionSafetyPolicy.allowlistEntry(containing: other, home: home) == nil, "\(other)")
-+        }
-+    }
-+
-+    /// `~/.gradle`, `~/Library` or `~/Movies` as a link: the move would take the
-+    /// folder behind it.
-+    @Test
-+    func everyEntryIsRefusedWhenItsFirstFolderIsALink() throws {
++    /// A build folder as Xcode 26 leaves one, at `relative` below `home`.
++    @discardableResult
++    static func buildFolder(
++        _ home: URL,
++        _ relative: String,
++        workspace: String? = nil,
++        extraFiles: [String] = []
++    ) throws -> URL {
++        let folder = home.appendingPathComponent(relative, isDirectory: true)
 +        let fm = FileManager.default
-+        let byFirstFolder = Dictionary(grouping: Self.entries(URL(fileURLWithPath: "/Users/someone"))) {
-+            String($0.split(separator: "/")[0])
++        for name in ["Build/Products/Debug", "Logs/Build", "ModuleCache.noindex", "Index.noindex", "SourcePackages"] {
++            try fm.createDirectory(at: folder.appendingPathComponent(name), withIntermediateDirectories: true)
 +        }
-+        #expect(byFirstFolder.count > 30)
-+        for (first, entries) in byFirstFolder {
-+            let (base, home, elsewhere) = try Self.makeHome()
-+            defer { try? fm.removeItem(at: base) }
-+            try fm.createSymbolicLink(at: home.appendingPathComponent(first), withDestinationURL: elsewhere)
-+            for relative in entries {
-+                // The folder a move would really take.
-+                let behind = Self.behind(relative, link: first, target: elsewhere)
-+                try Self.makeFolder(behind.appendingPathComponent("inner", isDirectory: true))
-+                for path in [relative, "\(relative)/inner", "\(relative)/inner/deeper"] {
-+                    #expect(Self.refuses(path, home: home), "\(path)")
-+                }
-+                #expect(fm.fileExists(atPath: home.appendingPathComponent("\(relative)/inner").path))
-+            }
++        try Data(repeating: 1, count: 4096).write(to: folder.appendingPathComponent("Build/Products/Debug/App"))
++        let workspacePath = workspace ?? home.appendingPathComponent("Developer/App/App.xcodeproj").path
++        try infoPlist(workspace: workspacePath).write(to: folder.appendingPathComponent("info.plist"))
++        for name in extraFiles {
++            try Data("x".utf8).write(to: folder.appendingPathComponent(name))
 +        }
++        return folder.standardizedFileURL
 +    }
 +
-+    /// `~/.npm` or `DerivedData` as a link: its own row would only move the
-+    /// link, and a row inside it would take what is behind.
-+    @Test
-+    func everyEntryIsRefusedWhenItsOwnFolderIsALink() throws {
++    static let noOpenFiles: OpenFileCheck.Lister = { "" }
++
++    static func walk(_ home: URL, access: ScanAccess = .full) -> [String] {
++        Policy.buildFolders(
++            in: Policy.searchRoots(home: home), home: home, access: access, lister: noOpenFiles
++        ).map(\.path)
++    }
++}
++
++@Suite("Xcode build folders outside DerivedData (#480)")
++struct XcodeBuildFolderTests {
++    typealias Policy = XcodeBuildFolderScanPolicy
++
++    // MARK: The mark
++
++    @Test("a folder xcodebuild made is known by what is in it, whatever its name")
++    func markReadsXcodesInfoPlist() throws {
++        let home = try Fixture.makeHome()
++        let folder = try Fixture.buildFolder(home, "Developer/dd-460.noindex")
++        let mark = try #require(Policy.mark(at: folder.path))
++        #expect(mark.workspacePath == home.appendingPathComponent("Developer/App/App.xcodeproj").path)
++        #expect(mark.lastAccessed == Date(timeIntervalSince1970: 1_793_000_000))
++    }
++
++    @Test("a folder holding anything Xcode doesn't make is not a build folder")
++    func extraFileRemovesTheMark() throws {
++        let home = try Fixture.makeHome()
++        let withLog = try Fixture.buildFolder(home, "Developer/a", extraFiles: ["test.log"])
++        let withResult = try Fixture.buildFolder(home, "Developer/b")
++        try FileManager.default.createDirectory(
++            at: withResult.appendingPathComponent("run.xcresult"), withIntermediateDirectories: true
++        )
++        #expect(Policy.mark(at: withLog.path) == nil)
++        #expect(Policy.mark(at: withResult.path) == nil)
++        // Finder's own file doesn't count.
++        let withDSStore = try Fixture.buildFolder(home, "Developer/c", extraFiles: [".DS_Store"])
++        #expect(Policy.mark(at: withDSStore.path) != nil)
++    }
++
++    @Test("no info.plist, no WorkspacePath, a relative path or no Build folder means no mark")
++    func incompleteFoldersHaveNoMark() throws {
++        let home = try Fixture.makeHome()
 +        let fm = FileManager.default
-+        let (base, home, elsewhere) = try Self.makeHome()
-+        defer { try? fm.removeItem(at: base) }
-+        for (index, relative) in Self.entries(home).enumerated() {
-+            let entry = home.appendingPathComponent(relative)
-+     
++
++        let noPlist = try Fixture.buildFolder(home, "Developer/no-plist")
++        try fm.removeItem(at: noPlist.appendingPathComponent("info.plist"))
++        #expect(Policy.mark(at: noPlist.path) == nil)
++
++        let noWorkspace = try Fixture.buildFolder(home, "Developer/no-workspace")
++        try Fixture.infoPlist(workspace: nil).write(to: noWorkspace.appendingPathComponent("info.plist"))
++        #expect(Policy.mark(at: noWorkspace.path) == nil)
++
++        let relative = try Fixture.buildFolder(home, "Developer/relative")
++        try Fixture.infoPlist(workspace: "App.xcodeproj").write(to: relative.appendingPathComponent("info.plist"))
++        #expect(Policy.mark(at: relative.path) == nil)
++
++        let noBuild = try Fixture.buildFolder(home, "De
 ```
 
-**File**: `docs/safety-notes.md` (modified, +61/-0)
+**File**: `README.ar.md` (modified, +1/-0)
 ```diff
-@@ -11,6 +11,67 @@ that belongs here, [SECURITY.md](../SECURITY.md) says how to report it.
+@@ -80,6 +80,7 @@
+ خمس مجموعات في عرض واحد:
  
- Newest first.
- 
-+## 2026-11-19: Allowlisted rows followed a link to another folder
-+
-+**Found internally** while fixing [#420](https://github.com/jithin-sabu/purge-app/issues/420) ([#422](https://github.com/jithin-sabu/purge-app/issues/422)), no report. **Fixed:** [#423](https://github.com/jithin-sabu/purge-app/pull/423), not shipped yet. **Affected:** v1.1.0 to v1.16.2.
-+
-+### What happened
-+
-+The fix for #420 covered the allowlist entries under `~/.cache`. Every other
-+entry had the same gap. The allowlist compares path text, and never checked
-+whether a folder on the way was a link.
-+
-+If `~/.gradle` was a link to `~/Developer`, the row named `~/.gradle/caches`,
-+the text matched, and the move took `~/Developer/caches`. The same held for a
-+row inside an entry, such as `~/.npm/_cacache` with `~/.npm` linked, or a
-+JetBrains cache with `~/Library/Caches/JetBrains` linked.
-+
-+Many of these rows are Safe to Clean, so Clean Safe Items or a scheduled clean
-+could have moved the folder behind the link without asking.
-+
-+An entry that was itself a link, and its own row, did less harm: the move took
-+only the link. The row was still wrong. Nothing was freed, and the tool made a
-+new folder on the startup disk.
-+
-+### Who was affected
-+
-+Nobody reported a loss. It took a tool folder linked to a place that held a
-+folder named like a cache: `caches`, `repository`, `registry`, `pkgs`. The
-+common setup, a tool folder linked to another drive, moved the cache the tool
-+really used. Anything moved went to the Trash and could be put back.
-+
-+### What changed
-+
-+`DeletionSafetyPolicy.allowlistLinkRefusesDeletion` refuses a path in an
-+allowlist entry when the entry, or any folder above the path up to home, is a
-+link. It finds the entry in the allowlist itself, so a new row is covered when
-+it is added. `isOfferedForCleanup` asks it outside its saved answers, so the
-+scan drops the row and `FileDeleter` refuses the move even when the link
-+appeared after the scan. The checks for `~/.cache` and prek are now this one
-+check.
-+
-+A link lower down refuses nothing, because it moves to the Trash as a link. A
-+folder emptied entry by entry is the exception: it is never moved itself, so
-+`~/Library/Logs/DiagnosticReports` as a link is refused too. A simulator
-+device is left alone, because `simctl` removes it by its UDID and its path is
-+never moved.
-+
-+A Mac with a link on the way to a row no longer gets that row. That includes a
-+cache linked to another drive. Offering those again would need rows that say
-+where they really are, and that never go into Clean Safe Items or a scheduled
-+clean.
-+
-+### What would have caught it earlier
-+
-+The #420 fixture, run for every entry and not only the ones under `~/.cache`.
-+`AllowlistLinkTests` in
-+[`PurgeTests/AllowlistAuditTests.swift`](../PurgeTests/AllowlistAuditTests.swift)
-+builds a temporary home and checks every allowlist entry with its first folder
-+linked, its own folder linked and nothing linked, and checks a folder on the
-+way, a folder between an entry and a row, a link inside a folder, and a
-+linked folder that is emptied entry by entry.
-+`everyEntryIsFoundByItsText` fails if the guard misses an entry.
-+
- ## 2026-11-19: Rows under `~/.cache` followed a link to another folder
- 
- **Found internally** in review of [#417](https://github.com/jithin-sabu/purge-app/pull/417) ([#420](https://github.com/jithin-sabu/purge-app/issues/420)), no report. **Fixed:** [#421](https://github.com/jithin-sabu/purge-app/pull/421), not shipped yet. **Affected:** v1.1.0 to v1.16.2.
+ - **ذاكرة التخزين المؤقت العامة لأدوات المطوّرين**: Xcode (Derived Data وArchives وDeviceSupport)، وHomebrew، وnpm، وpnpm، وYarn، وCocoaPods، وGradle، وذاكرة pub المؤقتة لـ Dart وFlutter، وDocker Desktop، وVS Code، وCursor، وJetBrains، وCargo، وTerraform، وغيرها
++- **مجلدات بناء Xcode في أماكن أخرى**: ملفات البناء التي وضعها `xcodebuild -derivedDataPath` خارج مجلد Xcode نفسه. يتعرّف عليها Purge من ملف `info.plist` الخاص بـ Xcode داخلها، لا من اسمها أبدًا. لكل مجلد صف خاص به بعلامة «افحص أولًا» يذكر المشروع الذي بُني منه. لا يلمس Purge مجلدًا في أعلاه شيء لا يصنعه Xcode، أو يفتحه برنامج قيد التشغيل، أو يشغّل منه LaunchAgent برنامجًا
+ - **أجهزة محاكاة iOS**: كل جهاز محاكاة متوقف عن العمل، بصف لكل منها. يُدرج جهاز المحاكاة قيد التشغيل كي تُحسب مساحته، لكن لا يمكن تحديده
+ - **بيئات تشغيل المحاكاة**: صف لكل بيئة تشغيل يعدّها `simctl` قابلة للحذف
+ - **مكوّنات Xcode**: Metal Toolchain الاختياري في Xcode (نحو 900 MB)، ويُزال بالأمر `xcodebuild -deleteComponent` عندما يذكر Xcode كامل أنه مثبّت
 ```
 
-**File**: `purge/Services/DeletionSafetyPolicy.swift` (modified, +143/-32)
+**File**: `README.md` (modified, +1/-0)
 ```diff
-@@ -459,7 +459,7 @@ enum DeletionSafetyPolicy {
-             // session loads its packages from here, and `bin` holds downloaded tools.
-             // `~/.local/share/opencode` holds sessions, snapshots and `auth.json`, and
-             // `~/.config/opencode` the settings. Neither is listed. Refused when
--            // reached through a link; see `dotCacheLinkRefusesDeletion`.
-+            // reached through a link; see `allowlistLinkRefusesDeletion`.
-             "\(home)/.cache/opencode",
-             // The videos only. The thumbnails next to them are the covers System
-             // Settings shows; deleting those blanks the wallpaper picker.
-@@ -515,10 +515,10 @@ enum DeletionSafetyPolicy {
-         // The Go module cache is moved whole only while it still holds nothing
-         // but modules. Same split as Playwright: a move reads the folder again.
-         if GoModuleCacheScanPolicy.refusesDeletion(url, reuseRecentRead: Thread.isMainThread) { return false }
--        // `~/.cache` or a cache folder in it can become a link after the scan (#420).
--        if dotCacheLinkRefusesDeletion(standardizedPath: key) { return false }
--        // Recheck before a move in case the prek store was redirected since the scan.
--        if prekStoreLinkRefusesDeletion(url) { return false }
-+        // An allowlisted folder, or a folder above the row, can become a link after
-+        // the scan (#420, #422). Same split as Playwright: the on-screen filter may
-+        // reuse a read from the last few seconds, and a move reads the disk again.
-+        if allowlistLinkRefusesDeletion(standardizedPath: key, reuseRecentRead: Thread.isMainThread) { return false }
-         if prekToolsRefuseDeletion(url) { return false }
-         if mailRunningRefusesDeletion(url) { return false }
-         // A daemon's log stays while it runs, and a temp file until it is old.
-@@ -550,12 +550,12 @@ enum DeletionSafetyPolicy {
-         return verdict
-     }
+@@ -78,6 +78,7 @@ Scans `~/Library/Caches`, sandbox container caches (these need Full Disk Access)
+ Five groups in one view:
  
--    /// The allowlist compares path text, so if `~/.cache/prek` or `~/.cache` were a
--    /// link to `~/Developer`, its `repos`, `tools` and `cache` would be the user's own
--    /// folders. Any link on the way down from home refuses the path.
-+    /// `allowlistLinkRefusesDeletion` asked for prek's store alone: `repos`,
-+    /// `hooks`, `tools` and `cache` under `~/.cache/prek`.
-     nonisolated static func prekStoreLinkRefusesDeletion(_ url: URL, home: String = cachedHomePath) -> Bool {
--        guard PathContainment.isInside(url.standardizedFileURL.path, "\(home)/.cache/prek") else { return false }
--        return PathContainment.containsSymlinkComponent(url, home: home)
-+        let path = url.standardizedFileURL.path
-+        guard PathContainment.isInside(path, "\(home)/.cache/prek") else { return false }
-+        return allowlistLinkRefusesDeletion(standardizedPath: path, home: home)
-     }
- 
-     /// Installed prek hooks can retain absolute paths to managed Rust tools.
-@@ -572,39 +572,147 @@ enum DeletionSafetyPolicy {
-         return isExcluded(root.appendingPathComponent("hooks", isDirectory: true))
-     }
- 
--    /// The allowlist entries under `~/.cache`, taken from the list itself, so a
--    /// new one is covered by `dotCacheLinkRefusesDeletion` the day it is added.
-+    /// The allowlist entries under `~/.cache`, taken from the list itself.
-     nonisolated static func dotCacheEntries(home: String) -> [String] {
-         whitelistedPrefixes(home: home).filter { PathContainment.isInside($0, "\(home)/.cache") }
-     }
- 
-+    /// `allowlistLinkRefusesDeletion` asked for the entries under `~/.cache`
-+    /// alone (#420). With `~/.cache` a link to `~/Developer`, the move would take
-+    /// `~/Developer/uv`, or `~/Developer/opencode`, which could be a clone of
-+    /// that repository.
-+    nonisolated static func dotCacheLinkRefusesDeletion(_ url: URL, home: String = cachedHomePath) -> Bool {
-+        let path = url.standardizedFileURL.path
-+        guard path.hasPrefix("\(home)/.cache/") else { return false }
-+        return allowlistLinkRefusesDeletion(standardizedPath: path, home: home)
-+    }
-+
-+    // MARK: - Rows reached through a link (#420, #422)
-+
-+    /// One allowlist entry, with its path below home.
-+    private nonisolated struct AllowlistEntry: Sendable {
-+        let path: String
-+        let relative: String
-+    }
-+
-+    /// The allowlist's entries by their first folder below home, so a path is
-+    /// compared only with the few entries that start the same way.
-+    private nonisolated static func allowlistEntriesByFirstFolder(home: String) -> [Substring: [AllowlistEntry]] {
-+        var index: [Substring: [AllowlistEntry]] = [:]
-+        for path in whitelistedPrefixes(home: home) {
-+            guard let below = pathBelowHome(path, home: home) else { continue }
-+            index[Substring(String(firstFolder(of: below))), default: []]
-+                .append(AllowlistEntry(path: path, relative: String(below)))
-+        }
-+        return index
-+    }
-
+ - **Global dev tool caches**: Xcode (Derived Data, Archives, DeviceSupport), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, the Dart and Flutter pub cache, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform, and more
++- **Xcode build folders elsewhere**: build files that `xcodebuild -derivedDataPath` put outside Xcode's own folder, found by Xcode's `info.plist` inside them, never by name. Each folder is its own Check First row naming the project it was built from. A folder holding anything at its top that Xcode doesn't make, one a running program has open, or one a LaunchAgent starts a program from is left alone
+ - **iOS Simulators**: every simulator that is shut down, one row each. A running simulator is listed so its space is counted, but it can't be selected
+ - **Simulator Runtimes**: one row per runtime that `simctl` reports as deletable
+ - **Xcode Components**: Xcode's optional Metal Toolchain (about 900 MB), removed with `xcodebuild -deleteComponent` when a full Xcode lists it as installed
 ```
 
-**File**: `purge/Services/FileDeleter.swift` (modified, +2/-6)
+**File**: `README.ru.md` (modified, +1/-0)
 ```diff
-@@ -1110,13 +1110,9 @@ nonisolated final class FileDeleter: Sendable {
-     }
+@@ -78,6 +78,7 @@
+ Пять разделов в одном окне:
  
-     /// Returns the simulator UDID when `url` is exactly `…/CoreSimulator/Devices/{UUID}`.
-+    /// The link guard asks the same rule, so it lives in the policy (#422).
-     private static func coreSimulatorDeviceUDID(from url: URL) -> String? {
--        let std = url.standardizedFileURL
--        let name = std.lastPathComponent
--        guard UUID(uuidString: name) != nil else { return nil }
--        guard std.deletingLastPathComponent().lastPathComponent == "Devices" else { return nil }
--        guard std.path.contains("CoreSimulator/Devices") else { return nil }
--        return name
-+        DeletionSafetyPolicy.simulatorDeviceUDID(from: url)
-     }
- 
-     /// Deleting a large device is real disk work, so this is generous — but still bounded, so a
+ - **Общие кэши инструментов разработчика**: Xcode (Derived Data, Archives, DeviceSupport), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, кэш pub для Dart и Flutter, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform и другие
++- **Папки сборки Xcode в других местах**: файлы сборки, которые `xcodebuild -derivedDataPath` положил вне папки самого Xcode. Purge узнаёт их по `info.plist` Xcode внутри, а не по имени. Каждая папка идёт отдельной строкой «Сначала проверить» с названием проекта, из которого её собрали. Папку, где на верхнем уровне есть что-то, чего Xcode не создаёт, которую держит открытой запущенная программа или из которой LaunchAgent запускает программу, Purge не трогает
+ - **Симуляторы iOS**: каждый выключенный симулятор, по строке на каждый. Запущенный симулятор тоже показан, чтобы его место было учтено, но выбрать его нельзя
+ - **Среды выполнения симулятора**: по строке на каждую среду, которую `simctl` помечает как удаляемую
+ - **Компоненты Xcode**: необязательный Metal Toolchain для Xcode (около 900 МБ); удаляется через `xcodebuild -deleteComponent`, когда полная версия Xcode показывает его как установленный
 ```
 
-**File**: `purge/Utilities/PathContainment.swift` (modified, +60/-0)
+**File**: `README.uk.md` (modified, +1/-0)
 ```diff
-@@ -31,6 +31,66 @@ nonisolated enum PathContainment {
-         return false
-     }
+@@ -81,6 +81,7 @@
+ П'ять груп в одному вікні:
  
-+    private static let slash = UInt8(ascii: "/")
-+
-+    /// Where the `/` that follows `root` sits in `path`, or nil when `path` is
-+    /// `root` itself or not under it.
-+    ///
-+    /// Separators are found as bytes, never as characters. Swift joins a `/` and
-+    /// a combining mark after it into one character, so a search by character
-+    /// walks past the `/` in front of a name that starts with such a mark, and
-+    /// a folder on the way is never looked at (#422 review).
-+    static func separatorIndex(after root: String, in path: String) -> String.Index? {
-+        var rootBytes = root.utf8[...]
-+        if rootBytes.last == slash { rootBytes = rootBytes.dropLast() }
-+        let bytes = path.utf8
-+        if bytes.starts(with: rootBytes) {
-+            guard bytes.count > rootBytes.count else { return nil }
-+            let index = bytes.index(bytes.startIndex, offsetBy: rootBytes.count)
-+            return bytes[index] == slash ? index : nil
-+        }
-+        // The same root spelled with another form of an accented letter is the
-+        // same text with other bytes. Plain ASCII has only one spelling.
-+        guard !rootBytes.allSatisfy({ $0 < 0x80 }) else { return nil }
-+        let rootText = String(Substring(rootBytes))
-+        var search = bytes.startIndex
-+        while let index = bytes[search...].firstIndex(of: slash) {
-+            if String(path[..<index]) == rootText { return index }
-+            search = bytes.index(after: index)
-+        }
-+        return nil
-+    }
-+
-+    /// The folder `path` sits in: everything before its last `/` byte.
-+    static func parentFolder(of path: String) -> String {
-+        String(path[..<(path.utf8.lastIndex(of: slash) ?? path.endIndex)])
-+    }
-+
-+    /// True when `folder`, or a folder above it up to `home`, is a link or can't
-+    /// be read, and when `folder` is not under `home` at all. `home` itself is
-+    /// never read. A step that isn't there ends the walk: nothing below it
-+    /// exists, so nothing below it is a link.
-+    ///
-+    /// The same walk as `containsSymlinkComponent`, on plain paths with
-+    /// `lstat`, for callers that ask for every row of a scan (#422): 1 µs for
-+    /// two steps, against 12 µs through `URL`. Each step ends at a `/` byte.
-+    static func reachesThroughLink(_ folder: String, home: String) -> Bool {
-+        guard folder != home else { return false }
-+        guard var separator = separatorIndex(after: home, in: folder) else { return true }
-+        let bytes = folder.utf8
-+        while true {
-+            let stepEnd = bytes[bytes.index(after: separator)...].firstIndex(of: slash) ?? bytes.endIndex
-+            var info = stat()
-+            // `errno` is read inside the call, before the path's C string is
-+            // freed, so nothing can change it first.
-+            let failure: Int32? = String(folder[..<stepEnd]).withCString { lstat($0, &info) == 0 ? nil : errno }
-+            if let failure { return !(failure == ENOENT || failure == ENOTDIR) }
-+            if (info.st_mode & S_IFMT) == S_IFLNK { return true }
-+            guard stepEnd < bytes.endIndex else { return false }
-+            separator = stepEnd
-+        }
-+    }
-+
-     /// `url` resolves to somewhere under `root`, and `root` itself is reached
-     /// through no link, so a link inside the root cannot point the delete
-     /// elsewhere. `includingRoot` also accepts `url` resolving to `root` itself.
+ - **Глобальні кеші інструментів розробника**: Xcode (Derived Data, Archives, DeviceSupport), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, кеш pub для Dart і Flutter, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform тощо
++- **Теки збірки Xcode в інших місцях**: файли збірки, які `xcodebuild -derivedDataPath` поклав поза текою самого Xcode. Purge розпізнає їх за `info.plist` Xcode всередині, а не за назвою. Кожна тека йде окремим рядком «Спершу перевірте» з назвою проєкту, з якого її зібрано. Теку, де на верхньому рівні є щось, чого Xcode не створює, яку тримає відкритою запущена програма або з якої LaunchAgent запускає програму, Purge не чіпає
+ - **Симулятори iOS**: кожен вимкнений симулятор, по рядку на кожен. Запущений симулятор показано, щоб його місце врахувалося, але вибрати його не можна
+ - **Середовища виконання симуляторів**: рядок для кожного середовища, яке `simctl` позначає як придатне до видалення
+ - **Компоненти Xcode**: необов'язковий Metal Toolchain для Xcode (близько 900 МБ), який видаляється через `xcodebuild -deleteComponent`, коли повний Xcode показує його як встановлений
+```
+
+**File**: `README.zh-CN.md` (modified, +1/-0)
+```diff
+@@ -82,6 +82,7 @@
+ 一个视图中包含五个部分：
+ 
+ - **全局开发工具缓存**：Xcode（Derived Data、Archives、DeviceSupport）、Homebrew、npm、pnpm、Yarn、CocoaPods、Gradle、Dart 和 Flutter 的 pub 缓存、Docker Desktop、VS Code、Cursor、JetBrains、Cargo、Terraform 等
++- **其他位置的 Xcode 构建文件夹**：`xcodebuild -derivedDataPath` 放在 Xcode 自己文件夹之外的构建文件。Purge 靠文件夹里 Xcode 的 `info.plist` 认出它们，从不靠名称。每个文件夹单独一行，标为“先检查”，并写明它是从哪个项目构建的。文件夹顶层有 Xcode 不会创建的东西、正被运行中的程序打开，或有 LaunchAgent 从中启动程序时，Purge 不会动它
+ - **iOS 模拟器**：每个已关闭的模拟器各占一行。正在运行的模拟器也会列出，以便计入它占用的空间，但无法选中
+ - **模拟器运行时**：`simctl` 标记为可删除的运行时，每个一行
+ - **Xcode 组件**：Xcode 可选的 Metal 工具链（约 900 MB），在完整的 Xcode 列出它已安装时，通过 `xcodebuild -deleteComponent` 移除
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #430** (2026-11-21): feat: offer old rustup toolchains as Check First (#406) (@jithin-sabu)
-- **PR #429** (2026-11-21): fix: bring Purge forward at launch when the Dock icon is hidden (#428) (@jithin-sabu)
-- **PR #427** (2026-11-20): docs: mark the shape-matched link guard safety note as shipped in 1.17.0 (#424) (@jithin-sabu)
-- **PR #426** (2026-11-20): docs: mark four safety notes as shipped in 1.17.0 (@jithin-sabu)
-- **PR #425** (2026-11-20): fix: refuse shape-matched cache rows reached through a link (#424) (@jithin-sabu)
-- **PR #423** (2026-11-20): fix: refuse allowlisted rows reached through a link (#422) (@jithin-sabu)
+- **PR #486** (2026-11-28): feat: show a simulator runtime's dyld cache size (#473) (@jithin-sabu)
+- **PR #485** (2026-11-28): feat: offer Claude's Cowork VM disk as Check First (#468) (@jithin-sabu)
+- **PR #484** (2026-11-28): perf: update one uninstaller row at a time (#457) (@jithin-sabu)
+- **PR #482** (2026-11-28): feat: find Xcode build folders outside DerivedData (#480) (@jithin-sabu)
+- **PR #481** (2026-11-28): feat: list VirtualBox and Tart VMs in Large Files (#475) (@jithin-sabu)
+- **PR #479** (2026-11-28): feat: add a language picker in Settings (#465) (@jithin-sabu)
 
 ---
 
@@ -2455,54 +2551,57 @@ A cache linked to another drive is
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. send Apple Intelligence requests through siriknowledged when macOS 27.3 refuses 
+## X. stop the watcher opening Purge for apps an installer replaces
 
 **RULE**:
-When implementing operations in `PurgeAssetWorker/UnifiedAssetCalls.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `PurgeTests/RemovedAppWatchPolicyTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `09c6920d`: send Apple Intelligence requests through siriknowledged when macOS 27.3 refuses them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ffe6fc8`: stop the watcher opening Purge for apps an installer replaces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeAssetWorker/UnifiedAssetCalls.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/RemovedAppWatchPolicyTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    ///
-    /// `AppleIntelligenceModelRoute` picks the service. When the subscription
-    /// service refuses or drops the connection, as it does from macOS 27.3,
-    /// the same request goes out once more through siriknowledged's service.
-        do {
-            try AppleIntelligenceModelRoute.send(timeout: timeout) { service, timeout in
-                try send(config, to: service, interface: interface, selector: selector, timeout: timeout)
-            }
-        } catch let failure as AppleIntelligenceModelRoute.SecondTryFailure {
-            // A worker refusal has no domain or code, so the first try joins its text.
-            if let second = failure.error as? CallError {
-                throw CallError("\(second.description); \(failure.firstTry)")
-            }
-            throw failure.withFirstTry
+import os
+    /// A package update removes the old copy, then builds the new one in a
+    /// sandbox outside the roots, so the roots stay quiet. While the installer
+    /// runs, a deletion waits for it, past both the quiet period and the cap
+    /// (#464). Moves and Trash moves are not affected.
+    @Test
+    func aDeletionWaitsWhileAnInstallerRuns() {
+        let timing = RemovedAppWatchPolicy.FollowTiming.standard
+        func decide(
+            _ kind: RemovedAppWatchPolicy.DepartureKind = .deleted,
+            back: Bool = false,
+            deleted: Duration,
+            installer: Bool = true
+        ) -> RemovedAppWatchPolicy.FollowDecision {
+            RemovedAppWatchPolicy.followDecision(
+                kind: kind,
+                appIsBack: back,
+                sinceDeparture: deleted,
+                sinceDeleted: kind == .deleted ? deleted : nil,
+                sinceActivity: deleted,
+                installerActive: installer,
+                timing: timing
+            )
         }
-    }
-
-    /// One try at one Mach service.
-    private static func send(_ config: [String: Any], to service: String, interface: NSXPCInterface,
-                             selector: Selector, timeout: TimeInterval) throws {
-        let connection = NSXPCConnection(machServiceName: service, options: [])
-            throw CallError("no reply from \(service) in \(Int(ti
+        #expect(decide(deleted: .seconds(3)) == .keepFollowing)
+        #expect(decide(deleted: .seconds(45)) == .keepFollowing)
+        #expect(decide(deleted: timing.maxInstallerWai
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    static let serviceName = "com.apple.siri.uaf.subscription.service"
-        let connection = NSXPCConnection(machServiceName: serviceName, options: [])
-            throw CallError("no reply from \(serviceName) in \(Int(timeout)) seconds; the request may still have run")
+        let watcher = ApplicationsFolderWatcher(roots: [root], tracksDestinations: true, timing: timing)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `09c6920d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ffe6fc8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

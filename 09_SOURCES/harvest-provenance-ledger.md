@@ -14163,3 +14163,6 @@ Every entry in this ledger must capture:
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `871b7396` | Multi-dimensional audit evidence | 2026-11-28T20:36:59.851Z |
 | `learn-huggingface-orcarouter-orcacyber-nano-1-0` | `https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-11-28T20:46:41.274Z |
 | `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `c458b8af` | Multi-dimensional audit evidence | 2026-11-28T20:46:49.759Z |
+| `learn-huggingface-recursivesi-flint` | `https://huggingface.co/RecursiveSI/flint` | `hf-recursi` | Multi-dimensional audit evidence | 2026-11-28T20:59:34.460Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `d41783f2` | Multi-dimensional audit evidence | 2026-11-28T20:59:35.960Z |
+| `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `3415e2ae` | Multi-dimensional audit evidence | 2026-11-28T20:59:40.877Z |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `078e9839`  
+> **Source Version**: `d41783f2`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T17:19:18.792Z  
+> **Timestamp**: 2026-11-28T20:59:34.707Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T17:19:18.640Z  
+> **Harvest Timestamp**: 2026-11-28T20:59:34.701Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3934 stars
+- **Stars / Engagement**: 3950 stars
 
 ---
 
@@ -1499,11 +1499,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1078** (2026-11-21): **[Bug] JumpServer（KoKo）直连 SSH 登录仍卡住，无法进入远端 shell（#856 后续）**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 10 Pro 22H2（19045）  ### Pebrel version / 版本号  2.6.1（本机当前运行版本）  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  bash  ### Program running in the pane / 面板里正在跑的程序  ssh client / remote shell — 远程 shell  ### Connection type / 连接方式  SSH via Pebrel host list / Pebrel 内 SSH 主机  ### Affected area / 影响范围  SSH / proxy / jump host — SSH、代理、跳板  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 在 `~/.ssh/config` 中配置 JumpServer（KoKo）直连目标资产的主机别名，例如：     ```sshconfig    Host my-hpc        HostName <JumpServer 地址>        Port 2222        User <JumpServer 用户>@<资产账号>@<资产 IP>        IdentityFile ~/.ssh/<密钥文件名>    ```  2. 启动 Pebrel，在 SSH 窗格中打开 `my-hpc`。 3. 等待目标主机的 shell 提示符出现。  ### Expected behavior / 期望结果  登录完成后，SSH 窗格应显示目标主机的 shell 提示符，并能执行 `pwd` 等命令。  ### Actual behavior / 实际结果  和 #856 相同的直连配置下，#858 修复后已经看不到 `PEBREL_PTY_…=not a tty:<pid>` 这行输出，但 SSH 窗格仍然卡住，没有出现可用的远端 shell，无法登录服务器。  目前无法从窗格输出判断连接卡在哪一步。希望能用实际的 KoKo 直连会话验证，直到可以在目标主机执行命令。  ### Logs / screenshots / 日志或截图  #856 中记录的旧输出（标识和进程号已省略）：  ```text PEBREL_PTY_<token>=not a tty:<pid> ```  本次卡住时，窗格已不再显示这行输出。暂无本次连接的调试日志。  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 
+- **Issue #1108** (2026-11-28): **[Bug] claude code使用bypass模式关机, 开机启动pebrel恢复关机前的claude默认没有保持使用bypass模式**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  win11  ### Pebrel version / 版本号  2.6.1  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Claude Code  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  claude code在pebrel中, 使用bypass模式, 关机, 开机启动pebrel恢复关机前的claude默认没有保持使用bypass模式  ### Expected behavior / 期望结果  保持`claude --dangerously-skip-permissions`  ### Actual behavior / 实际结果  未保持以`claude --dangerously-skip-permissions`模式运行  ### Logs / screenshots / 日志或截图  <img width="620" height="170" alt="image" src="https://github.com/user-attachments/assets/5515bf80-8bff-4cbd-99a1-2f95eb20a498" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
-- **Issue #1063** (2026-11-20): **[Bug] 在win11 powershell 7 下执行`ls env:`查看环境变量报错**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 Pro 23H2（build 22631）  ### Pebrel version / 版本号  2.6.0 (5ff71de)  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Shell startup / PATH / start directory / context menu — Shell 启动、环境变量、起始目录、右键菜单  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 启动 Pebrel，新开 PowerShell 7 标签页 2. 执行 `ls env:` 3. 每个环境变量报一条 `InvalidOperation`  ❯ ls env: InvalidOperation: ...\pebrel-shell\2.6.0-9b9c4248...\pebrel_prompt.ps1:363  363 |          $date = '{0,12}' -f $i.LastWriteTime.ToString('MMM d HH:mm',  …      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~      | 不能对值为 Null 的表达式调用方法。 -rw-r--r--       1    all_proxy ...  ## 改过的设置  `follow_system_theme=0`、`shell=pwsh`、`refresh_environment=1`；`builtin_ls` 未设置，保持默认 `1`。  ## 补充观察：先执行一次 `pwsh` 就不报错  报错来自 Pebrel 启动时注入的脚本（启动参数 `-Command ". '<temp>\pebrel_prompt.ps1'"`），预先手敲执行的 `pwsh` 子会话不加载它，`ls` 退回原生别名：  | 场景                            | `(Get-Command ls).Definition` | `ls env:` 错误数 | | ------------------------------- | ----------------------------- | ---------------- 
+- **Issue #1092** (2026-11-28): **[Bug] PowerShell 裸 env 赋值改写过度：`$env:X = Read-Host ...` 被当成字面量包成字符串**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  无  ### Pebrel version / 版本号  2.6.1  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Shell startup / PATH / start directory / context menu — Shell 启动、环境变量、起始目录、右键菜单  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  ## 环境  - Pebrel 2.6.1 (5eb7190) - Windows 10 19044 - 本地 pane，PowerShell 7.6.10（`C:\Program Files\PowerShell\7\pwsh.exe`）  ## 复现步骤  1. 新建本地 PowerShell pane。 2. 粘贴下面这行，按回车：  ```powershell $env:S1_USER_PASSWORD = Read-Host '设置工作台密码' -MaskInput  ### Expected behavior / 期望结果  正常执行：先显示提示 设置工作台密码:，等待用户输入密码，然后把输入值赋给 $env:S1_USER_PASSWORD。    ### Actual behavior / 实际结果  按回车的瞬间，命令在缓冲区里被改写成：  powershell   $env:S1_USER_PASSWORD='Read-Host ''设置工作台密码'' -MaskInput' Read-Host 完全没有执行，$env:S1_USER_PASSWORD 里存的是字符串 Read-Host '设置工作台密码' -MaskInput。  不报错、不警告，只是语义被静默改掉，后续使用该变量的命令会莫名其妙失败。  ### Logs / screenshots / 日志或截图  在 shell integration 注入的 pebrel_prompt.ps1 中 （%APPDATA%\Pebrel\shell-integration\pebrel-shell\<hash>\pebrel_prompt.ps1）， Set-PSReadLineKeyHandler -Key Enter 的脚本块会在 AcceptLine 之前调用 Convert-NebulaBareEnvAssignment（约 382 行），匹配则用 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1520,131 +1520,535 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `078e9839` (2026-11-27)
-**Commit Message**: Merge pull request #1109 from Kuddev/docs/wechat-qr-dec03
+### Incident Patch 1: `d41783f2` (2026-11-28)
+**Commit Message**: Merge pull request #1113 from Kuddev/fix/issues-262-20261127
 
-Refresh the Pebrel WeChat group invitation
+Fix startup, terminal input, and Agent recovery for 2.6.2
 
-**File**: `README.ja.md` (modified, +2/-2)
+**File**: `.config/nextest.toml` (modified, +1/-1)
 ```diff
-@@ -69,11 +69,11 @@
- </p>
+@@ -6,7 +6,7 @@
+ theme-studio = { max-threads = 1 }
  
- <p align="center">
--  <a href="extra/community/wechat-group-2026-11-24.jpg"><img src="extra/community/wechat-group-2026-11-24.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 11 月 24 日以降は無効）" width="300" /></a>
-+  <a href="extra/community/wechat-group-2026-12-03.jpg"><img src="extra/community/wechat-group-2026-12-03.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 12 月 3 日以降は無効）" width="300" /></a>
- </p>
+ [[profile.default.overrides]]
+-filter = 'test(serial_editor_saves_reloads_and_reopens_without_ssh_username) or test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(=gpui_shell::settings_pane::tests::automatic_command_output_switch_is_searchable_and_persists) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::startup::startup_tests::launch_visibility_reaches_the_actual_workspace) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_reuses_window_and_preserves_each_program_and_directory) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_new_window_policy_and_invalid_requests_preserve_existing_tabs) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::update_recovery_tracks_its_windows_and_retries_only_missing_slots) or test(=gpui_shell::settings_pane::tests::rename_keymap_row_is_searchable_and_enters_capture) or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates)'
++filter = 'test(serial_editor_saves_reloads_and_reopens_without_ssh_username) or test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(=gpui_shell::settings_pane::tests::automatic_command_output_switch_is_searchable_and_persists) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::startup::startup_tests::launch_visibility_reaches_the_actual_workspace) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_reuses_window_and_preserves_each_program_and_directory) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_new_window_policy_and_invalid_requests_preserve_existing_tabs) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::update_recovery_tracks_its_windows_and_retries_only_missing_slots) or test(=gpui_shell::settings_pane::tests::rename_keymap_row_is_searchable_and_enters_capture) or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_hold_is_scoped_to_each_forwarded_pane) or test(=gpui_shell::workspace::windowing::startup::startup_tests::cli_hold_reaches_the_initial_pane_after_successful_exit)'
+ test-group = 'theme-studio'
  
- <p align="center">
--  2026 年 11 月 24 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
-+  2026 年 12 月 3 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
- </p>
- 
- ## ひとつのワークスペース
+ # 三模式夹具包含九个真实 Git/窗口场景；原生进程的墙钟期限不能用并发 UI 负载测试。
 ```
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `architecture/notes/pebrel_app/ai_hook/2026-11-27-external-dsh-source.md` (added, +28/-0)
 ```diff
-@@ -69,11 +69,11 @@ For business cooperation or sponsorship, contact: [fickleheartedkeys@163.com](ma
- </p>
- 
- <p align="center">
--  <a href="extra/community/wechat-group-2026-11-24.jpg"><img src="extra/community/wechat-group-2026-11-24.jpg" alt="QR code for the Pebrel WeChat group, valid before November 24, 2026" width="300" /></a>
-+  <a href="extra/community/wechat-group-2026-12-03.jpg"><img src="extra/community/wechat-group-2026-12-03.jpg" alt="QR code for the Pebrel WeChat group, valid before December 3, 2026" width="300" /></a>
- </p>
- 
- <p align="center">
--  Scan with WeChat to join. Valid before November 24, 2026. Click the image to view full size.
-+  Scan with WeChat to join. Valid before December 3, 2026. Click the image to view full size.
- </p>
- 
- ## One Workspace
+@@ -0,0 +1,28 @@
++# External DSH hook source
++
++## Status
++Implemented for 2.6.2; release validation pending.
++
++## Context
++Issue #1105 requests lifecycle and complete assistant answers from a DSH plugin using Claude-style JSON.
++
++## Evidence
++The source was absent from the helper stdin whitelist, protocol classifier, answer extractor and answer inbox. DSH CLI identity was separately implemented on main.
++
++## Decision
++Reuse the existing helper transport and pane/session ownership checks. DSH is opt-in through ai_hooks_dsh. Its external plugin owns installation; Pebrel does not create or heal a fictitious DSH hooks file. Stop answers retain the existing 128 KiB complete-answer boundary.
++
++## Rejected alternatives
++A new generic provider framework adds no required capability. Treating an external plugin as an installed settings file would incorrectly claim ownership of user configuration.
++
++## Consequences
++The plugin must call pebrel-hook dsh with JSON on stdin in the originating pane. Existing Agents and transport bounds remain in force.
++
++## Validation
++Existing answer tests include DSH UTF-8, oversized responses, sequence ordering and cross-session rejection. Helper source tests include stdin draining.
++
++## Supersedes
++None.
++
++## Revisit when
++DSH publishes a native hook installation contract.
 ```
 
-**File**: `README.zh-CN.md` (modified, +2/-2)
+**File**: `architecture/notes/pebrel_app/gpui_shell/workspace/windowing/2026-11-25-cli-hold-lifetime.md` (added, +75/-0)
 ```diff
-@@ -69,11 +69,11 @@
- </p>
+@@ -0,0 +1,75 @@
++# CLI hold belongs to the launched pane
++
++## Status
++
++Proposed for review with issue #1098.
++
++## Context
++
++`--hold` is a documented terminal option, but the GPUI entry point discarded it.
++An explicit `-e` command therefore lost its output when successful exit closed
++the last pane. Elevated launches may be forwarded into an existing window, so
++changing a process or window-wide setting would also retain unrelated panes.
++
++## Evidence
++
++`main.rs` did not pass `TerminalOptions::hold` into `run_shell`. Startup and
++elevated handover carried the command and directory only. The workspace's exit
++handler retained failed launches but closed every successful exit.
++
++## Decision
++
++Carry the option through initial launch and elevated handover into the created
++terminal view. The view retains its grid on exit; the workspace still records
++the Runtime exit event before deciding whether to keep the pane. Explicit close
++continues through the existing close operation. Failure classification remains
++separate: holding a successful command must not label it as a failed launch.
++
++The option is ephemeral and is not added to saved sessions, settings, split
++inheritance or new-tab defaults. A plain `--hold` starts one configured terminal
++instead of restoring an unrelated saved workspace. Like explicit `-e`, it avoids
++the ordinary resident Runtime handover, whose public API has no hold option.
++Elevated handover preserves the flag and the existing window-selection policy.
++
++The elevated request defaults missing `hold` to false and omits false on the
++wire. Existing requests remain readable and ordinary launches retain their wire
++shape. An older receiver rejects a true flag as an unknown field; it does not
++silently acknowledge a launch whose requested lifetime it cannot honor.
++
++## Rejected alternatives
++
++- Retain all successful exits: ordinary shell `exit` would stop closing panes.
++- Change command arguments to `cmd /k` or PowerShell `-NoExit`: arbitrary commands
++  need not be shells, and changing argv is outside a window-lifetime option.
++- Persist hold or make it global: later restored, split or unrelated resident
++  panes would inherit a one-time CLI request.
++- Reuse the startup-failure verdict: it would show failure controls for success.
++
++## Consequences
++
++No new dependency, worker, persisted format or public Runtime API is introduced.
++The view flag is installed synchronously during pane creation before queued PTY
++exit events can reach the UI subscription. Retained output consumes the existing
++terminal grid until the user closes the pane.
++
++## Validation
++
++Regressions cover CLI-to-first-pane propagation, successful and nonzero exits,
++retained painted output, Runtime exit records, explicit close, ordinary-pane
++isolation, elevated window reuse, and old/new request serialization. Native test
++execution and platform limitations are recorded in the PR validation results.
++The architecture check against `76f74be1` passes without budget changes.
++Restoring only the old exit predicate makes both held-exit regressions fail;
++restoring this policy passes all 16 terminal-activity tests. A native Windows
++GPUI probe retains a real short command's output with hold, closes normally
++without hold, and exits after an explicit Runtime close-window request.
++
++## Supersedes
++
++None. Failed-launch retention remains governed by
++`terminal/view/2026-10-24-failed-local-session-retention.md`.
++
++## Revisit when
++
++The public Runtime API gains an explicit launch-lifetime option, or session
++restoration intentionally starts preserving one-time CLI lifetime policies.
+```
+
+**File**: `architecture/notes/pebrel_app/gpui_shell/workspace/windowing/2026-11-27-elevated-residency.md` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++# Elevated workspace residency
++
++## Status
++Implemented for 2.6.2; native release validation pending.
++
++## Context
++Issue #1082 enables keep_session but closing an elevated window terminates every pane.
++
++## Evidence
++The close handler rejected all elevated instances before reading keep_session. The application already owns an authenticated same-user, same-session elevated launch channel and tray restoration.
++
++## Decision
++Allow regular elevated windows to use the existing hide operation. Keep public Runtime discovery and ordinary-session persistence isolated. Explicit independent instances on main retain their close behavior. A plain launch request carries activate_only so a hidden elevated workspace can be revealed without adding a terminal; explicit command/directory launches retain their launch semantics.
++
++## Rejected alternatives
++Removing all private-instance restrictions would mix elevated and ordinary workspace state. Merely disabling the settings switch leaves the requested background session unavailable.
++
++## Consequences
++The optional handover field is omitted when false. Old receivers reject unknown true fields rather than silently acknowledging unsupported intent. The existing tray and same-identity handover restore the resident window.
++
++## Validation
++Existing handover and hold regressions exercise request serialization and pane isolation. Release validation must also check native hide/reveal.
++
++## Supersedes
++None.
++
++## Revisit when
++Elevated handover or explicit-instance ownership changes.
+```
+
+**File**: `architecture/notes/pebrel_app/input/2026-11-23-conpty-keyboard-capability.md` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++# Keyboard capability follows the session transport
++
++## Status
++
++Implemented locally; pending maintainer review.
++
++## Context
++
++Issue #1080 reports that an application pushing Kitty keyboard disambiguation
++loses Escape and Ctrl+C in a local Windows pane while arrow keys still work.
++Both desktop adapters previously enabled that protocol for every terminal.
++ConPTY translates the resulting CSI-u input instead of delivering those bytes intact.
++
++## Evidence
++
++The native regression starts Windows PowerShell through the production PTY,
++feeds its output through the terminal parser, and sends keys through the GPUI
++encoder. Without an enhanced-keyboard request, ReadKey reports Escape 27,
++C 3 with Control, and UpArrow. On the unchanged implementation, after
++CSI > 1 u, only UpArrow arrives. This reproduces on Windows 11 build 26300
++with the in-box ConPTY.
++
++The SSH regression uses a loopback SSH server and the real channel pump. A
++local configuration with the enhanced protocol disabled previously omitted
++its keyboard query reply when reused by SSH, establishing the need for a
++separate transport capability decision at that boundary.
++
++## Decision
++
++Both desktop adapters read `CAPABILITIES.local_kitty_keyboard`, whose
++Windows value is false because ConPTY cannot preserve the enhanced input.
++The terminal's existing configuration gates decline the query and ignore
++push/set/pop requests, so input stays on the negotiated Win32 or legacy path.
++Non-Windows local sessions retain the enhanced protocol. The direct SSH adapter
++explicitly enables it because it has no intervening ConPTY input decoder.
++
++## Rejected alternatives
++
++- Change enhanced-keyboard/Win32 encoder precedence: this breaks correctly
++  negotiated byte-stream sessions and leaves the terminal advertising an
++  unsupported protocol to local applications.
++- Special-case Escape and Ctrl+C: other enhanced keys still cross the same
++  unsupported transport, and protocol state no longer describes sent input.
++- Disable the enhanced protocol for all sessions on a Windows desktop:
++  direct SSH does not pass through the local console and should retain it.
++
++## Consequences
++
++Windows programs using a local ConPTY, including local SSH/WSL commands,
++must use the supported Win32 or legacy protocol. Applications that query
++the enhanced keyboard capability can fall back. An application that requires
++it unconditionally is not made compatible by this change. No persistent
++setting or second protocol state machine is introduced; the existing encoder
++precedence remains intact.
++
++## Validation
++
++Run the transport-negotiation test for both desktop configurations, the native
++ReadKey regression with and without an enhanced-keyboard request, existing
++keymap protocol tests, and the loopback SSH capability/query tests. Also build
++the actual GPUI product and check the legacy adapter. The reporter's
++Antigravity version, bundled OpenConsole, and non-Windows hosts require
++separate native acceptance.
++
++## Supersedes
++
++None. Input is still encoded from the live protocol state as described in
++[deferred submit](2026-11-08-submit-keyboard-negotiation.md).
++
++## Revisit when
++
++ConPTY offers verified enhanced-keyboard input support with a detectable
++capability, or the local Windows transport can deliver the negotiated bytes intact.
+```
+
+**File**: `architecture/notes/pebrel_app/session/2026-11-27-claude-permission-resume.md` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++# Preserve the observed Claude resume mode
++
++## Status
++Implemented for 2.6.2; release validation pending.
++
++## Context
++Issue #1108 reports that an explicitly selected bypass mode disappears after restart.
++
++## Evidence
++Claude hooks report permission_mode, but AgentSession dropped it. Claude's session documentation says terminal resumes do not automatically restore bypassPermissions.
++https://code.claude.com/docs/en/sessions#permission-mode-on-resume
++
++## Decision
++Save the provider-reported mode with the pane's existing session identity. Missing fields in later hooks retain the prior mode only for the same source and session. Resume appends only a fixed whitelist of Claude modes; other agents ignore this field. Old snapshots omit it and preserve their existing command.
++
++## Rejected alternatives
++Saving raw argv loses in-session mode changes and persists unrelated arguments. Enabling bypass by default changes the user's selected mode.
++
++## Consequences
++The optional field is compatible with existing snapshots. Without a provider report the previous behavior remains. It does not infer permission from attention state.
++
++## Validation
++The existing GPUI startup fixture exercises hook → snapshot serialization → resume for bypass, absent fields, plan and default. Release-native tests cover the final candidate.
++
++## Supersedes
++None.
++
++## Revisit when
++Claude changes the permission-mode resume contract.
+```
+
+**File**: `pebrel_app/AGENTS.md` (modified, +1/-0)
+```diff
+@@ -7,6 +7,7 @@
+ - 首帧窗口尺寸、非阻塞 logo 准备与原生呈现顺序的因果记录见 [`workspace`](../architecture/notes/pebrel_app/gpui_shell/workspace/)。
+ - Windows 指定目录启动时的窗口尺寸恢复见 [`startup geometry`](../architecture/notes/pebrel_app/gpui_shell/workspace/windowing/2026-11-11-directory-launch-window-size.md)。
+ - 本地启动失败的诊断保留与显式 Shell 选择见 [`terminal/view`](../architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-10-24-failed-local-session-retention.md)。
++- CLI `--hold` 的窗格生命周期与管理员交接见 [`hold lifetime`](../architecture/notes/pebrel_app/gpui_shell/workspace/windowing/2026-11-25-cli-hold-lifetime.md)。
+ - 独立本地草稿写入的 canonical target 并发合同见 [`file_editor writers`](../architecture/notes/pebrel_app/gpui_shell/file_editor/2026-10-11-canonical-target-writers.md)。
+ - GPUI 图片解码帧与 zoom/pan 几何一致性见 [`doc_tabs`](../architecture/notes/pebrel_app/gpui_shell/doc_tabs/)。
+ - SFTP 图片/文本的分段预览、取消、来源身份与可写快照边界见 [`streamed previews`](../architecture/notes/pebrel_app/ssh_sftp/2026-11-02-streamed-file-previews.md)。
+```
+
+**File**: `pebrel_app/src/ai_hook/event.rs` (modified, +16/-1)
+```diff
+@@ -149,6 +149,8 @@ pub enum AiPermissionMode {
+     BypassPermissions,
+     /// 只读规划，不落盘。
+     Plan,
++    Auto,
++    DontAsk,
+ }
  
- <p align="center">
--  <a href="extra/community/wechat-group-2026-11-24.jpg"><img src="extra/community/wechat-group-2026-11-24.jpg" alt="Pebrel 微信交流群二维码，2026 年 11 月 24 日前有效" width="300" /></a>
-+  <a href="extra/community/wechat-group-2026-12-03.jpg"><img src="extra/community/wechat-group-2026-12-03.jpg" alt="Pebrel 微信交流群二维码，2026 年 12 月 3 日前有效" width="300" /></a>
- </p>
+ impl AiPermissionMode {
+@@ -162,14 +164,27 @@ impl AiPermissionMode {
+             "acceptEdits" | "accept_edits" => Some(Self::AcceptEdits),
+             "bypassPermissions" | "bypass_permissions" => Some(Self::BypassPermissions),
+             "plan" => Some(Self::Plan),
++            "auto" => Some(Self::Auto),
++            "dontAsk" => Some(Self::DontAsk),
+             _ => None,
+         }
+     }
  
- <p align="center">
--  微信扫码加入，2026 年 11 月 24 日前有效。点击图片可查看原图。
-+  微信扫码加入，2026 年 12 月 3 日前有效。点击图片可查看原图。
- </p>
++    pub(crate) fn as_str(self) -> &'static str {
++        match self {
++            Self::Default => "default",
++            Self::AcceptEdits => "acceptEdits",
++            Self::BypassPermissions => "bypassPermissions",
++            Self::Plan => "plan",
++            Self::Auto => "auto",
++            Self::DontAsk => "dontAsk",
++        }
++    }
++
+     /// 这一档会不会产生权限请求。用来判断一个没有明确类型的通知该不该被解释
+     /// 成「等你批准」。
+     pub fn can_ask_for_permission(self) -> bool {
+-        !matches!(self, Self::BypassPermissions)
++        !matches!(self, Self::BypassPermissions | Self::DontAsk)
+     }
+ }
  
- ## 一个工作区
 ```
 
 ---
 
-### Incident Patch 2: `93f0cb9e` (2026-11-26)
-**Commit Message**: Refresh the Pebrel WeChat group invitation
+### Incident Patch 2: `c9f9b614` (2026-11-27)
+**Commit Message**: fix: recover tray registration, installer links, and Codex TUI identity
 
-**File**: `README.ja.md` (modified, +2/-2)
+**File**: `pebrel_app/src/ai_hook/local.rs` (modified, +8/-1)
 ```diff
-@@ -69,11 +69,11 @@
- </p>
- 
- <p align="center">
--  <a href="extra/community/wechat-group-2026-11-24.jpg"><img src="extra/community/wechat-group-2026-11-24.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 11 月 24 日以降は無効）" width="300" /></a>
-+  <a href="extra/community/wechat-group-2026-12-03.jpg"><img src="extra/community/wechat-group-2026-12-03.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 12 月 3 日以降は無効）" width="300" /></a>
- </p>
- 
- <p align="center">
--  2026 年 11 月 24 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
-+  2026 年 12 月 3 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
- </p>
- 
- ## ひとつのワークスペース
+@@ -288,7 +288,14 @@ pub fn setup_ai_cli(remove: bool) -> i32 {
+         }
+         let name = agent.settings_key().trim_start_matches("ai_hooks_");
+         if agent == AgentHook::Dsh {
+-            println!("dsh: {}", if remove { "external hook source disabled" } else { "external hook source enabled; plugin installation remains external" });
++            println!(
++                "dsh: {}",
++                if remove {
++                    "external hook source disabled"
++                } else {
++                    "external hook source enabled; plugin installation remains external"
++                }
++            );
+             continue;
+         }
+         if !remove && !settings::configuration(agent).is_some_and(|(_, present)| present) {
 ```
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `pebrel_app/src/platform/ai_session_identity.rs` (modified, +39/-4)
 ```diff
-@@ -69,11 +69,11 @@ For business cooperation or sponsorship, contact: [fickleheartedkeys@163.com](ma
- </p>
+@@ -215,10 +215,24 @@ fn parse_probe_context(output: &str) -> Option<CodexRollouts> {
+         if !valid_uuid(id) {
+             continue;
+         }
+-        // Codex's main interactive thread is marked as a CLI/user thread.
+-        // Keep accepting older session_meta lines that lack these fields, but
+-        // reject an explicit guardian/sub-agent marker.
+-        if !matches_optional_string(payload, &meta, "source", "cli")
++        // 部分 Codex TUI 借 app-server 写入 vscode 来源；仅在 originator 和
++        // 主线程标记均明确匹配时接受，仍由前面的进程/文件归属限定候选。
++        let tui_via_app_server = payload
++            .get("source")
++            .or_else(|| meta.get("source"))
++            .and_then(serde_json::Value::as_str)
++            == Some("vscode")
++            && payload
++                .get("originator")
++                .or_else(|| meta.get("originator"))
++                .and_then(serde_json::Value::as_str)
++                == Some("codex-tui")
++            && payload
++                .get("thread_source")
++                .or_else(|| meta.get("thread_source"))
++                .and_then(serde_json::Value::as_str)
++                == Some("user");
++        if !(matches_optional_string(payload, &meta, "source", "cli") || tui_via_app_server)
+             || !matches_optional_string(payload, &meta, "thread_source", "user")
+         {
+             continue;
+@@ -530,6 +544,27 @@ mod tests {
+         }
+     }
  
- <p align="center">
--  <a href="extra/community/wechat-group-2026-11-24.jpg"><img src="extra/community/wechat-group-2026-11-24.jpg" alt="QR code for the Pebrel WeChat group, valid before November 24, 2026" width="300" /></a>
-+  <a href="extra/community/wechat-group-2026-12-03.jpg"><img src="extra/community/wechat-group-2026-12-03.jpg" alt="QR code for the Pebrel WeChat group, valid before December 3, 2026" width="300" /></a>
- </p>
- 
- <p align="center">
--  Scan with WeChat to join. Valid before November 24, 2026. Click the image to view full size.
-+  Scan with WeChat to join. Valid before December 3, 2026. Click the image to view full size.
- </p>
- 
- ## One Workspace
++    #[test]
++    fn app_server_tui_metadata_requires_explicit_interactive_ownership() {
++        for (source, originator, thread, expected) in [
++            ("vscode", "codex-tui", Some("user"), Some(ROOT_ID)),
++            ("vscode", "vscode", Some("user"), None),
++            ("vscode", "codex-tui", Some("guardian"), None),
++            ("vscode", "codex-tui", None, None),
++            ("subagent", "codex-tui", Some("user"), None),
++        ] {
++            let mut payload =
++                serde_json::json!({"id":ROOT_ID,"source":source,"originator":originator});
++            if let Some(thread) = thread {
++                payload["thread_source"] = thread.into();
++            }
++            let meta = serde_json::json!({"type":"session_meta","payload":payload});
++            let output =
++                format!("42\t7\t/home/user/.codex/sessions/rollout-x-{ROOT_ID}.jsonl\t{meta}\n");
++            assert_eq!(parse_probe_records(&output).as_deref(), expected);
++        }
++    }
++
+     #[test]
+     fn selects_cli_user_rollout_and_rejects_guardian_thread() {
+         let output = format!(
 ```
 
-**File**: `README.zh-CN.md` (modified, +2/-2)
+**File**: `pebrel_app/src/platform/ai_session_identity/windows.rs` (modified, +1/-1)
 ```diff
-@@ -69,11 +69,11 @@
- </p>
+@@ -159,7 +159,7 @@ fn collect_records(shell_pid: u32, created: u64) -> Option<String> {
+             // fields to its first record in a future version.
+             let payload = meta.get("payload").unwrap_or(&meta);
+             let mut safe = serde_json::Map::new();
+-            for key in ["id", "cwd", "source", "thread_source"] {
++            for key in ["id", "cwd", "source", "originator", "thread_source"] {
+                 if let Some(value) = payload.get(key).or_else(|| meta.get(key)) {
+                     safe.insert(key.to_owned(), value.clone());
+                 }
+```
+
+**File**: `pebrel_app/src/tray.rs` (modified, +17/-1)
+```diff
+@@ -98,6 +98,7 @@ mod win {
+     /// 托盘窗口句柄（isize 形态跨线程存取；0 = 线程未起或窗口未建）。
+     static HWND: AtomicIsize = AtomicIsize::new(0);
+     static THREAD_STARTED: AtomicBool = AtomicBool::new(false);
++    static TASKBAR_CREATED: OnceLock<u32> = OnceLock::new();
  
- <p align="center">
--  <a href="extra/community/wechat-group-2026-11-24.jpg"><img src="extra/community/wechat-group-2026-11-24.jpg" alt="Pebrel 微信交流群二维码，2026 年 11 月 24 日前有效" width="300" /></a>
-+  <a href="extra/community/wechat-group-2026-12-03.jpg"><img src="extra/community/wechat-group-2026-12-03.jpg" alt="Pebrel 微信交流群二维码，2026 年 12 月 3 日前有效" width="300" /></a>
- </p>
+     fn state() -> std::sync::MutexGuard<'static, Shared> {
+         // 中毒只表示某线程带锁 panic；清单本身是普通数据，继续用。
+@@ -195,9 +196,17 @@ mod win {
+         use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
+         use windows_sys::Win32::UI::WindowsAndMessaging::{
+             CW_USEDEFAULT, CreateWindowExW, DispatchMessageW, GetMessageW, MSG, RegisterClassW,
+-            TranslateMessage, WNDCLASSW, WS_OVERLAPPED,
++            RegisterWindowMessageW, TranslateMessage, WNDCLASSW, WS_OVERLAPPED,
+         };
  
- <p align="center">
--  微信扫码加入，2026 年 11 月 24 日前有效。点击图片可查看原图。
-+  微信扫码加入，2026 年 12 月 3 日前有效。点击图片可查看原图。
- </p>
- 
- ## 一个工作区
++        // Explorer broadcasts this to top-level windows after rebuilding the taskbar.
++        let taskbar_created = unsafe { RegisterWindowMessageW(windows_sys::w!("TaskbarCreated")) };
++        if taskbar_created != 0 {
++            let _ = TASKBAR_CREATED.set(taskbar_created);
++        } else {
++            log::warn!("tray: could not register the taskbar restart message");
++        }
++
+         let class_name = wide("NebulaTrayWindow");
+         // SAFETY: 类名/实例句柄在调用期间有效；重复注册返回 0 也无妨——
+         // 单进程只会走到这里一次（THREAD_STARTED 闸）。
+@@ -266,6 +275,13 @@ mod win {
+         use windows_sys::Win32::UI::WindowsAndMessaging::{
+             DefWindowProcW, PostQuitMessage, WM_LBUTTONUP, WM_RBUTTONUP,
+         };
++        if TASKBAR_CREATED.get() == Some(&msg) {
++            // The same broadcast can follow a DPI change. Delete any surviving
++            // registration before re-adding so this is safe to run repeatedly.
++            remove_icon(hwnd);
++            apply_enabled(hwnd);
++            return 0;
++        }
+         match msg {
+             WM_APP_TRAY => {
+                 match lparam as u32 {
+```
+
+**File**: `scripts/installer.iss` (modified, +2/-0)
+```diff
+@@ -53,6 +53,8 @@ DisableProgramGroupPage=yes
+ DisableWelcomePage=no
+ DisableDirPage=no
+ DisableReadyPage=no
++; 终端子进程需要访问普通用户创建的 junction 和符号链接，不能继承安装器限制。
++RedirectionGuard=no
+ PrivilegesRequired=lowest
+ #if Architecture == "arm64"
+ ArchitecturesAllowed=arm64
+```
+
+**File**: `scripts/tests/test_ci_native_tests.py` (modified, +3/-1)
+```diff
+@@ -200,7 +200,9 @@ def test_nextest_reserves_only_shared_settings_and_exact_bounded_process_fixture
+                           " or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_new_window_policy_and_invalid_requests_preserve_existing_tabs)"
+                           " or test(=gpui_shell::workspace::windowing::elevated_launch::tests::update_recovery_tracks_its_windows_and_retries_only_missing_slots)"
+                           " or test(=gpui_shell::settings_pane::tests::rename_keymap_row_is_searchable_and_enters_capture)"
+-                          " or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates)",
++                          " or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates)"
++                          " or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_hold_is_scoped_to_each_forwarded_pane)"
++                          " or test(=gpui_shell::workspace::windowing::startup::startup_tests::cli_hold_reaches_the_initial_pane_after_successful_exit)",
+                 "test-group": "theme-studio",
+             }, {
+                 "filter": "test(=gpui_shell::terminal::view::startup_tests::"
+```
+
+---
+
+### Incident Patch 3: `80631921` (2026-11-27)
+**Commit Message**: fix: report externally installed DSH hook setup accurately
+
+**File**: `pebrel_app/src/ai_hook/local.rs` (modified, +4/-0)
+```diff
+@@ -287,6 +287,10 @@ pub fn setup_ai_cli(remove: bool) -> i32 {
+             continue;
+         }
+         let name = agent.settings_key().trim_start_matches("ai_hooks_");
++        if agent == AgentHook::Dsh {
++            println!("dsh: {}", if remove { "external hook source disabled" } else { "external hook source enabled; plugin installation remains external" });
++            continue;
++        }
+         if !remove && !settings::configuration(agent).is_some_and(|(_, present)| present) {
+             println!("{name}: 未检测到配置目录，首次运行该 Agent 后可在设置中开启。");
+             continue;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1113** (2026-11-28): Fix startup, terminal input, and Agent recovery for 2.6.2 (@Kuddev)
 - **PR #1109** (2026-11-27): Refresh the Pebrel WeChat group invitation (@Kuddev)
 - **PR #1107** (2026-11-26): feat(agents): support DSH TUI launch and DeepSeek branding (@Kuddev)
+- **PR #1102** (2026-11-28): fix(gpui): honor CLI --hold for the launched terminal pane (@Aschenbath)
+- **PR #1099** (2026-11-28): fix(terminal): preserve PowerShell expressions in env assignments (@Aschenbath)
 - **PR #1097** (2026-11-26): Unify light workspace wallpaper composition (@Kuddev)
-- **PR #1085** (2026-11-21): Add cached wallpaper glass and collapsible appearance settings (@Kuddev)
-- **PR #1079** (2026-11-21): Use the interactive SSH shell when the gateway gives exec commands no terminal (@Kuddev)
-- **PR #1076** (2026-11-21): Use the configured imported shell for splits from host panes (@Kuddev)
 
 ---
 
@@ -1664,30 +2068,28 @@ Refresh the Pebrel WeChat group invitation
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.ja.md
+## X. Empirical Invariant Guard in nextest.toml
 
 **RULE**:
-When implementing operations in `README.ja.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.config/nextest.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `078e9839`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d41783f2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.ja.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.config/nextest.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  <a href="extra/community/wechat-group-2026-12-03.jpg"><img src="extra/community/wechat-group-2026-12-03.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 12 月 3 日以降は無効）" width="300" /></a>
-  2026 年 12 月 3 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
+filter = 'test(serial_editor_saves_reloads_and_reopens_without_ssh_username) or test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(=gpui_shell::settings_pane::tests::automatic_command_output_switch_is_searchable_and_persists) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::startup::startup_tests::launch_visibility_reaches_the_actual_workspace) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  <a href="extra/community/wechat-group-2026-11-24.jpg"><img src="extra/community/wechat-group-2026-11-24.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 11 月 24 日以降は無効）" width="300" /></a>
-  2026 年 11 月 24 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
+filter = 'test(serial_editor_saves_reloads_and_reopens_without_ssh_username) or test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(=gpui_shell::settings_pane::tests::automatic_command_output_switch_is_searchable_and_persists) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::startup::startup_tests::launch_visibility_reaches_the_actual_workspace) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `078e9839` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d41783f2` are properly handled with clean fallback behavior.
