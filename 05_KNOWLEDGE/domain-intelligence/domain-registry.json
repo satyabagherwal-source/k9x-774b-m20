@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T20:28:17.699Z",
-  "total_records": 2927,
+  "last_updated": "2026-11-28T20:37:05.660Z",
+  "total_records": 2928,
   "domains": {
     "A": {
       "total": 29,
@@ -2515,7 +2515,7 @@
       ]
     },
     "I": {
-      "total": 171,
+      "total": 172,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2687,7 +2687,8 @@
         "domain_intelligence-content-information-intelligence-iplug2-iplug2-core-invariants",
         "domain_intelligence-content-information-intelligence-iplug2-iplug2-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-tauri-apps-tauri-core-invariants",
-        "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-kubeedge-kubeedge-core-invariants"
       ]
     },
     "J": {
@@ -13859,8 +13860,8 @@
       "title": "Quality & Verification Intelligence: sceneview/sceneview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-quality-verification-intelligence-sceneview-sceneview-core-i.md",
       "repository": "sceneview/sceneview",
-      "content_hash": "cd969b15b27db7d9c3d98db4aa25a9f0a71846b673746be7b7d1c1d2adb9c8a4",
-      "created_at": "2026-11-26T14:13:37.774Z"
+      "content_hash": "295a38c86e056b72e179414db7bda7293a86094e7e324e29d7516a05caa59ca1",
+      "created_at": "2026-11-28T20:36:53.399Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants",
@@ -13937,8 +13938,8 @@
       "title": "Quality & Verification Intelligence: sceneview-sceneview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-learnings-quality-verification-intelligence-sceneview-scenev.md",
       "repository": "sceneview-sceneview-learnings",
-      "content_hash": "d5b2d94faf8ed3b11639a204f5efc3b7f37bc8457674841a08ce6038ede8c566",
-      "created_at": "2026-11-26T14:13:42.531Z"
+      "content_hash": "f6aeb026d91ef49df6701d3598e74d8a96c4579c76fb8047fd86b92954a3805c",
+      "created_at": "2026-11-28T20:37:05.660Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants",
@@ -15997,8 +15998,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "4f08b2f3d8947027941d6c45944127c041acbba846ca06c4c4227aec7840076f",
-      "created_at": "2026-11-27T21:30:14.435Z"
+      "content_hash": "35fe079816d661ab384af2a0c01742c969b2b758c709304b71d15bc51323181d",
+      "created_at": "2026-11-28T20:37:00.281Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -20195,8 +20196,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "712a2c67eb8e9397cdc2001310ec188b0626daba7d69e503dee5967985bd5ae1",
-      "created_at": "2026-11-26T16:58:18.933Z"
+      "content_hash": "314cae813bae97bc5b02c3c3eaf8cacf87e69ba4fb286416d3773faba32f0ac5",
+      "created_at": "2026-11-28T20:36:48.442Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -20204,8 +20205,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "d3605f633b695e2399733ff1f24dfc2542d66035bf35f4215318c3a6309f16a3",
-      "created_at": "2026-11-26T16:58:35.029Z"
+      "content_hash": "036459c4c8a16f92aca1ba392932daacc51ec1713e450cde3e3e21efcb5a09e0",
+      "created_at": "2026-11-28T20:37:03.929Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -28853,8 +28854,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-research-knowledge-intelligence-n.md",
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-      "content_hash": "356b8fb3f934172ba51db1db8aa892c84eef4a832eeba72c911c2b3b58800dd4",
-      "created_at": "2026-11-25T06:30:57.498Z"
+      "content_hash": "00910cb9ac0e99c10bac8116821f033f3f984a404c9ea2c187ae1746a2b8774e",
+      "created_at": "2026-11-28T20:36:45.585Z"
     },
     "domain_intelligence-technical-construction-intelligence-synalinks-synalinks-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-synalinks-synalinks-skills-core-invariants",
@@ -28871,8 +28872,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-learnings-research-knowledge-inte.md",
       "repository": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings",
-      "content_hash": "d1e39b45cbdd6c0ee95389e78f49563e15024684b3197818ebd17288f79f12f2",
-      "created_at": "2026-11-25T06:31:09.073Z"
+      "content_hash": "721fad0e94113a9edfeb560e8636d09dab81e1eabc42cdc62984fd29cceef09e",
+      "created_at": "2026-11-28T20:37:04.600Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcacyber-nano-1-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcacyber-nano-1-0-core-invariants",
@@ -49702,6 +49703,15 @@
       "repository": "shifthackz-sdai-kmp-learnings",
       "content_hash": "bac532b6de476c26338b490f216057961b92c15f73d7845a9ece0c1b8c43afd8",
       "created_at": "2026-11-28T20:14:39.327Z"
+    },
+    "domain_intelligence-content-information-intelligence-kubeedge-kubeedge-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-kubeedge-kubeedge-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: kubeedge/kubeedge Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kubeedge-kubeedge-content-information-intelligence-kubeedge-kubeedge-core-invari.md",
+      "repository": "kubeedge/kubeedge",
+      "content_hash": "3b36776a1147a5390b808fdf957cd601be68401fd8206464373656093f63f94f",
+      "created_at": "2026-11-28T20:36:56.718Z"
     }
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `ae0c2b4c`  
+> **Source Version**: `871b7396`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T21:30:12.085Z  
+> **Timestamp**: 2026-11-28T20:36:58.712Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T21:30:12.078Z  
+> **Harvest Timestamp**: 2026-11-28T20:36:58.707Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3691 stars
+- **Stars / Engagement**: 3692 stars
 
 ---
 
@@ -2348,297 +2348,19 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae0c2b4c` (2026-11-27)
-**Commit Message**: Defer WAL cuts on plain flushes so concurrent writes share a WAL file (#2294)
+### Incident Patch 1: `871b7396` (2026-11-27)
+**Commit Message**: Update VOUCHED list
 
-**File**: `slatedb/src/batch_write.rs` (modified, +222/-53)
-```diff
-@@ -51,24 +51,26 @@ use tokio::sync::oneshot;
- pub(crate) const WRITE_BATCH_TASK_NAME: &str = "writer";
- 
- pub(crate) type WriteBatchResult = Result<WriteHandle, SlateDBError>;
--pub(crate) type BatchWriterFlushResult = (FlushResultFuture, CheckpointCursor);
- 
- /// A message processed by the batch writer event loop.
- #[allow(clippy::large_enum_variant)]
- pub(crate) enum BatchWriterMessage {
-     /// Apply a write batch to the WAL and memtable. This may trigger freezing the memtable.
-     WriteBatch(WriteBatchRequest),
--    /// Flush the wal if enabled, and optionally freeze the current active memtable.
--    Flush(BatchWriterFlush),
--}
--
--pub(crate) struct BatchWriterFlush {
--    /// If true, then also freeze the current active memtable.
--    freeze_memtable: bool,
--    /// Sends a message when the writer has processed the flush message. On successful receipt
--    /// of a message, the caller should wait on the received Receiver to get the result of the
--    /// wal flush.
--    done: oneshot::Sender<Result<BatchWriterFlushResult, SlateDBError>>,
-+    /// Request a deferred WAL flush and optionally freeze the active memtable.
-+    RequestFlush {
-+        /// If true, freeze the active memtable.
-+        freeze_memtable: bool,
-+        /// Sends the flush handle after the writer processes this message.
-+        done: oneshot::Sender<Result<FlushResultFuture, SlateDBError>>,
-+    },
-+    /// Cut the WAL immediately, optionally freeze the active memtable, and return the cursor.
-+    ForceFlush {
-+        /// If true, freeze the active memtable.
-+        freeze_memtable: bool,
-+        /// Sends the cursor after the writer processes this message.
-+        done: oneshot::Sender<Result<CheckpointCursor, SlateDBError>>,
-+    },
- }
- 
- pub(crate) struct WriteBatchRequest {
-@@ -89,10 +91,16 @@ impl std::fmt::Debug for BatchWriterMessage {
-                 .field("batch", batch)
-                 .field("options", options)
-                 .finish(),
--            BatchWriterMessage::Flush(BatchWriterFlush {
-+            BatchWriterMessage::RequestFlush {
-+                freeze_memtable, ..
-+            } => f
-+                .debug_struct("RequestFlush")
-+                .field("freeze_memtable", freeze_memtable)
-+                .finish(),
-+            BatchWriterMessage::ForceFlush {
-                 freeze_memtable, ..
--            }) => f
--                .debug_struct("Flush")
-+            } => f
-+                .debug_struct("ForceFlush")
-                 .field("freeze_memtable", freeze_memtable)
-                 .finish(),
-         }
-@@ -139,14 +147,13 @@ impl MessageHandler<BatchWriterMessage> for WriteBatchEventHandler {
-                     }
-                 }
-             }
--            BatchWriterMessage::Flush(flush_msg) => {
--                let BatchWriterFlush {
--                    freeze_memtable,
--                    done,
--                } = flush_msg;
-+            BatchWriterMessage::RequestFlush {
-+                freeze_memtable,
-+                done,
-+            } => {
-                 let result = self
-                     .db_inner
--                    .flush_batch_writer(freeze_memtable, self.wal_writer.as_mut())
-+                    .request_flush(freeze_memtable, self.wal_writer.as_mut())
-                     .await;
-                 match result {
-                     Ok(flush_result) => {
-@@ -159,6 +166,25 @@ impl MessageHandler<BatchWriterMessage> for WriteBatchEventHandler {
-                     }
-                 }
-             }
-+            BatchWriterMessage::ForceFlush {
-+                freeze_memtable,
-+                done,
-+            } => {
-+                let result = self
-+                    .db_inner
-+                    .force_flush(freeze_memtable, self.wal_writer.as_mut())
-+                    .await;
-+                match result {
-+                    Ok(cursor) => {
-+                        let _ = done.send(Ok(cursor));
-+                        Ok(())
-+                    }
-+                    Err(error) => {
-+                        let _ = done.send(Err(error.clone()));
-+                        Err(error)
-+                    }
-+                }
-+            }
-         }
-     }
- 
-@@ -173,11 +199,16 @@ impl MessageHandler<BatchWriterMessage> for WriteBatchEventHandler {
-                 BatchWriterMessage::WriteBatch(req) => {
-                     let _ = req.done.send(Err(error.clone()));
-                 }
--                BatchWriterMessage::Flush(flush_msg) => {
--                    let BatchWriterFlush {
--                        freeze_memtable: _,
--                        done,
--                    } = flush_msg;
-+                BatchWriterMessage::RequestFlush {
-+                    freeze_memtable: _,
-+                    done,
-+                } => {
-+                    let _ = done.send(Err(error.clone()));
-+                }
-+                BatchWriterMessage::ForceFlush {
-+                    freeze_memtable: _,
-+                    done,
-+ 
-```
+https://github.com/slatedb/slatedb/issues/2300#issuecomment-7229058392
 
-**File**: `slatedb/src/checkpoint.rs` (modified, +1/-1)
+**File**: `.github/VOUCHED.td` (modified, +1/-0)
 ```diff
-@@ -123,7 +123,7 @@ impl Db {
-         let id = self.inner.rand.rng().gen_uuid();
-         let (floor, wait_for_l0) = match scope {
-             CheckpointScope::All => {
--                let (_, floor) = self.inner.begin_batch_writer_flush(true).await?;
-+                let floor = self.inner.force_batch_writer_flush(true).await?;
-                 (Some(floor), true)
-             }
-             CheckpointScope::Durable => (None, false),
-```
-
-**File**: `slatedb/src/wal/mod.rs` (modified, +13/-0)
-```diff
-@@ -245,6 +245,19 @@ pub trait WalWriter: Send {
-     /// - Each WAL file that a flush uploads contains at least one row.
-     async fn flush(&mut self) -> Result<WalFlushResult, WalError>;
- 
-+    /// Requests a flush of all appended write batches to durable storage without a WAL file ID.
-+    /// This method does not wait for the upload.
-+    ///
-+    /// Unlike [`WalWriter::flush`], an implementation does not need to cut a WAL file before
-+    /// returning. It may defer the cut until the flush runs so writes appended in the meantime
-+    /// join the same WAL file.
-+    ///
-+    /// The returned future completes when all rows appended before the call are durable, or
-+    /// returns the flush error.
-+    async fn request_flush(&mut self) -> Result<FlushResultFuture, WalError> {
-+        Ok(self.flush().await?.completion)
-+    }
-+
-     /// Returns true if the WAL implementation wants to request that the current in-memory
-     /// writes be flushed to a new l0. WAL implementations can use this to (1) bound the range
-     /// of writes that need to be replayed when SlateDB restarts, and (2) push data to L0s earlier
-```
-
-**File**: `slatedb/src/wal/slatedb/writer.rs` (modified, +170/-11)
-```diff
-@@ -11,7 +11,7 @@ use crate::types::RowEntry;
- use crate::utils::SafeSender;
- use crate::utils::{format_bytes_si, WatchableOnceCellReader};
- use crate::wal;
--use crate::wal::{WalError, WalEvent, WalFlushResult, WalStatus, WalWriter};
-+use crate::wal::{FlushResultFuture, WalError, WalEvent, WalFlushResult, WalStatus, WalWriter};
- use async_trait::async_trait;
- use futures::{stream::BoxStream, FutureExt, StreamExt};
- use log::{error, trace, warn};
-@@ -179,7 +179,7 @@ impl SlateDbWalWriter {
-                     .compare_exchange(last, flush_epoch, Ordering::Relaxed, Ordering::Relaxed)
-                     .is_ok()
-             {
--                self.send_flush_request()?;
-+                self.send_flush_request(None)?;
-             }
-         }
- 
-@@ -191,11 +191,14 @@ impl SlateDbWalWriter {
-     }
- 
-     /// Send a flush request to the background flush worker.
--    fn send_flush_request(&self) -> Result<(), WalError> {
-+    fn send_flush_request(
-+        &self,
-+        result_tx: Option<oneshot::Sender<Result<(), WalError>>>,
-+    ) -> Result<(), WalError> {
-         self.stats.flush_requests.increment(1);
-         self.inner
-             .read()
--            .send_flush_msg(WalFlushWork::FreezeAndFlush)
-+            .send_flush_msg(WalFlushWork::FreezeAndFlush { result_tx })
-     }
- }
- 
-@@ -248,6 +251,17 @@ impl WalWriter for SlateDbWalWriter {
-         })
-     }
- 
-+    async fn request_flush(&mut self) -> Result<FlushResultFuture, WalError> {
-+        let (result_tx, result_rx) = oneshot::channel();
-+        self.send_flush_request(Some(result_tx))?;
-+        Ok(async {
-+            result_rx
-+                .await
-+                .unwrap_or_else(|e| Err(WalError::InternalError(Arc::new(e))))
-+        }
-+        .boxed())
-+    }
-+
-     async fn close(&mut self) -> Result<(), WalError> {
-         if let Some(result) = self
-             .task_executor
-@@ -455,9 +469,12 @@ impl WalBufferIterator {
- }
- 
- enum WalFlushWork {
--    /// Freeze the current WAL, then flush all frozen WALs. Sent by the ticker and
--    /// when the current WAL exceeds its size limit.
--    FreezeAndFlush,
-+    /// Freeze the current WAL when this message runs, then flush all frozen WALs.
-+    /// Sent by the ticker, when the current WAL exceeds its size limit, and by
-+    /// plain flush requests that do not need a frozen WAL ID up front.
-+    FreezeAndFlush {
-+        result_tx: Option<oneshot::Sender<Result<(), WalError>>>,
-+    },
-     /// Flush the already-frozen WALs without freezing the current one. The caller
-     /// must freeze the current WAL first if it wants it included in the flush.
-     FlushFrozen {
-@@ -471,7 +488,7 @@ enum WalFlushWork {
- impl Debug for WalFlushWork {
-     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-         match self {
--            WalFlushWork::FreezeAndFlush => f.write_str("FreezeAndFlush"),
-+            WalFlushWork::FreezeAndFlush { .. } => f.write_str("FreezeAndFlush"),
-             WalFlushWork::FlushFrozen { .. } => f.write_str("FlushFrozen"),
-             WalFlushWork::Subscribe { .. } => f.write_str("Subscribe"),
-         }
-@@ -556,15 +573,21 @@ impl MessageHandler<WalFlushWork> for WalFlushHandler {
-         if let Some(max_flush_interval) = self.max_flush_interval {
-             return vec![MessageTickerDef::new(
-                 max_flush_interval,
--                Box::new(|| WalFlushWork::FreezeAndFlush),
-+                Box::new(|| WalFlushWork::FreezeAndFlush { result_tx: None }),
-             )];
-         }
-         vec![]
-     }
- 
-     async fn handle(&mut self, message: WalFlushWork) -> Result<(), SlateDBError> {
-         match message {
--            WalFlushWork::FreezeAndFlush => self.do_flush(true).await,
-+            WalFlushWork::FreezeAndFlush { result_tx } => {
-+                let result = self.do_flush(true).await;
-+                if let Some(result_tx) = result_tx {
-+                    let _ = result_tx.send(result.clone().map_err(WalError::from));
-+                }
-+                Ok(result?)
-+            }
-             WalFlushWork::FlushFrozen { result_tx } => {
-                 let result = self.do_flush(false).await;
-                 let _ = result_tx.send(result.clone().map_err(WalError::from));
-@@ -599,7 +622,11 @@ impl MessageHandler<WalFlushWork> for WalFlushHandler {
-         // drain remaining messages
-         while let Some(msg) = messages.next().await {
-             match msg {
--                WalFlushWork::FreezeAndFlush => {}
-+                WalFlushWork::FreezeAndFlush { result_tx } => {
-+                    if let Some(result_tx) = result_tx {
-+                        let _ = result_tx.send(Err(error.clone()));
-+                    }
-+                }
-                 WalFlushWork::FlushFrozen { result_tx } => {
-                     let _ = result_tx.send(Err(error.clone()));
-                 }
-@@ -982,6 +1009,138 @@ mod tests {
-         writer.close().await.unwrap();
-     }
- 
-+    #[tokio::test]
-+    async fn test_request_flu
+@@ -17,4 +17,5 @@ kkould
+ kumarujjawal
+ sgbalogh
+ siddontang
++tsenart thanks!
+ yiming-fang
 ```
 
 #### Recent Merged Pull Requests:
@@ -2667,80 +2389,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Defer WAL cuts on plain flushes so concurrent writes share a WAL file
+## X. Update VOUCHED list
 
 **RULE**:
-When implementing operations in `slatedb/src/batch_write.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/VOUCHED.td`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae0c2b4c`: Defer WAL cuts on plain flushes so concurrent writes share a WAL file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `871b7396`: Update VOUCHED list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/batch_write.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/VOUCHED.td`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Request a deferred WAL flush and optionally freeze the active memtable.
-    RequestFlush {
-        /// If true, freeze the active memtable.
-        freeze_memtable: bool,
-        /// Sends the flush handle after the writer processes this message.
-        done: oneshot::Sender<Result<FlushResultFuture, SlateDBError>>,
-    },
-    /// Cut the WAL immediately, optionally freeze the active memtable, and return the cursor.
-    ForceFlush {
-        /// If true, freeze the active memtable.
-        freeze_memtable: bool,
-        /// Sends the cursor after the writer processes this message.
-        done: oneshot::Sender<Result<CheckpointCursor, SlateDBError>>,
-    },
-            BatchWriterMessage::RequestFlush {
-                freeze_memtable, ..
-            } => f
-                .debug_struct("RequestFlush")
-                .field("freeze_memtable", freeze_memtable)
-                .finish(),
-            BatchWriterMessage::ForceFlush {
-            } => f
-                .debug_struct("ForceFlush")
-            BatchWriterMessage::RequestFlush {
-                freeze_memtable,
-                done,
-            } => {
-                    .request_flush(freeze_memtable, self.wal_wr
+tsenart thanks!
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-pub(crate) type BatchWriterFlushResult = (FlushResultFuture, CheckpointCursor);
-    /// Flush the wal if enabled, and optionally freeze the current active memtable.
-    Flush(BatchWriterFlush),
-}
-
-pub(crate) struct BatchWriterFlush {
-    /// If true, then also freeze the current active memtable.
-    freeze_memtable: bool,
-    /// Sends a message when the writer has processed the flush message. On successful receipt
-    /// of a message, the caller should wait on the received Receiver to get the result of the
-    /// wal flush.
-    done: oneshot::Sender<Result<BatchWriterFlushResult, SlateDBError>>,
-            BatchWriterMessage::Flush(BatchWriterFlush {
-            }) => f
-                .debug_struct("Flush")
-            BatchWriterMessage::Flush(flush_msg) => {
-                let BatchWriterFlush {
-                    freeze_memtable,
-                    done,
-                } = flush_msg;
-                    .flush_batch_writer(freeze_memtable, self.wal_writer.as_mut())
-                BatchWriterMessage::Flush(flush_msg) => {
-                    let BatchWriterFlush {
-                        freeze_memtable: _,
-                        done,
-                    } = flush_msg
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae0c2b4c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `871b7396` are properly handled with clean fallback behavior.

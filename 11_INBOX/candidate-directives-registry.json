@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T20:28:17.401Z",
+  "last_updated": "2026-11-28T20:37:05.407Z",
   "directives": [
     {
       "id": "CD-001",
@@ -77503,6 +77503,72 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-28",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-FA3I",
+      "directive_title": "add print-hook subcommand",
+      "source_repo": "flox/flox",
+      "source_commit": "6cd3aacd",
+      "staged_file": "11_INBOX/candidate-directives/CD-FA3I-add-print-hook-subcommand.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FDWY",
+      "directive_title": "default scenes share one process-wide Engine",
+      "source_repo": "sceneview/sceneview",
+      "source_commit": "36c69b8e",
+      "staged_file": "11_INBOX/candidate-directives/CD-FDWY-default-scenes-share-one-process-wide-engine.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-28",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FGHP",
+      "directive_title": "Empirical Invariant Guard in eventbus.go",
+      "source_repo": "kubeedge/kubeedge",
+      "source_commit": "116fd32b",
+      "staged_file": "11_INBOX/candidate-directives/CD-FGHP-empirical-invariant-guard-in-eventbus-go.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-28",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-FJ91",
+      "directive_title": "Update VOUCHED list",
+      "source_repo": "slatedb/slatedb",
+      "source_commit": "871b7396",
+      "staged_file": "11_INBOX/candidate-directives/CD-FJ91-update-vouched-list.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FM2I",
+      "directive_title": "activate): add print-hook subcommand",
+      "source_repo": "flox-flox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FM2I-activate-add-print-hook-subcommand.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FNCP",
+      "directive_title": "sceneview): default scenes share one process-wide Engine",
+      "source_repo": "sceneview-sceneview-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FNCP-sceneview-default-scenes-share-one-process-wide-engine.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "K"
     }
   ]
 }

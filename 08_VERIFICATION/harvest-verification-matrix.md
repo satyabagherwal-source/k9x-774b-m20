@@ -14123,3 +14123,8 @@
 | `CYCLE-20261128-3Z50` | `2026-11-28T20:28:00.804Z` | `lodestones/Kromoss` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md` | Yes (`0468be8c...`) |
 | `CYCLE-20261128-44RO` | `2026-11-28T20:28:08.100Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11140` | Yes (`42017ac2...`) |
 | `CYCLE-20261128-46AI` | `2026-11-28T20:28:10.074Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11141` | Yes (`2d18ac94...`) |
+| `CYCLE-20261128-F7VM` | `2026-11-28T20:36:45.346Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md` | Yes (`a2047714...`) |
+| `CYCLE-20261128-F9WQ` | `2026-11-28T20:36:47.978Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11142` | Yes (`eea821d7...`) |
+| `CYCLE-20261128-FDPW` | `2026-11-28T20:36:52.916Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11143` | Yes (`0335706d...`) |
+| `CYCLE-20261128-FGAW` | `2026-11-28T20:36:56.264Z` | `kubeedge/kubeedge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11144` | Yes (`b190a77c...`) |
+| `CYCLE-20261128-FJ2G` | `2026-11-28T20:36:59.848Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11145` | Yes (`36c077eb...`) |

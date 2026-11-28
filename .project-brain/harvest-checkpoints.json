@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T20:28:10.090Z",
+  "last_updated": "2026-11-28T20:36:59.859Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3741,14 +3741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubeedge-kubeedge",
-      "content_hash": "863ed10fae8817ea6cf9baabd336de7d2a4b573c18d0a9d0096a60f666b04121",
-      "verified_at": "2026-11-27T04:45:28.761Z",
+      "content_hash": "b190a77c6dace23bace5f2c8e14b085a56a9e8684760c2c357d69615a5281b33",
+      "verified_at": "2026-11-28T20:36:56.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T04:45:28.761Z"
+      "last_updated": "2026-11-28T20:36:56.275Z"
     },
     "giancarloerra/SocratiCode": {
       "repository": "giancarloerra/SocratiCode",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "9198dbf36c6f9ebfda7cd31b236ea9d3f421a7d4b787ab9dc43c545325dc0900",
-      "verified_at": "2026-11-27T17:01:41.317Z",
+      "content_hash": "eea821d7835c432475b9857775d1b3553cf04fcfae3c3daff97a065c4933e7ef",
+      "verified_at": "2026-11-28T20:36:47.990Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T17:01:41.317Z"
+      "last_updated": "2026-11-28T20:36:47.990Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "0d4a3a2c5c0cfccacaa5156810cbb839305f34cdc0eccc03f33086f12af92043",
-      "verified_at": "2026-11-27T21:30:13.772Z",
+      "content_hash": "36c077ebe2eb2a8f8351a974d76e55dc5107465f3e02f605faa37bd766cb26fb",
+      "verified_at": "2026-11-28T20:36:59.858Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T21:30:13.772Z"
+      "last_updated": "2026-11-28T20:36:59.858Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -15651,14 +15651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-      "content_hash": "641d2fec289cfcbdaf8d52710b76d0127e52b7934a32d94eb667c121ef4c8359",
-      "verified_at": "2026-11-25T06:30:57.218Z",
+      "content_hash": "a204771420369d0029411fba974c7d4b5371c9d9088f399dbc29e6cebee8e816",
+      "verified_at": "2026-11-28T20:36:45.357Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T06:30:57.218Z"
+      "last_updated": "2026-11-28T20:36:45.357Z"
     },
     "mrjackwills/oxker": {
       "repository": "mrjackwills/oxker",
@@ -18441,14 +18441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sceneview-sceneview",
-      "content_hash": "dea73e48a51f287187376ce0b9c3c54ce1ad1b0d968f7317eae1bc3b8a1e041f",
-      "verified_at": "2026-11-26T14:13:37.172Z",
+      "content_hash": "0335706d56762a87fcb4b792c64b8561a6c766b2ba0998350a94f9206819aa1f",
+      "verified_at": "2026-11-28T20:36:52.927Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T14:13:37.172Z"
+      "last_updated": "2026-11-28T20:36:52.927Z"
     },
     "tencent/Qwen3.8-27B-DSpine-b16": {
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",

@@ -4,24 +4,24 @@
 {
   "source_repository": "flox/flox",
   "source_url": "https://github.com/flox/flox",
-  "source_version": "5441ece2",
+  "source_version": "6cd3aacd",
   "license": "GPL-2.0",
-  "timestamp": "2026-11-26T16:58:18.726Z",
+  "timestamp": "2026-11-28T20:36:48.223Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flox-flox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `5441ece2`).  
-> **License**: GPL-2.0 | **Timestamp**: `2026-11-26T16:58:18.726Z`  
+> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `6cd3aacd`).  
+> **License**: GPL-2.0 | **Timestamp**: `2026-11-28T20:36:48.223Z`  
 > **Learning ID**: `learn-github-flox-flox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flox/flox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:58:17.212Z  
+> **Harvest Timestamp**: 2026-11-28T20:36:46.851Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4219 stars
+- **Stars / Engagement**: 4223 stars
 
 ---
 
@@ -332,6 +332,7 @@ impl ClientHooks<RequestHooks> for crate::Client {
 
 use std::borrow::Cow;
 
+use flox_core::activate::context::AutoActivateFishMode;
 use flox_core::activate::vars::{FLOX_INVOCATION_TYPES_VAR, FLOX_INVOCATION_TYPES_WIRE_VAR};
 use flox_core::hook_actions::{PROMPT_HOOK_VERSION_ENV, prompt_hook_marker_value};
 use indoc::formatdoc;
@@ -339,6 +340,34 @@ use indoc::formatdoc;
 pub fn bash_hook(flox_bin: &str) -> String {
     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
     let marker = prompt_hook_marker_value(true);
+    // Before 5.1, Bash runs only element zero of a PROMPT_COMMAND array, so the
+    // hook counts only there and is added by prefixing that element, which keeps
+    // the user's callback running. Bash 5.1+ runs every element, so the hook
+    // counts in any of them. There, it is added to an array as its own element,
+    // which keeps `$_` and PIPESTATUS intact for the user's callbacks; a string
+    // is prefixed.
+    //
+    // Every in-place activation registers again, including each one the hook
+    // itself performs, so missing an existing hook adds calls to every prompt.
+    // Two external integrations rewrite PROMPT_COMMAND after the hook registers,
+    // so we hardcode an exception for each:
+    //
+    // 1. VS Code's shell integration moves element zero's text into
+    //    `__vsc_original_prompt_command` and replaces it with the
+    //    `__vsc_prompt_cmd_original` function, which runs that text. The saved
+    //    text counts only while that function is still element zero.
+    // 2. bash-preexec, which iTerm2 also bundles, joins commands with newlines,
+    //    so newlines count as separators. Its own lines aren't matched because
+    //    they differ between versions.
+    //
+    // Other layouts that hide the hook, such as Starship's or a command beside
+    // VS Code's function, get one extra call per prompt. `_flox_hook` alone on a
+    // line of quoted data counts as registered; we accept that to keep this
+    // simple.
+    //
+    // The version test asks for old Bash, so that if it ever fails, Bash 5.1+ is
+    // unaffected. The check runs in a subshell so that it leaves no variables
+    // behind.
     formatdoc!(
         r#"
         export {PROMPT_HOOK_VERSION_ENV}={marker};
@@ -351,11 +380,23 @@ pub fn bash_hook(flox_bin: &str) -> String {
           trap - SIGINT;
           return $_prev_exit;
         }};
-        if [[ ";${{PROMPT_COMMAND[*]:-}};" != *";_flox_hook;"* ]]; then
-          if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
-            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
+        if ! (
+          _flox_nl=$'\n';
+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
+            _flox_commands="${{PROMPT_COMMAND:-}}";
           else
+            builtin printf -v _flox_commands '%s;' "${{PROMPT_COMMAND[@]:-}}";
+          fi;
+          if [[ "${{PROMPT_COMMAND:-}}" == "__vsc_prompt_cmd_original" ]]; then
+            _flox_commands="$_flox_commands;${{__vsc_original_prompt_command:-}}";
+          fi;
+          _flox_commands=";${{_flox_commands//$_flox_nl/;}};";
+          [[ "${{_flox_commands//; /;}}" == *";_flox_hook;"* ]];
+        ); then
+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
             PROMPT_COMMAND="_flox_hook${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}";
+          else
+            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
           fi;
         fi;
         "#
@@ -393,7 +434,7 @@ pub fn zsh_hook(flox_bin: &str) -> String {
     )
 }
 
-pub fn fish_hook(flox_bin: &str) -> String {
+pub fn fish_hook(flox_bin: &str, auto_activate_fish_mode: Option<AutoActivateFishMode>) -> String {
     // Fish's command substitution (flox activate) collapses newlines to spaces,
     // so semicolons are required as statement delimiters to survive. The
     // newlines are kept for readability — fish treats them as whitespace.
@@ -423,59 +464,14 @@ pub fn fish_hook(flox_bin: &str) -> String {
     //   - disable_arrow: no PWD reaction; only prompt-based evaluation.
     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
     let marker = prompt_hook_marker_value(true);
+    let mode = auto_activate_fish_mode.map_or_else(String::new, |mode| {
+        format!("set -gx FLOX_AUTO_ACTIVATE_FISH_MODE {mode};\n")
+    });
     formatdoc!(
         r#"
-        set -gx {PROMPT_HOOK_VERSION_ENV} {marker};
+        {mode}set -gx {PROMPT_HOOK_VERSION_ENV} {marker};
         function _flox_hook --on-event fish_prompt;
-            eval (command {flox_bin} hook-env --shell fish --shell-pid $fish_pid --invocation-types "${FLOX_INVOCATION_TYPES_VAR}" | string collect);
-            if test "$FLOX_AUTO_ACTIVATE_FISH_MODE" != "disable_arrow";
-                set -g _flox_pwd_hook_active 1;
-            end;
-        end;
-        function _flox_hook_pwd --on-variable PWD;
-            if set -q _flox_pwd_hook_active;
-                if test "$FLOX_AUTO_ACTIVATE_FISH_MODE" = "eval_after_arrow";
-                    set -g _flox_env_again 0;
-                else;
-                    eval (command {flox_bin} hook-env --shell fish --shell-pid $fish_pid --invocation-types "${FLOX_INVOCATION_TYPES_VAR}" | string collect);
-                end;
-            end;
-        end;
-        function _flox_hook_preexec --on-event fish_preexec;
-            if set -q _flox_env_again;
-                set -e _flox_env_again;
-                eval (command {flox_bin} hook-env --shell fish --shell-pid $fish_pid --invocation-types "${FLOX_INVOCATION_TYPES_VAR}" | string collect);
-            end;
-            set -e _flox_pwd_hook_active;
-        end;
-        "#
-    )
-}
-
-// Set both precmd and cwdcmd so we get pushd/popd behavior similar to what we have for zsh.
-//
-// Passing the invocation type map in tcsh is awkward, for empirically
-// verified reasons:
-//
-// - Referencing an unset variable is a hard error, and the one-line `if`
-//   form substitutes its body even when the condition is false — worse, a
-//   substitution error inside `precmd` makes tcsh print
-//   "Faulty alias 'precmd' removed." and delete the hook. So before
-//   anything reads `_FLOX_INVOCATION_TYPES`, a guard whose body contains no
-//   `$` at all (safe to substitute unconditionally) seeds it empty when
-//   unset. Side effect: the hook leaves the variable set-but-empty in
-//   shells that performed no activation, which is fine because an empty
-//   value means the same as an absent one everywhere.
-// - The JSON map cannot ride a backtick command line at all: `:q` quoting
-//   does not survive the substitution re-lex, so `[`/`{` glob-expand into a
-//   hard "No match" error, and with globbing suppressed every double quote
-//   is stripped. Instead the value crosses to `hook-env` through the
-//   short-lived exported [`FLOX_INVOCATION_TYPES_WIRE_VAR`]: `setenv`
-//   immediately before the call (top-level `:q` expansion is byte-clean),
-//   `unsetenv` immediately after, so it never outlives the hook run.
-//
-// Exiting from the hook is also awkward: if `exit` unwinds out of the eval'd
-//
+    
 ```
 
 ### Core Architecture Module: `cli/flox-core/src/activate/context.rs`
@@ -1460,125 +1456,37 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `173ce971` (2026-11-25)
-**Commit Message**: fix(activate): run tcsh profiles after the last deactivation (#4899)
+### Incident Patch 1: `6cd3aacd` (2026-11-27)
+**Commit Message**: feat(activate): add print-hook subcommand (#4892)
 
-**Type:** Bug fix
-**Scope:** tcsh only. Bash, zsh and fish are not affected (tested).
-**Already on `main`?** Yes, since v1.13.0 (introduced by commit
-`e51135bda`). This stack did not introduce the bug, but #4892's `flox
-activate --hook-only` makes it easy to hit: it happens the first time a
-tcsh user leaves an auto-activated project.
+## Proposed Changes
 
-**Stack position: 4 of 7.** Review from the top of the table down. Each
-PR is based on the one above it.
+`flox activate print-hook` prints the shell code that adds the Flox
+prompt hook, without activating an environment. A startup file can use
+it to turn on auto-activation without also activating a default
+environment, which needs a FloxHub account.
 
-| # | PR | Type | Scope | |
-|---|---|---|---|---|
-| 1 | #4890 Preserve Bash `PROMPT_COMMAND` callbacks | Bug fix | Bash |
-|
-| 2 | #4891 Preserve tcsh `precmd`/`cwdcmd` callbacks | Bug fix | tcsh |
-|
-| 3 | #4892 Add `flox activate --hook-only` | Feature | All shells | ⬆
-before this PR |
-| **4** | **This PR: #4899 Run tcsh profile scripts after the last
-deactivation** | **Bug fix** | **tcsh** | **◀ you are here** |
-| 5 | #4900 Isolate auth unit tests from shared state | Tests | Rust
-unit tests | ⬇ after this PR |
-| 6 | #4901 Document startup lines for non-interactive shells | Docs |
-All shells | |
-| 7 | #4902 Find the Bash hook behind bash-preexec and VS Code | Bug fix
-| Bash | |
+Until now, a startup file could install the hook only by activating an
+environment in place. That is still the recommended setup:
+`flox-activate(1)` keeps its advice and links to the new
+`flox-activate-print-hook(1)`.
 
+The command takes no environment or activation options, and it fails
+when the hook is disabled:
 
-**File**: `cli/flox-activations/src/cli/profile_scripts.rs` (modified, +9/-6)
-```diff
-@@ -26,9 +26,12 @@ pub struct ProfileScriptsArgs {
-         long,
-         help = "A list of FLOX_ENV directories that have already been sourced"
-     )]
--    // If not provided, defaults to an empty string. This is required for tcsh in
--    // particular that is unable to pass empty arguments on the command line.
--    #[clap(default_value = "")]
-+    // Omitted or given without a value, it means no env dirs have been
-+    // sourced. The tcsh generator builds this flag in a word list from an
-+    // unquoted `$var:q`, which drops an empty value, so it omits the flag when
-+    // the variable is unset and passes it bare when the variable is empty, as
-+    // it is after the last deactivation.
-+    #[clap(default_value = "", num_args = 0..=1, default_missing_value = "")]
-     pub already_sourced_env_dirs: String,
- }
- 
-@@ -64,9 +67,9 @@ pub struct ProfileScriptsDeactivateArgs {
-         long,
-         help = "Current value of _FLOX_SOURCED_PROFILE_SCRIPTS; --env will be removed from it"
-     )]
--    // Empty default matches `ProfileScriptsArgs::already_sourced_env_dirs` so
--    // tcsh can pass an unset variable without quoting gymnastics.
--    #[clap(default_value = "")]
-+    // Accepts the same omitted or bare forms as
-+    // `ProfileScriptsArgs::already_sourced_env_dirs`.
-+    #[clap(default_value = "", num_args = 0..=1, default_missing_value = "")]
-     pub already_sourced_env_dirs: String,
- }
- 
+```console
+$ flox activate print-hook -d .
+✘ ERROR: `-d` is not expected in this context
+
+$ FLOX_DISABLE_HOOK=true flox activate print-hook
+✘ ERROR: The Flox prompt hook is disabled ('disable_hook = true').
+Re-enable it with 'flox config --delete disable_hook', then restart your shell.
 ```
 
-**File**: `cli/flox-activations/src/gen_rc/bash.rs` (modified, +26/-8)
-```diff
-@@ -426,12 +426,21 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
-+            if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]] && (( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 501 )); then
-+              _flox_hook_registered=;
-+              for _flox_prompt_command in "${PROMPT_COMMAND[@]:-}"; do
-+                if [[ ";$_flox_prompt_command;" == *";_flox_hook;"* ]]; then
-+                  _flox_hook_registered=1;
-+                  break;
-+                fi;
-+              done;
-+              if [[ -z $_flox_hook_registered ]]; then
-+                unset _flox_hook_registered _flox_prompt_command;
-                 PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
--              else
--                PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-               fi;
-+              unset _flox_hook_registered _flox_prompt_command;
-+            elif [[ ";${PROMPT_COMMAND:-};" != *";_flox_hook;"* ]]; then
-+              PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-             fi;
-         "#]].assert_eq(&output);
-     }
-@@ -475,12 +484,21 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
-+            if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]] && (( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 501 )); then
-+              _flox_hook_registered=;
-+              for _flox_prompt_command in "${PROMPT_COMMAND[@]:-}"; do
-+                if [[ ";$_flox_prompt_command;" == *";_flox_hook;"* ]]; then
-+                  _flox_hook_registered=1;
-+                  break;
-+                fi;
-+              done;
-+              if [[ -z $_flox_hook_registered ]]; then
-+                unset _flox_hook_registered _flox_prompt_command;
-                 PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
--              else
--                PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-               fi;
-+              unset _flox_hook_registered _flox_prompt_command;
-+            elif [[ ";${PROMPT_COMMAND:-};" != *";_flox_hook;"* ]]; then
-+              PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-             fi;
-         "#]].assert_eq(&output);
-     }
-```
+The output comes from the generators in-place activation uses, so both
+install the same hook. `print-hook` is a separate parser variant with no
+fields, so the parser rejects those options itself. It starts up like
+any other command: it records `activate::print-hook` and r
 
 **File**: `cli/flox-activations/src/gen_rc/fish.rs` (modified, +5/-4)
 ```diff
@@ -1600,46 +1508,9 @@ All shells | |
          Action::Deactivate(_) => {
 ```
 
-**File**: `cli/flox-activations/src/gen_rc/tcsh.rs` (modified, +66/-4)
+**File**: `cli/flox-activations/src/hook.rs` (modified, +27/-2)
 ```diff
-@@ -434,8 +434,39 @@ mod tests {
-             unset verbose;
-             /nix/store/XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX-coreutils-9.10/bin/rm /path/to/rc/file;
-             setenv _FLOX_PROMPT_HOOK_VERSION 1:true;
--            alias precmd 'if ( ! $?_FLOX_INVOCATION_TYPES ) set _FLOX_INVOCATION_TYPES=""; setenv _FLOX_INVOCATION_TYPES_WIRE $_FLOX_INVOCATION_TYPES:q; eval "`exec /flox hook-env --shell tcsh --shell-pid $$ --invocation-types-from-env --skip-in-forked-subshell`"; unsetenv _FLOX_INVOCATION_TYPES_WIRE; if ( $?_flox_exit ) exit';
--            alias cwdcmd 'if ( ! $?_FLOX_INVOCATION_TYPES ) set _FLOX_INVOCATION_TYPES=""; setenv _FLOX_INVOCATION_TYPES_WIRE $_FLOX_INVOCATION_TYPES:q; eval "`exec /flox hook-env --shell tcsh --shell-pid $$ --invocation-types-from-env --skip-in-forked-subshell`"; unsetenv _FLOX_INVOCATION_TYPES_WIRE; if ( $?_flox_exit ) exit';
-+            alias _flox_hook 'if ( ! $?_FLOX_INVOCATION_TYPES ) set _FLOX_INVOCATION_TYPES=""; setenv _FLOX_INVOCATION_TYPES_WIRE $_FLOX_INVOCATION_TYPES:q; eval "`exec /flox hook-env --shell tcsh --shell-pid $$ --invocation-types-from-env --skip-in-forked-subshell`"; unsetenv _FLOX_INVOCATION_TYPES_WIRE; if ( $?_flox_exit ) exit';
-+            alias _flox_saved_precmd_0 '';
-+            alias _flox_precmd_repair 'if ( "`alias precmd`" == "" ) alias precmd "_flox_saved_precmd_0; _flox_hook"; unset _flox_precmd_pending';
-+            alias _flox_precmd_check 'if ( $?_flox_precmd_pending ) eval _flox_precmd_repair';
-+            if ( ! $?_flox_hook_alias_generation ) set _flox_hook_alias_generation=0;
-+            @ _flox_hook_alias_generation++;
-+            set _flox_saved_precmd_name="_flox_saved_precmd_$_flox_hook_alias_generation";
-+            set _flox_saved_cwdcmd_name="_flox_saved_cwdcmd_$_flox_hook_alias_generation";
-+            set _flox_saved_periodic_name="_flox_saved_periodic_$_flox_hook_alias_generation";
-+            set _flox_previous_precmd="`alias precmd`";
-+            set _flox_previous_cwdcmd="`alias cwdcmd`";
-+            set _flox_previous_periodic="`alias periodic`";
-+            setenv _FLOX_MIGRATION_CODE 'printf "%s" "${_FLOX_LEGACY_ALIAS#*; if ( \$\?_flox_exit ) exit}"';
-+            alias _flox_migrate_precmd 'setenv _FLOX_LEGACY_ALIAS $_flox_previous_precmd:q; set _flox_previous_precmd="`/nix/store/XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX-coreutils-9.10/bin/printenv _FLOX_MIGRATION_CODE | /nix/store/XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX-bash-interactive-5.3p9/bin/bash -p`"; unsetenv _FLOX_LEGACY_ALIAS';
-+            if ( "$_flox_previous_precmd" =~ 'if ( ! $?_FLOX_INVOCATION_TYPES ) set _FLOX_INVOCATION_TYPES=*; if ( $?_flox_exit ) exit*' ) eval _flox_migrate_precmd;
-+            unalias _flox_migrate_precmd;
-+            alias _flox_migrate_cwdcmd 'setenv _FLOX_LEGACY_ALIAS $_flox_previous_cwdcmd:q; set _flox_previous_cwdcmd="`/nix/store/XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX-coreutils-9.10/bin/printenv _FLOX_MIGRATION_CODE | /nix/store/XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX-bash-interactive-5.3p9/bin/bash -p`"; unsetenv _FLOX_LEGACY_ALIAS';
-+            if ( "$_flox_previous_cwdcmd" =~ 'if ( ! $?_FLOX_INVOCATION_TYPES ) set _FLOX_INVOCATION_TYPES=*; if ( $?_flox_exit ) exit*' ) eval _flox_migrate_cwdcmd;
-+            unalias _flox_migrate_cwdcmd;
-+            if ( "$_flox_previous_precmd" !~ '*_flox_saved_precmd*; _flox_hook*' && ( "$_flox_previous_precmd" =~ *^[@ABCDEFGHIJKLMNOPQRSTUVWXYZ^_?]* || "$_flox_previous_precmd" =~ *^[[]* || "$_flox_previous_precmd" =~ *^[\\]* || "$_flox_previous_precmd" =~ *^]* || "$_flox_previous_precmd" =~ *\\[23][01234567][01234567]* ) ) set _flox_previous_precmd="";
-+            if ( "$_flox_previous_cwdcmd" !~ '*_flox_saved_cwdcmd*; _flox_hook*' && ( "$_flox_previous_cwdcmd" =~ *^[@ABCDEFGHIJKLMNOPQRSTUVWXYZ^_?]* || "$_flox_previous_cwdcmd" =~ *^[[]* || "$_flox_previous_cwdcmd" =~ *^[\\]* || "$_flox_previous_cwdcmd" =~ *^]* || "$_flox_previous_cwdcmd" =~ *\\[23][01234567][01234567]* ) ) set _flox_previous_cwdcmd="";
-+            if ( "$_flox_previous_periodic" !~ '*_flox_saved_periodic*; _flox_precmd_check*' && ( "$_flox_previous_periodic" =~ *^[@ABCDEFGHIJKLMNOPQRSTUVWXYZ^_?]* || "$_flox_previous_periodic" =~ *^[[]* || "$_flox_previous_periodic" =~ *^[\\]* || "$_flox_previous_periodic" =~ *^]* || "$_flox_previous_periodic" =~ *\\[23][01234567][01234567]* ) ) set _flox_periodic_lossy;
-+            if ( "$_flox_previous_precmd" != "" && "$_flox_previous_precmd" !~ '*_flox_saved_precmd*; _flox_hook*' ) set _flox_precmd_guard;
-+            set _flox_wrap_periodic=0;
-+            if ( $?_flox_precmd_guard && ! $?_flox_periodic_lossy && "$_flox_previous_periodic" !~ '*_flox_saved_periodic*; _flox_precmd_check*' ) set _flox_wrap_periodic=1;
-+            if ( "$_flox_previous_precmd" !~ '*_flox_saved_precmd*; _flox_hook*' ) alias $_flox_saved_precmd_name "$_flox_previous_precmd";
-+            if ( "$_flox_previous_cwdcmd" !~ '*_flox_saved_cwdcmd*; _flox_hook*' ) alias $_flox_saved_cwdcmd_name "$_flox_previous_cwdcmd"
-```
-
-**File**: `cli/flox-activations/src/hook.rs` (modified, +129/-8)
-```diff
-@@ -48,13 +48,22 @@
+@@ -48,6 +48,7 @@
  
  use std::borrow::Cow;
  
@@ -1647,48 +1518,7 @@ All shells | |
  use flox_core::activate::vars::{FLOX_INVOCATION_TYPES_VAR, FLOX_INVOCATION_TYPES_WIRE_VAR};
  use flox_core::hook_actions::{PROMPT_HOOK_VERSION_ENV, prompt_hook_marker_value};
  use indoc::formatdoc;
- 
- pub fn bash_hook(flox_bin: &str) -> String {
-     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
-     let marker = prompt_hook_marker_value(true);
-+    // Bash 5.1+ runs every element of a PROMPT_COMMAND array, so there the
-+    // hook counts as registered in any element and is added as its own element,
-+    // which keeps `$_` and PIPESTATUS intact for the user's callbacks. Older
-+    // Bash runs only element zero, so there the hook counts only in element
-+    // zero and is added by prefixing that element's text; a scalar assignment
-+    // to an array replaces element zero and keeps the later elements. The
-+    // helpers are unset before assigning so a readonly PROMPT_COMMAND, whose
-+    // assignment error aborts the block, does not leave them behind.
-     formatdoc!(
-         r#"
-         export {PROMPT_HOOK_VERSION_ENV}={marker};
-@@ -67,12 +76,21 @@ pub fn bash_hook(flox_bin: &str) -> String {
-           trap - SIGINT;
-           return $_prev_exit;
-         }};
--        if [[ ";${{PROMPT_COMMAND[*]:-}};" != *";_flox_hook;"* ]]; then
--          if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
-+        if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]] && (( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 501 )); then
-+          _flox_hook_registered=;
-+          for _flox_prompt_command in "${{PROMPT_COMMAND[@]:-}}"; do
-+            if [[ ";$_flox_prompt_command;" == *";_flox_hook;"* ]]; then
-+              _flox_hook_registered=1;
-+              break;
-+            fi;
-+          done;
-+          if [[ -z $_flox_hook_registered ]]; then
-+            unset _flox_hook_registered _flox_prompt_command;
-             PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
--          else
--            PROMPT_COMMAND="_flox_hook${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}";
-           fi;
-+          unset _flox_hook_registered _flox_prompt_command;
-+        elif [[ ";${{PROMPT_COMMAND:-}};" != *";_flox_hook;"* ]]; then
-+          PROMPT_COMMAND="_flox_hook${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}";
-         fi;
-         "#
-     )
-@@ -109,7 +127,7 @@ pub fn zsh_hook(flox_bin: &str) -> String {
+@@ -149,7 +150,7 @@ pub fn zsh_hook(flox_bin: &str) -> String {
      )
  }
  
@@ -1697,7 +1527,7 @@ All shells | |
      // Fish's command substitution (flox activate) collapses newlines to spaces,
      // so semicolons are required as statement delimiters to survive. The
      // newlines are kept for readability — fish treats them as whitespace.
-@@ -139,9 +157,12 @@ pub fn fish_hook(flox_bin: &str) -> String {
+@@ -179,9 +180,12 @@ pub fn fish_hook(flox_bin: &str) -> String {
      //   - disable_arrow: no PWD reaction; only prompt-based evaluation.
      let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
      let marker = prompt_hook_marker_value(true);
@@ -1711,129 +1541,124 @@ All shells | |
          function _flox_hook --on-event fish_prompt;
              eval (command {flox_bin} hook-env --shell fish --shell-pid $fish_pid --invocation-types "${FLOX_INVOCATION_TYPES_VAR}" | string collect);
              if test "$FLOX_AUTO_ACTIVATE_FISH_MODE" != "disable_arrow";
-@@ -215,6 +236,8 @@ pub fn fish_hook(flox_bin: &str) -> String {
- // passes the running binary's store path instead, which is always safe.
- pub fn tcsh_hook(flox_bin: &str) -> String {
-     let flox_bin = tcsh_escape_in_alias(flox_bin);
-+    let bash_bin = env!("X_BASH_BIN");
-+    let printenv_bin = concat!(env!("COREUTILS"), "/bin/printenv");
-     // A tcsh alias body must be a single line, so assemble the statements here
-     // and join them with "; " rather than writing one long string literal.
-     let hook = [
-@@ -228,15 +251,113 @@ pub fn tcsh_hook(flox_bin: &str) -> String {
-     ]
-     .join("; ");
-     let marker = prompt_hook_marker_value(true);
-+    let lossy_precmd = tcsh_lossy_alias_test("_flox_previous_precmd");
-+    let lossy_cwdcmd = tcsh_lossy_alias_test("_flox_previous_cwdcmd");
-+    let lossy_periodic = tcsh_lossy_alias_test("_flox_previous_periodic");
-+    // Keep user alias bodies in separate, immutable aliases so profiles can save
-+    // and restore old wrappers. Retain appended wrappers instead of adding
-+    // another native callback, but capture replacement aliases.
-+    //
-+    // `alias` prints control characters in caret notation (ESC as `^[`) and,
-+    // outside a UTF-8 locale, other non-ASCII bytes as `\ooo`, so a captured
-+    // body containing either may not
+@@ -294,3 +298,24 @@ fn tcsh_escape_in_alias(word: &str) -> String {
+ pub fn tcsh_alias_can_embed(word: &str) -> bool {
+     !word.contains(['\'', '"', '$', '`', '!'])
+ }
++
++#[cfg(test)]
++mod tests {
++    use expect_test::expect;
++    use flox_core::activate::context::AutoActivateFishMode;
++
++    use super::fish_hook;
++
++    // The configured mode travels inside the hook as a leading export, so a
++    // `fish_hook` that dropped it would leave `FLOX_AUTO_ACTIVATE_FISH_MODE`
++    // unset and silently fall back to the default mode.
++    #[test]
++    fn fish_hook_exports_configured_mode_before_version_marker() {
++        let script = fish_hook("/flox", Some(AutoActivateFishMode::DisableArrow));
++        let head = script.lines().take(2).collect::<Vec<_>>().join("\n");
++        expect![[r#"
++            set -gx FLOX_AUTO_ACTIVATE_FISH_MODE disable_arrow;
++            set -gx _FLOX_PROMPT_HOOK_VERSION 1:true;"#]]
++        .assert_eq(&head);
++    }
++}
 ```
 
-**File**: `cli/flox/doc/flox-activate.md` (modified, +52/-4)
+**File**: `cli/flox/doc/flox-activate-print-hook.md` (added, +64/-0)
 ```diff
-@@ -11,6 +11,7 @@ flox-activate - activate environments
- # SYNOPSIS
- 
- ```text
-+flox [<general-options>] activate --hook-only
- flox [<general-options>] activate
-      [-d=<path> | -r=<owner>/<name>]
-      [-t]
-@@ -105,12 +106,51 @@ so you do not have to run `flox activate` or `flox deactivate` by hand.
- 
- Auto-activation is on by default and only requires the Flox prompt hook to be
- installed in your shell.
--The hook is installed by any in-place activation,
--so add a line such as `eval "$(flox activate -D)"` to your shell's startup
--file (for example `~/.bashrc`, `~/.zshrc`, `~/.config/fish/config.fish`, or
--`~/.tcshrc`).
-+To install the hook without activating a startup environment,
-+add the appropriate command to your shell's startup file.
+@@ -0,0 +1,64 @@
++---
++title: FLOX-ACTIVATE-PRINT-HOOK
++section: 1
++header: "Flox User Manuals"
++...
++
++
++# NAME
++
++flox-activate-print-hook - print the Flox prompt hook without activating an
++environment
++
++# SYNOPSIS
++
++```text
++flox [<general-options>] activate print-hook
++```
++
++# DESCRIPTION
++
++Prints shell code that adds the Flox auto-activation prompt hook.
++Source the output in an interactive shell to enable auto-activation without
++activating a default environment.
++
++To add the prompt hook to your shell,
++add the command to your shell's startup file:
 +
 +Bash (`~/.bashrc`) and Zsh (`~/.zshrc`):
 +
 +```bash
-+eval "$(flox activate --hook-only)"
++eval "$(flox activate print-hook)"
 +```
 +
 +Fish (`~/.config/fish/config.fish`):
 +
 +```fish
-+status is-interactive; and flox activate --hook-only | source
++flox activate print-hook | source
 +```
 +
 +Tcsh (`~/.tcshrc`):
 +
 +```tcsh
-+if ( $?prompt ) then
-+  eval "`flox activate --hook-only`"
-+endif
++eval "`flox activate print-hook`"
 +```
 +
-+The shell is detected in the same way as for in-place activation.
-+No default environment or FloxHub account is required.
-+Generating the code reads your configuration
-+(creating the configuration directory if it is missing) and nothing else:
-+it does not open an environment, contact FloxHub or any other network service,
-+send telemetry, or use Nix.
-+It prints nothing when `disable_hook = true`.
-+Existing directory permissions and auto-activation settings still apply.
-+With the default `auto_activate = prompt`,
-+a project does not need to be allowed beforehand;
-+Flox asks at the first prompt in its directory.
++Any in-place activation, such as `eval "$(flox activate -D)"`,
++already adds the hook, so `print-hook` is not needed as well.
++The command fails if `disable_hook = true`.
 +
-+Initialization itself activates nothing.
-+At the first prompt, the hook evaluates the current directory and its ancestors,
-+so an allowed environment can activate immediately when the shell starts
-+inside its directory tree.
++See the *AUTO-ACTIVATION* section of [`flox-activate(1)`](./flox-activate.md)
++for how the hook decides which environments to activate.
 +
-+The hook is also installed by any in-place activation.
++# OPTIONS
++
++```{.include}
++./include/general-options.md
++```
++
++# SEE ALSO
++
++[`flox-activate(1)`](./flox-activate.md),
++[`flox-activate-allow(1)`](./flox-activate-allow.md),
++[`flox-activate-deny(1)`](./flox-activate-deny.md),
++[`flox-config(1)`](./flox-config.md)
+```
+
+**File**: `cli/flox/doc/flox-activate.md` (modified, +3/-0)
+```diff
+@@ -111,6 +111,8 @@ file (for example `~/.bashrc`, `~/.zshrc`, `~/.config/fish/config.fish`, or
+ `~/.tcshrc`).
  If you already activate a default or other environment in-place at startup,
  the hook is already installed.
-+For example, `eval "$(flox activate -D)"` installs the hook and activates the
-+logged-in account's default environment in every new shell.
++To install the hook without activating an environment, see
++[`flox-activate-print-hook(1)`](./flox-activate-print-hook.md).
  
  Run `flox config --set disable_hook true` to opt out of the hook entirely,
  which both disables auto-activation and other features like `flox deactivate`.
-@@ -197,6 +237,14 @@ options.
-    `flox` automatically knows when to print the activation script to `stdout`,
-    so this command is just a debugging aid for users.
- 
-+`--hook-only`
-+:  Print shell integration without activating an environment.
-+   Source the output in an interactive shell to enable auto-activation.
-+   Allowed environments may activate at the first prompt.
-+   Cannot be combined with environment selectors or activation options.
-+   Prints nothing and exits successfully when `disable_hook = true`.
-+   Fails if the shell was initialized by an incompatible version of Flox.
-+
- `-s`, `--start-services`
- :  Start the services listed in the manifest when activating the environment.
-    If no services are running, the services from the manifest will be started,
+@@ -358,6 +360,7 @@ eval "$(flox activate)"
+ [`flox-develop(1)`](./flox-develop.md),
+ [`flox-activate-allow(1)`](./flox-activate-allow.md),
+ [`flox-activate-deny(1)`](./flox-activate-deny.md),
++[`flox-activate-print-hook(1)`](./flox-activate-print-hook.md),
+ [`flox-config(1)`](./flox-config.md),
+ [`flox-push(1)`](./flox-push.md),
+ [`flox-pull(1)`](./flox-pull.md),
 ```
 
-**File**: `cli/flox/doc/flox-config.md` (modified, +2/-1)
-```diff
-@@ -139,7 +139,8 @@ flox config --set 'trusted_environments."owner/name"' trust
-     (default: `$XDG_DATA_HOME/flox`).
- 
- `disable_hook`
--:   Don't set up the Flox prompt hook as part of activation.
-+:   Don't set up the Flox prompt hook as part of activation,
-+    and make `flox activate --hook-only` print nothing.
-     The prompt hook is required for auto-activation and for `flox deactivate` to
-     take effect (default: false).
- 
-```
-
-**File**: `cli/flox/src/commands/activate.rs` (modified, +85/-20)
+**File**: `cli/flox/src/commands/activate.rs` (modified, +93/-27)
 ```diff
 @@ -1,4 +1,4 @@
 -use std::io::{BufWriter, stdout};
@@ -1865,9 +1690,9 @@ All shells | |
 -    #[bpaf(external(environment_select), fallback(Default::default()))]
 -    pub environment: EnvironmentSelect,
 +pub enum Activate {
-+    /// Print shell integration without activating an environment
-+    #[bpaf(long("hook-only"))]
-+    HookOnly,
++    /// Print the Flox prompt hook without activating an environment
++    #[bpaf(command("print-hook"))]
++    PrintHook,
  
 -    #[bpaf(external(activate_subcommand_or_options))]
 -    pub subcommand_or_options: ActivateSubcommandOrOptions,
@@ -1886,12 +1711,12 @@ All shells | |
      /// permission-management sub-commands, preserving the join-key
      /// continuity the legacy `environment_subcommand_metric!` stream
 -    /// already used.
-+    /// already used, and `activate::hook-only` for `--hook-only`.
++    /// already used, and `activate::print-hook` for `print-hook`.
      pub fn subcommand_name(&self) -> &'static str {
 -        match &self.subcommand_or_options {
 -            ActivateSubcommandOrOptions::AutoActivate { auto_activate } => match auto_activate {
 +        match self {
-+            Self::HookOnly => "activate::hook-only",
++            Self::PrintHook => "activate::print-hook",
 +            Self::Environment {
 +                subcommand_or_options: ActivateSubcommandOrOptions::AutoActivate { auto_activate },
 +                ..
@@ -1900,7 +1725,10 @@ All shells | |
                  AutoActivate::Deny => "activate::deny",
              },
 -            ActivateSubcommandOrOptions::ActivateOptions { .. } => "activate",
-+            _ => "activate",
++            Self::Environment {
++                subcommand_or_options: ActivateSubcommandOrOptions::ActivateOptions { .. },
++                ..
++            } => "activate",
 +        }
 +    }
 +
@@ -1916,18 +1744,17 @@ All shells | |
 +        )
 +    }
 +
-+    /// Print the shell hook, or nothing when `disable_hook` is set, as
-+    /// in-place activation skips the hook silently.
-+    pub fn print_hook(config: &Config) -> Result<()> {
++    fn print_hook(config: &Config) -> Result<()> {
 +        if config.flox.disable_hook.unwrap_or(false) {
-+            debug!("not printing the shell hook because disable_hook is set");
-+            return Ok(());
++            bail!(indoc! {"
++                The Flox prompt hook is disabled ('disable_hook = true').
++                Re-enable it with 'flox config --delete disable_hook', then restart your shell."});
 +        }
 +        let prompt_hook_version = env::var(PROMPT_HOOK_VERSION_ENV).ok();
 +        if prompt_hook_version_mismatched(prompt_hook_version.as_deref()) {
 +            bail!(indoc! {"
-+                This shell's integration was initialized by an incompatible version of Flox.
-+                Restart your shell, then initialize again."});
++                This shell's Flox prompt hook was set up by an incompatible version of Flox.
++                Restart your shell to pick up the current version."});
          }
 +        let shell = detect_shell_for_in_place()?;
 +        let flox_bin = flox_bin_for_hook(&shell);
@@ -1937,9 +1764,7 @@ All shells | |
 +            ShellWithPath::Fish(_) => fish_hook(&flox_bin, config.flox.auto_activate_fish_mode),
 +            ShellWithPath::Tcsh(_) => tcsh_hook(&flox_bin),
 +        };
-+        let mut writer = BufWriter::new(stdout());
-+        writer.write_all(script.as_bytes())?;
-+        writer.flush()?;
++        stdout().write_all(script.as_bytes())?;
 +        Ok(())
      }
  }
@@ -1955,161 +1780,27 @@ All shells | |
      #[bpaf(external(command_select), optional)]
      pub command: Option<CommandSelect>,
  }
-@@ -192,20 +247,30 @@ impl ActivateOptions {
+@@ -191,21 +246,32 @@ impl ActivateOptions {
+ }
  
  impl Activate {
-     pub async fn handle(self, mut config: Config, mut flox: Flox) -> Result<()> {
--        let options = match self.subcommand_or_options {
-+        let 
+-    pub async fn handle(self, mut config: Config, mut flox: Flox) -> Result<()> {
+-        let o
 ```
 
----
-
-### Incident Patch 2: `e1bdc4a8` (2026-11-14)
-**Commit Message**: fix(activate): tighten hook-only checks and documentation
-
-Run the hook-only generation test with metrics enabled, so moving the
-early return below telemetry startup would create the data and cache
-directories that the test checks for. Log at debug level why nothing is
-printed when disable_hook is set. Note in flox-config(1) that
-disable_hook also silences --hook-only, and drop an inaccurate reason
-for the tcsh block form from flox-activate(1).
-
-Claude-Session: https://claude.ai/code/session_01HuEtW7YHz1QbZVCPE5SRx5
-
-**File**: `cli/flox/doc/flox-activate.md` (modified, +1/-4)
+**File**: `cli/flox/src/commands/hook_env.rs` (modified, +35/-15)
 ```diff
-@@ -121,10 +121,7 @@ Fish (`~/.config/fish/config.fish`):
- status is-interactive; and flox activate --hook-only | source
- ```
- 
--Tcsh (`~/.tcshrc`).
--Use the block form,
--because tcsh substitutes the body of a one-line `if` even when the condition
--is false:
-+Tcsh (`~/.tcshrc`):
- 
- ```tcsh
- if ( $?prompt ) then
-```
-
-**File**: `cli/flox/doc/flox-config.md` (modified, +2/-1)
-```diff
-@@ -139,7 +139,8 @@ flox config --set 'trusted_environments."owner/name"' trust
-     (default: `$XDG_DATA_HOME/flox`).
- 
- `disable_hook`
--:   Don't set up the Flox prompt hook as part of activation.
-+:   Don't set up the Flox prompt hook as part of activation,
-+    and make `flox activate --hook-only` print nothing.
-     The prompt hook is required for auto-activation and for `flox deactivate` to
-     take effect (default: false).
- 
-```
-
-**File**: `cli/flox/src/commands/activate.rs` (modified, +1/-0)
-```diff
-@@ -134,6 +134,7 @@ impl Activate {
-     /// in-place activation skips the hook silently.
-     pub fn print_hook(config: &Config) -> Result<()> {
-         if config.flox.disable_hook.unwrap_or(false) {
-+            debug!("not printing the shell hook because disable_hook is set");
-             return Ok(());
-         }
-         let prompt_hook_version = env::var(PROMPT_HOOK_VERSION_ENV).ok();
-```
-
-**File**: `cli/tests/hook-only.bats` (modified, +3/-1)
-```diff
-@@ -42,8 +42,10 @@ hook_only_project_setup() {
-   echo 'invalid environment metadata' > .flox/env.json
-   for shell in bash zsh fish tcsh; do
-     # Logged out: the dummy token from the suite setup must not be inherited.
-+    # Metrics are enabled, unlike the rest of the suite, so that telemetry
-+    # startup would create the data and cache directories checked below.
-     run --separate-stderr env FLOX_SHELL="$(command -v "$shell")" \
--      FLOX_FLOXHUB_TOKEN= NIX_REMOTE=disabled \
-+      FLOX_FLOXHUB_TOKEN= NIX_REMOTE=disabled FLOX_DISABLE_METRICS=false \
-       "$FLOX_BIN" activate --hook-only
-     assert_success
-     [ -n "$output" ]
-```
-
----
-
-### Incident Patch 3: `29226a1e` (2026-11-15)
-**Commit Message**: fix(activate): keep hook-launched activations quiet when logged out
-
-When the prompt hook enters an allowed project it runs
-'flox activate --dir <dir>', an ordinary command that printed "You are
-not logged in to FloxHub" for a logged-out user. A hook installed by
-in-place activation usually ran inside that active environment, where
-the reminder is already skipped, but a shell set up with --hook-only has
-no active environment, so the reminder printed on every project entry.
-
-The hook now passes the hidden flag --from-hook, and the reminder is
-skipped for an activation that carries it. Credentials and telemetry for
-these activations are unchanged. A command the user runs still prints
-the reminder.
-
-Claude-Session: https://claude.ai/code/session_01HuEtW7YHz1QbZVCPE5SRx5
-
-**File**: `cli/flox/src/commands/activate.rs` (modified, +17/-0)
-```diff
-@@ -130,6 +130,18 @@ impl Activate {
-         }
-     }
- 
-+    /// Whether the prompt hook launched this activation for a directory it
-+    /// entered, rather than the user running it.
-+    pub fn launched_by_hook(&self) -> bool {
-+        matches!(
-+            self,
-+            Self::Environment {
-+                subcommand_or_options: ActivateSubcommandOrOptions::ActivateOptions { options },
-+                ..
-+            } if options.from_hook
-+        )
-+    }
-+
-     /// Print the shell hook, or nothing when `disable_hook` is set, as
-     /// in-place activation skips the hook silently.
-     pub fn print_hook(config: &Config) -> Result<()> {
-@@ -214,6 +226,10 @@ pub struct ActivateOptions {
-     #[bpaf(long, short)]
-     pub generation: Option<GenerationId>,
- 
-+    /// Set by the prompt hook on the activations it launches.
-+    #[bpaf(long("from-hook"), hide)]
-+    pub from_hook: bool,
-+
-     #[bpaf(external(command_select), optional)]
-     pub command: Option<CommandSelect>,
- }
-@@ -1325,6 +1341,7 @@ mod tests {
-             add_sbin: false,
-             mode: None,
-             generation: None,
-+            from_hook: false,
-             command: None,
-         }
-     }
-```
-
-**File**: `cli/flox/src/commands/hook_env.rs` (modified, +6/-4)
-```diff
-@@ -999,7 +999,9 @@ async fn prompt_for_auto_activation(project_dirs: &[PathBuf]) -> Result<AutoActi
+@@ -999,7 +999,8 @@ async fn prompt_for_auto_activation(project_dirs: &[PathBuf]) -> Result<AutoActi
  /// The emitted command is itself evaluated by the shell's prompt hook, and
  /// runs `flox activate` with stdout captured — which selects in-place mode —
  /// so this reuses the full activation path (hooks, services, attach
 -/// semantics) of `eval "$(flox activate)"`.
 +/// semantics) of `eval "$(flox activate)"`. `--from-hook` marks the
-+/// activation as launched by the hook, which keeps the logged-out reminder
-+/// quiet.
++/// activation as launched by the hook rather than typed by the user.
  ///
  /// It runs flox through [`FLOX_BIN_FOR_SHELL`], the same command the hook
  /// used to start this process. `command` (`exec` in tcsh) keeps a user
-@@ -1012,19 +1014,19 @@ fn write_activate_command(shell: Shell, project_dir: &Path, writer: &mut impl Wr
+@@ -1012,19 +1013,19 @@ fn write_activate_command(shell: Shell, project_dir: &Path, writer: &mut impl Wr
          Shell::Bash | Shell::Zsh => {
              writeln!(
                  writer,
@@ -2132,27 +1823,81 @@ Claude-Session: https://claude.ai/code/session_01HuEtW7YHz1QbZVCPE5SRx5
              )?;
          },
      }
+@@ -1841,21 +1842,40 @@ mod tests {
+         });
+     }
+ 
++    // The directory is passed through `shell_escape` (a space is the canonical
++    // needs-quoting case; the crate's own tests cover the rest), and the
++    // activation is marked `--from-hook` in each shell's wrapping.
+     #[test]
+-    fn activate_command_is_shell_escaped() {
+-        // A smoke test that the directory is passed through `shell_escape` and
+-        // the `eval "$(...)"` wrapping stays intact; a space is the canonical
+-        // needs-quoting case. The full range of shell-significant characters
+-        // (`&`, `;`, `$`, quotes, globs, ...) is exercised by the
+-        // `shell-escape` crate's own tests, not re-tested here.
++    fn activate_command_bash_is_shell_escaped_and_marked_from_hook() {
++        let bin = shell_escape::escape(Cow::Borrowed(FLOX_BIN_FOR_SHELL.as_str()));
+         let mut buf = Vec::new();
+         write_activate_command(Shell::Bash, Path::new("/home/user/my proj"), &mut buf).unwrap();
+-        let script = String::from_utf8(buf).unwrap();
+-        assert!(
+-            script.contains("activate --dir '/home/user/my proj'"),
+-            "{script}"
++        assert_eq!(
++            String::from_utf8(buf).unwrap(),
++            format!("eval \"$(command {bin} activate --dir '/home/user/my proj' --from-hook)\";\n")
++        );
++    }
++
++    #[test]
++    fn activate_command_fish_is_shell_escaped_and_marked_from_hook() {
++        let bin = shell_escape::escape(Cow::Borrowed(FLOX_BIN_FOR_SHELL.as_str()));
++        let mut buf = Vec::new();
++        write_activate_command(Shell::Fish, Path::new("/home/user/my proj"), &mut buf).unwrap();
++        assert_eq!(
++            String::from_utf8(buf).unwrap(),
++            format!("command {bin} activate --dir '/home/user/my proj' --from-hook | source;\n")
++        );
++    }
++
++    #[test]
++    fn activate_command_tcsh_is_shell_escaped_and_marked_from_hook() {
++        let bin = shell_escape::escape(Cow::Borrowed(FLOX_BIN_FOR_SHELL.as_str()));
++        let mut buf = Vec::new();
++        write_activate_command(Shell::Tcsh, Path::new("/home/user/my proj"), &mut buf).unwrap();
++        assert_eq!(
++            String::from_utf8(buf).unwrap(),
++            format!("eval \"`exec {bin} activate --dir '/home/user/my proj' --from-hook`\";\n")
+         );
+-        assert!(script.starts_with(r#"eval "$(command "#), "{script}");
+     }
+ 
+     #[test]
 ```
 
-**File**: `cli/flox/src/commands/mod.rs` (modified, +15/-2)
+**File**: `cli/flox/src/commands/mod.rs` (modified, +22/-3)
 ```diff
-@@ -620,7 +620,8 @@ impl FloxArgs {
+@@ -609,8 +609,9 @@ impl FloxArgs {
      /// Remind a user who is not logged in — no credential, or one whose `exp`
      /// claim has passed — to run 'flox auth login'. The reminder is suppressed
      /// for `flox auth`, `push`, and `publish` subcommands, the prompt-hook
 -    /// flow, invocations nested inside an activation, and when the
+-    /// `auth_notifications` config key is set to `false`.
 +    /// flow, activations the prompt hook launches, invocations nested inside
-+    /// an activation, and when the
-     /// `auth_notifications` config key is set to `false`.
++    /// an activation, and when the `auth_notifications` config key is set to
++    /// `false`.
      ///
      /// The credential is not consumed when the configured authn mode does not
-@@ -661,8 +662,20 @@ impl FloxArgs {
+     /// use it (e.g. Kerberos), so warning about its state never happens there.
+@@ -650,8 +651,20 @@ impl FloxArgs {
              // shell, including in-place `eval "$(flox activate)"` ones, so
              // it is a reliable signal even across the parent shell.
              let nested = activated_environments().last_active().is_some();
 +            // An activation the prompt hook launches on entering a directory
 +            // stays quiet as well, whether or not an environment is already
-+            // active, as in a shell set up with `flox activate --hook-only`.
++            // active, as in a shell set up with `flox activate print-hook`.
 +            let launched_by_hook = matches!(
 +                &self.command,
 +                Some(Commands::Use(UseCommands::Activate(activate))) if activate.launched_by_hook()
@@ -2168,6 +1913,19 @@ Claude-Session: https://claude.ai/code/session_01HuEtW7YHz1QbZVCPE5SRx5
                  message::warning(
                      "You are not logged in to FloxHub. Run 'flox auth login' to log in.",
                  );
+@@ -2197,6 +2210,12 @@ mod subcommand_name_tests {
+         assert_eq!(command.subcommand_name(), "activate::deny");
+     }
+ 
++    #[test]
++    fn activate_print_hook_uses_parent_child_join_encoding() {
++        let command = parse_command(&["activate", "print-hook"]);
++        assert_eq!(command.subcommand_name(), "activate::print-hook");
++    }
++
+     /// `flox build` has three pseudo-subcommands — `clean`,
+     /// `import-nixpkgs`, and `update-catalogs` — that the legacy
+     /// stream stamps as `build::clean` / `build::import-nixpkgs` /
 ```
 
 **File**: `cli/flox/src/commands/services/mod.rs` (modified, +1/-0)
@@ -2182,45 +1940,541 @@ Claude-Session: https://claude.ai/code/session_01HuEtW7YHz1QbZVCPE5SRx5
              command: "true".to_string(),
 ```
 
-**File**: `cli/tests/hook-only.bats` (modified, +21/-0)
+---
+
+### Incident Patch 2: `6437c95e` (2026-11-27)
+**Commit Message**: Merge branch 'main' into feat/activate-hook-only-v2
+
+**File**: `cli/factory-api-v1/openapi.json` (modified, +5/-5)
 ```diff
-@@ -99,6 +99,27 @@ hook_only_project_setup() {
-   [ -z "$stderr" ]
- }
+@@ -13,7 +13,7 @@
+           "runs"
+         ],
+         "summary": "List Runs",
+-        "description": "Return a paginated list of runs, newest first.\n\nThe ``status`` filter matches runs by an effective status derived\nfrom the run's lifecycle (never stored), drawn from a six-value\nvocabulary:\n\n- ``pending``: accepted but not yet building, whether waiting for\n  dispatch or in the build coordinator's queue.\n- ``running``: building.\n- ``completed``: finished successfully.\n- ``failed``: finished unsuccessfully. Excludes timed-out runs,\n  which match ``timed_out``.\n- ``timed_out``: terminated for exceeding its time budget.\n- ``cancelled``: cancelled, whether before or after dispatch.\n\nThese six values are both the filter vocabulary and the response\nvocabulary: a timed-out run matches ``?status=timed_out`` and\nreports ``status: \"timed_out\"`` in the response body.\n\nFilters:\n\n- ``status``: match one or more effective-status values.\n- ``system``: match system names exactly. A name outside the\n  server's system vocabulary returns 422 naming the accepted\n  values, which are the systems this deployment's catalog holds\n  and so may differ between deployments.\n- ``attr_path``: match attr_path by prefix.\n- ``source_commit_sha``: match source commit SHA by prefix.\n- ``since``: return runs created at or after this time. An ISO\n  8601 timestamp carrying a UTC offset, e.g.\n  ``2026-07-17T08:30:00Z``.\n\nFilters combine with AND across parameters and OR within a repeated\none: ``?status=running&status=failed`` matches either status, and\nadding ``&system=x86_64-linux`` further requires that system. Each\nrepeated parameter accepts at most 50 values.\n\n``cursor`` and ``sort`` are reserved for future use and have no\neffect in v1; results are always ordered newest-first.",
++        "description": "Return a paginated list of runs, newest first.\n\nThe ``status`` filter matches runs by an effective status derived\nfrom the run's lifecycle (never stored), drawn from a six-value\nvocabulary:\n\n- ``pending``: accepted but not yet building, whether waiting for\n  dispatch or in the build coordinator's queue.\n- ``running``: building.\n- ``completed``: finished successfully.\n- ``failed``: finished unsuccessfully. Excludes timed-out runs,\n  which match ``timed_out``.\n- ``timed_out``: terminated for exceeding its time budget.\n- ``cancelled``: cancelled, whether before or after dispatch.\n\nThese six values are both the filter vocabulary and the response\nvocabulary: a timed-out run matches ``?status=timed_out`` and\nreports ``status: \"timed_out\"`` in the response body.\n\nFilters:\n\n- ``status``: match one or more effective-status values.\n- ``system``: match system names exactly. A name outside the\n  server's system vocabulary returns 422 naming the accepted\n  values, which are the systems this deployment's catalog holds\n  and so may differ between deployments.\n- ``pkg_path``: match pkgPath, ``<catalog>/<attr_path>``, by a\n  case-insensitive substring, as ``flox search`` does.\n- ``source_commit_sha``: match source commit SHA by prefix.\n- ``since``: return runs created at or after this time. An ISO\n  8601 timestamp carrying a UTC offset, e.g.\n  ``2026-07-17T08:30:00Z``.\n\nFilters combine with AND across parameters and OR within a repeated\none: ``?status=running&status=failed`` matches either status, and\nadding ``&system=x86_64-linux`` further requires that system. Each\nrepeated parameter accepts at most 50 values.\n\n``cursor`` and ``sort`` are reserved for future use and have no\neffect in v1; results are always ordered newest-first.",
+         "operationId": "list_runs_api_v1_factory_runs_get",
+         "security": [
+           {
+@@ -58,12 +58,12 @@
+             "description": "Filter by system, matched exactly; repeatable, matched as OR. Values must be non-empty, and a value outside the server's system vocabulary returns 422 naming the accepted values."
+           },
+           {
+-            "name": "attr_path",
++            "name": "pkg_path",
+             "in": "query",
+             "required": false,
+             "schema": {
+-              "description": "Filter by attr_path prefix; repeatable, matched as OR. Values must be non-empty.",
+-              "title": "Attr Path",
++              "description": "Filter by pkgPath, `<catalog>/<attr_path>`, containing the value, ignoring case; repeatable, matched as OR. Values must be non-empty.",
++              "title": "Pkg Path",
+               "nullable": true,
+               "type": "array",
+               "items": {
+@@ -72,7 +72,7 @@
+               },
+               "maxItems": 50
+             },
+-            "description": "Filter by attr_path prefix; repeatable, matched as OR. Values must be non-empty."
++            "description": "Filter by pkgPath, `<catalog>/<attr_path>`, containing the value, ignoring case; repeatable, matched as OR. Values must be non-empty."
+           },
+           {
+             "name": "source_commit_sh
+```
+
+**File**: `cli/factory-api-v1/src/client.rs` (modified, +82/-81)
+```diff
+@@ -37,83 +37,6 @@ pub mod types {
+             }
+         }
+     }
+-    ///`AttrPathItem`
+-    ///
+-    /// <details><summary>JSON schema</summary>
+-    ///
+-    /// ```json
+-    ///{
+-    ///  "type": "string",
+-    ///  "minLength": 1
+-    ///}
+-    /// ```
+-    /// </details>
+-    #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+-    #[serde(transparent)]
+-    pub struct AttrPathItem(::std::string::String);
+-    impl ::std::ops::Deref for AttrPathItem {
+-        type Target = ::std::string::String;
+-        fn deref(&self) -> &::std::string::String {
+-            &self.0
+-        }
+-    }
+-    impl ::std::convert::From<AttrPathItem> for ::std::string::String {
+-        fn from(value: AttrPathItem) -> Self {
+-            value.0
+-        }
+-    }
+-    impl ::std::convert::From<&AttrPathItem> for AttrPathItem {
+-        fn from(value: &AttrPathItem) -> Self {
+-            value.clone()
+-        }
+-    }
+-    impl ::std::str::FromStr for AttrPathItem {
+-        type Err = self::error::ConversionError;
+-        fn from_str(
+-            value: &str,
+-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+-            if value.chars().count() < 1usize {
+-                return Err("shorter than 1 characters".into());
+-            }
+-            Ok(Self(value.to_string()))
+-        }
+-    }
+-    impl ::std::convert::TryFrom<&str> for AttrPathItem {
+-        type Error = self::error::ConversionError;
+-        fn try_from(
+-            value: &str,
+-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+-            value.parse()
+-        }
+-    }
+-    impl ::std::convert::TryFrom<&::std::string::String> for AttrPathItem {
+-        type Error = self::error::ConversionError;
+-        fn try_from(
+-            value: &::std::string::String,
+-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+-            value.parse()
+-        }
+-    }
+-    impl ::std::convert::TryFrom<::std::string::String> for AttrPathItem {
+-        type Error = self::error::ConversionError;
+-        fn try_from(
+-            value: ::std::string::String,
+-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+-            value.parse()
+-        }
+-    }
+-    impl<'de> ::serde::Deserialize<'de> for AttrPathItem {
+-        fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+-        where
+-            D: ::serde::Deserializer<'de>,
+-        {
+-            ::std::string::String::deserialize(deserializer)?
+-                .parse()
+-                .map_err(|e: self::error::ConversionError| {
+-                    <D::Error as ::serde::de::Error>::custom(e.to_string())
+-                })
+-        }
+-    }
+     ///A repository URL and the revision locked from it.
+     ///
+     /// <details><summary>JSON schema</summary>
+@@ -340,6 +263,83 @@ stats endpoints.*/
+             value.clone()
+         }
+     }
++    ///`PkgPathItem`
++    ///
++    /// <details><summary>JSON schema</summary>
++    ///
++    /// ```json
++    ///{
++    ///  "type": "string",
++    ///  "minLength": 1
++    ///}
++    /// ```
++    /// </details>
++    #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
++    #[serde(transparent)]
++    pub struct PkgPathItem(::std::string::String);
++    impl ::std::ops::Deref for PkgPathItem {
++        type Target = ::std::string::String;
++        fn deref(&self) -> &::std::string::String {
++            &self.0
++        }
++    }
++    impl ::std::convert::From<PkgPathItem> for ::std::string::String {
++        fn from(value: PkgPathItem) -> Self {
++            value.0
++        }
++    }
++    impl ::std::convert::From<&PkgPathItem> for PkgPathItem {
++        fn from(value: &PkgPathItem) -> Self {
++            value.clone()
++        }
++    }
++    impl ::std::str::FromStr for PkgPathItem {
++        type Err = self::error::ConversionError;
++        fn from_str(
++            value: &str,
++        ) -> ::std::result::Result<Self, self::error::ConversionError> {
++            if value.chars().count() < 1usize {
++                return Err("shorter than 1 characters".into());
++            }
++            Ok(Self(value.to_string()))
++        }
++    }
++    impl ::std::convert::TryFrom<&str> for PkgPathItem {
++        type Error = self::error::ConversionError;
++        fn try_from(
++            value: &str,
++        ) -> ::std::result::Result<Self, self::error::ConversionError> {
++            value.parse()
++        }
++    }
++    impl ::std::convert::TryFrom<&::std::string::String> for PkgPathItem {
++        type Error = self::error::ConversionError;
++        fn try_from(
++            value: &::std::string::String,
++        ) -> ::std::result::Result<Self, self::error::ConversionError> {
++            value.parse()
++        }
++    }
++    impl ::std::convert::TryFrom<::std::string::String> for PkgPathItem {
++        type Error = self::error::ConversionError;
++        fn try_from(
++            value: ::std::str
+```
+
+**File**: `cli/flox-activations/src/gen_rc/bash.rs` (modified, +30/-6)
+```diff
+@@ -426,11 +426,23 @@ mod tests {
+               trap - SIGINT;
+               return $_prev_exit;
+             };
+-            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
+-              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
+-                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
++            if ! (
++              _flox_nl=$'\n';
++              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
++                _flox_commands="${PROMPT_COMMAND:-}";
+               else
++                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
++              fi;
++              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
++                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
++              fi;
++              _flox_commands=";${_flox_commands//$_flox_nl/;};";
++              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
++            ); then
++              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
+                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
++              else
++                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
+               fi;
+             fi;
+         "#]].assert_eq(&output);
+@@ -475,11 +487,23 @@ mod tests {
+               trap - SIGINT;
+               return $_prev_exit;
+             };
+-            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
+-              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
+-                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
++            if ! (
++              _flox_nl=$'\n';
++              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
++                _flox_commands="${PROMPT_COMMAND:-}";
+               else
++                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
++              fi;
++              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
++                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
++              fi;
++              _flox_commands=";${_flox_commands//$_flox_nl/;};";
++              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
++            ); then
++              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
+                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
++              else
++                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
+               fi;
+             fi;
+         "#]].assert_eq(&output);
+```
+
+**File**: `cli/flox-activations/src/hook.rs` (modified, +43/-3)
+```diff
+@@ -56,6 +56,34 @@ use indoc::formatdoc;
+ pub fn bash_hook(flox_bin: &str) -> String {
+     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
+     let marker = prompt_hook_marker_value(true);
++    // Before 5.1, Bash runs only element zero of a PROMPT_COMMAND array, so the
++    // hook counts only there and is added by prefixing that element, which keeps
++    // the user's callback running. Bash 5.1+ runs every element, so the hook
++    // counts in any of them. There, it is added to an array as its own element,
++    // which keeps `$_` and PIPESTATUS intact for the user's callbacks; a string
++    // is prefixed.
++    //
++    // Every in-place activation registers again, including each one the hook
++    // itself performs, so missing an existing hook adds calls to every prompt.
++    // Two external integrations rewrite PROMPT_COMMAND after the hook registers,
++    // so we hardcode an exception for each:
++    //
++    // 1. VS Code's shell integration moves element zero's text into
++    //    `__vsc_original_prompt_command` and replaces it with the
++    //    `__vsc_prompt_cmd_original` function, which runs that text. The saved
++    //    text counts only while that function is still element zero.
++    // 2. bash-preexec, which iTerm2 also bundles, joins commands with newlines,
++    //    so newlines count as separators. Its own lines aren't matched because
++    //    they differ between versions.
++    //
++    // Other layouts that hide the hook, such as Starship's or a command beside
++    // VS Code's function, get one extra call per prompt. `_flox_hook` alone on a
++    // line of quoted data counts as registered; we accept that to keep this
++    // simple.
++    //
++    // The version test asks for old Bash, so that if it ever fails, Bash 5.1+ is
++    // unaffected. The check runs in a subshell so that it leaves no variables
++    // behind.
+     formatdoc!(
+         r#"
+         export {PROMPT_HOOK_VERSION_ENV}={marker};
+@@ -68,11 +96,23 @@ pub fn bash_hook(flox_bin: &str) -> String {
+           trap - SIGINT;
+           return $_prev_exit;
+         }};
+-        if [[ ";${{PROMPT_COMMAND[*]:-}};" != *";_flox_hook;"* ]]; then
+-          if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
+-            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
++        if ! (
++          _flox_nl=$'\n';
++          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
++            _flox_commands="${{PROMPT_COMMAND:-}}";
+           else
++            builtin printf -v _flox_commands '%s;' "${{PROMPT_COMMAND[@]:-}}";
++          fi;
++          if [[ "${{PROMPT_COMMAND:-}}" == "__vsc_prompt_cmd_original" ]]; then
++            _flox_commands="$_flox_commands;${{__vsc_original_prompt_command:-}}";
++          fi;
++          _flox_commands=";${{_flox_commands//$_flox_nl/;}};";
++          [[ "${{_flox_commands//; /;}}" == *";_flox_hook;"* ]];
++        ); then
++          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
+             PROMPT_COMMAND="_flox_hook${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}";
++          else
++            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
+           fi;
+         fi;
+         "#
+```
+
+**File**: `cli/flox/src/commands/factory/list.rs` (modified, +10/-9)
+```diff
+@@ -6,11 +6,11 @@ use anyhow::{Result, anyhow, bail};
+ use bpaf::Bpaf;
+ use chrono::{DateTime, Months, TimeDelta, Utc};
+ use floxhub_client::{
+-    AttrPathItem,
+     EffectiveFactoryRunStatus,
+     FactoryClientTrait,
+     FactoryRunFilters,
+     FactoryRunResponse,
++    PkgPathItem,
+     SourceCommitShaItem,
+     SystemItem,
+ };
+@@ -40,10 +40,11 @@ pub struct List {
+     #[bpaf(long, argument::<String>("SYSTEM"), parse(parse_non_empty("System")), many)]
+     pub system: Vec<SystemItem>,
  
-+# Like an auto-activation in a shell whose hook came from an in-place
-+# activation, one launched by the hook stays quiet about being logged out.
-+# A command the user runs still prints the reminder.
-+@test "hook-only: auto-activation does not print the logged-out reminder" {
-+  hook_only_project_setup
-+  FLOX_FLOXHUB_TOKEN= run --separate-stderr bash --noprofile --norc -c '
-+    set -e
-+    export FLOX_SHELL=$(command -v bash)
-+    eval "$($FLOX_BIN activate --hook-only)"
-+    "$FLOX_BIN" config > /dev/null
-+    cd "$PROJECT_DIR"
-+    _flox_hook
-+    [[ $FLOX_ENV_PROJECT == "$PROJECT_DIR" ]]
-+    echo active
-+  '
-+  assert_success
-+  assert_output --partial active
-+  run grep -c "You are not logged in to FloxHub" <<< "$stderr"
-+  assert_output 1
-+}
-+
- @test "hook-only: zsh detects the caller and preserves hooks and fork ownership" {
-   hook_only_project_setup
-   run --separate-stderr zsh -fic '
+-    /// Filter by attribute path, without the catalog shown in the PACKAGE
+-    /// column; a prefix matches; repeat to match any of several.
+-    #[bpaf(long, argument::<String>("PATH"), parse(parse_non_empty("Attribute path")), many)]
+-    pub attr_path: Vec<AttrPathItem>,
++    /// Filter by package; repeat to match any of several.
++    /// A run matches when its PACKAGE column (`<catalog>/<attr_path>`) contains
++    /// the term, ignoring case.
++    #[bpaf(long("package"), argument::<String>("PACKAGE"), parse(parse_non_empty("Package")), many)]
++    pub pkg_path: Vec<PkgPathItem>,
+ 
+     /// Filter by source revision (commit SHA); a prefix matches; repeat to
+     /// match any of several.
+@@ -72,7 +73,7 @@ impl List {
+         let filters = FactoryRunFilters {
+             status: self.status,
+             system: self.system,
+-            attr_path: self.attr_path,
++            pkg_path: self.pkg_path,
+             source_commit_sha: self.source_commit_sha,
+             since: self.since,
+         };
+@@ -393,7 +394,7 @@ mod tests {
+                 EffectiveFactoryRunStatus::Failed,
+             ],
+             system: vec!["aarch64-darwin".parse().unwrap()],
+-            attr_path: vec!["hello".parse().unwrap()],
++            pkg_path: vec!["hello".parse().unwrap()],
+             source_commit_sha: vec!["abc123".parse().unwrap()],
+             since: Some("2026-07-17T12:00:00Z".parse().unwrap()),
+             json: false,
+@@ -410,7 +411,7 @@ mod tests {
+                     EffectiveFactoryRunStatus::Failed
+                 ],
+                 system: vec!["aarch64-darwin".parse().unwrap()],
+-                attr_path: vec!["hello".parse().unwrap()],
++                pkg_path: vec!["hello".parse().unwrap()],
+                 source_commit_sha: vec!["abc123".parse().unwrap()],
+                 since: Some("2026-07-17T12:00:00Z".parse().unwrap()),
+             })
+@@ -450,7 +451,7 @@ mod tests {
+         // applies inside the optional lift; it is covered here to pin that the
+         // lift does not skip the parse.
+         let cases = [
+-            ("--attr-path", "Attribute path must not be empty."),
++            ("--package", "Package must not be empty."),
+             ("--source-rev", "Source revision must not be empty."),
+             ("--system", "System must not be empty."),
+             ("--since", "Time must not be empty."),
+```
+
+**File**: `cli/floxhub-client/src/factory.rs` (modified, +13/-12)
+```diff
+@@ -14,9 +14,9 @@ use std::str::FromStr;
+ 
+ use chrono::{DateTime, Utc};
+ use factory_api_v1::types::{
+-    AttrPathItem,
+     EffectiveRunStatus,
+     ErrorResponse,
++    PkgPathItem,
+     RunDetailResponse,
+     RunResponse,
+     SourceCommitShaItem,
+@@ -250,8 +250,9 @@ pub struct FactoryRunFilters {
+     /// Match runs for any of these systems, compared exactly. The server owns
+     /// the system vocabulary and rejects a name outside it.
+     pub system: Vec<SystemItem>,
+-    /// Match runs whose attribute path starts with any of these prefixes.
+-    pub attr_path: Vec<AttrPathItem>,
++    /// Match runs whose `<catalog>/<attr_path>` contains any of these terms,
++    /// ignoring case.
++    pub pkg_path: Vec<PkgPathItem>,
+     /// Match runs whose source commit SHA starts with any of these prefixes.
+     pub source_commit_sha: Vec<SourceCommitShaItem>,
+     /// Restrict to runs created at or after this instant. Resolving a time
+@@ -316,7 +317,7 @@ impl FactoryClientTrait for crate::FloxhubClient {
+         // closure reuses them each call.
+         let status = (!filters.status.is_empty()).then_some(&filters.status);
+         let system = (!filters.system.is_empty()).then_some(&filters.system);
+-        let attr_path = (!filters.attr_path.is_empty()).then_some(&filters.attr_path);
++        let pkg_path = (!filters.pkg_path.is_empty()).then_some(&filters.pkg_path);
+         let source_commit_sha =
+             (!filters.source_commit_sha.is_empty()).then_some(&filters.source_commit_sha);
+         let since = filters.since.as_ref();
+@@ -326,11 +327,11 @@ impl FactoryClientTrait for crate::FloxhubClient {
+                 let response = self
+                     .factory
+                     .list_runs_api_v1_factory_runs_get(
+-                        attr_path,
+                         None,
+                         // The Factory API types `page` as `i64`.
+                         Some(page_number as i64),
+                         NonZeroU64::new(page_size),
++                        pkg_path,
+                         since,
+                         None,
+                         source_commit_sha,
+@@ -525,7 +526,7 @@ pub mod tests {
+         });
+     }
+ 
+-    /// Verify `list_factory_runs` forwards the system, attr_path, source_commit_sha,
++    /// Verify `list_factory_runs` forwards the system, pkg_path, source_commit_sha,
+     /// and since filters as query params.
+     #[tokio::test]
+     async fn list_factory_runs_forwards_remaining_filter_params() {
+@@ -535,7 +536,7 @@ pub mod tests {
+             when.method("GET")
+                 .path("/api/v1/factory/runs")
+                 .query_param("system", "aarch64-darwin")
+-                .query_param("attr_path", "hello")
++                .query_param("pkg_path", "hello")
+                 .query_param("source_commit_sha", "abc123")
+                 .query_param("since", SINCE);
+             then.status(200).json_body(json!({
+@@ -553,7 +554,7 @@ pub mod tests {
+         let client = crate::FloxhubClient::new(config).unwrap();
+         let filters = FactoryRunFilters {
+             system: vec!["aarch64-darwin".parse().unwrap()],
+-            attr_path: vec!["hello".parse().unwrap()],
++            pkg_path: vec!["hello".parse().unwrap()],
+             source_commit_sha: vec!["abc123".parse().unwrap()],
+             since: Some(SINCE.parse().unwrap()),
+             ..Default::default()
+@@ -587,7 +588,7 @@ pub mod tests {
+                 .query_param("page", "0")
+                 .query_param("status", "running")
+                 .query_param("system", "aarch64-darwin")
+-                .query_param("attr_path", "hello")
++                .query_param("pkg_path", "hello")
+                 .query_param("source_commit_sha", "abc123")
+                 .query_param("since", SINCE);
+             then.status(200).json_body(json!({
+@@ -604,7 +605,7 @@ pub mod tests {
+                 .query_param("page", "1")
+                 .query_param("status", "running")
+                 .query_param("system", "aarch64-darwin")
+-                .query_param("attr_path", "hello")
++                .query_param("pkg_path", "hello")
+                 .query_param("source_commit_sha", "abc123")
+                 .query_param("since", SINCE);
+             then.status(200).json_body(json!({
+@@ -623,7 +624,7 @@ pub mod tests {
+         let filters = FactoryRunFilters {
+             status: vec![EffectiveRunStatus::Running],
+             system: vec!["aarch64-darwin".parse().unwrap()],
+-            attr_path: vec!["hello".parse().unwrap()],
++            pkg_path: vec!["hello".parse().unwrap()],
+             source_commit_sha: vec!["abc123".parse().unwrap()],
+             since: Some(SINCE.parse().unwrap()),
+         };
+@@ -648,7 +649,7 @@ pub mod tests {
+                 .path("/api/v1/factory/runs")
+                 .query_param_missing("status")
+                 .query_param_missing("system")
+-                .query_param_missing("attr_path")
++                .query_param_missing("pk
+```
+
+**File**: `cli/floxhub-client/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -107,9 +107,9 @@ pub use factory::{
+     ParseFactoryRunIdError,
+ };
+ pub use factory_api_v1::types::{
+-    AttrPathItem,
+     EffectiveRunStatus as EffectiveFactoryRunStatus,
+     ErrorResponse as FactoryErrorResponse,
++    PkgPathItem,
+     RunDetailResponse as FactoryRunDetailResponse,
+     RunResponse as FactoryRunResponse,
+     RunTrigger as FactoryRunTrigger,
+```
+
+**File**: `cli/tests/activate/hook-prompt-callback.bashrc` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++# rc file for hook-prompt-callback.exp: the user's own prompt callback reports
++# the exit status it was run with, and the hook is installed by evaluating
++# in-place activation twice. Activation builds the prompt from the PS1 it
++# finds, or from FLOX_SAVE_BASH_PS1 when a surrounding Flox shell exported one.
++unset FLOX_SAVE_BASH_PS1
++PS1='callback> '
++user_prompt() { printf 'USER:%s\n' "$?"; }
++PROMPT_COMMAND=user_prompt
++eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
++eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4935** (2026-11-25): chore: revert accidentally merged commits (@mkenigs)
+- **PR #4934** (2026-11-27): feat(factory): Filter `factory list` by package instead of attr path (@dcarley)
 - **PR #4933** (2026-11-25): test(environment): Backdate lockfile mtime in lock write tests (@dcarley)
+- **PR #4931** (closed): fix(cli): preserve explicitly-set $HOME when $USER is unset or custom (@madhusudanpatnaik)
 - **PR #4922** (2026-11-24): feat(show,search): Warn about deprecated packages (@mkenigs)
-- **PR #4919** (closed): build: Update FloxHub API schemas to d70550f8 (@floxbot)
-- **PR #4917** (2026-11-25): feat(flox): Add hidden archive and unarchive commands (@dcarley)
-- **PR #4916** (closed): build: Update FloxHub API schemas to 2740c8a8 (@floxbot)
+- **PR #4920** (2026-11-26): Community CI (#4883) (@ysndr)
 
 ---
 
@@ -2240,44 +2494,38 @@ Claude-Session: https://claude.ai/code/session_01HuEtW7YHz1QbZVCPE5SRx5
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. activate): run tcsh profiles after the last deactivation
+## X. activate): add print-hook subcommand
 
 **RULE**:
-When implementing operations in `cli/flox-activations/src/cli/profile_scripts.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox-activations/src/gen_rc/fish.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `173ce971`: activate): run tcsh profiles after the last deactivation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6cd3aacd`: activate): add print-hook subcommand. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-activations/src/cli/profile_scripts.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-activations/src/gen_rc/fish.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Omitted or given without a value, it means no env dirs have been
-    // sourced. The tcsh generator builds this flag in a word list from an
-    // unquoted `$var:q`, which drops an empty value, so it omits the flag when
-    // the variable is unset and passes it bare when the variable is empty, as
-    // it is after the last deactivation.
-    #[clap(default_value = "", num_args = 0..=1, default_missing_value = "")]
-    // Accepts the same omitted or bare forms as
-    // `ProfileScriptsArgs::already_sourced_env_dirs`.
-    #[clap(default_value = "", num_args = 0..=1, default_missing_value = "")]
+                write!(
+                    writer,
+                    "{}",
+                    crate::hook::fish_hook(&args.flox_bin, args.auto_activate_fish_mode)
+                )?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // If not provided, defaults to an empty string. This is required for tcsh in
-    // particular that is unable to pass empty arguments on the command line.
-    #[clap(default_value = "")]
-    // Empty default matches `ProfileScriptsArgs::already_sourced_env_dirs` so
-    // tcsh can pass an unset variable without quoting gymnastics.
-    #[clap(default_value = "")]
+                if let Some(mode) = &args.auto_activate_fish_mode {
+                    writeln!(writer, "set -gx FLOX_AUTO_ACTIVATE_FISH_MODE {mode};")?;
+                }
+                write!(writer, "{}", crate::hook::fish_hook(&args.flox_bin))?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `173ce971` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6cd3aacd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

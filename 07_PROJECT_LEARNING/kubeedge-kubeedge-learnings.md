@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubeedge-kubeedge-learnings.md`  
 > **Source**: github ([https://github.com/kubeedge/kubeedge](https://github.com/kubeedge/kubeedge))  
-> **Source Version**: `e13e8b4d`  
+> **Source Version**: `116fd32b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T04:45:27.464Z  
+> **Timestamp**: 2026-11-28T20:36:55.147Z  
 > **Learning ID**: `learn-github-kubeedge-kubeedge`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubeedge-kubeedge-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubeedge/kubeedge](https://github.com/kubeedge/kubeedge))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T04:45:27.459Z  
+> **Harvest Timestamp**: 2026-11-28T20:36:55.143Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Kubernetes Native Edge Computing Framework (project under CNCF)
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 7647 stars
+- **Stars / Engagement**: 7646 stars
 
 ---
 
@@ -1233,28 +1233,747 @@ func RuleContains(rulePath, rule2Path string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e13e8b4d` (2026-11-27)
-**Commit Message**: Merge pull request #7485 from arshil42/fix/keadm-edit-device-update-error
+### Incident Patch 1: `3a9e547e` (2026-11-28)
+**Commit Message**: Merge pull request #7477 from BahaaMattar/fix/eventbus-mqtt-tls-nil-options
 
-keadm: report a failed device update in ctl edit device
+eventbus: fail cleanly when the MQTT TLS files cannot be loaded
 
-**File**: `keadm/cmd/keadm/app/cmd/ctl/client/device.go` (modified, +4/-0)
+**File**: `edge/pkg/eventbus/eventbus.go` (modified, +8/-2)
 ```diff
-@@ -91,5 +91,9 @@ func (deviceRequest *DeviceRequest) UpdateDevice(ctx context.Context, device *v1
- 		VersionedParams(&metaV1.UpdateOptions{}, scheme.ParameterCodec).
- 		Body(device).
- 		Do(ctx)
-+	// Do does not return the request error; it is kept in the result.
-+	if err := res.Error(); err != nil {
-+		return nil, fmt.Errorf("failed to update device %s/%s: %w", deviceRequest.Namespace, device.Name, err)
+@@ -77,8 +77,14 @@ func (eb *eventbus) Start() {
+ 			Password:    eventconfig.Config.MqttPassword,
+ 		}
+ 		mqttBus.MQTTHub = hub
+-		hub.InitSubClient()
+-		hub.InitPubClient()
++		if err := hub.InitSubClient(); err != nil {
++			klog.Errorf("Init sub client for external mqtt broker %v failed: %v", eventconfig.Config.MqttServerExternal, err)
++			os.Exit(1)
++		}
++		if err := hub.InitPubClient(); err != nil {
++			klog.Errorf("Init pub client for external mqtt broker %v failed: %v", eventconfig.Config.MqttServerExternal, err)
++			os.Exit(1)
++		}
+ 		klog.Infof("Init Sub And Pub Client for external mqtt broker %v successfully", eventconfig.Config.MqttServerExternal)
+ 	}
+ 
+```
+
+**File**: `edge/pkg/eventbus/eventbus_test.go` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++/*
++Copyright 2026 The KubeEdge Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++   http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package eventbus
++
++import (
++	"errors"
++	"os"
++	"reflect"
++	"testing"
++
++	"github.com/agiledragon/gomonkey/v2"
++	"github.com/stretchr/testify/assert"
++
++	"github.com/kubeedge/api/apis/componentconfig/edgecore/v1alpha2"
++	eventconfig "github.com/kubeedge/kubeedge/edge/pkg/eventbus/config"
++	mqttBus "github.com/kubeedge/kubeedge/edge/pkg/eventbus/mqtt"
++)
++
++// exitCode is the value the patched os.Exit panics with.
++type exitCode int
++
++// TestStartExitsWhenExternalMqttClientFails checks that Start exits with status 1
++// when the clients of the external MQTT broker cannot be created, for example
++// because the eventBus TLS files cannot be loaded.
++func TestStartExitsWhenExternalMqttClientFails(t *testing.T) {
++	origMode := eventconfig.Config.MqttMode
++	origHub := mqttBus.MQTTHub
++	defer func() {
++		eventconfig.Config.MqttMode = origMode
++		mqttBus.MQTTHub = origHub
++	}()
++	eventconfig.Config.MqttMode = v1alpha2.MqttModeExternal
++
++	patchRegister := gomonkey.ApplyFunc(mqttBus.RegisterMsgHandler, func() {})
++	defer patchRegister.Reset()
++	patchExit := gomonkey.ApplyFunc(os.Exit, func(code int) { panic(exitCode(code)) })
++	defer patchExit.Reset()
++	// If Start did not exit, it would go on to block in pubCloudMsgToEdge.
++	patchPubCloudMsg := gomonkey.ApplyPrivateMethod(reflect.TypeOf(&eventbus{}), "pubCloudMsgToEdge",
++		func(_ *eventbus) { panic("Start went on after the init error") })
++	defer patchPubCloudMsg.Reset()
++
++	hubType := reflect.TypeOf(&mqttBus.Client{})
++	tests := []struct {
++		name   string
++		subErr error
++		pubErr error
++	}{
++		{name: "sub client fails", subErr: errors.New("sub failed")},
++		{name: "pub client fails", pubErr: errors.New("pub failed")},
 +	}
- 	return &res, nil
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			patchSub := gomonkey.ApplyMethod(hubType, "InitSubClient",
++				func(_ *mqttBus.Client) error { return tt.subErr })
++			defer patchSub.Reset()
++			patchPub := gomonkey.ApplyMethod(hubType, "InitPubClient",
++				func(_ *mqttBus.Client) error { return tt.pubErr })
++			defer patchPub.Reset()
++
++			assert.PanicsWithValue(t, exitCode(1), func() { (&eventbus{}).Start() })
++		})
++	}
++}
+```
+
+**File**: `edge/pkg/eventbus/mqtt/client.go` (modified, +26/-6)
+```diff
+@@ -80,12 +80,20 @@ type AccessInfo struct {
+ 
+ func onPubConnectionLost(_ MQTT.Client, err error) {
+ 	klog.Errorf("onPubConnectionLost with error: %v", err)
+-	go MQTTHub.InitPubClient()
++	go func() {
++		if err := MQTTHub.InitPubClient(); err != nil {
++			klog.Errorf("reconnect hub-client pub failed: %v", err)
++		}
++	}()
+ }
+ 
+ func onSubConnectionLost(_ MQTT.Client, err error) {
+ 	klog.Errorf("onSubConnectionLost with error: %v", err)
+-	go MQTTHub.InitSubClient()
++	go func() {
++		if err := MQTTHub.InitSubClient(); err != nil {
++			klog.Errorf("reconnect hub-client sub failed: %v", err)
++		}
++	}()
+ }
+ 
+ func onSubConnect(client MQTT.Client) {
+@@ -123,8 +131,10 @@ func OnSubMessageReceived(_ MQTT.Client, msg MQTT.Message) {
+ 	NewMessageMux().Dispatch(msg.Topic(), msg.Payload())
+ }
+ 
+-// InitSubClient init sub client
+-func (mq *Client) InitSubClient() {
++// InitSubClient init sub client.
++// It returns an error if the client options cannot be created, for example
++// when the MQTT TLS files cannot be loaded.
++func (mq *Client) InitSubClient() error {
+ 	timeStr := strconv.FormatInt(time.Now().UnixNano()/1e6, 10)
+ 	right := len(timeStr)
+ 	if right > 10 {
+@@ -135,16 +145,22 @@ func (mq *Client) InitSubClient() {
+ 		mq.SubClientID = fmt.Sprintf("hub-client-sub-%s", timeStr[0:right])
+ 	}
+ 	subOpts := util.HubClientInit(mq.MQTTUrl, mq.SubClientID, mq.Username, mq.Password)
++	if subOpts == nil {
++		return fmt.Errorf("failed to create the options of mqtt client %s, check the eventBus TLS config", mq.SubClientID)
++	}
+ 	subOpts.OnConnect = onSubConnect
+ 	subOpts.AutoReconnect = false
+ 	subOpts.OnConnectionLost = onSubConnectionLost
+ 	mq.SubCli = MQTT.NewClient(subOpts)
+ 	util.LoopConnect(mq.SubClientID, mq.SubCli)
+ 	klog.Info("finish hub-client sub")
++	return nil
+ }
+ 
+-// InitPubClient init pub client
+-func (mq *Client) InitPubClient() {
++// InitPubClient init pub client.
++// It returns an error if the client options cannot be created, for example
++// when the MQTT TLS files cannot be loaded.
++func (mq *Client) InitPubClient() error {
+ 	timeStr := strconv.FormatInt(time.Now().UnixNano()/1e6, 10)
+ 	right := len(timeStr)
+ 	if right > 10 {
+@@ -155,9 +171,13 @@ func (mq *Client) InitPubClient() {
+ 		mq.PubClientID = fmt.Sprintf("hub-client-pub-%s", timeStr[0:right])
+ 	}
+ 	pubOpts := util.HubClientInit(mq.MQTTUrl, mq.PubClientID, mq.Username, mq.Password)
++	if pubOpts == nil {
++		return fmt.Errorf("failed to create the options of mqtt client %s, check the eventBus TLS config", mq.PubClientID)
++	}
+ 	pubOpts.OnConnectionLost = onPubConnectionLost
+ 	pubOpts.AutoReconnect = false
+ 	mq.PubCli = MQTT.NewClient(pubOpts)
+ 	util.LoopConnect(mq.PubClientID, mq.PubCli)
+ 	klog.Info("finish hub-client pub")
++	return nil
  }
 ```
 
-**File**: `keadm/cmd/keadm/app/cmd/ctl/client/device_test.go` (added, +86/-0)
+**File**: `edge/pkg/eventbus/mqtt/client_test.go` (modified, +125/-5)
 ```diff
-@@ -0,0 +1,86 @@
+@@ -19,16 +19,23 @@ package mqtt
+ import (
+ 	"errors"
+ 	"fmt"
++	"os"
++	"path/filepath"
+ 	"reflect"
++	"strings"
++	"sync"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/agiledragon/gomonkey/v2"
+ 	MQTT "github.com/eclipse/paho.mqtt.golang"
+ 	"github.com/stretchr/testify/assert"
++	"k8s.io/klog/v2"
+ 
++	"github.com/kubeedge/api/apis/componentconfig/edgecore/v1alpha2"
+ 	beehiveContext "github.com/kubeedge/beehive/pkg/core/context"
+ 	"github.com/kubeedge/kubeedge/edge/pkg/eventbus/common/util"
++	eventconfig "github.com/kubeedge/kubeedge/edge/pkg/eventbus/config"
+ 	"github.com/kubeedge/kubeedge/edge/pkg/metamanager/dao/mocks"
+ )
+ 
+@@ -142,7 +149,7 @@ func TestInitPubClient(t *testing.T) {
+ 	})
+ 	defer patchLoopConnect.Reset()
+ 
+-	client.InitPubClient()
++	assert.NoError(t, client.InitPubClient())
+ 
+ 	assert.NotEmpty(t, client.PubClientID)
+ 	assert.Contains(t, client.PubClientID, "hub-client-pub-")
+@@ -178,7 +185,7 @@ func TestInitPubClientWithExistingID(t *testing.T) {
+ 	})
+ 	defer patchLoopConnect.Reset()
+ 
+-	client.InitPubClient()
++	assert.NoError(t, client.InitPubClient())
+ 
+ 	assert.Equal(t, "existing-pub-id", client.PubClientID)
+ 	assert.True(t, connectCalled)
+@@ -239,7 +246,7 @@ func TestInitSubClient(t *testing.T) {
+ 		return mockEventBusService
+ 	}
+ 
+-	client.InitSubClient()
++	assert.NoError(t, client.InitSubClient())
+ 
+ 	assert.NotEmpty(t, client.SubClientID)
+ 	assert.Contains(t, client.SubClientID, "hub-client-sub-")
+@@ -254,6 +261,55 @@ func TestInitSubClient(t *testing.T) {
+ 	}
+ }
+ 
++// TestInitClientWithInvalidTLS checks that the init functions return an error,
++// instead of dereferencing nil client options, when the MQTT TLS files cannot be loaded.
++func TestInitClientWithInvalidTLS(t *testing.T) {
++	origTLS := eventconfig.Config.TLS
++	defer func() { eventconfig.Config.TLS = origTLS }()
++	missingDir := t.TempDir()
++	eventconfig.Config.TLS = &v1alpha2.EventBusTLS{
++		Enable:                true,
++		TLSMqttCAFile:         filepath.Join(missingDir, "ca.crt"),
++		TLSMqttCertFile:       filepath.Join(missingDir, "server.crt"),
++		TLSMqttPrivateKeyFile: filepath.Join(missingDir, "server.key"),
++	}
++
++	var connectCalled bool
++	patchLoopConnect := gomonkey.ApplyFunc(util.LoopConnect, func(clientID string, client MQTT.Client) {
++		connectCalled = true
++	})
++	defer patchLoopConnect.Reset()
++
++	tests := []struct {
++		name string
++		init func(c *Client) error
++		cli  func(c *Client) MQTT.Client
++	}{
++		{
++			name: "sub client",
++			init: func(c *Client) error { return c.InitSubClient() },
++			cli:  func(c *Client) MQTT.Client { return c.SubCli },
++		},
++		{
++			name: "pub client",
++			init: func(c *Client) error { return c.InitPubClient() },
++			cli:  func(c *Client) MQTT.Client { return c.PubCli },
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			client := &Client{MQTTUrl: "tcp://localhost:1883"}
++
++			var err error
++			assert.NotPanics(t, func() { err = tt.init(client) })
++
++			assert.Error(t, err)
++			assert.Nil(t, tt.cli(client), "no client should be created")
++			assert.False(t, connectCalled, "no connection should be attempted")
++		})
++	}
++}
++
+ func TestOnSubMessageReceived(t *testing.T) {
+ 	message := &TestMessage{
+ 		topic:   "SYS/dis/upload_records",
+@@ -298,8 +354,9 @@ func TestOnPubConnectionLost(t *testing.T) {
+ 	MQTTHub = &Client{}
+ 
+ 	patch := gomonkey.ApplyMethod(reflect.TypeOf(MQTTHub), "InitPubClient",
+-		func(_ *Client) {
++		func(_ *Client) error {
+ 			initCalled = true
++			return nil
+ 		})
+ 	defer patch.Reset()
+ 
+@@ -318,8 +375,9 @@ func TestOnSubConnectionLost(t *testing.T) {
+ 	MQTTHub = &Client{}
+ 
+ 	patch := gomonkey.ApplyMethod(reflect.TypeOf(MQTTHub), "InitSubClient",
+-		func(_ *Client) {
++		func(_ *Client) error {
+ 			initCalled = true
++			return nil
+ 		})
+ 	defer patch.Reset()
+ 
+@@ -330,6 +388,68 @@ func TestOnSubConnectionLost(t *testing.T) {
+ 	assert.True(t, initCalled, "InitSubClient should be called")
+ }
+ 
++// logBuffer is a goroutine-safe buffer to capture klog output.
++type logBuffer struct {
++	mu  sync.Mutex
++	buf strings.Builder
++}
++
++func (b *logBuffer) Write(p []byte) (int, error) {
++	b.mu.Lock()
++	defer b.mu.Unlock()
++	return b.buf.Write(p)
++}
++
++func (b *logBuffer) String() string {
++	b.mu.Lock()
++	defer b.mu.Unlock()
++	return b.buf.String()
++}
++
++// TestConnectionLostLogsInitError checks that the reconnect callbacks log the
++// error returned by the init functions, for example when the TLS files cannot
++// be loaded any more, instead of panicking.
++func TestConnectionLostLogsInitError(t *testing.T) {
++	origMQTTHub := MQTTHub
++	defer func() { MQTTHub = origMQTTHub }()
++	MQTTHub = &Client{}
++
++	logs := &logBuffer{}
++	klog.LogToStderr(false)
++	klog.SetOutput(logs)
++	defer func() {
++		klog.SetOutput(os.Stderr)
++		klog.LogToStderr(true)
++	}()
++
++	hubType := reflect.TypeOf(MQTTHub)
++	patchPub := gomonkey.ApplyMethod(hubType, "InitPubClient",
++		func(_ *Client) error { return errors.New("pub init failed") })
++	defer patchPub.Reset()
++	patchSub := gomonkey.Appl
+```
+
+---
+
+### Incident Patch 2: `116fd32b` (2026-11-28)
+**Commit Message**: Merge pull request #7461 from mindo/fix-typemeta-resend
+
+cloud: set TypeMeta on objects resent to the edge from informer caches
+
+**File**: `cloud/pkg/dynamiccontroller/application/listener.go` (modified, +30/-2)
+```diff
+@@ -8,8 +8,10 @@ import (
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/watch"
++	"k8s.io/client-go/kubernetes/scheme"
+ 	"k8s.io/klog/v2"
+ 
++	edgescheme "github.com/kubeedge/api/client/clientset/versioned/scheme"
+ 	"github.com/kubeedge/beehive/pkg/core/model"
+ 	"github.com/kubeedge/kubeedge/cloud/pkg/common/messagelayer"
+ 	"github.com/kubeedge/kubeedge/cloud/pkg/common/modules"
+@@ -41,6 +43,19 @@ func (l *SelectorListener) sendAllObjects(rets []runtime.Object, handler *Common
+ 	}
+ }
+ 
++// groupVersionKind returns the GVK of obj from the schemes of CloudCore's typed
++// informers (client-go for built-in types, KubeEdge for its CRDs), like
++// util.SetMetaType does, but without modifying obj. It falls back to the
++// listener's GVR, e.g. for objects of dynamic informers.
++func (l *SelectorListener) groupVersionKind(obj runtime.Object) schema.GroupVersionKind {
++	for _, s := range []*runtime.Scheme{scheme.Scheme, edgescheme.Scheme} {
++		if kinds, _, err := s.ObjectKinds(obj); err == nil && len(kinds) > 0 {
++			return kinds[0]
++		}
++	}
++	return l.gvr.GroupVersion().WithKind(util.UnsafeResourceToKind(l.gvr.Resource))
++}
++
+ func (l *SelectorListener) sendObj(event watch.Event, messageLayer messagelayer.MessageLayer) {
+ 	accessor, err := meta.Accessor(event.Object)
+ 	if err != nil {
+@@ -61,12 +76,25 @@ func (l *SelectorListener) sendObj(event watch.Event, messageLayer messagelayer.
+ 	}
+ 	filter.MessageFilter(content, l.nodeName)
+ 
++	// Objects listed from the informer cache (sendAllObjects) can still have
++	// an empty TypeMeta (the event handler sets it asynchronously, on the
++	// shared object), and the edge cannot decode an object without kind into
++	// unstructured.
++	if content.GetAPIVersion() == "" || content.GetKind() == "" {
++		gvk := l.groupVersionKind(event.Object)
++		if content.GetAPIVersion() == "" {
++			content.SetAPIVersion(gvk.GroupVersion().String())
++		}
++		if content.GetKind() == "" {
++			content.SetKind(gvk.Kind)
++		}
++	}
++
+ 	namespace := accessor.GetNamespace()
+ 	if namespace == "" {
+ 		namespace = models.NullNamespace
+ 	}
+-	kind := util.UnsafeResourceToKind(l.gvr.Resource)
+-	resourceType := strings.ToLower(kind)
++	resourceType := strings.ToLower(util.UnsafeResourceToKind(l.gvr.Resource))
+ 	resource, err := messagelayer.BuildResource(l.nodeName, namespace, resourceType, accessor.GetName())
+ 	if err != nil {
+ 		klog.Warningf("built message resource failed with error: %s", err)
+```
+
+**File**: `cloud/pkg/dynamiccontroller/application/listener_test.go` (modified, +112/-0)
+```diff
+@@ -20,13 +20,17 @@ import (
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
++	appsv1 "k8s.io/api/apps/v1"
++	corev1 "k8s.io/api/core/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/fields"
+ 	"k8s.io/apimachinery/pkg/labels"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/watch"
+ 
++	devicesv1beta1 "github.com/kubeedge/api/apis/devices/v1beta1"
+ 	"github.com/kubeedge/beehive/pkg/core/model"
+ )
+ 
+@@ -239,3 +243,111 @@ func TestSendAllObjects(t *testing.T) {
+ 
+ 	mockML.AssertNumberOfCalls(t, "Send", 2)
+ }
++
++type capturingMessageLayer struct {
++	MockMessageLayer
++	messages []model.Message
++}
++
++func (m *capturingMessageLayer) Send(msg model.Message) error {
++	m.messages = append(m.messages, msg)
++	return nil
++}
++
++// TestSendAllObjectsSetsTypeMeta checks that objects listed from the informer
++// cache, which have an empty TypeMeta, are sent with an apiVersion/kind: from
++// the client-go or KubeEdge scheme for typed objects, from the listener's GVR
++// otherwise. It also checks that the cached objects are not modified.
++func TestSendAllObjectsSetsTypeMeta(t *testing.T) {
++	tests := []struct {
++		name           string
++		gvr            schema.GroupVersionResource
++		obj            runtime.Object
++		wantAPIVersion string
++		wantKind       string
++	}{
++		{
++			name: "core endpoints",
++			gvr:  schema.GroupVersionResource{Version: "v1", Resource: "endpoints"},
++			obj: &corev1.Endpoints{
++				ObjectMeta: metav1.ObjectMeta{Name: "websvc", Namespace: "e2e"},
++				Subsets:    []corev1.EndpointSubset{{Addresses: []corev1.EndpointAddress{{IP: "192.0.2.10"}}}},
++			},
++			wantAPIVersion: "v1",
++			wantKind:       "Endpoints",
++		},
++		{
++			name:           "core services",
++			gvr:            schema.GroupVersionResource{Version: "v1", Resource: "services"},
++			obj:            &corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: "websvc", Namespace: "e2e"}},
++			wantAPIVersion: "v1",
++			wantKind:       "Service",
++		},
++		{
++			name:           "core configmaps",
++			gvr:            schema.GroupVersionResource{Version: "v1", Resource: "configmaps"},
++			obj:            &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: "cfg", Namespace: "e2e"}},
++			wantAPIVersion: "v1",
++			wantKind:       "ConfigMap",
++		},
++		{
++			name:           "apps daemonsets",
++			gvr:            schema.GroupVersionResource{Group: "apps", Version: "v1", Resource: "daemonsets"},
++			obj:            &appsv1.DaemonSet{ObjectMeta: metav1.ObjectMeta{Name: "ds", Namespace: "e2e"}},
++			wantAPIVersion: "apps/v1",
++			wantKind:       "DaemonSet",
++		},
++		{
++			name:           "KubeEdge devicemodels",
++			gvr:            devicesv1beta1.SchemeGroupVersion.WithResource("devicemodels"),
++			obj:            &devicesv1beta1.DeviceModel{ObjectMeta: metav1.ObjectMeta{Name: "model", Namespace: "e2e"}},
++			wantAPIVersion: "devices.kubeedge.io/v1beta1",
++			wantKind:       "DeviceModel",
++		},
++		{
++			name: "unstructured without TypeMeta falls back to the GVR",
++			gvr:  schema.GroupVersionResource{Group: "example.com", Version: "v1", Resource: "widgets"},
++			obj: &unstructured.Unstructured{Object: map[string]interface{}{
++				"metadata": map[string]interface{}{"name": "w", "namespace": "e2e"},
++			}},
++			wantAPIVersion: "example.com/v1",
++			wantKind:       "Widget",
++		},
++		{
++			name: "existing TypeMeta is kept",
++			gvr:  schema.GroupVersionResource{Group: "discovery.k8s.io", Version: "v1", Resource: "endpointslices"},
++			obj: &corev1.Endpoints{
++				TypeMeta:   metav1.TypeMeta{APIVersion: "v1", Kind: "Endpoints"},
++				ObjectMeta: metav1.ObjectMeta{Name: "websvc", Namespace: "e2e"},
++			},
++			wantAPIVersion: "v1",
++			wantKind:       "Endpoints",
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			listener := NewSelectorListener("test-id", "test-node", tt.gvr, NewSelector("", ""))
++			ml := &capturingMessageLayer{}
++			handler := &CommonResourceEventHandler{messageLayer: ml}
++			cached := tt.obj.DeepCopyObject()
++
++			listener.sendAllObjects([]runtime.Object{tt.obj}, handler)
++
++			if !assert.Len(t, ml.messages, 1) {
++				return
++			}
++			msg := ml.messages[0]
++			assert.Equal(t, model.InsertOperation, msg.GetOperation())
++			content, ok := msg.GetContent().(*unstructured.Unstructured)
++			if !assert.True(t, ok, "content is %T, want *unstructured.Unstructured", msg.GetContent()) {
++				return
++			}
++			assert.Equal(t, tt.wantAPIVersion, content.GetAPIVersion())
++			assert.Equal(t, tt.wantKind, content.GetKind())
++			// The object is shared with the informer cache: the GVK must be
++			// set on the sent copy only, not on it (as util.SetMetaType would).
++			assert.Equal(t, cached, tt.obj, "informer cache object was modified")
++		})
++	}
++}
+```
+
+**File**: `cloud/pkg/synccontroller/objectsync.go` (modified, +22/-1)
+```diff
+@@ -9,6 +9,7 @@ import (
+ 	"k8s.io/apimachinery/pkg/api/meta"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/klog/v2"
+@@ -97,11 +98,31 @@ func sendEvents(nodeName string, sync *v1alpha1.ObjectSync, resourceType string,
+ 	if CompareResourceVersion(objectResourceVersion, sync.Status.ObjectResourceVersion) > 0 {
+ 		// trigger the update event
+ 		klog.V(4).Infof("The resourceVersion: %s of %s in K8s is greater than in edgenode: %s, send the update event", objectResourceVersion, resourceType, sync.Status.ObjectResourceVersion)
+-		msg := buildEdgeControllerMessage(nodeName, sync.Namespace, resourceType, sync.Spec.ObjectName, model.UpdateOperation, obj)
++		msg := buildEdgeControllerMessage(nodeName, sync.Namespace, resourceType, sync.Spec.ObjectName, model.UpdateOperation, withTypeMeta(obj, sync))
+ 		beehiveContext.Send(commonconst.DefaultContextSendModuleName, *msg)
+ 	}
+ }
+ 
++// withTypeMeta returns obj with the apiVersion/kind recorded in the ObjectSync.
++// Objects from the informer cache have an empty TypeMeta (client-go clears it
++// when decoding), and the edge cannot decode an object without kind into
++// unstructured, so the update would be dropped by MetaServer. The GVK is set on
++// a copy to leave the shared informer cache untouched.
++func withTypeMeta(obj interface{}, sync *v1alpha1.ObjectSync) interface{} {
++	runtimeObj, ok := obj.(runtime.Object)
++	if !ok || runtimeObj.GetObjectKind().GroupVersionKind().Kind != "" || sync.Spec.ObjectKind == "" {
++		return obj
++	}
++	gv, err := schema.ParseGroupVersion(sync.Spec.ObjectAPIVersion)
++	if err != nil {
++		klog.Warningf("failed to parse apiVersion %q of objectsync %s: %v", sync.Spec.ObjectAPIVersion, sync.Name, err)
++		return obj
++	}
++	ret := runtimeObj.DeepCopyObject()
++	ret.GetObjectKind().SetGroupVersionKind(gv.WithKind(sync.Spec.ObjectKind))
++	return ret
++}
++
+ func buildEdgeControllerMessage(nodeName, namespace, resourceType, resourceName, operationType string, obj interface{}) *model.Message {
+ 	resource, err := messagelayer.BuildResource(nodeName, namespace, resourceType, resourceName)
+ 	if err != nil {
+```
+
+**File**: `cloud/pkg/synccontroller/objectsync_test.go` (modified, +91/-0)
+```diff
+@@ -175,6 +175,97 @@ func TestSendEvents(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// TestSendEventsSetsTypeMeta checks that an object from the informer cache,
++// which has an empty TypeMeta, is sent with the apiVersion/kind of its
++// ObjectSync, and that the cached object itself is not modified.
++func TestSendEventsSetsTypeMeta(t *testing.T) {
++	cloudHub := &common.ModuleInfo{
++		ModuleName: modules.CloudHubModuleName,
++		ModuleType: common.MsgCtxTypeChannel,
++	}
++	beehiveContext.InitContext([]string{common.MsgCtxTypeChannel})
++	beehiveContext.AddModule(cloudHub)
++	beehiveContext.AddModuleGroup(modules.CloudHubModuleName, modules.CloudHubModuleGroup)
++
++	cached := &corev1.Endpoints{
++		ObjectMeta: v1.ObjectMeta{
++			Name:            "websvc",
++			Namespace:       tf.TestNamespace,
++			UID:             "ep-uid",
++			ResourceVersion: "2",
++		},
++		Subsets: []corev1.EndpointSubset{{Addresses: []corev1.EndpointAddress{{IP: "192.0.2.10"}}}},
++	}
++	sync := tf.NewObjectSync(cached, "Endpoints")
++	sync.Status.ObjectResourceVersion = "1"
++
++	go sendEvents(tf.TestNodeID, sync, "endpoints", "2", cached)
++	message, err := beehiveContext.Receive(modules.CloudHubModuleName)
++	if err != nil {
++		t.Fatalf("Receive() error = %v", err)
++	}
++	if message.GetOperation() != model.UpdateOperation {
++		t.Errorf("operation = %v, want %v", message.GetOperation(), model.UpdateOperation)
++	}
++	sent, ok := message.GetContent().(*corev1.Endpoints)
++	if !ok {
++		t.Fatalf("message content is %T, want *corev1.Endpoints", message.GetContent())
++	}
++	wantGVK := schema.GroupVersionKind{Version: "v1", Kind: "Endpoints"}
++	if got := sent.GroupVersionKind(); got != wantGVK {
++		t.Errorf("sent GVK = %v, want %v", got, wantGVK)
++	}
++	if !reflect.DeepEqual(sent.Subsets, cached.Subsets) {
++		t.Errorf("sent subsets = %v, want %v", sent.Subsets, cached.Subsets)
++	}
++	if got := cached.GroupVersionKind(); !got.Empty() {
++		t.Errorf("cached object was modified, GVK = %v", got)
++	}
++}
++
++func TestWithTypeMeta(t *testing.T) {
++	sync := &v1alpha1.ObjectSync{
++		Spec: v1alpha1.ObjectSyncSpec{ObjectAPIVersion: "apps/v1", ObjectKind: "Deployment"},
++	}
++	t.Run("empty TypeMeta is filled on a copy", func(t *testing.T) {
++		obj := &unstructured.Unstructured{Object: map[string]interface{}{}}
++		ret := withTypeMeta(obj, sync).(runtime.Object)
++		want := schema.GroupVersionKind{Group: "apps", Version: "v1", Kind: "Deployment"}
++		if got := ret.GetObjectKind().GroupVersionKind(); got != want {
++			t.Errorf("GVK = %v, want %v", got, want)
++		}
++		if obj.GetKind() != "" {
++			t.Errorf("input object was modified: %v", obj.Object)
++		}
++	})
++	t.Run("existing TypeMeta is kept", func(t *testing.T) {
++		obj := newUnstructured("v1", "Pod", "ns", "name")
++		if ret := withTypeMeta(obj, sync); ret != interface{}(obj) {
++			t.Errorf("withTypeMeta() returned a new object for an object that has a kind")
++		}
++	})
++	t.Run("ObjectSync without kind", func(t *testing.T) {
++		obj := &unstructured.Unstructured{Object: map[string]interface{}{}}
++		if ret := withTypeMeta(obj, &v1alpha1.ObjectSync{}); ret != interface{}(obj) {
++			t.Errorf("withTypeMeta() returned a new object for an ObjectSync without kind")
++		}
++	})
++	t.Run("invalid apiVersion", func(t *testing.T) {
++		bad := sync.DeepCopy()
++		bad.Spec.ObjectAPIVersion = "a/b/c"
++		obj := &unstructured.Unstructured{Object: map[string]interface{}{}}
++		if ret := withTypeMeta(obj, bad); ret != interface{}(obj) {
++			t.Errorf("withTypeMeta() returned a new object for an invalid apiVersion")
++		}
++	})
++	t.Run("not a runtime.Object", func(t *testing.T) {
++		if ret := withTypeMeta("foo", sync); ret != "foo" {
++			t.Errorf("withTypeMeta() = %v, want foo", ret)
++		}
++	})
++}
++
+ func newUnstructured(apiVersion, kind, namespace, name string) *unstructured.Unstructured {
+ 	return &unstructured.Unstructured{
+ 		Object: map[string]interface{}{
+```
+
+---
+
+### Incident Patch 3: `847cce21` (2026-11-28)
+**Commit Message**: Merge pull request #7474 from BahaaMattar/fix/servicebus-resource-colon
+
+servicebus: forward request targets that contain a colon
+
+**File**: `edge/pkg/servicebus/servicebus.go` (modified, +4/-1)
+```diff
+@@ -213,7 +213,10 @@ func processMessage(msg *beehiveModel.Message) {
+ 			c <- struct{}{}
+ 		}
+ 	default:
+-		r := strings.Split(resource, ":")
++		// The resource is "<service port>:<target>". The target may contain
++		// colons itself, e.g. "/v1/models/resnet:predict" or "?since=10:30",
++		// so only split at the first one.
++		r := strings.SplitN(resource, ":", 2)
+ 		if len(r) != 2 {
+ 			m := "the format of resource " + resource + " is incorrect"
+ 			klog.Warning(m)
+```
+
+**File**: `edge/pkg/servicebus/servicebus_process_test.go` (added, +129/-0)
+```diff
+@@ -0,0 +1,129 @@
 +/*
 +Copyright 2026 The KubeEdge Authors.
 +
@@ -1271,85 +1990,128 @@ keadm: report a failed device update in ctl edit device
 +limitations under the License.
 +*/
 +
-+package client
++package servicebus
 +
 +import (
-+	"context"
 +	"encoding/json"
++	"net"
 +	"net/http"
 +	"net/http/httptest"
++	"strconv"
 +	"testing"
++	"time"
 +
-+	"github.com/agiledragon/gomonkey/v2"
-+	"github.com/stretchr/testify/assert"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/client-go/rest"
-+
-+	"github.com/kubeedge/api/apis/devices/v1beta1"
-+	"github.com/kubeedge/api/client/clientset/versioned"
-+	"github.com/kubeedge/kubeedge/keadm/cmd/keadm/app/cmd/util/metaclient"
++	"github.com/kubeedge/beehive/pkg/common"
++	beehiveContext "github.com/kubeedge/beehive/pkg/core/context"
++	beehiveModel "github.com/kubeedge/beehive/pkg/core/model"
++	commonType "github.com/kubeedge/kubeedge/common/types"
++	"github.com/kubeedge/kubeedge/edge/pkg/common/modules"
 +)
 +
-+// patchVersionedClient points metaclient.VersionedKubeClient at a test server that answers
-+// the device update with the given status code.
-+func patchVersionedClient(t *testing.T, code int) *gomonkey.Patches {
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		w.WriteHeader(code)
-+		if code == http.StatusOK {
-+			_ = json.NewEncoder(w).Encode(&v1beta1.Device{ObjectMeta: metav1.ObjectMeta{Name: "dev", Namespace: "default"}})
-+			return
-+		}
-+		_ = json.NewEncoder(w).Encode(&metav1.Status{
-+			TypeMeta: metav1.TypeMeta{Kind: "Status", APIVersion: "v1"},
-+			Status:   metav1.StatusFailure,
-+			Message:  "device dev is invalid",
-+			Reason:   metav1.StatusReasonInvalid,
-+			Code:     int32(code),
-+		})
-+	}))
-+	t.Cleanup(server.Close)
++// TestProcessMessageTargetWithColon checks that processMessage forwards a
++// request to the local service when the resource is "<port>:<path>" and the
++// path itself contains a colon. Colons are valid in URL paths (for example the
++// custom method in "/v1/models/resnet:predict") and in query values.
++func TestProcessMessageTargetWithColon(t *testing.T) {
++	const hubStub = "servicebus-test-hub"
 +
-+	client, err := versioned.NewForConfig(&rest.Config{Host: server.URL})
-+	assert.NoError(t, err)
-+	return gomonkey.ApplyFunc(metaclient.VersionedKubeClient, func() (versioned.Interface, error) {
-+		return client, nil
++	beehiveContext.InitContext([]string{common.MsgCtxTypeChannel})
++	beehiveContext.AddModule(&common.ModuleInfo{
++		ModuleName: hubStub,
++		ModuleType: common.MsgCtxTypeChannel,
 +	})
-+}
++	beehiveContext.AddModuleGroup(hubStub, modules.HubGroup)
++	t.Cleanup(func() { beehiveContext.Cleanup(hubStub) })
 +
-+func TestUpdateDeviceReturnsTheServerError(t *testing.T) {
-+	patches := patchVersionedClient(t, http.StatusUnprocessableEntity)
-+	defer patches.Reset()
++	oldClient := uc.Client
++	uc.Client = &http.Client{Timeout: 5 * time.Second}
++	t.Cleanup(func() { uc.Client = oldClient })
 +
-+	request := &DeviceRequest{Namespace: "default", DeviceName: "dev"}
-+	device := &v1beta1.Device{ObjectMeta: metav1.ObjectMeta{Name: "dev", Namespace: "default"}}
-+	res, err := request.UpdateDevice(context.Background(), device)
++	tests := []struct {
++		name      string
++		target    string
++		wantPath  string
++		wantQuery string
++	}{
++		{
++			name:     "path without colon",
++			target:   "/v1/models/resnet",
++			wantPath: "/v1/models/resnet",
++		},
++		{
++			name:     "colon in path",
++			target:   "/v1/models/resnet:predict",
++			wantPath: "/v1/models/resnet:predict",
++		},
++		{
++			name:      "colon in query value",
++			target:    "/events?since=10:30",
++			wantPath:  "/events",
++			wantQuery: "since=10:30",
++		},
++	}
 +
-+	assert.Nil(t, res)
-+	assert.ErrorContains(t, err, "failed to update device default/dev")
-+	assert.ErrorContains(t, err, "device dev is invalid")
-+}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			var gotPath, gotQuery string
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				gotPath, gotQuery = r.URL.Path, r.URL.RawQuery
++				_, _ = w.Write([]byte("served"))
++			}))
++			defer server.Close()
++			port := strconv.Itoa(server.Listener.Addr().(*net.TCPAddr).Port)
 +
-+func TestUpdateDeviceSucceeds(t *testing.T) {
-+	patches := patchVersionedClient(t, http.StatusOK)
-+	defer patches.Reset()
++			msg := beehiveModel.NewMessage("").
++				BuildRouter(sourceType, modules.UserGroup, port+":"+tt.target, http.MethodGet).
++				FillBody(commonType.HTTPRequest{Method: http.MethodGet})
 +
-+	request := &DeviceRequest{Namespace: "default", DeviceName: "dev"}
-+	device := &v1beta1.Device{ObjectMeta: metav1.ObjectMeta{Name: "dev", Namespace: "default"}}
-+	res, err := request.UpdateDevice(context.Background(), device)
++			processMessage(msg)
 +
-+	assert.NoError(t, err)
-+	assert.NotNil(t, res)
++			respCh := make(chan beehiveModel.Message, 1)
++			go func() {
++				resp, err := beehiveContext.Receive(hubStub)
++				if err == nil {
++					respCh <- resp
++				}
++			}()
++			var resp beehiveModel.Message
++			select {
++			case resp = <-respCh:
++			case <-time.After(5 * time.Second):
++				t.Fatal("timed out waiting for the response message")
++			}
++
++			content, err := resp.GetContentData()
++			if err != nil {
++				t.Fatalf("failed to get response content: %v", err)
++			}
++			var httpResp commonType.HTTPResponse
++			if err := json.Unmarshal(content, &httpResp); err != nil {
++				t.Fatalf("failed to unmarshal response: %v", err)
++			}
++			if httpResp.StatusCode != http.StatusOK {
++				t.Fatalf("expected status %d, got %d with body %q",
++					http.StatusOK, httpResp.StatusCode, string(httpResp.Body))
++			}
++			if string(httpResp.Body) != "served" {
++				t.Errorf("expected body %q, got %q", "served", string(httpResp.Body))
++			}
++			if gotPath != tt.wantPath || gotQuery != tt.wantQuery {
++				t.Errorf("service got path %q query %q, want path %q query %q",
++					gotPath, gotQuery, tt.wantPath, tt.wantQuery)
++			}
++		})
++	}
 +}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #7485** (2026-11-27): keadm: report a failed device update in ctl edit device (@arshil42)
+- **PR #7477** (2026-11-28): eventbus: fail cleanly when the MQTT TLS files cannot be loaded (@BahaaMattar)
 - **PR #7476** (closed): metamanager: key edge device edits by device name (@codeafridi)
+- **PR #7474** (2026-11-28): servicebus: forward request targets that contain a colon (@BahaaMattar)
+- **PR #7461** (2026-11-28): cloud: set TypeMeta on objects resent to the edge from informer caches (@mindo)
 - **PR #7458** (2026-11-20): nodegroup: add and remove the finalizer with a patch (@mkhon)
-- **PR #7454** (2026-11-19): metaserver: keep retrying when getting the CA fails (@arshil42)
-- **PR #7453** (2026-11-25): viaduct: keep sync responses that arrive before the wait starts (@arshil42)
-- **PR #7432** (2026-11-16): Upgrade docker dependency to v28.0.0 (@Shelley-BaoYue)
 
 ---
 
@@ -1369,31 +2131,36 @@ keadm: report a failed device update in ctl edit device
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in device.go
+## X. Empirical Invariant Guard in eventbus.go
 
 **RULE**:
-When implementing operations in `keadm/cmd/keadm/app/cmd/ctl/client/device.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeedge/kubeedge. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `edge/pkg/eventbus/eventbus.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeedge/kubeedge. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e13e8b4d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a9e547e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `keadm/cmd/keadm/app/cmd/ctl/client/device.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `edge/pkg/eventbus/eventbus.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Do does not return the request error; it is kept in the result.
-	if err := res.Error(); err != nil {
-		return nil, fmt.Errorf("failed to update device %s/%s: %w", deviceRequest.Namespace, device.Name, err)
-	}
+		if err := hub.InitSubClient(); err != nil {
+			klog.Errorf("Init sub client for external mqtt broker %v failed: %v", eventconfig.Config.MqttServerExternal, err)
+			os.Exit(1)
+		}
+		if err := hub.InitPubClient(); err != nil {
+			klog.Errorf("Init pub client for external mqtt broker %v failed: %v", eventconfig.Config.MqttServerExternal, err)
+			os.Exit(1)
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		hub.InitSubClient()
+		hub.InitPubClient()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e13e8b4d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a9e547e` are properly handled with clean fallback behavior.

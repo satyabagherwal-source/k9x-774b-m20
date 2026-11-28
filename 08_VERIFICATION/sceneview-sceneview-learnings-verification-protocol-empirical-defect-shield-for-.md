@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T14:13:42.064Z",
+  "timestamp": "2026-11-28T20:37:05.286Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sceneview-sceneview-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sceneview-sceneview-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T14:13:42.064Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T20:37:05.286Z`  
 > **Learning ID**: `LEARN-EVO-sceneview-sceneview-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source**: github ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
-> **Source Version**: `3adac593`  
+> **Source Version**: `36c69b8e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T14:13:35.646Z  
+> **Timestamp**: 2026-11-28T20:36:51.754Z  
 > **Learning ID**: `learn-github-sceneview-sceneview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,17 +42,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T14:13:35.638Z  
+> **Harvest Timestamp**: 2026-11-28T20:36:51.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `sceneview/sceneview`
-- **Description**: Declarative 3D and AR for Android with Jetpack Compose, Filament and ARCore, plus web and Compose Multiplatform desktop. Open source, Apache 2.0. SwiftUI, Flutter and React Native: end of life at 4.68.0.
+- **Description**: Declarative 3D & AR for Jetpack Compose (Filament + ARCore), Web & Compose Multiplatform. Open source, Apache 2.0.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1388 stars
+- **Stars / Engagement**: 1391 stars
 
 ---
 
@@ -1376,1078 +1376,1438 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c866654` (2026-11-26)
-**Commit Message**: fix(sceneview): a model load out of Java heap waits for abandoned loads, retries once, then fails without crashing (#5296)
+### Incident Patch 1: `9fbfa784` (2026-11-26)
+**Commit Message**: fix(sceneview): default scenes share one process-wide Engine (#5305)
 
-* ci: rotation OOM bench on 4.73.0 with a late rotation, a larger app and a heap dump on OOM
+* fix(sceneview): default scenes share one process-wide Engine
 
-The MAVLab retest of 4.73.0 (Android 8.0 x86_64, 16 MiB heap) still ran out of memory in
-FileLoader.readFully, rotating 7-12 s after the first engine. The bench from #5273 rotated
-right away, in an app with a lower baseline. It now takes a rotation delay and extra ballast,
-and on an OutOfMemoryError it logs every thread's stack and dumps the heap, to read off what
-still holds the first load's buffer.
+On Adreno 618 every new EGL context that renders to a window leaks one
+GPU driver draw context, below SceneView and Filament; about 200 of them
+exhaust the driver and the next engine cannot be created (#5202). The
+Model Viewer crashed at its 196th open in one process.
+
+rememberEngine() with its default creators now acquires one shared
+engine per process, reference-counted and kept when no scene uses it.
+Calls that pass their own creators keep their owned engine and deferred
+teardown. What Engine.destroy() used to clean up is now released by each
+scene: views, renderers, swap chains, scenes, materials, IBL and skybox
+textures, streams and nodes.
+
+Written by Codex (Sol), committed and reviewed here.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(sceneview): a model read out of Java heap waits for abandoned loads, retries once, then fails without crashing
+* fix(sceneview): keep the frame grace for textures left by the last scene on the shared engine
 
-On a 16 MiB heap a rotation can leave the previous screen's cancelled load in a step that does
-not suspend, still holding its whole GLB, while the new screen reads its own copy. The read now
-catches the OutOfMemoryError, waits for the abandoned loads to end (ModelLoadsInFlight), reads
-once more, and otherwise logs the failure and returns null. The abandoned load checks for
-cancellation between preparing 
+From the Codex Sol review of #5305: draining the destroy queue as soon as the
+last renderer left skipped GRACE_FRAMES, so a caller-owned MaterialInstance
+that outlived its scene could sample a destroyed textur
 
-**File**: `.github/workflows/model-load-rotation-oom.yml` (added, +133/-0)
-```diff
-@@ -0,0 +1,133 @@
-+name: Model load OOM on rotation (Android 8+ emulators)
-+
-+# Proof for #5271 on real x86_64 emulators with a small ART heap (dalvik.vm.heapgrowthlimit),
-+# which arm64 hosts cannot run for API 26-28. Not a required check: it only runs
-+# when its own files change, or by hand.
-+on:
-+  pull_request:
-+    paths:
-+      - .github/workflows/model-load-rotation-oom.yml
-+      - tools/model-load-rotation-oom/**
-+  workflow_dispatch:
-+
-+permissions:
-+  contents: read
-+
-+concurrency:
-+  group: model-load-rotation-oom-${{ github.ref }}
-+  cancel-in-progress: true
-+
-+env:
-+  # Third-party asset from the public MAVLab report (Labs-Ascend/MAVLab). Fetched at run time, never committed.
-+  DRONE_URL: https://raw.githubusercontent.com/Labs-Ascend/MAVLab/843fefe3fe58345609282ec4c548c811a44ac659/mavlab-android/app/src/main/assets/models/drone.glb
-+  DRONE_BYTES: "5794580"
-+
-+jobs:
-+  build:
-+    name: Build repro APKs (4.73.0, this branch)
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 40
-+    steps:
-+      - uses: actions/checkout@v7
-+      - uses: ./.github/actions/setup-gradle
-+
-+      # The root build signs every publication, mavenLocal included. A throwaway key made
-+      # here, used once and never stored, lets that signing run without any repository secret.
-+      - name: Make a throwaway signing key
-+        run: |
-+          export GNUPGHOME="$RUNNER_TEMP/gnupg"; mkdir -p "$GNUPGHOME" && chmod 700 "$GNUPGHOME"
-+          gpg --batch --passphrase '' --quick-gen-key "CI throwaway <ci@invalid>" rsa2048 sign 1d
-+          {
-+            echo "ORG_GRADLE_PROJECT_signingInMemoryKey<<KEY_EOF"
-+            gpg --batch --armor --export-secret-keys
-+            echo "KEY_EOF"
-+          } >> "$GITHUB_ENV"
-+
-+      # `branch` is this checkout's sceneview; its sceneview-core is the release it is based on.
-+      - name: Publish this branch's sceneview to mavenLocal as <VERSION_NAME>-branch
-+        run: |
-+          base=$(grep '^VERSION_NAME=' gradle.properties | cut -d= -f2)
-+          echo "BASE_VERSION=$base" >> "$GITHUB_ENV"
-+          ./gradlew :sceneview:publishToMavenLocal -PVERSION_NAME=$base-branch -PsigningInMemoryKeyPassword= --no-configuration-cache --stacktrace
-+
-+      - name: Fetch drone.glb
-+        working-directory: tools/model-load-rotation-oom
-+        run: |
-+          mkdir -p app/src/main/assets/models
-+          curl -fsSL -o app/src/main/assets/models/drone.glb "$DRONE_URL"
-+          size=$(stat -c %s app/src/main/assets/models/drone.glb)
-+          echo "drone.glb: $size bytes"
-+          test "$size" = "$DRONE_BYTES"
-+
-+      - name: Assemble one APK per version
-+        working-directory: tools/model-load-rotation-oom
-+        run: |
-+          mkdir -p apks
-+          # 4.73.0 is the release the MAVLab retest crashed on (25/11).
-+          ./gradlew :app:assembleDebug -Psv=4.73.0 --stacktrace
-+          cp app/build/outputs/apk/debug/app-debug.apk apks/mavlab-repro-4.73.0.apk
-+          ./gradlew :app:assembleDebug -Psv=$BASE_VERSION-branch -Pcore=$BASE_VERSION --stacktrace
-+          cp app/build/outputs/apk/debug/app-debug.apk apks/mavlab-repro-branch.apk
-+          ls -l apks
-+
-+      - uses: actions/upload-artifact@v7
-+        with:
-+          name: repro-apks
-+          path: tools/model-load-rotation-oom/apks/
-+          retention-days: 7
-+
-+  emulator:
-+    name: API ${{ matrix.api }}, heap ${{ matrix.heap }} MiB, extra ${{ matrix.extra }} MiB, churn ${{ matrix.churn }} MiB/s
-+    needs: build
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 75
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        # The MAVLab retest of 4.73.0 rotated 7-12 s after the first engine, while its drone took
-+        # 60-72 s to load. Here the drone shows within ~1 s, so the delays sit inside that second to
-+        # land the rotation mid-load; the ballast and churn stand in for MAVLab's fuller heap.
-+        include:
-+          - { api: 26, heap: 16, versions: "4.73.0 branch", delays: "0.2 0.4 0.6", extra: 5, churn: 4 }
-+          - { api: 26, heap: 16, versions: "4.73.0 branch", delays: "0.2 0.4 0.6", extra: 6, churn: 4 }
-+          - { api: 26, heap: 16, versions: "4.73.0 branch", delays: "0.2 0.4 0.6", extra: 5, churn: 8 }
-+    steps:
-+      - uses: actions/checkout@v7
-+        with:
-+          sparse-checkout: tools/model-load-rotation-oom
-+
-+      - uses: actions/download-artifact@v7
-+        with:
-+          name: repro-apks
-+          path: apks
-+
-+      - name: Enable KVM
-+        run: |
-+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-+          sudo udevadm control --reload-rules
-+          sudo udevadm trigger --name-match=kvm
-+
-+      - name: Trials on the emulator
-+        uses: ReactiveCircus/android-emulator-runner@v2
-+        with:
-+          api-level: ${{ matrix.api }}
-+          target: ${{ matrix.target || 'google_apis' }}
-+          arch: x86_64
-+          # swiftshader_indir
-```
-
-**File**: `changelog.d/5271-late-rotation-oom.md` (added, +2/-0)
+**File**: `changelog.d/5202-shared-default-engine.md` (added, +2/-0)
 ```diff
 @@ -0,0 +1,2 @@
-+<!-- category: Fixed -->
-+- A model load that runs out of Java heap while reading its file no longer crashes the app. It waits for the loads abandoned by a rotation to end, reads once more, and if the heap still has no room it logs the failure and the model does not show. An abandoned load also stops sooner and no longer keeps the whole GLB reachable while gltfio begins its resources (#5271, reported on Android 8 with a 16 MiB heap).
++<!-- category: Changed -->
++- **Android scenes share one default Filament engine per process ([#5202](https://github.com/sceneview/sceneview/issues/5202)).** `rememberEngine()` now retains its default engine and EGL context between screens, even with no active scenes, avoiding Adreno KGSL context exhaustion after repeated opens. Scene resources are still released on disposal, including the internal content-root node; textures and streams deferred by the last scene are destroyed after the next scene's grace frames, never with no renderer to count them. Disposed loaders reject late resource creation. Passing either custom creator keeps a separate owned engine with the existing backend-idle teardown.
 ```
 
-**File**: `sceneview/src/main/java/io/github/sceneview/loaders/ModelLoader.kt` (modified, +89/-8)
+**File**: `llms.txt` (modified, +19/-3)
 ```diff
-@@ -561,10 +561,28 @@ class ModelLoader(
-         onUnreadable: (RuntimeException) -> Unit = {},
-         unit: ModelUnit? = null,
-         onLoadBegun: (Model) -> R,
-+    ): R? = ModelLoadsInFlight.track {
-+        loadModelThenTracked(
-+            fileLocation, resourceResolver, create, onProgress, onDestroyedMeanwhile,
-+            onUnsupported, onRefused, onUnreadable, unit, onLoadBegun,
-+        )
-+    }
-+
-+    /** The body of [loadModelThen], registered in [ModelLoadsInFlight] while it runs. */
-+    private suspend fun <R : Any> loadModelThenTracked(
-+        fileLocation: String,
-+        resourceResolver: (resourceFileName: String) -> String,
-+        create: (Buffer) -> Model?,
-+        onProgress: ((ModelLoadProgress) -> Unit)?,
-+        onDestroyedMeanwhile: () -> Unit,
-+        onUnsupported: (UnsupportedGltfExtensionException) -> Unit,
-+        onRefused: (GltfLimitException) -> Unit,
-+        onUnreadable: (RuntimeException) -> Unit,
-+        unit: ModelUnit?,
-+        onLoadBegun: (Model) -> R,
-     ): R? {
-         onProgress?.invoke(ModelLoadProgress(Stage.Reading, 0f))
--        val buffer = FileLoader.loadFileBuffer(
--            context,
-+        val buffer = readModelFile(
-             fileLocation,
-             onProgress?.let { report -> { read: Float -> report(ModelLoadProgress(Stage.Reading, READING_END * read)) } },
-         ) ?: run {
-@@ -580,11 +598,17 @@ class ModelLoader(
-         // decodes and re-encodes images, and the limits check parses the JSON: all stay off the
-         // main thread. The extension check runs first, so its typed refusal comes before any other.
-         val (source, gltf) = try {
--            withContext(Dispatchers.Default) {
--                // The loader read these bytes itself: nobody else holds them.
--                buffer.toFilamentModelSource(fileLocation, unit, onUnsupported, ownsSource = true)
--                    .let { it to GltfLimits.parse(it.buffer) }
--            }
-+            // A GLB that has to be copied to drop an extension (see GltfMaterialCompatibility) needs
-+            // a second array of its size: the same heap as the read, the same recovery.
-+            afterAbandonedLoadsOnOutOfMemory(fileLocation, "prepare") {
-+                withContext(Dispatchers.Default) {
-+                    // The loader read these bytes itself: nobody else holds them.
-+                    val prepared = buffer.toFilamentModelSource(fileLocation, unit, onUnsupported, ownsSource = true)
-+                    // Neither step suspends: an abandoned load would otherwise run both, holding the file.
-+                    ensureActive()
-+                    prepared to GltfLimits.parse(prepared.buffer)
-+                }
-+            } ?: return null
-         } catch (unreadable: RuntimeException) {
-             // An unsupported format, or a file its extension sent to a converter that cannot parse
-             // it (an HTML error page saved as `.stl`): logged, then the result is `null`.
-@@ -657,6 +681,9 @@ class ModelLoader(
-                     val loaded = resources.toMap()
-                     gltf.restPoseBounds(loaded::get) to gltf.animationData(loaded::get)
-                 }
-+                // Read now, detached: the Main block below then holds neither `gltf` nor `source`,
-+                // which both keep the whole GLB (its BIN chunk included) reachable (#5271).
-+                val emissiveStrengths = gltf.emissiveStrengths()
-                 if (resources.isNotEmpty()) {
-                     // The converted bytes (a PNG for an external WebP image), as gltfio gets them.
-                     val loaded = resources.toMap()
-@@ -694,7 +721,7 @@ class ModelLoader(
-                         )
-                     }
-                     // The authored glow AR scales from (#4950): Filament cannot read it back.
--                    EmissiveScale.record(model, gltf.emissiveStrengths())
-+                    EmissiveScale.record(model, emissiveStrengths)
-                     RestPoseBounds.record(model, restPose)
-                     AnimationEnvelopes.record(model, animationData)
-                     onLoadBegun(model)
-@@ -706,6 +733,57 @@ class ModelLoader(
-         }
-     }
+@@ -4937,14 +4937,29 @@ environment it was copied from, never the copy.
  
-+    /**
-+     * Reads [fileLocation] for [loadModelThen], with the recovery of [afterAbandonedLoadsOnOutOfMemory].
-+     */
-+    private suspend fun readModelFile(fileLocation: String, onRead: ((Float) -> Unit)?): Buffer? =
-+        afterAbandonedLoadsOnOutOfMemory(fileLocation, "read") {
-+            FileLoader.loadFileBuffer(context, fileLocation, onRead)
-+        }
+ ## Remember Helpers Reference
+ 
+-All `remember*` helpers create and memoize Filament objects, destroying them on disposal.
++The `remember*` helpers create and memoize Filament objects, destroying scene resources on disposal.
+ Most are default parameter values in `SceneView`/`ARSceneView` — call them explicitly only when sharing resources or customizing.
+ 
++**`rememberEngine()` lifetime (Android):** with its default `eglContextCreator` and `engineCreator`,
++every call acquires the same process-wide Filament engine, created lazily on the main thread.
++Each composition releases its reference on disposal; the engine and its EGL context remain alive
++even when the reference count reaches zero. Some Adreno drivers leak a KGSL draw context for each
++new EGL context that renders to a window surface, exhausting the driver after about 200 screen
++opens (#5202). Reusing the engine avoids that context churn for both SurfaceView and TextureView.
++Views (including their SDK color gradings), renderers, swap chains, scenes, loaders, models,
++materials, environments and nodes still release their own resources when they leave composition.
++Do not call `destroy()` or `safeDestroy()` on the default engine. Passing either custom factory,
++for example `rememberEngine(engineCreator = { createEngine(it) })`, opts that call into a separate
++owned engine and EGL context, released with the existing backend-idle teardown on disposal.
++Resources can be shared between scenes using the default engine, but their owning helpers must
++outlive all consumers. This lifetime change applies to Android; other platforms keep their own
++engine lifecycle.
 +
-+    /**
-+     * Runs [step], one of the large allocations of a load ([what]: reading the file, or copying
-+     * it). When the Java heap has no room for it, as on a 16 MiB Android 8 heap while the previous
-+     * screen's abandoned load still holds its own copy (#5271), it waits for the abandoned loads
-+     * to end, then runs [step] once more. A second failure is logged and the load fails (`null`):
-+     * 
+ **Ownership on key change:** the keyed async loaders destroy the **previously produced** object automatically. `rememberHDREnvironment` and `rememberKTXEnvironment` retain that previous environment while its replacement loads, then publish the complete skybox + indirect-light pair together and destroy the replaced resources; rapid changes cancel or discard superseded results, so the latest request wins without a black frame. They return `null` only during the first load (or if that initial load fails); a failed replacement keeps the current environment. `rememberModelInstance` still returns `null` for a new path while it loads. Never keep a reference to a swapped-out `ModelInstance`/`Environment`; re-read the helper's return value instead. For objects you manage yourself, use the imperative loaders (`loadModelInstanceAsync`, `createHDREnvironment`) and call `destroyModel`/`destroyEnvironment` when done. `destroyModel` is safe at any point of a load, including while the textures are still decoding: it cancels that model's pending texture load first, so no app-side `resourceLoader.asyncCancelLoad()` is needed.
+ 
+ | Helper | Returns | Purpose |
+ |--------|---------|---------|
+-| `rememberEngine()` | `Engine` | Root Filament object — one per process |
++| `rememberEngine()` | `Engine` | Shared per process by default, retained at zero users; either custom creator opts into an owned engine |
+ | `rememberModelLoader(engine)` | `ModelLoader` | Loads glTF/GLB models |
+ | `rememberMaterialLoader(engine)` | `MaterialLoader` | Creates material instances |
+ | `rememberEnvironmentLoader(engine)` | `EnvironmentLoader` | Loads HDR/KTX environments |
+@@ -5721,7 +5736,8 @@ SceneView(surfaceType = SurfaceType.TextureSurface, isOpaque = false)  // Textur
+ - **Lights**: 1 directional + IBL covers most cases. Max 2-3 additional point/spot lights.
+ - **Post-processing**: Bloom ~1ms, SSAO ~2-3ms. Disable SSAO on low-end devices.
+ - **Compose**: use `remember` for Position/Rotation/Scale — no allocations in composition body.
+-- **Engine**: create one `rememberEngine()` at app level, share across all scenes.
++- **Engine (Android)**: default `rememberEngine()` calls already share one engine per process,
++  retained between screens. Hoist loaders or other resources only when they should also be shared.
+ - **Startup**: call `EngineWarmUp.start()` (any thread) a little before a 3D screen — or in `Application.onCreate()` when the first screen is 3D — and the first `rememberEngine()` / `rememberModelLoader()` no longer load Filament's native libraries, create the shared EGL context or build gltfio's Basis Universal transcoder tables inside their composition: the warm-up does all three on a background thread, and `rememberEngine()` only builds the `Engine`, which Filament ties to the main thread. **Opt-in** — nothing starts it on its own. Without code, list `io.github.sceneview.EngineWarmUpInitializer` under `androidx.startup.InitializationProvider` in the app manifest. A prepared context no engine takes within 5 s is released. Started at app startup it competes with the app's own startup (Pixel 10 Pro XL: 3D first frame 194 → 151 ms, time to first frame 134 → 149 ms), so when the 3D screen is not the first one, start it after the first frame instead. `re
 ```
 
-**File**: `sceneview/src/main/java/io/github/sceneview/loaders/ModelLoadsInFlight.kt` (added, +49/-0)
+**File**: `sceneview/src/main/java/io/github/sceneview/SceneView.kt` (modified, +27/-28)
 ```diff
-@@ -0,0 +1,49 @@
-+package io.github.sceneview.loaders
+@@ -82,7 +82,6 @@ import io.github.sceneview.node.LightNode
+ import io.github.sceneview.node.Node
+ import io.github.sceneview.node.ViewNode
+ import io.github.sceneview.utils.SurfaceMirrorer
+-import io.github.sceneview.utils.destroy
+ import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.delay
+ import java.util.concurrent.atomic.AtomicBoolean
+@@ -761,6 +760,15 @@ fun SceneView(
+     // content root is unused and nodes register directly, preserving pre-#1051 behaviour.
+ 
+     val contentRoot = remember(engine) { Node(engine) }
++    DisposableEffect(contentRoot) {
++        onDispose {
++            // Whatever is still parented here belongs to someone else (the 2.x `childNodes` list
++            // of Compat2xChildNodes, which never destroys them): detach it so destroying the root
++            // does not destroy a node the caller may show again. Content nodes destroy themselves.
++            contentRoot.clearChildNodes()
++            contentRoot.destroy()
++        }
++    }
+     val autoCenterState = remember { SceneAutoCenterState() }
+ 
+     // ── Auto-fit camera framing (#1439 — drives the autoFitContent parameter) ────────────────────
+@@ -1639,16 +1647,20 @@ private suspend fun ModelLoader.loadModelInstanceOrNull(
+ // ── Engine / resource lifecycle helpers ──────────────────────────────────────────────────────────
+ 
+ /**
+- * Creates and remembers a Filament [Engine] and its backing EGL context.
++ * Acquires and remembers a Filament [Engine] and its backing EGL context.
+  *
+  * The engine is the root Filament object. It owns all other Filament resources and must outlive
+- * them. Both the engine and its EGL context are destroyed automatically when the composition
+- * leaves the tree — right away when its backend is idle, otherwise as soon as the backend has
+- * drained the work already queued (a new scene's shader compiles, say), without blocking the main
+- * thread on that drain.
+- *
+- * Only one engine per process is typically needed. Pass it explicitly to all `remember*` helpers
+- * if you want to share Filament resources across multiple `SceneView` composables.
++ * them. With the default factories, all calls share one engine per process, created on first use
++ * on the main thread. Disposal releases this composition's reference, but keeps the engine and
++ * EGL context alive even with no scenes. Recreating a rendering context on each screen leaks
++ * KGSL draw contexts on some Adreno drivers and eventually fails with "Couldn't create Engine"
++ * (#5202). Scene resources (views, renderers, loaders, environments and nodes) are still released
++ * by their own remember helpers on disposal. Do not destroy the shared engine yourself.
++ *
++ * Passing either custom factory opts out: that call owns its engine and EGL context, destroyed
++ * on disposal once the backend has drained, without blocking the main thread (#3799, #4969).
++ * For example, `rememberEngine(engineCreator = { createEngine(it) })` owns a separate engine.
++ * Pass an engine explicitly to the other `remember*` helpers to share resources across scenes.
+  *
+  * To keep most of that work out of the composition, start [EngineWarmUp] before the 3D screen: it
+  * prepares the EGL context on a background thread, the default [eglContextCreator] takes it, and the
+@@ -1664,28 +1676,15 @@ private suspend fun ModelLoader.loadModelInstanceOrNull(
+  *     .feature("engine.frame_info.disable_gpu_complete_metric", true)
+  *     .build()
+  * ```
+- * @return A [Engine] that is destroyed with its EGL context on disposal.
++ * @return The process-wide engine with default factories, or an owned engine with custom factories.
+  */
+ @Composable
+ fun rememberEngine(
+-    eglContextCreator: () -> EGLContext = { createEglContext() },
+-    engineCreator: (eglContext: EGLContext) -> Engine = { createEngine(it) }
+-): Engine {
+-    val eglContext = remember(eglContextCreator)
+-    val engine = remember(eglContext) { engineCreator(eglContext) }
+-    DisposableEffect(eglContext, engine) {
+-        onDispose {
+-            // Not `safeDestroy()` inline: Engine.destroy() joins the backend thread after it has
+-            // run every queued command, and a scene disposed right after it appeared still has
+-            // its shader compiles queued — seconds on the main thread, an ANR (#3799).
+-            // Mark it RETIRING after the scene's producers stop. Pending releases then accept
+-            // a reached fence regardless of age, so a slow main looper cannot retain this engine
+-            // and its EGL context. Other conditions (model decoders) still delay destruction.
+-            engine.destroyWhenBackendIdle { eglContext.destroy() }
+-        }
+-    }
+-    return engine
+-}
++    eglContextCreator: () -> EGLContext = defaultEglContextCreator,
++    engineCreator: (eglContext: EGLContext) -> Engine = defaultEngineCreator
++): Engine = remember(eglContextCreator, engineCreator) {
++    defaultEnginePool.acquire(eglContextCreator, engineCreator)
++}.engine
+ 
+ /**
+```
+
+**File**: `sceneview/src/main/java/io/github/sceneview/SharedEngine.kt` (added, +122/-0)
+```diff
+@@ -0,0 +1,122 @@
++package io.github.sceneview
 +
-+import kotlinx.coroutines.CompletableDeferred
-+import kotlinx.coroutines.Job
-+import kotlinx.coroutines.currentCoroutineContext
-+import kotlinx.coroutines.withTimeoutOrNull
-+import java.util.Collections
++import android.opengl.EGLContext
++import android.os.Looper
++import androidx.compose.runtime.RememberObserver
++import com.google.android.filament.Engine
++import io.github.sceneview.utils.OpenGL
++import io.github.sceneview.utils.destroy
++
++// Stable identities distinguish omitted factories from an explicit opt-out without changing the
++// published rememberEngine signature. The lambdas do no native work until the first acquisition.
++internal val defaultEglContextCreator: () -> EGLContext = { createEglContext() }
++internal val defaultEngineCreator: (EGLContext) -> Engine = { createEngine(it) }
++
++internal val defaultEnginePool = EnginePool(
++    defaultEglContextCreator,
++    defaultEngineCreator,
++    destroyOwned = { engine, context -> engine.destroyWhenBackendIdle { context.destroy() } },
++    destroyContext = { it.destroy() },
++    checkThread = {
++        check(Looper.myLooper() == Looper.getMainLooper()) {
++            "Filament engines must be acquired and released on the main thread"
++        }
++    },
++    // ARCameraStream creates external GL textures on Main. A custom engine may have made a
++    // different share group current since the last default scene, so restore ours on acquisition.
++    onSharedAcquired = { OpenGL.makeEglContextCurrent(it) },
++)
 +
 +/**
-+ * The model loads running in this process, so that a load which runs out of Java heap can wait
-+ * for the ones already abandoned before it tries again (#5271).
-+ *
-+ * A cancelled load stops at its next suspension point. A step that does not suspend (a JSON
-+ * parse, a GLB rewrite on `Dispatchers.Default`) still runs to its end first, and holds the whole
-+ * file meanwhile. On a rotation that is the old screen's load, next to the new screen's own copy:
-+ * on a 16 MiB heap, two copies of a 5.8 MB model do not fit.
++ * Main-thread-only ownership behind rememberEngine, independent of JNI for lifecycle tests.
++ * The default engine and its backing context live until process exit, including at zero users:
++ * replacing them after each screen exhausts Adreno KGSL draw contexts (#5202).
 + */
-+internal object ModelLoadsInFlight {
-+    private class Entry(val job: Job?) {
-+        val done = CompletableDeferred<Unit>()
-+    }
++internal class EnginePool<C : Any, E : Any>(
++    private val defaultContextCreator: () -> C,
++    private val defaultEngineCreator: (C) -> E,
++    private val destroyOwned: (E, C) -> Unit,
++    private val destroyContext: (C) -> Unit,
++    private val checkThread: () -> Unit = {},
++    private val onSharedAcquired: (C) -> Unit = {},
++) {
++    private var shared: Pair<C, E>? = null
++    internal var referenceCount: Int = 0
++        private set
 +
-+    private val entries: MutableSet<Entry> = Collections.synchronizedSet(LinkedHashSet())
-+
-+    /** Runs one load, registered as in flight until [block] returns or throws. */
-+    suspend fun <T> track(block: suspend () -> T): T {
-+        val entry = Entry(currentCoroutineContext()[Job])
-+        entries += entry
-+        try {
-+            return block()
-+        } finally {
-+            entries -= entry
-+            entry.done.complete(Unit)
++    fun acquire(
++        contextCreator: () -> C = defaultContextCreator,
++        engineCreator: (C) -> E = defaultEngineCreator,
++    ): EngineLease<E> {
++        checkThread()
++        val isShared = contextCreator === defaultContextCreator &&
++            engineCreator === defaultEngineCreator
++        val (context, engine) = if (isShared) {
++            acquireShared(contextCreator, engineCreator)
++        } else {
++            create(contextCreator, engineCreator)
++        }
++        if (isShared) referenceCount++
++        return EngineLease(engine) {
++            checkThread()
++            if (isShared) {
++                check(referenceCount > 0)
++                referenceCount--
++                // Intentionally retain both handles, even when the last scene leaves.
++            } else {
++                // Keep the owned-engine backend-idle teardown, including its EGL release.
++                destroyOwned(engine, context)
++            }
 +        }
 +    }
 +
-+    /** How many loads are cancelled but still running (their file still held). */
-+    val abandonedCount: Int get() = synchronized(entries) { entries.count { it.job?.isCancelled == true } }
-+
 +    /**
-+     * Waits up to [timeoutMillis] for every load that was cancelled but is still running to end.
-+     * `true` when none is left.
++     * The retained pair, made current again. If the system invalidated its context (a GPU reset)
++     * and no scene still uses it, the pair is dropped and a new one created: otherwise every later
++     * screen would retry the dead context until the process restarts. With scenes still on it,
++     * they own the failure and it propagates.
 +     */
-+    suspend fun awaitAbandoned(timeoutMillis: Long): Boolean {
-+        val abandoned = synchronized(entries) { entries.filter { it.job?.isCancelled == true } }
-+        if (abandoned.isEmpty()) return true
-+        return withTimeoutOrNull(timeoutMillis) { abandoned.forEach { it.done.await() } } != null
++    private fun acquireShared(contextCreator: () -> C, engineCreator: (C) -> E): Pair<C, E> {
++        shared?.let { retained ->
++            try {
++                onSharedAcquired(retained.first)
++                return retained
++            } catch (lost: RuntimeException) {
++                if (referenceCount > 0) throw lost
++                // Dropped, not destroyed: tearing down an engine whose backend context is gone
++                // can abort natively, and one stale pair after a GPU reset is a bounded cost.
++                shared = null
++            }
++        }
++        val created = create(contextCreator, engineCreator)
++        shared = created
++        onSharedAcquired(created.first)
++        return created
 +    }
++
++    private fun create(contextCreator: () -> C, engineCreator: (C) -> E): Pair<C, E> {
++        val context = contextCreator()
++        return try {
++            context to engineCreator(context)
++        } catch (failure: Throwable) {
++            destroyContext(context)
++            throw failure
++        }
++    }
++}
++
++/** Also releases an acquisition if Compose abandons the remember before applying its effects. */
++internal class EngineLease<E : Any>(val engine: E, private val releaseEngine: () -> Unit) :
++    RememberObserver {
++    private var released = false
++
++    fun release() {
++        if (released) return
++        releaseEngine()
++        released = true
++    }
++
++    override fun onRemembered() = Unit
++    override fun onForgotten() = release()
++    override fun onAbandoned() = release()
 +}
 ```
 
-**File**: `sceneview/src/test/java/io/github/sceneview/loaders/ModelLoadsInFlightTest.kt` (added, +73/-0)
+**File**: `sceneview/src/main/java/io/github/sceneview/loaders/EnvironmentLoader.kt` (modified, +25/-4)
 ```diff
-@@ -0,0 +1,73 @@
-+package io.github.sceneview.loaders
+@@ -58,12 +58,18 @@ class EnvironmentLoader(
+     val iblPrefilter = IBLPrefilter(engine)
+ 
+     private val environments = mutableListOf<Environment>()
++    private var isDestroyed = false
+ 
+     fun createEnvironment(
+         indirectLight: IndirectLight? = null,
+         skybox: Skybox? = null,
+         sphericalHarmonics: FloatArray? = null
+-    ) = createEnvironment(indirectLight, skybox, sphericalHarmonics, emptyList())
++    ): Environment {
++        // Like the loaders below: a destroyed loader would never release what it lists, and the
++        // shared default engine keeps it on the GPU until the process ends (#5202).
++        check(!isDestroyed) { "This EnvironmentLoader was destroyed" }
++        return createEnvironment(indirectLight, skybox, sphericalHarmonics, emptyList())
++    }
+ 
+     private fun createEnvironment(
+         indirectLight: IndirectLight? = null,
+@@ -105,6 +111,7 @@ class EnvironmentLoader(
+         textureOptions: HDRLoader.Options = HDRLoader.Options(),
+         createSkybox: Boolean = true
+     ): Environment? {
++        check(!isDestroyed) { "This EnvironmentLoader was destroyed" }
+         // HDRLoader decodes and uploads in a single JNI call, so this overload has to run its
+         // decode on the calling (main) thread. [loadHDREnvironment] decodes off it instead.
+         val equirect = HDRLoader.createTexture(
+@@ -180,6 +187,7 @@ class EnvironmentLoader(
+         // MaterialLoader.loadMaterial / ModelLoader.loadModel.
+         return buildOnMainUnlessGone(
+             isEngineValid = { engine.isValid },
++            canBuild = { !isDestroyed },
+             destroy = ::destroyEnvironment,
+         ) {
+             if (image != null) {
+@@ -424,6 +432,7 @@ class EnvironmentLoader(
+         iblBuffer: Buffer? = null,
+         skyboxBuffer: Buffer? = null
+     ): Environment {
++        check(!isDestroyed) { "This EnvironmentLoader was destroyed" }
+         val indirectLightBundle = iblBuffer?.let { KTX1Loader.createIndirectLight(engine, it) }
+         val skyboxBundle = skyboxBuffer?.let { KTX1Loader.createSkybox(engine, it) }
+         return createEnvironment(
+@@ -540,14 +549,17 @@ class EnvironmentLoader(
+         val skyboxBuffer = skyboxUrl?.let { context.loadFileBuffer(skyboxUrl) }
+         val environment = buildOnMainUnlessGone(
+             isEngineValid = { engine.isValid },
++            canBuild = { !isDestroyed },
+             destroy = ::destroyEnvironment,
+         ) {
+             createKTX1Environment(
+                 iblBuffer = iblBuffer,
+                 skyboxBuffer = skyboxBuffer
+             )
+         }
+-        return checkNotNull(environment) { "Engine destroyed while the KTX environment loaded" }
++        return checkNotNull(environment) {
++            "EnvironmentLoader or Engine destroyed while the KTX environment loaded"
++        }
+     }
+ 
+     /**
+@@ -613,6 +625,8 @@ class EnvironmentLoader(
+      * outlives the owning composition.
+      */
+     fun destroy() {
++        if (isDestroyed) return
++        isDestroyed = true
+         runCatching { coroutineScope.cancel() }
+         clear()
+ 
+@@ -632,6 +646,8 @@ class EnvironmentLoader(
+      * ([io.github.sceneview.safeDestroy]) runs a release still pending first.
+      */
+     internal fun destroyWhenBackendIdle() {
++        if (isDestroyed) return
++        isDestroyed = true
+         runCatching { coroutineScope.cancel() }
+         clear()
+ 
+@@ -645,7 +661,8 @@ class EnvironmentLoader(
+ }
+ 
+ /**
+- * Runs [build] on [mainDispatcher] unless the caller is already cancelled or the engine is gone,
++ * Runs [build] on [mainDispatcher] unless the caller is cancelled, its loader rejects [canBuild],
++ * or the engine is gone,
+  * and hands back what it built — the Main half of an off-main load (#4174).
+  *
+  * The build is not wrapped in `NonCancellable`: a composable that leaves while the decode runs
+@@ -654,18 +671,22 @@ class EnvironmentLoader(
+  * destroyed in the same frame. [build] does not suspend, so once started it runs to completion;
+  * if the caller was cancelled meanwhile, `withContext` throws on return and what was built is
+  * destroyed — while the engine is still alive, since a dead engine already reclaimed it.
++ * [canBuild] is checked only before creation: a loader may leave while a caller in another scope
++ * reads the file, even though a shared engine remains alive. Orphan cleanup still checks the
++ * engine alone so rejecting new work cannot suppress a release.
+  */
+ internal suspend fun <T : Any> buildOnMainUnlessGone(
+     mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
+     isEngineValid: () -> Boolean,
++    canBuild: () -> Boolean = { true },
+     destroy: (T) -> Unit,
+     build: () -> T?,
+ ): T? {
+     var built: T? = null
+     try {
+         withContext(mainDispatcher) {
+             ensureActive()
+-            if (isEngineValid()) built = build()
++            if (canBuild() && isEngineValid()) built = build()
+         }
+     } catch (cancellation: CancellationExc
+```
+
+**File**: `sceneview/src/main/java/io/github/sceneview/loaders/MaterialLoader.kt` (modified, +30/-13)
+```diff
+@@ -9,6 +9,7 @@ import com.google.android.filament.Texture
+ import com.google.android.filament.TextureSampler
+ import com.google.android.filament.gltfio.MaterialProvider.MaterialKey
+ import com.google.android.filament.gltfio.UbershaderProvider
++import io.github.sceneview.isValid
+ import io.github.sceneview.material.kMaterialDefaultMetallic
+ import io.github.sceneview.material.kMaterialDefaultReflectance
+ import io.github.sceneview.material.kMaterialDefaultRoughness
+@@ -102,6 +103,7 @@ class MaterialLoader(
+ 
+     private val materials = java.util.Collections.synchronizedList(mutableListOf<Material>())
+     private val materialInstances = java.util.Collections.synchronizedList(mutableListOf<MaterialInstance>())
++    private var isDestroyed = false
+ 
+     /**
+      * Creates and returns a [Material] object.
+@@ -117,15 +119,17 @@ class MaterialLoader(
+      * @see MaterialLoader.loadMaterial
+      */
+     @MainThread
+-    fun createMaterial(payload: Buffer): Material =
+-        Material.Builder()
++    fun createMaterial(payload: Buffer): Material {
++        check(!isDestroyed) { "This MaterialLoader was destroyed" }
++        return Material.Builder()
+             .payload(payload, payload.remaining())
+             .build(engine)
+             .also {
+                 materials += it
+                 // Its default instance reads back without its Material on Filament 1.77+ too.
+                 materialRegistry.register(it.defaultInstance, it)
+             }
++    }
+ 
+     @MainThread
+     fun getUbershaderMaterial(
+@@ -141,12 +145,15 @@ class MaterialLoader(
+             UvCoordinate(1, 0)
+         ),
+         label: String? = null
+-    ): Material? = ubershaderProvider.getMaterial(
+-        config,
+-        uvMap.flatMap { listOf(it.x, it.y) }.toIntArray(),
+-        label
+-    )?.also {
+-        materials += it
++    ): Material? {
++        check(!isDestroyed) { "This MaterialLoader was destroyed" }
++        return ubershaderProvider.getMaterial(
++            config,
++            uvMap.flatMap { listOf(it.x, it.y) }.toIntArray(),
++            label
++        )?.also {
++            materials += it
++        }
+     }
+ 
+     @MainThread
+@@ -165,6 +172,7 @@ class MaterialLoader(
+         label: String? = null,
+         extras: String? = null
+     ): MaterialInstance? {
++        check(!isDestroyed) { "This MaterialLoader was destroyed" }
+         val uvs = uvMap.flatMap { listOf(it.x, it.y) }.toIntArray()
+         return ubershaderProvider.createMaterialInstance(config, uvs, label, extras)?.also {
+             materialInstances += it
+@@ -199,7 +207,11 @@ class MaterialLoader(
+      */
+     suspend fun loadMaterial(fileLocation: String): Material? =
+         context.loadFileBuffer(fileLocation)?.let { buffer ->
+-            withContext(Dispatchers.Main) {
++            buildOnMainUnlessGone(
++                isEngineValid = { engine.isValid },
++                canBuild = { !isDestroyed },
++                destroy = ::destroyMaterial,
++            ) {
+                 createMaterial(buffer)
+             }
+         }
+@@ -229,10 +241,13 @@ class MaterialLoader(
+             }
+         }
+ 
+-    fun createInstance(material: Material) = material.createInstance().also {
+-        materialInstances += it
+-        // Its own wrapper keeps the Material; a read-back one (`getMaterialInstanceAt`) does not.
+-        materialRegistry.register(it, material)
++    fun createInstance(material: Material): MaterialInstance {
++        check(!isDestroyed) { "This MaterialLoader was destroyed" }
++        return material.createInstance().also {
++            materialInstances += it
++            // Its own wrapper keeps the Material; a read-back one (`getMaterialInstanceAt`) does not.
++            materialRegistry.register(it, material)
++        }
+     }
+ 
+     /**
+@@ -656,6 +671,8 @@ class MaterialLoader(
+      * `DisposableEffect.onDispose`, so launched jobs never outlive the owning composition.
+      */
+     fun destroy() {
++        if (isDestroyed) return
++        isDestroyed = true
+         coroutineScope.cancel()
+ 
+         materialInstances.toList().forEach { destroyMaterialInstance(it) }
+```
+
+**File**: `sceneview/src/main/java/io/github/sceneview/utils/ContextSurfaces.kt` (modified, +3/-0)
+```diff
+@@ -17,6 +17,9 @@ internal class ContextSurfaces<C : Any, S : Any> {
+         synchronized(surfaces) { surfaces[context] = surface }
+     }
+ 
++    /** Looks up the pbuffer without transferring ownership, for a shared context's next user. */
++    fun surface(context: C): S? = synchronized(surfaces) { surfaces[context] }
 +
-+import kotlinx.coroutines.CompletableDeferred
-+import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.NonCancellable
+     /** [context]'s surface, forgotten, or `null` when it was not adopted or already released. */
+     fun release(context: C): S? = synchronized(surfaces) { surfaces.remove(context) }
+ }
+```
+
+**File**: `sceneview/src/main/java/io/github/sceneview/utils/OpenGL.kt` (modified, +11/-1)
+```diff
+@@ -42,6 +42,16 @@ object OpenGL {
+         return pbufferContext.context
+     }
+ 
++    /** Restores the shared context after another engine changed this thread's current context. */
++    internal fun makeEglContextCurrent(context: EGLContext) {
++        if (EGL14.eglGetCurrentContext() == context) return
++        val surface = checkNotNull(pbuffers.surface(context)) { "EGL context has no owned pbuffer" }
++        val display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
++        if (!EGL14.eglMakeCurrent(display, surface, surface, context)) {
++            failEgl("eglMakeCurrent", EGL14.eglGetError())
++        }
++    }
++
+     /**
+      * [createEglContext], keeping the display and the 1×1 pbuffer the context was made current on,
+      * so that the context can be released on this thread and made current on another one.
+@@ -217,4 +227,4 @@ object OpenGL {
+     }
+ }
+ 
+-fun EGLContext.destroy() = OpenGL.destroyEglContext(this)
+\ No newline at end of file
++fun EGLContext.destroy() = OpenGL.destroyEglContext(this)
+```
+
+---
+
+### Incident Patch 2: `36c69b8e` (2026-11-28)
+**Commit Message**: fix(arsceneview,sceneview): park the render loop while paused instead of polling (#5330) (#5332)
+
+Below RESUMED, ARSceneView's render loop spun on `delay(16)` and SceneView's
+on `delay(100)`: no frame was rendered, yet the main thread kept waking 60x
+(AR) or 10x (3D) a second for as long as the app stayed in the background.
+On a Pixel 3a that was ~11 % CPU until Android killed the process for
+excessive CPU.
+
+The lifecycle flag is now a MutableStateFlow and the loop suspends on it
+(`awaitHostResumed` / `awaitLifecycleResumed`), so nothing is scheduled
+until ON_RESUME writes `true`; the loop resumes on that write and renders
+on the next vsync. SceneView still withdraws its frame-rate vote before
+parking, and the AR loop still resets its inertia frame delta after a park.
+
+Tests: ARRenderLoopLifecycleTest and LifecycleParkTest drive the gate on
+virtual time (no frame and no gate exit over ten paused minutes; the gate
+opens at the virtual time of the resume write, which a delay() poll cannot
+do under runCurrent) and pin both call sites against a delay() poll.
+
+Fixes #5330
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `arsceneview/src/main/java/io/github/sceneview/ar/ARSceneView.kt` (modified, +30/-10)
+```diff
+@@ -139,7 +139,9 @@ import io.github.sceneview.rememberARView
+ import io.github.sceneview.safeDestroyEnvironment
+ import io.github.sceneview.sortTransformsIfUnsorted
+ import io.github.sceneview.safeDestroyIndirectLight
+-import kotlinx.coroutines.delay
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.flow.StateFlow
++import kotlinx.coroutines.flow.first
+ import java.io.File
+ import java.util.EnumSet
+ import java.util.concurrent.atomic.AtomicBoolean
+@@ -370,6 +372,24 @@ internal fun canTickARScene(sessionIsClosed: Boolean?): Boolean = sessionIsClose
+ internal fun isARCameraLive(hostIsResumed: Boolean, cameraInUseByAnotherSession: Boolean): Boolean =
+     hostIsResumed && !cameraInUseByAnotherSession
+ 
++/**
++ * The lifecycle gate of `ARSceneView`'s render loop (#5330): suspends until [isResumed] reads
++ * `true`. Returns `false` at once, without suspending or allocating, when the host is already
++ * resumed (the per-frame hot path), and `true` after it had to wait.
++ *
++ * A paused host must **park** the loop, not poll it. The loop used to spin on
++ * `if (!resumed) { delay(16); continue }`, which renders nothing yet wakes the main thread about
++ * 60 times a second for as long as the app stays in the background: ~11 % CPU on a Pixel 3a,
++ * until Android killed the process for excessive CPU. Suspending on the [StateFlow] schedules
++ * nothing until the lifecycle observer writes `true`, and resumes on that write itself, so the
++ * first frame after `ON_RESUME` is not delayed by a poll tick.
++ */
++internal suspend fun awaitHostResumed(isResumed: StateFlow<Boolean>): Boolean {
++    if (isResumed.value) return false
++    isResumed.first { it }
++    return true
++}
++
+ /**
+  * Whether this tick's frame is submitted to the surface (#3108, #5137).
+  *
+@@ -1629,13 +1649,15 @@ fun ARSceneView(
+ 
+     // ── Lifecycle-aware rendering ─────────────────────────────────────────────────────────────────
+ 
++    // A StateFlow, not an AtomicBoolean: the render loop suspends on it while paused rather than
++    // polling it (#5330), and reading `.value` never recomposes the call.
+     val isResumed = remember {
+-        AtomicBoolean(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
++        MutableStateFlow(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+     }
+     DisposableEffect(lifecycle) {
+         val observer = object : DefaultLifecycleObserver {
+-            override fun onResume(owner: LifecycleOwner) { isResumed.set(true) }
+-            override fun onPause(owner: LifecycleOwner) { isResumed.set(false) }
++            override fun onResume(owner: LifecycleOwner) { isResumed.value = true }
++            override fun onPause(owner: LifecycleOwner) { isResumed.value = false }
+         }
+         lifecycle.addObserver(observer)
+         onDispose { lifecycle.removeObserver(observer) }
+@@ -1839,11 +1861,9 @@ fun ARSceneView(
+         // Previous frame time for the node-edit coast's time step; 0 = none yet (or paused).
+         var lastFrameTimeNanos = 0L
+         while (true) {
+-            if (!isResumed.get()) {
+-                lastFrameTimeNanos = 0L
+-                delay(16)
+-                continue
+-            }
++            // Paused: park until ON_RESUME, then render on the very next vsync. Never poll here —
++            // a 16 ms poll kept the main thread waking ~60x/s in the background (#5330).
++            if (awaitHostResumed(isResumed)) lastFrameTimeNanos = 0L
+             withFrameNanos { frameTimeNanos ->
+                 var hasNewArFrame = false
+                 var sceneChanged = false
+@@ -1857,7 +1877,7 @@ fun ARSceneView(
+                         shouldPresentARFrame(
+                             sessionIsClosed = session?.isClosed,
+                             cameraIsLive = isARCameraLive(
+-                                hostIsResumed = isResumed.get(),
++                                hostIsResumed = isResumed.value,
+                                 cameraInUseByAnotherSession = arCore.isCameraInUseByAnotherSession,
+                             ),
+                             hasCameraImage = cameraStreamRef.get()?.hasCameraFrame == true,
+```
+
+**File**: `arsceneview/src/test/java/io/github/sceneview/ar/ARRenderLoopLifecycleTest.kt` (added, +163/-0)
+```diff
+@@ -0,0 +1,163 @@
++package io.github.sceneview.ar
++
++import kotlinx.coroutines.ExperimentalCoroutinesApi
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.flow.StateFlow
 +import kotlinx.coroutines.launch
-+import kotlinx.coroutines.runBlocking
-+import kotlinx.coroutines.withContext
-+import kotlinx.coroutines.yield
++import kotlinx.coroutines.test.TestScope
++import kotlinx.coroutines.test.advanceTimeBy
++import kotlinx.coroutines.test.currentTime
++import kotlinx.coroutines.test.runCurrent
++import kotlinx.coroutines.test.runTest
 +import org.junit.Assert.assertEquals
 +import org.junit.Assert.assertFalse
 +import org.junit.Assert.assertTrue
 +import org.junit.Test
-+
-+class ModelLoadsInFlightTest {
-+
-+    @Test
-+    fun `nothing abandoned returns at once`() = runBlocking {
-+        assertTrue(ModelLoadsInFlight.awaitAbandoned(timeoutMillis = 1))
-+    }
-+
-+    @Test
-+    fun `a running load that was not cancelled is not waited for`() = runBlocking {
-+        val inStep = CompletableDeferred<Unit>()
-+        val release = CompletableDeferred<Unit>()
-+        val load = launch(Dispatchers.Default) {
-+            ModelLoadsInFlight.track { inStep.complete(Unit); release.await() }
-+        }
-+        inStep.await()
-+        assertEquals(0, ModelLoadsInFlight.abandonedCount)
-+        assertTrue(ModelLoadsInFlight.awaitAbandoned(timeoutMillis = 1))
-+        release.complete(Unit)
-+        load.join()
-+    }
-+
-+    @Test
-+    fun `a cancelled load still in a step that does not suspend is waited for until it ends`() = runBlocking {
-+        val inStep = CompletableDeferred<Unit>()
-+        val release = CompletableDeferred<Unit>()
-+        val load = launch(Dispatchers.Default) {
-+            ModelLoadsInFlight.track {
-+                // Stands in for a parse on Dispatchers.Default: cancellation cannot stop it midway.
-+                withContext(NonCancellable) { inStep.complete(Unit); release.await() }
-+            }
-+        }
-+        inStep.await()
-+        load.cancel()
-+        yield()
-+        assertEquals(1, ModelLoadsInFlight.abandonedCount)
-+        // Still in its step: a short wait times out.
-+        assertFalse(ModelLoadsInFlight.awaitAbandoned(timeoutMillis = 50))
-+        launch { release.complete(Unit) }
-+        assertTrue(ModelLoadsInFlight.awaitAbandoned(timeoutMillis = 5_000))
-+        load.join()
-+        assertEquals(0, ModelLoadsInFlight.abandonedCount)
-+    }
-+
-+    @Test
-+    fun `a load that throws leaves the registry`() = runBlocking {
-+        val failure = runCatching { ModelLoadsInFlight.track<Unit> { error("unreadable") } }
-+        assertTrue(failure.isFailure)
-+        assertEquals(0, ModelLoadsInFlight.abandonedCount)
-+        assertTrue(ModelLoadsInFlight.awaitAbandoned(timeoutMillis = 1))
-+    }
-+
-+    @Test
-+    fun `a cancelled scope with no load in flight waits for nothing`() = runBlocking {
-+        val scopeJob = launch { ModelLoadsInFlight.track { } }
-+        scopeJob.join()
-+        scopeJob.cancel()
-+        assertTrue(ModelLoadsInFlight.awaitAbandoned(timeoutMillis = 1))
-+    }
-+}
-```
-
-**File**: `tools/model-load-rotation-oom/.gitignore` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+build/
-+.gradle/
-+local.properties
-+app/src/main/assets/models/
-+/apks/
-+/results/
-```
-
-**File**: `tools/model-load-rotation-oom/README.md` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+# Model load out of memory on rotation: emulator repro
-+
-+Reproduces the report behind #5271: on SceneView 4.72.0, rotating an Android 8.0 device with a
-+16 MiB ART heap while a model loads ends in `OutOfMemoryError` (in `FileLoader.readFully` or
-+`GltfMaterialCompatibility.prepare`), while 4.16.10 renders.
-+
-+The app is a minimal copy of the reporter's scene: `rememberEngine` + `rememberModelLoader` + one
-+`rememberModelInstance("models/drone.glb")`, in an activity recreated on rotation.
-+
-+## Model
-+
-+`drone.glb` (5,794,580 bytes) is a third-party asset from the public report
-+(`Labs-Ascend/MAVLab` at `843fefe3fe58345609282ec4c548c811a44ac659`). It is fetched at run time and
-+never committed (`app/src/main/assets/models/` is ignored):
-+
-+    curl -L -o app/src/main/assets/models/drone.glb https://raw.githubusercontent.com/Labs-Ascend/MAVLab/843fefe3fe58345609282ec4c548c811a44ac659/mavlab-android/app/src/main/assets/models/drone.glb
-+
-+## Build
-+
-+    ./gradlew :app:assembleDebug -Psv=4.72.0          # from Maven Central
-+    # the fix: from the repo root on the #5271 branch
-+    ./gradlew :sceneview:publishToMavenLocal -PVERSION_NAME=4.72.0-oomfix   # needs a signing key, see the workflow
-+    ./gradlew :app:assembleDebug -Psv=4.72.0-oomfix
-+
-+Only `io.github.sceneview:sceneview` takes `-Psv`; the other SceneView artifacts stay on 4.72.0.
-+
-+## Run
-+
-+    ./run-trial.sh <apk> <budgetMiB> <out.txt> [waitSeconds]
-+
-+`budgetMiB > 0` holds ballast so that only that much Java heap is left, to simulate a small heap on
-+any emulator. `0` uses the emulator's own limit (`adb root; adb shell setprop dalvik.vm.heapgrowthlimit 16m`,
-+then `adb shell stop; adb shell start`, as `ci-trials.sh` does). The script
-+prints one line: OOM count, first app frame of the OOM, drain time of the old engine, when the model
-+became visible for each activity, and peak heap.
-+
-+## CI
-+
-+`.github/workflows/model-load-rotation-oom.yml` builds the three APKs, then runs three trials per
-+version on x86_64 emulators (API 26 to 29, 16 MiB heap; API 26 at 24 and 32 MiB with 4.72.0 to find
-+the threshold). Results are in each job's summary and in the `oom-api*-heap*` artifacts. An
-+out-of-memory error is a result, not a job failure.
-```
-
-**File**: `tools/model-load-rotation-oom/app/build.gradle` (added, +26/-0)
-```diff
-@@ -0,0 +1,26 @@
-+plugins {
-+    id "com.android.application"
-+    id "org.jetbrains.kotlin.android"
-+    id "org.jetbrains.kotlin.plugin.compose"
-+}
-+def sv = project.findProperty("sv") ?: "4.72.0"
-+// The other SceneView artifacts (sceneview-core): -Pcore, else the release sv names.
-+def core = project.findProperty("core") ?: sv
-+android {
-+    namespace "repro.mavlab"
-+    compileSdk 37
-+    defaultConfig { applicationId "repro.mavlab"; minSdk 26; targetSdk 36; versionCode 1; versionName sv }
-+    buildFeatures { compose true }
-+}
-+kotlin { jvmToolchain(17) }
-+dependencies {
-+    implementation "io.github.sceneview:sceneview:$sv"
-+    implementation platform("androidx.compose:compose-bom:2026.09.00")
-+    implementation "androidx.compose.foundation:foundation"
-+    implementation "androidx.activity:activity-compose:1.13.0"
-+}
-+configurations.configureEach {
-+    resolutionStrategy.eachDependency { d ->
-+        if (d.requested.group == "io.github.sceneview" && d.requested.name != "sceneview") d.useVersion core
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `707504a6` (2026-11-25)
-**Commit Message**: fix(sceneview): a model load no longer runs a small heap out of memory on rotation (#5271) (#5271)
-
-A GLB using KHR_materials_specular, volume or dispersion was copied whole by
-GltfMaterialCompatibility right after it was read: on Android a direct buffer is
-a Java-heap array, so the load needed twice the file in heap. On a rotation the
-abandoned load of the old screen also kept reading next to the new one, since the
-deferred engine teardown (#3799) no longer blocks the main thread in between.
-A 5.8 MB GLB ran out of memory on an Android 8 emulator with a 16 MiB heap.
-
-- The loader owns the bytes it read: the JSON chunk is rewritten in place, padded
-  with spaces, header and BIN untouched. A caller's buffer is still copied.
-- A cancelled load stops between 64 KB chunks and before the conversions.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/5271-model-load-rotation-oom.md` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Fixed -->
-+- **A model load no longer runs a small heap out of memory when the screen rotates ([#5271](https://github.com/sceneview/sceneview/pull/5271)).** A GLB using `KHR_materials_specular`, `KHR_materials_volume` or `KHR_materials_dispersion` was copied whole right after it was read, and on Android that copy is Java heap, so a load needed twice the file. The JSON is now rewritten in place in the bytes the loader read, and a load cancelled by a rotation stops reading instead of running next to the new screen's load. A 5.8 MB model whose load a rotation used to kill with only 12 MiB of free heap now renders.
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/loaders/GltfMaterialCompatibility.kt` (modified, +29/-1)
-```diff
-@@ -33,7 +33,17 @@ internal object GltfMaterialCompatibility {
-         }
-     }
- 
--    fun prepare(source: Buffer): Buffer {
-+    /**
-+     * [source] with the unsupported extensions removed. When [ownsSource] is `true` (the loader
-+     * read the file itself, so nobody else holds these bytes) and the rewritten JSON fits in the
-+     * old one, the JSON is rewritten in place and padded with spaces: a 5.8 MB GLB no longer needs
-+     * a second 5.8 MB copy right after it was read. On Android a direct buffer is a Java-heap
-+     * array, so that copy doubled the heap a load needed and ran a 16 MiB heap out of memory on a
-+     * rotation (#5271). Dropping extensions shrinks the JSON, but `org.json` rewrites numbers
-+     * (`1e9` becomes `1000000000`), so a minified file can grow: it then gets the copy. A buffer
-+     * the caller owns is never written to, and gets the copy as before.
-+     */
-+    fun prepare(source: Buffer, ownsSource: Boolean = false): Buffer {
-         val bytes = (source as? ByteBuffer)?.duplicate()?.order(ByteOrder.LITTLE_ENDIAN) ?: return source
-         val text = GltfBufferUris.jsonText(bytes) ?: return source
-         // The common case: no affected extension, nothing parsed, the caller's buffer as is.
-@@ -62,11 +72,20 @@ internal object GltfMaterialCompatibility {
-         }
-         val encoded = unescapeSlashes(json.toString()).toByteArray(Charsets.UTF_8)
-         val start = bytes.position()
-+        val writable = ownsSource && !bytes.isReadOnly
-         if (bytes.remaining() < 20 || bytes.getInt(start) != 0x46546C67) {
-+            // A .gltf: the JSON is the whole buffer. Trailing spaces are valid JSON.
-+            if (writable && encoded.size <= bytes.remaining()) {
-+                return source.also { overwrite(bytes, start, encoded, bytes.remaining()) }
-+            }
-             return ByteBuffer.allocateDirect(encoded.size).put(encoded).apply { flip() }
-         }
-         // Preserve every trailing chunk byte for byte, including BIN padding and unknown chunks.
-         val oldJsonLength = bytes.getInt(start + 12)
-+        // Same JSON chunk length: the header, the BIN chunk and every offset stay as they are.
-+        if (writable && encoded.size <= oldJsonLength) {
-+            return source.also { overwrite(bytes, start + 20, encoded, oldJsonLength) }
-+        }
-         val tail = bytes.duplicate().apply { position(start + 20 + oldJsonLength) }
-         val paddedLength = (encoded.size + 3) and -4
-         return ByteBuffer.allocateDirect(20 + paddedLength + tail.remaining())
-@@ -82,4 +101,13 @@ internal object GltfMaterialCompatibility {
-                 flip()
-             }
-     }
-+
-+    /** Writes [encoded] at [at] and pads it with spaces up to [length] bytes, without moving [bytes]. */
-+    private fun overwrite(bytes: ByteBuffer, at: Int, encoded: ByteArray, length: Int) {
-+        bytes.duplicate().apply {
-+            position(at)
-+            put(encoded)
-+            repeat(length - encoded.size) { put(0x20.toByte()) }
-+        }
-+    }
- }
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/loaders/ModelLoader.kt` (modified, +17/-3)
-```diff
-@@ -54,7 +54,9 @@ import kotlinx.coroutines.SupervisorJob
- import kotlinx.coroutines.cancel
- import kotlinx.coroutines.cancelChildren
- import kotlinx.coroutines.coroutineScope
-+import kotlinx.coroutines.currentCoroutineContext
- import kotlinx.coroutines.delay
-+import kotlinx.coroutines.ensureActive
- import kotlinx.coroutines.flow.MutableStateFlow
- import kotlinx.coroutines.flow.filterNotNull
- import kotlinx.coroutines.isActive
-@@ -569,13 +571,19 @@ class ModelLoader(
-             Log.w(TAG, "Could not read $fileLocation")
-             return null
-         }
-+        // A load abandoned while it read (its screen rotated away) stops here and frees the file,
-+        // rather than holding it through the conversions next to the new screen's load (#5271).
-+        // `loadFileBuffer`'s own `withContext` already throws on return; this states it.
-+        currentCoroutineContext().ensureActive()
-         onProgress?.invoke(ModelLoadProgress(Stage.Creating, READING_END))
-         // The extension check scans the JSON of what can be a 60 MB generated model, transcoding
-         // decodes and re-encodes images, and the limits check parses the JSON: all stay off the
-         // main thread. The extension check runs first, so its typed refusal comes before any other.
-         val (source, gltf) = try {
-             withContext(Dispatchers.Default) {
--                buffer.toFilamentModelSource(fileLocation, unit, onUnsupported).let { it to GltfLimits.parse(it.buffer) }
-+                // The loader read these bytes itself: nobody else holds them.
-+                buffer.toFilamentModelSource(fileLocation, unit, onUnsupported, ownsSource = true)
-+                    .let { it to GltfLimits.parse(it.buffer) }
-             }
-         } catch (unreadable: RuntimeException) {
-             // An unsupported format, or a file its extension sent to a converter that cannot parse
-@@ -2002,16 +2010,22 @@ private fun Buffer.toFilamentModelSource(
-     fileName: String? = null,
-     unit: ModelUnit? = null,
-     onUnsupported: (UnsupportedGltfExtensionException) -> Unit = ::logUnsupported,
-+    ownsSource: Boolean = false,
- ): FilamentModelSource {
-     val converted = toModelGlb(fileName, unit)
-     // Before the transcode: a model refused here is not worth decoding its images.
-     GltfRequiredExtensions.unsupported(converted)
-         .takeIf { it.isNotEmpty() }
-         ?.let { onUnsupported(UnsupportedGltfExtensionException(it)) }
-+    // A buffer this function made (a converted mesh, a transcoded GLB) is nobody else's either:
-+    // the material fix may rewrite it in place instead of copying it.
-+    val source = this
-+    fun prepare(buffer: Buffer) =
-+        GltfMaterialCompatibility.prepare(buffer, ownsSource = ownsSource || buffer !== source)
-     return (converted as? ByteBuffer)
-         ?.let { WebPTextureTranscoder.transcodeModel(it) }
--        ?.let { FilamentModelSource(GltfMaterialCompatibility.prepare(it.buffer), it.externalWebP) }
--        ?: FilamentModelSource(GltfMaterialCompatibility.prepare(converted), emptySet())
-+        ?.let { FilamentModelSource(prepare(it.buffer), it.externalWebP) }
-+        ?: FilamentModelSource(prepare(converted), emptySet())
- }
- 
- /**
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/utils/File.kt` (modified, +18/-4)
-```diff
-@@ -9,6 +9,7 @@ import androidx.annotation.RawRes
- import com.github.kittinunf.fuel.core.FuelManager
- import com.github.kittinunf.fuel.coroutines.awaitByteArray
- import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.ensureActive
- import kotlinx.coroutines.withContext
- import java.io.File
- import java.io.InputStream
-@@ -60,8 +61,10 @@ object FileLoader {
-                         .awaitByteArray()
-                 }
- 
-+                // Checked between chunks: a load abandoned mid-read (its screen rotated away)
-+                // stops reading and frees the array instead of finishing a file nobody will use.
-                 else -> {
--                    readFileBuffer(context, fileLocation, onProgress)
-+                    readFileBuffer(context, fileLocation, onProgress, checkCancelled = { ensureActive() })
-                 }
-             }
-         }
-@@ -80,7 +83,12 @@ object FileLoader {
-         readFileBuffer(context, fileLocation, onProgress = null)
- 
-     // Each stream is read into one array of its size (see `readFully`), not grown then copied.
--    internal fun readFileBuffer(context: Context, fileLocation: String, onProgress: ((Float) -> Unit)?): ByteBuffer? {
-+    internal fun readFileBuffer(
-+        context: Context,
-+        fileLocation: String,
-+        onProgress: ((Float) -> Unit)?,
-+        checkCancelled: (() -> Unit)? = null,
-+    ): ByteBuffer? {
-         val uri = Uri.parse(fileLocation)
-         val stream = when (uri.scheme) {
-             ContentResolver.SCHEME_FILE -> localFileStream(context, uri)
-@@ -100,7 +108,7 @@ object FileLoader {
- 
-             else -> context.assets.open(fileLocation)
-         }
--        return stream?.use { it.readFully(onProgress = onProgress) }?.let { byteArray ->
-+        return stream?.use { it.readFully(onProgress = onProgress, checkCancelled = checkCancelled) }?.let { byteArray ->
-             ByteBuffer.wrap(byteArray)
-         }
-     }
-@@ -167,9 +175,14 @@ private const val READ_CHUNK = 64 * 1024
-  * held 100 MB of Java heap. A wrong hint still reads everything, at the cost of one copy.
-  *
-  * [onProgress] gets the fraction read so far, after each chunk, when [sizeHint] is known (> 0).
-+ * [checkCancelled] runs after each chunk and stops the read by throwing.
-  * Does not close the stream.
-  */
--internal fun InputStream.readFully(sizeHint: Int = available(), onProgress: ((Float) -> Unit)? = null): ByteArray {
-+internal fun InputStream.readFully(
-+    sizeHint: Int = available(),
-+    onProgress: ((Float) -> Unit)? = null,
-+    checkCancelled: (() -> Unit)? = null,
-+): ByteArray {
-     val expected = sizeHint.coerceAtLeast(0)
-     var buffer = ByteArray(if (expected > 0) expected else DEFAULT_BUFFER_SIZE)
-     var size = 0
-@@ -185,6 +198,7 @@ internal fun InputStream.readFully(sizeHint: Int = available(), onProgress: ((Fl
-         if (n < 0) break
-         size += n
-         if (onProgress != null && expected > 0) onProgress(minOf(1f, size.toFloat() / expected))
-+        checkCancelled?.invoke()
-     }
-     return if (size == buffer.size) buffer else buffer.copyOf(size)
- }
-```
-
-**File**: `sceneview/src/test/java/io/github/sceneview/loaders/GltfMaterialCompatibilityTest.kt` (modified, +84/-0)
-```diff
-@@ -77,6 +77,90 @@ class GltfMaterialCompatibilityTest {
-             .getJSONObject("extensions").has("KHR_materials_volume"))
-     }
- 
-+    /** A GLB with [json] as its JSON chunk and a 12-byte BIN chunk, the way a file reads from disk. */
-+    private fun glb(json: String = this.json): ByteBuffer {
-+        val encoded = json.toByteArray()
-+        val padded = (encoded.size + 3) and -4
-+        return ByteBuffer.allocate(20 + padded + 20).order(ByteOrder.LITTLE_ENDIAN).apply {
-+            putInt(0x46546C67); putInt(2); putInt(capacity())
-+            putInt(padded); putInt(0x4E4F534A); put(encoded)
-+            repeat(padded - encoded.size) { put(32.toByte()) }
-+            putInt(12); putInt(0x004E4942); putInt(0x12345678); putInt(0x0BADF00D); putInt(-1)
-+            flip()
-+        }
-+    }
-+
-+    @Test
-+    fun an_owned_glb_is_rewritten_in_place_without_a_second_copy() {
-+        // A 5.8 MB GLB with KHR_materials_specular: the copy doubled the Java heap a load needed
-+        // (a direct buffer is a Java array on ART) and ran a 16 MiB heap out of memory (#5271).
-+        val source = glb()
-+        val before = source.duplicate().order(ByteOrder.LITTLE_ENDIAN)
-+        val jsonLength = before.getInt(12)
-+        val prepared = GltfMaterialCompatibility.prepare(source, ownsSource = true) as ByteBuffer
-+        assertSame(source, prepared)
-+        assertEquals(0, prepared.position())
-+        val glb = prepared.duplicate().order(ByteOrder.LITTLE_ENDIAN)
-+        // Header, chunk lengths and the BIN chunk are untouched: only the JSON text changed.
-+        assertEquals(glb.capacity(), glb.getInt(8))
-+        assertEquals(jsonLength, glb.getInt(12))
-+        val bin = 20 + jsonLength
-+        assertEquals(12, glb.getInt(bin))
-+        assertEquals(0x004E4942, glb.getInt(bin + 4))
-+        assertEquals(0x12345678, glb.getInt(bin + 8))
-+        assertEquals(0x0BADF00D, glb.getInt(bin + 12))
-+        assertEquals(-1, glb.getInt(bin + 16))
-+        val text = GltfBufferUris.jsonText(glb)!!
-+        val result = JSONObject(text)
-+        val extensions = result.getJSONArray("materials").getJSONObject(0).getJSONObject("extensions")
-+        assertFalse(extensions.has("KHR_materials_volume"))
-+        assertFalse(extensions.has("KHR_materials_specular"))
-+        assertTrue(extensions.has("KHR_materials_transmission"))
-+        assertTrue("cgltf must see a literal slash in mimeType", text.contains("image/png"))
-+        // Idempotent: a second pass finds nothing to drop and returns the buffer as it is.
-+        assertSame(prepared, GltfMaterialCompatibility.prepare(prepared, ownsSource = true))
-+    }
-+
-+    @Test
-+    fun an_owned_gltf_is_rewritten_in_place_and_padded_with_spaces() {
-+        val source = ByteBuffer.wrap(json.toByteArray())
-+        val prepared = GltfMaterialCompatibility.prepare(source, ownsSource = true) as ByteBuffer
-+        assertSame(source, prepared)
-+        assertEquals(json.toByteArray().size, prepared.remaining())
-+        val result = JSONObject(GltfBufferUris.jsonText(prepared.duplicate().order(ByteOrder.LITTLE_ENDIAN))!!)
-+        assertFalse(result.has("extensionsRequired"))
-+    }
-+
-+    @Test
-+    fun a_buffer_the_caller_owns_is_never_written_to() {
-+        val source = glb()
-+        val original = ByteArray(source.remaining()).also { source.duplicate().get(it) }
-+        val prepared = GltfMaterialCompatibility.prepare(source) as ByteBuffer
-+        assertTrue(prepared !== source)
-+        val after = ByteArray(source.remaining()).also { source.duplicate().get(it) }
-+        assertTrue(original.contentEquals(after))
-+        // Read-only, even when the loader says it owns it: copied, not written.
-+        val readOnly = glb().asReadOnlyBuffer()
-+        assertTrue(GltfMaterialCompatibility.prepare(readOnly, ownsSource = true) !== readOnly)
-+    }
-+
-+    @Test
-+    fun json_that_grows_past_its_chunk_falls_back_to_a_copy() {
-+        // Re-serialising can lengthen a number: 1e9 is written 1000000000. No room left in place.
-+        val numbers = List(40) { "1e9" }.joinToString(",")
-+        val grown = """{"asset":{"version":"2.0"},"extras":{"n":[$numbers]},""" +
-+            """"materials":[{"extensions":{"KHR_materials_specular":{}}}]}"""
-+        val source = glb(grown)
-+        val prepared = (GltfMaterialCompatibility.prepare(source, ownsSource = true) as ByteBuffer)
-+            .order(ByteOrder.LITTLE_ENDIAN)
-+        assertTrue(prepared !== source)
-+        assertTrue(prepared.isDirect)
-+        assertEquals(prepared.remaining(), prepared.getInt(8))
-+        val result = JSONObject(GltfBufferUris.jsonText(prepared.duplicate().order(ByteOrder.LITTLE_ENDIAN))!!)
-+        assertFalse(result.getJSONArray("materials").getJSONObject(0)
-+            .getJSONObject("extensions").has("KHR_materials_specular"))
-+    }
-+
-     @Test
-     fun unaffected_payload_is_returned_without_copying() {
-         val source = ByteBuffer.wrap("""{"asset":{"version":"2.0"}}""".toByteArray(
-```
-
-**File**: `sceneview/src/test/java/io/github/sceneview/utils/ReadFullyTest.kt` (modified, +11/-0)
-```diff
-@@ -44,6 +44,17 @@ class ReadFullyTest {
-         assertSame(stream.arrays.single(), read)
-     }
- 
-+    @Test
-+    fun `a cancelled read stops after the chunk it was on`() {
-+        // A load abandoned mid-read (its screen rotated away) must not finish a file nobody uses.
-+        val stream = Chunked(bytes, hint = bytes.size)
-+        var chunks = 0
-+        assertThrows(IllegalStateException::class.java) {
-+            stream.readFully(checkCancelled = { if (++chunks == 2) throw IllegalStateException("cancelled") })
-+        }
-+        assertEquals(2, chunks)
-+    }
-+
-     @Test
-     fun `a hint too small still reads everything`() {
-         assertArrayEquals(bytes, Chunked(bytes, hint = 1000).readFully())
-```
-
----
-
-### Incident Patch 3: `65c8eddd` (2026-11-26)
-**Commit Message**: fix(sceneview): warn when two ModelNodes share one ModelInstance; depth tag clears the height line (#5299)
-
-Two of the five AR rendering points of #5272, the ones that do not touch
-AutoPlacementScene:
-
-- ModelNode logs a warning when another live node shows the same
-  ModelInstance (they move the same entities and draw a ghost). The check
-  runs after the current main-thread message, so a node that replaces
-  another in one recomposition is not reported. llms.txt states the rule.
-- DimensionMarks: with heightOffset, the depth tag now stands outside
-  whichever line is further out, so the height post no longer runs up
-  through it.
-
-Part of #5272.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/5272-dimension-marks-depth-tag.md` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Fixed -->
-+- `DimensionMarks`: with `heightOffset`, the height line no longer runs up through the depth tag. The tag now stands outside whichever line is further out (#5272).
-```
-
-**File**: `changelog.d/5272-one-instance-per-node.md` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Changed -->
-+- `ModelNode` logs a warning when two live nodes show the same `ModelInstance`: they move the same entities and draw a ghost. `llms.txt` now states the rule: one instance per node, `rememberModelInstance` per node or `createInstancedModel(…, count)` for copies (#5272).
-```
-
-**File**: `llms.txt` (modified, +1/-0)
-```diff
-@@ -1040,6 +1040,7 @@ Key behaviors:
- - `centerOrigin`: aligns the model's bounding box with the node origin — the AABB point selected by the normalized origin (`-1..1` per axis, `0` = AABB center) lands on the node origin, whatever the asset's authored pivot. `Position(0,0,0)` = center model. `Position(0,-1,0)` = center horizontal, bottom-aligned (model sits on the origin). `null` = keep the authored pivot. Composes **additively** with `position` — the alignment offset (`-(center + origin * halfExtent) * scale`) is added to `position`, so a non-zero `centerOrigin` takes effect even when `position` is left at its default, and the two can be combined (bottom-align *and* place at a point). Applied once on creation (not reactive, like `scaleToUnits`).
- - `autoAnimate = true` + `animationName = null`: plays ALL animations.
- - `animationName = "Walk"`: plays only that named animation (stops previous). Reactive to Compose state.
-+- **One `ModelInstance` per `ModelNode`.** Two nodes on one instance move the same entities and draw a ghost; SceneView logs a warning when it sees it. For several copies, call `rememberModelInstance` once per node, or `modelLoader.createInstancedModel(assetFileLocation, count)` and give each node its own element of the list.
- 
- Reactive animation example:
- ```kotlin
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/DimensionMarks.kt` (modified, +14/-2)
-```diff
-@@ -146,8 +146,9 @@ fun SceneScope.DimensionMarks(
-         widthMeters = lw, heightMeters = lh, scale = s, cameraPositionProvider = facing, apply = tag,
-     )
-     TagSlot(clearance, half, Position(0f, half + 0.03f, front + 0.02f)) { Tag(labels.x) }
--    // Outside the depth line by half a tag, so the object never hides it.
--    TagSlot(clearance, half, Position(right + 0.03f + lw * labelScale / 2f, half + 0.03f, 0f), Rotation(y = 90f)) {
-+    // Outside the depth line by half a tag, so the object never hides it, and outside the height
-+    // line too when [heightOffset] moves it out: the post ran up through the depth tag (#5272).
-+    TagSlot(clearance, half, Position(g.depthTagX(right, hx, lw * labelScale / 2f), half + 0.03f, 0f), Rotation(y = 90f)) {
-         Tag(labels.z)
-     }
-     if (heightTagSide != null) {
-@@ -178,6 +179,17 @@ internal object DimensionMarksGeometry {
-     const val TAG_HEIGHT = 0.085f
-     const val FONT_SIZE = 82f
- 
-+    /** Gap between a line and the near edge of the depth tag. */
-+    const val DEPTH_TAG_GAP = 0.03f
-+
-+    /**
-+     * Centre of the depth tag on X: [DEPTH_TAG_GAP] beyond whichever stands further out, the depth
-+     * line at [right] or the height line at [heightX], so neither line crosses the tag of
-+     * half-width [tagHalfWidth] (#5272).
-+     */
-+    fun depthTagX(right: Float, heightX: Float, tagHalfWidth: Float): Float =
-+        maxOf(right, heightX) + DEPTH_TAG_GAP + tagHalfWidth
-+
-     /**
-      * Whether a tag spanning [bottom] to [top] on screen (-1 at the bottom edge, 1 at the top)
-      * shows between the controls at [bottomLimit] and the top bar at [topLimit]. A shown tag hides
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/node/ModelInstanceOwners.kt` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+package io.github.sceneview.node
-+
-+import java.lang.ref.WeakReference
-+import java.util.WeakHashMap
++import java.io.File
 +
 +/**
-+ * Which node shows each model instance (#5272). Two live nodes on one instance share its entities:
-+ * both write their transform to the same root, and the model is drawn where neither expects it (a
-+ * "ghost"). One instance per node is the rule; this only reports a breach.
++ * Pins the lifecycle gate of `ARSceneView`'s render loop (#5330).
 + *
-+ * Weak on both sides: it never keeps an instance or a node alive. Main thread only, like the nodes.
++ * While the host was paused the loop spun on `if (!resumed) { delay(16); continue }`: no frame was
++ * rendered, yet the main thread woke ~60 times a second for as long as the app stayed in the
++ * background (~11 % CPU on a Pixel 3a, then a process kill for excessive CPU). The loop must
++ * **park** on [awaitHostResumed] instead.
++ *
++ * The discriminator is the virtual clock, as in `FrameRatePolicyTest`: [runCurrent] only runs the
++ * tasks due at the current virtual time, never a delayed one. A parked loop is resumed by the
++ * `isResumed` write itself and passes the gate under [runCurrent] at that very instant; a polling
++ * loop sits in a `delay` scheduled in the future and cannot.
 + */
-+internal class ModelInstanceOwners<I : Any, N : Any>(private val isLive: (N) -> Boolean) {
-+    private val owners = WeakHashMap<I, MutableList<WeakReference<N>>>()
++@OptIn(ExperimentalCoroutinesApi::class)
++class ARRenderLoopLifecycleTest {
 +
-+    /** Records that [node] shows [instance]. */
-+    fun claim(instance: I, node: N) {
-+        val list = owners.getOrPut(instance) { ArrayList(1) }
-+        list.removeAll { it.get().let { held -> held == null || held === node || !isLive(held) } }
-+        list += WeakReference(node)
++    /** What the test loop recorded. */
++    private class LoopProbe {
++        var frames = 0
++        var parks = 0
++        var lastGateExitAt = -1L
 +    }
 +
 +    /**
-+     * The other live nodes that show [instance] besides [node]. Asked once the frame that created
-+     * [node] is over: a node that replaces another (a recomposition that re-creates the wrapper)
-+     * is created before the old one is destroyed, and must not count it.
++     * The production loop's shape: the lifecycle gate, then one frame. `delay(VSYNC_MS)` stands in
++     * for `withFrameNanos`, which suspends until the next vsync.
 +     */
-+    fun othersThan(instance: I, node: N): List<N> =
-+        owners[instance].orEmpty().mapNotNull { it.get() }.filter { it !== node && isLive(it) }
-+}
-```
-
-**File**: `sceneview/src/main/java/io/github/sceneview/node/ModelNode.kt` (modified, +27/-0)
-```diff
-@@ -473,6 +473,7 @@ open class ModelNode(
-         // A replacement wrapper starts from the loaded root, not the last placement's
-         // scale/origin correction. Weak keys leave the instance's lifetime with its owner.
-         transform = initialModelTransforms.getOrPut(modelInstance) { Transform(transform) }
-+        warnIfInstanceShared()
-         attachToParents(this, nodes)
-         // Sanitize renderable entities with empty AABBs to prevent Filament crash.
-         // Filament 1.70+ enforces: "AABB can't be empty, unless culling is disabled
-@@ -965,6 +966,32 @@ internal fun attachToParents(
- 
- private val initialModelTransforms = WeakHashMap<ModelInstance, Transform>()
- 
-+private val modelInstanceOwners = ModelInstanceOwners<ModelInstance, ModelNode> { !it.isDestroyed }
-+
-+/**
-+ * One [ModelInstance] per [ModelNode] (#5272): logs a warning when another node still in use shows
-+ * this instance. Checked after the current main-thread message, so a node that replaces another in
-+ * the same recomposition (created before the old one is destroyed) is not reported.
-+ */
-+private fun ModelNode.warnIfInstanceShared() {
-+    val instance = modelInstance
-+    modelInstanceOwners.claim(instance, this)
-+    val node = this
-+    android.os.Handler(android.os.Looper.getMainLooper()).post {
-+        if (node.isDestroyed) return@post
-+        val others = modelInstanceOwners.othersThan(instance, node)
-+        if (others.isNotEmpty()) {
-+            android.util.Log.w(
-+                "SceneView",
-+                "This ModelInstance is shown by ${others.size + 1} ModelNodes at once. Each node needs " +
-+                    "its own instance: nodes sharing one move the same entities and draw a ghost. " +
-+                    "Load one per node (rememberModelInstance per node, or " +
-+                    "modelLoader.createInstancedModel(..., count) for copies of one model).",
-+            )
++    private fun TestScope.launchRenderLoop(isResumed: StateFlow<Boolean>, probe: LoopProbe) = launch {
++        while (true) {
++            if (awaitHostResumed(isResumed)) probe.parks++
++            probe.lastGateExitAt = currentTime
++            delay(VSYNC_MS)
++            probe.frames++
 +        }
 +    }
++
++    @Test
++    fun `a resumed host passes the gate without suspending`() = runTest {
++        val isResumed = MutableStateFlow(true)
++        var parked: Boolean? = null
++
++        launch { parked = awaitHostResumed(isResumed) }
++        runCurrent()
++
++        assertEquals(
++            "the per-frame hot path must return at once, and report that it did not wait",
++            false,
++            parked
++        )
++    }
++
++    @Test
++    fun `a paused host renders nothing and schedules nothing for ten virtual minutes`() = runTest {
++        val isResumed = MutableStateFlow(false)
++        val probe = LoopProbe()
++        val loop = launchRenderLoop(isResumed, probe)
++
++        advanceTimeBy(TEN_MINUTES_MS)
++        runCurrent()
++
++        assertEquals("no frame while paused", 0, probe.frames)
++        assertEquals("the gate never let the loop through while paused", -1L, probe.lastGateExitAt)
++        assertTrue("the loop stays suspended on the gate, not finished", loop.isActive)
++
++        loop.cancel()
++    }
++
++    @Test
++    fun `resume passes the gate on the flag write itself, not on a poll tick`() = runTest {
++        val isResumed = MutableStateFlow(false)
++        val probe = LoopProbe()
++        val loop = launchRenderLoop(isResumed, probe)
++        advanceTimeBy(TEN_MINUTES_MS)
++        runCurrent()
++
++        isResumed.value = true
++        runCurrent()
++
++        assertEquals(
++            "the gate must open at the virtual time of ON_RESUME. If this reads -1 the gate has " +
++                "regressed to a delay() poll: runCurrent() cannot run a delayed continuation",
++            TEN_MINUTES_MS,
++            probe.lastGateExitAt
++        )
++        assertEquals("the wait is reported, so the loop can reset its frame delta", 1, probe.parks)
++
++        advanceTimeBy(VSYNC_MS)
++        runCurrent()
++        assertEquals("the first vsync after resume renders a frame", 1, probe.frames)
++
++        loop.cancel()
++    }
++
++    @Test
++    fun `pausing again parks the loop again`() = runTest {
++        val isResumed = MutableStateFlow(true)
++        val probe = LoopProbe()
++        val loop = launchRenderLoop(isResumed, probe)
++        advanceTimeBy(VSYNC_MS * 10)
++        runCurrent()
++        val framesWhileResumed = probe.frames
++        assertTrue("frames render while resumed", framesWhileResumed > 0)
++        assertEquals("a resumed host never parks", 0, probe.parks)
++
++        val pausedAt = currentTime
++        isResumed.value = false
++        advanceTimeBy(TEN_MINUTES_MS)
++        runCurrent()
++
++        assertTrue(
++            "at most the frame already waiting on its vsync completes after ON_PAUSE",
++            probe.frames <= framesWhileResumed + 1
++        )
++        assertTrue("nothing passed the gate during the pause", probe.lastGateExitAt <= pausedAt)
++
++        isResumed
+```
+
+**File**: `changelog.d/5330-render-loop-park-while-paused.md` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++<!-- category: Fixed -->
++- **`ARSceneView` and `SceneView` no longer wake the CPU while the app is in the background ([#5330](https://github.com/sceneview/sceneview/issues/5330)).** Below `RESUMED`, the render loop polled the lifecycle every 16 ms in AR (about 11 % CPU on a Pixel 3a, until Android killed the process for excessive CPU) and every 100 ms in 3D. It now suspends until `ON_RESUME` and schedules nothing in between; frames resume on the first vsync after the resume.
+```
+
+**File**: `sceneview/src/main/java/io/github/sceneview/RenderLoop.kt` (modified, +17/-0)
+```diff
+@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.State
+ import androidx.compose.runtime.snapshotFlow
++import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.first
+ 
+ /**
+@@ -35,6 +36,22 @@ internal suspend fun awaitRenderingEnabled(shouldRender: State<Boolean>) {
+     snapshotFlow { shouldRender.value }.first { it }
+ }
+ 
++/**
++ * The lifecycle half of [SceneView]'s render loop (#5330): suspends until [isResumed] reads
++ * `true`, then returns. Returns immediately, without allocating, when it already does.
++ *
++ * Same rule as [awaitRenderingEnabled], for the background: a paused host must **park** the loop,
++ * not poll it. The loop used to wait out a pause with `delay(100)`, which renders nothing yet
++ * wakes the main thread 10 times a second for as long as the app stays in the background (the AR
++ * loop did the same at 60 Hz, ~11 % CPU on a Pixel 3a until Android killed the process).
++ * Suspending on the [StateFlow] schedules nothing until the lifecycle observer writes `true`, and
++ * resumes on that write itself, so the first frame after `ON_RESUME` waits for no poll tick.
++ */
++internal suspend fun awaitLifecycleResumed(isResumed: StateFlow<Boolean>) {
++    if (isResumed.value) return
++    isResumed.first { it }
 +}
 +
  /**
-  * The root entity of [this], checked before the [ModelNode] super constructor reads it: past
-  * `ModelLoader.destroyModel`, the instance's handle points at freed memory.
+  * Snapshot-observed wake condition, including a driver installed while the loop is parked.
+  * The view-level `onFrame` observer deliberately has no term here.
 ```
 
-**File**: `sceneview/src/test/java/io/github/sceneview/DimensionMarksGeometryTest.kt` (added, +34/-0)
+**File**: `sceneview/src/main/java/io/github/sceneview/SceneView.kt` (modified, +19/-16)
 ```diff
-@@ -0,0 +1,34 @@
+@@ -83,7 +83,7 @@ import io.github.sceneview.node.Node
+ import io.github.sceneview.node.ViewNode
+ import io.github.sceneview.utils.SurfaceMirrorer
+ import kotlinx.coroutines.CancellationException
+-import kotlinx.coroutines.delay
++import kotlinx.coroutines.flow.MutableStateFlow
+ import java.util.concurrent.atomic.AtomicBoolean
+ import java.util.concurrent.atomic.AtomicLong
+ import java.util.concurrent.atomic.AtomicReference
+@@ -856,19 +856,21 @@ fun SceneView(
+ 
+     // ── Lifecycle-aware rendering ─────────────────────────────────────────────────────────────────
+ 
++    // A StateFlow, not an AtomicBoolean: the render loop suspends on it while paused rather than
++    // polling it (#5330), and reading `.value` never recomposes the call.
+     val isResumed = remember {
+-        AtomicBoolean(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
++        MutableStateFlow(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+     }
+     // Reference to the owner View (SurfaceView/TextureView) that the scene is attached to.
+     // Used by viewNodeWindowManager.resume() to locate the parent window for off-screen attachment.
+     val ownerViewRef = remember { AtomicReference<android.view.View?>(null) }
+     DisposableEffect(lifecycle, viewNodeWindowManager) {
+         val observer = object : DefaultLifecycleObserver {
+             override fun onResume(owner: LifecycleOwner) {
+-                isResumed.set(true)
++                isResumed.value = true
+                 // Coming back to the foreground is a push invalidation, and it has to be written
+-                // here: `isResumed` is an `AtomicBoolean`, deliberately — it is polled from the
+-                // loop's inner wait and must not recompose the whole call sixty times a second.
++                // here: `isResumed` is a plain StateFlow, deliberately not Compose state — the
++                // loop parks on it, and it must not recompose the whole call on every flip.
+                 // So nothing about the resume reaches the gate on its own. The blanket
+                 // `SideEffect` used to cover this by accident (the activity usually recomposes on
+                 // resume) and the surface usually gets re-created on top, which is why it never
+@@ -884,7 +886,7 @@ fun SceneView(
+                 }
+             }
+             override fun onPause(owner: LifecycleOwner) {
+-                isResumed.set(false)
++                isResumed.value = false
+                 viewNodeWindowManager?.pause()
+             }
+         }
+@@ -1181,15 +1183,16 @@ fun SceneView(
+     LaunchedEffect(engine, renderer, view, scene) {
+         while (true) {
+             when {
+-                // Not resumed — poll the lifecycle flag the DisposableEffect below flips, and
+-                // stop asking the panel for a cadence first. A paused view that is still attached
+-                // never reaches `onDetachedFromSurface`, so without this its last vote — the
+-                // display maximum, if it paused while something was moving — stays standing for as
+-                // long as the app is in the background. `setFrameRateVote` deduplicates, so the
+-                // repeat at 10 Hz costs nothing after the first pass.
+-                !isResumed.get() -> {
++                // Not resumed — withdraw the cadence vote, then park until the lifecycle observer
++                // above flips the flag back. A paused view that is still attached never reaches
++                // `onDetachedFromSurface`, so without the withdrawal its last vote — the display
++                // maximum, if it paused while something was moving — would stay standing for as
++                // long as the app is in the background. Park, don't poll: this used to be a
++                // `delay(100)` loop, which woke the main thread 10x/s for the whole time the app
++                // sat in the background (#5330). The loop re-enters from the top on resume.
++                !isResumed.value -> {
+                     sceneRenderer.setFrameRateVote(0f)
+-                    delay(100)
++                    awaitLifecycleResumed(isResumed)
+                 }
+ 
+                 // Rendering paused and the surface is not owed a frame — park, don't poll. A
+@@ -1427,7 +1430,7 @@ fun SceneView(
+                     // Record the owner view so the ViewNode off-screen WindowManager can attach to
+                     // its parent window once the lifecycle is RESUMED.
+                     ownerViewRef.set(sv)
+-                    if (isResumed.get()) viewNodeWindowManager?.resume(sv)
++                    if (isResumed.value) viewNodeWindowManager?.resume(sv)
+                 }
+             },
+             update = {}
+@@ -1439,7 +1442,7 @@ fun SceneView(
+                 TextureView(ctx).also { tv ->
+                     sceneRenderer.attachToTextureView(tv, isOpaque, ctx, display, touchDispatcher)
+                     ownerViewRef.set(tv)
+-                    if (isResumed.get()) viewNodeWindowMa
+```
+
+**File**: `sceneview/src/test/java/io/github/sceneview/LifecycleParkTest.kt` (added, +98/-0)
+```diff
+@@ -0,0 +1,98 @@
 +package io.github.sceneview
 +
++import kotlinx.coroutines.ExperimentalCoroutinesApi
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.test.advanceTimeBy
++import kotlinx.coroutines.test.currentTime
++import kotlinx.coroutines.test.runCurrent
++import kotlinx.coroutines.test.runTest
 +import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
 +import org.junit.Assert.assertTrue
 +import org.junit.Test
++import java.io.File
 +
-+class DimensionMarksGeometryTest {
-+    private val g = DimensionMarksGeometry
-+    private val halfTag = g.TAG_WIDTH / 2f
++/**
++ * Pins the lifecycle half of `SceneView`'s render loop (#5330): below `RESUMED` the loop parks on
++ * [awaitLifecycleResumed] instead of waiting the pause out with `delay(100)`, which woke the main
++ * thread 10 times a second for as long as the app stayed in the background.
++ *
++ * Same discriminator as `FrameRatePolicyTest`: [runCurrent] never runs a delayed continuation, so
++ * only a loop resumed by the flag write itself passes the gate at the virtual time of the write.
++ */
++@OptIn(ExperimentalCoroutinesApi::class)
++class LifecycleParkTest {
 +
 +    @Test
-+    fun `with the height line on the corner the depth tag keeps its place`() {
-+        val right = 0.45f + g.OFFSET
-+        // AR: heightOffset = 0, the height line stands on the depth line.
-+        assertEquals(right + g.DEPTH_TAG_GAP + halfTag, g.depthTagX(right, right, halfTag), 1e-6f)
-+    }
++    fun returnsImmediatelyWhenResumed() = runTest {
++        val isResumed = MutableStateFlow(true)
++        var passed = false
 +
-+    @Test
-+    fun `a height line moved out never crosses the depth tag`() {
-+        val right = 0.45f + g.OFFSET
-+        for (offset in listOf(0.05f, 0.12f, 0.2f, 0.35f)) {
-+            val heightX = right + offset
-+            val centre = g.depthTagX(right, heightX, halfTag)
-+            // The tag spans [centre - halfTag, centre + halfTag]: the post stays left of it.
-+            assertTrue("offset $offset", centre - halfTag >= heightX + g.DEPTH_TAG_GAP - 1e-6f)
++        launch {
++            awaitLifecycleResumed(isResumed)
++            passed = true
 +        }
++        runCurrent()
++
++        assertTrue("the per-frame hot path must not suspend while resumed", passed)
 +    }
 +
 +    @Test
-+    fun `the depth line never crosses the depth tag`() {
-+        val right = 0.3f
-+        assertTrue(g.depthTagX(right, right - 0.1f, halfTag) - halfTag >= right)
++    fun parksWhilePausedAndResumesOnTheFlagWrite() = runTest {
++        val isResumed = MutableStateFlow(false)
++        var frames = 0
++        var gateExitAt = -1L
++
++        val loop = launch {
++            while (true) {
++                awaitLifecycleResumed(isResumed)
++                gateExitAt = currentTime
++                delay(VSYNC_MS) // stands in for withFrameNanos
++                frames++
++            }
++        }
++
++        advanceTimeBy(TEN_MINUTES_MS)
++        runCurrent()
++        assertEquals("no frame while paused", 0, frames)
++        assertEquals("the gate never opened while paused", -1L, gateExitAt)
++        assertTrue("the loop stays suspended on the gate", loop.isActive)
++
++        isResumed.value = true
++        runCurrent()
++        assertEquals(
++            "the gate must open at the virtual time of ON_RESUME. -1 means it regressed to a " +
++                "delay() poll: runCurrent() cannot run a delayed continuation",
++            TEN_MINUTES_MS,
++            gateExitAt
++        )
++
++        advanceTimeBy(VSYNC_MS)
++        runCurrent()
++        assertEquals("the first vsync after resume renders", 1, frames)
++
++        loop.cancel()
++    }
++
++    @Test
++    fun sceneViewLoopParksOnTheLifecycleInsteadOfPolling() {
++        val source = File("src/main/java/io/github/sceneview/SceneView.kt").readText()
++        val pausedBranch = source.substringAfter("!isResumed.value -> {").substringBefore("}")
++
++        assertTrue(
++            "the paused branch must park on awaitLifecycleResumed (#5330)",
++            pausedBranch.contains("awaitLifecycleResumed(isResumed)")
++        )
++        assertFalse(
++            "a delay() in the paused branch is a poll that wakes the main thread (#5330)",
++            pausedBranch.contains("delay(")
++        )
++    }
++
++    private companion object {
++        const val VSYNC_MS = 16L
++        const val TEN_MINUTES_MS = 10 * 60 * 1_000L
 +    }
 +}
 ```
 
-**File**: `sceneview/src/test/java/io/github/sceneview/node/ModelInstanceOwnersTest.kt` (added, +65/-0)
+---
+
+### Incident Patch 3: `407c57f1` (2026-11-27)
+**Commit Message**: feat(website): dark-first obsidian hero with Living AR Dragon, Built with SceneView showcase, and studio OG card
+
+**File**: `website-static/assets/site.css` (modified, +210/-75)
 ```diff
-@@ -0,0 +1,65 @@
-+package io.github.sceneview.node
-+
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertTrue
-+import org.junit.Test
-+
-+class ModelInstanceOwnersTest {
-+    private class FakeNode(var destroyed: Boolean = false)
-+
-+    private val owners = ModelInstanceOwners<Any, FakeNode> { !it.destroyed }
-+
-+    @Test
-+    fun `one node on its instance is not reported`() {
-+        val instance = Any()
-+        val node = FakeNode()
-+        owners.claim(instance, node)
-+        assertTrue(owners.othersThan(instance, node).isEmpty())
-+    }
-+
-+    @Test
-+    fun `two live nodes on one instance are reported to each other`() {
-+        val instance = Any()
-+        val first = FakeNode()
-+        val second = FakeNode()
-+        owners.claim(instance, first)
-+        owners.claim(instance, second)
-+        assertEquals(listOf(first), owners.othersThan(instance, second))
-+        assertEquals(listOf(second), owners.othersThan(instance, first))
-+    }
-+
-+    @Test
-+    fun `a node that replaced a destroyed one is not reported`() {
-+        val instance = Any()
-+        val old = FakeNode()
-+        owners.claim(instance, old)
-+        val replacement = FakeNode()
-+        owners.claim(instance, replacement)
-+        // The recomposition destroys the old wrapper after creating the new one; the check runs later.
-+        old.destroyed = true
-+        assertTrue(owners.othersThan(instance, replacement).isEmpty())
-+    }
-+
-+    @Test
-+    fun `nodes on different instances are not reported`() {
-+        val a = FakeNode()
-+        val b = FakeNode()
-+        val instanceA = Any()
-+        val instanceB = Any()
-+        owners.claim(instanceA, a)
-+        owners.claim(instanceB, b)
-+        assertTrue(owners.othersThan(instanceA, a).isEmpty())
-+        assertTrue(owners.othersThan(instanceB, b).isEmpty())
-+    }
-+
-+    @Test
-+    fun `claiming twice with the same node keeps one entry`() {
-+        val instance = Any()
-+        val node = FakeNode()
-+        owners.claim(instance, node)
-+        owners.claim(instance, node)
-+        val other = FakeNode()
-+        owners.claim(instance, other)
-+        assertEquals(listOf(node), owners.othersThan(instance, other))
-+    }
+@@ -89,10 +89,16 @@ code, pre { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga
+ /* ── Top app bar ─────────────────────────────────────────── */
+ .nav {
+   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
+-  background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+-  transition: background-color var(--d-base) var(--md-sys-motion-easing-standard);
++  background: color-mix(in srgb, var(--md-sys-color-surface) 82%, transparent);
++  backdrop-filter: blur(14px);
++  color: var(--md-sys-color-on-surface);
++  border-bottom: 1px solid transparent;
++  transition: background-color var(--d-base) var(--md-sys-motion-easing-standard), border-color var(--d-base) var(--md-sys-motion-easing-standard);
 +}
++.nav.is-scrolled {
++  background: color-mix(in srgb, var(--md-sys-color-surface-container) 90%, transparent);
++  border-bottom-color: var(--md-sys-color-outline-variant);
+ }
+-.nav.is-scrolled { background: var(--md-sys-color-surface-container); }
+ .nav__inner { height: 100%; display: flex; align-items: center; gap: var(--s-2); }
+ .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font: var(--md-sys-typescale-title-large); color: var(--md-sys-color-on-surface); }
+ .brand__mark { width: 28px; height: 28px; }
+@@ -182,48 +188,153 @@ code, pre { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga
+ .credit a { text-decoration: underline; text-underline-offset: 2px; }
+ 
+ /* ── Hero ─────────────────────────────────────────────────────
+- * The page's own surface in both themes. The model sits on a media card: 16:10 under
+- * the title on a phone, square on the right of the copy from 960 × 600. With motion
+- * allowed, the expanded hero is pinned for one extra screen (.has-scroll-fx, set by
+- * site.js): the copy gives way to the calls the page uses and the model turns. */
+-.hero { position: relative; padding-top: var(--header-h); background: var(--md-sys-color-surface); }
+-.hero__pin { position: relative; display: flex; flex-direction: column; }
+-.hero__stage { position: relative; z-index: 1; margin: 8px var(--gutter) 0; }
+-.hero__stage .stage__box { aspect-ratio: 1; border-radius: var(--md-sys-shape-corner-extra-large); overflow: hidden; background: var(--md-sys-color-surface-container-highest); }
+-.hero__stage .stage__bar { margin-top: 8px; }
+-.hero__stage .stage__credit { flex: 1 0 100%; }
+-.hero__inner { position: relative; z-index: 2; pointer-events: none; }
+-/* Only the copy takes the pointer, so the model stays draggable next to it. */
+-.hero__copy { pointer-events: auto; padding-block: var(--s-5) var(--s-7); }
++ * Dark-first obsidian studio stage with subtle ambient glow and crisp glass
++ * framing, paired with a high-contrast light mode when toggled. */
++.hero { position: relative; padding-top: var(--header-h); background: var(--md-sys-color-surface); overflow: hidden; }
++.hero::before {
++  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
++  background:
++    radial-gradient(680px 520px at 78% 36%, rgba(0, 91, 193, .22), transparent 72%),
++    radial-gradient(460px 380px at 66% 62%, rgba(56, 189, 248, .11), transparent 70%),
++    radial-gradient(420px 360px at 88% 72%, rgba(245, 158, 11, .07), transparent 70%),
++    radial-gradient(520px 420px at 14% 22%, rgba(99, 102, 241, .11), transparent 72%);
++}
++:root[data-theme="light"] .hero::before {
++  background:
++    radial-gradient(640px 480px at 78% 38%, rgba(0, 91, 193, .09), transparent 72%),
++    radial-gradient(440px 360px at 65% 65%, rgba(14, 165, 233, .06), transparent 70%),
++    radial-gradient(400px 320px at 16% 20%, rgba(79, 70, 229, .05), transparent 72%);
++}
++.hero__inner { position: relative; z-index: 1; display: flex; flex-direction: column; padding-block: var(--s-4) var(--s-7); }
++.hero__copy { display: contents; }
++.hero__eyebrow {
++  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
++  margin-bottom: var(--s-4); padding: 6px 14px; border-radius: var(--md-sys-shape-corner-full);
++  background: color-mix(in srgb, var(--md-sys-color-primary) 12%, var(--md-sys-color-surface-container));
++  border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 28%, var(--md-sys-color-outline-variant));
++  font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-primary); letter-spacing: .02em;
++}
++.hero__eyebrow-dot {
++  width: 7px; height: 7px; border-radius: 50%; flex: none;
++  background: var(--md-sys-color-success);
++  box-shadow: 0 0 8px color-mix(in srgb, var(--md-sys-color-success) 80%, transparent);
++}
++.hero .display { letter-spacing: -0.025em; }
+ .hero .lead { margin-top: var(--s-4); }
+ .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s-5); }
+ .hero__ctas .btn { flex: 1 1 auto; }
+-/* One fact per line, Body Small. */
+-.hero__meta { margin: var(--s-4) 0 0; padding: 0; list-style: none; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on
+```
+
+**File**: `website-static/assets/site.js` (modified, +65/-35)
+```diff
+@@ -333,15 +333,15 @@
+     else on(window, 'load', function () { doc.classList.add('is-loaded'); });
+ 
+     /* Theme */
+-    // Light is the default set (tokens.css): dark only when picked or asked for by the system.
++    // Dark-first obsidian studio default (head inline script sets data-theme="dark" unless light was picked).
+     var mqDark = matchMedia('(prefers-color-scheme: dark)');
+-    function effectiveTheme() { return doc.dataset.theme || (mqDark.matches ? 'dark' : 'light'); }
++    function effectiveTheme() { return doc.dataset.theme || 'dark'; }
+     function labelTheme() { $$('.theme-toggle').forEach(function (b) { b.setAttribute('aria-label', effectiveTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }); }
+     $$('.theme-toggle').forEach(function (b) {
+       on(b, 'click', function () { var next = effectiveTheme() === 'dark' ? 'light' : 'dark'; doc.dataset.theme = next; store('sceneview-theme', next); labelTheme(); });
+     });
+     labelTheme();
+-    on(mqDark, 'change', labelTheme);   // the label follows the system while no theme is picked
++    on(mqDark, 'change', labelTheme);
+ 
+     /* Mobile sheet, with a focus trap */
+     var sheet = $('#menu'), opener = null;
+@@ -651,43 +651,73 @@
+       on(tok, 'keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+     });
+ 
+-    /* Scroll: header state, hero pin (desktop) and parallax (phone). */
+-    var nav = $('.nav'), hero = $('.hero'), pin = hero && $('.hero__pin', hero);
+-    var heroStage = hero && $('[data-stage]', hero);
+-    // Same query as the CSS (.hero pin): one source of truth for when the hero is pinned.
+-    var mqFx = matchMedia('(min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
+-    var scrollFx = !!hero && mqFx.matches;
+-    if (hero) hero.classList.toggle('has-scroll-fx', scrollFx);
+-    var specs = hero ? $$('.hero__specs li', hero) : [];
+-    // --p goes on the two blocks that read it, not on .hero: a custom property set on the
+-    // hero restyled its whole subtree (canvas, chips, specs) on every scroll frame.
+-    var pTargets = hero ? $$('.hero__copy, .hero__stage', hero) : [];
+-    var lastP = -1, ticking = false;
++    /* Hero stage switcher (AR Dragon Live <-> Interactive 3D WebGL) + Dragon Sound button */
++    var dragonVid = $('#dragon-hero-video');
++    var soundBtn = $('#dragon-sound-btn');
++    var heroStageEl = $('#hero-stage');
++    if (dragonVid) {
++      if (caps.reduced || caps.reducedData) {
++        dragonVid.removeAttribute('autoplay');
++        dragonVid.pause();
++        dragonVid.controls = true;
++      }
++      if (soundBtn) {
++        var setSoundLabel = function () {
++          var muted = dragonVid.muted;
++          soundBtn.setAttribute('aria-pressed', String(!muted));
++          soundBtn.classList.toggle('is-unmuted', !muted);
++          soundBtn.textContent = muted ? '🔊 Sound' : '🔇 Mute';
++          soundBtn.setAttribute('aria-label', muted ? 'Enable sound on AR Dragon video' : 'Mute AR Dragon video');
++        };
++        on(soundBtn, 'click', function () {
++          var showcaseSrc = dragonVid.dataset.soundSrc;
++          var wantSound = dragonVid.muted;
++          if (wantSound && showcaseSrc && dragonVid.getAttribute('src') !== showcaseSrc) {
++            dragonVid.src = showcaseSrc;
++            dragonVid.load();
++          }
++          dragonVid.muted = !wantSound;
++          if (wantSound) {
++            dragonVid.volume = 1;
++            var p = dragonVid.play();
++            if (p && p.catch) p.catch(function () {});
++          }
++          setSoundLabel();
++        });
++        on(dragonVid, 'volumechange', setSoundLabel);
++        setSoundLabel();
++      }
++    }
++    var heroTabs = $('[data-hero-mode]');
++    if (heroTabs) {
++      on(heroTabs, 'sv:tab', function (e) {
++        var mode = e.detail && e.detail.key;
++        if (mode === 'dragon') {
++          if (dragonVid && !caps.reduced && !caps.reducedData) {
++            var p = dragonVid.play();
++            if (p && p.catch) p.catch(function () {});
++          }
++        } else if (mode === 'webgl') {
++          if (dragonVid) {
++            dragonVid.muted = true;
++            dragonVid.pause();
++          }
++          if (heroStageEl && !heroStageEl._sv && !heroStageEl.classList.contains('is-loading')) {
++            requestAnimationFrame(function () { goLive(heroStageEl); });
++          }
++        }
++      });
++    }
++
++    /* Scroll: top app bar frosted elevation on scroll. */
++    var nav = $('.nav');
++    var ticking = false;
+     function frame() {
+       ticking = false;
+-      // Every read before any write: one layout per frame, never a forced one.
+-      var y = scrollY, r = hero && hero.getBoundingClientRect(), p = 0;
+-      // M3 top app bar: surface at rest, surface-container once content scrolls under it.
+-      if (nav) nav.classList.toggle('is-scrolled', y > 8);
+-      if (!hero) return;
+-      if (sc
+```
+
+**File**: `website-static/assets/tokens.css` (modified, +37/-37)
+```diff
+@@ -117,9 +117,9 @@
+   :root { --gutter: 24px; --section-y: 96px; }
+ }
+ 
+-/* ── Colour roles, dark ─────────────────────────────────────
+- * The same block twice: the OS preference (unless the visitor picked light),
+- * and the visitor's pick. */
++/* ── Colour roles, dark (default dark-first obsidian studio polish) ─────
++ * Dark on :root[data-theme="dark"] (applied by default in head unless light is
++ * picked) and when OS prefers dark without [data-theme="light"]. */
+ @media (prefers-color-scheme: dark) {
+   :root:not([data-theme="light"]) {
+     color-scheme: dark;
+@@ -129,8 +129,8 @@
+     --md-sys-color-on-primary-container: #C9D9FF;
+     --md-sys-color-secondary: #B3C6F4;
+     --md-sys-color-on-secondary: #1B3055;
+-    --md-sys-color-secondary-container: #33466D;
+-    --md-sys-color-on-secondary-container: #A1B5E2;
++    --md-sys-color-secondary-container: #24365C;
++    --md-sys-color-on-secondary-container: #D3E1FF;
+     --md-sys-color-tertiary: #FFB595;
+     --md-sys-color-on-tertiary: #571E00;
+     --md-sys-color-tertiary-container: #A33F00;
+@@ -139,20 +139,20 @@
+     --md-sys-color-on-error: #690005;
+     --md-sys-color-error-container: #93000A;
+     --md-sys-color-on-error-container: #FFDAD6;
+-    --md-sys-color-surface: #11131A;
+-    --md-sys-color-surface-dim: #11131A;
+-    --md-sys-color-surface-bright: #373940;
+-    --md-sys-color-surface-container-lowest: #0C0E14;
+-    --md-sys-color-surface-container-low: #191B22;
+-    --md-sys-color-surface-container: #1D2026;
+-    --md-sys-color-surface-container-high: #272A31;
+-    --md-sys-color-surface-container-highest: #32353C;
+-    --md-sys-color-on-surface: #E1E2EB;
+-    --md-sys-color-on-surface-variant: #C2C6D5;
+-    --md-sys-color-outline: #8C909E;
+-    --md-sys-color-outline-variant: #424753;
+-    --md-sys-color-inverse-surface: #E1E2EB;
+-    --md-sys-color-inverse-on-surface: #2E3037;
++    --md-sys-color-surface: #0B0E16;
++    --md-sys-color-surface-dim: #0B0E16;
++    --md-sys-color-surface-bright: #2F364B;
++    --md-sys-color-surface-container-lowest: #07090F;
++    --md-sys-color-surface-container-low: #101420;
++    --md-sys-color-surface-container: #151A28;
++    --md-sys-color-surface-container-high: #1C2233;
++    --md-sys-color-surface-container-highest: #242B3E;
++    --md-sys-color-on-surface: #EEF1FA;
++    --md-sys-color-on-surface-variant: #AEB8CF;
++    --md-sys-color-outline: #6B758E;
++    --md-sys-color-outline-variant: #273046;
++    --md-sys-color-inverse-surface: #EEF1FA;
++    --md-sys-color-inverse-on-surface: #1A1E29;
+     --md-sys-color-inverse-primary: #005BC0;
+     --md-sys-color-success: #73DC82;
+     --md-sys-color-on-success: #003912;
+@@ -162,7 +162,7 @@
+     --md-sys-color-on-warning: #502500;
+     --md-sys-color-warning-container: #713700;
+     --md-sys-color-on-warning-container: #FFDCC6;
+-    --stage-shadow-a: .7;
++    --stage-shadow-a: .75;
+   }
+ }
+ :root[data-theme="dark"] {
+@@ -173,8 +173,8 @@
+   --md-sys-color-on-primary-container: #C9D9FF;
+   --md-sys-color-secondary: #B3C6F4;
+   --md-sys-color-on-secondary: #1B3055;
+-  --md-sys-color-secondary-container: #33466D;
+-  --md-sys-color-on-secondary-container: #A1B5E2;
++  --md-sys-color-secondary-container: #24365C;
++  --md-sys-color-on-secondary-container: #D3E1FF;
+   --md-sys-color-tertiary: #FFB595;
+   --md-sys-color-on-tertiary: #571E00;
+   --md-sys-color-tertiary-container: #A33F00;
+@@ -183,20 +183,20 @@
+   --md-sys-color-on-error: #690005;
+   --md-sys-color-error-container: #93000A;
+   --md-sys-color-on-error-container: #FFDAD6;
+-  --md-sys-color-surface: #11131A;
+-  --md-sys-color-surface-dim: #11131A;
+-  --md-sys-color-surface-bright: #373940;
+-  --md-sys-color-surface-container-lowest: #0C0E14;
+-  --md-sys-color-surface-container-low: #191B22;
+-  --md-sys-color-surface-container: #1D2026;
+-  --md-sys-color-surface-container-high: #272A31;
+-  --md-sys-color-surface-container-highest: #32353C;
+-  --md-sys-color-on-surface: #E1E2EB;
+-  --md-sys-color-on-surface-variant: #C2C6D5;
+-  --md-sys-color-outline: #8C909E;
+-  --md-sys-color-outline-variant: #424753;
+-  --md-sys-color-inverse-surface: #E1E2EB;
+-  --md-sys-color-inverse-on-surface: #2E3037;
++  --md-sys-color-surface: #0B0E16;
++  --md-sys-color-surface-dim: #0B0E16;
++  --md-sys-color-surface-bright: #2F364B;
++  --md-sys-color-surface-container-lowest: #07090F;
++  --md-sys-color-surface-container-low: #101420;
++  --md-sys-color-surface-container: #151A28;
++  --md-sys-color-surface-container-high: #1C2233;
++  --md-sys-color-surface-container-highest: #242B3E;
++  --md-sys-color-on-surface: #EEF1FA;
++  --md-sys-color-on-surface-variant: #AEB8CF;
++  --md-sys-color-outline: #6B758E;
++  --md-sys-color-outline-variant: #273046;
++  --md-sys-color-inverse-surface: #EEF1FA;
++  --md-sys-color-inverse-on-surface: #1A1E29;
+   --md-sys-color-inverse-primary: #005BC0;
+   --md-sys-color-success: #73DC82;
+   --md-sys-color-on-success: #003912;
+@@ -206,7 +206,7 @@
+   --md-sys-color-on-warning: #502500;
+   --md-sys-color-warning-con
+```
+
+**File**: `website-static/index.html` (modified, +149/-95)
+```diff
+@@ -8,20 +8,24 @@
+     (function () {
+       var d = document.documentElement; d.classList.add('js');
+       try {
+-        var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('sceneview-theme');
+-        if (t === 'light' || t === 'dark') d.dataset.theme = t;
+-      } catch (e) {}
++        var q = new URLSearchParams(location.search).get('theme');
++        var s = localStorage.getItem('sceneview-theme');
++        var t = (q === 'light' || q === 'dark') ? q : (s === 'light' || s === 'dark') ? s : 'dark';
++        d.dataset.theme = t;
++      } catch (e) {
++        d.dataset.theme = 'dark';
++      }
+     })();
+   </script>
+   <!-- Site analytics: GA4 loader shared by every static page. Synchronous on purpose. -->
+   <script src="/assets/analytics.js"></script>
+   <script src="/assets/support.js" defer></script>
+-  <title>SceneView — 3D and AR for Android, web and desktop</title>
+-  <meta name="description" content="SceneView maintains declarative 3D and AR for Android (Compose), web and Compose Multiplatform desktop. SwiftUI, Flutter and React Native are end of life at 4.68.0.">
++  <title>SceneView — Declarative 3D &amp; AR for Jetpack Compose, Web &amp; Desktop</title>
++  <meta name="description" content="Declarative 3D and AR for Jetpack Compose (Filament + ARCore), Web, and Compose Multiplatform. Open source, Apache 2.0.">
+   <meta name="keywords" content="SceneView, 3D SDK, AR SDK, augmented reality, Jetpack Compose, ARCore, Filament, Android 3D, model viewer, glTF, GLB, Sceneform, Compose Multiplatform, MCP server, llms.txt">
+   <meta name="author" content="SceneView">
+   <meta name="robots" content="index, follow">
+-  <meta name="theme-color" content="#11131A" media="(prefers-color-scheme: dark)">
++  <meta name="theme-color" content="#0B0E16" media="(prefers-color-scheme: dark)">
+   <meta name="theme-color" content="#F9F9FF" media="(prefers-color-scheme: light)">
+ 
+   <link rel="canonical" href="https://sceneview.github.io/">
+@@ -38,25 +42,24 @@
+   <meta property="og:type" content="website">
+   <meta property="og:site_name" content="SceneView">
+   <meta property="og:locale" content="en_US">
+-  <meta property="og:title" content="SceneView — 3D and AR, written like UI">
+-  <meta property="og:description" content="Declarative 3D and AR for Android (Compose), web and Compose Multiplatform desktop. Open source, Apache 2.0.">
++  <meta property="og:title" content="SceneView — Declarative 3D &amp; AR, written like UI">
++  <meta property="og:description" content="Declarative 3D and AR for Jetpack Compose (Filament + ARCore), Web, and Compose Multiplatform. Open source, Apache 2.0.">
+   <meta property="og:url" content="https://sceneview.github.io/">
+-  <meta property="og:image" content="https://sceneview.github.io/og-image.png">
+-  <meta property="og:image:alt" content="SceneView — 3D and AR for Android, web and desktop">
++  <meta property="og:image" content="https://sceneview.github.io/og-2026-11.png">
++  <meta property="og:image:alt" content="SceneView — Declarative 3D &amp; AR for Jetpack Compose, Web, and Compose Multiplatform">
+   <meta property="og:image:width" content="1200">
+   <meta property="og:image:height" content="630">
+   <meta name="twitter:card" content="summary_large_image">
+-  <meta name="twitter:title" content="SceneView — 3D and AR, written like UI">
+-  <meta name="twitter:description" content="Declarative 3D and AR for Android (Compose), web and Compose Multiplatform desktop. Open source, Apache 2.0.">
+-  <meta name="twitter:image" content="https://sceneview.github.io/og-image.png">
+-  <meta name="twitter:image:alt" content="SceneView — 3D and AR for Android, web and desktop">
++  <meta name="twitter:title" content="SceneView — Declarative 3D &amp; AR, written like UI">
++  <meta name="twitter:description" content="Declarative 3D and AR for Jetpack Compose (Filament + ARCore), Web, and Compose Multiplatform. Open source, Apache 2.0.">
++  <meta name="twitter:image" content="https://sceneview.github.io/og-2026-11.png">
++  <meta name="twitter:image:alt" content="SceneView — Declarative 3D &amp; AR for Jetpack Compose, Web, and Compose Multiplatform">
+ 
+   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+ 
+-  <link rel="preload" as="image" href="assets/home/hero-smeg-toaster-sq-960.webp" imagesrcset="assets/home/hero-smeg-toaster-sq-640.webp 640w, assets/home/hero-smeg-toaster-sq-960.webp 960w" imagesizes="44vw" media="(min-width: 960px) and (min-height: 600px)" fetchpriority="high">
+-  <link rel="preload" as="image" href="assets/home/hero-smeg-toaster-wide-960.webp" imagesrcset="assets/home/hero-smeg-toaster-wide-640.webp 640w, assets/home/hero-smeg-toaster-wide-960.webp 960w" imagesizes="100vw" media="not ((min-width: 960px) and (min-height: 600px))" fetchpriority="high">
++  <link rel="preload" as="image" href="assets/home/dragon-poster
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5303** (2026-11-26): store(demo): Play What's new for the next release (@ThomasGorisse)
-- **PR #5302** (2026-11-26): store(android-demo): Play screenshots lead with the open-source SDK (@ThomasGorisse)
-- **PR #5301** (closed): feat(sceneview): auto-fit frames skinned, animated models on their clips' envelope (@ThomasGorisse)
-- **PR #5300** (2026-11-26): feat(demo): analytics no longer record purchases (@ThomasGorisse)
-- **PR #5299** (2026-11-26): fix(sceneview): warn on a ModelInstance shared by two ModelNodes; depth tag clears the height line (@ThomasGorisse)
-- **PR #5298** (2026-11-26): docs(stores): demo privacy declarations match the 4.75.0 code (@ThomasGorisse)
+- **PR #5333** (2026-11-28): docs(site): add Lascade to "Confirmed by the team" in Used in (@ThomasGorisse)
+- **PR #5332** (2026-11-28): fix(arsceneview,sceneview): park the render loop while paused instead of polling (#5330) (@ThomasGorisse)
+- **PR #5331** (2026-11-28): docs(readme): add Lascade to "Used in", confirmed by their team (@ThomasGorisse)
+- **PR #5329** (2026-11-27): release(mcp): sceneview-mcp 4.4.0 (@ThomasGorisse)
+- **PR #5312** (2026-11-27): docs(site): link 3D AR Viewer and Will It Fit in Built with SceneView (@ThomasGorisse)
+- **PR #5308** (2026-11-27): feat(mcp): show_in_space widget, polished 3D viewer, WASM-free fallback (@ThomasGorisse)
 
 ---
 
@@ -2467,55 +2827,22 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sceneview): a model load out of Java heap waits for abandoned loads, retries onc
+## X. sceneview): default scenes share one process-wide Engine
 
 **RULE**:
-When implementing operations in `.github/workflows/model-load-rotation-oom.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/5202-shared-default-engine.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6c866654`: sceneview): a model load out of Java heap waits for abandoned loads, retries once, then fails without crashing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9fbfa784`: sceneview): default scenes share one process-wide Engine. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/model-load-rotation-oom.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/5202-shared-default-engine.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-name: Model load OOM on rotation (Android 8+ emulators)
-
-# Proof for #5271 on real x86_64 emulators with a small ART heap (dalvik.vm.heapgrowthlimit),
-# which arm64 hosts cannot run for API 26-28. Not a required check: it only runs
-# when its own files change, or by hand.
-on:
-  pull_request:
-    paths:
-      - .github/workflows/model-load-rotation-oom.yml
-      - tools/model-load-rotation-oom/**
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: model-load-rotation-oom-${{ github.ref }}
-  cancel-in-progress: true
-
-env:
-  # Third-party asset from the public MAVLab report (Labs-Ascend/MAVLab). Fetched at run time, never committed.
-  DRONE_URL: https://raw.githubusercontent.com/Labs-Ascend/MAVLab/843fefe3fe58345609282ec4c548c811a44ac659/mavlab-android/app/src/main/assets/models/drone.glb
-  DRONE_BYTES: "5794580"
-
-jobs:
-  build:
-    name: Build repro APKs (4.73.0, this branch)
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup-gradle
-
-      # The root build signs every publication, mavenLocal included. A throwaway key made
-      # here, used once and never stored, lets that signin
+<!-- category: Changed -->
+- **Android scenes share one default Filament engine per process ([#5202](https://github.com/sceneview/sceneview/issues/5202)).** `rememberEngine()` now retains its default engine and EGL context between screens, even with no active scenes, avoiding Adreno KGSL context exhaustion after repeated opens. Scene resources are still released on disposal, including the internal content-root node; textures and streams deferred by the last scene are destroyed after the next scene's grace frames, never with no renderer to count them. Disposed loaders reject late resource creation. Passing either custom creator keeps a separate owned engine with the existing backend-idle teardown.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2525,7 +2852,7 @@ jobs:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6c866654` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9fbfa784` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

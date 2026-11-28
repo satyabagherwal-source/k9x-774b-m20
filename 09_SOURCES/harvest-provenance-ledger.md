@@ -14156,3 +14156,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-11-28T20:28:00.809Z |
 | `learn-github-wquguru-cicada` | `https://github.com/wquguru/cicada` | `7a1b9f93` | Multi-dimensional audit evidence | 2026-11-28T20:28:08.105Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `47a14782` | Multi-dimensional audit evidence | 2026-11-28T20:28:10.079Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-11-28T20:36:45.350Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `6cd3aacd` | Multi-dimensional audit evidence | 2026-11-28T20:36:47.982Z |
+| `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `36c69b8e` | Multi-dimensional audit evidence | 2026-11-28T20:36:52.920Z |
+| `learn-github-kubeedge-kubeedge` | `https://github.com/kubeedge/kubeedge` | `116fd32b` | Multi-dimensional audit evidence | 2026-11-28T20:36:56.268Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `871b7396` | Multi-dimensional audit evidence | 2026-11-28T20:36:59.851Z |
