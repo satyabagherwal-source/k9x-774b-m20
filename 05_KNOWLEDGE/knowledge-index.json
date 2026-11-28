@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T21:59:58.222Z",
+  "last_updated": "2026-11-28T22:09:00.986Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27298,
+  "total_items": 27308,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114513,10 +114513,10 @@
       "relative_path": "08_VERIFICATION/appwrite-appwrite-verification-protocol-empirical-defect-shield-for-appwrite-app.md",
       "title": "Verification Protocol: Empirical Defect Shield for appwrite/appwrite",
       "repository": "appwrite/appwrite",
-      "source_version": "4ba94d47",
-      "content_hash": "a09737447be714766a56d90fb4294bf92550f891cebcbb4571929e08696e8806",
+      "source_version": "5bb81892",
+      "content_hash": "0b6ee99dc1c68aa8ff7e422997f7545188fc483cb335b65f0a0797990c45c0cd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:00:15.900Z"
+      "persisted_at": "2026-11-28T22:08:46.163Z"
     },
     "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411": {
       "item_id": "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411",
@@ -114586,9 +114586,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f42965965d25aecc9799b276d63164bf34246accf032551ec33795c0bf4c09a",
+      "content_hash": "265fa8231979bf746238ca4d4e09d96b4d26fd00f6da69393911ff219f91667c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:00:22.020Z"
+      "persisted_at": "2026-11-28T22:09:00.986Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -232134,10 +232134,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "72c5fcbb",
-      "content_hash": "639ec63989df5204d61c3e3982382299c6f4fbe253a06d4def7a8e37606f1d0e",
+      "source_version": "b610bbf8",
+      "content_hash": "84ea0d3eeb7fa12782bb0223d4d324d006d6544ae8c44a1e1c12328005f1d741",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:28:17.401Z"
+      "persisted_at": "2026-11-28T22:08:55.058Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -232146,10 +232146,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "72c5fcbb",
-      "content_hash": "6c1e7c44d86d4377807317ca9ce7482b1c53858e74b0875f7e015fa51cbe485e",
+      "source_version": "b610bbf8",
+      "content_hash": "46964cc17de4a5f23708f5d383fa65b931c98f229f13d9e47b4666662c71bc21",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:28:17.607Z"
+      "persisted_at": "2026-11-28T22:08:55.280Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -257193,8 +257193,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "0d76e38a",
-      "content_hash": "7926a23d6f81649ed8572e6cb9627441759b4a7abe2b3b508d47ea62cfcfb3ea",
+      "source_version": "d25013e5",
+      "content_hash": "6a26a631eedc0479a30e791bb9a658487302e9b5e8ec60b5778183b77812780a",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -257252,6 +257252,11 @@
           "number": 10981,
           "title": "Support index DDL parsing across SQL dialects",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11158,
+          "title": "OpenTelemetry JDBC executor callback losing spans on overlapping invocations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257259,7 +257264,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T22:54:49.035Z",
+      "verified_at": "2026-11-28T22:08:53.414Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257301,10 +257306,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "ace4d4f2",
-      "content_hash": "00d1435cc0549679b9e2be2e5445f14a80b78215e7b16476770272918fff5f29",
+      "source_version": "d25013e5",
+      "content_hash": "84d728014d75c94210f5363874740107cc304b86ddeee3d78abbe7ce0fa50b9d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:44:03.193Z"
+      "persisted_at": "2026-11-28T22:08:54.223Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere",
@@ -257313,10 +257318,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "0d76e38a",
-      "content_hash": "170db92b88f1ee99df24d55d65c9b425c000fa5ddbce22b824110b7126bb70d8",
+      "source_version": "d25013e5",
+      "content_hash": "df16590a1177501369798b8424f8c0a64c0cec183f260b155db02c72ba551b5d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T22:54:50.043Z"
+      "persisted_at": "2026-11-28T22:08:54.454Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -276162,8 +276167,8 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "4ba94d47",
-      "content_hash": "4632466ee123c5dd45f8969167c3705f169165b32ea6fae2e27d968e4e8c110a",
+      "source_version": "5bb81892",
+      "content_hash": "822a5634c082debcc7579a39cc8658caf3f285fe4f55ccb9b34ba1550ec8cd09",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
@@ -276186,6 +276191,11 @@
           "number": 10718,
           "title": "make project search one request and debounce it",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11157,
+          "title": "find the retention cutoff without reading every document",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276193,7 +276203,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:00:14.408Z",
+      "verified_at": "2026-11-28T22:08:44.916Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283578,7 +283588,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "1941e63e1395ba300276ee8b758e870ad0d19ca72de29cae14c1be7149666297",
+      "content_hash": "838bfb4e0baf88cfa41563cc9826e8509514ab861efcb897b003469df6addaa6",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -283587,7 +283597,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T07:48:33.341Z",
+      "verified_at": "2026-11-28T22:08:37.210Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283604,9 +283614,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "ec189630d0635fdeb364ebd07d4a5f90d3d7b24af0d2d356de4b6cd54bb9e43b",
+      "content_hash": "f25afc241b27087d583526599bf8dc0ca42fc2ef3b234667fcd5eb8fe17b1b92",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T07:48:33.965Z"
+      "persisted_at": "2026-11-28T22:08:37.777Z"
     },
     "rule-9021": {
       "learning_id": "rule-9021",
@@ -283638,13 +283648,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0548ac9b029947591c3a88b1786b0b23541bade4d685dbd6c327e396c1b9e84",
+      "content_hash": "e6f3a1dbf56f3df87216e9d59900ded954874d5af4f4e9a9c19b115266f7264b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:50:12.163Z"
+      "persisted_at": "2026-11-28T22:08:59.626Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -291936,14 +291946,19 @@
       "slug": "asciinema-asciinema",
       "platform": "github",
       "source_url": "https://github.com/asciinema/asciinema",
-      "source_version": "e2c66002",
-      "content_hash": "c1addfd56c8ad8cfacba81a85d92e91f6bc1e1edd8a4bd864fcab3bc48d56fc9",
+      "source_version": "fcf5de00",
+      "content_hash": "46d8909cc32277fe0ac6cb2e97d523d00a3f679dd84d94e9da1c34ffed39df92",
       "dossier_path": "07_PROJECT_LEARNING/asciinema-asciinema-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/asciinema-asciinema-learnings.md",
       "promoted_rules": [
         {
           "number": 9148,
           "title": "Upgrade avt to 0.21",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11156,
+          "title": "Resume stream runs after reconnecting",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -291952,7 +291967,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-18T07:05:38.251Z",
+      "verified_at": "2026-11-28T22:08:39.506Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291994,10 +292009,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-asciinema-asciinema-technical-construction-intelligence-asciinema-asciinema-core.md",
       "title": "Technical Construction Intelligence: asciinema/asciinema Core Invariants",
       "repository": "asciinema/asciinema",
-      "source_version": "e2c66002",
-      "content_hash": "c32136bba40c74de254650bbab7fa63f9b8265804ee30a19c2105c8ba15c0c64",
+      "source_version": "fcf5de00",
+      "content_hash": "9ae7aa48d239175536495a8d382ab06ff17fdc3576e6b466ead0b262d2789a76",
       "domain_letter": "H",
-      "persisted_at": "2026-11-18T07:05:38.748Z"
+      "persisted_at": "2026-11-28T22:08:40.307Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-asciinema-asciinema": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-asciinema-asciinema",
@@ -292006,10 +292021,10 @@
       "relative_path": "08_VERIFICATION/asciinema-asciinema-verification-protocol-empirical-defect-shield-for-asciinema-.md",
       "title": "Verification Protocol: Empirical Defect Shield for asciinema/asciinema",
       "repository": "asciinema/asciinema",
-      "source_version": "e2c66002",
-      "content_hash": "496505d4f0c4d3243fc5ce5730b4b10f9ea335eac25d56a02c855887e0f9d44a",
+      "source_version": "fcf5de00",
+      "content_hash": "98b3fd011d9e486b9ce5a851c54c6f9c8257637c34db29cc122840685578fbf7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-18T07:05:38.871Z"
+      "persisted_at": "2026-11-28T22:08:40.539Z"
     },
     "learn-github-arkivanov-decompose": {
       "learning_id": "learn-github-arkivanov-decompose",
@@ -292100,9 +292115,9 @@
       "title": "Technical Construction Intelligence: asciinema-asciinema-learnings Core Invariants",
       "repository": "asciinema-asciinema-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ee737595e549e025530d4f02a4af5627d75e27cf0a0b5d7b3c6407cded9fa70",
+      "content_hash": "3a6d4359ad8e6c51e31ded8ff88d86f1ce258d6d47d732a8048241e6645110dd",
       "domain_letter": "H",
-      "persisted_at": "2026-11-18T07:05:49.449Z"
+      "persisted_at": "2026-11-28T22:08:58.870Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-asciinema-asciinema-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-asciinema-asciinema-learnings",
@@ -292112,9 +292127,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for asciinema-asciinema-learnings",
       "repository": "asciinema-asciinema-learnings",
       "source_version": "HEAD",
-      "content_hash": "481dae58464cea0dd395c7feaac0987f59204e9adcb8e19f59a9c51610b39b37",
+      "content_hash": "6855dda20bc0ed286c5a5430a6075b444c29e76efc25503a2db566dcd4b01c92",
       "domain_letter": "K",
-      "persisted_at": "2026-11-18T07:05:49.577Z"
+      "persisted_at": "2026-11-28T22:08:59.120Z"
     },
     "domain_intelligence-architecture-intelligence-arkivanov-decompose-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-arkivanov-decompose-learnings-core-invariants",
@@ -319724,10 +319739,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "4ba94d47",
-      "content_hash": "c120778a52db16ebb90ea00f49eccb4291fe54723a64e71e5b629587b44ddcbb",
-      "domain_letter": "J",
-      "persisted_at": "2026-11-26T16:00:15.657Z"
+      "source_version": "5bb81892",
+      "content_hash": "681f4aabd72bf653416d105d52a4d0a4bb391faae672c1e4dbf7424ff171ebac",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-28T22:08:45.938Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -319813,9 +319828,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "474e9e91668650ff21c1f4f0d2c3b2193a49d31c85858d4ea4e15f68a1ca1b5d",
-      "domain_letter": "J",
-      "persisted_at": "2026-11-26T16:00:21.769Z"
+      "content_hash": "a8e0dfde19a65f2ea2c836959fe845fd441947308a4e8b92fa800553b316f371",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-28T22:09:00.787Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -375451,6 +375466,132 @@
       "content_hash": "d255b7387a07f28b70a8f43dfef879861929acaef3b6b917296a9fbddfa5aec6",
       "domain_letter": "G",
       "persisted_at": "2026-11-28T21:59:55.406Z"
+    },
+    "rule-11156": {
+      "learning_id": "rule-11156",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11156,
+      "title": "Resume stream runs after reconnecting",
+      "source_url": "https://github.com/asciinema/asciinema",
+      "source_version": "fcf5de00",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:08:39.506Z"
+    },
+    "candidate_directive-resume-stream-runs-after-reconnecting": {
+      "item_id": "candidate_directive-resume-stream-runs-after-reconnecting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PTE0-resume-stream-runs-after-reconnecting.md",
+      "title": "Resume stream runs after reconnecting",
+      "repository": "asciinema-asciinema-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8195582684a4b28cbad43f8cc9e26864557e86b415f078232975eb2755eafeee",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T22:08:58.636Z"
+    },
+    "rule-11157": {
+      "learning_id": "rule-11157",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11157,
+      "title": "find the retention cutoff without reading every document",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "5bb81892",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:08:44.916Z"
+    },
+    "candidate_directive-find-the-retention-cutoff-without-reading-every-document": {
+      "item_id": "candidate_directive-find-the-retention-cutoff-without-reading-every-document",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PJ8J-find-the-retention-cutoff-without-reading-every-document.md",
+      "title": "find the retention cutoff without reading every document",
+      "repository": "appwrite/appwrite",
+      "source_version": "5bb81892",
+      "content_hash": "6efccf72ac0df8085cedfb80e8046fa9024acffae8914faa89b8151e01d9c7b4",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-28T22:08:45.479Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-appwrite-appwrite-research-knowledge-intelligence-appwrite-appwrite-core-invaria.md",
+      "title": "Research & Knowledge Intelligence: appwrite/appwrite Core Invariants",
+      "repository": "appwrite/appwrite",
+      "source_version": "5bb81892",
+      "content_hash": "51228a62ce1217a5992bf17be9c1526dc9b7efbff00b3d2edab1e4198a93504a",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-28T22:08:45.711Z"
+    },
+    "rule-11158": {
+      "learning_id": "rule-11158",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11158,
+      "title": "OpenTelemetry JDBC executor callback losing spans on overlapping invocations",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "d25013e5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:08:53.414Z"
+    },
+    "candidate_directive-opentelemetry-jdbc-executor-callback-losing-spans-on-overlapping-invocations": {
+      "item_id": "candidate_directive-opentelemetry-jdbc-executor-callback-losing-spans-on-overlapping-invocations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PPSW-opentelemetry-jdbc-executor-callback-losing-spans-on-overlapping-invocations.md",
+      "title": "OpenTelemetry JDBC executor callback losing spans on overlapping invocations",
+      "repository": "apache/shardingsphere",
+      "source_version": "d25013e5",
+      "content_hash": "258acf52ea699b09852a4114d6b49da45bbe239f61de5198029b67a0452c302a",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-28T22:08:53.988Z"
+    },
+    "candidate_directive-draft-nuc-166-cloneable-runtime-state": {
+      "item_id": "candidate_directive-draft-nuc-166-cloneable-runtime-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PQGI-draft-nuc-166-cloneable-runtime-state.md",
+      "title": "Draft NUC 166 Cloneable Runtime State",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "b610bbf8",
+      "content_hash": "9ec6a2a4ee521ed2c72af7026d61119c3f9c7a54411f1bdb224f73b310a05a8b",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T22:08:54.838Z"
+    },
+    "candidate_directive-executions-find-the-retention-cutoff-without-reading-every-document": {
+      "item_id": "candidate_directive-executions-find-the-retention-cutoff-without-reading-every-document",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PUOQ-executions-find-the-retention-cutoff-without-reading-every-document.md",
+      "title": "executions): find the retention cutoff without reading every document",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d52f2cdc7b78695e5e8f205cb8c8eae8320e0ee2d942f0242ef90cba72221d13",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-28T22:09:00.318Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-appwrite-appwrite-learnings-research-knowledge-intelligence-appwrite-appwrite-le.md",
+      "title": "Research & Knowledge Intelligence: appwrite-appwrite-learnings Core Invariants",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "28155d78f15cf2833610a127a15d1ba0731fff105b2b841d2d972b3fa01b8a32",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-28T22:09:00.545Z"
     }
   },
   "ai-builder-brain": {

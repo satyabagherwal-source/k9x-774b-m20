@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "72c5fcbb",
+    "sourceVersion": "b610bbf8",
     "license": "Apache-2.0",
-    "contentHash": "93dffa366341e787b9b829918d04fe01e26da9a6eeb3ca2678b72689d9755880",
-    "lastHarvestedAt": "2026-11-28T21:28:16.888Z",
+    "contentHash": "ccd46e9882c153a076af5332f2780d9d81d7b568c918f17ed12ba1eae0484f63",
+    "lastHarvestedAt": "2026-11-28T22:08:54.576Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3793,10 +3793,10 @@
     "repository": "asciinema/asciinema",
     "platform": "github",
     "sourceUrl": "https://github.com/asciinema/asciinema",
-    "sourceVersion": "e2c66002",
+    "sourceVersion": "fcf5de00",
     "license": "GPL-3.0",
-    "contentHash": "c1addfd56c8ad8cfacba81a85d92e91f6bc1e1edd8a4bd864fcab3bc48d56fc9",
-    "lastHarvestedAt": "2026-11-18T07:05:38.428Z",
+    "contentHash": "46d8909cc32277fe0ac6cb2e97d523d00a3f679dd84d94e9da1c34ffed39df92",
+    "lastHarvestedAt": "2026-11-28T22:08:39.802Z",
     "learningId": "learn-github-asciinema-asciinema"
   },
   "software-mansion-react-native-reanimated": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "0d76e38a",
+    "sourceVersion": "d25013e5",
     "license": "Apache-2.0",
-    "contentHash": "7926a23d6f81649ed8572e6cb9627441759b4a7abe2b3b508d47ea62cfcfb3ea",
-    "lastHarvestedAt": "2026-11-27T22:54:49.329Z",
+    "contentHash": "6a26a631eedc0479a30e791bb9a658487302e9b5e8ec60b5778183b77812780a",
+    "lastHarvestedAt": "2026-11-28T22:08:53.706Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -10323,10 +10323,10 @@
     "repository": "appwrite/appwrite",
     "platform": "github",
     "sourceUrl": "https://github.com/appwrite/appwrite",
-    "sourceVersion": "4ba94d47",
+    "sourceVersion": "5bb81892",
     "license": "BSD-3-Clause",
-    "contentHash": "4632466ee123c5dd45f8969167c3705f169165b32ea6fae2e27d968e4e8c110a",
-    "lastHarvestedAt": "2026-11-26T16:00:14.732Z",
+    "contentHash": "822a5634c082debcc7579a39cc8658caf3f285fe4f55ccb9b34ba1550ec8cd09",
+    "lastHarvestedAt": "2026-11-28T22:08:45.202Z",
     "learningId": "learn-github-appwrite-appwrite"
   },
   "expo-expo": {
@@ -10605,8 +10605,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "1941e63e1395ba300276ee8b758e870ad0d19ca72de29cae14c1be7149666297",
-    "lastHarvestedAt": "2026-11-25T07:48:33.641Z",
+    "contentHash": "838bfb4e0baf88cfa41563cc9826e8509514ab861efcb897b003469df6addaa6",
+    "lastHarvestedAt": "2026-11-28T22:08:37.526Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf"
   },
   "hf-comfy-org-fibo-2.0": {

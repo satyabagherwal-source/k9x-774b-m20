@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "ace4d4f2",
+  "source_version": "d25013e5",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T03:44:02.971Z",
+  "timestamp": "2026-11-28T22:08:53.984Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `ace4d4f2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T03:44:02.971Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `d25013e5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T22:08:53.984Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/shardingsphere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T03:44:02.029Z  
+> **Harvest Timestamp**: 2026-11-28T22:08:52.316Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20839 stars
+- **Stars / Engagement**: 20841 stars
 
 ---
 
@@ -1448,12 +1448,10 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40553** (2026-11-26): **Allow requested recommended skill availability warnings**
+- **Issue #40566** (2026-11-28): **Add SingleChannelConsumerImporterTest**
   *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > ### Summary This PR centralizes availability checks for eight recommended skills in the repository and requires using Ponytail when available through the existing implementation entry point. Missing skills produce one aggregated warning without blocking work; the existing seven skill triggers and required verification remain unchanged.  ### Result Review Result: Mergeable No blocking issues or recommended changes were found within the code-review scope.  ### Evidence  - Verified the preflight entry in `.codex/skills/code-implementation/SKILL.md:14` and Ponytail’s coding trigger in `.codex/context/cross-cutting-skills.md:40`. - Policy validation passed; 174 successful source-read traces were reused after confirming their inputs were unchanged. - Checkstyle and Spotless do not apply to these Markdown/TOML changes.  ### Coverage PR #40553, head 92dc560ce82e; all three changed files were reviewed. CI was not queried. Source-read traces do not prove future model compliance.
 
-- **Issue #40551** (2026-11-24): **Clarify standard capability reuse before adding mechanisms**
+- **Issue #40565** (2026-11-28): **Cover PipelineContextManager lifecycle**
   *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -1471,96 +1469,658 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ace4d4f2` (2026-11-26)
-**Commit Message**: Allow requested recommended skill availability warnings (#40553)
+### Incident Patch 1: `c7c6ffc2` (2026-11-28)
+**Commit Message**: Fix OpenTelemetry JDBC executor callback losing spans on overlapping invocations (#40097)
 
-* docs: allow requested recommended skill availability warnings
+* Fix OpenTelemetry JDBC executor callback losing spans on overlapping invocations
 
-* docs: share recommended skill checks and Ponytail usage
+The advice stored the started span in the single attachment slot of the
+target JDBCExecutorCallback. That instance is shared across concurrent and
+nested executions, so an overlapping invocation overwrote the slot: the
+first invocation ended the second invocation's span, its own span was
+never ended, and the error outcome of the second invocation was recorded
+on an already-ended span.
 
-**File**: `.codex/context/cross-cutting-skills.md` (modified, +20/-1)
+Track active spans in a per-thread stack instead: each invocation pushes
+its span in beforeMethod and the completion hooks pop the matching span,
+which is correct both for nested invocations on one thread and for
+overlapping invocations on several threads sharing one callback.
+
+Fixes #39765
+
+* End spans only in afterMethod to keep nested invocations isolated
+
+The agent executor calls onThrowing before the finally block calls
+afterMethod, so ending the span in both hooks made a failing nested
+invocation pop twice: its own span and the still-running outer span.
+
+Wrap the started span in a PendingSpan holding the throwable recorded
+
+**File**: `agent/plugins/tracing/type/opentelemetry/pom.xml` (modified, +6/-0)
 ```diff
-@@ -17,10 +17,29 @@
- 
- # Optional Cross-Cutting Skills
- 
--The Skills in this file are optional workflow accelerators, not prerequisites. Availability alone is not a trigger. When an optional Skill is available and its trigger below applies, prefer it and use only the smallest matching Skill set. If it is unavailable, skip the Skill itself and continue with the applicable repository gates and ordinary workflow. Do not install, create, reconstruct, or treat the absence of an optional Skill as a blocker. Mention the absence only when the user explicitly requested the Skill or it leaves a material residual risk.
-+The Skills in this file are optional workflow accelerators, not prerequisites. Availability alone is not a trigger. When an optional Skill is available and its trigger below applies, prefer it and use only the smallest matching Skill set. If it is unavailable, skip the Skill itself and continue with the applicable repository gates and ordinary workflow. Do not install, create, reconstruct, or treat the absence of an optional Skill as a blocker.
-+For read-only tasks, mention the absence only when the user explicitly requested the Skill or it leaves a material residual risk.
- 
- Skipping a Skill never waives compatibility, correctness, security, scope, verification, or completion requirements. Using a Skill never expands the frozen task scope, allowed modules or files, acceptance checklist, write or remote authority, Git authority, or tool permissions. `AGENTS.md` prevails when a Skill conflicts with it.
- 
-+## Recommended Skill Availability
-+
-+Before the first code-affecting write of each task, check every Skill listed under Task-Specific Use, including those whose triggers do not apply to the task.
-+Use the active Skill catalog's path first.
-+If the entry is omitted or unusable, check `<CODEX_HOME>/skills/<name>/SKILL.md` (default Codex home: `~/.codex`) and `~/.agents/skills/<name>/SKILL.md`.
-+Probe only these known paths without recursive scans or network access, and confirm each candidate file exists, is nonempty, and is readable.
-+
-+Read the full instructions only for available Skills whose triggers apply, and follow the task-specific rules below.
-+Combine all missing, unreadable, empty, or otherwise unloadable recommended Skills and their reasons into one warning per coding task, then continue with the existing workflow without claiming those Skills were used.
-+Do not automatically install missing Skills during this check.
-+Reuse availability and reading results within the same task unless the relevant files or installation state change.
-+This warning-and-continue fallback never downgrades a required repository policy, validation, verification, or review gate.
-+
-+## Task-Specific Use
-+
-+- Every coding task: read and apply `$ponytail` when available before the first code-affecting write.
-+  [Ponytail](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail) is installed independently; its absence follows the availability check above.
-+  Limit its guidance to the current task even if the Skill requests session-wide persistence, and preserve the repository's architecture, compatibility, validation, verification, review, and reporting requirements.
- - Implementation or review whose correctness depends on the current version of an external framework or library: use `$source-driven-development` when available. Identify the applicable version from repository dependency metadata, verify the relevant decision against authoritative primary documentation, record the source, and mark anything that cannot be verified as unverified. This verification remains required without the Skill. Do not invoke it for version-independent local logic.
- - Designing, adding, or changing a public API, SPI, extension, loading or registration contract, module boundary, externally visible interface, or cross-module type contract: use `$api-and-interface-design` when available before implementation. Apply the Architecture Change Gate in `AGENTS.md` and the contract rules in `.codex/skills/code-implementation/references/rules/artifact-removal-and-contract-impact.md` whether or not the Skill is available; using it does not authorize the change or expand the confirmed scope.
- - An unexpected test, build, runtime, or behavior failure: use `$debugging-and-error-recovery` when available. Stop unrelated implementation, preserve evidence, reproduce, localize, reduce, identify the root cause, and verify the result. Add focused regression protection only when the root cause is an in-scope production defect and the test protects meaningful owned behavior; do not add a test for an environment, infrastructure, or unrelated failure. A failure never authorizes an out-of-boundary fix or a Git write.
+@@ -71,6 +71,12 @@
+             <version>${project.version}</version>
+             <scope>test</scope>
+         </dependency>
++        <dependency>
++            <groupId>org.apache.shardingsphere</groupId>
++            <artifactId>shardingsphere-agent-core</artifactId>
++            <version>${project.version}</version>
++            <scope>test</scope>
++        </dependency>
+         
+         <dependency>
+             <groupId>io.opentelemetry</groupId>
 ```
 
-**File**: `.codex/harness/agents/policy-sources.toml` (modified, +4/-4)
+**File**: `agent/plugins/tracing/type/opentelemetry/src/main/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/OpenTelemetryTracingPluginLifecycleService.java` (modified, +6/-0)
 ```diff
-@@ -18,8 +18,8 @@ root_max_bytes = 13000
+@@ -21,6 +21,7 @@
+ import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk;
+ import org.apache.shardingsphere.agent.api.PluginConfiguration;
+ import org.apache.shardingsphere.agent.plugin.core.context.PluginContext;
++import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.advice.OpenTelemetryJDBCExecutorCallbackAdvice;
+ import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.constant.OpenTelemetryConstants;
+ import org.apache.shardingsphere.agent.spi.PluginLifecycleService;
  
- [profiles]
- root = ["agents"]
--code-write = ["agents", "code-of-conduct", "code-implementation", "coding-standards", "maven-dependencies", "java-naming", "java-types", "java-annotation-order", "java-constructors", "java-javadoc", "java-preconditions", "java-exceptions", "java-collections", "java-expressions", "java-line-wrapping", "java-testing", "defensive-code", "implementation-rules", "testing-rules", "contracts-and-removal", "non-regression", "code-verification", "change-completion"]
--test-write = ["agents", "token-efficiency", "code-of-conduct", "code-implementation", "coding-standards", "maven-dependencies", "java-naming", "java-types", "java-annotation-order", "java-constructors", "java-javadoc", "java-preconditions", "java-exceptions", "java-collections", "java-expressions", "java-line-wrapping", "java-testing", "defensive-code", "implementation-rules", "testing-rules", "contracts-and-removal", "non-regression", "code-verification", "change-completion"]
-+code-write = ["agents", "code-of-conduct", "code-implementation", "cross-cutting-skills", "coding-standards", "maven-dependencies", "java-naming", "java-types", "java-annotation-order", "java-constructors", "java-javadoc", "java-preconditions", "java-exceptions", "java-collections", "java-expressions", "java-line-wrapping", "java-testing", "defensive-code", "implementation-rules", "testing-rules", "contracts-and-removal", "non-regression", "code-verification", "change-completion"]
-+test-write = ["agents", "token-efficiency", "code-of-conduct", "code-implementation", "cross-cutting-skills", "coding-standards", "maven-dependencies", "java-naming", "java-types", "java-annotation-order", "java-constructors", "java-javadoc", "java-preconditions", "java-exceptions", "java-collections", "java-expressions", "java-line-wrapping", "java-testing", "defensive-code", "implementation-rules", "testing-rules", "contracts-and-removal", "non-regression", "code-verification", "change-completion"]
- code-review = ["agents", "code-of-conduct", "coding-standards", "maven-dependencies", "java-naming", "java-types", "java-annotation-order", "java-constructors", "java-javadoc", "java-preconditions", "java-exceptions", "java-collections", "java-expressions", "java-line-wrapping", "java-testing", "defensive-code", "implementation-rules", "testing-rules", "contracts-and-removal", "non-regression", "code-verification"]
- code-analysis = ["agents", "implementation-rules"]
- code-design = ["agents", "implementation-rules", "java-collections", "testing-rules", "contracts-and-removal", "cross-cutting-skills"]
-@@ -29,7 +29,7 @@ command-execution = ["agents", "token-efficiency", "docker-resources", "code-ver
- cross-cutting = ["agents", "cross-cutting-skills"]
- documentation = ["agents", "documentation-wording", "change-completion", "review-pr", "review-pr-coordination"]
- analyze-issue = ["agents", "analyze-issue", "analyze-issue-output"]
--gen-ut = ["agents", "code-of-conduct", "code-implementation", "coding-standards", "maven-dependencies", "java-naming", "java-types", "java-annotation-order", "java-constructors", "java-javadoc", "java-preconditions", "java-exceptions", "java-collections", "java-expressions", "java-line-wrapping", "java-testing", "defensive-code", "implementation-rules", "testing-rules", "contracts-and-removal", "non-regression", "code-verification", "gen-ut", "gen-ut-verification", "change-completion"]
-+gen-ut = ["agents", "code-of-conduct", "code-implementation", "cross-cutting-skills", "coding-standards", "maven-dependencies", "java-naming", "java-types", "java-annotation-order", "java-constructors", "java-javadoc", "java-preconditions", "java-exceptions", "java-collections", "java-expressions", "java-line-wrapping", "java-testing", "defensive-code", "implementation-rules", "testing-rules", "contracts-and-removal", "non-regression", "code-verification", "gen-ut", "gen-ut-verification", "change-completion"]
- review-pr = ["agents", "code-of-conduct", "coding-standards", "maven-dependencies", "java-naming", "java-types", "java-annotation-order", "java-constructors", "java-javadoc", "java-preconditions", "java-exceptions", "java-collections", "java-expressions", "java-line-wrapping", "java-testing", "defensive-code", "implementation-rules", "testing-rules", "contracts-and-removal", "non-regression", "code-verification", "review-pr", "review-pr-coordination", "review-pr-evidence", "review-pr-high-risk", "review-pr-sql-parser", "review-pr-corrections"]
- policy-maintenance = ["agents", "policy-maintenance", "semantic-verification", "policy-source-manifest"]
- 
-@@ -178,7 +178,7 @@ id = "code-implementation"
- path = ".codex/skills/code-implementation/SKILL.md"
- kind = "skill"
- semantic = true
--references = ["AGENTS.md", ".codex/context/change-completion.md", ".codex/skills/coding-standards/SKILL.md", ".codex/skills/code-implementation/references/rules/implementation.md", ".codex/skills/code-implementation/references/rules/testing.md"
+@@ -46,4 +47,9 @@ private void setSystemProperty(final String key, final String value) {
+     public String getType() {
+         return "OpenTelemetry";
+     }
++    
++    @Override
++    public void close() {
++        OpenTelemetryJDBCExecutorCallbackAdvice.endAllPendingSpans();
++    }
+ }
 ```
 
-**File**: `.codex/skills/code-implementation/SKILL.md` (modified, +1/-0)
+**File**: `agent/plugins/tracing/type/opentelemetry/src/main/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/advice/OpenTelemetryJDBCExecutorCallbackAdvice.java` (modified, +90/-8)
 ```diff
-@@ -11,6 +11,7 @@ description: "Implement, fix, refactor, or remove repository code under required
+@@ -23,23 +23,60 @@
+ import io.opentelemetry.api.trace.StatusCode;
+ import io.opentelemetry.api.trace.Tracer;
+ import io.opentelemetry.context.Context;
++import lombok.Getter;
++import lombok.RequiredArgsConstructor;
++import lombok.Setter;
+ import org.apache.shardingsphere.agent.api.advice.TargetAdviceMethod;
+ import org.apache.shardingsphere.agent.api.advice.TargetAdviceObject;
+ import org.apache.shardingsphere.agent.plugin.tracing.core.advice.TracingJDBCExecutorCallbackAdvice;
+ import org.apache.shardingsphere.agent.plugin.tracing.core.constant.AttributeConstants;
+ import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.constant.OpenTelemetryConstants;
+ import org.apache.shardingsphere.database.connector.core.jdbcurl.parser.ConnectionProperties;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
++import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutionUnit;
  
- Read every selected reference through EOF before relying on it. Do not substitute catalog metadata, a summary, another Skill, or ordinary coding judgment for a required repository source.
++import java.util.Map;
++import java.util.Map.Entry;
++import java.util.concurrent.ConcurrentHashMap;
++
+ /**
+  * OpenTelemetry JDBC executor callback advice executor.
+  */
+ public final class OpenTelemetryJDBCExecutorCallbackAdvice extends TracingJDBCExecutorCallbackAdvice<Span> {
+     
++    /**
++     * Spans that have been started but not completed yet, keyed by the execution unit of their own invocation.
++     */
++    private static final Map<JDBCExecutionUnit, PendingSpan> PENDING_SPANS = new ConcurrentHashMap<>();
++    
++    /**
++     * Number of spans that the current thread has started but not completed yet.
++     */
++    private static final ThreadLocal<Integer> PENDING_SPAN_COUNT = new ThreadLocal<>();
++    
++    /**
++     * Keeps the completion hooks of a pending invocation runnable while the plugin is disabled.
++     *
++     * @return true when the plugin is enabled or the current thread owns a pending span
++     */
++    @Override
++    @HighFrequencyInvocation
++    public boolean isPluginEnabled() {
++        return super.isPluginEnabled() || getPendingSpanCount() > 0;
++    }
++    
++    private static int getPendingSpanCount() {
++        Integer result = PENDING_SPAN_COUNT.get();
++        return null == result ? 0 : result;
++    }
++    
+     @Override
+     protected void recordExecuteInfo(final Span parentSpan, final TargetAdviceObject target, final JDBCExecutionUnit executionUnit, final boolean isTrunkThread,
+                                      final ConnectionProperties connectionProps, final DatabaseType databaseType) {
++        if (!super.isPluginEnabled()) {
++            return;
++        }
+         Tracer tracer = GlobalOpenTelemetry.getTracer(OpenTelemetryConstants.TRACER_NAME);
+         SpanBuilder spanBuilder = tracer.spanBuilder(OPERATION_NAME);
+         if (null != parentSpan) {
+@@ -53,24 +90,69 @@ protected void recordExecuteInfo(final Span parentSpan, final TargetAdviceObject
+                 .setAttribute(AttributeConstants.DB_STATEMENT, executionUnit.getExecutionUnit().getSqlUnit().getSql())
+                 .setAttribute(AttributeConstants.DB_BIND_VARIABLES, executionUnit.getExecutionUnit().getSqlUnit().getParameters().toString())
+                 .setAttribute(AttributeConstants.SPAN_KIND, AttributeConstants.SPAN_KIND_CLIENT);
+-        target.setAttachment(spanBuilder.startSpan());
++        PENDING_SPANS.put(executionUnit, new PendingSpan(spanBuilder.startSpan()));
++        PENDING_SPAN_COUNT.set(getPendingSpanCount() + 1);
+     }
+     
+     @Override
+     public void afterMethod(final TargetAdviceObject target, final TargetAdviceMethod method, final Object[] args, final Object result, final String pluginType) {
+-        Span span = (Span) target.getAttachment();
+-        if (null != span) {
++        PendingSpan pending = PENDING_SPANS.remove((JDBCExecutionUnit) args[0]);
++        if (null != pending) {
++            decreasePendingSpanCount();
++            endSpan(pending);
++        }
++    }
++    
++    private static void decreasePendingSpanCount() {
++        int count = getPendingSpanCount() - 1;
++        if (count > 0) {
++            PENDING_SPAN_COUNT.set(count);
++        } else {
++            PENDING_SPAN_COUNT.remove();
++        }
++    }
++    
++    private static void endSpan(final PendingSpan pending) {
++        Span span = pending.getSpan();
++        if (null != pending.getThrowable()) {
++            span.setStatus(StatusCode.ERROR).recordException(pending.getThrowable());
++        } else {
+             span.setStatus(StatusCode.OK);
+-            span.end();
+         }
++        span.end();
+     }
+     
+     @Override
+     public void onThrowing(final TargetAdviceObject target, final TargetAdviceMethod method, final Object[] args, final Throwable throwable, final String pluginType) {
+-        Span span = (Span) target.getAttachment();
+-        if (null != span) {
+-            span.setStatus(StatusCode.ERROR).recordException(throwable);
+-            span.end();
++        Pendi
+```
+
+**File**: `agent/plugins/tracing/type/opentelemetry/src/test/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/advice/OpenTelemetryJDBCExecutorCallbackAdviceTest.java` (modified, +212/-10)
+```diff
+@@ -30,34 +30,50 @@
+ import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
+ import lombok.SneakyThrows;
+ import org.apache.shardingsphere.agent.api.advice.TargetAdviceObject;
++import org.apache.shardingsphere.agent.core.advisor.executor.type.InstanceMethodAdviceExecutor;
++import org.apache.shardingsphere.agent.plugin.core.context.PluginContext;
++import org.apache.shardingsphere.agent.plugin.core.context.ShardingSphereDataSourceContext;
++import org.apache.shardingsphere.agent.plugin.core.holder.ShardingSphereDataSourceContextHolder;
+ import org.apache.shardingsphere.agent.plugin.tracing.core.RootSpanContext;
+ import org.apache.shardingsphere.agent.plugin.tracing.core.constant.AttributeConstants;
++import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.OpenTelemetryTracingPluginLifecycleService;
+ import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.constant.OpenTelemetryConstants;
+ import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.fixture.JDBCExecutorCallbackFixture;
+ import org.apache.shardingsphere.database.connector.core.jdbcurl.parser.ConnectionProperties;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
++import org.apache.shardingsphere.infra.config.props.ConfigurationPropertyKey;
+ import org.apache.shardingsphere.infra.executor.sql.context.ExecutionUnit;
+ import org.apache.shardingsphere.infra.executor.sql.context.SQLUnit;
+ import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutionUnit;
+ import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutorCallback;
+ import org.apache.shardingsphere.infra.metadata.database.resource.ResourceMetaData;
+ import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
++import org.apache.shardingsphere.mode.manager.ContextManager;
+ import org.apache.shardingsphere.sql.parser.statement.core.statement.type.dml.SelectStatement;
+ import org.junit.jupiter.api.AfterEach;
+ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.internal.configuration.plugins.Plugins;
  
-+- Before the first code-affecting write, read `.codex/context/cross-cutting-skills.md` through EOF and complete its recommended Skill availability check.
- - For every code-affecting write, read `.codex/skills/code-implementation/references/rules/implementation.md`.
- - Before loading the testing rules, use these routing facts: for Maven source trees only `src/main/**` may be the subject of added or updated tests; a change confined to `src/test/**` requires no additional coverage; and a script, configuration, policy, or harness change needs tests only when an existing focused test mechanism protects its behavior. Read `.codex/skills/code-implementation/references/rules/testing.md` before assessing test scenarios for changed `src/main/**` behavior, satisfying requested test or coverage work, or creating or changing a test.
- - Read `.codex/skills/code-implementation/references/rules/artifact-removal-and-contract-impact.md` before removing or replacing an owner, classifying an artifact as unused or removable, changing a public or externally visible contract, or modifying an affected snapshot, golden file, registration, loading path, or workflow filter.
+ import java.io.IOException;
++import java.lang.reflect.Method;
+ import java.sql.Connection;
+ import java.sql.DatabaseMetaData;
+ import java.sql.SQLException;
+ import java.sql.Statement;
++import java.util.Collection;
+ import java.util.Collections;
+-import java.util.List;
++import java.util.Map;
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicReference;
+ 
+ import static org.hamcrest.MatcherAssert.assertThat;
+ import static org.hamcrest.Matchers.is;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertNull;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.when;
+@@ -80,8 +96,12 @@ class OpenTelemetryJDBCExecutorCallbackAdviceTest {
+     
+     private JDBCExecutionUnit executionUnit;
+     
++    private boolean originalEnhancedForProxy;
++    
+     @BeforeEach
+     void setup() {
++        originalEnhancedForProxy = PluginContext.getInstance().isEnhancedForProxy();
++        PluginContext.getInstance().setEnhancedForProxy(false);
+         SdkTracerProvider tracerProvider = SdkTracerProvider.builder().addSpanProcessor(SimpleSpanProcessor.create(testExporter)).build();
+         OpenTelemetrySdk.builder().setTracerProvider(tracerProvider).buildAndRegisterGlobal().getTracer(OpenTelemetryConstants.TRACER_NAME);
+         parentSpan = GlobalOpenTelemetry.getTracer(OpenTelemetryConstants.TRACER_NAME).spanBuilder("parent").startSpan();
+@@ -110,19 +130,22 @@ private void prepare() {
+     
+     @AfterEach
+     void clean() {
++        OpenTelemetryJDBCExecutorCallbackAdvice.endAllPendingSpans();
+         GlobalOpenTelemetry.resetForTest();
+         parentSpan.end();
+         testExporter.reset();
++        ShardingSphereDataSourceContextHolder.getShardingSphereDataSourceContexts().clear();
++        PluginContext.getInstance().setEnhancedForProxy(originalEnhancedForProxy);
+     }
+     
+     @Test
+     void assertMethod() {
+         OpenTelemetryJDBCExecutorCallbackAdvice advice = new OpenTelemetryJDBCExecutorCallbackAdvice();
+         advice.beforeMethod(targetObject, null, new Object[]{executionUnit, false}, "OpenTelemetry");
+         advice.afterMethod(targetObject, null, new Object[]{executionUnit, false}, null, "OpenTelemetry");
+-        List<SpanData> spanItems = testExporter.getFinishedSpanItems();
+-        assertCommonData(spanItems, parentSpan.getSpanContext().getSpanId());
+-        assertThat(spanItems.iterator().next().getStatus().getStatusCode(), is(StatusCode.OK));
++        Collection<SpanData> actualSpanItems = testExporter.getFinishedSpanItems();
++        assertCommonData(actualSpanItems, paren
+```
+
+---
+
+### Incident Patch 2: `cc5decf6` (2026-11-28)
+**Commit Message**: Fix DistSQL SET DIST VARIABLE for boolean properties with 1/0 (#25389) (#40544)
+
+Boolean properties previously fell back to Boolean.valueOf(value), so values
+such as 1 or 0 were silently converted to false instead of being honored or
+rejected. Parse them explicitly as TRUE/FALSE/1/0 case-insensitively and reject
+any other value with InvalidVariableValueException. Non-boolean properties are
+untouched.
+
+Add unit tests for the enabled/disabled numeric values and for invalid values,
+and document the accepted boolean literals in EN/CN user manual.
+
+**File**: `docs/document/content/user-manual/distsql/syntax/ral/set-dist-variable.cn.md` (modified, +2/-0)
+```diff
+@@ -34,6 +34,8 @@ variableValue ::=
+ 
+ - `agent_plugins_enabled` 用于设置 `agent` 插件的启用状态，默认值为 `TRUE`
+ 
++- 布尔类型属性支持 `TRUE`、`FALSE`、`1`、`0`（大小写不敏感），其他取值将被拒绝
++
+ ### 示例
+ 
+ - 设置 ShardingSphere 属性配置
+```
+
+**File**: `docs/document/content/user-manual/distsql/syntax/ral/set-dist-variable.en.md` (modified, +2/-0)
+```diff
+@@ -35,6 +35,8 @@ variableValue ::=
+ 
+ - `agent_plugins_enabled` is used to set the `agent` plugin status. Its default value is `TRUE`.
+ 
++- Boolean properties accept `TRUE`, `FALSE`, `1` and `0` in any case; any other value is rejected.
++
+ ### Example
+ 
+ - Set a ShardingSphere property
+```
+
+**File**: `infra/distsql-handler/src/main/java/org/apache/shardingsphere/distsql/handler/executor/variable/SetDistVariableExecutor.java` (modified, +15/-0)
+```diff
+@@ -68,6 +68,9 @@ private void handleConfigurationProperty(final ContextManager contextManager, fi
+     }
+     
+     private Object getValue(final TypedPropertyKey propertyKey, final String value) {
++        if (isBooleanType(propertyKey.getType())) {
++            return parseBooleanValue(value);
++        }
+         try {
+             Object propertyValue = new TypedPropertyValue(propertyKey, value).getValue();
+             checkProxyMetaDataCollectorCron(propertyKey, value);
+@@ -80,6 +83,18 @@ private Object getValue(final TypedPropertyKey propertyKey, final String value)
+         }
+     }
+     
++    private boolean isBooleanType(final Class<?> propertyType) {
++        return boolean.class == propertyType || Boolean.class == propertyType;
++    }
++    
++    private boolean parseBooleanValue(final String value) {
++        if ("1".equals(value) || "true".equalsIgnoreCase(value)) {
++            return true;
++        }
++        ShardingSpherePreconditions.checkState("0".equals(value) || "false".equalsIgnoreCase(value), () -> new InvalidVariableValueException(value));
++        return false;
++    }
++    
+     private void checkProxyMetaDataCollectorCron(final TypedPropertyKey propertyKey, final String value) {
+         if (TemporaryConfigurationPropertyKey.PROXY_META_DATA_COLLECTOR_CRON == propertyKey) {
+             ShardingSpherePreconditions.checkState(!Strings.isNullOrEmpty(value) && CronExpression.isValidExpression(value), () -> new InvalidVariableValueException(value));
+```
+
+**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/handler/distsql/ral/updatable/variable/SetDistVariableExecutorTest.java` (modified, +11/-2)
+```diff
+@@ -50,6 +50,7 @@
+ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.Mockito.mock;
+ 
+ class SetDistVariableExecutorTest {
+@@ -77,7 +78,13 @@ private static Stream<Arguments> assertExecuteUpdateSuccessArguments() {
+                                 .getProperty("proxy-frontend-database-protocol-type"), is("FIXTURE"))),
+                 Arguments.of("valid cron property", new SetDistVariableStatement("proxy_meta_data_collector_cron", "0 0/5 * * * ?"),
+                         (Consumer<ContextManager>) contextManager -> assertThat(contextManager.getMetaDataContexts().getMetaData().getTemporaryProps().getProps()
+-                                .getProperty("proxy-meta-data-collector-cron"), is("0 0/5 * * * ?"))));
++                                .getProperty("proxy-meta-data-collector-cron"), is("0 0/5 * * * ?"))),
++                Arguments.of("boolean property with numeric enabled value", new SetDistVariableStatement("sql_show", "1"),
++                        (Consumer<ContextManager>) contextManager -> assertTrue(
++                                (Boolean) contextManager.getMetaDataContexts().getMetaData().getProps().getValue(ConfigurationPropertyKey.SQL_SHOW))),
++                Arguments.of("boolean property with numeric disabled value", new SetDistVariableStatement("agent_plugins_enabled", "0"),
++                        (Consumer<ContextManager>) contextManager -> assertFalse(
++                                (Boolean) contextManager.getMetaDataContexts().getMetaData().getProps().getValue(ConfigurationPropertyKey.AGENT_PLUGINS_ENABLED))));
+     }
+     
+     @ParameterizedTest(name = "{0}")
+@@ -100,6 +107,8 @@ private static Stream<Arguments> assertExecuteUpdateFailureArguments() {
+                 Arguments.of("unsupported variable", new SetDistVariableStatement("unknown", "1"), UnsupportedVariableException.class),
+                 Arguments.of("invalid numeric value", new SetDistVariableStatement("proxy_frontend_flush_threshold", "invalid"), InvalidVariableValueException.class),
+                 Arguments.of("invalid cron expression", new SetDistVariableStatement("proxy_meta_data_collector_cron", "invalid"), InvalidVariableValueException.class),
+-                Arguments.of("empty cron expression", new SetDistVariableStatement("proxy_meta_data_collector_cron", ""), InvalidVariableValueException.class));
++                Arguments.of("empty cron expression", new SetDistVariableStatement("proxy_meta_data_collector_cron", ""), InvalidVariableValueException.class),
++                Arguments.of("invalid boolean value", new SetDistVariableStatement("sql_show", "invalid"), InvalidVariableValueException.class),
++                Arguments.of("unsupported boolean value", new SetDistVariableStatement("sql_show", "2"), InvalidVariableValueException.class));
+     }
+ }
+```
+
+---
+
+### Incident Patch 3: `7cd1c610` (2026-11-28)
+**Commit Message**: Fix Firebird Proxy rejecting op_connect and op_attach split across socket reads (#40502)
+
+* Fix Firebird Proxy rejecting op_connect and op_attach split across socket reads
+
+* Allow pending Firebird packets to resume with fragments shorter than the header
+
+**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/codec/FirebirdPacketCodecEngine.java` (modified, +2/-2)
+```diff
+@@ -61,7 +61,7 @@ public final class FirebirdPacketCodecEngine implements DatabasePacketCodecEngin
+     
+     @Override
+     public boolean isValidHeader(final int readableBytes) {
+-        return readableBytes >= MESSAGE_TYPE_LENGTH;
++        return !pendingMessages.isEmpty() || readableBytes >= MESSAGE_TYPE_LENGTH;
+     }
+     
+     @Override
+@@ -126,7 +126,7 @@ private ByteBuf mergePendingMessages(final ChannelHandlerContext context, final
+     private void processPackets(final ChannelHandlerContext context, final ByteBuf buffer, final List<Object> out) {
+         Charset charset = context.channel().attr(CommonConstants.CHARSET_ATTRIBUTE_KEY).get();
+         while (buffer.isReadable()) {
+-            if (!isValidHeader(buffer.readableBytes())) {
++            if (buffer.readableBytes() < MESSAGE_TYPE_LENGTH) {
+                 pendingMessages.add(buffer.readRetainedSlice(buffer.readableBytes()));
+                 return;
+             }
+```
+
+**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/packet/command/FirebirdCommandPacketFactory.java` (modified, +6/-0)
+```diff
+@@ -47,6 +47,8 @@
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.query.transaction.FirebirdCommitTransactionPacket;
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.query.transaction.FirebirdRollbackTransactionPacket;
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.query.transaction.FirebirdStartTransactionPacket;
++import org.apache.shardingsphere.database.protocol.firebird.packet.handshake.FirebirdAttachPacket;
++import org.apache.shardingsphere.database.protocol.firebird.packet.handshake.FirebirdConnectPacket;
+ import org.apache.shardingsphere.database.protocol.firebird.payload.FirebirdPacketPayload;
+ 
+ /**
+@@ -136,6 +138,10 @@ public static FirebirdCommandPacket newInstance(final FirebirdCommandPacketType
+      */
+     public static int getExpectedLength(final FirebirdCommandPacketType commandPacketType, final FirebirdPacketPayload payload, final FirebirdProtocolVersion protocolVersion, final int connectionId) {
+         switch (commandPacketType) {
++            case CONNECT:
++                return FirebirdConnectPacket.getLength(payload);
++            case ATTACH:
++                return FirebirdAttachPacket.getLength(payload);
+             case INFO_DATABASE:
+             case INFO_SQL:
+             case INFO_BLOB:
+```
+
+**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdAttachPacket.java` (modified, +12/-0)
+```diff
+@@ -60,4 +60,16 @@ public String getEncPassword() {
+     @Override
+     protected void write(final FirebirdPacketPayload payload) {
+     }
++    
++    /**
++     * Get length of packet.
++     *
++     * @param payload Firebird packet payload
++     * @return length of packet
++     */
++    public static int getLength(final FirebirdPacketPayload payload) {
++        int length = 8;
++        length += payload.getBufferLength(length);
++        return length + payload.getBufferLength(length);
++    }
+ }
+```
+
+**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdConnectPacket.java` (modified, +17/-0)
+```diff
+@@ -41,6 +41,8 @@
+ @Getter
+ public final class FirebirdConnectPacket extends FirebirdPacket {
+     
++    private static final int PROTOCOL_LENGTH = 20;
++    
+     private final FirebirdCommandPacketType opCode;
+     
+     private final int connectVersion;
+@@ -118,4 +120,19 @@ public FirebirdAuthenticationMethod getPlugin() {
+     @Override
+     protected void write(final FirebirdPacketPayload payload) {
+     }
++    
++    /**
++     * Get length of packet.
++     *
++     * @param payload Firebird packet payload
++     * @return length of packet
++     */
++    public static int getLength(final FirebirdPacketPayload payload) {
++        int length = 16;
++        length += payload.getBufferLength(length);
++        int protocolsCount = payload.getByteBuf().getInt(length);
++        length += 4;
++        length += payload.getBufferLength(length);
++        return length + protocolsCount * PROTOCOL_LENGTH;
++    }
+ }
+```
+
+**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/codec/FirebirdPacketCodecEngineTest.java` (modified, +65/-0)
+```diff
+@@ -26,7 +26,9 @@
+ import lombok.SneakyThrows;
+ import org.apache.shardingsphere.database.protocol.codec.PacketCodec;
+ import org.apache.shardingsphere.database.protocol.constant.CommonConstants;
++import org.apache.shardingsphere.database.protocol.firebird.constant.FirebirdArchType;
+ import org.apache.shardingsphere.database.protocol.firebird.constant.FirebirdConstant;
++import org.apache.shardingsphere.database.protocol.firebird.constant.buffer.type.FirebirdDatabaseParameterBufferType;
+ import org.apache.shardingsphere.database.protocol.firebird.constant.protocol.FirebirdProtocolVersion;
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.FirebirdCommandPacketFactory;
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.FirebirdCommandPacketType;
+@@ -110,6 +112,12 @@ void assertIsValidHeader(final String name, final int readableBytes, final boole
+         assertThat(codecEngine.isValidHeader(readableBytes), is(expectedValid));
+     }
+     
++    @Test
++    void assertIsValidHeaderWithPendingMessages() {
++        getPendingMessages().add(Unpooled.wrappedBuffer(new byte[]{1, 2}));
++        assertTrue(codecEngine.isValidHeader(1));
++    }
++    
+     @ParameterizedTest(name = "{0}")
+     @MethodSource("fixedLengthCommandCases")
+     void assertDecodeFixedLengthCommand(final String name, final FirebirdCommandPacketType commandType, final int packetLength, final int packetCount) {
+@@ -211,6 +219,22 @@ void assertDecodeWithExpectedLengthException() {
+         assertThat(getPendingMessages().size(), is(1));
+     }
+     
++    @Test
++    void assertDecodeConnectSplitAcrossReads() {
++        ByteBuf connect = createConnectPacket();
++        int expectedLength = connect.readableBytes();
++        List<Object> firstOut = new LinkedList<>();
++        codecEngine.decode(context, connect.readRetainedSlice(16), firstOut);
++        assertTrue(firstOut.isEmpty());
++        assertThat(getPendingPacketType(), is(FirebirdCommandPacketType.CONNECT));
++        List<Object> secondOut = new LinkedList<>();
++        codecEngine.decode(context, connect.readRetainedSlice(connect.readableBytes()), secondOut);
++        assertThat(secondOut.size(), is(1));
++        assertThat(((ByteBuf) secondOut.get(0)).readableBytes(), is(expectedLength));
++        assertNull(getPendingPacketType());
++        assertTrue(getPendingMessages().isEmpty());
++    }
++    
+     @Test
+     void assertDecodeWithProcessPacketsExceptionAndNoPendingMessages() {
+         when(context.channel().attr(CommonConstants.CHARSET_ATTRIBUTE_KEY).get()).thenThrow(IllegalStateException.class);
+@@ -290,6 +314,22 @@ void assertDecodeValidPacketFollowedByInvalidDiscardsValidPacket() {
+         encodedError.release();
+     }
+     
++    @ParameterizedTest(name = "{0}")
++    @MethodSource("shortLastFragmentCases")
++    void assertDecodeHandshakeWithShortLastFragmentThroughPacketCodec(final String name, final ByteBuf packet, final int lastFragmentLength) {
++        EmbeddedChannel channel = new EmbeddedChannel(new PacketCodec(new FirebirdPacketCodecEngine()));
++        channel.attr(FirebirdConstant.CURRENT_CONNECTION).set(BATCH_CONNECTION_ID);
++        int expectedLength = packet.readableBytes();
++        channel.writeInbound(packet.readRetainedSlice(expectedLength - lastFragmentLength));
++        assertNull(channel.readInbound());
++        channel.writeInbound(packet.readRetainedSlice(lastFragmentLength));
++        ByteBuf actual = channel.readInbound();
++        assertThat(actual.readableBytes(), is(expectedLength));
++        assertThat(actual.getInt(0), is(packet.getInt(0)));
++        assertNull(channel.readInbound());
++        actual.release();
++    }
++    
+     @Test
+     void assertCreatePacketPayload() {
+         ByteBuf byteBuf = mock(ByteBuf.class);
+@@ -597,6 +637,23 @@ private ByteBuf createCommandPacket(final FirebirdCommandPacketType commandType,
+         return result;
+     }
+     
++    private static ByteBuf createConnectPacket() {
++        ByteBuf result = Unpooled.buffer();
++        result.writeInt(FirebirdCommandPacketType.CONNECT.getValue()).writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(3).writeInt(FirebirdArchType.ARCH_GENERIC.getCode());
++        result.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        result.writeInt(1).writeInt(0);
++        result.writeInt(FirebirdProtocolVersion.PROTOCOL_VERSION13.getCode()).writeInt(FirebirdArchType.ARCH_GENERIC.getCode()).writeInt(0).writeInt(5).writeInt(2);
++        return result;
++    }
++    
++    private static ByteBuf createAttachPacket() {
++        ByteBuf result = Unpooled.buffer();
++        result.writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(0);
++        result.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        result.writeInt(5).writeByte(1).writeByte(FirebirdDatabaseParameterBufferType.LC_CTYPE.getCode()).writeByte(2).writeBytes("ok".getBytes(StandardCharset
+```
+
+**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/packet/command/FirebirdCommandPacketFactoryTest.java` (modified, +2/-0)
+```diff
+@@ -115,6 +115,8 @@ private static Stream<Arguments> newInstanceArguments() {
+     
+     private static Stream<Arguments> expectedLengthArguments() {
+         return Stream.of(
++                Arguments.of("connect", FirebirdCommandPacketType.CONNECT, 20),
++                Arguments.of("attach", FirebirdCommandPacketType.ATTACH, 8),
+                 Arguments.of("info_database", FirebirdCommandPacketType.INFO_DATABASE, 16),
+                 Arguments.of("info_blob", FirebirdCommandPacketType.INFO_BLOB, 16),
+                 Arguments.of("info_sql", FirebirdCommandPacketType.INFO_SQL, 16),
+```
+
+**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdAttachPacketTest.java` (modified, +11/-0)
+```diff
+@@ -18,7 +18,9 @@
+ package org.apache.shardingsphere.database.protocol.firebird.packet.handshake;
+ 
+ import io.netty.buffer.ByteBuf;
++import io.netty.buffer.Unpooled;
+ import org.apache.shardingsphere.database.protocol.firebird.constant.buffer.type.FirebirdDatabaseParameterBufferType;
++import org.apache.shardingsphere.database.protocol.firebird.packet.command.FirebirdCommandPacketType;
+ import org.apache.shardingsphere.database.protocol.firebird.payload.FirebirdPacketPayload;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.extension.ExtendWith;
+@@ -72,6 +74,15 @@ void assertWrite() {
+         assertDoesNotThrow(() -> createPacket().write(payload));
+     }
+     
++    @Test
++    void assertGetLength() {
++        ByteBuf packet = Unpooled.buffer();
++        packet.writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(0);
++        packet.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        packet.writeInt(5).writeByte(1).writeByte(FirebirdDatabaseParameterBufferType.LC_CTYPE.getCode()).writeByte(2).writeBytes("ok".getBytes(StandardCharsets.US_ASCII)).writeZero(3);
++        assertThat(FirebirdAttachPacket.getLength(new FirebirdPacketPayload(packet, StandardCharsets.UTF_8)), is(packet.readableBytes()));
++    }
++    
+     private FirebirdAttachPacket createPacket() {
+         when(payload.readInt4()).thenReturn(100);
+         when(payload.readString()).thenReturn("db");
+```
+
+**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdConnectPacketTest.java` (modified, +12/-0)
+```diff
+@@ -110,6 +110,18 @@ void assertWrite() {
+         assertDoesNotThrow(() -> createPacketWithoutSpecificData().write(payload));
+     }
+     
++    @Test
++    void assertGetLength() {
++        ByteBuf packet = Unpooled.buffer();
++        packet.writeInt(FirebirdCommandPacketType.CONNECT.getValue()).writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(3).writeInt(FirebirdArchType.ARCH_GENERIC.getCode());
++        packet.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        packet.writeInt(2);
++        packet.writeInt(10).writeByte(FirebirdUserDataType.CNCT_LOGIN.getCode()).writeByte(8).writeBytes("foo_user".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        packet.writeInt(FirebirdProtocolVersion.PROTOCOL_VERSION13.getCode()).writeInt(FirebirdArchType.ARCH_GENERIC.getCode()).writeInt(0).writeInt(5).writeInt(2);
++        packet.writeInt(FirebirdProtocolVersion.PROTOCOL_VERSION10.getCode()).writeInt(FirebirdArchType.ARCH_GENERIC.getCode()).writeInt(0).writeInt(5).writeInt(1);
++        assertThat(FirebirdConnectPacket.getLength(new FirebirdPacketPayload(packet, StandardCharsets.UTF_8)), is(packet.readableBytes()));
++    }
++    
+     private FirebirdConnectPacket createPacketWithSpecificData() {
+         when(payload.readInt4()).thenReturn(1, FirebirdArchType.ARCH_GENERIC.getCode(), 1);
+         when(payload.readString()).thenReturn("db");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40553** (2026-11-26): Allow requested recommended skill availability warnings (@terrymanu)
-- **PR #40551** (2026-11-24): Clarify standard capability reuse before adding mechanisms (@terrymanu)
-- **PR #40545** (2026-11-24): Fix prepared statement parameter index validation (@terrymanu)
-- **PR #40543** (2026-11-23): Use AST and dialect options for PostgreSQL SQL handling (@strongduanmu)
-- **PR #40539** (2026-11-22): Fix Oracle unparenthesized function binding for dummy table queries (@terrymanu)
-- **PR #40538** (2026-11-21): Fix PostgreSQL keyword identifier compatibility (@terrymanu)
+- **PR #40566** (2026-11-28): Add SingleChannelConsumerImporterTest (@terrymanu)
+- **PR #40565** (2026-11-28): Cover PipelineContextManager lifecycle (@terrymanu)
+- **PR #40564** (2026-11-28): Code format for ShardingSpherePipelineDataSourceCreatorTest (@terrymanu)
+- **PR #40563** (2026-11-28): Add @HighFrequencyInvocation on OpenTelemetryJDBCExecutorCallbackAdvice (@terrymanu)
+- **PR #40562** (2026-11-28): Exclude SQL parsing from high-frequency coding standards (@terrymanu)
+- **PR #40561** (2026-11-28): Add Short pagination tests with helper after first caller (@terrymanu)
 
 ---
 
@@ -1580,40 +2140,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Allow requested recommended skill availability warnings
+## X. OpenTelemetry JDBC executor callback losing spans on overlapping invocations
 
 **RULE**:
-When implementing operations in `.codex/context/cross-cutting-skills.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/plugins/tracing/type/opentelemetry/pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ace4d4f2`: Allow requested recommended skill availability warnings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7c6ffc2`: OpenTelemetry JDBC executor callback losing spans on overlapping invocations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.codex/context/cross-cutting-skills.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/plugins/tracing/type/opentelemetry/pom.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-The Skills in this file are optional workflow accelerators, not prerequisites. Availability alone is not a trigger. When an optional Skill is available and its trigger below applies, prefer it and use only the smallest matching Skill set. If it is unavailable, skip the Skill itself and continue with the applicable repository gates and ordinary workflow. Do not install, create, reconstruct, or treat the absence of an optional Skill as a blocker.
-For read-only tasks, mention the absence only when the user explicitly requested the Skill or it leaves a material residual risk.
-## Recommended Skill Availability
-
-Before the first code-affecting write of each task, check every Skill listed under Task-Specific Use, including those whose triggers do not apply to the task.
-Use the active Skill catalog's path first.
-If the entry is omitted or unusable, check `<CODEX_HOME>/skills/<name>/SKILL.md` (default Codex home: `~/.codex`) and `~/.agents/skills/<name>/SKILL.md`.
-Probe only these known paths without recursive scans or network access, and confirm each candidate file exists, is nonempty, and is readable.
-
-Read the full instructions only for available Skills whose triggers apply, and follow t
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-agent-core</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-The Skills in this file are optional workflow accelerators, not prerequisites. Availability alone is not a trigger. When an optional Skill is available and its trigger below applies, prefer it and use only the smallest matching Skill set. If it is unavailable, skip the Skill itself and continue with the applicable repository gates and ordinary workflow. Do not install, create, reconstruct, or treat the absence of an optional Skill as a blocker. Mention the absence only when the user explicitly requested the Skill or it leaves a material residual risk.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ace4d4f2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7c6ffc2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

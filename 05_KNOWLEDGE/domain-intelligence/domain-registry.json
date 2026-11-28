@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T21:59:57.945Z",
-  "total_records": 2930,
+  "last_updated": "2026-11-28T22:09:00.545Z",
+  "total_records": 2932,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1066,
+      "total": 1068,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1146,7 +1146,9 @@
         "DOM-D-3E604043",
         "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-shifthackz-sdai-kmp-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants"
       ]
     },
     "E": {
@@ -16009,8 +16011,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "639ec63989df5204d61c3e3982382299c6f4fbe253a06d4def7a8e37606f1d0e",
-      "created_at": "2026-11-28T21:28:17.401Z"
+      "content_hash": "84ea0d3eeb7fa12782bb0223d4d324d006d6544ae8c44a1e1c12328005f1d741",
+      "created_at": "2026-11-28T22:08:55.058Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -23693,8 +23695,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "00d1435cc0549679b9e2be2e5445f14a80b78215e7b16476770272918fff5f29",
-      "created_at": "2026-11-27T03:44:03.193Z"
+      "content_hash": "84d728014d75c94210f5363874740107cc304b86ddeee3d78abbe7ce0fa50b9d",
+      "created_at": "2026-11-28T22:08:54.223Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -29132,17 +29134,17 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-research-knowledge-intellig.md",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "content_hash": "ec189630d0635fdeb364ebd07d4a5f90d3d7b24af0d2d356de4b6cd54bb9e43b",
-      "created_at": "2026-11-25T07:48:33.965Z"
+      "content_hash": "f25afc241b27087d583526599bf8dc0ca42fc2ef3b234667fcd5eb8fe17b1b92",
+      "created_at": "2026-11-28T22:08:37.777Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
-      "content_hash": "c0548ac9b029947591c3a88b1786b0b23541bade4d685dbd6c327e396c1b9e84",
-      "created_at": "2026-11-25T23:50:12.163Z"
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "content_hash": "e6f3a1dbf56f3df87216e9d59900ded954874d5af4f4e9a9c19b115266f7264b",
+      "created_at": "2026-11-28T22:08:59.626Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -30925,8 +30927,8 @@
       "title": "Technical Construction Intelligence: asciinema/asciinema Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-asciinema-asciinema-technical-construction-intelligence-asciinema-asciinema-core.md",
       "repository": "asciinema/asciinema",
-      "content_hash": "c32136bba40c74de254650bbab7fa63f9b8265804ee30a19c2105c8ba15c0c64",
-      "created_at": "2026-11-18T07:05:38.748Z"
+      "content_hash": "9ae7aa48d239175536495a8d382ab06ff17fdc3576e6b466ead0b262d2789a76",
+      "created_at": "2026-11-28T22:08:40.307Z"
     },
     "domain_intelligence-architecture-intelligence-arkivanov-decompose-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-arkivanov-decompose-core-invariants",
@@ -30943,8 +30945,8 @@
       "title": "Technical Construction Intelligence: asciinema-asciinema-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-asciinema-asciinema-learnings-technical-construction-intelligence-asciinema-asci.md",
       "repository": "asciinema-asciinema-learnings",
-      "content_hash": "6ee737595e549e025530d4f02a4af5627d75e27cf0a0b5d7b3c6407cded9fa70",
-      "created_at": "2026-11-18T07:05:49.449Z"
+      "content_hash": "3a6d4359ad8e6c51e31ded8ff88d86f1ce258d6d47d732a8048241e6645110dd",
+      "created_at": "2026-11-28T22:08:58.870Z"
     },
     "DOM-D-45D6F650": {
       "record_id": "DOM-D-45D6F650",
@@ -49732,6 +49734,24 @@
       "repository": "kuddev-pebrel-learnings",
       "content_hash": "f3aaac4d8a8d4413f92304957070de1877ec4d0b227943e0635471aecebecf78",
       "created_at": "2026-11-28T20:59:47.081Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: appwrite/appwrite Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-appwrite-appwrite-research-knowledge-intelligence-appwrite-appwrite-core-invaria.md",
+      "repository": "appwrite/appwrite",
+      "content_hash": "51228a62ce1217a5992bf17be9c1526dc9b7efbff00b3d2edab1e4198a93504a",
+      "created_at": "2026-11-28T22:08:45.711Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: appwrite-appwrite-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-appwrite-appwrite-learnings-research-knowledge-intelligence-appwrite-appwrite-le.md",
+      "repository": "appwrite-appwrite-learnings",
+      "content_hash": "28155d78f15cf2833610a127a15d1ba0731fff105b2b841d2d972b3fa01b8a32",
+      "created_at": "2026-11-28T22:09:00.545Z"
     }
   }
 }

@@ -14181,3 +14181,8 @@ Every entry in this ledger must capture:
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `84a45138` | Multi-dimensional audit evidence | 2026-11-28T21:50:04.507Z |
 | `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-11-28T21:59:42.827Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `662f2bed` | Multi-dimensional audit evidence | 2026-11-28T21:59:44.906Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-11-28T22:08:37.526Z |
+| `learn-github-asciinema-asciinema` | `https://github.com/asciinema/asciinema` | `fcf5de00` | Multi-dimensional audit evidence | 2026-11-28T22:08:39.802Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `5bb81892` | Multi-dimensional audit evidence | 2026-11-28T22:08:45.202Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `d25013e5` | Multi-dimensional audit evidence | 2026-11-28T22:08:53.706Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b610bbf8` | Multi-dimensional audit evidence | 2026-11-28T22:08:54.576Z |

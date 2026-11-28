@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T16:00:21.071Z",
+  "timestamp": "2026-11-28T22:09:00.161Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-appwrite-appwrite-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [appwrite-appwrite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T16:00:21.071Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T22:09:00.161Z`  
 > **Learning ID**: `LEARN-EVO-appwrite-appwrite-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source**: github ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
-> **Source Version**: `4ba94d47`  
+> **Source Version**: `5bb81892`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T16:00:13.252Z  
+> **Timestamp**: 2026-11-28T22:08:43.832Z  
 > **Learning ID**: `learn-github-appwrite-appwrite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:00:13.245Z  
+> **Harvest Timestamp**: 2026-11-28T22:08:43.827Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58658 stars
+- **Stars / Engagement**: 58606 stars
 
 ---
 
@@ -2112,741 +2112,363 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4ba94d47` (2026-11-26)
-**Commit Message**: fix(console): make project search one request and debounce it
+### Incident Patch 1: `c3f069fb` (2026-11-28)
+**Commit Message**: fix(executions): find the retention cutoff without reading every document
 
-Searching for any word that looked like a project ID first fetched it as a
-project. When that failed, the lookup fell back to listing every organization
-and checking each one in turn, before the real search ran. Search now adds an
-exact `$id` match to the list query instead, so one request covers names,
-labels and pasted IDs.
-
-The header project switcher, org overview and command center scoped searches
-now wait 300 ms after typing stops instead of querying on every keystroke.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/console/src/components/global/shared/CommandCenter.tsx` (modified, +14/-11)
-```diff
-@@ -112,6 +112,7 @@ import { isConsoleDocsPreviewPath } from '@/lib/docs/docs-preview-context'
- import { docsHrefToRoute } from '@/lib/docs/docs-href'
- import { getDocsPageUrlFromSlug } from '@/lib/marketing/urls'
- import { openInNewWindow } from '@/lib/utils/context-menu'
-+import { useDebouncedValue } from '@/lib/hooks/useDebouncedValue'
- import type {
-   CommandCenterContext,
-   CreateResourceType,
-@@ -699,6 +700,8 @@ export function CommandCenter({
-   const hasSearch = search.trim().length > 0
-   const hasScope = searchScope !== null
-   const shouldFetch = hasSearch || hasScope
-+  // Scoped lists hit the API, so they search once typing pauses.
-+  const debouncedSearch = useDebouncedValue(search, 300)
- 
-   const { projects: orgProjects, isLoading: orgProjectsLoading } =
-     useProjectsForTeam(
-@@ -707,7 +710,7 @@ export function CommandCenter({
-         : null,
-       0,
-       100,
--      shouldFetch && searchScope === 'projects' ? search : undefined,
-+      shouldFetch && searchScope === 'projects' ? debouncedSearch : undefined,
-     )
- 
-   const { databases: projectDatabases, isLoading: databasesLoading } =
-@@ -720,7 +723,7 @@ export function CommandCenter({
-         : null,
-       0,
-       100,
--      shouldFetch && searchScope === 'databases' ? search : undefined,
-+      shouldFetch && searchScope === 'databases' ? debouncedSearch : undefined,
-     )
- 
-   const { users: projectUsers, isLoading: usersLoading } = useProjectUsers(
-@@ -729,7 +732,7 @@ export function CommandCenter({
-       : null,
-     0,
-     100,
--    shouldFetch && searchScope === 'users' ? search : undefined,
-+    shouldFetch && searchScope === 'users' ? debouncedSearch : undefined,
-   )
- 
-   const { teams: projectTeams, isLoading: teamsLoading } = useProjectTeams(
-@@ -738,7 +741,7 @@ export function CommandCenter({
-       : null,
-     0,
-     100,
--    shouldFetch && searchScope === 'teams' ? search : undefined,
-+    shouldFetch && searchScope === 'teams' ? debouncedSearch : undefined,
-   )
- 
-   const { buckets: projectBuckets, isLoading: bucketsLoading } =
-@@ -748,7 +751,7 @@ export function CommandCenter({
-         : null,
-       0,
-       100,
--      shouldFetch && searchScope === 'buckets' ? search : undefined,
-+      shouldFetch && searchScope === 'buckets' ? debouncedSearch : undefined,
-     )
- 
-   const { functions: projectFunctions, isLoading: functionsLoading } =
-@@ -761,7 +764,7 @@ export function CommandCenter({
-         : null,
-       0,
-       100,
--      shouldFetch && searchScope === 'functions' ? search : undefined,
-+      shouldFetch && searchScope === 'functions' ? debouncedSearch : undefined,
-     )
- 
-   const { sites: projectSites, isLoading: sitesLoading } = useProjectSites(
-@@ -770,7 +773,7 @@ export function CommandCenter({
-       : null,
-     0,
-     100,
--    shouldFetch && searchScope === 'sites' ? search : undefined,
-+    shouldFetch && searchScope === 'sites' ? debouncedSearch : undefined,
-   )
- 
-   const { messages: projectMessages, isLoading: messagesLoading } =
-@@ -780,7 +783,7 @@ export function CommandCenter({
-         : null,
-       0,
-       100,
--      shouldFetch && searchScope === 'messages' ? search : undefined,
-+      shouldFetch && searchScope === 'messages' ? debouncedSearch : undefined,
-     )
- 
-   const { topics: projectTopics, isLoading: topicsLoading } = useProjectTopics(
-@@ -789,7 +792,7 @@ export function CommandCenter({
-       : null,
-     0,
-     100,
--    shouldFetch && searchScope === 'topics' ? search : undefined,
-+    shouldFetch && searchScope === 'topics' ? debouncedSearch : undefined,
-   )
- 
-   const { providers: projectProviders, isLoading: providersLoading } =
-@@ -802,7 +805,7 @@ export function CommandCenter({
-         : null,
-       0,
-       100,
--      shouldFetch && searchScope === 'providers' ? search : undefined,
-+      shouldFetch && searchScope === 'providers' ? debouncedSearch : undefined,
-     )
- 
-   const { videos: projectVideos, isLoading: videosLoading } = useProjectVideos(
-@@ -811,7 +814,7 @@ export function CommandCenter({
-       : null,
-     0,
-     100,
--    shouldFetch && searchScope === 'videos' ? search : undefined,
-+    shouldFetch && searchScope === 'videos' ? debouncedSearch : undefined,
-   )
- 
-   const searchableResourceKinds = useMemo(() => {
-```
-
-**File**: `apps/console/src/components/pages/organizations/$orgId/overview/View.tsx` (modified, +10/-7)
-```diff
-@@ -262,6 +262,7 @@ import { useServiceListViewMode } from '@/hooks/use-service-list-view-mode'
- import { ServiceListViewToggle } from '@/components/pages/projects/$projectId/shared/ServiceListViewToggle'
- import { useT } from '@/lib/i18n/translate'
- import { useIsZeroAccount } from '@/hooks/use-zero-account'
-+import { useDebouncedValue } from '@/lib/hooks/useDebouncedValue'
- 
- /** Organization routes the overview navigates between; keeps `navigate` and `Link` typed. */
- type OrgRoutePath =
-@@ -1405,7 +1406,9 @@ export function OrgOverview({ tab: tabProp, children }: OrgOverviewProps) {
-   const updateTeamPrefsMutation = useUpdateConsoleTeamPrefs(orgTeamId)
- 
-   /** While searching, list API must include pinned rows if they match; pinned section is hidden in the UI. */
--  const projectsSearchActive = Boolean(searchQuery.trim())
-+  // Search the API once typing pauses, not on every keystroke.
-+  const debouncedSearchQuery = useDebouncedValue(searchQuery.trim(), 300)
-+  const projectsSearchActive = Boolean(debouncedSearchQuery)
-   const listExcludePinnedIds = projectsSearchActive ? undefined : pinnedIds
- 
-   const { data: pinnedProjectsData } = useQuery({
-@@ -1432,7 +1435,7 @@ export function OrgOverview({ tab: tabProp, children }: OrgOverviewProps) {
-       orgTeamId,
-       requestedPage - 1,
-       urlProjectsLimit,
--      searchQuery,
-+      debouncedSearchQuery,
-       listExcludePinnedIds,
-       restrictToProjectIds,
-     ),
-@@ -1445,7 +1448,7 @@ export function OrgOverview({ tab: tabProp, children }: OrgOverviewProps) {
-         orgTeamId,
-         displayedPage - 1,
-         urlProjectsLimit,
--        searchQuery,
-+        debouncedSearchQuery,
-         listExcludePinnedIds,
-         restrictToProjectIds,
-       ),
-@@ -1476,7 +1479,7 @@ export function OrgOverview({ tab: tabProp, children }: OrgOverviewProps) {
-   useEffect(() => {
-     setRequestedPage(1)
-     setDisplayedPage(1)
--  }, [searchQuery])
-+  }, [debouncedSearchQuery])
- 
-   useEffect(() => {
-     setPinnedDragOverIndex(null)
-@@ -2167,8 +2170,8 @@ export function OrgOverview({ tab: tabProp, children }: OrgOverviewProps) {
-               nextOrgId,
-               page,
-               urlProjectsLimit,
--              searchQuery,
--              searchQuery.trim() ? undefined : nextPinnedIds,
-+              debouncedSearchQuery,
-+              debouncedSearchQuery ? undefined : nextPinnedIds,
-               nextProjectScope,
-             ),
-           ),
-@@ -2214,7 +2217,7 @@ export function OrgOverview({ tab: tabProp, children }: OrgOverviewProps) {
-       features.orgRoles,
-       queryClient,
-       requestedPage,
--      searchQuery,
-+      debouncedSearchQuery,
-       urlProjectsLimit,
-     ],
-   )
-```
-
-**File**: `apps/console/src/components/pages/projects/$projectId/shared/ProjectSelector.tsx` (modified, +5/-2)
-```diff
-@@ -63,6 +63,7 @@ import { openCreateOrganizationFlow } from '@/lib/open-create-organization-flow'
- import { useT } from '@/lib/i18n/translate'
- import { useIsZeroAccount } from '@/hooks/use-zero-account'
- import { ClaimToUnlock } from '@/components/global/shared/ClaimToUnlock'
-+import { useDebouncedValue } from '@/lib/hooks/useDebouncedValue'
- import {
-   INITIAL_LOADER_SHELL_GATE,
-   resetInitialLoaderShellGate,
-@@ -408,7 +409,9 @@ export function ProjectSelector({
-       placeholderData: keepPreviousData,
-     })
- 
--  const projectSearchActive = Boolean(projectSearch.trim())
-+  // Search the API once typing pauses, not on every keystroke.
-+  const debouncedProjectSearch = useDebouncedValue(projectSearch.trim(), 300)
-+  const projectSearchActive = Boolean(debouncedProjectSearch)
-   const listExcludePinnedIds = projectSearchActive ? undefined : pinnedIds
- 
-   const { data: switcherProjectScopeData } = useQuery(
-@@ -426,7 +429,7 @@ export function ProjectSelector({
-   } = useProjectsForTeamInfinite(
-     resolvedTeam?.$id,
-     projectsPageSize,
--    projectSearch,
-+    debouncedProjectSearch,
-     listExcludePinnedIds,
-     switcherProjectScope,
-   )
-```
-
-**File**: `apps/console/src/lib/react-query/hooks/projects.ts` (modified, +6/-32)
-```diff
-@@ -156,14 +156,18 @@ function getProjectStatusQueries(): string[] {
- }
- 
- /**
-- * Legacy console project list search: fulltext on the `search` attribute OR
-- * substring match on `labels` (e.g. finding a project by ID used as a label).
-+ * Project list search: fulltext on the `search` attribute OR substring match on
-+ * `labels`, plus an exact `$id` match when the term could be a project ID, so a
-+ * pasted ID resolves in the same request.
-  * Prefer this over the list endpoint's `search` param, which does not mirror that OR.
-  */
- function projectListSearchOrQuery(trimmedSearch: string): string {
-   return Query.or([
-     Query.search('search', trimmedSearch),
-     Query.contains('labels', trimmedSearch),
-+    ...(isProbableConsoleProjectId(trimmedSearch)
-+      ? [Query.equal('$id', trimmedSearch)]
-+      : []),
-   ])
- }
- 
-@@ -172,12 +176,6 @@ function isProbableConsoleProjectId(value: string): boolean {
-   return /^[a-z0-9][a-z0-9-]{0,35}$/i.test(value)
- }
- 
--function projectMatchesActiveListStatus(project: Models.Project): boolean {
--  if (!getActiveProfileFeatures().billing) return true
--  const status = project.status
--  return status == null || status !== 'archived'
--}
--
- // ============================================================================
- // QUERY FUNCTIONS
- // ============================================================================
-@@ -246,7 +244,6 @@ export async function fetchActiveProjects(
-   if (isRestricted && allowedIds.length === 0) {
-     return { projects: [], total: 0 }
-   }
--  const allowedIdSet = new Set(allowedIds)
-   const restrictQueries = isRestricted
-     ? [
-         allowedIds.length === 1
-@@ -284,29 +281,6 @@ export async function fetchActiveProjects(
-       ? excludeProjectIds
-       : []
- 
--  // `projects.list` only documents filters on name/teamId/labels/search - not `$id`.
--  // Pasting a project ID never hits fulltext/labels, so resolve ID-shaped terms via get.
--  if (trimmedSearch && isProbableConsoleProjectId(trimmedSearch)) {
--    try {
--      const direct = await fetchProjectById(trimmedSearch)
--      if (
--        !excludeIds.includes(direct.$id) &&
--        direct.teamId === teamId &&
--        // Pasting an id must not reveal a project outside the member's scope.
--        (!isRestricted || allowedIdSet.has(direct.$id)) &&
--        projectMatchesActiveListStatus(direct) &&
--        !(hideEnvironments && direct.parentId)
--      ) {
--        return {
--          projects: page === 0 ? [direct] : [],
--          total: 1,
--        }
--      }
--    } catch {
--      // Not found, wrong console, or no access - fall through to list search.
--    }
--  }
--
-   const queries =
-     excludeIds.length > 0
-       ? [
-```
-
----
-
-### Incident Patch 2: `ae32cb0b` (2026-11-26)
-**Commit Message**: fix(console): give every full-size chart the shared grid
-
-The project overview's requests and storage charts, the logs and activity
-volume charts, Analytics installs and the usage chart drew no grid while
-every other chart draws a dashed horizontal one. Sparklines stay without.
+deleteExecutionsByLimit found the cutoff with find(orderDesc, limit 1,
+offset N), which resolves every column of each execution's latest
+snapshot, the document included, before it can skip N rows. For a
+function with many executions that query runs past the 30 s ClickHouse
+timeout, so the hourly maintenance job fails and the function's
+executions are never trimmed. retentionCutoff() resolves only createdAt
+and deleted per execution.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/console/AGENTS.md` (modified, +1/-0)
+**File**: `src/Appwrite/Execution/Store.php` (modified, +40/-0)
 ```diff
-@@ -505,6 +505,7 @@ Checklist (in this order):
- - **Date tooltips**: Always include when showing dates for timezone clarity
- - **Wizard headers are title-only**: Never pass a description, subtitle, or helper line to `WizardLayout`. The header is the title (and close/back). Put explanation in the page body, on a field, or omit it.
- - **Theme colors in code**: Tokens such as `--border` and `--muted` are complete oklch colors. Use `var(--border)` in SVG props and inline styles, and `color-mix(in oklab, var(--muted) 30%, transparent)` for transparency (`color-mix(in_oklab,var(--primary)_35%,transparent)` inside Tailwind arbitrary values). Never wrap a token in `hsl()`: `hsl(var(--border))` computes to no color, so the grid line, border or fill disappears.
-+- **Chart grids**: Every chart in a card or panel draws `<CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />`, so all charts read the same. Only sparklines (stat tiles, resource cards, list rows) skip it.
+@@ -285,6 +285,46 @@ public function deleteByResource(
+         $this->deleteWhere($projectId, $resourceInternalId, $resourceType, $createdBefore);
+     }
  
- ### Date and time (Appwrite datetimes)
- 
-```
-
-**File**: `apps/console/src/components/global/shared/RuntimeLogsVolumeChart.tsx` (modified, +12/-1)
-```diff
-@@ -1,6 +1,12 @@
- import { useMemo } from 'react'
- import type { DateRange } from 'react-day-picker'
--import { Bar, BarChart, ResponsiveContainer, Tooltip } from 'recharts'
-+import {
-+  Bar,
-+  BarChart,
-+  CartesianGrid,
-+  ResponsiveContainer,
-+  Tooltip,
-+} from 'recharts'
- import { ZoomOut } from 'lucide-react'
- import {
-   SeriesChartXAxis,
-@@ -135,6 +141,11 @@ export function RuntimeLogsVolumeChart({
-               className={surfaceClassName}
-               {...chartProps}
-             >
-+              <CartesianGrid
-+                strokeDasharray="3 3"
-+                stroke="var(--border)"
-+                vertical={false}
-+              />
-               <SeriesChartXAxis pointCount={data.length} labels={labels} />
-               <UsageChartYAxis
-                 tickFormatter={yTickFormatter}
-```
-
-**File**: `apps/console/src/components/pages/projects/$projectId/activity/_components/ActivityLogVolumeChart.tsx` (modified, +6/-0)
-```diff
-@@ -15,6 +15,7 @@ import { ChevronDown } from 'lucide-react'
- import {
-   Bar,
-   BarChart,
-+  CartesianGrid,
-   Cell,
-   Customized,
-   ResponsiveContainer,
-@@ -716,6 +717,11 @@ export function ActivityLogVolumeChart({
-                     setTooltipPointer(null)
-                   }}
-                 >
-+                  <CartesianGrid
-+                    strokeDasharray="3 3"
-+                    stroke="var(--border)"
-+                    vertical={false}
-+                  />
-                   <SeriesChartXAxis
-                     pointCount={chartData.length}
-                     dataKey="label"
-```
-
-**File**: `apps/console/src/components/pages/projects/$projectId/analytics/_components/InstallsPanel.tsx` (modified, +6/-0)
-```diff
-@@ -4,6 +4,7 @@ import { Query } from '@appwrite.io/console'
- import {
-   Area,
-   AreaChart,
-+  CartesianGrid,
-   ResponsiveContainer,
-   Tooltip,
-   XAxis,
-@@ -228,6 +229,11 @@ export function InstallsPanel({
-                       data={data}
-                       margin={{ top: 4, right: 4, bottom: 0, left: 4 }}
-                     >
-+                      <CartesianGrid
-+                        strokeDasharray="3 3"
-+                        stroke="var(--border)"
-+                        vertical={false}
-+                      />
-                       <defs>
-                         <linearGradient
-                           id={gradientId}
-```
-
-**File**: `apps/console/src/components/pages/projects/$projectId/overview/OverviewStorageChart.tsx` (modified, +12/-1)
-```diff
-@@ -1,7 +1,13 @@
- 'use client'
- 
- import { memo, useMemo, type ReactNode } from 'react'
--import { Area, AreaChart, ResponsiveContainer, Tooltip } from 'recharts'
-+import {
-+  Area,
-+  AreaChart,
-+  CartesianGrid,
-+  ResponsiveContainer,
-+  Tooltip,
-+} from 'recharts'
- import { useParams } from '@tanstack/react-router'
- import { useT } from '@/lib/i18n/translate'
- import { cn } from '@/lib/utils'
-@@ -297,6 +303,11 @@ export const OverviewStorageChart = memo(function OverviewStorageChart({
-                   minHeight={OVERVIEW_CHART_HEIGHT}
-                 >
-                   <AreaChart data={activeChartData} margin={USAGE_CHART_MARGIN}>
-+                    <CartesianGrid
-+                      strokeDasharray="3 3"
-+                      stroke="var(--border)"
-+                      vertical={false}
-+                    />
-                     <defs>
-                       {showChartSkeleton ? (
-                         <linearGradient
-```
-
-**File**: `apps/console/src/components/pages/projects/$projectId/overview/RequestsChart.tsx` (modified, +12/-1)
-```diff
-@@ -1,5 +1,11 @@
- import { memo, useMemo, type ReactNode } from 'react'
--import { Area, AreaChart, ResponsiveContainer, Tooltip } from 'recharts'
-+import {
-+  Area,
-+  AreaChart,
-+  CartesianGrid,
-+  ResponsiveContainer,
-+  Tooltip,
-+} from 'recharts'
- import { useParams } from '@tanstack/react-router'
- import { useT } from '@/lib/i18n/translate'
- import { cn } from '@/lib/utils'
-@@ -435,6 +441,11 @@ export const RequestsChart = memo(function RequestsChart({
-                   minHeight={OVERVIEW_CHART_HEIGHT}
-                 >
-                   <AreaChart data={activeChartData} margin={USAGE_CHART_MARGIN}>
-+                    <CartesianGrid
-+                      strokeDasharray="3 3"
-+                      stroke="var(--border)"
-+                      vertical={false}
-+                    />
-                     <defs>
-                       {isSkeleton ? (
-                         <linearGradient
-```
-
-**File**: `apps/console/src/components/pages/projects/$projectId/usage/Chart.tsx` (modified, +6/-0)
-```diff
-@@ -11,6 +11,7 @@ import { FORCE_LTR_CLASS } from '@/lib/layout/force-ltr'
- import {
-   Area,
-   AreaChart,
-+  CartesianGrid,
-   ResponsiveContainer,
-   Tooltip,
- } from 'recharts'
-@@ -61,6 +62,11 @@ export function UsageChart({ className }: UsageChartProps) {
-               data={usageData}
-               margin={USAGE_CHART_MARGIN}
-             >
-+              <CartesianGrid
-+                strokeDasharray="3 3"
-+                stroke="var(--border)"
-+                vertical={false}
-+              />
-               <defs>
-                 <linearGradient
-                   id="requestsGradient"
-```
-
----
-
-### Incident Patch 3: `3286a7ed` (2026-11-26)
-**Commit Message**: Merge pull request #16146 from appwrite/fix-videos-playback
-
-fix(videos): playback without project, odd profiles, thumbnail cache headers, DASH captions
-
-**File**: `app/views/videos/dash.phtml` (modified, +2/-2)
-```diff
-@@ -35,9 +35,9 @@ echo '<?xml version="1.0" encoding="utf-8"?>'; ?>
-     </AdaptationSet>
-     <?php endforeach; ?>
-      <?php foreach ($this->getParam('captions', []) as $caption):?>
--         <AdaptationSet id="<?php if (isset($caption['id'])): echo $this->print($caption['id'], self::FILTER_ESCAPE);  endif;?>"  lang="<?php if (isset($caption['name'])): echo $this->print($caption['name'], self::FILTER_ESCAPE);  endif;?>" mimeType="text/vtt">
-+         <AdaptationSet id="<?php echo $this->print((string) (int) ($caption['adaptationId'] ?? 0), self::FILTER_ESCAPE);?>" lang="<?php if (isset($caption['name'])): echo $this->print($caption['name'], self::FILTER_ESCAPE);  endif;?>" mimeType="text/vtt">
-              <Role schemeIdUri="urn:mpeg:dash:role:2011" value="subtitle" />
--             <Representation>
-+             <Representation id="<?php if (isset($caption['id'])): echo $this->print($caption['id'], self::FILTER_ESCAPE); endif;?>" bandwidth="256">
-                 <BaseURL><?php if (isset($caption['baseUrl'])): echo $this->print($caption['baseUrl'], self::FILTER_ESCAPE); endif;?></BaseURL>
-             </Representation>
-         </AdaptationSet>
-```
-
-**File**: `src/Appwrite/Platform/Modules/Project/Http/Project/Videos/Profiles/Create.php` (modified, +10/-2)
-```diff
-@@ -61,8 +61,8 @@ public function __construct()
-             ->param('name', '', new Text(128), 'Video profile name.')
-             ->param('videoBitRate', null, new Range(self::MIN_VIDEO_BITRATE, self::MAX_VIDEO_BITRATE), 'Target video bitrate in kilobits per second.')
-             ->param('audioBitRate', null, new Range(self::MIN_AUDIO_BITRATE, self::MAX_AUDIO_BITRATE), 'Target audio bitrate in kilobits per second.')
--            ->param('width', null, new Range(self::MIN_DIMENSION, self::MAX_DIMENSION), 'Target video width in pixels.')
--            ->param('height', null, new Range(self::MIN_DIMENSION, self::MAX_DIMENSION), 'Target video height in pixels.')
-+            ->param('width', null, new Range(self::MIN_DIMENSION, self::MAX_DIMENSION), 'Target video width in pixels. Must be an even number.')
-+            ->param('height', null, new Range(self::MIN_DIMENSION, self::MAX_DIMENSION), 'Target video height in pixels. Must be an even number.')
-             ->param('codec', self::CODEC_H264, new WhiteList(self::enabledCodecs(), true), 'Video encode codec. Only codecs enabled on this instance are accepted. Defaults to `h264`.', true, enum: new Enum(name: 'VideoCodec'))
-             ->inject('response')
-             ->inject('dbForProject')
-@@ -85,6 +85,14 @@ public function action(
-         Authorization $authorization,
-         Event $queueForEvents
-     ): void {
-+        // Renditions are encoded with 4:2:0 chroma, which needs even dimensions;
-+        // an odd profile would fail every encode that uses it.
-+        foreach (['width' => $width, 'height' => $height] as $param => $value) {
-+            if ($value % 2 !== 0) {
-+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Invalid `' . $param . '` param: Value must be an even number.');
-+            }
-+        }
-+
-         $codec = self::normalizeCodec($codec);
-         $this->assertCodecEnabled($codec);
- 
-```
-
-**File**: `src/Appwrite/Platform/Modules/Project/Http/Project/Videos/Profiles/Update.php` (modified, +10/-2)
-```diff
-@@ -60,8 +60,8 @@ public function __construct()
-             ->param('name', '', new Text(128), 'Video profile name.')
-             ->param('videoBitRate', null, new Range(self::MIN_VIDEO_BITRATE, self::MAX_VIDEO_BITRATE), 'Target video bitrate in kilobits per second.')
-             ->param('audioBitRate', null, new Range(self::MIN_AUDIO_BITRATE, self::MAX_AUDIO_BITRATE), 'Target audio bitrate in kilobits per second.')
--            ->param('width', null, new Range(self::MIN_DIMENSION, self::MAX_DIMENSION), 'Target video width in pixels.')
--            ->param('height', null, new Range(self::MIN_DIMENSION, self::MAX_DIMENSION), 'Target video height in pixels.')
-+            ->param('width', null, new Range(self::MIN_DIMENSION, self::MAX_DIMENSION), 'Target video width in pixels. Must be an even number.')
-+            ->param('height', null, new Range(self::MIN_DIMENSION, self::MAX_DIMENSION), 'Target video height in pixels. Must be an even number.')
-             ->inject('response')
-             ->inject('dbForProject')
-             ->inject('project')
-@@ -83,6 +83,14 @@ public function action(
-         Authorization $authorization,
-         Event $queueForEvents
-     ): void {
-+        // Renditions are encoded with 4:2:0 chroma, which needs even dimensions;
-+        // an odd profile would fail every encode that uses it.
-+        foreach (['width' => $width, 'height' => $height] as $param => $value) {
-+            if ($value % 2 !== 0) {
-+                throw new Exception(Exception::GENERAL_ARGUMENT_INVALID, 'Invalid `' . $param . '` param: Value must be an even number.');
-+            }
-+        }
-+
-         $profile = $authorization->skip(fn () => $dbForProject->getDocument('videosProfiles', $profileId));
- 
-         if ($profile->isEmpty()) {
-```
-
-**File**: `src/Appwrite/Platform/Modules/Videos/Http/Init.php` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+<?php
-+
-+namespace Appwrite\Platform\Modules\Videos\Http;
-+
-+use Appwrite\Extend\Exception;
-+use Utopia\Database\Document;
-+use Utopia\Http\Route;
-+use Utopia\Platform\Action;
-+
-+class Init extends Action
-+{
-+    public static function getName(): string
-+    {
-+        return 'init';
-+    }
-+
-+    public function __construct()
-+    {
-+        $this
-+            ->setType(Action::TYPE_INIT)
-+            ->groups(['videos'])
-+            ->inject('route')
-+            ->inject('project')
-+            ->callback($this->action(...));
-+    }
-+
 +    /**
-+     * A request without a project resolves to the console, whose database has
-+     * no videos collections. Refuse it here instead of failing the lookup.
++     * The creation time of the live execution at position $keep, newest first,
++     * among one resource's executions, or null when the resource has $keep or
++     * fewer. Resolves each execution's latest createdAt and deleted flag only,
++     * so a resource with many executions does not read every document.
 +     */
-+    public function action(Route $route, Document $project): void
-+    {
-+        if ($project->getId() !== 'console') {
-+            return;
-+        }
++    public function retentionCutoff(
++        string $projectId,
++        string $resourceInternalId,
++        string $resourceType,
++        int $keep,
++    ): ?string {
++        $params = [
++            'projectId' => $projectId,
++            'resourceInternalId' => $resourceInternalId,
++            'resourceType' => $resourceType,
++        ];
++        $offset = \max(0, $keep);
++        $response = $this->query(<<<SQL
++            SELECT toString(createdAt) AS createdAt
++            FROM (
++                SELECT argMax(source.createdAt, source.version) AS createdAt,
++                    argMax(source.deleted, source.version) AS deleted
++                FROM {$this->table()} AS source
++                WHERE source.projectId = {projectId:String}
++                    AND source.resourceInternalId = {resourceInternalId:String}
++                    AND source.resourceType = {resourceType:String}
++                GROUP BY source.id
++            )
++            WHERE deleted = 0
++            ORDER BY createdAt DESC
++            LIMIT 1 OFFSET {$offset}
++            FORMAT JSON
++            SQL, $params);
 +
-+        $path = $route->getPath();
++        $createdAt = $this->rows($response)[0]['createdAt'] ?? null;
 +
-+        // Codecs are instance configuration, not project data.
-+        if ($path === '/v1/videos/codecs') {
-+            return;
-+        }
-+
-+        if (\str_contains($path, ':videoId')) {
-+            throw new Exception(Exception::VIDEO_NOT_FOUND);
-+        }
-+
-+        throw new Exception(Exception::GENERAL_ACCESS_FORBIDDEN);
++        return \is_string($createdAt) && $createdAt !== '' ? $createdAt : null;
 +    }
-+}
-```
-
-**File**: `src/Appwrite/Platform/Modules/Videos/Http/Videos/Outputs/Manifest/Base.php` (modified, +6/-1)
-```diff
-@@ -427,10 +427,15 @@ protected function sendDashMaster(
-             throw new Exception(Exception::VIDEO_RENDITION_NOT_FOUND);
-         }
- 
-+        $adaptations = Dash::group($entries);
-+        // AdaptationSet@id is an unsignedInt unique within the Period, so caption
-+        // sets continue after the media sets.
-+        $adaptationId = \count($adaptations);
-         $captionEntries = [];
- 
-         foreach ($captions as $caption) {
-             $captionEntries[] = [
-+                'adaptationId' => $adaptationId++,
-                 'id' => $caption->getId(),
-                 'name' => $caption->getAttribute('code', ''),
-                 'baseUrl' => $this->withProject($baseUri . '/captions/' . $caption->getId() . '/manifest', $project, $video),
-@@ -439,7 +444,7 @@ protected function sendDashMaster(
- 
-         $manifest = $this->renderView('dash', [
-             'mpd' => $mpd,
--            'renditions' => Dash::group($entries),
-+            'renditions' => $adaptations,
-             'captions' => $captionEntries,
-         ]);
- 
-```
-
-**File**: `src/Appwrite/Platform/Modules/Videos/Http/Videos/Thumbnails/Get.php` (modified, +6/-2)
-```diff
-@@ -152,10 +152,14 @@ public function action(
-             throw new Exception(Exception::STORAGE_FILE_TYPE_UNSUPPORTED, $e->getMessage(), previous: $e);
-         }
- 
-+        // The response-cache miss hook already set no-store headers; replace them so
-+        // the client sees one Cache-Control, the same one a cache hit sends.
-         $response
-+            ->removeHeader('Cache-Control')
-+            ->removeHeader('Pragma')
-+            ->removeHeader('Expires')
-             ->setContentType($outputs[$output])
--            ->addHeader('Expires', \date('D, d M Y H:i:s', \time() + (60 * 60 * 24 * 30)) . ' GMT') // 30 days
--            ->addHeader('Cache-Control', 'private, max-age=2592000')
-+            ->addHeader('Cache-Control', 'private, max-age=15552000') // 180 days
-             ->addHeader('Vary', 'Accept')
-             ->addHeader('X-Peak', \memory_get_peak_usage())
-             ->file($source);
-```
-
-**File**: `src/Appwrite/Platform/Modules/Videos/Services/Http.php` (modified, +3/-0)
-```diff
-@@ -2,6 +2,7 @@
- 
- namespace Appwrite\Platform\Modules\Videos\Services;
- 
-+use Appwrite\Platform\Modules\Videos\Http\Init;
- use Appwrite\Platform\Modules\Videos\Http\Videos\Captions\Create as CreateCaption;
- use Appwrite\Platform\Modules\Videos\Http\Videos\Captions\Delete as DeleteCaption;
- use Appwrite\Platform\Modules\Videos\Http\Videos\Captions\Update as UpdateCaption;
-@@ -35,6 +36,8 @@ public function __construct()
-     {
-         $this->type = Service::TYPE_HTTP;
- 
-+        $this->addAction(Init::getName(), new Init());
 +
-         // Videos
-         $this->addAction(CreateVideo::getName(), new CreateVideo());
-         $this->addAction(GetVideo::getName(), new GetVideo());
+     public function deleteBefore(string $projectId, string $createdBefore): void
+     {
+         $this->deleteWhere($projectId, createdBefore: $createdBefore);
 ```
 
-**File**: `src/Appwrite/Platform/Modules/Videos/Workers/Videos.php` (modified, +10/-1)
+**File**: `src/Appwrite/Platform/Workers/Deletes.php` (modified, +7/-14)
 ```diff
-@@ -1347,7 +1347,16 @@ private function subripToWebvtt(string $srtPath, string $vttPath): void
-             if (\str_starts_with($detail, $srtPath)) {
-                 $detail = \ltrim(\substr($detail, \strlen($srtPath)));
+@@ -1747,20 +1747,13 @@ protected function deleteExecutionsByLimit(
+ 
+         /* delete log for a given $resourceInternalId  */
+         $delete = function (string $resourceInternalId, string $resourceType) use ($executionsRetentionCount, $executionStore, $project) {
+-            $executions = $executionStore->find($project->getId(), [
+-                Query::equal('resourceInternalId', [$resourceInternalId]),
+-                Query::equal('resourceType', [$resourceType]),
+-                Query::orderDesc('$createdAt'),
+-                Query::limit(1),
+-                Query::offset($executionsRetentionCount),
+-            ]);
+-
+-            if ($executions === []) {
+-                return;
+-            }
+-
+-            $cutoffTime = $executions[0]->getCreatedAt();
+-            if ($cutoffTime === null || $cutoffTime === '') {
++            $cutoffTime = $executionStore->retentionCutoff(
++                $project->getId(),
++                $resourceInternalId,
++                $resourceType,
++                $executionsRetentionCount,
++            );
++            if ($cutoffTime === null) {
+                 return;
              }
--            throw new AppwriteException(AppwriteException::VIDEO_CAPTION_NOT_VALID, 'Caption ' . $detail, previous: $th);
-+            // Files without a .srt or .vtt extension land here too, so name both
-+            // accepted formats rather than the library's "not a proper .srt file".
-+            if (\str_starts_with($detail, 'is not a proper .srt file')) {
-+                $detail = \ltrim(\substr($detail, \strlen('is not a proper .srt file')), ' .');
+ 
+```
+
+**File**: `tests/unit/Execution/StoreTest.php` (modified, +27/-0)
+```diff
+@@ -196,6 +196,33 @@ public function testRetentionDeleteResolvesSnapshotsOnlyForLiveExecutions(): voi
+         $this->assertStringContainsString('WHERE deleted = 0', $body);
+     }
+ 
++    public function testRetentionCutoffReadsOnlyCreatedAtAndDeleted(): void
++    {
++        $client = new CapturingClient([$this->jsonResponse([['createdAt' => '2026-11-28 10:00:00.000000']])]);
++        $store = $this->store($client);
++
++        $cutoff = $store->retentionCutoff('project', '42', 'functions', 100);
++
++        $this->assertSame('2026-11-28 10:00:00.000000', $cutoff);
++        $this->assertCount(1, $client->requests);
++        $body = (string) $client->requests[0]->getBody();
++        $this->assertStringContainsString('argMax(source.createdAt, source.version) AS createdAt', $body);
++        $this->assertStringContainsString('argMax(source.deleted, source.version) AS deleted', $body);
++        $this->assertStringContainsString('source.resourceInternalId = {resourceInternalId:String}', $body);
++        $this->assertStringContainsString('source.resourceType = {resourceType:String}', $body);
++        $this->assertStringContainsString('WHERE deleted = 0', $body);
++        $this->assertStringContainsString('ORDER BY createdAt DESC', $body);
++        $this->assertStringContainsString('LIMIT 1 OFFSET 100', $body);
++        $this->assertStringNotContainsString('document', $body);
++    }
++
++    public function testRetentionCutoffIsNullWhenTheResourceKeepsFewerExecutions(): void
++    {
++        $store = $this->store(new CapturingClient([$this->jsonResponse([])]));
++
++        $this->assertNull($store->retentionCutoff('project', '42', 'functions', 100));
++    }
++
+     public function testTerminalAndDeleteVersionsWinOverLatePendingWrites(): void
+     {
+         $client = new CapturingClient();
+```
+
+---
+
+### Incident Patch 2: `7af8559b` (2026-11-28)
+**Commit Message**: feat(init): play the Init films re-rendered for streaming
+
+All six Init 5 films, re-rendered with still grain, which the 4K HLS
+rendition no longer turns into blocks and banding, and with the Videos
+film's drone clip at 60 fps instead of judder at 24.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/console/src/lib/init/init-nov-2026-content.ts` (modified, +6/-6)
+```diff
+@@ -23,7 +23,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
+     day: 1,
+     dateLabel: 'NOVEMBER 30',
+     weekdayLabel: 'MONDAY, NOVEMBER 30',
+-    films: [film('6b06b807746b9f1ac5e4', 'Appwrite Analytics')],
++    films: [film('6b0aab0d22ef06964aaa', 'Appwrite Analytics')],
+     title: 'Introducing Appwrite Analytics',
+     description: 'Privacy-friendly analytics for your websites and apps.',
+     longDescription:
+@@ -69,7 +69,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
+     day: 2,
+     dateLabel: 'DECEMBER 1',
+     weekdayLabel: 'TUESDAY, DECEMBER 1',
+-    films: [film('6b06b8ea2b4ba42f96fc', 'Appwrite Videos')],
++    films: [film('6b0ab42d477095ae3bf9', 'Appwrite Videos')],
+     launchesFilmPlayer: true,
+     title: 'Introducing Appwrite Videos',
+     description: 'Transcode, stream, and caption video in your project.',
+@@ -108,7 +108,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
+     day: 3,
+     dateLabel: 'DECEMBER 2',
+     weekdayLabel: 'WEDNESDAY, DECEMBER 2',
+-    films: [film('6b06b92633329b5d1258', 'Appwrite Zero')],
++    films: [film('6b0aac9c50f56469a118', 'Appwrite Zero')],
+     title: 'Introducing Appwrite Zero',
+     description: 'A working Appwrite project, no signup needed.',
+     longDescription:
+@@ -155,7 +155,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
+           imageAlt:
+             'A bandwidth monitor triggered as usage crosses its 80% threshold',
+         },
+-        films: [film('6b08b6fdd3e2bf05152a', 'Appwrite Monitors')],
++        films: [film('6b0aafc05f68481a3a83', 'Appwrite Monitors')],
+         resources: [
+           {
+             id: 'init5-day4-monitors-announce',
+@@ -183,7 +183,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
+           imageAlt:
+             'Project updates arriving on a phone as pushes from Appwrite Beep: a triggered monitor, a failed SSL certificate and an Appwrite launch',
+         },
+-        films: [film('6b0823090857b823a173', 'Appwrite Beep')],
++        films: [film('6b0aadf05c41fa7c2c99', 'Appwrite Beep')],
+         resources: [
+           {
+             id: 'init5-day4-beep-announce',
+@@ -214,7 +214,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
+     day: 5,
+     dateLabel: 'DECEMBER 4',
+     weekdayLabel: 'FRIDAY, DECEMBER 4',
+-    films: [film('6b08baf395df68853cc6', 'Appwrite Reviews')],
++    films: [film('6b0ab1165d71ef4b60cf', 'Appwrite Reviews')],
+     title: 'Introducing Appwrite Reviews',
+     description: 'Code review for your Sites, Functions and repositories.',
+     longDescription:
+```
+
+---
+
+### Incident Patch 3: `5e66cc44` (2026-11-28)
+**Commit Message**: fix(videos): let renditions spend their profile's bitrate
+
+The videos worker encoded H.264 with CRF 22, and utopia-php/video writes
+the profile's rate only as -maxrate/-bufsize. libx264 runs in CRF mode
+whenever -crf is set, so -b:v is ignored and the profile's bitrate became
+a ceiling the encoder rarely reached: smooth, dark or grainy pictures
+stopped at a quarter to a half of their profile and showed blocks and
+banding (Init films: 2160p at 4.1 Mb/s of 16, 1080p at 1.5 of 5).
+
+Encode at CRF 18 under the same cap. Detailed pictures now fill their
+profile (an Init 4K master: 8.9 -> 16.5 Mb/s of 16, VMAF 98.2 -> 99.0,
+CAMBI banding 18.8 -> 12.2), while easy ones like screen recordings still
+stop well short of it (0.64 -> 0.92 Mb/s of 5) instead of padding to the
+cap the way a pure target-bitrate encode would (2.3 Mb/s).
+
+The e2e playback test now checks that the 4K fixture's 720p rendition
+streams at 80-115% of its profile; CRF 22 left it near 55%.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/console/src/content/docs/products/videos/profiles/index.markdoc` (modified, +2/-0)
+```diff
+@@ -17,6 +17,8 @@ Two numbers decide how a rendition looks and how much data it needs:
+ 
+ A good profile pairs the two: enough bitrate for its resolution to look clean, and no more. Fast motion, like sports or games, needs more bitrate than a talking head at the same resolution.
+ 
++A profile's video bitrate is the most its renditions stream at. Detailed, fast, dark, or grainy pictures use all of it. Simple pictures, like a screen recording, already look clean with less, so their renditions stay below it and use less bandwidth and storage.
++
+ # Start with no profiles {% #start-with-no-profiles %}
+ 
+ New projects have no profiles. Create the ones you need before you encode your first video. The [presets](#presets) are a good starting point.
+```
+
+**File**: `src/Appwrite/Platform/Modules/Videos/Workers/Videos.php` (modified, +14/-1)
+```diff
+@@ -101,6 +101,19 @@ class Videos extends Action
+     /** Packaged media segment length in seconds (HLS / DASH / CMAF). */
+     private const SEGMENT_DURATION = 4;
+ 
++    /**
++     * H.264 quality under the profile's bitrate. utopia-php/video writes the
++     * profile's rate as -maxrate with a two-second -bufsize, so a rendition never
++     * streams above it, and the CRF decides how much of it a scene spends.
++     *
++     * At 22, smooth, dark or grainy pictures stopped at a quarter to a half of
++     * their profile and broke into blocks and banding (a 2160p rendition at
++     * 4 Mb/s of 16). 18 is about where x264 output stops looking lossy, so a
++     * detailed picture fills its profile and an easy one, like a screen
++     * recording, still stops well short of it instead of padding out to the cap.
++     */
++    private const H264_CRF = 18;
++
+     /** Seconds one embedded caption track may take to extract before it counts as failed. */
+     private const SUBTITLE_TIMEOUT = 60;
+ 
+@@ -923,7 +936,7 @@ private function encode(
+                 // which browsers do not play and which nearly doubles the
+                 // memory the encode needs.
+                 default => (new X264())
+-                    ->crf(22)
++                    ->crf(self::H264_CRF)
+                     ->bframes(3)
+                     ->keyframe(2.0)
+                     ->params([...$params, '-pix_fmt', 'yuv420p']),
+```
+
+**File**: `tests/e2e/Services/Videos/VideosCustomServerTest.php` (modified, +60/-0)
+```diff
+@@ -2682,6 +2682,14 @@ public function testEncodedPlaybackOutput(): void
+         $hls720Body = $this->waitForRenditionTerminalState($videoId, $hls720['body']['$id']);
+         $this->assertEquals('ready', $hls720Body['status']);
+ 
++        // A profile's bitrate is its rung's budget, and the fixture's detailed
++        // leaves spend it: at 720p they stream at about the profile's rate and
++        // not above it. An encoder that treats the rate only as a ceiling (CRF 22
++        // under -maxrate) stopped near 55% of it.
++        $rate = $this->videoBitRate($videoId, $hls720['body']['$id']);
++        $this->assertGreaterThan(0.8 * $profile720['videoBitRate'], $rate, 'The 720p rendition left most of its profile bitrate unused');
++        $this->assertLessThan(1.15 * $profile720['videoBitRate'], $rate, 'The 720p rendition streamed above its profile bitrate');
++
+         $master = $this->client->call(Client::METHOD_GET, '/videos/' . $videoId . '/outputs/hls/master.m3u8', $this->headers());
+         $this->assertEquals(200, $master['headers']['status-code']);
+         $this->assertStringContainsString('#EXTM3U', (string) $master['body']);
+@@ -4912,6 +4920,58 @@ public function testATenBitSourceIsEncodedAsEightBitH264(): void
+         $this->assertStringNotContainsString('avc1.6e', $codecs);
+     }
+ 
++    /**
++     * Bits per second a rendition's HLS video variant streams at: the bytes of
++     * every segment its playlist names over their summed EXTINF seconds,
++     * MPEG-TS overhead included.
++     */
++    private function videoBitRate(string $videoId, string $renditionId): float
++    {
++        $master = $this->client->call(Client::METHOD_GET, '/videos/' . $videoId . '/outputs/hls/master.m3u8', $this->headers());
++        $this->assertEquals(200, $master['headers']['status-code']);
++
++        $uri = '';
++        $variant = false;
++        foreach (\explode("\n", (string) $master['body']) as $raw) {
++            $line = \trim($raw);
++            if (\str_starts_with($line, '#EXT-X-STREAM-INF:')) {
++                $variant = true;
++                continue;
 +            }
-+            $message = 'Caption is not a valid SubRip (.srt) or WebVTT (.vtt) file';
-+            if ($detail !== '') {
-+                $message .= ': ' . \trim($detail, '() ');
++            if (!$variant || $line === '' || \str_starts_with($line, '#')) {
++                continue;
 +            }
-+            throw new AppwriteException(AppwriteException::VIDEO_CAPTION_NOT_VALID, $message, previous: $th);
-         }
-         $webvtt->build();
-         $webvtt->save($vttPath);
++            if (\str_contains($line, '/renditions/' . $renditionId . '/')) {
++                $uri = $line;
++                break;
++            }
++            $variant = false;
++        }
++        $this->assertNotSame('', $uri, 'The master names no video variant of this rendition');
++
++        $playlist = $this->client->call(Client::METHOD_GET, $this->manifestRequestPath($uri), $this->headers());
++        $this->assertEquals(200, $playlist['headers']['status-code'], 'Playlist unreachable: ' . $uri);
++
++        $seconds = 0.0;
++        $bytes = 0;
++        foreach (\explode("\n", (string) $playlist['body']) as $raw) {
++            $line = \trim($raw);
++            if (\str_starts_with($line, '#EXTINF:')) {
++                $seconds += (float) \explode(',', \substr($line, \strlen('#EXTINF:')))[0];
++                continue;
++            }
++            if ($line === '' || \str_starts_with($line, '#')) {
++                continue;
++            }
++            $segment = $this->client->call(Client::METHOD_GET, $this->manifestRequestPath($line), $this->headers());
++            $this->assertEquals(200, $segment['headers']['status-code'], 'Segment unreachable: ' . $line);
++            $bytes += \strlen((string) $segment['body']);
++        }
++        $this->assertGreaterThan(0, $seconds, 'The variant playlist lists no media time: ' . $uri);
++
++        return $bytes * 8 / $seconds;
++    }
++
+     /**
+      * Manifest URLs are absolute paths (`/v1/videos/...`). The test client
+      * already prefixes `/v1`.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16158** (2026-11-26): feat(installer): respect DO_NOT_TRACK for the install report (@ChiragAgg5k)
-- **PR #16157** (2026-11-26): fix(console): drop the newest-installation guess from the reuse picker (@HarshMN2345)
-- **PR #16155** (2026-11-26): fix(console): GitHub reuse picker lists organizations only, and opens from Add installation (@HarshMN2345)
-- **PR #16154** (closed): fix(console): link live domain notifications to the domain (@HarshMN2345)
-- **PR #16153** (2026-11-26): fix(videos): filter listVideoProfiles by codec through queries (@ChiragAgg5k)
-- **PR #16152** (2026-11-26): docs(sdks): list the latest server and console SDK releases (@ChiragAgg5k)
+- **PR #16258** (2026-11-28): fix(executions): find the retention cutoff without reading every document (@ChiragAgg5k)
+- **PR #16255** (2026-11-28): fix(network): treat localhost subdomains as loopback when HTTPS is forced (@ChiragAgg5k)
+- **PR #16253** (2026-11-28): fix(realtime): send nothing to a socket after deciding to close it (@ChiragAgg5k)
+- **PR #16250** (2026-11-28): feat(init): play the Init films re-rendered for streaming (@eldadfux)
+- **PR #16249** (2026-11-28): fix(videos): let renditions spend their profile's bitrate (@eldadfux)
+- **PR #16248** (2026-11-28): fix(console): stop sending the removed caption code field (@ChiragAgg5k)
 
 ---
 
@@ -2866,54 +2488,57 @@ fix(videos): playback without project, odd profiles, thumbnail cache headers, DA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. console): make project search one request and debounce it
+## X. executions): find the retention cutoff without reading every document
 
 **RULE**:
-When implementing operations in `apps/console/src/components/global/shared/CommandCenter.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Appwrite/Execution/Store.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4ba94d47`: console): make project search one request and debounce it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3f069fb`: executions): find the retention cutoff without reading every document. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/console/src/components/global/shared/CommandCenter.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Appwrite/Execution/Store.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { useDebouncedValue } from '@/lib/hooks/useDebouncedValue'
-  // Scoped lists hit the API, so they search once typing pauses.
-  const debouncedSearch = useDebouncedValue(search, 300)
-      shouldFetch && searchScope === 'projects' ? debouncedSearch : undefined,
-      shouldFetch && searchScope === 'databases' ? debouncedSearch : undefined,
-    shouldFetch && searchScope === 'users' ? debouncedSearch : undefined,
-    shouldFetch && searchScope === 'teams' ? debouncedSearch : undefined,
-      shouldFetch && searchScope === 'buckets' ? debouncedSearch : undefined,
-      shouldFetch && searchScope === 'functions' ? debouncedSearch : undefined,
-    shouldFetch && searchScope === 'sites' ? debouncedSearch : undefined,
-      shouldFetch && searchScope === 'messages' ? debouncedSearch : undefined,
-    shouldFetch && searchScope === 'topics' ? debouncedSearch : undefined,
-      shouldFetch && searchScope === 'providers' ? debouncedSearch : undefined,
-    shouldFetch && searchScope === 'videos' ? debouncedSearch : undefined,
+    /**
+     * The creation time of the live execution at position $keep, newest first,
+     * among one resource's executions, or null when the resource has $keep or
+     * fewer. Resolves each execution's latest createdAt and deleted flag only,
+     * so a resource with many executions does not read every document.
+     */
+    public function retentionCutoff(
+        string $projectId,
+        string $resourceInternalId,
+        string $resourceType,
+        int $keep,
+    ): ?string {
+        $params = [
+            'projectId' => $projectId,
+            'resourceInternalId' => $resourceInternalId,
+            'resourceType' => $resourceType,
+        ];
+        $offset = \max(0, $keep);
+        $response = $this->query(<<<SQL
+            SELECT toString(createdAt) AS createdAt
+            FROM (
+                SELECT argMax(source.createdAt, source.version) AS createdAt,
+                    argMax(source.deleted, source.version) AS deleted
+                FROM {$this->table()} AS source
+                WHERE source.projectId = {projectId:String}
+                    AND source.resourceInternalId = {resourceInternalId:String}
+                    AND source.resourceType = {resourc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      shouldFetch && searchScope === 'projects' ? search : undefined,
-      shouldFetch && searchScope === 'databases' ? search : undefined,
-    shouldFetch && searchScope === 'users' ? search : undefined,
-    shouldFetch && searchScope === 'teams' ? search : undefined,
-      shouldFetch && searchScope === 'buckets' ? search : undefined,
-      shouldFetch && searchScope === 'functions' ? search : undefined,
-    shouldFetch && searchScope === 'sites' ? search : undefined,
-      shouldFetch && searchScope === 'messages' ? search : undefined,
-    shouldFetch && searchScope === 'topics' ? search : undefined,
-      shouldFetch && searchScope === 'providers' ? search : undefined,
-    shouldFetch && searchScope === 'videos' ? search : undefined,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4ba94d47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3f069fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

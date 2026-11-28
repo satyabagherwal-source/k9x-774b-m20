@@ -14148,3 +14148,8 @@
 | `CYCLE-20261128-1IAD` | `2026-11-28T21:50:04.501Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11154` | Yes (`0ddcc6de...`) |
 | `CYCLE-20261128-DWIU` | `2026-11-28T21:59:42.822Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`33716010...`) |
 | `CYCLE-20261128-DY4L` | `2026-11-28T21:59:44.901Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11155` | Yes (`eba6cf0d...`) |
+| `CYCLE-20261128-PD3L` | `2026-11-28T22:08:37.521Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md` | Yes (`838bfb4e...`) |
+| `CYCLE-20261128-PEUT` | `2026-11-28T22:08:39.797Z` | `asciinema/asciinema` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11156` | Yes (`46d8909c...`) |
+| `CYCLE-20261128-PJ0T` | `2026-11-28T22:08:45.197Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11157` | Yes (`822a5634...`) |
+| `CYCLE-20261128-PPL1` | `2026-11-28T22:08:53.701Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11158` | Yes (`6a26a631...`) |
+| `CYCLE-20261128-PQ97` | `2026-11-28T22:08:54.571Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11159` | Yes (`ccd46e98...`) |

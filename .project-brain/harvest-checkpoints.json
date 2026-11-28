@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T21:59:44.918Z",
+  "last_updated": "2026-11-28T22:08:54.585Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "93dffa366341e787b9b829918d04fe01e26da9a6eeb3ca2678b72689d9755880",
-      "verified_at": "2026-11-28T21:28:16.896Z",
+      "content_hash": "ccd46e9882c153a076af5332f2780d9d81d7b568c918f17ed12ba1eae0484f63",
+      "verified_at": "2026-11-28T22:08:54.584Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:28:16.896Z"
+      "last_updated": "2026-11-28T22:08:54.584Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5811,14 +5811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-asciinema-asciinema",
-      "content_hash": "c1addfd56c8ad8cfacba81a85d92e91f6bc1e1edd8a4bd864fcab3bc48d56fc9",
-      "verified_at": "2026-11-18T07:05:38.436Z",
+      "content_hash": "46d8909cc32277fe0ac6cb2e97d523d00a3f679dd84d94e9da1c34ffed39df92",
+      "verified_at": "2026-11-28T22:08:39.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-18T07:05:38.436Z"
+      "last_updated": "2026-11-28T22:08:39.812Z"
     },
     "software-mansion/react-native-reanimated": {
       "repository": "software-mansion/react-native-reanimated",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "7926a23d6f81649ed8572e6cb9627441759b4a7abe2b3b508d47ea62cfcfb3ea",
-      "verified_at": "2026-11-27T22:54:49.337Z",
+      "content_hash": "6a26a631eedc0479a30e791bb9a658487302e9b5e8ec60b5778183b77812780a",
+      "verified_at": "2026-11-28T22:08:53.715Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T22:54:49.337Z"
+      "last_updated": "2026-11-28T22:08:53.715Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -15501,14 +15501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-appwrite-appwrite",
-      "content_hash": "4632466ee123c5dd45f8969167c3705f169165b32ea6fae2e27d968e4e8c110a",
-      "verified_at": "2026-11-26T16:00:14.758Z",
+      "content_hash": "822a5634c082debcc7579a39cc8658caf3f285fe4f55ccb9b34ba1550ec8cd09",
+      "verified_at": "2026-11-28T22:08:45.211Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:00:14.758Z"
+      "last_updated": "2026-11-28T22:08:45.211Z"
     },
     "expo/expo": {
       "repository": "expo/expo",
@@ -15936,14 +15936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-      "content_hash": "1941e63e1395ba300276ee8b758e870ad0d19ca72de29cae14c1be7149666297",
-      "verified_at": "2026-11-25T07:48:33.660Z",
+      "content_hash": "838bfb4e0baf88cfa41563cc9826e8509514ab861efcb897b003469df6addaa6",
+      "verified_at": "2026-11-28T22:08:37.535Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T07:48:33.660Z"
+      "last_updated": "2026-11-28T22:08:37.535Z"
     },
     "Comfy-Org/Fibo-2.0": {
       "repository": "Comfy-Org/Fibo-2.0",

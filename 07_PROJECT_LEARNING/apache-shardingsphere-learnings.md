@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `0d76e38a`  
+> **Source Version**: `d25013e5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T22:54:48.032Z  
+> **Timestamp**: 2026-11-28T22:08:52.321Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:54:48.026Z  
+> **Harvest Timestamp**: 2026-11-28T22:08:52.316Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1434,11 +1434,11 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40557** (2026-11-27): **Support index DDL parsing across SQL dialects**
-  *Symptoms*: Changes proposed in this pull request:  - Decode Unicode-escaped index, table, and column names in openGauss `CREATE INDEX` statements while preserving quoting and source positions. - Restore parser and binder coverage for index DDL. Use PostgreSQL's ordinal statistics syntax, openGauss's schema-qualified `SET TABLESPACE` syntax, and the documented `box(location, location)` GiST expression. [PostgreSQL ALTER INDEX](https://www.postgresql.org/docs/18/sql-alterindex.html) · [PostgreSQL CREATE INDEX](https://www.postgresql.org/docs/18/sql-createindex.html) · [openGauss ALTER INDEX](https://docs.opengauss.org/en/docs/latest/sql_reference/alter_index.html) - Require named `ALTER INDEX` and `DROP INDEX` fixtures to assert that the expected index segments are present.  ---  Before submitting this PR, I confirm that:  - [x] My code follows the [code of conduct](https://shardingsphere.apache.org/community/en/involved/conduct/code/) of this project. - [ ] I have reviewed my changes. - [x] I have (or in comment I request) added corresponding labels for the pull request. - [ ] I have passed the required local checks: `./mvnw clean install -B -T1C -Pcheck`. - [ ] I have updated the relevant documentation, if applicable. - [x] I have added or updated unit tests for my changes, if applicable. - [x] I have updated the Release Notes of the current development version, if applicable. For more details, see [Update Release Note](https://shardingsphere.apache.org/community/en/involved/contribute/
+- **Issue #40566** (2026-11-28): **Add SingleChannelConsumerImporterTest**
+  *Symptoms*: 
 
-- **Issue #40556** (2026-11-27): **Refactor Oracle parameter marker handling**
-  *Symptoms*: Changes proposed in this pull request:  - Preserve Oracle bind parameter markers in analytic function arguments, window frame bounds, `TRIM` operands, and `MODEL` rule expressions. - Cover the parsed parameter metadata in the existing Oracle regression fixtures.  ---  Before submitting this PR, I confirm that:  - [x] My code follows the [code of conduct](https://shardingsphere.apache.org/community/en/involved/conduct/code/) of this project. - [ ] I have reviewed my changes. - [x] I have (or in comment I request) added corresponding labels for the pull request. - [ ] I have passed the required local checks: `./mvnw clean install -B -T1C -Pcheck`. - [x] I have updated the relevant documentation, if applicable. - [x] I have added or updated unit tests for my changes, if applicable. - [x] I have updated the Release Notes of the current development version, if applicable. For more details, see [Update Release Note](https://shardingsphere.apache.org/community/en/involved/contribute/contributor/). - [x] I have disclosed the tool and affected files or scope for any material AI assistance, as required by the [AI-assisted contribution policy].  Local verification passed for 2,069 Oracle parser IT cases, 33 Oracle binder IT cases, and scoped Spotless and Checkstyle checks.  Codex assisted with the Oracle parser and regression fixture changes.  [AI-assisted contribution policy]: https://github.com/apache/shardingsphere/blob/master/AI_POLICY.md 
+- **Issue #40565** (2026-11-28): **Cover PipelineContextManager lifecycle**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1455,476 +1455,658 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d76e38a` (2026-11-27)
-**Commit Message**: Support index DDL parsing across SQL dialects (#40557)
+### Incident Patch 1: `c7c6ffc2` (2026-11-28)
+**Commit Message**: Fix OpenTelemetry JDBC executor callback losing spans on overlapping invocations (#40097)
 
-**File**: `RELEASE-NOTES.md` (modified, +1/-0)
+* Fix OpenTelemetry JDBC executor callback losing spans on overlapping invocations
+
+The advice stored the started span in the single attachment slot of the
+target JDBCExecutorCallback. That instance is shared across concurrent and
+nested executions, so an overlapping invocation overwrote the slot: the
+first invocation ended the second invocation's span, its own span was
+never ended, and the error outcome of the second invocation was recorded
+on an already-ended span.
+
+Track active spans in a per-thread stack instead: each invocation pushes
+its span in beforeMethod and the completion hooks pop the matching span,
+which is correct both for nested invocations on one thread and for
+overlapping invocations on several threads sharing one callback.
+
+Fixes #39765
+
+* End spans only in afterMethod to keep nested invocations isolated
+
+The agent executor calls onThrowing before the finally block calls
+afterMethod, so ending the span in both hooks made a failing nested
+invocation pop twice: its own span and the still-running outer span.
+
+Wrap the started span in a PendingSpan holding the throwable recorded
+
+**File**: `agent/plugins/tracing/type/opentelemetry/pom.xml` (modified, +6/-0)
 ```diff
-@@ -179,6 +179,7 @@
- 1. SQL Parser: Support Oracle `ORDER BY` after `FOR UPDATE` and `HAVING` without `GROUP BY` - [#39877](https://github.com/apache/shardingsphere/pull/39877)
- 1. SQL Parser: Support Oracle parenthesized `WITH` queries and qualified PL/SQL collection types - [#39914](https://github.com/apache/shardingsphere/pull/39914)
- 1. SQL Parser: Support Oracle `DROP UNUSED COLUMNS` syntax - [#39917](https://github.com/apache/shardingsphere/pull/39917)
-+1. SQL Parser: Support Unicode-escaped index names, table names, and direct column references in openGauss `CREATE INDEX` statements - [#40557](https://github.com/apache/shardingsphere/pull/40557)
- 1. SQL Binder: Support select order by index bind metadata - [#38386](https://github.com/apache/shardingsphere/pull/38386)
- 1. SQL Binder: Support SQL bind when with temp table name is same with physical table - [#38411](https://github.com/apache/shardingsphere/pull/38411)
- 1. SQL Binder: Support PostgreSQL whole-row projection binding - [#39276](https://github.com/apache/shardingsphere/pull/39276)
+@@ -71,6 +71,12 @@
+             <version>${project.version}</version>
+             <scope>test</scope>
+         </dependency>
++        <dependency>
++            <groupId>org.apache.shardingsphere</groupId>
++            <artifactId>shardingsphere-agent-core</artifactId>
++            <version>${project.version}</version>
++            <scope>test</scope>
++        </dependency>
+         
+         <dependency>
+             <groupId>io.opentelemetry</groupId>
 ```
 
-**File**: `parser/sql/engine/dialect/opengauss/src/main/java/org/apache/shardingsphere/sql/parser/engine/opengauss/visitor/statement/OpenGaussStatementVisitor.java` (modified, +51/-0)
+**File**: `agent/plugins/tracing/type/opentelemetry/src/main/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/OpenTelemetryTracingPluginLifecycleService.java` (modified, +6/-0)
 ```diff
-@@ -26,6 +26,7 @@
- import org.antlr.v4.runtime.tree.TerminalNode;
- import org.apache.shardingsphere.database.connector.core.metadata.database.enums.NullsOrderType;
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
-+import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.sql.parser.api.ASTNode;
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParser.AExprContext;
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParser.AexprConstContext;
-@@ -125,6 +126,7 @@
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParser.WindowSpecificationContext;
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParser.WithClauseContext;
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParserBaseVisitor;
-+import org.apache.shardingsphere.sql.parser.engine.exception.SQLParsingException;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.AggregationType;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.CombineType;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.JoinType;
-@@ -221,6 +223,7 @@
- import java.util.List;
- import java.util.Locale;
- import java.util.Optional;
-+import java.util.regex.Matcher;
- import java.util.regex.Pattern;
- import java.util.stream.Collectors;
+@@ -21,6 +21,7 @@
+ import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk;
+ import org.apache.shardingsphere.agent.api.PluginConfiguration;
+ import org.apache.shardingsphere.agent.plugin.core.context.PluginContext;
++import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.advice.OpenTelemetryJDBCExecutorCallbackAdvice;
+ import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.constant.OpenTelemetryConstants;
+ import org.apache.shardingsphere.agent.spi.PluginLifecycleService;
  
-@@ -231,8 +234,14 @@
- @Getter(AccessLevel.PROTECTED)
- public abstract class OpenGaussStatementVisitor extends OpenGaussStatementParserBaseVisitor<ASTNode> {
-     
-+    private static final String INVALID_UNICODE_ESCAPE_CHARACTERS = "0123456789ABCDEFabcdef+'\" \t\n\r\f";
-+    
-     private static final Pattern WHITESPACE_PATTERN = Pattern.compile("\\s+");
-     
-+    private static final Pattern UNICODE_ESCAPE_PATTERN = Pattern.compile("[0-9A-Fa-f]{4}|\\+[0-9A-Fa-f]{6}");
-+    
-+    private static final Pattern UNPAIRED_SURROGATE_PATTERN = Pattern.compile("[\\uD800-\\uDFFF]");
-+    
-     private final DatabaseType databaseType;
-     
-     private final Collection<ParameterMarkerSegment> parameterMarkerSegments = new LinkedList<>();
-@@ -251,10 +260,52 @@ public final ASTNode visitNumberLiterals(final NumberLiteralsContext ctx) {
-     
-     @Override
-     public final ASTNode visitIdentifier(final IdentifierContext ctx) {
-+        if (null != ctx.UNICODE_ESCAPE()) {
-+            return visitUnicodeIdentifier(ctx);
-+        }
-         UnreservedWordContext unreservedWord = ctx.unreservedWord();
-         return null == unreservedWord ? new IdentifierValue(ctx.getText()) : visit(unreservedWord);
+@@ -46,4 +47,9 @@ private void setSystemProperty(final String key, final String value) {
+     public String getType() {
+         return "OpenTelemetry";
      }
-     
-+    private IdentifierValue visitUnicodeIdentifier(final IdentifierContext ctx) {
-+        String quoted = ctx.IDENTIFIER_().getText();
-+        ShardingSpherePreconditions.checkState('"' == quoted.charAt(0), () -> new SQLParsingException("Unicode identifiers must be quoted"));
-+        ShardingSpherePreconditions.checkState(ctx.UNICODE_ESCAPE().getSymbol().getStopIndex() + 1 == ctx.IDENTIFIER_().getSymbol().getStartIndex(),
-+                () -> new SQLParsingException("Unicode escape prefix must immediately precede the quoted identifier"));
-+        char escape = null == ctx.uescape() ? '\\' : getUnicodeEscapeCharacter(ctx.uescape().STRING_().getText());
-+        return IdentifierValue.fromDecodedQuotedName(decodeUnicodeIdentifier(quoted.substring(1, quoted.length() - 1), escape));
++    
++    @Override
++    public void close() {
++        OpenTelemetryJDBCExecutorCallbackAdvice.endAllPendingSpans();
 +    }
-+    
-+    private char getUnicodeEscapeCharacter(final String literal) {
-+        ShardingSpherePreconditions.checkState(3 == literal.length(), () -> new SQLParsingException("UESCAPE requires a single character"));
-+        char result = literal.charAt(1);
-+        ShardingSpherePreconditions.checkState(INVALID_UNICODE_ESCAPE_CHARACTERS.indexOf(result) < 0, () -> new SQLParsingException("Invalid Unicode escape character"));
-+        return result;
-+    }
-+    
-+    private String decodeUnicodeIdentifier(final String value, final char escape) {
-+        StringBuilder result = new StringBuilder(value.length());
-+        Matcher matcher = UNICODE_ESCAPE_PATTERN.matcher(value);
-+        int index = 0;
-+        while (index < value.length()) {
-+            char each = value.charAt(index++);
-+            if (escape != each) {
-+                result.append(each);
-+            } else if (index < value.length() && escape == value.charAt(index)) {
-+                result.append(each);
-+                index++;
-+            } else {
-+                ShardingSpherePreconditions.checkState(matcher.region(index, value.length()).lookingAt(), () -> new SQLParsingException("Invalid Unicode escape in identifier"));
-+                int codePoint = Integer.parseInt(matcher.group(), 16);
-+                ShardingSpherePreconditions.checkState(0 != codePoint && Character.isValidCodePoint(codePoint), () -> new SQLParsingException("Invalid Unicode code point in identifier"));
-+                result.appendCodePoint(codePoint);
-+                index = matcher.end();
-```
-
-**File**: `parser/sql/engine/dialect/opengauss/src/main/java/org/apache/shardingsphere/sql/parser/engine/opengauss/visitor/statement/type/OpenGaussDDLStatementVisitor.java` (modified, +1/-1)
-```diff
-@@ -571,7 +571,7 @@ public ASTNode visitIndexParams(final IndexParamsContext ctx) {
-         CollectionValue<ColumnSegment> result = new CollectionValue<>();
-         for (IndexElemContext each : ctx.indexElem()) {
-             if (null != each.colId()) {
--                result.getValue().add(new ColumnSegment(each.colId().start.getStartIndex(), each.colId().stop.getStopIndex(), new IdentifierValue(each.colId().getText())));
-+                result.getValue().add(new ColumnSegment(each.colId().start.getStartIndex(), each.colId().stop.getStopIndex(), (IdentifierValue) visit(each.colId().identifier())));
-             }
-             if (null != each.functionExprWindowless()) {
-                 FunctionSegment functionSegment = (FunctionSegment) visit(each.functionExprWindowless());
-```
-
-**File**: `test/it/binder/src/test/resources/cases/ddl/create-index.xml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@
-                 </table-bound>
-             </simple-table>
-         </table>
--        <index name="idx_name" start-index="13" stop-index="20" />
-+        <index name="idx_user_bt" start-index="13" stop-index="23" />
-         <column start-index="56" stop-index="62" name="user_id">
-             <column-bound>
-                 <original-database name="foo_db_1" />
-```
-
-**File**: `test/it/binder/src/test/resources/sqls/ddl/create-index.xml` (modified, +1/-3)
-```diff
-@@ -17,7 +17,5 @@
-   -->
- 
- <sql-cases>
--    <!-- TODO should assert index for all databases (only Oracle can support parse index right now)
--    <sql-case id="create_index_with_schema" value="CREATE INDEX idx_user_id ON public.t_order USING btree (user_id ASC NULLS LAST) TABLESPACE pg_default" db-types="PostgreSQL,openGauss" />
--    -->
-+    <sql-case id="create_index_with_schema" value="CREATE INDEX idx_user_bt ON public.t_order USING btree (user_id ASC NULLS LAST) TABLESPACE pg_default" db-types="PostgreSQL,openGauss" />
- </sql-cases>
-```
-
-**File**: `test/it/parser/src/main/java/org/apache/shardingsphere/test/it/sql/parser/internal/asserts/statement/ddl/standard/type/AlterIndexStatementAssert.java` (modified, +7/-2)
-```diff
-@@ -19,6 +19,7 @@
- 
- import lombok.AccessLevel;
- import lombok.NoArgsConstructor;
-+import org.apache.shardingsphere.sql.parser.statement.core.segment.ddl.index.IndexSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.generic.table.SimpleTableSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.type.ddl.index.AlterIndexStatement;
- import org.apache.shardingsphere.test.it.sql.parser.internal.asserts.SQLCaseAssertContext;
-@@ -60,8 +61,12 @@ private static void assertTable(final SQLCaseAssertContext assertContext, final
-     }
-     
-     private static void assertIndex(final SQLCaseAssertContext assertContext, final AlterIndexStatement actual, final AlterIndexStatementTestCase expected) {
--        if (actual.getIndex().isPresent()) {
--            IndexAssert.assertIs(assertContext, actual.getIndex().get(), expected.getIndex());
-+        Optional<IndexSegment> actualIndexSegment = actual.getIndex();
-+        if (null == expected.getIndex()) {
-+            assertFalse(actualIndexSegment.isPresent(), assertContext.getText("Actual index segment should not exist."));
-+        } else {
-+            assertTrue(actualIndexSegment.isPresent(), assertContext.getText("Actual index segment should exist."));
-+            IndexAssert.assertIs(assertContext, actualIndexSegment.get(), expected.getIndex());
-         }
-     }
  }
 ```
 
-**File**: `test/it/parser/src/main/java/org/apache/shardingsphere/test/it/sql/parser/internal/asserts/statement/ddl/standard/type/DropIndexStatementAssert.java` (modified, +1/-0)
+**File**: `agent/plugins/tracing/type/opentelemetry/src/main/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/advice/OpenTelemetryJDBCExecutorCallbackAdvice.java` (modified, +90/-8)
 ```diff
-@@ -66,6 +66,7 @@ private static void assertTables(final SQLCaseAssertContext assertContext, final
+@@ -23,23 +23,60 @@
+ import io.opentelemetry.api.trace.StatusCode;
+ import io.opentelemetry.api.trace.Tracer;
+ import io.opentelemetry.context.Context;
++import lombok.Getter;
++import lombok.RequiredArgsConstructor;
++import lombok.Setter;
+ import org.apache.shardingsphere.agent.api.advice.TargetAdviceMethod;
+ import org.apache.shardingsphere.agent.api.advice.TargetAdviceObject;
+ import org.apache.shardingsphere.agent.plugin.tracing.core.advice.TracingJDBCExecutorCallbackAdvice;
+ import org.apache.shardingsphere.agent.plugin.tracing.core.constant.AttributeConstants;
+ import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.constant.OpenTelemetryConstants;
+ import org.apache.shardingsphere.database.connector.core.jdbcurl.parser.ConnectionProperties;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
++import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutionUnit;
+ 
++import java.util.Map;
++import java.util.Map.Entry;
++import java.util.concurrent.ConcurrentHashMap;
++
+ /**
+  * OpenTelemetry JDBC executor callback advice executor.
+  */
+ public final class OpenTelemetryJDBCExecutorCallbackAdvice extends TracingJDBCExecutorCallbackAdvice<Span> {
+     
++    /**
++     * Spans that have been started but not completed yet, keyed by the execution unit of their own invocation.
++     */
++    private static final Map<JDBCExecutionUnit, PendingSpan> PENDING_SPANS = new ConcurrentHashMap<>();
++    
++    /**
++     * Number of spans that the current thread has started but not completed yet.
++     */
++    private static final ThreadLocal<Integer> PENDING_SPAN_COUNT = new ThreadLocal<>();
++    
++    /**
++     * Keeps the completion hooks of a pending invocation runnable while the plugin is disabled.
++     *
++     * @return true when the plugin is enabled or the current thread owns a pending span
++     */
++    @Override
++    @HighFrequencyInvocation
++    public boolean isPluginEnabled() {
++        return super.isPluginEnabled() || getPendingSpanCount() > 0;
++    }
++    
++    private static int getPendingSpanCount() {
++        Integer result = PENDING_SPAN_COUNT.get();
++        return null == result ? 0 : result;
++    }
++    
+     @Override
+     protected void recordExecuteInfo(final Span parentSpan, final TargetAdviceObject target, final JDBCExecutionUnit executionUnit, final boolean isTrunkThread,
+                                      final ConnectionProperties connectionProps, final DatabaseType databaseType) {
++        if (!super.isPluginEnabled()) {
++            return;
++        }
+         Tracer tracer = GlobalOpenTelemetry.getTracer(OpenTelemetryConstants.TRACER_NAME);
+         SpanBuilder spanBuilder = tracer.spanBuilder(OPERATION_NAME);
+         if (null != parentSpan) {
+@@ -53,24 +90,69 @@ protected void recordExecuteInfo(final Span parentSpan, final TargetAdviceObject
+                 .setAttribute(AttributeConstants.DB_STATEMENT, executionUnit.getExecutionUnit().getSqlUnit().getSql())
+                 .setAttribute(AttributeConstants.DB_BIND_VARIABLES, executionUnit.getExecutionUnit().getSqlUnit().getParameters().toString())
+                 .setAttribute(AttributeConstants.SPAN_KIND, AttributeConstants.SPAN_KIND_CLIENT);
+-        target.setAttachment(spanBuilder.startSpan());
++        PENDING_SPANS.put(executionUnit, new PendingSpan(spanBuilder.startSpan()));
++        PENDING_SPAN_COUNT.set(getPendingSpanCount() + 1);
      }
      
-     private static void assertIndex(final SQLCaseAssertContext assertContext, final DropIndexStatement actual, final DropIndexStatementTestCase expected) {
-+        assertThat(assertContext.getText("Index segment count assertion error: "), actual.getIndexes().size(), is(expected.getIndexes().size()));
-         int count = 0;
-         for (IndexSegment each : actual.getIndexes()) {
-             IndexAssert.assertIs(assertContext, each, expected.getIndexes().get(count));
+     @Override
+     public void afterMethod(final TargetAdviceObject target, final TargetAdviceMethod method, final Object[] args, final Object result, final String pluginType) {
+-        Span span = (Span) target.getAttachment();
+-        if (null != span) {
++        PendingSpan pending = PENDING_SPANS.remove((JDBCExecutionUnit) args[0]);
++        if (null != pending) {
++            decreasePendingSpanCount();
++            endSpan(pending);
++        }
++    }
++    
++    private static void decreasePendingSpanCount() {
++        int count = getPendingSpanCount() - 1;
++        if (count > 0) {
++            PENDING_SPAN_COUNT.set(count);
++        } else {
++            PENDING_SPAN_COUNT.remove();
++        }
++    }
++    
++    private static void endSpan(final PendingSpan pending) {
++        Span span = pending.getSpan();
++        if (null != pending.getThrowable()) {
++            span.setStatus(StatusCode.ERROR).recordException(pending.getThrowable());
++        } else {
+             span.setStatus(StatusCode.OK);
+-            span.end();
+         }
++        span.end();
+     }
+     
+     @Override
+     public void onThrowing(final TargetAdviceObject target, final TargetAdviceMethod method, final Object[] args, final Throwable throwable, final String pluginType) {
+-        Span span = (Span) target.getAttachment();
+-        if (null != span) {
+-            span.setStatus(StatusCode.ERROR).recordException(throwable);
+-            span.end();
++        Pendi
 ```
 
-**File**: `test/it/parser/src/main/resources/case/ddl/alter-index.xml` (modified, +20/-3)
+**File**: `agent/plugins/tracing/type/opentelemetry/src/test/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/advice/OpenTelemetryJDBCExecutorCallbackAdviceTest.java` (modified, +212/-10)
 ```diff
-@@ -67,14 +67,17 @@
-     </alter-index>
-     
-     <alter-index sql-case-id="alter_index_rebuild">
-+        <index name="order_index" start-index="12" stop-index="22" />
-         <table name="t_order" start-index="27" stop-index="33" />
-     </alter-index>
-     
-     <alter-index sql-case-id="alter_index_with_quota_bracket">
-+        <index name="order_index" start-delimiter="[" end-delimiter="]" start-index="12" stop-index="24" />
-         <table name="t_order" start-delimiter="[" end-delimiter="]" start-index="29" stop-index="37" />
-     </alter-index>
+@@ -30,34 +30,50 @@
+ import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
+ import lombok.SneakyThrows;
+ import org.apache.shardingsphere.agent.api.advice.TargetAdviceObject;
++import org.apache.shardingsphere.agent.core.advisor.executor.type.InstanceMethodAdviceExecutor;
++import org.apache.shardingsphere.agent.plugin.core.context.PluginContext;
++import org.apache.shardingsphere.agent.plugin.core.context.ShardingSphereDataSourceContext;
++import org.apache.shardingsphere.agent.plugin.core.holder.ShardingSphereDataSourceContextHolder;
+ import org.apache.shardingsphere.agent.plugin.tracing.core.RootSpanContext;
+ import org.apache.shardingsphere.agent.plugin.tracing.core.constant.AttributeConstants;
++import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.OpenTelemetryTracingPluginLifecycleService;
+ import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.constant.OpenTelemetryConstants;
+ import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.fixture.JDBCExecutorCallbackFixture;
+ import org.apache.shardingsphere.database.connector.core.jdbcurl.parser.ConnectionProperties;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
++import org.apache.shardingsphere.infra.config.props.ConfigurationPropertyKey;
+ import org.apache.shardingsphere.infra.executor.sql.context.ExecutionUnit;
+ import org.apache.shardingsphere.infra.executor.sql.context.SQLUnit;
+ import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutionUnit;
+ import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutorCallback;
+ import org.apache.shardingsphere.infra.metadata.database.resource.ResourceMetaData;
+ import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
++import org.apache.shardingsphere.mode.manager.ContextManager;
+ import org.apache.shardingsphere.sql.parser.statement.core.statement.type.dml.SelectStatement;
+ import org.junit.jupiter.api.AfterEach;
+ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.internal.configuration.plugins.Plugins;
  
-     <alter-index sql-case-id="alter_index_with_reorganize">
-+        <index name="order_index" start-index="12" stop-index="22" />
-         <table name="t_order" start-index="27" stop-index="33" />
-     </alter-index>
+ import java.io.IOException;
++import java.lang.reflect.Method;
+ import java.sql.Connection;
+ import java.sql.DatabaseMetaData;
+ import java.sql.SQLException;
+ import java.sql.Statement;
++import java.util.Collection;
+ import java.util.Collections;
+-import java.util.List;
++import java.util.Map;
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicReference;
  
-@@ -142,9 +145,23 @@
-         <index name="prod_idx" start-index="12" stop-index="19" />
-     </alter-index>
+ import static org.hamcrest.MatcherAssert.assertThat;
+ import static org.hamcrest.Matchers.is;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertNull;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.when;
+@@ -80,8 +96,12 @@ class OpenTelemetryJDBCExecutorCallbackAdviceTest {
      
--    <alter-index sql-case-id="alter_index_alter_column" />
--    <alter-index sql-case-id="alter_index_with_schema" />
--    <alter-index sql-case-id="alter_index_set_tablespace" />
-+    <alter-index sql-case-id="alter_index_alter_column">
-+        <index name="t_order_idx" start-index="12" stop-index="22" />
-+    </alter-index>
-+    <alter-index sql-case-id="alter_index_with_schema">
-+        <index name="t_order_idx" start-index="12" stop-index="29">
-+            <owner name="public" start-index="12" stop-index="17" />
-+        </index>
-+    </alter-index>
-+    <alter-index sql-case-id="alter_index_set_tablespace">
-+        <index name="distributors" start-index="12" stop-index="23" />
-+    </alter-index>
-+
-+    <alter-index sql-case-id="alter_index_set_tablespace_with_schema">
-+        <index name="t_order_idx" start-index="12" stop-index="29">
-+            <owner name="public" start-index="12" stop-index="17" />
-+        </index>
-+    </alter-index>
- 
-     <alter-index sql-case-id="alter_index_rebuild_basic">
-         <index name="idx_product_id" start-index="12" stop-index="25" />
+     private JDBCExecutionUnit executionUnit;
+     
++    private boolean originalEnhancedForProxy;
++    
+     @BeforeEach
+     void setup() {
++        originalEnhancedForProxy = PluginContext.getInstance().isEnhancedForProxy();
++        PluginContext.getInstance().setEnhancedForProxy(false);
+         SdkTracerProvider tracerProvider = SdkTracerProvider.builder().addSpanProcessor(SimpleSpanProcessor.create(testExporter)).build();
+         OpenTelemetrySdk.builder().setTracerProvider(tracerProvider).buildAndRegisterGlobal().getTracer(OpenTelemetryConstants.TRACER_NAME);
+         parentSpan = GlobalOpenTelemetry.getTracer(OpenTelemetryConstants.TRACER_NAME).spanBuilder("parent").startSpan();
+@@ -110,19 +130,22 @@ private void prepare() {
+     
+     @AfterEach
+     void clean() {
++        OpenTelemetryJDBCExecutorCallbackAdvice.endAllPendingSpans();
+         GlobalOpenTelemetry.resetForTest();
+         parentSpan.end();
+         testExporter.reset();
++        ShardingSphereDataSourceContextHolder.getShardingSphereDataSourceContexts().clear();
++        PluginContext.getInstance().setEnhancedForProxy(originalEnhancedForProxy);
+     }
+     
+     @Test
+     void assertMethod() {
+         OpenTelemetryJDBCExecutorCallbackAdvice advice = new OpenTelemetryJDBCExecutorCallbackAdvice();
+         advice.beforeMethod(targetObject, null, new Object[]{executionUnit, false}, "OpenTelemetry");
+         advice.afterMethod(targetObject, null, new Object[]{executionUnit, false}, null, "OpenTelemetry");
+-        List<SpanData> spanItems = testExporter.getFinishedSpanItems();
+-        assertCommonData(spanItems, parentSpan.getSpanContext().getSpanId());
+-        assertThat(spanItems.iterator().next().getStatus().getStatusCode(), is(StatusCode.OK));
++        Collection<SpanData> actualSpanItems = testExporter.getFinishedSpanItems();
++        assertCommonData(actualSpanItems, paren
 ```
 
 ---
 
-### Incident Patch 2: `0e01f329` (2026-11-27)
-**Commit Message**: Refactor Oracle parameter marker handling (#40556)
+### Incident Patch 2: `cc5decf6` (2026-11-28)
+**Commit Message**: Fix DistSQL SET DIST VARIABLE for boolean properties with 1/0 (#25389) (#40544)
 
-* Refactor Oracle parameter marker handling
+Boolean properties previously fell back to Boolean.valueOf(value), so values
+such as 1 or 0 were silently converted to false instead of being honored or
+rejected. Parse them explicitly as TRUE/FALSE/1/0 case-insensitively and reject
+any other value with InvalidVariableValueException. Non-boolean properties are
+untouched.
 
-* Fix Oracle bind marker ownership and grouping
+Add unit tests for the enabled/disabled numeric values and for invalid values,
+and document the accepted boolean literals in EN/CN user manual.
 
-**File**: `parser/sql/engine/dialect/oracle/src/main/java/org/apache/shardingsphere/sql/parser/engine/oracle/visitor/statement/OracleStatementVisitor.java` (modified, +59/-7)
+**File**: `docs/document/content/user-manual/distsql/syntax/ral/set-dist-variable.cn.md` (modified, +2/-0)
 ```diff
-@@ -24,6 +24,7 @@
- import org.antlr.v4.runtime.misc.Interval;
- import org.antlr.v4.runtime.tree.ParseTree;
- import org.antlr.v4.runtime.tree.TerminalNode;
-+import org.antlr.v4.runtime.tree.Trees;
- import org.apache.shardingsphere.database.connector.core.metadata.database.enums.NullsOrderType;
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
- import org.apache.shardingsphere.sql.parser.api.ASTNode;
-@@ -219,7 +220,7 @@ public abstract class OracleStatementVisitor extends OracleStatementBaseVisitor<
+@@ -34,6 +34,8 @@ variableValue ::=
+ 
+ - `agent_plugins_enabled` 用于设置 `agent` 插件的启用状态，默认值为 `TRUE`
+ 
++- 布尔类型属性支持 `TRUE`、`FALSE`、`1`、`0`（大小写不敏感），其他取值将被拒绝
++
+ ### 示例
+ 
+ - 设置 ShardingSphere 属性配置
+```
+
+**File**: `docs/document/content/user-manual/distsql/syntax/ral/set-dist-variable.en.md` (modified, +2/-0)
+```diff
+@@ -35,6 +35,8 @@ variableValue ::=
+ 
+ - `agent_plugins_enabled` is used to set the `agent` plugin status. Its default value is `TRUE`.
+ 
++- Boolean properties accept `TRUE`, `FALSE`, `1` and `0` in any case; any other value is rejected.
++
+ ### Example
+ 
+ - Set a ShardingSphere property
+```
+
+**File**: `infra/distsql-handler/src/main/java/org/apache/shardingsphere/distsql/handler/executor/variable/SetDistVariableExecutor.java` (modified, +15/-0)
+```diff
+@@ -68,6 +68,9 @@ private void handleConfigurationProperty(final ContextManager contextManager, fi
+     }
      
-     private final Collection<ParameterMarkerSegment> globalParameterMarkerSegments = new LinkedList<>();
-     
--    private final Collection<ParameterMarkerSegment> statementParameterMarkerSegments = new LinkedList<>();
-+    private Collection<ParameterMarkerSegment> statementParameterMarkerSegments = new LinkedList<>();
-     
-     private final List<SQLStatementSegment> sqlStatementsInPlsql = new ArrayList<>();
-     
-@@ -265,6 +266,9 @@ private int countParameterMarkers(final String sql) {
-             if (advanceInAlternativeQuotedText(sql, state)) {
-                 continue;
-             }
-+            if (advanceInQuotedIdentifier(sql, state)) {
-+                continue;
-+            }
-             if (advanceInOrToggleStringLiteral(sql, state)) {
-                 continue;
-             }
-@@ -354,6 +358,22 @@ private char getAlternativeQuoteCloseDelimiter(final char quoteDelimiter) {
+     private Object getValue(final TypedPropertyKey propertyKey, final String value) {
++        if (isBooleanType(propertyKey.getType())) {
++            return parseBooleanValue(value);
++        }
+         try {
+             Object propertyValue = new TypedPropertyValue(propertyKey, value).getValue();
+             checkProxyMetaDataCollectorCron(propertyKey, value);
+@@ -80,6 +83,18 @@ private Object getValue(final TypedPropertyKey propertyKey, final String value)
          }
      }
      
-+    private boolean advanceInQuotedIdentifier(final String sql, final ParameterMarkerScanState state) {
-+        if (state.inStringLiteral || '"' != sql.charAt(state.index)) {
-+            return false;
-+        }
-+        while (++state.index < sql.length()) {
-+            char ch = sql.charAt(state.index);
-+            if ('\\' == ch) {
-+                state.index++;
-+            } else if ('"' == ch) {
-+                state.index++;
-+                break;
-+            }
-+        }
-+        return true;
++    private boolean isBooleanType(final Class<?> propertyType) {
++        return boolean.class == propertyType || Boolean.class == propertyType;
 +    }
 +    
-     private boolean advanceInOrToggleStringLiteral(final String sql, final ParameterMarkerScanState state) {
-         if (sql.charAt(state.index) != '\'') {
-             return false;
-@@ -893,6 +913,21 @@ public ASTNode visitPseudorecord(final PseudorecordContext ctx) {
++    private boolean parseBooleanValue(final String value) {
++        if ("1".equals(value) || "true".equalsIgnoreCase(value)) {
++            return true;
++        }
++        ShardingSpherePreconditions.checkState("0".equals(value) || "false".equalsIgnoreCase(value), () -> new InvalidVariableValueException(value));
++        return false;
++    }
++    
+     private void checkProxyMetaDataCollectorCron(final TypedPropertyKey propertyKey, final String value) {
+         if (TemporaryConfigurationPropertyKey.PROXY_META_DATA_COLLECTOR_CRON == propertyKey) {
+             ShardingSpherePreconditions.checkState(!Strings.isNullOrEmpty(value) && CronExpression.isValidExpression(value), () -> new InvalidVariableValueException(value));
+```
+
+**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/handler/distsql/ral/updatable/variable/SetDistVariableExecutorTest.java` (modified, +11/-2)
+```diff
+@@ -50,6 +50,7 @@
+ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.Mockito.mock;
+ 
+ class SetDistVariableExecutorTest {
+@@ -77,7 +78,13 @@ private static Stream<Arguments> assertExecuteUpdateSuccessArguments() {
+                                 .getProperty("proxy-frontend-database-protocol-type"), is("FIXTURE"))),
+                 Arguments.of("valid cron property", new SetDistVariableStatement("proxy_meta_data_collector_cron", "0 0/5 * * * ?"),
+                         (Consumer<ContextManager>) contextManager -> assertThat(contextManager.getMetaDataContexts().getMetaData().getTemporaryProps().getProps()
+-                                .getProperty("proxy-meta-data-collector-cron"), is("0 0/5 * * * ?"))));
++                                .getProperty("proxy-meta-data-collector-cron"), is("0 0/5 * * * ?"))),
++                Arguments.of("boolean property with numeric enabled value", new SetDistVariableStatement("sql_show", "1"),
++                        (Consumer<ContextManager>) contextManager -> assertTrue(
++                                (Boolean) contextManager.getMetaDataContexts().getMetaData().getProps().getValue(ConfigurationPropertyKey.SQL_SHOW))),
++                Arguments.of("boolean property with numeric disabled value", new SetDistVariableStatement("agent_plugins_enabled", "0"),
++                        (Consumer<ContextManager>) contextManager -> assertFalse(
++                                (Boolean) contextManager.getMetaDataContexts().getMetaData().getProps().getValue(ConfigurationPropertyKey.AGENT_PLUGINS_ENABLED))));
+     }
+     
+     @ParameterizedTest(name = "{0}")
+@@ -100,6 +107,8 @@ private static Stream<Arguments> assertExecuteUpdateFailureArguments() {
+                 Arguments.of("unsupported variable", new SetDistVariableStatement("unknown", "1"), UnsupportedVariableException.class),
+                 Arguments.of("invalid numeric value", new SetDistVariableStatement("proxy_frontend_flush_threshold", "invalid"), InvalidVariableValueException.class),
+                 Arguments.of("invalid cron expression", new SetDistVariableStatement("proxy_meta_data_collector_cron", "invalid"), InvalidVariableValueException.class),
+-                Arguments.of("empty cron expression", new SetDistVariableStatement("proxy_meta_data_collector_cron", ""), InvalidVariableValueException.class));
++                Arguments.of("empty cron expression", new SetDistVariableStatement("proxy_meta_data_collector_cron", ""), InvalidVariableValueException.class),
++                Arguments.of("invalid boolean value", new SetDistVariableStatement("sql_show", "invalid"), InvalidVariableValueException.class),
++                Arguments.of("unsupported boolean value", new SetDistVariableStatement("sql_show", "2"), InvalidVariableValueException.class));
+     }
+ }
+```
+
+---
+
+### Incident Patch 3: `7cd1c610` (2026-11-28)
+**Commit Message**: Fix Firebird Proxy rejecting op_connect and op_attach split across socket reads (#40502)
+
+* Fix Firebird Proxy rejecting op_connect and op_attach split across socket reads
+
+* Allow pending Firebird packets to resume with fragments shorter than the header
+
+**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/codec/FirebirdPacketCodecEngine.java` (modified, +2/-2)
+```diff
+@@ -61,7 +61,7 @@ public final class FirebirdPacketCodecEngine implements DatabasePacketCodecEngin
+     
+     @Override
+     public boolean isValidHeader(final int readableBytes) {
+-        return readableBytes >= MESSAGE_TYPE_LENGTH;
++        return !pendingMessages.isEmpty() || readableBytes >= MESSAGE_TYPE_LENGTH;
+     }
+     
+     @Override
+@@ -126,7 +126,7 @@ private ByteBuf mergePendingMessages(final ChannelHandlerContext context, final
+     private void processPackets(final ChannelHandlerContext context, final ByteBuf buffer, final List<Object> out) {
+         Charset charset = context.channel().attr(CommonConstants.CHARSET_ATTRIBUTE_KEY).get();
+         while (buffer.isReadable()) {
+-            if (!isValidHeader(buffer.readableBytes())) {
++            if (buffer.readableBytes() < MESSAGE_TYPE_LENGTH) {
+                 pendingMessages.add(buffer.readRetainedSlice(buffer.readableBytes()));
+                 return;
+             }
+```
+
+**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/packet/command/FirebirdCommandPacketFactory.java` (modified, +6/-0)
+```diff
+@@ -47,6 +47,8 @@
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.query.transaction.FirebirdCommitTransactionPacket;
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.query.transaction.FirebirdRollbackTransactionPacket;
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.query.transaction.FirebirdStartTransactionPacket;
++import org.apache.shardingsphere.database.protocol.firebird.packet.handshake.FirebirdAttachPacket;
++import org.apache.shardingsphere.database.protocol.firebird.packet.handshake.FirebirdConnectPacket;
+ import org.apache.shardingsphere.database.protocol.firebird.payload.FirebirdPacketPayload;
+ 
+ /**
+@@ -136,6 +138,10 @@ public static FirebirdCommandPacket newInstance(final FirebirdCommandPacketType
+      */
+     public static int getExpectedLength(final FirebirdCommandPacketType commandPacketType, final FirebirdPacketPayload payload, final FirebirdProtocolVersion protocolVersion, final int connectionId) {
+         switch (commandPacketType) {
++            case CONNECT:
++                return FirebirdConnectPacket.getLength(payload);
++            case ATTACH:
++                return FirebirdAttachPacket.getLength(payload);
+             case INFO_DATABASE:
+             case INFO_SQL:
+             case INFO_BLOB:
+```
+
+**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdAttachPacket.java` (modified, +12/-0)
+```diff
+@@ -60,4 +60,16 @@ public String getEncPassword() {
+     @Override
+     protected void write(final FirebirdPacketPayload payload) {
+     }
++    
++    /**
++     * Get length of packet.
++     *
++     * @param payload Firebird packet payload
++     * @return length of packet
++     */
++    public static int getLength(final FirebirdPacketPayload payload) {
++        int length = 8;
++        length += payload.getBufferLength(length);
++        return length + payload.getBufferLength(length);
++    }
+ }
+```
+
+**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdConnectPacket.java` (modified, +17/-0)
+```diff
+@@ -41,6 +41,8 @@
+ @Getter
+ public final class FirebirdConnectPacket extends FirebirdPacket {
+     
++    private static final int PROTOCOL_LENGTH = 20;
++    
+     private final FirebirdCommandPacketType opCode;
+     
+     private final int connectVersion;
+@@ -118,4 +120,19 @@ public FirebirdAuthenticationMethod getPlugin() {
+     @Override
+     protected void write(final FirebirdPacketPayload payload) {
+     }
++    
++    /**
++     * Get length of packet.
++     *
++     * @param payload Firebird packet payload
++     * @return length of packet
++     */
++    public static int getLength(final FirebirdPacketPayload payload) {
++        int length = 16;
++        length += payload.getBufferLength(length);
++        int protocolsCount = payload.getByteBuf().getInt(length);
++        length += 4;
++        length += payload.getBufferLength(length);
++        return length + protocolsCount * PROTOCOL_LENGTH;
++    }
+ }
+```
+
+**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/codec/FirebirdPacketCodecEngineTest.java` (modified, +65/-0)
+```diff
+@@ -26,7 +26,9 @@
+ import lombok.SneakyThrows;
+ import org.apache.shardingsphere.database.protocol.codec.PacketCodec;
+ import org.apache.shardingsphere.database.protocol.constant.CommonConstants;
++import org.apache.shardingsphere.database.protocol.firebird.constant.FirebirdArchType;
+ import org.apache.shardingsphere.database.protocol.firebird.constant.FirebirdConstant;
++import org.apache.shardingsphere.database.protocol.firebird.constant.buffer.type.FirebirdDatabaseParameterBufferType;
+ import org.apache.shardingsphere.database.protocol.firebird.constant.protocol.FirebirdProtocolVersion;
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.FirebirdCommandPacketFactory;
+ import org.apache.shardingsphere.database.protocol.firebird.packet.command.FirebirdCommandPacketType;
+@@ -110,6 +112,12 @@ void assertIsValidHeader(final String name, final int readableBytes, final boole
+         assertThat(codecEngine.isValidHeader(readableBytes), is(expectedValid));
+     }
+     
++    @Test
++    void assertIsValidHeaderWithPendingMessages() {
++        getPendingMessages().add(Unpooled.wrappedBuffer(new byte[]{1, 2}));
++        assertTrue(codecEngine.isValidHeader(1));
++    }
++    
+     @ParameterizedTest(name = "{0}")
+     @MethodSource("fixedLengthCommandCases")
+     void assertDecodeFixedLengthCommand(final String name, final FirebirdCommandPacketType commandType, final int packetLength, final int packetCount) {
+@@ -211,6 +219,22 @@ void assertDecodeWithExpectedLengthException() {
+         assertThat(getPendingMessages().size(), is(1));
+     }
+     
++    @Test
++    void assertDecodeConnectSplitAcrossReads() {
++        ByteBuf connect = createConnectPacket();
++        int expectedLength = connect.readableBytes();
++        List<Object> firstOut = new LinkedList<>();
++        codecEngine.decode(context, connect.readRetainedSlice(16), firstOut);
++        assertTrue(firstOut.isEmpty());
++        assertThat(getPendingPacketType(), is(FirebirdCommandPacketType.CONNECT));
++        List<Object> secondOut = new LinkedList<>();
++        codecEngine.decode(context, connect.readRetainedSlice(connect.readableBytes()), secondOut);
++        assertThat(secondOut.size(), is(1));
++        assertThat(((ByteBuf) secondOut.get(0)).readableBytes(), is(expectedLength));
++        assertNull(getPendingPacketType());
++        assertTrue(getPendingMessages().isEmpty());
++    }
++    
+     @Test
+     void assertDecodeWithProcessPacketsExceptionAndNoPendingMessages() {
+         when(context.channel().attr(CommonConstants.CHARSET_ATTRIBUTE_KEY).get()).thenThrow(IllegalStateException.class);
+@@ -290,6 +314,22 @@ void assertDecodeValidPacketFollowedByInvalidDiscardsValidPacket() {
+         encodedError.release();
+     }
+     
++    @ParameterizedTest(name = "{0}")
++    @MethodSource("shortLastFragmentCases")
++    void assertDecodeHandshakeWithShortLastFragmentThroughPacketCodec(final String name, final ByteBuf packet, final int lastFragmentLength) {
++        EmbeddedChannel channel = new EmbeddedChannel(new PacketCodec(new FirebirdPacketCodecEngine()));
++        channel.attr(FirebirdConstant.CURRENT_CONNECTION).set(BATCH_CONNECTION_ID);
++        int expectedLength = packet.readableBytes();
++        channel.writeInbound(packet.readRetainedSlice(expectedLength - lastFragmentLength));
++        assertNull(channel.readInbound());
++        channel.writeInbound(packet.readRetainedSlice(lastFragmentLength));
++        ByteBuf actual = channel.readInbound();
++        assertThat(actual.readableBytes(), is(expectedLength));
++        assertThat(actual.getInt(0), is(packet.getInt(0)));
++        assertNull(channel.readInbound());
++        actual.release();
++    }
++    
+     @Test
+     void assertCreatePacketPayload() {
+         ByteBuf byteBuf = mock(ByteBuf.class);
+@@ -597,6 +637,23 @@ private ByteBuf createCommandPacket(final FirebirdCommandPacketType commandType,
          return result;
      }
      
-+    /**
-+     * Register parameter markers from a parse subtree.
-+     *
-+     * @param context parse subtree
-+     * @return registered marker expressions
-+     */
-+    protected final Collection<ParameterMarkerExpressionSegment> registerParameterMarkers(final ParseTree context) {
-+        Collection<ParseTree> markerNodes = Trees.findAllRuleNodes(context, OracleStatementParser.RULE_parameterMarker);
-+        Collection<ParameterMarkerExpressionSegment> result = new ArrayList<>(markerNodes.size());
-+        for (ParseTree each : markerNodes) {
-+            result.add(createParameterMarkerExpressionSegment((ParameterMarkerContext) each));
-+        }
++    private static ByteBuf createConnectPacket() {
++        ByteBuf result = Unpooled.buffer();
++        result.writeInt(FirebirdCommandPacketType.CONNECT.getValue()).writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(3).writeInt(FirebirdArchType.ARCH_GENERIC.getCode());
++        result.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        result.writeInt(1).writeInt(0);
++        result.writeInt(FirebirdProtocolVersion.PROTOCOL_VERSION13.getCode()).writeInt(FirebirdArchType.ARCH_GENERIC.getCode()).writeInt(0).writeInt(5).writeInt(2);
 +        return result;
 +    }
 +    
-     protected ParameterMarkerExpressionSegment createParameterMarkerExpressionSegment(final ParameterMarkerContext ctx) {
-         return createParameterMarkerExpressionSegment((ParameterMarkerValue) visit(ctx), ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex());
-     }
-@@ -1028,11 +1063,7 @@ public ASTNode visitAnalyticFunction(final AnalyticFunctionContext ctx) {
-     }
-     
-     private Collection<ExpressionSegment> getAnalyticFunctionParameters(final AnalyticFunctionContext ctx) {
--        Collection<ExpressionSegment> result = new LinkedList<>();
--        List<ExprContext> exprContexts = ctx.expr();
--        if (!exprContexts.isEmpty()) {
--            result.add((ExpressionSegment) visit(exprContexts.get(0)));
--        }
-+        Collection<ExpressionSegment> result = getExpressions(ctx.expr());
-         if (null != ctx.leadLagInfo()) {
-             for (ExprContext each : ctx.leadLagInfo().expr()) {
-                 result.add((ExpressionSegment) visit(each));
-@@ -1150,7 +1181,7 @@ protected Collection<ExpressionSegment> getPartitionListSegments(final QueryPart
-     
-     @Override
-     public ASTNode visitWindowingClause(final WindowingClauseContext ctx) {
--        return new CommonExpressionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), getOriginalText(ctx), Collections.emptyList());
-+        return new CommonExpressionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), getOriginalText(ctx), getExpressions(ctx.expr()));
-     }
-     
-     @Override
-@@ -1555,6 +1586,9 @@ public ASTNode visitFirstOrLastValueFunction(final FirstOrLastValueFunctionConte
-     @Override
-     public ASTNode visitTrimFunction(final TrimFunctionContext ctx) {
-         FunctionSegment result = new FunctionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), ctx.TRIM().getText(), getOriginalText(ctx));
-+        if (null != ctx.trimOperands()) {
-+            result.getParameters().addAll(registerParameterMarkers(ctx.trim
++    private static ByteBuf createAttachPacket() {
++        ByteBuf result = Unpooled.buffer();
++        result.writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(0);
++        result.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        result.writeInt(5).writeByte(1).writeByte(FirebirdDatabaseParameterBufferType.LC_CTYPE.getCode()).writeByte(2).writeBytes("ok".getBytes(StandardCharset
 ```
 
-**File**: `parser/sql/engine/dialect/oracle/src/main/java/org/apache/shardingsphere/sql/parser/engine/oracle/visitor/statement/type/OracleDMLStatementVisitor.java` (modified, +5/-1)
+**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/packet/command/FirebirdCommandPacketFactoryTest.java` (modified, +2/-0)
 ```diff
-@@ -78,6 +78,7 @@
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.ModelClauseContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.ModelColumnClausesContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.ModelColumnContext;
-+import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.ModelExprContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.MultiColumnForLoopContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.MultiTableElementContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.MultiTableInsertIntoClauseContext;
-@@ -932,6 +933,9 @@ public ASTNode visitModelClause(final ModelClauseContext ctx) {
-                 result.getCellAssignmentSelects().add(extractSelectSubqueryValueFromMultiColumnForLoop(each.multiColumnForLoop()));
-             }
-         }
-+        for (ModelExprContext each : ctx.mainModel().modelRulesClause().modelExpr()) {
-+            registerParameterMarkers(each);
-+        }
-         return result;
-     }
+@@ -115,6 +115,8 @@ private static Stream<Arguments> newInstanceArguments() {
      
-@@ -1646,7 +1650,7 @@ private Collection<OrderByItemSegment> generateOrderByItemSegmentsFromExpression
-     
-     @Override
-     public ASTNode visitSubquery(final SubqueryContext ctx) {
--        return visit(ctx.selectSubquery());
-+        return visitScalarSubquery(ctx.selectSubquery());
-     }
-     
-     @Override
+     private static Stream<Arguments> expectedLengthArguments() {
+         return Stream.of(
++                Arguments.of("connect", FirebirdCommandPacketType.CONNECT, 20),
++                Arguments.of("attach", FirebirdCommandPacketType.ATTACH, 8),
+                 Arguments.of("info_database", FirebirdCommandPacketType.INFO_DATABASE, 16),
+                 Arguments.of("info_blob", FirebirdCommandPacketType.INFO_BLOB, 16),
+                 Arguments.of("info_sql", FirebirdCommandPacketType.INFO_SQL, 16),
 ```
 
-**File**: `test/it/parser/src/main/resources/case/dml/select.xml` (modified, +51/-2)
+**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdAttachPacketTest.java` (modified, +11/-0)
 ```diff
-@@ -8097,7 +8097,7 @@
-         </order-by>
-     </select>
-     
--    <select sql-case-id="select_oracle_model_cv_parameter">
-+    <select sql-case-id="select_oracle_model_cv_parameter" parameters="2" parameter-marker-count="1">
-         <from>
-             <simple-table name="t_product" start-index="40" stop-index="48" />
-         </from>
-@@ -8115,7 +8115,7 @@
-         </order-by>
-     </select>
-     
--    <select sql-case-id="select_oracle_model_partition_cv_parameter">
-+    <select sql-case-id="select_oracle_model_partition_cv_parameter" parameters="1" parameter-marker-count="1">
-         <from>
-             <simple-table name="t_product" start-index="52" stop-index="60" />
-         </from>
-@@ -8136,6 +8136,55 @@
-         </order-by>
-     </select>
+@@ -18,7 +18,9 @@
+ package org.apache.shardingsphere.database.protocol.firebird.packet.handshake;
  
-+    <select sql-case-id="select_oracle_analytic_window_and_trim_parameters" parameters="2, 1, 1, x" parameter-marker-count="4">
-+        <projections start-index="7" stop-index="123">
-+            <expression-projection text="NTH_VALUE(&quot;pri?ce&quot;, ?) OVER (ORDER BY product_id ROWS BETWEEN ? PRECEDING AND ? FOLLOWING)" start-index="7" stop-index="96">
-+                <expr>
-+                    <function function-name="NTH_VALUE" text="NTH_VALUE(&quot;pri?ce&quot;, ?) OVER (ORDER BY product_id ROWS BETWEEN ? PRECEDING AND ? FOLLOWING)" start-index="7" stop-index="96">
-+                        <parameter>
-+                            <column name="pri?ce" start-delimiter="&quot;" end-delimiter="&quot;" start-index="17" stop-index="24" />
-+                        </parameter>
-+                        <parameter>
-+                            <parameter-marker-expression parameter-index="0" start-index="27" stop-index="27" />
-+                        </parameter>
-+                        <window-item start-index="30" stop-index="96">
-+                            <order-by start-index="36" stop-index="54">
-+                                <column-item name="product_id" order-direction="ASC" start-index="45" stop-index="54" />
-+                            </order-by>
-+                            <frame>
-+                                <common-expression text="ROWS BETWEEN ? PRECEDING AND ? FOLLOWING" start-index="56" stop-index="95">
-+                                    <children>
-+                                        <expression>
-+                                            <parameter-marker-expression parameter-index="1" start-index="69" stop-index="69" />
-+                                        </expression>
-+                                        <expression>
-+                                            <parameter-marker-expression parameter-index="2" start-index="85" stop-index="85" />
-+                                        </expression>
-+                                    </children>
-+                                </common-expression>
-+                            </frame>
-+                        </window-item>
-+                    </function>
-+                </expr>
-+            </expression-projection>
-+            <expression-projection text="TRIM(? FROM product_name)" start-index="99" stop-index="123">
-+                <expr>
-+                    <function function-name="TRIM" text="TRIM(? FROM product_name)" start-index="99" stop-index="123">
-+                        <parameter>
-+                            <parameter-marker-expression parameter-index="3" start-index="104" stop-index="104" />
-+                        </parameter>
-+                        <parameter>
-+                            <column name="product_name" start-index="111" stop-index="122" />
-+                        </parameter>
-+                    </function>
-+                </expr>
-+            </expression-projection>
-+        </projections>
-+        <from>
-+            <simple-table name="t_product" start-index="130" stop-index="138" />
-+        </from>
-+    </select>
-+
-     <select sql-case-id="select_with_trim_function_multi">
-         <projections start-index="7" stop-index="203" literal-start-index="7" literal-stop-index="203">
-             <expression-projection text="TRIM('  derby ')" start-index="7" stop-index="22" literal-start-index="7" literal-stop-index="22">
+ import io.netty.buffer.ByteBuf;
++import io.netty.buffer.Unpooled;
+ import org.apache.shardingsphere.database.protocol.firebird.constant.buffer.type.FirebirdDatabaseParameterBufferType;
++import org.apache.shardingsphere.database.protocol.firebird.packet.command.FirebirdCommandPacketType;
+ import org.apache.shardingsphere.database.protocol.firebird.payload.FirebirdPacketPayload;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.extension.ExtendWith;
+@@ -72,6 +74,15 @@ void assertWrite() {
+         assertDoesNotThrow(() -> createPacket().write(payload));
+     }
+     
++    @Test
++    void assertGetLength() {
++        ByteBuf packet = Unpooled.buffer();
++        packet.writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(0);
++        packet.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        packet.writeInt(5).writeByte(1).writeByte(FirebirdDatabaseParameterBufferType.LC_CTYPE.getCode()).writeByte(2).writeBytes("ok".getBytes(StandardCharsets.US_ASCII)).writeZero(3);
++        assertThat(FirebirdAttachPacket.getLength(new FirebirdPacketPayload(packet, StandardCharsets.UTF_8)), is(packet.readableBytes()));
++    }
++    
+     private FirebirdAttachPacket createPacket() {
+         when(payload.readInt4()).thenReturn(100);
+         when(payload.readString()).thenReturn("db");
 ```
 
-**File**: `test/it/parser/src/main/resources/sql/supported/dml/select.xml` (modified, +1/-0)
+**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdConnectPacketTest.java` (modified, +12/-0)
 ```diff
-@@ -286,6 +286,7 @@
-     <sql-case id="select_with_order_by_index_oracle" value="SELECT * FROM t_order ORDER BY 1 NULLS LAST" db-types="Oracle" />
-     <sql-case id="select_is_nan_oracle" value="SELECT to_binary_float('NaN') FROM dual WHERE to_binary_float('NaN') IS NAN" db-types="Oracle" />
-     <sql-case id="select_group_by_rollup_oracle_with_rollup" value="SELECT department_id, COUNT(*) FROM employees GROUP BY ROLLUP(department_id)" db-types="Oracle" />
-+    <sql-case id="select_oracle_analytic_window_and_trim_parameters" value="SELECT NTH_VALUE(&quot;pri?ce&quot;, ?) OVER (ORDER BY product_id ROWS BETWEEN ? PRECEDING AND ? FOLLOWING), TRIM(? FROM product_name) FROM t_product" db-types="Oracle" case-types="PLACEHOLDER" />
-     <sql-case id="select_with_trim_function_multi" value="select TRIM('  derby '), TRIM(BOTH ' ' FROM '  derby '), TRIM(TRAILING ' ' FROM '  derby '), TRIM(cast (null as char(1)) FROM '  derby '), TRIM(' ' FROM cast(null as varchar(30))), TRIM('y' FROM ' derby') FROM employees" db-types="Oracle" />
-     <sql-case id="select_with_trim_function_simple" value="SELECT TRIM( '.,! ' FROM '     #     test    .') AS Result" db-types="SQLServer" />
-     <sql-case id="select_oracle_quantified_some_subquery" value="SELECT user_id FROM t_user WHERE user_id = SOME (SELECT user_id FROM t_order)" db-types="Oracle" />
+@@ -110,6 +110,18 @@ void assertWrite() {
+         assertDoesNotThrow(() -> createPacketWithoutSpecificData().write(payload));
+     }
+     
++    @Test
++    void assertGetLength() {
++        ByteBuf packet = Unpooled.buffer();
++        packet.writeInt(FirebirdCommandPacketType.CONNECT.getValue()).writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(3).writeInt(FirebirdArchType.ARCH_GENERIC.getCode());
++        packet.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        packet.writeInt(2);
++        packet.writeInt(10).writeByte(FirebirdUserDataType.CNCT_LOGIN.getCode()).writeByte(8).writeBytes("foo_user".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
++        packet.writeInt(FirebirdProtocolVersion.PROTOCOL_VERSION13.getCode()).writeInt(FirebirdArchType.ARCH_GENERIC.getCode()).writeInt(0).writeInt(5).writeInt(2);
++        packet.writeInt(FirebirdProtocolVersion.PROTOCOL_VERSION10.getCode()).writeInt(FirebirdArchType.ARCH_GENERIC.getCode()).writeInt(0).writeInt(5).writeInt(1);
++        assertThat(FirebirdConnectPacket.getLength(new FirebirdPacketPayload(packet, StandardCharsets.UTF_8)), is(packet.readableBytes()));
++    }
++    
+     private FirebirdConnectPacket createPacketWithSpecificData() {
+         when(payload.readInt4()).thenReturn(1, FirebirdArchType.ARCH_GENERIC.getCode(), 1);
+         when(payload.readString()).thenReturn("db");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40557** (2026-11-27): Support index DDL parsing across SQL dialects (@strongduanmu)
-- **PR #40556** (2026-11-27): Refactor Oracle parameter marker handling (@strongduanmu)
-- **PR #40553** (2026-11-26): Allow requested recommended skill availability warnings (@terrymanu)
-- **PR #40551** (2026-11-24): Clarify standard capability reuse before adding mechanisms (@terrymanu)
-- **PR #40545** (2026-11-24): Fix prepared statement parameter index validation (@terrymanu)
-- **PR #40543** (2026-11-23): Use AST and dialect options for PostgreSQL SQL handling (@strongduanmu)
+- **PR #40566** (2026-11-28): Add SingleChannelConsumerImporterTest (@terrymanu)
+- **PR #40565** (2026-11-28): Cover PipelineContextManager lifecycle (@terrymanu)
+- **PR #40564** (2026-11-28): Code format for ShardingSpherePipelineDataSourceCreatorTest (@terrymanu)
+- **PR #40563** (2026-11-28): Add @HighFrequencyInvocation on OpenTelemetryJDBCExecutorCallbackAdvice (@terrymanu)
+- **PR #40562** (2026-11-28): Exclude SQL parsing from high-frequency coding standards (@terrymanu)
+- **PR #40561** (2026-11-28): Add Short pagination tests with helper after first caller (@terrymanu)
 
 ---
 
@@ -1944,21 +2126,26 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Support index DDL parsing across SQL dialects
+## X. OpenTelemetry JDBC executor callback losing spans on overlapping invocations
 
 **RULE**:
-When implementing operations in `RELEASE-NOTES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/plugins/tracing/type/opentelemetry/pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d76e38a`: Support index DDL parsing across SQL dialects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7c6ffc2`: OpenTelemetry JDBC executor callback losing spans on overlapping invocations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `RELEASE-NOTES.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/plugins/tracing/type/opentelemetry/pom.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-1. SQL Parser: Support Unicode-escaped index names, table names, and direct column references in openGauss `CREATE INDEX` statements - [#40557](https://github.com/apache/shardingsphere/pull/40557)
+        <dependency>
+            <groupId>org.apache.shardingsphere</groupId>
+            <artifactId>shardingsphere-agent-core</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1968,4 +2155,4 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d76e38a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7c6ffc2` are properly handled with clean fallback behavior.
