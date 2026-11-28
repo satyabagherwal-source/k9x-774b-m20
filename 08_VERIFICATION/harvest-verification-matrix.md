@@ -14117,3 +14117,6 @@
 | `CYCLE-20261128-B1EY` | `2026-11-28T20:05:30.730Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`a3763fa3...`) |
 | `CYCLE-20261128-B9EP` | `2026-11-28T20:05:41.089Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11137` | Yes (`b674df43...`) |
 | `CYCLE-20261128-BCUK` | `2026-11-28T20:05:45.548Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11138` | Yes (`2c56d476...`) |
+| `CYCLE-20261128-MI90` | `2026-11-28T20:14:25.764Z` | `dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md` | Yes (`59bfa887...`) |
+| `CYCLE-20261128-MK4H` | `2026-11-28T20:14:28.193Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11139` | Yes (`579aef71...`) |
+| `CYCLE-20261128-MN8R` | `2026-11-28T20:14:32.235Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10988` | Yes (`4a5e82a3...`) |

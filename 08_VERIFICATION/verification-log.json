@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-LLDD",
-    "timestamp": "2026-11-26T22:30:20.785Z",
-    "repository": "NihilDigit/piko",
-    "learningId": "learn-github-nihildigit-piko",
-    "contentHash": "ff127879f584a2e7d6cca93f7fbf7f5320e3b9013bd22dcd9ad953b3b6904ed0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-LMZ8",
-    "timestamp": "2026-11-26T22:30:22.868Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "26f4c34d2e717b419937da469c76a882518046317ec153d63c7e3337f01f7ad2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-WGJF",
-    "timestamp": "2026-11-26T22:38:47.739Z",
-    "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-    "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-    "contentHash": "f9058470b8df4203aefb271e2782ea45389979504026eee63a519b7546bd507e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261126-WN5E",
     "timestamp": "2026-11-26T22:38:56.306Z",
     "repository": "keybase/client",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "2c56d4760fd39be0bfb7804b2469bfb60c2c5ee3d64c202a8a44976e3c1ee5ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-MI90",
+    "timestamp": "2026-11-28T20:14:25.764Z",
+    "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
+    "contentHash": "59bfa887e689d1463918793b233e58baaf02a14a84976c95899f0e17fd53e833",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-MK4H",
+    "timestamp": "2026-11-28T20:14:28.193Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "579aef716e72529a2536cb7925de40b0cf594aac324c18f0b61c307a489fa0bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-MN8R",
+    "timestamp": "2026-11-28T20:14:32.235Z",
+    "repository": "ShiftHackZ/SDAI-KMP",
+    "learningId": "learn-github-shifthackz-sdai-kmp",
+    "contentHash": "4a5e82a3a057f85c32ab6309e6869fd359eeaebfd53be48cb2ab0ddad0d6278b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

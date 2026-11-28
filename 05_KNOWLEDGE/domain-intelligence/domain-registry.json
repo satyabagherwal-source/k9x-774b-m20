@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T20:05:51.235Z",
-  "total_records": 2926,
+  "last_updated": "2026-11-28T20:14:39.327Z",
+  "total_records": 2927,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1065,
+      "total": 1066,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1145,7 +1145,8 @@
         "DOM-D-EA0B2006",
         "DOM-D-3E604043",
         "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-shifthackz-sdai-kmp-learnings-core-invariants"
       ]
     },
     "E": {
@@ -20062,8 +20063,8 @@
       "title": "Technical Construction Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-technical-construction-intelligence-fallow-rs-fallow-core-invar.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "bd013a43095736215b256924d1632890a80829e8ee6eefe0960c992bd8a33d36",
-      "created_at": "2026-11-24T06:46:13.698Z"
+      "content_hash": "ae51483a3992ec03a61989394845df461ad7e5d0476b90956d1f613cb982582c",
+      "created_at": "2026-11-28T20:14:28.665Z"
     },
     "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -20080,8 +20081,8 @@
       "title": "Technical Construction Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-learnings-technical-construction-intelligence-fallow-rs-fallow-.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "78e148f3b26ae8bc9596888e87d9d2fec3f316ce30bdd7e52b61b1b836aaf742",
-      "created_at": "2026-11-24T06:46:29.492Z"
+      "content_hash": "2f91e2a2e1ed89c89e89424c53c598e81e8e211638b59b2b738074d7a13e29cd",
+      "created_at": "2026-11-28T20:14:37.778Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-co",
@@ -28798,8 +28799,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-research-knowledge-intellig.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-      "content_hash": "b732724723ee567589f1a0b7265461a83f2585504c6343d500b0a5b5efc4a257",
-      "created_at": "2026-11-25T06:12:45.772Z"
+      "content_hash": "8d701226abbedc5cfb2d182a3ddf468e5ca6ec0af748bcdfa651cdcd49bb0cd2",
+      "created_at": "2026-11-28T20:14:26.007Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored",
@@ -28807,8 +28808,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-learnings-research-knowledg.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings",
-      "content_hash": "0cc9dc2c87a4f19068a5c00f0f151cd8664900d77a687b8a8b9296e86169f8dd",
-      "created_at": "2026-11-25T06:12:57.363Z"
+      "content_hash": "5a8318eb7313d1898d45efd2fc84865bccfa5b075d5ea38b8e02611a82fad7b2",
+      "created_at": "2026-11-28T20:14:38.470Z"
     },
     "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian": {
       "record_id": "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian",
@@ -48451,10 +48452,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-shifthackz-sdai-kmp-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: ShiftHackZ/SDAI-KMP Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-shifthackz-stable-diffusion-kmp-research-knowledge-intelligence-shifthackz-sdai-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-shifthackz-sdai-kmp-research-knowledge-intelligence-shifthackz-sdai-kmp-core-inv.md",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "content_hash": "77464ab873704f79e54f79029fc77fe9540515d73b8b28badc37a1c179ac7524",
-      "created_at": "2026-11-27T23:30:33.847Z"
+      "content_hash": "8f2d53252b667dc6b544d86a120804b2859ba45a9373e0f5402a512c7ba97d53",
+      "created_at": "2026-11-28T20:14:32.710Z"
     },
     "domain_intelligence-research-knowledge-intelligence-shifthackz-stable-diffusion-kmp-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-shifthackz-stable-diffusion-kmp-learnings-core-i",
@@ -49692,6 +49693,15 @@
       "repository": "higress-group-higress-learnings",
       "content_hash": "a0d984936cb71f50a2ac625b13c8375fb26d9d91710b815feb785e7c2d4fafbc",
       "created_at": "2026-11-28T20:05:51.235Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-shifthackz-sdai-kmp-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: shifthackz-sdai-kmp-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-shifthackz-sdai-kmp-learnings-research-knowledge-intelligence-shifthackz-sdai-km.md",
+      "repository": "shifthackz-sdai-kmp-learnings",
+      "content_hash": "bac532b6de476c26338b490f216057961b92c15f73d7845a9ece0c1b8c43afd8",
+      "created_at": "2026-11-28T20:14:39.327Z"
     }
   }
 }

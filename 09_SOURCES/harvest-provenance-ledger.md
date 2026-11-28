@@ -14150,3 +14150,6 @@ Every entry in this ledger must capture:
 | `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `96b6ef53` | Multi-dimensional audit evidence | 2026-11-28T20:05:30.733Z |
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `e41d82d2` | Multi-dimensional audit evidence | 2026-11-28T20:05:41.092Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `341e54b8` | Multi-dimensional audit evidence | 2026-11-28T20:05:45.551Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-11-28T20:14:25.769Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `4258eab3` | Multi-dimensional audit evidence | 2026-11-28T20:14:28.198Z |
+| `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/SDAI-KMP` | `1596e0b5` | Multi-dimensional audit evidence | 2026-11-28T20:14:32.240Z |

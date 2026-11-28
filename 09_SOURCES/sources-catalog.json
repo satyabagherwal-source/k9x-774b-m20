@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "2e31fc94",
+    "sourceVersion": "4258eab3",
     "license": "MIT",
-    "contentHash": "ce993cf27ecd5f894b08232a8ace996697676dd8f6dadfbea3a976dbfaac66a0",
-    "lastHarvestedAt": "2026-11-27T16:41:33.334Z",
+    "contentHash": "579aef716e72529a2536cb7925de40b0cf594aac324c18f0b61c307a489fa0bf",
+    "lastHarvestedAt": "2026-11-28T20:14:28.198Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -10375,8 +10375,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "ffea91565f612539d2f796500f294539bac33b6b28880e7de09835472edbf610",
-    "lastHarvestedAt": "2026-11-25T06:12:45.454Z",
+    "contentHash": "59bfa887e689d1463918793b233e58baaf02a14a84976c95899f0e17fd53e833",
+    "lastHarvestedAt": "2026-11-28T20:14:25.769Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8"
   },
   "hf-lodestones-moss-image-sft-8-steps-dmd": {
@@ -12163,10 +12163,10 @@
     "repository": "ShiftHackZ/SDAI-KMP",
     "platform": "github",
     "sourceUrl": "https://github.com/ShiftHackZ/SDAI-KMP",
-    "sourceVersion": "7d074972",
+    "sourceVersion": "1596e0b5",
     "license": "AGPL-3.0",
-    "contentHash": "a2f2e44c1f0e06e7b833d81c0c970fbc32cd4ae9c3331901f7644f92e4a59ba6",
-    "lastHarvestedAt": "2026-11-26T13:55:18.968Z",
+    "contentHash": "4a5e82a3a057f85c32ab6309e6869fd359eeaebfd53be48cb2ab0ddad0d6278b",
+    "lastHarvestedAt": "2026-11-28T20:14:32.240Z",
     "learningId": "learn-github-shifthackz-sdai-kmp"
   },
   "qybaihe-bla": {

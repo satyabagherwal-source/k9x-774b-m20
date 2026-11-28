@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T06:46:29.212Z",
+  "timestamp": "2026-11-28T20:14:37.408Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fallow-rs-fallow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fallow-rs-fallow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T06:46:29.212Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T20:14:37.408Z`  
 > **Learning ID**: `LEARN-EVO-fallow-rs-fallow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fallow-rs-fallow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `40407499`  
+> **Source Version**: `4258eab3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T06:46:12.814Z  
+> **Timestamp**: 2026-11-28T20:14:26.917Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T06:46:12.628Z  
+> **Harvest Timestamp**: 2026-11-28T20:14:26.911Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Codebase intelligence for TypeScript and JavaScript. Health, complexity hotspots, duplication, architecture boundaries, circular dependencies, design-system drift, and unused code, from one graph. CLI, GitHub Action, LSP, MCP, and VS Code. Rust, MIT licensed.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5398 stars
+- **Stars / Engagement**: 5422 stars
 
 ---
 
@@ -369,215 +369,67 @@ export const connection = mysql.createConnection({
 
 ```
 
+### Core Architecture Module: `crates/api/rule-examples/shallow-directory/files/src/utils/index.ts`
+```
+export * from './text';
+export * from './time';
+
+```
+
+### Core Architecture Module: `crates/api/rule-examples/shallow-directory/files/src/utils/text.ts`
+```
+function normalize(value: string): string {
+  return value.trim();
+}
+
+export function slugify(slugifyInput: string): string {
+  return normalize(slugifyInput);
+}
+
+export function truncate(truncateInput: string): string {
+  return normalize(truncateInput);
+}
+
+export function capitalize(capitalizeInput: string): string {
+  return normalize(capitalizeInput);
+}
+
+export function wordCount(wordCountInput: string): string {
+  return normalize(wordCountInput);
+}
+
+
+```
+
+### Core Architecture Module: `crates/api/rule-examples/shallow-directory/files/src/utils/time.ts`
+```
+function pad(value: string): string {
+  return value.padStart(2, '0');
+}
+
+export function formatDate(formatDateInput: string): string {
+  return pad(formatDateInput);
+}
+
+export function parseDate(parseDateInput: string): string {
+  return pad(parseDateInput);
+}
+
+export function addDays(addDaysInput: string): string {
+  return pad(addDaysInput);
+}
+
+export function isWeekend(isWeekendInput: string): string {
+  return pad(isWeekendInput);
+}
+
+
+```
+
 ### Core Architecture Module: `crates/api/rule-examples/unrendered-component/files/src/components/index.ts`
 ```
 export { default as CartItem } from "./CartItem.vue";
 export { default as Orphan } from "./Orphan.vue";
-
-```
-
-### Core Architecture Module: `crates/api/rule-examples/unrendered-component/files/src/main.ts`
-```
-import { createApp } from "vue";
-import App from "./App.vue";
-
-createApp(App).mount("#app");
-
-```
-
-### Core Architecture Module: `crates/api/src/mutation/companion/runtime/child-hooks.mjs`
-```
-// Generated from tools/mutation-runner/src/runtime/child-hooks.mjs. Do not edit.
-import { installFallowMutation } from "./global.mjs";
-
-/**
- * Installs the runtime for one test file process and its test hooks. The
- * process loads one test file, so each module-scope hit belongs to this
- * file. The active mutant is set before the test file imports a source file.
- *
- * `report(row, context)` gets `{ hits, static_hits, overlap }` for each
- * finished test, with the argument of the `afterEach` hook. `overlap` is true
- * when tests ran at the same time (for example concurrent tests). The hits
- * then cannot name their test, so the adapter gives each test of the file
- * the hits of the file.
- *
- * `children` is the optional child coverage of the Node processes that a
- * test starts: `startTest()` runs before each test, and the hits that
- * `finishTest()` gives join the hits of the test.
- */
-export const installChildHooks = ({ active, beforeEach, afterEach, report, children = null }) => {
-  const mutation = installFallowMutation();
-  mutation.startFile();
-  mutation.setActive(active);
-  let running = 0;
-  let overlap = false;
-
-  beforeEach(() => {
-    running += 1;
-    overlap ||= running > 1;
-    children?.startTest();
-    mutation.startTest();
-  });
-
-  // A rest parameter keeps the function length at 0. Bun reads a hook with a
-  // parameter as a hook that waits for a `done` callback.
-  afterEach((...args) => {
-    running = Math.max(0, running - 1);
-    const { hits, staticHits } = mutation.finishTest();
-    const childHits = children?.finishTest() ?? [];
-    report(
-      { hits: [...new Set([...hits, ...childHits])], static_hits: staticHits, overlap },
-      args[0],
-    );
-  });
-};
-
-```
-
-### Core Architecture Module: `crates/api/src/mutation/companion/runtime/overlay-hook.mjs`
-```
-// Generated from tools/mutation-runner/src/runtime/overlay-hook.mjs. Do not edit.
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { registerHooks, stripTypeScriptTypes } from "node:module";
-import { extname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { compileFunction } from "node:vm";
-
-import { readOverlay, realPath, recordOverlayError } from "./child.mjs";
-
-const SCRIPT_FORMATS = new Set(["module", "commonjs", "module-typescript", "commonjs-typescript"]);
-const JAVASCRIPT_FORMATS = new Set(["module", "commonjs"]);
-// Node type stripping does not accept JSX, so a `.tsx` file is not here.
-const TYPESCRIPT_EXTENSIONS = new Set([".ts", ".mts", ".cts"]);
-const COMMONJS_PARAMETERS = ["exports", "require", "module", "__filename", "__dirname"];
-const HASHBANG = /^#!.*/;
-const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
-
-/**
- * Calls `stripTypeScriptTypes` without its ExperimentalWarning. The warning
- * goes to stderr of the process, and a test can assert on that stream.
- */
-const stripTypes = (code) => {
-  const emitWarning = process.emitWarning;
-  process.emitWarning = () => {};
-  try {
-    const mode = process.features.typescript === "transform" ? "transform" : "strip";
-    return stripTypeScriptTypes(code, { mode });
-  } finally {
-    process.emitWarning = emitWarning;
-  }
-};
-
-/**
- * Throws when the code does not compile as a CommonJS module. A project loader
- * that compiles ESM-syntax TypeScript to CommonJS gives format `commonjs`, but
- * type stripping keeps `import` and `export` in the mutant.
- */
-const assertCommonJs = (code) => {
-  try {
-    compileFunction(code.replace(HASHBANG, ""), COMMONJS_PARAMETERS);
-  } catch (error) {
-    throw new Error(
-      `the project loader gives format \`commonjs\`, but the mutant does not compile as CommonJS (${error.message})`,
-      { cause: error },
-    );
-  }
-};
-
-/**
- * Gives the source to serve for an overlay entry, as a Result. A TypeScript
- * target in a JavaScript format comes from a project loader that compiles
- * TypeScript before this hook. The hook replaces that output with the
- * mutant, so the hook strips the types of the mutant. The error names the
- * syntax that type stripping does not accept, for example an `enum`, or ESM
- * syntax in a mutant that the project loader gives as CommonJS.
- */
-const serveTarget = (entry, format) => {
-  const source = readFileSync(entry.target, "utf8");
-  if (!JAVASCRIPT_FORMATS.has(format) || !TYPESCRIPT_EXTENSIONS.has(extname(entry.target))) {
-    return { ok: true, source };
-  }
-  try {
-    const stripped = stripTypes(source);
-    if (format === "commonjs") assertCommonJs(stripped);
-    return { ok: true, source: stripped };
-  } catch (error) {
-    return { ok: false, error: `Cannot serve the mutant of ${entry.source}: ${error.message}` };
-  }
-};
-
-const indexSources = (overlay) => {
-  const index = new Map();
-  for (const [path, entry] of overlay) {
-    const bytes = readFileSync(path);
-    const key = digest(bytes);
-    const matches = index.get(key) ?? [];
-    matches.push({ bytes, entry });
-    index.set(key, matches);
-  }
-  return index;
-};
-
-/**
- * Serves the instrumented file of each overlay entry in place of its source
- * file. `onLoad(entry)` runs for each served file.
- *
- * A synchronous hook runs in this thread for `import` and `require`. It keeps
- * the format of the original file. For a TypeScript file in a TypeScript
- * format, Node strips the types as it does without the overlay. A project
- * loader that compiles TypeScript itself gives a JavaScript format, so the
- * hook strips the types of the mutant (see `serveTarget`).
- */
-export const registerOverlayHook = (overlay, onLoad, onIncomplete) => {
-  let sources;
-  const overlayEntry = (url, result) => {
-    if (!url.startsWith("file:")) return undefined;
-    const path = realPath(fileURLToPath(url));
-    const direct = overlay.get(path);
-    if (direct !== undefined) return direct;
-    if (!SCRIPT_FORMATS.has(result.format) || result.source == null) return undefined;
-    sources ??= indexSources(overlay);
-    const bytes = ArrayBuffer.isView(result.source)
-      ? Buffer.from(result.source.buffer, result.source.byteOffset, result.source.byteLength)
-      : Buffer.from(result.source);
-    const matches = (sources.get(digest(bytes)) ?? []).filter((match) => match.bytes.equals(bytes));
-    if (matches.length > 1) {
-      const candidates = matches.map(({ entry }) => entry.source).join(", ");
-      onIncomplete(`Ambiguous copied-source execution at ${path}: matches ${candidates}`);
-    }
-    return matches.length === 1 ? matches[0].entry : undefined;
-  };
-  registerHooks({
-    load(url, context, nextLoad) {
-      const result = nextLoad(url, context);
-      const entry = overlayEntry(url, result);
-      if (entry === undefined) return result;
-      const served = serveTarget(entry, result.format);
-      if (!served.ok) {
-        onIncomplete(served.error);
-        return result;
-      }
-      onLoad(entry);
-      return { ...result, source: served.source, shortCircuit: true };
-    },
-  });
-};
-
-/**
- * Serves the instrumented files of the overlay file in this process, and
- * gives the set of the source paths that the process loaded. A file that
- * the hook cannot serve for certain goes into the integrity log.
- */
-export const serveOverlay = (overlayPath) => {
-  const loaded = new Set();
-  registerOverlayHook(
-    readOverlay(overlayPath),
-    (entry) => loaded.add(entry.source),
-    (message) => recordOverlayError(overlayPath, message),
-  );
-  return loaded;
-};
 
 ```
 
@@ -587,11 +439,11 @@ export const serveOverlay = (overlayPath) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5024** (2026-11-22): **security --gate new passes a .server import that a change adds to a transitive module**
-  *Symptoms*: `fallow security --gate new` passes when a change adds a `.server` import to an existing module that a route imports. The candidate points at the route module, and the added import is only an `intermediate` hop of the trace. #4881 fixed the direct case in v3.46.0. This case comes from a comment on #4881 that arrived after the close.  ## Reproduction (fallow 3.46.0)  ```sh mkdir rr-server-only-repro && cd rr-server-only-repro && mkdir -p app/routes app/components app/utils cat > package.json <<'JSON' { "name": "rr-server-only-repro", "private": true, "type": "module",   "dependencies": { "react": "^19.0.0", "react-router": "^7.0.0" },   "devDependencies": { "@react-router/dev": "^7.0.0" } } JSON printf "import { index, type RouteConfig } from '@react-router/dev/routes'\n\nexport default [index('routes/home.tsx')] satisfies RouteConfig\n" > app/routes.ts printf "import { Outlet } from 'react-router'\n\nexport default function App() {\n\treturn <Outlet />\n}\n" > app/root.tsx printf "export function getConfig() {\n\treturn { region: 'nz' }\n}\n" > app/utils/config.server.ts printf "export function Banner() {\n\treturn <p>Banner</p>\n}\n" > app/components/banner.tsx printf "import { Banner } from '../components/banner'\n\nexport default function Home() {\n\treturn <Banner />\n}\n" > app/routes/home.tsx git init -q -b main && git add -A && git commit -qm base && git checkout -q -b change printf "import { getConfig } from '../utils/config.server'\n\nexport function Banner() {\n\tre
+- **Issue #5482** (2026-11-28): **mutation: one test file with a failing baseline test turns the dry-run cache off for the run**
+  *Symptoms*: ## Problem  One test file with a failing baseline test turns the dry-run cache off for the whole run. Each later `fallow mutation` run does the full dry run again, although the result cache gives every mutant verdict.  A test file with a failed test gets no entry in the dry-run store (`new_entries` in `crates/api/src/mutation/scheduler/dry_store.rs`). Each stored entry is bound to other test files (`bound`), and `reuse` drops an entry when one of its bound files has no valid entry, and repeats that until nothing changes. So the file that never gets an entry removes the entries that are bound to it, and those remove the next ones. In both cases below, every entry is dropped.  A failing or flaky baseline test is common in a large suite. The run reports it in `baseline_failures` and continues, so the user sees no reason for the slow repeat run.  ## Measurements  fallow built from `main` at `2ec5f77e4b9` (release profile), Vitest 4.1.0, Node 26.13.0, Apple M5.  Minimal project (see "Reproduction"): 240 mutants, 7 passing test files, and one test file that fails.  | Project | Run | `dry_run_ms` | `cache.dry_run_hits` | `cache.dry_run_misses` | `cache.dry_run_stored` | |---|---|---|---|---|---| | with the failing file | first | 21,412 | 0 | 8 | 7 | | with the failing file | second | 21,784 | 0 | 8 | 7 | | without it | first | 20,809 | 0 | 7 | 7 | | without it | second | 8 | 7 | 0 | 0 |  Both second runs take each of the 210 mutant results from the result cache (`cache.hits` 210).  
 
-- **Issue #5007** (2026-11-21): **viz: --output-file writes an empty file and the map goes to fallow-viz.html**
-  *Symptoms*: ## Problem  `fallow viz` accepts the global `--output-file` flag, but the flag does not set the map path. The command writes an empty file at the given path and writes the HTML map to the default `fallow-viz.html` in the project root. The exit code is 0. The flag that sets the map path is `--out`.  A user who expects `--output-file` to work like in the other commands gets an empty file and no error.  ## Reproduction (fallow 3.43.2)  ```bash mkdir -p p/src && cd p echo 'export const a = 1;' > src/index.ts echo '{"name":"p","main":"src/index.ts"}' > package.json fallow viz --no-open --output-file out.html ls -la *.html ```  Result:  ``` fallow-viz.html   (the map) out.html          (0 bytes) ```  ## Expected  One of these:  - `fallow viz` treats `--output-file` as `--out`, or - `fallow viz` rejects `--output-file` with exit 2 and names `--out`.  ## Notes  The empty file comes from the global report writer: `viz` prints no report on stdout, so the writer writes nothing to the file. 
+- **Issue #5453** (2026-11-28): **upload-inventory: send a compact (or gzipped) body; pretty JSON exceeds the 25 MiB API cap**
+  *Symptoms*: `fallow coverage upload-inventory` serialises the inventory request body as pretty-printed JSON. On a large repository (~47k functions) that body is 26.4 MB, above api.fallow.cloud's request cap of 25 MiB (26,214,400 bytes, measured: 26,214,400 → 400, 26,214,401 → 413), so the upload fails.  The same payload re-serialised without whitespace is ~19 MB, so whitespace alone pushes it over the cap. The API does not accept `Content-Encoding: gzip`, so a client-side workaround today is a loopback proxy that re-parses and compacts the JSON before forwarding it.  **Request** - Serialise the inventory body compactly (`serde_json::to_vec` instead of `to_vec_pretty`, or equivalent), and/or - accept `Content-Encoding: gzip` on the upload endpoints and send gzip from the CLI.  Thanks for v3.47.0 mapping a 413 to the payload-too-large exit code; before that, it surfaced as `network error: Broken pipe` (exit 7). This issue is only about the body size.  **Environment:** fallow 3.42 (verified the release notes up to 3.50.0 mention no change to the body encoding), CI on Linux. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -608,951 +460,1306 @@ export const serveOverlay = (overlayPath) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cfb765db` (2026-11-23)
-**Commit Message**: fix(config): report the cache and ignore rules a repair affects (#5118)
+### Incident Patch 1: `4258eab3` (2026-11-28)
+**Commit Message**: fix(mcp): end a code mode snippet near its time limit in every case (#5496)
 
-* fix(config): report the cache and ignore rules a repair affects
+* fix(mcp): stop a code mode snippet at its deadline in every case
+
+The JS engine calls its interrupt handler between bytecode steps, not
+inside a native builtin. A snippet inside one long builtin call, for
+example `reverse` on an array-like object with a very large `length`,
+did not see `timeout_ms` or a client cancel. The call got no answer,
+used a full CPU core, and kept the server running after the client
+closed stdin.
+
+The server now runs each snippet in a snippet process: the server
+binary, started again with an internal flag. The server kills that
+process tree when `timeout_ms` plus 2 seconds passes, or on a cancel.
+The snippet process sends each host call and each batch to the server
+as one line of JSON, so host calls still run in the server process with
+the warm parse store, the abandoned-call count and the existing limits.
+The server also keeps its own host-call budget for the snippet process.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(config): identify ignore rules that block duplicate export fixes
+* fix(mcp): keep one idle code mode snippet process and check its build
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+A normal snippet paid a process start and a process cleanup. The server
+now keep
 
-* fix(doctor): normalize native config path separators
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/fix-cli-config-repairs.md` (added, +4/-0)
+**File**: `.github/workflows/ci.yml` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+### Fixed
-+
-+- **Doctor includes the selected config in its cache repair command.** The command rebuilds the parse and graph caches that doctor inspected. Doctor JSON omits `remediation` and gives manual steps in `message` when the config path contains shell-unsafe characters, the config is outside the project root, or the run overrides the cache directory.
-+- **Config fix reports list only the ignore rules that Fallow adds.** Dry-run and apply print a note on stderr when an existing `ignoreExports` rule prevents a write. The note names the affected file.
+@@ -249,6 +249,7 @@ jobs:
+               - 'crates/cli/tests/integration/trace_error_tests.rs'
+               - 'crates/lsp/**'
+               - 'crates/mcp/src/tools/code_mode_subprocess.rs'
++              - 'crates/mcp/src/tools/code_mode_worker.rs'
+               - 'crates/mcp/src/tools/mod.rs'
+               - 'crates/mcp/src/tools/rust.rs'
+               - 'crates/mcp/Cargo.toml'
 ```
 
-**File**: `crates/api/src/doctor.rs` (modified, +111/-5)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -90,11 +90,22 @@ where
-     match resolve_doctor_run(&root, options.config_path, cache_dir) {
-         Ok(run) => {
-             let project = ReadyProject::of(&run);
-+            let cache_repair = || {
-+                if cache_dir.is_some_and(|path| !path.as_os_str().is_empty()) {
-+                    return Err(
-+                        "Set FALLOW_CACHE_DIR to the inspected cache directory and run fallow dead-code --quiet with the same --config value if one was selected.",
-+                    );
-+                }
-+                let explicit = options.config_path.and(project.path.as_deref());
-+                remediation_with_config("fallow dead-code --quiet", &root, explicit)
-+                    .ok_or("Run fallow dead-code --quiet with the same --config value.")
-+            };
-             push_ready_project_checks(
-                 &mut checks,
-                 &root,
-                 &project,
-                 &run.plugin_readiness(),
-+                cache_repair,
-                 discover_companion,
-             );
-         }
-@@ -192,6 +203,7 @@ fn push_ready_project_checks<F>(
-     root: &Path,
-     project: &ReadyProject,
-     configured_plugin_diagnostics: &[fallow_config::ConfiguredPluginDiagnostic],
-+    cache_repair: impl Fn() -> Result<DoctorRemediation, &'static str>,
-     discover_companion: &F,
- ) where
-     F: Fn(&Path) -> Result<(), String>,
-@@ -265,8 +277,21 @@ fn push_ready_project_checks<F>(
-     ));
- 
-     checks.push(dependencies_check(root));
--    checks.push(cache_check(&project.config));
--    checks.push(graph_cache_check(&project.config));
-+    for mut check in [
-+        cache_check(&project.config),
-+        graph_cache_check(&project.config),
-+    ] {
-+        if check.status == DoctorCheckStatus::Warn {
-+            match cache_repair() {
-+                Ok(repair) => check.remediation = Some(repair),
-+                Err(hint) => {
-+                    check.message.push(' ');
-+                    check.message.push_str(hint);
-+                }
-+            }
-+        }
-+        checks.push(check);
-+    }
-     checks.push(mutation_runner_check(root, project.config.mutation.runner));
- }
- 
-@@ -337,7 +362,7 @@ fn cache_check(config: &fallow_config::ResolvedConfig) -> DoctorCheck {
-                 "Extraction cache{size} would not be reused: {}. The next run parses every file.",
-                 rejection.describe()
-             ),
--            Some(remediation("fallow dead-code --quiet", false)),
-+            None,
-         ),
-     }
- }
-@@ -388,7 +413,7 @@ fn graph_cache_check(config: &fallow_config::ResolvedConfig) -> DoctorCheck {
-                  and rebuilds the graph.",
-                 rejection.describe()
-             ),
--            Some(remediation("fallow dead-code --quiet", false)),
-+            None,
-         ),
-     }
- }
-@@ -914,7 +939,9 @@ fn build_output(checks: Vec<DoctorCheck>) -> DoctorOutput {
- 
- fn relative_path(root: &Path, path: &Path) -> Option<String> {
-     path.strip_prefix(root).ok().map(|path| {
--        let relative = path.to_string_lossy().replace('\\', "/");
-+        let relative = path
-+            .to_string_lossy()
-+            .replace(std::path::MAIN_SEPARATOR, "/");
-         if relative.is_empty() {
-             ".".to_string()
-         } else {
-@@ -1164,6 +1191,85 @@ mod tests {
-         assert_eq!(output.status, DoctorStatus::Pass);
-     }
- 
-+    #[test]
-+    fn cache_repairs_use_the_inspected_config() {
-+        let temp = tempfile::tempdir().expect("create fixture");
-+        let root = temp.path();
-+        let path = root.join("ci.json");
-+        std::fs::write(&path, r#"{"cache":{"dir":"cache-ci"}}"#).expect("write config");
-+        let cache = root.join("cache-ci");
-+        std::fs::create_dir(&cache).expect("create cache directory");
-+        for blob in ["cache.bin", "graph-cache.bin"] {
-+            std::fs::write(cache.join(blob), b"invalid cache").expect("write corrupt cache");
-+        }
-+        let output = run_doctor_with_discovery(
-+            &DoctorOptions {
-+                root,
-+                config_path: Some(&path),
-+            },
-+            &|_| Err("missing companion".to_owned()),
-+        );
-+        for id in [DoctorCheckId::Cache, DoctorCheckId::GraphCache] {
-+            let check = output
-+                .checks
-+                .iter()
-+                .find(|check| check.id == id)
-+                .expect("cache check");
-+            assert_eq!(check.status, DoctorCheckStatus::Warn);
-+            assert_eq!(
-+                check
-+                    .remediation
-+                    .as_ref()
-+                    .expect("cache repair command")
-+                    .command,
-+                "fallow dead-code --quiet --config=ci.json"
-+            );
-+        }
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn remediation_omits_a_config_with_a_literal_backslash() {
-+        let temp = tempfile::tempdir().expect("temp root");
-+        let config = temp.path().join(r"ci\settings.json"
+@@ -1424,6 +1424,7 @@ dependencies = [
+  "fallow-output",
+  "fallow-process",
+  "fallow-types",
++ "libc",
+  "mimalloc",
+  "regex",
+  "rmcp",
 ```
 
-**File**: `crates/cli/src/fix/config.rs` (modified, +46/-61)
-```diff
-@@ -37,6 +37,7 @@ use std::path::{Component, Path, PathBuf};
- use fallow_config::{
-     ConfigFixPlan as ResolvedConfigPlan, IgnoreExportRule, OutputFormat,
-     add_ignore_exports_rule_to_string, classify_config_fix_plan as classify_plan,
-+    render_ignore_exports_edit,
- };
- use fallow_types::output_dead_code::DuplicateExportFinding;
- use fallow_types::path_util::display_relative;
-@@ -119,16 +120,6 @@ fn apply_edit(
-     }
-     let config_file = display_relative(root, config_path);
- 
--    if write.dry_run {
--        return apply_edit_dry_run(
--            config_path,
--            &config_file,
--            &entries,
--            write.output,
--            write.fixes,
--        );
--    }
--
-     let current = match std::fs::read_to_string(config_path) {
-         Ok(content) => content,
-         Err(error) => {
-@@ -138,76 +129,70 @@ fn apply_edit(
-             return true;
-         }
-     };
--    match add_ignore_exports_rule_to_string(config_path, &current, &entries) {
--        Ok(proposed) => {
--            write.plan.stage_existing(
--                config_path.to_path_buf(),
--                current.as_bytes(),
--                proposed.into_bytes(),
--            );
--            write.fixes.push(serde_json::json!({
--                "type": "add_ignore_exports",
--                "config_key": "ignoreExports",
--                "file": config_file,
--                "entries": entries,
--                "applied": true,
--                "__target": config_path.display().to_string(),
--            }));
--            false
-+    let (proposed, added) = match render_ignore_exports_edit(config_path, &current, entries.clone())
-+    {
-+        Ok(edit) => edit,
-+        Err(error) => {
-+            eprintln!("Error: failed to add ignoreExports rules to {config_file}: {error}");
-+            return true;
-         }
--        Err(e) => {
--            eprintln!("Error: failed to add ignoreExports rules to {config_file}: {e}");
--            true
-+    };
-+    let added_files: FxHashSet<&str> = added.iter().map(|entry| entry.file.as_str()).collect();
-+    for entry in &entries {
-+        if !added_files.contains(entry.file.as_str()) {
-+            eprintln!(
-+                "Note: {config_file} has an existing ignoreExports rule for {}. Add the duplicate export names to that rule to ignore them.",
-+                entry.file
-+            );
-         }
-     }
-+    if added.is_empty() {
-+        return false;
-+    }
-+    if write.dry_run {
-+        preview_edit(&config_file, &current, &proposed, &added, write);
-+    } else {
-+        write.plan.stage_existing(
-+            config_path.to_path_buf(),
-+            current.as_bytes(),
-+            proposed.into_bytes(),
-+        );
-+        write.fixes.push(serde_json::json!({
-+            "type": "add_ignore_exports",
-+            "config_key": "ignoreExports",
-+            "file": config_file,
-+            "entries": added,
-+            "applied": true,
-+            "__target": config_path.display().to_string(),
-+        }));
-+    }
-+    false
- }
- 
--/// Render the dry-run preview (diff + JSON entry) for the config-edit path.
--/// Returns the orchestrator's `had_write_error` bool.
--fn apply_edit_dry_run(
--    config_path: &Path,
-+fn preview_edit(
-     config_file: &str,
-+    current: &str,
-+    proposed: &str,
-     entries: &[IgnoreExportRule],
--    output: OutputFormat,
--    fixes: &mut Vec<serde_json::Value>,
--) -> bool {
--    let current = match std::fs::read_to_string(config_path) {
--        Ok(content) => content,
--        Err(e) => {
--            eprintln!("Error: failed to read {config_file} for dry-run preview: {e}");
--            return true;
--        }
--    };
--    let proposed = match add_ignore_exports_rule_to_string(config_path, &current, entries) {
--        Ok(content) => content,
--        Err(e) => {
--            eprintln!("Error: failed to compute proposed config edit for {config_file}: {e}");
--            return true;
--        }
--    };
--    if current == proposed {
--        return false;
--    }
--    let diff = render_unified_diff(config_file, &current, &proposed);
--    let mut entry = serde_json::json!({
-+    write: &mut ConfigWriteContext<'_>,
-+) {
-+    let diff = render_unified_diff(config_file, current, proposed);
-+    let entry = serde_json::json!({
-         "type": "add_ignore_exports",
-         "config_key": "ignoreExports",
-         "file": config_file,
-         "entries": entries,
-         "proposed_diff": diff,
-+        "dry_run": true,
-     });
--    if !matches!(output, OutputFormat::Json) {
-+    if !matches!(write.output, OutputFormat::Json) {
-         eprintln!(
-             "Would append {} ignoreExports rule(s) to {config_file}:",
-             entries.len()
-         );
-         eprintln!("{diff}");
-     }
--    if let Some(obj) = entry.as_object_mut() {
--        obj.insert("dry_run".to_owned(), serde_json::Value::Bool(true));
--    }
--    fixes.push(entry);
--    false
-+    write.fixes.push(entry);
- }
- 
- fn apply_create(
-```
-
-**File**: `crates/cli/tests/integration/fix_tests.rs` (modified, +74/-2)
-```diff
-@@ -317,7 +317,11 @@ fn fix_adds_ignore_exports_config_rules_for_duplicate_exports() {
-         r#"{"name":"dup-config","main":"src/index.ts"}"#,
-     )
-     .unwrap();
--    std::fs::write(root.join(".fallowrc.json"), "{}\n").unwrap();
-+    std::fs::write(
-+        root.join(".fallowrc.json"),
-+        r#"{"ignoreExports":[{"file":"src/one/index.ts","exports":["Other"]}]}"#,
-+    )
-+    .unwrap();
-     std::fs::write(
-         root.join("src/index.ts"),
-         "export { Button } from './one';\nexport { Button as Button2 } from './two';\nconsole.log(Button2);\n",
-@@ -326,6 +330,16 @@ fn fix_adds_ignore_exports_config_rules_for_duplicate_exports() {
-     std::fs::write(root.join("src/one/index.ts"), "export const Button = 1;\n").unwrap();
-     std::fs::write(root.join("src/two/index.ts"), "export const Button = 2;\n").unwrap();
- 
-+    let preview = run_fallow_in_root("fix", root, &["--dry-run", "--format", "json", "--quiet"]);
-+    assert_eq!(preview.code, 0, "{}", preview.stderr);
-+    let preview = parse_json(&preview);
-+    let preview_edit = preview["fixes"]
-+        .as_array()
-+        .unwrap()
-+        .iter()
-+        .find(|fix| fix["type"] == "add_ignore_exports")
-+        .unwrap();
-+
-     let output = run_fallow_in_root("fix", root, &["--yes", "--format", "json", "--quiet"]);
-     assert_eq!(
-         output.code, 0,
-@@ -341,13 +355,18 @@ fn fix_adds_ignore_exports_config_rules_for_duplicate_exports() {
-         .expect("fix output should include an ignoreExports config edit");
-     assert_eq!(config_fix["applied"], true);
-     assert_eq!(config_fix["config_key"], "ignoreExports");
--    assert_eq!(config_fix["entries"].as_array().unwrap().len(), 2);
-+    assert_eq!(
-+        config_fix["entries"],
-+        serde_json::json!([{"file": "src/two/index.ts", "exports":["*"]}])
-+    );
-+    assert_eq!(preview_edit["entries"], config_fix["entries"]);
- 
-     let config: serde_json::Value =
-         serde_json::from_str(&std::fs::read_to_string(root.join(".fallowrc.json")).unwrap())
-             .unwrap();
-     let ignore_exports = config["ignoreExports"].as_array().unwrap();
-     assert_eq!(ignore_exports[0]["file"], "src/one/index.ts");
-+    assert_eq!(ignore_exports[0]["exports"], serde_json::json!(["Other"]));
-     assert_eq!(ignore_exports[1]["file"], "src/two/index.ts");
- 
-     let output = run_fallow_in_root(
-@@ -364,6 +383,59 @@ fn fix_adds_ignore_exports_config_rules_for_duplicate_exports() {
-     assert_eq!(json["summary"]["duplicate_exports"].as_u64(), Some(0));
- }
- 
-+#[test]
-+fn fix_reports_narrow_ignore_exports_rules() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let root = dir.path();
-+    let config_path = root.join(".fallowrc.json");
-+    let config = r#"{"ignoreExports":[{"file":"one.ts","exports":["Other"]},{"file":"two.ts","exports":["Other"]}]}"#;
-+    std::fs::write(&config_path, config).unwrap();
-+    std::fs::write(
-+        root.join("package.json"),
-+        r#"{"name":"dup-config","main":"index.ts"}"#,
-+    )
-+    .unwrap();
-+    std::fs::write(
-+        root.join("index.ts"),
-+        "export { Button } from './one';\nexport { Button as Button2 } from './two';\n",
-+    )
-+    .unwrap();
-+    for file in ["one.ts", "two.ts"] {
-+        std::fs::write(root.join(file), "export const Button = 1;\n").unwrap();
-+    }
-+
-+    let before = run_fallow_in_root(
-+        "dead-code",
-+        root,
-+        &["--duplicate-exports", "--format", "json", "--quiet"],
-+    );
-+    assert_eq!(parse_json(&before)["summary"]["duplicate_exports"], 1);
-+    for mode in ["--dry-run", "--yes"] {
-+        let output = run_fallow_in_root("fix", root, &[mode, "--format", "json", "--quiet"]);
-+        assert_eq!(output.code, 0, "{}", output.stderr);
-+        for file in ["one.ts", "two.ts"] {
-+            assert!(
-+                output
-+                    .stderr
-+                    .lines()
-+                    .any(|line| line.contains(file) && line.contains("ignoreExports")),
-+                "{mode} should identify the ignoreExports rule for {file}: {}",
-+                output.stderr
-+            );
-+        }
-+        assert!(
-+            parse_json(&output)["fixes"]
-+                .as_array()
-+                .unwrap()
-+                .iter()
-+                .all(|fix| fix["type"] != "add_ignore_exports"),
-+            "{mode} should report no config edits: {}",
-+            output.stdout
-+        );
-+        assert_eq!(std::fs::read_to_string(&config_path).unwrap(), config);
-+    }
-+}
-+
- /// A Windows-authored `.fallowrc.json` with a UTF-8 BOM must round-trip
- /// through `fallow fix --yes` without breaking the parse on the next run.
- /// The CST parser (jsonc-parser) rejects a leading BOM, so the writer must
-```
-
-**File**: `crates/config/src/config_writer.rs` (modified, +36/-29)
-```diff
-@@ -146,23 +146,33 @@ pub fn add_ignore_exports_rule_to_string(
-     content: &str,
-     entries: &[IgnoreExportRule],
- ) -> ConfigWriteResult<String> {
-+    render_ignore_exports_edit(path, content, entries.to_vec()).map(|(content, _)| content)
-+}
-+
-+/// Render the config and return the rules that were appended, in input order.
-+pub fn render_ignore_exports_edit(
-+    path: &Path,
-+    content: &str,
-+    mut entries: Vec<IgnoreExportRule>,
-+) -> ConfigWriteResult<(String, Vec<IgnoreExportRule>)> {
-     let had_bom = content.starts_with(BOM);
-     let body = content.strip_prefix(BOM).unwrap_or(content);
-     let config_dir = path.parent().unwrap_or_else(|| Path::new(""));
-     let rendered = if is_json_config(path) {
--        append_json_ignore_exports(body, entries, config_dir)?
-+        append_json_ignore_exports(body, &mut entries, config_dir)?
-     } else {
--        append_toml_ignore_exports(body, entries, config_dir)?
-+        append_toml_ignore_exports(body, &mut entries, config_dir)?
-     };
-     let with_endings = preserve_line_endings(&rendered, body);
--    Ok(if had_bom {
-+    let content = if had_bom {
-         let mut out = String::with_capacity(with_endings.len() + BOM.len_utf8());
-         out.push(BOM);
-         out.push_str(&with_endings);
-         out
-     } else {
-         with_endings
--    })
-+    };
-+    Ok((content, entries))
- }
- 
- #[expect(
-@@ -180,7 +190,7 @@ fn is_json_config(path: &Path) -> bool {
- 
- fn append_json_ignore_exports(
-     content: &str,
--    entries: &[IgnoreExportRule],
-+    entries: &mut Vec<IgnoreExportRule>,
-     config_dir: &Path,
- ) -> ConfigWriteResult<String> {
-     let root = CstRootNode::parse(content, &crate::jsonc::parse_options())
-@@ -207,23 +217,22 @@ fn append_json_ignore_exports(
-         }
-     }
- 
-+    entries.retain(|entry| seen.insert(entry.file.clone()));
-     for entry in entries {
--        if seen.insert(entry.file.clone()) {
--            array.append(CstInputValue::Object(vec![
--                ("file".to_owned(), CstInputValue::String(entry.file.clone())),
--                (
--                    "exports".to_owned(),
--                    CstInputValue::Array(
--                        entry
--                            .exports
--                            .iter()
--                            .cloned()
--                            .map(CstInputValue::String)
--                            .collect(),
--                    ),
-+        array.append(CstInputValue::Object(vec![
-+            ("file".to_owned(), CstInputValue::String(entry.file.clone())),
-+            (
-+                "exports".to_owned(),
-+                CstInputValue::Array(
-+                    entry
-+                        .exports
-+                        .iter()
-+                        .cloned()
-+                        .map(CstInputValue::String)
-+                        .collect(),
-                 ),
--            ]));
--        }
-+            ),
-+        ]));
-     }
-     if inherit_trailing_commas {
-         array.set_trailing_commas(TrailingCommaMode::IfMultiline);
-@@ -272,7 +281,7 @@ pub(crate) fn parse_toml_document(content: &str) -> ConfigWriteResult<DocumentMu
- 
- fn append_toml_ignore_exports(
-     content: &str,
--    entries: &[IgnoreExportRule],
-+    entries: &mut Vec<IgnoreExportRule>,
-     config_dir: &Path,
- ) -> ConfigWriteResult<String> {
-     let mut doc = parse_toml_document(content)?;
-@@ -340,13 +349,12 @@ fn files_from_array_of_tables(tables: &ArrayOfTables, config_dir: &Path) -> FxHa
- 
- fn append_to_array_of_tables(
-     tables: &mut ArrayOfTables,
--    entries: &[IgnoreExportRule],
-+    entries: &mut Vec<IgnoreExportRule>,
-     seen: &mut FxHashSet<String>,
- ) {
-+    entries.retain(|entry| seen.insert(entry.file.clone()));
-     for entry in entries {
--        if seen.insert(entry.file.clone()) {
--            tables.push(toml_ignore_export_table(entry));
--        }
-+        tables.push(toml_ignore_export_table(entry));
-     }
- }
- 
-@@ -394,13 +402,12 @@ fn record_existing_file(seen: &mut FxHashSet<String>, file: &str, config_dir: &P
- 
- fn append_to_inline_array(
-     array: &mut Array,
--    entries: &[IgnoreExportRule],
-+    entries: &mut Vec<IgnoreExportRule>,
-     seen: &mut FxHashSet<String>,
- ) {
-+    entries.retain(|entry| seen.insert(entry.file.clone()));
-     for entry in entries {
--        if seen.insert(entry.file.clone()) {
--            array.push(Value::InlineTable(toml_ignore_export_inline_table(entry)));
--        }
-+        array.push(Value::InlineTable(toml_ignore_export_inline_table(entry)));
-     }
- }
- 
-```
-
----
-
-### Incident Patch 2: `6d1c1d54` (2026-11-23)
-**Commit Message**: fix(vscode): distinguish applied and skipped fixes (#5086)
-
-* fix(vscode): distinguish applied and skipped fixes
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(vscode): show the advice of the skip that failed the fix run
-
-Intentional skips also carry help text. The error message now takes the advice from a content_changed or mixed_line_endings skip, which are the skips that make the CLI exit with code 2.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/fix-vscode-fix-results.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+### Fixed
-+
-+- **VS Code shows which fixes the CLI can apply.** The preview excludes skipped changes. After an apply run, the editor reports how many fixes the CLI applied and how many it skipped, including when a write fails.
-+- **The fix confirmation describes file changes.** It now includes enum and class member removal, dependency catalogs, and Fallow configuration files.
-```
-
-**File**: `editors/vscode/src/commands.ts` (modified, +52/-10)
-```diff
-@@ -636,7 +636,7 @@ interface FixQuickPickItem extends vscode.QuickPickItem {
- 
- const confirmApplyFixes = async (): Promise<boolean> => {
-   const confirm = await vscode.window.showWarningMessage(
--    "Fallow: This will unexport unused exports (keeps the code) and remove unused dependencies from package.json. Continue?",
-+    "Fallow can remove export keywords, unused enums, individual enum and class members, dependencies, and catalog entries. It can also create or update Fallow config files. Apply these fixes?",
-     "Yes",
-     "No",
-   );
-@@ -676,14 +676,59 @@ const openFixLocation = async (root: string, fix: FixAction | undefined): Promis
-   });
- };
- 
-+const fixCountLabel = (count: number): string => `${count} fix${count === 1 ? "" : "es"}`;
-+
-+const skippedFixLabel = (count: number): string => (count > 0 ? `, skipped ${count}` : "");
-+
-+const fixSummary = (result: FallowFixResult): string => {
-+  const skipped = result.fixes.filter((fix) => fix.skipped).length;
-+  const count = result.dry_run
-+    ? `${fixCountLabel(result.fixes.length - skipped)} available`
-+    : `applied ${fixCountLabel(result.total_fixed)}`;
-+  return count + skippedFixLabel(skipped);
-+};
-+
-+// Only these skips make the CLI exit with code 2. Intentional skips also carry help text.
-+const RECOVERABLE_SKIP_REASONS: ReadonlySet<string> = new Set([
-+  "content_changed",
-+  "mixed_line_endings",
-+]);
-+
-+const partialFixSummary = (error: unknown): string => {
-+  if (!(error instanceof FallowExecError) || error.exitCode !== 2) return "";
-+  try {
-+    const result = JSON.parse(error.stdout) as FallowFixResult;
-+    if (
-+      typeof result.dry_run === "boolean" &&
-+      Number.isInteger(result.total_fixed) &&
-+      Array.isArray(result.fixes)
-+    ) {
-+      const recovery = result.fixes.find(
-+        (fix) =>
-+          fix.skipped &&
-+          fix.help &&
-+          fix.skip_reason !== undefined &&
-+          RECOVERABLE_SKIP_REASONS.has(fix.skip_reason),
-+      );
-+      const advice = recovery?.help ? ` ${recovery.path ?? ""} ${recovery.help}`.trim() : "";
-+      return ` (${fixSummary(result)})${advice ? `. ${advice}` : ""}`;
-+    }
-+  } catch {
-+    // The CLI can fail before it emits a fix report.
-+  }
-+  return "";
-+};
-+
- const showDryRunPreview = async (root: string, result: FallowFixResult): Promise<void> => {
--  if (result.fixes.length === 0) {
--    void vscode.window.showInformationMessage("Fallow: no fixes available.");
-+  const available = result.fixes.filter((fix) => !fix.skipped);
-+  const skipped = skippedFixLabel(result.fixes.length - available.length);
-+  if (available.length === 0) {
-+    void vscode.window.showInformationMessage(`Fallow: no fixes available${skipped}.`);
-     return;
-   }
- 
-   const quickPickItems: FixQuickPickItem[] = [];
--  for (const item of createFixPreviewItems(result.fixes)) {
-+  for (const item of createFixPreviewItems(available)) {
-     if (item.action === "apply-all") {
-       quickPickItems.push({
-         label: "",
-@@ -708,7 +753,7 @@ const showDryRunPreview = async (root: string, result: FallowFixResult): Promise
-   }
- 
-   const picked = await vscode.window.showQuickPick(quickPickItems, {
--    title: `Fallow: ${result.fixes.length} fix${result.fixes.length === 1 ? "" : "es"} available`,
-+    title: `Fallow: ${fixCountLabel(available.length)} available${skipped}`,
-     placeHolder: "Review fixes. Select 'Apply all fixes' to apply, or click a fix to navigate",
-   });
- 
-@@ -1154,16 +1199,13 @@ export const runFix = async (
-     if (dryRun) {
-       await showDryRunPreview(root, result);
-     } else {
--      const fixCount = result.fixes.length;
--      void vscode.window.showInformationMessage(
--        `Fallow: applied ${fixCount} fix${fixCount === 1 ? "" : "es"}.`,
--      );
-+      void vscode.window.showInformationMessage(`Fallow: ${fixSummary(result)}.`);
-     }
- 
-     return result;
-   } catch (err) {
-     const message = err instanceof Error ? err.message : String(err);
--    void vscode.window.showErrorMessage(`Fallow fix failed: ${message}`);
-+    void vscode.window.showErrorMessage(`Fallow fix failed: ${message}${partialFixSummary(err)}`);
-     return null;
-   } finally {
-     await afterRun?.();
-```
-
-**File**: `editors/vscode/src/fix-types.ts` (modified, +2/-0)
-```diff
-@@ -81,6 +81,8 @@ export interface FixAction {
-    * `content_changed` / `mixed_line_endings`).
-    */
-   readonly skip_reason?: string;
-+  /** Recovery advice for a skipped fix. */
-+  readonly help?: string;
-   /**
-    * Reachability caveat tokens copied from the finding, present on
-    * `skip_reason: "low_confidence_incomplete_analysis"` entries so a
-```
-
-**File**: `editors/vscode/test/commands.test.ts` (modified, +128/-4)
-```diff
-@@ -1153,27 +1153,37 @@ describe("runAudit type-aware compatibility", () => {
- });
- 
- describe("applyFixes", () => {
--  const writeFixScript = async (dir: string, logPath: string): Promise<string> => {
-+  const writeFixScript = async (
-+    dir: string,
-+    logPath: string,
-+    result: object,
-+    exitCode: number,
-+  ): Promise<string> => {
-     const script = join(dir, "fallow-cli.js");
-     await writeFile(
-       script,
-       [
-         "#!/usr/bin/env node",
-         'const fs = require("node:fs");',
-         `fs.appendFileSync(${JSON.stringify(logPath)}, JSON.stringify({ args: process.argv.slice(2) }) + "\\n");`,
--        "process.stdout.write(JSON.stringify({ dry_run: false, fixes: [], total_fixed: 0 }));",
-+        `process.stdout.write(${JSON.stringify(JSON.stringify(result))});`,
-+        `process.exitCode = ${exitCode};`,
-       ].join("\n"),
-       "utf8",
-     );
-     await chmod(script, 0o755);
-     return script;
-   };
- 
--  const withFixWorkspace = async (body: (logPath: string) => Promise<void>): Promise<void> => {
-+  const withFixWorkspace = async (
-+    body: (logPath: string) => Promise<void>,
-+    result: object = { dry_run: false, fixes: [], total_fixed: 0 },
-+    exitCode = 0,
-+  ): Promise<void> => {
-     const dir = await mkdtemp(join(tmpdir(), "fallow-vscode-apply-fix-"));
-     const logPath = join(dir, "spawn.log");
-     try {
--      const script = await writeFixScript(dir, logPath);
-+      const script = await writeFixScript(dir, logPath, result, exitCode);
-       mockPathBinary = script;
-       mockBinaryVersions = { [script]: "3.9.2" };
-       setWorkspaceRoot(dir);
-@@ -1200,13 +1210,127 @@ describe("applyFixes", () => {
-     vi.clearAllMocks();
-   });
- 
-+  const skipped = {
-+    type: "skipped",
-+    path: "src/member.ts",
-+    skipped: true,
-+    skip_reason: "low_confidence_off_graph",
-+  };
-+
-+  it("shows the CLI applied count and the skipped entries", async () => {
-+    await withFixWorkspace(
-+      async () => {
-+        vi.mocked(mockWindow.showWarningMessage).mockResolvedValueOnce("Yes" as never);
-+        await applyFixes(workspaceContext, async () => {});
-+        expect(mockWindow.showInformationMessage).toHaveBeenCalledWith(
-+          "Fallow: applied 1 fix, skipped 1.",
-+        );
-+      },
-+      {
-+        dry_run: false,
-+        total_fixed: 1,
-+        fixes: [{ type: "remove_export", name: "unused", applied: true }, skipped],
-+      },
-+    );
-+  });
-+
-+  it("reports partial fixes when the CLI exits with a write error", async () => {
-+    await withFixWorkspace(
-+      async () => {
-+        vi.mocked(mockWindow.showWarningMessage).mockResolvedValueOnce("Yes" as never);
-+        await applyFixes(workspaceContext, async () => {});
-+        expect(mockWindow.showErrorMessage).toHaveBeenCalledWith(
-+          expect.stringMatching(/applied 1 fix, skipped 1/),
-+        );
-+      },
-+      {
-+        dry_run: false,
-+        total_fixed: 1,
-+        fixes: [
-+          { type: "remove_export", name: "unused", applied: true },
-+          { ...skipped, skip_reason: "content_changed" },
-+        ],
-+      },
-+      2,
-+    );
-+  });
-+
-+  it("reports the recovery advice when a preview skips a file with mixed line endings", async () => {
-+    const help = "Normalize this file to consistent LF or CRLF line endings.";
-+    await withFixWorkspace(
-+      async () => {
-+        await runFix(workspaceContext, true);
-+        expect(mockWindow.showErrorMessage).toHaveBeenCalledWith(
-+          expect.stringContaining("skipped 2"),
-+        );
-+        expect(mockWindow.showErrorMessage).toHaveBeenCalledWith(expect.stringContaining(help));
-+        expect(mockWindow.showErrorMessage).not.toHaveBeenCalledWith(
-+          expect.stringContaining("Intentional skip."),
-+        );
-+        expect(mockWindow.showQuickPick).not.toHaveBeenCalled();
-+      },
-+      {
-+        dry_run: true,
-+        total_fixed: 0,
-+        fixes: [
-+          { ...skipped, skip_reason: "low_confidence_off_graph", help: "Intentional skip." },
-+          { ...skipped, skip_reason: "mixed_line_endings", help },
-+        ],
-+      },
-+      2,
-+    );
-+  });
-+
-+  it("offers no apply action for a preview that contains only skips", async () => {
-+    await withFixWorkspace(
-+      async () => {
-+        await runFix(workspaceContext, true);
-+        expect(mockWindow.showInformationMessage).toHaveBeenCalledWith(
-+          "Fallow: no fixes available, skipped 1.",
-+        );
-+        expect(mockWindow.showQuickPick).not.toHaveBeenCalled();
-+      },
-+      { dry_run: true, total_fixed: 0, fixes: [skipped] },
-+    );
-+  });
-+
-+  it("counts only available actions in a mixed preview", async () => {
-+    await withFixWorkspace(
-+      async () => {
-+        await runFix(workspaceContext, true);
-+        expect(mockWindow.showQuickPick).toHaveBeenCalledWith(
-+          expect.arrayContaining([
-+            expect.objectContaining({ action: "apply-all", description: "1 fix" }),
-+          ]),
-+        
-```
-
----
-
-### Incident Patch 3: `769a0442` (2026-11-23)
-**Commit Message**: fix(engine): keep Git diff paths relative to the repository root (#5112)
-
-* fix(engine): keep Git diff paths relative to the repository root
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(engine): read changed paths with older Git versions
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/git-diff-paths.md` (added, +3/-0)
+**File**: `changelog.d/fix-code-mode-stop.md` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
 +### Fixed
 +
-+- **`--changed-since` finds changed and renamed files when Git uses relative paths.** Runs from a repository subdirectory now use the correct file paths when `diff.relative` is set to `true`.
++- **A `code_execute` snippet now always ends near its `timeout_ms`.** The MCP server runs each Code Mode snippet in a separate process and kills that process at most 4 seconds after `timeout_ms`, or when the client cancels the call. The limit is 2 seconds after `timeout_ms` for a running snippet process, and up to 2 seconds more when the process must start first. Before, a snippet inside one long native builtin call (for example `Array.prototype.reverse` on an array-like object with a very large `length`) did not see the deadline or the cancel. The call then got no answer, used a full CPU core, and kept `fallow-mcp` running after the client disconnected. Host calls still run in the server process, so the shared parse store and the existing limits do not change.
 ```
 
-**File**: `crates/engine/src/changed_files.rs` (modified, +41/-1)
+**File**: `crates/mcp/Cargo.toml` (modified, +4/-1)
 ```diff
-@@ -728,7 +728,8 @@ pub(crate) fn git_path_from_bytes(path: &[u8]) -> PathBuf {
+@@ -22,7 +22,7 @@ path = "src/main.rs"
  
- fn git_command(cwd: &Path, args: &[&str]) -> Command {
-     let mut command = crate::git_env::git_command(cwd);
--    command.args(args);
-+    // Older Git versions ignore unknown config keys and reject unknown diff options.
-+    command.args(["-c", "diff.relative=false"]).args(args);
-     command
- }
+ [dependencies]
+ rmcp = { version = "3.10", features = ["transport-io", "elicitation"] }
+-rquickjs = "0.14"
++rquickjs = { version = "0.14", features = ["allocator"] }
+ fallow-api.workspace = true
+ fallow-output.workspace = true
+ fallow-process = { workspace = true, features = ["tokio"] }
+@@ -39,6 +39,9 @@ tracing-subscriber.workspace = true
+ xxhash-rust.workspace = true
+ mimalloc = { workspace = true }
  
-@@ -983,6 +984,14 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn git_diff_sets_relative_paths_through_config() {
-+        let command = git_command(Path::new("."), &["diff", "--name-only"]);
-+        let args: Vec<_> = command.get_args().filter_map(|arg| arg.to_str()).collect();
-+        assert!(args.ends_with(&["-c", "diff.relative=false", "diff", "--name-only"]));
-+        assert!(!args.contains(&"--no-relative"));
++[target.'cfg(target_os = "linux")'.dependencies]
++libc = { workspace = true }
++
+ [dev-dependencies]
+ fallow-api = { workspace = true, features = ["testing"] }
+ regex.workspace = true
+```
+
+**File**: `crates/mcp/src/lib.rs` (modified, +9/-0)
+```diff
+@@ -51,6 +51,15 @@ mod test_support {
+ /// `#[tokio::main]`) so the synchronous CLI can call this without an ambient
+ /// async context.
+ pub fn run_stdio_server() -> ExitCode {
++    // The server starts itself again with this flag to run one Code Mode
++    // snippet in a process that it can kill.
++    if std::env::args()
++        .skip(1)
++        .any(|arg| arg == tools::CODE_MODE_WORKER_FLAG)
++    {
++        return tools::run_code_mode_worker();
 +    }
 +
-     #[test]
-     fn git_command_clears_parent_git_environment() {
-         let command = git_command(Path::new("."), &["status"]);
-@@ -1038,6 +1047,37 @@ mod tests {
+     // Honor `--version` / `-V` / `-v` before starting the stdio server, so a
+     // version probe gets a parseable `<bin> <version>` line instead of the
+     // server hanging on an absent MCP handshake. Matches the CLI's clap shape.
+```
+
+**File**: `crates/mcp/src/server/mod.rs` (modified, +22/-15)
+```diff
+@@ -23,14 +23,15 @@ use crate::params::{
+     TraceImportPathParams,
+ };
+ use crate::tools::{
+-    analyze_call, architecture_call, dupes_call, execute_code_mode, health_call, inspect_target,
+-    mutation_inspect_call, mutation_plan_call, request_cancellation, resolve_cargo_fallow,
+-    run_analyze, run_architecture, run_audit, run_check_changed, run_check_runtime_coverage,
+-    run_decision_surface, run_explain, run_feature_flags, run_find_dupes, run_find_similar_code,
+-    run_fix_apply_confirmed, run_fix_preview, run_get_blast_radius, run_get_cleanup_candidates,
+-    run_get_cloud_deployment_changes, run_get_cloud_review_packet, run_get_cloud_runtime_context,
+-    run_get_hot_paths, run_get_importance, run_get_token_blast_radius, run_guard, run_health,
+-    run_impact, run_impact_all, run_impact_closure, run_inspect_similar_code, run_list_boundaries,
++    analyze_call, architecture_call, dupes_call, execute_code_mode_isolated, health_call,
++    inspect_target, mutation_inspect_call, mutation_plan_call, request_cancellation,
++    resolve_cargo_fallow, run_analyze, run_architecture, run_audit, run_check_changed,
++    run_check_runtime_coverage, run_decision_surface, run_explain, run_feature_flags,
++    run_find_dupes, run_find_similar_code, run_fix_apply_confirmed, run_fix_preview,
++    run_get_blast_radius, run_get_cleanup_candidates, run_get_cloud_deployment_changes,
++    run_get_cloud_review_packet, run_get_cloud_runtime_context, run_get_hot_paths,
++    run_get_importance, run_get_token_blast_radius, run_guard, run_health, run_impact,
++    run_impact_all, run_impact_closure, run_inspect_similar_code, run_list_boundaries,
+     run_list_suppressions, run_mutation_inspect, run_mutation_plan, run_mutation_tasks,
+     run_project_info, run_recommend, run_rust_call, run_security_candidates, run_submit_feedback,
+     run_symbol_impact, run_symbol_trace, run_trace_clone_tool, run_trace_dependency_tool,
+@@ -80,6 +81,8 @@ pub struct FallowMcp {
+     confirm_timeout: std::time::Duration,
+     /// The MCP tasks of this server. All clones share one store.
+     tasks: crate::tasks::TaskStore,
++    /// The process that runs each Code Mode snippet: this server binary.
++    code_mode_worker: Option<crate::tools::CodeModeWorker>,
+ }
+ 
+ impl FallowMcp {
+@@ -91,6 +94,7 @@ impl FallowMcp {
+             tool_router: Self::tool_router(),
+             confirm_timeout: crate::tools::CONFIRM_TIMEOUT,
+             tasks: crate::tasks::TaskStore::new(),
++            code_mode_worker: crate::tools::CodeModeWorker::current(),
          }
      }
  
-+    #[test]
-+    fn relative_diff_config_preserves_repository_paths_from_a_subdirectory() {
-+        let repo = tempfile::tempdir().unwrap();
-+        let root = dunce::canonicalize(repo.path()).unwrap();
-+        let sub = root.join("sub");
-+        std::fs::create_dir(&sub).unwrap();
-+        run_git(&root, &["init", "--quiet"]);
-+        run_git(&root, &["config", "user.email", "test@example.com"]);
-+        run_git(&root, &["config", "user.name", "Test User"]);
-+        run_git(&root, &["config", "diff.relative", "true"]);
-+        std::fs::write(sub.join("a.ts"), "export const a = 1;").unwrap();
-+        run_git(&root, &["add", "."]);
-+        run_git(&root, &["commit", "-qm", "base"]);
-+        run_git(&root, &["branch", "base"]);
-+        run_git(&sub, &["mv", "a.ts", "b.ts"]);
-+        run_git(&root, &["commit", "-qm", "rename"]);
-+        run_git(&sub, &["mv", "b.ts", "c.ts"]);
+@@ -168,13 +172,16 @@ impl FallowMcp {
+         // The blocking thread is outside the task-local request scope, so the
+         // token goes to the snippet as an argument.
+         let request = request_cancellation();
+-        tokio::task::spawn_blocking(move || execute_code_mode(binary, params, request))
+-            .await
+-            .map_err(|err| McpError::internal_error(format!("code mode task failed: {err}"), None))
+-            .map(|result| match result {
+-                Ok(output) => CallToolResult::success(vec![ContentBlock::text(output)]),
+-                Err(output) => CallToolResult::error(vec![ContentBlock::text(output)]),
+-            })
++        let worker = self.code_mode_worker.clone();
++        tokio::task::spawn_blocking(move || {
++            execute_code_mode_isolated(worker.as_ref(), binary, params, request.as_ref())
++        })
++        .await
++        .map_err(|err| McpError::internal_error(format!("code mode task failed: {err}"), None))
++        .map(|result| match result {
++            Ok(output) => CallToolResult::success(vec![ContentBlock::text(output)]),
++            Err(output) => CallToolResult::error(vec![ContentBlock::text(output)]),
++        })
+     }
+ 
+     /// Analyze a TypeScript/JavaScript project for unused code and dependency cycles. On a Rust root, it runs `cargo fallow check` (deps, visibility; no score) and takes only root. Detects unused files, exports, types, dependencies, enum/class members, unresolved imports, unlisted dependencies, duplicate exports, circular dependencies, re-export cycles (barrel files that form a structural loop, silently breaking re-exports), package cycles (workspace packages that import each other in a loop), boundary violations, rule-pack policy violations (banned calls, imports, and catalogue-derived effects declared via the rulePacks config key), stale suppression comments, missing suppression reasons when rules.require-suppression-reason is enabled, unused pnpm catalog entries (entries in pnpm-workspace.yaml `catalog:` / `catalogs:` not referenced by any workspace package), empty pnpm catalog groups, unresolved catalog references (workspace package.json declares `catalog:` but the catalog has no entry), unused dependency overrides (entries in `pnpm-workspace.yaml#overrides`, `package.json#pnpm.overrides`, top-level `package.json#overrides`, or Bun `package.json#resolutions` whose target package no workspace pac
+```
+
+**File**: `crates/mcp/src/server/tests/cancellation.rs` (modified, +15/-2)
+```diff
+@@ -90,6 +90,17 @@ fn fake_cli(dir: &std::path::Path, pid_path: &std::path::Path) -> std::path::Pat
+     binary
+ }
+ 
++/// The built `fallow-mcp` binary, which runs each Code Mode snippet in its own
++/// process. `cargo test -p fallow-mcp` builds it for the integration tests.
++fn code_mode_worker() -> crate::tools::CodeModeWorker {
++    let path = super::e2e::cargo_profile_dir().join("fallow-mcp");
++    assert!(
++        path.is_file(),
++        "fallow-mcp binary not found at {path:?}. Build it first: cargo build -p fallow-mcp"
++    );
++    crate::tools::CodeModeWorker::server_binary(path)
++}
 +
-+        let changed = changed_files(&sub, "base").unwrap();
-+        for name in ["b.ts", "c.ts"] {
-+            assert!(changed.contains(&sub.join(name)), "{changed:?}");
+ /// Start a server on the fake CLI, send `tools/call` request 2 with `name`
+ /// and `arguments`, cancel it once the CLI runs, and report whether the CLI
+ /// process exited in time.
+@@ -104,6 +115,7 @@ async fn cancel_tool_call(name: &str, arguments: serde_json::Value) -> (u32, boo
+         tool_router: FallowMcp::tool_router(),
+         confirm_timeout: crate::tools::CONFIRM_TIMEOUT,
+         tasks: crate::tasks::TaskStore::new(),
++        code_mode_worker: Some(code_mode_worker()),
+     };
+     let (client, server_io) = tokio::io::duplex(64 * 1024);
+     let (server_read, server_write) = tokio::io::split(server_io);
+@@ -177,8 +189,9 @@ async fn a_client_cancel_kills_the_subprocess_of_a_direct_tool_call() {
+     );
+ }
+ 
+-/// Code Mode runs its snippet on a blocking thread, outside the request
+-/// scope. The cancel must still reach the subprocess of a host call.
++/// Code Mode waits for its snippet process on a blocking thread, outside the
++/// request scope. The cancel must still reach the subprocess of a host call,
++/// which runs in the server process.
+ #[tokio::test]
+ async fn a_client_cancel_kills_the_subprocess_of_a_code_mode_host_call() {
+     // The test process runs in `crates/mcp`, a Rust root, where Code Mode
+```
+
+**File**: `crates/mcp/src/server/tests/e2e.rs` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ use crate::tools::{
+ /// `<target>/<profile>/build/<pkg>/<hash>/out`. The `fallow` binary is in
+ /// `<target>/<profile>` for both, so this follows `CARGO_TARGET_DIR` and
+ /// `build.target-dir`.
+-fn cargo_profile_dir() -> PathBuf {
++pub(super) fn cargo_profile_dir() -> PathBuf {
+     let exe = std::env::current_exe().expect("test binary path");
+     let dir = exe.parent().expect("test binary directory");
+     dir.ancestors()
+```
+
+---
+
+### Incident Patch 2: `542f1c8d` (2026-11-28)
+**Commit Message**: fix(fix): apply scope flags and keep the edits of a fix valid (#5489)
+
+* fix(fix): skip a file with a bare CR line ending
+
+The fixers split lines on LF only, but the parser also ends a line at a
+bare CR. An edit in such a file used the offsets of the wrong line. The
+file now gets the mixed line endings skip.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(fix): keep the end of a class field when a removed method follows it
+
+A class field with no semicolon ends at a line break only when the next
+token cannot continue it. When the removed method was that token, a
+following member that starts with a bracket, a star or a parenthesis
+joined the field. The fixer now puts an empty semicolon element in front
+of that member.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(fix): skip a catalog entry of a map with an anchor or a merge key
+
+Another key can use an anchored catalog map through an alias, and a map
+with a merge key takes keys from another map. A line edit of one entry
+can then change more than that entry. The delta check already refused
+such an edit as unsafe_edit. The planner now refuses the entry first,
+with the unsupported_yaml_style reason and a descripti
+
+**File**: `.agents/skills/fallow/references/cli/fix.md` (modified, +3/-1)
+```diff
+@@ -16,6 +16,8 @@ Common global flags for this command: [`--format`](global-flags.md), [`--quiet`]
+ 
+ `--force` is an alias for `--yes`.
+ 
++`fix` plans only the findings that `dead-code` reports with the same scope: the positional path, `--workspace`, `--changed-workspaces`, `--changed-since`, the package baselines of `workspaces.changedSince`, and a diff from `--diff-file`, `--diff-stdin` or `FALLOW_DIFF_FILE`. An unknown workspace or a `--changed-workspaces` ref that does not resolve exits with code 2.
++
+ ## What gets fixed
+ 
+ - Unused exports (removes the `export` keyword; whole-enum block when every member is unused). In an `export { ... }` list, on one line or over several lines, it removes the unused names and keeps the layout and comments of the names that stay. It deletes the full statement when no name is left.
+@@ -76,7 +78,7 @@ Before `fallow fix` writes a file, it applies the planned edits to the text and
+ 
+ - **UTF-8 BOM round-trip.** Files with a leading UTF-8 byte-order mark (`EF BB BF`, common on Windows-authored TypeScript) are read with the BOM stripped before line-offset computation and parsing, so reported line numbers do not shift by the BOM codepoint, and the BOM is re-prepended on write so the file's encoding is preserved on round-trip. fallow neither adds nor removes a BOM; if your input has one, the output has one.
+ 
+-- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`) are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings. Normalize with dos2unix or set git config core.autocrlf input, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
++- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`), or a bare `\r` line ending, are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings or a bare CR line ending. Normalize it, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
+ 
+   **The skip is NOT self-healing**. Re-running `fallow fix` produces the same skip; the AI agent or user must run `dos2unix <path>` (or set `git config core.autocrlf input` and re-checkout) before fallow can act on the file. When the same file carries findings for multiple fixers (e.g. an unused export AND an unused enum member), the skip is reported once per file, not once per fixer.
+ 
+```
+
+**File**: `.claude/skills/fallow/references/cli/fix.md` (modified, +3/-1)
+```diff
+@@ -16,6 +16,8 @@ Common global flags for this command: [`--format`](global-flags.md), [`--quiet`]
+ 
+ `--force` is an alias for `--yes`.
+ 
++`fix` plans only the findings that `dead-code` reports with the same scope: the positional path, `--workspace`, `--changed-workspaces`, `--changed-since`, the package baselines of `workspaces.changedSince`, and a diff from `--diff-file`, `--diff-stdin` or `FALLOW_DIFF_FILE`. An unknown workspace or a `--changed-workspaces` ref that does not resolve exits with code 2.
++
+ ## What gets fixed
+ 
+ - Unused exports (removes the `export` keyword; whole-enum block when every member is unused). In an `export { ... }` list, on one line or over several lines, it removes the unused names and keeps the layout and comments of the names that stay. It deletes the full statement when no name is left.
+@@ -76,7 +78,7 @@ Before `fallow fix` writes a file, it applies the planned edits to the text and
+ 
+ - **UTF-8 BOM round-trip.** Files with a leading UTF-8 byte-order mark (`EF BB BF`, common on Windows-authored TypeScript) are read with the BOM stripped before line-offset computation and parsing, so reported line numbers do not shift by the BOM codepoint, and the BOM is re-prepended on write so the file's encoding is preserved on round-trip. fallow neither adds nor removes a BOM; if your input has one, the output has one.
+ 
+-- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`) are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings. Normalize with dos2unix or set git config core.autocrlf input, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
++- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`), or a bare `\r` line ending, are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings or a bare CR line ending. Normalize it, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
+ 
+   **The skip is NOT self-healing**. Re-running `fallow fix` produces the same skip; the AI agent or user must run `dos2unix <path>` (or set `git config core.autocrlf input` and re-checkout) before fallow can act on the file. When the same file carries findings for multiple fixers (e.g. an unused export AND an unused enum member), the skip is reported once per file, not once per fixer.
+ 
+```
+
+**File**: `changelog.d/fix-fix-command-edit-safety.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++### Fixed
++
++- **`fallow fix` skips a file with a bare CR line ending.** The fixers split lines on LF, but the parser also ends a line at a bare CR. An edit in such a file used offsets from the wrong line. The file is now skipped with `skip_reason: "mixed_line_endings"`, as a file with mixed CRLF and LF line endings is, and the run exits with code 2.
++- **`fallow fix --type-aware` removes more unused class methods.** A class field with no `;`, such as `value = 1`, ends at a line break only when the next member cannot continue it. When the next kept member starts with `[` or `*`, the fixer refused the removal of the method between them, because the result did not parse. The fixer now writes a `;` in front of that kept member (`;[key]() {}`), so the removal applies and the class still parses.
++- **`fallow fix` applies the scope flags.** `--workspace`, `--changed-workspaces`, `--changed-since`, the package baselines and a diff from `--diff-file`, `--diff-stdin` or `FALLOW_DIFF_FILE` narrowed the `dead-code` report but not the fixes, so a scoped `fix` run edited the whole project. `fix` now plans only the findings that `dead-code` reports with the same flags. An unknown workspace exits with code 2. This also applies to the `workspace` parameter of the MCP `fix_preview` and `fix_apply` tools and to the GitHub Action with `command: fix`.
+```
+
+**File**: `crates/cli/src/dispatch.rs` (modified, +1/-1)
+```diff
+@@ -1414,7 +1414,7 @@ fn dispatch_fix(dispatch: &DispatchContext<'_>, args: &FixDispatchArgs) -> ExitC
+         type_aware: cli.type_aware_override(),
+         type_aware_projects: &cli.type_aware_project,
+         type_aware_require: cli.type_aware_require.map(Into::into),
+-        scope: args.scope.clone(),
++        scope: fix::FixScope::of_cli(cli, args.scope.clone()),
+         show_cascade: cli.show_cascade,
+     })
+ }
+```
+
+**File**: `crates/cli/src/fix/class_member_boundary.rs` (added, +237/-0)
+```diff
+@@ -0,0 +1,237 @@
++//! Statement boundaries around a removed class member.
++//!
++//! A class field with no `;` ends at a line break only when the next token
++//! cannot continue its initializer or type (automatic semicolon insertion).
++//! When the removed member was that next token, the following kept member can
++//! join the field: `value = 1` followed by `[key]() {}` reads as
++//! `value = 1[key]() {}`. An empty `;` class element is always valid, so the
++//! fixer puts one in front of such a member.
++
++use std::ops::Range;
++
++/// Replacement for one removed member range.
++pub(super) struct BoundaryEdit {
++    pub(super) range: Range<usize>,
++    pub(super) replacement: String,
++}
++
++/// Compute the edit for each removed range. `ranges` must be sorted by start
++/// and must not overlap. The result has the same order and length.
++pub(super) fn boundary_edits(content: &str, ranges: &[Range<usize>]) -> Vec<BoundaryEdit> {
++    let bytes = content.as_bytes();
++    let mut edits = Vec::with_capacity(ranges.len());
++    let mut run_start: Option<usize> = None;
++    for (index, range) in ranges.iter().enumerate() {
++        let boundary_start = *run_start.get_or_insert(range.start);
++        let next_token = next_token_start(bytes, range.end);
++        let followed_by_removed = ranges
++            .get(index + 1)
++            .is_some_and(|next| next_token.is_none_or(|token| next.start <= token));
++        if followed_by_removed {
++            edits.push(plain_removal(range));
++            continue;
 +        }
-+        assert_eq!(
-+            try_get_renamed_files(&sub, "base").unwrap(),
-+            vec![RenamedFile {
-+                from: sub.join("a.ts"),
-+                to: sub.join("c.ts")
-+            }]
-+        );
++        run_start = None;
++        let needs_semicolon = next_token.is_some_and(|token| {
++            starts_a_continuation(&content[token..])
++                && !previous_token_ends_element(bytes, boundary_start)
++        });
++        if !needs_semicolon {
++            edits.push(plain_removal(range));
++            continue;
++        }
++        let token = next_token.unwrap_or(range.end);
++        edits.push(semicolon_edit(content, range, token));
++    }
++    edits
++}
++
++fn plain_removal(range: &Range<usize>) -> BoundaryEdit {
++    BoundaryEdit {
++        range: range.clone(),
++        replacement: String::new(),
++    }
++}
++
++fn semicolon_edit(content: &str, range: &Range<usize>, token: usize) -> BoundaryEdit {
++    let bytes = content.as_bytes();
++    let whole_lines = range.start == 0 || bytes[range.start - 1] == b'\n';
++    if !whole_lines {
++        return BoundaryEdit {
++            range: range.clone(),
++            replacement: ";".to_string(),
++        };
++    }
++    let indent_len = bytes[range.start..range.end]
++        .iter()
++        .take_while(|byte| matches!(byte, b' ' | b'\t'))
++        .count();
++    let indent = &content[range.start..range.start + indent_len];
++    if bytes[range.end..token].iter().all(u8::is_ascii_whitespace) {
++        // `;` goes directly in front of the kept member, in the place of its
++        // own indentation.
++        return BoundaryEdit {
++            range: range.start..token,
++            replacement: format!("{indent};"),
++        };
++    }
++    let line_ending = if content[..range.end].ends_with("\r\n") {
++        "\r\n"
++    } else {
++        "\n"
++    };
++    BoundaryEdit {
++        range: range.clone(),
++        replacement: format!("{indent};{line_ending}"),
++    }
++}
++
++/// Offset of the first byte after `from` that is not whitespace or a comment.
++fn next_token_start(bytes: &[u8], from: usize) -> Option<usize> {
++    let mut index = from;
++    while index < bytes.len() {
++        match bytes[index] {
++            byte if byte.is_ascii_whitespace() => index += 1,
++            b'/' if bytes.get(index + 1) == Some(&b'/') => {
++                index = bytes[index..]
++                    .iter()
++                    .position(|byte| *byte == b'\n')
++                    .map_or(bytes.len(), |offset| index + offset + 1);
++            }
++            b'/' if bytes.get(index + 1) == Some(&b'*') => {
++                let close = bytes[index + 2..]
++                    .windows(2)
++                    .position(|pair| pair == b"*/")?;
++                index += 2 + close + 2;
++            }
++            _ => return Some(index),
++        }
++    }
++    None
++}
++
++/// True when the text at the next kept token can continue an expression or a
++/// type on the line before it. Other tokens (an identifier other than `in`
++/// and `instanceof`, `#`, a quote, a digit, `@`, `}`, `;`) cannot, so the
++/// line break still ends the field.
++fn starts_a_continuation(rest: &str) -> bool {
++    let Some(first) = rest.bytes().next() else {
++        return false;
++    };
++    if matches!(
++        first,
++        b'[' | b'(' | b'`' | b'*' | b'+' | b'-' | b'.' | b'<' | b'?' | b'!' | b'=' | b',' | b'/'
++    ) {
++        return true;
++    }
++    let word_len = rest
++        .bytes()
++        .take_while(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'$'))
++        .count();
++    // TypeScript does not continue an expression with `as` or `satisfies`
++    // after a lin
+```
+
+**File**: `crates/cli/src/fix/class_members.rs` (modified, +88/-5)
+```diff
+@@ -11,6 +11,7 @@ use fallow_types::semantic::{
+ use rustc_hash::FxHashMap;
+ use sha2::{Digest, Sha256};
+ 
++use super::class_member_boundary::boundary_edits;
+ use super::plan::{CapturedHashes, FixPlan, SkipReason, skip_generated_source};
+ use super::source_edits::{QueueOutcome, SourceEdit, read_source_snapshot};
+ 
+@@ -155,14 +156,16 @@ fn apply_file(input: ClassMemberFileInput<'_>) {
+         plan.skip(path.to_path_buf(), SkipReason::ContentChanged);
+         return;
+     };
+-    planned.sort_by_key(|member| std::cmp::Reverse(member.range.start));
++    planned.sort_by_key(|member| member.range.start);
++    let ranges: Vec<Range<usize>> = planned.iter().map(|member| member.range.clone()).collect();
++    let boundary_edits = boundary_edits(&content, &ranges);
+ 
+     let relative = path.strip_prefix(root).unwrap_or(path);
+-    for member in &planned {
++    for (member, boundary) in planned.iter().zip(boundary_edits).rev() {
+         let edit = SourceEdit {
+-            start: member.range.start,
+-            end: member.range.end,
+-            replacement: String::new(),
++            start: boundary.range.start,
++            end: boundary.range.end,
++            replacement: boundary.replacement,
+         };
+         if plan.sources_mut().queue(path, vec![edit]) != QueueOutcome::Queued {
+             continue;
+@@ -431,6 +434,86 @@ mod tests {
+         assert_eq!(fixes[0]["applied"], true);
+     }
+ 
++    fn apply_one_member_fix(source: &str) -> String {
++        let directory = tempfile::tempdir().unwrap();
++        let path = directory.path().join("src/worker.ts");
++        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
++        std::fs::write(&path, source).unwrap();
++        let finding = eligible_finding(path.clone(), source);
++        let mut hashes = CapturedHashes::default();
++        hashes.insert(path.clone(), xxhash_rust::xxh3::xxh3_64(source.as_bytes()));
++        let mut plan = FixPlan::for_root(directory.path()).unwrap();
++        let mut fixes = Vec::new();
++        apply_class_member_fixes(ClassMemberFixInput {
++            root: directory.path(),
++            findings: &[finding],
++            hashes: &hashes,
++            plan: &mut plan,
++            output: OutputFormat::Json,
++            dry_run: false,
++            fixes: &mut fixes,
++        });
++        assert!(plan.commit().failed.is_empty());
++        std::fs::read_to_string(path).unwrap()
 +    }
 +
-     #[cfg(unix)]
++    fn parses_as_typescript(text: &str) -> bool {
++        let allocator = oxc_allocator::Allocator::default();
++        let parsed = oxc_parser::Parser::new(&allocator, text, oxc_span::SourceType::ts()).parse();
++        !parsed.fatal_error && !parsed.diagnostics.has_errors()
++    }
++
++    /// A field with no `;` ends at the next line only because the next token
++    /// cannot continue its expression. When the removed method was that next
++    /// token, a following member that starts with `[`, `*` or `(` joins the
++    /// field and changes or breaks the class.
++    #[test]
++    fn keeps_a_statement_boundary_after_a_field_without_a_semicolon() {
++        for (source, expected) in [
++            (
++                "class Worker {\n  value = 1\n  execute(): void {}\n  [Symbol.iterator](): void {}\n}\n",
++                "class Worker {\n  value = 1\n  ;[Symbol.iterator](): void {}\n}\n",
++            ),
++            (
++                "class Worker {\n  value = 1\n  execute(): void {}\n\n  *items(): Generator<number> {}\n}\n",
++                "class Worker {\n  value = 1\n  ;*items(): Generator<number> {}\n}\n",
++            ),
++            (
++                "class Worker {\n  value: number\n  execute(): void {}\n  ['key']: string\n}\n",
++                "class Worker {\n  value: number\n  ;['key']: string\n}\n",
++            ),
++            (
++                "class Worker { value = 1\n  execute(): void {} ['key'] = 2 }\n",
++                "class Worker { value = 1\n  ; ['key'] = 2 }\n",
++            ),
++        ] {
++            assert!(parses_as_typescript(source), "{source:?}");
++            let fixed = apply_one_member_fix(source);
++            assert_eq!(fixed, expected);
++            assert!(parses_as_typescript(&fixed), "{fixed:?}");
++        }
++    }
++
++    #[test]
++    fn adds_no_semicolon_when_the_boundary_is_already_explicit() {
++        for (source, expected) in [
++            (
++                "class Worker {\n  value = 1;\n  execute(): void {}\n  [Symbol.iterator](): void {}\n}\n",
++                "class Worker {\n  value = 1;\n  [Symbol.iterator](): void {}\n}\n",
++            ),
++            (
++                "class Worker {\n  execute(): void {}\n  [Symbol.iterator](): void {}\n}\n",
++                "class Worker {\n  [Symbol.iterator](): void {}\n}\n",
++            ),
++            (
++                "class Worker {\n  value = 1\n  execute(): void {}\n  keep(): void {}\n}\n",
++                "class Worker {\n  value = 1\n  keep(): void {}\n}\n",
++            ),
++        ] {
++            assert_eq!(apply_
+```
+
+**File**: `crates/cli/src/fix/io.rs` (modified, +40/-8)
+```diff
+@@ -18,16 +18,19 @@ pub(super) struct EncodingMetadata {
+ 
+ /// Errors that block a file from being fixed safely. Today there is one
+ /// variant; we keep the enum shape so future encoding checks (e.g. invalid
+-/// UTF-8 bytes, lone-CR Mac-classic files) can land additively.
++/// UTF-8 bytes) can land additively.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(super) enum EncodingError {
+-    /// The file contains both CRLF and bare-LF line endings. The fix
+-    /// pipeline detects line endings by presence check then splits / joins
+-    /// on the detected style; on a mixed file that would silently rewrite
+-    /// to the wrong offsets. Skipping is safer than a destructive guess.
++    /// The file contains both CRLF and bare-LF line endings, or a bare CR
++    /// line ending. The fix pipeline detects line endings by presence check
++    /// then splits / joins on the detected style; on a mixed file that would
++    /// silently rewrite to the wrong offsets. A bare CR ends a line for the
++    /// parser but not for the `\n` line split of the fixers, so its file has
++    /// the same offset problem. Skipping is safer than a destructive guess.
+     MixedLineEndings {
+         crlf_count: usize,
+         lf_only_count: usize,
++        lone_cr_count: usize,
+     },
+ }
+ 
+@@ -41,7 +44,7 @@ pub(super) enum EncodingError {
+ ///   `.git` or `node_modules` directory below it, or is unreadable
+ ///   (existing skip-with-warn semantics preserved).
+ /// - `Err(EncodingError::MixedLineEndings { .. })` when the file mixes CRLF
+-///   and bare-LF line endings; the caller translates this into a per-file
++///   and bare-LF line endings or has a bare CR line ending; the caller translates this into a per-file
+ ///   skip with a clear remediation message.
+ pub(super) fn read_source(
+     root: &Path,
+@@ -71,7 +74,8 @@ pub(super) fn read_source(
+     classify_source(&raw).map(|(content, metadata)| Some((content, metadata)))
+ }
+ 
+-/// Pure shape-classification helper: strip BOM, detect mixed CRLF/LF, and
++/// Pure shape-classification helper: strip BOM, detect mixed CRLF/LF and
++/// bare CR line endings, and
+ /// pick the line-ending style. Factored out of `read_source` so the staged
+ /// fast path in `plan.rs` (cross-fixer composition) can reuse the same
+ /// classifier on in-memory bytes without a disk round-trip.
+@@ -82,10 +86,12 @@ pub(super) fn classify_source(raw: &str) -> Result<(String, EncodingMetadata), E
+     let crlf_count = content.matches("\r\n").count();
+     let lf_total = content.matches('\n').count();
+     let lf_only_count = lf_total.saturating_sub(crlf_count);
+-    if crlf_count > 0 && lf_only_count > 0 {
++    let lone_cr_count = content.matches('\r').count().saturating_sub(crlf_count);
++    if (crlf_count > 0 && lf_only_count > 0) || lone_cr_count > 0 {
+         return Err(EncodingError::MixedLineEndings {
+             crlf_count,
+             lf_only_count,
++            lone_cr_count,
+         });
+     }
+ 
+@@ -341,9 +347,11 @@ mod tests {
+             EncodingError::MixedLineEndings {
+                 crlf_count,
+                 lf_only_count,
++                lone_cr_count,
+             } => {
+                 assert_eq!(crlf_count, 2, "two CRLF lines");
+                 assert_eq!(lf_only_count, 1, "one bare-LF line");
++                assert_eq!(lone_cr_count, 0, "no bare CR");
+             }
+         }
+     }
+@@ -359,6 +367,30 @@ mod tests {
+         assert!(matches!(err, EncodingError::MixedLineEndings { .. }));
+     }
+ 
++    /// The fixers split lines on `\n` only. A bare CR does not end a line for
++    /// them, but it ends a line for the parser, so the edit offsets would be
++    /// wrong. The file is refused like a mixed CRLF and LF file.
++    #[test]
++    fn classify_source_refuses_a_bare_carriage_return_line_ending() {
++        for raw in [
++            "export const a = 1;\rexport const b = 2;\r",
++            "export const a = 1;\nexport const b = 2;\rexport const c = 3;\n",
++            "export const a = 1;\r\nexport const b = 2;\rexport const c = 3;\r\n",
++        ] {
++            let err = classify_source(raw).unwrap_err();
++            assert!(
++                matches!(
++                    err,
++                    EncodingError::MixedLineEndings {
++                        lone_cr_count: 1..,
++                        ..
++                    }
++                ),
++                "{raw:?} must be refused, got {err:?}",
++            );
++        }
++    }
++
      #[test]
-     fn changed_files_preserve_special_filenames() {
+     fn classify_source_pure_lf_no_bom_round_trips() {
+         let (content, meta) = classify_source("a\nb\nc\n").unwrap();
+```
+
+**File**: `crates/cli/src/fix/mod.rs` (modified, +14/-12)
+```diff
+@@ -7,6 +7,7 @@ use fallow_config::{CatalogPrecedingCommentPolicy, OutputFormat};
+ use fallow_types::output_dead_code::{MutationEvidence, ReachabilityCaveat};
+ 
+ mod catalog;
++mod class_member_boundary;
+ mod class_members;
+ mod config;
+ mod deps;
+@@ -18,9 +19,11 @@ mod incomplete_analysis;
+ mod io;
+ mod list_imports;
+ mod plan;
++mod scope;
+ mod source_edits;
+ 
+ pub use fallow_config::is_config_fixable;
++pub use scope::FixScope;
+ 
+ use crate::exit_codes::exit_invalid_input;
+ use plan::{CapturedHashes, CommitOutcome, FixPlan, SkippedFile};
+@@ -131,6 +134,7 @@ fn run_analyze(
+         file_hashes: output_struct.file_hashes,
+         re_exports,
+         diagnostics,
++        workspaces: session.workspaces().to_vec(),
+     })
+ }
+ 
+@@ -144,6 +148,8 @@ struct AnalyzedProject {
+     /// The workspace and source-discovery diagnostics of the analysis, read
+     /// after the parse so that read and parse failures are in the list.
+     diagnostics: Vec<fallow_config::WorkspaceDiagnostic>,
++    /// The workspace packages, for the package baselines of the change scope.
++    workspaces: Vec<fallow_config::WorkspaceInfo>,
+ }
+ 
+ pub struct FixOptions<'a> {
+@@ -169,11 +175,10 @@ pub struct FixOptions<'a> {
+     pub type_aware: Option<bool>,
+     pub type_aware_projects: &'a [PathBuf],
+     pub type_aware_require: Option<fallow_config::TypeAwareRequire>,
+-    /// Positional `[PATH]` scope: root-joined absolute file or directory inside
+-    /// the root. Only fixes touching scoped files are planned and applied;
+-    /// the analysis itself still runs whole-project so fixability stays sound.
+-    /// `None` means whole-project scope.
+-    pub scope: Option<PathBuf>,
++    /// The positional path and the global scope flags. `fix` plans only the
++    /// findings that `dead-code` reports with the same scope; the analysis
++    /// itself still runs whole-project so fixability stays sound.
++    pub scope: FixScope<'a>,
+     /// `--show-cascade`: also fix the export and member findings of unused
+     /// files. By default `fix` skips them, as the report hides them.
+     pub show_cascade: bool,
+@@ -249,17 +254,14 @@ fn run_fix_impl(opts: &FixOptions<'_>, fix_count: &mut usize) -> ExitCode {
+         file_hashes,
+         re_exports,
+         diagnostics,
++        workspaces,
+     } = match run_analyze(run, &config, opts.output, opts.quiet) {
+         Ok(r) => r,
+         Err(code) => return code,
+     };
+ 
+-    // `fix` changes only what the report shows: the rule pass removes each
+-    // finding whose rule an `overrides` entry turns `off` for its file, and
+-    // hides the findings of unused files.
+-    fallow_engine::dead_code::apply_rule_severities(&mut results, &config);
+-    if let Some(scope) = opts.scope.as_ref() {
+-        fallow_engine::dead_code::filter_to_workspaces(&mut results, &vec![scope.clone()].into());
++    if let Err(code) = scope::narrow_to_report(opts, &config, &workspaces, &mut results) {
++        return code;
+     }
+ 
+     if results.total_issues() == 0 {
+@@ -1181,7 +1183,7 @@ fn residual_skip_warnings(input: &HumanSummaryInput<'_>) -> [SkipWarning; 9] {
+             prefix: "Skipped ",
+             singular: "file",
+             plural: "files",
+-            suffix: " with mixed CRLF/LF line endings. Normalize each file (`dos2unix <path>` or `git config core.autocrlf input` + re-checkout) before re-running.",
++            suffix: " with mixed CRLF/LF line endings or a bare CR line ending. Normalize each file (`dos2unix <path>` or `git config core.autocrlf input` + re-checkout) before re-running.",
+         },
+         SkipWarning {
+             count: input.low_confidence_count,
+```
+
+---
+
+### Incident Patch 3: `51821236` (2026-11-28)
+**Commit Message**: fix: memoize and bound recursion in extraction and dupes tokenizing (#5478)
+
+* fix(extract): resolve each spread object once in component contracts
+
+The key resolution of a module-scope `const` object followed every spread
+again. A chain of objects that each spread the previous object several
+times made the work and the key list grow exponentially.
+
+Resolution now keeps the keys of each object in a memo, walks the objects
+in declaration order, and sorts and dedupes the keys of each object. It
+stops at a fixed spread depth and at 512 keys. An object above a limit
+gets no spread binding, the same result as a spread of an unknown value.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(config): limit the exclude globs of negated extglob groups
+
+An include pattern gets one exclude glob per top-level negated group, and
+each exclude glob repeats the whole pattern. A pattern with thousands of
+`!(...)` groups, for example in `import.meta.glob`, made the exclude size
+and the matcher build grow with the square of the group count.
+
+A pattern with more than 32 negated groups now gets no exclude glob. The
+include glob then matches more paths, which is the safe direction for an
+include 
+
+**File**: `changelog.d/fix-extract-recursion-memo.md` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++### Fixed
++
++- **A small source file with repeated or nested references no longer makes a run use all memory or run without end.** Five places did the same work again for each reference, so a short file could make the work grow exponentially or with the square of its size. Each place now keeps a memo or has a limit, and a value above a limit gets the result of an unknown value:
++  - The component contract pass resolves the keys of each spread `const` object once. An object with more than 512 keys, or a spread chain deeper than the limit, gets no spread binding.
++  - The StyleX consumer scan checks each constant once per resolution, with a step budget and a depth limit. A value above a limit is not static.
++  - The duplication tokenizer tokenizes the parameter patterns of a function nested 4 or more parameter lists deep once instead of twice.
++  - The MDX scan checks an open `import` or `export` statement after at most 256 of its lines. After that it checks the statement only at a blank line, at most 64 more times, so a long statement still ends at the blank line after it. A statement that is still open after these checks is read as prose: Fallow does not see its imports and exports.
++  - An extglob include pattern with more than 32 negated groups, for example in `import.meta.glob`, gets no exclude glob and matches more paths.
++
++  The extraction and duplication cache versions change, so the first run after an upgrade parses all files again.
+```
+
+**File**: `crates/config/src/extglob.rs` (modified, +40/-2)
+```diff
+@@ -27,7 +27,8 @@
+ //! glob with `literal_separator(true)`, so that its `*` stays in one path
+ //! segment. Then an exclude glob never removes a path that the tool matches
+ //! through a different path segment. A negated group inside another group
+-//! becomes `*` and excludes nothing.
++//! becomes `*` and excludes nothing. A pattern with more than
++//! 32 negated groups gets no exclude glob.
+ //!
+ //! Compile every rewritten glob with `empty_alternates(true)`, because the
+ //! rewrite of `?(a|b)` has an empty alternative.
+@@ -38,12 +39,19 @@ use globset::{Candidate, GlobBuilder, GlobSet, GlobSetBuilder};
+ 
+ use crate::PathMatcher;
+ 
++/// Most top-level negated groups that get an exclude glob. Each exclude glob
++/// repeats the whole pattern, so the exclude size grows with the square of
++/// the group count. A pattern with more groups gets no exclude glob and
++/// matches more paths, which is safe for an include pattern.
++const MAX_NEGATED_GROUPS: usize = 32;
++
+ /// The `globset` form of an include pattern with extglob groups.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub struct ExtglobInclude {
+     /// The include glob. It matches each path that the pattern matches.
+     pub include: String,
+-    /// One exclude glob per negated group. A path that an exclude glob
++    /// One exclude glob per negated group, or none for a pattern with more
++    /// than 32 negated groups. A path that an exclude glob
+     /// matches does not match the pattern.
+     pub excludes: Vec<String>,
+ }
+@@ -54,6 +62,12 @@ pub struct ExtglobInclude {
+ pub fn rewrite_include(pattern: &str) -> ExtglobInclude {
+     let (include, negated_groups) =
+         rewrite(pattern, Mode::Include { focus: None }).unwrap_or_else(|| (pattern.to_string(), 0));
++    if negated_groups > MAX_NEGATED_GROUPS {
++        return ExtglobInclude {
++            include,
++            excludes: Vec::new(),
++        };
++    }
+     let excludes = (0..negated_groups)
+         .filter_map(|group| rewrite(pattern, Mode::Include { focus: Some(group) }))
+         .map(|(exclude, _)| exclude)
+@@ -519,4 +533,28 @@ mod tests {
+         assert!(matches("[{]group[}]/[*][?]/*.js", "{group}/*?/a.js"));
+         assert!(matches("x[(]a)/*.js", "x(a)/b.js"));
+     }
++
++    #[test]
++    fn many_negated_groups_keep_the_exclude_size_linear() {
++        let groups = 2_000;
++        let pattern = format!("./pages/{}", "!(a)".repeat(groups));
++
++        let rewritten = rewrite_include(&pattern);
++
++        let exclude_bytes: usize = rewritten.excludes.iter().map(String::len).sum();
++        assert!(
++            exclude_bytes <= MAX_NEGATED_GROUPS * pattern.len(),
++            "exclude bytes: {exclude_bytes}"
++        );
++        assert!(rewritten.excludes.is_empty());
++        let matcher = ExtglobMatcher::new(pattern.trim_start_matches("./"), &[])
++            .expect("include glob compiles");
++        assert!(matcher.is_match(Path::new("pages/a")));
++    }
++
++    #[test]
++    fn negated_groups_up_to_the_limit_keep_their_excludes() {
++        let pattern = format!("./pages/{}.js", "!(a)".repeat(MAX_NEGATED_GROUPS));
++        assert_eq!(rewrite_include(&pattern).excludes.len(), MAX_NEGATED_GROUPS);
++    }
+ }
+```
+
+**File**: `crates/engine/src/duplication_detector/token_visitor.rs` (modified, +50/-0)
+```diff
+@@ -15,6 +15,14 @@ use super::token_types::{
+     KeywordType, OperatorType, PunctuationType, SourceToken, TokenKind, point_span,
+ };
+ 
++/// Nesting of parameter lists below which the function walk tokenizes the
++/// parameter patterns a second time. The function visitors tokenize each
++/// parameter pattern before the walk, and the walk tokenizes it again. A
++/// default value in a pattern can hold another function, so each nested level
++/// doubles the tokens of the functions inside it. A function nested this deep
++/// in parameter lists tokenizes its patterns once.
++const MAX_PARAM_REPLAY_DEPTH: u32 = 4;
++
+ /// AST visitor that extracts a flat sequence of normalized tokens.
+ pub(super) struct TokenExtractor<'s> {
+     /// The text that the parser read. Token spans index into it.
+@@ -29,6 +37,11 @@ pub(super) struct TokenExtractor<'s> {
+     /// When true, skip all `import` declarations from the token stream to reduce
+     /// noise from sorted import blocks that naturally look similar across files.
+     skip_imports: bool,
++    /// The parameters of the function whose walk starts next, and whether the
++    /// walk tokenizes their patterns again.
++    replayed_params: Option<(Span, bool)>,
++    /// Nesting of the parameter lists that the visitor is inside.
++    param_depth: u32,
+ }
+ 
+ impl<'s> TokenExtractor<'s> {
+@@ -41,6 +54,8 @@ impl<'s> TokenExtractor<'s> {
+             literal_argument_spans: Vec::new(),
+             strip_types,
+             skip_imports,
++            replayed_params: None,
++            param_depth: 0,
+         }
+     }
+ 
+@@ -757,20 +772,52 @@ impl<'a> Visit<'a> for TokenExtractor<'_> {
+         }
+         let params_span = expr.params.span;
+         self.push_punc(PunctuationType::OpenParen, point_span(params_span.start));
++        self.param_depth += 1;
+         for param in &expr.params.items {
+             self.visit_binding_pattern(&param.pattern);
+             self.push_op(OperatorType::Comma, point_span(param.span.end));
+         }
++        self.param_depth -= 1;
+         self.push_punc(
+             PunctuationType::CloseParen,
+             point_span(params_span.end.saturating_sub(1)),
+         );
+         // The return type tokens come after the arrow token, so with a return
+         // type the arrow keeps an empty span at the end of the parameters.
+         self.push_op(OperatorType::Arrow, self.next_text(params_span.end, "=>"));
++        self.replayed_params = Some((params_span, self.param_depth < MAX_PARAM_REPLAY_DEPTH));
+         walk::walk_arrow_function_expression(self, expr);
+     }
+ 
++    fn visit_formal_parameters(&mut self, params: &FormalParameters<'a>) {
++        let Some((_, replay)) = self
++            .replayed_params
++            .filter(|&(span, _)| span == params.span)
++        else {
++            walk::walk_formal_parameters(self, params);
++            return;
++        };
++        self.replayed_params = None;
++        self.param_depth += 1;
++        if replay {
++            walk::walk_formal_parameters(self, params);
++        } else {
++            for param in &params.items {
++                self.visit_decorators(&param.decorators);
++                if let Some(annotation) = &param.type_annotation {
++                    self.visit_ts_type_annotation(annotation);
++                }
++                if let Some(initializer) = &param.initializer {
++                    self.visit_expression(initializer);
++                }
++            }
++            if let Some(rest) = &params.rest {
++                self.visit_formal_parameter_rest(rest);
++            }
++        }
++        self.param_depth -= 1;
++    }
++
+     fn visit_yield_expression(&mut self, expr: &YieldExpression<'a>) {
+         self.push_keyword(KeywordType::Yield, self.word(expr.span.start));
+         walk::walk_yield_expression(self, expr);
+@@ -818,14 +865,17 @@ impl<'a> Visit<'a> for TokenExtractor<'_> {
+         }
+         let params_span = func.params.span;
+         self.push_punc(PunctuationType::OpenParen, point_span(params_span.start));
++        self.param_depth += 1;
+         for param in &func.params.items {
+             self.visit_binding_pattern(&param.pattern);
+             self.push_op(OperatorType::Comma, point_span(param.span.end));
+         }
++        self.param_depth -= 1;
+         self.push_punc(
+             PunctuationType::CloseParen,
+             point_span(params_span.end.saturating_sub(1)),
+         );
++        self.replayed_params = Some((params_span, self.param_depth < MAX_PARAM_REPLAY_DEPTH));
+         walk::walk_function(self, func, flags);
+     }
+ 
+```
+
+**File**: `crates/engine/src/duplication_detector/tokenize/tests/mod.rs` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@ mod es_modules;
+ mod expressions;
+ mod ignore_imports;
+ mod jsx;
++mod nested_param_defaults;
+ mod operators;
+ mod proptests;
+ mod statements;
+```
+
+**File**: `crates/engine/src/duplication_detector/tokenize/tests/nested_param_defaults.rs` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++use super::*;
++
++/// `({a=({a=...})=>1})=>1` with `levels` functions.
++fn nested_destructured_defaults(levels: usize) -> String {
++    format!(
++        "export const f = {}1{};",
++        "({a=".repeat(levels),
++        "})=>1".repeat(levels)
++    )
++}
++
++#[test]
++fn nested_destructured_parameter_defaults_keep_the_token_count_linear() {
++    let levels = 16;
++    let tokens = tokenize(&nested_destructured_defaults(levels));
++    // Each parameter pattern is tokenized twice. Without a limit the copy of
++    // a pattern also copies the functions in its defaults, so the count
++    // doubles per level.
++    assert!(tokens.len() <= 64 * 11 * levels, "tokens: {}", tokens.len());
++}
++
++/// Code with a few nested defaults keeps the tokens it had before the limit.
++#[test]
++fn shallow_destructured_parameter_defaults_keep_their_tokens() {
++    for (levels, expected) in [(1, 17), (2, 39), (3, 83), (4, 171)] {
++        let tokens = tokenize(&nested_destructured_defaults(levels));
++        assert_eq!(tokens.len(), expected, "levels: {levels}");
++    }
++}
+```
+
+**File**: `crates/extract/src/cache/types.rs` (modified, +2/-2)
+```diff
+@@ -10,12 +10,12 @@ use crate::MemberKind;
+ /// extraction semantics change, and give the reason in the commit message and
+ /// the CHANGELOG. A stale version serves old extraction results from a warm
+ /// cache. The `assert_cached_type_size!` guards below catch shape changes.
+-pub(super) const CACHE_VERSION: u32 = 506;
++pub(super) const CACHE_VERSION: u32 = 507;
+ 
+ /// Duplication token cache version. Bump it when duplicate tokenization,
+ /// normalization, or the on-disk token cache schema changes, and give the
+ /// reason in the commit message and the CHANGELOG.
+-pub const DUPES_CACHE_VERSION: u32 = 27;
++pub const DUPES_CACHE_VERSION: u32 = 28;
+ 
+ /// Default maximum cache size (256 MB). Overridable per-project via
+ /// `cache.maxSizeMb` in the config file or `FALLOW_CACHE_MAX_SIZE` env var.
+```
+
+**File**: `crates/extract/src/component_contracts/mod.rs` (modified, +111/-22)
+```diff
+@@ -4,6 +4,11 @@
+ //! explicit so analysis never interprets an uninspected consumer as an empty call.
+ 
+ mod classes;
++#[cfg(test)]
++mod spread_tests;
++
++use std::cell::RefCell;
++use std::rc::Rc;
+ 
+ use oxc_ast::{AstKind, ast::*};
+ use oxc_semantic::Semantic;
+@@ -17,6 +22,35 @@ use fallow_types::extract::{
+ 
+ use crate::js_text::JsText;
+ 
++/// Most keys that a spread binding records. A larger object is not recorded.
++const MAX_SPREAD_KEYS: usize = 512;
++
++/// Deepest nesting of spreads and object literals that key resolution
++/// follows. Bindings declared before their use resolve one level deep,
++/// because resolution walks the objects in declaration order.
++const MAX_SPREAD_DEPTH: usize = 64;
++
++/// Why the keys of an object are not known.
++#[derive(Clone, Copy)]
++enum KeysUnknown {
++    /// The object has a key that is not static, or a spread of an unknown
++    /// value. This does not depend on where resolution started.
++    Opaque,
++    /// Resolution reached [`MAX_SPREAD_DEPTH`]. A start nearer to the object
++    /// can still resolve it, so this result is not memoized.
++    TooDeep,
++}
++
++enum KeysMemo {
++    InProgress,
++    Done(Result<Rc<[String]>, KeysUnknown>),
++}
++
++#[cfg(test)]
++thread_local! {
++    static OBJECT_KEY_CALLS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
++}
++
+ #[derive(Clone)]
+ struct PropShape {
+     name: String,
+@@ -39,6 +73,7 @@ pub fn collect(
+         types: FxHashMap::default(),
+         aliases: FxHashMap::default(),
+         objects: FxHashMap::default(),
++        object_keys_memo: RefCell::default(),
+         inspected_references: FxHashSet::default(),
+         components: FxHashSet::default(),
+     };
+@@ -76,6 +111,9 @@ struct ContractCollector<'s, 'a> {
+     types: FxHashMap<u32, Option<Vec<PropShape>>>,
+     aliases: FxHashMap<u32, &'s IdentifierReference<'a>>,
+     objects: FxHashMap<u32, &'s ObjectExpression<'a>>,
++    /// Keys of each `objects` entry, so that an object that many spreads
++    /// name resolves once.
++    object_keys_memo: RefCell<FxHashMap<u32, KeysMemo>>,
+     inspected_references: FxHashSet<u32>,
+     components: FxHashSet<u32>,
+ }
+@@ -205,7 +243,12 @@ impl ContractCollector<'_, '_> {
+     }
+ 
+     fn collect_spread_bindings(&mut self) {
+-        for (&span, object) in &self.objects {
++        let mut declaration_order: Vec<u32> = self.objects.keys().copied().collect();
++        declaration_order.sort_unstable();
++        for span in declaration_order {
++            let _ = self.binding_keys(span, 0);
++        }
++        for &span in self.objects.keys() {
+             let Some(symbol) = self
+                 .semantic
+                 .scoping()
+@@ -220,11 +263,10 @@ impl ContractCollector<'_, '_> {
+             {
+                 continue;
+             }
+-            let Some(mut keys) = self.object_keys(object, 0) else {
++            let Ok(keys) = self.binding_keys(span, 0) else {
+                 continue;
+             };
+-            keys.sort_unstable();
+-            keys.dedup();
++            let keys = keys.to_vec();
+             self.facts
+                 .spread_bindings
+                 .push(fallow_types::extract::ComponentSpreadBinding {
+@@ -653,7 +695,7 @@ impl ContractCollector<'_, '_> {
+                     if let Some(Expression::ObjectExpression(defaults)) =
+                         call.arguments.get(1).and_then(Argument::as_expression)
+                     {
+-                        let keys = self.object_keys(defaults, 0);
++                        let keys = self.object_keys(defaults, 0).ok();
+                         for prop in &mut self.facts.declarations[start..] {
+                             if keys.as_ref().is_some_and(|keys| keys.contains(&prop.name)) {
+                                 prop.has_default = true;
+@@ -830,8 +872,8 @@ impl ContractCollector<'_, '_> {
+                         JSXAttributeName::NamespacedName(_) => unknown_props = true,
+                     },
+                     JSXAttributeItem::SpreadAttribute(spread) => {
+-                        if let Some(keys) = self.expression_keys(&spread.argument, 0) {
+-                            supplied.extend(keys);
++                        if let Ok(keys) = self.expression_keys(&spread.argument, 0) {
++                            supplied.extend(keys.iter().cloned());
+                         } else {
+                             unknown_props = true;
+                         }
+@@ -860,44 +902,91 @@ impl ContractCollector<'_, '_> {
+         }
+     }
+ 
+-    fn expression_keys(&self, expression: &Expression<'_>, depth: usize) -> Option<Vec<String>> {
+-        if depth > self.objects.len() + 16 {
+-            return None;
++    /// The sorted, unique keys of the `objects` entry declared at `span`.
++    fn binding_keys(&self, span: u32, depth: usize) -> Result<Rc<[String]>, KeysUnknown> {
++        match self.object_keys_memo.borrow().get(&span) {
++            Some(KeysMemo::Done(keys)) => return keys.clone(),
++            // A spread cycle has no 
+```
+
+**File**: `crates/extract/src/component_contracts/spread_tests.rs` (added, +93/-0)
+```diff
+@@ -0,0 +1,93 @@
++//! Work bounds for the spread key resolution of module-scope `const` objects.
++
++use std::fmt::Write as _;
++
++use oxc_allocator::Allocator;
++use oxc_parser::Parser;
++use oxc_semantic::SemanticBuilder;
++use oxc_span::SourceType;
++
++use super::OBJECT_KEY_CALLS;
++
++/// Stack size of a normal spawned thread.
++const NORMAL_STACK: usize = 2 * 1024 * 1024;
++
++fn collect_counting(source: &str) -> (fallow_types::extract::ComponentContractFacts, usize) {
++    let allocator = Allocator::default();
++    let parsed = Parser::new(&allocator, source, SourceType::mjs()).parse();
++    assert!(parsed.diagnostics.is_empty(), "test source must parse");
++    let semantic = SemanticBuilder::new()
++        .with_build_nodes(true)
++        .build(&parsed.program)
++        .semantic;
++    OBJECT_KEY_CALLS.with(|calls| calls.set(0));
++    let facts = super::collect(&semantic, &[], &[]);
++    (facts, OBJECT_KEY_CALLS.with(std::cell::Cell::get))
++}
++
++fn keys_of<'f>(
++    facts: &'f fallow_types::extract::ComponentContractFacts,
++    local: &str,
++) -> Option<&'f [String]> {
++    facts
++        .spread_bindings
++        .iter()
++        .find(|binding| binding.local == local)
++        .map(|binding| binding.keys.as_slice())
++}
++
++#[test]
++fn repeated_spreads_of_one_object_resolve_each_object_once() {
++    let levels = 9;
++    let mut source = String::from("const a0 = { id: 'x' };\n");
++    for level in 1..=levels {
++        let previous = level - 1;
++        writeln!(
++            source,
++            "const a{level} = {{ ...a{previous}, ...a{previous}, ...a{previous}, ...a{previous} }};"
++        )
++        .unwrap();
++    }
++    writeln!(source, "const sink = {{ ...a{levels} }};").unwrap();
++
++    let (facts, calls) = collect_counting(&source);
++
++    assert_eq!(keys_of(&facts, "sink"), Some(&["id".to_string()][..]));
++    // One resolution per object, plus the object literals themselves. Without
++    // a memo the count grows as 4 to the power of the chain length.
++    assert!(calls <= 4 * (levels + 1), "object key resolutions: {calls}");
++}
++
++#[test]
++fn long_spread_chain_stays_inside_a_normal_stack() {
++    let objects = 3_000;
++    let mut source = String::new();
++    for index in 0..objects {
++        let next = index + 1;
++        writeln!(source, "const a{index} = {{ ...a{next} }};").unwrap();
++    }
++    writeln!(source, "const a{objects} = {{ id: 'x' }};").unwrap();
++
++    let calls = std::thread::Builder::new()
++        .stack_size(NORMAL_STACK)
++        .spawn(move || collect_counting(&source).1)
++        .expect("spawn test thread")
++        .join()
++        .expect("spread resolution must not overflow the stack");
++
++    assert!(calls <= 200 * objects, "object key resolutions: {calls}");
++}
++
++#[test]
++fn spread_object_with_too_many_keys_is_not_recorded() {
++    let mut source = String::from("const base = {");
++    for key in 0..=super::MAX_SPREAD_KEYS {
++        write!(source, " k{key}: 1,").unwrap();
++    }
++    source.push_str(" };\nconst wide = { ...base };\n");
++
++    let (facts, _) = collect_counting(&source);
++
++    assert!(keys_of(&facts, "base").is_none());
++    assert!(keys_of(&facts, "wide").is_none());
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5125** (2026-11-23): fix(sidecar): count signature endpoints in coupling concentration (@BartWaardenburg)
-- **PR #5124** (2026-11-23): fix(dupes): keep merged clone fragments aligned with source ranges (@BartWaardenburg)
-- **PR #5122** (2026-11-23): fix(extract): keep guarded flag reads and continued CSS utilities (@BartWaardenburg)
-- **PR #5121** (2026-11-23): fix(audit): compare coverage thresholds within their config scope (@BartWaardenburg)
-- **PR #5120** (2026-11-23): fix(audit): record walkthrough marks across output formats (@BartWaardenburg)
-- **PR #5119** (2026-11-23): fix(cli): resolve shared-state explanations and correct activation help (@BartWaardenburg)
+- **PR #5496** (2026-11-28): fix(mcp): end a code mode snippet near its time limit in every case (@BartWaardenburg)
+- **PR #5494** (2026-11-28): perf(config): compile a config glob in validation only when it can fail (@BartWaardenburg)
+- **PR #5492** (2026-11-28): fix: bound cycle listing, config hash, source map and cloud answer work (@BartWaardenburg)
+- **PR #5491** (2026-11-28): feat(mutation): report the cost of wide survivor retries and order retries under a budget (@BartWaardenburg)
+- **PR #5490** (2026-11-28): perf(discover): check the probe scope once per root and directory (@BartWaardenburg)
+- **PR #5489** (2026-11-28): fix(fix): apply scope flags and keep the edits of a fix valid (@BartWaardenburg)
 
 ---
 
@@ -1572,24 +1779,21 @@ Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. config): report the cache and ignore rules a repair affects
+## X. mcp): end a code mode snippet near its time limit in every case
 
 **RULE**:
-When implementing operations in `changelog.d/fix-cli-config-repairs.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cfb765db`: config): report the cache and ignore rules a repair affects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4258eab3`: mcp): end a code mode snippet near its time limit in every case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-cli-config-repairs.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-
-- **Doctor includes the selected config in its cache repair command.** The command rebuilds the parse and graph caches that doctor inspected. Doctor JSON omits `remediation` and gives manual steps in `message` when the config path contains shell-unsafe characters, the config is outside the project root, or the run overrides the cache directory.
-- **Config fix reports list only the ignore rules that Fallow adds.** Dry-run and apply print a note on stderr when an existing `ignoreExports` rule prevents a write. The note names the affected file.
+              - 'crates/mcp/src/tools/code_mode_worker.rs'
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1599,7 +1803,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cfb765db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4258eab3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
