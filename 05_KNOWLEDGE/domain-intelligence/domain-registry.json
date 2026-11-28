@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T17:52:12.655Z",
+  "last_updated": "2026-11-28T18:01:05.137Z",
   "total_records": 2922,
   "domains": {
     "A": {
@@ -25456,8 +25456,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "76a471cdfd991b83dbd14b1b6e113dfda9f4f755f88774a09a55d756b836dcca",
-      "created_at": "2026-11-27T15:00:04.109Z"
+      "content_hash": "285107556e24005fb41a0d72577a9057de73801a90e013ff41b222cc9e58e902",
+      "created_at": "2026-11-28T18:00:51.187Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -25474,8 +25474,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "7ad30290cc5f1b01d89902c7b17a03e9558120eadbc77c077a5ef5b73dbd529c",
-      "created_at": "2026-11-27T15:00:12.256Z"
+      "content_hash": "a64ae06fd4e2ff519afa35889197bbcdff10caed0f4d83824fb43e21fe083a1f",
+      "created_at": "2026-11-28T18:01:02.235Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -34052,8 +34052,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d72810a419c130e3bf1bbfa1bc5a1c4ca89d7f75eb45004f43b45480f6d696d4",
-      "created_at": "2026-11-28T16:12:50.724Z"
+      "content_hash": "c294fc1d3f927db36615218d060d9c0648cfa4bba48f19bd59fe6c1327d91e2d",
+      "created_at": "2026-11-28T18:01:05.137Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -46869,8 +46869,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "24ff726fffed35c5fc6565268680e0a32f76f6cef76b9e82d10ee1f3ee547c27",
-      "created_at": "2026-11-28T17:52:12.655Z"
+      "content_hash": "c2a77932689022a03112bb60ff0d5c79ed2b2e0e6bb80f60201f892295360f4f",
+      "created_at": "2026-11-28T18:01:03.687Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

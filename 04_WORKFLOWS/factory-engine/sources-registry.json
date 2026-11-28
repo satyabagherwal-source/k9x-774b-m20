@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-28T17:52:09.638Z",
-    "lastVerified": "2026-11-28T17:52:09.638Z",
+    "lastChecked": "2026-11-28T18:01:01.240Z",
+    "lastVerified": "2026-11-28T18:01:01.240Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -199,8 +199,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T17:25:30.986Z",
-    "lastVerified": "2026-11-28T17:25:30.986Z",
+    "lastChecked": "2026-11-28T18:01:01.230Z",
+    "lastVerified": "2026-11-28T18:01:01.230Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1265,8 +1265,8 @@
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
     "sourceType": "github",
     "technology": "C#",
-    "lastChecked": "2026-11-27T20:38:12.235Z",
-    "lastVerified": "2026-11-27T20:38:12.235Z",
+    "lastChecked": "2026-11-28T18:00:53.844Z",
+    "lastVerified": "2026-11-28T18:00:53.844Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-emberstack-kubernetes-reflector",
@@ -1318,14 +1318,14 @@
     "officialUrl": "https://github.com/sharkdp/bat",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T15:00:01.498Z",
-    "lastVerified": "2026-11-27T15:00:01.498Z",
+    "lastChecked": "2026-11-28T18:00:49.478Z",
+    "lastVerified": "2026-11-28T18:00:49.478Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "77052f57c36931b5c382081cb29c8578c51362ed997fc22831579e061870758b",
+    "contentHash": "90762120307d74e77ed2b97a12656d4abf0f73a4a649e92f002aa072d3dc3c0f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1561,9 +1561,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-11-28T10:36:12.673Z",
+    "lastChecked": "2026-11-28T18:00:56.229Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-11-28T10:36:12.673Z"
+    "lastVerified": "2026-11-28T18:00:56.229Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -4346,8 +4346,8 @@
     "officialUrl": "https://github.com/risingwavelabs/risingwave",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T19:27:01.040Z",
-    "lastVerified": "2026-11-27T19:27:01.040Z",
+    "lastChecked": "2026-11-28T18:00:58.760Z",
+    "lastVerified": "2026-11-28T18:00:58.760Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-risingwavelabs-risingwave",
@@ -12598,12 +12598,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "iliyami-macsai": {
-    "name": "iliyami/MacSai",
+    "name": "MacSai",
     "officialUrl": "https://github.com/iliyami/MacSai",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-11-26T12:11:31.714Z",
-    "lastVerified": "2026-11-26T12:11:31.714Z",
+    "lastChecked": "2026-11-28T18:00:51.332Z",
+    "lastVerified": "2026-11-28T18:00:51.332Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iliyami-macsai",
@@ -12612,7 +12612,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8aa34cc8"
   },
   "faker-js-faker": {
     "name": "faker-js/faker",
@@ -12976,9 +12977,9 @@
   "unjs-ufo": {
     "name": "ufo",
     "officialUrl": "https://github.com/unjs/ufo",
-    "lastChecked": "2026-11-25T04:31:03.803Z",
+    "lastChecked": "2026-11-28T18:00:48.717Z",
     "revisionIdentifier": "f06c800d",
-    "lastVerified": "2026-11-25T04:31:03.803Z"
+    "lastVerified": "2026-11-28T18:00:48.717Z"
   },
   "jithin-sabu-purge-app": {
     "name": "jithin-sabu/purge-app",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T15:00:11.792Z",
+  "timestamp": "2026-11-28T18:01:01.849Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T15:00:11.792Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T18:01:01.849Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `107a23fe`  
+> **Source Version**: `c758b4dd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T15:00:01.766Z  
+> **Timestamp**: 2026-11-28T18:00:49.650Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T15:00:01.498Z  
+> **Harvest Timestamp**: 2026-11-28T18:00:49.478Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61547 stars
+- **Stars / Engagement**: 61524 stars
 
 ---
 
@@ -633,335 +633,90 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8fbe09f` (2026-11-27)
-**Commit Message**: fix(lessopen): preserve buffered stdin on TempFile fallback
+### Incident Patch 1: `836e3e56` (2026-11-28)
+**Commit Message**: Merge pull request #4136 from divya0795/fix/osc8-hyperlink-close
 
-When LESSOPEN preprocesses stdin in temporary-file mode, stdin is
-already drained into stdin_buffer before inspecting the preprocessor
-output. Replay Cursor::new(stdin_buffer) when UTF-8 decoding or
-File::open fails, and strip CRLF as well as LF from the returned path.
-
-**File**: `src/lessopen.rs` (modified, +105/-9)
-```diff
-@@ -61,6 +61,27 @@ fn shell_substitute_two(template: &str, first: &str, second: &str) -> String {
-     out
- }
- 
-+/// Strip a single trailing LF or CRLF from a temporary file path printed by `$LESSOPEN`.
-+fn strip_trailing_newline(s: &str) -> &str {
-+    s.strip_suffix("\r\n")
-+        .or_else(|| s.strip_suffix('\n'))
-+        .unwrap_or(s)
-+}
-+
-+/// Fall back to opening the original input, replaying the buffered stdin payload
-+/// when stdin was already drained to feed `$LESSOPEN`.
-+fn open_original<'a, R: BufRead + 'a>(
-+    input: Input<'a>,
-+    stdin: R,
-+    stdin_buffer: Option<Vec<u8>>,
-+    stdout_identifier: Option<&Identifier>,
-+) -> Result<OpenedInput<'a>> {
-+    match stdin_buffer {
-+        Some(buf) => input.open(Cursor::new(buf), stdout_identifier),
-+        None => input.open(stdin, stdout_identifier),
-+    }
-+}
-+
- /// Preprocess files and/or stdin using $LESSOPEN and $LESSCLOSE
- pub(crate) struct LessOpenPreprocessor {
-     lessopen: String,
-@@ -127,7 +148,7 @@ impl LessOpenPreprocessor {
-         mut stdin: R,
-         stdout_identifier: Option<&Identifier>,
-     ) -> Result<OpenedInput<'a>> {
--        let (lessopen_stdout, path_str, kind) = match input.kind {
-+        let (lessopen_stdout, path_str, kind, stdin_buffer) = match input.kind {
-             InputKind::OrdinaryFile(ref path) => {
-                 let path_str = match path.to_str() {
-                     Some(str) => str,
-@@ -151,6 +172,7 @@ impl LessOpenPreprocessor {
-                     lessopen_output.stdout,
-                     path_str.to_string(),
-                     OpenedInputKind::OrdinaryFile(path.to_path_buf()),
-+                    None,
-                 )
-             }
-             InputKind::StdIn => {
-@@ -190,6 +212,7 @@ impl LessOpenPreprocessor {
-                         lessopen_output.stdout,
-                         "-".to_string(),
-                         OpenedInputKind::StdIn,
-+                        Some(stdin_buffer),
-                     )
-                 } else {
-                     return input.open(stdin, stdout_identifier);
-@@ -207,19 +230,16 @@ impl LessOpenPreprocessor {
-                     let lessopen_string = match String::from_utf8(lessopen_stdout) {
-                         Ok(string) => string,
-                         Err(_) => {
--                            return input.open(stdin, stdout_identifier);
-+                            return open_original(input, stdin, stdin_buffer, stdout_identifier);
-                         }
-                     };
-                     // Remove newline at end of temporary file path returned by $LESSOPEN
--                    let stdout = match lessopen_string.strip_suffix("\n") {
--                        Some(stripped) => stripped.to_owned(),
--                        None => lessopen_string,
--                    };
-+                    let stdout = strip_trailing_newline(&lessopen_string);
- 
--                    let file = match File::open(PathBuf::from(&stdout)) {
-+                    let file = match File::open(PathBuf::from(stdout)) {
-                         Ok(file) => file,
-                         Err(_) => {
--                            return input.open(stdin, stdout_identifier);
-+                            return open_original(input, stdin, stdin_buffer, stdout_identifier);
-                         }
-                     };
- 
-@@ -228,7 +248,7 @@ impl LessOpenPreprocessor {
-                         lessclose: self
-                             .lessclose
-                             .as_ref()
--                            .map(|s| shell_substitute_two(s, &path_str, &stdout)),
-+                            .map(|s| shell_substitute_two(s, &path_str, stdout)),
-                     }
-                 } else {
-                     Preprocessed {
-@@ -492,4 +512,80 @@ mod tests {
-             "a '%s' b 'second' c"
-         );
-     }
-+
-+    #[test]
-+    fn strip_trailing_newline_handles_lf_and_crlf() {
-+        assert_eq!(super::strip_trailing_newline("tmp.txt\n"), "tmp.txt");
-+        assert_eq!(super::strip_trailing_newline("tmp.txt\r\n"), "tmp.txt");
-+        assert_eq!(super::strip_trailing_newline("tmp.txt"), "tmp.txt");
-+        assert_eq!(
-+            super::strip_trailing_newline("tmp.txt\r\n\n"),
-+            "tmp.txt\r\n"
-+        );
-+    }
-+
-+    #[test]
-+    #[serial]
-+    fn tempfile_stdin_fallback_preserves_stdin_when_file_missing() -> Result<()> {
-+        let preprocessor =
-+            LessOpenPreprocessor::mock_new(Some("-echo nonexistent_bat_lessopen_path_%s"), None)?;
-+        let opened = preprocessor.open(
-+            Input::stdin(),
-+            Cursor::new(b"hello from stdin\n".to_vec()),
-+            None,
-+        );
-+        reset_env_vars();
-+
-+        let mut opened = opened?;
-+        let mut content = Vec::new();
-+        while opened.reader.read_line(&mut content)? {}
-+        assert_eq!(content, b"hello from stdin\n");
-+        Ok(())
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    #[serial]
-+    fn tempfile_stdin_f
-```
-
----
-
-### Incident Patch 2: `032a1f79` (2026-11-21)
-**Commit Message**: fix: keep ANSI reverse video on wrapped lines
-
-Track SGR 7 (on) and SGR 27 (off) in the ANSI style tracker so reverse
-video is re-emitted on every wrapped continuation line, like bold, dim,
-italic, underline, and strikethrough. Add a unit test and a wrapping
-integration test, plus the required CHANGELOG entry.
+Recognize the OSC 8 hyperlink close in the ANSI style tracker
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -35,6 +35,7 @@
- 
- ## Bugfixes
- 
-+- Track reverse video (SGR 7 / 27) in the ANSI style tracker so it is re-emitted like bold, dim, italic, and underline, and is no longer dropped after the first wrapped line when displaying ANSI input, see #XXXX (@BlueX888)
- - Skip cache metadata validation when `--no-custom-assets` is set so outdated or malformed caches do not block fallback to integrated assets, see #4157 (@xgbtxy)
- - Only show style decorations with `--decorations=auto` when stdout is interactive, so piped `--color=always` output no longer includes the header, grid, or line numbers, see #4151 (@draarivpatel-ui)
- - Break `--wrap=word` lines at whitespace in earlier highlighted tokens or before ANSI escape sequences instead of in the middle of a word, closes #4139, see #4140 (@mansur-akhmadi)
-```
-
-**File**: `src/vscreen.rs` (modified, +33/-1)
-```diff
-@@ -75,6 +75,10 @@ struct Attributes {
-     /// OFF: ^[29m
-     strike: String,
- 
-+    /// ON:  ^[7m
-+    /// OFF: ^[27m
-+    reverse: String,
-+
-     /// The hyperlink sequence.
-     /// FORMAT: \x1B]8;{ID};{URL}\e\\
-     ///
-@@ -98,6 +102,7 @@ impl Attributes {
-             underline: "".to_owned(),
-             italic: "".to_owned(),
-             strike: "".to_owned(),
-+            reverse: "".to_owned(),
-             hyperlink: "".to_owned(),
-         }
-     }
-@@ -156,6 +161,7 @@ impl Attributes {
-         self.underline.clear();
-         self.italic.clear();
-         self.strike.clear();
-+        self.reverse.clear();
-     }
- 
-     fn update_with_sgr(&mut self, parameters: &str) -> bool {
-@@ -173,9 +179,11 @@ impl Attributes {
-                 2 => self.dim = "\x1B[2m".to_owned(),
-                 3 => self.italic = "\x1B[3m".to_owned(),
-                 4 => self.underline = "\x1B[4m".to_owned(),
-+                7 => self.reverse = "\x1B[7m".to_owned(),
-                 9 => self.strike = "\x1B[9m".to_owned(),
-                 23 => self.italic.clear(),
-                 24 => self.underline.clear(),
-+                27 => self.reverse.clear(),
-                 29 => self.strike.clear(),
-                 22 => {
-                     self.bold.clear();
-@@ -258,7 +266,7 @@ impl Display for Attributes {
-     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-         write!(
-             f,
--            "{}{}{}{}{}{}{}{}{}{}",
-+            "{}{}{}{}{}{}{}{}{}{}{}",
-             self.foreground,
-             self.background,
-             self.underlined,
-@@ -268,6 +276,7 @@ impl Display for Attributes {
-             self.underline,
-             self.italic,
-             self.strike,
-+            self.reverse,
-             self.hyperlink,
-         )
-     }
-@@ -1096,4 +1105,27 @@ mod tests {
-         });
-         assert_eq!(attrs.strike, "");
-     }
-+
-+    #[test]
-+    fn test_sgr_reverse_is_tracked_and_cleared() {
-+        let mut attrs = crate::vscreen::Attributes::new();
-+
-+        // Reverse video on (SGR 7) must be tracked so it can be re-emitted.
-+        attrs.update(EscapeSequence::CSI {
-+            raw_sequence: "\x1B[7m",
-+            parameters: "7",
-+            intermediates: "",
-+            final_byte: "m",
-+        });
-+        assert_eq!(attrs.reverse, "\x1B[7m");
-+
-+        // Reverse video off (SGR 27) must clear it, just like strikethrough (29).
-+        attrs.update(EscapeSequence::CSI {
-+            raw_sequence: "\x1B[27m",
-+            parameters: "27",
-+            intermediates: "",
-+            final_byte: "m",
-+        });
-+        assert_eq!(attrs.reverse, "");
-+    }
- }
-```
-
-**File**: `tests/integration_tests.rs` (modified, +19/-0)
-```diff
-@@ -4358,6 +4358,25 @@ fn ansi_sgr_strike_joins_attributes_when_wrapped() {
-             .stderr("");
- }
- 
-+// Ensure that reverse video (SGR 7) is tracked like the other attributes, so it is
-+// re-emitted (and therefore preserved) across a wrap boundary instead of being dropped.
-+#[test]
-+fn ansi_sgr_reverse_joins_attributes_when_wrapped() {
-+    bat()
-+            .arg("--paging=never")
-+            .arg("--color=never")
-+            .arg("--terminal-width=20")
-+            .arg("--wrap=character")
-+            .arg("--decorations=always")
-+            .arg("--style=plain")
-+            .write_stdin("\x1B[33mColor. \x1B[7mReverse......Reversed+color.\n")
-+            .assert()
-+            .success()
-+            .stdout("\x1B[33m\x1B[33mColor. \x1B[7m\x1B[33m\x1B[7mReverse......\n\x1B[33m\x1B[7mReversed+color.\n")
-+            // FIXME:              ~~~~~~~~       ~~~~~~~~~~~~~~~ should not be emitted twice.
-+            .stderr("");
-+}
-+
- #[test]
- fn ignored_suffix_arg() {
-     bat()
-```
-
----
-
-### Incident Patch 3: `0cb75f32` (2026-11-27)
-**Commit Message**: Merge pull request #4155 from draarivpatel-ui/fix-sparse-checkout-diff
-
-Add regression test for sparse checkout diffs
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@
+@@ -108,6 +108,7 @@
+ - `--sanitize=always` now also sanitizes piped output. `--sanitize=auto` now sanitizes every file type, but only when the output is a terminal, see #4141 (@curious-rabbit)
+ - Show changes in `--diff` mode and the change-marker column in Git repositories that use the SHA-256 object format (`git init --object-format=sha256`), see #4143 (@BlueX888)
+ - Skip untracked files and files outside a Git repository in `--diff` mode instead of printing an empty frame, see #4148 (@thejesh23)
++- Recognize the end of an OSC 8 hyperlink in ANSI input, so later text is no longer wrapped in redundant hyperlink-close sequences, see #4136 (@divya0795)
  
  ## Other
- 
-+- Add regression coverage for diff calculation in cone-mode sparse checkouts, see #4155 (@draarivpatel-ui)
- - Find ANSI escape sequences by scanning bytes, which makes plain-text output up to 13% faster, see #4149 (@g4lb)
- - Document submodule initialization when rebuilding syntax and theme assets, see #3801 (@xfocus3)
- - Fix anchor case in `doc/assets.md` links, see #4026 (@ump45nose)
+ - Use git version of cross. See #3533 (@OctopusET)
 ```
 
-**File**: `src/diff.rs` (modified, +15/-0)
+**File**: `src/vscreen.rs` (modified, +33/-4)
 ```diff
-@@ -223,6 +223,21 @@ mod tests {
-         assert_eq!(changes.get(&2), Some(&LineChange::Added));
+@@ -125,7 +125,7 @@ impl Attributes {
+                 ..
+             } => {
+                 if command.starts_with("8;") {
+-                    return self.update_with_hyperlink(raw_sequence);
++                    return self.update_with_hyperlink(command, raw_sequence);
+                 }
+                 /* defer to update_with_unsupported */
+             }
+@@ -214,9 +214,9 @@ impl Attributes {
+         false
      }
  
+-    fn update_with_hyperlink(&mut self, sequence: &str) -> bool {
+-        if sequence == "8;;" {
+-            // Empty hyperlink ID and HREF -> end of hyperlink.
++    fn update_with_hyperlink(&mut self, command: &str, sequence: &str) -> bool {
++        // OSC 8 ; params ; URI -- an empty URI ends the hyperlink (params may be set).
++        if command.splitn(3, ';').nth(2).is_none_or(str::is_empty) {
+             self.hyperlink.clear();
+         } else {
+             self.hyperlink.clear();
+@@ -1199,4 +1199,33 @@ mod tests {
+         });
+         assert_eq!(attrs.reverse, "");
+     }
++
 +    #[test]
-+    fn diff_is_calculated_in_cone_sparse_checkout() {
-+        let repo = setup_repo();
-+        let file = create_and_track_file(&repo, "file.txt");
-+        std::fs::write(&file, "changed\n").expect("can write file");
++    fn test_osc8_hyperlink_is_tracked_and_closed() {
++        for (open, close) in [
++            ("\x1B]8;;https://example.com/\x1B\\", "\x1B]8;;\x1B\\"),
++            ("\x1B]8;;https://example.com/\x07", "\x1B]8;;\x07"),
++            (
++                "\x1B]8;id=1;https://example.com/\x1B\\",
++                "\x1B]8;id=1;\x1B\\",
++            ),
++        ] {
++            let mut style = crate::vscreen::AnsiStyle::new();
 +
-+        git(repo.path(), &["sparse-checkout", "set", "--cone"]);
-+        let changes = get_git_diff(&file).expect("one change in sparse checkout");
-+        assert_eq!(changes.get(&1), Some(&LineChange::Modified));
++            // Opening a hyperlink must be tracked so it can be re-emitted and closed.
++            for seq in EscapeSequenceIterator::new(open) {
++                assert!(style.update(seq));
++            }
++            assert_eq!(style.to_string(), open);
++            assert_eq!(style.to_reset_sequence(), "\x1B]8;;\x1B\\");
 +
-+        git(repo.path(), &["sparse-checkout", "disable"]);
-+        let changes = get_git_diff(&file).expect("one change after sparse checkout");
-+        assert_eq!(changes.get(&1), Some(&LineChange::Modified));
++            // An OSC 8 with an empty URI ends the hyperlink, so nothing is left
++            // to re-emit before the next chunk or to close after it.
++            for seq in EscapeSequenceIterator::new(close) {
++                assert!(style.update(seq));
++            }
++            assert_eq!(style.to_string(), "", "after {close:?}");
++            assert_eq!(style.to_reset_sequence(), "", "after {close:?}");
++        }
 +    }
-+
-     #[cfg(unix)]
-     #[test]
-     fn filter_from_repository_config_is_not_executed() {
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4161** (2026-11-28): Add unreleased section to changelog (@keith-hall)
 - **PR #4160** (2026-11-27): Retry PTY poll/read on EINTR in integration tests (@keith-hall)
 - **PR #4158** (2026-11-27): fix(lessopen): preserve buffered stdin on TempFile fallback (@xgbtxy)
 - **PR #4157** (2026-11-27): fix: skip cache metadata validation when --no-custom-assets is set (@xgbtxy)
 - **PR #4156** (2026-11-27): Map .yamllint, .prettierrc and .eslintrc to YAML syntax highlighting (@yusufemreboyraz)
 - **PR #4155** (2026-11-27): Add regression test for sparse checkout diffs (@draarivpatel-ui)
-- **PR #4151** (2026-11-26): Do not show style decorations when piped with --decorations=auto (@draarivpatel-ui)
 
 ---
 
@@ -981,66 +736,31 @@ Add regression test for sparse checkout diffs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lessopen): preserve buffered stdin on TempFile fallback
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `src/lessopen.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8fbe09f`: lessopen): preserve buffered stdin on TempFile fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `836e3e56`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/lessopen.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Strip a single trailing LF or CRLF from a temporary file path printed by `$LESSOPEN`.
-fn strip_trailing_newline(s: &str) -> &str {
-    s.strip_suffix("\r\n")
-        .or_else(|| s.strip_suffix('\n'))
-        .unwrap_or(s)
-}
-
-/// Fall back to opening the original input, replaying the buffered stdin payload
-/// when stdin was already drained to feed `$LESSOPEN`.
-fn open_original<'a, R: BufRead + 'a>(
-    input: Input<'a>,
-    stdin: R,
-    stdin_buffer: Option<Vec<u8>>,
-    stdout_identifier: Option<&Identifier>,
-) -> Result<OpenedInput<'a>> {
-    match stdin_buffer {
-        Some(buf) => input.open(Cursor::new(buf), stdout_identifier),
-        None => input.open(stdin, stdout_identifier),
-    }
-}
-
-        let (lessopen_stdout, path_str, kind, stdin_buffer) = match input.kind {
-                    None,
-                        Some(stdin_buffer),
-                            return open_original(input, stdin, stdin_buffer, stdout_identifier);
-                    let stdout = strip_trailing_newline(&lessopen_string);
-                    let file = match File::open(PathBuf::from(stdout)) {
-                            return open_original(input, stdin, stdin_buffer, stdout_identifier
+- Recognize the end of an OSC 8 hyperlink in ANSI input, so later text is no longer wrapped in redundant hyperlink-close sequences, see #4136 (@divya0795)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let (lessopen_stdout, path_str, kind) = match input.kind {
-                            return input.open(stdin, stdout_identifier);
-                    let stdout = match lessopen_string.strip_suffix("\n") {
-                        Some(stripped) => stripped.to_owned(),
-                        None => lessopen_string,
-                    };
-                    let file = match File::open(PathBuf::from(&stdout)) {
-                            return input.open(stdin, stdout_identifier);
-                            .map(|s| shell_substitute_two(s, &path_str, &stdout)),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8fbe09f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `836e3e56` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

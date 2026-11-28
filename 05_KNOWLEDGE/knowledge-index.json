@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T17:52:12.875Z",
+  "last_updated": "2026-11-28T18:01:05.574Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5334f2c2acd057f6ab295f002c59ca75f7b6826040791382289fa95a5120154b",
+      "content_hash": "857b4d1cc5433da8e28c077846c5d5b5696369159591a516f72f59f1f9f34b3c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T16:12:51.019Z"
+      "persisted_at": "2026-11-28T18:01:05.367Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6268bd6434854e47a288335294c153f68ef334336bbb4eaf2197917fc399fc50",
+      "content_hash": "51c7be7566fa4d039d41c4e94603d71c49490fac9c34f9028069bbc2318800d4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T16:12:51.265Z"
+      "persisted_at": "2026-11-28T18:01:05.574Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "32e20134fe65429b435fa488cb05b1134870ef86d367e772d4e80183da2535ae",
+      "content_hash": "e4c4c5177fc3e76abc13c28ec8343e1a3d3a2ed44b3c3de7e2a313c0378d918e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:52:12.875Z"
+      "persisted_at": "2026-11-28T18:01:03.927Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -221376,13 +221376,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KV73-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UYHT-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d589cf9bf1b471e95522d46757b2241a4b080865b6308f85680b7b03ec66bbc",
+      "content_hash": "4d3d67ec00afbe3dd572efdd9438dd58575978b9b5a1da33245db3c35c825942",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T14:33:53.392Z"
+      "persisted_at": "2026-11-28T18:01:01.986Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -242897,13 +242897,13 @@
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "c3fe1436",
+      "source_version": "c758b4dd",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-26T14:33:39.850Z"
+      "verified_at": "2026-11-28T18:00:50.308Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -266560,8 +266560,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "107a23fe",
-      "content_hash": "77052f57c36931b5c382081cb29c8578c51362ed997fc22831579e061870758b",
+      "source_version": "c758b4dd",
+      "content_hash": "90762120307d74e77ed2b97a12656d4abf0f73a4a649e92f002aa072d3dc3c0f",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -266586,7 +266586,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T15:00:03.071Z",
+      "verified_at": "2026-11-28T18:00:50.308Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266628,10 +266628,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "107a23fe",
-      "content_hash": "76a471cdfd991b83dbd14b1b6e113dfda9f4f755f88774a09a55d756b836dcca",
+      "source_version": "c758b4dd",
+      "content_hash": "285107556e24005fb41a0d72577a9057de73801a90e013ff41b222cc9e58e902",
       "domain_letter": "F",
-      "persisted_at": "2026-11-27T15:00:04.109Z"
+      "persisted_at": "2026-11-28T18:00:51.187Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -266640,10 +266640,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "107a23fe",
-      "content_hash": "4a2d7463503a499e64ebea3bac5b83cb7e35873cfd7c02ff7b675676cbb8dc77",
+      "source_version": "c758b4dd",
+      "content_hash": "35b2df2e39d0ef139ab52a8bab80df92185fba2751fd5b0deeb00a22fff6d67e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T15:00:04.380Z"
+      "persisted_at": "2026-11-28T18:00:51.421Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -266783,9 +266783,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ad30290cc5f1b01d89902c7b17a03e9558120eadbc77c077a5ef5b73dbd529c",
+      "content_hash": "a64ae06fd4e2ff519afa35889197bbcdff10caed0f4d83824fb43e21fe083a1f",
       "domain_letter": "F",
-      "persisted_at": "2026-11-27T15:00:12.256Z"
+      "persisted_at": "2026-11-28T18:01:02.235Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -266795,9 +266795,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f2d32c4ceb3e6d28497b190714d5f754d5ef91da72d9ae2dbb3ae07ba9e82f0",
+      "content_hash": "ad5b0a3e691b47ca3ea9484f4578a650abc404e8aacee4b4a2dcd773f42bf8ae",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T15:00:12.535Z"
+      "persisted_at": "2026-11-28T18:01:02.534Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -302042,9 +302042,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d72810a419c130e3bf1bbfa1bc5a1c4ca89d7f75eb45004f43b45480f6d696d4",
+      "content_hash": "c294fc1d3f927db36615218d060d9c0648cfa4bba48f19bd59fe6c1327d91e2d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T16:12:50.724Z"
+      "persisted_at": "2026-11-28T18:01:05.137Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -359394,13 +359394,13 @@
       "item_id": "candidate_directive-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JLVQ-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UZKO-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
       "title": "markdown: Fix image syntax for unpreviewable uploads rendering as text.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "22c80950630f613ee77fc9bdd67ed6f5ec4b5aa0bb5882c48e58289bcd47f330",
+      "content_hash": "59e2072a7de14431c40dc5dc57bcd57b7553c7f2a906937b0a7667930d87cd2a",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T17:52:12.425Z"
+      "persisted_at": "2026-11-28T18:01:03.389Z"
     },
     "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants",
@@ -359410,9 +359410,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "24ff726fffed35c5fc6565268680e0a32f76f6cef76b9e82d10ee1f3ee547c27",
+      "content_hash": "c2a77932689022a03112bb60ff0d5c79ed2b2e0e6bb80f60201f892295360f4f",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T17:52:12.655Z"
+      "persisted_at": "2026-11-28T18:01:03.687Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -363880,13 +363880,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZTKY-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-V0PM-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5a6e949e3ade4d88a5b9fd779137c01394244ae806adbc8eeae262ad6ef9f64",
+      "content_hash": "620332a414af6ac1411165c07ced65bcf2ac7fd562e0fdc9ef89e5dd300b5214",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T16:12:50.435Z"
+      "persisted_at": "2026-11-28T18:01:04.859Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
