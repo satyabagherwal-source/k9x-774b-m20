@@ -3,7 +3,7 @@
 > **Source Version**: `hf-huggingfa`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T08:56:03.719Z  
+> **Timestamp**: 2026-11-28T23:10:06.653Z  
 > **Learning ID**: `learn-huggingface-huggingfacebio-carbon-x`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/HuggingFaceBio/Carbon-X](https://huggingface.co/HuggingFaceBio/Carbon-X))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T08:56:03.716Z  
+> **Harvest Timestamp**: 2026-11-28T23:10:06.531Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4885 downloads | 312 likes
+- **Stars / Engagement**: 3077 downloads | 314 likes
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T23:01:28.169Z",
+  "last_updated": "2026-11-28T23:10:21.970Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-28T21:59:56.906Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-11-28T19:36:09.260Z",
+      "processed_at": "2026-11-28T23:10:20.818Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1623,7 +1623,7 @@
       "staged_for_review": 1
     },
     "hf-huggingfacebio-carbon-x-learnings.md": {
-      "processed_at": "2026-11-25T08:56:49.428Z",
+      "processed_at": "2026-11-28T23:10:18.728Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2093,7 +2093,7 @@
       "staged_for_review": 1
     },
     "mattermost-mattermost-learnings.md": {
-      "processed_at": "2026-11-26T16:58:35.926Z",
+      "processed_at": "2026-11-28T23:10:19.421Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4088,7 +4088,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5493,
+  "total_dossiers_evaluated": 5496,
   "total_canonical_promoted": 612,
-  "total_staged_for_review": 4182
+  "total_staged_for_review": 4184
 }

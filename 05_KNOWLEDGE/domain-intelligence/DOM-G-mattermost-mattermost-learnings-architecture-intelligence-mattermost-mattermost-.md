@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T07:07:44.268Z",
+  "timestamp": "2026-11-28T23:10:19.908Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mattermost-mattermost-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mattermost-mattermost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T07:07:44.268Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T23:10:19.908Z`  
 > **Learning ID**: `LEARN-EVO-mattermost-mattermost-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mattermost-mattermost-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source**: github ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
-> **Source Version**: `d841da9f`  
+> **Source Version**: `bb899772`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T07:07:36.119Z  
+> **Timestamp**: 2026-11-28T23:10:13.501Z  
 > **Learning ID**: `learn-github-mattermost-mattermost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T07:07:36.107Z  
+> **Harvest Timestamp**: 2026-11-28T23:10:13.496Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39692 stars
+- **Stars / Engagement**: 39734 stars
 
 ---
 
@@ -249,6 +249,7 @@ func postAttributeValuesForCreate(c *Context, post *model.Post) ([]*model.Proper
 package api4
 
 import (
+	"cmp"
 	"encoding/json"
 	"net/http"
 
@@ -316,9 +317,9 @@ func createIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		if appErr := c.App.ValidateIncomingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, channel); appErr != nil {
+		if err := c.App.ValidateIncomingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 
@@ -379,9 +380,7 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 	auditRec.AddEventPriorState(oldHook)
 	auditRec.AddEventObjectType("incoming_webhook")
 
-	if updatedHook.TeamId == "" {
-		updatedHook.TeamId = oldHook.TeamId
-	}
+	updatedHook.TeamId = cmp.Or(updatedHook.TeamId, oldHook.TeamId)
 
 	if updatedHook.TeamId != oldHook.TeamId {
 		c.Err = model.NewAppError("updateIncomingHook", "api.webhook.team_mismatch.app_error", nil, "user_id="+c.AppContext.Session().UserId, http.StatusBadRequest)
@@ -422,9 +421,9 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	// Moving the hook must not attribute its owner's posts to a channel they cannot access.
 	if updatedHook.ChannelId != oldHook.ChannelId {
-		if appErr := c.App.ValidateIncomingWebhookUserChannelAccess(c.AppContext, oldHook.UserId, channel); appErr != nil {
+		if err := c.App.ValidateIncomingWebhookUserChannelAccess(c.AppContext, oldHook.UserId, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 	}
@@ -541,7 +540,9 @@ func getIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 	auditRec.AddMeta("hook_display", hook.DisplayName)
 	auditRec.AddMeta("channel_id", hook.ChannelId)
 	auditRec.AddMeta("team_id", hook.TeamId)
-	c.LogAudit("attempt"
+	c.LogAudit("attempt")
+
+	channe
 ```
 
 ### Core Architecture Module: `server/channels/api4/webhook_local.go`
@@ -670,6 +671,8 @@ func localCreateOutgoingHook(c *Context, w http.ResponseWriter, r *http.Request)
 package email
 
 import (
+	"cmp"
+
 	"github.com/mattermost/mattermost/server/v8/channels/utils"
 	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
 )
@@ -678,9 +681,7 @@ func (es *Service) mailServiceConfig(replyToAddress string) *mail.SMTPConfig {
 	emailSettings := es.config().EmailSettings
 	hostname := utils.GetHostnameFromSiteURL(*es.config().ServiceSettings.SiteURL)
 
-	if replyToAddress == "" {
-		replyToAddress = *emailSettings.ReplyToAddress
-	}
+	replyToAddress = cmp.Or(replyToAddress, *emailSettings.ReplyToAddress)
 
 	cfg := mail.SMTPConfig{
 		Hostname:                          hostname,
@@ -1902,1416 +1903,544 @@ func (w *searchEngineWatcher) startIfInactive(ctx context.Context, timer *time.T
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1d2e89e` (2026-11-24)
-**Commit Message**: ci(e2e): wait for late FIPS images, retry rate-limited lane status publication, and fix rolling-upgrade lanes (#40106)
+### Incident Patch 1: `aa9fe426` (2026-11-27)
+**Commit Message**: Fix config change checker description handling (#40432)
 
-* ci(e2e): wait for the FIPS server image before a FIPS lane begins
+* Fix config change checker description handling from #39810
 
-The FIPS image has been pushed 17-22 minutes after master runs were
-dispatched (runs 43006851359, 43198912218, 43859891059), and never for
-two others (43044160576, 43820461799). Every worker then failed its own
-pull. dispatch-begin now polls Docker Hub for the manifest for up to 30
-minutes first: a late image is waited for, a missing one fails the lane
-once with a clear error. An unreachable registry warns and passes.
+- Leave descriptions without generated notes untouched, so the template's
+  empty release-note fence is no longer rewritten to NONE on every PR.
+- Write into the first release-note fence outside an HTML comment, not the
+  template's commented-out example.
+- Record generated lines in a hidden comment after the fence instead of
+  markers inside it, which rendered as text and reached the changelog.
+- Normalize CRLF descriptions so web-edited bodies don't collect duplicates.
+- Clean up marker blocks from #39810 and skip lines the fence already has,
+  so open PRs with entries from earlier versions aren't duplicated.
+- Append a removable release-note section when there is no fence, instead
+  of inserting under a header and leaving blank lines and orphan headers.
+- Cache _comparison_base and run the unit tests in the workflow again.
 
-* ci(e2e): retry a lane's status publication once when the GitHub API fails
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
-Run 44045317610 passed every test but its four lane-result jobs failed:
-the first statuses read hit the repository's GITHUB_TOKEN quota ("API
-rate limit exceeded for installation") and left 7b6b9c163 pending.
+* Put the release-note fence under an existing Release Note header
 
-A failed ci/publish-result now waits for the quota to reset (read from
-the free GET /rate_limit, capped at 15 minutes; otherwise 60 s) and
-publishes once more with the same inputs. Publishing again is safe: a
-run may rewrite the status it owns. The retry's outcome decides the job,
-so a publication th
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
-**File**: `.github/e2e-tests-workflows.md` (modified, +43/-1)
+* Leave descriptions without a release-note 
+
+**File**: `.github/scripts/check_config_changes_ci.py` (modified, +108/-62)
 ```diff
-@@ -19,6 +19,7 @@ All pipelines follow the **smoke-then-full** pattern: smoke tests run first, ful
- ├── e2e-tests-ci.yml                       # PR orchestrator
- ├── e2e-tests-on-merge.yml                 # Merge orchestrator (master/release branches)
- ├── e2e-tests-on-release.yml               # Release cut orchestrator
-+├── server-image-check.yml                 # Gate: one edition's server image is on Docker Hub (not part of E2E)
- ├── e2e-tests-cypress.yml                  # Shared wrapper: calls the cypress template
- ├── e2e-tests-playwright.yml               # Shared wrapper: calls the playwright template
- ├── e2e-tests-playwright-rolling-upgrades.yml           # resolves the from-version matrix, calls the template per version
-@@ -41,6 +42,8 @@ e2e-tests-on-release.yml ─────────┘    e2e-tests-playwright.
+@@ -22,6 +22,9 @@
+   REPO          — owner/repo  (e.g. mattermost/mattermost)
+ """
+  
++import base64
++import binascii
++import json
+ import os
+ import re
+ import sys
+@@ -87,6 +90,7 @@ def to_markdown(self) -> str:
+ def reset_git_caches() -> None:
+     """Clear cached git lookups. Tests call this after pointing at a new repo."""
+     base_tip_ref.cache_clear()
++    _comparison_base.cache_clear()
  
- `e2e-tests-playwright-rolling-upgrades.yml` is also directly runnable from the Actions UI, so it has no caller in that case.
  
-+Before any of this, each orchestrator runs `server-image-check.yml` once per edition it tests, as the jobs `server-image-enterprise` and `server-image-fips`, and every lane of an edition `needs` that edition's job (rolling-upgrade lanes through their Playwright lane). See [Server image check](#server-image-check).
+ def _git_output(*args: str) -> str:
+@@ -95,6 +99,7 @@ def _git_output(*args: str) -> str:
+     ).stdout.strip()
+ 
+ 
++@lru_cache(maxsize=1)
+ def _comparison_base() -> str:
+     """Exclude inherited trunk history while retaining distinct cherry-picks.
+ 
+@@ -554,20 +559,31 @@ def check_go_version(patches: dict[str, str]) -> CheckResult:
+  
+  
+ # ── PR description helpers ─────────────────────────────────────────────────────
+- 
+-# Only explicitly marked content belongs to the checker. Unmarked legacy
+-# entries cannot safely be distinguished from human-written release notes.
+-_GENERATED_START = "<!-- config-change-checker:start -->"
+-_GENERATED_END = "<!-- config-change-checker:end -->"
+-_GENERATED_RE = re.compile(
+-    re.escape(_GENERATED_START) + r"\n.*?" + re.escape(_GENERATED_END) + r"\n?",
 +
- ---
++# The checker's lines go inside the release-note fence, where an HTML comment
++# would render as text and end up in the changelog. Instead, a hidden ledger
++# comment after the fence records which lines the checker wrote and what the
++# fence held before, so a later run removes exactly those lines and leaves
++# human-written notes alone.
++_LEDGER_PREFIX = "<!-- config-change-checker: "
++_LEDGER_RE = re.compile(r"\n?" + re.escape(_LEDGER_PREFIX) + r"([A-Za-z0-9+/=]*) -->")
++
++# Blocks written by the first marker-based version of this script, which put
++# the markers inside the fence. Still removed so open PRs don't get duplicates.
++_LEGACY_START = "<!-- config-change-checker:start -->"
++_LEGACY_END = "<!-- config-change-checker:end -->"
++_LEGACY_BLOCK_RE = re.compile(
++    re.escape(_LEGACY_START) + r"\n.*?" + re.escape(_LEGACY_END) + r"\n?",
+     re.DOTALL,
+ )
  
- ## Workflow Architecture
-@@ -121,6 +124,7 @@ The template splits into five jobs — `prepare-run`, `prep-deps`, `dispatch-beg
- - **Spec-level vs. job-level parallelism.** The matrix sizes the runner pool; Test System IO does the spec assignment. Slow specs don't block a worker — fast workers keep pulling the next spec from the queue.
- - **Cache-only workers.** `prep-deps` installs once per workflow run and saves to `actions/cache`. Every worker restores with `fail-on-cache-miss: true` and runs zero `npm ci`. Eliminates the 40-way `EEXIST/ENOENT` race in npm's shared cacache writer.
- - **dispatch-begin runs late.** It depends on `prep-deps` so the gap between Test System IO run registration and the first worker calling `dispatch-run` is just per-worker setup (~3–5 min). Registering earlier risks the run timing out before any worker checks in, bulk-failing every spec.
-+- **No image wait in the templates.** The templates assume the server image exists; the orchestrators check it first (see [Server image check](#server-image-check)).
- - **Playwright slim slice.** Playwright only consumes `@mattermost/client` and `@mattermost/types` from webapp, so prep-deps caches just those two packages' built `lib/` and `node_modules` (~10–30 MB) instead of the full `webapp/node_modules` tree (~1–2 GB).
- - **Browser/binary caches.** Cypress caches `~/.cache/Cypress` (cypress binary lives outside node_modules); playwright caches `~/.cache/ms-playwright` (chromium only). Both keyed on the framework's lockfile so they invalidate on version bumps.
- - **No retry plumbing in the template.** Test System IO handles per-spec retries; the workflow only sees aggregated results.
-@@ -143,7 +147,7 @@ So the upgraded server does not stop at the harness — it goes on to run the no
++_FENCE_RE = re.compile(r"(```release-note)(.*?)(```)", re.DOTALL | re.IGNORECASE)
++_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
++
+ # Matches placeholder content inside a release-note fence that means "nothing
+ # to report yet" (e.g. NONE, N/A, ---).  When detected, we replace the
+ # placeholder rather than appending alongside it.
+-_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)\s*$", re.IGNORECASE)
++_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)?\s*$", re.IGNORECASE)
+  
+  
+ def _format_lines(result: CheckResult) -> list[str]:
+@@ -617,72 +633,102 @@ def build_pr_note(results: list[CheckResult]) -> str:
+     return "\n".join(lines)
+  
+  
++def _release_note_fence(body: str) -> Optional[re.Match]:
++    """The first release-note fence outside an HTML comment.
++
++    The PR template keeps its example fences inside a comment, ahead of the real one.
++    """
++    comments = [m.span() for m in _COMMENT_RE.finditer(body)]
++    for m in _FENCE_RE.finditer(body):
++        if not any(s <= m.start() < e for s, e in comments):
++            return m
++    return None
++
++
++def _ledger(lines: list[str], placeholder: str) -> str:
++    """Hidden record of a run's lines and the fence content to restore once they are removed."""
++    data = json.dumps({"lines": lines, "placeholder": placeholder})
++    return f"{_LEDGER_PREFIX}{base64.b64encode(data.encode()).decode()} -->"
++
++
++def _read_ledger(encoded: str) -> dict:
++    try:
++        return json.loads(base64.b64decode(encoded, validate=True))
++    except (ValueError, binascii.Error):
++        return {"lines": [], "placeholder": "\nNONE\n"}
++
++
+ def strip_old_note(body: str) -> str:
+-    """Remove only marked generated entries, restoring an empty fence to NONE."""
+-    cleaned = _GENERATED_RE.sub("", body or "")
++    """Remove the lines an earlier run wrote, restoring what the fence held before.
  
- Each worker upgrades its own server (a server cannot be shared across runners), so the harness runs `workers` times per from-version and the pipeline costs `matrix size × workers` runners. `workers` defaults to 20, matching the full suite, and is an input; workers get 60m (vs the full suite's 30m) to cover the harness's two image pulls and swap on top of their share of the suite.
+-    def restore_placeholder(match: re.Match) -> str:
+-        # Cleanup must leave NONE when the last generated entry is removed:
+-        # changelog tooling treats an empty fence as a missing release note.
+-        if not match.group(2).strip():
+-            return match.group(1) + "\nNONE\n" + match.group(3)
+-        return match.group(0)
++    A description with no ledger or legacy block is returned unchanged apart from
++    line endings, so a PR without findings is never edited.
++    """
++    body = (body or "").replace("\r\n", "\n")
++    ledger = _LEDGER_RE.search(body)
++    if not ledger and not _LEGACY_BLOCK_RE.search(body):
++        return body
  
--There is deliberately no `testcontainers:down` first — the runner is fresh, so `upgrade-from`'s clean-slate guard has nothing to trip over. `PW_TESTCONTAINERS_REUSE=true` is what lets `upgrade-to` adopt the stack, survive the swap, and keep every per-spec dispatch on the same upgraded server. Step 2 is skipped when the harness fails; that worker then never reports, the run closes short of `total-reports-expected`, and the version's context goes red.
-+There is deliberately no `testcontainers:down` first — the runner is fresh, so `upgrade-from`'s clean-slate guard has nothing to trip over. `PW_TESTCONTAINERS_REUSE=true` is what lets `upgrade-to` adopt the stack, survive the swap, and keep every per-spec dispatch on the same upgraded server. `TESTCONTAINERS_RYUK_DISABLED=true` keeps the swapped-in server, which is not started with `withReuse()`, from being reaped when `upgrade-to` exits. Step 2 is skipped when the harness fails; that worker then never reports, the run closes short of `total-reports-expected`, and the version's context goes red.
- 
- **Commit status description** — written by the Test System IO summary, same shape as the full suite (`image_tag:` is the target/to image). The from-version needs no description field of its own: it is already in the context name, one context per version.
- 
-@@ -347,6 +351,26 @@ Where `<phase>` is `cypress-smoke`, `cypress-full`, `playwright-smoke`, or `play
- 2. **Full test fails**: Full commit status shows failure with pass rate
- 3. **Both pass**: Both smoke and full commit statuses show succes
+-    return re.sub(
+-        r"(```release-note)(.*?)(```)", restore_placeholder, cleaned,
+-        flags=re.DOTALL | re.IGNORECASE,
+-    ).rstrip()
++    # The legacy version restored NONE when its block was the fence's only content.
++    record = {"lines": [], "placeholder": "\nNONE\n"}
++    if ledger:
++        record = _read_ledger(ledger.group(1))
++        body = body[:ledg
 ```
 
-**File**: `.github/scripts/test_e2e_status_workflows.py` (modified, +404/-12)
+**File**: `.github/scripts/test_check_config_changes_ci.py` (modified, +57/-1)
 ```diff
-@@ -148,10 +148,6 @@ def test_cancellation_preserves_diagnostics_without_status_publication(self):
-             report = jobs['report']
-             self.assertEqual(report['if'], 'always()')
-             self.assertEqual(step(report, 'ci/run-summary')['if'], 'always()')
--            caller = jobs['lane-result']['if']
--            self.assertIn('!cancelled()', caller)
--            self.assertIn("needs.workers.result != 'cancelled'", caller)
--            self.assertIn("needs.dispatch-begin.result != 'cancelled'", caller)
-             uploads = [s for s in jobs['workers']['steps'] if 'actions/upload-artifact@' in s.get('uses', '')]
-             self.assertTrue(uploads)
-             self.assertTrue(all(s['if'] == 'always()' for s in uploads))
-@@ -161,6 +157,17 @@ def test_cancellation_preserves_diagnostics_without_status_publication(self):
-                 self.assertIn('!cancelled()', condition)
-                 self.assertNotIn('always()', condition)
+@@ -410,13 +410,69 @@ def test_cleanup_restores_none(self):
+         self.assertEqual(checker.inject_note(generated, ""), body)
  
-+    def test_a_worker_its_time_limit_cancels_still_gets_a_lane_result(self):
-+        """A worker or dispatch its time limit cancels still gets a lane result; a cancelled run does not."""
-+        # A job past its timeout ends "cancelled" without cancelling the run. Skipping lane-result on that left the
-+        # lane and e2e-test/triage pending, with no marker for e2e-tests-rerun.yml (runs 42240760729, 44122660650).
-+        for suite in ('cypress', 'playwright', 'playwright-rolling-upgrades'):
-+            with self.subTest(suite=suite):
-+                condition = workflow(f'{suite}-template')['jobs']['lane-result']['if']
-+                self.assertEqual(condition, '${{ !cancelled() }}')
-+                self.assertNotIn('needs.workers.result', condition)
-+                self.assertNotIn('needs.dispatch-begin.result', condition)
-+
-     def test_lane_result_is_called_last_with_explicit_inputs_and_least_privilege(self):
-         """The lane result is called last, with explicit inputs and least privilege."""
-         for suite in ('cypress', 'playwright'):
-@@ -325,8 +332,7 @@ def test_upgrade_lanes_publish_through_the_lane_result(self):
-         self.assertEqual(caller['uses'], f'./.github/workflows/{LANE_RESULT}.yml')
-         self.assertEqual(caller['needs'], ['prepare-run', 'dispatch-begin', 'workers', 'report'])
-         self.assertEqual(caller['permissions'], PERMISSIONS)
--        self.assertIn('!cancelled()', caller['if'])
--        self.assertIn("needs.workers.result != 'cancelled'", caller['if'])
-+        self.assertEqual(caller['if'], '${{ !cancelled() }}')
-         # No model key: upgrade lanes are triaged by rules only, as before.
-         self.assertEqual(set(caller['secrets']), {'REPORT_WEBHOOK_URL'})
-         self.assertEqual(caller['with']['execution_success'], "${{ needs.prepare-run.result == 'success' && needs.dispatch-begin.result == 'success' && needs.workers.result == 'success' }}")
-@@ -340,15 +346,397 @@ def test_lane_result_holds_the_lock_for_a_bounded_time(self):
+     def test_generated_notes_are_replaced_idempotently(self):
+-        for body in ["```release-note\nNONE\n```", "## Release Notes", "description"]:
++        for body in ["```release-note\nNONE\n```", "```release-note\nhuman\n```"]:
+             with self.subTest(body=body):
+                 first = checker.inject_note(body, "old generated note")
+                 second = checker.inject_note(first, "new generated note")
+                 self.assertNotIn("old generated note", second)
+                 self.assertEqual(checker.inject_note(second, "new generated note"), second)
  
-     def test_a_slow_worker_fails_before_its_job_is_cancelled(self):
-         """A slow worker fails before its job is cancelled."""
--        # A cancelled worker skips lane-result, so triage never runs and its check stays waiting.
-+        # A step timeout fails the worker with its log and debug artifacts; a job timeout cancels it with neither.
-         for name in ('cypress-template', 'playwright-template'):
-             with self.subTest(workflow=name):
-                 workers = workflow(name)['jobs']['workers']
-                 self.assertLess(step(workers, 'ci/dispatch-run')['timeout-minutes'], workers['timeout-minutes'] - 5)
- 
- 
--def build_context(suite, edition, deploy, report_type):
--    """Runs the lane's own build step, so the context is the one the workflow would publish."""
-+class TestcontainersWorkers(unittest.TestCase):
-+    """Testcontainers settings that keep a worker's server alive across its separate Playwright processes."""
-+    def test_ryuk_is_disabled_wherever_workers_reuse_the_stack(self):
-+        """Ryuk would reap a server the next process needs; the upgrade swap's server is not even withReuse()."""
-+        for name in ('playwright-template', 'playwright-rolling-upgrades-template'):
-+            with self.subTest(workflow=name):
-+                env = workflow(name)['jobs']['workers']['env']
-+                self.assertEqual(env['PW_TESTCONTAINERS_REUSE'], 'true')
-+                self.assertEqual(env['TESTCONTAINERS_RYUK_DISABLED'], 'true')
++    def test_description_without_generated_notes_is_left_alone(self):
++        # The PR template ends with an empty fence the author has yet to fill.
++        with open(os.path.join(os.path.dirname(__file__), "..", "PULL_REQUEST_TEMPLATE.md"), encoding="utf-8") as fh:
++            template = fh.read()
++        for body in [template, template.replace("\n", "\r\n"), "```release-note\n\n```", "description"]:
++            with self.subTest(body=body):
++                self.assertEqual(checker.inject_note(body, ""), body.replace("\r\n", "\n"))
 +
++    def test_notes_go_in_the_fence_outside_html_comments(self):
++        with open(os.path.join(os.path.dirname(__file__), "..", "PULL_REQUEST_TEMPLATE.md"), encoding="utf-8") as fh:
++            template = fh.read()
++        note = "Added ``Config.Generated`` configuration setting."
++        generated = checker.inject_note(template, note)
++        fence = checker._release_note_fence(generated)
++        self.assertEqual(fence.group(2), "\n" + note + "\n")
++        self.assertGreater(fence.start(), template.rindex("-->"))
++        self.assertIn("Example:\n```release-note\nAdded new API endpoints", generated)
++        # Cleanup gives NONE back, not the blank fence the template had.
++        self.assertTrue(checker.inject_note(generated, "").rstrip().endswith("```release-note\nNONE\n```"))
 +
-+def fake_bin(tmp, **scripts):
-+    """A PATH directory holding the given fake commands, for running a step's script offline."""
-+    bin_dir = pathlib.Path(tmp) / 'bin'
-+    bin_dir.mkdir()
-+    for name, body in scripts.items():
-+        path = bin_dir / name
-+        path.write_text('#!/usr/bin/env bash\n' + body)
-+        path.chmod(0o755)
-+    return f"{bin_dir}{os.pathsep}{os.environ['PATH']}"
++    def test_generated_lines_stay_out_of_the_fence_markup(self):
++        generated = checker.inject_note("```release-note\nNONE\n```", "Added ``Config.X`` configuration setting.")
++        fence = checker._release_note_fence(generated)
++        self.assertEqual(fence.group(2), "\nAdded ``Config.X`` configuration setting.\n")
 +
++    def test_crlf_description_is_cleaned_without_duplicates(self):
++        first = checker.inject_note("```release-note\r\nNONE\r\n```", "note")
++        second = checker.inject_note(first.replace("\n", "\r\n"), "note")
++        self.assertEqual(second, first)
++        self.assertEqual(second.count("\nnote\n"), 1)
 +
-+class InfrastructureRetries(unittest.TestCase):
-+    """Waits and retries around infrastructure steps
++    def test_blocks_from_earlier_versions_are_not_duplicated(self):
++        marked = ("```release-note\n<!-- config-change-checker:start -->\nAdded ``Config.Foo`` configuration setting."
++                  "\n<!-- config-change-checker:end -->\n```")
++        unmarked = "```release-note\nAdded ``Config.Foo`` configuration setting.\n```"
++        for body in [marked, unmarked]:
++            with self.subTest(body=body):
++                result = checker.inject_note(body, "Added ``Config.Foo`` configuration setting.")
++                self.assertEqual(result.count("Added ``Config.Foo``"), 1)
++                self.assertNotIn("config-change-checker:start", result)
++        self.assertEqual(checker.inject_note(marked, ""), "```release-note\nNONE\n```")
++
++    def test_description_without_fence_is_not_edited(self):
++        for body in ["## Release Notes\nfoo", "description", ""]:
++            with self.subTest(body=body):
++                self.assertEqual(checker.inject_note(body, "note"), body)
++
++    def test_repeated_runs_do_not_grow_the_description(self):
++        for body in ["```release-note\nNONE\n```", "## Release Notes\n```release-note\nfoo\n```"]:
++            with self.subTest(body=body):
++                generated = checker.inject_note(body, "note")
++                for _ in range(3):
++                    generated = checker.inject_note(checker.inject_note(generated, ""), "note")
++                self.assertEqual(checker.inject_note(body, "note"), generated)
++                self.assertEqual(checker.inject_note(generated, ""), body)
++
+     def test_import_without_workflow_inputs_or_git_repository(self):
+         script = os.path.abspath(checker.__file__)
+         env = {k: v for k, v in os.environ.items() if k not in (
 ```
 
-**File**: `.github/workflows/e2e-tests-check.yml` (modified, +1/-0)
+**File**: `.github/workflows/config-change-checker.yml` (modified, +5/-2)
 ```diff
-@@ -8,6 +8,7 @@ on:
-       - "webapp/platform/eslint-plugin/**"
-       - "webapp/platform/types/**"
-       - ".github/workflows/e2e-*.yml"
-+      - ".github/workflows/server-image-check.yml"
+@@ -1,8 +1,7 @@
+ # .github/workflows/config-change-checker.yml
+ #
+ # Automatically detects notable additions/removals across four source files
+-# and appends structured release-note entries to the PR description under
+-# the "## Release Notes" section.
++# and adds structured entries to the PR description's release-note block.
+ #
+ # Tracked files / directories:
+ #   • server/public/model/config.go       — config struct field changes
+@@ -60,6 +59,10 @@ jobs:
+       - name: Install dependencies
+         run: pip install requests==2.32.3 --quiet
  
- permissions:
-   actions: write
-```
-
-**File**: `.github/workflows/e2e-tests-ci.yml` (modified, +38/-1)
-```diff
-@@ -199,7 +199,7 @@ jobs:
-               SHOULD_RUN="true"
-             fi
- 
--            if echo "$CHANGED_FILES" | grep -qE '^\.github/workflows/e2e-.*\.yml$'; then
-+            if echo "$CHANGED_FILES" | grep -qE '^\.github/workflows/(e2e-.*|server-image-check)\.yml$'; then
-               echo "Found E2E CI workflow file changes"
-               SHOULD_RUN="true"
-             fi
-@@ -267,10 +267,43 @@ jobs:
-           echo "should_run_subpath=${SHOULD_RUN_SUBPATH}" >> $GITHUB_OUTPUT
-           echo "Should run subpath E2E tests: ${SHOULD_RUN_SUBPATH}"
- 
-+  # Each edition's lanes start only once its server image is on Docker Hub (server-image-check.yml).
-+  # Skip-only PRs still run the enterprise lanes to post their skip status, so the check passes at
-+  # once unless a lane will boot a server: the full suites, rolling upgrades or subpath.
-+  server-image-enterprise:
-+    needs:
-+      - resolve-pr
-+      - check-changes
-+    if: needs.resolve-pr.outputs.PR_NUMBER != ''
-+    permissions:
-+      statuses: write
-+    uses: ./.github/workflows/server-image-check.yml
-+    with:
-+      commit_sha: "${{ needs.resolve-pr.outputs.COMMIT_SHA }}"
-+      server_edition: enterprise
-+      server_image_tag: "${{ needs.resolve-pr.outputs.SERVER_IMAGE_TAG }}"
-+      report_type: "PR"
-+      should_run: "${{ (needs.check-changes.outputs.should_run != 'false' || needs.check-changes.outputs.should_run_rolling_upgrades == 'true' || needs.check-changes.outputs.should_run_subpath == 'true') && 'true' || 'false' }}"
++      - name: Unit tests
++        working-directory: .github/scripts
++        run: python3 -m unittest test_check_config_changes_ci -v
 +
-+  server-image-fips:
-+    needs:
-+      - resolve-pr
-+      - check-changes
-+    if: needs.resolve-pr.outputs.PR_NUMBER != '' && needs.check-changes.outputs.should_run_fips == 'true'
-+    permissions:
-+      statuses: write
-+    uses: ./.github/workflows/server-image-check.yml
-+    with:
-+      commit_sha: "${{ needs.resolve-pr.outputs.COMMIT_SHA }}"
-+      server_edition: fips
-+      server_image_tag: "${{ needs.resolve-pr.outputs.SERVER_IMAGE_TAG }}"
-+      report_type: "PR"
-+
-   e2e-cypress:
-     needs:
-       - resolve-pr
-       - check-changes
-+      - server-image-enterprise
-     if: needs.resolve-pr.outputs.PR_NUMBER != ''
-     permissions:
-       actions: read
-@@ -301,6 +334,7 @@ jobs:
-     needs:
-       - resolve-pr
-       - check-changes
-+      - server-image-enterprise
-     if: needs.resolve-pr.outputs.PR_NUMBER != ''
-     permissions:
-       actions: read
-@@ -329,6 +363,7 @@ jobs:
-     needs:
-       - resolve-pr
-       - check-changes
-+      - server-image-enterprise
-     if: needs.resolve-pr.outputs.PR_NUMBER != '' && needs.check-changes.outputs.should_run_subpath == 'true'
-     permissions:
-       actions: read
-@@ -356,6 +391,7 @@ jobs:
-     needs:
-       - resolve-pr
-       - check-changes
-+      - server-image-fips
-     if: needs.resolve-pr.outputs.PR_NUMBER != '' && needs.check-changes.outputs.should_run_fips == 'true'
-     permissions:
-       actions: read
-@@ -386,6 +422,7 @@ jobs:
-     needs:
-       - resolve-pr
-       - check-changes
-+      - server-image-fips
-     if: needs.resolve-pr.outputs.PR_NUMBER != '' && needs.check-changes.outputs.should_run_fips == 'true'
-     permissions:
-       actions: read
-```
-
-**File**: `.github/workflows/e2e-tests-cypress-template.yml` (modified, +6/-3)
-```diff
-@@ -340,8 +340,8 @@ jobs:
-   workers:
-     name: dispatch-run-cypress-${{ inputs.server_edition }}-${{ matrix.worker_index }}
-     runs-on: ubuntu-24.04
--    # The step below times out first: a slow worker then fails rather than being cancelled, so lane-result
--    # still runs and triage reports the missing results instead of leaving its check waiting.
-+    # The step below times out first, so a slow worker fails at its step and uploads what it ran. A worker
-+    # this limit cancels (a runner that stopped answering) is still reported: see lane-result.
-     timeout-minutes: 35
-     # prep-deps is already an ancestor via dispatch-begin; naming it directly
-     # makes its cache-hit output readable here.
-@@ -488,7 +488,10 @@ jobs:
-   # Status, triage, webhook and the pass/fail gate: see e2e-tests-lane-result.yml.
-   lane-result:
-     needs: [prepare-run, dispatch-begin, workers, report]
--    if: ${{ !cancelled() && needs.workers.result != 'cancelled' && needs.dispatch-begin.result != 'cancelled' }}
-+    # cancelled() is true only when the run is cancelled (by a person, or by a newer run through concurrency),
-+    # and then the lane leaves its pending status alone. A job its own time limit cancels does not cancel the
-+    # run: the lane still publishes and triages what arrived, and triage can ask for a re-run.
-+    if: ${{ !cancelled() }}
-     permissions:
-       actions: read
-       contents: read
-```
-
-**File**: `.github/workflows/e2e-tests-lane-result.yml` (modified, +65/-2)
-```diff
-@@ -110,10 +110,12 @@ jobs:
-         with:
-           context-name: ${{ inputs.context_name }}
-       - name: ci/publish-result
--        id: result
-+        id: publish
-         # The diagnostic summary runs even on cancellation. A cancelled lane
-         # must leave its current pending status (or a newer owner's result) alone.
-         if: ${{ !cancelled() && inputs.composite_identity_json != '' }}
-+        # A failed publication is tried once more below; the retry decides the job.
-+        continue-on-error: true
-         uses: mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main  # actions/e2e-test-status
-         with:
-           composite-identity: ${{ inputs.composite_identity_json }}
-@@ -130,6 +132,65 @@ jobs:
-           target-url: ${{ inputs.report_url }}
-           triage-status-context: ${{ steps.lanes.outputs.aggregate }}
-           triage-lanes: ${{ steps.lanes.outputs.lanes }}
-+      # The GITHUB_TOKEN quota is shared by every workflow in the repository; a burst of merges has
-+      # exhausted it and left a green lane red. Wait for the quota to reset when that is close, else
-+      # back off briefly. The wait counts against this job's timeout, while it holds the SHA lock.
-+      - name: ci/wait-for-github-api
-+        if: ${{ !cancelled() && steps.publish.outcome == 'failure' }}
-+        env:
-+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+          MAX_WAIT_SECONDS: "900"
-+          BACKOFF_SECONDS: "60"
-+        run: |
-+          WAIT="$BACKOFF_SECONDS"
-+          # /rate_limit itself does not count against the quota.
-+          if CORE=$(gh api rate_limit --jq '.resources.core | "\(.remaining) \(.reset)"'); then
-+            read -r REMAINING RESET <<< "$CORE"
-+            echo "GitHub API quota: ${REMAINING} requests left, resets at $(date -u -d "@${RESET}" +%H:%M:%SZ)"
-+            if [ "$REMAINING" -eq 0 ]; then
-+              UNTIL_RESET=$(( RESET - $(date +%s) + 5 ))
-+              if [ "$UNTIL_RESET" -gt "$MAX_WAIT_SECONDS" ]; then
-+                echo "::warning::The GitHub API quota resets in $(( UNTIL_RESET / 60 )) minutes, beyond the $(( MAX_WAIT_SECONDS / 60 )) this job may wait; retrying after the usual backoff."
-+              elif [ "$UNTIL_RESET" -gt "$WAIT" ]; then
-+                WAIT="$UNTIL_RESET"
-+              fi
-+            fi
-+          fi
-+          echo "Retrying the publication in ${WAIT}s"
-+          sleep "$WAIT"
-+      # Same inputs as ci/publish-result (the wiring test keeps them equal). Publishing again is safe: a run
-+      # may rewrite the status it owns.
-+      - name: ci/publish-result-retry
-+        id: publish-retry
-+        if: ${{ !cancelled() && steps.publish.outcome == 'failure' }}
-+        uses: mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main  # actions/e2e-test-status
-+        with:
-+          composite-identity: ${{ inputs.composite_identity_json }}
-+          status-context: ${{ inputs.context_name }}
-+          github-token: ${{ secrets.GITHUB_TOKEN }}
-+          state: ${{ inputs.summary_ok && 'success' || 'failure' }}
-+          verify-reports: "true"
-+          execution-success: ${{ inputs.execution_success }}
-+          report-wait-seconds: "60"
-+          use-staging: ${{ vars.E2E_USE_STAGING_TEST_IO_URL != 'false' }}
-+          description: ${{ inputs.description || 'E2E results unavailable or incomplete; triage is checking why' }}
-+          target-url: ${{ inputs.report_url }}
-+          triage-status-context: ${{ steps.lanes.outputs.aggregate }}
-+          triage-lanes: ${{ steps.lanes.outputs.lanes }}
-+      # The outputs of whichever attempt ran last. An attempt that failed wrote none.
-+      - name: ci/publish-result-outputs
-+        id: result
-+        if: ${{ !cancelled() }}
-+        env:
-+          STATE: ${{ steps.publish.outputs.state || steps.publish-retry.outputs.state }}
-+          REPORTS_COMPLETE: ${{ steps.publish.outputs.reports-complete || steps.publish-retry.outputs.reports-complete }}
-+          PUBLISHED: ${{ steps.publish.outputs.published || steps.publish-retry.outputs.published }}
-+        run: |
-+          {
-+            echo "state=${STATE}"
-+            echo "reports-complete=${REPORTS_COMPLETE}"
-+            echo "published=${PUBLISHED}"
-+          } >> "$GITHUB_OUTPUT"
-       # Answers from earlier runs on the same PR (the same commit on master), so a
-       # re-run does not pay for the same question twice. The file also keeps this
-       # lane's AI spend on the PR, for the per-PR budget (pr-budget-usd, $2 by
-@@ -197,8 +258,10 @@ jobs:
-         with:
-           path: e2e-triage-answers.json
-           key: e2e-triage-answers-${{ inputs.context_name }}-${{ fromJSON(inputs.composite_identity_json).gh_pr_number && format('pr{0}', fromJSON(inputs.composite_identity_json).gh_pr_number) || fromJSON(inputs.composite_identity_json).commit_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-+      # A green lane that published has already refreshed the summ
-```
-
-**File**: `.github/workflows/e2e-tests-on-merge.yml` (modified, +42/-3)
-```diff
-@@ -129,9 +129,42 @@ jobs:
-           echo "should_run_rolling_upgrades=${SHOULD_RUN_ROLLING_UPGRADES}" >> $GITHUB_OUTPUT
-           echo "Should run rolling upgrades: ${SHOULD_RUN_ROLLING_UPGRADES}"
- 
-+  # Each edition's lanes start only once its server image is on Docker Hub (server-image-check.yml).
-+  server-image-enterprise:
-+    needs: generate-build-variables
-+    permissions:
-+      statuses: write
-+    uses: ./.github/workflows/server-image-check.yml
-+    with:
-+      commit_sha: ${{ inputs.commit_sha }}
-+      server_edition: enterprise
-+      server_image_tag: ${{ inputs.server_image_tag }}
-+      report_type: ${{ needs.generate-build-variables.outputs.report_type }}
-+      ref_branch: ${{ needs.generate-build-variables.outputs.ref_branch }}
-+    secrets:
-+      REPORT_WEBHOOK_URL: "${{ secrets.MM_E2E_REPORT_WEBHOOK_URL }}"
-+
-+  # FIPS builds were introduced in release-11.0; skip for older branches.
-+  server-image-fips:
-+    needs: generate-build-variables
-+    if: needs.generate-build-variables.outputs.fips_supported == 'true'
-+    permissions:
-+      statuses: write
-+    uses: ./.github/workflows/server-image-check.yml
-+    with:
-+      commit_sha: ${{ inputs.commit_sha }}
-+      server_edition: fips
-+      server_image_tag: ${{ inputs.server_image_tag }}
-+      report_type: ${{ needs.generate-build-variables.outputs.report_type }}
-+      ref_branch: ${{ needs.generate-build-variables.outputs.ref_branch }}
-+    secrets:
-+      REPORT_WEBHOOK_URL: "${{ secrets.MM_E2E_REPORT_WEBHOOK_URL }}"
-+
-   # Enterprise Edition
-   e2e-cypress:
--    needs: generate-build-variables
-+    needs:
-+      - generate-build-variables
-+      - server-image-enterprise
-     permissions:
-       actions: read
-       contents: read
-@@ -159,6 +192,7 @@ jobs:
-     needs:
-       - generate-build-variables
-       - check-changes
-+      - server-image-enterprise
-     permissions:
-       actions: read
-       contents: read
-@@ -181,7 +215,9 @@ jobs:
-   # Full Playwright suite against a server booted under a subpath (PW_SERVER_DEPLOY=subpath).
-   # Only when subpath-specific server code or test specs changed in this commit.
-   e2e-playwright-subpath:
--    needs: generate-build-variables
-+    needs:
-+      - generate-build-variables
-+      - server-image-enterprise
-     if: needs.generate-build-variables.outputs.should_run_subpath == 'true'
-     permissions:
-       actions: read
-@@ -206,7 +242,9 @@ jobs:
-   # Enterprise FIPS Edition
-   # FIPS builds were introduced in release-11.0; skip for older branches.
-   e2e-cypress-fips:
--    needs: generate-build-variables
-+    needs:
-+      - generate-build-variables
-+      - server-image-fips
-     if: needs.generate-build-variables.outputs.fips_supported == 'true'
-     permissions:
-       actions: read
-@@ -236,6 +274,7 @@ jobs:
-     needs:
-       - generate-build-variables
-       - check-changes
-+      - server-image-fips
-     if: needs.generate-build-variables.outputs.fips_supported == 'true'
-     permissions:
-       actions: read
-```
-
-**File**: `.github/workflows/e2e-tests-on-release.yml` (modified, +48/-5)
-```diff
-@@ -63,9 +63,44 @@ jobs:
- 
-           echo "ref_branch=${BRANCH}" >> $GITHUB_OUTPUT
- 
-+  # Each edition's lanes start only once its server image is on Docker Hub (server-image-check.yml).
-+  server-image-enterprise:
-+    needs: validate
-+    permissions:
-+      statuses: write
-+    uses: ./.github/workflows/server-image-check.yml
-+    with:
-+      commit_sha: ${{ inputs.commit_sha }}
-+      server_edition: enterprise
-+      server_image_repo: mattermost
-+      server_image_tag: ${{ inputs.server_image_tag }}
-+      report_type: RELEASE_CUT
-+      ref_branch: ${{ needs.validate.outputs.ref_branch }}
-+    secrets:
-+      REPORT_WEBHOOK_URL: "${{ secrets.MM_E2E_REPORT_WEBHOOK_URL }}"
-+
-+  # FIPS builds were introduced in release-11.0; skip for older branches.
-+  server-image-fips:
-+    needs: validate
-+    if: needs.validate.outputs.fips_supported == 'true'
-+    permissions:
-+      statuses: write
-+    uses: ./.github/workflows/server-image-check.yml
-+    with:
-+      commit_sha: ${{ inputs.commit_sha }}
-+      server_edition: fips
-+      server_image_repo: mattermost
-+      server_image_tag: ${{ inputs.server_image_tag }}
-+      report_type: RELEASE_CUT
-+      ref_branch: ${{ needs.validate.outputs.ref_branch }}
-+    secrets:
-+      REPORT_WEBHOOK_URL: "${{ secrets.MM_E2E_REPORT_WEBHOOK_URL }}"
-+
-   # Enterprise Edition
-   e2e-cypress:
--    needs: validate
-+    needs:
-+      - validate
-+      - server-image-enterprise
-     permissions:
-       actions: read
-       contents: read
-@@ -92,7 +127,9 @@ jobs:
-       CWS_EXTRA_HTTP_HEADERS: "${{ secrets.MM_E2E_CWS_EXTRA_HTTP_HEADERS }}"
- 
-   e2e-playwright:
--    needs: validate
-+    needs:
-+      - validate
-+      - server-image-enterprise
-     permissions:
-       actions: read
-       contents: read
-@@ -117,7 +154,9 @@ jobs:
-   # Full Playwright suite against a server booted under a subpath (PW_SERVER_DEPLOY=subpath).
-   # Release-cut only — not run on PR or master/release merges.
-   e2e-playwright-subpath:
--    needs: validate
-+    needs:
-+      - validate
-+      - server-image-enterprise
-     permissions:
-       actions: read
-       contents: read
-@@ -143,7 +182,9 @@ jobs:
-   # Enterprise FIPS Edition
-   # FIPS builds were introduced in release-11.0; skip for older branches.
-   e2e-cypress-fips:
--    needs: validate
-+    needs:
-+      - validate
-+      - server-image-fips
-     if: needs.validate.outputs.fips_supported == 'true'
-     permissions:
-       actions: read
-@@ -172,7 +213,9 @@ jobs:
-       CWS_EXTRA_HTTP_HEADERS: "${{ secrets.MM_E2E_CWS_EXTRA_HTTP_HEADERS }}"
- 
-   e2e-playwright-fips:
--    needs: validate
-+    needs:
-+      - validate
-+      - server-image-fips
-     if: needs.validate.outputs.fips_supported == 'true'
-     permissions:
-       actions: read
+       - name: Detect changes and update PR description
+         env:
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ---
 
-### Incident Patch 2: `a3f2632f` (2026-11-23)
-**Commit Message**: MM-71691 - Show channel admins when a channel is missing required attribute values (#39899)
+### Incident Patch 2: `2af9349f` (2026-11-27)
+**Commit Message**: Fix nil map panic in plugin ResponseWriter.Header() after client disconnect (#40250)
 
-* MM-70717 - Warn admins before required channel attributes and let them fix values from System Console
+* Fix nil map panic in plugin ResponseWriter.Header() after client disconnect
 
-* Enhance channel attribute handling and notifications for required values
+Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
 
-* seed required fields past the create gate in tests, fill i18n descriptions, fix stylelint order
+* Remove redundant nil header check in httpResponseWriterRPCClient.Header
 
-* Enhance channel queries to handle missing team associations and improve test coverage for channels without teams
+Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
 
-* Fix attribute naming, list paging, flag gating and focus issues found in QA of required channel attributes
+---------
 
-* Add missing banner alignment and improve class handling for attention state
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
 
-* Document channel attribute compliance endpoints and fix channel attribute e2e locators
-
-* Remove unused channel list endpoint for unsaved channel attributes
-
-* fix e2e tests
-
-* Address review feedback on required attribute compliance flow
-
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-* Backfill default channels before the Required compliance check in e2e
-
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-* Address review feedback: escape channel names in notification, use queued terminology, reconcile stal
-
-**File**: `e2e-tests/playwright/lib/src/ui/components/channels/center_view.ts` (modified, +3/-0)
+**File**: `server/public/plugin/client_rpc.go` (modified, +1/-1)
 ```diff
-@@ -4,6 +4,7 @@
- import type {Locator, Page} from '@playwright/test';
- import {expect} from '@playwright/test';
+@@ -102,7 +102,7 @@ type hooksRPCClient struct {
+ // Mattermost APIs.
+ type hooksRPCServer struct {
+ 	impl         any
+-	muxBroker    *plugin.MuxBroker
++	muxBroker    rpcMuxBroker
+ 	apiRPCClient *apiRPCClient
+ }
  
-+import {MissingRequiredAttributes} from './channel_attributes';
- import ChannelsHeader from './header';
- import ChannelsPostCreate from './post_create';
- import ChannelsPostEdit from './post_edit';
-@@ -30,6 +31,7 @@ export default class ChannelsCenterView {
-     readonly notificationSeparator;
-     readonly postViews;
-     readonly channelIntro;
-+    readonly missingRequiredAttributes: MissingRequiredAttributes;
- 
-     constructor(container: Locator, page: Page) {
-         this.container = container;
-@@ -50,6 +52,7 @@ export default class ChannelsCenterView {
-         this.notificationSeparator = container.locator('.NotificationSeparator');
-         this.postViews = container.getByTestId('postView');
-         this.channelIntro = container.locator('#channelIntro');
-+        this.missingRequiredAttributes = new MissingRequiredAttributes(container);
-     }
- 
-     async toBeVisible() {
 ```
 
-**File**: `e2e-tests/playwright/lib/src/ui/components/channels/channel_attributes.ts` (modified, +50/-0)
+**File**: `server/public/plugin/context_rpc_test.go` (modified, +104/-0)
 ```diff
-@@ -108,6 +108,11 @@ export class ChannelInfoAttributes {
-         return this.container.getByTestId(`channelInfoAttributeUnset-${name}`);
-     }
- 
-+    // The "Select a value" / "Enter a value" pill on a required row that has none.
-+    missingValue(name: string) {
-+        return this.row(name).getByTestId(`channelInfoAttributeMissing-${name}`);
-+    }
-+
-     get addButton() {
-         return this.container.getByTestId('channelInfoAddAttributeButton');
-     }
-@@ -190,3 +195,48 @@ export class ChannelInfoAttributes {
-         }
-     }
+@@ -675,3 +675,107 @@ func TestLegacyHooksRPCClientServeHTTP(t *testing.T) {
+ 	require.Equal(t, "true", recorder.Header().Get("X-Legacy-Plugin"))
+ 	require.Equal(t, "legacy:request", recorder.Body.String())
  }
 +
-+/**
-+ * The indicators a channel shows its admins while a required attribute has no
-+ * value: the notice over the message list, the dot on the Info button and the
-+ * "Set <attribute>" chips in the header.
-+ */
-+export class MissingRequiredAttributes {
-+    readonly container: Locator;
-+
-+    constructor(container: Locator) {
-+        this.container = container;
-+    }
-+
-+    get notice() {
-+        return this.container.getByTestId('missingRequiredAttributesNotice');
-+    }
-+
-+    get addValuesButton() {
-+        return this.container.getByTestId('missingRequiredAttributesNoticeAddValues');
-+    }
-+
-+    get infoButtonMissingBadge() {
-+        return this.container.locator(
-+            '#channel-info-btn.channelInfoButton--missingValues [class*="icon-button__unread-badge"]',
-+        );
-+    }
-+
-+    headerChip(name: string) {
-+        return this.container.getByTestId(`channelHeaderMissingAttributeChip-${name}`);
-+    }
-+
-+    async toBeVisible(name: string) {
-+        await expect(this.notice).toBeVisible();
-+        await expect(this.notice).toContainText('Channel attribute values are missing');
-+        await expect(this.addValuesButton).toHaveText('Add values');
-+        await expect(this.infoButtonMissingBadge).toBeVisible();
-+        await expect(this.headerChip(name)).toBeVisible();
-+    }
-+
-+    async toBeHidden(name: string) {
-+        await expect(this.notice).toHaveCount(0);
-+        await expect(this.infoButtonMissingBadge).toHaveCount(0);
-+        await expect(this.headerChip(name)).toHaveCount(0);
-+    }
-+}
-```
-
-**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_display.spec.ts` (modified, +1/-1)
-```diff
-@@ -329,7 +329,7 @@ test.describe('Channel attribute display and editing', {tag: ['@channel_attribut
- 
-             // * But the row is there, saying the channel is incomplete, and it can be filled
-             const info = await channelsPage.openChannelInfo();
--            await expect(info.attributes.unset(undesignated.name)).toBeVisible();
-+            await expect(info.attributes.missingValue(undesignated.name)).toHaveText('Select a value');
-             await info.attributes.select(undesignated.name, 'FILLED');
-             await expect(info.attributes.chip(undesignated.name)).toHaveText('FILLED');
- 
-```
-
-**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_editing.spec.ts` (modified, +2/-2)
-```diff
-@@ -331,8 +331,8 @@ test.describe('Channel attribute editing', {tag: ['@channel_attributes']}, () =>
- 
-             const info = await channelsPage.openChannelInfo();
- 
--            // * A required attribute with no value shows as unset and is still editable
--            await expect(info.attributes.unset(marking.name)).toBeVisible();
-+            // * A required attribute with no value shows as missing and is still editable
-+            await expect(info.attributes.missingValue(marking.name)).toHaveText('Select a value');
-             await expect(info.attributes.lock(marking.name)).toHaveCount(0);
- 
-             // # Set it for the first time
-```
-
-**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_lifecycle.spec.ts` (modified, +1/-1)
-```diff
-@@ -177,7 +177,7 @@ test.describe('Channel attribute lifecycle', {tag: ['@channel_attributes']}, ()
-             // The empty row is both the signal and the retry path.
-             const row = page.getByTestId(`channelInfoAttributeRow-${required.name}`);
-             await expect(row).toBeVisible();
--            await expect(row).toContainText('Not set');
-+            await expect(row.getByTestId(`channelInfoAttributeMissing-${required.name}`)).toHaveText('Select a value');
- 
-             // No chip while unset.
-             await expect(page.getByTestId('attributeChip')).toHaveCount(0);
-```
-
-**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_required_console.spec.ts` (added, +78/-0)
-```diff
-@@ -0,0 +1,78 @@
-+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
-+// See LICENSE.txt for license information.
-+
-+/**
-+ * System Console - Channel Configuration page for a channel that lacks a value
-+ * for a required attribute. The page refuses Save until the value is filled.
-+ */
-+
-+import type {PropertyField} from '@mattermost/types/properties';
-+
-+import {expect, getAdminClient, test} from '@mattermost/playwright-lib';
-+
-+import {deleteAttributes, optionId, purgeAttributes, readChannelValues, valueFor} from './helpers';
-+import {setUpTeamMissingRequiredValue} from './missing_required_helpers';
-+
-+test.describe(
-+    'System Console - required channel attribute on the channel page',
-+    {tag: ['@channel_attributes', '@system_console']},
-+    () => {
-+        test.describe.configure({mode: 'serial'});
-+
-+        /**
-+         * @objective Verify the channel page flags an empty required attribute, keeps Save disabled with an
-+         * explanation, enables Save once an option is chosen, and stores the value when saved.
-+         */
-+        test('requires the missing value before the page can be saved', async ({pw}) => {
-+            await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
-+            await pw.skipIfNoLicense();
-+
-+            const {adminUser, adminClient} = await getAdminClient();
-+            if (!adminUser || !adminClient) {
-+                throw new Error('Admin user/client not available');
-+            }
-+            const suffix = pw.random.id();
-+            const created: PropertyField[] = [];
-+
-+            try {
-+                await purgeAttributes(adminClient);
-+                const {field, offTopic} = await setUpTeamMissingRequiredValue(pw, adminClient, suffix, created);
-+
-+                const {page} = await pw.testBrowser.login(adminUser);
-+                await page.goto(`/admin_console/user_management/channels/${offTopic.id}`);
-+
-+                const trigger = page.getByTestId(`channelAttributesSettings-${field.name}`);
-+                await expect(trigger).toBeVisible();
-+
-+                // * The field is flagged and Save is disabled with the reason
-+                await expect(page.getByTestId(`channelAttributeRequiredError-${field.name}`)).toHaveText(
-+                    'This attribute is required. Set a value to save.',
-+                );
-+                const saveButton = page.getByTestId('saveSetting');
-+                await expect(saveButton).toBeDisabled();
-+                await expect(page.getByTestId('channelAttributesRequiredToSave')).toContainText(
-+                    /Set a value for .+ before saving\. This attribute is required\./,
-+                );
-+
-+                // # Choose an option
-+                await trigger.click();
-+                await page.getByText('AURORA', {exact: true}).click();
-+
-+                // * The error clears and Save is enabled
-+                await expect(page.getByTestId(`channelAttributeRequiredError-${field.name}`)).toHaveCount(0);
-+                await expect(saveButton).toBeEnabled();
-+
-+                // # Save the page
-+                await saveButton.click();
-+                await expect(page).toHaveURL(/\/admin_console\/user_management\/channels$/);
-+
-+                // * The value is stored
-+                await expect
-+                    .poll(async () => valueFor(await readChannelValues(adminClient, offTopic.id), field))
-+                    .toBe(optionId(field, 'AURORA'));
-+            } finally {
-+                await deleteAttributes(adminClient, created);
-+            }
-+        });
-+    },
-+);
-```
-
-**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_system_console.spec.ts` (modified, +16/-9)
-```diff
-@@ -57,13 +57,20 @@ test.describe('System Console - Channel attributes section', {tag: ['@channel_at
-             const {page} = await pw.testBrowser.login(adminUser);
-             await page.goto(`/admin_console/user_management/channels/${channel.id}`);
- 
--            const trigger = page.getByTestId(`channelAttributesSettings-${program.name}`);
-+            // The menu's first option carries the trigger's testid too, so scope to the row.
-+            const trigger = page
-+                .getByTestId(`channelAttributesSettingsRow-${program.name}`)
-+                .getByTestId(`channelAttributesSettings-${program.name}`);
-             await expect(trigger).toBeVisible();
- 
-             // # Pick a value, but do not save yet
-             await trigger.click();
-             await page.getByText('AURORA', {exact: true}).click();
- 
-+            // A Save click while the menu is still closing lands on its backdrop.
-+            await expect(page.getByRole('menu')).toHaveCount(0);
-+            await expect(trigger).toContainText('AURORA');
-+
-             // * The pending edit has not reached the server
-             expect(valueFor(await readChannelValues(adminClient, channel.id), program)).toBeUndefined();
- 
-@@ -123,7 +130,7 @@ test.describe('System Console - Channel attributes section', {tag: ['@channel_at
- 
-     /**
-      * @objective Verify a select value can be cleared from its chip, and that
--     * Save refuses to clear one that is required.
-+     * Save stays disabled while a required one is cleared.
-      */
-     test('refuses to save a cleared required value', async ({pw}) => {
-         await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
-@@ -154,12 +161,12 @@ test.describe('System Console - Channel attributes section', {tag: ['@channel_at
-             await page.goto(`/admin_console/user_management/channels/${channel.id}`);
-             await expect(page.getByTestId(`channelAttributesSettings-${program.name}`)).toContainText('AURORA');
- 
--            // # Clear the value from its chip and save
-+            // # Clear the value from its chip
-             await page.getByRole('button', {name: 'Remove AURORA'}).click();
-             await expect(page.getByTestId(`channelAttributesSettings-${program.name}`)).toContainText('Not set');
--            await page.getByTestId('saveSetting').click();
- 
--            // * Save is refused with an error, and the value is still stored
-+            // * Save is disabled with an error, and the value is still stored
-+            await expect(page.getByTestId('saveSetting')).toBeDisabled();
-             await expect(page.getByText(/before saving\. This attribute is required\./)).toBeVisible();
-             await expect(page.getByText('This attribute is required. Set a value to save.')).toBeVisible();
-             expect(valueFor(await readChannelValues(adminClient, channel.id), program)).toBe(
-@@ -203,17 +210,17 @@ test.describe('System Console - Channel attributes section', {tag: ['@channel_at
-             const {page} = await pw.testBrowser.login(adminUser);
-             await page.goto(`/admin_console/user_management/channels/${channel.id}`);
- 
--            // # Unarchive without setting the value, then save
-+            // # Unarchive without setting the value
-             await page.getByRole('button', {name: 'Unarchive Channel'}).click();
-             const trigger = page.getByTestId(`channelAttributesSettings-${program.name}`);
-             await expect(trigger).toContainText('Not set');
--            await page.getByTestId('saveSetting').click();
- 
--            // * Save is refused and the channel stays archived
-+            // * Save is disabled and the channel stays archived
-+            await expect(page.getByTestId('saveSetting')).toBeDisabled();
-             await expect(page.getByText(/before saving\. This attribute is required\./)).toBeVisible();
-             expect((await adminClient.getChannel(channel.id)).delete_at).not.toBe(0);
- 
--            // # Set the value and save again
-+            // # Set the value and save
-             await trigger.click();
-             await page.getByText('ZEPHYR', {exact: true}).click();
-             await page.getByTestId('saveSetting').click();
-```
-
-**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/missing_required_attribute_bot_message.spec.ts` (added, +161/-0)
-```diff
-@@ -0,0 +1,161 @@
-+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
-+// See LICENSE.txt for license information.
-+
-+import type {Client4} from '@mattermost/client';
-+import type {PropertyField} from '@mattermost/types/properties';
-+import type {UserProfile} from '@mattermost/types/users';
-+
-+import {expect, getAdminClient, test} from '@mattermost/playwright-lib';
-+
-+import {deleteAttributes, optionId, purgeAttributes, setChannelValue} from './helpers';
-+import {setUpTeamMissingRequiredValue} from './missing_required_helpers';
-+
-+const SYSTEM_BOT_USERNAME = 'system-bot';
-+const MESSAGE_LEAD = 'Channel attribute values are missing in';
-+
-+// The System bot is created on first use, so a user's DM with it only exists once
-+// something was sent. Opening it from the user's own session is harmless either way.
-+async function systemBotPosts(userClient: Client4, user: UserProfile) {
-+    const bot = await userClient.getUserByUsername(SYSTEM_BOT_USERNAME);
-+    const dm = await userClient.createDirectChannel([user.id, bot.id]);
-+    const list = await userClient.getPosts(dm.id);
-+    return list.order.map((id) => list.posts[id]).filter((post) => post.message.includes(MESSAGE_LEAD));
++type cancelAfterStartResult struct {
++	ctxErr      error
++	header      http.Header
++	headerValue string
++	writeN      int
++	writeErr    error
++	panicVal    any
 +}
 +
-+test.describe('Missing required channel attribute System bot message', {tag: ['@channel_attributes']}, () => {
-+    test.describe.configure({mode: 'serial'});
-+
-+    /**
-+     * @objective Verify creating a team sends its creator one System bot message that names Off-Topic,
-+     * Town Square and the attribute, and that it links to Off-Topic.
-+     */
-+    test('messages the team creator once about both default channels', async ({pw}) => {
-+        await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
-+        await pw.skipIfNoLicense();
-+
-+        const {adminClient} = await getAdminClient();
-+        if (!adminClient) {
-+            throw new Error('Admin client not available');
-+        }
-+        const suffix = pw.random.id();
-+        const created: PropertyField[] = [];
-+
-+        try {
-+            await purgeAttributes(adminClient);
-+            const {field, creator, team, offTopic} = await setUpTeamMissingRequiredValue(
-+                pw,
-+                adminClient,
-+                suffix,
-+                created,
-+            );
-+
-+            const {channelsPage} = await pw.testBrowser.login(creator);
-+            await channelsPage.goto(team.name, `@${SYSTEM_BOT_USERNAME}`);
-+
-+            // * One message arrives, naming both channels and the attribute
-+            const message = channelsPage.centerView.postViews.filter({hasText: MESSAGE_LEAD});
-+            await expect(message).toHaveCount(1, {timeout: 15000});
-+            await expect(message).toContainText('Off-Topic');
-+            await expect(message).toContainText('Town Square');
-+            await expect(message).toContainText(field.name);
-+
-+            // * The Off-Topic link points at the channel. It's built from the SiteURL, which in e2e isn't
-+            // the browser's origin, so following it would leave the app.
-+            await expect(message.getByRole('link', {name: 'Off-Topic'})).toHaveAttribute(
-+                'href',
-+                new RegExp(`/${team.name}/channels/${offTopic.name}$`),
-+            );
-+        } finally {
-+            await deleteAttributes(adminClient, created);
-+        }
-+    });
-+
-+    /**
-+     * @objective Verify promoting a member to channel admin of a channel that lacks the value sends that
-+     * member the System bot message for it, and that the member now sees the indicators there.
-+     */
-+    test('messages a member promoted to channel admin of a channel missing the value', async ({pw}) => {
-+        await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
-+        await pw.skipIfNoLicense();
-+
-+        const {adminClient} = await getAdminClient();
-+        if (!adminClient) {
-+            throw new Error('Admin client not available');
-+        }
-+        const suffix = pw.random.id();
-+        const created: PropertyField[] = [];
-+
-+        try {
-+            await purgeAttributes(adminClient);
-+            const {field, creator, member, team, townSquare} = await setUpTeamMissingRequiredValue(
-+                pw,
-+                adminClient,
-+                suffix,
-+                created,
-+            );
-+
-+            // # The creator promotes the plain member in Town Square
-+            const {client: creatorClient} = await pw.makeClient(creator);
-+            await creatorClient.updateChannelMemberSchemeRoles(townSquare.id, member.id, true, true);
-+
-+            // * The promoted member receives the message for Town Square
-+            const {channelsPage} = await pw.testBrowser.login(member);
-+            await channelsPage.goto(team.name, `@${SYSTEM_BOT_USERNAME}`);
-+            const message = channelsPage.centerView.postViews.filter({hasText: MESSAGE_LEAD});
-+            await expect(message).toHaveCoun
-```
-
----
-
-### Incident Patch 3: `cdf96172` (2026-11-24)
-**Commit Message**: [MM-72211] Collect load average, swap, and available memory in macOS Support Packets (#40280)
-
-* [MM-72211] Collect load average, swap, and available memory on macOS
-
-Add darwin implementations of getCPUStats and getMemoryDiagnostics that
-read vm.loadavg, vm.swapusage, and kern.memorystatus_level via sysctl,
-and keep the no-op stubs for other non-Linux platforms.
-
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-* Make macOS memory diagnostics tests tolerate live value changes
-
-Retry the swap comparison against sysctl when swap moves between readings,
-and drop the strict positivity check on available memory.
-
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-* Only compare macOS swap values with sysctl when swap held steady
-
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-* Compute macOS available memory from free and reclaimable pages
-
-kern.memorystatus_level counts active and inactive pages as available, so
-it overstated free memory on loaded Macs and could keep the host memory
-low health check from firing. Sum free, file-backed and purgeable pages
-instead, in kernel page size units, which also drops the second
-hw.memsize read.
-
-Co-authored-by: mattermost-code <[REDACTED
-
-**File**: `server/channels/app/platform/container_limits_darwin.go` (added, +125/-0)
-```diff
-@@ -0,0 +1,125 @@
-+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
-+// See LICENSE.txt for license information.
-+
-+//go:build darwin
-+
-+package platform
-+
-+import (
-+	"bytes"
-+	"encoding/binary"
-+	"errors"
-+	"fmt"
-+
-+	"golang.org/x/sys/unix"
-+)
-+
-+// cgroupV2Info has no fields here: cgroups are only read on Linux.
-+type cgroupV2Info struct{}
-+
-+func getCgroupV2Info() (cgroupV2Info, error) {
-+	return cgroupV2Info{}, nil
++type cancelAfterStartPlugin struct {
++	started      chan struct{}
++	streamClosed chan struct{}
++	done         chan cancelAfterStartResult
 +}
 +
-+// getContainerLimits returns zero values: container limit detection via cgroups is only supported on Linux.
-+func getContainerLimits(cgroupV2Info) (ContainerLimits, error) {
-+	return ContainerLimits{}, nil
++func (p *cancelAfterStartPlugin) ServeHTTP(c *Context, w http.ResponseWriter, r *http.Request) {
++	result := cancelAfterStartResult{}
++	defer func() {
++		result.panicVal = recover()
++		p.done <- result
++	}()
++
++	close(p.started)
++	<-r.Context().Done()
++	result.ctxErr = r.Context().Err()
++	<-p.streamClosed
++
++	header := w.Header()
++	result.header = header
++	header.Set("Content-Type", "application/json")
++	result.headerValue = w.Header().Get("Content-Type")
++	w.WriteHeader(http.StatusInternalServerError)
++	result.writeN, result.writeErr = w.Write([]byte(`{"error":"canceled"}`))
++	if flusher, ok := w.(http.Flusher); ok {
++		flusher.Flush()
++	}
 +}
 +
-+// loadavg mirrors struct loadavg from <sys/resource.h>.
-+type loadavg struct {
-+	Ldavg  [3]uint32
-+	_      uint32
-+	Fscale int64
-+}
-+
-+// xswUsage mirrors struct xsw_usage from <sys/sysctl.h>.
-+type xswUsage struct {
-+	Total     uint64
-+	Avail     uint64
-+	Used      uint64
-+	Pagesize  uint32
-+	Encrypted int32
-+}
-+
-+func getCPUStats(cgroupV2Info) (cpuStats, error) {
-+	var stats cpuStats
-+
-+	raw, err := unix.SysctlRaw("vm.loadavg")
-+	if err != nil {
-+		return stats, fmt.Errorf("failed to get vm.loadavg: %w", err)
++func TestHooksRPCServeHTTPResponseWriterAfterCancellation(t *testing.T) {
++	muxBroker := newTestHooksRPCMuxBroker()
++	handler := &cancelAfterStartPlugin{
++		started:      make(chan struct{}),
++		streamClosed: make(chan struct{}),
++		done:         make(chan cancelAfterStartResult, 1),
 +	}
-+	loads, err := decodeLoadAvg(raw)
-+	if err != nil {
-+		return stats, err
++
++	serverConnection, clientConnection := net.Pipe()
++	server := rpc.NewServer()
++	require.NoError(t, server.RegisterName("Plugin", &hooksRPCServer{
++		impl:      handler,
++		muxBroker: muxBroker,
++	}))
++	go server.ServeConn(serverConnection)
++
++	client := rpc.NewClient(clientConnection)
++	defer client.Close()
++	hooks := &hooksRPCClient{
++		client:      client,
++		log:         mlog.CreateConsoleTestLogger(t),
++		muxBroker:   muxBroker,
++		contextHTTP: true,
 +	}
-+	stats.LoadAverage1m = &loads[0]
-+	stats.LoadAverage5m = &loads[1]
-+	stats.LoadAverage15m = &loads[2]
++	hooks.implemented[ServeHTTPID] = true
 +
-+	return stats, nil
-+}
-+
-+func decodeLoadAvg(raw []byte) ([3]float64, error) {
-+	var (
-+		avg   loadavg
-+		loads [3]float64
-+	)
-+	if err := binary.Read(bytes.NewReader(raw), binary.NativeEndian, &avg); err != nil {
-+		return loads, fmt.Errorf("decode vm.loadavg: %w", err)
-+	}
-+	if avg.Fscale <= 0 {
-+		return loads, errors.New("vm.loadavg has a non-positive fscale")
-+	}
-+	for i, load := range avg.Ldavg {
-+		loads[i] = float64(load) / float64(avg.Fscale)
-+	}
-+	return loads, nil
-+}
-+
-+var availablePageSysctls = []string{"vm.page_free_count", "vm.page_pageable_external_count", "vm.page_purgeable_count"}
-+
-+func getMemoryDiagnostics(cgroupV2Info) (memoryDiagnostics, error) {
-+	var diagnostics memoryDiagnostics
-+
-+	raw, err := unix.SysctlRaw("vm.swapusage")
-+	if err != nil {
-+		return diagnostics, fmt.Errorf("failed to get vm.swapusage: %w", err)
-+	}
-+	swap, err := decodeSwapUsage(raw)
-+	if err != nil {
-+		return diagnostics, err
-+	}
-+	diagnostics.SwapTotalMB = new(swap.Total / (1024 * 1024))
-+	diagnostics.SwapUsedMB = new(swap.Used / (1024 * 1024))
-+
-+	// Page counts are in kernel pages, which can differ from this process's page size under Rosetta.
-+	pageSize, err := unix.SysctlUint32("vm.pagesize")
-+	if err != nil {
-+		return diagnostics, fmt.Errorf("failed to get vm.pagesize: %w", err)
-+	}
-+	// Free pages plus what Activity Monitor calls cached files: file-backed and purgeable pages,
-+	// which the kernel can reclaim without swapping.
-+	var availablePages uint64
-+	for _, name := range availablePageSysctls {
-+		pages, err := unix.SysctlUint32(name)
-+		if err != nil {
-+			return diagnostics, fmt.Errorf("failed to get %s: %w", name, err)
-+		}
-+		availablePages += uint64(pages)
-+	}
-+	diagnostics.AvailableMemoryMB = new(availablePages * uint64(pageSize) / (1024 * 1024))
-+
-+	return diagnostics, nil
-+}
-+
-+func decodeSwapUsage(raw []byte) (xswUsage, error) {
-+	var usage xswUsage
-+	if err := binary.Read(bytes.NewReader(raw), binary.NativeEndian, &usage); err != nil {
-+		return usage, fmt.Errorf("decode vm.swapusage: %w", err)
-+	}
-+	if usage.Used > usage.Total {
-+		return usage, errors.New("vm.swapusage used exceeds total")
-+	}
-+	return usage, nil
-+}
-```
-
-**File**: `server/channels/app/platform/container_limits_darwin_test.go` (added, +204/-0)
-```diff
-@@ -0,0 +1,204 @@
-+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
-+// See LICENSE.txt for license information.
-+
-+//go:build darwin
-+
-+package platform
-+
-+import (
-+	"encoding/binary"
-+	"math"
-+	"os/exec"
-+	"regexp"
-+	"strconv"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// rawLoadAvg lays out struct loadavg as the C ABI does: ldavg at offsets 0, 4, 8 and fscale at 16.
-+func rawLoadAvg(ldavg [3]uint32, fscale int64) []byte {
-+	raw := make([]byte, 24)
-+	for i, load := range ldavg {
-+		binary.NativeEndian.PutUint32(raw[i*4:], load)
-+	}
-+	binary.NativeEndian.PutUint64(raw[16:], uint64(fscale))
-+	return raw
-+}
-+
-+// rawSwapUsage lays out struct xsw_usage as the C ABI does: total, avail and used at offsets 0, 8 and 16.
-+func rawSwapUsage(total, avail, used uint64) []byte {
-+	raw := make([]byte, 32)
-+	binary.NativeEndian.PutUint64(raw[0:], total)
-+	binary.NativeEndian.PutUint64(raw[8:], avail)
-+	binary.NativeEndian.PutUint64(raw[16:], used)
-+	binary.NativeEndian.PutUint32(raw[24:], 16384)
-+	return raw
-+}
-+
-+func sysctlOutput(t *testing.T, names ...string) string {
-+	t.Helper()
-+	out, err := exec.Command("sysctl", append([]string{"-n"}, names...)...).Output()
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	request, err := http.NewRequestWithContext(ctx, http.MethodGet, "/plugin/path", nil)
 +	require.NoError(t, err)
-+	return strings.TrimSpace(string(out))
-+}
 +
-+// sysctlLoadAvg parses output like "{ 1.23 1.45 1.67 }".
-+func sysctlLoadAvg(t *testing.T) [3]float64 {
-+	t.Helper()
-+	fields := strings.Fields(strings.Trim(sysctlOutput(t, "vm.loadavg"), "{} "))
-+	require.Len(t, fields, 3)
-+	var loads [3]float64
-+	for i, field := range fields {
-+		var err error
-+		loads[i], err = strconv.ParseFloat(field, 64)
-+		require.NoError(t, err)
++	serveHTTPDone := make(chan struct{})
++	go func() {
++		hooks.ServeHTTP(&Context{}, httptest.NewRecorder(), request)
++		close(serveHTTPDone)
++	}()
++
++	select {
++	case <-handler.started:
++	case <-time.After(rpcTestTimeout):
++		require.FailNow(t, "plugin ServeHTTP did not start")
 +	}
-+	return loads
-+}
 +
-+var swapUsagePattern = regexp.MustCompile(`total = ([\d.]+)M\s+used = ([\d.]+)M`)
-+
-+// sysctlSwapUsageMB parses output like "total = 2048.00M  used = 1024.50M  free = 1023.50M  (encrypted)".
-+func sysctlSwapUsageMB(t *testing.T) (total, used float64) {
-+	t.Helper()
-+	matches := swapUsagePattern.FindStringSubmatch(sysctlOutput(t, "vm.swapusage"))
-+	require.Len(t, matches, 3)
-+	total, err := strconv.ParseFloat(matches[1], 64)
-+	require.NoError(t, err)
-+	used, err = strconv.ParseFloat(matches[2], 64)
-+	require.NoError(t, err)
-+	return total, used
-+}
-+
-+func sysctlAvailableMemoryMB(t *testing.T) float64 {
-+	t.Helper()
-+	values := strings.Fields(sysctlOutput(t, append([]string{"vm.pagesize"}, availablePageSysctls...)...))
-+	require.Len(t, values, 1+len(availablePageSysctls))
-+	pageSize, err := strconv.ParseUint(values[0], 10, 64)
-+	require.NoError(t, err)
-+	var pages uint64
-+	for _, value := range values[1:] {
-+		count, err := strconv.ParseUint(value, 10, 64)
-+		require.NoError(t, err)
-+		pages += count
++	cancel()
++	select {
++	case <-serveHTTPDone:
++	case <-time.After(rpcTestTimeout):
++		require.FailNow(t, "ServeHTTP did not return after cancellation")
 +	}
-+	return float64(pages*pageSize) / (1024 * 1024)
++	close(handler.streamClosed)
++
++	var result cancelAfterStartResult
++	select {
++	case result = <-handler.done:
++	case <-time.After(rpcTestTimeout):
++		require.FailNow(t, "plugin ServeHTTP did not finish after cancellation")
++	}
++
++	require.ErrorIs(t, result.ctxErr, context.Canceled)
++	require.Nil(t, result.panicVal, "response writer panicked after cancellation")
++	require.NotNil(t, result.header)
++	require.Equal(t, "application/json", result.headerValue)
++	require.Zero(t, result.writeN)
++	require.Error(t, result.writeErr)
 +}
-+
-+// assertBetweenReads checks got against values read before and after it, since live values can change in between.
-+func assertBetweenReads(t *testing.T, before, after, got, tolerance float64, name string) {
-+	t.Helper()
-+	assert.GreaterOrEqual(t, got, min(before, after)-tolerance, name)
-+	assert.LessOrEqual(t, got, max(before, after)+tolerance, name)
-+}
-+
-+func TestDecodeLoadAvg(t *testing.T) {
-+	t.Run("divides each load by fscale", func(t *testing.T) {
-+		loads, err := decodeLoadAvg(rawLoadAvg([3]uint32{4096, 1024, 512}, 2048))
-+		require.NoError(t, err)
-+		assert.Equal(t, [3]float64{2, 0.5, 0.25}, loads)
-+	})
-+
-+	t.Run("rejects zero fscale", func(t *testing.T) {
-+		_, err := decodeLoadAvg(rawLoadAvg([3]uint32{1, 2, 3}, 0))
-+		require.Error(t, err)
-+	})
-+
-+	t.Run("rejects truncated input", func(t *testing.T) {
-+		_, err := decodeLoadAvg(rawLoadAvg([3]uint32{1, 2, 3}, 2048)[:16])
-+		require.Error(t, err)
-+	})
-+}
-+
-+func TestDecodeSwapUsage(t *testing.T) {
-+	t.Run("decodes total and used", func(t *testing.T) {
-+		usage, err := decodeSwapUsage(rawSwapUsage(3<<30, 2<<30, 1<<30))
-+		require.NoError(t, err)
-+		assert.Equal(t, uint64(3<<30), usage.Total)
-+		assert.Equal(t, uint64(2<<30), usage.Avail)
-+		assert.Equal(t, uint64(1<<30), usage.Used)
-+	})
-+
-+	t.Run("rejects used greater than total", func(t *testing.T) {
-+		_, err := decodeSwapUsage(rawSwapUsage(1, 0, 2))
-+		require.Error(t, err)
-+	})
-+
-+	t.Run("rejects truncated input", func(t *testing.T) {
-+		_, err := decodeSwapUsage(rawSwapUsage(3, 2, 1)[:20])
-+		require.Error(t, err)
-+	})
-+}
-+
-+func TestGetCPUStats(t *testing.T) {
-+	before := sysctlLoadAvg(t)
-+	stats, err := getCPUStats(cgroupV2Info{})
-+	after := sysctlLoadAvg(t)
-+	require.NoError(t, err)
-+	require.NotNil(t, stats.LoadAverage1m)
-+	require.NotNil(t, stats.LoadAverage5m)
-+	require.NotNil(t, stats.LoadAverage15m)
-+	assert.Nil(t, stats.ContainerCPUPeriods)
-+	assert.Nil(t, stats.ContainerCPUThrottledPeriods)
-+	assert.Nil(t, stats.ContainerCPUThrottledSeconds)
-+
-+	// sysctl prints two decimals.
-+	for i, got := range []float64{*stats.LoadAverage1m, *stats.LoadAverage5m, *stats.LoadAverage15m} {
-+		assertBetweenReads(t, before[i], after[i], got, 0.01, "lo
 ```
 
-**File**: `server/channels/app/platform/container_limits_other.go` (modified, +1/-1)
+**File**: `server/public/plugin/http.go` (modified, +6/-3)
 ```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
- // See LICENSE.txt for license information.
+@@ -51,6 +51,9 @@ func (w *httpResponseWriterRPCServer) WriteHeader(args int, reply *struct{}) err
  
--//go:build !linux
-+//go:build !linux && !darwin
- 
- package platform
- 
-```
-
-**File**: `server/channels/app/platform/container_limits_other_test.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
- // See LICENSE.txt for license information.
- 
--//go:build !linux
-+//go:build !linux && !darwin
- 
- package platform
- 
-```
-
-**File**: `server/channels/app/platform/support_packet.go` (modified, +6/-6)
-```diff
-@@ -46,17 +46,17 @@ var diagnosticsYAMLComments = yaml.CommentMap{
- 	"$.server.os":                              {yaml.HeadComment(" Machine")},
- 	"$.server.cpu_cores":                       {yaml.HeadComment(" Capacity (hardware → effective quota)"), yaml.LineComment(" logical CPUs visible to the OS")},
- 	"$.server.total_memory_mb":                 {yaml.LineComment(" host/VM total RAM; may exceed container limit")},
--	"$.server.available_memory_mb":             {yaml.LineComment(" host/VM MemAvailable from /proc/meminfo; Linux only")},
--	"$.server.swap_total_mb":                   {yaml.LineComment(" host/VM total swap; Linux only")},
--	"$.server.swap_used_mb":                    {yaml.LineComment(" host/VM used swap; Linux only")},
-+	"$.server.available_memory_mb":             {yaml.LineComment(" host/VM MemAvailable from /proc/meminfo on Linux; free plus cached file and purgeable pages on macOS")},
-+	"$.server.swap_total_mb":                   {yaml.LineComment(" host/VM total swap; Linux and macOS")},
-+	"$.server.swap_used_mb":                    {yaml.LineComment(" host/VM used swap; Linux and macOS")},
- 	"$.server.container_cpu_limit":             {yaml.LineComment(" cgroup v2 CPU quota in CPUs; Linux only, omitted if no limit set")},
- 	"$.server.container_memory_limit_mb":       {yaml.LineComment(" cgroup v2 memory quota in MB; Linux only, omitted if no limit set")},
- 	"$.server.container_memory_usage_mb":       {yaml.LineComment(" cgroup v2 memory.current in MB, including page cache; Linux only")},
- 	"$.server.container_memory_working_set_mb": {yaml.LineComment(" cgroup v2 memory.current minus inactive file cache in MB; Linux only")},
- 	"$.server.container_oom_kills":             {yaml.LineComment(" cgroup v2 OOM kills since the cgroup was created; Linux only")},
--	"$.server.load_average_1m":                 {yaml.LineComment(" host-wide runnable and uninterruptible tasks averaged over 1 minute; Linux only")},
--	"$.server.load_average_5m":                 {yaml.LineComment(" host-wide runnable and uninterruptible tasks averaged over 5 minutes; Linux only")},
--	"$.server.load_average_15m":                {yaml.LineComment(" host-wide runnable and uninterruptible tasks averaged over 15 minutes; Linux only")},
-+	"$.server.load_average_1m":                 {yaml.LineComment(" host-wide runnable (and on Linux, uninterruptible) tasks averaged over 1 minute; Linux and macOS")},
-+	"$.server.load_average_5m":                 {yaml.LineComment(" host-wide runnable (and on Linux, uninterruptible) tasks averaged over 5 minutes; Linux and macOS")},
-+	"$.server.load_average_15m":                {yaml.LineComment(" host-wide runnable (and on Linux, uninterruptible) tasks averaged over 15 minutes; Linux and macOS")},
- 	"$.server.container_cpu_periods":           {yaml.LineComment(" cgroup v2 CPU scheduling periods since the cgroup was created; Linux only")},
- 	"$.server.container_cpu_throttled_periods": {yaml.LineComment(" throttled periods divided by total periods is the CPU throttling ratio")},
- 	"$.server.container_cpu_throttled_seconds": {yaml.LineComment(" total cgroup v2 CPU throttling time since the cgroup was created")},
-```
-
-**File**: `server/channels/app/platform/support_packet_test.go` (modified, +7/-1)
-```diff
-@@ -303,14 +303,20 @@ func TestGetSupportPacketDiagnostics(t *testing.T) {
- 		require.NotNil(t, d.Server.GoMaxProcs)
- 		assert.Positive(t, *d.Server.GoMaxProcs)
- 		assert.Equal(t, d.Server.ContainerCPUPeriods == nil, d.Server.ContainerCPUThrottledPeriods == nil)
--		if runtime.GOOS == "linux" {
-+		if runtime.GOOS == "linux" || runtime.GOOS == "darwin" {
- 			require.NotNil(t, d.Server.LoadAverage1m)
- 			require.NotNil(t, d.Server.LoadAverage5m)
- 			require.NotNil(t, d.Server.LoadAverage15m)
-+			require.NotNil(t, d.Server.SwapTotalMB)
-+			require.NotNil(t, d.Server.SwapUsedMB)
-+			require.NotNil(t, d.Server.AvailableMemoryMB)
- 		} else {
- 			assert.Nil(t, d.Server.LoadAverage1m)
- 			assert.Nil(t, d.Server.LoadAverage5m)
- 			assert.Nil(t, d.Server.LoadAverage15m)
-+			assert.Nil(t, d.Server.SwapTotalMB)
-+			assert.Nil(t, d.Server.SwapUsedMB)
-+			assert.Nil(t, d.Server.AvailableMemoryMB)
+ func (w *httpResponseWriterRPCServer) SyncHeader(args http.Header, reply *struct{}) error {
+ 	dest := w.w.Header()
++	if dest == nil {
++		return nil
++	}
+ 	for k := range dest {
+ 		if _, ok := args[k]; !ok {
+ 			delete(dest, k)
+@@ -82,7 +85,7 @@ func (w *httpResponseWriterRPCClient) Header() http.Header {
+ 	if w.header == nil {
+ 		// The host closes the stream when the request is canceled. Handlers must still get a
+ 		// writable map, as net/http guarantees, so they don't panic on Set.
+-		if err := w.client.Call("Plugin.Header", struct{}{}, &w.header); err != nil || w.header == nil {
++		if err := w.client.Call("Plugin.Header", struct{}{}, &w.header); err != nil {
+ 			w.header = make(http.Header)
  		}
- 		if runtime.GOOS == "linux" || runtime.GOOS == "darwin" {
- 			require.NotNil(t, d.Server.TotalMemoryMB)
+ 	}
+@@ -103,13 +106,13 @@ func (w *httpResponseWriterRPCClient) WriteHeader(statusCode int) {
+ 	if err := w.client.Call("Plugin.SyncHeader", w.header, nil); err != nil {
+ 		return
+ 	}
+-	w.client.Call("Plugin.WriteHeader", statusCode, nil)
++	_ = w.client.Call("Plugin.WriteHeader", statusCode, nil)
+ }
+ 
+ // Flush implements http.Flusher interface
+ func (w *httpResponseWriterRPCClient) Flush() {
+ 	// Best-effort flush - ignore errors per HTTP spec
+-	w.client.Call("Plugin.Flush", struct{}{}, nil)
++	_ = w.client.Call("Plugin.Flush", struct{}{}, nil)
+ }
+ 
+ func (w *httpResponseWriterRPCClient) Close() error {
 ```
 
-**File**: `server/channels/app/platform/testdata/support_packet/diagnostics.yaml` (modified, +6/-6)
+**File**: `server/public/plugin/http_test.go` (modified, +79/-0)
 ```diff
-@@ -18,17 +18,17 @@ server:
-   # Capacity (hardware → effective quota)
-   cpu_cores: 8 # logical CPUs visible to the OS
-   total_memory_mb: 32768 # host/VM total RAM; may exceed container limit
--  available_memory_mb: 24576 # host/VM MemAvailable from /proc/meminfo; Linux only
--  swap_total_mb: 4096 # host/VM total swap; Linux only
--  swap_used_mb: 1024 # host/VM used swap; Linux only
-+  available_memory_mb: 24576 # host/VM MemAvailable from /proc/meminfo on Linux; free plus cached file and purgeable pages on macOS
-+  swap_total_mb: 4096 # host/VM total swap; Linux and macOS
-+  swap_used_mb: 1024 # host/VM used swap; Linux and macOS
-   container_cpu_limit: 6.5 # cgroup v2 CPU quota in CPUs; Linux only, omitted if no limit set
-   container_memory_limit_mb: 16384 # cgroup v2 memory quota in MB; Linux only, omitted if no limit set
-   container_memory_usage_mb: 12288 # cgroup v2 memory.current in MB, including page cache; Linux only
-   container_memory_working_set_mb: 10240 # cgroup v2 memory.current minus inactive file cache in MB; Linux only
-   container_oom_kills: 2 # cgroup v2 OOM kills since the cgroup was created; Linux only
--  load_average_1m: 1.25 # host-wide runnable and uninterruptible tasks averaged over 1 minute; Linux only
--  load_average_5m: 1.5 # host-wide runnable and uninterruptible tasks averaged over 5 minutes; Linux only
--  load_average_15m: 2.75 # host-wide runnable and uninterruptible tasks averaged over 15 minutes; Linux only
-+  load_average_1m: 1.25 # host-wide runnable (and on Linux, uninterruptible) tasks averaged over 1 minute; Linux and macOS
-+  load_average_5m: 1.5 # host-wide runnable (and on Linux, uninterruptible) tasks averaged over 5 minutes; Linux and macOS
-+  load_average_15m: 2.75 # host-wide runnable (and on Linux, uninterruptible) tasks averaged over 15 minutes; Linux and macOS
-   container_cpu_periods: 10000 # cgroup v2 CPU scheduling periods since the cgroup was created; Linux only
-   container_cpu_throttled_periods: 1250 # throttled periods divided by total periods is the CPU throttling ratio
-   container_cpu_throttled_seconds: 42.5 # total cgroup v2 CPU throttling time since the cgroup was created
+@@ -4,8 +4,10 @@
+ package plugin
+ 
+ import (
++	"net"
+ 	"net/http"
+ 	"net/http/httptest"
++	"net/rpc"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
+@@ -38,3 +40,80 @@ func TestFlushGracefulDegradation(t *testing.T) {
+ 		assert.NoError(t, err)
+ 	})
+ }
++
++type nilHeaderResponseWriter struct{}
++
++func (w *nilHeaderResponseWriter) Header() http.Header {
++	return nil
++}
++
++func (w *nilHeaderResponseWriter) Write(p []byte) (int, error) {
++	return len(p), nil
++}
++
++func (w *nilHeaderResponseWriter) WriteHeader(statusCode int) {}
++
++func TestHTTPResponseWriterRPCClientClosedStream(t *testing.T) {
++	t.Run("Header never returns nil and subsequent calls do not panic on closed stream", func(t *testing.T) {
++		serverConn, clientConn := net.Pipe()
++		require.NoError(t, serverConn.Close())
++
++		w := connectHTTPResponseWriter(clientConn)
++		defer w.Close()
++
++		var h http.Header
++		require.NotPanics(t, func() {
++			h = w.Header()
++			h.Set("Content-Type", "application/json")
++			w.WriteHeader(http.StatusInternalServerError)
++			w.Flush()
++		})
++		require.NotNil(t, h)
++		require.Equal(t, "application/json", w.Header().Get("Content-Type"))
++
++		n, err := w.Write([]byte("body"))
++		require.Zero(t, n)
++		require.Error(t, err)
++	})
++
++	t.Run("Write, WriteHeader, and Flush do not panic on closed stream without prior Header call", func(t *testing.T) {
++		serverConn, clientConn := net.Pipe()
++		require.NoError(t, serverConn.Close())
++
++		w := connectHTTPResponseWriter(clientConn)
++		defer w.Close()
++
++		require.NotPanics(t, func() {
++			w.WriteHeader(http.StatusInternalServerError)
++			w.Flush()
++		})
++
++		n, err := w.Write([]byte("body"))
++		require.Zero(t, n)
++		require.Error(t, err)
++	})
++
++	t.Run("Header returns non-nil map when remote returns nil header", func(t *testing.T) {
++		serverConn, clientConn := net.Pipe()
++		rpcServer := rpc.NewServer()
++		require.NoError(t, rpcServer.RegisterName("Plugin", &httpResponseWriterRPCServer{
++			w: &nilHeaderResponseWriter{},
++		}))
++		go rpcServer.ServeConn(serverConn)
++
++		w := connectHTTPResponseWriter(clientConn)
++		defer w.Close()
++
++		var h http.Header
++		require.NotPanics(t, func() {
++			h = w.Header()
++			h.Set("X-Test", "1")
++			w.WriteHeader(http.StatusOK)
++			_, err := w.Write([]byte("ok"))
++			assert.NoError(t, err)
++			w.Flush()
++		})
++		require.NotNil(t, h)
++		require.Equal(t, "1", w.Header().Get("X-Test"))
++	})
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40307** (2026-11-24): Automated cherry pick of #40293 (@mattermost-build)
-- **PR #40306** (2026-11-24): Automated cherry pick of #39259 (@mattermost-code)
-- **PR #40305** (2026-11-24): E2E/Playwright: seed Department in edit_policies_rules on upgraded servers (@cursor[bot])
-- **PR #40298** (2026-11-24): Automated cherry pick of #40178 (@mattermost-build)
-- **PR #40293** (2026-11-24): [MM-71203] Update prepackaged Calls to v1.12.7 (@bgardner8008)
-- **PR #40290** (closed): Add GetPublicChannelsNotMemberForTeam plugin API (@jwilander)
+- **PR #40432** (2026-11-27): Fix config change checker description handling (@esarafianou)
+- **PR #40430** (2026-11-27): drip: go 1.27: promoted struct literal fields in healthcheck rules (MM-70633) (@cursor[bot])
+- **PR #40429** (2026-11-27): Update latest patch version to 11.11.6 (@unified-ci-app[bot])
+- **PR #40428** (2026-11-27): Add dot release docs for server v11.11.5 (@amyblais)
+- **PR #40426** (2026-11-27): Cloud Agent: refresh environment and add an opt-in Mattermost + core plugins super environment (@nickmisasi)
+- **PR #40425** (2026-11-27): drip: AppError -> error: incoming and outgoing webhooks (@cursor[bot])
 
 ---
 
@@ -3331,35 +2460,74 @@ Co-authored-by: mattermost-code <[REDACTED
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(e2e): wait for late FIPS images, retry rate-limited lane status publication, 
+## X. config change checker description handling
 
 **RULE**:
-When implementing operations in `.github/e2e-tests-workflows.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/check_config_changes_ci.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1d2e89e`: ci(e2e): wait for late FIPS images, retry rate-limited lane status publication, and fix rolling-upgrade lanes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa9fe426`: config change checker description handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/e2e-tests-workflows.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/check_config_changes_ci.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-├── server-image-check.yml                 # Gate: one edition's server image is on Docker Hub (not part of E2E)
-Before any of this, each orchestrator runs `server-image-check.yml` once per edition it tests, as the jobs `server-image-enterprise` and `server-image-fips`, and every lane of an edition `needs` that edition's job (rolling-upgrade lanes through their Playwright lane). See [Server image check](#server-image-check).
+import base64
+import binascii
+import json
+    _comparison_base.cache_clear()
+@lru_cache(maxsize=1)
 
-- **No image wait in the templates.** The templates assume the server image exists; the orchestrators check it first (see [Server image check](#server-image-check)).
-There is deliberately no `testcontainers:down` first — the runner is fresh, so `upgrade-from`'s clean-slate guard has nothing to trip over. `PW_TESTCONTAINERS_REUSE=true` is what lets `upgrade-to` adopt the stack, survive the swap, and keep every per-spec dispatch on the same upgraded server. `TESTCONTAINERS_RYUK_DISABLED=true` keeps the swapped-in server, which is not started with `withReuse()`, from being reaped when `upgrade-to` exits. Step 2 is skipped when the harness fails; that worker then never reports, the run closes short of `total-reports-expected`, and the version's context goes red.
+# The checker's lines go inside the release-note fence, where an HTML comment
+# would render as text and end up in the changelog. Instead, a hidden ledger
+# comment after the fence records which lines the checker wrote and what the
+# fence held before, so a later run removes exactly those lines and leaves
+# human-written notes alone.
+_LEDGER_PREFIX = "<!-- config-change-checker: "
+_LEDGER_RE = re.compile(r"\n?" + re.escape(_LEDGER_PREFIX) + r"([A-Za-z0-9+/=]*) -->")
+
+# Blocks written by the first marker-based version of this script, which put
+# the markers inside the fence. Still removed so open PRs don't get duplicates.
+_LEGACY_START = "<!-- config-change-checker:start -->"
+_LEGACY_END = "<!-- config-change-checker:end -->"
+_LEGACY_BLOCK_RE = re.compile(
+    re.escape(_LEGACY_START) + r"\n.*?" + re.escape(_LEGACY_END) + r"\n?",
+_FENCE_RE = re.compile(r"(```release-note)(.*?)(```)", re.DOTALL | re.IGNORECASE)
+_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+
+_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)?\s*$", re.IGNORECASE)
+def _release_note_fence(body: str) -> Optional[re.M
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-There is deliberately no `testcontainers:down` first — the runner is fresh, so `upgrade-from`'s clean-slate guard has nothing to trip over. `PW_TESTCONTAINERS_REUSE=true` is what lets `upgrade-to` adopt the stack, survive the swap, and keep every per-spec dispatch on the same upgraded server. Step 2 is skipped when the harness fails; that worker then never reports, the run closes short of `total-reports-expected`, and the version's context goes red.
+ 
+# Only explicitly marked content belongs to the checker. Unmarked legacy
+# entries cannot safely be distinguished from human-written release notes.
+_GENERATED_START = "<!-- config-change-checker:start -->"
+_GENERATED_END = "<!-- config-change-checker:end -->"
+_GENERATED_RE = re.compile(
+    re.escape(_GENERATED_START) + r"\n.*?" + re.escape(_GENERATED_END) + r"\n?",
+_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)\s*$", re.IGNORECASE)
+    """Remove only marked generated entries, restoring an empty fence to NONE."""
+    cleaned = _GENERATED_RE.sub("", body or "")
+    def restore_placeholder(match: re.Match) -> str:
+        # Cleanup must leave NONE when the last generated entry is removed:
+        # changelog tooling treats an empty fence as a missing release note.
+        if not match.group(2).strip():
+            return match.group(1) + "\nNONE\n" + match.group(3)
+        return match.group(0)
+    return re.sub(
+        r"(```release-note)(.*?)(```)", restore_placeholder, cleaned,
+        flags=re.DOTALL | re.IGNORECASE,
+    ).rstrip()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1d2e89e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa9fe426` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

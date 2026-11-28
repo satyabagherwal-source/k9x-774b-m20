@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T23:01:15.644Z",
+  "last_updated": "2026-11-28T23:10:14.891Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3636,14 +3636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mattermost-mattermost",
-      "content_hash": "4f91b632c15aa7ed48ad4e41b37a8bb036f436eee55f1d02129c1e6664537f72",
-      "verified_at": "2026-11-26T16:58:23.745Z",
+      "content_hash": "a85c72ed0498e522998285b6a1aa6ed6858b44539c1bfa3de3d6a5498d169f2d",
+      "verified_at": "2026-11-28T23:10:14.891Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:58:23.745Z"
+      "last_updated": "2026-11-28T23:10:14.891Z"
     },
     "chaos-mesh/chaos-mesh": {
       "repository": "chaos-mesh/chaos-mesh",
@@ -16026,14 +16026,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huggingfacebio-carbon-x",
-      "content_hash": "4b01d1f0205442f13cbb3b00fff18e1143ddcd00ebd15846a7ed2861faf70194",
-      "verified_at": "2026-11-25T08:56:04.285Z",
+      "content_hash": "2e101c5801a38426d2437bc991d3ba9ed32d3d26e0e48714009bd85224b1a08c",
+      "verified_at": "2026-11-28T23:10:07.354Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T08:56:04.285Z"
+      "last_updated": "2026-11-28T23:10:07.354Z"
     },
     "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF": {
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",

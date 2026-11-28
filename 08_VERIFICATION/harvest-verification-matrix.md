@@ -14173,3 +14173,5 @@
 | `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T22:47:55.671Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CE212697` [Domain H] | Yes (`1b8a377f...`) |
 | `CYCLE-20261128-KZT1` | `2026-11-28T23:01:12.901Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | Yes (`44b5919d...`) |
 | `CYCLE-20261128-L1WR` | `2026-11-28T23:01:15.627Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11168` | Yes (`bb525a41...`) |
+| `CYCLE-20261128-WG6L` | `2026-11-28T23:10:07.341Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | Yes (`2e101c58...`) |
+| `CYCLE-20261128-WLZX` | `2026-11-28T23:10:14.877Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11169` | Yes (`a85c72ed...`) |

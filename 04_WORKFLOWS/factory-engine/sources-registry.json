@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-28T23:01:24.378Z",
-    "lastVerified": "2026-11-28T23:01:24.378Z",
+    "lastChecked": "2026-11-28T23:10:18.566Z",
+    "lastVerified": "2026-11-28T23:10:18.566Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -199,8 +199,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T22:26:52.439Z",
-    "lastVerified": "2026-11-28T22:26:52.439Z",
+    "lastChecked": "2026-11-28T23:10:18.554Z",
+    "lastVerified": "2026-11-28T23:10:18.554Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1059,14 +1059,14 @@
     "officialUrl": "https://github.com/mattermost/mattermost",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-26T16:58:22.505Z",
-    "lastVerified": "2026-11-26T16:58:22.505Z",
+    "lastChecked": "2026-11-28T23:10:13.496Z",
+    "lastVerified": "2026-11-28T23:10:13.496Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "4f91b632c15aa7ed48ad4e41b37a8bb036f436eee55f1d02129c1e6664537f72",
+    "contentHash": "a85c72ed0498e522998285b6a1aa6ed6858b44539c1bfa3de3d6a5498d169f2d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1617,9 +1617,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-11-28T18:27:36.829Z",
+    "lastChecked": "2026-11-28T23:10:13.549Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-11-28T18:27:36.829Z"
+    "lastVerified": "2026-11-28T23:10:13.549Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -3443,9 +3443,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-11-28T01:10:00.464Z",
+    "lastChecked": "2026-11-28T23:10:11.055Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-11-28T01:10:00.464Z"
+    "lastVerified": "2026-11-28T23:10:11.055Z"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -3694,9 +3694,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-11-27T19:35:31.013Z",
+    "lastChecked": "2026-11-28T23:10:03.627Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-11-27T19:35:31.013Z"
+    "lastVerified": "2026-11-28T23:10:03.627Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -6211,8 +6211,8 @@
     "officialUrl": "https://github.com/citusdata/citus",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-11-27T23:48:45.974Z",
-    "lastVerified": "2026-11-27T23:48:45.974Z",
+    "lastChecked": "2026-11-28T23:10:16.419Z",
+    "lastVerified": "2026-11-28T23:10:16.419Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-citusdata-citus",
@@ -13504,12 +13504,12 @@
     "officialUrl": "https://huggingface.co/HuggingFaceBio/Carbon-X",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T08:56:03.716Z",
-    "lastVerified": "2026-11-25T08:56:03.716Z",
+    "lastChecked": "2026-11-28T23:10:06.531Z",
+    "lastVerified": "2026-11-28T23:10:06.531Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-huggingfacebio-carbon-x",
-    "contentHash": "4b01d1f0205442f13cbb3b00fff18e1143ddcd00ebd15846a7ed2861faf70194",
+    "contentHash": "2e101c5801a38426d2437bc991d3ba9ed32d3d26e0e48714009bd85224b1a08c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

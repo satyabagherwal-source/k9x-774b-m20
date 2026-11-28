@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T23:01:27.923Z",
+  "last_updated": "2026-11-28T23:10:21.698Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27331,
+  "total_items": 27333,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e56c5d03a2b3e1e8b33541c6293c941d23719c0b7d61bbdf695c516f36ddb62",
+      "content_hash": "fa8131bc57f400df0b029cd68689eba036fbc852ec9dfcab0190e81687bcdde4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T19:36:09.841Z"
+      "persisted_at": "2026-11-28T23:10:21.465Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc1172a0eef1bacf3b7357fdd664affe7ea606978693d946f799a6cbd374fa3b",
+      "content_hash": "ecb242a33e704b997e9293c134f485f2e1a8388a80f9e01cec3827ae8de49eab",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T19:36:10.057Z"
+      "persisted_at": "2026-11-28T23:10:21.698Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -212727,8 +212727,8 @@
       "slug": "mattermost-mattermost",
       "platform": "github",
       "source_url": "https://github.com/mattermost/mattermost",
-      "source_version": "fa151da3",
-      "content_hash": "4f91b632c15aa7ed48ad4e41b37a8bb036f436eee55f1d02129c1e6664537f72",
+      "source_version": "bb899772",
+      "content_hash": "a85c72ed0498e522998285b6a1aa6ed6858b44539c1bfa3de3d6a5498d169f2d",
       "dossier_path": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "promoted_rules": [
@@ -212756,6 +212756,11 @@
           "number": 10730,
           "title": "[MM-72029] Move Enable Security Alerts to Site Configuration > Notices as Check",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11169,
+          "title": "config change checker description handling",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212763,7 +212768,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:58:23.465Z",
+      "verified_at": "2026-11-28T23:10:14.537Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212829,10 +212834,10 @@
       "relative_path": "08_VERIFICATION/mattermost-mattermost-verification-protocol-empirical-defect-shield-for-mattermo.md",
       "title": "Verification Protocol: Empirical Defect Shield for mattermost/mattermost",
       "repository": "mattermost/mattermost",
-      "source_version": "fa151da3",
-      "content_hash": "683dec0bba3dbb3967cd7ed6d7f091de57a7768a84ddfa96dbd5035df8e72e35",
+      "source_version": "bb899772",
+      "content_hash": "2f87b440483456b2de183a0b7ca60f14c3587a3cc0058cc393cf1d629ca972d8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:58:24.384Z"
+      "persisted_at": "2026-11-28T23:10:15.744Z"
     },
     "learn-github-juicedata-juicefs": {
       "learning_id": "learn-github-juicedata-juicefs",
@@ -213173,9 +213178,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mattermost-mattermost-learnings",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "cecbeb3fcb5a660cd537fb5e3d5dac634b169d8501feab0cfe8d5b669af0a496",
+      "content_hash": "ac98eb83958b25dc4fe4feab0047566e8ce1070eb4d6b34ad14fc8bf574ecd2e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:58:36.808Z"
+      "persisted_at": "2026-11-28T23:10:20.578Z"
     },
     "learn-github-embassy-rs-embassy": {
       "learning_id": "learn-github-embassy-rs-embassy",
@@ -284316,7 +284321,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceBio/Carbon-X",
       "source_version": "hf-huggingfacebio-carbon-x",
-      "content_hash": "4b01d1f0205442f13cbb3b00fff18e1143ddcd00ebd15846a7ed2861faf70194",
+      "content_hash": "2e101c5801a38426d2437bc991d3ba9ed32d3d26e0e48714009bd85224b1a08c",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
       "promoted_rules": [],
@@ -284325,7 +284330,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T08:56:04.012Z",
+      "verified_at": "2026-11-28T23:10:07.009Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284342,9 +284347,9 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
       "repository": "HuggingFaceBio/Carbon-X",
       "source_version": "hf-huggingfacebio-carbon-x",
-      "content_hash": "3b79f1032b978961c623afb3aae8ba0136529af669974b966389914b440ca1e0",
+      "content_hash": "704b96d1f98cd092a5881b56b2fc96735d17296df217116b4f4ec671fbcbec4c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T08:56:04.514Z"
+      "persisted_at": "2026-11-28T23:10:07.623Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -284378,9 +284383,9 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
       "repository": "hf-huggingfacebio-carbon-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "f46c555553234e30099a9b126a6e78bee64f9e57b1b8a9df32c997f8a48198bf",
+      "content_hash": "6070573c3d922c60a727e8e8871298bc1bb243b02a118a49f98e2727ff0f3e40",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T08:56:49.700Z"
+      "persisted_at": "2026-11-28T23:10:19.043Z"
     },
     "candidate_directive-deps-bump-go-opentelemetry-io-otel-trace-from-1-45-0-to-1-47-0": {
       "item_id": "candidate_directive-deps-bump-go-opentelemetry-io-otel-trace-from-1-45-0-to-1-47-0",
@@ -294801,10 +294806,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "repository": "mattermost/mattermost",
-      "source_version": "d841da9f",
-      "content_hash": "44609d610f1ca50f2799012d8d54fcecfc1180891d3affe73d5716800412634d",
+      "source_version": "bb899772",
+      "content_hash": "264b298cce74c3df7aae0679ba654bdf0e071ed3a8d1ba859a21036c3f111630",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T07:07:38.266Z"
+      "persisted_at": "2026-11-28T23:10:15.443Z"
     },
     "candidate_directive-filesystem-order-overlapping-opfs-file-accesses": {
       "item_id": "candidate_directive-filesystem-order-overlapping-opfs-file-accesses",
@@ -294862,9 +294867,9 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "34b9c1e3f21bcb655e90a650780b7eabfb2870802b2fce14a2461d0088ae7511",
+      "content_hash": "63d17a547cabf202a132ce6165689a6692c826f73da4cd6a5c7a0294256bfcbd",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T07:07:44.659Z"
+      "persisted_at": "2026-11-28T23:10:20.333Z"
     },
     "rule-9211": {
       "learning_id": "rule-9211",
@@ -362491,13 +362496,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9AIY-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQVV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b94d0ace9757622e9f25861f8a238f1798523e2850c35fd1347e68b3dcf4b1f2",
+      "content_hash": "4cc6ebf90c73496e9e22c00133e5d0d11eb345567e912adcdbd416dcdc2245fa",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T19:36:09.613Z"
+      "persisted_at": "2026-11-28T23:10:21.217Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -375931,6 +375936,32 @@
       "content_hash": "97476356ac0700e80f8c13949f4a3823798753c2bc6e6d1d4b2c6b6e6af4038d",
       "domain_letter": "D",
       "persisted_at": "2026-11-28T23:01:25.262Z"
+    },
+    "rule-11169": {
+      "learning_id": "rule-11169",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11169,
+      "title": "config change checker description handling",
+      "source_url": "https://github.com/mattermost/mattermost",
+      "source_version": "bb899772",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T23:10:14.537Z"
+    },
+    "candidate_directive-config-change-checker-description-handling": {
+      "item_id": "candidate_directive-config-change-checker-description-handling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WPZL-config-change-checker-description-handling.md",
+      "title": "config change checker description handling",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7fe737b3589dc6d69e4801e091080a5d5fec5109872b6b6b947368ac49008fc0",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T23:10:20.054Z"
     }
   },
   "ai-builder-brain": {

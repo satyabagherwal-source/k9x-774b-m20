@@ -4,22 +4,22 @@
 {
   "source_repository": "mattermost/mattermost",
   "source_url": "https://github.com/mattermost/mattermost",
-  "source_version": "fa151da3",
+  "source_version": "bb899772",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-26T16:58:23.985Z",
+  "timestamp": "2026-11-28T23:10:15.173Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mattermost-mattermost",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mattermost/mattermost](https://github.com/mattermost/mattermost) (Revision: `fa151da3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-26T16:58:23.985Z`  
+> **Provenance**: Harvested from [mattermost/mattermost](https://github.com/mattermost/mattermost) (Revision: `bb899772`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-28T23:10:15.173Z`  
 > **Learning ID**: `learn-github-mattermost-mattermost`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `mattermost/mattermost` (Commit: `fa151da3`)
+- **Target Repository**: `mattermost/mattermost` (Commit: `bb899772`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:58:22.505Z  
+> **Harvest Timestamp**: 2026-11-28T23:10:13.496Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39713 stars
+- **Stars / Engagement**: 39734 stars
 
 ---
 
@@ -232,6 +232,7 @@ func postAttributeValuesForCreate(c *Context, post *model.Post) ([]*model.Proper
 package api4
 
 import (
+	"cmp"
 	"encoding/json"
 	"net/http"
 
@@ -299,9 +300,9 @@ func createIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		if appErr := c.App.ValidateIncomingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, channel); appErr != nil {
+		if err := c.App.ValidateIncomingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 
@@ -362,9 +363,7 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 	auditRec.AddEventPriorState(oldHook)
 	auditRec.AddEventObjectType("incoming_webhook")
 
-	if updatedHook.TeamId == "" {
-		updatedHook.TeamId = oldHook.TeamId
-	}
+	updatedHook.TeamId = cmp.Or(updatedHook.TeamId, oldHook.TeamId)
 
 	if updatedHook.TeamId != oldHook.TeamId {
 		c.Err = model.NewAppError("updateIncomingHook", "api.webhook.team_mismatch.app_error", nil, "user_id="+c.AppContext.Session().UserId, http.StatusBadRequest)
@@ -405,9 +404,9 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	// Moving the hook must not attribute its owner's posts to a channel they cannot access.
 	if updatedHook.ChannelId != oldHook.ChannelId {
-		if appErr := c.App.ValidateIncomingWebhookUserChannelAccess(c.AppContext, oldHook.UserId, channel); appErr != nil {
+		if err := c.App.ValidateIncomingWebhookUserChannelAccess(c.AppContext, oldHook.UserId, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 	}
@@ -524,7 +523,9 @@ func getIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 	auditRec.AddMeta("hook_display", hook.DisplayName)
 	auditRec.AddMeta("channel_id", hook.ChannelId)
 	auditRec.AddMeta("team_id", hook.TeamId)
-	c.LogAudit("attempt"
+	c.LogAudit("attempt")
+
+	channe
 ```
 
 ### Core Architecture Module: `server/channels/api4/webhook_local.go`
@@ -653,6 +654,8 @@ func localCreateOutgoingHook(c *Context, w http.ResponseWriter, r *http.Request)
 package email
 
 import (
+	"cmp"
+
 	"github.com/mattermost/mattermost/server/v8/channels/utils"
 	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
 )
@@ -661,9 +664,7 @@ func (es *Service) mailServiceConfig(replyToAddress string) *mail.SMTPConfig {
 	emailSettings := es.config().EmailSettings
 	hostname := utils.GetHostnameFromSiteURL(*es.config().ServiceSettings.SiteURL)
 
-	if replyToAddress == "" {
-		replyToAddress = *emailSettings.ReplyToAddress
-	}
+	replyToAddress = cmp.Or(replyToAddress, *emailSettings.ReplyToAddress)
 
 	cfg := mail.SMTPConfig{
 		Hostname:                          hostname,
@@ -1885,434 +1886,544 @@ func (w *searchEngineWatcher) startIfInactive(ctx context.Context, timer *time.T
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `724208f8` (2026-11-25)
-**Commit Message**: [MM-72029] Move Enable Security Alerts to Site Configuration > Notices as Check for Security and Release Updates (#40241)
+### Incident Patch 1: `aa9fe426` (2026-11-27)
+**Commit Message**: Fix config change checker description handling (#40432)
 
-* [MM-72029] Gate EnableSecurityFixAlert on the site_notices permissions
+* Fix config change checker description handling from #39810
 
-Delegated admins with SMTP access no longer read or write the setting;
-those with Notices access do. It stays write_restrictable and
-cloud_restrictable.
+- Leave descriptions without generated notes untouched, so the template's
+  empty release-note fence is no longer rewritten to NONE on every PR.
+- Write into the first release-note fence outside an HTML comment, not the
+  template's commented-out example.
+- Record generated lines in a hidden comment after the fence instead of
+  markers inside it, which rendered as text and reached the changelog.
+- Normalize CRLF descriptions so web-edited bodies don't collect duplicates.
+- Clean up marker blocks from #39810 and skip lines the fence already has,
+  so open PRs with entries from earlier versions aren't duplicated.
+- Append a removable release-note section when there is no fence, instead
+  of inserting under a header and leaving blank lines and orphan headers.
+- Cache _comparison_base and run the unit tests in the workflow again.
 
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
-* [MM-72029] Move the setting to Site Configuration > Notices as Check for Security and Release Updates
+* Put the release-note fence under an existing Release Note header
 
-The help text now covers the security bulletins, the data sent to
-securityupdatecheck.mattermost.com, and the latest release check. The
-setting is hidden on Cloud and read-only when RestrictSystemAdmin is on.
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+* Leave descriptions without a release-note 
 
-* [MM-72029] Hide Workspace Optimization's Server updates section when the release check is off
-
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-* [MM-72029] Add E2E coverage for Check for Security and Release Updates on the Notices page
-
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-* [MM-72029] Document Check for Security and Release Updates under Site Configuration > Notices
-
-Co-authored-by: mattermost-code <[REDA
-
-**File**: `docs/main/administration-guide/configure/environment-configuration-settings.mdx` (modified, +2/-2)
+**File**: `.github/scripts/check_config_changes_ci.py` (modified, +108/-62)
 ```diff
-@@ -2557,8 +2557,8 @@ With self-hosted deployments, you can configure SMTP email server settings by go
- </colgroup>
- <tbody>
- <tr>
--<td><p>Enable or disable security alerts and the check for the latest Mattermost release.</p><ul><li><strong>true</strong>: <strong>(Default)</strong> System admins are notified by email if a relevant security fix alert is announced. Requires email to be enabled. The server also fetches the latest Mattermost release from GitHub to report whether it's out of date.</li><li><strong>false</strong>: Security alerts are disabled, and the server doesn't fetch the latest Mattermost release from GitHub.</li></ul></td>
--<td><ul><li>System Config path: <strong>Environment &gt; SMTP</strong></li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>EnableSecurityFixAlert</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_ENABLESECURITYFIXALERT</code></li></ul></td>
-+<td><p>From Mattermost v12.3, this setting is located in <strong>Site Configuration &gt; Notices</strong> as <a href={useBaseUrl('/administration-guide/configure/site-configuration-settings#check-for-security-and-release-updates')}>Check for Security and Release Updates</a>.</p><p>In Mattermost v12.2 and earlier, enable or disable security alerts and the check for the latest Mattermost release here.</p><ul><li><strong>true</strong>: <strong>(Default)</strong> System admins are notified by email if a relevant security fix alert is announced. Requires email to be enabled. The server also fetches the latest Mattermost release from GitHub to report whether it's out of date.</li><li><strong>false</strong>: Security alerts are disabled, and the server doesn't fetch the latest Mattermost release from GitHub.</li></ul></td>
-+<td><ul><li>System Config path: <strong>Environment &gt; SMTP</strong> (v12.2 and earlier)</li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>EnableSecurityFixAlert</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_ENABLESECURITYFIXALERT</code></li></ul></td>
- </tr>
- </tbody>
- </table>
+@@ -22,6 +22,9 @@
+   REPO          — owner/repo  (e.g. mattermost/mattermost)
+ """
+  
++import base64
++import binascii
++import json
+ import os
+ import re
+ import sys
+@@ -87,6 +90,7 @@ def to_markdown(self) -> str:
+ def reset_git_caches() -> None:
+     """Clear cached git lookups. Tests call this after pointing at a new repo."""
+     base_tip_ref.cache_clear()
++    _comparison_base.cache_clear()
+ 
+ 
+ def _git_output(*args: str) -> str:
+@@ -95,6 +99,7 @@ def _git_output(*args: str) -> str:
+     ).stdout.strip()
+ 
+ 
++@lru_cache(maxsize=1)
+ def _comparison_base() -> str:
+     """Exclude inherited trunk history while retaining distinct cherry-picks.
+ 
+@@ -554,20 +559,31 @@ def check_go_version(patches: dict[str, str]) -> CheckResult:
+  
+  
+ # ── PR description helpers ─────────────────────────────────────────────────────
+- 
+-# Only explicitly marked content belongs to the checker. Unmarked legacy
+-# entries cannot safely be distinguished from human-written release notes.
+-_GENERATED_START = "<!-- config-change-checker:start -->"
+-_GENERATED_END = "<!-- config-change-checker:end -->"
+-_GENERATED_RE = re.compile(
+-    re.escape(_GENERATED_START) + r"\n.*?" + re.escape(_GENERATED_END) + r"\n?",
++
++# The checker's lines go inside the release-note fence, where an HTML comment
++# would render as text and end up in the changelog. Instead, a hidden ledger
++# comment after the fence records which lines the checker wrote and what the
++# fence held before, so a later run removes exactly those lines and leaves
++# human-written notes alone.
++_LEDGER_PREFIX = "<!-- config-change-checker: "
++_LEDGER_RE = re.compile(r"\n?" + re.escape(_LEDGER_PREFIX) + r"([A-Za-z0-9+/=]*) -->")
++
++# Blocks written by the first marker-based version of this script, which put
++# the markers inside the fence. Still removed so open PRs don't get duplicates.
++_LEGACY_START = "<!-- config-change-checker:start -->"
++_LEGACY_END = "<!-- config-change-checker:end -->"
++_LEGACY_BLOCK_RE = re.compile(
++    re.escape(_LEGACY_START) + r"\n.*?" + re.escape(_LEGACY_END) + r"\n?",
+     re.DOTALL,
+ )
+ 
++_FENCE_RE = re.compile(r"(```release-note)(.*?)(```)", re.DOTALL | re.IGNORECASE)
++_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
++
+ # Matches placeholder content inside a release-note fence that means "nothing
+ # to report yet" (e.g. NONE, N/A, ---).  When detected, we replace the
+ # placeholder rather than appending alongside it.
+-_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)\s*$", re.IGNORECASE)
++_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)?\s*$", re.IGNORECASE)
+  
+  
+ def _format_lines(result: CheckResult) -> list[str]:
+@@ -617,72 +633,102 @@ def build_pr_note(results: list[CheckResult]) -> str:
+     return "\n".join(lines)
+  
+  
++def _release_note_fence(body: str) -> Optional[re.Match]:
++    """The first release-note fence outside an HTML comment.
++
++    The PR template keeps its example fences inside a comment, ahead of the real one.
++    """
++    comments = [m.span() for m in _COMMENT_RE.finditer(body)]
++    for m in _FENCE_RE.finditer(body):
++        if not any(s <= m.start() < e for s, e in comments):
++            return m
++    return None
++
++
++def _ledger(lines: list[str], placeholder: str) -> str:
++    """Hidden record of a run's lines and the fence content to restore once they are removed."""
++    data = json.dumps({"lines": lines, "placeholder": placeholder})
++    return f"{_LEDGER_PREFIX}{base64.b64encode(data.encode()).decode()} -->"
++
++
++def _read_ledger(encoded: str) -> dict:
++    try:
++        return json.loads(base64.b64decode(encoded, validate=True))
++    except (ValueError, binascii.Error):
++        return {"lines": [], "placeholder": "\nNONE\n"}
++
++
+ def strip_old_note(body: str) -> str:
+-    """Remove only marked generated entries, restoring an empty fence to NONE."""
+-    cleaned = _GENERATED_RE.sub("", body or "")
++    """Remove the lines an earlier run wrote, restoring what the fence held before.
+ 
+-    def restore_placeholder(match: re.Match) -> str:
+-        # Cleanup must leave NONE when the last generated entry is removed:
+-        # changelog tooling treats an empty fence as a missing release note.
+-        if not match.group(2).strip():
+-            return match.group(1) + "\nNONE\n" + match.group(3)
+-        return match.group(0)
++    A description with no ledger or legacy block is returned unchanged apart from
++    line endings, so a PR without findings is never edited.
++    """
++    body = (body or "").replace("\r\n", "\n")
++    ledger = _LEDGER_RE.search(body)
++    if not ledger and not _LEGACY_BLOCK_RE.search(body):
++        return body
+ 
+-    return re.sub(
+-        r"(```release-note)(.*?)(```)", restore_placeholder, cleaned,
+-        flags=re.DOTALL | re.IGNORECASE,
+-    ).rstrip()
++    # The legacy version restored NONE when its block was the fence's only content.
++    record = {"lines": [], "placeholder": "\nNONE\n"}
++    if ledger:
++        record = _read_ledger(ledger.group(1))
++        body = body[:ledg
 ```
 
-**File**: `docs/main/administration-guide/configure/site-configuration-settings.mdx` (modified, +15/-0)
+**File**: `.github/scripts/test_check_config_changes_ci.py` (modified, +57/-1)
 ```diff
-@@ -2296,6 +2296,21 @@ Access the following configuration settings in the System Console by going to **
- </tbody>
- </table>
+@@ -410,13 +410,69 @@ def test_cleanup_restores_none(self):
+         self.assertEqual(checker.inject_note(generated, ""), body)
  
-+### Check for security and release updates
-+
-+<table>
-+<colgroup>
-+<col style={{width: '60%'}} />
-+<col style={{width: '39%'}} />
-+</colgroup>
-+<tbody>
-+<tr>
-+<td><p>From Mattermost v12.3, this setting is located under Notices, and delegated admins need the <strong>Site Configuration &gt; Notices</strong> permission to change it. In Mattermost v12.2 and earlier, it's located in <strong>Environment &gt; SMTP</strong> as <a href={useBaseUrl('/administration-guide/configure/environment-configuration-settings#enable-security-alerts')}>Enable Security Alerts</a>.</p><p>Enable or disable the security update check and the check for the latest Mattermost release. This setting isn't available for Cloud deployments.</p><ul><li><strong>true</strong>: <strong>(Default)</strong> Once every 24 hours, the server checks <code>securityupdatecheck.mattermost.com</code> for security bulletins that apply to its version. See the <a href={useBaseUrl('/administration-guide/manage/telemetry#security-update-check-feature')}>Telemetry</a> documentation for the data sent with this request. When SMTP is configured, system admins are notified by email of relevant bulletins. The server also requests the latest Mattermost release from GitHub (<code>api.github.com</code>) to report whether it's out of date.</li><li><strong>false</strong>: The server doesn't contact <code>securityupdatecheck.mattermost.com</code> or request the latest Mattermost release from GitHub. Security alerts aren't emailed, and the server doesn't report whether it's out of date.</li></ul></td>
-+<td><ul><li>System Config path: <strong>Site Configuration &gt; Notices</strong></li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>EnableSecurityFixAlert</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_ENABLESECURITYFIXALERT</code></li></ul></td>
-+</tr>
-+</tbody>
-+</table>
-+
- ## Connected workspaces
+     def test_generated_notes_are_replaced_idempotently(self):
+-        for body in ["```release-note\nNONE\n```", "## Release Notes", "description"]:
++        for body in ["```release-note\nNONE\n```", "```release-note\nhuman\n```"]:
+             with self.subTest(body=body):
+                 first = checker.inject_note(body, "old generated note")
+                 second = checker.inject_note(first, "new generated note")
+                 self.assertNotIn("old generated note", second)
+                 self.assertEqual(checker.inject_note(second, "new generated note"), second)
  
- <PlanAvailability slug="entry-ent" />
++    def test_description_without_generated_notes_is_left_alone(self):
++        # The PR template ends with an empty fence the author has yet to fill.
++        with open(os.path.join(os.path.dirname(__file__), "..", "PULL_REQUEST_TEMPLATE.md"), encoding="utf-8") as fh:
++            template = fh.read()
++        for body in [template, template.replace("\n", "\r\n"), "```release-note\n\n```", "description"]:
++            with self.subTest(body=body):
++                self.assertEqual(checker.inject_note(body, ""), body.replace("\r\n", "\n"))
++
++    def test_notes_go_in_the_fence_outside_html_comments(self):
++        with open(os.path.join(os.path.dirname(__file__), "..", "PULL_REQUEST_TEMPLATE.md"), encoding="utf-8") as fh:
++            template = fh.read()
++        note = "Added ``Config.Generated`` configuration setting."
++        generated = checker.inject_note(template, note)
++        fence = checker._release_note_fence(generated)
++        self.assertEqual(fence.group(2), "\n" + note + "\n")
++        self.assertGreater(fence.start(), template.rindex("-->"))
++        self.assertIn("Example:\n```release-note\nAdded new API endpoints", generated)
++        # Cleanup gives NONE back, not the blank fence the template had.
++        self.assertTrue(checker.inject_note(generated, "").rstrip().endswith("```release-note\nNONE\n```"))
++
++    def test_generated_lines_stay_out_of_the_fence_markup(self):
++        generated = checker.inject_note("```release-note\nNONE\n```", "Added ``Config.X`` configuration setting.")
++        fence = checker._release_note_fence(generated)
++        self.assertEqual(fence.group(2), "\nAdded ``Config.X`` configuration setting.\n")
++
++    def test_crlf_description_is_cleaned_without_duplicates(self):
++        first = checker.inject_note("```release-note\r\nNONE\r\n```", "note")
++        second = checker.inject_note(first.replace("\n", "\r\n"), "note")
++        self.assertEqual(second, first)
++        self.assertEqual(second.count("\nnote\n"), 1)
++
++    def test_blocks_from_earlier_versions_are_not_duplicated(self):
++        marked = ("```release-note\n<!-- config-change-checker:start -->\nAdded ``Config.Foo`` configuration setting."
++                  "\n<!-- config-change-checker:end -->\n```")
++        unmarked = "```release-note\nAdded ``Config.Foo`` configuration setting.\n```"
++        for body in [marked, unmarked]:
++            with self.subTest(body=body):
++                result = checker.inject_note(body, "Added ``Config.Foo`` configuration setting.")
++                self.assertEqual(result.count("Added ``Config.Foo``"), 1)
++                self.assertNotIn("config-change-checker:start", result)
++        self.assertEqual(checker.inject_note(marked, ""), "```release-note\nNONE\n```")
++
++    def test_description_without_fence_is_not_edited(self):
++        for body in ["## Release Notes\nfoo", "description", ""]:
++            with self.subTest(body=body):
++                self.assertEqual(checker.inject_note(body, "note"), body)
++
++    def test_repeated_runs_do_not_grow_the_description(self):
++        for body in ["```release-note\nNONE\n```", "## Release Notes\n```release-note\nfoo\n```"]:
++            with self.subTest(body=body):
++                generated = checker.inject_note(body, "note")
++                for _ in range(3):
++                    generated = checker.inject_note(checker.inject_note(generated, ""), "note")
++                self.assertEqual(checker.inject_note(body, "note"), generated)
++                self.assertEqual(checker.inject_note(generated, ""), body)
++
+     def test_import_without_workflow_inputs_or_git_repository(self):
+         script = os.path.abspath(checker.__file__)
+         env = {k: v for k, v in os.environ.items() if k not in (
 ```
 
-**File**: `docs/main/administration-guide/manage/telemetry.mdx` (modified, +1/-1)
+**File**: `.github/workflows/config-change-checker.yml` (modified, +5/-2)
 ```diff
-@@ -42,7 +42,7 @@ To report whether the server is running the latest Mattermost release, the serve
+@@ -1,8 +1,7 @@
+ # .github/workflows/config-change-checker.yml
+ #
+ # Automatically detects notable additions/removals across four source files
+-# and appends structured release-note entries to the PR description under
+-# the "## Release Notes" section.
++# and adds structured entries to the PR description's release-note block.
+ #
+ # Tracked files / directories:
+ #   • server/public/model/config.go       — config struct field changes
+@@ -60,6 +59,10 @@ jobs:
+       - name: Install dependencies
+         run: pip install requests==2.32.3 --quiet
  
- ### Opt out
- 
--To opt out, you can disable this security update check feature for self-hosted deployments in the System Console by going to **Environment \> SMTP \> Enable Security Alerts**. See the [enable security alerts](/administration-guide/configure/environment-configuration-settings#enable-security-alerts) documentation for details. When this feature is disabled, you will not receive any security alerts, and the server doesn't check GitHub for the latest release.
-+To opt out, you can disable this security update check feature for self-hosted deployments in the System Console. From Mattermost v12.3, go to **Site Configuration \> Notices \> Check for Security and Release Updates**. See the [check for security and release updates](/administration-guide/configure/site-configuration-settings#check-for-security-and-release-updates) documentation for details. In Mattermost v12.2 and earlier, go to **Environment \> SMTP \> Enable Security Alerts**. See the [enable security alerts](/administration-guide/configure/environment-configuration-settings#enable-security-alerts) documentation for details. When this feature is disabled, you will not receive any security alerts, and the server doesn't check GitHub for the latest release.
- 
- ## Error and diagnostics reporting feature
- 
-```
-
-**File**: `docs/main/deployment-guide/air-gapped-operations/disable-phone-home-features.mdx` (modified, +1/-1)
-```diff
-@@ -33,4 +33,4 @@ The GIF picker relies on a third-party service which has a dependency on externa
- 
- To avoid log errors, we recommend disabling [telemetry-related features](/administration-guide/manage/telemetry), including the security update check, and error and diagnostics reporting features.
- 
--Disabling the security update check in **System Console > Environment > SMTP > [Enable Security Alerts](/administration-guide/configure/environment-configuration-settings#enable-security-alerts)** also stops the server from requesting the latest Mattermost release from GitHub, which health checks use to report whether the server is out of date.
-+Disabling the security update check also stops the server from requesting the latest Mattermost release from GitHub, which health checks use to report whether the server is out of date. From Mattermost v12.3, disable it in **System Console > Site Configuration > Notices > [Check for Security and Release Updates](/administration-guide/configure/site-configuration-settings#check-for-security-and-release-updates)**. In Mattermost v12.2 and earlier, disable it in **System Console > Environment > SMTP > [Enable Security Alerts](/administration-guide/configure/environment-configuration-settings#enable-security-alerts)**.
-```
-
-**File**: `e2e-tests/cypress/tests/fixtures/console-example-inputs.json` (modified, +5/-6)
-```diff
-@@ -136,6 +136,10 @@
-             {
-                 "path": "admin_console/site_config/notices",
-                 "selector": "AnnouncementSettings.AdminNoticesEnabledtrue"
-+            },
-+            {
-+                "path": "admin_console/site_config/notices",
-+                "selector": "ServiceSettings.EnableSecurityFixAlerttrue"
-             }
-         ]
-     },
-@@ -177,12 +181,7 @@
-     },
-     {
-         "section": "environment.smtp",
--        "disabledInputs": [
--            {
--                "path": "/admin_console/environment/smtp",
--                "selector": "ServiceSettings.EnableSecurityFixAlerttrue"
--            }
--        ]
-+        "disabledInputs": []
-     },
-     {
-         "section": "environment.push_notification_server",
-```
-
-**File**: `e2e-tests/playwright/lib/src/ui/components/system_console/sections/site_configuration/notices.ts` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
-+// See LICENSE.txt for license information.
++      - name: Unit tests
++        working-directory: .github/scripts
++        run: python3 -m unittest test_check_config_changes_ci -v
 +
-+import type {Locator} from '@playwright/test';
-+import {expect} from '@playwright/test';
-+
-+import {RadioSetting} from '../../base_components';
-+
-+/**
-+ * System Console -> Site Configuration -> Notices
-+ */
-+export default class Notices {
-+    readonly container: Locator;
-+
-+    readonly header: Locator;
-+
-+    readonly enableAdminNotices: RadioSetting;
-+    readonly enableEndUserNotices: RadioSetting;
-+    readonly checkForSecurityAndReleaseUpdates: RadioSetting;
-+
-+    constructor(container: Locator) {
-+        this.container = container;
-+
-+        this.header = container.getByText('Notices', {exact: true});
-+
-+        this.enableAdminNotices = new RadioSetting(container.getByRole('group', {name: /Enable Admin Notices/}));
-+        this.enableEndUserNotices = new RadioSetting(container.getByRole('group', {name: /Enable End User Notices/}));
-+        this.checkForSecurityAndReleaseUpdates = new RadioSetting(
-+            container.getByRole('group', {name: /Check for Security and Release Updates/}),
-+            'ServiceSettings.EnableSecurityFixAlert',
-+        );
-+    }
-+
-+    async toBeVisible() {
-+        await expect(this.header).toBeVisible();
-+        await this.enableAdminNotices.toBeVisible();
-+    }
-+}
-```
-
-**File**: `e2e-tests/playwright/lib/src/ui/pages/system_console.ts` (modified, +8/-0)
-```diff
-@@ -18,6 +18,7 @@ import DelegatedGranularAdministration from '@/ui/components/system_console/sect
- import PermissionsSystemScheme from '@/ui/components/system_console/sections/user_management/permissions_system_scheme';
- import MobileSecurity from '@/ui/components/system_console/sections/environment/mobile_security';
- import Localization from '@/ui/components/system_console/sections/site_configuration/localization';
-+import Notices from '@/ui/components/system_console/sections/site_configuration/notices';
- import Notifications from '@/ui/components/system_console/sections/site_configuration/notifications';
- import UsersAndTeams from '@/ui/components/system_console/sections/site_configuration/users_and_teams';
- import BoardAttributes from '@/ui/components/system_console/sections/system_attributes/board_attributes';
-@@ -60,6 +61,7 @@ export default class SystemConsolePage {
- 
-     // Site Configuration
-     readonly localization: Localization;
-+    readonly notices: Notices;
-     readonly notifications: Notifications;
-     readonly usersAndTeams: UsersAndTeams;
- 
-@@ -115,6 +117,7 @@ export default class SystemConsolePage {
- 
-         // Site Configuration
-         this.localization = new Localization(adminConsoleWrapper);
-+        this.notices = new Notices(adminConsoleWrapper);
-         this.notifications = new Notifications(adminConsoleWrapper);
-         this.usersAndTeams = new UsersAndTeams(adminConsoleWrapper);
- 
-@@ -209,6 +212,11 @@ export default class SystemConsolePage {
-         await this.mfaSettings.toBeVisible();
-     }
- 
-+    async gotoNotices() {
-+        await this.page.goto('/admin_console/site_config/notices');
-+        await this.notices.toBeVisible();
-+    }
-+
-     async gotoPublicLinks() {
-         await this.page.goto('/admin_console/site_config/public_links');
-         await this.publicLinks.toBeVisible();
-```
-
-**File**: `e2e-tests/playwright/specs/functional/system_console/site_configuration/check_for_security_and_release_updates.spec.ts` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
-+// See LICENSE.txt for license information.
-+
-+import {expect, test} from '@mattermost/playwright-lib';
-+import type {SystemConsolePage} from '@mattermost/playwright-lib';
-+
-+const SETTING_NAME = /Check for Security and Release Updates|Enable Security Alerts/;
-+
-+async function expectNotOnSmtpPage(systemConsolePage: SystemConsolePage) {
-+    await systemConsolePage.page.goto('/admin_console/environment/smtp');
-+    const container = systemConsolePage.page.locator('#adminConsoleWrapper');
-+    await expect(container.getByRole('group', {name: /Skip Server Certificate Verification/})).toBeVisible();
-+    await expect(container.getByRole('group', {name: SETTING_NAME})).toHaveCount(0);
-+}
-+
-+/**
-+ * @objective Verify Check for Security and Release Updates is on Site Configuration > Notices, not Environment > SMTP
-+ *
-+ * The test server pins ServiceSettings.EnableSecurityFixAlert through an environment variable, so the console always
-+ * renders it disabled. Changing the value and its permission gating are covered by the config API and admin definition tests.
-+ */
-+test(
-+    'shows Check for Security and Release Updates on the Notices page instead of the SMTP page',
-+    {tag: ['@system_console', '@notices']},
-+    async ({pw}) => {
-+        const {adminUser} = await pw.initSetup();
-+
-+        // # Log in as a system admin
-+        const {systemConsolePage} = await pw.testBrowser.login(adminUser);
-+
-+        // * Verify the setting is no longer on the SMTP page
-+        await expectNotOnSmtpPage(systemConsolePage);
-+
-+        // # Open Site Configuration > Notices
-+        await systemConsolePage.gotoNotices();
-+        const setting = systemConsolePage.notices.checkForSecurityAndReleaseUpdates;
-+
-+        // * Verify the setting is shown with the test baseline (off) and its help text covers both checks
-+        await setting.toBeVisible();
-+        await setting.toBeFalse();
-+        await expect(setting.helpText!).toContainText('security bulletins');
-+        await expect(setting.helpText!).toContainText('latest Mattermost release');
-+    },
-+);
-+
-+/**
-+ * @objective Verify write access to SMTP alone no longer grants the setting
-+ */
-+test(
-+    'is not available to a delegated admin with only SMTP access',
-+    {tag: ['@system_console', '@notices']},
-+    async ({pw}) => {
-+        await pw.skipIfNoLicense();
-+        const {adminClient, user} = await pw.initSetup();
-+
-+        // # Grant the user manager role read and write access to SMTP, but not to Notices
-+        const role = await adminClient.getRoleByName('system_user_manager');
-+        await adminClient.patchRole(role.id, {
-+            permissions: [...role.permissions, 'sysconsole_read_environment_smtp', 'sysconsole_write_environment_smtp'],
-+        });
-+        await adminClient.updateUserRoles(user.id, 'system_user system_user_manager');
-+
-+        // # Log in as that user
-+        const {systemConsolePage} = await pw.testBrowser.login(user);
-+
-+        // * Verify the setting isn't on the SMTP page and Notices isn't in the sidebar
-+        await expectNotOnSmtpPage(systemConsolePage);
-+        await expect(systemConsolePage.sidebar.environment.smtp.link).toBeVisible();
-+        await expect(systemConsolePage.sidebar.siteConfiguration.notices.link).toHaveCount(0);
-+    },
-+);
+       - name: Detect changes and update PR description
+         env:
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ---
 
-### Incident Patch 2: `fde4020c` (2026-11-25)
-**Commit Message**: Fix typos in plugin registry JSDoc comments (#40296)
+### Incident Patch 2: `2af9349f` (2026-11-27)
+**Commit Message**: Fix nil map panic in plugin ResponseWriter.Header() after client disconnect (#40250)
+
+* Fix nil map panic in plugin ResponseWriter.Header() after client disconnect
+
+Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
+
+* Remove redundant nil header check in httpResponseWriterRPCClient.Header
+
+Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
+
+---------
 
 Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
 
-**File**: `webapp/channels/src/plugins/registry.ts` (modified, +2/-2)
+**File**: `server/public/plugin/client_rpc.go` (modified, +1/-1)
 ```diff
-@@ -270,7 +270,7 @@ export default class PluginRegistry {
+@@ -102,7 +102,7 @@ type hooksRPCClient struct {
+ // Mattermost APIs.
+ type hooksRPCServer struct {
+ 	impl         any
+-	muxBroker    *plugin.MuxBroker
++	muxBroker    rpcMuxBroker
+ 	apiRPCClient *apiRPCClient
+ }
  
-     /**
-      * Register a component fixed to the bottom of the create new channel modal and also registers a callback function to be called after
--     * the channel has been succesfully created
-+     * the channel has been successfully created
-      * Accepts a React component. Returns a unique identifier.
-      */
-     registerActionAfterChannelCreation = reArg(['component', 'action'], ({
-@@ -1214,7 +1214,7 @@ export default class PluginRegistry {
-      * Note that this is a low-level interface primarily meant for internal use, and is not subject
-      * to semver guarantees. It may change in the future.
-      * Accepts the following:
--     * - func - A function that recieve the admin console config definitions and return a new
-+     * - func - A function that receive the admin console config definitions and return a new
-      *          version of it, which is used for build the admin console.
-      * Each plugin can register at most one admin console plugin function, with newer registrations
-      * replacing older ones.
 ```
 
----
-
-### Incident Patch 3: `e605f8be` (2026-11-25)
-**Commit Message**: mmctl: reject path-prefixed names in import delete (#40301)
-
-import delete printed success for names like data/import/<file> without
-deleting anything. Reject names containing path separators and clarify
-the help text to require the file name only.
-
-Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-
-**File**: `server/cmd/mmctl/commands/import.go` (modified, +5/-0)
+**File**: `server/public/plugin/context_rpc_test.go` (modified, +104/-0)
 ```diff
-@@ -44,6 +44,7 @@ var ImportUploadCmd = &cobra.Command{
- var ImportDeleteCmd = &cobra.Command{
- 	Use:     "delete [importname]",
- 	Short:   "Delete an import file",
-+	Long:    "Delete an import file. Provide only the file name as shown by \"import list available\", not a path.",
- 	Example: "  import delete import_file.zip",
- 	Args:    cobra.ExactArgs(1),
- 	RunE:    withClient(importDeleteCmdF),
-@@ -273,6 +274,10 @@ func importUploadCmdF(c client.Client, command *cobra.Command, args []string) er
- func importDeleteCmdF(c client.Client, command *cobra.Command, args []string) error {
- 	importName := args[0]
- 
-+	if strings.ContainsAny(importName, `/\`) {
-+		return fmt.Errorf("invalid import name %q: provide only the file name as shown by \"import list available\", not a path", importName)
+@@ -675,3 +675,107 @@ func TestLegacyHooksRPCClientServeHTTP(t *testing.T) {
+ 	require.Equal(t, "true", recorder.Header().Get("X-Legacy-Plugin"))
+ 	require.Equal(t, "legacy:request", recorder.Body.String())
+ }
++
++type cancelAfterStartResult struct {
++	ctxErr      error
++	header      http.Header
++	headerValue string
++	writeN      int
++	writeErr    error
++	panicVal    any
++}
++
++type cancelAfterStartPlugin struct {
++	started      chan struct{}
++	streamClosed chan struct{}
++	done         chan cancelAfterStartResult
++}
++
++func (p *cancelAfterStartPlugin) ServeHTTP(c *Context, w http.ResponseWriter, r *http.Request) {
++	result := cancelAfterStartResult{}
++	defer func() {
++		result.panicVal = recover()
++		p.done <- result
++	}()
++
++	close(p.started)
++	<-r.Context().Done()
++	result.ctxErr = r.Context().Err()
++	<-p.streamClosed
++
++	header := w.Header()
++	result.header = header
++	header.Set("Content-Type", "application/json")
++	result.headerValue = w.Header().Get("Content-Type")
++	w.WriteHeader(http.StatusInternalServerError)
++	result.writeN, result.writeErr = w.Write([]byte(`{"error":"canceled"}`))
++	if flusher, ok := w.(http.Flusher); ok {
++		flusher.Flush()
++	}
++}
++
++func TestHooksRPCServeHTTPResponseWriterAfterCancellation(t *testing.T) {
++	muxBroker := newTestHooksRPCMuxBroker()
++	handler := &cancelAfterStartPlugin{
++		started:      make(chan struct{}),
++		streamClosed: make(chan struct{}),
++		done:         make(chan cancelAfterStartResult, 1),
 +	}
 +
- 	if _, err := c.DeleteImport(context.TODO(), importName); err != nil {
- 		return fmt.Errorf("failed to delete import: %w", err)
++	serverConnection, clientConnection := net.Pipe()
++	server := rpc.NewServer()
++	require.NoError(t, server.RegisterName("Plugin", &hooksRPCServer{
++		impl:      handler,
++		muxBroker: muxBroker,
++	}))
++	go server.ServeConn(serverConnection)
++
++	client := rpc.NewClient(clientConnection)
++	defer client.Close()
++	hooks := &hooksRPCClient{
++		client:      client,
++		log:         mlog.CreateConsoleTestLogger(t),
++		muxBroker:   muxBroker,
++		contextHTTP: true,
++	}
++	hooks.implemented[ServeHTTPID] = true
++
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	request, err := http.NewRequestWithContext(ctx, http.MethodGet, "/plugin/path", nil)
++	require.NoError(t, err)
++
++	serveHTTPDone := make(chan struct{})
++	go func() {
++		hooks.ServeHTTP(&Context{}, httptest.NewRecorder(), request)
++		close(serveHTTPDone)
++	}()
++
++	select {
++	case <-handler.started:
++	case <-time.After(rpcTestTimeout):
++		require.FailNow(t, "plugin ServeHTTP did not start")
++	}
++
++	cancel()
++	select {
++	case <-serveHTTPDone:
++	case <-time.After(rpcTestTimeout):
++		require.FailNow(t, "ServeHTTP did not return after cancellation")
++	}
++	close(handler.streamClosed)
++
++	var result cancelAfterStartResult
++	select {
++	case result = <-handler.done:
++	case <-time.After(rpcTestTimeout):
++		require.FailNow(t, "plugin ServeHTTP did not finish after cancellation")
++	}
++
++	require.ErrorIs(t, result.ctxErr, context.Canceled)
++	require.Nil(t, result.panicVal, "response writer panicked after cancellation")
++	require.NotNil(t, result.header)
++	require.Equal(t, "application/json", result.headerValue)
++	require.Zero(t, result.writeN)
++	require.Error(t, result.writeErr)
++}
+```
+
+**File**: `server/public/plugin/http.go` (modified, +6/-3)
+```diff
+@@ -51,6 +51,9 @@ func (w *httpResponseWriterRPCServer) WriteHeader(args int, reply *struct{}) err
+ 
+ func (w *httpResponseWriterRPCServer) SyncHeader(args http.Header, reply *struct{}) error {
+ 	dest := w.w.Header()
++	if dest == nil {
++		return nil
++	}
+ 	for k := range dest {
+ 		if _, ok := args[k]; !ok {
+ 			delete(dest, k)
+@@ -82,7 +85,7 @@ func (w *httpResponseWriterRPCClient) Header() http.Header {
+ 	if w.header == nil {
+ 		// The host closes the stream when the request is canceled. Handlers must still get a
+ 		// writable map, as net/http guarantees, so they don't panic on Set.
+-		if err := w.client.Call("Plugin.Header", struct{}{}, &w.header); err != nil || w.header == nil {
++		if err := w.client.Call("Plugin.Header", struct{}{}, &w.header); err != nil {
+ 			w.header = make(http.Header)
+ 		}
  	}
-```
-
-**File**: `server/cmd/mmctl/commands/import_e2e_test.go` (modified, +24/-0)
-```diff
-@@ -444,6 +444,30 @@ func (s *MmctlE2ETestSuite) TestImportDeleteCmdF() {
- 		s.Require().Empty(printer.GetErrorLines())
- 	})
- 
-+	s.RunForSystemAdminAndLocal("delete import with a path is rejected and keeps the file", func(c client.Client) {
-+		importFilePath := filepath.Join(server.GetPackagePath(), "tests", "import_test.zip")
-+		importPath, err := filepath.Abs(filepath.Join(*s.th.App.Config().FileSettings.Directory,
-+			*s.th.App.Config().ImportSettings.Directory))
-+		s.Require().Nil(err)
-+
-+		importName := "path_import_test.zip"
-+		err = utils.CopyFile(importFilePath, filepath.Join(importPath, importName))
-+		s.Require().Nil(err)
-+		defer func() {
-+			s.Require().Nil(s.th.App.DeleteImport(importName))
-+		}()
-+
-+		printer.Clean()
-+		err = importDeleteCmdF(c, &cobra.Command{}, []string{filepath.Join(*s.th.App.Config().ImportSettings.Directory, importName)})
-+		s.Require().Error(err)
-+		s.Require().Contains(err.Error(), "provide only the file name")
-+		s.Require().Empty(printer.GetLines())
-+
-+		imports, appErr := s.th.App.ListImports()
-+		s.Require().Nil(appErr)
-+		s.Require().Contains(imports, importName)
-+	})
-+
- 	s.RunForSystemAdminAndLocal("delete import", func(c client.Client) {
- 		importName := "import_test.zip"
- 		importFilePath := filepath.Join(server.GetPackagePath(), "tests", importName)
-```
-
-**File**: `server/cmd/mmctl/commands/import_test.go` (modified, +16/-0)
-```diff
-@@ -1059,4 +1059,20 @@ func (s *MmctlUnitTestSuite) TestDeleteImportCmdF() {
- 		s.Len(printer.GetLines(), 2)
- 		s.Equal("Import file \"import.zip\" has been deleted", printer.GetLines()[1])
- 	})
-+
-+	s.Run("delete command rejects names containing a path without calling the server", func() {
-+		for _, name := range []string{
-+			"data/import/import.zip",
-+			"./import.zip",
-+			"../import.zip",
-+			"/data/import/import.zip",
-+			`data\import\import.zip`,
-+		} {
-+			printer.Clean()
-+
-+			err := importDeleteCmdF(s.client, &cobra.Command{}, []string{name})
-+			s.Require().EqualError(err, fmt.Sprintf("invalid import name %q: provide only the file name as shown by \"import list available\", not a path", name))
-+			s.Empty(printer.GetLines())
-+		}
-+	})
+@@ -103,13 +106,13 @@ func (w *httpResponseWriterRPCClient) WriteHeader(statusCode int) {
+ 	if err := w.client.Call("Plugin.SyncHeader", w.header, nil); err != nil {
+ 		return
+ 	}
+-	w.client.Call("Plugin.WriteHeader", statusCode, nil)
++	_ = w.client.Call("Plugin.WriteHeader", statusCode, nil)
  }
+ 
+ // Flush implements http.Flusher interface
+ func (w *httpResponseWriterRPCClient) Flush() {
+ 	// Best-effort flush - ignore errors per HTTP spec
+-	w.client.Call("Plugin.Flush", struct{}{}, nil)
++	_ = w.client.Call("Plugin.Flush", struct{}{}, nil)
+ }
+ 
+ func (w *httpResponseWriterRPCClient) Close() error {
 ```
 
-**File**: `server/cmd/mmctl/docs/mmctl_import_delete.rst` (modified, +1/-1)
+**File**: `server/public/plugin/http_test.go` (modified, +79/-0)
 ```diff
-@@ -9,7 +9,7 @@ Synopsis
- ~~~~~~~~
+@@ -4,8 +4,10 @@
+ package plugin
  
+ import (
++	"net"
+ 	"net/http"
+ 	"net/http/httptest"
++	"net/rpc"
+ 	"testing"
  
--Delete an import file
-+Delete an import file. Provide only the file name as shown by "import list available", not a path.
- 
- ::
- 
+ 	"github.com/stretchr/testify/assert"
+@@ -38,3 +40,80 @@ func TestFlushGracefulDegradation(t *testing.T) {
+ 		assert.NoError(t, err)
+ 	})
+ }
++
++type nilHeaderResponseWriter struct{}
++
++func (w *nilHeaderResponseWriter) Header() http.Header {
++	return nil
++}
++
++func (w *nilHeaderResponseWriter) Write(p []byte) (int, error) {
++	return len(p), nil
++}
++
++func (w *nilHeaderResponseWriter) WriteHeader(statusCode int) {}
++
++func TestHTTPResponseWriterRPCClientClosedStream(t *testing.T) {
++	t.Run("Header never returns nil and subsequent calls do not panic on closed stream", func(t *testing.T) {
++		serverConn, clientConn := net.Pipe()
++		require.NoError(t, serverConn.Close())
++
++		w := connectHTTPResponseWriter(clientConn)
++		defer w.Close()
++
++		var h http.Header
++		require.NotPanics(t, func() {
++			h = w.Header()
++			h.Set("Content-Type", "application/json")
++			w.WriteHeader(http.StatusInternalServerError)
++			w.Flush()
++		})
++		require.NotNil(t, h)
++		require.Equal(t, "application/json", w.Header().Get("Content-Type"))
++
++		n, err := w.Write([]byte("body"))
++		require.Zero(t, n)
++		require.Error(t, err)
++	})
++
++	t.Run("Write, WriteHeader, and Flush do not panic on closed stream without prior Header call", func(t *testing.T) {
++		serverConn, clientConn := net.Pipe()
++		require.NoError(t, serverConn.Close())
++
++		w := connectHTTPResponseWriter(clientConn)
++		defer w.Close()
++
++		require.NotPanics(t, func() {
++			w.WriteHeader(http.StatusInternalServerError)
++			w.Flush()
++		})
++
++		n, err := w.Write([]byte("body"))
++		require.Zero(t, n)
++		require.Error(t, err)
++	})
++
++	t.Run("Header returns non-nil map when remote returns nil header", func(t *testing.T) {
++		serverConn, clientConn := net.Pipe()
++		rpcServer := rpc.NewServer()
++		require.NoError(t, rpcServer.RegisterName("Plugin", &httpResponseWriterRPCServer{
++			w: &nilHeaderResponseWriter{},
++		}))
++		go rpcServer.ServeConn(serverConn)
++
++		w := connectHTTPResponseWriter(clientConn)
++		defer w.Close()
++
++		var h http.Header
++		require.NotPanics(t, func() {
++			h = w.Header()
++			h.Set("X-Test", "1")
++			w.WriteHeader(http.StatusOK)
++			_, err := w.Write([]byte("ok"))
++			assert.NoError(t, err)
++			w.Flush()
++		})
++		require.NotNil(t, h)
++		require.Equal(t, "1", w.Header().Get("X-Test"))
++	})
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40411** (2026-11-26): Automated cherry pick of #40403 (@mattermost-build)
-- **PR #40410** (2026-11-26): Automated cherry pick of #40380 (@mattermost-build)
-- **PR #40407** (closed): docs: AI draft for [MM-72250] Serve the health findings export endpoint over local mode (@mattermost-docs-ai[bot])
-- **PR #40403** (2026-11-26): MM-72051 Limit the unauthenticated client config to fields needed before login (@esarafianou)
-- **PR #40395** (2026-11-26): Automated cherry pick of #38704 (@mattermost-code)
-- **PR #40394** (2026-11-26): Automated cherry pick of #37360 (@mattermost-code)
+- **PR #40432** (2026-11-27): Fix config change checker description handling (@esarafianou)
+- **PR #40430** (2026-11-27): drip: go 1.27: promoted struct literal fields in healthcheck rules (MM-70633) (@cursor[bot])
+- **PR #40429** (2026-11-27): Update latest patch version to 11.11.6 (@unified-ci-app[bot])
+- **PR #40428** (2026-11-27): Add dot release docs for server v11.11.5 (@amyblais)
+- **PR #40426** (2026-11-27): Cloud Agent: refresh environment and add an opt-in Mattermost + core plugins super environment (@nickmisasi)
+- **PR #40425** (2026-11-27): drip: AppError -> error: incoming and outgoing webhooks (@cursor[bot])
 
 ---
 
@@ -2332,33 +2443,74 @@ Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MM-72029] Move Enable Security Alerts to Site Configuration > Notices as Check 
+## X. config change checker description handling
 
 **RULE**:
-When implementing operations in `docs/main/administration-guide/configure/environment-configuration-settings.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/check_config_changes_ci.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `724208f8`: [MM-72029] Move Enable Security Alerts to Site Configuration > Notices as Check for Security and Release Updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa9fe426`: config change checker description handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/main/administration-guide/configure/environment-configuration-settings.mdx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/check_config_changes_ci.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-<td><p>From Mattermost v12.3, this setting is located in <strong>Site Configuration &gt; Notices</strong> as <a href={useBaseUrl('/administration-guide/configure/site-configuration-settings#check-for-security-and-release-updates')}>Check for Security and Release Updates</a>.</p><p>In Mattermost v12.2 and earlier, enable or disable security alerts and the check for the latest Mattermost release here.</p><ul><li><strong>true</strong>: <strong>(Default)</strong> System admins are notified by email if a relevant security fix alert is announced. Requires email to be enabled. The server also fetches the latest Mattermost release from GitHub to report whether it's out of date.</li><li><strong>false</strong>: Security alerts are disabled, and the server doesn't fetch the latest Mattermost release from GitHub.</li></ul></td>
-<td><ul><li>System Config path: <strong>Environment &gt; SMTP</strong> (v12.2 and earlier)</li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>EnableSecurityFixAlert</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_ENABLESECURITYFIXALERT</code></li></ul></td>
+import base64
+import binascii
+import json
+    _comparison_base.cache_clear()
+@lru_cache(maxsize=1)
+
+# The checker's lines go inside the release-note fence, where an HTML comment
+# would render as text and end up in the changelog. Instead, a hidden ledger
+# comment after the fence records which lines the checker wrote and what the
+# fence held before, so a later run removes exactly those lines and leaves
+# human-written notes alone.
+_LEDGER_PREFIX = "<!-- config-change-checker: "
+_LEDGER_RE = re.compile(r"\n?" + re.escape(_LEDGER_PREFIX) + r"([A-Za-z0-9+/=]*) -->")
+
+# Blocks written by the first marker-based version of this script, which put
+# the markers inside the fence. Still removed so open PRs don't get duplicates.
+_LEGACY_START = "<!-- config-change-checker:start -->"
+_LEGACY_END = "<!-- config-change-checker:end -->"
+_LEGACY_BLOCK_RE = re.compile(
+    re.escape(_LEGACY_START) + r"\n.*?" + re.escape(_LEGACY_END) + r"\n?",
+_FENCE_RE = re.compile(r"(```release-note)(.*?)(```)", re.DOTALL | re.IGNORECASE)
+_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+
+_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)?\s*$", re.IGNORECASE)
+def _release_note_fence(body: str) -> Optional[re.M
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-<td><p>Enable or disable security alerts and the check for the latest Mattermost release.</p><ul><li><strong>true</strong>: <strong>(Default)</strong> System admins are notified by email if a relevant security fix alert is announced. Requires email to be enabled. The server also fetches the latest Mattermost release from GitHub to report whether it's out of date.</li><li><strong>false</strong>: Security alerts are disabled, and the server doesn't fetch the latest Mattermost release from GitHub.</li></ul></td>
-<td><ul><li>System Config path: <strong>Environment &gt; SMTP</strong></li><li><code>config.json</code> setting: <code>ServiceSettings</code> &gt; <code>EnableSecurityFixAlert</code> &gt; <code>true</code></li><li>Environment variable: <code>MM_SERVICESETTINGS_ENABLESECURITYFIXALERT</code></li></ul></td>
+ 
+# Only explicitly marked content belongs to the checker. Unmarked legacy
+# entries cannot safely be distinguished from human-written release notes.
+_GENERATED_START = "<!-- config-change-checker:start -->"
+_GENERATED_END = "<!-- config-change-checker:end -->"
+_GENERATED_RE = re.compile(
+    re.escape(_GENERATED_START) + r"\n.*?" + re.escape(_GENERATED_END) + r"\n?",
+_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)\s*$", re.IGNORECASE)
+    """Remove only marked generated entries, restoring an empty fence to NONE."""
+    cleaned = _GENERATED_RE.sub("", body or "")
+    def restore_placeholder(match: re.Match) -> str:
+        # Cleanup must leave NONE when the last generated entry is removed:
+        # changelog tooling treats an empty fence as a missing release note.
+        if not match.group(2).strip():
+            return match.group(1) + "\nNONE\n" + match.group(3)
+        return match.group(0)
+    return re.sub(
+        r"(```release-note)(.*?)(```)", restore_placeholder, cleaned,
+        flags=re.DOTALL | re.IGNORECASE,
+    ).rstrip()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `724208f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa9fe426` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

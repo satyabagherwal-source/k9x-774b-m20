@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T23:01:27.648Z",
+  "last_updated": "2026-11-28T23:10:21.465Z",
   "total_records": 2937,
   "domains": {
     "A": {
@@ -9670,8 +9670,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9e56c5d03a2b3e1e8b33541c6293c941d23719c0b7d61bbdf695c516f36ddb62",
-      "created_at": "2026-11-28T19:36:09.841Z"
+      "content_hash": "fa8131bc57f400df0b029cd68689eba036fbc852ec9dfcab0190e81687bcdde4",
+      "created_at": "2026-11-28T23:10:21.465Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -29292,8 +29292,8 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacebio-carbon-x-research-knowledge-intelligence-huggingfacebio-carbon.md",
       "repository": "HuggingFaceBio/Carbon-X",
-      "content_hash": "3b79f1032b978961c623afb3aae8ba0136529af669974b966389914b440ca1e0",
-      "created_at": "2026-11-25T08:56:04.514Z"
+      "content_hash": "704b96d1f98cd092a5881b56b2fc96735d17296df217116b4f4ec671fbcbec4c",
+      "created_at": "2026-11-28T23:10:07.623Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -29319,8 +29319,8 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacebio-carbon-x-learnings-research-knowledge-intelligence-hf-huggingf.md",
       "repository": "hf-huggingfacebio-carbon-x-learnings",
-      "content_hash": "f46c555553234e30099a9b126a6e78bee64f9e57b1b8a9df32c997f8a48198bf",
-      "created_at": "2026-11-25T08:56:49.700Z"
+      "content_hash": "6070573c3d922c60a727e8e8871298bc1bb243b02a118a49f98e2727ff0f3e40",
+      "created_at": "2026-11-28T23:10:19.043Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-learnings-core-inva",
@@ -31856,8 +31856,8 @@
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "44609d610f1ca50f2799012d8d54fcecfc1180891d3affe73d5716800412634d",
-      "created_at": "2026-11-24T07:07:38.266Z"
+      "content_hash": "264b298cce74c3df7aae0679ba654bdf0e071ed3a8d1ba859a21036c3f111630",
+      "created_at": "2026-11-28T23:10:15.443Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant",
@@ -31883,8 +31883,8 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-learnings-architecture-intelligence-mattermost-mattermost-.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "34b9c1e3f21bcb655e90a650780b7eabfb2870802b2fce14a2461d0088ae7511",
-      "created_at": "2026-11-24T07:07:44.659Z"
+      "content_hash": "63d17a547cabf202a132ce6165689a6692c826f73da4cd6a5c7a0294256bfcbd",
+      "created_at": "2026-11-28T23:10:20.333Z"
     },
     "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants",
