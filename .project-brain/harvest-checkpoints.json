@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T21:08:28.262Z",
+  "last_updated": "2026-11-28T21:17:18.696Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15786,14 +15786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-internscience-sage-a1-5",
-      "content_hash": "311c82b012fcc96ba4c4cb069205c34af9d9a2ac456ed55bdeff778c09d1e62c",
-      "verified_at": "2026-11-25T07:04:28.046Z",
+      "content_hash": "15fc3ab20e67621a342f3f80d4a1fc113e783465d68633ec896940c552e9a6dd",
+      "verified_at": "2026-11-28T21:17:11.178Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T07:04:28.046Z"
+      "last_updated": "2026-11-28T21:17:11.178Z"
     },
     "RecursiveSI/flint": {
       "repository": "RecursiveSI/flint",
@@ -19086,14 +19086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metrolistgroup-metrolist",
-      "content_hash": "eb0de6e690ae358ea2840e9e186249d1755bb54a8efe84783943b6ec866f6793",
-      "verified_at": "2026-11-26T14:53:28.666Z",
+      "content_hash": "895f6eb3ff8357ef1868f8ad398e2a7239c0bcfd2c8a92c5e691e897c258288a",
+      "verified_at": "2026-11-28T21:17:18.695Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T14:53:28.666Z"
+      "last_updated": "2026-11-28T21:17:18.695Z"
     },
     "GanymedeNil/document.ai": {
       "repository": "GanymedeNil/document.ai",

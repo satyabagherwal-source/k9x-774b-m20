@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T14:53:36.243Z",
+  "timestamp": "2026-11-28T21:17:23.650Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-metrolistgroup-metrolist-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [metrolistgroup-metrolist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T14:53:36.243Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T21:17:23.650Z`  
 > **Learning ID**: `LEARN-EVO-metrolistgroup-metrolist-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from metrolistgroup-metrolist-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source**: github ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
-> **Source Version**: `6fa4e821`  
+> **Source Version**: `dd8d66ae`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T14:53:27.382Z  
+> **Timestamp**: 2026-11-28T21:17:17.606Z  
 > **Learning ID**: `learn-github-metrolistgroup-metrolist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T14:53:27.377Z  
+> **Harvest Timestamp**: 2026-11-28T21:17:17.602Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Material Design YouTube Music client for Android, iOS and desktop
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 15210 stars
+- **Stars / Engagement**: 15384 stars
 
 ---
 
@@ -621,6 +621,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -780,16 +782,14 @@ internal class AndroidQueueTransitions(
             snapshotFlow { Settings.shared.maxSongCacheSize }
                 .distinctUntilChanged()
                 .collect { cacheSize ->
-                    withContext(Dispatchers.IO) { DirectPlaybackCache.clear() }
-                    audioCacheManager.sabrPlaybackCache.clear()
-                    if (cacheSize == 0) {
-                        preCacheJob?.cancel()
-                        preCacheJob = null
-                        deferredSabrCacheSongs.clear()
-                        pendingAutomaticCacheSongs.clear()
-                        cancelSongCache()
-                    } else {
-                        scheduleQueuePreCache(que
+                    // Captures that fit the new limit stay, so the song that plays still fills and reaches the cache.
+                    withContext(Dispatchers.IO) {
+                        if (cacheSize == 0) {
+                            DirectPlaybackCache.clear()
+                        } else {
+                            DirectPlaybackCache.retainWithin(playbackCaptureBudgetBytes(cacheSize))
+                        }
+       
 ```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/AutomotiveQueuePolicy.kt`
@@ -1097,14 +1097,11 @@ internal fun queuePlaybackResolveBudget(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5391** (2026-11-26): **[Linux / AUR] Hardcoded /home/hussien/ icon path in Metrolist.desktop**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Linux  ### Version  Linux (CachyOS / Arch) / metrolist-desktop-bin (version 14.0.0-2 or 14.0.1)  ### Issue  When installing metrolist-desktop-bin from the AUR on Arch/CachyOS, the application icon is broken in app launchers and taskbars because /usr/share/applications/Metrolist.desktop contains a hardcoded user directory path:  [Desktop Entry] Type=Application Name=Metrolist Exec=env "/opt/metrolist-desktop-bin/metrolist.AppImage" %u Icon=/home/hussien/.local/share/icons/hicolor/512x512/apps/Metrolist.png StartupWMClass=Metrolist Comment=Metrolist music client Categories=AudioVideo;Player; Terminal=false MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth; X-Metrolist-AppImage=true  Cause: It looks like a .desktop file generated by Metrolist's AppImage integration (X-Metrolist-AppImage=true) on the packager's local environment (/home/hussien/...) was bundled directly into the AUR package, while PKGBUILD installs the actual system icon to /usr/share/icons/hicolor/512x512/apps/metrolist.png (lowercase).  Suggested Fix: Set Icon=metrolist in the packaged Metrolist.desktop (or run sed -i 's|^Icon=.*|Icon=metrolist|' "$pkgdir/usr/share/applications/Metrolist
+- **Issue #5434** (2026-11-28): **Statistics does not sync from Windows to Android**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Windows, Android  ### Version  14.0.1  ### Issue  Works :  1. Listen to a music on Android 2. Open Metrolist on Windows 3. Go to statistics, set time to "from today to today" 4. Music you just listened to on Android _shows up_  What doesnt work :  1. Listen to a music on Windows 2. Open Metrolist on Android 3. Go to statistics, set time to "from today to today" 4. Music you just listened to on Windows **doesn't** show up  ### Logs  ```shell  ```
 
-- **Issue #5378** (2026-11-26): **No Sound**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  iOS  ### Version  ios 16.7.16 / v14.0.1  ### Issue  No Sound Coming Out of the app at full volumeOn iPhone 8, on ios 16.7.16 with metrolist version 14.0.1  ### Logs  ```shell  ```
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit -->  <details> <summary>⚠️ Possible Duplicate Issue(s)</summary> <dl> <dd> <br>  - https://github.com/MetrolistGroup/Metrolist/issues/5243 </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have feedback or questions? Drop 
-  > Duplicate of #5243.
+- **Issue #5421** (2026-11-28): **Sign-in session cleanup failed**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Windows  ### Version  14.0.1  ### Issue  I elected not to sign in into my Google account and this window showed up and now I have to kill the whole app. It won't close  <img width="586" height="693" alt="Screenshot 2026-11-26 185914" src="https://github.com/user-attachments/assets/0bbbb2f3-d94b-4ec6-9123-bed1885e2cde" />  ### Logs  ```shell  ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1121,576 +1118,275 @@ internal fun queuePlaybackResolveBudget(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4018eb76` (2026-11-25)
-**Commit Message**: fix(db): load single Room relations as lists to avoid iOS crash (#5346)
+### Incident Patch 1: `4f326a4b` (2026-11-28)
+**Commit Message**: fix(desktop): skip shared WebView2 cleanup when cancelling Windows login (#5423)
 
-Opening Library on iOS crashed with ConcurrentModificationException once the database held more than 999 songs. The 14.0.1 dSYM resolves the stack to Room's recursiveFetchMap, reached from songsByCreateDateAsc while loading the album relation. For single-value relations, Room calls putAll on the result map while it is still iterating that map's keys after each 999-key batch. JVM HashMap tolerates this; the Kotlin/Native HashMap throws.
+* fix(desktop): skip shared WebView2 cleanup on Windows login cancel and allow closing on cleanup failure
 
-Song.album, Song.format, EventWithSong.song, EventWithSong.snapshot and PlaylistSong.song are now list relations, which Room fills without that putAll. Getters with the old names return the last element, the row the single-value relation used to keep, so callers are unchanged. The same crash would also have hit history and playlists with more than 999 rows.
+* fix(desktop): keep failed cookie cleanup blocking on non-Windows platforms
 
-fixes: #5253
-
-AI usage: Claude Opus 5.5 (claude-opus-5-5)
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/db/HistorySong.kt` (modified, +17/-15)
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/screens/LoginDialog.kt` (modified, +2/-2)
 ```diff
-@@ -53,21 +53,23 @@ internal fun EventWithSong.withHistoricalMetadata(): EventWithSong {
-                 ?: ArtistEntity(id = "history-artist:$name", name = name, isLocal = true)
-         }
-     return copy(
--        song =
--            song.copy(
--                song =
--                    song.song.copy(
--                        title = snapshot.title,
--                        customTitle = null,
--                        customArtist = null,
--                        albumId = snapshot.albumId,
--                        albumName = snapshot.album,
--                        duration = snapshot.duration?.toInt() ?: -1,
--                        thumbnailUrl = snapshot.thumbnailUrl,
--                    ),
--                artists = artists,
--                artistMaps = artists.mapIndexed { index, artist -> SongArtistMap(event.songId, artist.id, index) },
--                album = song.album?.takeIf { it.id == snapshot.albumId },
-+        songs =
-+            listOf(
-+                song.copy(
-+                    song =
-+                        song.song.copy(
-+                            title = snapshot.title,
-+                            customTitle = null,
-+                            customArtist = null,
-+                            albumId = snapshot.albumId,
-+                            albumName = snapshot.album,
-+                            duration = snapshot.duration?.toInt() ?: -1,
-+                            thumbnailUrl = snapshot.thumbnailUrl,
-+                        ),
-+                    artists = artists,
-+                    artistMaps = artists.mapIndexed { index, artist -> SongArtistMap(event.songId, artist.id, index) },
-+                    albums = listOfNotNull(song.album?.takeIf { it.id == snapshot.albumId }),
-+                ),
-             ),
-     )
- }
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/db/entities/EventWithSong.kt` (modified, +9/-3)
-```diff
-@@ -16,7 +16,13 @@ data class EventWithSong(
-         parentColumns = ["songId"],
-         entityColumns = ["id"],
-     )
--    val song: Song,
-+    val songs: List<Song>,
-     @Relation(parentColumns = ["id"], entityColumns = ["eventId"])
--    val snapshot: HistorySnapshot? = null,
--)
-+    val snapshots: List<HistorySnapshot> = emptyList(),
-+) {
-+    // Lists avoid Room's iOS ConcurrentModificationException for single-value relations above 999 rows.
-+    val song: Song
-+        get() = songs.last()
-+    val snapshot: HistorySnapshot?
-+        get() = snapshots.lastOrNull()
-+}
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/db/entities/PlaylistSong.kt` (modified, +6/-2)
-```diff
-@@ -16,8 +16,12 @@ data class PlaylistSong(
-         entityColumns = ["id"],
-         entity = SongEntity::class,
-     )
--    val song: Song,
--)
-+    val songs: List<Song>,
-+) {
-+    // A list avoids Room's iOS ConcurrentModificationException for single-value relations above 999 rows.
-+    val song: Song
-+        get() = songs.last()
-+}
- 
- fun PlaylistSong.toSongItem(): SongItem =
-     song.toSongItem().copy(
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/db/entities/Song.kt` (modified, +8/-2)
-```diff
-@@ -39,13 +39,19 @@ data class Song(
-                 entityColumns = ["albumId"],
-             ),
-     )
--    val album: AlbumEntity? = null,
-+    val albums: List<AlbumEntity> = emptyList(),
-     @Relation(
-         parentColumns = ["id"],
-         entityColumns = ["id"],
-     )
--    val format: FormatEntity? = null,
-+    val formats: List<FormatEntity> = emptyList(),
- ) : LocalItem() {
-+    // Single-value relations crash on iOS above 999 rows: Room's recursiveFetchMap calls putAll while iterating the map.
-+    // last matches the row Room's single-value relation kept, since it overwrote the map entry per row.
-+    val album: AlbumEntity?
-+        get() = albums.lastOrNull()
-+    val format: FormatEntity?
-+        get() = formats.lastOrNull()
-     override val id: String
-         get() = song.id
-     override val title: String
+@@ -152,9 +152,9 @@ fun LoginDialog(
+     var cleanupAttempt by remember { mutableStateOf(0) }
+     val defaultCleanupError = stringResource(Res.string.webview_cleanup_failed)
+     val requestDismiss: () -> Unit = {
+-        if (loginCompleted || isSwitchingChannel) {
++        if (loginCompleted || isSwitchingChannel || OsUtil.isWindows) {
+             onDismissRequest()
+-        } else {
++        } else if (!cleanupRequested || cleanupError != null) {
+             cleanupRequested = true
+             cleanupError = null
+             cleanupAttempt += 1
 ```
 
 ---
 
-### Incident Patch 2: `788fb64b` (2026-11-25)
-**Commit Message**: fix(listen-together): keep guests in sync and suggestions reliable (#5380)
+### Incident Patch 2: `f05377f1` (2026-11-28)
+**Commit Message**: fix(desktop): sync playbackDuration before currentTrack changes (#5422)
 
-Users reported that Listen Together drifts out of sync, breaks on track changes and reconnects, and loses suggestions. Host playback actions now carry the server time when the position was read, and guests anchor pong drift reports to the ping's own position and capture time, ignore reports from before a newer host action, and let a newer correction replace a running one. Hosts reconcile reconnects under the publication mutex, so a track changed while offline is published. Guests acknowledge buffer readiness with the newest `change_track` revision, including same-track restarts during loading, which removes a 25-second stall.
-
-Hosts publish at most 1,000 upcoming tracks within the server's 200 KiB estimate, because larger queues failed to encode and track changes never reached guests. Guests can suggest a track again after a lost decision, the newest suggestion ID replaces the stale one, and the server deduplicates pending suggestions. On desktop, a track loaded before joining counts as ready and readiness resets when playback switches tracks. docs/listen-together.md is updated, and the server side is Metro
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/listentogether/DesktopListenTogetherPlayback.kt` (modified, +19/-3)
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/playback/PlayerState.kt` (modified, +10/-1)
 ```diff
-@@ -14,6 +14,7 @@ import com.metrolist.shared.model.SongItem
- import kotlinx.coroutines.flow.MutableStateFlow
- import kotlinx.coroutines.flow.StateFlow
- import kotlinx.coroutines.flow.collectLatest
-+import kotlinx.coroutines.flow.combine
- import kotlinx.coroutines.launch
- 
- class DesktopListenTogetherPlayback : ListenTogetherPlayback {
-@@ -28,9 +29,24 @@ class DesktopListenTogetherPlayback : ListenTogetherPlayback {
- 
-     init {
-         AppState.scope.launch {
--            currentSong.collectLatest { song ->
--                if (song == null) readiness.value = PlaybackReadiness.IDLE
--            }
-+            combine(currentSong, PlayerState.player.currentPlaybackResource) { song, resource -> song to resource }
-+                .collectLatest { (song, resource) ->
-+                    when {
-+                        song == null -> {
-+                            readiness.value = PlaybackReadiness.IDLE
-+                        }
-+
-+                        // A track prepared before joining never passes through playQueueFromRemote.
-+                        resource?.videoId == song.id && readiness.value == PlaybackReadiness.IDLE -> {
-+                            readiness.value = PlaybackReadiness.READY
-+                        }
-+
-+                        // A direct switch to another track leaves the old resource's READY behind.
-+                        resource?.videoId != song.id && readiness.value == PlaybackReadiness.READY -> {
-+                            readiness.value = PlaybackReadiness.IDLE
-+                        }
-+                    }
-+                }
-         }
-         AppState.scope.launch {
-             PlayerState.player.loadFailure.collectLatest { failure ->
-```
-
-**File**: `docs/listen-together.md` (modified, +2/-2)
-```diff
-@@ -31,13 +31,13 @@ Encode on `Dispatchers.Default` in send order, capturing negotiated compression.
- 
- Retain the committed queue and station metadata until room audio preparation succeeds. Prepare remote queues paused. Guests resume after synchronization; host imports explicitly start playback. Failed or canceled loads preserve committed state. Recovery stays paused even if the host sends play. Empty sync snapshots cancel pending loads and pause without discarding the loaded track. A confirmed idle room with an empty queue clears upcoming entries and, when no track is loaded, the saved Android queue.
- 
--Read the player's queue snapshot and current occurrence for publication. Serialize server updates with host publication and preserve unpublished host edits. Preserve duplicate occurrences, canonical upcoming order and empty replacements. Consume legacy host queue acknowledgements once.
-+Read the player's queue snapshot and current occurrence for publication. Hosts publish at most 1,000 upcoming tracks within metroserver's 200 KiB queue estimate, so every snapshot fits the 256 KiB envelope; later tracks stay in the host's local queue. Serialize server updates with host publication and preserve unpublished host edits. Preserve duplicate occurrences, canonical upcoming order and empty replacements. Consume legacy host queue acknowledgements once.
- 
- Publish host track changes when the player's current song changes. Keep periodic timeline updates. Guests reuse matching tracks from the player queue with the host's metadata before requesting metadata for an unfamiliar track, and still wait for buffer synchronization before playing.
- 
- Removing the final host track pauses guests and clears the upcoming queue. The server retains last-track metadata because `change_track` requires a track; clearing it needs an upstream action.
- 
--Pending joins can be canceled and resubmitted after reconnect. Keep approval rows until acknowledgement, and failed decisions until retry. With `suggestion_ack`, retry unacknowledged guest sends after authentication; coalesce repeated taps. `duplicate_suggestion` confirms an existing pending send. Leaving clears unsent suggestions.
-+Pending joins can be canceled and resubmitted after reconnect. Keep approval rows until acknowledgement, and failed decisions until retry. With `suggestion_ack`, retry unacknowledged guest sends after authentication; coalesce repeated taps. Guests can resend a submitted suggestion, and the server answers with the pending suggestion's ID, so a lost decision never blocks the track. `duplicate_suggestion` confirms an existing pending send on older servers. Leaving clears unsent suggestions.
- 
- Notify hosts of automatic approvals only after confirmation. Rejection, manual decisions, leaving or host-role loss discard pending automatic feedback. Guest volume and mute are local; Sync host volume controls whether host volume overrides them.
- 
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/listentogether/ListenTogetherManager.kt` (modified, +147/-62)
-```diff
-@@ -181,6 +181,14 @@ class ListenTogetherManager(
-         }
-     }
- 
-+    /** A sent ping and, when it reported a position, the guest timeline it described. */
-+    private data class OutstandingPing(
-+        val clientTime: Long,
-+        val position: Long? = null,
-+        val positionCapturedAt: Long = 0L,
-+        val playbackGeneration: Long = 0L,
-+    )
-+
-     private data class PendingBarrier(
-         val trackId: String,
-         val position: Long,
-@@ -300,7 +308,7 @@ class ListenTogetherManager(
-     private var sessionReconnectRejected = false
-     private var pingSequence = 0L
-     private var lastPongSequence = 0L
--    private val outstandingPings = LinkedHashMap<Long, Long>()
-+    private val outstandingPings = LinkedHashMap<Long, OutstandingPing>()
-     private val pendingHostQueues = ArrayDeque<List<TrackInfo>>()
-     private var connectionGeneration = 0L
-     private var authenticatedConnectionGeneration = -1L
-@@ -316,13 +324,19 @@ class ListenTogetherManager(
-     private var upcomingCurrentId: String? = null
-     private var upcomingCurrentIndex: Int? = null
-     private var upcomingTrackInfo = emptyList<TrackInfo>()
-+    private var publishedQueueInput: List<TrackInfo>? = null
-+    private var publishedQueue = emptyList<TrackInfo>()
-     private var lastVolume: Float? = null
-     private var lastTrackId: String? = null
-     private var lastTrackInstanceId: Long? = null
-     private var lastPlaying: Boolean? = null
-     private var lastPositionBucket: Long? = null
-     private var driftGeneration = 0L
- 
-+    // The newest change_track revision; readiness acknowledges it even when the host restarts the
-+    // same track while it is still loading.
-+    private var latestTrackRevision = 0L
-+
-     @Volatile
-     private var serverFeatures: Set<String> = emptySet()
-     private var requestSequence = 0L
-@@ -647,10 +661,9 @@ class ListenTogetherManager(
- 
-     fun suggestTrack(track: TrackInfo) {
-         if (_role.value != ListenTogetherRoomRole.GUEST || !_isInRoom.value) return
--        synchronized(participationLock) {
--            if (_submittedSuggestions.value.values.any { it.id == track.id }) return
--            outgoingSuggestions.getOrPut(track.id) { PendingSuggestion(track) }
--        }
-+        // The server deduplicates pending suggestions and returns the existing ID, so a decision lost
-+        // in transit never blocks suggesting the track again.
-+        synchronized(participationLock) { outgoingSuggestions.getOrPut(track.id) { PendingSuggestion(track) } }
-         sendPendingSuggestions()
-     }
- 
-@@ -977,9 +990,11 @@ class ListenTogetherManager(
-             val instanceId = playback.playbackInstanceId()
-             val playing = playback.playing.value
-             val position = playback.currentPositionMs()
-+            // Sends below can wait on delivery, so the server must age the position from when it was read.
-+            val capturedAt = serverClock.serverTimeNow()
-             val observedSequence = nextHostSequence()
-             val positionBucket = position / 3_000L
--            val upcoming = currentUpcomingTrackInfo()
-+            val upcoming = publishedUpcomingTrackInfo()
-             val previousTrackId = lastTrackId ?: _roomState.value?.currentTrack?.id
-             _roomState.value =
-                 _roomState.value?.copy(
-@@ -993,7 +1008,13 @@ class ListenTogetherManager(
-                 )
-             if (trackId == null && previousTrackId != null) {
-                 if (sendPlaybackAction(
--                        PlaybackActionPayload(PlaybackActions.PAUSE, previousTrackId, position, hostSequence = observedSequence),
-+                        PlaybackActionPayload(
-+                            PlaybackActions.PAUSE,
-+                            previousTrackId,
-+                            position,
-+                            hostSequence = observedSequence,
-+                            capturedAtServerTime = capturedAt,
-+                        ),
-                     )
-                 ) {
-                     lastTrackId = null
-@@ -1017,6 +1038,7 @@ class ListenTogetherManager(
-                             queue = upcoming,
-                             queueTitle = playback.currentQueueTitle(),
-                             replaceQueue = true,
-+                            capturedAtServerTime = capturedAt,
-                         ),
-                     )
-                 ) {
-@@ -1042,18 +1064,38 @@ class ListenTogetherManager(
-                             trackId,
-                             position,
-                             hostSequence = observedSequence,
-+                            capturedAtServerTime = capturedAt,
-                         ),
-                     )
-                 ) {
-                     lastPlaying = playing
-                 }
-             } else if (trackId != null && playing && lastPositionBucket != positionBucket) {
--                if (sendPlaybackAction(PlaybackActionPayload(PlaybackActions.PLAY, trackId, p
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/listentogether/ListenTogetherPolicies.kt` (modified, +23/-0)
-```diff
-@@ -197,6 +197,29 @@ internal fun reconcileHostQueue(
-     return retained.map { (key, track) -> if (key in publishedSet) canonicalByKey[key] ?: track else track }
- }
- 
-+private const val MAX_PUBLISHED_QUEUE_TRACKS = 1_000
-+private const val MAX_PUBLISHED_QUEUE_BYTES = 200 * 1024
-+
-+/**
-+ * Keeps the published upcoming queue within metroserver's queue limits so every snapshot fits the
-+ * clients' 256 KiB envelope. The byte estimate matches the server's queueWireSize. Tracks past the
-+ * limit stay in the host's local queue because reconcileHostQueue keeps unpublished entries.
-+ */
-+internal fun publishableQueue(queue: List<TrackInfo>): List<TrackInfo> {
-+    var bytes = 0
-+    val count =
-+        queue
-+            .asSequence()
-+            .take(MAX_PUBLISHED_QUEUE_TRACKS)
-+            .takeWhile { track ->
-+                bytes += 32 +
-+                    listOf(track.id, track.title, track.artist, track.album, track.thumbnail, track.suggestedBy)
-+                        .sumOf { it?.encodeToByteArray()?.size ?: 0 }
-+                bytes <= MAX_PUBLISHED_QUEUE_BYTES
-+            }.count()
-+    return if (count == queue.size) queue else queue.take(count)
-+}
-+
- sealed interface DriftCorrection {
-     data object None : DriftCorrection
- 
-```
-
-**File**: `shared/src/desktopTest/kotlin/com/metrolist/shared/listentogether/ListenTogetherManagerLifecycleTest.kt` (modified, +19/-7)
-```diff
-@@ -391,7 +391,9 @@ class ListenTogetherManagerLifecycleTest {
-                 assertEquals(listOf(first, second), host.pendingSuggestions.value.map { it.trackInfo })
-                 assertEquals(listOf(first, second), server.suggestedTracks.value)
- 
-+                server.pendingSuggestionIds.value -= "first"
-                 guest.handleBinary(MessageCodec().encode(MessageTypes.SUGGESTION_APPROVED, SuggestionApprovedPayload("first", first)))
-+                assertEquals(setOf("second"), guest.submittedSuggestions.value.keys)
-                 guest.suggestTrack(first)
-                 withTimeout(5_000L.milliseconds) { server.suggestedTracks.first { it.size == 3 } }
-                 assertEquals(listOf(first, second, first), server.suggestedTracks.value)
-@@ -1813,6 +1815,9 @@ class ListenTogetherManagerLifecycleTest {
-         private val dropFirstSuggestionAck: Boolean = false,
+@@ -1285,7 +1285,16 @@ object PlayerState {
+         newTrack: SongItem?,
+         startArtworkFetch: Boolean = true,
      ) {
-         val suggestedTracks = MutableStateFlow<List<TrackInfo>>(emptyList())
-+
-+        /** Track IDs awaiting a host decision; the real server deduplicates only these. */
-+        val pendingSuggestionIds = MutableStateFlow<Set<String>>(emptySet())
-         val kickedUsers = MutableStateFlow<List<String>>(emptyList())
-         val suggestionAttempts = AtomicInteger(0)
-         private val activeSession = AtomicBoolean(false)
-@@ -1920,20 +1925,27 @@ class ListenTogetherManagerLifecycleTest {
-                         MessageTypes.SUGGEST_TRACK -> {
-                             val track = (codec.decodePayload(type, envelope.payload) as SuggestTrackPayload).trackInfo
-                             suggestionAttempts.incrementAndGet()
--                            if (dropFirstSuggestionAck && suggestedTracks.value.any { it.id == track.id }) {
--                                session.send(
--                                    Frame.Binary(
--                                        true,
-+                            if (track.id in pendingSuggestionIds.value) {
-+                                // Servers with suggestion_ack return the pending suggestion's ID; older ones report a duplicate.
-+                                val reply =
-+                                    if (dropFirstSuggestionAck) {
-                                         codec.encode(
-                                             MessageTypes.ERROR,
-                                             ErrorPayload("duplicate_suggestion", "Already pending"),
-                                             envelope.requestId,
--                                        ),
--                                    ),
--                                )
-+                                        )
-+                                    } else {
-+                                        codec.encode(
-+                                            MessageTypes.SUGGESTION_SUBMITTED,
-+                                            SuggestionSubmittedPayload(track.id, track),
-+                                            envelope.requestId,
-+                                        )
-+                                    }
-+                                session.send(Frame.Binary(true, reply))
-                                 continue
-                             }
-                             suggestedTracks.value += track
-+                            pendingSuggestionIds.value += track.id
-                             receiveSuggestion?.invoke(SuggestionReceivedPayload(track.id, "room-user", "Guest", track))
-                             if (dropFirstSuggestionAck && suggestedTracks.value.size == 1) {
-                                 session.close()
+-        currentTrack = newTrack?.let(SongMetadataState::apply)
++        val nextTrack = newTrack?.let(SongMetadataState::apply)
++        if (currentTrack?.id != nextTrack?.id) {
++            playbackDuration.value =
++                if (!castManager.state.value.isConnected && player.currentSong.value?.id == nextTrack?.id) {
++                    player.duration.value.takeIf { it > 0L } ?: ((nextTrack?.duration ?: 0L) * 1000L)
++                } else {
++                    (nextTrack?.duration ?: 0L) * 1000L
++                }
++        }
++        currentTrack = nextTrack
+         artworkPreview = artworkPreview.forTrack(currentTrack?.id, currentArtworkUrl)
+         artwork.updateTrack(currentTrack, startArtworkFetch)
+     }
 ```
 
 ---
 
-### Incident Patch 3: `299737f2` (2026-11-25)
-**Commit Message**: fix(build): require Java 25.0.5.1 for CVE-2026-114938 (#5371)
+### Incident Patch 3: `a4012630` (2026-11-28)
+**Commit Message**: fix(lyrics): accept LRCLIB candidates that only have a Lyricsfile (#5431)
 
-CVE-2026-114938 is a Java 25 HotSpot C2 Base64 intrinsic bounds bug fixed in Java 25.0.5.1; this pins build, CI and packaging JDKs to fixed versions.
+* fix(lyrics): accept word-synced lyricsfile-only LRCLIB candidates
 
-- `build.gradle.kts` fails the build when Gradle runs on Java 25 older than 25.0.5.1. Desktop packaging checks the packaging JDK's release file the same way, including `metrolist.desktop.javaHome` overrides.
-- `gradle-daemon-jvm.properties` downloads Temurin 25.0.5.1+2 for every platform.
-- `setup-java` steps in the prepare-ci-gradle action, `reusable-desktop-macos.yml` and `verify-aur-package.yml` use `check-latest` so runners do not reuse an older cached JDK. Windows ARM64 installs Microsoft's 25.0.5.1 zip with its SHA-256, because setup-java's Microsoft manifest stops at 25.0.5.
-- The GraalVM native-image builder is pinned to 25.0.5.1 with Oracle's SHA-256 hashes; `native_image.py` rejects an older builder, and `package.py` rejects an older macOS packaging JDK.
-- The Flatpak manifest pins Temurin 25.0.5.1+2 for x64 and ARM64 with checksums.
-- AUR PKGBUILD and .SRCINFO require `jdk25-temurin>=25.0.5.1` and `jdk21-openjdk>=21.0.13.1`.
-- `scripts/deps.sh` treats Java olde
+* test(lyrics): include second word in lyricsfile-only fixture
 
-**File**: `.github/actions/prepare-ci-gradle/action.yml` (modified, +13/-2)
+* fix(lyrics): fall back when ranked lyricsfile fails conversion
+
+* fix(lyrics): fall back to plain lyrics when synced LRC is empty
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/api/lyrics/LrcLibLyricsProvider.kt` (modified, +36/-31)
 ```diff
-@@ -7,7 +7,7 @@ inputs:
-     required: false
-     default: ''
-   java-distribution:
--    description: JDK distribution; Temurin has no Windows ARM64 JDK 25
-+    description: JDK distribution; Temurin has no Windows ARM64 JDK 25, so microsoft installs the pinned Windows ARM64 build
-     required: false
-     default: temurin
-   cache-strict-match:
-@@ -45,11 +45,22 @@ runs:
-         CACHE_SCOPE: ${{ inputs.cache-scope }}
-       run: test -n "$CACHE_SCOPE" || { echo "cache-scope is required" >&2; exit 1; }
+@@ -44,44 +44,45 @@ class LrcLibLyricsProvider(
+     ): String? {
+         val knownDuration = duration?.takeIf { it > 0 }
+         val trimmedAlbum = album?.trim()?.takeIf { it.isNotEmpty() }
+-        val primary = searchBestCandidate(title, artist, knownDuration, trimmedAlbum)
+-        val best =
+-            primary
+-                ?: run {
+-                    val fallbackTitle = stripFeatAndDecorators(title)
+-                    if (trimmedAlbum != null || fallbackTitle != title) {
+-                        searchBestCandidate(fallbackTitle, artist, knownDuration, album = null)
+-                    } else {
+-                        null
+-                    }
+-                }
+-                ?: return null
++        searchCandidates(title, artist, knownDuration, trimmedAlbum)
++            .firstNotNullOfOrNull { candidateToMlx(it, title, artist) }
++            ?.let { return it }
  
-+    # setup-java's Microsoft manifest stops before 25.0.5.1, the CVE-2026-114938 fix.
-+    - name: Download Microsoft JDK 25
-+      if: inputs.java-distribution == 'microsoft'
-+      shell: bash
-+      working-directory: ${{ runner.temp }}
-+      run: |
-+        curl -fsSL -o microsoft-jdk.zip https://aka.ms/download-jdk/microsoft-jdk-25.0.5.1-windows-aarch64.zip
-+        echo 'a0fc659c6770e2c1a59329ae7dc5d080d4cc83230a62d78f7ffc77502ac3bba8  microsoft-jdk.zip' | sha256sum -c -
+-        if (best.hasWordSync) {
+-            best.lyricsfile
+-                ?.let { runCatching { lyricsfileToMlx(it, title, artist, sourceId = best.id.toString()) }.getOrNull() }
++        val fallbackTitle = stripFeatAndDecorators(title)
++        if (trimmedAlbum == null && fallbackTitle == title) return null
++        return searchCandidates(fallbackTitle, artist, knownDuration, album = null)
++            .firstNotNullOfOrNull { candidateToMlx(it, title, artist) }
++    }
 +
-     - name: Set up JDK 25
-       uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
-       with:
--        distribution: ${{ inputs.java-distribution }}
-+        distribution: ${{ inputs.java-distribution == 'microsoft' && 'jdkfile' || inputs.java-distribution }}
-+        jdkFile: ${{ inputs.java-distribution == 'microsoft' && format('{0}/microsoft-jdk.zip', runner.temp) || '' }}
-         java-version: '25'
-+        check-latest: true
-         architecture: ${{ inputs.java-architecture }}
++    private fun candidateToMlx(
++        candidate: LrcLibResponse,
++        title: String,
++        artist: String,
++    ): String? {
++        if (candidate.hasWordSync) {
++            candidate.lyricsfile
++                ?.let { runCatching { lyricsfileToMlx(it, title, artist, sourceId = candidate.id.toString()) }.getOrNull() }
+                 ?.takeIf(MlxParser::isMlxFormat)
+                 ?.let { return it }
+         }
+-        val synced = best.syncedLyrics?.takeIf { it.isNotBlank() }
+-        return if (synced != null) {
+-            lrcToMlx(synced, title, artist, source = "LrcLib", sourceId = best.id.toString())
+-        } else {
+-            val plain = best.plainLyrics?.takeIf { it.isNotBlank() } ?: return null
+-            MlxBuilder()
+-                .meta("LrcLib", sourceId = best.id.toString())
+-                .song(title = title, artist = artist)
+-                .apply { plain.lines().forEach { line -> if (line.isNotBlank()) unsyncedLine(line.trim()) } }
+-                .build()
+-        }
++        candidate.syncedLyrics
++            ?.takeIf { it.isNotBlank() }
++            ?.let { lrcToMlx(it, title, artist, source = "LrcLib", sourceId = candidate.id.toString()) }
++            ?.let { return it }
++        val plain = candidate.plainLyrics?.takeIf { it.isNotBlank() } ?: return null
++        return MlxBuilder()
++            .meta("LrcLib", sourceId = candidate.id.toString())
++            .song(title = title, artist = artist)
++            .apply { plain.lines().forEach { line -> if (line.isNotBlank()) unsyncedLine(line.trim()) } }
++            .build()
+     }
  
-     - name: Set up Gradle
-```
-
-**File**: `.github/workflows/reusable-desktop-macos.yml` (modified, +1/-0)
-```diff
-@@ -90,6 +90,7 @@ jobs:
-         with:
-           distribution: temurin
-           java-version: '25'
-+          check-latest: true
-           architecture: x64
+-    private suspend fun searchBestCandidate(
++    private suspend fun searchCandidates(
+         queryTitle: String,
+         artist: String,
+         knownDuration: Long?,
+         album: String?,
+-    ): LrcLibResponse? {
++    ): List<LrcLibResponse> {
+         val responseText =
+             httpClient
+                 .prepareGet("$baseUrl/search") {
+@@ -90,7 +91,7 @@ class LrcLibLyricsProvider(
+                     if (artist.isNotBlank()) parameter("artist_name", artist)
+                     if (album != null) parameter("album_name", album)
+                     if (knownDuration != null) parameter("duration", knownDuration / 1000)
+-                }.readLyricsText() ?: return null
++                }.readLyricsText() ?: return emptyList()
  
-       - name: Prepare CI Gradle
+         val response = json.decodeFromString<List<LrcLibResponse>>(responseText)
+         val normTitle = MusicVideoMatcher.normalizeTitle(queryTitle)
+@@ -105,7 +106,11 @@ class LrcLibLyricsProvider(
+                     titleMatchesCandidate(queryTitle, normTitle, coreTitle, candidate.name) &&
+                     artistMatchesCandidate(normArtist, artistTokens, candidate.artistName) &&
+                     (knownDuration == null || abs(candidate.duration * 1000 - knownDuration) <= 10_000) &&
+-                    (!candidate.syncedLyrics.isNullOrBlank() || !candidate.plainLyrics.isNullOrBlank())
++                    (
++                        (candidate.hasWordSync && !candidate.lyricsfile.isNullOrBlank()) ||
++                            !candidate.syncedLyrics.isNullOrBlank() ||
++                            !candidate.plainLyrics.isNullOrBlank()
++                    )
+             }.sortedWith(
+                 compareByDescending<LrcLibResponse> { candidate ->
+                     MusicVideoMatcher.normalizeTitle(candidate.name) == normTitle
+@@ -117,7 +122,7 @@ class LrcLibLyricsProvider(
+                 }.thenBy { candidate -> knownDuration?.let { abs(candidate.duration * 1000 - it) } ?: 0f }
+                     .thenByDe
 ```
 
-**File**: `.github/workflows/verify-aur-package.yml` (modified, +1/-0)
+**File**: `shared/src/commonTest/kotlin/com/metrolist/shared/api/lyrics/LrcLibLyricsProviderTest.kt` (modified, +87/-0)
 ```diff
-@@ -31,6 +31,7 @@ jobs:
-         with:
-           distribution: temurin
-           java-version: '25'
-+          check-latest: true
- 
-       - name: Prepare unprivileged package builder
-         run: |
-```
-
-**File**: `aur/.SRCINFO` (modified, +2/-2)
-```diff
-@@ -6,8 +6,8 @@ pkgbase = metrolist-git
- 	arch = x86_64
- 	license = GPL-3.0-only
- 	makedepends = git
--	makedepends = jdk21-openjdk
--	makedepends = jdk25-temurin
-+	makedepends = jdk21-openjdk>=21.0.13.1
-+	makedepends = jdk25-temurin>=25.0.5.1
- 	depends = alsa-lib
- 	depends = dbus
- 	depends = fontconfig
-```
-
-**File**: `aur/PKGBUILD` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ arch=('x86_64')
- url='https://github.com/MetrolistGroup/Metrolist'
- license=('GPL-3.0-only')
- depends=('alsa-lib' 'dbus' 'fontconfig' 'gtk3' 'hicolor-icon-theme' 'libglvnd' 'libsecret' 'libxi' 'libxrender' 'libxtst' 'webkit2gtk-4.1')
--makedepends=('git' 'jdk21-openjdk' 'jdk25-temurin')
-+makedepends=('git' 'jdk21-openjdk>=21.0.13.1' 'jdk25-temurin>=25.0.5.1')
- provides=('metrolist')
- conflicts=('metrolist')
- options=('!strip' '!debug')
-```
-
-**File**: `build.gradle.kts` (modified, +5/-0)
-```diff
-@@ -18,6 +18,11 @@ plugins {
-     alias(libs.plugins.sentry.jvm) apply false
- }
- 
-+val minimumJavaVersion = Runtime.Version.parse("25.0.5.1")
-+require(Runtime.version().feature() == 25 && Runtime.version() >= minimumJavaVersion) {
-+    "Java $minimumJavaVersion or a newer Java 25 update is required to fix CVE-2026-114938. Update the Gradle JVM."
-+}
+@@ -170,4 +170,91 @@ class LrcLibLyricsProviderTest {
+                 client.close()
+             }
+         }
 +
- tasks.register<Delete>("clean") {
-     delete(rootProject.layout.buildDirectory)
- }
-```
-
-**File**: `desktopApp/build.gradle.kts` (modified, +17/-9)
-```diff
-@@ -726,17 +726,25 @@ compose.desktop {
- 
-         mainClass = "com.metrolist.desktop.MainKt"
-         javaHome =
--            providers.gradleProperty("metrolist.desktop.javaHome").orNull?.let { home ->
-+            (
-+                providers.gradleProperty("metrolist.desktop.javaHome").orNull?.let { home ->
-+                    val release = Properties().apply { file("$home/release").inputStream().use(::load) }
-+                    val architecture = release.getProperty("OS_ARCH").trim('"')
-+                    val expectedArchitectures = if (isArm64) setOf("aarch64", "arm64") else setOf("x86_64", "amd64")
-+                    require(architecture in expectedArchitectures) {
-+                        "Packaging JDK architecture $architecture does not match $targetArchitecture"
++    @Test
++    fun selectsWordSyncedLyricsfileWhenLegacyLyricsAreAbsent() =
++        runTest {
++            val lyricsfile =
++                """
++                version: '1.0'
++                metadata:
++                  title: Track
++                  artist: Artist
++                  duration_ms: 180000
++                  instrumental: false
++                lines:
++                - text: Word line
++                  start_ms: 1000
++                  end_ms: 2000
++                  words:
++                  - text: 'Word '
++                    start_ms: 1000
++                    end_ms: 1500
++                  - text: line
++                    start_ms: 1500
++                    end_ms: 2000
++                """.trimIndent()
++            val body =
++                buildJsonArray {
++                    addJsonObject {
++                        put("id", 42)
++                        put("name", "Track")
++                        put("artistName", "Artist")
++                        put("duration", 180)
++                        put("instrumental", false)
++                        put("hasWordSync", true)
++                        put("lyricsfile", lyricsfile)
 +                    }
-+                    home
-+                } ?: desktopJavaLauncher
-+                    .get()
-+                    .metadata.installationPath.asFile.absolutePath
-+            ).also { home ->
-                 val release = Properties().apply { file("$home/release").inputStream().use(::load) }
--                val architecture = release.getProperty("OS_ARCH").trim('"')
--                val expectedArchitectures = if (isArm64) setOf("aarch64", "arm64") else setOf("x86_64", "amd64")
--                require(architecture in expectedArchitectures) {
--                    "Packaging JDK architecture $architecture does not match $targetArchitecture"
-+                val javaVersion = Runtime.Version.parse(release.getProperty("JAVA_VERSION").trim('"'))
-+                require(javaVersion.feature() == 25 && javaVersion >= Runtime.Version.parse("25.0.5.1")) {
-+                    "Packaging requires Java 25.0.5.1 or a newer Java 25 update to fix CVE-2026-114938; found $javaVersion."
-                 }
--                home
--            } ?: desktopJavaLauncher
--                .get()
--                .metadata.installationPath.asFile.absolutePath
++                }.toString()
++            val client = HttpClient(MockEngine { respond(body) })
++            try {
++                val lyrics = assertNotNull(LrcLibLyricsProvider(client).getLyrics("Track", "Artist", 180_000))
++                val document = MlxParser.parse(lyrics)
++                assertEquals("42", document.meta.sourceId)
++                assertEquals("Word line", document.lines.single().text)
++            } finally {
++                client.close()
 +            }
-         jvmArgs +=
-             listOf(
-                 "--enable-native-access=ALL-UNNAMED",
-```
-
-**File**: `docs/checks.md` (modified, +0/-1)
-```diff
-@@ -264,7 +264,6 @@ python3 -m unittest discover -s scripts -p 'test_collect_android_apks.py'
- python3 scripts/test_generate_android_strings.py
- 
- # Not run in CI
--python3 scripts/test_deps.py
- python3 scripts/test_find_unused_strings.py
- ```
- 
++        }
++
++    @Test
++    fun fallsBackWhenWordSyncedLyricsfileIsUnsupported() =
++        runTest {
++            val unsupportedLyricsfile =
++                """
++                version: '2.0'
++                lines:
++                - text: Unsupported
++                  start_ms: 1000
++                """.trimIndent()
++            val body =
++                buildJsonArray {
++                    addJsonObject {
++                        put("id", 43)
++                        put("name", "Track")
++                        put("artistName", "Artist")
++                        put("duration", 180)
++                        put("instrumental", false)
++                        put("hasWordSync", true)
++                        put("lyricsfile", unsupportedLyricsfile)
++                    }
++                    addJsonObject {
++                        put("id", 44)
++                        put("name", "Track")
++                        put("artistName", "Artist")
++                        put("duration", 180)
++                        put("instrumental", false)
++                        put("plainLyrics", "Fallback plain line")
++                    }
++                }.toString()
++            val client = HttpClient(MockEngine { respond(body) })
++            try {
++                val lyrics = assertNotNull(LrcLibLyricsProvider(client).getLyrics("Track", "Artist", 180_000))
++                val document = MlxParser.parse(lyrics)
++                assertEquals("44", document.meta.sourceId)
++                assertEquals("Fallback plain line", document.lines.single().text)
++            } finally {
++                client.close()
++            }
++        }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5393** (2026-11-26): fix(artwork): restore retained covers in offline app (@nyxiereal)
-- **PR #5382** (2026-11-26): fix(android): check raw TAKE_AUDIO_FOCUS app op mode (@sahuadarsh0)
-- **PR #5380** (2026-11-25): fix(listen-together): fix reconnect reconciliation, drift handling and queue publishing (@nyxiereal)
-- **PR #5371** (2026-11-25): fix(build): require Java 25.0.5.1 for CVE-2026-114938 (@nyxiereal)
-- **PR #5367** (2026-11-25): fix(desktop): stop WebView2 error dialog for hidden WebViews (@nyxiereal)
-- **PR #5362** (2026-11-25): fix(home): detect signed-out YouTube Music responses (@nyxiereal)
+- **PR #5463** (closed): feat(player): show the lyrics view beside the artwork (@xonha)
+- **PR #5452** (closed): fix(updates): surface install status and launch prompt in foreground … (@toohiggh)
+- **PR #5440** (2026-11-28): fix(ios): keep the prepared track during crossfade (@hehbveh)
+- **PR #5437** (2026-11-28): fix(android): sync YouTube history when loading statistics (@sahuadarsh0)
+- **PR #5435** (2026-11-28): feat(lyrics): add setting to always show background vocals (@MetaPixxl)
+- **PR #5431** (2026-11-28): fix(lyrics): accept LRCLIB candidates that only have a Lyricsfile (@toohiggh)
 
 ---
 
@@ -1710,61 +1406,33 @@ CVE-2026-114938 is a Java 25 HotSpot C2 Base64 intrinsic bounds bug fixed in Jav
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. db): load single Room relations as lists to avoid iOS crash
+## X. desktop): skip shared WebView2 cleanup when cancelling Windows login
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/kotlin/com/metrolist/shared/db/HistorySong.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/screens/LoginDialog.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4018eb76`: db): load single Room relations as lists to avoid iOS crash. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f326a4b`: desktop): skip shared WebView2 cleanup when cancelling Windows login. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/com/metrolist/shared/db/HistorySong.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/screens/LoginDialog.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        songs =
-            listOf(
-                song.copy(
-                    song =
-                        song.song.copy(
-                            title = snapshot.title,
-                            customTitle = null,
-                            customArtist = null,
-                            albumId = snapshot.albumId,
-                            albumName = snapshot.album,
-                            duration = snapshot.duration?.toInt() ?: -1,
-                            thumbnailUrl = snapshot.thumbnailUrl,
-                        ),
-                    artists = artists,
-                    artistMaps = artists.mapIndexed { index, artist -> SongArtistMap(event.songId, artist.id, index) },
-                    albums = listOfNotNull(song.album?.takeIf { it.id == snapshot.albumId }),
-                ),
+        if (loginCompleted || isSwitchingChannel || OsUtil.isWindows) {
+        } else if (!cleanupRequested || cleanupError != null) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        song =
-            song.copy(
-                song =
-                    song.song.copy(
-                        title = snapshot.title,
-                        customTitle = null,
-                        customArtist = null,
-                        albumId = snapshot.albumId,
-                        albumName = snapshot.album,
-                        duration = snapshot.duration?.toInt() ?: -1,
-                        thumbnailUrl = snapshot.thumbnailUrl,
-                    ),
-                artists = artists,
-                artistMaps = artists.mapIndexed { index, artist -> SongArtistMap(event.songId, artist.id, index) },
-                album = song.album?.takeIf { it.id == snapshot.albumId },
+        if (loginCompleted || isSwitchingChannel) {
+        } else {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4018eb76` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f326a4b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

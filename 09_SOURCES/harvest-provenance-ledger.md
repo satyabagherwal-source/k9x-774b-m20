@@ -14168,3 +14168,5 @@ Every entry in this ledger must capture:
 | `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `3415e2ae` | Multi-dimensional audit evidence | 2026-11-28T20:59:40.877Z |
 | `learn-huggingface-xhtoken-spark-x2-6-4b` | `https://huggingface.co/XHToken/Spark-X2.6-4B` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-11-28T21:08:26.075Z |
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `59703441` | Multi-dimensional audit evidence | 2026-11-28T21:08:28.254Z |
+| `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-11-28T21:17:11.172Z |
+| `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `dd8d66ae` | Multi-dimensional audit evidence | 2026-11-28T21:17:18.688Z |

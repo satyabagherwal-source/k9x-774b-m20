@@ -14135,3 +14135,5 @@
 | `CYCLE-20261128-8P8O` | `2026-11-28T20:59:40.872Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11148` | Yes (`ba7a1500...`) |
 | `CYCLE-20261128-JYHI` | `2026-11-28T21:08:26.070Z` | `XHToken/Spark-X2.6-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md` | Yes (`1bf62bf9...`) |
 | `CYCLE-20261128-K060` | `2026-11-28T21:08:28.248Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11149` | Yes (`5bc59550...`) |
+| `CYCLE-20261128-V7NK` | `2026-11-28T21:17:11.168Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | Yes (`15fc3ab2...`) |
+| `CYCLE-20261128-VDGD` | `2026-11-28T21:17:18.685Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11150` | Yes (`895f6eb3...`) |

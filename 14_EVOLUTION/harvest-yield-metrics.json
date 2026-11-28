@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T21:08:28.259Z",
-  "total_cycles_completed": 13404,
-  "total_learnings_persisted": 13404,
-  "total_rules_promoted": 12079,
+  "last_updated": "2026-11-28T21:17:18.693Z",
+  "total_cycles_completed": 13406,
+  "total_learnings_persisted": 13406,
+  "total_rules_promoted": 12080,
   "history": [
-    {
-      "timestamp": "2026-11-28T00:28:32.903Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T00:38:17.372Z",
-      "repository": "ArchiveBox/ArchiveBox",
-      "learningId": "learn-github-archivebox-archivebox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T00:38:19.370Z",
       "repository": "JuulLabs/kable",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-28T21:08:28.259Z",
       "repository": "zeronsh/zeron",
       "learningId": "learn-github-zeronsh-zeron",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:17:11.176Z",
+      "repository": "InternScience/Sage-A1.5",
+      "learningId": "learn-huggingface-internscience-sage-a1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:17:18.693Z",
+      "repository": "MetrolistGroup/Metrolist",
+      "learningId": "learn-github-metrolistgroup-metrolist",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T21:08:39.908Z",
+  "last_updated": "2026-11-28T21:17:25.364Z",
   "total_records": 2930,
   "domains": {
     "A": {
@@ -18580,8 +18580,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "84fa561cee8a382ffaa5fad5588ba769f66f41375e902bbe5a93123a1e1187ca",
-      "created_at": "2026-11-28T20:46:55.434Z"
+      "content_hash": "93d9b6406ffad54b7598b6bd9980bd74d3f70a7186ea7483685d11f7d49d7065",
+      "created_at": "2026-11-28T21:17:25.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -23675,8 +23675,8 @@
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "repository": "MetrolistGroup/Metrolist",
-      "content_hash": "248bd07e005fce8b2be85d7a26290c98ae44e8170b970c25aaf4aa26dcc042b6",
-      "created_at": "2026-11-26T14:53:29.199Z"
+      "content_hash": "efd52b55e657e4524785af8751a164f8b4313100b4751c64f59bffa986817f54",
+      "created_at": "2026-11-28T21:17:19.140Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants",
@@ -23702,8 +23702,8 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-learnings-architecture-intelligence-metrolistgroup-metr.md",
       "repository": "metrolistgroup-metrolist-learnings",
-      "content_hash": "e3073107c9d4052fa5dde44b957bbeadc4c2356b2bcf527bc0367332a9f7b24c",
-      "created_at": "2026-11-26T14:53:36.658Z"
+      "content_hash": "c4b3b3812e5f51295f092a38ff6513c0456879f052e28d7a9311bfec3352e526",
+      "created_at": "2026-11-28T21:17:23.980Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -28964,8 +28964,8 @@
       "title": "Research & Knowledge Intelligence: InternScience/Sage-A1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internscience-sage-a1-5-research-knowledge-intelligence-internscience-sage-a1.md",
       "repository": "InternScience/Sage-A1.5",
-      "content_hash": "d70d021a12999a64d9d8534511a8e2db300c166ec69a4e6c477e2fef578acb88",
-      "created_at": "2026-11-25T07:04:28.248Z"
+      "content_hash": "a4fdc577de00ab04eaedf73337355de0ce57fc34ee061fe8248d36476cd84452",
+      "created_at": "2026-11-28T21:17:11.398Z"
     },
     "domain_intelligence-architecture-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-stakater-reloader-core-invariants",
@@ -29033,8 +29033,8 @@
       "title": "Research & Knowledge Intelligence: hf-internscience-sage-a1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internscience-sage-a1-5-learnings-research-knowledge-intelligence-hf-internsc.md",
       "repository": "hf-internscience-sage-a1.5-learnings",
-      "content_hash": "c2f7d8644570127b4a28f0535007ce91dc2b23b440b11646ea38d4397d6a797d",
-      "created_at": "2026-11-25T07:04:47.697Z"
+      "content_hash": "123d6c3972efb9d60240be1f2e1142f1e6a97693964c571f69d08a554e5074c8",
+      "created_at": "2026-11-28T21:17:23.184Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants",

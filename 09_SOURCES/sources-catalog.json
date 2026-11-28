@@ -10505,8 +10505,8 @@
     "sourceUrl": "https://huggingface.co/InternScience/Sage-A1.5",
     "sourceVersion": "hf-internscience-sage-a1.5",
     "license": "Open-Source",
-    "contentHash": "311c82b012fcc96ba4c4cb069205c34af9d9a2ac456ed55bdeff778c09d1e62c",
-    "lastHarvestedAt": "2026-11-25T07:04:28.031Z",
+    "contentHash": "15fc3ab20e67621a342f3f80d4a1fc113e783465d68633ec896940c552e9a6dd",
+    "lastHarvestedAt": "2026-11-28T21:17:11.172Z",
     "learningId": "learn-huggingface-internscience-sage-a1-5"
   },
   "hf-recursivesi-flint": {
@@ -12663,10 +12663,10 @@
     "repository": "MetrolistGroup/Metrolist",
     "platform": "github",
     "sourceUrl": "https://github.com/MetrolistGroup/Metrolist",
-    "sourceVersion": "6fa4e821",
+    "sourceVersion": "dd8d66ae",
     "license": "GPL-3.0",
-    "contentHash": "eb0de6e690ae358ea2840e9e186249d1755bb54a8efe84783943b6ec866f6793",
-    "lastHarvestedAt": "2026-11-26T14:53:28.643Z",
+    "contentHash": "895f6eb3ff8357ef1868f8ad398e2a7239c0bcfd2c8a92c5e691e897c258288a",
+    "lastHarvestedAt": "2026-11-28T21:17:18.688Z",
     "learningId": "learn-github-metrolistgroup-metrolist"
   },
   "ganymedenil-document.ai": {
