@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "eb8f4fc3",
+    "sourceVersion": "5f391408",
     "license": "NOASSERTION",
-    "contentHash": "c93be4f1886ab7cc7475fcec1d7c9fbaaaebac83e14e8f5bb1cb8227fdf9d216",
-    "lastHarvestedAt": "2026-11-28T09:30:50.457Z",
+    "contentHash": "dccc43ca975101315fc465162e8f5cadca2d553bf45f6eadc5248ec361b09be0",
+    "lastHarvestedAt": "2026-11-28T22:26:52.334Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "177a3b42",
+    "sourceVersion": "a3e3dc4f",
     "license": "MIT",
-    "contentHash": "ecba6bbc27e75d4c38a7b4028687bd7bf3ae1b37a81769151e16f28c47819d0d",
-    "lastHarvestedAt": "2026-11-27T18:59:41.798Z",
+    "contentHash": "82d4c3bba673e261884ce0e422466e6cc23aac5f5ff3e45cedcd83fdafbdfc92",
+    "lastHarvestedAt": "2026-11-28T22:26:41.595Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "e9871f12",
+    "sourceVersion": "572d2607",
     "license": "MIT",
-    "contentHash": "4c8f1a4410f82abceb42d6be0145cb95ed2572c4bfdfbae9ab66c40b25d5ef6b",
-    "lastHarvestedAt": "2026-11-26T16:21:19.462Z",
+    "contentHash": "0b674362dc121c9da4873c3cc6e01e3c2f341773089bcca11fa8584af9c8f0bc",
+    "lastHarvestedAt": "2026-11-28T22:26:48.456Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
@@ -10595,8 +10595,8 @@
     "sourceUrl": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
     "sourceVersion": "hf-krafton-raon-1-mini-preview",
     "license": "Open-Source",
-    "contentHash": "5f5ea678a6238dab1be0b96c9e232c2fff9c77e2c768c07cfb6838db74b3f55a",
-    "lastHarvestedAt": "2026-11-25T08:13:02.191Z",
+    "contentHash": "dd11eb426d409c4188b9b4f07c978f4c3cf4996f08636671721e7d594d992926",
+    "lastHarvestedAt": "2026-11-28T22:26:40.752Z",
     "learningId": "learn-huggingface-krafton-raon-1-mini-preview"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf": {

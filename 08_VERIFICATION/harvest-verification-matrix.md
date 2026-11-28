@@ -14156,3 +14156,7 @@
 | `CYCLE-20261128-15CH` | `2026-11-28T22:17:47.345Z` | `Comfy-Org/Fibo-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md` | Yes (`ebc35e9e...`) |
 | `CYCLE-20261128-1AI6` | `2026-11-28T22:17:54.030Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11160` | Yes (`464f87e8...`) |
 | `CYCLE-20261128-1FM9` | `2026-11-28T22:18:00.657Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md` | Yes (`5a87ef3f...`) |
+| `CYCLE-20261128-CKX7` | `2026-11-28T22:26:40.747Z` | `KRAFTON/Raon-1-mini-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md` | Yes (`dd11eb42...`) |
+| `CYCLE-20261128-CLKM` | `2026-11-28T22:26:41.590Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11161` | Yes (`82d4c3bb...`) |
+| `CYCLE-20261128-CQV7` | `2026-11-28T22:26:48.451Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11162` | Yes (`0b674362...`) |
+| `CYCLE-20261128-CTUX` | `2026-11-28T22:26:52.329Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11163` | Yes (`dccc43ca...`) |

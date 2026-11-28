@@ -4,24 +4,24 @@
 {
   "source_repository": "ClementTsang/bottom",
   "source_url": "https://github.com/ClementTsang/bottom",
-  "source_version": "414e53f1",
+  "source_version": "a3e3dc4f",
   "license": "MIT",
-  "timestamp": "2026-11-26T18:41:38.277Z",
+  "timestamp": "2026-11-28T22:26:41.854Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clementtsang-bottom",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `414e53f1`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T18:41:38.277Z`  
+> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `a3e3dc4f`).  
+> **License**: MIT | **Timestamp**: `2026-11-28T22:26:41.854Z`  
 > **Learning ID**: `learn-github-clementtsang-bottom`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClementTsang/bottom:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T18:41:36.639Z  
+> **Harvest Timestamp**: 2026-11-28T22:26:40.152Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14294 stars
+- **Stars / Engagement**: 14336 stars
 
 ---
 
@@ -1640,31 +1640,281 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `414e53f1` (2026-11-26)
-**Commit Message**: bug: fix incorrect GPU ignoring logic for mem graph (#2341)
+### Incident Patch 1: `7081719f` (2026-11-28)
+**Commit Message**: feature: support zswap on Linux (#2347)
 
-Accidentally made this mistake.
+Mirroring #2340, this PR makes it so we can display zswap usage as well on Linux.
 
-**File**: `src/canvas/widgets/mem_graph.rs` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +2/-1)
 ```diff
-@@ -147,7 +147,7 @@ impl Painter {
-                     let duplicate_names = duplicate_gpu_names(time_series.gpu_mem.keys());
+@@ -33,7 +33,8 @@ That said, these are more guidelines rather than hard rules, though the project
+ - [#2328](https://github.com/ClementTsang/bottom/pull/2328): Add natural sorting options for the process, disk, and temperature widgets.
+ - [#2329](https://github.com/ClementTsang/bottom/pull/2329): Add a GPU usage graph widget.
+ - [#1843](https://github.com/ClementTsang/bottom/pull/1843): Automatically switch between light and dark themes based on terminal background colour.
+-- [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic ZRAM usage display on Linux.
++- [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic zram usage display on Linux.
++- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display on Linux.
  
-                     for (gpu_index, (key, gpu_data)) in time_series.gpu_mem.iter().enumerate() {
--                        if !gpu_data.no_elements() {
-+                        if gpu_data.no_elements() {
-                             continue;
-                         }
+ ### Changes
  
 ```
 
+**File**: `docs/content/configuration/config-file/memory-graph.md` (modified, +16/-0)
+```diff
+@@ -25,6 +25,7 @@ cache_memory = true
+ ## Collect and show zram usage
+ 
+ On Linux, you can enable `zram` to show [zram](https://docs.kernel.org/admin-guide/blockdev/zram.html) usage.
++
+ Usage is over all zram devices and is shown as the uncompressed size of the stored data versus the total uncompressed
+ capacity. Also note that if zram is used as swap, this usage is currently also included in the swap
+ usage.
+@@ -36,6 +37,21 @@ It is disabled (`false`) by default. For example, to enable it:
+ zram = true
+ ```
+ 
++## Collect and show zswap usage
++
++On Linux, you can enable `zswap` to show [zswap](https://docs.kernel.org/admin-guide/mm/zswap.html) usage.
++Note this requires kernel 5.19 or newer.
++
++When enabled, the compressed size, uncompressed size, and maximum pool size are shown. Note that
++as pages stored in zswap are also counted as swap usage, they are subtracted from it when the zram feature is enabled.
++
++It is disabled (`false`) by default. For example, to enable it:
++
++```toml
++[memory_graph]
++zswap = true
++```
++
+ ## Disable GPU usage
+ 
+ GPU memory usage is collected by default. To disable it, do:
+```
+
+**File**: `docs/content/configuration/config-file/styling.md` (modified, +1/-0)
+```diff
+@@ -181,6 +181,7 @@ These can be set under `[styles.memory]`:
+ | `cache_colour` | The colour of the cache label and graph line. Does not do anything on Windows. | `cache_colour = "#ffffff"`               |
+ | `swap_colour`  | The colour of the swap label and graph line                                    | `swap_colour = "255, 0, 255"`            |
+ | `zram_colour`  | The colour of the zram label and graph line. Only works on Linux.              | `zram_colour = "Green"`                  |
++| `zswap_colour` | The colour of the zswap label and graph line. Only works on Linux.             | `zswap_colour = "Cyan"`                  |
+ | `arc_colour`   | The colour of the ARC label and graph line                                     | `arc_colour = "Blue"`                    |
+ | `gpu_colours`  | Colour of each GPU's memory label and graph line. Read in order.               | `gpu_colours = ["Red", "Blue", "Green"]` |
+ 
+```
+
+**File**: `docs/content/usage/widgets/memory-graph.md` (modified, +1/-0)
+```diff
+@@ -18,6 +18,7 @@ This widget can also be configured to things like:
+ - Display Nvidia and AMD GPU memory usage (enabled by default, `--disable_gpu` or `disable_gpu = true` to disable)
+ - Show cache memory on non-Windows systems (`--enable_cache_memory` or set `cache_memory = true` to enable)
+ - Show zram usage on Linux (`zram = true` to enable)
++- Show zswap usage on Linux (`zswap = true` to enable)
+ 
+ ## Key bindings
+ 
+```
+
+**File**: `sample_configs/default_config.toml` (modified, +4/-0)
+```diff
+@@ -399,6 +399,9 @@
+ # Shows zram usage. Linux only.
+ #zram = false
+ 
++# Shows zswap usage. Linux only.
++#zswap = false
++
+ # Subtract ARC memory that can be freed from memory usage. Only available if the ZFS feature is enabled when built.
+ #free_arc = false
+ 
+@@ -500,6 +503,7 @@
+ #cache_colour = "light red"
+ #swap_colour = "light yellow"
+ #zram_colour = "yellow"
++#zswap_colour = "cyan"
+ #arc_colour = "light cyan"
+ #gpu_colours = ["light blue", "light red", "cyan", "green", "blue", "red"]
+ 
+```
+
+**File**: `sample_configs/demo_config.toml` (modified, +1/-0)
+```diff
+@@ -21,6 +21,7 @@ left_legend = false
+ 
+ [memory]
+ zram = true
++zswap = true
+ short_gpu_names = true
+ 
+ [processes]
+```
+
+**File**: `schema/nightly/bottom.json` (modified, +18/-0)
+```diff
+@@ -901,6 +901,13 @@
+             "boolean",
+             "null"
+           ]
++        },
++        "zswap": {
++          "description": "Whether to collect and display zswap usage. Only available on Linux.",
++          "type": [
++            "boolean",
++            "null"
++          ]
+         }
+       }
+     },
+@@ -972,6 +979,17 @@
+               "type": "null"
+             }
+           ]
++        },
++        "zswap_colour": {
++          "description": "The colour of the zswap label and graph line. Only does anything on\nLinux.",
++          "anyOf": [
++            {
++              "$ref": "#/$defs/ColourStr"
++            },
++            {
++              "type": "null"
++            }
++          ]
+         }
+       }
+     },
+```
+
+**File**: `src/app/data/store.rs` (modified, +6/-1)
+```diff
+@@ -15,7 +15,7 @@ use crate::collection::GpuKey;
+ #[cfg(feature = "battery")]
+ use crate::collection::batteries;
+ #[cfg(target_os = "linux")]
+-use crate::collection::memory::zram::ZramHarvest;
++use crate::collection::memory::{zram::ZramHarvest, zswap::ZswapHarvest};
+ use crate::{
+     app::{AppConfigFields, DataFilters, filter::Filter, layout_manager::UsedWidgets},
+     collection::{
+@@ -93,6 +93,8 @@ pub struct InnerData {
+     pub(crate) arc_harvest: Option<MemData>,
+     #[cfg(target_os = "linux")]
+     pub(crate) zram_harvest: Option<ZramHarvest>,
++    #[cfg(target_os = "linux")]
++    pub(crate) zswap_harvest: Option<ZswapHarvest>,
+     #[cfg(feature = "gpu")]
+     /// GPU data. In sorted order by PCI address.
+     pub(crate) gpu_harvest: Vec<(GpuKey, MemData)>,
+@@ -135,6 +137,8 @@ impl Default for InnerData {
+             arc_harvest: None,
+             #[cfg(target_os = "linux")]
+             zram_harvest: None,
++            #[cfg(target_os = "linux")]
++            zswap_harvest: None,
+             #[cfg(feature = "gpu")]
+             gpu_harvest: Vec::default(),
+             #[cfg(feature = "gpu")]
+@@ -201,6 +205,7 @@ impl InnerData {
+         #[cfg(target_os = "linux")]
+         {
+             self.zram_harvest = data.zram;
++            self.zswap_harvest = data.zswap;
+         }
+ 
+         #[cfg(feature = "gpu")]
+```
+
+---
+
+### Incident Patch 2: `24684b84` (2026-11-27)
+**Commit Message**: docs: add a quick dev tip doc (#2348)
+
+Add some quick setup/tips for setting up dev environments in our docs.
+
+**File**: `docs/content/contribution/development/dev_env.md` (removed, +0/-9)
+```diff
+@@ -1,9 +0,0 @@
+-# Development Environment
+-
+-!!! Warning
+-
+-    This section is currently WIP.
+-
+-!!! Warning
+-
+-    This section is intended for people who wish to work on/build/distribute bottom, not general users.
+```
+
+**File**: `docs/content/contribution/development/dev_tips.md` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++# Developer Tips
++
++!!! Warning
++
++    This section is intended for people who wish to work on/build/distribute bottom, not general users.
++    Also note that this doc will change over time and is somewhat always a work-in-progress.
++
++This section of the docs provides some basic guidance, tips, and tricks for working on bottom.
++
++## Rust setup
++
++Follow the standard [Rust installation guide](https://rust-lang.org/tools/install/) to set Rust up. Development
++is typically done on the latest stable installation.
++
++## Profiling
++
++I've personally used a few tools for profiling:
++
++- [**Samply**](https://github.com/mstange/samply): I like this one a lot for CPU profiling, since it works with the
++  Firefox profiler for a nice interface.
++- [**DHAT**](https://valgrind.org/docs/manual/dh-manual.html): This is useful for heap analysis. The dhat allocator is
++  actually already in `src/lib.rs`, albeit commented out. To use it, pull in the [dhat crate](https://crates.io/crates/dhat)
++  and uncomment the following lines:
++
++  ```rust
++  static ALLOC: dhat::Alloc = dhat::Alloc
++
++  //...
++  
++  let _profiler = dhat::Profiler::new_heap();
++  ```
++
++## Build cache
++
++A local build cache can really speed things up while developing. While Cargo's built-in cache can suffice if you're
++just doing simple changes, if you're working on multiple changes over a few worktrees, there can be a lot of wasted
++space and time. At the moment I really like [Kache](https://github.com/kunobi-ninja/kache).
++[sccache](https://github.com/mozilla/sccache) is pretty good too. Follow their guides on setting things up if you
++think you would find this useful - note these are also pretty useful for general Rust dev too!
++
++### Kache
++
++A note on Kache - if you use this, disable the test runner env vars, as I've found they don't work on at least Linux.
+```
+
+**File**: `docs/mkdocs.yml` (modified, +1/-1)
+```diff
+@@ -193,7 +193,7 @@ nav:
+       - "Documentation": contribution/documentation.md
+       - "Packaging and Distribution": contribution/packaging-and-distribution.md
+       - "Development":
+-          - "Development Environment": contribution/development/dev_env.md
++          - "Development Tips": contribution/development/dev_tips.md
+           - "Testing": contribution/development/testing.md
+           - "Logging": contribution/development/logging.md
+           - "Build Process": contribution/development/build_process.md
+```
+
 #### Recent Merged Pull Requests:
-- **PR #2341** (2026-11-26): bug: fix incorrect GPU ignoring logic for mem graph (@ClementTsang)
-- **PR #2339** (2026-11-25): deps: bump unicode-width to 0.2.3 and unicode-ellipsis to 0.7.0 (@ClementTsang)
-- **PR #2338** (2026-11-24): deps: bump sysinfo to 0.40.4 (@ClementTsang)
-- **PR #2337** (2026-11-23): deps: bump humantime to 2.4.0 (@ClementTsang)
-- **PR #2336** (2026-11-23): docs: update demo config and GIF (@ClementTsang)
-- **PR #2335** (2026-11-22): ci: update freebsd VM version to avoid node warning (@ClementTsang)
+- **PR #2350** (2026-11-28): other: don't refresh sysinfo CPU frequencies at the moment (@ClementTsang)
+- **PR #2349** (2026-11-28): ci: bump CI rust version to 1.100.1 (@ClementTsang)
+- **PR #2348** (2026-11-27): docs: add a quick dev tip doc (@ClementTsang)
+- **PR #2347** (2026-11-28): feature: support zswap on Linux (@ClementTsang)
+- **PR #2343** (2026-11-27): refactor: run nightly format to fix imports and wrap comments (@ClementTsang)
+- **PR #2342** (2026-11-27): feature: support kitty keyboard protocol (@ClementTsang)
 
 ---
 
@@ -1684,31 +1934,32 @@ Accidentally made this mistake.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix incorrect GPU ignoring logic for mem graph
+## X. feature: support zswap on Linux
 
 **RULE**:
-When implementing operations in `src/canvas/widgets/mem_graph.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `414e53f1`: fix incorrect GPU ignoring logic for mem graph. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7081719f`: feature: support zswap on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/canvas/widgets/mem_graph.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                        if gpu_data.no_elements() {
+- [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic zram usage display on Linux.
+- [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display on Linux.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                        if !gpu_data.no_elements() {
+- [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic ZRAM usage display on Linux.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `414e53f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7081719f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

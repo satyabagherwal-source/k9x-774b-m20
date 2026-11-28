@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T22:18:08.061Z",
+  "last_updated": "2026-11-28T22:26:59.832Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27311,
+  "total_items": 27318,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "eb8f4fc3",
-      "content_hash": "99367c1a349717c31ed1c0557db02ded6cd8b062b1adff4622753d02a4def5f7",
+      "source_version": "5f391408",
+      "content_hash": "d4aa9e870dc5322259bd4f8e7190f88894972df9ef81edd9e96ff683e604b384",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:30:51.430Z"
+      "persisted_at": "2026-11-28T22:26:52.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "eb8f4fc3",
-      "content_hash": "1cd523e5b211014e628a9e50128eb4653dad1372fa09e3d92e1e3ddfb500cdc7",
+      "source_version": "5f391408",
+      "content_hash": "0de4cbdaf17f98e28759a566b1415ff62c91e56a90f10fc7ca8adc337b5764a8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:30:51.634Z"
+      "persisted_at": "2026-11-28T22:26:53.240Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114837,10 +114837,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "e9871f12",
-      "content_hash": "76686f9e115b8adb372a4205ee137a423b8e3776a50bfadd437f362516738eaf",
+      "source_version": "572d2607",
+      "content_hash": "e7588058de6d02035795f8eec7486effad31d4adb24b91e778ac83925b027b6f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T16:21:20.089Z"
+      "persisted_at": "2026-11-28T22:26:48.931Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114849,10 +114849,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "e9871f12",
-      "content_hash": "70ff1f9ee145d8cef8135515266c31d059966b02022ebcfa7891fbe147409e2a",
+      "source_version": "572d2607",
+      "content_hash": "f4cf12591ddef3f3f1ab764c6f316519031f30fe1a63f2d7020d6054e65cd77a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:21:20.356Z"
+      "persisted_at": "2026-11-28T22:26:49.152Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114898,9 +114898,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "51edb0687098b3378975467563d71d89a93ad3e331e1c85ad348fff8438fadea",
+      "content_hash": "9ec8a5969563c125b763228a2baab9530ed958af381c1c0c4b94cbe9596275fe",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T16:21:34.364Z"
+      "persisted_at": "2026-11-28T22:26:59.613Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114910,9 +114910,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a85486c344892ff0d7351336ea3a0be207d2925680a1fdc2fd9b612e2c3b3d4",
+      "content_hash": "aa8ea28361480c5593f6c4c5803c682245582a524406a3cba31a98b5d6a15d64",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:21:34.631Z"
+      "persisted_at": "2026-11-28T22:26:59.832Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -221526,8 +221526,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "eb8f4fc3",
-      "content_hash": "c93be4f1886ab7cc7475fcec1d7c9fbaaaebac83e14e8f5bb1cb8227fdf9d216",
+      "source_version": "5f391408",
+      "content_hash": "dccc43ca975101315fc465162e8f5cadca2d553bf45f6eadc5248ec361b09be0",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -221750,6 +221750,11 @@
           "number": 11081,
           "title": "Strict Pre-Installation Version Binding & Monotonic Gatekeeping",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11163,
+          "title": "tighten config location and fdev xz bounds plus regression tests for #6422-#6426",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221757,7 +221762,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T09:30:50.160Z",
+      "verified_at": "2026-11-28T22:26:52.053Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248698,8 +248703,8 @@
       "slug": "clementtsang-bottom",
       "platform": "github",
       "source_url": "https://github.com/ClementTsang/bottom",
-      "source_version": "177a3b42",
-      "content_hash": "ecba6bbc27e75d4c38a7b4028687bd7bf3ae1b37a81769151e16f28c47819d0d",
+      "source_version": "a3e3dc4f",
+      "content_hash": "82d4c3bba673e261884ce0e422466e6cc23aac5f5ff3e45cedcd83fdafbdfc92",
       "dossier_path": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "promoted_rules": [
@@ -248747,6 +248752,11 @@
           "number": 10952,
           "title": "run nightly format to fix imports and wrap comments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11161,
+          "title": "support zswap on Linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248754,7 +248764,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T18:59:41.456Z",
+      "verified_at": "2026-11-28T22:26:41.314Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248796,10 +248806,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "repository": "ClementTsang/bottom",
-      "source_version": "414e53f1",
-      "content_hash": "d666d9db2bc35bfecfdd1ab76b2874212efa65d4be2b222ca8aba62a5f0fb099",
+      "source_version": "a3e3dc4f",
+      "content_hash": "faf6a44abe6e70f1426426be701bab76c9e6a5b50efac709a5cfabc58fb7bdd5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T18:41:38.505Z"
+      "persisted_at": "2026-11-28T22:26:42.082Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom",
@@ -248808,10 +248818,10 @@
       "relative_path": "08_VERIFICATION/clementtsang-bottom-verification-protocol-empirical-defect-shield-for-clementtsa.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClementTsang/bottom",
       "repository": "ClementTsang/bottom",
-      "source_version": "177a3b42",
-      "content_hash": "c4007221c2a12ab268e2ac00df13fb2d77b43b89c4540ba8e56aa0efe2d54d38",
+      "source_version": "a3e3dc4f",
+      "content_hash": "e7a9fd5dbb9f41f569ce3075ab02c09659f208e897079db4d54b8b19f7988c49",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:59:42.713Z"
+      "persisted_at": "2026-11-28T22:26:42.324Z"
     },
     "candidate_directive-other-set-unused_dependencies-lint-to-deny": {
       "item_id": "candidate_directive-other-set-unused_dependencies-lint-to-deny",
@@ -248833,9 +248843,9 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "870721c39fbb4fab6afc1891b912c25b5afe76f404ede82329ee326e5a211c7d",
+      "content_hash": "d02b9010bf55a156a0ca5482021cd6a6bfe30f37b2be7f67cb04af1d3dd2dc66",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T18:41:56.879Z"
+      "persisted_at": "2026-11-28T22:26:57.857Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings",
@@ -248845,9 +248855,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clementtsang-bottom-learnings",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "4da4ab4170afbf65c1cb89361461fbf18d2e8d26956fc78d38fdb5278f157c0c",
+      "content_hash": "d94fee77ad33abc261d44c649c768518e837116dd8a873a23a66def3bf83f572",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:59:52.446Z"
+      "persisted_at": "2026-11-28T22:26:58.075Z"
     },
     "learn-huggingface-burner22-numbat": {
       "learning_id": "learn-huggingface-burner22-numbat",
@@ -276562,8 +276572,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "e9871f12",
-      "content_hash": "4c8f1a4410f82abceb42d6be0145cb95ed2572c4bfdfbae9ab66c40b25d5ef6b",
+      "source_version": "572d2607",
+      "content_hash": "0b674362dc121c9da4873c3cc6e01e3c2f341773089bcca11fa8584af9c8f0bc",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -276591,6 +276601,11 @@
           "number": 10723,
           "title": "[router] Port upstream React Navigation accessibility fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11162,
+          "title": "[file-system][ios] Fix crash on first background-session transfer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276598,7 +276613,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:21:19.136Z",
+      "verified_at": "2026-11-28T22:26:48.186Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281717,10 +281732,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/freenet-freenet-core-agent-contract-freenet-freenet-core-autonomous-specialist-p.md",
       "title": "Agent Contract: freenet/freenet-core Autonomous Specialist Persona",
       "repository": "freenet/freenet-core",
-      "source_version": "d4845b0c",
-      "content_hash": "6903cbc7e72ffa525b2f217b409f80dc72acc3f5d132bb64e2cdba0a317c751f",
+      "source_version": "5f391408",
+      "content_hash": "275a8a782c512b9cd99ab45563e530aa31a417a993744eafa780fe205b62c06b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T17:29:17.155Z"
+      "persisted_at": "2026-11-28T22:26:53.044Z"
     },
     "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -283771,7 +283786,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
       "source_version": "hf-krafton-raon-1-mini-preview",
-      "content_hash": "5f5ea678a6238dab1be0b96c9e232c2fff9c77e2c768c07cfb6838db74b3f55a",
+      "content_hash": "dd11eb426d409c4188b9b4f07c978f4c3cf4996f08636671721e7d594d992926",
       "dossier_path": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md",
       "promoted_rules": [],
@@ -283780,7 +283795,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T08:13:01.912Z",
+      "verified_at": "2026-11-28T22:26:40.434Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283835,9 +283850,9 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-preview-learnings Core Invariants",
       "repository": "hf-krafton-raon-1-mini-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3cf281032d87f7eeca1bf0ee61d3259f5178decdbcf43130ef60b26a580fefe",
+      "content_hash": "e3223c7f344d411cd06f5f67dbd5bcd51d74aa317127897614ae0163889b51b3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T08:13:29.729Z"
+      "persisted_at": "2026-11-28T22:26:58.557Z"
     },
     "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
@@ -375635,6 +375650,96 @@
       "content_hash": "6c67823ed28cbf05e2a817373fc6b69999e8dee39d26e06c7e7beb30bdcc3b26",
       "domain_letter": "H",
       "persisted_at": "2026-11-28T22:18:06.012Z"
+    },
+    "rule-11161": {
+      "learning_id": "rule-11161",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11161,
+      "title": "support zswap on Linux",
+      "source_url": "https://github.com/ClementTsang/bottom",
+      "source_version": "a3e3dc4f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:26:41.314Z"
+    },
+    "candidate_directive-support-zswap-on-linux": {
+      "item_id": "candidate_directive-support-zswap-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CLRY-support-zswap-on-linux.md",
+      "title": "support zswap on Linux",
+      "repository": "ClementTsang/bottom",
+      "source_version": "a3e3dc4f",
+      "content_hash": "80b2ca971efd4b69718d6b7d4e70a2318a7d05e747d7c7be375da6cc179de3d6",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T22:26:41.857Z"
+    },
+    "rule-11162": {
+      "learning_id": "rule-11162",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11162,
+      "title": "[file-system][ios] Fix crash on first background-session transfer",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "572d2607",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:26:48.186Z"
+    },
+    "candidate_directive-file-system-ios-fix-crash-on-first-background-session-transfer": {
+      "item_id": "candidate_directive-file-system-ios-fix-crash-on-first-background-session-transfer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CZAP-file-system-ios-fix-crash-on-first-background-session-transfer.md",
+      "title": "[file-system][ios] Fix crash on first background-session transfer",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "46b181a488bee25a6c92b184f2b978aa62c930b8c5b75ef0868becc48441c233",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T22:26:59.378Z"
+    },
+    "rule-11163": {
+      "learning_id": "rule-11163",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11163,
+      "title": "tighten config location and fdev xz bounds plus regression tests for #6422-#6426",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "5f391408",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:26:52.053Z"
+    },
+    "candidate_directive-tighten-config-location-and-fdev-xz-bounds-plus-regression-tests-for-6422-6426": {
+      "item_id": "candidate_directive-tighten-config-location-and-fdev-xz-bounds-plus-regression-tests-for-6422-6426",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CU2I-tighten-config-location-and-fdev-xz-bounds-plus-regression-tests-for-6422-6426.md",
+      "title": "tighten config location and fdev xz bounds plus regression tests for #6422-#6426",
+      "repository": "freenet/freenet-core",
+      "source_version": "5f391408",
+      "content_hash": "d78c4cd5c738623587bd8310e4e9d0c7f2b9b5a7c4e6247a5b07427481ba3192",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-28T22:26:52.606Z"
+    },
+    "candidate_directive-feature-support-zswap-on-linux": {
+      "item_id": "candidate_directive-feature-support-zswap-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CXXT-feature-support-zswap-on-linux.md",
+      "title": "feature: support zswap on Linux",
+      "repository": "clementtsang-bottom-learnings",
+      "source_version": "HEAD",
+      "content_hash": "129be55657549e6210adf73036a132940da386bf331a7db3f404bedfd3b50d3e",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-28T22:26:57.620Z"
     }
   },
   "ai-builder-brain": {

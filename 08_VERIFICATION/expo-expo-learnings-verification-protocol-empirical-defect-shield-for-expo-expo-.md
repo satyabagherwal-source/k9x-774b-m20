@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T16:21:33.930Z",
+  "timestamp": "2026-11-28T22:26:59.235Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-expo-expo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [expo-expo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T16:21:33.930Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T22:26:59.235Z`  
 > **Learning ID**: `LEARN-EVO-expo-expo-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source**: github ([https://github.com/expo/expo](https://github.com/expo/expo))  
-> **Source Version**: `e9871f12`  
+> **Source Version**: `572d2607`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T16:21:17.940Z  
+> **Timestamp**: 2026-11-28T22:26:47.152Z  
 > **Learning ID**: `learn-github-expo-expo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:21:17.937Z  
+> **Harvest Timestamp**: 2026-11-28T22:26:47.149Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 53796 stars
+- **Stars / Engagement**: 53847 stars
 
 ---
 
@@ -699,613 +699,706 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b818c75` (2026-11-26)
-**Commit Message**: [router] Port upstream React Navigation accessibility fixes (#54296)
+### Incident Patch 1: `572d2607` (2026-11-28)
+**Commit Message**: [file-system][ios] Fix crash on first background-session transfer (#54441)
 
 ## Why
 
-The React Navigation copy in `expo-router` does not have three upstream
-accessibility fixes:
+The first upload or download on a background `URLSession` crashes the
+app on iOS with `EXC_BREAKPOINT` in `_dispatch_assert_queue_fail`. The
+session setup looks up `FileSystemBackgroundSessionHandler` through
+`ExpoAppDelegateSubscriberRepository.getSubscriberOfType(_:)`, which is
+`@MainActor`, from a module queue, and the Swift runtime's isolation
+check traps.
 
-- A disabled `PlatformPressable` blocks presses, but it does not report
-a disabled state. Screen readers announce an active button. Upstream
-fix:
-[`b1cb5599`](https://github.com/react-navigation/react-navigation/commit/b1cb5599bf042511423d7b7f93624bd0c9180261).
-- On web, the focused drawer item uses `aria-selected`. That attribute
-is not valid for a link or a button, so the current page is not
-reported. Upstream fix:
-[`aa1fd10f`](https://github.com/react-navigation/react-navigation/commit/aa1fd10f20f6146981edd5ee390672c4e4a10494).
-- In the JS stack, a screen ignores touches after a route below a
-transparent modal is removed and the modal closes. A stale "inert" state
-keeps `pointer-events: none` on the screen. Upstream fix:
-[`94b0d3f7`](https://github.com/react-navigation/react-navigation/commit/94b0d3f726e397daa4685342f4efffd35b66ec92).
+Fixes #54432 and #54360.
 
-Fixes ENG-29397.
+Crashing stack (expo-file-system 58.0.15, iOS 27.2.1, TestFlight build,
+`UploadTask.uploadAsync()` with the default `sessionType`):
+
+```
+0  libdispatch.dylib     _dispatch_assert_queue_fail
+1  libdispatch.dylib     dispatch_assert_queue
+2  libswift_Concurrency  _swift_task_checkIsolatedSwift
+3  libswift_Concurrency  swift_task_isCurrentExecutorWithFlagsImpl
+4  ExpoModulesCore       closure #1 in static ExpoAppDelegateSubscriberRepository.getSubscriberOfType<A>(_:)
+...
+8  ExpoFileSystem        NetworkTaskSessionManager.createBackgroundSession()
+9  ExpoFileSystem        NetworkTaskSessionManager.backgroundSession.getter
+10 ExpoFileSystem        NetworkTaskSessionManager.session(for:)
+11 ExpoFileSystem        FileSystem
+
+**File**: `.changeset/file-system-background-session-off-main.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'expo-file-system': patch
++---
++
++[iOS] Fix a crash on the first transfer that uses a background session: `UploadTask`, `File.upload()` and the legacy `downloadAsync`, `uploadAsync`, `createUploadTask` and `createDownloadResumable`.
+```
+
+**File**: `packages/expo-file-system/ios/ExpoFileSystem/FileSystemBackgroundSessionHandler.swift` (modified, +21/-0)
+```diff
+@@ -16,6 +16,27 @@ public final class FileSystemBackgroundSessionHandler: ExpoAppDelegateSubscriber
+   private let sessionsLock = NSLock()
+   private var sessionIdentifiers: Set<String> = []
+ 
++  // `ExpoAppDelegateSubscriberRepository` is `@MainActor`, but URLSession setup also runs on module
++  // queues (`UploadTask.start`, the legacy `uploadAsync` / `downloadAsync`), where looking the handler
++  // up there trips the Swift runtime's isolation check. The repository registers every subscriber on
++  // the main thread at launch, so the handler records itself then and callers on any thread read it
++  // here. What they call on it off the main thread, `registerSession`, is lock-protected.
++  private static let currentLock = NSLock()
++  private static var _current: FileSystemBackgroundSessionHandler?
++
++  static var current: FileSystemBackgroundSessionHandler? {
++    currentLock.lock()
++    defer { currentLock.unlock() }
++    return _current
++  }
++
++  @objc
++  public func subscriberDidRegister() {
++    Self.currentLock.lock()
++    defer { Self.currentLock.unlock() }
++    Self._current = self
++  }
++
+   func registerSession(_ identifier: String) {
+     sessionsLock.lock()
+     defer { sessionsLock.unlock() }
+```
+
+**File**: `packages/expo-file-system/ios/ExpoFileSystem/FileSystemDownloadTask.swift` (modified, +5/-6)
+```diff
+@@ -66,9 +66,9 @@ final class NetworkTaskSessionDispatcher: NSObject, URLSessionDataDelegate, URLS
+ 
+   private var delegates: [String: NetworkTaskDelegate] = [:]
+   private let lock = NSLock()
+-  private lazy var sessionHandler = ExpoAppDelegateSubscriberRepository.getSubscriberOfType(
+-    FileSystemBackgroundSessionHandler.self
+-  )
++  private var sessionHandler: FileSystemBackgroundSessionHandler? {
++    FileSystemBackgroundSessionHandler.current
++  }
+ 
+   func register(
+     delegate: NetworkTaskDelegate,
+@@ -219,8 +219,7 @@ final class NetworkTaskSessionManager {
+     configuration.sessionSendsLaunchEvents = true
+     configuration.isDiscretionary = false
+     let session = URLSession(configuration: configuration, delegate: dispatcher, delegateQueue: .main)
+-    ExpoAppDelegateSubscriberRepository.getSubscriberOfType(FileSystemBackgroundSessionHandler.self)?
+-      .registerSession(Self.backgroundSessionIdentifier)
++    FileSystemBackgroundSessionHandler.current?.registerSession(Self.backgroundSessionIdentifier)
+     return session
+   }
+ 
+@@ -280,7 +279,7 @@ class FileSystemDownloadTask: SharedObject {
+   private func registerBackgroundCompletion(in session: URLSession, options: DownloadTaskOptions?) {
+     guard options?.deferBackgroundSessionCompletion == true,
+       let identifier = session.configuration.identifier else { return }
+-    backgroundSessionHandler = ExpoAppDelegateSubscriberRepository.getSubscriberOfType(FileSystemBackgroundSessionHandler.self)
++    backgroundSessionHandler = FileSystemBackgroundSessionHandler.current
+     backgroundSessionHandler?.registerDownload(self, forSessionIdentifier: identifier)
+   }
+ 
+```
+
+**File**: `packages/expo-file-system/ios/ExpoFileSystem/FileSystemLegacyModule.swift` (modified, +1/-2)
+```diff
+@@ -17,8 +17,7 @@ public final class FileSystemLegacyModule: Module {
+   private lazy var backgroundSession: URLSession = {
+     let session = createUrlSession(type: .background, delegate: sessionTaskDispatcher)
+     if let identifier = session.configuration.identifier {
+-      ExpoAppDelegateSubscriberRepository.getSubscriberOfType(FileSystemBackgroundSessionHandler.self)?
+-        .registerSession(identifier)
++      FileSystemBackgroundSessionHandler.current?.registerSession(identifier)
+     }
+     return session
+   }()
+```
+
+**File**: `packages/expo-file-system/ios/Tests/test_FileSystemBackgroundSessionHandler.swift` (modified, +15/-0)
+```diff
+@@ -1,6 +1,7 @@
+ // Copyright 2026-present 650 Industries. All rights reserved.
+ 
+ #if os(iOS) || os(tvOS)
++import ExpoModulesCore
+ import Testing
+ import UIKit
+ 
+@@ -50,6 +51,20 @@ struct FileSystemBackgroundSessionHandlerTests {
+     #expect(calls == 1)
+   }
+ 
++  #if os(iOS)
++  @Test
++  @MainActor
++  func testCreatesBackgroundSessionOffTheMainThread() async {
++    // `UploadTask.start` creates the background session on the module queue. A lookup in the
++    // `@MainActor` subscriber repository there traps, but only when a subscriber is registered.
++    ExpoAppDelegateSubscriberRepository.registerSubscriber(FileSystemBackgroundSessionHandler())
++    let identifier = await Task.detached {
++      NetworkTaskSessionManager.shared.session(for: .background).configuration.identifier
++    }.value
++    #expect(identifier == NetworkTaskSessionManager.backgroundSessionIdentifier)
++  }
++  #endif
++
+   @Test
+   @MainActor
+   func testLegacySingletonCompletesAtOnce() {
+```
+
+---
+
+### Incident Patch 2: `0fd39d56` (2026-11-27)
+**Commit Message**: [router] Vendor `Slot` and remove the `@radix-ui/react-slot` dependency (#54383)
+
+## Why
+
+`expo-router` depends on `@radix-ui/react-slot` for 1 export: `Slot`.
+`Link`, `TabTrigger`, and the RSC client use `Slot` to pass props and a
+ref to a child component through `asChild`.
+
+Linear: ENG-29369.
 
 ## How
 
-Each upstream commit is ported as one commit, in upstream date order.
-Each commit body names the upstream commit.
+This pull request adds a local `Slot` in `src/ui/RadixSlot.tsx` and
+removes the direct dependency.
 
-1. `aa1fd10f` — use `aria-current` f
+The local `Slot` is a trimmed port of `@radix-ui/react-slot@1.2.4` and
+`@radix-ui/react-compose-refs@1.1.2`. It keeps the behavior that the 3
+call sites use:
 
-**File**: `.changeset/router-port-upstream-a11y-fixes.md` (added, +5/-0)
+- It unwraps a lazy child with `use`, as Slot 1.2.4 does.
+- It clones 1 valid child with the merged props and a composed ref. It
+does not set a ref on a `Fragment`.
+- It throws on more than 1 child, and it returns `null` for a child that
+is not an element.
+- Props merge: event handlers run child first, then slot, and return the
+child's result. `style` merges with the child last. `className` joins
+with the slot first. Other child props win.
+- Ref merge: it supports the React 19 callback ref cleanup. When a
+callback ref returns a cleanup, the composed cleanup runs it and sets
+the other refs to `null`.
+
+The port removes:
+
+- The ref
+
+**File**: `.changeset/expo-router-vendor-react-slot.md` (added, +7/-0)
 ```diff
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,7 @@
 +---
 +'expo-router': patch
 +---
 +
-+Port React Navigation accessibility fixes: use `aria-current` for the focused drawer item on web, expose the disabled state of `PlatformPressable`, and fix a JS stack screen that ignored touches after a route below a transparent modal was removed.
-```
-
-**File**: `packages/expo-router/src/react-navigation/drawer/views/DrawerItem.tsx` (modified, +2/-1)
-```diff
-@@ -131,7 +131,8 @@ export function DrawerItem(props: Props) {
-         onPress={onPress}
-         role="button"
-         aria-label={accessibilityLabel}
--        aria-selected={focused}
-+        aria-current={process.env.EXPO_OS === 'web' ? (focused ? 'page' : undefined) : undefined}
-+        aria-selected={process.env.EXPO_OS === 'web' ? undefined : focused}
-         pressColor={pressColor}
-         pressOpacity={pressOpacity}
-         hoverEffect={{ color }}
-```
-
-**File**: `packages/expo-router/src/react-navigation/drawer/views/__tests__/DrawerItem.test.web.tsx` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+/** @jest-environment jsdom */
-+import { render } from '@testing-library/react';
++[Internal] Vendor the `@radix-ui/react-slot` dependency.
 +
-+import { DefaultTheme, ThemeProvider } from '../../../native';
-+import { DrawerItem } from '../DrawerItem';
-+
-+it('marks the focused drawer link with aria-current', () => {
-+  const { getByTestId, rerender } = render(
-+    <ThemeProvider value={DefaultTheme}>
-+      <DrawerItem label="Home" href="/home" focused onPress={() => {}} testID="item" />
-+    </ThemeProvider>
-+  );
-+
-+  expect(getByTestId('item').getAttribute('aria-current')).toBe('page');
-+  expect(getByTestId('item').hasAttribute('aria-selected')).toBe(false);
-+
-+  rerender(
-+    <ThemeProvider value={DefaultTheme}>
-+      <DrawerItem label="Home" href="/home" focused={false} onPress={() => {}} testID="item" />
-+    </ThemeProvider>
-+  );
-+
-+  expect(getByTestId('item').hasAttribute('aria-current')).toBe(false);
-+  expect(getByTestId('item').hasAttribute('aria-selected')).toBe(false);
-+});
++`asChild` on `Link` and `TabTrigger` no longer supports a Radix `Slottable` child. Before, when your app and `expo-router` resolved the same `@radix-ui/react-slot` instance, the props and the ref went to the child of `Slottable`. Now they go to `Slottable` itself. Pass the target element as the direct child instead.
 ```
 
-**File**: `packages/expo-router/src/react-navigation/elements/PlatformPressable.tsx` (modified, +1/-0)
+**File**: `packages/expo-router/package.json` (modified, +0/-1)
 ```diff
-@@ -117,6 +117,7 @@ function PlatformPressableInternal({
-     <AnimatedPressable
-       ref={ref}
-       accessible
-+      disabled={disabled}
-       role={Platform.OS === 'web' && rest.href != null ? 'link' : 'button'}
-       onPress={disabled ? undefined : handlePress}
-       onPressIn={disabled ? undefined : handlePressIn}
+@@ -296,7 +296,6 @@
+     "@expo/log-box": "workspace:^",
+     "@expo/metro-runtime": "workspace:^",
+     "@expo/schema-utils": "workspace:^",
+-    "@radix-ui/react-slot": "^1.2.0",
+     "@radix-ui/react-tabs": "^1.1.12",
+     "@react-native/normalize-colors": "0.89.0-rc.3",
+     "client-only": "^0.0.1",
 ```
 
-**File**: `packages/expo-router/src/react-navigation/elements/__tests__/PlatformPressable.test.native.tsx` (added, +17/-0)
+**File**: `packages/expo-router/src/rsc/router/client.ts` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,17 @@
-+import { render } from '@testing-library/react-native';
-+import { Text } from 'react-native';
+@@ -10,7 +10,6 @@
+ 
+ 'use client';
+ 
+-import { Slot as ReactSlot } from '@radix-ui/react-slot';
+ import {
+   startTransition,
+   useCallback,
+@@ -41,6 +40,7 @@ import type { LinkProps as ClassicLinkProps, LinkComponent } from '../../link/Li
+ import { resolveHref } from '../../link/href';
+ import { useInteropClassName, useHrefAttrs } from '../../link/useLinkHooks';
+ import type { Href } from '../../types.js';
++import { Slot as ReactSlot } from '../../ui/RadixSlot';
+ import useLatestCallback from '../../utils/useLatestCallback';
+ import { PARAM_KEY_SKIP, getComponentIds, getInputString } from './common.js';
+ import type { RouteProps } from './common.js';
+```
+
+**File**: `packages/expo-router/src/ui/RadixSlot.tsx` (added, +97/-0)
+```diff
+@@ -0,0 +1,97 @@
++/**
++ * Copyright (c) 2022 WorkOS
++ *
++ * This source code is licensed under the MIT license.
++ *
++ * https://www.npmjs.com/package/@radix-ui/react-slot/v/1.2.4
++ * https://www.npmjs.com/package/@radix-ui/react-compose-refs/v/1.1.2
++ */
 +
-+import { DefaultTheme, ThemeProvider } from '../../native';
-+import { PlatformPressable } from '../PlatformPressable';
++import { Children, Fragment, cloneElement, isValidElement, use } from 'react';
++import type { HTMLAttributes, ReactNode, Ref, RefCallback } from 'react';
 +
-+it('exposes the disabled state', async () => {
-+  const { getByTestId } = await render(
-+    <ThemeProvider value={DefaultTheme}>
-+      <PlatformPressable disabled testID="pressable">
-+        <Text>Action</Text>
-+      </PlatformPressable>
-+    </ThemeProvider>
-+  );
-+
-+  expect(getByTestId('pressable').props.accessibilityState.disabled).toBe(true);
-+});
-```
-
-**File**: `packages/expo-router/src/react-navigation/elements/__tests__/PlatformPressable.test.web.tsx` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+/** @jest-environment jsdom */
-+import { render } from '@testing-library/react';
-+import { Text } from 'react-native';
-+
-+import { DefaultTheme, ThemeProvider } from '../../native';
-+import { PlatformPressable } from '../PlatformPressable';
-+
-+it('exposes the disabled state', () => {
-+  const { getByTestId } = render(
-+    <ThemeProvider value={DefaultTheme}>
-+      <PlatformPressable disabled testID="pressable">
-+        <Text>Action</Text>
-+      </PlatformPressable>
-+    </ThemeProvider>
-+  );
-+
-+  expect(getByTestId('pressable').getAttribute('aria-disabled')).toBe('true');
-+});
-```
-
-**File**: `packages/expo-router/src/react-navigation/stack/__tests__/integration/navigation.test.ios.tsx` (modified, +57/-0)
-```diff
-@@ -10,6 +10,7 @@ import { Tabs } from '../../../../layouts/Tabs';
- import { NativeTabs } from '../../../../native-tabs';
- import { renderRouter } from '../../../../testing-library';
- import { type ParamListBase, useFocusEffect, useIsFocused, useNavigation } from '../../../native';
-+import { CommonActions } from '../../../routers';
- import type { StackNavigationProp } from '../../types';
- 
- jest.mock('react-native-screens', () => {
-@@ -38,6 +39,7 @@ jest.mock('react-native-screens', () => {
- 
- afterEach(() => {
-   jest.useRealTimers();
-+  jest.restoreAllMocks();
- });
- 
- it('supports push, back, and replace through useRouter', async () => {
-@@ -156,6 +158,61 @@ it('emits transition events when opening and closing a route', async () => {
-   expect(events.at(-1)).toEqual({ type: 'end', closing: true });
- });
- 
-+it('accepts touches on a screen revealed after a route below a transparent modal is removed', async () => {
-+  const onPress = jest.fn();
-+  // In Jest, native driver animations never call JS listeners, so no card would become inert.
-+  jest
-+    .spyOn(
-+      jest.requireMock<{ default: { shouldUseNativeDriver: () => boolean } }>(
-+        'react-native/src/private/animated/NativeAnimatedHelper'
-+      ).default,
-+      'shouldUseNativeDriver'
-+    )
-+    .mockReturnValue(false);
-+
-+  function Modal() {
-+    const navigation = useNavigation();
-+    return (
-+      <Button
-+        title="Remove second"
-+        onPress={() => {
-+          const state = navigation.getState()!;
-+          navigation.dispatch(
-+            CommonActions.reset({
-+              ...state,
-+              routes: state.routes.filter((route) => route.name !== 'second'),
-+              index: 1,
-+            })
-+          );
-+        }}
-+      />
-+    );
-+  }
-+
-+  await renderRouter({
-+    _layout: () => (
-+      <JSStack>
-+        <JSStack.Screen name="modal" options={{ presentation: 'transparentModal' }} />
-+      </JSStack>
-+    ),
-+    index: () => <Button title="Index action" onPress={onPress} />,
-+    second: () => <View testID="second" />,
-+    modal: Modal,
-+  });
-+
-+  await act(() => router.push('/second'));
-+  await act(() => jest.runAllTimers());
-+  await act(() => router.push('/modal'));
-+  await act(() => jest.runAllTimers());
-+  await fireEvent.press(screen.getByText('Remove second'));
-+  await act(() => router.back());
-+  await act(() => jest.runAllTimers());
-+
-+  expect(screen).toHavePathname('/');
-+  await fireEvent.press(screen.getByText('Index action'));
-+  expect(onPress).toHaveBeenCalledTimes(1);
-+});
-+
- it('renders preloaded routes without focusing them', async () => {
-   const focusEffect = jest.fn();
-   const focusCleanup = jest.fn();
-```
-
-**File**: `packages/expo-router/src/react-navigation/stack/views/Stack/CardContainer.tsx` (modified, +4/-0)
-```diff
-@@ -155,6 +155,10 @@ function CardContainerInner({
-   const { colors } = useTheme();
- 
-   React.useEffect(() => {
-+    if (scene.progress.next == null) {
-+      wrapperRef.current?.setInert(false);
-+    }
-+
-     const listener = scene.progress.next?.addListener?.(({ value }: { value: number }) => {
-       wrapperRef.current?.setInert(value > EPSILON);
-     });
-```
-
----
-
-### Incident Patch 2: `4b972f14` (2026-11-26)
-**Commit Message**: [ui][ios] Register view modifiers by their type (#53975)
-
-## Why
-
-`ViewModifierRegistry.register(_:factory:)` takes a closure that creates
-the modifier from a `[String: Any]` dictionary, and every built-in
-factory only calls `Modifier(from: params, appContext:)`. A view of Expo
-Modules v2 doesn't get its props as dictionaries. With the type of the
-modifier, it can decode the modifier straight from its JavaScript
-object, because every `Record` is `JavaScriptDecodable`.
-
-## How
-
-- `register(_:_:)` registers a `ViewModifier & Record` type. For a v1
-view, the registry creates the modifier with
-`from(dictionary:appContext:)`, as the factories did.
-- A modifier that sends events conforms to
-`EventDispatchingViewModifier`, and the registry sets its
-`eventDispatcher`. An overload of `register(_:_:)` keeps these types in
-their own case, so the registry needs no dynamic cast. The first cast to
-`EventDispatchingViewModifier` costs about 1,000,000 ns on the main
-thread for each modifier type.
-- The registry keeps each type in a closure, through `@autoclosure`
-overloads of the internal `register(_:_:)`. So the Swift runtime creates
-the `ViewModifier` and `Record` witness tables of a type when a
-
-**File**: `.changeset/ios-expo-ui-register-modifiers-by-type.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/ui': minor
-+---
-+
-+[iOS] Add `ViewModifierRegistry.register(_:_:)`, which registers a custom modifier by its type. A modifier that sends events conforms to `EventDispatchingViewModifier`. Deprecate `ViewModifierRegistry.register(_:factory:)`.
-```
-
-**File**: `apps/bare-expo/modules/test-expo-ui/ios/TestExpoUiModule.swift` (modified, +1/-3)
-```diff
-@@ -6,9 +6,7 @@ public class TestExpoUiModule: Module {
-     Name("TestExpoUi")
- 
-     OnCreate {
--      ViewModifierRegistry.register("customBorder") { params, appContext, _ in
--        return try CustomBorderModifier(from: params, appContext: appContext)
--      }
-+      ViewModifierRegistry.register("customBorder", CustomBorderModifier.self)
-     }
- 
-     OnDestroy {
-```
-
-**File**: `docs/pages/versions/unversioned/sdk/ui/swift-ui/extending.mdx` (modified, +1/-3)
-```diff
-@@ -246,9 +246,7 @@ public class MyUiModule: Module {
-     Name("MyUi")
- 
-     OnCreate {
--      ViewModifierRegistry.register("customBorder") { params, appContext, _ in
--        return try CustomBorderModifier(from: params, appContext: appContext)
--      }
-+      ViewModifierRegistry.register("customBorder", CustomBorderModifier.self)
-     }
- 
-     OnDestroy {
-```
-
-**File**: `packages/expo-ui/ios/Modifiers/ContainerBackgroundModifier.swift` (modified, +3/-0)
-```diff
-@@ -26,6 +26,9 @@ internal struct ContainerBackgroundModifier: ViewModifier, Record {
-   @Field var container: ContainerBackgroundPlacementOptions?
- 
-   func body(content: Content) -> some View {
-+#if DEBUG
-+    let _ = warnIfWidgetPlacementIsUnavailable()
-+#endif
- #if os(tvOS) || os(macOS)
-     content
- #else
-```
-
-**File**: `packages/expo-ui/ios/Modifiers/HingeObservationModifiers.swift` (modified, +1/-6)
-```diff
-@@ -3,7 +3,7 @@
- import ExpoModulesCore
- import SwiftUI
- 
--internal struct OnHingeChangeModifier: ViewModifier, Record {
-+internal struct OnHingeChangeModifier: EventDispatchingViewModifier, Record {
-   // Worklet path: synchronous invocation on the UI runtime (no JS-thread dispatch).
-   @Field var workletCallback: WorkletCallback?
-   // JS-thread path: async event via the global modifier event dispatcher.
-@@ -12,11 +12,6 @@ internal struct OnHingeChangeModifier: ViewModifier, Record {
- 
-   init() {}
- 
--  init(from params: Dict, appContext: AppContext, eventDispatcher: EventDispatcher) throws {
--    try self = .init(from: params, appContext: appContext)
--    self.eventDispatcher = eventDispatcher
--  }
--
-   func body(content: Content) -> some View {
- #if canImport(SwiftUI, _version: 8.0.85) // iOS 27.1 SDK
-     if #available(iOS 27.1, macOS 27.1, tvOS 27.1, visionOS 27.1, *) {
-```
-
-**File**: `packages/expo-ui/ios/Modifiers/OnGeometryChangeModifier.swift` (modified, +1/-6)
-```diff
-@@ -3,16 +3,11 @@
- import ExpoModulesCore
- import SwiftUI
- 
--internal struct OnGeometryChangeModifier: ViewModifier, Record {
-+internal struct OnGeometryChangeModifier: EventDispatchingViewModifier, Record {
-   var eventDispatcher: EventDispatcher?
- 
-   init() {}
- 
--  init(from params: Dict, appContext: AppContext, eventDispatcher: EventDispatcher) throws {
--    try self = .init(from: params, appContext: appContext)
--    self.eventDispatcher = eventDispatcher
--  }
--
-   private func dispatch(_ frame: CGRect) {
-     eventDispatcher?(["onGeometryChange": [
-       "x": frame.origin.x,
-```
-
-**File**: `packages/expo-ui/ios/Modifiers/OnSubmitModifier.swift` (modified, +1/-6)
-```diff
-@@ -3,16 +3,11 @@
- import ExpoModulesCore
- import SwiftUI
- 
--internal struct OnSubmitModifier: ViewModifier, Record {
-+internal struct OnSubmitModifier: EventDispatchingViewModifier, Record {
-   var eventDispatcher: EventDispatcher?
- 
-   init() {}
- 
--  init(from params: Dict, appContext: AppContext, eventDispatcher: EventDispatcher) throws {
--    try self = .init(from: params, appContext: appContext)
--    self.eventDispatcher = eventDispatcher
--  }
--
-   func body(content: Content) -> some View {
-     content.onSubmit {
-       eventDispatcher?(["onSubmit": [:]])
-```
-
-**File**: `packages/expo-ui/ios/Modifiers/PresentationModifiers.swift` (modified, +1/-6)
-```diff
-@@ -38,18 +38,13 @@ private func parsePresentationDetent(_ detent: Either<PresentationDetentPreset,
-   return nil
- }
- 
--internal struct PresentationDetentsModifier: ViewModifier, Record {
-+internal struct PresentationDetentsModifier: EventDispatchingViewModifier, Record {
-   @Field var detents: [Either<PresentationDetentPreset, PresentationDetentItem>]?
-   @Field var selection: Either<PresentationDetentPreset, PresentationDetentItem>?
-   var eventDispatcher: EventDispatcher?
- 
-   init() {}
- 
--  init(from params: Dict, appContext: AppContext, eventDispatcher: EventDispatcher) throws {
--    try self = .init(from: params, appContext: appContext)
--    self.eventDispatcher = eventDispatcher
--  }
--
-   @available(iOS 16.0, tvOS 16.0, *)
-   private func parseDetents() -> Set<PresentationDetent> {
-     guard let detents, !detents.isEmpty else {
-```
-
----
-
-### Incident Patch 3: `a1289277` (2026-11-26)
-**Commit Message**: [ui][ios] Fix `Namespace` and migrate `Namespace` and `Grid.Row` to Expo Modules v2 (#53866)
-
-## Why
-
-The iOS views of `@expo/ui` move from Expo Modules v1 to v2 in small
-groups. `NamespaceView` and `GridRowView` go first, because they take no
-modifiers and no other view reads their props.
-
-`Namespace` doesn't work: `matchedGeometryEffect` and `glassEffectId`
-never find its namespace. The JS wrapper of native views
-(`mapAriaProps`) turns an `id` prop into `nativeID`, so `NamespaceView`
-never gets the id.
-
-## How
-
-- `Namespace` gives its `id` to the native view as `namespaceId`, which
-the wrapper doesn't rename.
-- `NamespaceView` and `GridRowView` are public `@ExpoView` structs, so
-core registers them as views of the `@expo/ui` package. `ExpoUIModule`
-doesn't list them in `@ExpoModule(views:)`, because then core registers
-them twice.
-- JS reads the views with `requireOptionalNative('@expo/ui')`. Android
-has no `expo.packages` but also loads these files. There,
-`requireOptionalNative` gives `null`, and `requireNative` would throw.
-- `jest-expo` mocks `expo.packages['@expo/ui']`, and the `expo` stub of
-the `expo-widgets` bundle gets `requireOptionalNative`. Without them,
-the component
-
-**File**: `.changeset/expo-widgets-ui-package-views.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'expo-widgets': patch
-+---
-+
-+[iOS] Add `requireOptionalNative` to the `expo` stub of the widgets bundle, so the bundle can load the `@expo/ui` views that come from the package object.
-```
-
-**File**: `.changeset/ios-expo-ui-namespace-grid-row-v2.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/ui': patch
-+---
-+
-+[iOS] Move the native views of `Namespace` and `Grid.Row` to the Expo Modules API 2.0.
-```
-
-**File**: `.changeset/ios-expo-ui-namespace-id.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@expo/ui': patch
-+---
-+
-+[iOS] Fix `Namespace`, whose `id` didn't reach the native view, so `matchedGeometryEffect` and `glassEffectId` found no namespace.
-```
-
-**File**: `.changeset/jest-expo-expo-ui-package-views.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'jest-expo': patch
-+---
-+
-+Mock the views that `@expo/ui` reads from its package object (`expo.packages['@expo/ui']`).
-```
-
-**File**: `packages/expo-ui/ios/ExpoUIModule.swift` (modified, +0/-2)
-```diff
-@@ -128,8 +128,6 @@ public final class ExpoUIModule: Module {
-     // MARK: - Views that don't support common view modifiers
- 
-     View(SlotView.self)
--    View(NamespaceView.self)
--    View(GridRowView.self)
- 
-     // MARK: - Expo UI Views
- 
-```
-
-**File**: `packages/expo-ui/ios/GridView.swift` (modified, +5/-9)
-```diff
-@@ -29,19 +29,15 @@ public struct GridView: ExpoSwiftUI.View {
-   }
- }
- 
--public final class GridRowProps: ExpoSwiftUI.ViewProps {}
--public struct GridRowView: ExpoSwiftUI.View {
--  @ObservedObject public var props: GridRowProps
--
--  public init(props: GridRowProps) {
--    self.props = props
--  }
-+@ViewProps
-+public struct GridRowProps {}
- 
-+@ExpoView<GridRowProps>
-+public struct GridRowView: View {
-   public var body: some View {
-     if #available(iOS 16.0, macOS 13.0, tvOS 16.0, *) {
-       GridRow {
--        Children()
--          .publishZeroContentOrigin(props.shadowNodeProxy)
-+        children
-       }
-     } else {
-       EmptyView()
-```
-
-**File**: `packages/expo-ui/ios/NamespaceView.swift` (modified, +9/-13)
-```diff
-@@ -3,27 +3,23 @@
- import SwiftUI
- import ExpoModulesCore
- 
--internal final class NamespaceViewProps: ExpoSwiftUI.ViewProps {
--  @Field var id: String
-+@ViewProps
-+public struct NamespaceViewProps {
-+  var namespaceId: String = ""
- }
- 
--internal struct NamespaceView: ExpoSwiftUI.View {
--  @ObservedObject var props: NamespaceViewProps
-+@ExpoView<NamespaceViewProps>
-+public struct NamespaceView: View {
-   @Namespace var namespace
- 
--  init(props: NamespaceViewProps) {
--    self.props = props
--  }
--
--  var body: some View {
-+  public var body: some View {
-     // We should register the namespace right after view updating.
-     // That allows children views to reference the namespace immediately.
--    NamespaceRegistry.shared.registerNamespace(namespace, forKey: props.id)
-+    NamespaceRegistry.shared.registerNamespace(namespace, forKey: props.namespaceId)
- 
--    return Children()
--      .publishZeroContentOrigin(props.shadowNodeProxy)
-+    return children
-       .onDisappear {
--        NamespaceRegistry.shared.unregisterNamespace(forKey: props.id)
-+        NamespaceRegistry.shared.unregisterNamespace(forKey: props.namespaceId)
-       }
-   }
- }
-```
-
-**File**: `packages/expo-ui/src/__mocks__/expo.ts` (modified, +16/-1)
-```diff
-@@ -15,11 +15,26 @@ export const requireNativeModule = jest.fn(() => ({
-   getMaterialColors: jest.fn(() => ({})),
- }));
- 
--export const requireNativeView = jest.fn((moduleName: string, viewName: string) => {
-+function createMockNativeView(viewName: string) {
-   return function MockNativeView(props: Record<string, any>) {
-     renderedNativeViews(viewName, props);
-     // Swallow string children — the RN mock View can't render raw text.
-     const children = typeof props.children === 'string' ? undefined : props.children;
-     return createElement(View, { ...props, children });
-   };
++export interface SlotProps extends HTMLAttributes<HTMLElement> {
++  children?: ReactNode;
 +}
 +
-+export const requireNativeView = jest.fn((moduleName: string, viewName: string) => {
-+  return createMockNativeView(viewName);
- });
++type ChildProps = Record<string, unknown> & { ref?: Ref<HTMLElement> };
 +
-+// The package object of `@expo/ui` (`expo.packages['@expo/ui']`) has a mock view for each view name.
-+export const requireOptionalNative = jest.fn(
-+  () =>
-+    new Proxy(
-+      {},
-+      {
-+        get: (_target, name) => (typeof name === 'string' ? createMockNativeView(name) : undefined),
++function isLazyChild(child: ReactNode): child is ReactNode & { _payload: PromiseLike<ReactNode> } {
++  return (
++    typeof child === 'object' &&
++    child !== null &&
++    '$$typeof' in child &&
++    child.$$typeof === Symbol.for('react.lazy') &&
++    '_payload' in child &&
++    typeof child._payload === 'object' &&
++    child._payload !== null &&
++    'then' in child._payload
++  );
++}
++
++export function Slot({ children, ref, ...slotProps }: SlotProps & { ref?: Ref<HTMLElement> }) {
++  const child = isLazyChild(children) ? use(children._payload) : children;
++
++  if (isValidElement<ChildProps>(child)) {
++    const props = mergeProps(slotProps, child.props);
++    if (child.type !== Fragment) {
++      props.ref = ref ? composeRefs(ref, child.props.ref) : child.props.ref;
++    }
++    return cloneElement(child, props);
++  }
++
++  return Children.count(child) > 1 ? Children.only(null) : null;
++}
++
++function mergeProps(slotProps: Record<string, unknown>, childProps: ChildProps) {
++  const overrideProps = { ...childProps };
++  for (const propName in childProps) {
++    const slotValue = slotProps[propName];
++    const childValue = childProps[propName];
++
++    if (/^on[A-Z]/.test(propName)) {
++      if (typeof slotValue === 'function' && typeof childValue === 'function') {
++        overrideProps[propName] = (...args: unknown[]) => {
++          const result = childValue(...args);
++          slotValue(...args);
++          return result;
++        };
++      } else if (slotValue) {
++        overrideProps[propName] = slotValue;
 +      }
-+    )
-+);
++    } else if (propName === 'style') {
++      // Props are `unknown`, so cast to spread. Spreading an absent style adds nothing.
++      overrideProps.style = { ...(slotValue as object), ...(childValue as object) };
++    } else if (propName === 'className') {
++      overrideProps.className = [slotValue, childValue].filter(Boolean).join(' ');
++    }
++  }
++  return { ...slotProps, ...overrideProps };
++}
++
++function setRef<T>(ref: Ref<T> | undefined, value: T | null) {
++  if (typeof ref === 'function') {
++    return ref(value);
++  }
++  if (ref != null) {
++    ref.current = value;
++  }
++}
++
++function composeRefs<T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> {
++  return (node) => {
++    const cleanups = refs.map((ref) => setRef(ref, node));
++    if (cleanups.some((cleanup) => typeof cleanup === 'function')) {
++      return () => {
++        cleanups.forEach((cleanup, index) => {
++          if (typeof cleanup === 'function') {
++            cleanup();
++          } else {
++            setRef(refs[index], null);
++          }
++        });
++      };
++    }
++    return undefined;
++  };
++}
+```
+
+**File**: `packages/expo-router/src/ui/Slot.tsx` (modified, +4/-3)
+```diff
+@@ -1,4 +1,3 @@
+-import { Slot as RUISlot } from '@radix-ui/react-slot';
+ import React, {
+   forwardRef,
+   useMemo,
+@@ -8,6 +7,8 @@ import React, {
+ } from 'react';
+ import { StyleSheet, type ViewProps } from 'react-native';
+ 
++import { Slot as RUISlot, type SlotProps } from './RadixSlot';
++
+ /**
+  * RadixUI has special logic to handle the merging of `style` and `className` props.
+  * On the web styles are not allowed so Radix does not handle this scenario.
+@@ -21,8 +22,8 @@ import { StyleSheet, type ViewProps } from 'react-native';
+  * @param Component
+  * @returns
+  */
+-function ShimSlotForReactNative(Component: typeof RUISlot): typeof RUISlot {
+-  return forwardRef(function RNSlotHOC({ style, ...props }, ref) {
++function ShimSlotForReactNative(Component: typeof RUISlot) {
++  return forwardRef<HTMLElement, SlotProps>(function RNSlotHOC({ style, ...props }, ref) {
+     const flattenedStyle = useMemo(() => StyleSheet.flatten(style), [style]);
+     if (process.env.NODE_ENV !== 'production') {
+       if (React.isValidElement(props.children)) {
+```
+
+**File**: `packages/expo-router/src/ui/TabTrigger.tsx` (modified, +3/-2)
+```diff
+@@ -1,4 +1,3 @@
+-import { Slot } from '@radix-ui/react-slot';
+ import type { ReactNode, ReactElement, ComponentProps } from 'react';
+ import { use, useCallback } from 'react';
+ import type { View, PressableProps } from 'react-native';
+@@ -13,6 +12,7 @@ import { stripGroupSegmentsFromPath } from '../matchers';
+ import type { TabNavigationState } from '../react-navigation/native';
+ import type { Href } from '../types';
+ import { useNavigatorContext } from '../views/Navigator';
++import { Slot } from './RadixSlot';
+ import { TabNavigatorStatesContext, TabTriggerMapContext } from './TabContext';
+ import { buildTabAction, type TriggerMap } from './common';
+ 
+@@ -56,7 +56,8 @@ export type TabTriggerSlotProps = PressablePropsWithoutFunctionChildren &
+     href?: string;
+   };
+ 
+-const TabTriggerSlot = Slot as React.ForwardRefExoticComponent<TabTriggerSlotProps>;
++// Slot forwards these React Native props and refs to its child.
++const TabTriggerSlot = Slot as React.ComponentType<TabTriggerSlotProps>;
+ 
+ /**
+  * Creates a trigger to navigate to a tab. When used as child of `TabList`, its
+```
+
+**File**: `packages/expo-router/src/ui/__tests__/RadixSlot.test.web.tsx` (added, +261/-0)
+```diff
+@@ -0,0 +1,261 @@
++/** @jest-environment jsdom */
++import { act, fireEvent, render, screen } from '@testing-library/react';
++import { createRef, Suspense } from 'react';
++import type { ComponentType, ReactNode } from 'react';
++
++import { Slot } from '../RadixSlot';
++
++afterEach(() => jest.restoreAllMocks());
++
++describe('prop merging', () => {
++  it('calls the child handler first and returns its result', () => {
++    type ProbeProps = { children?: ReactNode; onSelect?: (value: string) => string };
++    const renderProbe = jest.fn((_props: ProbeProps) => null);
++    const Probe = (props: ProbeProps) => renderProbe(props);
++    // Slot forwards handler arguments unchanged, including custom component arguments.
++    const ProbeSlot = Slot as ComponentType<ProbeProps>;
++    const calls: string[] = [];
++    const slotHandler = jest.fn(() => {
++      calls.push('slot');
++      return 'slot-result';
++    });
++    const childHandler = jest.fn(() => {
++      calls.push('child');
++      return 'child-result';
++    });
++
++    render(
++      <ProbeSlot onSelect={slotHandler}>
++        <Probe onSelect={childHandler} />
++      </ProbeSlot>
++    );
++
++    // The first argument of the first render is the merged props object.
++    const result = renderProbe.mock.calls[0]?.[0].onSelect?.('x');
++    expect(calls).toEqual(['child', 'slot']);
++    expect(childHandler).toHaveBeenCalledWith('x');
++    expect(slotHandler).toHaveBeenCalledWith('x');
++    expect(result).toBe('child-result');
++  });
++
++  it('uses the slot handler when the child omits it', () => {
++    const onClick = jest.fn();
++    render(
++      <Slot onClick={onClick}>
++        <button data-testid="child" />
++      </Slot>
++    );
++
++    fireEvent.click(screen.getByTestId('child'));
++    expect(onClick).toHaveBeenCalledTimes(1);
++  });
++
++  it('uses the slot handler when the child handler is undefined', () => {
++    const onClick = jest.fn();
++    render(
++      <Slot onClick={onClick}>
++        <button data-testid="child" onClick={undefined} />
++      </Slot>
++    );
++
++    fireEvent.click(screen.getByTestId('child'));
++    expect(onClick).toHaveBeenCalledTimes(1);
++  });
++
++  it('keeps the child handler when the slot omits it', () => {
++    const onClick = jest.fn();
++    render(
++      <Slot>
++        <button data-testid="child" onClick={onClick} />
++      </Slot>
++    );
++
++    fireEvent.click(screen.getByTestId('child'));
++    expect(onClick).toHaveBeenCalledTimes(1);
++  });
++
++  it('merges style with the child style taking precedence', () => {
++    render(
++      <Slot style={{ color: 'red', padding: '1px' }}>
++        <div data-testid="child" style={{ color: 'blue' }} />
++      </Slot>
++    );
++
++    const child = screen.getByTestId('child');
++    expect(child.style.color).toBe('blue');
++    expect(child.style.padding).toBe('1px');
++  });
++
++  it('joins class names with the slot class first', () => {
++    render(
++      <Slot className="slot">
++        <div data-testid="child" className="child" />
++      </Slot>
++    );
++
++    expect(screen.getByTestId('child').className).toBe('slot child');
++  });
++
++  it('keeps the child class when the slot omits it', () => {
++    render(
++      <Slot>
++        <div data-testid="child" className="child" />
++      </Slot>
++    );
++
++    expect(screen.getByTestId('child').className).toBe('child');
++  });
++
++  it('gives ordinary child props precedence', () => {
++    render(
++      <Slot id="slot">
++        <div data-testid="child" id="child" />
++      </Slot>
++    );
++
++    expect(screen.getByTestId('child').id).toBe('child');
++  });
++
++  it('passes slot-only props to the child', () => {
++    render(
++      <Slot title="slot title" style={{ padding: '1px' }} className="slot">
++        <div data-testid="child" />
++      </Slot>
++    );
++
++    const child = screen.getByTestId('child');
++    expect(child.title).toBe('slot title');
++    expect(child.style.padding).toBe('1px');
++    expect(child.className).toBe('slot');
++  });
++});
++
++describe('refs', () => {
++  it('attaches the slot and child refs to the same node', () => {
++    const slotRef = createRef<HTMLElement>();
++    const childRef = jest.fn();
++    render(
++      <Slot ref={slotRef}>
++        <div data-testid="child" ref={childRef} />
++      </Slot>
++    );
++
++    const child = screen.getByTestId('child');
++    expect(slotRef.current).toBe(child);
++    expect(childRef).toHaveBeenCalledWith(child);
++  });
++
++  it('clears both refs on unmount when neither returns a cleanup', () => {
++    const slotRef = createRef<HTMLElement>();
++    const childRef = jest.fn();
++    const { unmount } = render(
++      <Slot ref={slotRef}>
++        <div ref={childRef} />
++      </Slot>
++    );
++
++    unmount();
++
++    expect(slotRef.current).toBeNull();
++    expect(childRef).toHaveBeenLastCalledWith(null);
++  });
++
++  it('runs the ref cleanup and clears the object ref on unmount', () => {
++    const slotRef = createRef<HTMLElement>();
++    const cleanup = jest.fn();
++    const childRef = je
+```
+
+**File**: `packages/expo-router/src/ui/__tests__/TabTrigger.test.ios.tsx` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++import { fireEvent, screen } from '@testing-library/react-native';
++import { View } from 'react-native';
++
++import { TabList, TabSlot, TabTrigger, Tabs } from '..';
++import { renderRouter } from '../../testing-library';
++import { Pressable } from '../../views/Pressable';
++
++it('switches tabs and calls the asChild press handler', async () => {
++  const onPress = jest.fn();
++  await renderRouter(
++    {
++      _layout: () => (
++        <Tabs>
++          <TabList>
++            <TabTrigger name="apple" href="/apple" />
++            <TabTrigger asChild name="orange" href="/orange">
++              <Pressable testID="orange-trigger" onPress={onPress} />
++            </TabTrigger>
++          </TabList>
++          <TabSlot />
++        </Tabs>
++      ),
++      apple: () => <View />,
++      orange: () => <View />,
++    },
++    { initialUrl: '/apple' }
++  );
++
++  await fireEvent.press(screen.getByTestId('orange-trigger'));
++
++  expect(onPress).toHaveBeenCalledTimes(1);
++  expect(screen).toHaveSegments(['orange']);
++});
++
++it('forwards the href and merges style on an asChild view', async () => {
++  await renderRouter(
++    {
++      _layout: () => (
++        <Tabs>
++          <TabList>
++            <TabTrigger name="apple" href="/apple" />
++            <TabTrigger asChild name="orange" href="/orange">
++              <View testID="orange-trigger" style={{ padding: 4 }} />
++            </TabTrigger>
++          </TabList>
++          <TabSlot />
++        </Tabs>
++      ),
++      apple: () => <View />,
++      orange: () => <View />,
++    },
++    { initialUrl: '/apple' }
++  );
++
++  const trigger = screen.getByTestId('orange-trigger');
++  expect(trigger.props.href).toBe('/orange');
++  expect(trigger.props.style).toEqual({
++    flexDirection: 'row',
++    justifyContent: 'space-between',
++    padding: 4,
++  });
++});
+```
+
+---
+
+### Incident Patch 3: `74790c9e` (2026-11-27)
+**Commit Message**: [task-manager][android] Fix NullPointerException in TaskService.executeTask when the headless app loader is null (#54355)
+
+## Why
+
+`TaskService.executeTask` crashes with a `NullPointerException` when a
+task event arrives while the app is not loaded and the headless app
+loader is unavailable. When the app's task manager is not registered
+yet, `executeTask` queues the event and calls
+`getHeadlessAppLoader().loadApp(...)`. `getHeadlessAppLoader()` returns
+`null` when `mContextRef.get()` is `null` or when no
+`react-native-headless` loader is registered, and the call is not
+guarded.
+
+Fixes #54356. First reported in #46589 (closed by the bot for a missing
+repro, not fixed). It still crashes a production app on
+`expo-task-manager@57.0.16`; the same unguarded call is in `57.0.24` and
+on `main`:
+
+```
+java.lang.RuntimeException: java.lang.NullPointerException
+  at android.app.job.JobServiceEngine$JobHandler.handleMessage (JobServiceEngine.java:197)
+Caused by java.lang.NullPointerException:
+  at expo.modules.taskManager.TaskService.executeTask (TaskService.java:426)
+  at expo.modules.taskManager.Task.execute (Task.java:58)
+  at expo.modules.location.taskConsumers.LocationTaskConsumer.executeT
+
+**File**: `.changeset/task-manager-null-headless-loader.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'expo-task-manager': patch
++---
++
++[Android] Fix a `NullPointerException` in `TaskService.executeTask` when a task event (for example a background location update delivered by `JobScheduler`) arrives while the app is not loaded and the headless app loader is unavailable. The event now stays queued instead of crashing the app.
+```
+
+**File**: `packages/expo-task-manager/android/src/main/java/expo/modules/taskmanager/TaskService.java` (modified, +10/-1)
+```diff
+@@ -427,7 +427,16 @@ public void executeTask(TaskInterface task, Bundle data, Error error, TaskExecut
+     }
+     mTasksAndEventsRepository.putEventForAppScopeKey(appScopeKey, body);
+ 
+-    getHeadlessAppLoader().loadApp(mContextRef.get(),
++    // getHeadlessAppLoader() returns null when the service has no context or the
++    // "react-native-headless" loader is not registered. Keep the event queued:
++    // it is executed once the app's task manager registers.
++    HeadlessAppLoader appLoader = getHeadlessAppLoader();
++    if (appLoader == null) {
++      Log.w(TAG, "Headless app loader is not available, the task event for '" + appScopeKey + "' stays queued.");
++      return;
++    }
++
++    appLoader.loadApp(mContextRef.get(),
+       new HeadlessAppLoader.Params(appScopeKey, task.getAppUrl()),
+       () -> {
+       },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #54339** (closed): [config] Roll back modifyConfigAsync when the dynamic config drops a nested object (@vonovak)
-- **PR #54337** (closed): [expo-app-intents] Read the plugin entry with inspect mode (@vonovak)
-- **PR #54336** (closed): [expo-widgets] Link only the widget's frameworks into the extension under SwiftPM (@chrfalch)
-- **PR #54332** (2026-11-26): [core] Define WORKLETS_STABLE_API_TARGET for the worklets adapter (@tshmieldev)
-- **PR #54324** (2026-11-26): [expo-modules-autolinking] Add expo-task-manager to the precompiled derivations fixture (@intergalacticspacehighway)
-- **PR #54322** (2026-11-26): [expo] Fail clearly when ExpoWidgets links precompiled under SwiftPM (@chrfalch)
+- **PR #54457** (closed): [ui][ios] Show custom symbols in Button's systemImage (@ali-abdelqawy)
+- **PR #54441** (2026-11-28): [file-system][ios] Fix crash on first background-session transfer (@apptekstudios)
+- **PR #54435** (2026-11-28): [docs] Sync upstream reference content (EAS CLI reference) (@expo-bot)
+- **PR #54427** (2026-11-27): [ui] Fix the package name in a changeset (@tsapeta)
+- **PR #54423** (2026-11-27): [tools][internal-scripts] Skip native prebuilds in canary releases (@tsapeta)
+- **PR #54385** (2026-11-27): [jsi][iOS] Speed up dictionary decoding and avoid key string clones (@tsapeta)
 
 ---
 
@@ -1325,25 +1418,25 @@ the component
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [router] Port upstream React Navigation accessibility fixes
+## X. [file-system][ios] Fix crash on first background-session transfer
 
 **RULE**:
-When implementing operations in `.changeset/router-port-upstream-a11y-fixes.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/file-system-background-session-off-main.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b818c75`: [router] Port upstream React Navigation accessibility fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `572d2607`: [file-system][ios] Fix crash on first background-session transfer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/router-port-upstream-a11y-fixes.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/file-system-background-session-off-main.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'expo-router': patch
+'expo-file-system': patch
 ---
 
-Port React Navigation accessibility fixes: use `aria-current` for the focused drawer item on web, expose the disabled state of `PlatformPressable`, and fix a JS stack screen that ignored touches after a route below a transparent modal was removed.
+[iOS] Fix a crash on the first transfer that uses a background session: `UploadTask`, `File.upload()` and the legacy `downloadAsync`, `uploadAsync`, `createUploadTask` and `createDownloadResumable`.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1353,7 +1446,7 @@ Port React Navigation accessibility fixes: use `aria-current` for the focused dr
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b818c75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `572d2607` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

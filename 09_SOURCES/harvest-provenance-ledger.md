@@ -14189,3 +14189,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-fibo-2-0` | `https://huggingface.co/Comfy-Org/Fibo-2.0` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-28T22:17:47.350Z |
 | `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `c22ff6cc` | Multi-dimensional audit evidence | 2026-11-28T22:17:54.036Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `926952a8` | Multi-dimensional audit evidence | 2026-11-28T22:18:00.662Z |
+| `learn-huggingface-krafton-raon-1-mini-preview` | `https://huggingface.co/KRAFTON/Raon-1-mini-preview` | `hf-krafton` | Multi-dimensional audit evidence | 2026-11-28T22:26:40.752Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `a3e3dc4f` | Multi-dimensional audit evidence | 2026-11-28T22:26:41.595Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `572d2607` | Multi-dimensional audit evidence | 2026-11-28T22:26:48.456Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `5f391408` | Multi-dimensional audit evidence | 2026-11-28T22:26:52.334Z |
