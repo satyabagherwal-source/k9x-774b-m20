@@ -14136,3 +14136,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `542bc935` | Multi-dimensional audit evidence | 2026-11-28T18:36:30.227Z |
 | `learn-huggingface-openai-clip-vit-large-patch14` | `https://huggingface.co/openai/clip-vit-large-patch14` | `hf-openai-` | Multi-dimensional audit evidence | 2026-11-28T18:45:10.753Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `f89b086a` | Multi-dimensional audit evidence | 2026-11-28T18:45:26.042Z |
+| `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-28T18:58:24.045Z |
+| `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `04fd5031` | Multi-dimensional audit evidence | 2026-11-28T18:58:32.030Z |

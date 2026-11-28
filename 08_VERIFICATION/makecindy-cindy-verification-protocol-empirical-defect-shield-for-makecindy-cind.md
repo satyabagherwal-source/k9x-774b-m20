@@ -4,22 +4,22 @@
 {
   "source_repository": "makecindy/cindy",
   "source_url": "https://github.com/makecindy/cindy",
-  "source_version": "bba889a9",
+  "source_version": "04fd5031",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T12:50:54.273Z",
+  "timestamp": "2026-11-28T18:58:32.386Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-makecindy-cindy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [makecindy/cindy](https://github.com/makecindy/cindy) (Revision: `bba889a9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T12:50:54.273Z`  
+> **Provenance**: Harvested from [makecindy/cindy](https://github.com/makecindy/cindy) (Revision: `04fd5031`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T18:58:32.386Z`  
 > **Learning ID**: `learn-github-makecindy-cindy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `makecindy/cindy` (Commit: `bba889a9`)
+- **Target Repository**: `makecindy/cindy` (Commit: `04fd5031`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T12:50:52.463Z  
+> **Harvest Timestamp**: 2026-11-28T18:58:30.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10678 stars
+- **Stars / Engagement**: 10764 stars
 
 ---
 
@@ -1027,14 +1027,17 @@ export default {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13004** (2026-11-26): **插件引擎（ACP）后台启动常驻开发服务后，回合结束仍持续显示运行中且每轮重置计时**
-  *Symptoms*: **提交人**: wjxforu **客户端版本**: 0.1.146  ---  ### 现象  在**本机插件引擎（Antigravity / ACP）**会话中后台启动一个本地开发服务（例如 `pnpm dev`，且工具调用入参已明确带有 `IsDaemon: true`）后，即使助手已经回复完毕、回合正常结束，左侧任务列表中该会话的图标仍持续显示为「运行中」状态，容易误以为任务还在处理中。  更明显的是，每次继续在该会话里发消息，新一轮回复结束后图标又会立刻重新点亮并持续约 30 分钟。  ### 复现步骤  1. 使用插件引擎（如本机 Antigravity）新建一个任务； 2. 在任务中让 Agent 后台启动一个不会自动退出的开发服务（如 `unset HTTPS_PROXY ... && pnpm dev`，工具参数带 `IsDaemon: true`）； 3. 等 Agent 完成当前回复并结束回合； 4. 观察左侧任务列表：该任务仍持续显示运行中图标；之后再发一轮普通消息等回复结束，图标会再次点亮并重新计时约 30 分钟。  ### 原因线索与对比  - 此前在 #10751（PR #10786）中，Claude Code 已经按命令区分了「常驻服务（`service`）」和「会自己结束的后台工作（`work`）」，本地 dev server 不会点亮侧边栏运行中状态。 - 但在 ACP 插件引擎下，`IsDaemon: true` 的命令只要服务活着就不会发送 `completed`，而宿主侧在回合正常结束（`end_turn`）时把所有未完成工具调用一并视为「后台仍在工作」，既未识别 `IsDaemon: true` 这类常驻标记，也未复用 `classifyBackgroundCommand` 排除长驻服务，导致常驻服务持续触发后台活动态，且每次新回合结束都会刷新 30 分钟上限。  ### 期望行为  插件引擎（ACP）的后台活动检测能够区分常驻服务与真正的后台工作： - 优先识别工具入参中的常驻标记（如 `IsDaemon === true`）； - 并复用现有的长驻命令分类逻辑（如 `pnpm dev` 等开发服务），避免长驻服务误点亮侧边栏运行中图标，同时保留后台子代理、构建、测试等真实后台工作的运行中提示。 --- ## 相关日志  提交客户端本机最近 2 小时的运行日志摘录，不代表已定位故障，也不包含 SSH 远端或手机日志。已按来源和字段白名单过滤并脱敏；不读取对话正文或原始请求响应。 ```text - 2026-11-26T01:00:01.729Z [WARN] [proxy/cc-proxy] ◀ upstream response (non-2xx) - 2026-11-26T01:18:19.521Z [WARN] [proxy/cc-proxy] ◀ upstream response (non-2xx) - 2026-11-26T01:25:51.774Z [WARN] [main/workdir-diagnostics] workdir probe filesystem result { ↵    requestId: 3094, ↵    operation: 'realpath', ↵    directoryRef: '01323dc5e8f1c148', ↵    phase: 'waiting-result', ↵    timeoutMs: 5000, ↵    elapsed
-
-- **Issue #12883** (2026-11-25): **db-worker 超时后 turnId 复用导致 "could not replace the previous turn lease" 永久自锁**
-  *Symptoms*: **提交人**: qingwei **客户端版本**: 0.1.146  ---  ### 问题现象  会话在上一轮正常结束、准备消费队列下一条消息时，反复报错「回复未完成：`could not replace the previous turn lease`」，队列头部消息不断被放回队首重试并持续失败。  在同一 Cindy 进程生命周期内，该会话无法自愈；只有完全退出并重启 Cindy（产生新的 `owner.instanceId` 且旧进程退出）后，残留租约才会被回收解除。  ### 触发场景  发生在长驻 Claude Code 会话的队列自动续发路径中。当时本地 SQLite 数据库体积较大（约 1 GB）且多会话并发读写繁忙，导致 `db-worker` 的 `op="tx"` RPC 出现超过 30 秒超时（`DB_TRANSPORT_OUTCOME_UNKNOWN`）。  ### 根因分析  1. **客户端超时但 SQLite 实际提交成功**：    - `dispatchSend` 将 `turnGeneration` 从 `N` 递增为 `N+1`，拼出确定性 `turnId = "${sessionInstanceId}:${N+1}"`。    - `beforeProviderStart` 调用 `SessionTurnLeaseTracker.markTurnStarted(sessionId, turnId)`，向 `db-worker` 发起 `message.leaseMutate (op="insert")`。    - 该 RPC 超过 30s 触发客户端超时（`DB_TRANSPORT_OUTCOME_UNKNOWN`），但 `db-worker` 实际仍完成了事务提交，对应 `session:turn-lease:v1:<instanceId>` 租约行已落盘。 2. **失败回滚导致下次重试复用同一 `turnId`**：    - 超时后，`markTurnStarted` 的 `catch` 删除内存中的 `activeTurnIds.delete(sessionId)`；    - `dispatchSend` 的 `finally` 将 `this.turnGeneration` 回滚回 `N`；    - `maker-input-coordinator` 将该消息恢复回队首（`pre-accept send failed; restored queue head`）。 3. **重试时投机写入 `activeTurnIds` 导致 `clearRecoverableLease` 误判自锁**：    - 队列重试时，`dispatchSend` 再次把 `turnGeneration` 从 `N` 递增为 `N+1`，生成与已落盘租约**完全相同**的 `turnId`。    - `markTurnStarted` **在写库之前**先执行 `this.activeTurnIds.set(sessionId, turnId)`。    - 随后 `tryAcquireSessionTurnLease` 执行 `INSERT ... ON CONFLICT(session_id, client_id) DO NOTHING`，因上次已落盘的租约行存在，返回 `changes === 0`。    - 进入恢复分支读取持久化租约并调用 `clearRecoverableLease`：由于 
+- **Issue #13748** (2026-11-28): **远程调用插件引擎（如 Antigravity）多账号池时，任务底栏仍显示已暂停默认账号的额度**
+  *Symptoms*: **提交人**: Aclor **客户端版本**: 0.1.149  ---  ### 现象描述 宿主机在插件引擎（如 Antigravity）的账号池中登录了两个账号：将原始默认账号（`default`）关闭/暂停（`paused: true`），只启用第二个账号（`paused: false`）。任务实际绑定并消耗的是启用的第二个账号（`plugin-engine-accounts.json` 中 `bindings` 已指向该账号），但在另一台电脑通过 Device Link 远程打开该任务（或远程调用该插件引擎）时，任务底栏及点击弹出的额度浮层仍然显示已被关闭的原始账号额度（例如剩 66%），与当前实际在用账号的真实剩余额度（例如约 98%）不符。  ### 复现步骤 1. 在宿主机安装并配置支持多账号池的插件引擎（如 Antigravity），登录两个账号（原始 `default` 账号 + 新增第二个账号）。 2. 在账号池中暂停/关闭原始 `default` 账号（`paused: true`），仅保持第二个账号启用，并用第二个账号运行一个任务（使两者剩余额度存在明显差异）。 3. 在同账号的另一台电脑上，通过 Device Link 远程查看该任务或远程调用该插件引擎。 4. 观察任务底栏的额度胶囊并点击展开额度弹层，对比宿主机实际活跃账号的剩余额度。  ### 预期行为 远程任务底栏与额度弹层应按该任务实际绑定的账号读取并显示额度；在任务尚未绑定具体账号或无会话上下文的预览/汇总场景中，也不应展示已被暂停/关闭的原始 `default` 账号额度，而应优先展示当前未暂停的活跃账号（或账号池真实状态）。  ### 定位线索 1. **渲染层远程调用丢弃了 `sessionId`**：底栏插件引擎额度组件在拉取额度时已经传入了 `sessionId`，但读取封装函数（`oAe(owner, deviceId, engineKey, sessionId)`）中存在本地限定判断：    - `const s = !deviceId && sessionId ? { sessionId } : undefined;`    - 当 `deviceId` 非空（Device Link 远程调用）时，既未在缓存键中拼接 `task:${sessionId}`，调用 `deviceLink.invoke(deviceId, "maker:get-plugin-engine-usage", [engineKey])` 时也没有传入第二参数 `{ sessionId }`。 2. **主进程缺少 `sessionId` 时无条件回退到原始 `default` 账号**：    - `maker:get-plugin-engine-usage` 处理器本身已准备接收 `{ sessionId }` 并调用 `readPluginEngineTaskUsage(engineKey, sessionId, { fallbackToOriginal: isDeviceLinkInvoke })`；    - 但因前端远程调用未传 `sessionId`，请求直接落入末尾的 `readPluginHarnessUsage(engineKey, undefined, ...)`，不传 `accountDir`，始终读取原始 `default` 账号目录的额度，完全忽略该账号在账号池中已为 `paused: true`。 3. **兜底路径同样忽略 `pause
   **Post-Mortem & Fix Analysis**:
-  > **判断：** 队首消息没有丢失，但一次数据库超时后，即使再次发送，它仍可能无法开始。[#12828 的连续日志](https://github.com/makecindy/cindy/issues/12828#issuecomment-7164426261)记录了 0.1.146 的同一次故障：`tx` 请求 `254547` 等待 30.145 秒后报错，消息退回队首；约两分钟后，同一会话、同一条消息重试，报错变为 `could not replace the previous turn lease`。这证实了先后顺序；`DB_TRANSPORT_OUTCOME_UNKNOWN` 本身既不证明提交，也不证明回滚。  **行动：** 建议 FicoHub 接续 #12800 的租约诊断，在 `sessionTurnLease.test.ts` 的临时 SQLite 夹具上补一个可重复的队列续发用例：沿本地 Claude Code 会话上一轮结束后的发送入口，让第一次 `message.leaseMutate(insert)` 真正提交，再只向调用方返回结果未知。用 `readPersistedSessionTurnLeases` 只读核对该行，然后让同一 Session 在同一进程重试原队首，不手工换号。记录两次 `turnId` 是否相同、重试的 `reason` 和 provider 派发次数；不需要用户数据库或消息正文。  main `dadf5bc5` 的代码支持这个假设：未派发时 `dispatchSend` 会回滚代次；重试时，[租约跟踪器](https://github.com/makecindy/cindy/blob/dadf5bc5e443ef9c775a232a239e1fbe85259f7b/apps/desktop/src/main/maker-ipc/sessionTurnLease.ts#L320-L390)先把待获取的 ID 记为活跃，再检查库中同号的行，因此可能把上次留下的行误认作正在运行的轮次。没有活跃标记时，已有 `isTurnActive` 路径可以回收本进程的旧行，所以不能据此断言重启是唯一恢复方式。已合并的 #12806 只增加本地原因日志；其同号冲突测试用**不同 ID** 重试成功，未覆盖这里的同号重试。  若用例得到
-  > 我来接手租约重试这一项。先用临时 SQLite 验证写入已提交、调用方收到结果未知时，同进程重试原队首是否会自锁。修复会验证原消息只派发一次，以及迟到的结束事件不会清掉后继租约。
+  > **判断：** 远程查看已绑定的插件引擎任务时，底栏胶囊和额度浮层都应显示该任务实际使用的账号。0.1.149 的反馈给出了宿主机绑定与显示值的对照；在 `8012783d` 上，`PluginEngineUsageChip` 已收到 `sessionId`，但 [`readPluginEngineUsage`](https://github.com/makecindy/cindy/blob/8012783d8651b790c09fe1f075a9e99afd4ca1ec/apps/desktop/src/renderer/hooks/pluginEngineUsage.ts#L11-L18) 在远程分支只传引擎键，缓存键也没有任务 ID。两处界面共用这次读取，足以解释为何一起显示原登录的额度；没有证据指向实际扣错账号。此次核对未做双机实测。  **行动：** 建议桌面端开发修复这条只读链路，保留账号分配逻辑。已有任务的远程调用使用 `[engineKey, { sessionId }]`，并在原有用户、设备、引擎缓存键上区分任务。绑定要按两个入口分别解析：  - **远程打开宿主机自己的任务：** 宿主机认识原任务 ID，已有处理器可按 `task:<sessionId>` 读绑定账号，无需新通道。 - **本机任务借用另一台电脑的引擎：** [执行端启动参数](https://github.com/makecindy/cindy/blob/8012783d8651b790c09fe1f075a9e99afd4ca1ec/apps/desktop/src/main/remote-agent/host/hostedStartOptions.ts#L5-L19)用的是 `hostSessionId`，不是界面上的原 ID。应在执行端按发起任务的同账号设备与原任务 ID，复用启动时的 `hostSessionIdFor` 映射查绑定；只补前端参数仍可能读回 `default`。  **验收：** 用 `default` 已暂停、第二账号已绑定且两者余量不同的任务，在上述两个入口分别对照宿主机「设置 → 模型供应商」账号行的同一模型、同一额度窗口。胶囊和浮层都应匹配第二账号；在缓存有效期内切到同引擎、不同绑定的任务，数值应随任务切换。留下覆盖这两种绑定键和缓存隔离的回归用
+  > 我来修复远程任务底栏额度读错绑定账号的问题。会核对远程查看宿主任务、借用远端引擎两条只读路径，并补上同引擎切换任务时的缓存隔离测试。账号分配、无任务上下文的预览与旧宿主回退策略保持现有行为。
+
+- **Issue #13733** (2026-11-28): **Antigravity 插件：默认账号未登录时，定时用量查询会反复让 agy 弹出浏览器 Google 登录页（Windows）**
+  *Symptoms*: **提交人**: Finkel **客户端版本**: 0.1.149  ---  ## 现象  在 Windows 上安装 Antigravity 插件（作为执行引擎）后，只要 agy 的默认账号（系统默认的 `~/.gemini` 登录）处于未登录状态，浏览器就会每隔 10–15 分钟自动弹出一次 Google 账号登录/授权页，页面最后会给出一段授权码。  - 约 6 小时内弹出了 60 次左右，通常是相隔约 45 秒的两次为一组。 - 用户没有在操作 Cindy 或运行任何 Antigravity 任务时也会弹。 - 弹出的页面无法完成登录：授权码需要粘贴回发起登录的命令行，但这次调用是后台隐藏进程，没有可粘贴的地方，所以下一轮照旧再弹。 - 用户不知道这些页面是谁打开的，容易误以为是异常或钓鱼页面。  ## 环境  - Windows 11 - agy 1.5.18 - Antigravity 插件 0.6.1，自动更新到 0.7.0 后仍然出现  ## 复现  1. 在 Windows 上安装 agy，不要登录默认账号。 2. 在 Cindy 安装 Antigravity 插件。 3. 等待插件的后台用量查询触发，浏览器会自动打开 Google 登录页，并按周期重复。  在本机手动完成一次默认账号登录后，后台调用的静默登录成功，弹窗停止。  ## 诊断摘要  agy 默认目录下每次弹窗对应一份新的 CLI 日志，内容都是同一个顺序：以 print 模式启动（提示词长度 6，对应 `/usage`）→ 未认证，尝试静默登录 → 静默登录失败 → 触发交互式 OAuth → 启动浏览器登录流程。  ## 可能原因  插件读取用量时会以非交互方式执行 `agy --print /usage`。对 Cindy 添加的独立账号，调用前会先确认该账号已登录；但对默认账号没有这一步检查，直接调用。代码注释里假定“关闭 stdin 后 agy 在未登录时不会打开浏览器”，但在 Windows 的 agy 1.5.18 上这一假定不成立，print 模式仍会走交互式 OAuth 并打开浏览器。  ## 期望  - 默认账号未登录时，后台的用量/状态查询不应打开浏览器；应直接判定为未登录并跳过。 - 在插件设置页或供应商页明确提示“未登录”，由用户主动点击登录。 - 一次失败后不要按周期重复触发同样的登录页。 --- ## 提交时的任务环境  仅代表提交时快照,不一定是故障环境。OS 来自提交客户端本机,不含 SSH 远端主机;Harness / 模型来自当前任务。与运行环境无关的反馈可忽略本段。 **OS**: win32 x64 (10.0.26200) **Harness**: Claude Code **Model ID**: ` claude-fable-5-2 ` **界面语言**: zh-CN
+  **Post-Mortem & Fix Analysis**:
+  > **判断：** 默认账号未登录时，后台查不到额度是正常结果，不应打开一个无人能完成的 Google 授权页。现场 agy 日志显示，print 模式静默登录失败后转入交互式 OAuth；手动登录默认账号后，弹页停止。需要修的是后台查询，而不是新增登录入口。  **行动：** 建议 FicoHub 接续尚未合并的 [官方插件 PR #392](https://github.com/makecindy/cindy-official-plugins/pull/392)，按评审意见同步当前插件代码。在 worker 的 `usage` 入口处理未传 `accountDir` 的默认账号：先复用不会请求授权的 ACP `accountStatus` 检查。明确未登录就返回暂无额度，不启动 `agy --print /usage`；超时或状态未知也跳过本次用量读取，但不把账号标成已退出。判断只针对本次查询的账号，不要因默认账号未登录而停用整个引擎。  **验收：** 以 Cindy 0.1.149、插件 0.7.0 为对照，在 Windows 11、agy 1.5.18 上用默认账号未登录的测试环境验证修复包。不开任务、不点登录，确认首次和下一轮后台查询都实际到达：记录构建号、每次状态结果、`/usage` 启动次数及浏览器启动次数；未登录时后两项都应为零。随后从「设置 → 模型供应商 → Antigravity」确认默认账号显示「未登录」，主动登录能完成授权并立即刷新额度，不被登录期间失败查询留下的冷却挡住；已有独立账号仍可正常读自己的额度。账号统一在供应商页管理是[插件 PR #406](https://github.com/makecindy/cindy-official-plugins/pull/406) 已落地的决定。  **依据与范围：** Cindy `513a3b5` 的账号刷新可并行请求状态和额度，不能假定状态一定先到。官方插件 0.7.0 的 [`readUsage`](https://github.com/makecindy/cindy-official-plugins/blob/6b4ee77af74a8ca1fa57893c4766f9c7714fafcb/cindy-antigravity-acp/agy-usage.js) 只对独立账号检查隔离登录
+  > 我来接手这个 Windows 未登录场景，沿用官方插件 PR makecindy/cindy-official-plugins#392。先验证默认账号的后台用量查询是否会在身份未知或未登录时启动 `/usage`，再覆盖独立账号和主动登录后的刷新。Windows 实机结果会单独注明。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1051,1043 +1054,1055 @@ export default {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0bd3858` (2026-11-26)
-**Commit Message**: fix(desktop): reconcile the two empty-550 error notices
+### Incident Patch 1: `6139bd09` (2026-11-28)
+**Commit Message**: fix(plugins): defer silent updates while harnesses run and recover stuck spawn gate (#13744)
 
-#12967 and #12970 both addressed #12924 and landed on main within minutes.
-#12970's generic upstream 5xx notice ("上游返回 550，本次回复未完成。") is
-checked before #12967's exact-550 reason key, so the 550 cases in
-ErrorLocalization.test.tsx fail on main (unit shard 1/8, Linux and Windows).
+* fix(plugins): defer silent updates while harnesses run and recover stuck spawn gate
 
-Keep #12970's behaviour: any message naming a 5xx status code gets the
-upstream-status notice on both the live banner and the history card. Remove
-#12967's now-unreachable upstreamEmpty550 reason and its locale strings, and
-update its test to expect the upstream-status notice; the dispatch-refusal
-case is unchanged.
+Silent plugin market updates and relocation/migration idle checks did not
+account for active ACP plugin harness processes, allowing background updates
+to interrupt running tasks via stopAndWait. When stopAndWait timed out or a
+post-commit step failed before spawnIfResident, harnessSpawnBlocked stayed
+set and rejected subsequent task turns with "The plugin is stopping or
+updating; try again after it is enabled".
 
-Assisted-by: Cindy (https://cindy.app)
-Signed-off-by: DavidShen <[REDACTED_EMAIL]>
+- Export hasRunningGhostHarness() from cindy-brain and include active plugin
+  harnesses in plugin-market isGhostBusy() as well as relocation and
+  namespace-migration idle checks.
+- Add GhostNodeRuntimeBroker.whenProcessesDrained() so aborted stopAndWait
+  updates safely re-run spawnIfResident once the stalled old processes
+  actually exit (cancelled automatically on any newer stop/resume/destroy or
+  owner/install/approval change).
+- Guard post-commit failures in market and local plugin updates so an
+  already-placed confirmed package does not leave harnessSpawnBlocked stuck.
 
-**File**: `apps/desktop/src/renderer/components/chat/__tests__/ErrorLocalization.test.tsx` (modified, +8/-5)
+Assisted-by: Cind
+
+**File**: `apps/desktop/src/main/cindy-brain/__tests__/ghostLocalFileIpc.test.ts` (modified, +2/-1)
 ```diff
-@@ -42,14 +42,17 @@ const raw = JSON.stringify({ error: {
- } });
- afterEach(cleanup);
+@@ -281,11 +281,12 @@ function harness(
+     hasPendingGhostCalls: () => false,
+     hasRunningGhostErrand: () => false,
+     hasRunningGhostCindyWork: () => false,
++    hasRunningPluginEngineTurn: () => false,
+     fsSlotSingleton: { hasInFlightRequests: () => options.fsBusy === true },
+     networkSlotSingleton: { hasInFlightRequests: () => options.networkBusy === true },
+     isGhostHandoffBusy: () => false,
+     stopPluginAppInstance: vi.fn(async () => {}),
+-    getGhostNodeRuntimeBroker: () => ({ stopAndWait: vi.fn() }),
++    getGhostNodeRuntimeBroker: () => ({ stopAndWait: vi.fn(), whenProcessesExited: vi.fn() }),
+     getGhostAgentSlot: () => ({ clearGhost: vi.fn() }),
+     getGhostErrandSlot: () => ({ clearGhost: vi.fn() }),
+     getGhostOauthAccountManager: () => ({ prepareAccountsForChangedClients: vi.fn() }),
+```
+
+**File**: `apps/desktop/src/main/cindy-brain/__tests__/marketGhostSessionBoundary.test.ts` (modified, +72/-0)
+```diff
+@@ -228,13 +228,85 @@ describe('market Ghost session boundary', () => {
+       { functions: ['assertGhostRelocationIdle'] },
+     )({
+       hasPendingGhostCalls: () => false, hasRunningGhostErrand: () => false, hasRunningGhostCindyWork: () => false,
++      hasRunningPluginEngineTurn: (part: string) => part === 'harness-busy',
+       fsSlotSingleton: null, networkSlotSingleton: null,
+       isGhostHandoffBusy: (part: string) => part === 'busy',
+     });
+     expect(() => assertGhostRelocationIdle('busy')).toThrow('Ghost relocation is waiting for active work to finish');
++    expect(() => assertGhostRelocationIdle('harness-busy')).toThrow('Ghost relocation is waiting for active work to finish');
+     expect(() => assertGhostRelocationIdle('idle')).not.toThrow();
+   });
  
--// #12924, unit: the live and historical notices distinguish the observed
--// empty HTTP 550 from ordinary failures, while preserving the dispatch refusal.
-+// #12924, unit: the live and historical notices name an upstream 5xx status —
-+// the exact empty HTTP 550 and any other message naming "550 status code" get
-+// the same upstream-status notice (#12970) — while the dispatch refusal keeps
-+// its own "not sent" text.
-+const upstream550 = zhCN.chat.errorBanner.upstreamStatusError.replace('{{status}}', '550');
- it.each([
--  ['550 status code (no body)', '模型服务返回 HTTP 550（无响应内容）'],
--  ['ordinary failure mentioning 550 status code (no body)', zhCN.chat.errorBanner.replyFailed],
-+  ['550 status code (no body)', upstream550],
-+  ['ordinary failure mentioning 550 status code (no body)', upstream550],
-   ['provider-rejected-before-dispatch: Provider rejected the Session send before dispatch: SEND/task/send',
-     zhCN.chat.errorBanner.messageNotSent],
--])('localizes the exact empty upstream 550 without changing other errors (%s)', async (message, expected) => {
-+])('names the upstream 5xx status and keeps the dispatch refusal (%s)', async (message, expected) => {
-   const i18n = createInstance();
-   await i18n.init({ lng: 'zh-CN', resources: { 'zh-CN': { translation: zhCN } } });
-   const { rerender } = render(<I18nextProvider i18n={i18n}>
-```
-
-**File**: `apps/desktop/src/renderer/components/chat/errorReasonI18n.ts` (modified, +0/-3)
-```diff
-@@ -77,8 +77,5 @@ export function errorReasonI18nKey(reason: string | null | undefined, message: s
-   if (isProviderSafetyRefusalError(message, reason)) {
-     return 'chat.errorBanner.providerSafetyRefusal';
-   }
--  if (!reason && /^550 status code \(no body\)$/i.test(message.trim())) {
--    return 'chat.errorBanner.upstreamEmpty550';
--  }
-   return reason ? ERROR_REASON_I18N_KEYS[reason] : undefined;
- }
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/de/common.json` (modified, +0/-1)
-```diff
-@@ -15650,7 +15650,6 @@
-       "piRetryHistoryUnavailable": "Deine Nachricht wurde nicht gesendet. Pi konnte den Verlauf, der zum Senden nötig ist, nicht lesen. Du kannst es erneut versuchen oder in einer neuen Aufgabe fortfahren.",
-       "upstreamStatusError": "Der vorgeschaltete Dienst hat {{status}} zurückgegeben – die Antwort konnte nicht abgeschlossen werden.",
-       "messageNotSent": "Deine Nachricht wurde nicht gesendet.",
--      "upstreamEmpty550": "Der Modelldienst hat HTTP 550 ohne Antwortinhalt zurückgegeben",
-       "replyFailed": "Antwort konnte nicht abgeschlossen werden",
-       "queuedSendRecovery": "Deine Nachricht wurde nicht gesendet. Wähle „Erneut versuchen“, um sie unverändert zu senden. Eine neue Nachricht ersetzt sie.",
-       "retryTitle": "Letzte Nachricht erneut senden",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/en/common.json` (modified, +0/-1)
-```diff
-@@ -15687,7 +15687,6 @@
-       "piRetryHistoryUnavailable": "Your message was not sent. Pi could not read the history needed to send it. You can retry, or continue in a new task.",
-       "upstreamStatusError": "The upstream returned {{status}}, so this reply is incomplete.",
-       "messageNotSent": "Your message was not sent.",
--      "upstreamEmpty550": "The model service returned HTTP 550 with an empty response",
-       "replyFailed": "Could not complete the reply",
-       "queuedSendRecovery": "Your message wasn’t sent. Select Retry to send it as is. Sending a new message will replace it.",
-       "retryTitle": "Resend the last message",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/es/common.json` (modified, +0/-1)
-```diff
-@@ -15786,7 +15786,6 @@
-       "piRetryHistoryUnavailable": "Tu mensaje no se envió. Pi no pudo leer el historial necesario para enviarlo. Puedes volver a intentarlo o continuar en una tarea nueva.",
-       "upstreamStatusError": "El proveedor devolvió {{status}}, por lo que la respuesta no pudo completarse.",
-       "messageNotSent": "Tu mensaje no se envió.",
--      "upstreamEmpty550": "El servicio del modelo devolvió HTTP 550 con una respuesta vacía",
-       "replyFailed": "No se pudo completar la respuesta",
-       "queuedSendRecovery": "Tu mensaje no se envió. Selecciona «Reintentar» para enviarlo tal cual. Si envías un mensaje nuevo, reemplazará al anterior.",
-       "retryTitle": "Reenviar el último mensaje",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/fr/common.json` (modified, +0/-1)
-```diff
-@@ -15786,7 +15786,6 @@
-       "piRetryHistoryUnavailable": "Message non envoyé. Pi n’a pas pu lire l’historique nécessaire à l’envoi. Vous pouvez réessayer ou continuer dans une nouvelle tâche.",
-       "upstreamStatusError": "Le service en amont a renvoyé {{status}} ; la réponse n’a pas pu aboutir.",
-       "messageNotSent": "Message non envoyé.",
--      "upstreamEmpty550": "Le service du modèle a renvoyé HTTP 550 avec une réponse vide",
-       "replyFailed": "Impossible de terminer la réponse",
-       "queuedSendRecovery": "Ton message n’a pas été envoyé. Sélectionne « Réessayer » pour le renvoyer tel quel. Si tu envoies un nouveau message, il remplacera le précédent.",
-       "retryTitle": "Renvoyer le dernier message",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/ja/common.json` (modified, +0/-1)
-```diff
-@@ -15621,7 +15621,6 @@
-       "piRetryHistoryUnavailable": "メッセージは送信されませんでした。Pi が送信に必要な履歴を読み込めませんでした。再試行するか、新しいタスクで続けてください。",
-       "upstreamStatusError": "上流が {{status}} を返したため、この返信は完了しませんでした。",
-       "messageNotSent": "メッセージは送信されませんでした。",
--      "upstreamEmpty550": "モデルサービスが空の応答で HTTP 550 を返しました",
-       "replyFailed": "返信を完了できませんでした",
-       "queuedSendRecovery": "直前のメッセージは送信されていません。「再試行」でそのまま送信できます。新しいメッセージを送ると、直前のメッセージは置き換わります。",
-       "retryTitle": "最後のメッセージを再送信",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/ko/common.json` (modified, +0/-1)
-```diff
-@@ -15621,7 +15621,6 @@
-       "piRetryHistoryUnavailable": "메시지를 보내지 못했습니다. Pi가 전송에 필요한 기록을 읽지 못했습니다. 다시 시도하거나 새 작업에서 계속할 수 있습니다.",
-       "upstreamStatusError": "상위 서비스가 {{status}}를 반환하여 이 답변이 완료되지 않았습니다.",
-       "messageNotSent": "메시지를 보내지 못했습니다.",
--      "upstreamEmpty550": "모델 서비스에서 빈 응답과 함께 HTTP 550을 반환했어요",
-       "replyFailed": "답변을 완료하지 못했습니다",
-       "queuedSendRecovery": "이전 메시지가 전송되지 않았습니다. ‘다시 시도’를 누르면 그대로 보낼 수 있습니다. 새 메시지를 보내면 이전 메시지를 대체합니다.",
-       "retryTitle": "마지막 메시지 다시 보내기",
-```
-
----
-
-### Incident Patch 2: `eb65da3d` (2026-11-26)
-**Commit Message**: Merge pull request #13038 from nothingyuancando/codex/fix-12427-nginx-diagnostics
-
-fix(relay): locate nginx configuration parse failures
-
-**File**: `packages/device-link-relay/src/__tests__/nginx.test.ts` (modified, +17/-0)
-```diff
-@@ -150,6 +150,23 @@ beforeEach(() => {
- });
- afterEach(() => vi.unstubAllGlobals());
- 
-+// #12427 diagnostic follow-up: real prepare entry; existing quote tests only cover successful parsing.
-+// Unit: included-file syntax failures must identify their source without returning argument values.
-+it.each([
-+  ['# header\r\nserver {\r\n  proxy_set_header Authorization private-test-token\r\n}', 'Invalid Nginx directive', 3, 3, 'proxy_set_header'],
-+  ['# header\nserver {\n  set $secret "private-test-token', 'Invalid Nginx token', 3, 15, null],
-+  ['# header\nserver {\n  set $secret ${private-test-token', 'Unclosed Nginx variable', 3, 15, null],
-+  ['# header\nserver {\n  set $secret private-test-token;', 'Unclosed Nginx block', 2, 1, 'server'],
-+] as const)('reports safe source coordinates for %s', (source, reason, line, column, directive) => {
-+  h.files.set(site, source);
-+  let message = '';
-+  try { prepare(); } catch (error) { message = (error as Error).message; }
-+  expect(message).toContain(`${reason} at ${JSON.stringify(site)}:${line}:${column}`);
-+  if (directive) expect(message).toContain(`(directive: ${directive})`);
-+  expect(message).not.toContain('private-test-token');
-+  expect(h.signals).toEqual([]);
-+});
++  // 测试价值
++  // - 生产入口与可观察结果：stopGhostNodeRuntimeForUpdate 在 stopAndWait 超时放弃后，仅当旧进程排空且
++  //   owner、启用状态、安装目录/版本/批准指纹均未变化时调用 spawnIfResident 解除 harnessSpawnBlocked。
++  // - Bug／规则依据：2026-11-28 实机故障（stopAndWait 超时后插件引擎启动闸永久卡死）与 plugin-security-and-authoring.md。
++  // - 现有覆盖缺口：本文件既有边界用例仅校验正常落盘与回滚分支，未覆盖 stopAndWait 超时后的延迟恢复守门。
++  // - 最小失败输入：同 owner 未变时恢复；切换 owner / 停用插件 / 批准变化时拒绝恢复。
++  // - tier：unit（生产函数回调沙箱，零外部 I/O）。
++  it('restores via spawnIfResident after stop timeout only while owner, enabled state and approval stay unchanged', async () => {
++    const { createGhostProductionCallbacks } = await import('./ghostProductionCallbacksFixture.js');
++    const { ghostInstallApprovalToken } = await import('../../../shared/ghost.js');
++    const expectedOwner = { mode: 'cloud', dataOwnerId: 'u1', generation: 1 };
++    let currentOwner = { ...expectedOwner };
++    let boundaryPending = false;
++    const expectedGhost = {
++      dir: '/plugins/agy',
++      enabled: true,
++      manifest: { version: '1.2.0' },
++      approval: { state: 'approved', revision: 'r1', packageSha256: 'sha-old' },
++    };
++    let currentGhost: typeof expectedGhost | null = { ...expectedGhost };
++    const waiters: Array<() => void> = [];
++    const spawnIfResident = vi.fn();
++    const { stopGhostNodeRuntimeForUpdate } = createGhostProductionCallbacks<{
++      stopGhostNodeRuntimeForUpdate(ghost: unknown, owner: unknown): Promise<void>;
++    }>({ functions: ['isSameGhostMutationOwner', 'stopGhostNodeRuntimeForUpdate'] })({
++      isAppSessionBoundaryPending: () => boundaryPending,
++      getActiveAppSession: () => currentOwner,
++      getGhostNodeRuntimeBroker: () => ({
++        stopAndWait: vi.fn().mockRejectedValue(new Error('stop timed out')),
++        whenProcessesExited: (_id: string, cb: () => void) => { waiters.push(cb); },
++      }),
++      installedGhostStoragePart: () => '_root__agy',
++      findGhostForInstanceId: () => currentGhost,
++      log: { info: vi.fn() },
++      ghostInstallApprovalToken,
++      spawnIfResident,
++    });
 +
- it('preserves quoted log format delimiters before a server in an included file (#12427)', () => {
-   const format = `log_format site_total escape=json '{' # comment with }
-     '"uri":"$request_uri"' "}" ";";\n`;
-```
-
-**File**: `packages/device-link-relay/src/nginx.ts` (modified, +16/-6)
-```diff
-@@ -47,6 +47,16 @@ export interface NginxPlan {
- /** 解析语法与位置，不用正则改写任意 Nginx 配置；引号、注释、变量与嵌套块分别处理。 */
- function parse(file: string, source: string): Directive[] {
-   const tokens: Array<{ kind: 'word' | '{' | '}' | ';'; value: string; start: number; end: number }> = [];
-+  // Diagnostics contain coordinates and a plain directive name, never arguments
-+  // (which may contain authorization headers or other private configuration).
-+  const fail = (reason: string, offset: number, directive?: string): never => {
-+    const prefix = source.slice(0, offset);
-+    const line = prefix.split('\n').length;
-+    const column = offset - prefix.lastIndexOf('\n');
-+    const name = directive && /^[a-z_][a-z0-9_]{0,63}$/i.test(directive)
-+      ? ` (directive: ${directive})` : '';
-+    throw new Error(`${reason} at ${JSON.stringify(file)}:${line}:${column}${name}`);
-+  };
-   let i = 0;
-   while (i < source.length) {
-     if (/\s/.test(source[i])) {
-@@ -85,7 +95,7 @@ function parse(file: string, source: string): Directive[] {
-       }
-       if (c === '$' && source[i + 1] === '{') {
-         const end = source.indexOf('}', i + 2);
--        if (end < 0) throw new Error('Unclosed Nginx variable');
-+        if (end < 0) fail('Unclosed Nginx variable', i);
-         value += source.slice(i, end + 1);
-         i = end + 1;
-         continue;
-@@ -94,18 +104,18 @@ function parse(file: string, source: string): Directive[] {
-       value += c;
-       i++;
-     }
--    if (quote || i === start) throw new Error('Invalid Nginx token');
-+    if (quote || i === start) fail('Invalid Nginx token', start);
-     tokens.push({ kind: 'word', value, start, end: i });
-   }
-   let cursor = 0;
--  function block(nested: boolean): Directive[] {
-+  function block(nested: boolean, opening?: { start: number; value: string }): Directive[] {
-     const nodes: Directive[] = [];
-     while (cursor < tokens.length && tokens[cursor].kind !== '}') {
-       const first = tokens[cursor++];
-       const args: string[] = [];
-       while (cursor < tokens.length && tokens[cursor].kind === 'word') args.push(tokens[cursor++].value);
-       const delimiter = tokens[cursor++];
--      if (!delimiter || delimiter.kind === '}') throw new Error('Invalid Nginx directive');
-+      if (!delimiter || delimiter.kind === '}') fail('Invalid Nginx directive', first.start, first.value);
-       const node: Directive = {
-         file,
-         name: first.value,
-@@ -115,12 +125,12 @@ function parse(file: string, source: string): Directive[] {
-       };
-       if (delimiter.kind === '{') {
-         node.open = delimiter.end;
--        node.children = block(true);
-+        node.children = block(true, first);
-         node.end = tokens[cursor - 1].end;
-       }
-       nodes.push(node);
-     }
--    if (nested && tokens[cursor++]?.kind !== '}') throw new Error('Unclosed Nginx block');
-+    if (nested && tokens[cursor++]?.kind !== '}') fail('Unclosed Nginx block', opening?.start ?? source.length, opening?.value);
-     return nodes;
-   }
-   return block(false);
-```
-
----
-
-### Incident Patch 3: `450374a2` (2026-11-26)
-**Commit Message**: Merge pull request #13023 from makecindy/feat/linux-remote-cursor
-
-feat(remote-desktop): Linux 被控端用本机鼠标显示远端光标，GNOME Wayland 支持控制，被控提示只用桌面浮窗
-
-**File**: `apps/desktop/forge.config.ts` (modified, +6/-0)
-```diff
-@@ -1126,6 +1126,12 @@ function buildRemoteDesktopInput(platform: ForgePlatform, arch: ForgeArch): void
-         path.join(temporary, 'cindy-linux-desktop-capture'),
-         path.join(destDir, 'cindy-linux-desktop-capture'),
-       );
-+      // Optional GNOME (Mutter/PipeWire) capture: builders without its headers
-+      // skip it, and must not ship an earlier checkout's binary instead.
-+      const gnomeCapture = path.join(destDir, 'cindy-linux-gnome-capture');
-+      fs.rmSync(gnomeCapture, { force: true });
-+      if (fs.existsSync(path.join(temporary, 'cindy-linux-gnome-capture')))
-+        fs.copyFileSync(path.join(temporary, 'cindy-linux-gnome-capture'), gnomeCapture);
-       const clipboard = spawnSync(
-         process.execPath,
-         [
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/build.mjs` (modified, +54/-7)
-```diff
-@@ -12,6 +12,14 @@ function run(command, args) {
-     throw new Error(`Linux capture build failed: ${command}: ${result.stderr || result.error}`);
-   return result.stdout.trim();
- }
-+/** pkg-config flags, or null when a development package is absent. */
-+function optional(...packages) {
-+  const result = spawnSync('pkg-config', ['--cflags', '--libs', ...packages], {
-+    encoding: 'utf8',
-+    timeout: 60000,
++    // Unchanged owner & install -> resumes.
++    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
++    waiters.pop()!();
++    expect(spawnIfResident).toHaveBeenCalledTimes(1);
++
++    // Owner changed -> must not resume.
++    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
++    currentOwner = { mode: 'cloud', dataOwnerId: 'u2', generation: 2 };
++    waiters.pop()!();
++    expect(spawnIfResident).toHaveBeenCalledTimes(1);
++    currentOwner = { ...expectedOwner };
++
++    // Boundary pending -> must not resume.
++    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
++    boundaryPending = true;
++    waiters.pop()!();
++    expect(spawnIfResident).toHaveBeenCalledTimes(1);
++    boundaryPending = false;
++
++    // Plugin disabled -> must not resume.
++    currentGhost = { ...expectedGhost, enabled: false };
++    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
++    waiters.pop()!();
++    expect(spawnIfResident).toHaveBeenCalledTimes(1);
++
++    // Package approval changed -> must not resume.
++    currentGhost = { ...expectedGhost, approval: { state: 'approved', revision: 'r2', packageSha256: 'sha-new' } };
++    await expect(stopGhostNodeRuntimeForUpdate(expectedGhost, expectedOwner)).rejects.toThrow('stop timed out');
++    waiters.pop()!();
++    expect(spawnIfResident).toHaveBeenCalledTimes(1);
 +  });
-+  return result.status === 0 ? result.stdout.trim().split(/\s+/).filter(Boolean) : null;
-+}
- const protocols = [
-   'wlr-screencopy-unstable-v1',
-   'ext-image-copy-capture-v1',
-@@ -30,27 +38,66 @@ for (const name of protocols) {
-     path.join(output, name + '.c'),
-   ]);
- }
--const flags = run('pkg-config', [
--  '--cflags',
--  '--libs',
--  'wayland-client',
--  'libturbojpeg',
--  'libpng',
--]).split(/\s+/);
-+const flags = run('pkg-config', ['--cflags', '--libs', 'wayland-client', 'libpng']).split(/\s+/);
-+// X11 capture needs XFIXES for the separate cursor; MIT-SHM (libXext) only
-+// speeds it up. Builders without these headers keep the Wayland helper and
-+// report X11 capture unavailable at runtime.
-+const x11 = optional('x11', 'xfixes');
-+const shm = x11 && optional('xext');
-+// Composite lets X11 capture keep Cindy's local-only notice out of the picture
-+// (x11.h). Without it the helper refuses such captures, and the notice stays off.
-+const composite = x11 && optional('xcomposite');
- const binary = path.join(output, 'cindy-linux-desktop-capture');
- run('cc', [
-   '-std=c11',
-   '-Wall',
-   '-Wextra',
-   '-Werror',
-   '-O2',
-+  ...(x11 ? ['-DCINDY_X11'] : []),
-+  ...(shm ? ['-DCINDY_XSHM'] : []),
-+  ...(composite ? ['-DCINDY_XCOMPOSITE'] : []),
-   path.join(source, 'main.c'),
-   ...protocols.map((name) => path.join(output, name + '.c')),
-   '-I',
-   output,
-   ...flags,
-+  ...(x11 ?? []),
-+  ...(shm ?? []),
-+  ...(composite ?? []),
-   '-lm',
-+  // JPEG backends are loaded at runtime (jpeg.h); none is a link dependency.
-+  '-ldl',
-   '-o',
-   binary + '.tmp',
- ]);
- fs.renameSync(binary + '.tmp', binary);
 +
-+// GNOME (Mutter) capture is a separate binary so a missing PipeWire library
-+// can never stop the Wayland/X11 helper above from loading.
-+const gnome = path.join(output, 'cindy-linux-gnome-capture');
-+fs.rmSync(gnome, { force: true });
-+const gnomeFlags = optional('gio-2.0', 'libpipewire-0.3', 'xcursor', 'libpng');
-+if (gnomeFlags) {
-+  run('cc', [
-+    '-std=gnu11',
-+    '-Wall',
-+    '-Wextra',
-+    '-Werror',
-+    // PipeWire's inline SPA helpers trip these in their own headers.
-+    '-Wno-missing-field-initializers',
-+    '-Wno-unused-parameter',
-+    '-O2',
-+    path.join(source, 'gnome.c'),
-+    ...gnomeFlags,
-+    '-lm',
-+    '-ldl',
-+    '-o',
-+    gnome + '.tmp',
-+  ]);
-+  fs.renameSync(gnome + '.tmp', gnome);
-+} else {
-+  console.warn(
-+    'Linux capture: GNOME capture skipped (gio-2.0, libpipewire-0.3 or xcursor missing)',
+   // Codex 4431230310: the idle check passes before awaits inside the move, so new
+   // handoffs must be refused for the whole source change. Unit, real wrapper + store.
+   it('refuses new handoff holds from before the idle check until relocation ends', async () => {
+```
+
+**File**: `apps/desktop/src/main/cindy-brain/__tests__/nodeRuntimeBroker.test.ts` (modified, +79/-25)
+```diff
+@@ -457,6 +457,23 @@ describe('nodeRuntimeBroker · Electron utilityProcess 适配', () => {
+     } finally { worker.kill(); }
+   });
+ 
++  // #13744, unit: fake broker processes already expose off(), so exercise
++  // cancellation through the shared production adapter with a late native exit.
++  it('removes a cancelled exit listener while still reporting the process exit', () => {
++    const native = new FakeUtilityProcess();
++    const proc = adaptPluginNodeProcess(native, true);
++    const cancelled = vi.fn();
++    const remaining = vi.fn();
++    proc.once('exit', cancelled);
++    proc.once('exit', remaining);
++
++    proc.off?.('exit', cancelled);
++    native.emit('exit', 0);
++
++    expect(cancelled).not.toHaveBeenCalled();
++    expect(remaining).toHaveBeenCalledExactlyOnceWith(0, null);
++  });
++
+   // #10189, unit: exercise the real adapter with OS outcomes injected. Native-event
+   // tests did not cover lost exits, unknown identity or kill requests without exit.
+   it.each(['EPERM', 'EACCES', 'unknown', 'alive'])('retains quota on %s until a real exit', code => {
+@@ -3604,35 +3621,72 @@ describe('nodeRuntimeBroker · 任务执行引擎进程(harnesses)', () => {
+     } finally { broker.destroyAll(); }
+   });
+ 
+-  // Regression (2026-11-28): an automatic update whose stop wait (2.5s) expired just before a
+-  // SIGKILLed engine exited left the start gate closed until the next successful update, so every
+-  // task on that engine failed with "The plugin is stopping or updating" for ~20 minutes.
+-  // whenProcessesExited lets the update caller restore the old version once the process is gone,
+-  // and stays silent when a newer stop (retry, disable, uninstall) owns the plugin again.
+-  it.each([
+-    { newerStop: false, restored: true },
+-    { newerStop: true, restored: false },
+-  ])('reports stuck engine exits after a failed stop wait (newer stop: $newerStop)', async ({ newerStop, restored }) => {
++  // 测试价值
++  // - 生产入口与可观察结果：GhostNodeRuntimeBroker.stopAndWait 超时放弃后通过 whenProcessesExited
++  //   在全部旧引擎进程真实 exit 时解除 harnessSpawnBlocked；期间收到新的 stop()/destroyAll() 必须作废旧等待者。
++  // - Bug／规则依据：2026-11-28 实机故障（插件市场自动更新 stopAndWait 2.5s 超时后 harnessSpawnBlocked 永不解锁，
++  //   导致后续任务持续报 LAZY_CREATE_FAILED: The plugin is stopping or updating）。
++  // - 现有覆盖缺口：上述 stopAndWait 用例只在立即退出后手动调 resumeHarnesses，未覆盖超时后延迟 exit 的自动恢复与串代取消。
++  // - 最小失败输入：忽略 SIGTERM/SIGKILL 超过 PROCESS_STOP_WAIT_TIMEOUT_MS 的引擎进程；以及退出前再次 stop()/destroyAll()。
++  // - tier：unit（vi.useFakeTimers + 进程假体）。
++  it('recovers harnessSpawnBlocked via whenProcessesExited after stopAndWait timeout only when not superseded', async () => {
+     vi.useFakeTimers();
+     const ghost = harnessGhost();
+-    const { broker } = setupHarness(ghost);
++    const spawned: Array<FakeHarnessProcess & { holdExit: boolean }> = [];
++    const broker = new GhostNodeRuntimeBroker({
++      getGhost: () => ghost,
++      spawnProcess: () => { throw new Error('worker must not start'); },
++      spawnChildProcess: () => {
++        const proc = Object.assign(new FakeHarnessProcess(), { holdExit: true });
++        proc.kill = () => {
++          proc.killed = true;
++          if (!proc.holdExit) queueMicrotask(() => proc.emit('exit', null, 'SIGKILL'));
++          return true;
++        };
++        spawned.push(proc);
++        queueMicrotask(() => proc.emit('spawn'));
++        return proc as unknown as NodeWorkerProcess;
++      },
++      log: { info: vi.fn(), warn: vi.fn() },
++    });
+     try {
+-      const proc = await broker.spawnHarness('node-ghost', 'dsh') as unknown as FakeHarnessProcess;
+-      // The engine takes the signals but only exits later.
+-      vi.spyOn(proc, 'kill').mockImplementation(() => { proc.killed = true; return true; });
+-      const stopping = expect(broker.stopAndWait('node-ghost')).rejects.toThrow('插件 Node 进程停止超时');
+-      await vi.advanceTimersByTimeAsync(2_500);
+-      await stopping;
++      await broker.spawnHarness('node-ghost', 'dsh');
++      const stopping = broker.stopAndWait('node-ghost');
++      const rejection = expect(stopping).rejects.toThrow('停止超时');
++      await vi.advanceTimersByTimeAsync(2_600);
++      await rejection;
++
++      // Old process is still alive: drain waiter must not fire yet, and spawn stays blocked.
++      const onDrained = vi.fn(() => broker.resumeHarnesses('node-ghost'));
++      broker.whenProcessesExited('node-ghost', onDrained);
++      expect(onDrained).not.toHaveBeenCalled();
++      await expect(broker.spawnHarness('node-ghost', 'dsh')).rejects.toThrow('stopping or updating');
+ 
+-      const onExited = vi.fn(() => broker.resumeHarnesses('node-ghost'));
+-      broker.whenProcessesExited('node-ghost', onExited);
+-      if (newerStop) broker.stop('node-ghost');
+-      proc.emit('exit', null, 'SIGKILL');
+-      await vi.advanceTimersByTimeAsync(0);
++      // Once the stubborn old process finally exits, recovery fires and lifts the gate.
++      spawned[0].emit('exit', null, 'SIGKILL');
++      expect(onDrained).toHaveBeenCalledTimes(1);
++      await
+```
+
+**File**: `apps/desktop/src/main/cindy-brain/index.ts` (modified, +56/-19)
+```diff
+@@ -437,7 +437,13 @@ import { createGhostKvStore, removeGhostKvBestEffort, type GhostKvStore } from '
+ import { handleGhostModelsRequest } from './runtime/ghostModelsEndpoint.js';
+ import { handleGhostHarnessesRequest } from './runtime/ghostHarnessesEndpoint.js';
+ import { handleGhostEngineSettingsRequest } from './runtime/ghostEngineSettingsEndpoint.js';
+-import { configurePluginHarnessRegistry, getPluginHarnessRegistry, PLUGIN_USAGE_WORKER_FAILURE, reconcilePluginHarnesses } from './pluginHarnesses.js';
++import {
++  configurePluginHarnessRegistry,
++  getPluginHarnessRegistry,
++  hasRunningPluginEngineTurn,
++  PLUGIN_USAGE_WORKER_FAILURE,
++  reconcilePluginHarnesses,
++} from './pluginHarnesses.js';
+ import { pluginEngineAccountRoot } from '../plugin-engine-accounts/paths.js';
+ import { forgetPluginEngineAccountsOfPlugin } from '../plugin-engine-accounts/store.js';
+ import { ghostPublishedModelText, parseGhostPublishedModels } from '@cindy/plugin-protocol';
+@@ -1031,6 +1037,16 @@ function captureGhostMutationOwner(): ActiveAppSession {
+   return getActiveAppSession();
+ }
+ 
++function isSameGhostMutationOwner(expectedOwner: ActiveAppSession): boolean {
++  if (isAppSessionBoundaryPending()) return false;
++  const currentOwner = getActiveAppSession();
++  return (
++    currentOwner.mode === expectedOwner.mode &&
++    currentOwner.dataOwnerId === expectedOwner.dataOwnerId &&
++    currentOwner.generation === expectedOwner.generation
 +  );
 +}
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/cursor_shape.h` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+/* Map an X cursor-theme name onto the viewer's standard shape keywords.
-+ * Toolkits name cursors either with CSS names (GTK, Chromium) or legacy X
-+ * cursor-font names (Qt, Xt, window managers). Unknown and unnamed cursors
-+ * return NULL so the viewer keeps its local arrow. */
-+#ifndef CINDY_CURSOR_SHAPE_H
-+#define CINDY_CURSOR_SHAPE_H
-+#include <stddef.h>
-+#include <string.h>
 +
-+#define CURSOR_SHAPE_NAMES 12
-+static const struct {
-+  const char *shape;
-+  const char *names[CURSOR_SHAPE_NAMES];
-+} cursor_shapes[] = {
-+    {"default", {"default", "left_ptr", "arrow", "top_left_arrow",
-+                 "left_arrow", "right_ptr", "draft_large", "draft_small"}},
-+    {"text", {"text", "xterm", "ibeam"}},
-+    {"vertical-text", {"vertical-text"}},
-+    {"pointer", {"pointer", "hand", "hand1", "hand2", "pointing_hand"}},
-+    {"crosshair",
-+     {"crosshair", "cross", "tcross", "cross_reverse", "diamond_cross",
-+      "cell", "plus", "target", "dotbox"}},
-+    {"grab", {"grab", "openhand", "hand_open"}},
-+    {"grabbing", {"grabbing", "closedhand", "hand_closed", "dnd-none"}},
-+    {"move", {"move", "fleur", "all-scroll", "size_all", "dnd-move"}},
-+    {"ew-resize",
-+     {"ew-resize", "col-resize", "e-resize", "w-resize", "sb_h_double_arrow",
-+      "h_double_arrow", "size_hor", "split_h", "right_side", "left_side"}},
-+    {"ns-resize",
-+     {"ns-resize", "row-resize", "n-resize", "s-resize", "sb_v_double_arrow",
-+      "v_double_arrow", "size_ver", "split_v", "top_side", "bottom_side"}},
-+    {"nwse-resize",
-+     {"nwse-resize", "nw-resize", "se-resize", "size_fdiag",
-+      "bd_double_arrow", "top_left_corner", "bottom_right_corner"}},
-+    {"nesw-resize",
-+     {"nesw-resize", "ne-resize", "sw-resize", "size_bdiag",
-+      "fd_double_arrow", "top_right_corner", "bottom_left_corner"}},
-+    {"not-allowed",
-+     {"not-allowed", "no-drop", "dnd-no-drop", "forbidden", "crossed_circle",
-+      "circle", "pirate", "X_cursor"}},
-+    {"copy", {"copy", "dnd-copy"}},
-+    {"alias", {"alias", "dnd-link", "link"}},
-+    {"wait", {"wait", "watch"}},
-+    {"progress", {"progress", "left_ptr_watch", "half-busy"}},
-+    {"help", {"help", "question_arrow", "whats_this", "left_ptr_help",
-+              "dnd-ask"}},
-+};
-+#define CURSOR_SHAPE_COUNT (sizeof(cursor_shapes) / sizeof(cursor_shapes[0]))
-+__attribute__((unused)) static const char *cursor_shape_for_name(const char *name) {
-+  if (!name || !*name)
-+    return NULL;
-+  for (size_t i = 0; i < CURSOR_SHAPE_COUNT; i++)
-+    for (size_t j = 0; j < CURSOR_SHAPE_NAMES && cursor_shapes[i].names[j]; j++)
-+      if (!strcmp(name, cursor_shapes[i].names[j]))
-+        return cursor_shapes[i].shape;
-+  return NULL;
-+}
-+#endif
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/encode.h` (added, +120/-0)
-```diff
-@@ -0,0 +1,120 @@
-+/* Bounded encoders shared by the X11 and GNOME backends: base64 text for the
-+ * line protocol, a PNG cursor raster, and the 1920-pixel video downscale. */
-+#ifndef CINDY_CAPTURE_ENCODE_H
-+#define CINDY_CAPTURE_ENCODE_H
-+#include <png.h>
-+#include <stddef.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+
-+static char *cindy_base64(const unsigned char *bytes, size_t length) {
-+  static const char abc[] =
-+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-+  char *out = malloc(4 * ((length + 2) / 3) + 1);
-+  if (!out)
-+    return NULL;
-+  size_t j = 0;
-+  for (size_t i = 0; i < length; i += 3) {
-+    uint32_t n = (uint32_t)bytes[i] << 16;
-+    if (i + 1 < length)
-+      n |= (uint32_t)bytes[i + 1] << 8;
-+    if (i + 2 < length)
-+      n |= bytes[i + 2];
-+    out[j++] = abc[n >> 18];
-+    out[j++] = abc[(n >> 12) & 63];
-+    out[j++] = i + 1 < length ? abc[(n >> 6) & 63] : '=';
-+    out[j++] = i + 2 < length ? abc[n & 63] : '=';
-+  }
-+  out[j] = 0;
-+  return out;
-+}
-+/* Straight (non-premultiplied) RGBA to base64 PNG. The 48 KiB bound keeps
-+ * the text within the cursor protocol's 64 KiB limit. */
-+static char *cindy_png_base64(const unsigned char *rgba, int width,
-+                              int height) {
-+  png_image image = {.version = PNG_IMAGE_VERSION,
-+                     .width = (png_uint_32)width,
-+                     .height = (png_uint_32)height,
-+                     .format = PNG_FORMAT_RGBA};
-+  char *result = NULL;
-+  png_alloc_size_t size = 0;
-+  if (width > 0 && height > 0 && width <= 256 && height <= 256 &&
-+      png_image_write_to_memory(&image, NULL, &size, 0, rgba, 0, NULL) &&
-+      size <= 49152) {
-+    unsigned char *png = malloc(size);
-+    if (png && png_image_write_to_memory(&image, png, &size, 0, rgba, 0, NULL))
-+      result = cindy_base64(png, size);
-+    free(png);
-+  }
-+  png_image_free(&image);
-+  return result;
-+}
-+/* Premultiplied 8-bit channel to straight alpha. */
-+static unsigned char cindy_unpremultiply(unsigned value, unsigned alpha) {
-+  if (!alpha)
-+    return 0;
-+  unsigned v = (value * 255 + alpha / 2) / alpha;
-+  return (unsigned char)(v > 255 ? 255 : v);
-+}
-+/* Match the normal desktop video's 1920-pixel long-edge cap before IPC and
-+ * decoding. Bilinear sampling preserves aspect ratio and supports padded
-+ * rows. *scratch is allocated once (1920x1920x4) and reused by the caller. */
-+static const unsigned char *cindy_scale_pixels(const unsigned char *pixels,
-+                                               uint32_t source_width,
-+                                               uint32_t source_height,
-+                                               uint32_t source_stride,
-+                                               unsigned char **scratch,
-+                                               int *width, int *height,
-+                                               int *stride) {
-+  *width = (int)source_width;
-+  *height = (int)source_height;
-+  *stride = (int)source_stride;
-+  uint32_t edge = source_width > source_height ? source_width : source_height;
-+  if (edge <= 1920)
-+    return pixels;
-+  *width = (int)(source_width * 1920 / edge);
-+  *height = (int)(source_height * 1920 / edge);
-+  if (*width < 1)
-+    *width = 1;
-+  if (*height < 1)
-+    *height = 1;
-+  *stride = *width * 4;
-+  if (!*scratch)
-+    *scratch = malloc(1920 * 1920 * 4);
-+  if (!*scratch)
-+    return NULL;
-+  uint32_t xs[1920], weights[1920];
-+  for (int x = 0; x < *width; x++) {
-+    uint32_t pos =
-+        *width > 1
-+            ? (uint32_t)((uint64_t)x * (source_width - 1) * 256 / (*width - 1))
-+            : 0;
-+    xs[x] = pos >> 8;
-+    weights[x] = pos & 255;
-+  }
-+  for (int y = 0; y < *height; y++) {
-+    uint32_t pos = *height > 1 ? (uint32_t)((uint64_t)y * (source_height - 1) *
-+                                            256 / (*height - 1))
-+                               : 0;
-+    uint32_t sy = pos >> 8, wy = pos & 255;
-+    uint32_t next = sy + 1 < source_height ? sy + 1 : sy;
-+    const unsigned char *a = pixels + (size_t)sy * source_stride;
-+    const unsigned char *b = pixels + (size_t)next * source_stride;
-+    unsigned char *dest = *scratch + (size_t)y * (size_t)*stride;
-+    for (int x = 0; x < *width; x++) {
-+      uint32_t sx = xs[x], wx = weights[x],
-+               nx = sx + 1 < source_width ? sx + 1 : sx;
-+      for (int channel = 0; channel < 3; channel++) {
-+        uint32_t top =
-+            a[sx * 4 + channel] * (256 - wx) + a[nx * 4 + channel] * wx;
-+        uint32_t bottom =
-+            b[sx * 4 + channel] * (256 - wx) + b[nx * 4 + channel] * wx;
-+        dest[x * 4 + channel] =
-+            (unsigned char)((top * (256 - wy) + bottom * wy + 32768) >> 16);
-+      }
-+      dest[x * 4 + 3] = 255;
-+    }
-+  }
-+  return *scratch;
-+}
-+#endif
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/gnome-test.py` (added, +224/-0)
-```diff
-@@ -0,0 +1,224 @@
-+"""Explicit GNOME (Mutter) Wayland integration test:
-+    python3 gnome-test.py <gnome-capture-helper> <input-helper>
-+Requires gnome-shell (46+), dbus-daemon, a running user PipeWire, python3-gi
-+and gdk-pixbuf. Starts its own headless GNOME Shell on a private session bus,
-+so it never records or drives the user's real desktop.
-+
-+Covers: probes without creating a session, monitor enumeration, cursor-free
-+monitor video (with an embedded-cursor control that must differ), cursor
-+position/hotspot/shape from stream metadata, absolute pointer input, keyboard
-+text, Chinese text pasted through the clipboard with the user's clipboard
-+restored (also after the helper exits), wheel, clean EOF teardown of both
-+helpers, and helper exit when the compositor goes away.
-+"""
-+import base64
-+import ctypes as C
-+import json
-+import os
-+from pathlib import Path
-+import subprocess
-+import sys
-+import tempfile
-+import threading
-+import time
-+
-+from gi.repository import Gio, GLib
-+
-+GP = C.CDLL('libgdk_pixbuf-2.0.so.0')
-+def api(name, result, args):
-+    f = getattr(GP, name); f.restype = result; f.argtypes = args; return f
-+api('gdk_pixbuf_new_from_file', C.c_void_p, [C.c_char_p, C.c_void_p])
-+for name in ('width', 'height', 'rowstride', 'n_channels'):
-+    api('gdk_pixbuf_get_' + name, C.c_int, [C.c_void_p])
-+api('gdk_pixbuf_get_pixels', C.POINTER(C.c_ubyte), [C.c_void_p])
-+api('g_object_unref', None, [C.c_void_p])
-+
-+capture_binary, input_binary = (str(Path(p).resolve()) for p in sys.argv[1:3])
-+with tempfile.TemporaryDirectory(prefix='cindy-gnome-test-') as temp:
-+    bus = subprocess.Popen(['dbus-daemon', '--session', '--nofork', '--print-address=1'],
-+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-+    address = bus.stdout.readline().strip()
-+    display = 'cindy-test-%d' % os.getpid()
-+    env = {**os.environ, 'DBUS_SESSION_BUS_ADDRESS': address, 'XDG_SESSION_TYPE': 'wayland',
-+           'XDG_CURRENT_DESKTOP': 'GNOME', 'WAYLAND_DISPLAY': display}
-+    env.pop('DISPLAY', None)
-+    shell = subprocess.Popen(['gnome-shell', '--headless', '--wayland', '--no-x11',
-+                              '--virtual-monitor', '1280x800', '--wayland-display', display],
-+                             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-+    helpers = []
-+    try:
-+        connection = Gio.DBusConnection.new_for_address_sync(
-+            address, Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
-+            Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None)
-+        deadline = time.monotonic() + 20
-+        while time.monotonic() < deadline:
-+            owned = connection.call_sync('org.freedesktop.DBus', '/org/freedesktop/DBus',
-+                                         'org.freedesktop.DBus', 'NameHasOwner',
-+                                         GLib.Variant('(s)', ('org.gnome.Mutter.RemoteDesktop',)),
-+                                         None, 0, -1, None).unpack()[0]
-+            if owned: break
-+            time.sleep(0.2)
-+        assert owned, 'headless GNOME Shell did not start'
-+        time.sleep(2)  # let the shell finish its startup animation
-+
-+        for args in ([capture_binary, '--check'], [input_binary, '--gnome', '--check']):
-+            result = subprocess.run(args, env=env, capture_output=True, timeout=5)
-+            assert result.returncode == 0 and result.stdout == b'ready\n', (args, result)
-+        x11 = subprocess.run([capture_binary, '--check'], capture_output=True, timeout=5,
-+                             env={**env, 'XDG_SESSION_TYPE': 'x11', 'WAYLAND_DISPLAY': ''})
-+        assert x11.returncode != 0 and not x11.stdout, 'X11 session probe accepted'
-+        monitors = json.loads(subprocess.run([capture_binary, '--monitors'], env=env,
-+                                             capture_output=True, timeout=5).stdout)
-+        assert len(monitors) == 1 and monitors[0]['width'] == 1280 and monitors[0]['height'] == 800, monitors
-+        connector = monitors[0]['id']
-+        for bad in ('gnome:', 'gnome:a b', 'gnome:../x', 'hyprland:Meta-0'):
-+            result = subprocess.run([capture_binary, 'cursor-overlay', '1', '65', bad], env=env,
-+                                    input=b'f', capture_output=True, timeout=5)
-+            assert result.returncode == 2 and not result.stdout, (bad, result)
-+
-+        # Another application's clipboard, which pasting must leave in place.
-+        RD = 'org.gnome.Mutter.RemoteDesktop'; RDS = RD + '.Session'
-+        def rd(path, iface, method, args=None, fds=None):
-+            if fds is not None:
-+                return connection.call_with_unix_fd_list_sync(RD, path, iface, method, args,
-+                                                              None, 0, -1, fds, None)
-+            return connection.call_sync(RD, path, iface, method, args, None, 0, -1, None)
-+        owner = rd('/org/gnome/Mutter/RemoteDesktop', RD, 'CreateSession').unpack()[0]
-+        rd(
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/gnome.c` (added, +819/-0)
-```diff
-@@ -0,0 +1,819 @@
-+/* GNOME Shell (Mutter) Wayland capture without the portal picker.
-+ *
-+ * Mutter's own org.gnome.Mutter.ScreenCast API records one monitor into a
-+ * PipeWire stream in the logged-in user's session; GNOME shows its usual
-+ * screen-sharing indicator while it runs. The cursor travels as PipeWire
-+ * metadata instead of pixels, so the video is cursor-free. Wayland never
-+ * exposes cursor names: the shape hint comes from matching the cursor raster
-+ * against the user's configured cursor theme.
-+ *
-+ * Same private, serial protocol as cindy-linux-desktop-capture: one 'f'
-+ * request, one bounded line (base64 JPEG, or a JSON frame with the cursor).
-+ * The latest frame is kept in memory only; no files, sockets or history.
-+ *
-+ *   --check            interfaces present, PipeWire and JPEG usable; no session
-+ *   --monitors         JSON list of logical monitors (connector, geometry)
-+ *   video|cursor-overlay <scale> <quality> gnome:<connector>
-+ */
-+#define _GNU_SOURCE
-+#include "cursor_shape.h"
-+#include "encode.h"
-+#include "jpeg.h"
-+#include <gio/gio.h>
-+#include <math.h>
-+#include <pipewire/pipewire.h>
-+#include <poll.h>
-+#include <signal.h>
-+#include <spa/buffer/meta.h>
-+#include <spa/param/video/format-utils.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+/* Last: Xlib's macros (Status, Bool, None) must not reach GLib or SPA. */
-+#include <X11/Xcursor/Xcursor.h>
-+
-+#define SCREEN_CAST "org.gnome.Mutter.ScreenCast"
-+#define SCREEN_CAST_PATH "/org/gnome/Mutter/ScreenCast"
-+#define SCREEN_CAST_SESSION "org.gnome.Mutter.ScreenCast.Session"
-+#define CURSOR_META_SIZE(w, h)                                                 \
-+  (sizeof(struct spa_meta_cursor) + sizeof(struct spa_meta_bitmap) +           \
-+   (size_t)(w) * (h) * 4)
-+
-+static GDBusConnection *bus;
-+static struct {
-+  char *session;
-+  guint node;
-+  int closed, failed, overlay, quality, bgrx;
-+  double scale;
-+  struct pw_loop *loop;
-+  struct pw_context *context;
-+  struct pw_core *core;
-+  struct pw_stream *stream;
-+  struct spa_hook stream_listener, core_listener;
-+  uint32_t width, height;
-+  /* The latest complete frame, tightly packed. */
-+  unsigned char *frame, *scaled;
-+  size_t frame_size;
-+  unsigned long frame_serial, encoded_serial;
-+  char *line;
-+  /* Latest cursor state from stream metadata. */
-+  int cursor_known, cursor_visible, cursor_opaque, cursor_x, cursor_y,
-+      cursor_width, cursor_height, hot_x, hot_y;
-+  char *cursor_png;
-+  const char *cursor_shape;
-+} g;
-+
-+static GVariant *call(const char *name, const char *path, const char *iface,
-+                      const char *method, GVariant *args, const char *type) {
-+  GError *error = NULL;
-+  GVariant *result = g_dbus_connection_call_sync(
-+      bus, name, path, iface, method, args, type ? G_VARIANT_TYPE(type) : NULL,
-+      G_DBUS_CALL_FLAGS_NONE, 3000, NULL, &error);
-+  if (error)
-+    g_error_free(error);
-+  return result;
-+}
-+static int valid_connector(const char *name) {
-+  size_t n = strlen(name);
-+  if (!n || n > 80)
-+    return 0;
-+  for (size_t i = 0; i < n; i++)
-+    if (!(g_ascii_isalnum(name[i]) || name[i] == '_' || name[i] == '.' ||
-+          name[i] == '-'))
-+      return 0;
-+  return 1;
-+}
-+static void json_string(const char *text) {
-+  putchar('"');
-+  for (const unsigned char *p = (const unsigned char *)text; *p; p++) {
-+    if (*p == '"' || *p == '\\')
-+      printf("\\%c", *p);
-+    else if (*p < 0x20)
-+      printf("\\u%04x", *p);
-+    else
-+      putchar(*p);
-+  }
-+  putchar('"');
-+}
-+
-+/* Logical monitors in Mutter's layout. Sizes are logical (desktop points)
-+ * in the default logical layout mode; `scale` converts stream pixels. */
-+static int print_monitors(void) {
-+  GVariant *state = call(
-+      "org.gnome.Mutter.DisplayConfig", "/org/gnome/Mutter/DisplayConfig",
-+      "org.gnome.Mutter.DisplayConfig", "GetCurrentState", NULL,
-+      "(ua((ssss)a(siiddada{sv})a{sv})a(iiduba(ssss)a{sv})a{sv})");
-+  if (!state)
-+    return 1;
-+  GVariant *monitors = g_variant_get_child_value(state, 1);
-+  GVariant *logical = g_variant_get_child_value(state, 2);
-+  GVariant *properties = g_variant_get_child_value(state, 3);
-+  guint32 layout = 1;
-+  g_variant_lookup(properties, "layout-mode", "u", &layout);
-+  int first = 1, count = 0;
-+  putchar('[');
-+  for (gsize i = 0; i < g_variant_n_children(logical) && count < 32; i++) {
-+    gint32 x, y;
-+    gdouble scale;
-+    guint32 transform;
-+    gboolean primary;
-+    GVariant *members, *unused;
-+    g_variant_get_child(logical, i, "(iidub@a(ssss)@a{sv})", &x, &y, &scale,
-+                        &transform, &primary, &members, &unused);
-+    g_variant_unref(unused);
-+    const char *connector = NULL;
-+    if (g_variant_n_children(members))
-+      g_variant_get_child(members, 0, "(&s&s&s&s)", &connector, NULL, NULL,
-+                          NULL);
-+    /* The first member's current mode sizes a mirrored logical monitor. */
-+    gint32 width = 0, height =
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/jpeg.h` (added, +152/-0)
-```diff
-@@ -0,0 +1,152 @@
-+/* JPEG encoding resolved at runtime. Stock Ubuntu has no libturbojpeg, but
-+ * every GTK desktop that runs Electron ships gdk-pixbuf with its system-matched
-+ * libjpeg. TurboJPEG stays the fast path wherever it is installed (Arch, the
-+ * managed cloud image); gdk-pixbuf keeps the helper usable everywhere else.
-+ * Neither backend writes files or keeps frames beyond the call. */
-+#ifndef CINDY_CAPTURE_JPEG_H
-+#define CINDY_CAPTURE_JPEG_H
-+#include <dlfcn.h>
-+#include <stddef.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+
-+/* TurboJPEG's stable ABI values (turbojpeg.h, unchanged since 1.2). */
-+enum {
-+  CINDY_TJPF_RGBX = 2,
-+  CINDY_TJPF_BGRX = 3,
-+  CINDY_TJSAMP_420 = 2,
-+  CINDY_TJFLAG_BOTTOMUP = 2,
-+  CINDY_TJFLAG_FASTDCT = 2048
-+};
-+struct jpeg_backend {
-+  void *library;
-+  void *handle;
-+  void *(*tj_init)(void);
-+  int (*tj_compress)(void *, const unsigned char *, int, int, int, int,
-+                     unsigned char **, unsigned long *, int, int, int);
-+  void (*tj_free)(unsigned char *);
-+  int (*tj_destroy)(void *);
-+  void *(*pixbuf_new)(const unsigned char *, int, int, int, int, int, int,
-+                      void *, void *);
-+  int (*pixbuf_save)(void *, char **, size_t *, const char *, char **,
-+                     char **, void **);
-+  void (*object_unref)(void *);
-+  void (*error_free)(void *);
-+  void (*g_free)(void *);
-+  unsigned char *rgb;
-+  size_t rgb_size;
-+};
-+static struct jpeg_backend jb;
-+static void *jpeg_symbol(const char *name) {
-+  return jb.library ? dlsym(jb.library, name) : NULL;
-+}
-+/* Libraries stay loaded: gdk-pixbuf registers GObject types and caches its
-+ * loaders, neither of which survives dlclose. The helper's exit releases them. */
-+static void jpeg_close(void) {
-+  if (jb.handle && jb.tj_destroy)
-+    jb.tj_destroy(jb.handle);
-+  free(jb.rgb);
-+  memset(&jb, 0, sizeof(jb));
-+}
-+static int jpeg_open(void) {
-+  if (jb.library)
-+    return 0;
-+  jb.library = dlopen("libturbojpeg.so.0", RTLD_NOW | RTLD_LOCAL);
-+  if (jb.library) {
-+    *(void **)&jb.tj_init = jpeg_symbol("tjInitCompress");
-+    *(void **)&jb.tj_compress = jpeg_symbol("tjCompress2");
-+    *(void **)&jb.tj_free = jpeg_symbol("tjFree");
-+    *(void **)&jb.tj_destroy = jpeg_symbol("tjDestroy");
-+    if (jb.tj_init && jb.tj_compress && jb.tj_free && jb.tj_destroy &&
-+        (jb.handle = jb.tj_init()))
-+      return 0;
-+    jpeg_close();
-+  }
-+  /* dlsym on the handle also searches its glib/gobject dependencies. */
-+  jb.library = dlopen("libgdk_pixbuf-2.0.so.0", RTLD_NOW | RTLD_LOCAL);
-+  if (!jb.library)
-+    return -1;
-+  *(void **)&jb.pixbuf_new = jpeg_symbol("gdk_pixbuf_new_from_data");
-+  *(void **)&jb.pixbuf_save = jpeg_symbol("gdk_pixbuf_save_to_bufferv");
-+  *(void **)&jb.object_unref = jpeg_symbol("g_object_unref");
-+  *(void **)&jb.error_free = jpeg_symbol("g_error_free");
-+  *(void **)&jb.g_free = jpeg_symbol("g_free");
-+  if (jb.pixbuf_new && jb.pixbuf_save && jb.object_unref && jb.error_free &&
-+      jb.g_free)
-+    return 0;
-+  jpeg_close();
-+  return -1;
-+}
-+/* Encode 32-bit pixels. `bgrx` selects byte order; `bottom_up` reads rows
-+ * upward. On success *out must be released with jpeg_release(). */
-+static int jpeg_encode(const unsigned char *pixels, int width, int stride,
-+                       int height, int bgrx, int bottom_up, int quality,
-+                       unsigned char **out, unsigned long *length) {
-+  *out = NULL;
-+  *length = 0;
-+  if (width <= 0 || height <= 0 || stride < width * 4 || quality < 1 ||
-+      quality > 100 || jpeg_open())
-+    return -1;
-+  if (jb.handle)
-+    return jb.tj_compress(jb.handle, pixels, width, stride, height,
-+                          bgrx ? CINDY_TJPF_BGRX : CINDY_TJPF_RGBX, out,
-+                          length, CINDY_TJSAMP_420, quality,
-+                          CINDY_TJFLAG_FASTDCT |
-+                              (bottom_up ? CINDY_TJFLAG_BOTTOMUP : 0))
-+               ? -1
-+               : 0;
-+  size_t row = (size_t)width * 3, size = row * (size_t)height;
-+  if (size > jb.rgb_size) {
-+    unsigned char *next = realloc(jb.rgb, size);
-+    if (!next)
-+      return -1;
-+    jb.rgb = next;
-+    jb.rgb_size = size;
-+  }
-+  int r = bgrx ? 2 : 0, b = bgrx ? 0 : 2;
-+  for (int y = 0; y < height; y++) {
-+    const unsigned char *source =
-+        pixels + (size_t)(bottom_up ? height - 1 - y : y) * (size_t)stride;
-+    unsigned char *dest = jb.rgb + (size_t)y * row;
-+    for (int x = 0; x < width; x++) {
-+      dest[x * 3] = source[x * 4 + r];
-+      dest[x * 3 + 1] = source[x * 4 + 1];
-+      dest[x * 3 + 2] = source[x * 4 + b];
-+    }
-+  }
-+  /* GDK_COLORSPACE_RGB, no alpha, 8 bits per sample; the pixbuf borrows rgb. */
-+  void *pixbuf = jb.pixbuf_new(jb.rgb, 0, 0, 8, width, height, (int)row, NULL,
-+                               NULL);
-+  if (!pixbuf)
-+    return -1;
-+  char value[4];
-+  snprintf(value, sizeof(value), "%d", quality);
-+  char *keys[] = {"quality", NULL}, *va
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/main.c` (modified, +129/-79)
-```diff
-@@ -1,20 +1,26 @@
- #define _GNU_SOURCE
- #include "cursor.h"
-+#include "encode.h"
-+#include "jpeg.h"
- #include "wlr-screencopy-unstable-v1.h"
-+#ifdef CINDY_X11
-+#include "x11.h"
-+#endif
- #include <errno.h>
- #include <signal.h>
- #include <stdint.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
- #include <sys/mman.h>
--#include <turbojpeg.h>
- #include <unistd.h>
- #include <wayland-client.h>
+ /**
+  * Acquire a lease for a market/local Ghost filesystem mutation. When an owner
+  * was captured before asynchronous preparation, generation equality prevents
+@@ -1868,7 +1884,8 @@ function assertGhostRelocationDbReady(): void {
  
- /* Private, serial protocol: one 'f' request, one bounded base64 JPEG line.
-  * The connection and shm buffer survive requests, but no frame history does.
-  * Unsupported output layouts exit so the parent can use grim's composition.
-+ * An `x11:<x>,<y>,<width>,<height>` output selects root-window capture of that
-+ * pixel rectangle on an X11 session instead (see x11.h).
-  */
- struct output_info {
-   struct wl_output *output;
-@@ -34,7 +40,7 @@ struct capture {
-   void *pixels;
-   unsigned char *scaled, *oriented;
-   size_t size;
--  int overlay, quality, cursor_free;
-+  int overlay, quality, cursor_free, x11;
-   struct output_info output_info[32];
-   const char *requested_output;
- };
-@@ -192,63 +198,11 @@ static const struct zwlr_screencopy_frame_v1_listener frame_listener = {
-     .flags = frame_flags,
-     .ready = frame_ready,
-     .failed = frame_failed};
--/* Match the normal desktop video's 1920-pixel long-edge cap before IPC and
-- * decoding. Bilinear sampling preserves aspect ratio and supports padded rows.
-- * The one scratch buffer is reused for the lifetime of this capture child. */
-+/* Scaling lives in encode.h, shared with the GNOME capture helper. */
- static const unsigned char *video_pixels(struct capture *c, int *width,
-                                          int *height, int *stride) {
--  *width = (int)c->width;
--  *height = (int)c->height;
--  *stride = (int)c->stride;
--  uint32_t edge = c->width > c->height ? c->width : c->height;
--  if (edge <= 1920)
--    return c->pixels;
--  *width = (int)(c->width * 1920 / edge);
--  *height = (int)(c->height * 1920 / edge);
--  if (*width < 1)
--    *width = 1;
--  if (*height < 1)
--    *height = 1;
--  *stride = *width * 4;
--  if (!c->scaled)
--    c->scaled = malloc(1920 * 1920 * 4);
--  if (!c->scaled)
--    return NULL;
--  uint32_t xs[1920], weights[1920];
--  for (int x = 0; x < *width; x++) {
--    uint32_t pos =
--        *width > 1
--            ? (uint32_t)((uint64_t)x * (c->width - 1) * 256 / (*width - 1))
--            : 0;
--    xs[x] = pos >> 8;
--    weights[x] = pos & 255;
--  }
--  for (int y = 0; y < *height; y++) {
--    uint32_t pos =
--        *height > 1
--            ? (uint32_t)((uint64_t)y * (c->height - 1) * 256 / (*height - 1))
--            : 0;
--    uint32_t sy = pos >> 8, wy = pos & 255;
--    uint32_t next = sy + 1 < c->height ? sy + 1 : sy;
--    const unsigned char *a = (const unsigned char *)c->pixels + sy * c->stride;
--    const unsigned char *b =
--        (const unsigned char *)c->pixels + next * c->stride;
--    unsigned char *dest = c->scaled + y * *stride;
--    for (int x = 0; x < *width; x++) {
--      uint32_t sx = xs[x], wx = weights[x],
--               nx = sx + 1 < c->width ? sx + 1 : sx;
--      for (int channel = 0; channel < 3; channel++) {
--        uint32_t top =
--            a[sx * 4 + channel] * (256 - wx) + a[nx * 4 + channel] * wx;
--        uint32_t bottom =
--            b[sx * 4 + channel] * (256 - wx) + b[nx * 4 + channel] * wx;
--        dest[x * 4 + channel] =
--            (unsigned char)((top * (256 - wy) + bottom * wy + 32768) >> 16);
--      }
--      dest[x * 4 + 3] = 255;
--    }
--  }
--  return c->scaled;
-+  return cindy_scale_pixels(c->pixels, c->width, c->height, c->stride,
-+                            &c->scaled, width, height, stride);
- }
- /* Screencopy buffers use output-buffer coordinates. Rotate into the displayed
-  * orientation after bounded scaling, applying Y_INVERT in buffer coordinates.
-@@ -287,26 +241,23 @@ static const unsigned char *oriented_pixels(struct capture *c, int *width,
+ function assertGhostRelocationIdle(part: string): void {
+   if (hasPendingGhostCalls(part) || hasRunningGhostErrand(part) ||
+-      hasRunningGhostCindyWork(part) || fsSlotSingleton?.hasInFlightRequests(part) ||
++      hasRunningGhostCindyWork(part) || hasRunningPluginEngineTurn(part) ||
++      fsSlotSingleton?.hasInFlightRequests(part) ||
+       networkSlotSingleton?.hasInFlightRequests(part) || isGhostHandoffBusy(part)) {
+     throw new Error('Ghost relocation is waiting for active work to finish');
    }
-   return c->oriented;
+@@ -2238,7 +2255,7 @@ function getNamespaceMigrationHost(): NamespaceMigrationHost {
+       readInstalledGhostManifestSnapshot,
+       oauthLockExists: (ghostId) => fs.existsSync(ghostOauthMutationLockPath(ghostId)),
+       hasPendingWork: (ghostId) => hasPendingGhostCalls(ghostId) || hasRunningGhostErrand(ghostId) ||
+-        hasRunningGhostCindyWork(ghostId),
++        hasRunningGhostCindyWork(ghostId) || hasRunningPluginEngineTurn(ghostId),
+       runtimeState: (instanceKey) => runtimeSingleton?.stateOf(instanceKey),
+       nodeRuntimeRunning: (instanceKey) => nodeRuntimeBrokerSingleton?.stateOf(instanceKey) === 'running',
+       stopRuntime: (instanceKey) => { getGhostRuntime().stop(instanceKey); },
+@@ -7930,8 +7947,9 @@ async function withLibrariesHeld<T>(fromId: string, toId: string, run: () => Pro
+   const slot = getGhostLibrarySlot();
+   const ids = [fromId, toId];
+   const ghostBefore = findGhostForInstanceId(toId);
++  const swapOwner = getActiveAppSession();
+   const partition = ghostBefore
+-    ? ownerScopedGhostPartitionForInstalledGhost(ghostBefore, getActiveAppSession())
++    ? ownerScopedGhostPartitionForInstalledGhost(ghostBefore, swapOwner)
+     : null;
+   return withPluginHeldForLibrarySwap({
+     stopRuntime: async () => {
+@@ -7941,7 +7959,8 @@ async function withLibrariesHeld<T>(fromId: string, toId: string, run: () => Pro
+       };
+       getGhostRuntime().stop(toId);
+       await stopPluginAppInstance(toId);
+-      await getGhostNodeRuntimeBroker().stopAndWait(toId);
++      if (ghostBefore) await stopGhostNodeRuntimeForUpdate(ghostBefore, swapOwner);
++      else await getGhostNodeRuntimeBroker().stopAndWait(toId);
+       return running;
+     },
+     notifyPanels: (phase) => broadcastGhostWindowPush('ghosts:library-replaced', { id: toId, phase }),
+@@ -8442,15 +8461,24 @@ function readLocalGhostUpdateSource(
+  * (旧进程可能仍在，会出现两份后台进程)，但也不能让插件一直停着：等这些进程真正退出后，
+  * 若装着的仍是同一份旧版本，就走「该在场了」的统一入口恢复它，并解除任务引擎的启动闸。
+  */
+-async function stopGhostNodeRuntimeForUpdate(previousGhost: InstalledGhost): Promise<void> {
++async function stopGhostNodeRuntimeForUpdate(
++  previousGhost: InstalledGhost,
++  expectedOwner = getActiveAppSession(),
++): Promise<void> {
+   const instanceId = installedGhostStoragePart(previousGhost);
+   const broker = getGhostNodeRuntimeBroker();
+   try {
+     await broker.stopAndWait(instanceId);
+   } catch (error) {
+     broker.whenProcessesExited(instanceId, () => {
+-      const current = findInstalledGhostByInstanceId(getGhostManager().list(), instanceId);
+-      if (!current || current.dir !== previousGhost.dir) return;
++      if (!isSameGhostMutationOwner(expectedOwner)) return;
++      const current = findGhostForInstanceId(instanceId);
++      if (!current?.enabled ||
++          current.dir !== previousGhost.dir ||
+```
+
+**File**: `apps/desktop/src/main/cindy-brain/nodeRuntimeBroker.ts` (modified, +72/-17)
+```diff
+@@ -115,6 +115,7 @@ export interface NodeWorkerProcess {
+   once(event: 'spawn', listener: () => void): this;
+   once(event: 'error', listener: (error: Error) => void): this;
+   once(event: 'exit', listener: (code: number | null, signal: string | null) => void): this;
++  off?(event: 'exit', listener: (code: number | null, signal: string | null) => void): this;
+   kill(signal?: NodeJS.Signals): boolean;
+   /**
+    * 诊断-only 的 main 侧观测；不得用于放行业务请求。晚订阅只安全回放已
+@@ -1423,6 +1424,7 @@ export class GhostNodeRuntimeBroker {
+   /** 上层确认插件已在场(启用/更新换代/回滚完成)后解除 stop 留下的引擎启动闸。 */
+   resumeHarnesses(ghostId: string): void {
+     this.harnessSpawnBlocked.delete(ghostId);
++    this.cancelProcessDrainWaiters(ghostId);
+   }
+ 
+   /** 某插件当前在世的执行引擎进程数。 */
+@@ -1618,6 +1620,7 @@ export class GhostNodeRuntimeBroker {
+   /** 停用、更新或卸载一个插件时立即停止其名下**全部** Node 进程。 */
+   stop(ghostId: string): void {
+     this.stopGeneration.set(ghostId, (this.stopGeneration.get(ghostId) ?? 0) + 1);
++    this.cancelProcessDrainWaiters(ghostId);
+     this.stoppedGhosts.add(ghostId);
+     this.harnessSpawnBlocked.add(ghostId);
+     this.deps.onStopped?.(ghostId);
+@@ -1681,23 +1684,6 @@ export class GhostNodeRuntimeBroker {
+     });
+   }
+ 
+-  /**
+-   * stopAndWait 等不到退出而放弃更新后调用：此刻仍在世的进程全部真实退出时回调一次(已无
+-   * 在世进程则在下一个微任务回调)，由上层恢复旧版本并解除引擎启动闸。期间若又开始新的停止
+-   * (再次更新、停用、卸载)，由那次操作负责收尾，本次回调作废；broker 销毁后也不回调。
+-   */
+-  whenProcessesExited(ghostId: string, onExited: () => void): void {
+-    const generation = this.stopGeneration.get(ghostId) ?? 0;
+-    this.reconcileProcessExits(ghostId);
+-    const exits = [...(this.liveProcesses.get(ghostId) ?? [])].map(
+-      (process) => new Promise<void>((resolve) => process.once('exit', () => resolve())),
+-    );
+-    void Promise.all(exits).then(() => {
+-      if (this.destroyed || (this.stopGeneration.get(ghostId) ?? 0) !== generation) return;
+-      onExited();
+-    });
+-  }
+-
+   /** 原位更新时，进程异常或强杀后仍不退出都必须阻止目录替换。 */
+   private waitForProcessExit(process: NodeWorkerProcess, ghostId: string): Promise<void> {
+     return new Promise((resolve, reject) => {
+@@ -1731,8 +1717,74 @@ export class GhostNodeRuntimeBroker {
+     });
+   }
+ 
++  /**
++   * 注册一次性“当前停止代次下已滞留旧进程全部真实 exit”回调。
++   * 仅用于 stopAndWait 超时放弃更新后的安全恢复：
++   * - 按注册瞬间的 liveProcesses 快照等待，不受后续新起的按需 worker 拖延；
++   * - 若期间收到新的 stop() / resumeHarnesses() / destroyAll()，立即摘监听并作废；
++   * - 若调用时快照已空，立刻执行（并捕获回调异常，避免掩盖上游 stopAndWait 报错）。
++   */
++  whenProcessesExited(ghostId: string, onDrained: () => void): void {
++    if (this.destroyed) return;
++    const generation = this.stopGeneration.get(ghostId) ?? 0;
++    this.reconcileProcessExits(ghostId);
++    const pending = new Set(this.liveProcesses.get(ghostId) ?? []);
++    const invokeSafely = (): void => {
++      if (this.destroyed || (this.stopGeneration.get(ghostId) ?? 0) !== generation) return;
++      try {
++        onDrained();
++      } catch (error) {
++        this.deps.log?.warn('ghost process drain recovery callback failed', {
++          ghostId,
++          error: error instanceof Error ? error.message : String(error),
++        });
++      }
++    };
++    if (pending.size === 0) {
++      invokeSafely();
++      return;
++    }
++    let cancelled = false;
++    const listeners = new Map<NodeWorkerProcess, () => void>();
++    const cleanup = (): void => {
++      cancelled = true;
++      for (const [proc, listener] of listeners) {
++        proc.off?.('exit', listener);
++      }
++      listeners.clear();
++      pending.clear();
++    };
++    const waiter = { cleanup };
++    const waiters = this.processDrainWaiters.get(ghostId) ?? new Set<{ cleanup: () => void }>();
++    waiters.add(waiter);
++    this.processDrainWaiters.set(ghostId, waiters);
++    for (const proc of pending) {
++      const onExit = (): void => {
++        if (cancelled) return;
++        listeners.delete(proc);
++        pending.delete(proc);
++        if (pending.size > 0) return;
++        const set = this.processDrainWaiters.get(ghostId);
++        set?.delete(waiter);
++        if (set && set.size === 0) this.processDrainWaiters.delete(ghostId);
++        invokeSafely();
++      };
++      listeners.set(proc, onExit);
++      proc.once('exit', onExit);
++    }
++  }
++
++  private cancelProcessDrainWaiters(ghostId: string): void {
++    const waiters = this.processDrainWaiters.get(ghostId);
++    if (!waiters) return;
++    this.processDrainWaiters.delete(ghostId);
++    for (const waiter of waiters) waiter.cleanup();
++  }
++
+   /** 所有已创建的 OS 进程：只认真实 exit 移除，error 不算退出证明。 */
+   private readonly liveProcesses = new Map<string, Set<NodeWorkerProcess>>();
++  /** stopAndWait 超时后等待旧进程快照退出的恢复句柄。 */
++  private readonly processDrainWaiters = new Map<string, Set<{ cleanup: () => void }>>();
+ 
+   private trackLiveProcess(ghostId: string, process: NodeWorkerProcess): void {
+     const processes = this.liveProcesses.get(ghostId) ?? new Set<NodeWorkerProcess>();
+@@ -1860,6 +1912,9 @@ export class GhostNodeRuntimeBroker {
+   /** Cindy 退出时收掉全部随包 Node 进程。 */
+   destroyAll(): void {
+     this.destroye
+```
+
+**File**: `apps/desktop/src/main/cindy-brain/nodeRuntimeProcessAdapter.ts` (modified, +4/-0)
+```diff
+@@ -233,6 +233,10 @@ export function adaptPluginNodeProcess(
+       events.once(event, listener);
+       return adapter;
+     },
++    off(event: 'exit', listener: (code: number | null, signal: string | null) => void) {
++      events.off(event, listener);
++      return adapter;
++    },
+     kill(signal?: NodeJS.Signals): boolean {
+       if (exited) return false;
+       destroyed = true;
+```
+
+---
+
+### Incident Patch 2: `5f31b418` (2026-11-28)
+**Commit Message**: fix(group-chat): 群 Cindy 选电脑入口不再依赖快照清单与能力位 (#13746)
+
+* fix(group-chat): 群 Cindy 选电脑入口不再依赖快照清单与能力位
+
+服务端已要求按成员绑定执行电脑，但混合部署时客户端仍可能拿不到入口：
+快照不带 assistantComputers、旧卡片不带 reason，群里只剩服务端那句
+「请在群设置中选择执行电脑」，设置里没有可选电脑，写回还会被 /me 能力位拦住。
+
+- 旧卡片没有 reason 时以房间自身的绑定判断：未绑定就是「要选电脑」，
+  不再误报「没有电脑在线」。
+- 快照省略电脑清单、但群里有 Cindy 时，至少给出这台电脑，选择不至于无路可走。
+- 选择动作交给服务端校验绑定与设备，不再因陈旧能力位在客户端拒绝。
+
+Signed-off-by: guanwei-xd <[REDACTED_EMAIL]>
+
+* fix(group-chat): 话题与实时推送沿用同一套未绑定判断
+
+评审指出主群读取已按房间绑定隐藏提示，但话题和实时推送没跟上；
+另外能力位缺失时推断出的未绑定提示会被隐藏成静默。
+
+- threadDetail / publishMessages 传入房间绑定，提示分类与隐藏口径一致。
+- 只有客户端确实能给出选电脑入口（服务端声明 groupAssistantDevice）时，
+  才把无 reason 的提示收起来；没有能力位时保留服务端提示，不静默。
+- 回归用例补话题路径。
+
+Signed-off-by: guanwei-xd <[REDACTED_EMAIL]>
+
+* fix(group-chat): 他人的无 reason 提示不再进本账号视图
+
+评审 P1：保留「本账号自己的无 reason 提示不静默」时漏了请求人判断，
+缺 groupAssistantDevice 的客户端会把别人的提示重新显示出来，违反
+bot-group-chat.md 第 9 节「等选电脑只打扰本人」。
+
+兜底只对 requesterId === selfId 生效；补桌面回归（未绑定/已绑定两种，
+修复前均红）。
+
+Signed-off-by: guanwei-xd <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: guanwei-xd <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/chatServer.test.ts` (modified, +61/-0)
+```diff
+@@ -3204,6 +3204,67 @@ describe('Chat Server result delivery and refresh', () => {
+         ? [{ executionId: request(60).id, sourceMessageId: source.id, requestText: 'Sort out the weekly report' }] : undefined);
+     });
+ 
++    // 测试价值
++    // - 生产入口与可观察结果：真实 getGroup / manage 经 HTTP 边界的群视图；未绑定时群设置里有可选电脑、
++    //   发起人拿到选择电脑的卡片、选择能写到 /assistant-device。
++    // - Bug／规则依据：2026-11-28「群 Cindy 执行电脑选择死路」——服务器要求按成员绑定执行电脑，但
++    //   快照没有 assistantComputers、旧卡片也没有 reason，客户端只剩服务端那句「请在群设置中选择
++    //   执行电脑」；bot-group-chat.md 第 9 节：谁问就在谁的电脑上跑。
++    // - 现有覆盖缺口：上面的用例都以完整电脑列表和 reason 为前提，未覆盖部署错位时的清单缺失。
++    // - 最小失败输入：/me 声明 groupAssistantDevice、快照无 assistantComputers、房间未绑定、
++    //   executor_unavailable 卡片无 reason；修复前没有电脑列表、没有卡片，写回被能力位拦住。
++    // - tier：unit（内存 HTTP fake，无真实网络）。
++    // - 实测耗时：本文件 vitest run 9.8s（589 条）。
++    it('offers this computer when the server omits the list and the notice has no reason', async () => {
++      const source = message(70, selfId, 'Sort out the weekly report');
++      const notice = message(71, cindyId, '', { origin: 'bot', threadRootId: source.id, content: [{ type: 'card', namespace: 'cindy.group-assistant',
++        schemaRevision: 1, fallback: 'notice', data: { type: 'executor_unavailable', requesterId: selfId, sourceMessageId: source.id } }] });
++      const previous = fixture.handle.getMockImplementation()!;
++      fixture.handle.mockImplementation((route, method, body) => {
++        if (route === '/me') return { body: { actor: { id: selfId }, deviceId: 'studio-device',
++          capabilities: { groupAssistant: 1, groupAssistantDevice: 1 }, groupAssistantActorId: cindyId } };
++        if (route.endsWith('/snapshot')) return { body: { room: room(roomId), members, messages: [source, notice], cursor: '1' } };
++        if (route === `/conversations/${roomId}/messages?limit=100`) return { body: [source, notice] };
++        if (route.startsWith(`/conversations/${roomId}/messages?threadRootId=`)) return { body: [notice] };
++        if (route === `/conversations/${roomId}/messages/${source.id}`) return { body: source };
++        if (route === `/conversations/${roomId}/executions`) return { body: [{ ...request(70), status: 'needs_input' }] };
++        if (route === `/conversations/${roomId}/assistant-device` && method === 'POST') return { body: { deviceId: body.deviceId } };
++        return previous(route, method, body);
++      });
++      const result = await service.getGroup(roomId);
++      if (!result.ok) throw new Error(result.errorCode);
++      // No binding and no reason means the requester's own computer wait, not a room-wide outage.
++      expect(result.group.messages.map(m => m.id)).toEqual([source.id]);
++      expect(result.group.assistantComputers).toEqual([{ id: 'studio-device', name: expect.any(String) }]);
++      expect(result.group.assistantDeviceWaits).toEqual([{ executionId: request(70).id, sourceMessageId: source.id, requestText: expect.any(String) }]);
++      // The topic path hides the same notice instead of reporting an outage there.
++      const thread = await service.chatServer!.thread({ groupId: roomId, rootId: source.id });
++      if (!thread.ok) throw new Error(thread.errorCode);
++      expect(thread.replies).toEqual([]);
++      expect(await service.chatServer!.manage({ groupId: roomId, action: { type: 'assistantDevice', deviceId: 'studio-device' } })).toMatchObject({ ok: true });
++      expect(fixture.handle.mock.calls.some(([route, method]) => route === `/conversations/${roomId}/assistant-device` && method === 'POST')).toBe(true);
++    });
++
++    // MagicLizi P1 (2026-11-29): the fallback that keeps this account's own no-reason notice visible
++    // must not also re-show someone else's when the client lacks the capability (bot-group-chat.md §9).
++    // Unit: the real getGroup against the HTTP boundary, capability absent, requester is another member.
++    it.each([null, 'studio-device'])('keeps another member’s no-reason notice out of this view (bound=%s)', async bound => {
++      const source = message(80, peerId, 'Weekly report');
++      const notice = message(81, cindyId, '', { origin: 'bot', content: [{ type: 'card', namespace: 'cindy.group-assistant',
++        schemaRevision: 1, fallback: 'notice', data: { type: 'executor_unavailable', requesterId: peerId, sourceMessageId: source.id } }] });
++      const previous = fixture.handle.getMockImplementation()!;
++      fixture.handle.mockImplementation((route, method, body) => {
++        if (route === '/me') return { body: { actor: { id: selfId }, deviceId: 'studio-device',
++          capabilities: { groupAssistant: 1 }, groupAssistantActorId: cindyId } };
++        if (route.endsWith('/snapshot')) return { body: { room: { ...room(roomId), assistant_device_id: bound }, members, messages: [source, notice], cursor: '1' } };
++        if (route === `/conversations/${roomId}/messages?limit=100`) return { body: [source, notice] };
++        return previous(route, method, body);
++      });
++      const result = awa
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/chatServer.ts` (modified, +33/-19)
+```diff
+@@ -64,7 +64,7 @@ import {
+   botGroupQuoteAttachmentName, botGroupQuoteExcerpt, botGroupQuoteFromMessage, buildBotGroupQuoteCard, readBotGroupQuote, readBotGroupQuoteCard, type BotGroupQuoteView,
+   readBotGroupTaskCard, readBotGroupLiveTaskCard, botGroupMessageSummaryText, botGroupProcessCard, readBotGroupProcessCard,
+   readBotGroupCapabilityNotice, buildBotGroupCapabilityNotice, type BotGroupCapabilityNoticeCode,
+-  BOT_GROUP_ASSISTANT_AVATAR, BOT_GROUP_ASSISTANT_NAME, botGroupAssistantClientId, botGroupCardTaskClientId, readBotGroupAssistantNotice, groupAssistantNoticeCode,
++  BOT_GROUP_ASSISTANT_AVATAR, BOT_GROUP_ASSISTANT_NAME, botGroupAssistantClientId, botGroupCardTaskClientId, readBotGroupAssistantNotice, groupAssistantNoticeCode, groupAssistantNoticeReason,
+   isBotGroupAssistantNoticeHidden, isBotGroupAssistantWaitPrivate, isBotGroupAssistantDeviceWait, type BotGroupAssistantDeviceWait,
+ } from '../../shared/botGroupChat.js';
+ import type { BotGroupChatService, BotGroupChatServiceDeps, BotGroupLaneTerminal, BotGroupPreparedAttachments } from './botGroupChatService.js';
+@@ -1844,17 +1844,23 @@ function createChatServer(local: BotGroupChatService, deps: BotGroupChatServiceD
+    * What this account sees of a room's messages: the group Cindy's computer notices speak only to
+    * their requester, who gets an unbound one as a card above the composer (bot-group-chat.md 第 9 节).
+    */
+-  function shownMessages<T extends Message>(messages: T[], members: readonly Member[]): T[] {
++  function shownMessages<T extends Message>(messages: T[], members: readonly Member[], assistantDeviceId?: string | null): T[] {
+     return messages.filter(m => {
+       const notice = assistantNoticeOf(m, members);
+-      return !notice || !isBotGroupAssistantNoticeHidden(notice, selfId);
++      if (!notice) return true;
++      if (!isBotGroupAssistantNoticeHidden({ ...notice, reason: groupAssistantNoticeReason(notice, assistantDeviceId) }, selfId)) return true;
++      // A notice the server marked unbound is always the requester's card. A reason inferred from
++      // the room is only kept visible for its own requester, and only when this client cannot offer
++      // the choice: someone else's notice never enters this account's view, and a server that
++      // advertises the capability gets the composer card instead.
++      return notice.requesterId === selfId && notice.reason === undefined && !boundAssistantDevice;
+     });
+   }
+   function shownSnapshot<T extends Snapshot>(s: T): T {
+-    const messages = shownMessages(s.messages, s.members);
++    const messages = shownMessages(s.messages, s.members, s.room.assistant_device_id ?? null);
+     return messages.length === s.messages.length ? s : { ...s, messages };
+   }
+-  function messageView(m: Message, members: Member[], ownerMembers: readonly Member[] = members): BotGroupMessageView {
++  function messageView(m: Message, members: Member[], ownerMembers: readonly Member[] = members, assistantDeviceId?: string | null): BotGroupMessageView {
+     // Only the server-owned origin establishes a system event. A user-supplied
+     // card with the same namespace must remain an ordinary chat message.
+     if (m.origin === 'system') {
+@@ -1877,12 +1883,14 @@ function createChatServer(local: BotGroupChatService, deps: BotGroupChatServiceD
+     const member = members.find(member => member.id === m.authorId);
+     // The server's notice that the requester had no computer online for the group's Cindy.
+     const assistantNotice = member && isAssistant(member) ? readBotGroupAssistantNotice(m) : null;
++    // An older server omits `reason`; the room's own binding says whether a choice is needed.
++    const noticeReason = assistantNotice ? groupAssistantNoticeReason(assistantNotice, assistantDeviceId) : undefined;
+     const spokeFor = (actorId: string | null | undefined, fallback?: string) => {
+       const person = actorId ? members.find(candidate => candidate.id === actorId) : undefined;
+       return person ? memberName(person, ownerMembers) : fallback?.trim() || '';
+     };
+     // An unbound notice never reaches a view (shownMessages): its requester gets the composer card instead.
+-    if (assistantNotice) return { id: m.id, sequence: Number(m.seq), serverSequence: m.seq, kind: 'notice', capabilityNoticeCode: groupAssistantNoticeCode(assistantNotice.reason),
++    if (assistantNotice) return { id: m.id, sequence: Number(m.seq), serverSequence: m.seq, kind: 'notice', capabilityNoticeCode: groupAssistantNoticeCode(noticeReason),
+       authorKind: 'bot', isSelf: false, authorBotId: m.authorId,
+       authorName: spokeFor(assistantNotice.requesterId ?? m.actingFor?.actorId, m.actingFor?.name),
+       content: displayText(m), threadRootId: m.threadRootId, replyCount: m.replyCount ?? 0, reactions: m.reactions ?? [], mentions: { all: false, botIds: [] },
+@@ -1963,7 +1971,7 @@ function createChatServer(local: BotGroupChatService, deps: BotGroupChatServiceD
+       const existing = knownById
+```
+
+**File**: `apps/mobile/src/__tests__/chatServerClient.test.ts` (modified, +29/-0)
+```diff
+@@ -359,6 +359,35 @@ describe('group list activity', () => {
+       .rosterActivity(value.room.id, value)).toEqual({ phase: 'idle' });
+   });
+ 
++  // 测试价值
++  // - 生产入口与可观察结果：手机直连的群投影 chatGroupView；未绑定时旧卡片的 executor_unavailable
++  //   要变成「选择电脑」提示并带可选动作，已绑定时不误报。
++  // - Bug／规则依据：2026-11-28 群里只剩一句「请在群设置中选择执行电脑」，没有可点的入口；旧 Chat
++  //   Server 的卡片没有 reason。bot-group-chat.md 第 9 节：谁问就在谁的电脑上跑。
++  // - 现有覆盖缺口：上面的用例都以 reason 存在为前提，没测无 reason + 绑定状态的分类。
++  // - 最小失败输入：assistant 成员发的 executor_unavailable 卡片不带 reason、房间未绑定、
++  //   requesterId 是自己；修复前提示码为 GROUP_ASSISTANT_UNAVAILABLE 且无 canChooseAssistantDevice。
++  // - tier：unit（纯投影，无网络、无组件挂载）。
++  // - 实测耗时：本文件 vitest run 2.5s（152 条）。
++  it.each([
++    { bound: null, choice: true, code: 'GROUP_ASSISTANT_DEVICE_REQUIRED' },
++    { bound: 'mac', choice: false, code: 'GROUP_ASSISTANT_UNAVAILABLE' },
++  ] as const)('resolves a notice without reason from the room binding (bound=$bound)', ({ bound, choice, code }) => {
++    const source: ChatMessage = { ...message(40), authorId: id(11), content: [{ type: 'text', text: 'Weekly report' }] };
++    const notice: ChatMessage = { ...message(41), authorId: id(20), author: { kind: 'bot', name: 'Cindy' }, origin: 'bot',
++      content: [{ type: 'card', namespace: 'cindy.group-assistant', schemaRevision: 1, fallback: 'notice',
++        data: { type: 'executor_unavailable', requesterId: id(11), sourceMessageId: source.id } }] };
++    const value: ChatSnapshot = { ...snapshot(), room: { ...snapshot().room, assistant_device_id: bound },
++      assistantComputers: [{ id: 'mac', name: 'Mac' }], messages: [source, notice], members: [
++        { id: id(11), kind: 'human', name: 'Self', state: 'joined', ownerActorId: id(11), ownerName: 'Self', avatar: null, role: 'owner' },
++        { id: id(20), kind: 'bot', assistant: true, name: 'Cindy', state: 'joined', ownerActorId: '', ownerName: '', avatar: null, role: 'member' },
++      ] };
++    const view = chatGroupView({ snapshot: value, messages: value.messages, before: null }, id(11), [], 'group');
++    const shown = view.messages.find(m => m.id === id(41));
++    expect(shown).toMatchObject({ capabilityNoticeCode: code });
++    expect(shown?.canChooseAssistantDevice).toBe(choice ? true : undefined);
++  });
++
+   it('places a newly created empty group and a group with a new topic ahead of an older main chat', () => {
+     const old = chatRoomRow(room(1), { ...snapshot(), messages: [{ ...message(20), createdAt: '2026-10-10T12:00:00Z' }] });
+     const fresh = chatRoomRow({ ...room(2), created_at: '2026-10-11T12:00:00Z' }, { ...snapshot(), messages: [] });
+```
+
+**File**: `apps/mobile/src/chat/chatServerClient.ts` (modified, +5/-3)
+```diff
+@@ -8,7 +8,7 @@ import { parseChatInvitationShareId, parseChatInvitationToken } from '@cindy/dev
+ import type { ChatInviteShares } from './chatInviteShare';
+ import { createConversationListState } from '@cindy/maker-shared/chatConversationList';
+ import type { ChatHistory, ChatHistoryBatch } from '@cindy/maker-shared/chat-history';
+-import { isBotGroupAssistantDeviceWait, isBotGroupAssistantNoticeHidden, isBotGroupAssistantWaitPrivate, type BotGroupAssistantDeviceWait, BOT_GROUP_ASSISTANT_AVATAR, readBotGroupAssistantNotice, groupAssistantNoticeCode, readBotGroupCapabilityNotice, botGroupMessageSummaryText, botGroupQuoteFromMessage, buildBotGroupQuoteCard, readBotGroupExecutionFailure, readBotGroupLiveTaskCard, readBotGroupQuote, readBotGroupQuoteCard, readBotGroupTaskCard, readImportedBotGroupRuntimeFailureCode, type BotGroupAttachment, type BotGroupMemberView, type BotGroupMessageView, type BotGroupRemoteChatData } from '@cindy/maker-shared/botGroupChat';
++import { isBotGroupAssistantDeviceWait, isBotGroupAssistantNoticeHidden, isBotGroupAssistantWaitPrivate, type BotGroupAssistantDeviceWait, BOT_GROUP_ASSISTANT_AVATAR, readBotGroupAssistantNotice, groupAssistantNoticeCode, groupAssistantNoticeReason, readBotGroupCapabilityNotice, botGroupMessageSummaryText, botGroupQuoteFromMessage, buildBotGroupQuoteCard, readBotGroupExecutionFailure, readBotGroupLiveTaskCard, readBotGroupQuote, readBotGroupQuoteCard, readBotGroupTaskCard, readImportedBotGroupRuntimeFailureCode, type BotGroupAttachment, type BotGroupMemberView, type BotGroupMessageView, type BotGroupRemoteChatData } from '@cindy/maker-shared/botGroupChat';
+ import { chatGroupMemberName as memberName, chatGroupOwnerName, botGroupActivityAt, latestBotGroupMessage, botGroupExecutionFailureBatches, projectBotGroupExecutionFailures, extractBotGroupThreadCodeRefsFromMessages, describeBotGroupThreadRootFallback } from '@cindy/maker-shared/botGroupPresentation';
+ import type { HostedRemoteCollectionItem } from '@/device-link/remoteResources';
+ // The app's `@/i18n` sets up this default instance; importing it here would pull React bindings into a plain client.
+@@ -422,7 +422,9 @@ export function chatGroupView(serverPage: ChatPage, selfId: string, actors: read
+     .sort((a, b) => BigInt(chatCursor(a.seq)) < BigInt(chatCursor(b.seq)) ? -1 : BigInt(a.seq) > BigInt(b.seq) ? 1 : 0);
+   const messages: BotGroupMessageView[] = sorted.map((message, index) => {
+     const assistantNotice = page.snapshot.members.some(candidate => candidate.id === message.authorId && candidate.assistant) ? readBotGroupAssistantNotice(message) : null;
+-    const capabilityNoticeCode = assistantNotice ? groupAssistantNoticeCode(assistantNotice.reason) : readBotGroupCapabilityNotice(message);
++    // Servers that predate per-member binding omit `reason`; the room's own binding decides.
++    const noticeReason = assistantNotice ? groupAssistantNoticeReason(assistantNotice, room.assistant_device_id ?? null) : undefined;
++    const capabilityNoticeCode = assistantNotice ? groupAssistantNoticeCode(noticeReason) : readBotGroupCapabilityNotice(message);
+     const requester = assistantNotice && page.snapshot.members.find(candidate => candidate.id === assistantNotice.requesterId);
+     const runtimeFailureCode = readImportedBotGroupRuntimeFailureCode(message);
+     const legacy = runtimeFailureCode ? message.content.find(block => block.type === 'card' && block.namespace === 'cindy.local-history' && block.schemaRevision === 1)?.data : undefined;
+@@ -437,7 +439,7 @@ export function chatGroupView(serverPage: ChatPage, selfId: string, actors: read
+     const task = message.origin === 'system' || planCard ? null : taskCardOf(message);
+     const process = !message.deleted && message.origin !== 'system' && message.author.kind === 'bot' ? message.content.map(readBotGroupProcessCard).find(Boolean) : null;
+     return { id: message.id, sequence: index + 1, serverSequence: chatCursor(message.seq), kind: capabilityNoticeCode ? 'notice' : planCard ? 'plan' : message.origin === 'system' ? 'notice' : 'message', ...(capabilityNoticeCode ? { capabilityNoticeCode } : {}),
+-      ...(assistantNotice?.reason === 'unbound' && assistantNotice.requesterId === selfId && page.snapshot.assistantComputers && !room.assistant_device_id ? { canChooseAssistantDevice: true as const } : {}),
++      ...(noticeReason === 'unbound' && assistantNotice?.requesterId === selfId && page.snapshot.assistantComputers && !room.assistant_device_id ? { canChooseAssistantDevice: true as const } : {}),
+       ...(message.maskAttribution ? { maskAttribution: message.maskAttribution } : {}),
+       ...(task ? { task } : {}), ...(process ? { process } : {}), threadRootId: message.threadRootId, replyCount: message.replyCount, reactions: message.reactions,
+       authorKind: message.origin === 'system' ? 'system' : message.author.kind === 'human' ? 'user' : 'bot',
+```
+
+**File**: `packages/maker-shared/src/botGroupChat.ts` (modified, +14/-0)
+```diff
+@@ -137,6 +137,20 @@ export function groupAssistantNoticeCode(reason: 'unbound' | 'offline' | undefin
+   return reason === 'offline' ? 'GROUP_ASSISTANT_DEVICE_OFFLINE' : 'GROUP_ASSISTANT_UNAVAILABLE';
  }
--static int send_jpeg(struct capture *c, tjhandle encoder) {
-+static int send_jpeg(struct capture *c) {
-   unsigned char *jpeg = NULL;
-   unsigned long length = 0;
--  int format = (c->format == WL_SHM_FORMAT_XRGB8888 ||
--                c->format == WL_SHM_FORMAT_ARGB8888)
--                   ? TJPF_BGRX
--                   : TJPF_RGBX;
--  int flags = TJFLAG_FASTDCT;
--  if (c->transform == WL_OUTPUT_TRANSFORM_NORMAL &&
--      (c->flags & ZWLR_SCREENCOPY_FRAME_V1_FLAGS_Y_INVERT))
--    flags |= TJFLAG_BOTTOMUP;
-+  int bgrx = c->format == WL_SHM_FORMAT_XRGB8888 ||
-+             c->format == WL_SHM_FORMAT_ARGB8888;
-+  int bottom_up = c->transform == WL_OUTPUT_TRANSFORM_NORMAL &&
-+                  (c->flags & ZWLR_SCREENCOPY_FRAME_V1_FLAGS_Y_INVERT);
-   int width, height, stride;
-   const unsigned char *pixels = oriented_pixels(c, &width, &height, &stride);
-   if (!pixels)
-     return -1;
-   int status = -1;
-   for (int quality = c->quality ? c->quality : 65; quality >= 25;
-        quality -= 20) {
--    if
+ 
++/**
++ * Chat Servers that predate per-member binding send `executor_unavailable` without a `reason`.
++ * The room's own binding is then authoritative: with no computer bound, choosing one is the only
++ * way forward, so the notice must offer the computer choice instead of claiming none is online.
++ * `undefined` means the caller has no room state; keep the server's verdict then.
++ */
++export function groupAssistantNoticeReason(
++  notice: { reason?: 'unbound' | 'offline' },
++  assistantDeviceId: string | null | undefined,
++): 'unbound' | 'offline' | undefined {
++  if (notice.reason) return notice.reason;
++  return assistantDeviceId === null ? 'unbound' : undefined;
++}
++
+ /** Public failure categories only; never transport raw Agent errors into a group. */
+ export const BOT_GROUP_RUNTIME_FAILURE_CODES = [
+   'IMAGE_INPUT_UNSUPPORTED', 'MODEL_UNAVAILABLE', 'AUTH_REQUIRED', 'RATE_LIMITED', 'UPSTREAM_OVERLOADED',
+```
+
+---
+
+### Incident Patch 3: `42bd79e1` (2026-11-28)
+**Commit Message**: fix(model-groups): 启动失败与订阅账号需重新登录时智能路由换来源 (#13761)
+
+* fix(model-groups): 启动失败与订阅账号需重新登录时智能路由换来源
+
+智能路由托管的任务在 Agent 启动阶段失败（如分享来的 Antigravity 账号需要重新登录）时，
+失败以宿主码 LAZY_CREATE_FAILED / REHYDRATE_FAILED 交给路由，被当成本机问题不换来源；
+即使接管，协调器也只对伙伴启动准入放行队首重发，任务一直停在错误上。
+
+- 路由判定把这两个启动失败码当作来源问题：账号类按整条连接换，认不出的按 §4.4 立即换下一个，
+  Codex「稍后再试」仍原地重试；本机问题的宿主码照旧不换。
+- [SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] / [SUBSCRIPTION_ACCOUNT_SIGNING_IN] 归为换来源，活动行原因为登录失效。
+- 协调器把智能路由的启动接管与伙伴启动准入同等对待：重发同一条未派发的队首输入，换源期间不显示错误横幅。
+
+Assisted-by: Cindy (https://cindy.app)
+Signed-off-by: Chris <[REDACTED_EMAIL]>
+
+* fix(model-groups): 连续启动失败继续换源，带宿主码前缀的稍后重试不换源
+
+- 自动续跑 hooks 的启动接管收尾改用 isStartupTakeoverReason：智能路由换到的下一个来源也启动失败时，
+  守卫已释放上一次的等待令牌，能再次接管并继续换源。
+- [CODEX_RESUME_NOT_READY] 判定不再锚定开头：协调器交来的失败是「宿主码: 原文」。
+- 补连续两个来源启动失败、第三个成功的回归测试，以及带宿主码前缀的分类用例。
+
+Assisted-by: Cindy (https://cindy.app)
+Signed-off-by: Chris <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Chris <[REDACTED_EMAIL]>
+Co-authored-by: Chris <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/agent-input-coordinator.test.ts` (modified, +65/-3)
+```diff
+@@ -15015,8 +15015,10 @@ describe('AgentInputCoordinator replaceQueuedMessage(Orca lead 排队消息修
+ // Only bootstrap/native execution and route application are injected. Existing
+ // turn-error tests never enter the cold, unpersisted queue-head failure boundary.
+ describe('Bot subscription startup admission', () => {
+-  function startupHarness(bot = true, opaque = false, rehydrate = false, quota = false) {
++  function startupHarness(bot = true, opaque = false, rehydrate = false, quota = false,
++    routed?: { failure: string; failingSources?: number }) {
+     const scheduledQuotaInputs = new WeakSet<object>();
++    const modelGroupOpts = new WeakSet<object>();
+     const h = createHarness({ isScheduledQuotaInput: item => scheduledQuotaInputs.has(item.createOpts) });
+     const attemptCurrent = vi.spyOn(h.coordinator, 'isAutoResumeAttemptCurrent');
+     const sid = 'startup-admission';
+@@ -15035,9 +15037,12 @@ describe('Bot subscription startup admission', () => {
+         return { accepted: true as const };
+       }),
+     };
+-    const failure = new Error('[SUBSCRIPTION_ACCOUNT_LIMITED] waiting for reset\nresetAtMs=9000000');
++    const failure = new Error(routed?.failure ?? '[SUBSCRIPTION_ACCOUNT_LIMITED] waiting for reset\nresetAtMs=9000000');
++    let routedStarts = 0;
+     const bootstrap = vi.fn(async () => {
+-      if (!backup) throw opaque ? failure : new AgentStartupStoppedError(failure);
++      // A routed task fails on each of its first `failingSources` sources, then starts on the next.
++      if (routed && (routedStarts += 1) <= (routed.failingSources ?? 1)) throw failure;
++      if (!routed && !backup) throw opaque ? failure : new AgentStartupStoppedError(failure);
+       return { session, didInjectOrcaInstructions: false, didInjectProjectContext: false };
+     });
+     const transaction = createMakerSendTransaction({
+@@ -15083,6 +15088,9 @@ describe('Bot subscription startup admission', () => {
+         autoRetryLastError: (id, token) => h.coordinator.autoRetryLastError(id, token),
+       }, interruptedTurnAutoResumeGuard: guard, autoResumeBookkeeping: book,
+       botFallbackInputs, scheduledQuotaInputs, saveTurnStartedAtForDeferred: vi.fn(), beginSchedulerAutoResume: vi.fn(),
++      modelGroupInputs: {
++        get: opts => modelGroupOpts.has(opts) ? 'enabled' : undefined, isInterruptedTurnAutoResumeEnabled: () => true,
++      },
+       getStableSessionForTurnBoundary: () => null,
+       pendingContinuationOnlyAutoResumeRebuilds: new Map<Session, number>(),
+       maybeApplySessionRuntimeFallback: fallback, pendingSessionRuntimeFallbackRebuilds: new Set<Session>(),
+@@ -15096,6 +15104,7 @@ describe('Bot subscription startup admission', () => {
+       agentKind: 'claude-code', model: 'claude-opus-5-5', workingDir: '/repo', planMode: true,
+     } });
+     if (bot) botFallbackInputs.add(item.createOpts);
++    if (routed) modelGroupOpts.add(item.createOpts);
+     if (quota) {
+       item.origin = { kind: 'scheduler', scheduleId: 'daily', scheduleName: 'Daily', runId: 'daily-run' };
+       scheduledQuotaInputs.add(item.createOpts);
+@@ -15181,6 +15190,59 @@ describe('Bot subscription startup admission', () => {
+     } finally { vi.useRealTimers(); }
+   });
+ 
++  // model-groups.md §4.4, unit (2026-11-29 user report): a routed task whose source was refused at startup because
++  // its subscription account must sign in again stayed on the error and never switched. The startup failure reached
++  // the route as the host code LAZY_CREATE_FAILED / REHYDRATE_FAILED, which the route took for a local failure.
++  // Real transaction + coordinator + hooks + guard; only bootstrap and route application are injected.
++  it.each([false, true])('switches a routed task to the next source when its account must sign in again at startup (rehydrate=%s)', async rehydrate => {
++    vi.useFakeTimers();
++    try {
++      const h = startupHarness(false, true, rehydrate, false,
++        { failure: '[SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] The plugin engine account requires login' });
++      h.coordinator.enqueue(h.sid, h.item);
++      await flush();
++      await h.sendToAgent.mock.results[0].value;
++      await flush();
++      await expect(h.sendToAgent.mock.results[0].value).resolves.toMatchObject({
++        code: rehydrate ? 'REHYDRATE_FAILED' : 'LAZY_CREATE_FAILED',
++      });
++      expect(h.coordinator.getProjection(h.sid)).toMatchObject({ error: null, autoResumePending: { attempt: 1 } });
++      expect(h.onRejectedUserTurn).not.toHaveBeenCalled();
++      // A source problem switches at once, without the auto-resume backoff.
++      await vi.advanceTimersByTimeAsync(0);
++      await flush();
++      expect(h.fallback).toHaveBeenCalledWith(h.sid, 1, expect.any(Number), true, expect.any(Function),
++        expect.objectContaining({ retrySameSource: false, accountUnavailable: true }));
++      expect(h.session.send).toHaveBeenCalledOnce();
++      expect(h.sendToAgent.mock.calls[1][3].persistUserMessage).toMatchObject({ clientId: 'or
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/botCandidateRecovery.test.ts` (modified, +14/-0)
+```diff
+@@ -476,6 +476,18 @@ describe('model group failure handling', () => {
+     ['an OpenAI account pool with no account left', { message: 'No subscription account is available' }, 'connection'],
+     ['every pooled account limited for this model', { message: '[SUBSCRIPTION_POOL_MODEL_LIMITED] Subscription usage limit for this model' }, 'connection'],
+     ['every pooled account busy', { message: '[SUBSCRIPTION_ACCOUNTS_FULL] every available subscription account has reached its concurrency limit' }, 'connection'],
++    // 2026-11-29: a shared Antigravity whose account had to sign in again kept a routed task on the error.
++    ['a task account that must sign in again', { message: '[SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] The plugin engine account requires login' }, 'connection'],
++    ['a task account still signing in', { message: '[SUBSCRIPTION_ACCOUNT_SIGNING_IN] The task subscription account is signing in' }, 'connection'],
++    ['a startup refused for a login', { reason: 'LAZY_CREATE_FAILED', message: '[SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] The task subscription account requires login' }, 'connection'],
++    ['a startup refused for quota', { reason: 'REHYDRATE_FAILED', message: '[SUBSCRIPTION_ACCOUNT_LIMITED] The plugin engine account has reached its usage limit' }, 'connection'],
++    ['a source that would not start for another reason', { reason: 'LAZY_CREATE_FAILED', message: 'spawn antigravity ENOENT' }, 'model'],
++    // The coordinator hands a startup failure on as `<host code>: <message>` (sendFailureMessage).
++    ['a resume the host asks to retry shortly', { reason: 'REHYDRATE_FAILED', message: "REHYDRATE_FAILED: [CODEX_RESUME_NOT_READY] Codex can't resume this task right now. Try again shortly." }, 'transient'],
++    ['a prefixed startup refused for a login', { reason: 'LAZY_CREATE_FAILED', message: 'LAZY_CREATE_FAILED: [SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] The task subscription account requires login' }, 'connection'],
++    ['a startup with a prompt too long for any source', { reason: 'LAZY_CREATE_FAILED', message: 'prompt too long' }, null],
++    ['a missing working directory', { reason: 'WORKDIR_MISSING', message: 'working directory is missing' }, null],
++    ['a busy credential switch', { reason: 'CREDENTIAL_SWITCH_BUSY', message: 'another Codex task is running' }, null],
+     ['a removed model', { reason: 'model_unavailable' }, 'model'],
+     ['Pi giving up after its own retries', { reason: 'pi-gateway-drop' }, 'model'],
+     ['an engine that would not start', { reason: 'agent-start-failed' }, 'model'],
+@@ -698,6 +710,8 @@ describe('model group failure handling', () => {
+     ['a dead login', { reason: 'provider_auth_or_access' }, 'auth'],
+     ['a removed model', { reason: 'model_unavailable' }, 'unavailable'],
+     ['a dead key reported only as text', { message: '401: {"message":"Invalid token"}' }, 'auth'],
++    ['a task account that must sign in again', { reason: 'LAZY_CREATE_FAILED', message: '[SUBSCRIPTION_ACCOUNT_LOGIN_REQUIRED] requires login' }, 'auth'],
++    ['a task account at its limit', { reason: 'REHYDRATE_FAILED', message: '[SUBSCRIPTION_ACCOUNT_LIMITED] usage limit' }, 'usage-limit'],
+   ] as const)('says on the continuation which source it moved to after %s', async (_name, signals, cause) => {
+     const h = groupHarness();
+     h.fallback.mockResolvedValueOnce({ session: null, outcome: 'switched', sourceSwitch: { from: 'Claude · A', to: 'GPT · B' } });
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/agent-input-coordinator.ts` (modified, +7/-7)
+```diff
+@@ -9,7 +9,7 @@ import { getDeviceLinkInvokeContext } from '../device-link/invoke-context.js';
+ import { assertSharedTaskQueueMutation } from './sharedTaskInput.js';
+ import { acceptTaskActionRecoveryCopy, assertTaskActionCurrent, bindTaskActionInput, combineInputGuards, hasTaskActionAuthorization, taskActionRevocationCode, taskActionInputGuard, TASK_ACTION_INPUT_GUARD } from './taskActionAuthorization.js';
+ import { isBotGroupClientId } from '../../shared/botGroupChat.js';
+-import { BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON } from './botCandidateRecovery.js';
++import { BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON, isStartupTakeoverReason } from './botCandidateRecovery.js';
+ import { BotRouteWaitingForIdleError } from './modelSelectionBusyError.js';
+ import { BotCapabilityRefreshDeferredError } from './botCompactRuntimeRefresh.js';
+ import { RemoteAccountReadUnavailable } from '../subscription-accounts/remotePreflight.js';
+@@ -3689,7 +3689,7 @@ export class AgentInputCoordinator {
+     const startupAdmissionInput = this.pendingStartupAdmissionInput(state);
+     this.blockAutomaticOrcaReports(state);
+     this.supersedePendingAutoResumeRecoveries(sessionId);
+-    if (state.autoResumePending?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON) state.autoResumePending = null;
++    if (isStartupTakeoverReason(state.autoResumePending?.reason)) state.autoResumePending = null;
+     this.cancelPreparedAutoResume(sessionId, state);
+     if (state.activeTurn?.reconnectRecovery) state.activeTurn.stopped = true;
+     const activeWorkerSteer = state.activeTurn?.workerRecoverySource && state.activeTurn.item;
+@@ -4144,7 +4144,7 @@ export class AgentInputCoordinator {
+     // dispatch. Retry the existing input/receipt, never clone an uncertain send.
+     const reportPreparation = opts?.auto && previousAutoResumeInfo?.reason === 'orca-report-preparation'
+       && state.pendingQueue[0]?.orcaReportDelivery && !state.pendingQueue[0].orcaReportDelivery.recoveryBlocked;
+-    const startupAdmission = opts?.auto && previousAutoResumeInfo?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON;
++    const startupAdmission = opts?.auto && isStartupTakeoverReason(previousAutoResumeInfo?.reason);
+     const waitingQueueHead = (usageWait || reportPreparation || startupAdmission) && recovery.kind === 'queue-head'
+       && state.pendingQueue[0]?.clientId === recovery.clientId;
+     if (automatic && !waitingQueueHead && (recovery.kind !== 'active-turn' || (!continueItem && !progressKnown))) {
+@@ -4367,7 +4367,7 @@ export class AgentInputCoordinator {
+     if (removed) this.removePendingCompactWaitClientId(state, removed.clientId);
+     state.queueEditLocks = state.queueEditLocks.filter((id) => id !== clientId);
+     if (state.recovery?.kind === 'queue-head' && state.recovery.clientId === clientId) {
+-      if (state.autoResumePending?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON) {
++      if (isStartupTakeoverReason(state.autoResumePending?.reason)) {
+         this.deps.onUserEnqueue?.(sessionId);
+         state.autoResumePending = null;
+         state.autoResumeAttemptToken = null;
+@@ -5319,7 +5319,7 @@ export class AgentInputCoordinator {
+     if (!opts?.preserveAutoResumeIntent) {
+       const startupAdmissionInput = this.pendingStartupAdmissionInput(state);
+       this.supersedePendingAutoResumeRecoveries(sessionId);
+-      if (state.autoResumePending?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON) state.autoResumePending = null;
++      if (isStartupTakeoverReason(state.autoResumePending?.reason)) state.autoResumePending = null;
+       if (startupAdmissionInput) this.notifyRejectedUserTurn(sessionId, startupAdmissionInput);
+       // 任务被关闭：限额等待也一并撤销，到点不能把已关闭的任务重新拉起来。
+       state.usageLimitWait = null;
+@@ -5537,7 +5537,7 @@ export class AgentInputCoordinator {
+     const restoredRefusal = state.queuePausedByRestore && !state.recovery && head && this.queuedRemoteCompatRefusals.has(head)
+       ? `[${REMOTE_COMPAT_QUEUE_REFUSAL}]` : null;
+     const turnError = groupSwitchHeld || (state.autoResumePending?.reason === 'orca-report-preparation'
+-      || state.autoResumePending?.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON)
++      || isStartupTakeoverReason(state.autoResumePending?.reason))
+       ? null : state.error ?? restoredRefusal;
+     // Draining removes the queue row before asynchronous preparation starts.
+     // Keep the existing recovery projection until dispatch settles; derive it
+@@ -8845,7 +8845,7 @@ export class AgentInputCoordinator {
+ 
+   private pendingStartupAdmissionInput(state: SessionInputState): AgentInputQueuedMessage | undefined {
+     const recovery = state.recovery;
+-    if (state.autoResumePending?.reason !== BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON
++    if (!isStartupTakeoverReason(state.autoResumePending?.reason)
+       || recovery?.kind !== 'queue-head') return undefined;
+     // Ending ownership must still find the original input after an allowed
+     // queue reorder. Retry eligibili
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/botCandidateRecovery.ts` (modified, +35/-3)
+```diff
+@@ -93,6 +93,28 @@ function leadingHttpStatus(text: string): number | undefined {
+   return match ? Number(match[1]) : undefined;
+ }
+ 
++/**
++ * Host send codes for a source whose agent never started this turn (model-groups.md §4.4「启动失败」). The input
++ * coordinator hands them on as the reason of a startup failure; other host codes (missing workdir, a running
++ * session, a busy credential switch, a blocked plugin turn) are local and keep their own handling.
++ */
++const MODEL_GROUP_STARTUP_FAILURE_REASONS = new Set(['LAZY_CREATE_FAILED', 'REHYDRATE_FAILED']);
++
++/**
++ * The takeover owns a queue head whose startup was refused before dispatch, so the input coordinator resends that
++ * same queued input instead of a continuation: a Bot's subscription admission, or a routed task's source that
++ * would not start (only model-group recovery takes these host codes, see modelGroupFailureScope).
++ */
++export function isStartupTakeoverReason(reason: string | undefined): boolean {
++  return reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON || MODEL_GROUP_STARTUP_FAILURE_REASONS.has(reason ?? '');
++}
++/**
++ * The host could not resume the task yet and says to try again shortly: retry in place, not a source problem.
++ * Not anchored: the coordinator hands the failure on as `<host code>: <message>`.
++ */
++const STARTUP_RETRY_SHORTLY_TEXT = /\[CODEX_RESUME_NOT_READY\]/;
++/** The task's subscription account must sign in again, or is signing in now: that source can't take this turn. */
++const SUBSCRIPTION_LOGIN_TEXT = /\[SUBSCRIPTION_ACCOUNT_(?:LOGIN_REQUIRED|SIGNING_IN)\]/;
+ const MODEL_GROUP_AUTH_TEXT = /invalid (?:api[ _-]?key|token|x-api-key|access token)|unauthori[sz]ed|authentication (?:failed|error)|incorrect api key/i;
+ const MODEL_GROUP_REJECTED_REQUEST_TEXT = /user (?:denied|rejected|cancelled|canceled)|approval (?:denied|required)|prompt too long|context.{0,20}(?:overflow|too long)|content[_ -](?:filter(?:ed)?|policy[_ -]violation)|invalid[_ -]request|request[_ -]too[_ -]large/i;
+ const MODEL_GROUP_UNAVAILABLE_TEXT = /model.{0,80}(?:not found|does not exist|unavailable)|(?:failed to (?:start|spawn)|could not start) (?:the )?(?:agent|pi|codex|claude)/i;
+@@ -140,7 +162,11 @@ export function modelGroupFailureScope(input: InterruptedTurnErrorSignals): Mode
+   if (reason === UPSTREAM_STREAM_INTERRUPTED_REASON || isAcceptedTurnContinuationOnlyReason(reason)) return 'transient';
+   // Only provider/agent failure envelopes can use the unknown-error default.
+   // A distinct host/control reason (Stop, tool loop, preparation, etc.) keeps its existing owner.
+-  if (reason && !PROVIDER_TURN_FAILURE_REASONS.has(reason)) return null;
++  // A source that failed to start is a provider failure too: before 2026-11-29 its host code fell out here, so a
++  // routed task whose source was refused at startup (a shared Antigravity whose account needed signing in) never
++  // switched and stayed on the error.
++  const startupFailure = MODEL_GROUP_STARTUP_FAILURE_REASONS.has(reason);
++  if (reason && !startupFailure && !PROVIDER_TURN_FAILURE_REASONS.has(reason)) return null;
+   const message = input.message ?? tag;
+   const status = input.errorStatus ?? leadingHttpStatus(message);
+   if ([400, 413, 422].includes(status ?? 0) ||
+@@ -158,7 +184,9 @@ export function modelGroupFailureScope(input: InterruptedTurnErrorSignals): Mode
+     || /missing bearer token|no available oauth accounts|\byou['’]ve hit your session limit\b/i.test(message)
+     // 供应商里的账号池没有能接的账号(都撞了额度、都不可用或都满了)：换账号已经轮不到，交给路由换来源(§4.1)。
+     // OpenAI 的账号池只给一句普通的话，原来落到「原地再试」，同一个来源白试两次才换(2026-11-26 排查)。
+-    || /\[SUBSCRIPTION_(?:ACCOUNT_LIMITED|POOL_MODEL_LIMITED|ACCOUNT_UNAVAILABLE|ACCOUNTS_FULL)\]|\bno subscription account is available\b/i.test(message)) {
++    || /\[SUBSCRIPTION_(?:ACCOUNT_LIMITED|POOL_MODEL_LIMITED|ACCOUNT_UNAVAILABLE|ACCOUNTS_FULL)\]|\bno subscription account is available\b/i.test(message)
++    // 任务绑定的订阅账号要重新登录或正在登录：账号池没能换号才会报到这里，换来源(§4.1)，不在原来源白试两次。
++    || SUBSCRIPTION_LOGIN_TEXT.test(message)) {
+     return 'connection';
+   }
+   if (['model_unavailable', 'user_model_access_denied', 'agent-start-failed', 'acp-agent-exited', 'pi-gateway-drop',
+@@ -167,6 +195,8 @@ export function modelGroupFailureScope(input: InterruptedTurnErrorSignals): Mode
+     status === 403 || extractNonSecretErrorSignals(message).errorStatus === 403 ||
+     /\bthe caller does not have permission\b/i.test(message) || MODEL_GROUP_UNAVAILABLE_TEXT.test(message)) return 'model';
+   if (tag === 'permission_error' || /\bpermission denied\b/i.test(message)) return null;
++  // §4.4: an engine that would not start switches to the next source at once, unless the host asked to retry shortly.
++  if (startupFailure && !STARTUP_RETRY_SHORTLY_TEXT.test(message)) return 'model';
+   return 'transient';
+ }
+ 
+@@ -190,9 +220,11 @@ export function modelGroupSwitchCause(signals: InterruptedTurnErrorSignals, scop
+   const accountUsageLimit = signals.usageLimit === true && !isTransientRateLimitOnly(sig
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/interruptedTurnAutoResumeHooks.ts` (modified, +3/-2)
+```diff
+@@ -11,7 +11,7 @@ import {
+   type InterruptedTurnErrorSignals,
+ } from './interruptedTurnAutoResume.js';
+ import {
+-  BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON, MODEL_GROUP_SAME_SOURCE_RETRIES, canResumeAfterRuntimeFallback, isBotCandidateUnavailable,
++  MODEL_GROUP_SAME_SOURCE_RETRIES, canResumeAfterRuntimeFallback, isBotCandidateUnavailable, isStartupTakeoverReason,
+   modelGroupFailureScope, modelGroupSwitchCause, type ModelGroupRecovery, type ModelGroupSwitchCause, type RuntimeFallbackResult,
+ } from './botCandidateRecovery.js';
+ import { isProviderSafetyRefusalError, PROVIDER_SAFETY_REFUSAL_REASON } from '@cindy/maker-shared/error-redaction';
+@@ -140,7 +140,8 @@ export function createInterruptedTurnAutoResumeHooks<RuntimeSession extends obje
+       const groupSwitchesNow = groupScope === 'model' || groupScope === 'connection';
+       const reportPreparation = signals.reason === 'orca-report-preparation';
+       const localPreparation = signals.reason === 'scheduler-snapshot-preparation';
+-      const startupAdmission = signals.reason === BOT_SUBSCRIPTION_STARTUP_ADMISSION_REASON;
++      // A refused startup (a Bot's admission or a routed source that would not start) retries its original queue head.
++      const startupAdmission = isStartupTakeoverReason(signals.reason);
+       const sameRouteRetryable = reportPreparation || localPreparation || isInterruptedTurnError(signals) || groupScope === 'transient';
+       const erroredAt = Date.now();
+       const ordinaryReconnect = groupScope === null && signals.reason === 'codex_reconnect_stalled';
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13240** (2026-11-26): fix(desktop): 统一两套空 HTTP 550 报错文案，修复 main 单测失败 (@DavidShenXD)
-- **PR #13194** (2026-11-26): feat(remote-connection): Agent-Net 卡片版本号旁支持检查并二次确认更新 (@MagicLizi)
-- **PR #13182** (2026-11-26): chore(repo): 普通 PR 改为 squash 合入，worktree 巡检识别 squash 合入的分支 (@MagicLizi)
-- **PR #13128** (2026-11-26): fix(desktop): 启动时账号切换不再让环境初始化失败 (@MagicLizi)
-- **PR #13110** (2026-11-26): fix(desktop): 无法预览的附件面板只显示原文件名和一个打开按钮 (@MagicLizi)
-- **PR #13090** (closed): feat(model-providers): add Command Code GOAT connection preset (@xuzini-xzn)
+- **PR #13779** (2026-11-28): fix(remote-agent): 保留项目内软链场景的托管技能发现 (@amanayayatu-tech)
+- **PR #13776** (2026-11-28): fix(quota): 在共享用量概览中逐个展示插件账号 (@FicoHub)
+- **PR #13764** (2026-11-28): fix(device-link): 保留重连中的回包并跳过离线补发 (@dashhuang)
+- **PR #13763** (2026-11-28): fix(host): 引导个人账号 CLI 选择登录方式 (@dashhuang)
+- **PR #13761** (2026-11-28): fix(model-groups): 启动失败与订阅账号需重新登录时智能路由换来源 (@zqchris)
+- **PR #13753** (2026-11-28): fix(desktop): 远程任务额度跟随绑定的插件引擎账号 (@FicoHub)
 
 ---
 
@@ -2107,42 +2122,32 @@ feat(remote-desktop): Linux 被控端用本机鼠标显示远端光标，GNOME W
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): reconcile the two empty-550 error notices
+## X. plugins): defer silent updates while harnesses run and recover stuck spawn gate
 
 **RULE**:
-When implementing operations in `apps/desktop/src/renderer/components/chat/__tests__/ErrorLocalization.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/main/cindy-brain/__tests__/ghostLocalFileIpc.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0bd3858`: desktop): reconcile the two empty-550 error notices. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6139bd09`: plugins): defer silent updates while harnesses run and recover stuck spawn gate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/renderer/components/chat/__tests__/ErrorLocalization.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/main/cindy-brain/__tests__/ghostLocalFileIpc.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// #12924, unit: the live and historical notices name an upstream 5xx status —
-// the exact empty HTTP 550 and any other message naming "550 status code" get
-// the same upstream-status notice (#12970) — while the dispatch refusal keeps
-// its own "not sent" text.
-const upstream550 = zhCN.chat.errorBanner.upstreamStatusError.replace('{{status}}', '550');
-  ['550 status code (no body)', upstream550],
-  ['ordinary failure mentioning 550 status code (no body)', upstream550],
-])('names the upstream 5xx status and keeps the dispatch refusal (%s)', async (message, expected) => {
+    hasRunningPluginEngineTurn: () => false,
+    getGhostNodeRuntimeBroker: () => ({ stopAndWait: vi.fn(), whenProcessesExited: vi.fn() }),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// #12924, unit: the live and historical notices distinguish the observed
-// empty HTTP 550 from ordinary failures, while preserving the dispatch refusal.
-  ['550 status code (no body)', '模型服务返回 HTTP 550（无响应内容）'],
-  ['ordinary failure mentioning 550 status code (no body)', zhCN.chat.errorBanner.replyFailed],
-])('localizes the exact empty upstream 550 without changing other errors (%s)', async (message, expected) => {
+    getGhostNodeRuntimeBroker: () => ({ stopAndWait: vi.fn() }),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0bd3858` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6139bd09` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

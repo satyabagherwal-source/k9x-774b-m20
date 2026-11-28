@@ -14103,3 +14103,5 @@
 | `CYCLE-20261128-4KNI` | `2026-11-28T18:36:30.222Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11132` | Yes (`67807c59...`) |
 | `CYCLE-20261128-FQAK` | `2026-11-28T18:45:10.748Z` | `openai/clip-vit-large-patch14` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md` | Yes (`a1ad12fe...`) |
 | `CYCLE-20261128-G239` | `2026-11-28T18:45:26.037Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11133` | Yes (`5b9f774d...`) |
+| `CYCLE-20261128-WQEG` | `2026-11-28T18:58:24.040Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`4f8cacb6...`) |
+| `CYCLE-20261128-WWK9` | `2026-11-28T18:58:32.025Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11134` | Yes (`1d7bf296...`) |

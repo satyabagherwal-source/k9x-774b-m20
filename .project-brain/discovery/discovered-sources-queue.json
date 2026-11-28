@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-28T18:45:30.594Z",
+  "updated_at": "2026-11-28T18:58:37.245Z",
   "stats": {
-    "total_discovered": 11048,
-    "approved_pending_harvest": 10489,
+    "total_discovered": 11053,
+    "approved_pending_harvest": 10494,
     "harvested_count": 0,
     "rejected_count": 559,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10505,
+      "COMMUNITY_AND_EXPERT": 10510,
       "OFFICIAL_DOCUMENTATION": 300,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -239170,6 +239170,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
         "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-ADFE50C72C96": {
+      "id": "SRC-ADFE50C72C96",
+      "url": "https://github.com/makecindy/cindy/blob/8012783d8651b790c09fe1f075a9e99afd4ca1ec/apps/desktop/src/renderer/hooks/pluginEngineUsage.ts",
+      "title": "https://github.com/makecindy/cindy/blob/8012783d8651b790c09fe1f075a9e99afd4ca1ec/apps/desktop/src/renderer/hooks/pluginEngineUsage.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T18:58:36.817Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
+      }
+    },
+    "SRC-4C8C83A84C24": {
+      "id": "SRC-4C8C83A84C24",
+      "url": "https://github.com/makecindy/cindy/blob/8012783d8651b790c09fe1f075a9e99afd4ca1ec/apps/desktop/src/main/remote-agent/host/hostedStartOptions.ts",
+      "title": "https://github.com/makecindy/cindy/blob/8012783d8651b790c09fe1f075a9e99afd4ca1ec/apps/desktop/src/main/remote-agent/host/hostedStartOptions.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T18:58:36.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
+      }
+    },
+    "SRC-50C6BC59A6F6": {
+      "id": "SRC-50C6BC59A6F6",
+      "url": "https://github.com/makecindy/cindy-official-plugins/pull/392",
+      "title": "https://github.com/makecindy/cindy-official-plugins/pull/392",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T18:58:37.033Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
+      }
+    },
+    "SRC-AE02B415352E": {
+      "id": "SRC-AE02B415352E",
+      "url": "https://github.com/makecindy/cindy-official-plugins/pull/406",
+      "title": "https://github.com/makecindy/cindy-official-plugins/pull/406",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T18:58:37.140Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
+      }
+    },
+    "SRC-F81302A1FCF2": {
+      "id": "SRC-F81302A1FCF2",
+      "url": "https://github.com/makecindy/cindy-official-plugins/blob/6b4ee77af74a8ca1fa57893c4766f9c7714fafcb/cindy-antigravity-acp/agy-usage.js",
+      "title": "https://github.com/makecindy/cindy-official-plugins/blob/6b4ee77af74a8ca1fa57893c4766f9c7714fafcb/cindy-antigravity-acp/agy-usage.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T18:58:37.245Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
+        "fileName": "makecindy-cindy-learnings.md"
       }
     }
   }

@@ -2085,8 +2085,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MOSS-Image",
     "sourceVersion": "hf-comfy-org-moss-image",
     "license": "Open-Source",
-    "contentHash": "0335908ccb5f8e064f57209f94b2e6f618c1acf274f6442110e675943ebe8383",
-    "lastHarvestedAt": "2026-11-25T05:10:27.569Z",
+    "contentHash": "4f8cacb617693acea6951d8ad71051463e99da0ca33e2cca65d1fca161625703",
+    "lastHarvestedAt": "2026-11-28T18:58:24.045Z",
     "learningId": "learn-huggingface-comfy-org-moss-image"
   },
   "bvaughn-react-virtualized": {
@@ -10683,10 +10683,10 @@
     "repository": "makecindy/cindy",
     "platform": "github",
     "sourceUrl": "https://github.com/makecindy/cindy",
-    "sourceVersion": "bba889a9",
+    "sourceVersion": "04fd5031",
     "license": "Apache-2.0",
-    "contentHash": "c75d2c88532892dd2ea0d993d7d32df4ad051d9d1de31d48b10935bdd01e5772",
-    "lastHarvestedAt": "2026-11-26T12:50:53.924Z",
+    "contentHash": "1d7bf296ddf3c24174c45b5dc445e83fd9a607897e7dcfea860195ee41d4c7d6",
+    "lastHarvestedAt": "2026-11-28T18:58:32.030Z",
     "learningId": "learn-github-makecindy-cindy"
   },
   "fei2411-ds-bot": {

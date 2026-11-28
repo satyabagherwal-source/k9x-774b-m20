@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T18:45:32.687Z",
+  "last_updated": "2026-11-28T18:58:39.619Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27233,
+  "total_items": 27238,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113517,10 +113517,10 @@
       "relative_path": "08_VERIFICATION/makecindy-cindy-verification-protocol-empirical-defect-shield-for-makecindy-cind.md",
       "title": "Verification Protocol: Empirical Defect Shield for makecindy/cindy",
       "repository": "makecindy/cindy",
-      "source_version": "bba889a9",
-      "content_hash": "35eb0c8d72c388f416cc707586055ec235d8938552baa9dcc4d562b62a1fce38",
+      "source_version": "04fd5031",
+      "content_hash": "079e6014c92a22de5b04978c206ec42a2c246c71da69ee8fb7d146aeb034c385",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:50:54.808Z"
+      "persisted_at": "2026-11-28T18:58:32.995Z"
     },
     "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570": {
       "item_id": "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570",
@@ -113590,9 +113590,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for makecindy-cindy-learnings",
       "repository": "makecindy-cindy-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4861f85ebd0b4a2e8c27e5702108402a6a5397bd5deffb12321c7f43fba4606",
+      "content_hash": "4c48fcfe6fe8f201051ff7d50959b1251f5afdd8f918d92c7bb51765f458a4b5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:50:59.529Z"
+      "persisted_at": "2026-11-28T18:58:38.245Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -219857,9 +219857,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7805a22889b7ccbc789a4331ead4e1fbca0433952197158747e4af8c7627c45",
+      "content_hash": "177a5c9dc4c7f3255a3a9a1c653ec781f3d9b6cda9404ff18620ea82927af5a7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:52:10.441Z"
+      "persisted_at": "2026-11-28T18:58:39.309Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -219869,9 +219869,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "58de75bc06e03044322b0e82014f9016c6a3d93160ed4c61085d794736e575e6",
+      "content_hash": "b5189cebbbd4a653b237b7279bf8458d25b3a3fed2df143ea568fa63377d632f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:52:10.664Z"
+      "persisted_at": "2026-11-28T18:58:39.619Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -274027,8 +274027,8 @@
       "slug": "makecindy-cindy",
       "platform": "github",
       "source_url": "https://github.com/makecindy/cindy",
-      "source_version": "bba889a9",
-      "content_hash": "c75d2c88532892dd2ea0d993d7d32df4ad051d9d1de31d48b10935bdd01e5772",
+      "source_version": "04fd5031",
+      "content_hash": "1d7bf296ddf3c24174c45b5dc445e83fd9a607897e7dcfea860195ee41d4c7d6",
       "dossier_path": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "promoted_rules": [
@@ -274051,6 +274051,11 @@
           "number": 10680,
           "title": "reconcile the two empty-550 error notices",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11134,
+          "title": "defer silent updates while harnesses run and recover stuck spawn gate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274058,7 +274063,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T12:50:53.608Z",
+      "verified_at": "2026-11-28T18:58:31.699Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280369,7 +280374,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/MOSS-Image",
       "source_version": "hf-comfy-org-moss-image",
-      "content_hash": "0335908ccb5f8e064f57209f94b2e6f618c1acf274f6442110e675943ebe8383",
+      "content_hash": "4f8cacb617693acea6951d8ad71051463e99da0ca33e2cca65d1fca161625703",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md",
       "promoted_rules": [
@@ -280394,7 +280399,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T05:10:27.257Z",
+      "verified_at": "2026-11-28T18:58:23.688Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280411,9 +280416,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MOSS-Image Core Invariants",
       "repository": "Comfy-Org/MOSS-Image",
       "source_version": "hf-comfy-org-moss-image",
-      "content_hash": "1429d5635df9c98c77a3ff5a30f2485ecc74cdc56a74388d1a89d59b9887de52",
+      "content_hash": "99a5d3ab5dcc9359f327c7ba150a5699cb19cfc86ee61341a30d6d47b97ce4cd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T05:10:27.900Z"
+      "persisted_at": "2026-11-28T18:58:24.373Z"
     },
     "rule-8977": {
       "learning_id": "rule-8977",
@@ -280461,9 +280466,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-moss-image-learnings Core Invariants",
       "repository": "hf-comfy-org-moss-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f3d1a93a2265073b9de1f2de70450ec90c9d725b0e1d363302141cd73c63706",
+      "content_hash": "888819d7281c1b2c373246ddbe1ad0fd377e916ebfbb2785b73a97377ea4fba6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T05:10:48.098Z"
+      "persisted_at": "2026-11-28T18:58:36.372Z"
     },
     "candidate_directive-search-journal-only-successful-index-changes-align-ft-acl-categories": {
       "item_id": "candidate_directive-search-journal-only-successful-index-changes-align-ft-acl-categories",
@@ -351398,13 +351403,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JK6I-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X1YM-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "68f0b786cd463686a6545c4e1ac447f11c9d4bd6515dd07f19a2089a14cf42ad",
+      "content_hash": "6d3ced77b962b1fcc2c504034eeb1fb864f2cc79ddb6acf7e72d53471932e22e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:52:10.219Z"
+      "persisted_at": "2026-11-28T18:58:39.023Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -374517,6 +374522,68 @@
       "content_hash": "a788041f4ed3d4d84814434a3526fd539a6db7e1d76db85a75872013a7ccea50",
       "domain_letter": "H",
       "persisted_at": "2026-11-28T18:45:30.878Z"
+    },
+    "rule-11134": {
+      "learning_id": "rule-11134",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11134,
+      "title": "defer silent updates while harnesses run and recover stuck spawn gate",
+      "source_url": "https://github.com/makecindy/cindy",
+      "source_version": "04fd5031",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T18:58:31.699Z"
+    },
+    "candidate_directive-defer-silent-updates-while-harnesses-run-and-recover-stuck-spawn-gate": {
+      "item_id": "candidate_directive-defer-silent-updates-while-harnesses-run-and-recover-stuck-spawn-gate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WWU4-defer-silent-updates-while-harnesses-run-and-recover-stuck-spawn-gate.md",
+      "title": "defer silent updates while harnesses run and recover stuck spawn gate",
+      "repository": "makecindy/cindy",
+      "source_version": "04fd5031",
+      "content_hash": "dc92d9106c3c3cedc3a50b73599a3949bc378090968a9035447993b56c3f27bb",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T18:58:32.387Z"
+    },
+    "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-makecindy-cindy-architecture-intelligence-makecindy-cindy-core-invariants.md",
+      "title": "Architecture Intelligence: makecindy/cindy Core Invariants",
+      "repository": "makecindy/cindy",
+      "source_version": "04fd5031",
+      "content_hash": "56e1773b3f92b17531d329e0fbdaaf0c22366b58133145fdf8b230954813b241",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T18:58:32.695Z"
+    },
+    "candidate_directive-plugins-defer-silent-updates-while-harnesses-run-and-recover-stuck-spawn-gate": {
+      "item_id": "candidate_directive-plugins-defer-silent-updates-while-harnesses-run-and-recover-stuck-spawn-gate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X0X0-plugins-defer-silent-updates-while-harnesses-run-and-recover-stuck-spawn-gate.md",
+      "title": "plugins): defer silent updates while harnesses run and recover stuck spawn gate",
+      "repository": "makecindy-cindy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "45e7cc1d7103e494c6431f66ef01271e45961b010721c15af84fc15635157d6a",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T18:58:37.675Z"
+    },
+    "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-makecindy-cindy-learnings-architecture-intelligence-makecindy-cindy-learnings-co.md",
+      "title": "Architecture Intelligence: makecindy-cindy-learnings Core Invariants",
+      "repository": "makecindy-cindy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c6ffe59964f8a590222a601a6c1d871e951f228b30d26c66775e949ed4001c65",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T18:58:37.971Z"
     }
   },
   "ai-builder-brain": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T18:45:26.048Z",
-  "total_cycles_completed": 13372,
-  "total_learnings_persisted": 13372,
-  "total_rules_promoted": 12061,
+  "last_updated": "2026-11-28T18:58:32.037Z",
+  "total_cycles_completed": 13374,
+  "total_learnings_persisted": 13374,
+  "total_rules_promoted": 12062,
   "history": [
-    {
-      "timestamp": "2026-11-27T21:56:33.517Z",
-      "repository": "pimalaya/himalaya",
-      "learningId": "learn-github-pimalaya-himalaya",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-27T21:56:41.196Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-27T22:05:08.123Z",
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-28T18:45:26.048Z",
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T18:58:24.052Z",
+      "repository": "Comfy-Org/MOSS-Image",
+      "learningId": "learn-huggingface-comfy-org-moss-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T18:58:32.037Z",
+      "repository": "makecindy/cindy",
+      "learningId": "learn-github-makecindy-cindy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

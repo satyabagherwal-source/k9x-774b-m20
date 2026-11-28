@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T18:45:32.481Z",
-  "total_records": 2922,
+  "last_updated": "2026-11-28T18:58:39.309Z",
+  "total_records": 2924,
   "domains": {
     "A": {
       "total": 29,
@@ -1286,7 +1286,7 @@
       ]
     },
     "G": {
-      "total": 499,
+      "total": 501,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1786,7 +1786,9 @@
         "domain_intelligence-architecture-intelligence-dubzzz-fast-check-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-exyte-chat-core-invariants",
         "domain_intelligence-architecture-intelligence-exyte-chat-learnings-core-invariants",
-        "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants",
+        "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants"
       ]
     },
     "H": {
@@ -12313,8 +12315,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "d7805a22889b7ccbc789a4331ead4e1fbca0433952197158747e4af8c7627c45",
-      "created_at": "2026-11-28T17:52:10.441Z"
+      "content_hash": "177a5c9dc4c7f3255a3a9a1c653ec781f3d9b6cda9404ff18620ea82927af5a7",
+      "created_at": "2026-11-28T18:58:39.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -28500,8 +28502,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MOSS-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-research-knowledge-intelligence-comfy-org-moss-image-cor.md",
       "repository": "Comfy-Org/MOSS-Image",
-      "content_hash": "1429d5635df9c98c77a3ff5a30f2485ecc74cdc56a74388d1a89d59b9887de52",
-      "created_at": "2026-11-25T05:10:27.900Z"
+      "content_hash": "99a5d3ab5dcc9359f327c7ba150a5699cb19cfc86ee61341a30d6d47b97ce4cd",
+      "created_at": "2026-11-28T18:58:24.373Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -28518,8 +28520,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-moss-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-moss-image-learnings",
-      "content_hash": "4f3d1a93a2265073b9de1f2de70450ec90c9d725b0e1d363302141cd73c63706",
-      "created_at": "2026-11-25T05:10:48.098Z"
+      "content_hash": "888819d7281c1b2c373246ddbe1ad0fd377e916ebfbb2785b73a97377ea4fba6",
+      "created_at": "2026-11-28T18:58:36.372Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
@@ -49652,6 +49654,24 @@
       "repository": "tauri-apps-tauri-learnings",
       "content_hash": "2ec675efe0aa3b24ec676a87080d6fbf34230afd1d31aa613a52a75f8fc02bf9",
       "created_at": "2026-11-28T17:34:21.540Z"
+    },
+    "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: makecindy/cindy Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-makecindy-cindy-architecture-intelligence-makecindy-cindy-core-invariants.md",
+      "repository": "makecindy/cindy",
+      "content_hash": "56e1773b3f92b17531d329e0fbdaaf0c22366b58133145fdf8b230954813b241",
+      "created_at": "2026-11-28T18:58:32.695Z"
+    },
+    "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: makecindy-cindy-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-makecindy-cindy-learnings-architecture-intelligence-makecindy-cindy-learnings-co.md",
+      "repository": "makecindy-cindy-learnings",
+      "content_hash": "c6ffe59964f8a590222a601a6c1d871e951f228b30d26c66775e949ed4001c65",
+      "created_at": "2026-11-28T18:58:37.971Z"
     }
   }
 }
