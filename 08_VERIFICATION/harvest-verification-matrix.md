@@ -14113,3 +14113,7 @@
 | `CYCLE-20261128-KW3R` | `2026-11-28T19:45:10.791Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11136` | Yes (`2925f9ac...`) |
 | `CYCLE-20261128-W5RX` | `2026-11-28T19:53:56.541Z` | `reflection/Beam-1.0-501B-A23B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md` | Yes (`e77eea09...`) |
 | `CYCLE-20261128-W7GS` | `2026-11-28T19:53:58.732Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md` | Yes (`f044d523...`) |
+| `CYCLE-20261128-AZBE` | `2026-11-28T20:05:28.010Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`5bec7a28...`) |
+| `CYCLE-20261128-B1EY` | `2026-11-28T20:05:30.730Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`a3763fa3...`) |
+| `CYCLE-20261128-B9EP` | `2026-11-28T20:05:41.089Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11137` | Yes (`b674df43...`) |
+| `CYCLE-20261128-BCUK` | `2026-11-28T20:05:45.548Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11138` | Yes (`2c56d476...`) |

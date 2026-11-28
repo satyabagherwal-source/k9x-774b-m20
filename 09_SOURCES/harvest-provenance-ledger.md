@@ -14146,3 +14146,7 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `14779136` | Multi-dimensional audit evidence | 2026-11-28T19:45:10.795Z |
 | `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-11-28T19:53:56.545Z |
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `9a578f87` | Multi-dimensional audit evidence | 2026-11-28T19:53:58.737Z |
+| `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-11-28T20:05:28.013Z |
+| `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `96b6ef53` | Multi-dimensional audit evidence | 2026-11-28T20:05:30.733Z |
+| `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `e41d82d2` | Multi-dimensional audit evidence | 2026-11-28T20:05:41.092Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `341e54b8` | Multi-dimensional audit evidence | 2026-11-28T20:05:45.551Z |

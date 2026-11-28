@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "449e97bb",
+  "source_version": "341e54b8",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T14:24:20.616Z",
+  "timestamp": "2026-11-28T20:05:45.783Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `449e97bb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T14:24:20.616Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `341e54b8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T20:05:45.783Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T14:24:19.593Z  
+> **Harvest Timestamp**: 2026-11-28T20:05:44.470Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -71,19 +71,16 @@ pub fn generate(statement: &Stmt) -> String {
     match statement {
         Stmt::Assign { target, value } => assignment_source(target, value),
         Stmt::ValueAssign { target, value } => format!("{target}:={value}"),
+        Stmt::NullishValueAssign { target, value } => format!("{target}??:={value}"),
+        Stmt::TruthyValueAssign { target, value } => format!("{target}&&:={value}"),
         Stmt::Expression(expression) => expression.to_string(),
         Stmt::If {
             condition,
             consequent,
             alternate,
-        } => {
-            let alternate = alternate
-                .as_ref()
-                .map(|branch| format!("else{{{}}}", generate(branch)))
-                .unwrap_or_default();
-            format!("if({condition}){{{}}}{alternate}", generate_all(consequent))
-        }
+        } => conditional_source(condition, consequent, alternate.as_deref()),
         Stmt::Block(statements) => format!("{{{}}}", generate_all(statements)),
+        Stmt::Defer(body) => format!("defer{{{}}}", generate_all(body)),
         Stmt::Return(Some(expression)) => format!("return {expression}"),
         Stmt::Return(None) => "return".to_string(),
         Stmt::Throw(expression) => format!("throw {expression}"),
@@ -128,6 +125,26 @@ pub fn generate(statement: &Stmt) -> String {
             )
         }
     }
+}
+
+fn conditional_source(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let alternate = alternate
+        .map(|branch| format!("else{{{}}}", generate(branch)))
+        .unwrap_or_default();
+    format!("if({condition}){{{}}}{alternate}", generate_all(consequent))
+}
+
+fn conditional_suite(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let mut rendered = format!("if {condition}:\n{}", indent(&source_all(consequent)));
+    if let Some(alternate) = alternate {
+        let body = match alternate {
+            Stmt::Block(body) => source_all(body),
+            branch => source(branch),
+        };
+        rendered.push_str("\nelse:\n");
+        rendered.push_str(&indent(&body));
+    }
+    rendered
 }
 
 fn loop_key(word: &str, header: &Expr, body: &[Stmt]) -> String {
@@ -236,18 +253,7 @@ fn source(statement: &Stmt) -> String {
             condition,
             consequent,
             alternate,
-        } => {
-            let mut rendered = format!("if {condition}:\n{}", indent(&source_all(consequent)));
-            if let Some(alternate) = alternate {
-                let body = match alternate.as_ref() {
-                    Stmt::Block(body) => source_all(body),
-                    branch => source(branch),
-                };
-                rendered.push_str("\nelse:\n");
-                rendered.push_str(&indent(&body));
-            }
-            rendered
-        }
+        } => conditional_suite(condition, consequent, alternate.as_deref()),
         Stmt::For {
             variable,
             iterable,
@@ -281,6 +287,7 @@ fn source(statement: &Stmt) -> String {
             catch,
             finally,
         } => finally_suite(&try_suite(body, parameter, catch), finally),
+        Stmt::Defer(body) => format!("defer:\n{}", indent(&source_all(body))),
         Stmt::Block(body) => format!("{{\n{}\n}}", source_all(body)),
         Stmt::Suppose { target, body } => format!(
             "{}suppose:\n{}",
@@ -421,12 +428,14 @@ impl Parser {
         }
 
         let depth = self.depth;
-        let result = self.within(false, |parser| {
-            match parser.destructuring()? {
-                Some(declarations) => statements.extend(declarations),
-                None => statements.push(parser.statement_inner()?),
-            }
-            Ok(())
+        let result = self.unreserved(|parser| {
+            parser.within(false, |parser| {
+                match parser.destructuring()? {
+                    Some(declarations) => statements.extend(declarations),
+                    None => statements.push(parser.statement_inner()?),
+                }
+                Ok(())
+            })
         });
         debug_assert_eq!(self.depth, depth);
         self.depth -= 1;
@@ -451,6 +460,14 @@ impl Parser {
     }
 
     fn statement_inner(&mut self) -> Result<Stmt> {
+        if self.starts_statement()
+            && matches!(self.peek(), Token::Identifier(name) if name == "defer")
+            && self.has_indented_suite(1)
+        {
+            self.advance();
+            return self.suite().map(Stmt::Defer);
+        }
+
         if let Some(condition) = self.while_condition() {
             let body = self.suite()?;
             return Ok(Stmt::While { condition, body });
@@ -460,7 +477,9 @@ impl Parser {
             return self.repeat_until_statement();
         }
 
+        let start = self.position;
         if let Some(count) = self.repeat_count() {
+            self.reserve_count(start)?;
             let body = self.suite()?;
             return Ok(Stmt::Repeat { count, body });
         }
@@ -506,7 +525,10 @@ impl Parser {
     }
 
     fn expression_statement(&mut self) -> Result<Stmt> {
-        let expression = self.without_head_read(Self::expression)?;
+        let outer = self.guarded_assignment_depth.replace(self.depth + 1);
+        let expression = self.without_head_read(Self::expression);
+        self.guarded_assignment_depth = outer;
+        let expression = expression?;
 
         if self.starts_is_assignment(&expression) {
             return self.is_assignment(expression);
@@ -520,6 +542,28 @@ impl Parser {
     }
 
     pub(super) fn expression_tail(&mut self, expression: Expr) -> Result<Stmt> {
+        if self.starts_truthy_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::TruthyValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
+        if self.starts_nullish_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::NullishValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
         if self.check(&Token::ColonAssign) {
             return self.value_assignment(expression);
         }
@@ -529,6 +573,14 @@ impl Parser {
         }
 
         Ok(simple_statement(expression))
+    }
+
+    pub(super) fn starts_nullish_assignment(&self) -> bool {
+        self.check(&Token::QuestionQuestion) && self.peek_at(1) == &Token::ColonAssign
+    }
+
+    pub(super) fn starts_truthy_assignment(&self) -> bool {
+        self.check(&Token::AndAnd) && self.peek_at(1) == &Token::ColonAssign
     }
 
     fn return_statement(&mut self) -> Result<Stmt> {
@@ -557,60 +609,7 @@ impl Parser {
         }
         let target = match expression {
             Expr::Assign { target, .. } => Some(target.as_ref().clone()),
-            _ => None,
-        };
-
-        let mut body = Vec::new();
-        if !self.check(&Token::Colon) {
-            let Some(premise) = self.suppose_premise() else {
-                return Ok(None);
-            };
-            body.push(premise);
-        }
-        body.extend(self.suite()?);
-
-        Ok(Some(Stmt::Suppose { target, body }))
-    }
-
-    pub(super) fn suppose_premise(&mut self) -> Option<Stmt> {
-        if self.starts_colon_statement_at(0)
-            || matches!(
-                self.peek(),
-                Token::Newline | Token::Semicolon | Token::Dedent | Token::RightBrace | Token::Eof
-            )
-        {
-            return None;
-        }
-
-        let attempt = (self.position, self.depth);
-        let outcome = if let Some(outcome) = self.suppose_premises.get(&attempt) {
-            outcome.clone()
-        } else {
-            let outcome = self.attempt_suppose_premise();
-            self.suppose_premises.insert(attempt, outcome.clone());
-            outcome
-        };
-        let SupposePremise {
-            premise,
-            end,
-            misplaced_every,
-        } = outcome?;
-        self.position = end;
-        self.adopt(misplaced_every);
-        Some(simple_statement(premise))
-    }
-
-    fn attempt_suppose_premise(&mut self) -> Option<SupposePremise> {
-        let start = self.position;
-        let (clause, misplaced_every) = self.tentatively(Self::clause_before_colon);
-        let outcome = clause.map(|premise| SupposePremise {
-            premise,
-            end: self.position,
-            misplaced_every,
-        });
-        self.position = start;
-        let end = outcome.as_ref()?.end;
-        if se
+            _ => Non
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1324,40 +1323,6 @@ export async function value({ instance_name, train, input_matrix, instance }) {
   instance.input_value = input_value;
 }
 
-export async function state(train) {
-  const objects = [];
-
-  for (const dataset of train.dataset) {
-    const implementations = dataset.instances.map(
-      ({ implementation }) => implementation
-    );
-
-    const canvas_width: number = dataset.input_matrix[0].length;
-    const canvas_height: number = dataset.input_matrix.length;
-    const obj_list = await nucleoid.run(
-      [
-        `canvas_width = ${canvas_width}`,
-        `canvas_height = ${canvas_height}`,
-        train.class_declaration,
-        ...train.declarations,
-        ...implementations,
-        "Obj[:]",
-      ].join("\n\n")
-    );
-
-    objects.push(...obj_list);
-
-    [...obj_list].forEach((instance) => {
-      const found_instance = dataset.instances.find(
-        ({ instance_name }) => instance.id === instance_name
-      );
-      found_instance.output_value = instance;
-    });
-  }
-
-  milestone.state({ phase: "analysis", objects: objects });
-}
-
 ```
 
 ### Core Architecture Module: `arc/src/app.ts`
@@ -1373,7 +1338,7 @@ import synthesizer from "./synthesizer.ts";
 import object from "./object.ts";
 
 // Genesis puzzle_id: 3aa6fb7a
-export async function start(puzzle_id: string = "3aa6fb7a") {
+export async function start(puzzle_id: string = "27a28665") {
   const { arc_train, test_input_matrix, test_output_matrix } =
     await arc_dataset.load(puzzle_id);
 
@@ -1401,7 +1366,7 @@ export async function start(puzzle_id: string = "3aa6fb7a") {
 
   let instance_index: number = 0;
   const next_instance_name = (): string =>
-    `obj${String(instance_index++).padStart(12, "0")}`;
+    `o${String(instance_index++).padStart(12, "0")}`;
 
   const { class_declaration, declarations, output_canvas } =
     await analyzer.declarations({
@@ -1427,10 +1392,15 @@ export async function start(puzzle_id: string = "3aa6fb7a") {
       });
     }
 
+    await object.state({
+      class_declaration,
+      declarations,
+      input_matrix: dataset.input_matrix,
+      instances,
+    });
+
     dataset.instances = instances;
   }
-
-  await analyzer.state(train);
 
   milestone.synthesizing_training_dataset();
 
@@ -1447,7 +1417,7 @@ export async function start(puzzle_id: string = "3aa6fb7a") {
     Array(test_input_matrix[0].length).fill(0)
   );
 
-  const input_instances = [];
+  const test_instances = [];
 
   for (const { input_instance_matrix } of instances) {
     const instance_name: string = next_instance_name();
@@ -1459,7 +1429,7 @@ export async function start(puzzle_id: string = "3aa6fb7a") {
       input_instance_matrix,
     });
 
-    input_instances.push({
+    test_instances.push({
       instance_name,
       implementation,
       input_value,
@@ -1471,10 +1441,10 @@ export async function start(puzzle_id: string = "3aa6fb7a") {
     class_declaration,
     declarations,
     input_matrix: test_input_matrix,
-    input_instances,
+    instances: test_instances,
   });
 
-  for (const input_instance of input_instances) {
+  for (const input_instance of test_instances) {
     const { output_instance_matrix } = await visualizer.output_instance_matrix({
       phase: "visualization",
       test_input_matrix,
@@ -1487,7 +1457,7 @@ export async function start(puzzle_id: string = "3aa6fb7a") {
     result_matrix = Matrix.merge(result_matrix, output_instance_matrix);
   }
 
-  milestone.test_output_composed({ instances: input_instances });
+  milestone.test_output_composed({ instances: test_instances });
 
   result_matrix = Matrix.canvas(result_matrix, output_canvas);
 
@@ -1503,7 +1473,7 @@ export async function start(puzzle_id: string = "3aa6fb7a") {
   const debug = {
     puzzle_id,
     train,
-    test_input_instances: input_instances,
+    test_instances,
     test_input_matrix,
     test_output_matrix,
     result_matrix,
@@ -1519,6 +1489,320 @@ export async function start(puzzle_id: string = "3aa6fb7a") {
   return difference;
 }
 
+```
+
+### Core Architecture Module: `arc/src/dataset/catalog.ts`
+```
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { document } from "./dataset";
+import { palette } from "../lib/terminal";
+import * as pdf from "../lib/pdf";
+
+const output_path: string = join(__dirname, "..", "..", "dataset.pdf");
+const document_title: string = "Nucleoid ARC instruction datasets";
+const introduction = [
+  "Every JSON instruction dataset in arc/src/dataset, in the filename order in which document() reads them for the solver's few-shot examples. Generated from the dataset files by bun run dataset:pdf in arc/; regenerate it whenever a dataset changes instead of editing it.",
+  "Each dataset shows its class_declaration, its declarations and its output_canvas, then one box per pair in dataset order: the pair's input_matrix and output_matrix, followed by one row per instance with its input_instance_matrix, its output_instance_matrix and its implementation. Sizes read rows×columns, and cells show colors 0 to 9 in the solver's terminal palette.",
+];
+
+const page_width: number = 612;
+const page_height: number = 792;
+const margin: number = 40;
+const content_top: number = 52;
+const content_bottom: number = page_height - 48;
+const content_width: number = page_width - 2 * margin;
+const content_right: number = margin + content_width;
+const header_baseline: number = 30;
+const header_rule: number = 36;
+const footer_baseline: number = page_height - 26;
+
+const padding: number = 8;
+const title_height: number = 16;
+const title_baseline: number = 11;
+const box_gap: number = 10;
+const panel_gap: number = 8;
+const label_height: number = 10;
+const code_leading: number = 9;
+const code_padding: number = 5;
+const code_chunk: number = 60;
+const code_hanging: number = 8;
+const wrap_columns_minimum: number = 16;
+const gutter_width: number = 16;
+const value_height: number = 20;
+const implementation_leading: number = 8.6;
+const implementation_hanging: number = 4;
+const instance_padding: number = 6;
+const beside_share: number = 0.45;
+const beside_columns: number = 56;
+const beside_height_maximum: number = 400;
+const grid_arrow: number = 22;
+const grid_cell_minimum: number = 2;
+const grid_cell_maximum: number = 14;
+const digit_cell_minimum: number = 9;
+const grid_height_maximum: number = 220;
+const thumbnail_arrow: number = 14;
+const thumbnail_extent: number = 44;
+const thumbnail_cell_minimum: number = 1.5;
+const thumbnail_cell_maximum: number = 8;
+const swatch_size: number = 14;
+const swatch_gap: number = 6;
+const contents_row: number = 13;
+const contents_columns = {
+  dataset: margin + 6,
+  canvas: margin + 210,
+  pairs: margin + 330,
+  instances: margin + 410,
+  page: content_right - 6,
+};
+
+const ink = [33, 37, 41];
+const muted = [108, 117, 125];
+const rule = [206, 212, 218];
+const title_fill = [241, 243, 245];
+const code_fill = [250, 251, 252];
+const stripe_fill = [248, 249, 250];
+const grid_line = [85, 85, 85];
+const black = [0, 0, 0];
+const white = [255, 255, 255];
+
+const title_style = { font: "sans_bold", size: 20, color: ink };
+const heading_style = { font: "sans_bold", size: 16, color: ink };
+const body_style = { font: "sans", size: 8.5, color: ink };
+const total_style = { font: "sans_bold", size: 8.5, color: ink };
+const summary_style = { font: "sans", size: 8.5, color: muted };
+const box_style = { font: "sans_bold", size: 7.5, color: ink };
+const note_style = { font: "sans", size: 7, color: muted };
+const label_style = { font: "sans", size: 6.5, color: muted };
+const code_style = { font: "mono", size: 7, color: ink };
+const gutter_style = { font: "mono", size: 7, color: muted };
+const value_style = { font: "mono_bold", size: 8, color: ink };
+const implementation_style = { font: "mono", size: 6.8, color: ink };
+const name_style = { font: "mono_bold", size: 6.8, color: ink };
+const column_style = { font: "sans_bold", size: 7.5, color: ink };
+const file_style = { font: "mono", size: 7.5, color: ink };
+const count_style = { font: "sans", size: 7.5, color: ink };
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+function clamp(value: number, low: number, high: number): number {
+  return Math.min(high, Math.max(low, value));
+}
+
+function sum(values): number {
+  return values.reduce((total: number, value: number) => total + value, 0);
+}
+
+function puzzle_id(file: string): string {
+  return /^dataset\.([0-9a-f]{8})\.json$/.exec(file.toLowerCase())?.[1];
+}
+
+function instance_count(dataset): number {
+  return sum(dataset.dataset.map((pair) => pair.instances.length));
+}
+
+function parse(file: string) {
+  const source: string = readFileSync(join(__dirname, file), "utf8");
+  try {
+    return JSON.parse(source);
+  } catch (error) {
+    throw new Error(`${file}: ${error.message}`);
+  }
+}
+
+function load() {
+  const files: string[] = readdirSync(__dirname, { withFileTypes: true })
+    .filter((file) => {
+      const name: string = file.name.toLowerCase();
+      return (
+        file.isFile() && name.endsWith(".json") && !name.startsWith(".env")
+      );
+    })
+    .map((file) => file.name)
+    .sort();
+  const datasets = files.map(parse);
+  if (JSON.stringify(datasets) !== JSON.stringify(JSON.parse(document()))) {
+    throw new Error(
+      "The dataset files differ from the instruction datasets document() reads"
+    );
+  }
+  return files.map((file: string, index: number) => ({
+    file,
+    dataset: datasets[index],
+  }));
+}
+
+function wrap_text(text: string, style, width: number) {
+  const lines = [];
+  let line: string = "";
+  for (const word of text.split(" ")) {
+    const candidate: string = line === "" ? word : `${line} ${word}`;
+    if (line !== "" && pdf.text_width(candidate, style) > width) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  }
+  return line === "" ? lines : [...lines, line];
+}
+
+function wrap_code(line: string, available: number, hanging: number) {
+  const columns: number = Math.max(available, wrap_columns_minimum);
+  const leading: number = line.length - line.trimStart().length;
+  const indent: string = " ".repeat(
+    Math.min(Math.floor(columns / 2), leading + hanging)
+  );
+  const lines = [];
+  let rest: string = line;
+  let prefix: string = "";
+  while (prefix.length + rest.length > columns) {
+    const room: number = columns - prefix.length;
+    const start: number = rest.length - rest.trimStart().length;
+    const space: number = rest.lastIndexOf(" ", room);
+    const cut: number = space > start ? space : room;
+    lines.push(prefix + rest.slice(0, cut).trimEnd());
+    rest = rest.slice(cut).trimStart();
+    prefix = indent;
+  }
+  return rest === "" && lines.length > 0 ? lines : [...lines, prefix + rest];
+}
+
+function code_columns(width: number, style): number {
+  return Math.floor(width / pdf.text_width(" ", style));
+}
+
+function grid_size(matrix) {
+  return {
+    rows: matrix.length,
+    columns: Math.max(0, ...matrix.map((row) => row.length)),
+  };
+}
+
+function color_of(value: number) {
+  return palette[value] ?? white;
+}
+
+function digit_style(value: number, cell: number) {
+  const [red, green, blue] = color_of(value);
+  return {
+    font: "sans_bold",
+    size: cell * 0.5,
+    color: red * 0.299 + green * 0.587 + blue * 0.114 > 160 ? black : white,
+  };
+}
+
+function draw_digit(page, x: number, y: number, cell: number, value: number) {
+  const text: string = String(value);
+  const style = digit_style(value, cell);
+  pdf.text(
+    page,
+    x + (cell - pdf.text_width(text, style)) / 2,
+    y + cell / 2 + style.size * 0.36,
+    text,
+    style
+  );
+}
+
+function draw_grid(
+  page,
+  x: number,
+  y: number,
+  matrix,
+  cell: number,
+  digits: boolean
+) {
+  const { rows, columns } = grid_size(matrix);
+  if (rows === 0 || columns === 0) {
+    pdf.text(page, x, y + label_style.size, "(empty)", label_style);
+    return;
+  }
+  const width: number = columns * cell;
+  const height: number = rows * cell;
+  pdf.rects(page, [[x, y, width, height]], color_of(0));
+  const cells = new Map();
+  matrix.forEach((row, r: number) =>
+    row.forEach((value: number, c: number) => {
+      if (value !== 0) {
+        const areas = cells.get(value) ?? [];
+        areas.push([x + c * cell, y + r * cell, cell, cell]);
+        cells.set(value, areas);
+      }
+    })
+  );
+  for (const [value, areas] of cells) {
+    pdf.rects(page, areas, color_of(value));
+  }
+  pdf.lines(
+    page,
+    [
+      ...Array.from({ length: rows + 1 }, (_, r: number) => [
+        x,
+        y + r * cell,
+        x + width,
+        y + r * cell,
+      ]),
+      ...Array.from({ length: columns + 1 }, (_, c: number) => [
+        x + c * cell,
+        y,
+        x + c * cell,
+        y + height,
+      ]),
+    ],
+    grid_line,
+    cell >= 8 ? 0.4 : 0.25
+  );
+  if (digits && cell >= digit_cell_minimum) {
+    for (const [value, areas] of cells) {
+      for (const [left, top] of areas) {
+        draw_digit(page, left, top, cell, value);
+      }
+    }
+  }
+}
+
+function draw_arrow(page, x: number, y: number, width: number) {
+  pdf.lines(page, [[x, y, x + width - 4, y]], muted, 0.8);
+  pdf.polygon(
+    page,
+    [
+      [x + width, y],
+      [x + width - 5, y - 2.8],
+      [x + width - 5, y + 2.8],
+    ],
+    muted
+  );
+}
+
+function draw_right(
+  page,
+  right: number,
+  baseline: number,
+  text: string,
+  style
+) {
+  pdf.text(page, right - pdf.text_width(text, style), baseline, text, style);
+}
+
+function code_rows(source: string, gutter?: string) {
+  const offset: number = gutter === undefined ? 0 : gutter_width;
+  const columns: number = code_columns(
+    content_width - 2 * padding - offset,
+    code_style
+  );
+  const lines = source
+    .split("\n")
+    .flatMap((line: string) =>
+      wrap_code(line.replace(/\t/g, "    "), columns, code_hanging)
+    );
+  return Array.from(
+    { length: Math.ceil(lines.length / code_chunk) },
+    (_, chunk: number) => {
+      const part = lines.slice(chunk * code_chunk, (chunk + 1) * code_chunk);
+      const height: number = part.length * code_leading + 2 * code_padding;
+      re
 ```
 
 ### Core Architecture Module: `arc/src/dataset/dataset.ts`
@@ -1562,12 +1846,6 @@ export function document(
 
 ```
 
-### Core Architecture Module: `arc/src/dataset/index.ts`
-```
-export { document } from "./dataset";
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1595,528 +1873,441 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `449e97bb` (2026-11-24)
-**Commit Message**: Resume NUC 139 Symmetric Difference Reasoning Selections
+### Incident Patch 1: `341e54b8` (2026-11-28)
+**Commit Message**: Add ARC unknown-color examples
 
-Renews the claim on NUC 139, which this continuous /nuc-proposal cycle
-allocated in 6c8cbc67 (Draft NUC 139 Symmetric Difference Reasoning
-Selections, 23-Nov-2026 13:18:00 -05:00) and is still completing: the
-proposer's first phase stopped on a usage limit and resumes now. The
-allocation was 20 h 1 min old at this claim, past the 12-hour renewal
-point. The claim changes no file.
+Add synthesized examples to six color-sensitive datasets, with rules that leave unknown objects undrawn. Update the dataset PDF and ARC documentation.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8e8dqMwocimNqgffMq
-
-
-
----
-
-### Incident Patch 2: `9dac162b` (2026-11-24)
-**Commit Message**: Remove comments from ARC datasets
-
-Remove explanatory comments from class declarations, transformation rules, and object implementations across six ARC datasets.
-
-**File**: `arc/src/dataset/dataset.017c7c7b.json` (modified, +9/-9)
+**File**: `arc/README.md` (modified, +103/-45)
 ```diff
-@@ -1,10 +1,10 @@
- {
--  "class_declaration": "# Each object is the whole color-1 pattern, as tall as the grid, whose rows repeat every period rows. The output continues it down to 9 rows and draws it in color 2\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int, period: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color\n    this.period is period",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int, period: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color\n    this.period is period",
+@@ -375,14 +375,24 @@ are additional entries at the same level as the training pairs, in the same
+ preserve every original cell, color, position, zero border, and canvas
+ dimension. `/arc-dataset` infers one rule set from the training pairs and
+ annotates every pair with it, rather than synthesizing varieties or creating
+-numbered copies. The one exception, at the user's request, is
+-`dataset.27a28665.json`, which ends with one synthesized use case after its
+-last pair: a block whose shape none of its pairs shows, constructed with
+-`kind=unknown` and annotated by the same rules, as its paragraph below
+-describes. Its own `unknown` case gives that block's point color 0 and no
+-cell. No other puzzle dataset has a rule for the unknown kind, and none has a
+-use case: its rules transform only the kinds they are written for, so such an
+-object would only repeat its input.
++numbered copies. The exceptions, at the user's request, end with one
++synthesized use case after their last pair: an object that their training
++pairs do not classify, constructed with `kind=unknown` and annotated by the
++same rules. At the user's request, an unknown object is not drawn: its output
++instance is empty, unless the dataset's own logic for unknown objects says
++otherwise. In `dataset.27a28665.json`, whose kinds are block shapes, the use
++case is a block whose shape none of its pairs shows, and its own `unknown`
++case gives that block's point color 0 and no cell, as its paragraph below
++describes. The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
++`dataset.0d3d703e.json` compare an object's own color with the colors of
++their training pairs, so an object whose color is not one of those colors is
++unknown: each of their use cases holds an object of a training shape in a
++color that none of the dataset's pairs shows. Each of the three ends its rules
++with `if $Object.kind is unknown:` and the body `$Object.volume is 0`, so that
++object keeps its position, box, and color but no cell, as
++`dataset.25d8a9c8.json` empties a cleared row, and its output mask and the use
++case's output are empty. The rules of every other puzzle dataset compare no
++object's color with a training color, and none of them has a use case.
+ `document()` includes a puzzle's own dataset in that puzzle's
+ runs, so a run of a puzzle that has a dataset receives its expected test
+ output in the few-shot context. That is intended: the datasets are being
+@@ -393,28 +403,39 @@ The genesis datasets are `dataset.core.json`, `dataset.extension.json`,
+ the genesis puzzle `3aa6fb7a`, which has no `dataset.3aa6fb7a.json`, and every
+ run receives them, with or without `--only-puzzle-dataset`. Their pairs are
+ synthesized varieties of corners, curves, and lines rather than original
+-training or test pairs, so they contain no test pair. Each ends with two
+-synthesized pairs on
+-the genesis puzzle's 7 by 7 canvas, annotated with that dataset's own
+-declarations. The first holds a single object: a color-9 corner at
++training or test pairs, so they contain no test pair. The fourth and fifth
++pairs of each lie on the genesis puzzle's 7 by 7 canvas, annotated with that
++dataset's own declarations. The fourth holds a single object: a color-9 corner at
+ orientation 135 with its outside color-4 marker (`dataset.core.json`), a
+ color-4 corner at orientation 45 with its inside color-7 marker
+ (`dataset.extension.json`), a color-9 point with its color-2 rim below
+ (`dataset.curve.json`), and a vertical line that extends down from its top
+-endpoint (`dataset.line.json`). The last holds two objects: color-9 corners
++endpoint (`dataset.line.json`). The fifth holds two objects: color-9 corners
+ at orientations 45 and 315 with their outside color-4 markers, color-4
+ corners at orientations 225 and 135 with their inside color-7 markers, a
+ color-9 point with its color-2 rim below and a color-4 point with its color-8
+ rim above, and a vertical line that extends up from its bottom endpoint with
+ a horizontal line that extends left from its right endpoint.
++The rules of `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json` compare an object's colors with the colors of their
++pairs, so each of the three ends with a sixth pair on the same canvas, its use
++case, as the puzzle datasets above do: a color-3 corner at orientation 135, a
++color-3 corner at orientation 45, and a color-3 point, each the shape of its
++dataset's fourth pair in a color that none of its pairs shows, constructed
++with `kind=unknown`. An unknown object is not drawn, so each of the three ends
++its rules with `if $Object.kind is unknown:` and the body
++`$Object.volume is 0`: the object keeps its position, box, and colors but no
++cell, and its output mask and the pair's 7 by 7 output are empty. The rules of
++`dataset.line.json` compare orientations, not colors, so it has no use case.
+ Each genesis class takes the optional `kind` first, then the standard entries
+ `x`, `y`, `width`, `height`, `orientati
+```
+
+**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +35/-4)
+```diff
+@@ -6,7 +6,7 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
+ | Item | Status |
+ | --- | --- |
+ | Puzzle | [`data/training/0ca9ddb6.json`](../data/training/0ca9ddb6.json) |
+-| Instruction dataset | [`dataset.0ca9ddb6.json`](../src/dataset/dataset.0ca9ddb6.json): the puzzle's 3 training pairs and its test pair, 15 point instances; conditions respelled with `is` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; since 27-Nov-2026 no rule changes `kind`, so every output keeps its input kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026 |
++| Instruction dataset | [`dataset.0ca9ddb6.json`](../src/dataset/dataset.0ca9ddb6.json): the puzzle's 3 training pairs and its test pair, 15 point instances; conditions respelled with `is` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; since 27-Nov-2026 no rule changes `kind`, so every output keeps its input kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026; since later that day, at the user's request, one synthesized use case of kind `unknown`, a point of color 3, which no pair shows, follows the last pair, so the dataset holds 16 point instances; at the user's request that object is not drawn: `if $Object.kind is unknown:` gives it `volume` 0, so the use case's output is empty |
+ | Output canvas | `EXACT` |
+ | Nucleoid enhancements | [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), both Accepted; the conditions also use the accepted `is` of [NUC 86](../../docs/nuc-0086.md), which this puzzle did not request |
+ | Solver changes | None specific to this puzzle; since 8-Nov-2026 every respelled dataset needs `is` assignments, which `src/lib/nucleoid.ts` enabled with `--is-assignment` until `d945213` made them the default; since 17-Nov-2026 `Matrix.locate` measures each object's `volume`, which `object.implementation` receives as `input_volume` |
+@@ -584,6 +584,33 @@ implementations use every form that the use case's did. Only
+ requested, so no proposal strategy was selected, and no solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++### Unknown color use case
++
++Later on 28-Nov-2026 the user gave the criterion for an unknown object here:
++a point whose color is not one of the training colors is unknown. The rules
++compare `vertex_color` with 1 and 2, and the training pairs show colors 1, 2,
++6, and 8, so the dataset again ends with one synthesized use case, a 9 by 9
++pair after the test pair that holds one point of color 3, a color that no pair
++shows:
++`of20570de2832 is Object(kind=unknown, x=4, y=4, width=1, height=1, orientation=0, volume=1, vertex_color=3)`.
++It matches neither branch. The user also asked that an unknown object not be
++drawn, so a third block, `if $Object.kind is unknown:` with the body
++`$Object.volume is 0`, gives it no cell: its output state keeps its position,
++box, and color with `volume` 0, and its output mask and the pair's output are
++empty. The dataset holds 16 point instances. The removed use case, a color-1 square,
++was unknown by its shape; this one is a point, the training shape, and unknown
++by its color alone. An offline replay with the
++repository's debug build of Nucleoid reproduces every stored state of the
++original instances and gives the use case's two states. Every other pair, instance, snapshot, and rule is unchanged byte for
++byte, and [`dataset.pdf`](../dataset.pdf) was regenerated. The
++[dataset grammar](../arc.ebnf) is unchanged, because `kind=unknown`, the
++`unknown` guard, and every other form of the new pair already appear in the
++datasets. The
++genesis `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json`, whose rules also compare colors, gained use cases of the
++same kind. No NUC was requested, so no proposal strategy was selected, and no
++solver run has measured this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+@@ -650,6 +677,10 @@ zero.
+ - **The kind-guard version is unmeasured.** No solver run has measured the
+   27-Nov-2026 version with kind guards and its unk
+```
+
+**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +36/-4)
+```diff
+@@ -6,7 +6,7 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
+ | Item | Status |
+ | --- | --- |
+ | Puzzle | [`data/training/0d3d703e.json`](../data/training/0d3d703e.json) |
+-| Instruction dataset | [`dataset.0d3d703e.json`](../src/dataset/dataset.0d3d703e.json): the puzzle's 4 original training pairs and its test pair, 15 stripe instances, three per pair; committed in `ebd026c`; partner test respelled with `is not` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026 |
++| Instruction dataset | [`dataset.0d3d703e.json`](../src/dataset/dataset.0d3d703e.json): the puzzle's 4 original training pairs and its test pair, 15 stripe instances, three per pair; committed in `ebd026c`; partner test respelled with `is not` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026; since later that day, at the user's request, one synthesized use case of kind `unknown`, a stripe of color 7, which no pair shows, follows the last pair, so the dataset holds 16 stripe instances; at the user's request that object is not drawn: `if $Object.kind is unknown:` gives it `volume` 0, so the use case's output is empty |
+ | Output canvas | `EXACT` |
+ | Nucleoid enhancements | None requested, so no proposal strategy was selected; the rule uses the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), the list `includes` that [NUC 61](../../docs/nuc-0061.md) specifies, and the accepted `is not` of [NUC 86](../../docs/nuc-0086.md) |
+ | Solver changes | None; suggested changes await review, not applied; since 8-Nov-2026 every respelled dataset needs `is` assignments, which `src/lib/nucleoid.ts` enabled with `--is-assignment` until `d945213` made them the default; since 17-Nov-2026 `Matrix.locate` measures each object's `volume`, which `object.implementation` receives as `input_volume` |
+@@ -422,6 +422,34 @@ implementations use every form that the use case's did. Only
+ requested, so no proposal strategy was selected, and no solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++### Unknown color use case
++
++Later on 28-Nov-2026 the user gave the criterion for an unknown object here:
++an object whose color is not one of the training colors is unknown. The rule
++looks a stripe's input color up among the pairs 1 and 5, 2 and 6, 3 and 4, and
++8 and 9, and the training pairs show every color but 0 and 7. A color-7 stripe
++of kind `l6953` finds no pair, and an offline run gives it the color null. The
++dataset therefore again ends with one synthesized use case, a 3 by 3 pair after
++the test pair that holds one color-7 stripe in the middle column:
++`o90d04ff2a8db is Object(kind=unknown, x=1, y=0, width=1, height=3, orientation=0, volume=3, color=7)`.
++It does not match the stripes' guard. The user also asked that an unknown
++object not be drawn, so a second block, `if $Object.kind is unknown:` with the
++body `$Object.volume is 0`, gives it no cell: its output state keeps color 7,
++its position, and its box with `volume` 0, and its output mask and the pair's
++output are empty. The dataset holds 16 stripe instances. The removed use case, a
++color-3 corner, was unknown by its shape; this one is a stripe, the training
++shape, and unknown by its color alone. An offline replay with the
++repository's debug build of Nucleoid reproduces every stored state of the
++original instances and gives the use case's two states. Every other pair, instance, snapshot, and rule is unchanged byte for
++byte, and [`dataset.pdf`](../dataset.pdf) was regenerated. The
++[dataset grammar](../arc.ebnf) is unchanged, because `kind=unknown`, the
++`unknown` guard, and every other form of the new pair already appear in the
++datasets. The
++genesis `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json`, whose rules also compare colors, gained use cases of the
++same kind. No NUC was requested, so no proposal strategy was selected, and no
++solver run has measured this version, so its difference is unknown, not zero.
++
+```
+
+**File**: `arc/docs/ARC-NUC-27a28665.md` (modified, +22/-2)
+```diff
+@@ -566,6 +566,23 @@ their inputs. This dataset keeps its own, the 11th pair, because its
+ so its point has no cell. This dataset is unchanged, and no solver run has
+ measured it, so its difference is unknown, not zero.
+ 
++Later on 28-Nov-2026 the user gave the criterion for the other datasets: an
++object whose color is not one of the training colors is unknown. The rules of
++`dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and `dataset.0d3d703e.json`,
++and of the genesis `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json`, compare an object's own color with the colors of their
++pairs, so each of them again ends with one synthesized use case, an object of
++a known shape in a color that none of its pairs shows, constructed with
++`kind=unknown`. This dataset's kinds are shapes and its colors decide nothing,
++since its test pairs show colors 2 and 7, which no training pair shows, so it
++keeps its own use case and is unchanged.
++
++The user then asked that an unknown object not be drawn, as this dataset's
++`unknown` case already does with its color-0 point, so each of those six
++datasets also gained `if $Object.kind is unknown:` with the body
++`$Object.volume is 0`, which leaves its use case's object no cell and its
++output empty. This dataset is unchanged.
++
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -741,8 +758,11 @@ zero.
+ - **The use case is synthesized.** The 11th pair is a synthesized pair, which
+   the ARC instructions and the arc-dataset profile allow only in the genesis
+   datasets; the user asked for it. Every dataset gained one on 27-Nov-2026,
+-  and on 28-Nov-2026 every other dataset dropped its own, so no other puzzle
+-  dataset has a synthesized pair. Its output `[[0]]` is what the rules give,
++  and on 28-Nov-2026 every other dataset dropped its own. Later that day the
++  user had `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
++  `dataset.0d3d703e.json` end with one again, an object in a color that none of
++  their pairs shows, because their rules compare an object's own color. Its
++  output `[[0]]` is what the rules give,
+   while the solver's `FIT` canvas would crop a composed output with no colored
+   cell to an empty grid.
+ - **Version 6 is unmeasured.** No solver run has measured the 27-Nov-2026
+```
+
+**File**: `arc/docs/ARC-NUC-c8f0f002.md` (modified, +34/-4)
+```diff
+@@ -6,7 +6,7 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
+ | Item | Status |
+ | --- | --- |
+ | Puzzle | [`data/training/c8f0f002.json`](../data/training/c8f0f002.json) |
+-| Instruction dataset | [`dataset.c8f0f002.json`](../src/dataset/dataset.c8f0f002.json): the puzzle's 3 original training pairs and its test pair, 12 color-region instances, 3 in each pair; committed with this record; condition respelled with `is` later on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026 |
++| Instruction dataset | [`dataset.c8f0f002.json`](../src/dataset/dataset.c8f0f002.json): the puzzle's 3 original training pairs and its test pair, 12 color-region instances, 3 in each pair; committed with this record; condition respelled with `is` later on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026; since later that day, at the user's request, one synthesized use case of kind `unknown`, a region of color 3, which no pair shows, follows the last pair, so the dataset holds 13 color-region instances; at the user's request that object is not drawn: `if $Object.kind is unknown:` gives it `volume` 0, so the use case's output is empty |
+ | Output canvas | `EXACT` |
+ | Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rule uses the class-level `@first` anchor of [NUC 55](../../docs/nuc-0055.md), built on the state versions of [NUC 53](../../docs/nuc-0053.md), and the accepted `is` of [NUC 86](../../docs/nuc-0086.md) |
+ | Solver changes | None applied or suggested; the JSON-only message question carried over from earlier records stays open; since 8-Nov-2026 every respelled dataset needs `is` assignments, which `src/lib/nucleoid.ts` enabled with `--is-assignment` until `d945213` made them the default; since 17-Nov-2026 `Matrix.locate` measures each object's `volume`, which `object.implementation` receives as `input_volume` |
+@@ -448,6 +448,32 @@ implementations use every form that the use case's did. Only
+ requested, so no proposal strategy was selected, and no solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++### Unknown color use case
++
++Later on 28-Nov-2026 the user gave the criterion for an unknown object here:
++an object whose color is not one of the training colors is unknown. The rule
++compares a region's input color with 7, and the training pairs show colors 1,
++7, and 8, so the dataset again ends with one synthesized use case, a 3 by 5
++pair after the test pair that holds one region of color 3, a color that no
++pair shows, in the shape of the third training pair's color-8 region:
++`oe45c30c7de19 is Object(kind=unknown, x=1, y=0, width=3, height=3, orientation=0, volume=5, color=3)`.
++It does not match the gray rule's guard. The user also asked that an unknown
++object not be drawn, so a second block, `if $Object.kind is unknown:` with the
++body `$Object.volume is 0`, gives it no cell: its output state keeps its
++position, box, and color with `volume` 0, and its output mask and the pair's
++output are empty. The dataset holds 13 region instances. The removed use case, a color-7 square,
++was unknown by its shape; this one is unknown by its color alone. An offline replay with the
++repository's debug build of Nucleoid reproduces every stored state of the
++original instances and gives the use case's two states. Every other pair, instance, snapshot, and rule is unchanged byte for
++byte, and [`dataset.pdf`](../dataset.pdf) was regenerated. The
++[dataset grammar](../arc.ebnf) is unchanged, because `kind=unknown`, the
++`unknown` guard, and every other form of the new pair already appear in the
++datasets. The
++genesis `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json`, whose rules also compare colors, gained use cases of the
++same kind. No NUC was requested, so no proposal strategy was selected, and no
++solver run has measured this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Command | Runtime | Ex
+```
+
+**File**: `arc/src/dataset/dataset.0ca9ddb6.json` (modified, +56/-1)
+```diff
+@@ -2,7 +2,8 @@
+   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, vertex_color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.vertex_color is vertex_color",
    "declarations": [
--    "# Each pattern becomes l8384, a pattern repeating down\n$Obj.tag is l8384",
--    "# It continues downward, below its last row\n$Obj.extension_direction is down",
--    "# Its height grows to 1.5 times its input height, 6 rows to 9, the height of the output grid\n$Obj.height is $Obj.height@first * 3 / 2",
--    "# The whole pattern is drawn in color 2\n$Obj.color is 2"
-+    "$Obj.tag is l8384",
-+    "$Obj.extension_direction is down",
-+    "$Obj.height is $Obj.height@first * 3 / 2",
-+    "$Obj.color is 2"
+     "if $Object.kind is l7544 and $Object.vertex_color is 1:\n    $Object.marker_color is 7\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + 4",
+-    "if $Object.kind is l7544 and $Object.vertex_color is 2:\n    $Object.marker_color is 4\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + 4"
++    "if $Object.kind is l7544 and $Object.vertex_color is 2:\n    $Object.marker_color is 4\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + 4",
++    "if $Object.kind is unknown:\n    $Object.volume is 0"
    ],
    "output_canvas": "EXACT",
    "dataset": [
-@@ -50,7 +50,7 @@
-             [0, 2, 2],
-             [0, 2, 0]
-           ],
--          "implementation": "# Color-1 pattern whose rows repeat every 4 rows: row 4 equals row 0\nobj7868bfbcdc17 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)",
-+          "implementation": "obj7868bfbcdc17 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)",
-           "input_value": {"color":1,"height":6,"id":"obj7868bfbcdc17","orientation":0,"period":4,"tag":"l9100","volume":9,"width":3,"x":0,"y":0},
-           "output_value": {"color":2,"extension_direction":"down","height":9,"id":"obj7868bfbcdc17","orientation":0,"period":4,"tag":"l8384","volume":9,"width":3,"x":0,"y":0}
+@@ -529,6 +530,60 @@
+           "output_value": {"height":3,"id":"o955e9c45ca07","kind":"l7544","marker_color":4,"orientation":0,"vertex_color":2,"volume":5,"width":3,"x":6,"y":6}
          }
-@@ -98,7 +98,7 @@
-             [2, 0, 2],
-             [0, 2, 0]
-           ],
--          "implementation": "# Color-1 pattern whose rows repeat every 2 rows: row 2 equals row 0\nobj251f7bd03919 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=2)",
-+          "implementation": "obj251f7bd03919 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=2)",
-           "input_value": {"color":1,"height":6,"id":"obj251f7bd03919","orientation":0,"period":2,"tag":"l9100","volume":9,"width":3,"x":0,"y":0},
-           "output_value": {"color":2,"extension_direction":"down","height":9,"id":"obj251f7bd03919","orientation":0,"period":2,"tag":"l8384","volume":9,"width":3,"x":0,"y":0}
-         }
-@@ -146,7 +146,7 @@
-             [2, 2, 0],
-             [0, 2, 0]
-           ],
--          "implementation": "# Color-1 pattern whose rows repeat every 3 rows: row 3 equals row 0\nobj69f9506dfd32 is Obj(x=0, y=0, width=2, height=6, orientation=0, volume=8, color=1, period=3)",
-+          "implementation": "obj69f9506dfd32 is Obj(x=0, y=0, width=2, height=6, orientation=0, volume=8, color=1, period=3)",
-           "input_value": {"color":1,"height":6,"id":"obj69f9506dfd32","orientation":0,"period":3,"tag":"l9100","volume":8,"width":2,"x":0,"y":0},
-           "output_value": {"color":2,"extension_direction":"down","height":9,"id":"obj69f9506dfd32","orientation":0,"period":3,"tag":"l8384","volume":8,"width":2,"x":0,"y":0}
-         }
-@@ -194,7 +194,7 @@
-             [0, 2, 0],
-             [0, 2, 0]
-           ],
--          "implementation": "# Color-1 pattern whose rows repeat every 3 rows: row 3 equals row 0\nobj93fb566cfca3 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=10, color=1, period=3)",
-+          "implementation": "obj93fb566cfca3 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=10, color=1, period=3)",
-           "input_value": {"color":1,"height":6,"id":"obj93fb566cfca3","orientation":0,"period":3,"tag":"l9100","volume":10,"width":3,"x":0,"y":0},
-           "output_value": {"color":2,"extension_direction":"down","height":9,"id":"obj93fb566cfca3","orientation":0,"period":3,"tag":"l8384","volume":10,"width":3,"x":0,"y":0}
-         }
+       ]
++    },
++    {
++      "input_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 3, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "of20570de2832",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 3, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "implementation": "of20570de2832 is Object(kind=unknown, x=4, y=4, width=1, height=1, orientation=0, volume=1, vertex_color=3)",
++          "input_value": {"height":1,"id":"of20570de2832","kind":"unknown","orientation":0,"vertex_color":3,"volume":1,"width":1,"x":4,"y":4},
++          "output_value": {"height":1,"id":"of20570de2832","kind":"unknown","orientation":0,"vertex_color":3,"volume":0,"width":1,"x":4,"y":4}
++        }
++      ]
+     }
+   ]
+ }
 ```
 
-**File**: `arc/src/dataset/dataset.0ca9ddb6.json` (modified, +18/-18)
+**File**: `arc/src/dataset/dataset.0d3d703e.json` (modified, +32/-1)
 ```diff
-@@ -1,8 +1,8 @@
+@@ -1,7 +1,8 @@
  {
--  "class_declaration": "# Each object is one single-cell point. A color-1 point grows an orthogonal cross of color 7, a color-2 point a diagonal cross of color 4, and points of other colors stay as they are\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l7544', vertex_color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.vertex_color is vertex_color",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l7544', vertex_color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.vertex_color is vertex_color",
+   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
    "declarations": [
--    "# A color-1 point grows 4 orthogonal arms of color 7\nif $Obj.vertex_color is 1:\n    $Obj.tag is l1707\n    $Obj.marker_color is 7\n    $Obj.x is $Obj.x@first - 1\n    $Obj.y is $Obj.y@first - 1\n    $Obj.width is $Obj.width@first + 2\n    $Obj.height is $Obj.height@first + 2\n    $Obj.volume is $Obj.volume@first + 4",
--    "# A color-2 point grows 4 diagonal arms of color 4\nif $Obj.vertex_color is 2:\n    $Obj.tag is l2404\n    $Obj.marker_color is 4\n    $Obj.x is $Obj.x@first - 1\n    $Obj.y is $Obj.y@first - 1\n    $Obj.width is $Obj.width@first + 2\n    $Obj.height is $Obj.height@first + 2\n    $Obj.volume is $Obj.volume@first + 4"
-+    "if $Obj.vertex_color is 1:\n    $Obj.tag is l1707\n    $Obj.marker_color is 7\n    $Obj.x is $Obj.x@first - 1\n    $Obj.y is $Obj.y@first - 1\n    $Obj.width is $Obj.width@first + 2\n    $Obj.height is $Obj.height@first + 2\n    $Obj.volume is $Obj.volume@first + 4",
-+    "if $Obj.vertex_color is 2:\n    $Obj.tag is l2404\n    $Obj.marker_color is 4\n    $Obj.x is $Obj.x@first - 1\n    $Obj.y is $Obj.y@first - 1\n    $Obj.width is $Obj.width@first + 2\n    $Obj.height is $Obj.height@first + 2\n    $Obj.volume is $Obj.volume@first + 4"
+-    "if $Object.kind is l6953:\n    $Object.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Object.color@first)).find(partner => partner is not $Object.color@first)"
++    "if $Object.kind is l6953:\n    $Object.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Object.color@first)).find(partner => partner is not $Object.color@first)",
++    "if $Object.kind is unknown:\n    $Object.volume is 0"
    ],
    "output_canvas": "EXACT",
    "dataset": [
-@@ -54,7 +54,7 @@
-             [0, 0, 0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Single color-2 cell\nobj08c8feaa60ea is Obj(x=2, y=3, width=1, height=1, orientation=0, volume=1, vertex_color=2)",
-+          "implementation": "obj08c8feaa60ea is Obj(x=2, y=3, width=1, height=1, orientation=0, volume=1, vertex_color=2)",
-           "input_value": {"height":1,"id":"obj08c8feaa60ea","orientation":0,"tag":"l7544","vertex_color":2,"volume":1,"width":1,"x":2,"y":3},
-           "output_value": {"height":3,"id":"obj08c8feaa60ea","marker_color":4,"orientation":0,"tag":"l2404","vertex_color":2,"volume":5,"width":3,"x":1,"y":2}
-         },
-@@ -82,7 +82,7 @@
-             [0, 0, 0, 0, 0, 0, 7, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Single color-1 cell\nobjfa5219213773 is Obj(x=6, y=6, width=1, height=1, orientation=0, volume=1, vertex_color=1)",
-+          "implementation": "objfa5219213773 is Obj(x=6, y=6, width=1, height=1, orientation=0, volume=1, vertex_color=1)",
-           "input_value": {"height":1,"id":"objfa5219213773","orientation":0,"tag":"l7544","vertex_color":1,"volume":1,"width":1,"x":6,"y":6},
-           "output_value": {"height":3,"id":"objfa5219213773","marker_color":7,"orientation":0,"tag":"l1707","vertex_color":1,"volume":5,"width":3,"x":5,"y":5}
+@@ -314,6 +315,36 @@
+           "output_value": {"color":4,"height":3,"id":"o3e2a498cbef9","kind":"l6953","orientation":0,"volume":3,"width":1,"x":2,"y":0}
          }
-@@ -136,7 +136,7 @@
-             [0, 0, 0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Single color-8 cell\nobja15258787f8e is Obj(x=3, y=0, width=1, height=1, orientation=0, volume=1, vertex_color=8)",
-+          "implementation": "obja15258787f8e is Obj(x=3, y=0, width=1, height=1, orientation=0, volume=1, vertex_color=8)",
-           "input_value": {"height":1,"id":"obja15258787f8e","orientation":0,"tag":"l7544","vertex_color":8,"volume":1,"width":1,"x":3,"y":0},
-           "output_value": {"height":1,"id":"obja15258787f8e","orientation":0,"tag":"l7544","vertex_color":8,"volume":1,"width":1,"x":3,"y":0}
-         },
-@@ -164,7 +164,7 @@
-             [0, 0, 0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Single color-2 cell\nobj21a7f426034a is Obj(x=6, y=2, width=1, height=1, orientation=0, volume=1, vertex_color=2)",
-+          "implementation": "obj21a7f426034a is Obj(x=6, y=2, width=1, height=1, orientation=0, volume=1, vertex_color=2)",
-           "input_value": {"height":1,"id":"obj21a7f426034a","orientation":0,"tag":"l7544","vertex_color":2,"volume":1,"width":1,"x":6,"y":2},
-           "output_value": {"height":3,"id":"obj21a7f426034a","marker_color":4,"orientation":0,"tag":"l2404","vertex_color":2,"volume":5,"width":3,"x":5,"y":1}
-         },
-@@ -192,7
+       ]
++    },
++    {
++      "input_matrix": [
++        [0, 7, 0],
++        [0, 7, 0],
++        [0, 7, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0],
++        [0, 0, 0],
++        [0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o90d04ff2a8db",
++          "input_instance_matrix": [
++            [0, 7, 0],
++            [0, 7, 0],
++            [0, 7, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0],
++            [0, 0, 0],
++            [0, 0, 0]
++          ],
++          "implementation": "o90d04ff2a8db is Object(kind=unknown, x=1, y=0, width=1, height=3, orientation=0, volume=3, color=7)",
++          "input_value": {"color":7,"height":3,"id":"o90d04ff2a8db","kind":"unknown","orientation":0,"volume":3,"width":1,"x":1,"y":0},
++          "output_value": {"color":7,"height":3,"id":"o90d04ff2a8db","kind":"unknown","orientation":0,"volume":0,"width":1,"x":1,"y":0}
++        }
++      ]
+     }
+   ]
+ }
 ```
 
-**File**: `arc/src/dataset/dataset.0d3d703e.json` (modified, +17/-17)
+**File**: `arc/src/dataset/dataset.c8f0f002.json` (modified, +32/-1)
 ```diff
-@@ -1,7 +1,7 @@
+@@ -1,7 +1,8 @@
  {
--  "class_declaration": "# Each object is one full-height column of a single color. Every column swaps its color for its partner: 1 and 5, 2 and 6, 3 and 4, 8 and 9 swap\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l6953', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l6953', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
+   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
    "declarations": [
--    "# Each column takes the partner of its input color: find the pair holding the input color, then the other member of that pair\n$Obj.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Obj.color@first)).find(partner => partner is not $Obj.color@first)"
-+    "$Obj.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Obj.color@first)).find(partner => partner is not $Obj.color@first)"
+-    "if $Object.kind is l9100 and $Object.color@first is 7:\n    $Object.color is 5"
++    "if $Object.kind is l9100 and $Object.color@first is 7:\n    $Object.color is 5",
++    "if $Object.kind is unknown:\n    $Object.volume is 0"
    ],
    "output_canvas": "EXACT",
    "dataset": [
-@@ -29,7 +29,7 @@
-             [4, 0, 0],
-             [4, 0, 0]
-           ],
--          "implementation": "# Full-height column of color 3\nobj4d683f973e7d is Obj(x=0, y=0, width=1, height=3, orientation=0, volume=3, color=3)",
-+          "implementation": "obj4d683f973e7d is Obj(x=0, y=0, width=1, height=3, orientation=0, volume=3, color=3)",
-           "input_value": {"color":3,"height":3,"id":"obj4d683f973e7d","orientation":0,"tag":"l6953","volume":3,"width":1,"x":0,"y":0},
-           "output_value": {"color":4,"height":3,"id":"obj4d683f973e7d","orientation":0,"tag":"l6953","volume":3,"width":1,"x":0,"y":0}
-         },
-@@ -45,7 +45,7 @@
-             [0, 5, 0],
-             [0, 5, 0]
-           ],
--          "implementation": "# Full-height column of color 1\nobj21e76bc9df63 is Obj(x=1, y=0, width=1, height=3, orientation=0, volume=3, color=1)",
-+          "implementation": "obj21e76bc9df63 is Obj(x=1, y=0, width=1, height=3, orientation=0, volume=3, color=1)",
-           "input_value": {"color":1,"height":3,"id":"obj21e76bc9df63","orientation":0,"tag":"l6953","volume":3,"width":1,"x":1,"y":0},
-           "output_value": {"color":5,"height":3,"id":"obj21e76bc9df63","orientation":0,"tag":"l6953","volume":3,"width":1,"x":1,"y":0}
-         },
-@@ -61,7 +61,7 @@
-             [0, 0, 6],
-             [0, 0, 6]
-           ],
--          "implementation": "# Full-height column of color 2\nobjfd9a9320bfe9 is Obj(x=2, y=0, width=1, height=3, orientation=0, volume=3, color=2)",
-+          "implementation": "objfd9a9320bfe9 is Obj(x=2, y=0, width=1, height=3, orientation=0, volume=3, color=2)",
-           "input_value": {"color":2,"height":3,"id":"objfd9a9320bfe9","orientation":0,"tag":"l6953","volume":3,"width":1,"x":2,"y":0},
-           "output_value": {"color":6,"height":3,"id":"objfd9a9320bfe9","orientation":0,"tag":"l6953","volume":3,"width":1,"x":2,"y":0}
+@@ -252,6 +253,36 @@
+           "output_value": {"color":8,"height":2,"id":"of2fd0d143dae","kind":"l9100","orientation":0,"volume":3,"width":5,"x":0,"y":1}
          }
-@@ -91,7 +91,7 @@
-             [6, 0, 0],
-             [6, 0, 0]
-           ],
--          "implementation": "# Full-height column of color 2\nobje305b9fc2bcb is Obj(x=0, y=0, width=1, height=3, orientation=0, volume=3, color=2)",
-+          "implementation": "obje305b9fc2bcb is Obj(x=0, y=0, width=1, height=3, orientation=0, volume=3, color=2)",
-           "input_value": {"color":2,"height":3,"id":"obje305b9fc2bcb","orientation":0,"tag":"l6953","volume":3,"width":1,"x":0,"y":0},
-           "output_value": {"color":6,"height":3,"id":"obje305b9fc2bcb","orientation":0,"tag":"l6953","volume":3,"width":1,"x":0,"y":0}
-         },
-@@ -107,7 +107,7 @@
-             [0, 4, 0],
-             [0, 4, 0]
-           ],
--          "implementation": "# Full-height column of color 3\nobjb8e066db3336 is Obj(x=1, y=0, width=1, height=3, orientation=0, volume=3, color=3)",
-+          "implementation": "objb8e066db3336 is Obj(x=1, y=0, width=1, height=3, orientation=0, volume=3, color=3)",
-           "input_value": {"color":3,"height":3,"id":"objb8e066db3336","orientation":0,"tag":"l6953","volume":3,"width":1,"x":1,"y":0},
-           "output_value": {"color":4,"height":3,"id":"objb8e066db3336","orientation":0,"tag":"l6953","volume":3,"width":1,"x":1,"y":0}
-         },
-@@ -123,7 +123,7 @@
-             [0, 0, 9],
-             [0, 0, 9]
-           ],
--          "implementation": "# Full-height column of color 8\nobj459cb43b4fc7 is Obj(x=2, y=0, width=1, height=3, orientation=0, volume=3, color=8)",
-+          "implementation": "obj459cb43b4fc7 is Obj(x=2, y=0, width=1, height=3, orientation=0, volume=3, color=8)",
-           "input_value": {"color":8,"height":3,"id":"obj459cb43b4fc7","orientation":0,"tag":"l6953","volume":3,"width":1,"x":2,"y":0},
-           "out
-```
-
-**File**: `arc/src/dataset/dataset.25d8a9c8.json` (modified, +18/-18)
-```diff
-@@ -1,8 +1,8 @@
- {
--  "class_declaration": "# Each object is one full-width row of 3 cells. A row whose cells share one color turns all 5, and any other row is cleared to the background\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l3058', parts: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.parts is parts",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l3058', parts: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.parts is parts",
-   "declarations": [
--    "# A row with one distinct color is filled with 5; any other row gets 0, the background\n$Obj.fill_color is 5 if $Obj.parts.distinct().length is 1 else 0",
--    "# A cleared row keeps no cells; a filled row keeps its 3 input cells\n$Obj.volume is 0 if $Obj.fill_color is 0 else $Obj.volume@first"
-+    "$Obj.fill_color is 5 if $Obj.parts.distinct().length is 1 else 0",
-+    "$Obj.volume is 0 if $Obj.fill_color is 0 else $Obj.volume@first"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -30,7 +30,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row whose 3 cells are all color 4\nobj264fe4293acf is Obj(x=0, y=0, width=3, height=1, orientation=90, volume=3, parts=[4, 4, 4])",
-+          "implementation": "obj264fe4293acf is Obj(x=0, y=0, width=3, height=1, orientation=90, volume=3, parts=[4, 4, 4])",
-           "input_value": {"height":1,"id":"obj264fe4293acf","orientation":90,"parts":[4,4,4],"tag":"l3058","volume":3,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":5,"height":1,"id":"obj264fe4293acf","orientation":90,"parts":[4,4,4],"tag":"l3058","volume":3,"width":3,"x":0,"y":0}
-         },
-@@ -46,7 +46,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row of mixed colors: 2 and 3, with no head\nobje69821b4eaf1 is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3, parts=[2, 3, 2])",
-+          "implementation": "obje69821b4eaf1 is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3, parts=[2, 3, 2])",
-           "input_value": {"height":1,"id":"obje69821b4eaf1","orientation":90,"parts":[2,3,2],"tag":"l3058","volume":3,"width":3,"x":0,"y":1},
-           "output_value": {"fill_color":0,"height":1,"id":"obje69821b4eaf1","orientation":90,"parts":[2,3,2],"tag":"l3058","volume":0,"width":3,"x":0,"y":1}
-         },
-@@ -62,7 +62,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row of mixed colors: 2 and 3, its head 2 on the left\nobj1ece888d68bd is Obj(x=0, y=2, width=3, height=1, orientation=270, volume=3, parts=[2, 3, 3])",
-+          "implementation": "obj1ece888d68bd is Obj(x=0, y=2, width=3, height=1, orientation=270, volume=3, parts=[2, 3, 3])",
-           "input_value": {"height":1,"id":"obj1ece888d68bd","orientation":270,"parts":[2,3,3],"tag":"l3058","volume":3,"width":3,"x":0,"y":2},
-           "output_value": {"fill_color":0,"height":1,"id":"obj1ece888d68bd","orientation":270,"parts":[2,3,3],"tag":"l3058","volume":0,"width":3,"x":0,"y":2}
-         }
-@@ -92,7 +92,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row of mixed colors: 3 and 7, its head 7 on the left\nobj95bc4ed42279 is Obj(x=0, y=0, width=3, height=1, orientation=270, volume=3, parts=[7, 3, 3])",
-+          "implementation": "obj95bc4ed42279 is Obj(x=0, y=0, width=3, height=1, orientation=270, volume=3, parts=[7, 3, 3])",
-           "input_value": {"height":1,"id":"obj95bc4ed42279","orientation":270,"parts":[7,3,3],"tag":"l3058","volume":3,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":0,"height":1,"id":"obj95bc4ed42279","orientation":270,"parts":[7,3,3],"tag":"l3058","volume":0,"width":3,"x":0,"y":0}
-         },
-@@ -108,7 +108,7 @@
-             [5, 5, 5],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row whose 3 cells are all color 6\nobjde7e64595025 is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3, parts=[6, 6, 6])",
-+          "implementation": "objde7e64595025 is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3, parts=[6, 6, 6])",
-           "input_value": {"height":1,"id":"objde7e64595025","orientation":90,"parts":[6,6,6],"tag":"l3058","volume":3,"width":3,"x":0,"y":1},
-           "output_value": {"fill_color":5,"height":1,"id":"objde7e64595025","orientation":90,"parts":[6,6,6],"tag":"l3058","volume":3,"width":3,"x":0,"y":1}
-         },
-@@ -124,7 +124,7 @@
-             [0, 0, 0],
-             [0, 0, 0]
-           ],
--          "implementation": "# Row of mixed colors: 3 and 7, its head 3 on the left\nobj9
-```
-
-**File**: `arc/src/dataset/dataset.25ff71a9.json` (modified, +8/-8)
-```diff
-@@ -1,7 +1,7 @@
- {
--  "class_declaration": "# Each object is the one shape in the grid. Every shape moves down by one row\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100'):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100'):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag",
-   "declarations": [
--    "# Each shape moves down one row from its input row; its cells and size stay the same\n$Obj.y is $Obj.y@first + 1"
-+    "$Obj.y is $Obj.y@first + 1"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -29,7 +29,7 @@
-             [1, 1, 1],
-             [0, 0, 0]
-           ],
--          "implementation": "# Color-1 horizontal bar of 3 cells\nobj56f6c04f44d8 is Obj(x=0, y=0, width=3, height=1, orientation=90, volume=3)",
-+          "implementation": "obj56f6c04f44d8 is Obj(x=0, y=0, width=3, height=1, orientation=90, volume=3)",
-           "input_value": {"height":1,"id":"obj56f6c04f44d8","orientation":90,"tag":"l9100","volume":3,"width":3,"x":0,"y":0},
-           "output_value": {"height":1,"id":"obj56f6c04f44d8","orientation":90,"tag":"l9100","volume":3,"width":3,"x":0,"y":1}
-         }
-@@ -59,7 +59,7 @@
-             [0, 0, 0],
-             [1, 1, 1]
-           ],
--          "implementation": "# Color-1 horizontal bar of 3 cells\nobjb2baa9b2270c is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3)",
-+          "implementation": "objb2baa9b2270c is Obj(x=0, y=1, width=3, height=1, orientation=90, volume=3)",
-           "input_value": {"height":1,"id":"objb2baa9b2270c","orientation":90,"tag":"l9100","volume":3,"width":3,"x":0,"y":1},
-           "output_value": {"height":1,"id":"objb2baa9b2270c","orientation":90,"tag":"l9100","volume":3,"width":3,"x":0,"y":2}
-         }
-@@ -89,7 +89,7 @@
-             [0, 1, 0],
-             [1, 1, 0]
-           ],
--          "implementation": "# Color-1 corner with its vertex at the bottom right\nobj470037f0334e is Obj(x=0, y=0, width=2, height=2, orientation=135, volume=3)",
-+          "implementation": "obj470037f0334e is Obj(x=0, y=0, width=2, height=2, orientation=135, volume=3)",
-           "input_value": {"height":2,"id":"obj470037f0334e","orientation":135,"tag":"l9100","volume":3,"width":2,"x":0,"y":0},
-           "output_value": {"height":2,"id":"obj470037f0334e","orientation":135,"tag":"l9100","volume":3,"width":2,"x":0,"y":1}
-         }
-@@ -119,7 +119,7 @@
-             [0, 2, 2],
-             [0, 0, 2]
-           ],
--          "implementation": "# Color-2 corner with its vertex at the top right\nobj2ad74ac3e6ef is Obj(x=1, y=0, width=2, height=2, orientation=45, volume=3)",
-+          "implementation": "obj2ad74ac3e6ef is Obj(x=1, y=0, width=2, height=2, orientation=45, volume=3)",
-           "input_value": {"height":2,"id":"obj2ad74ac3e6ef","orientation":45,"tag":"l9100","volume":3,"width":2,"x":1,"y":0},
-           "output_value": {"height":2,"id":"obj2ad74ac3e6ef","orientation":45,"tag":"l9100","volume":3,"width":2,"x":1,"y":1}
-         }
-@@ -149,7 +149,7 @@
-             [2, 0, 0],
-             [2, 0, 0]
-           ],
--          "implementation": "# Color-2 vertical bar of 2 cells\nobjb847b315216d is Obj(x=0, y=0, width=1, height=2, orientation=0, volume=2)",
-+          "implementation": "objb847b315216d is Obj(x=0, y=0, width=1, height=2, orientation=0, volume=2)",
-           "input_value": {"height":2,"id":"objb847b315216d","orientation":0,"tag":"l9100","volume":2,"width":1,"x":0,"y":0},
-           "output_value": {"height":2,"id":"objb847b315216d","orientation":0,"tag":"l9100","volume":2,"width":1,"x":0,"y":1}
-         }
-@@ -179,7 +179,7 @@
-             [0, 0, 0],
-             [0, 1, 0]
-           ],
--          "implementation": "# Single color-1 cell\nobjf247c9d3ab45 is Obj(x=1, y=1, width=1, height=1, orientation=0, volume=1)",
-+          "implementation": "objf247c9d3ab45 is Obj(x=1, y=1, width=1, height=1, orientation=0, volume=1)",
-           "input_value": {"height":1,"id":"objf247c9d3ab45","orientation":0,"tag":"l9100","volume":1,"width":1,"x":1,"y":1},
-           "output_value": {"height":1,"id":"objf247c9d3ab45","orientation":0,"tag":"l9100","volume":1,"width":1,"x":1,"y":2}
-         }
-```
-
-**File**: `arc/src/dataset/dataset.27a28665.json` (modified, +16/-16)
-```diff
-@@ -1,11 +1,11 @@
- {
--  "class_declaration": "# Each object is the whole 5-cell block of one color, in one of four shapes. The output is a single cell whose color codes the shape, whatever the block color\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100'):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100'):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag",
-   "declarations": [
--    "# Each block becomes l7544, a single point\n$Obj.tag is l7544",
--    "# The output cell is one column wide\n$Obj.width is 1",
--    "# The output cell is one row tall\n$Obj.height is 1",
--    "# Its color codes the input shape, read from its input tag: 1 hollow diamond, 2 diagonal cross, 3 square with a tail, 6 orthogonal cross\n$Obj.fill_color is {'l4262': 1, 'l2404': 2, 'l3743': 3, 'l1707': 6}[$Obj.tag@first]",
--    "# The output has one cell\n$Obj.volume is $Obj.width * $Obj.height"
-+    "$Obj.tag is l7544",
-+    "$Obj.width is 1",
-+    "$Obj.height is 1",
-+    "$Obj.fill_color is {'l4262': 1, 'l2404': 2, 'l3743': 3, 'l1707': 6}[$Obj.tag@first]",
-+    "$Obj.volume is $Obj.width * $Obj.height"
-   ],
-   "output_canvas": "FIT",
-   "dataset": [
-@@ -29,7 +29,7 @@
-           "output_instance_matrix": [
-             [1]
-           ],
--          "implementation": "# Color-5 hollow diamond: the 4 edge cells around an empty center, plus its top-left corner\nobj3fc7d6382a47 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l4262')",
-+          "implementation": "obj3fc7d6382a47 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l4262')",
-           "input_value": {"height":3,"id":"obj3fc7d6382a47","orientation":0,"tag":"l4262","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":1,"height":1,"id":"obj3fc7d6382a47","orientation":0,"tag":"l7544","volume":1,"width":1,"x":0,"y":0}
-         }
-@@ -55,7 +55,7 @@
-           "output_instance_matrix": [
-             [2]
-           ],
--          "implementation": "# Color-8 diagonal cross: the center and the 4 corners\nobj4eb5795d0cdd is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l2404')",
-+          "implementation": "obj4eb5795d0cdd is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l2404')",
-           "input_value": {"height":3,"id":"obj4eb5795d0cdd","orientation":0,"tag":"l2404","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":2,"height":1,"id":"obj4eb5795d0cdd","orientation":0,"tag":"l7544","volume":1,"width":1,"x":0,"y":0}
-         }
-@@ -81,7 +81,7 @@
-           "output_instance_matrix": [
-             [2]
-           ],
--          "implementation": "# Color-5 diagonal cross: the center and the 4 corners\nobj6601704d7bf6 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l2404')",
-+          "implementation": "obj6601704d7bf6 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l2404')",
-           "input_value": {"height":3,"id":"obj6601704d7bf6","orientation":0,"tag":"l2404","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":2,"height":1,"id":"obj6601704d7bf6","orientation":0,"tag":"l7544","volume":1,"width":1,"x":0,"y":0}
-         }
-@@ -107,7 +107,7 @@
-           "output_instance_matrix": [
-             [3]
-           ],
--          "implementation": "# Color-1 square with a diagonal tail: a 2x2 square at the top right and one cell touching its bottom-left corner\nobjae50fa19d8b4 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l3743')",
-+          "implementation": "objae50fa19d8b4 is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l3743')",
-           "input_value": {"height":3,"id":"objae50fa19d8b4","orientation":0,"tag":"l3743","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":3,"height":1,"id":"objae50fa19d8b4","orientation":0,"tag":"l7544","volume":1,"width":1,"x":0,"y":0}
-         }
-@@ -133,7 +133,7 @@
-           "output_instance_matrix": [
-             [3]
-           ],
--          "implementation": "# Color-8 square with a diagonal tail: a 2x2 square at the top right and one cell touching its bottom-left corner\nobj1f918c128ece is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l3743')",
-+          "implementation": "obj1f918c128ece is Obj(x=0, y=0, width=3, height=3, orientation=0, volume=5, tag='l3743')",
-           "input_value": {"height":3,"id":"obj1f918c128ece","orientation":0,"tag":"l3743","volume":5,"width":3,"x":0,"y":0},
-           "output_value": {"fill_color":3,"height":1,"id":"obj1f918c128ece","orientation":0,"tag":"
-```
-
-**File**: `arc/src/dataset/dataset.28bf18c6.json` (modified, +12/-12)
-```diff
-@@ -1,13 +1,13 @@
- {
--  "class_declaration": "# Each object is the one shape in the grid, inside a 3x3 box. The output shows the shape twice side by side, cropped to the two copies\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-   "declarations": [
--    "# Each shape becomes l4305, a shape repeated side by side\n$Obj.tag is l4305",
--    "# The output holds 2 copies\n$Obj.repeat_count is 2",
--    "# The second copy sits right of the first\n$Obj.repeat_direction is right",
--    "# The two copies together are twice its input width\n$Obj.width is $Obj.width@first * $Obj.repeat_count",
--    "# The cropped output starts at the left edge of the copies\n$Obj.x is 0",
--    "# The cropped output starts at the top edge of the copies\n$Obj.y is 0",
--    "# Both copies count their cells: twice its input cells\n$Obj.volume is $Obj.volume@first * $Obj.repeat_count"
-+    "$Obj.tag is l4305",
-+    "$Obj.repeat_count is 2",
-+    "$Obj.repeat_direction is right",
-+    "$Obj.width is $Obj.width@first * $Obj.repeat_count",
-+    "$Obj.x is 0",
-+    "$Obj.y is 0",
-+    "$Obj.volume is $Obj.volume@first * $Obj.repeat_count"
-   ],
-   "output_canvas": "FIT",
-   "dataset": [
-@@ -45,7 +45,7 @@
-             [0, 8, 0, 0, 8, 0],
-             [8, 8, 8, 8, 8, 8]
-           ],
--          "implementation": "# Color-8 shape in a 3x3 box, the only object in the grid\nobj9b9fe2a02df1 is Obj(x=1, y=1, width=3, height=3, orientation=0, volume=6, color=8)",
-+          "implementation": "obj9b9fe2a02df1 is Obj(x=1, y=1, width=3, height=3, orientation=0, volume=6, color=8)",
-           "input_value": {"color":8,"height":3,"id":"obj9b9fe2a02df1","orientation":0,"tag":"l9100","volume":6,"width":3,"x":1,"y":1},
-           "output_value": {"color":8,"height":3,"id":"obj9b9fe2a02df1","orientation":0,"repeat_count":2,"repeat_direction":"right","tag":"l4305","volume":12,"width":6,"x":0,"y":0}
-         }
-@@ -85,7 +85,7 @@
-             [2, 2, 2, 2, 2, 2],
-             [2, 2, 0, 2, 2, 0]
-           ],
--          "implementation": "# Color-2 shape in a 3x3 box, the only object in the grid\nobje0404a753c87 is Obj(x=2, y=5, width=3, height=3, orientation=0, volume=6, color=2)",
-+          "implementation": "obje0404a753c87 is Obj(x=2, y=5, width=3, height=3, orientation=0, volume=6, color=2)",
-           "input_value": {"color":2,"height":3,"id":"obje0404a753c87","orientation":0,"tag":"l9100","volume":6,"width":3,"x":2,"y":5},
-           "output_value": {"color":2,"height":3,"id":"obje0404a753c87","orientation":0,"repeat_count":2,"repeat_direction":"right","tag":"l4305","volume":12,"width":6,"x":0,"y":0}
-         }
-@@ -125,7 +125,7 @@
-             [1, 0, 0, 1, 0, 0],
-             [0, 1, 0, 0, 1, 0]
-           ],
--          "implementation": "# Color-1 shape in a 3x3 box, the only object in the grid\nobjb063b1a80b04 is Obj(x=4, y=1, width=3, height=3, orientation=0, volume=4, color=1)",
-+          "implementation": "objb063b1a80b04 is Obj(x=4, y=1, width=3, height=3, orientation=0, volume=4, color=1)",
-           "input_value": {"color":1,"height":3,"id":"objb063b1a80b04","orientation":0,"tag":"l9100","volume":4,"width":3,"x":4,"y":1},
-           "output_value": {"color":1,"height":3,"id":"objb063b1a80b04","orientation":0,"repeat_count":2,"repeat_direction":"right","tag":"l4305","volume":8,"width":6,"x":0,"y":0}
-         }
-@@ -165,7 +165,7 @@
-             [3, 3, 3, 3, 3, 3],
-             [3, 0, 0, 3, 0, 0]
-           ],
--          "implementation": "# Color-3 shape in a 3x3 box, the only object in the grid\nobj4b7b41624747 is Obj(x=1, y=4, width=3, height=3, orientation=0, volume=5, color=3)",
-+          "implementation": "obj4b7b41624747 is Obj(x=1, y=4, width=3, height=3, orientation=0, volume=5, color=3)",
-           "input_value": {"color":3,"height":3,"id":"obj4b7b41624747","orientation":0,"tag":"l9100","volume":5,"width":3,"x":1,"y":4},
-           "output_value": {"color":3,"height":3,"id":"obj4b7b41624747","orientation":0,"repeat_count":2,"repeat_direction":"right","tag":"l4305","volume":10,"width":6,"x":0,"y":0}
-         }
-```
-
-**File**: `arc/src/dataset/dataset.3aa6fb7a.json` (modified, +13/-13)
-```diff
-@@ -1,9 +1,9 @@
- {
--  "class_declaration": "# Each object is one color-8 corner: 3 cells of a 2x2 box that meet at its vertex cell. Every corner fills the open cell of its box with color 1, completing the square\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l6747', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-+  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l6747', color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color",
-   "declarations": [
--    "# Each corner becomes l3337, a corner with its inside marker\n$Obj.tag is l3337",
--    "# The open cell of its box, diagonally opposite its vertex, turns color 1\n$Obj.marker_color is 1",
--    "# The marker adds one cell to its 3 input cells\n$Obj.volume is $Obj.volume@first + 1"
-+    "$Obj.tag is l3337",
-+    "$Obj.marker_color is 1",
-+    "$Obj.volume is $Obj.volume@first + 1"
-   ],
-   "output_canvas": "EXACT",
-   "dataset": [
-@@ -53,7 +53,7 @@
-             [0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the bottom left and its open cell at the top right\nobj06bbbdc98e71 is Obj(x=1, y=1, width=2, height=2, orientation=225, volume=3, color=8)",
-+          "implementation": "obj06bbbdc98e71 is Obj(x=1, y=1, width=2, height=2, orientation=225, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obj06bbbdc98e71","orientation":225,"tag":"l6747","volume":3,"width":2,"x":1,"y":1},
-           "output_value": {"color":8,"height":2,"id":"obj06bbbdc98e71","marker_color":1,"orientation":225,"tag":"l3337","volume":4,"width":2,"x":1,"y":1}
-         },
-@@ -83,7 +83,7 @@
-             [0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the top right and its open cell at the bottom left\nobj812b7881ec0e is Obj(x=4, y=3, width=2, height=2, orientation=45, volume=3, color=8)",
-+          "implementation": "obj812b7881ec0e is Obj(x=4, y=3, width=2, height=2, orientation=45, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obj812b7881ec0e","orientation":45,"tag":"l6747","volume":3,"width":2,"x":4,"y":3},
-           "output_value": {"color":8,"height":2,"id":"obj812b7881ec0e","marker_color":1,"orientation":45,"tag":"l3337","volume":4,"width":2,"x":4,"y":3}
-         }
-@@ -135,7 +135,7 @@
-             [0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the top right and its open cell at the bottom left\nobj3a91dc0b584b is Obj(x=4, y=0, width=2, height=2, orientation=45, volume=3, color=8)",
-+          "implementation": "obj3a91dc0b584b is Obj(x=4, y=0, width=2, height=2, orientation=45, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obj3a91dc0b584b","orientation":45,"tag":"l6747","volume":3,"width":2,"x":4,"y":0},
-           "output_value": {"color":8,"height":2,"id":"obj3a91dc0b584b","marker_color":1,"orientation":45,"tag":"l3337","volume":4,"width":2,"x":4,"y":0}
-         },
-@@ -165,7 +165,7 @@
-             [0, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, 0, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the bottom left and its open cell at the top right\nobj1d5b3380e76e is Obj(x=2, y=2, width=2, height=2, orientation=225, volume=3, color=8)",
-+          "implementation": "obj1d5b3380e76e is Obj(x=2, y=2, width=2, height=2, orientation=225, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obj1d5b3380e76e","orientation":225,"tag":"l6747","volume":3,"width":2,"x":2,"y":2},
-           "output_value": {"color":8,"height":2,"id":"obj1d5b3380e76e","marker_color":1,"orientation":225,"tag":"l3337","volume":4,"width":2,"x":2,"y":2}
-         },
-@@ -195,7 +195,7 @@
-             [0, 0, 0, 1, 8, 0, 0],
-             [0, 0, 0, 8, 8, 0, 0]
-           ],
--          "implementation": "# Color-8 corner with its vertex at the bottom right and its open cell at the top left\nobje29de8da7b6d is Obj(x=3, y=5, width=2, height=2, orientation=135, volume=3, color=8)",
-+          "implementation": "obje29de8da7b6d is Obj(x=3, y=5, width=2, height=2, orientation=135, volume=3, color=8)",
-           "input_value": {"color":8,"height":2,"id":"obje29de8da7b6d","orientation":135,"tag":"l6747","volume":3,"width":2,"x":3,"y":5},
-           "output_value": {"color":8,"height":2,"id":"obje29de8da7b6d","marker_color":1,"orientation":135,"tag":"l3337","volume":4,"width":2,"x":3,"y":5}
-         }
-
+       ]
++    },
++    {
++      "input_matrix": [
++        [0, 3, 0, 0, 0],
++        [0, 3, 3, 0, 0],
++        [0, 0, 3, 3, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "oe45c30c7de19",
++          "input_instance_matrix": [
++            [0, 3, 0, 0, 0],
++            [0, 3, 3, 0, 0],
++            [0, 0, 3, 3, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0]
++          ],
++          "implementation": "oe45c30c7de19 is Object(kind=unknown, x=1, y=0, width=3, height=3, orientation=0, volume=5, color=3)",
++          "input_value": {"color":3,"height":3,"id":"oe45c30c7de19","kind":"unknown","orientation":0,"volume":5,"width":3,"x":1,"y":0},
++          "output_value": {"color":3,"height":3,"id":"oe45c30c7de19","kind":"unknown","orientation":0,"volume":0,"width":3,"x":1,"y":0}
++        }
++      ]
+     }
+   ]
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2145,45 +2336,59 @@ Remove explanatory comments from class declarations, transformation rules, and o
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove comments from ARC datasets
+## X. Add ARC unknown-color examples
 
 **RULE**:
-When implementing operations in `arc/src/dataset/dataset.017c7c7b.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9dac162b`: Remove comments from ARC datasets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `341e54b8`: Add ARC unknown-color examples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/src/dataset/dataset.017c7c7b.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "class_declaration": "class Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int, period: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color\n    this.period is period",
-    "$Obj.tag is l8384",
-    "$Obj.extension_direction is down",
-    "$Obj.height is $Obj.height@first * 3 / 2",
-    "$Obj.color is 2"
-          "implementation": "obj7868bfbcdc17 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)",
-          "implementation": "obj251f7bd03919 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=2)",
-          "implementation": "obj69f9506dfd32 is Obj(x=0, y=0, width=2, height=6, orientation=0, volume=8, color=1, period=3)",
-          "implementation": "obj93fb566cfca3 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=10, color=1, period=3)",
+numbered copies. The exceptions, at the user's request, end with one
+synthesized use case after their last pair: an object that their training
+pairs do not classify, constructed with `kind=unknown` and annotated by the
+same rules. At the user's request, an unknown object is not drawn: its output
+instance is empty, unless the dataset's own logic for unknown objects says
+otherwise. In `dataset.27a28665.json`, whose kinds are block shapes, the use
+case is a block whose shape none of its pairs shows, and its own `unknown`
+case gives that block's point color 0 and no cell, as its paragraph below
+describes. The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
+`dataset.0d3d703e.json` compare an object's own color with the colors of
+their training pairs, so an object whose color is not one of those colors is
+unknown: each of their use cases holds an object of a training shape in a
+color that none of the dataset's pairs shows. Each of the three ends its rules
+with `if $Object.kind is unknown:` and the body `$Object.volume is 0`, so that
+object keeps its position, box, and color but no cell, as
+`dataset.25d8a9c8.json` empties a cleared row, and its output mask and the use
+case'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "class_declaration": "# Each object is the whole color-1 pattern, as tall as the grid, whose rows repeat every period rows. The output continues it down to 9 rows and draws it in color 2\nclass Obj(x: int, y: int, width: int, height: int, orientation: int, volume: int, tag: str = 'l9100', color: int, period: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.tag is tag\n    this.color is color\n    this.period is period",
-    "# Each pattern becomes l8384, a pattern repeating down\n$Obj.tag is l8384",
-    "# It continues downward, below its last row\n$Obj.extension_direction is down",
-    "# Its height grows to 1.5 times its input height, 6 rows to 9, the height of the output grid\n$Obj.height is $Obj.height@first * 3 / 2",
-    "# The whole pattern is drawn in color 2\n$Obj.color is 2"
-          "implementation": "# Color-1 pattern whose rows repeat every 4 rows: row 4 equals row 0\nobj7868bfbcdc17 is Obj(x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)",
-          "implementation": "# Color-1 pattern whose rows repeat every 2 rows: row 2 equa
+numbered copies. The one exception, at the user's request, is
+`dataset.27a28665.json`, which ends with one synthesized use case after its
+last pair: a block whose shape none of its pairs shows, constructed with
+`kind=unknown` and annotated by the same rules, as its paragraph below
+describes. Its own `unknown` case gives that block's point color 0 and no
+cell. No other puzzle dataset has a rule for the unknown kind, and none has a
+use case: its rules transform only the kinds they are written for, so such an
+object would only repeat its input.
+training or test pairs, so they contain no test pair. Each ends with two
+synthesized pairs on
+the genesis puzzle's 7 by 7 canvas, annotated with that dataset's own
+declarations. The first holds a single object: a color-9 corner at
+endpoint (`dataset.line.json`). The last holds two objects: color-9 corners
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9dac162b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `341e54b8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source**: github ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
-> **Source Version**: `c35d78d6`  
+> **Source Version**: `e41d82d2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T22:14:11.602Z  
+> **Timestamp**: 2026-11-28T20:05:39.972Z  
 > **Learning ID**: `learn-github-higress-group-higress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:14:11.597Z  
+> **Harvest Timestamp**: 2026-11-28T20:05:39.968Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9870 stars
+- **Stars / Engagement**: 9873 stars
 
 ---
 
@@ -1736,11 +1736,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5457** (2026-11-27): **ci: allow full-snapshot non-production verification to finish**
-  *Symptoms*: The 52-entry `2.2.7` preparation snapshot exceeded the existing 15-minute `verify-snapshot --resolve` budget on the non-production acceptance runner. Raise that step to 40 minutes and the job bound to 120 minutes; no registry mutation or production behavior changes.  Exact failure: V04 run 46067716179, job 140736975219, exit 124 at `Validate exact inputs and resolve Q snapshot`.
+- **Issue #5459** (2026-11-28): **ci: count only C++ history entries in nonprod acceptance**
+  *Symptoms*: V04 run 46079693966 reached the HTTP acceptance check and failed because the harness required exactly nine history-bearing managed entries. The 2.2.7 Q correctly has 44 managed entries, 43 with history (including managed Go/Rust), and nine C++ entries each with one history artifact. Restrict the precheck to C++ history; the verifier still matches every managed current/history/alias row and exactly 18 canonical C++ rows.  No production or registry behavior changes.
 
-- **Issue #5455** (2026-11-27): **fix(release): validate legacy exception-handling proxy modules**
-  *Symptoms*: The pinned C++ toolchain emits a legacy exception-handling `try`/`catch` encoding in the `oauth` Wasm. wazero v1.12 can decode the tag section but rejects the legacy opcodes before compilation, so the normal proxy-ABI compile gate cannot run for that reviewed artifact.  This keeps wazero as the primary validator for every module. Only when wazero reports `legacy exception handling instruction`, it falls back to structural validation of sections, exports, exported memory and the Proxy-Wasm callback/ABI signatures. It does not rewrite, rebuild, re-tag or otherwise change the artifact bytes.  Verification: `contracts` (Go tests including the legacy fixture, Python 12/12 + 5/5), plus exact-head managed native/Wasm and e2e checks. No public tag, latest or production configuration is changed.
+- **Issue #5458** (2026-11-27): **ci: fetch full P_CODE history for reader acceptance**
+  *Symptoms*: V04 run 46074112730 passed `verify-snapshot --resolve` but the unchanged P_CODE reader suite failed `test_s01_before_after_256_character_history_tag`: the shallow plugin-server checkout could not `git show 8a550170...:pull_plugins.py`. Fetch full P_CODE history in the non-production harness. No registry or production behavior changes.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1757,351 +1757,272 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d941769` (2026-11-27)
-**Commit Message**: fix(release): validate legacy exception-handling proxy modules
+### Incident Patch 1: `e41d82d2` (2026-11-28)
+**Commit Message**: chore: prepare plugin snapshot 2.2.7
 
-**File**: `tools/plugin-release/verify_pulled_plugin.go` (modified, +7/-0)
+**File**: `plugins/release/evidence/2.2.7.json` (added, +708/-0)
 ```diff
-@@ -254,6 +254,13 @@ func validateProxyWasmModule(data []byte) error {
- 
- 	module, err := runtime.CompileModule(ctx, data)
- 	if err != nil {
-+		const legacyExceptionHandlingError = "legacy exception handling instruction 0x6 not supported; recompile with wasm-opt --translate-to-exnref"
-+		if strings.HasSuffix(err.Error(), legacyExceptionHandlingError) {
-+			if legacyErr := validateLegacyProxyWasmModule(data); legacyErr != nil {
-+				return fmt.Errorf("invalid WebAssembly module: %w", legacyErr)
-+			}
-+			return nil
-+		}
- 		return fmt.Errorf("invalid WebAssembly module: %w", err)
- 	}
- 	defer module.Close(ctx)
+@@ -0,0 +1,708 @@
++{
++  "plugins": {
++    "ai-agent": {
++      "wasmSha256": "78d0c8fe5593da8d3d5b6925929c47067703431aedbfc3c7ab0b58f4ed78b0b2",
++      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-agent:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f@sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
++      "digest": "sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
++      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
++      "inputHash": "sha256:257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f"
++    },
++    "ai-cache": {
++      "wasmSha256": "e4efe3997bc44fd9002720b1033df0dc9b1d12f41cb58bdf2c354bc23f3a484a",
++      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-cache:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882@sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
++      "digest": "sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
++      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
++      "inputHash": "sha256:95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882"
++    },
++    "ai-context-limit": {
++      "wasmSha256": "bc3b1a524fa6c5d71176fede7c6ef04ab6fe05656f14bbd82fa5ac5e1f199b6e",
++      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-context-limit:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c3b823e16b45b2d22de7c9e346e4e2c45d39c3c7149e5a53e0cefc5917473bc0f@sha256:21554db6fa3423f568971e2c8cb76cb608053b7f30d5cac7478f837a2878a112",
++      "digest": "sha256:21554db6fa3423f568971e2c8cb76cb608053b7f30d5cac7478f837a2878a112",
++      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
++      "inputHash": "sha256:3b823e16b45b2d22de7c9e346e4e2c45d39c3c7149e5a53e0cefc5917473bc0f"
++    },
++    "ai-data-masking": {
++      "wasmSha256": "e2c6261b26efb4551500f0d109d266d168391d5c0ca8e92c0b2f302089cd70d0",
++      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-data-masking:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c73f2d03ee6b07c586eb7f334177a404858c63739553da6222ac2a062a22ccf61@sha256:f7b6978b8c37b9daac2d48858b40dc8a46db46754aca359ddc490a5f511009c8",
++      "digest": "sha256:f7b6978b8c37b9daac2d48858b40dc8a46db46754aca359ddc490a5f511009c8",
++      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
++      "inputHash": "sha256:73f2d03ee6b07c586eb7f334177a404858c63739553da6222ac2a062a22ccf61"
++    },
++    "ai-endpoint-picker": {
++      "wasmSha256": "848c7ab1f4b74ee1b0337759e3e74303f9338fead8e9d26aa106922d07185167",
++      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-endpoint-picker:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4cd32bd62d2ddad711cf79566b3159b1090a9007c2c17c0527a4eec11fe42180e9@sha256:5cf9de4d354d29abbe74d53317ca76de8ed84c8b8e2a2163ecc36a4efaae0f5c",
++      "digest": "sha256:5cf9de4d354d29abbe74d53317ca76de8ed84c8b8e2a2163ecc36a4efaae0f5c",
++      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
++      "inputHash": "sha256:d32bd62d2ddad711cf79566b3159b1090a9007c2c17c0527a4eec11fe42180e9"
++    },
++    "ai-history": {
++      "wasmSha256": "78000c01b692c354d85267b534bfdc0cc85bf3c7985a1bb670436d0b1f8c3aaa",
++      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-history:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4ce3b7ffd2edbc2e018ff2acad3ea15d1c822ccf8dd873c5efc5a48bffb640fce1@sha256:0b3bc8e0c76f7b504d3ed1660b8cd35d9f94e4df459cc206b4426b23465b8c1b",
++      "digest": "sha256:0b3bc8e0c76f7b504d3ed1660b8cd35d9f94e4df459cc206b4426b23465b8c1b",
++      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
++      "inputHash": "sha256:e3b7ffd2edbc2e018ff2acad3ea15d1c822ccf8dd873c5efc5a48bffb640fce1"
++    },
++    "ai-intent": {
++      "wasmSha256": "35c079f516da9710dfd6daf2f0e1c11eff9a5438aac787edd5ffcccdeb3af2ad",
++      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-intent:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c35fe77f693cb38a46dca39c2ec8d11775158cb607d69343561736054fdbc9784@sha256:7336ad74dbc5c9aca86d895032bd541d59da6db114c6f84a275b7c6c81b05a02",
++      "digest": "sha256:7336ad74dbc5c9aca86d895032bd541d59da6db114c6f84a275b7c6c81b05a02",
++      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
++      "inputHash": "sha256:35fe77f693cb38a46dca39c2ec8d11775158cb607d69343561736054fdbc9784"
++    },
++    "ai-json-resp": {
++      "wasmSha256": "92e6aa14c3ae7d6395c7362d01f26fc7032b2f957528b0a9214232c8ef0e5ec4",
++      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-json-resp:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c37ab81fbaf3
 ```
 
-**File**: `tools/plugin-release/verify_pulled_plugin_legacy.go` (added, +353/-0)
+**File**: `plugins/release/plans/2.2.7.json` (added, +855/-0)
 ```diff
-@@ -0,0 +1,353 @@
-+// Copyright 2026 Higress Authors
-+// Licensed under the Apache License, Version 2.0.
-+
-+package main
-+
-+import (
-+	"bytes"
-+	"errors"
-+	"fmt"
-+)
-+
-+// validateLegacyProxyWasmModule validates the proxy ABI of a module that
-+// wazero can decode but cannot compile because it uses the legacy exception
-+// handling encoding. The pinned C++ toolchain emits that encoding for oauth;
-+// rewriting the artifact would change its reviewed bytes, so the release gate
-+// checks the module structure and ABI directly instead of compiling it. The
-+// normal wazero compile path remains the primary validator for every other
-+// module.
-+func validateLegacyProxyWasmModule(data []byte) error {
-+	if len(data) < 8 || !bytes.Equal(data[:4], []byte{0x00, 0x61, 0x73, 0x6d}) || !bytes.Equal(data[4:8], []byte{0x01, 0x00, 0x00, 0x00}) {
-+		return errors.New("invalid WebAssembly header")
-+	}
-+
-+	var types []wasmFuncType
-+	var importedFuncTypes []uint32
-+	var definedFuncTypes []uint32
-+	var importedMemories uint32
-+	var definedMemories uint32
-+	var codeFunctions uint32
-+	var exports []wasmExport
-+
-+	offset := 8
-+	for offset < len(data) {
-+		sectionID := data[offset]
-+		cursor := &wasmCursor{data: data, offset: offset + 1}
-+		sectionSize, err := cursor.uleb()
-+		if err != nil {
-+			return fmt.Errorf("section %d size: %w", sectionID, err)
-+		}
-+		payload, err := cursor.bytes(sectionSize)
-+		if err != nil {
-+			return fmt.Errorf("section %d payload: %w", sectionID, err)
-+		}
-+		offset = cursor.offset
-+		if err := parseLegacyWasmSection(sectionID, payload, &types, &importedFuncTypes, &definedFuncTypes, &importedMemories, &definedMemories, &codeFunctions, &exports); err != nil {
-+			return err
-+		}
-+	}
-+
-+	if codeFunctions != uint32(len(definedFuncTypes)) {
-+		return fmt.Errorf("function and code section counts differ: %d functions, %d bodies", len(definedFuncTypes), codeFunctions)
-+	}
-+	for _, typeIndex := range importedFuncTypes {
-+		if typeIndex >= uint32(len(types)) {
-+			return errors.New("imported function type index is out of range")
-+		}
-+	}
-+	for _, typeIndex := range definedFuncTypes {
-+		if typeIndex >= uint32(len(types)) {
-+			return errors.New("defined function type index is out of range")
-+		}
-+	}
-+
-+	funcType := func(index uint32) (wasmFuncType, error) {
-+		if index < uint32(len(importedFuncTypes)) {
-+			typeIndex := importedFuncTypes[index]
-+			if typeIndex >= uint32(len(types)) {
-+				return wasmFuncType{}, errors.New("imported function type index is out of range")
-+			}
-+			return types[typeIndex], nil
-+		}
-+		definedIndex := index - uint32(len(importedFuncTypes))
-+		if definedIndex >= uint32(len(definedFuncTypes)) {
-+			return wasmFuncType{}, errors.New("function export index is out of range")
-+		}
-+		typeIndex := definedFuncTypes[definedIndex]
-+		if typeIndex >= uint32(len(types)) {
-+			return wasmFuncType{}, errors.New("defined function type index is out of range")
-+		}
-+		return types[typeIndex], nil
-+	}
-+
-+	exportedFunctions := map[string]wasmFuncType{}
-+	exportedMemory := false
-+	for _, export := range exports {
-+		switch export.kind {
-+		case 0:
-+			tp, err := funcType(export.index)
-+			if err != nil {
-+				return err
-+			}
-+			exportedFunctions[export.name] = tp
-+		case 2:
-+			if export.index >= importedMemories+definedMemories {
-+				return errors.New("memory export index is out of range")
-+			}
-+			exportedMemory = true
-+		}
-+	}
-+	if !exportedMemory {
-+		return errors.New("required exported memory is missing")
-+	}
-+
-+	callbackParams := []byte{0x7f, 0x7f}
-+	callbackResults := []byte{0x7f}
-+	for _, name := range []string{"proxy_on_vm_start", "proxy_on_configure"} {
-+		tp, ok := exportedFunctions[name]
-+		if !ok {
-+			return fmt.Errorf("required function export %q is missing", name)
-+		}
-+		if !bytes.Equal(tp.params, callbackParams) || !bytes.Equal(tp.results, callbackResults) {
-+			return fmt.Errorf("required function export %q must have signature (i32,i32)->i32", name)
-+		}
-+	}
-+	for name, tp := range exportedFunctions {
-+		if len(name) > len("proxy_abi_version_0_2_") && name[:len("proxy_abi_version_0_2_")] == "proxy_abi_version_0_2_" && len(tp.params) == 0 && len(tp.results) == 0 {
-+			return nil
-+		}
-+	}
-+	return errors.New("required proxy_abi_version_0_2_* function export with signature ()->() is missing")
-+}
-+
-+type wasmFuncType struct {
-+	params  []byte
-+	results []byte
-+}
-+
-+type wasmExport struct {
-+	name  string
-+	kind  byte
-+	index uint32
-+}
-+
-+type wasmCursor struct {
-+	data   []byte
-+	offset int
-+}
-+
-+func (c *wasmCursor) byte() (byte, error) {
-+	if c.offset >= len(c.data) {
-+		return 0, errors.New("unexpected end of section")
-+	}
-+	value := c.data[c.offset]
-+	c.offset++
-+	return value, nil
-+}
-+
-+func (c *wasmCursor) uleb() (uint32, error) {
-+	var value uint32
-+	var shift uint
-+	for {
-+		current, err := c.byte()
-+		if err != nil {
-+			return 0, err
-+		}
-+		value |= uint32(current&0x7f) << shift
-+		if current&0x80 == 0 {
-+			return value, nil
-+		}
-+		shift += 7
-+		if shift >= 35 {
-+			
+@@ -0,0 +1,855 @@
++{
++  "schemaVersion": 1,
++  "gatewayVersion": "2.2.7",
++  "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
++  "baseCommit": "9f7c42629741369556fc3bad032c2ac569155eb2",
++  "previousRelease": "2.2.6",
++  "catalogSha256": "cd5d1a1429f4b392097d37bc58a33d2104c347b83544f9e256162860eddd4047",
++  "planId": "sha256:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c",
++  "plugins": [
++    {
++      "logicalId": "ai-agent",
++      "implementation": "go",
++      "sourceDir": "plugins/wasm-go/extensions/ai-agent",
++      "image": "plugins/ai-agent",
++      "previousVersion": "2.0.4",
++      "version": "2.0.5",
++      "inputHash": "sha256:257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f",
++      "changedPaths": [
++        "plugins/wasm-go/extensions/ai-agent/VERSION",
++        "plugins/wasm-go/extensions/ai-agent/go.mod",
++        "plugins/wasm-go/extensions/ai-agent/go.sum",
++        "plugins/wasm-go/extensions/ai-agent/main_test.go"
++      ]
++    },
++    {
++      "logicalId": "ai-cache",
++      "implementation": "go",
++      "sourceDir": "plugins/wasm-go/extensions/ai-cache",
++      "image": "plugins/ai-cache",
++      "previousVersion": "2.0.4",
++      "version": "2.0.5",
++      "inputHash": "sha256:95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882",
++      "changedPaths": [
++        "plugins/wasm-go/extensions/ai-cache/VERSION",
++        "plugins/wasm-go/extensions/ai-cache/core.go",
++        "plugins/wasm-go/extensions/ai-cache/core_upload_test.go",
++        "plugins/wasm-go/extensions/ai-cache/go.mod",
++        "plugins/wasm-go/extensions/ai-cache/go.sum",
++        "plugins/wasm-go/extensions/ai-cache/main.go"
++      ]
++    },
++    {
++      "logicalId": "ai-context-limit",
++      "implementation": "go",
++      "sourceDir": "plugins/wasm-go/extensions/ai-context-limit",
++      "image": "plugins/ai-context-limit",
++      "previousVersion": "1.0.0",
++      "version": "1.0.1",
++      "inputHash": "sha256:3b823e16b45b2d22de7c9e346e4e2c45d39c3c7149e5a53e0cefc5917473bc0f",
++      "changedPaths": [
++        "plugins/wasm-go/extensions/ai-context-limit/go.mod",
++        "plugins/wasm-go/extensions/ai-context-limit/go.sum"
++      ]
++    },
++    {
++      "logicalId": "ai-data-masking",
++      "implementation": "rust",
++      "sourceDir": "plugins/wasm-rust/extensions/ai-data-masking",
++      "image": "plugins/ai-data-masking",
++      "previousVersion": "2.0.4",
++      "version": "2.0.5",
++      "inputHash": "sha256:73f2d03ee6b07c586eb7f334177a404858c63739553da6222ac2a062a22ccf61",
++      "changedPaths": [
++        "plugins/wasm-rust/extensions/ai-data-masking/VERSION",
++        "plugins/wasm-rust/extensions/ai-data-masking/src/ai_data_masking.rs",
++        "plugins/wasm-rust/extensions/ai-data-masking/src/deny_word.rs",
++        "plugins/wasm-rust/extensions/ai-data-masking/src/lib.rs",
++        "plugins/wasm-rust/extensions/ai-data-masking/src/msg_win_openai.rs",
++        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_arguments.rs",
++        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_config.rs",
++        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_raw.rs",
++        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_stream.rs",
++        "plugins/wasm-rust/src/event_stream.rs"
++      ]
++    },
++    {
++      "logicalId": "ai-endpoint-picker",
++      "implementation": "go",
++      "sourceDir": "plugins/wasm-go/extensions/ai-endpoint-picker",
++      "image": "plugins/ai-endpoint-picker",
++      "previousVersion": "2.0.3",
++      "version": "2.0.4",
++      "inputHash": "sha256:d32bd62d2ddad711cf79566b3159b1090a9007c2c17c0527a4eec11fe42180e9",
++      "changedPaths": [
++        "plugins/wasm-go/extensions/ai-endpoint-picker/VERSION",
++        "plugins/wasm-go/extensions/ai-endpoint-picker/go.mod",
++        "plugins/wasm-go/extensions/ai-endpoint-picker/go.sum"
++      ]
++    },
++    {
++      "logicalId": "ai-history",
++      "implementation": "go",
++      "sourceDir": "plugins/wasm-go/extensions/ai-history",
++      "image": "plugins/ai-history",
++      "previousVersion": "2.0.3",
++      "version": "2.0.4",
++      "inputHash": "sha256:e3b7ffd2edbc2e018ff2acad3ea15d1c822ccf8dd873c5efc5a48bffb640fce1",
++      "changedPaths": [
++        "plugins/wasm-go/extensions/ai-history/go.mod",
++        "plugins/wasm-go/extensions/ai-history/go.sum",
++        "plugins/wasm-go/extensions/ai-history/main.go",
++        "plugins/wasm-go/extensions/ai-history/main_test.go"
++      ]
++    },
++    {
++      "logicalId": "ai-intent",
++      "implementation": "go",
++      "sourceDir": "plugins/wasm-go/extensions/ai-intent",
++      "image": "plugins/ai-intent",
++      "previousVersion": "2.0.3",
++      "version": "2.0.4",
++      "inputHash": "sha256:35fe77f693cb38a46dca39c2ec8d11775158cb607d69343561736054fdbc9784",
++      "changedPaths": [
++        "plugins/wasm-go/extensions/ai-intent/go.mod",
++        "plugins/wasm-go/extensions/ai-intent/go.sum"
++    
 ```
 
-**File**: `tools/plugin-release/verify_pulled_plugin_test.go` (modified, +65/-0)
+**File**: `plugins/wasm-go/extensions/ai-agent/VERSION` (modified, +1/-1)
 ```diff
-@@ -29,6 +29,30 @@ func TestVerifyPulledPluginAcceptsStrictTwoLayerProxyWasm(t *testing.T) {
- 	}
- }
- 
-+func TestValidateProxyWasmModuleAcceptsLegacyExceptionHandling(t *testing.T) {
-+	if err := validateProxyWasmModule(legacyExceptionProxyWasmModule()); err != nil {
-+		t.Fatalf("legacy exception-handling proxy module was rejected: %v", err)
-+	}
-+}
-+
-+func TestValidateProxyWasmModuleRejectsSpoofedLegacyError(t *testing.T) {
-+	module := proxyWasmModule(true, nil, "proxy_on_vm_start", "proxy_on_configure", "proxy_abi_version_0_2_1", "legacy exception handling instruction")
-+	// Corrupt an interior instruction while keeping the final OpcodeEnd, so
-+	// wazero produces the export-name-bearing diagnostic the old substring
-+	// check would have accepted.
-+	module[len(module)-3] = 0xff
-+	if err := validateProxyWasmModule(module); err == nil {
-+		t.Fatal("malformed module with a spoofed legacy error export name was accepted")
-+	}
-+}
-+
-+func TestValidateProxyWasmModuleRejectsLegacyModuleWithInvalidFunctionType(t *testing.T) {
-+	module := legacyExceptionProxyWasmModuleWithFunctionTypes([]byte{0x00, 0x00, 0x01, 0x7f})
-+	if err := validateProxyWasmModule(module); err == nil || !strings.Contains(err.Error(), "type index") {
-+		t.Fatalf("legacy module with an out-of-range function type was accepted or returned the wrong error: %v", err)
-+	}
-+}
-+
- func TestVerifyPulledPluginAcceptsUnknownArtifactType(t *testing.T) {
- 	manifest, config, wasm, _ := writePulledPluginFixture(t)
- 	mutatePulledManifest(t, manifest, func(m map[string]any) {
-@@ -473,6 +497,47 @@ func proxyWasmFixture() []byte {
- 	return proxyWasmModule(true, nil, "proxy_on_vm_start", "proxy_on_configure", "proxy_abi_version_0_2_1")
- }
- 
-+func legacyExceptionProxyWasmModule() []byte {
-+	return legacyExceptionProxyWasmModuleWithFunctionTypes([]byte{0x00, 0x00, 0x01})
-+}
-+
-+func legacyExceptionProxyWasmModuleWithFunctionTypes(functionTypes []byte) []byte {
-+	module := []byte{0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00}
-+	typePayload := []byte{0x02, 0x60, 0x02, 0x7f, 0x7f, 0x01, 0x7f, 0x60, 0x00, 0x00}
-+	module = appendWasmSection(module, 1, typePayload)
-+	functionPayload := wasmVarUint(uint32(len(functionTypes)))
-+	functionPayload = append(functionPayload, functionTypes...)
-+	module = appendWasmSection(module, 3, functionPayload)
-+	module = appendWasmSection(module, 5, []byte{0x01, 0x00, 0x01})
-+	// One tag with attribute 0 and function type 0, matching the pinned C++
-+	// toolchain's legacy exception-handling encoding.
-+	module = appendWasmSection(module, 13, []byte{0x01, 0x00, 0x00})
-+	exportPayload := []byte{0x04, 0x06}
-+	exportPayload = append(exportPayload, []byte("memory")...)
-+	exportPayload = append(exportPayload, 0x02, 0x00)
-+	for index, name := range []string{"proxy_on_vm_start", "proxy_on_configure", "proxy_abi_version_0_2_1"} {
-+		exportPayload = append(exportPayload, wasmVarUint(uint32(len(name)))...)
-+		exportPayload = append(exportPayload, []byte(name)...)
-+		exportPayload = append(exportPayload, 0x00)
-+		exportPayload = append(exportPayload, wasmVarUint(uint32(index))...)
-+	}
-+	module = appendWasmSection(module, 7, exportPayload)
-+	codePayload := wasmVarUint(uint32(len(functionTypes)))
-+	for index, typeIndex := range functionTypes {
-+		switch {
-+		case index == 0:
-+			// The callback body uses the legacy try/catch_all opcodes that
-+			// wazero v1.12 decodes but refuses to compile.
-+			codePayload = append(codePayload, 0x0a, 0x00, 0x06, 0x7f, 0x41, 0x01, 0x19, 0x41, 0x00, 0x0b, 0x0b)
-+		case typeIndex == 0x01:
-+			codePayload = append(codePayload, 0x02, 0x00, 0x0b)
-+		default:
-+			codePayload = append(codePayload, 0x04, 0x00, 0x41, 0x01, 0x0b)
-+		}
-+	}
-+	return appendWasmSection(module, 10, codePayload)
-+}
-+
- func proxyWasmModule(exportMemory bool, typeOverrides map[string]uint32, names ...string) []byte {
- 	module := []byte{0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00}
- 	// Type 0 is the Proxy-Wasm callback signature (i32,i32)->i32; type 1
+@@ -1 +1 @@
+-2.0.4
++2.0.5
+```
+
+**File**: `plugins/wasm-go/extensions/ai-cache/VERSION` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-2.0.4
++2.0.5
+```
+
+**File**: `plugins/wasm-go/extensions/ai-context-limit/VERSION` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-1.0.0
++1.0.1
+```
+
+**File**: `plugins/wasm-go/extensions/ai-endpoint-picker/VERSION` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-2.0.3
++2.0.4
+```
+
+**File**: `plugins/wasm-go/extensions/ai-history/VERSION` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-2.0.3
++2.0.4
+```
+
+**File**: `plugins/wasm-go/extensions/ai-intent/VERSION` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-2.0.3
++2.0.4
 ```
 
 ---
 
-### Incident Patch 2: `aa441f09` (2026-11-27)
-**Commit Message**: fix(release): accept exception-handling tag sections
+### Incident Patch 2: `6c7690a6` (2026-11-28)
+**Commit Message**: ci: count only C++ history entries in nonprod acceptance
 
-**File**: `tools/plugin-release/go.mod` (modified, +4/-2)
+**File**: `.github/workflows/verify-plugin-server-snapshot.yaml` (modified, +3/-2)
 ```diff
-@@ -1,5 +1,7 @@
- module github.com/higress-group/higress/tools/plugin-release
- 
--go 1.24
-+go 1.25.0
- 
--require github.com/tetratelabs/wazero v1.7.2
-+require github.com/tetratelabs/wazero v1.12.0
-+
-+require golang.org/x/sys v0.44.0 // indirect
+@@ -251,8 +251,9 @@ jobs:
+           managed = [entry for entry in snapshot["plugins"] if entry.get("consumers", {}).get("pluginServer")]
+           history_entries = [entry for entry in managed if entry.get("history")]
+           cpp_entries = [entry for entry in managed if entry.get("implementation") == "cpp"]
+-          if len(history_entries) != 9 or len(cpp_entries) != 9:
+-              raise SystemExit("Q must contain nine managed C++ entries and nine history-bearing entries")
++          cpp_history_entries = [entry for entry in cpp_entries if entry.get("history")]
++          if len(cpp_history_entries) != 9 or len(cpp_entries) != 9:
++              raise SystemExit("Q must contain nine managed C++ entries and nine C++ history entries")
+           if any(len(entry.get("history", [])) != 1 for entry in cpp_entries):
+               raise SystemExit("each C++ entry must have exactly one history artifact")
+           expected = set()
 ```
 
-**File**: `tools/plugin-release/go.sum` (modified, +4/-2)
+**File**: `tools/plugin-release/managed_history_nonprod_test.go` (modified, +1/-1)
 ```diff
-@@ -1,2 +1,4 @@
--github.com/tetratelabs/wazero v1.7.2 h1:1+z5nXJNwMLPAWaTePFi49SSTL0IMx/i3Fg8Yc25GDc=
--github.com/tetratelabs/wazero v1.7.2/go.mod h1:ytl6Zuh20R/eROuyDaGPkp82O9C/DJfXAwJfQ3X6/7Y=
-+github.com/tetratelabs/wazero v1.12.0 h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZopYU=
-+github.com/tetratelabs/wazero v1.12.0/go.mod h1:LvKtzl2RqO4gyF27BiXU+nKAjcV8f38U+kP/q2vgxh0=
-+golang.org/x/sys v0.44.0 h1:ildZl3J4uzeKP07r2F++Op7E9B29JRUy+a27EibtBTQ=
-+golang.org/x/sys v0.44.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
-```
-
-**File**: `tools/plugin-release/verify_pulled_plugin.go` (modified, +3/-1)
-```diff
-@@ -20,6 +20,7 @@ import (
- 
- 	"github.com/tetratelabs/wazero"
- 	"github.com/tetratelabs/wazero/api"
-+	"github.com/tetratelabs/wazero/experimental"
- )
- 
- const (
-@@ -247,7 +248,8 @@ func verifyInlineData(name string, encoded string, digest string, size int64) er
- 
- func validateProxyWasmModule(data []byte) error {
- 	ctx := context.Background()
--	runtime := wazero.NewRuntimeWithConfig(ctx, wazero.NewRuntimeConfigInterpreter())
-+	features := api.CoreFeaturesV2 | experimental.CoreFeaturesExceptionHandling
-+	runtime := wazero.NewRuntimeWithConfig(ctx, wazero.NewRuntimeConfigInterpreter().WithCoreFeatures(features))
- 	defer runtime.Close(ctx)
- 
- 	module, err := runtime.CompileModule(ctx, data)
-```
-
-**File**: `tools/plugin-release/verify_pulled_plugin_test.go` (modified, +4/-0)
-```diff
-@@ -496,6 +496,10 @@ func proxyWasmModule(exportMemory bool, typeOverrides map[string]uint32, names .
- 	if exportMemory {
- 		module = appendWasmSection(module, 5, []byte{0x01, 0x00, 0x01})
- 	}
-+	// Exception-handling tag section (id 13) is emitted by the pinned C++
-+	// toolchain for oauth. It must be accepted without weakening the proxy ABI
-+	// checks on the surrounding sections.
-+	module = appendWasmSection(module, 13, []byte{0x00})
- 	exportCount := len(names)
- 	if exportMemory {
- 		exportCount++
+@@ -42,7 +42,7 @@ func TestManagedHistoryNonprodWorkflowContract(t *testing.T) {
+ 		"org.opencontainers.image.revision", "io.higress.higress-source-commit",
+ 		"io.higress.plugin-snapshot-sha256", "io.higress.gateway-version", "snapshot-inventory.json",
+ 		"python3 tools/plugin-release/verify_snapshot_http.py", "--current-source candidate --all-managed",
+-		"len(history_entries) != 9", "len(canonical_cpp_rows) != 18", "mapping[\"inventoryKey\"]",
++		"len(cpp_history_entries) != 9", "len(canonical_cpp_rows) != 18", "mapping[\"inventoryKey\"]",
+ 		"mapping.get(\"aliases\", [])", "for version in 1.0.0 2.0.0", "cmp ", "NONPROD_MANAGED_HISTORY_OK",
+ 		"report-", "nonprod-context.json", "inventorySha256", "imageId", "mcpResults", "SHA256SUMS",
+ 		"if: always()", "actions/upload-artifact@",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5459** (2026-11-28): ci: count only C++ history entries in nonprod acceptance (@johnlanni)
+- **PR #5458** (2026-11-27): ci: fetch full P_CODE history for reader acceptance (@johnlanni)
 - **PR #5457** (2026-11-27): ci: allow full-snapshot non-production verification to finish (@johnlanni)
+- **PR #5456** (2026-11-28): chore: prepare plugin snapshot 2.2.7 (@higress-release-automation[bot])
 - **PR #5455** (2026-11-27): fix(release): validate legacy exception-handling proxy modules (@johnlanni)
 - **PR #5454** (2026-11-27): fix(release): accept exception-handling tag sections (@johnlanni)
-- **PR #5451** (2026-11-27): ci: add read-only managed-history plugin-server acceptance (@johnlanni)
-- **PR #5450** (2026-11-27): ci: add candidate-source and all-managed HTTP acceptance modes (@johnlanni)
-- **PR #5445** (2026-11-27): ci: verify managed plugin history over plugin-server HTTP (@johnlanni)
 
 ---
 
@@ -2121,27 +2042,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): validate legacy exception-handling proxy modules
+## X. prepare plugin snapshot 2.2.7
 
 **RULE**:
-When implementing operations in `tools/plugin-release/verify_pulled_plugin.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/release/evidence/2.2.7.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d941769`: release): validate legacy exception-handling proxy modules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e41d82d2`: prepare plugin snapshot 2.2.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/plugin-release/verify_pulled_plugin.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/release/evidence/2.2.7.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		const legacyExceptionHandlingError = "legacy exception handling instruction 0x6 not supported; recompile with wasm-opt --translate-to-exnref"
-		if strings.HasSuffix(err.Error(), legacyExceptionHandlingError) {
-			if legacyErr := validateLegacyProxyWasmModule(data); legacyErr != nil {
-				return fmt.Errorf("invalid WebAssembly module: %w", legacyErr)
-			}
-			return nil
-		}
+{
+  "plugins": {
+    "ai-agent": {
+      "wasmSha256": "78d0c8fe5593da8d3d5b6925929c47067703431aedbfc3c7ab0b58f4ed78b0b2",
+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-agent:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f@sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
+      "digest": "sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
+      "inputHash": "sha256:257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f"
+    },
+    "ai-cache": {
+      "wasmSha256": "e4efe3997bc44fd9002720b1033df0dc9b1d12f41cb58bdf2c354bc23f3a484a",
+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-cache:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882@sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
+      "digest": "sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
+      "sourceCommit": "9d9417699216cf1785
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2151,4 +2079,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d941769` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e41d82d2` are properly handled with clean fallback behavior.

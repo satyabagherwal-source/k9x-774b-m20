@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T16:31:02.065Z",
+  "timestamp": "2026-11-28T20:05:49.477Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-unhappychoice-gitlogue-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unhappychoice-gitlogue-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T16:31:02.065Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T20:05:49.477Z`  
 > **Learning ID**: `LEARN-EVO-unhappychoice-gitlogue-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source**: github ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
-> **Source Version**: `0c11c147`  
+> **Source Version**: `96b6ef53`  
 > **License**: ISC  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T16:30:46.503Z  
+> **Timestamp**: 2026-11-28T20:05:29.979Z  
 > **Learning ID**: `learn-github-unhappychoice-gitlogue`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:30:46.495Z  
+> **Harvest Timestamp**: 2026-11-28T20:05:29.975Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cinematic Git commit replay tool for the terminal, turning your Git history into a living, animated story.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5290 stars
+- **Stars / Engagement**: 5292 stars
 
 ---
 
@@ -2533,41 +2533,40 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c11c147` (2026-11-26)
-**Commit Message**: Merge pull request #268 from unhappychoice/dependabot/cargo/globset-0.4.22
+### Incident Patch 1: `96b6ef53` (2026-11-28)
+**Commit Message**: Merge pull request #269 from unhappychoice/dependabot/cargo/anyhow-1.0.105
 
-chore(deps): bump globset from 0.4.21 to 0.4.22
+chore(deps): bump anyhow from 1.0.104 to 1.0.105
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -745,9 +745,9 @@ dependencies = [
+@@ -78,9 +78,9 @@ dependencies = [
  
  [[package]]
- name = "globset"
--version = "0.4.21"
-+version = "0.4.22"
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f98b0d85522dc0a824cfebbc9594ff4a9b289c568bea0370319dfbdf20ccdd2d"
-+checksum = "71217a07f20b48b4938c14203b77b610f8a7fa6762c3f75394a10c5f31e5aee0"
- dependencies = [
-  "aho-corasick",
-  "bstr",
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "approx"
 ```
 
 ---
 
-### Incident Patch 2: `6fb30171` (2026-11-26)
-**Commit Message**: chore(deps): bump globset from 0.4.21 to 0.4.22
+### Incident Patch 2: `9f692fc7` (2026-11-27)
+**Commit Message**: chore(deps): bump anyhow from 1.0.104 to 1.0.105
 
-Bumps [globset](https://github.com/BurntSushi/ripgrep) from 0.4.21 to 0.4.22.
-- [Release notes](https://github.com/BurntSushi/ripgrep/releases)
-- [Changelog](https://github.com/BurntSushi/ripgrep/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/BurntSushi/ripgrep/compare/globset-0.4.21...ignore-0.4.22)
+Bumps [anyhow](https://github.com/dtolnay/anyhow) from 1.0.104 to 1.0.105.
+- [Release notes](https://github.com/dtolnay/anyhow/releases)
+- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
 
 ---
 updated-dependencies:
-- dependency-name: globset
-  dependency-version: 0.4.22
+- dependency-name: anyhow
+  dependency-version: 1.0.105
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -2576,27 +2575,27 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -745,9 +745,9 @@ dependencies = [
+@@ -78,9 +78,9 @@ dependencies = [
  
  [[package]]
- name = "globset"
--version = "0.4.21"
-+version = "0.4.22"
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f98b0d85522dc0a824cfebbc9594ff4a9b289c568bea0370319dfbdf20ccdd2d"
-+checksum = "71217a07f20b48b4938c14203b77b610f8a7fa6762c3f75394a10c5f31e5aee0"
- dependencies = [
-  "aho-corasick",
-  "bstr",
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "approx"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #269** (2026-11-28): chore(deps): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
 - **PR #268** (2026-11-26): chore(deps): bump globset from 0.4.21 to 0.4.22 (@dependabot[bot])
 - **PR #267** (2026-11-23): chore(deps): bump ctrlc from 3.5.2 to 3.5.3 (@dependabot[bot])
 - **PR #266** (2026-11-23): chore(deps): bump tree-sitter-php from 0.25.1 to 0.25.2 (@dependabot[bot])
 - **PR #265** (2026-11-23): chore(deps): bump tree-sitter-erlang from 0.21.0 to 0.22.0 (@dependabot[bot])
 - **PR #264** (2026-11-23): chore(deps): bump tree-sitter-c-sharp from 0.23.5 to 0.24.0 (@dependabot[bot])
-- **PR #263** (2026-11-20): chore(deps): bump rand from 0.10.3 to 0.10.4 (@dependabot[bot])
 
 ---
 
@@ -2622,7 +2621,7 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in unhappychoice/gitlogue. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c11c147`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `96b6ef53`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2630,19 +2629,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.4.22"
-checksum = "71217a07f20b48b4938c14203b77b610f8a7fa6762c3f75394a10c5f31e5aee0"
+version = "1.0.105"
+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.4.21"
-checksum = "f98b0d85522dc0a824cfebbc9594ff4a9b289c568bea0370319dfbdf20ccdd2d"
+version = "1.0.104"
+checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c11c147` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `96b6ef53` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

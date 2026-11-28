@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T19:54:10.762Z",
-  "total_records": 2924,
+  "last_updated": "2026-11-28T20:05:51.235Z",
+  "total_records": 2926,
   "domains": {
     "A": {
       "total": 29,
@@ -1157,7 +1157,7 @@
       ]
     },
     "F": {
-      "total": 124,
+      "total": 126,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1282,7 +1282,9 @@
         "domain_intelligence-design-intelligence-oxc-project-oxc-core-invariants",
         "domain_intelligence-design-intelligence-oxc-project-oxc-learnings-core-invariants",
         "domain_intelligence-design-intelligence-clementtsang-bottom-core-invariants",
-        "domain_intelligence-design-intelligence-clementtsang-bottom-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-clementtsang-bottom-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-higress-group-higress-core-invariants",
+        "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants"
       ]
     },
     "G": {
@@ -28778,8 +28780,8 @@
       "title": "Research & Knowledge Intelligence: lodestones/MOSS-Image-SFT-8-steps-dmd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-moss-image-sft-8-steps-dmd-research-knowledge-intelligence-lodesto.md",
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
-      "content_hash": "bc9513567d2e335ee51e9bf4c92d4976431b403c90a497045d81fcf653aff9b1",
-      "created_at": "2026-11-25T06:02:58.322Z"
+      "content_hash": "5889cea36870ec77cea016920a6a7483e04483ea566ac93310a17f691a29b69b",
+      "created_at": "2026-11-28T20:05:28.247Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lodestones-moss-image-sft-8-steps-dmd-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lodestones-moss-image-sft-8-steps-dmd-learnin",
@@ -28787,8 +28789,8 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-moss-image-sft-8-steps-dmd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-moss-image-sft-8-steps-dmd-learnings-research-knowledge-intelligen.md",
       "repository": "hf-lodestones-moss-image-sft-8-steps-dmd-learnings",
-      "content_hash": "a6358e050f2d2011bfe83a18647645e84dbf5d4645979b5fbaa42ef00716de72",
-      "created_at": "2026-11-25T06:03:10.932Z"
+      "content_hash": "6f69763d60b5b90b6de5e9cdb0efd468c0ea48227402f05232404e21765e90a0",
+      "created_at": "2026-11-28T20:05:50.423Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-1017-uncensored-fp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-1017-uncensored-fp",
@@ -30621,8 +30623,8 @@
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "repository": "unhappychoice/gitlogue",
-      "content_hash": "bee13c138fe77a62d23daff389be9c6ff2d4faf0e02ec9785eefb5c2ba96b343",
-      "created_at": "2026-11-26T16:30:48.321Z"
+      "content_hash": "6d0fbdafff295bf67674ce019942971d17d8bdd2ec649db06ef4f6943511e9a8",
+      "created_at": "2026-11-28T20:05:31.222Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants",
@@ -30630,8 +30632,8 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-learnings-design-intelligence-unhappychoice-gitlogue-lear.md",
       "repository": "unhappychoice-gitlogue-learnings",
-      "content_hash": "fab189ad5e353ec8c2362524b90214abab36bcaa12be107460b46dbae2bfeef1",
-      "created_at": "2026-11-26T16:31:02.542Z"
+      "content_hash": "1e9a1373a65b9ddbbeb8660888d30c82b98eb47c588b57fcc0f9858dcbc07bf7",
+      "created_at": "2026-11-28T20:05:49.820Z"
     },
     "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants",
@@ -42931,8 +42933,8 @@
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "867a47f483beac0dbd9185afd7485e5ae2d69f2312ae3a89bdb799d93b47b1b1",
-      "created_at": "2026-11-24T14:24:20.792Z"
+      "content_hash": "41a4d21a020e7b988746bb8b6ddf78e5db735cacbb398d8a3ea6b85191b53447",
+      "created_at": "2026-11-28T20:05:45.994Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -49672,6 +49674,24 @@
       "repository": "makecindy-cindy-learnings",
       "content_hash": "c6ffe59964f8a590222a601a6c1d871e951f228b30d26c66775e949ed4001c65",
       "created_at": "2026-11-28T18:58:37.971Z"
+    },
+    "domain_intelligence-design-intelligence-higress-group-higress-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-higress-group-higress-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: higress-group/higress Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-higress-group-higress-design-intelligence-higress-group-higress-core-invariants.md",
+      "repository": "higress-group/higress",
+      "content_hash": "f6c92b9cbd10459bcf8b4b4fbc09dcae077f39156acb5fd2b6b6600225c5dbc7",
+      "created_at": "2026-11-28T20:05:41.546Z"
+    },
+    "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: higress-group-higress-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-higress-group-higress-learnings-design-intelligence-higress-group-higress-learni.md",
+      "repository": "higress-group-higress-learnings",
+      "content_hash": "a0d984936cb71f50a2ac625b13c8375fb26d9d91710b815feb785e7c2d4fafbc",
+      "created_at": "2026-11-28T20:05:51.235Z"
     }
   }
 }

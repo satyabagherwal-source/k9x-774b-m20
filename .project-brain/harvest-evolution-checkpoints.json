@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T19:54:11.221Z",
+  "last_updated": "2026-11-28T20:05:51.604Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-28T19:54:09.874Z",
@@ -438,7 +438,7 @@
       "staged_for_review": 1
     },
     "unhappychoice-gitlogue-learnings.md": {
-      "processed_at": "2026-11-26T16:31:01.247Z",
+      "processed_at": "2026-11-28T20:05:49.026Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -513,7 +513,7 @@
       "staged_for_review": 0
     },
     "higress-group-higress-learnings.md": {
-      "processed_at": "2026-11-27T22:14:17.235Z",
+      "processed_at": "2026-11-28T20:05:50.625Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1493,7 +1493,7 @@
       "staged_for_review": 0
     },
     "hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md": {
-      "processed_at": "2026-11-25T06:03:10.698Z",
+      "processed_at": "2026-11-28T20:05:50.199Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4088,7 +4088,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5439,
+  "total_dossiers_evaluated": 5442,
   "total_canonical_promoted": 609,
-  "total_staged_for_review": 4146
+  "total_staged_for_review": 4148
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T19:53:58.786Z",
+  "last_updated": "2026-11-28T20:05:45.559Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3441,14 +3441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-higress-group-higress",
-      "content_hash": "dd10e7a124b74bb6c0f14b2c5c12ca9f055f706b055c8be02c702d857f72abdd",
-      "verified_at": "2026-11-27T22:14:12.928Z",
+      "content_hash": "b674df434c1414453f481b3fa6745b40a05347c203bc0315c009b08c5ecbcfdb",
+      "verified_at": "2026-11-28T20:05:41.099Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T22:14:12.928Z"
+      "last_updated": "2026-11-28T20:05:41.099Z"
     },
     "openziti/zrok": {
       "repository": "openziti/zrok",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "67807c59eb92995de2d115f63577186542af051129ad1f4f398a506f4485b0ab",
-      "verified_at": "2026-11-28T18:36:30.235Z",
+      "content_hash": "2c56d4760fd39be0bfb7804b2469bfb60c2c5ee3d64c202a8a44976e3c1ee5ca",
+      "verified_at": "2026-11-28T20:05:45.558Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T18:36:30.235Z"
+      "last_updated": "2026-11-28T20:05:45.558Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4731,14 +4731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-unhappychoice-gitlogue",
-      "content_hash": "35efb1e5d60e8b63b37924a93de6de748f36768d66366a3ab39839e58f9c3afc",
-      "verified_at": "2026-11-26T16:30:47.695Z",
+      "content_hash": "a3763fa3e6052740537a833a4c2bec66afe65d3dc18560de53a5b5d58a638642",
+      "verified_at": "2026-11-28T20:05:30.740Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:30:47.695Z"
+      "last_updated": "2026-11-28T20:05:30.740Z"
     },
     "FaridSafi/react-native-gifted-chat": {
       "repository": "FaridSafi/react-native-gifted-chat",
@@ -15591,14 +15591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
-      "content_hash": "c5b0da236f6d5e9d969356d80b52751f4f665e282fa74e42045a6a2c8ba72190",
-      "verified_at": "2026-11-25T06:02:58.099Z",
+      "content_hash": "5bec7a285058dd83132c92266030cdc3633cf53c041251683e0c3b61f7ba88a4",
+      "verified_at": "2026-11-28T20:05:28.024Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T06:02:58.099Z"
+      "last_updated": "2026-11-28T20:05:28.024Z"
     },
     "AhmadHassan-BTed/AutoSwarm-Shadow-Adapter": {
       "repository": "AhmadHassan-BTed/AutoSwarm-Shadow-Adapter",

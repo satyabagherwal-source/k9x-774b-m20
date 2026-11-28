@@ -2203,10 +2203,10 @@
     "repository": "higress-group/higress",
     "platform": "github",
     "sourceUrl": "https://github.com/higress-group/higress",
-    "sourceVersion": "c35d78d6",
+    "sourceVersion": "e41d82d2",
     "license": "Apache-2.0",
-    "contentHash": "dd10e7a124b74bb6c0f14b2c5c12ca9f055f706b055c8be02c702d857f72abdd",
-    "lastHarvestedAt": "2026-11-27T22:14:12.919Z",
+    "contentHash": "b674df434c1414453f481b3fa6745b40a05347c203bc0315c009b08c5ecbcfdb",
+    "lastHarvestedAt": "2026-11-28T20:05:41.092Z",
     "learningId": "learn-github-higress-group-higress"
   },
   "openziti-zrok": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "542bc935",
+    "sourceVersion": "341e54b8",
     "license": "Apache-2.0",
-    "contentHash": "67807c59eb92995de2d115f63577186542af051129ad1f4f398a506f4485b0ab",
-    "lastHarvestedAt": "2026-11-28T18:36:30.227Z",
+    "contentHash": "2c56d4760fd39be0bfb7804b2469bfb60c2c5ee3d64c202a8a44976e3c1ee5ca",
+    "lastHarvestedAt": "2026-11-28T20:05:45.551Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3073,10 +3073,10 @@
     "repository": "unhappychoice/gitlogue",
     "platform": "github",
     "sourceUrl": "https://github.com/unhappychoice/gitlogue",
-    "sourceVersion": "0c11c147",
+    "sourceVersion": "96b6ef53",
     "license": "ISC",
-    "contentHash": "35efb1e5d60e8b63b37924a93de6de748f36768d66366a3ab39839e58f9c3afc",
-    "lastHarvestedAt": "2026-11-26T16:30:47.669Z",
+    "contentHash": "a3763fa3e6052740537a833a4c2bec66afe65d3dc18560de53a5b5d58a638642",
+    "lastHarvestedAt": "2026-11-28T20:05:30.733Z",
     "learningId": "learn-github-unhappychoice-gitlogue"
   },
   "faridsafi-react-native-gifted-chat": {
@@ -10385,8 +10385,8 @@
     "sourceUrl": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
     "sourceVersion": "hf-lodestones-moss-image-sft-8-steps-dmd",
     "license": "Open-Source",
-    "contentHash": "c5b0da236f6d5e9d969356d80b52751f4f665e282fa74e42045a6a2c8ba72190",
-    "lastHarvestedAt": "2026-11-25T06:02:58.083Z",
+    "contentHash": "5bec7a285058dd83132c92266030cdc3633cf53c041251683e0c3b61f7ba88a4",
+    "lastHarvestedAt": "2026-11-28T20:05:28.013Z",
     "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd"
   },
   "ahmadhassan-bted-autoswarm-shadow-adapter": {

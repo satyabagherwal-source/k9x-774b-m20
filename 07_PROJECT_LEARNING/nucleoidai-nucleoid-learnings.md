@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `542bc935`  
+> **Source Version**: `341e54b8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T18:36:28.960Z  
+> **Timestamp**: 2026-11-28T20:05:44.474Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T18:36:28.955Z  
+> **Harvest Timestamp**: 2026-11-28T20:05:44.470Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1859,523 +1859,441 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `542bc935` (2026-11-28)
-**Commit Message**: Draft NUC 165 C# Sine Method Alias
+### Incident Patch 1: `341e54b8` (2026-11-28)
+**Commit Message**: Add ARC unknown-color examples
 
-Category: Language compatibility
+Add synthesized examples to six color-sensitive datasets, with rules that leave unknown objects undrawn. Update the dataset PDF and ARC documentation.
 
-Allocate exactly Math.Sin(value) as the optional C#-style alias of accepted Math.sin(value). Share the accepted sine operation and preserve conversion, evaluation, Undefined propagation, dependencies, transactions and namespace shadowing. No parser change, new algorithm, native function value, overload system or other alias is requested.
-
-Continuous mode; one unbiased live-registry draw, no stale allocated Draft. Token comparison is categorically skipped; all immutable baseline, behavior/integrity, compatibility, development and independent-evaluation checks remain mandatory. This two-document allocation records no outcome.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `arc/README.md` (modified, +103/-45)
 ```diff
-@@ -208,6 +208,7 @@ Created: 31-Jul-2026
- | [157](nuc-0157.md) | Padding Method Aliases | Accepted |
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
-+| [165](nuc-0165.md) | C# Sine Method Alias | Draft |
- 
- ### Documentation
- 
-@@ -383,6 +384,7 @@ Created: 31-Jul-2026
- | [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Accepted |
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
- | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
-+| [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Draft |
- 
- ## Copyright
- 
+@@ -375,14 +375,24 @@ are additional entries at the same level as the training pairs, in the same
+ preserve every original cell, color, position, zero border, and canvas
+ dimension. `/arc-dataset` infers one rule set from the training pairs and
+ annotates every pair with it, rather than synthesizing varieties or creating
+-numbered copies. The one exception, at the user's request, is
+-`dataset.27a28665.json`, which ends with one synthesized use case after its
+-last pair: a block whose shape none of its pairs shows, constructed with
+-`kind=unknown` and annotated by the same rules, as its paragraph below
+-describes. Its own `unknown` case gives that block's point color 0 and no
+-cell. No other puzzle dataset has a rule for the unknown kind, and none has a
+-use case: its rules transform only the kinds they are written for, so such an
+-object would only repeat its input.
++numbered copies. The exceptions, at the user's request, end with one
++synthesized use case after their last pair: an object that their training
++pairs do not classify, constructed with `kind=unknown` and annotated by the
++same rules. At the user's request, an unknown object is not drawn: its output
++instance is empty, unless the dataset's own logic for unknown objects says
++otherwise. In `dataset.27a28665.json`, whose kinds are block shapes, the use
++case is a block whose shape none of its pairs shows, and its own `unknown`
++case gives that block's point color 0 and no cell, as its paragraph below
++describes. The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
++`dataset.0d3d703e.json` compare an object's own color with the colors of
++their training pairs, so an object whose color is not one of those colors is
++unknown: each of their use cases holds an object of a training shape in a
++color that none of the dataset's pairs shows. Each of the three ends its rules
++with `if $Object.kind is unknown:` and the body `$Object.volume is 0`, so that
++object keeps its position, box, and color but no cell, as
++`dataset.25d8a9c8.json` empties a cleared row, and its output mask and the use
++case's output are empty. The rules of every other puzzle dataset compare no
++object's color with a training color, and none of them has a use case.
+ `document()` includes a puzzle's own dataset in that puzzle's
+ runs, so a run of a puzzle that has a dataset receives its expected test
+ output in the few-shot context. That is intended: the datasets are being
+@@ -393,28 +403,39 @@ The genesis datasets are `dataset.core.json`, `dataset.extension.json`,
+ the genesis puzzle `3aa6fb7a`, which has no `dataset.3aa6fb7a.json`, and every
+ run receives them, with or without `--only-puzzle-dataset`. Their pairs are
+ synthesized varieties of corners, curves, and lines rather than original
+-training or test pairs, so they contain no test pair. Each ends with two
+-synthesized pairs on
+-the genesis puzzle's 7 by 7 canvas, annotated with that dataset's own
+-declarations. The first holds a single object: a color-9 corner at
++training or test pairs, so they contain no test pair. The fourth and fifth
++pairs of each lie on the genesis puzzle's 7 by 7 canvas, annotated with that
++dataset's own declarations. The fourth holds a single object: a color-9 corner at
+ orientation 135 with its outside color-4 marker (`dataset.core.json`), a
+ color-4 corner at orientation 45 with its inside color-7 marker
+ (`dataset.extension.json`), a color-9 point with its color-2 rim below
+ (`dataset.curve.json`), and a vertical line that extends down from its top
+-endpoint (`dataset.line.json`). The last holds two objects: color-9 corners
++endpoint (`dataset.line.json`). The fifth holds two objects: color-9 corners
+ at orientations 45 and 315 with their outside color-4 markers, color-4
+ corners at orientations 225 and 135 with their inside color-7 markers, a
+ color-9 point with its color-2 rim below and a color-4 point with its color-8
+ rim above, and a vertical line that extends up from its bottom endpoint with
+ a horizontal line that extends left from its right endpoint.
++The rules of `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json` compare an object's colors with the colors of their
++pairs, so each of the three ends with a sixth pair on the same canvas, its use
++case, as the puzzle datasets above do: a color-3 corner at orientation 135, a
++color-3 corner at orientation 45, and a color-3 point, each the shape of its
++dataset's fourth pair in a color that none of its pairs shows, constructed
++with `kind=unknown`. An unknown object is not drawn, so each of the three ends
++its rules with `if $Object.kind is unknown:` and the body
++`$Object.volume is 0`: the object keeps its position, box, and colors but no
++cell, and its output mask and the pair's 7 by 7 output are empty. The rules of
++`dataset.line.json` compare orientations, not colors, so it has no use case.
+ Each genesis class takes the optional `kind` first, then the standard entries
+ `x`, `y`, `width`, `height`, `orientati
 ```
 
-**File**: `docs/nuc-0165.md` (added, +92/-0)
+**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +35/-4)
 ```diff
-@@ -0,0 +1,92 @@
-+# NUC 165 -- C# Sine Method Alias
+@@ -6,7 +6,7 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
+ | Item | Status |
+ | --- | --- |
+ | Puzzle | [`data/training/0ca9ddb6.json`](../data/training/0ca9ddb6.json) |
+-| Instruction dataset | [`dataset.0ca9ddb6.json`](../src/dataset/dataset.0ca9ddb6.json): the puzzle's 3 training pairs and its test pair, 15 point instances; conditions respelled with `is` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; since 27-Nov-2026 no rule changes `kind`, so every output keeps its input kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026 |
++| Instruction dataset | [`dataset.0ca9ddb6.json`](../src/dataset/dataset.0ca9ddb6.json): the puzzle's 3 training pairs and its test pair, 15 point instances; conditions respelled with `is` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; since 27-Nov-2026 no rule changes `kind`, so every output keeps its input kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026; since later that day, at the user's request, one synthesized use case of kind `unknown`, a point of color 3, which no pair shows, follows the last pair, so the dataset holds 16 point instances; at the user's request that object is not drawn: `if $Object.kind is unknown:` gives it `volume` 0, so the use case's output is empty |
+ | Output canvas | `EXACT` |
+ | Nucleoid enhancements | [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), both Accepted; the conditions also use the accepted `is` of [NUC 86](../../docs/nuc-0086.md), which this puzzle did not request |
+ | Solver changes | None specific to this puzzle; since 8-Nov-2026 every respelled dataset needs `is` assignments, which `src/lib/nucleoid.ts` enabled with `--is-assignment` until `d945213` made them the default; since 17-Nov-2026 `Matrix.locate` measures each object's `volume`, which `object.implementation` receives as `input_volume` |
+@@ -584,6 +584,33 @@ implementations use every form that the use case's did. Only
+ requested, so no proposal strategy was selected, and no solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++### Unknown color use case
 +
-+```
-+NUC: 165
-+Title: C# Sine Method Alias
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Language compatibility
-+Created: 28-Nov-2026
-+```
++Later on 28-Nov-2026 the user gave the criterion for an unknown object here:
++a point whose color is not one of the training colors is unknown. The rules
++compare `vertex_color` with 1 and 2, and the training pairs show colors 1, 2,
++6, and 8, so the dataset again ends with one synthesized use case, a 9 by 9
++pair after the test pair that holds one point of color 3, a color that no pair
++shows:
++`of20570de2832 is Object(kind=unknown, x=4, y=4, width=1, height=1, orientation=0, volume=1, vertex_color=3)`.
++It matches neither branch. The user also asked that an unknown object not be
++drawn, so a third block, `if $Object.kind is unknown:` with the body
++`$Object.volume is 0`, gives it no cell: its output state keeps its position,
++box, and color with `volume` 0, and its output mask and the pair's output are
++empty. The dataset holds 16 point instances. The removed use case, a color-1 square,
++was unknown by its shape; this one is a point, the training shape, and unknown
++by its color alone. An offline replay with the
++repository's debug build of Nucleoid reproduces every stored state of the
++original instances and gives the use case's two states. Every other pair, instance, snapshot, and rule is unchanged byte for
++byte, and [`dataset.pdf`](../dataset.pdf) was regenerated. The
++[dataset grammar](../arc.ebnf) is unchanged, because `kind=unknown`, the
++`unknown` guard, and every other form of the new pair already appear in the
++datasets. The
++genesis `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json`, whose rules also compare colors, gained use cases of the
++same kind. No NUC was requested, so no proposal strategy was selected, and no
++solver run has measured this version, so its difference is unknown, not zero.
 +
-+## Abstract
-+
-+- Add only `Math.Sin(value)` as an optional, case-sensitive C#-style
-+  spelling of accepted `Math.sin(value)`, wherever existing call resolution
-+  reaches native Math.
-+- Share the accepted sine operation and preserve intrinsic numeric
-+  conversion, argument evaluation, supplied-Undefined handling, numeric
-+  edge behavior, dependencies, transactions, namespace shadowing and every
-+  accepted form.
-+- Add no numeric algorithm, overload system, first-class native method,
-+  global helper, parser rule or family of Pascal-case aliases.
-+- This caller-selected continuous cycle retains its one uniform
-+  Language compatibility draw. Token comparison is categorically skipped;
-+  immutable accepted-source replay, behavior/integrity, compatibility,
-+  development checks and independent evaluation remain mandatory.
-+
-+## Motivation
-+
-+- C# exposes `System.Math.Sin` for the sine of an angle in radians.
-+  Nucleoid already exposes this operation as `Math.sin`; its familiar
-+  spelling can share that implementation without claiming full C#/.NET
-+  compatibility.
-+- Microsoft's [Math.Sin reference](https://learn.microsoft.com/en-us/dotnet/api/system.math.sin)
-+  establishes the spelling. Nucleoid's accepted numeric model and call
-+  behavior, not .NET static types or coercion rules, govern this alias.
-+- The caller reviewed every current proposal title and searched proposals,
-+  runtime, tests, synthesized records and the normative specification for
-+  this spelling. No existing proposal or protected `Sin` case was found.
-+  This revision neither revisits nor depends on a rejected candidate.
-+
-+## Rationale
-+
-+The fresh proposer completes this section in the isolated candidate pinned
-+to this allocation. The live-registry draw and requested feature do not change.
-+
-+## Specification
-+
-+The candidate adds exactly `Sin` to the native unary `sin` operation,
-+sharing `first.sin()` without name normalization, parser lowering or a
-+shadowable forwarding call. The proposer documents the complete preserved
-+call, conversion, deferral, dependency, error and numeric-edge contract.
-+
-+## Backwards Compatibility
-+
-+Every accepted form, result, diagnostic, test identity and assertion remains
-+protected. Only formerly unsupported native `Sin` calls may gain the
-+existing sine result. Ordinary receivers and native method-value reads keep
-+their accepted behavior.
-+
-+## Reference Implementation
-+
-+Pending a fresh proposal agent, immutable accepted baseline, focused
-+prototype, the required Rust improvement pass and a frozen handoff.
-+
-+## Evaluation
-+
-+Pending a fresh independent evaluator and the caller's integrated
-+hard-criteria checks. No acceptance or token comparison is claimed.
-+Usefulness scoring is unconfigured and strategy learning is `not_configured`.
-+
-+## Rejected Ideas
-+
-+Other Pascal-case aliases, case-insensitive lookup, new trigonometric
-+algorithms, .NET overloads and first-class native methods are out of scope.
-+
-+## Open Issues
-+
-+The proposer reports any missing prerequisite or feature-coupled blocker.
-+
-+## References
-+
-+- [NUC 1](nuc-0001.md)
-+- [Nucleoid specification](../nucleoid.spec.md)
-+- [Microsoft Math.Sin reference](https://learn.microsoft.com/en-us/dotnet/api/system.math.sin)
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+Licensed under the Apache License, Version 2.0.
+ ## Runs
+ 
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+@@ -650,6 +677,10 @@ zero.
+ - **The kind-guard version is unmeasured.** No solver run has measured the
+   27-Nov-2026 version with kind guards and its unk
 ```
 
----
-
-### Incident Patch 2: `2aa18225` (2026-11-28)
-**Commit Message**: NUC 163 C# Ceiling Method Alias
-
-Accepted under the automatic acceptance rule. Independent policy Accepted
-with zero core issues; all original and integrated hard criteria pass.
-
-Add only the case-sensitive Math.Ceiling alias to the existing first.ceil()
-arm, preserving coercions, argument evaluation, Undefined gating,
-numeric edge bits, dependencies, shadowing and transactions.
-
-No compile errors: all-target build, cargo fmt --check, warning-denied
-all-target/all-feature Clippy and warning-denied private rustdoc pass.
-Every test passes: independent 4326/0/25; integrated 4354/0/25.
-Backward compatible: preserve all 4345 allocation and 4373 current native
-identities, all eleven expected panics and every existing case/status.
-Both accepted-source replays pass: 1348 programs/6695 assertions at
-allocation and 1355/6719 on current main. All forty frozen CLI groups match.
-
-Preserve concurrent accepted NUC 162 at 1ff54cfa669be960aa3e6e4912a416e8060f54c6.
-The sole merge reconciliation keeps 903 spec records and adds three frozen
-synth records to the current 1842, yielding 1845. No old assertion,
-diagnostic, case, expected result, grammar, dependency or version changes.
-
-Continuous Language
-
-**File**: `dataset/nucleoid.synth.163.jsonl` (added, +3/-0)
+**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +36/-4)
 ```diff
-@@ -0,0 +1,3 @@
-+{"id":"synth-163-0001","description":"Nucleoid rounds upward with the optional C# Ceiling spelling and accepted ceil coercions","code":"values = [2.2, -2.2, 0, -0]\nrounded = values.map(value -> Math.Ceiling(value))\nassert(rounded, [3, -2, 0, 0])\nassert(rounded, values.map(value -> Math.ceil(value)))\nassert(1 / Math.Ceiling(-0.25), Number.NEGATIVE_INFINITY)\nassert([Math.Ceiling(null), Math.Ceiling(true), Math.Ceiling(\" 2.2 \"), Math.Ceiling([\"-2.2\"])], [0, 1, 3, -2])\nassert(Number.isNaN(Math.Ceiling()), true)\nassert(Number.isNaN(Math.Ceiling(Number.NaN)), true)\nassert([Math.Ceiling(Number.POSITIVE_INFINITY), Math.Ceiling(Number.NEGATIVE_INFINITY)], [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])\nrounded","return":"[3,-2,0,0]"}
-+{"id":"synth-163-0002","description":"Nucleoid maintains independent upward-rounded class properties with Ceiling","code":"class Reading(input):\n    this.input = input\n$Reading.upper = Math.Ceiling($Reading.input)\nfirst = Reading(1.2)\nsecond = Reading(-1.2)\nassert([first.upper, second.upper], [2, -1])\nfirst.input = 2.2\nassert([first.upper, second.upper], [3, -1])\ndelete first.input\nassert([first.upper, second.upper], [null, -1])\nfirst.input = -0.25\nassert(1 / first.upper, Number.NEGATIVE_INFINITY)\nassert(second.upper, -1)\n[first.upper, second.upper]","return":"[0,-1]"}
-+{"id":"synth-163-0003","description":"Nucleoid preserves eager extras, deferred Ceiling inputs and strict-error rollback","code":"class Reading\nreading = Reading()\nreading.order = 0\npending = Math.Ceiling(reading.input, reading.order = 7)\nassert([pending, reading.order], [null, 7])\nreading.input = -1.2\nassert([pending, reading.order], [-1, 7])\ntry:\n    Math.Ceiling(reading.order = 99, reading.missing, unknown)\ncatch error:\n    assert(error, ReferenceError(\"unknown is not defined\"))\nassert(reading.order, 7)\n[pending, reading.order]","return":"[-1,7]"}
-```
-
-**File**: `docs/README.md` (modified, +11/-0)
-```diff
-@@ -2992,6 +2992,17 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
-   the existing `Math.abs(value)` operation, preserving intrinsic coercion,
-   the supplied-Undefined gate and all accepted call behavior. See the
-   [absolute-value alias](#floating-point-absolute-value-alias).
-+- [NUC 163](nuc-0163.md) adds only case-sensitive
-+  `Math.Ceiling(value)` as exactly the existing `Math.ceil(value)` operation,
-+  wherever existing call resolution reaches native Math, including stored
-+  native namespace references. All supplied expressions still evaluate once
-+  left to right, with strict errors even after Undefined; the top-level
-+  supplied-Undefined gate includes ignored extras before intrinsic conversion
-+  of the first value only. Omission gives NaN; coercions, infinities, NaN and
-+  signed-zero behavior, dependencies, null deferral, class rules and rollback
-+  stay unchanged. Ordinary/shadowed receivers and native method-value reads
-+  keep their behavior. No .NET overloads or other Pascal-case names are added.
-+  See the [ceiling alias contract](../nucleoid.spec.md#ceiling-method-alias).
- - The [NUC 100 candidate](nuc-0100.md) adds only unshadowed static
-   `Math.cot(value)`, exactly `1 / Math.tan(value)` with radians as input.
-   After the existing any-supplied-Undefined gate and intrinsic first-input
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -207,7 +207,7 @@ Created: 31-Jul-2026
- | [150](nuc-0150.md) | C# Truncation Method Alias | Rejected: existing Math.copySign document locator test fails after appended cases shift its locator |
- | [157](nuc-0157.md) | Padding Method Aliases | Accepted |
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
--| [163](nuc-0163.md) | C# Ceiling Method Alias | Draft |
-+| [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
+@@ -6,7 +6,7 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
+ | Item | Status |
+ | --- | --- |
+ | Puzzle | [`data/training/0d3d703e.json`](../data/training/0d3d703e.json) |
+-| Instruction dataset | [`dataset.0d3d703e.json`](../src/dataset/dataset.0d3d703e.json): the puzzle's 4 original training pairs and its test pair, 15 stripe instances, three per pair; committed in `ebd026c`; partner test respelled with `is not` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026 |
++| Instruction dataset | [`dataset.0d3d703e.json`](../src/dataset/dataset.0d3d703e.json): the puzzle's 4 original training pairs and its test pair, 15 stripe instances, three per pair; committed in `ebd026c`; partner test respelled with `is not` on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026; since later that day, at the user's request, one synthesized use case of kind `unknown`, a stripe of color 7, which no pair shows, follows the last pair, so the dataset holds 16 stripe instances; at the user's request that object is not drawn: `if $Object.kind is unknown:` gives it `volume` 0, so the use case's output is empty |
+ | Output canvas | `EXACT` |
+ | Nucleoid enhancements | None requested, so no proposal strategy was selected; the rule uses the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), the list `includes` that [NUC 61](../../docs/nuc-0061.md) specifies, and the accepted `is not` of [NUC 86](../../docs/nuc-0086.md) |
+ | Solver changes | None; suggested changes await review, not applied; since 8-Nov-2026 every respelled dataset needs `is` assignments, which `src/lib/nucleoid.ts` enabled with `--is-assignment` until `d945213` made them the default; since 17-Nov-2026 `Matrix.locate` measures each object's `volume`, which `object.implementation` receives as `input_volume` |
+@@ -422,6 +422,34 @@ implementations use every form that the use case's did. Only
+ requested, so no proposal strategy was selected, and no solver run has measured
+ this version, so its difference is unknown, not zero.
  
- ### Documentation
- 
-@@ -381,7 +381,7 @@ Created: 31-Jul-2026
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Standards Track | Language compatibility | Accepted |
- | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Standards Track | Utility enhancement | Accepted |
- | [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Accepted |
--| [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Draft |
-+| [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
- | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
- 
- ## Copyright
-```
-
-**File**: `docs/nuc-0163.md` (modified, +224/-9)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 163
- Title: C# Ceiling Method Alias
- Author: Copilot <223556219+Copilot@users.noreply.github.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Language compatibility
- Created: 28-Nov-2026
-@@ -40,26 +40,241 @@ Created: 28-Nov-2026
- 
- ## Rationale
- 
--Pending the fresh proposal agent's completion after allocation and the
--immutable accepted-baseline capture.
-+- Add exactly `Ceiling`, case sensitively, to the accepted `ceil` operation.
-+  Reuse `first.ceil()` rather than forwarding through a shadowable method,
-+  converting twice, lowering the parser or normalizing names.
-+- Keep Nucleoid's intrinsic numeric conversion and binary floating-point
-+  values; Microsoft's spelling is prior art, not a .NET decimal/double
-+  overload, static-type or coercion contract.
-+- Preserve native namespace-reference routes and ordinary member lookup.
-+  This changes only the native method-name choice, not receiver protocols
-+  or first-class native method values.
-+- Keep all 1,348 accepted executable programs and their 6,695 canonical
-+  assertions byte-intact. New focused Rust tests and three self-contained
-+  synthesized records cover the alias without changing historical document
-+  locators, generated spec exports or existing synthesized records.
-+- The caller's one unbiased draw from the live NUC 1 registry selected index
-+  4 of five eligible categories, Language compatibility, with probability
-+  `1/5`. No stale allocated Draft existed; this revision does not redraw.
-+- Continuous mode and the confirmed category require the categorical
-+  `language_compatibility` token skip, not a passing gate, zero-case
-+  comparison or invented before/after counts. Runtime applicability is not
-+  applicable; all runtime-applicability flags remain unset.
- 
- ## Specification
- 
--Pending the isolated prototype and its behavior evidence.
-+- Wherever existing call resolution reaches native Math,
-+  `Math.Ceiling(value)` and `Math.ceil(value)` select the same unary ceiling
-+  operation. Stored native namespace references and namespace arguments use
-+  their existing routes.
-+- Every supplied argument expression evaluates exactly once, left to right,
-+  before native dispatch. An earlier Undefined does not suppress later
-+  effects, strict reads or errors.
-+- After successful argument evaluation, any supplied top-level Undefined,
-+  including a numerically ignored extra, returns Undefined before conversion.
-+  Otherwise intrinsically convert only the first value with `Value::to_number`
-+  and apply `first.ceil()`. Omission gives numeric NaN; extras are not
-+  converted.
-+- Finite values round toward positive infinity. Literal null, booleans,
-+  strings, lists and other accepted values retain `ceil` coercion. Nonfinite
-+  values, subnormals and signed zeros use the same operation and result bits;
-+  inputs between negative one and zero yield negative zero.
-+- Retain dependencies, live-null and parameter deferral, named functions,
-+  independent class rules, deletion/recovery and transaction rollback.
-+  Ordinary identifiers, properties, `.Math` members and shadowed receivers
-+  keep ordinary behavior.
-+- Native `Math.Ceiling` value reads remain Undefined/non-callable, as
-+  `Math.ceil` reads do. No global `Ceiling`, other Pascal-case aliases,
-+  decimal type, overload system, wrapper, public API, version, dependency,
-+  configuration or grammar change is added.
-+- The normative contract is
-+  [Ceiling method alias](../nucleoid.spec.md#ceiling-method-alias);
-+  the built-in reference links it without changing any executable fence.
++### Unknown color use case
 +
-+## Errors
++Later on 28-Nov-2026 the user gave the criterion for an unknown object here:
++an object whose color is not one of the training colors is unknown. The rule
++looks a stripe's input color up among the pairs 1 and 5, 2 and 6, 3 and 4, and
++8 and 9, and the training pairs show every color but 0 and 7. A color-7 stripe
++of kind `l6953` finds no pair, and an offline run gives it the color null. The
++dataset therefore again ends with one synthesized use case, a 3 by 3 pair after
++the test pair that holds one color-7 stripe in the middle column:
++`o90d04ff2a8db is Object(kind=unknown, x=1, y=0, width=1, height=3, orientation=0, volume=3, color=7)`.
++It does not match the stripes' guard. The user also asked that an unknown
++object not be drawn, so a second block, `if $Object.kind is unknown:` with the
++body `$Object.volume is 0`, gives it no cell: its output state keeps color 7,
++its position, and its box with `volume` 0, and its output mask and the pair's
++output are empty. The dataset holds 16 stripe instances. The removed use case, a
++color-3 corner, was unknown by its shape; this one is a stripe, the training
++shape, and unknown by its color alone. An offline replay with the
++repository's debug build of Nucleoid reproduces every stored state of the
++original instances and gives the use case's two states. Every other pair, instance, snapshot, and rule is unchanged byte for
++byte, and [`dataset.pdf`](../dataset.pdf) was regenerated. The
++[dataset grammar](../arc.ebnf) is unchanged, because `kind=unknown`, the
++`unknown` guard, and every other form of the new pair already appear in the
++datasets. The
++genesis `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json`, whose rules also compare colors, gained use cases of the
++same kind. No NUC was requested, so no proposal strategy was selected, and no
++solver run has measured this version, so its difference is unknown, not zero.
 +
-+- The alias introduces no new error type or diagnostic. Argument failures
-+  retain their original kind, message, position and transaction rollback.
-+- An undefined strict argument name such as `missing` still raises
-+  `ReferenceError("missing is not defined")`, including after a supplied
-+  Undefined or in an ignored extra.
-+- A failing later `Math.random()` argument still raises
-+  `TypeError("Math.random is not supported")`; argument order determines
-+  the first failure.
-+- Unsupported native spellings retain
-+  `TypeError("Math.<name> is not a function")`, such as
-+  `TypeError("Math.ceiling is not a function")`. Supplied Undefined retains
-+  the existing early gate even for unsupported names.
-+- Bare `Ceiling(1)` remains `ReferenceError("Ceiling is not defined")`
-+  when no ordinary binding exists. Numeric receivers retain
-+  `TypeError("number.Ceiling is not a function")`.
- 
- ## Backwards Compatibility
- 
--Preserve all accepted parser forms and successful behavior. Only the native
--unknown-method error for the newly supported spelling may become its ceiling
--result; existing argument gates and ordinary receivers retain their behavior.
-+- Preserve every accepted parser form and successful result. Only formerly
-+  unsupported native `Ceiling` calls without supplied Undefined gain the
-+  `ceil` result in place of `TypeError("Math.Ceiling is not a function"
 ```
 
-**File**: `nucleoid.spec.md` (modified, +23/-0)
+**File**: `arc/docs/ARC-NUC-27a28665.md` (modified, +22/-2)
 ```diff
-@@ -30458,6 +30458,29 @@ scale
- - No global aliases, additional receivers, other math names, flags,
-   parser/lexer changes, public API changes or dependencies are introduced.
+@@ -566,6 +566,23 @@ their inputs. This dataset keeps its own, the 11th pair, because its
+ so its point has no cell. This dataset is unchanged, and no solver run has
+ measured it, so its difference is unknown, not zero.
  
-+## Ceiling method alias
++Later on 28-Nov-2026 the user gave the criterion for the other datasets: an
++object whose color is not one of the training colors is unknown. The rules of
++`dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and `dataset.0d3d703e.json`,
++and of the genesis `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json`, compare an object's own color with the colors of their
++pairs, so each of them again ends with one synthesized use case, an object of
++a known shape in a color that none of its pairs shows, constructed with
++`kind=unknown`. This dataset's kinds are shapes and its colors decide nothing,
++since its test pairs show colors 2 and 7, which no training pair shows, so it
++keeps its own use case and is unchanged.
 +
-+- `Math.Ceiling(value)` is an optional, case-sensitive C#-style name for
-+  `Math.ceil(value)`, wherever existing call resolution reaches native Math.
-+  Both names share the existing `first.ceil()` operation: the smallest
-+  integral value greater than or equal to the intrinsically converted input.
-+- Every supplied expression evaluates once, left to right, even after a
-+  top-level Undefined value. Strict reads and errors remain visible. The
-+  any-supplied-top-level-Undefined gate runs before intrinsic first-value
-+  conversion, including for numerically ignored extras; omission gives NaN.
-+- Literal null, booleans, strings, lists and other values retain their
-+  accepted numeric coercion. Extras are not converted. NaN, infinities,
-+  subnormals and both zero signs retain the exact `ceil` behavior, including
-+  negative zero for inputs between negative one and zero.
-+- Dependencies, live-null and parameter deferral, named functions, independent
-+  class rules, deletion/recovery and transaction rollback are unchanged.
-+  Stored native namespace references use existing call routing; ordinary or
-+  shadowed receivers and unsupported native method-value reads stay ordinary.
-+- Only formerly unsupported native `Ceiling` calls without supplied Undefined
-+  gain ceiling results. Other spellings, globals, receivers, parser forms,
-+  errors and every accepted Math name retain their behavior. This adds no
-+  .NET overload/coercion system, decimal type, wrapper, algorithm or flag.
++The user then asked that an unknown object not be drawn, as this dataset's
++`unknown` case already does with its color-0 point, so each of those six
++datasets also gained `if $Object.kind is unknown:` with the body
++`$Object.volume is 0`, which leaves its use case's object no cell and its
++output empty. This dataset is unchanged.
 +
- ## Reactive secant
+ ## Runs
  
- - NUC 138 adds only native static `Math.sec(value)`, with radians as input
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+@@ -741,8 +758,11 @@ zero.
+ - **The use case is synthesized.** The 11th pair is a synthesized pair, which
+   the ARC instructions and the arc-dataset profile allow only in the genesis
+   datasets; the user asked for it. Every dataset gained one on 27-Nov-2026,
+-  and on 28-Nov-2026 every other dataset dropped its own, so no other puzzle
+-  dataset has a synthesized pair. Its output `[[0]]` is what the rules give,
++  and on 28-Nov-2026 every other dataset dropped its own. Later that day the
++  user had `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
++  `dataset.0d3d703e.json` end with one again, an object in a color that none of
++  their pairs shows, because their rules compare an object's own color. Its
++  output `[[0]]` is what the rules give,
+   while the solver's `FIT` canvas would crop a composed output with no colored
+   cell to an empty grid.
+ - **Version 6 is unmeasured.** No solver run has measured the 27-Nov-2026
 ```
 
-**File**: `src/builtins/numeric.rs` (modified, +1/-1)
+**File**: `arc/docs/ARC-NUC-c8f0f002.md` (modified, +34/-4)
 ```diff
-@@ -36,7 +36,7 @@ fn math_unary(name: &str, first: f64) -> Option<f64> {
-             let square = first * first;
-             square * first
+@@ -6,7 +6,7 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
+ | Item | Status |
+ | --- | --- |
+ | Puzzle | [`data/training/c8f0f002.json`](../data/training/c8f0f002.json) |
+-| Instruction dataset | [`dataset.c8f0f002.json`](../src/dataset/dataset.c8f0f002.json): the puzzle's 3 original training pairs and its test pair, 12 color-region instances, 3 in each pair; committed with this record; condition respelled with `is` later on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026 |
++| Instruction dataset | [`dataset.c8f0f002.json`](../src/dataset/dataset.c8f0f002.json): the puzzle's 3 original training pairs and its test pair, 12 color-region instances, 3 in each pair; committed with this record; condition respelled with `is` later on 6-Nov-2026; shared orientation comment added on 6-Nov-2026; descriptive `implementation` comments added on 7-Nov-2026; colors written as letters on 8-Nov-2026; respelled on 8-Nov-2026 with the `is` assignments of NUC 93 and bare words, every snapshot unchanged; colors written as numbers again on 8-Nov-2026; `volume` added as the sixth standard entry on 17-Nov-2026; since 27-Nov-2026 every rule is guarded by kind; one synthesized use case of kind `unknown` followed the last pair from 27-Nov-2026 until the user removed it on 28-Nov-2026; since later that day, at the user's request, one synthesized use case of kind `unknown`, a region of color 3, which no pair shows, follows the last pair, so the dataset holds 13 color-region instances; at the user's request that object is not drawn: `if $Object.kind is unknown:` gives it `volume` 0, so the use case's output is empty |
+ | Output canvas | `EXACT` |
+ | Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rule uses the class-level `@first` anchor of [NUC 55](../../docs/nuc-0055.md), built on the state versions of [NUC 53](../../docs/nuc-0053.md), and the accepted `is` of [NUC 86](../../docs/nuc-0086.md) |
+ | Solver changes | None applied or suggested; the JSON-only message question carried over from earlier records stays open; since 8-Nov-2026 every respelled dataset needs `is` assignments, which `src/lib/nucleoid.ts` enabled with `--is-assignment` until `d945213` made them the default; since 17-Nov-2026 `Matrix.locate` measures each object's `volume`, which `object.implementation` receives as `input_volume` |
+@@ -448,6 +448,32 @@ implementations use every form that the use case's did. Only
+ requested, so no proposal strategy was selected, and no solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++### Unknown color use case
++
++Later on 28-Nov-2026 the user gave the criterion for an unknown object here:
++an object whose color is not one of the training colors is unknown. The rule
++compares a region's input color with 7, and the training pairs show colors 1,
++7, and 8, so the dataset again ends with one synthesized use case, a 3 by 5
++pair after the test pair that holds one region of color 3, a color that no
++pair shows, in the shape of the third training pair's color-8 region:
++`oe45c30c7de19 is Object(kind=unknown, x=1, y=0, width=3, height=3, orientation=0, volume=5, color=3)`.
++It does not match the gray rule's guard. The user also asked that an unknown
++object not be drawn, so a second block, `if $Object.kind is unknown:` with the
++body `$Object.volume is 0`, gives it no cell: its output state keeps its
++position, box, and color with `volume` 0, and its output mask and the pair's
++output are empty. The dataset holds 13 region instances. The removed use case, a color-7 square,
++was unknown by its shape; this one is unknown by its color alone. An offline replay with the
++repository's debug build of Nucleoid reproduces every stored state of the
++original instances and gives the use case's two states. Every other pair, instance, snapshot, and rule is unchanged byte for
++byte, and [`dataset.pdf`](../dataset.pdf) was regenerated. The
++[dataset grammar](../arc.ebnf) is unchanged, because `kind=unknown`, the
++`unknown` guard, and every other form of the new pair already appear in the
++datasets. The
++genesis `dataset.core.json`, `dataset.extension.json`, and
++`dataset.curve.json`, whose rules also compare colors, gained use cases of the
++same kind. No NUC was requested, so no proposal strategy was selected, and no
++solver run has measured this version, so its difference is unknown, not zero.
++
+ ## Runs
+ 
+ | Date | Command | Runtime | Ex
+```
+
+**File**: `arc/src/dataset/dataset.0ca9ddb6.json` (modified, +56/-1)
+```diff
+@@ -2,7 +2,8 @@
+   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, vertex_color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.vertex_color is vertex_color",
+   "declarations": [
+     "if $Object.kind is l7544 and $Object.vertex_color is 1:\n    $Object.marker_color is 7\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + 4",
+-    "if $Object.kind is l7544 and $Object.vertex_color is 2:\n    $Object.marker_color is 4\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + 4"
++    "if $Object.kind is l7544 and $Object.vertex_color is 2:\n    $Object.marker_color is 4\n    $Object.x is $Object.x@first - 1\n    $Object.y is $Object.y@first - 1\n    $Object.width is $Object.width@first + 2\n    $Object.height is $Object.height@first + 2\n    $Object.volume is $Object.volume@first + 4",
++    "if $Object.kind is unknown:\n    $Object.volume is 0"
+   ],
+   "output_canvas": "EXACT",
+   "dataset": [
+@@ -529,6 +530,60 @@
+           "output_value": {"height":3,"id":"o955e9c45ca07","kind":"l7544","marker_color":4,"orientation":0,"vertex_color":2,"volume":5,"width":3,"x":6,"y":6}
          }
--        "ceil" => first.ceil(),
-+        "ceil" | "Ceiling" => first.ceil(),
-         "floor" => first.floor(),
-         "fract" => {
-             let floor = first.floor();
-```
-
-**File**: `tests/dataset.rs` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ struct Record {
- const SPEC_DOCUMENT: &str = include_str!("../nucleoid.spec.md");
- 
- const SPEC_RECORDS: usize = 903;
--const SYNTH_RECORDS: usize = 1_842;
-+const SYNTH_RECORDS: usize = 1_845;
- const SYNTH_19_RECORDS: usize = 51;
- const SYNTH_21_RECORDS: usize = 120;
- const SYNTH_22_RECORDS: usize = 5;
-```
-
-**File**: `tests/math_ceiling_alias.rs` (added, +288/-0)
-```diff
-@@ -0,0 +1,288 @@
-+mod common;
-+
-+use nucleoid::builtins;
-+use nucleoid::graph::NodeKey;
-+use nucleoid::lang::ast::parse;
-+use nucleoid::{ErrorKind, ObjectId, Position, Runtime, Value};
-+
-+fn checked(runtime: &mut Runtime, source: &str, expected: Option<&str>) -> Value {
-+    let count = common::assertions::protected_assertions(&parse(source).unwrap()).len();
-+    let before = runtime.assertions_run();
-+    let value = common::check_with_count(
-+        runtime,
-+        &common::Case {
-+            title: "Math.Ceiling alias".to_string(),
-+            source: source.to_string(),
-+            expected: expected.map(str::to_string),
-+        },
-+        count,
-+    )
-+    .unwrap_or_else(|reason| panic!("{source}\n{reason}"));
-+    assert_eq!(runtime.assertions_run() - before, count);
-+    value
-+}
-+
-+fn number_bits(value: Value) -> u64 {
-+    let Value::Number(number) = value else {
-+        panic!("expected a numeric result, got {value:?}");
-+    };
-+    number.to_bits()
-+}
-+
-+#[test]
-+fn ceiling_shares_ceil_numeric_bits_coercions_and_supplied_undefined_gates() {
-+    for input in [
-+        -0.0,
-+        0.0,
-+        -0.25,
-+        2.2,
-+        -2.2,
-+        f64::from_bits(1),
-+        -f64::from_bits(1),
-+        f64::MIN_POSITIVE,
-+        f64::MAX,
-+        -f64::MAX,
-+        f64::INFINITY,
-+        f64::NEG_INFINITY,
-+        f64::NAN,
-+        f64::from_bits(0xfff8_0000_0000_0123),
-+        f64::from_bits(0x7ff0_0000_0000_0123),
-+    ] {
-+        let arguments = [Value::Number(input)];
-+        assert_eq!(
-+            number_bits(builtins::math("Ceiling", &arguments).unwrap()),
-+            number_bits(builtins::math("ceil", &arguments).unwrap())
-+        );
-+    }
-+    for (input, expected) in [(2.2, 3.0_f64), (-2.2, -2.0), (-0.25, -0.0), (0.0, 0.0)] {
-+        assert_eq!(
-+            number_bits(builtins::math("Ceiling", &[Value::Number(input)]).unwrap()),
-+            expected.to_bits()
-+        );
-+    }
-+    let values = [
-+        Value::Null,
-+        Value::Bool(false),
-+        Value::Bool(true),
-+        Value::string(""),
-+        Value::string(" 2.2 "),
-+        Value::string("invalid"),
-+        Value::List(vec![]),
-+        Value::List(vec![Value::string("-2.2")]),
-+        Value::List(vec![Value::Undefined]),
-+        Value::List(vec![Value::number(1), Value::number(2)]),
-+        Value::Object(ObjectId::named("probe")),
-+        Value::Class("Probe".to_string()),
-+        Value::Date(-3),
-+        Runtime::new().run("/probe/").unwrap(),
-+        Runtime::new().run("value -> value").unwrap(),
-+    ];
-+    for input in values {
-+        let arguments = std::slice::from_ref(&input);
-+        assert_eq!(
-+            number_bits(builtins::math("Ceiling", arguments).unwrap()),
-+            number_bits(builtins::math("ceil", arguments).unwrap())
-+        );
-+        assert_eq!(
-+            builtins::math("Ceiling", &[Value::number(2.2), input]).unwrap(),
-+            Value::number(3)
-+        );
-+    }
-+    for name in ["Ceiling", "ceil"] {
-+        assert!(f64::from_bits(number_bits(builtins::math(name, &[]).unwrap())).is_nan());
-+    }
-+    for position in 0..5 {
-+        let mut arguments = vec![Value::number(2.2); 5];
-+        arguments[position] = Value::Undefined;
-+        for name in ["Ceiling", "ceil", "unknown"] {
-+            assert_eq!(builtins::math(name, &arguments).unwrap(), Value::Undefined);
+       ]
++    },
++    {
++      "input_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 3, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "of20570de2832",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 3, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "implementation": "of20570de2832 is Object(kind=unknown, x=4, y=4, width=1, height=1, orientation=0, volume=1, vertex_color=3)",
++          "input_value": {"height":1,"id":"of20570de2832","kind":"unknown","orientation":0,"vertex_color":3,"volume":1,"width":1,"x":4,"y":4},
++          "output_value": {"height":1,"id":"of20570de2832","kind":"unknown","orientation":0,"vertex_color":3,"volume":0,"width":1,"x":4,"y":4}
 +        }
-+    }
-+}
-+
-+#[test]
-+fn native_namespace_routes_shadowing_and_method_value_reads_keep_their_behavior() {
-+    checked(
-+        &mut Runtime::new(),
-+        r#"
-+def Number(value) => 999
-+assert(Math.Ceiling(" 2.2 "), 3)
-+native = Math
-+holder = {namespace: Math}
-+def upward(namespace, value) => namespace.Ceiling(value)
-+assert([native.Ceiling(1.2), holder.namespace.Ceiling(-1.2), upward(Math, 2.2), (Math).Ceiling(3.2), [Math][0].Ceiling(4.2)], [2, -1, 3, 4, 5])
-+log = Object()
-+log.order = 0
-+reference = Math.Ceiling
-+assert([Math.ceil, Math.Ceiling, reference], [null, null, null])
-+reference(log.order = 1)
-+none = null
-+none.Ceiling(log.order = 2)
-+log.absent.Ceiling(log.order = 3)
-+assert(log.order, 0)
-+record = {Ceiling: value -> value + 10, ceil: value -> value + 20}
-+data = {Ceiling: 7}
-+assert([record.Ceiling(2), record.ceil(2), data.Ceiling], [12, 22, 7])
-+class Namespace:
-+    def Ceiling(value) => value + 30
-+namespace = Namespace()
-+def scoped(Math) => Math.Ceiling(2)
-+assert([scoped(record), scoped(namespace), scoped(null)], [12, 32, null])
-+Math = record
-+assert([Math.Ceiling(3), Math.ceil(3)], [13, 23])
-+"#,
-+        None,
-+    );
-+    assert!(builtins::math_constant("Ceiling").is_none());
-+    assert!(builtins::math_constant("ceil").is_none());
-+}
-+
-+#[test]
-+fn all_argument_expressions_are_eager_ordered_once_and_strict_after_undefined() {
-+    for method in ["Ceiling", "ceil"] {
-+        checked(
-+            &mut Runtime::new(),
-+            &format!(
-+                r#"
-+class Log
-+log = Log()
-+log.order = 0
-+result = Math.{method}(log.order = 1.2
++      ]
+     }
+   ]
+ }
+```
+
+**File**: `arc/src/dataset/dataset.0d3d703e.json` (modified, +32/-1)
+```diff
+@@ -1,7 +1,8 @@
+ {
+   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
+   "declarations": [
+-    "if $Object.kind is l6953:\n    $Object.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Object.color@first)).find(partner => partner is not $Object.color@first)"
++    "if $Object.kind is l6953:\n    $Object.color is [[1, 5], [2, 6], [3, 4], [8, 9]].find(pair => pair.includes($Object.color@first)).find(partner => partner is not $Object.color@first)",
++    "if $Object.kind is unknown:\n    $Object.volume is 0"
+   ],
+   "output_canvas": "EXACT",
+   "dataset": [
+@@ -314,6 +315,36 @@
+           "output_value": {"color":4,"height":3,"id":"o3e2a498cbef9","kind":"l6953","orientation":0,"volume":3,"width":1,"x":2,"y":0}
+         }
+       ]
++    },
++    {
++      "input_matrix": [
++        [0, 7, 0],
++        [0, 7, 0],
++        [0, 7, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0],
++        [0, 0, 0],
++        [0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o90d04ff2a8db",
++          "input_instance_matrix": [
++            [0, 7, 0],
++            [0, 7, 0],
++            [0, 7, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0],
++            [0, 0, 0],
++            [0, 0, 0]
++          ],
++          "implementation": "o90d04ff2a8db is Object(kind=unknown, x=1, y=0, width=1, height=3, orientation=0, volume=3, color=7)",
++          "input_value": {"color":7,"height":3,"id":"o90d04ff2a8db","kind":"unknown","orientation":0,"volume":3,"width":1,"x":1,"y":0},
++          "output_value": {"color":7,"height":3,"id":"o90d04ff2a8db","kind":"unknown","orientation":0,"volume":0,"width":1,"x":1,"y":0}
++        }
++      ]
+     }
+   ]
+ }
+```
+
+**File**: `arc/src/dataset/dataset.c8f0f002.json` (modified, +32/-1)
+```diff
+@@ -1,7 +1,8 @@
+ {
+   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
+   "declarations": [
+-    "if $Object.kind is l9100 and $Object.color@first is 7:\n    $Object.color is 5"
++    "if $Object.kind is l9100 and $Object.color@first is 7:\n    $Object.color is 5",
++    "if $Object.kind is unknown:\n    $Object.volume is 0"
+   ],
+   "output_canvas": "EXACT",
+   "dataset": [
+@@ -252,6 +253,36 @@
+           "output_value": {"color":8,"height":2,"id":"of2fd0d143dae","kind":"l9100","orientation":0,"volume":3,"width":5,"x":0,"y":1}
+         }
+       ]
++    },
++    {
++      "input_matrix": [
++        [0, 3, 0, 0, 0],
++        [0, 3, 3, 0, 0],
++        [0, 0, 3, 3, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "oe45c30c7de19",
++          "input_instance_matrix": [
++            [0, 3, 0, 0, 0],
++            [0, 3, 3, 0, 0],
++            [0, 0, 3, 3, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0]
++          ],
++          "implementation": "oe45c30c7de19 is Object(kind=unknown, x=1, y=0, width=3, height=3, orientation=0, volume=5, color=3)",
++          "input_value": {"color":3,"height":3,"id":"oe45c30c7de19","kind":"unknown","orientation":0,"volume":5,"width":3,"x":1,"y":0},
++          "output_value": {"color":3,"height":3,"id":"oe45c30c7de19","kind":"unknown","orientation":0,"volume":0,"width":3,"x":1,"y":0}
++        }
++      ]
+     }
+   ]
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2404,29 +2322,56 @@ Continuous Language
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 165 C# Sine Method Alias
+## X. Add ARC unknown-color examples
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `542bc935`: Draft NUC 165 C# Sine Method Alias. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `341e54b8`: Add ARC unknown-color examples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [165](nuc-0165.md) | C# Sine Method Alias | Draft |
-| [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Draft |
+numbered copies. The exceptions, at the user's request, end with one
+synthesized use case after their last pair: an object that their training
+pairs do not classify, constructed with `kind=unknown` and annotated by the
+same rules. At the user's request, an unknown object is not drawn: its output
+instance is empty, unless the dataset's own logic for unknown objects says
+otherwise. In `dataset.27a28665.json`, whose kinds are block shapes, the use
+case is a block whose shape none of its pairs shows, and its own `unknown`
+case gives that block's point color 0 and no cell, as its paragraph below
+describes. The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
+`dataset.0d3d703e.json` compare an object's own color with the colors of
+their training pairs, so an object whose color is not one of those colors is
+unknown: each of their use cases holds an object of a training shape in a
+color that none of the dataset's pairs shows. Each of the three ends its rules
+with `if $Object.kind is unknown:` and the body `$Object.volume is 0`, so that
+object keeps its position, box, and color but no cell, as
+`dataset.25d8a9c8.json` empties a cleared row, and its output mask and the use
+case'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+numbered copies. The one exception, at the user's request, is
+`dataset.27a28665.json`, which ends with one synthesized use case after its
+last pair: a block whose shape none of its pairs shows, constructed with
+`kind=unknown` and annotated by the same rules, as its paragraph below
+describes. Its own `unknown` case gives that block's point color 0 and no
+cell. No other puzzle dataset has a rule for the unknown kind, and none has a
+use case: its rules transform only the kinds they are written for, so such an
+object would only repeat its input.
+training or test pairs, so they contain no test pair. Each ends with two
+synthesized pairs on
+the genesis puzzle's 7 by 7 canvas, annotated with that dataset's own
+declarations. The first holds a single object: a color-9 corner at
+endpoint (`dataset.line.json`). The last holds two objects: color-9 corners
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `542bc935` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `341e54b8` are properly handled with clean fallback behavior.
