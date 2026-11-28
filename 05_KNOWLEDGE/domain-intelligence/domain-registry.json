@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T22:26:59.613Z",
-  "total_records": 2932,
+  "last_updated": "2026-11-28T22:38:12.081Z",
+  "total_records": 2934,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1068,
+      "total": 1070,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1148,7 +1148,9 @@
         "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants",
+        "DOM-D-0F21444C",
+        "DOM-D-F1C6103C"
       ]
     },
     "E": {
@@ -17085,8 +17087,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "7a0a8da7b12f8ed57dcffff10ab2d2ebc8c7b84d192b159e1b3aa0208c935cba",
-      "created_at": "2026-11-27T23:21:54.257Z"
+      "content_hash": "4b6b3307d8ab4257d127569b8fffd0ad09ee7381db29840ca14d6e3502e90416",
+      "created_at": "2026-11-28T22:36:41.421Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -17154,8 +17156,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "63a180383c7af0fc73c1b7005d40954d73ec93532f4afcfcb5ce7740af41e6a1",
-      "created_at": "2026-11-27T23:21:58.746Z"
+      "content_hash": "ed5d32a76934bd56272f0fbedf6db4e739a0471bedf1387cbf08904fcf76dc10",
+      "created_at": "2026-11-28T22:38:12.081Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",
@@ -29224,8 +29226,8 @@
       "title": "Research & Knowledge Intelligence: ornith-ai/Ornith-1.5-122B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-research-knowledge-intelligence-ornith-ai-ornith-1-.md",
       "repository": "ornith-ai/Ornith-1.5-122B",
-      "content_hash": "6d06bdf2d727448928d40b893519a4a4aa7394518758183ec2f7555a617a9be8",
-      "created_at": "2026-11-25T08:29:20.472Z"
+      "content_hash": "a89c4c66a8da85ab08535599bbefcc11ba7b290d68e061130d059d338dd8470c",
+      "created_at": "2026-11-28T22:36:26.971Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva",
@@ -29233,8 +29235,8 @@
       "title": "Research & Knowledge Intelligence: hf-ornith-ai-ornith-1.5-122b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-learnings-research-knowledge-intelligence-hf-ornith.md",
       "repository": "hf-ornith-ai-ornith-1.5-122b-learnings",
-      "content_hash": "fd3713b70244e77cc9b67f3a3b1947f512088341aac31b53750b0ab1b7f36cdb",
-      "created_at": "2026-11-25T08:29:33.855Z"
+      "content_hash": "294729d0cf99222993fb64e2a7b1b6fd9df14f1be37f0e232f57855ac6b4bc93",
+      "created_at": "2026-11-28T22:36:44.858Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-",
@@ -31806,8 +31808,8 @@
       "title": "Research & Knowledge Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dkhamsing-open-source-ios-apps-research-knowledge-intelligence-dkhamsing-open-so.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "5ac1215568d5d3f3067cca45ebce50191ea8b097f78cd8e6b2c25ea99af7652e",
-      "created_at": "2026-11-18T10:55:16.600Z"
+      "content_hash": "0d16de5de9f940eb422c47c5c047fa8cccbb5c14e221cbc57228f37d16ce9cb5",
+      "created_at": "2026-11-28T22:36:32.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-learnings-core-invariants",
@@ -31824,8 +31826,8 @@
       "title": "Research & Knowledge Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dkhamsing-open-source-ios-apps-learnings-research-knowledge-intelligence-dkhamsi.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "054909ee144f5288039df4b0cb6962007f50f4390a5b5a4f97cfce32809c605f",
-      "created_at": "2026-11-18T10:55:22.117Z"
+      "content_hash": "d1d75c578dab08cfd146e8187257dea7c72aa15f969193714baa84658bd26f1c",
+      "created_at": "2026-11-28T22:37:26.528Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants",
@@ -49752,6 +49754,90 @@
       "repository": "appwrite-appwrite-learnings",
       "content_hash": "28155d78f15cf2833610a127a15d1ba0731fff105b2b841d2d972b3fa01b8a32",
       "created_at": "2026-11-28T22:09:00.545Z"
+    },
+    "DOM-D-0F21444C": {
+      "record_id": "DOM-D-0F21444C",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): dkhamsing/open-source-ios-apps",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  \n> **Source**: github ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  \n> **Source Version**: `5844c133`  \n> **License**: CC0-1.0  \n> **Synth",
+      "content_hash": "854d14c20f100f8368107f4e447e376c0fa1579cb0e0743c58e3408fd9f0c6a9",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  \n> **Source**: github ([https://github -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  \n> **Source**: github ([https://github",
+      "provenance": {
+        "source_uri": "project://dkhamsing-open-source-ios-apps/dkhamsing-open-source-ios-apps-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-28T22:36:45.141Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dkhamsing-open-source-ios-apps)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dkhamsing-open-source-ios-apps"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-28T22:37:21.558Z"
+    },
+    "DOM-D-F1C6103C": {
+      "record_id": "DOM-D-F1C6103C",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): arangodb/arangodb",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  \n> **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  \n> **Source Version**: `901e3c77`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-",
+      "content_hash": "644746087147104c7c8117b95133f452fc75df06fa8e34701e1837893f2b9604",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  \n> **Source**: github ([https://github.com/arangodb -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  \n> **Source**: github ([https://github.com/arangodb",
+      "provenance": {
+        "source_uri": "project://arangodb-arangodb/arangodb-arangodb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-28T22:37:26.847Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (arangodb-arangodb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of arangodb-arangodb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-28T22:38:11.226Z"
     }
   }
 }

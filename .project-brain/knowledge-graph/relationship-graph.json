@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-28T17:10:30.205Z",
+  "updated_at": "2026-11-28T22:38:11.263Z",
   "statistics": {
-    "total_nodes": 609,
-    "total_edges": 241,
+    "total_nodes": 611,
+    "total_edges": 242,
     "domain_distribution": {
-      "D": 360,
+      "D": 362,
       "M": 1,
       "H": 122,
       "J": 23,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 237,
+      "CONSTRAINED_BY_ARCHITECTURE": 238,
       "VERIFIED_BY_TEST": 2,
       "STYLED_BY_DESIGN": 2
     }
@@ -13585,6 +13585,51 @@
       ],
       "created_at": "2026-11-28T17:10:30.205Z",
       "updated_at": "2026-11-28T17:10:30.205Z"
+    },
+    "DOM-D-0F21444C": {
+      "id": "DOM-D-0F21444C",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): dkhamsing/open-source-ios-apps",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  \n> **Source**: github ([https://github -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  \n> **Source**: github ([https://github",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dkhamsing-open-source-ios-apps/dkhamsing-open-source-ios-apps-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-28T22:36:45.141Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dkhamsing-open-source-ios-apps)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-11-28T22:37:21.601Z",
+      "updated_at": "2026-11-28T22:37:21.601Z"
+    },
+    "DOM-D-F1C6103C": {
+      "id": "DOM-D-F1C6103C",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): arangodb/arangodb",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  \n> **Source**: github ([https://github.com/arangodb -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  \n> **Source**: github ([https://github.com/arangodb",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://arangodb-arangodb/arangodb-arangodb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-28T22:37:26.847Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (arangodb-arangodb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-11-28T22:38:11.263Z",
+      "updated_at": "2026-11-28T22:38:11.263Z"
     }
   },
   "edges": [
@@ -15997,6 +16042,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-F963465A [K] with Domain G",
       "created_at": "2026-11-28T14:47:32.609Z"
+    },
+    {
+      "id": "EDGE-B06F699749BB",
+      "sourceId": "DOM-D-0F21444C",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-0F21444C [D] with Domain M",
+      "created_at": "2026-11-28T22:37:21.601Z"
     }
   ]
 }

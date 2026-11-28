@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "a701192d",
+    "sourceVersion": "5844c133",
     "license": "CC0-1.0",
-    "contentHash": "e84cfca113d5d36d1256cbd01c3310dd8cc4f548b1a5f9623c119311388cd8b9",
-    "lastHarvestedAt": "2026-11-26T16:30:49.700Z",
+    "contentHash": "1606b5d698a839b41debe7c8c3f05f8bf618fc484151aa77ab0e789271be37e9",
+    "lastHarvestedAt": "2026-11-28T22:36:32.172Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "186d3ea3",
+    "sourceVersion": "901e3c77",
     "license": "NOASSERTION",
-    "contentHash": "fc0ca59ab6b3a75978c7c216f4182edfe4ea66bd52774c88b6ff6c4adabe5a45",
-    "lastHarvestedAt": "2026-11-27T23:21:53.606Z",
+    "contentHash": "7de6a10ada522ca1a7adaedd6cfc81d80c0d56b58773721062f6997800acafe6",
+    "lastHarvestedAt": "2026-11-28T22:36:41.069Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -10625,8 +10625,8 @@
     "sourceUrl": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
     "sourceVersion": "hf-ornith-ai-ornith-1.5-122b",
     "license": "Open-Source",
-    "contentHash": "166aa0b9ba938d99a7acffcc010b8dceb07277b95a835ab24f85bae6224a16ee",
-    "lastHarvestedAt": "2026-11-25T08:29:20.246Z",
+    "contentHash": "617aac191b11f81c370ec531fcb8688970a318d743ebdf0d498314d3909e59b5",
+    "lastHarvestedAt": "2026-11-28T22:36:26.632Z",
     "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b"
   },
   "lokoe-mehdi-scouter": {

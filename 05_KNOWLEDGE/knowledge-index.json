@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T22:26:59.832Z",
+  "last_updated": "2026-11-28T22:38:12.081Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -235159,8 +235159,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "186d3ea3",
-      "content_hash": "fc0ca59ab6b3a75978c7c216f4182edfe4ea66bd52774c88b6ff6c4adabe5a45",
+      "source_version": "901e3c77",
+      "content_hash": "7de6a10ada522ca1a7adaedd6cfc81d80c0d56b58773721062f6997800acafe6",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -235235,7 +235235,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T23:21:53.219Z",
+      "verified_at": "2026-11-28T22:36:40.739Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235277,10 +235277,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "6c6dd593",
-      "content_hash": "ac45675e4dce5c8d5dc0af5e6f489f688b44bb5f9747f8ee891f542c5afb5f8b",
+      "source_version": "901e3c77",
+      "content_hash": "4b6b3307d8ab4257d127569b8fffd0ad09ee7381db29840ca14d6e3502e90416",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T04:18:32.298Z"
+      "persisted_at": "2026-11-28T22:36:41.421Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -235338,9 +235338,9 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "63a180383c7af0fc73c1b7005d40954d73ec93532f4afcfcb5ce7740af41e6a1",
+      "content_hash": "ed5d32a76934bd56272f0fbedf6db4e739a0471bedf1387cbf08904fcf76dc10",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T23:21:58.746Z"
+      "persisted_at": "2026-11-28T22:38:12.081Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings",
@@ -277098,8 +277098,8 @@
       "slug": "dkhamsing-open-source-ios-apps",
       "platform": "github",
       "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-      "source_version": "a701192d",
-      "content_hash": "e84cfca113d5d36d1256cbd01c3310dd8cc4f548b1a5f9623c119311388cd8b9",
+      "source_version": "5844c133",
+      "content_hash": "1606b5d698a839b41debe7c8c3f05f8bf618fc484151aa77ab0e789271be37e9",
       "dossier_path": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "promoted_rules": [
@@ -277129,7 +277129,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:30:49.351Z",
+      "verified_at": "2026-11-28T22:36:31.838Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283988,7 +283988,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
       "source_version": "hf-ornith-ai-ornith-1.5-122b",
-      "content_hash": "166aa0b9ba938d99a7acffcc010b8dceb07277b95a835ab24f85bae6224a16ee",
+      "content_hash": "617aac191b11f81c370ec531fcb8688970a318d743ebdf0d498314d3909e59b5",
       "dossier_path": "07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md",
       "promoted_rules": [],
@@ -283997,7 +283997,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T08:29:20.008Z",
+      "verified_at": "2026-11-28T22:36:26.272Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284014,9 +284014,9 @@
       "title": "Research & Knowledge Intelligence: ornith-ai/Ornith-1.5-122B Core Invariants",
       "repository": "ornith-ai/Ornith-1.5-122B",
       "source_version": "hf-ornith-ai-ornith-1.5-122b",
-      "content_hash": "6d06bdf2d727448928d40b893519a4a4aa7394518758183ec2f7555a617a9be8",
+      "content_hash": "a89c4c66a8da85ab08535599bbefcc11ba7b290d68e061130d059d338dd8470c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T08:29:20.472Z"
+      "persisted_at": "2026-11-28T22:36:26.971Z"
     },
     "rule-9025": {
       "learning_id": "rule-9025",
@@ -284052,9 +284052,9 @@
       "title": "Research & Knowledge Intelligence: hf-ornith-ai-ornith-1.5-122b-learnings Core Invariants",
       "repository": "hf-ornith-ai-ornith-1.5-122b-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd3713b70244e77cc9b67f3a3b1947f512088341aac31b53750b0ab1b7f36cdb",
+      "content_hash": "294729d0cf99222993fb64e2a7b1b6fd9df14f1be37f0e232f57855ac6b4bc93",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T08:29:33.855Z"
+      "persisted_at": "2026-11-28T22:36:44.858Z"
     },
     "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf": {
       "learning_id": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
@@ -294465,10 +294465,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dkhamsing-open-source-ios-apps-research-knowledge-intelligence-dkhamsing-open-so.md",
       "title": "Research & Knowledge Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "repository": "dkhamsing/open-source-ios-apps",
-      "source_version": "bba77685",
-      "content_hash": "5ac1215568d5d3f3067cca45ebce50191ea8b097f78cd8e6b2c25ea99af7652e",
+      "source_version": "5844c133",
+      "content_hash": "0d16de5de9f940eb422c47c5c047fa8cccbb5c14e221cbc57228f37d16ce9cb5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-18T10:55:16.600Z"
+      "persisted_at": "2026-11-28T22:36:32.521Z"
     },
     "candidate_directive-style-split-long-complex-weir-alternatives-over-multiple-lines": {
       "item_id": "candidate_directive-style-split-long-complex-weir-alternatives-over-multiple-lines",
@@ -294502,9 +294502,9 @@
       "title": "Research & Knowledge Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "054909ee144f5288039df4b0cb6962007f50f4390a5b5a4f97cfce32809c605f",
+      "content_hash": "d1d75c578dab08cfd146e8187257dea7c72aa15f969193714baa84658bd26f1c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-18T10:55:22.117Z"
+      "persisted_at": "2026-11-28T22:37:26.528Z"
     },
     "rule-9204": {
       "learning_id": "rule-9204",

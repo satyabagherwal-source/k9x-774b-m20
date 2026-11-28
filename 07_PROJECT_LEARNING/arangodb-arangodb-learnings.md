@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `186d3ea3`  
+> **Source Version**: `901e3c77`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T23:21:52.206Z  
+> **Timestamp**: 2026-11-28T22:36:40.302Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:21:52.040Z  
+> **Harvest Timestamp**: 2026-11-28T22:36:40.296Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1641,11 +1641,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23786** (2026-11-27): **Fix changelog**
-  *Symptoms*: ### Scope & Purpose  *(Please describe the changes in this PR for reviewers, motivation, rationale - **mandatory**)*  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [ ] Backport for 3.12.0: *(Please link PR)*   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [ ] GitHub issue / Jira ticket: - [ ] Design document:  
+- **Issue #23789** (2026-11-28): **split the wallclock longest test in this suite into 3 so the bucket d…**
+  *Symptoms*: backport of  https://github.com/arangodb/arangodb/pull/23788
 
-- **Issue #23781** (2026-11-26): **Bug fix 3.12/adjust bucket count**
-  *Symptoms*: backport of https://github.com/arangodb/arangodb/pull/23778/changes
+- **Issue #23788** (2026-11-28): **Split the wallclock longest test in this suite into 3 so the bucket distribution can improve**
+  *Symptoms*: ### Scope & Purpose  Split test to be able to get a better distributed buckets   - [x] :hankey: Bugfix 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1662,759 +1662,659 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3582777c` (2026-11-18)
-**Commit Message**: Add regressions test
+### Incident Patch 1: `59393325` (2026-11-28)
+**Commit Message**: split the wallclock longest test in this suite into 3 so the bucket distribution can improve (#23788)
 
-**File**: `tests/js/client/aql/vector/aql-vector-wal-catchup-fp.js` (modified, +65/-1)
+**File**: `tests/js/client/shell/large/shell-index-background-nocov.js` (modified, +0/-140)
 ```diff
-@@ -1,5 +1,5 @@
- /*jshint globalstrict:false, strict:false, maxlen: 500 */
--/*global assertEqual, assertTrue, assertFalse */
-+/*global assertEqual, assertTrue, assertFalse, fail */
+@@ -214,73 +214,6 @@ function backgroundIndexSuite() {
+       }
+     },
  
- // //////////////////////////////////////////////////////////////////////////////
- // / DISCLAIMER
-@@ -194,6 +194,70 @@ function VectorIndexWalCatchupInsertSuite() {
-                 "Special doc inserted during ingestion should be found " +
-                 "via WAL catch-up");
-         },
-+
-+        testInsertWithoutVectorDuringIngestionIsRejected: function () {
-+            if (!IM.debugCanUseFailAt()) {
-+                return;
-+            }
-+            IM.debugSetFailAt("RocksDBVectorIndex::pauseBeforeIngestion");
-+            createVectorIndex(collection);
-+
-+            assertTrue(
-+                waitForVectorIndexState(collection, indexName,
-+                    VectorIndexTrainingState.kIngesting, 60),
-+                "Index should reach ingesting state"
-+            );
-+
-+            try {
-+                collection.insert({_key: specialKey});
-+                fail();
-+            } catch (e) {
-+                assertEqual(internal.errors.ERROR_BAD_PARAMETER.code,
-+                    e.errorNum);
-+            }
-+            assertFalse(collection.exists(specialKey));
-+
-+            IM.debugClearFailAt();
-+
-+            assertTrue(
-+                waitForVectorIndexState(collection, indexName,
-+                    VectorIndexTrainingState.kReady, 120),
-+                "Index should reach ready state"
-+            );
-+        },
-+
-+        testReplaceWithoutVectorDuringIngestionIsRejected: function () {
-+            if (!IM.debugCanUseFailAt()) {
-+                return;
-+            }
-+            collection.insert({_key: specialKey, vector: specialVector});
-+            IM.debugSetFailAt("RocksDBVectorIndex::pauseBeforeIngestion");
-+            createVectorIndex(collection);
-+
-+            assertTrue(
-+                waitForVectorIndexState(collection, indexName,
-+                    VectorIndexTrainingState.kIngesting, 60),
-+                "Index should reach ingesting state"
-+            );
-+
-+            try {
-+                collection.replace(specialKey, {});
-+                fail();
-+            } catch (e) {
-+                assertEqual(internal.errors.ERROR_BAD_PARAMETER.code,
-+                    e.errorNum);
-+            }
-+
-+            IM.debugClearFailAt();
-+
-+            assertTrue(
-+                waitForVectorIndexState(collection, indexName,
-+                    VectorIndexTrainingState.kReady, 120),
-+                "Index should reach ready state"
-+            );
-+            assertTrue(specialDocFound(collection),
-+                "Special doc should keep its vector after rejected replace");
-+        },
-     };
- }
+-    testInsertParallelUnique: function () {
+-      let c = require("internal").db._collection(cn);
+-      // first lets add some initial documents
+-      let x = 0;
+-      while (x < 5000) {
+-        let docs = []; 
+-        for (let i = 0; i < 1000; i++) {
+-          docs.push({value: x++});
+-        } 
+-        c.save(docs);
+-      }
+-
+-      const idxDef = {type: 'persistent', fields: ['value'], unique: true, inBackground: true};
+-      // lets insert the rest via tasks
+-      for (let i = 1; i < 5; ++i) {
+-        if (i === 2) { // create the index in a task
+-          let command = `const c = require("internal").db._collection("${cn}"); 
+-          let idx = c.ensureIndex(${JSON.stringify(idxDef)});
+-          c.save({_key: 'myindex', index: idx});`;
+-          clients.push(launchPlainSnippetInBG(command,"UnitTestsIndexCreateIDX" + i));
+-        }
+-        let command = `const c = require("internal").db._collection("${cn}"); 
+-                       let x = ${i} * 5000; 
+-                       while (x < ${i + 1} * 5000) {
+-                         let docs = []; 
+-                         for (let i = 0; i < 1000; i++) {
+-                           docs.push({value: x++})
+-                         } 
+-                         c.save(docs);
+-                       }`;
+-        clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexInsert" + i));
+-      }
+-
+-      // wait for insertion tasks to complete
+-      joinBGShells(IM.options, clients, waitFor, cn);
+-      clients = [];
+-      
+-      // basic checks
+-      assertEqual(c.count(), 25001);
+-
+-      // verify that the index was created
+-      let idx = c.document('myindex').index;
+-      assertNotUndefined(idx);
+-      idxDef.inBackground = false;
+-      let cmp = c.ensureIndex(idxDef);
+-      assertEqual(cmp.id, idx.id);
+-
+-      for (let i = 0; i < 25000; i++) {
+-        const cursor = db._query("FOR doc IN @@coll FILTER doc.value == @val RETURN 1", 
+-                               {'@coll': cn, 'val': i}, {count:true});
+-        assertEqual(cursor.count(), 1);
+-      }
+-
+-      let indexes = c.indexes(true);
+-      for (let i of indexes) {
+-        switch (i.type) {
+-          case 'primary':
+-            break;
+-          case 'persistent':
+-            assertEqual(i.selectivityEstimate, 1.0);
+-            break;
+-          default:
+-            fail();
+-        }
+-      }
+-    },
+-
+     testInsertParallelUniqueConstraintViolation: function () {
+       let c = require("internal").db._collection(cn);
+       // first lets add some initial documents
+@@ -409,79 +342,6 @@ function backgroundIndexSuite() {
+       }
+     },
  
+-    testUpdateParallel: function () {
+-      let c = require("internal").db._collection(cn);
+-      // first lets add some initial documents
+-      let x = 0;
+-      while (x < 100000) {
+-        let docs = []; 
+-        for(let i = 0; i < 1000; i++) {
+-          docs.push({_key: "test_" + x, value: x});
+-          ++x;
+-        } 
+-        c.save(docs);
+-      }
+-      
+-      assertEqual(c.count(), 100000);
+-
+-      // lets update all via tasks
+-      for (let i = 0; i < 10; ++i) {
+-        if (i === 5) { // create the index in a task
+-          let command = `const c = require("internal").db._collection("${cn}"); 
+-          c.ensureIndex({type: 'persistent', fields: ['value'], unique: false, inBackground: true});`;
+-          clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexCreateIDX" + i));
+-        }
+-        let command = `const c = require("internal").db._collection("${cn}"); 
+-                       if (!c) {
+-                         throw new Error('could not find collection');
+-                       }
+-                       let x = ${i * 10000}; 
+-                       while (x < ${(i + 1) * 10000}) {
+-                         let updated = false;
+-                         const current = x++;
+-                         const key = "test_" + current
+-                         const doc = {value: current + 100000};
+-                         while (!updated) {
+-                           try {
+-                             const res = c.update(key, doc);
+-                             updated = true;
+-                           } catch (err) {}
+-                         }
+-                       }`;
+-        clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexUpdate" + i));
+-      }
+-
+-      // wait for insertion tasks to complete
+-      joinBGShells(IM.options, clients, waitFor, cn);
+-      clients = [];
+-      
+-      // basic checks
+-      assertEqual(c.count(), 100000);
+-      // check for new entries via index
+-      const newCursor = db._query("FOR doc IN @@coll FILTER doc.value >= @val RETURN 1", 
+-                                  {'@coll': cn, 'val': 100000}, {count:true});
+-      assertEqual(newCursor.count(), 100000);
+-
+-      // check for old entries via index
+-      const oldCursor = db._query("FOR doc IN @@
+```
+
+**File**: `tests/js/client/shell/large/shell-index-background-unique-nocov.js` (added, +124/-0)
+```diff
+@@ -0,0 +1,124 @@
++/*jshint globalstrict:false, strict:false */
++/*global fail, assertEqual, assertNotEqual, assertTrue, assertFalse, assertNotUndefined, arango */
++
++// //////////////////////////////////////////////////////////////////////////////
++// / DISCLAIMER
++// /
++// / Copyright 2014-2024 ArangoDB GmbH, Cologne, Germany
++// / Copyright 2004-2014 triAGENS GmbH, Cologne, Germany
++// /
++// / Licensed under the Business Source License 1.1 (the "License");
++// / you may not use this file except in compliance with the License.
++// / You may obtain a copy of the License at
++// /
++// /     https://github.com/arangodb/arangodb/blob/devel/LICENSE
++// /
++// / Unless required by applicable law or agreed to in writing, software
++// / distributed under the License is distributed on an "AS IS" BASIS,
++// / WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// / See the License for the specific language governing permissions and
++// / limitations under the License.
++// /
++// / Copyright holder is ArangoDB GmbH, Cologne, Germany
++// /
++// //////////////////////////////////////////////////////////////////////////////
++
++const jsunity = require("jsunity");
++const internal = require("internal");
++const db = internal.db;
++const {
++  launchPlainSnippetInBG,
++  joinBGShells
++} = require('@arangodb/testutils/client-tools').run;
++let IM = global.instanceManager;
++const waitFor = IM.options.isInstrumented ? 150 * 7 : 150;
++
++
++function backgroundIndexUniqueSuite() {
++  'use strict';
++  const cn = "UnitTestsCollectionIdx";
++  let clients = [];
++
++  return {
++
++    setUp : function () {
++      db._drop(cn);
++      db._create(cn);
++    },
++
++    tearDown : function () {
++      db._drop(cn);
++    },
++
++    testInsertParallelUnique: function () {
++      let c = require("internal").db._collection(cn);
++      // first lets add some initial documents
++      let x = 0;
++      while (x < 5000) {
++        let docs = []; 
++        for (let i = 0; i < 1000; i++) {
++          docs.push({value: x++});
++        } 
++        c.save(docs);
++      }
++
++      const idxDef = {type: 'persistent', fields: ['value'], unique: true, inBackground: true};
++      // lets insert the rest via tasks
++      for (let i = 1; i < 5; ++i) {
++        if (i === 2) { // create the index in a task
++          let command = `const c = require("internal").db._collection("${cn}"); 
++          let idx = c.ensureIndex(${JSON.stringify(idxDef)});
++          c.save({_key: 'myindex', index: idx});`;
++          clients.push(launchPlainSnippetInBG(command,"UnitTestsIndexCreateIDX" + i));
++        }
++        let command = `const c = require("internal").db._collection("${cn}"); 
++                       let x = ${i} * 5000; 
++                       while (x < ${i + 1} * 5000) {
++                         let docs = []; 
++                         for (let i = 0; i < 1000; i++) {
++                           docs.push({value: x++})
++                         } 
++                         c.save(docs);
++                       }`;
++        clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexInsert" + i));
++      }
++
++      // wait for insertion tasks to complete
++      joinBGShells(IM.options, clients, waitFor, cn);
++      clients = [];
++      
++      // basic checks
++      assertEqual(c.count(), 25001);
++
++      // verify that the index was created
++      let idx = c.document('myindex').index;
++      assertNotUndefined(idx);
++      idxDef.inBackground = false;
++      let cmp = c.ensureIndex(idxDef);
++      assertEqual(cmp.id, idx.id);
++
++      for (let i = 0; i < 25000; i++) {
++        const cursor = db._query("FOR doc IN @@coll FILTER doc.value == @val RETURN 1", 
++                               {'@coll': cn, 'val': i}, {count:true});
++        assertEqual(cursor.count(), 1);
++      }
++
++      let indexes = c.indexes(true);
++      for (let i of indexes) {
++        switch (i.type) {
++          case 'primary':
++            break;
++          case 'persistent':
++            assertEqual(i.selectivityEstimate, 1.0);
++            break;
++          default:
++            fail();
++        }
++      }
++    },
++  };
++}
++
++jsunity.run(backgroundIndexUniqueSuite);
++
++return jsunity.done();
+```
+
+**File**: `tests/js/client/shell/large/shell-index-background-update-nocov.js` (added, +131/-0)
+```diff
+@@ -0,0 +1,131 @@
++/*jshint globalstrict:false, strict:false */
++/*global fail, assertEqual, assertNotEqual, assertTrue, assertFalse, assertNotUndefined, arango */
++
++// //////////////////////////////////////////////////////////////////////////////
++// / DISCLAIMER
++// /
++// / Copyright 2014-2024 ArangoDB GmbH, Cologne, Germany
++// / Copyright 2004-2014 triAGENS GmbH, Cologne, Germany
++// /
++// / Licensed under the Business Source License 1.1 (the "License");
++// / you may not use this file except in compliance with the License.
++// / You may obtain a copy of the License at
++// /
++// /     https://github.com/arangodb/arangodb/blob/devel/LICENSE
++// /
++// / Unless required by applicable law or agreed to in writing, software
++// / distributed under the License is distributed on an "AS IS" BASIS,
++// / WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// / See the License for the specific language governing permissions and
++// / limitations under the License.
++// /
++// / Copyright holder is ArangoDB GmbH, Cologne, Germany
++// /
++// //////////////////////////////////////////////////////////////////////////////
++
++const jsunity = require("jsunity");
++const internal = require("internal");
++const db = internal.db;
++const { waitForEstimatorSync } = require('@arangodb/test-helper');
++const {
++  launchPlainSnippetInBG,
++  joinBGShells
++} = require('@arangodb/testutils/client-tools').run;
++let IM = global.instanceManager;
++const waitFor = IM.options.isInstrumented ? 150 * 7 : 150;
++
++
++function backgroundIndexUpdateSuite() {
++  'use strict';
++  const cn = "UnitTestsCollectionIdx";
++  let clients = [];
++
++  return {
++
++    setUp : function () {
++      db._drop(cn);
++      db._create(cn);
++    },
++
++    tearDown : function () {
++      db._drop(cn);
++    },
++
++    testUpdateParallel: function () {
++      let c = require("internal").db._collection(cn);
++      // first lets add some initial documents
++      let x = 0;
++      while (x < 100000) {
++        let docs = []; 
++        for(let i = 0; i < 1000; i++) {
++          docs.push({_key: "test_" + x, value: x});
++          ++x;
++        } 
++        c.save(docs);
++      }
++      
++      assertEqual(c.count(), 100000);
++
++      // lets update all via tasks
++      for (let i = 0; i < 10; ++i) {
++        if (i === 5) { // create the index in a task
++          let command = `const c = require("internal").db._collection("${cn}"); 
++          c.ensureIndex({type: 'persistent', fields: ['value'], unique: false, inBackground: true});`;
++          clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexCreateIDX" + i));
++        }
++        let command = `const c = require("internal").db._collection("${cn}"); 
++                       if (!c) {
++                         throw new Error('could not find collection');
++                       }
++                       let x = ${i * 10000}; 
++                       while (x < ${(i + 1) * 10000}) {
++                         let updated = false;
++                         const current = x++;
++                         const key = "test_" + current
++                         const doc = {value: current + 100000};
++                         while (!updated) {
++                           try {
++                             const res = c.update(key, doc);
++                             updated = true;
++                           } catch (err) {}
++                         }
++                       }`;
++        clients.push(launchPlainSnippetInBG(command, "UnitTestsIndexUpdate" + i));
++      }
++
++      // wait for insertion tasks to complete
++      joinBGShells(IM.options, clients, waitFor, cn);
++      clients = [];
++      
++      // basic checks
++      assertEqual(c.count(), 100000);
++      // check for new entries via index
++      const newCursor = db._query("FOR doc IN @@coll FILTER doc.value >= @val RETURN 1", 
++                                  {'@coll': cn, 'val': 100000}, {count:true});
++      assertEqual(newCursor.count(), 100000);
++
++      // check for old entries via index
++      const oldCursor = db._query("FOR doc IN @@coll FILTER doc.value < @val RETURN 1", 
++                                  {'@coll': cn, 'val': 100000}, {count:true});
++      assertEqual(oldCursor.count(), 0);
++
++      waitForEstimatorSync(); // make sure estimates are consistent
++      let indexes = c.indexes(true);
++      for (let i of indexes) {
++        switch (i.type) {
++          case 'primary':
++            break;
++          case 'persistent':
++            assertTrue(Math.abs(i.selectivityEstimate - 1.0) < 0.005, i);
++          break;
++          default:
++            fail();
++        }
++      }
++    },
++  };
++}
++
++jsunity.run(backgroundIndexUpdateSuite);
++
++return jsunity.done();
+```
+
+**File**: `tests/tests.yml` (modified, +1/-1)
+```diff
+@@ -441,7 +441,7 @@
+       priority: 500
+       type: cluster
+       size: large
+-      buckets: 5
++      buckets: 4
+     args:
+       dumpAgencyOnError: true
+ - shell_client_transaction:
 ```
 
 ---
 
-### Incident Patch 2: `186d3ea3` (2026-11-27)
-**Commit Message**: Merge pull request #23692 from arangodb/bug-fix/BTS-2542-shard-distribution-smart-edges
+### Incident Patch 2: `901e3c77` (2026-11-28)
+**Commit Message**: Fix CHANGELOG for 4.0.0+ releases and add release-package-* CMake presets
 
-BTS-2542: the ShardDistributionReporter needs to follow smart edge collections to their local shadow collection.
-
-**File**: `CHANGELOG` (modified, +4/-0)
+**File**: `CHANGELOG` (modified, +272/-183)
 ```diff
-@@ -23,6 +23,10 @@
- 
- * Updated ArangoDB Starter to v0.20.0-preview-23.
- 
-+* BTS-2542: Fix `/_admin/cluster/shardDistribution` reporting the shards of
-+  SmartGraph edge collections as never in sync, because their `Current` entries
-+  were looked up under the virtual collection instead of its shadow collections.
+@@ -1,5 +1,6 @@
+-4.0.0 (XXXX-XX-XX)
+-------------------
++4.0.0-devel (XXXX-XX-XX)
++------------------------
 +
+ * COR-1287: Documents with a missing or malformed vector attribute are now
+   rejected while a vector index is ingesting, instead of being accepted and
+   making the index build fail. Addresses GitHub issue #23696.
+@@ -9,11 +10,11 @@
+   that you can write e.g. `RETURN SPLIT(@param, " ")[-1]` in addition to
+   `RETURN LAST(SPLIT(@param, " ")) `.
+ 
+-* A MATCH edge with * 1..1 (e.g. -[e:knows * 1..1]-) is now treated as a single edge 
+-  The edge variable holds the edge document, path variables contain one edge and one vertex,
+-  and undirected self-loops are matched only once. Previously, it was treated as a
+-  variable-length traversal, causing the edge variable to hold a path object and undirected
+-  self-loops to be matched twice.
++* A MATCH edge with * 1..1 (e.g. -[e:knows * 1..1]-) is now treated as a single
++  edge. The edge variable holds the edge document, path variables contain one
++  edge and one vertex, and undirected self-loops are matched only once.
++  Previously, it was treated as a variable-length traversal, causing the edge
++  variable to hold a path object and undirected self-loops to be matched twice.
+ 
+ * COR-1016: Added query time budgeting to NFA to DFA pattern determinization.
+ 
+@@ -29,100 +30,50 @@
+ 
  * BTS-2543: Fix memory and file handle leaks in the zip file functions when a
    path access check failed or threw an exception.
-   
-```
-
-**File**: `arangod/Sharding/ShardDistributionReporter.cpp` (modified, +42/-5)
-```diff
-@@ -72,6 +72,44 @@ struct SyncCountInfo {
-   ~SyncCountInfo() = default;
- };
+-  
+-* COR-1299: Prevent --tls.cafile / --tls.keyfile to work with --server.fips-enable.
++
++* COR-1299: Prevent --tls.cafile / --tls.keyfile to work with
++  --server.fips-enable.
  
-+//////////////////////////////////////////////////////////////////////////////
-+/// @brief Current entries of all shards of a collection. The shards of a
-+/// smart edge collection belong to its shadow collections, so their Current
-+/// entries are not stored under the virtual collection, but under the shadow
-+/// collections. realNames() gives us those.
-+//////////////////////////////////////////////////////////////////////////////
-+
-+class CollectionCurrentServers {
-+ public:
-+  CollectionCurrentServers(ClusterInfo& ci, std::string const& dbName,
-+                           LogicalCollection const& col) {
-+    auto realNames = col.realNames();
-+    if (realNames.size() == 1 && realNames[0] == col.name()) {
-+      _infos.emplace_back(
-+          ci.getCollectionCurrent(dbName, std::to_string(col.id().id())));
-+      return;
-+    }
-+    for (auto const& name : realNames) {
-+      if (auto realCol = ci.getCollectionNT(dbName, name); realCol != nullptr) {
-+        _infos.emplace_back(ci.getCollectionCurrent(
-+            dbName, std::to_string(realCol->id().id())));
-+      }
-+    }
-+  }
-+
-+  std::vector<ServerID> servers(ShardID const& shardId) const {
-+    for (auto const& info : _infos) {
-+      if (auto servers = info->servers(shardId); !servers.empty()) {
-+        return servers;
-+      }
-+    }
-+    return {};
-+  }
-+
-+ private:
-+  std::vector<std::shared_ptr<CollectionInfoCurrent>> _infos;
-+};
-+
- //////////////////////////////////////////////////////////////////////////////
- /// @brief Static helper functions
- //////////////////////////////////////////////////////////////////////////////
-@@ -337,15 +375,14 @@ void ShardDistributionReporter::helperDistributionForDatabase(
+ * BTS-2480: Fixed LogicalCollection cleanup on errors in openExistingDatabase().
  
-       auto const col = todoSyncStateCheck.front();
-       auto allShards = col->shardIds();
--      auto cic =
--          _ci->getCollectionCurrent(dbName, std::to_string(col->id().id()));
-+      CollectionCurrentServers cic{*_ci, dbName, *col};
+ * Rebuilt included rclone v1.75.1 with go1.26.11 and non-vulnerable
+   dependencies.
  
-       // Send requests
-       for (auto const& s : *(allShards.get())) {
-         double timeleft = endtime - TRI_microtime();
- 
-         serversToAsk.clear();
--        auto curServers = cic->servers(s.first);
-+        auto curServers = cic.servers(s.first);
-         auto& entry = counters[s.first];  // Emplaces a new SyncCountInfo
-         if (curServers.empty() || s.second.empty()) {
-           // either of the two vectors is empty...
-@@ -575,10 +612,10 @@ bool ShardDistributionReporter::testAllShardsInSync(
-   TRI_ASSERT(col != nullptr);
-   TRI_ASSERT(shardIds != nullptr);
- 
--  auto cic = _ci->getCollectionCurrent(dbName, std::to_string(col->id().id()));
-+  CollectionCurrentServers cic{*_ci, dbName, *col};
- 
-   for (auto const& s : *shardIds) {
--    auto curServers = cic->servers(s.first);
-+    auto curServers = cic.servers(s.first);
- 
-     if (s.second.empty() || curServers.empty() ||
-         !TestIsShardInSync(s.second, curServers)) {
-```
-
-**File**: `tests/Sharding/ShardDistributionReporterTest.cpp` (modified, +97/-0)
-```diff
-@@ -25,6 +25,7 @@
- #include "fakeit.hpp"
- 
- #include <velocypack/Builder.h>
-+#include <velocypack/Parser.h>
- #include <velocypack/Slice.h>
- 
- #include "IResearch/common.h"
-@@ -1250,3 +1251,99 @@ TEST_F(
-     VerifyNumbers(resultBuilder.slice(), colName, s1, leaderCount, 0, -1.0);
-   }
- }
-+
-+// The shards of a smart edge collection belong to its shadow collections,
-+// which also hold their Current entries; realNames() names those.
-+class ShadowedTestCollection : public LogicalCollection {
-+ public:
-+  using LogicalCollection::LogicalCollection;
-+
-+  std::vector<std::string> realNames() const override {
-+    return {"_local_" + name(), "_from_" + name()};
-+  }
-+};
-+
-+TEST_F(ShardDistributionReporterTest,
-+       a_smart_edge_collection_takes_current_from_its_shadow_collections) {
-+  auto virtualCol = std::make_unique<ShadowedTestCollection>(
-+      *vocbase,
-+      arangodb::CollectionDescriptor::fromVelocyPack(
-+          velocypack::Parser::fromJson(
-+              R"({ "cid" : "2000", "name": "UnitTestSmartEdges" })")
-+              ->slice()),
-+      true);
-+  auto localCol = std::make_shared<LogicalCollection>(
-+      *vocbase,
-+      arangodb::CollectionDescriptor::fromVelocyPack(
-+          velocypack::Parser::fromJson(
-+              R"({ "cid" : "2001", "name": "_local_UnitTestSmartEdges" })")
-+              ->slice()),
-+      true);
-+  auto fromCol = std::make_shared<LogicalCollection>(
-+      *vocbase,
-+      arangodb::CollectionDescriptor::fromVelocyPack(
-+          velocypack::Parser::fromJson(
-+              R"({ "cid" : "2002", "name": "_from_UnitTestSmartEdges" })")
-+              ->slice()),
-+      true);
-+
-+  // the virtual collection reports the shards of both shadow collections
-+  shards->emplace(s1, std::vector<ServerID>{dbserver1, dbserver2});
-+  shards->emplace(s2, std::vector<ServerID>{dbserver2, dbserver3});
-+  virtualCol->setShardMap(shards);
-+  allCollections.emplace_back(std::shared_ptr<LogicalCollection>(
-+      virtualCol.get(), [](LogicalCollection*) {}));
-+
-+  fakeit::Mock<CollectionInfoCurrent> fromCurrentMock;
-+  std::shared_ptr<CollectionInfoCurrent> fromCurrent(
-+      &fromCurrentMock.get(), [](CollectionInfoCurrent*) {});
-+
-+  fakeit::When(Method(infoMock, getCollectionNT))
-+      .AlwaysDo([&](std::string_view dbId, std::string_view name) {
-+        EXPECT_EQ(dbId, dbname);
-+        if (name == localCol->name()) {
-+          return localCol;
-+        }
-+        EXPECT_EQ(name, fromCol->name());
-+        return fromCol;
-+      });
-+  // there is no Current entry for the virtual collection id 2000, looking
-+  // it up would fail the test
-+  fakeit::When(Method(infoMock, getCollectionCurrent).Using(dbname, "2001"))
-+      .AlwaysReturn(cic);
-+  fakeit::When(Method(infoMock, getCollectionCurrent).Using(dbname, "2002"))
-+      .AlwaysReturn(fromCurrent);
-+  fakeit::When(Method(infoCurrentMock, servers))
-+      .AlwaysDo([&](ShardID const& sid) {
-+        return sid == s1 ? std::vector<ServerID>{dbserver1, dbserver2}
-+                         : std::vector<ServerID>{};
-+      });
-+  fakeit::When(Method(fromCurrentMock, servers))
-+      .AlwaysDo([&](ShardID const& sid) {
-+        return sid == s2 ? std::vector<ServerID>{dbserver2, dbserver3}
-+                         : std::vector<ServerID>{};
-+      });
-+
-+  auto sender = [](network::DestinationId const&, arangodb::fuerte::RestVerb,
-+                   std::string const&, velocypack::Buffer<uint8_t>,
-+                   network::RequestOptions const&,
-+                   network::Headers) -> network::FutureRes {
-+    // all shards are in sync, there is nothing to count
-+    EXPECT_TRUE(false);
-+    return futures::makeFuture(network::Response{});
-+  };
-+
-+  VPackBuilder resultBuilder;
-+  ShardDistributionReporter testee(&ci, sender);
-+  testee.getDistributionForDatabase(dbname, resultBuilder);
-+
-+  VPackSlice col = resultBuilder.slice().get("UnitTestSmartEdges");
-+  ASSERT_TRUE(col.isObject());
-+  VPackSlice current = col.get("Current");
-+  ASSERT_TRUE(current.isObject());
-+  EXPECT_EQ(current.length(), 2);
-+  EXPECT_EQ(current.get(std::vector<std::string>{s1, "leader"}).stringView(),
-+            dbserver1short);
-+  EXPECT_EQ(current.get(std::vector<std::string>{s2, "leader"}).stringView(),
-+            dbserver2short);
-+}
-```
-
----
-
-### Incident Patch 3: `7bce06cc` (2026-11-27)
-**Commit Message**: Merge branch 'devel' into bug-fix/BTS-2542-shard-distribution-smart-edges
-
-**File**: `3rdParty/kaldi/src/fstext/determinize-star-inl.h` (modified, +52/-12)
-```diff
-@@ -31,6 +31,7 @@ using std::unordered_map;
- 
- #include <vector>
- #include <climits>
-+#include <chrono>
- 
- namespace fst {
- 
-@@ -157,7 +158,6 @@ template<class Label, class StringId> class StringRepository {
-   std::vector<std::vector<Label>* > vec_;
-   MapType map_;
- };
+-* Updated ArangoDB Starter to v0.20.0-preview-22.
 -
- template<class F> class DeterminizerStar {
-   typedef typename F::Arc Arc;
-  public:
-@@ -176,7 +176,8 @@ template<class F> class DeterminizerStar {
-   // Initializer.  After initializing the object you will typically call
-   // Determinize() and then one of the Output functions.
-   DeterminizerStar(const Fst<Arc> &ifst, float delta = kDelta,
--                   int max_states = -1, bool allow_partial = false)
-+                   int max_states = -1, bool allow_partial = false,
-+                   const std::function<bool(void)>& isQueryKilled = []() { return false; })
-     : ifst_(ifst.Copy()),
-       delta_(delta),
-       max_states_(max_states),
-@@ -187,7 +188,8 @@ template<class F> class DeterminizerStar {
-               down_cast<const ExpandedFst<Arc>*,
-               const Fst<Arc> >(&ifst)->NumStates()/2 + 3 : 20,
-             SubsetKey(), SubsetEqual(delta_)),
--      epsilon_closure_(ifst_, max_states, &repository_, delta) {
-+      isQueryKilled_(isQueryKilled),
-+      epsilon_closure_(ifst_, max_states, &repository_, delta, isQueryKilled) {
-   }
- 
-   void Determinize(bool *debug_ptr) {
-@@ -206,6 +208,10 @@ template<class F> class DeterminizerStar {
-     }
-     closed_subset_.clear();
-     while (!Q_.empty()) {
-+      if (isQueryKilled_()) {
-+        is_partial_ = true;
-+        break;
-+      }
-       std::pair<std::vector<Element>*, OutputStateId> cur_pair = Q_.front();
-       Q_.pop_front();
-       ProcessSubset(cur_pair);
-@@ -229,6 +235,8 @@ template<class F> class DeterminizerStar {
-     return is_partial_;
-   }
- 
-+  bool TimedOut() { return isQueryKilled_(); }
-+
-   // frees all except output_arcs_, which contains the important info
-   // we need to output.
-   void FreeMostMemory() {
-@@ -380,12 +388,14 @@ template<class F> class DeterminizerStar {
-   class EpsilonClosure {
-    public:
-     EpsilonClosure(const Fst<Arc> *ifst, int max_states,
--        StringRepository<Label, StringId> *repository, float delta):
-+        StringRepository<Label, StringId> *repository, float delta,
-+        const std::function<bool(void)>& isQueryKilled = []() { return false; }):
-       ifst_(ifst),
-       max_states_(max_states),
-       repository_(repository),
-       delta_(delta),
--      sorted_(ifst->Properties(kILabelSorted, false) & kILabelSorted) {
-+      sorted_(ifst->Properties(kILabelSorted, false) & kILabelSorted),
-+      isQueryKilled_(isQueryKilled) {
-     }
- 
-     bool FstSorted() const noexcept {
-@@ -465,6 +475,7 @@ template<class F> class DeterminizerStar {
-     StringRepository<Label, StringId> *repository_;
-     float delta_;
-     bool sorted_;
-+    const std::function<bool(void)>& isQueryKilled_;
-   };
- 
- 
-@@ -685,32 +696,57 @@ template<class F> class DeterminizerStar {
- 
-   StringRepository<Label, StringId> repository_;  // associate integer id's with sequences of labels.
-   EpsilonClosure epsilon_closure_;
-+  const std::function<bool(void)>& isQueryKilled_;
- };
- 
- 
- template<class F>
- bool DeterminizeStar(F &ifst, MutableFst<typename F::Arc> *ofst,
-                      float delta, bool *debug_ptr, int max_states,
--                     bool allow_partial) {
-+                     bool allow_partial, const std::function<bool(void)>& isQueryKilled,
-+                     bool* timed_out) {
-   ofst->SetOutputSymbols(ifst.OutputSymbols());
-   ofst->SetInputSymbols(ifst.InputSymbols());
--  DeterminizerStar<F> det(ifst, delta, max_states, allow_partial);
-+  DeterminizerStar<F> det(ifst, delta, max_states, allow_partial, isQueryKilled);
-   det.Determinize(debug_ptr);
--  det.Output(ofst);
-+  const bool did_time_out = det.TimedOut();
-+
-+  if (timed_out != nullptr) {
-+    *timed_out = did_time_out;
-+  }
-+
-+  // A timed-out determinization has no usable acceptor.
-+  // Skip materializing it.
-+  if (!did_time_out) {
-+    det.Output(ofst);
-+  }
-+
-   return det.IsPartial();
- }
- 
- 
- template<class F>
- bool DeterminizeStar(F &ifst,
-                      MutableFst<GallicArc<typename F::Arc> > *ofst, float delta,
--                     bool *debug_ptr, int max_states,
--                     bool allow_partial) {
-+                     bool *debug_ptr, int max_states, bool allow_partial,
-+                     const std::function<bool(void)>& isQueryKilled,
-+                     bool* timed_out) {
-   ofst->SetOutputSymbols(ifst.InputSymbols());
-   ofst->SetInputSymbols(ifst.InputSymbols());
--  DeterminizerStar<F> det(ifst, delta, max_states, allow_partial);
-+  DeterminizerStar<F> det(ifst, delta, max_states, allow_partial, isQueryKilled);
-   det.Determinize(debug_ptr);
--  det.Output(ofst);
-+  const bool did_time_out = det.TimedOut();
-+
-+  if (timed_out != nullptr) {
-+    *timed_out = did_time_out;
-+  }
-+
-+  // A timed-out determinization has no usa
-```
-
-**File**: `3rdParty/kaldi/src/fstext/determinize-star.h` (modified, +10/-2)
-```diff
-@@ -80,6 +80,8 @@ namespace fst {
-     If allow_partial is true, the algorithm will output partial results when the
-     specified max_states is reached (when larger than zero), instead of throwing
-     out an error.
-+    isQueryKilled is polled to see whether an early stop is requested.
-+    timed_out is set when determinization exceeds query budget.
- 
-     Caution, the return status is un-intuitive: this function will return false if
-     determinization completed normally, and true if it was stopped early by
-@@ -90,7 +92,9 @@ bool DeterminizeStar(F &ifst, MutableFst<typename F::Arc> *ofst,
-                      float delta = kDelta,
-                      bool *debug_ptr = NULL,
-                      int max_states = -1,
--                     bool allow_partial = false);
-+                     bool allow_partial = false,
-+                     const std::function<bool(void)>& isQueryKilled = []() { return false; },
-+                     bool* timed_out = nullptr);
- 
- 
- 
-@@ -102,6 +106,8 @@ bool DeterminizeStar(F &ifst, MutableFst<typename F::Arc> *ofst,
-     If allow_partial is true, the algorithm will output partial results when the
-     specified max_states is reached (when larger than zero), instead of throwing
-     out an error.
-+    isQueryKilled is polled to see whether an early stop is requested.
-+    timed_out is set when determinization exceeds query budget.
- 
-     Caution, the return status is un-intuitive: this function will return false if
-     determinization completed normally, and true if it was stopped early by
-@@ -111,7 +117,9 @@ template<class F>
- bool DeterminizeStar(F &ifst, MutableFst<GallicArc<typename F::Arc> > *ofst,
-                      float delta = kDelta, bool *debug_ptr = NULL,
-                      int max_states = -1,
--                     bool allow_partial = false);
-+                     bool allow_partial = false,
-+                     const std::function<bool(void)>& isQueryKilled = []() { return false; },
-+                     bool* timed_out = nullptr);
- 
- 
- /// @} end "addtogroup fst_extensions"
-```
-
-**File**: `CHANGELOG` (modified, +22/-4)
-```diff
-@@ -1,5 +1,27 @@
- 4.0.0 (XXXX-XX-XX)
- ------------------
-+* COR-1287: Documents with a missing or malformed vector attribute are now
-+  rejected while a vector index is ingesting, instead of being accepted and
-+  making the index build fail. Addresses GitHub issue #23696.
-+
-+* Allow indexed access in standalone AQL (Computed Values and aql Analyzer).
-+  This adds NODE_TYPE_INDEXED_ACCESS to the accepted execution plan nodes so
-+  that you can write e.g. `RETURN SPLIT(@param, " ")[-1]` in addition to
-+  `RETURN LAST(SPLIT(@param, " ")) `.
-+
-+* A MATCH edge with * 1..1 (e.g. -[e:knows * 1..1]-) is now treated as a single edge 
-+  The edge variable holds the edge document, path variables contain one edge and one vertex,
-+  and undirected self-loops are matched only once. Previously, it was treated as a
-+  variable-length traversal, causing the edge variable to hold a path object and undirected
-+  self-loops to be matched twice.
-+
-+* COR-1016: Added query time budgeting to NFA to DFA pattern determinization.
-+
-+* COR-1234: Reject a MATCH variable-length relationship whose lower bound is
-+  zero, for example `* 0..0` or `* 0..2`. A zero-hop path has no edge, and its
-+  endpoint projection is not defined.
-+
-+* Updated ArangoDB Starter to v0.20.0-preview-23.
- 
- * BTS-2542: Fix `/_admin/cluster/shardDistribution` reporting the shards of
-   SmartGraph edge collections as never in sync, because their `Current` entries
-@@ -831,10 +853,6 @@
-   reversing a string, and reverses strings containing U+FFFF completely.
-   This fixes issue #23360.
- 
--* AQL `REVERSE` keeps characters above U+FFFF, such as emoji, intact when
--  reversing a string, and reverses strings containing U+FFFF completely.
--  This fixes issue #23360.
+-* BTS-2098: Fix arangorestore failing with "duplicate value for `id` or
+-  `name`" when restoring a dump that contains arangosearch views into a single
+-  server. The view links could get the same id as an index from the dump.
+-  arangorestore now also reports the first failed collection job instead of a
+-  follow-up error from creating search-alias views.
 -
- * The AQL optimizer uses a sparse index for a branch of an `OR` condition only
-   if that branch itself rules out `null` for the indexed attribute.
-   For example, `FILTER doc.b < 5 AND (doc.b >= 0 OR doc.a == 1)` returns
+-* Fixed a data race in the bundled ICU 64 library when several threads ran their
+-  first AQL string search (e.g. `CONTAINS`) concurrently.
+-
+ * COR-1197: Added FIPS 140-3 support. A server built with `USE_FIPS` loads the
+   OpenSSL FIPS provider when started with `--server.fips-enable true` and then
+   uses only FIPS-approved cryptography. A nightly `arangodb/core-fips-preview`
+   Docker image is provided. Docker images are now based on Ubuntu 26.04 instead
+   of Alpine.
+ 
+-* Patch FAISS v1.16.0 with alubsan fix.
+-
+-* COR-1276: Fix a cluster crash for vector search queries that filter on or return only
+-  the vector attribute of a vector index without `storedValues`.
+-
+-* COR-1088: Removing MD5 as password hash for Users, SHA256 is default for many years now.
+-  SHA1 and SHA224 will lead to a warning and will be deleted in some future release.
++* COR-1088: Removing MD5 as password hash for Users, SHA256 is default for many
++  years now. SHA1 and SHA224 will lead to a warning and will be deleted in some
++  future release.
+ 
+-* BTS-2450: Remove exhausted neighbour cursors, fixes a memory leak in traversal queries
++* BTS-2450: Remove exhausted neighbour cursors, fixes a memory leak in traversal
++  queries.
+ 
+ * Updated compilers to clang-22.1.8 (previously clang-19.1.7) and to g++-14
+   (previously g++-13).
+ 
+-* Update libunwind from 1.7.2 to 1.8.3.
+-
+-* COR-1263 / github issue #23383:
+-  - Fixed the extra counting issue in NGRAM_MATCH
+-  - Added unit tests
++* COR-367: Update libunwind from 1.7.2 to 1.8.3.
+ 
+ * Creating a collection via `POST /_api/collection` no longer silently corrects
+   invalid request bodies. Such requests are now rejected with HTTP 400 instead
+   of being accepted with a deprecation warning. This affects, for example,
+-  unknown attributes, `null` attribute values, `type` given as a string or as an unknown number,
+-  attributes of the wrong type, `replicationFactor: 0` (use `"satellite"`), and
+-  cluster attributes that were ignored before, such as `numberOfShards` together
+-  with `distributeShardsLike`, or `writeConcern` on a single server.
+-
+-* Updated FAISS to v1.16.0.
+-
+-* COR-1259, BTS-2196: Fix silent out-of-sync shards if a query is aborted and
+-  the leader had intermediate commits while the follower didn't.
+-
+-* COR-1177: Fix AQL REPEAT() separators bypassing the 16MB output limit, and
+-  REPEAT() with an empty value and no separator taking time proportional to
+-  the repetition count.
+-
+-* COR-1179: Fix AQL SUBSTRING_BYTES() reading past the end of the string when
+-  extending left from the end, which could return extra characters.
++  unknown attributes, `null` attribute values, `type` given as a string or as an
++  unknown number, attributes of the wrong type, `replica
 ```
 
-**File**: `VERSIONS` (modified, +3/-3)
+**File**: `CMakePresets.json` (modified, +75/-2)
 ```diff
-@@ -1,7 +1,7 @@
- CXX_STANDARD "26"
--STARTER_REV "v0.20.0-preview-22"
--STARTER_SHA256_AMD64 "080cd27f70242abe15614b20e1901632f85f94c0ed689c0419ca5e6778ca6929"
--STARTER_SHA256_ARM64 "399d73ec7dc425e0bcdd21e3353b0cace117645e7f3298c245bfa08efe4c2dcd"
-+STARTER_REV "v0.20.0-preview-23"
-+STARTER_SHA256_AMD64 "c329d45c4efd8339349cec66b41afc8b1aa0ce19a899a1f6804e2e9aec3f89ad"
-+STARTER_SHA256_ARM64 "f1f5909267e4c5a25fa293cd3f87932f4d35b4ec33e35a140c379de77a103856"
- GCC_LINUX "14.3.0"
- CLANG_LINUX "22.1.8"
- OPENSSL_LINUX "3.5.9"
-```
-
-**File**: `arangod/Aql/CMakeLists.txt` (modified, +0/-4)
-```diff
-@@ -25,16 +25,13 @@ add_library(arango_aql STATIC
-   AttributeNamePath.cpp
-   BindParameters.cpp
-   BlocksWithClients.cpp
--  CalculationNodeVarFinder.cpp
-   ClusterQuery.cpp
-   CollectOptions.cpp
-   Collection.cpp
-   CollectionAccess.cpp
-   Collections.cpp
-   Condition.cpp
-   ConditionPart.cpp
--  ConditionCoverage.cpp
--  ConditionFinder.cpp
-   ConstFetcher.cpp
-   CostEstimate.cpp
-   DependencyProxy.cpp
-@@ -115,7 +112,6 @@ add_library(arango_aql STATIC
-   SortedRowsStorageBackendMemory.cpp
-   SortedRowsStorageBackendStaged.cpp
-   Timing.cpp
--  TraversalConditionFinder.cpp
-   TraverserEngineShardLists.cpp
-   UpdateReplaceModifier.cpp
-   UpsertModifier.cpp
-```
-
-**File**: `arangod/Aql/ExecutionNode/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -44,5 +44,6 @@ target_sources(arango_aql PRIVATE
-   UpdateNode.cpp
-   UpdateReplaceNode.cpp
-   UpsertNode.cpp
-+  WindowBounds.cpp
-   WindowNode.cpp
- )
-```
-
-**File**: `arangod/Aql/ExecutionNode/TraversalNode.cpp` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@
- #include "Aql/Ast.h"
- #include "Aql/Collection.h"
- #include "Aql/Condition.h"
--#include "Aql/ConditionCoverage.h"
-+#include "Aql/Optimizer/Utils/ConditionCoverage.h"
- #include "Aql/ExecutionBlockImpl.tpp"
- #include "Aql/ExecutionEngine.h"
- #include "Aql/ExecutionNode/GraphNode.h"
-```
-
-**File**: `arangod/Aql/ExecutionNode/WindowBounds.cpp` (added, +314/-0)
-```diff
-@@ -0,0 +1,314 @@
-+////////////////////////////////////////////////////////////////////////////////
-+/// DISCLAIMER
-+///
-+/// Copyright 2014-2024 ArangoDB GmbH, Cologne, Germany
-+/// Copyright 2004-2014 triAGENS GmbH, Cologne, Germany
-+///
-+/// Licensed under the Business Source License 1.1 (the "License");
-+/// you may not use this file except in compliance with the License.
-+/// You may obtain a copy of the License at
-+///
-+///     https://github.com/arangodb/arangodb/blob/devel/LICENSE
-+///
-+/// Unless required by applicable law or agreed to in writing, software
-+/// distributed under the License is distributed on an "AS IS" BASIS,
-+/// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+/// See the License for the specific language governing permissions and
-+/// limitations under the License.
-+///
-+/// Copyright holder is ArangoDB GmbH, Cologne, Germany
-+///
-+////////////////////////////////////////////////////////////////////////////////
-+
-+#include "Aql/ExecutionNode/WindowBounds.h"
-+
-+#include "Aql/QueryWarnings.h"
-+#include "Basics/Exceptions.h"
-+#include "Basics/ScopeGuard.h"
-+
-+#include "velocypack/Builder.h"
-+
-+namespace arangodb::aql {
-+
-+namespace {
-+bool parameterToTimePoint(AqlValue const& value, QueryWarnings& warnings,
-+                          tp_sys_clock_ms& tp) {
-+  if (value.isNumber()) {
-+    int64_t v = value.toInt64();
-+    if (ADB_UNLIKELY(v < -62167219200000 || v > 253402300799999)) {
-+      // check if value is between "0000-01-01T00:00:00.000Z" and
-+      // "9999-12-31T23:59:59.999Z" -62167219200000: "0000-01-01T00:00:00.000Z"
-+      // 253402300799999: "9999-12-31T23:59:59.999Z"
-+      warnings.registerWarning(
-+          TRI_ERROR_QUERY_INVALID_DATE_VALUE,
-+          "range value is not a valid timepoint (out of range)");
-+      return false;
-+    }
-+    tp = tp_sys_clock_ms(std::chrono::milliseconds(v));
-+    return true;
-+  }
-+  // TODO is there a way to properly support ISO datestrings ?
-+  /*else if (value.isString()) {
-+    if (!basics::parseDateTime(value.slice().stringView(), tp)) {
-+      q.warnings().registerWarning(TRI_ERROR_QUERY_INVALID_DATE_VALUE,
-+                                   "range value is not a valid ISO 8601 date
-+  time string"); return false;
-+    }
-+    return true;
-+  }*/
-+  warnings.registerWarning(TRI_ERROR_QUERY_INVALID_DATE_VALUE);
-+  return false;
-+}
-+
-+tp_sys_clock_ms addOrSubtractDate(
-+    tp_sys_clock_ms tp, arangodb::basics::ParsedDuration const& parsed,
-+    bool isSubtract) {
-+  std::chrono::year_month_day ymd{std::chrono::floor<std::chrono::days>(tp)};
-+  auto day_time = std::chrono::hh_mm_ss(tp - std::chrono::sys_days(ymd));
-+
-+  if (isSubtract) {
-+    ymd -= std::chrono::years{parsed.years};
-+  } else {
-+    ymd += std::chrono::years{parsed.years};
-+  }
-+
-+  if (isSubtract) {
-+    ymd -= std::chrono::months{parsed.months};
-+  } else {
-+    ymd += std::chrono::months{parsed.months};
-+  }
-+
-+  std::chrono::milliseconds ms{0};
-+  ms += std::chrono::weeks{parsed.weeks};
-+  ms += std::chrono::days{parsed.days};
-+  ms += std::chrono::hours{parsed.hours};
-+  ms += std::chrono::minutes{parsed.minutes};
-+  ms += std::chrono::seconds{parsed.seconds};
-+  ms += std::chrono::milliseconds{parsed.milliseconds};
-+
-+  if (isSubtract) {
-+    return tp_sys_clock_ms{std::chrono::sys_days(ymd) + day_time.to_duration() -
-+                           ms};
-+  } else {
-+    return tp_sys_clock_ms{std::chrono::sys_days(ymd) + day_time.to_duration() +
-+                           ms};
-+  }
-+}
-+}  // namespace
-+
-+WindowBounds::WindowBounds(Type type, AqlValue&& preceding,
-+                           AqlValue&& following)
-+    : _type(type) {
-+  auto g = scopeGuard([&]() noexcept {
-+    preceding.destroy();
-+    following.destroy();
-+  });
-+
-+  if (Type::Row == type) {
-+    auto validate = [&](AqlValue& val) -> int64_t {
-+      if (val.isNumber()) {
-+        int64_t v = val.toInt64();
-+        if (v >= 0) {
-+          return v;
-+        }
-+      } else if (val.isString() && (val.slice().isEqualString("unbounded") ||
-+                                    val.slice().isEqualString("inf"))) {
-+        return std::numeric_limits<int64_t>::max();
-+      } else if (val.isNone()) {
-+        return 0;
+@@ -308,7 +308,7 @@
+     },
+     {
+       "hidden": true,
+-      "name": "nightly-package-base",
++      "name": "package-base",
+       "binaryDir": "${sourceDir}/build-presets/${presetName}",
+       "inherits": [
+         "common-base",
+@@ -318,13 +318,32 @@
+         "CMAKE_INSTALL_PREFIX": "/",
+         "USE_MINIMAL_DEBUGINFO": "On",
+         "USE_STRICT_OPENSSL_VERSION": "On",
+-        "BUILD_REPO_INFO": "nightly",
+         "CMAKE_C_FLAGS": "-fno-stack-protector",
+         "CMAKE_CXX_FLAGS": "-fno-stack-protector",
+         "CMAKE_EXE_LINKER_FLAGS": "-Wl,--build-id=sha1 -fno-stack-protector -fuse-ld=lld -fopenmp=libomp -L/opt/omp -llapack -lgfortran",
+         "CMAKE_SHARED_LINKER_FLAGS": "-fuse-ld=lld"
+       }
+     },
++    {
++      "hidden": true,
++      "name": "nightly-package-base",
++      "inherits": [
++        "package-base"
++      ],
++      "cacheVariables": {
++        "BUILD_REPO_INFO": "nightly"
 +      }
-+      THROW_ARANGO_EXCEPTION_MESSAGE(TRI_ERROR_BAD_PARAMETER,
-+                                     "WINDOW row spec is invalid; bounds must "
-+                                     "be positive integers or \"unbounded\"");
-+    };
-+    _numPrecedingRows = validate(preceding);
-+    _numFollowingRows = validate(following);
-+    return;
-+  }
-+
-+  if (Type::Range == type) {
-+    auto checkType = [](AqlValue const& val) {
-+      if (!val.isString() && !val.isNumber() && !val.isNone()) {
-+        THROW_ARANGO_EXCEPTION_MESSAGE(TRI_ERROR_BAD_PARAMETER,
-+                                       "WINDOW range spec is invalid");
++    },
++    {
++      "hidden": true,
++      "name": "release-package-base",
++      "inherits": [
++        "package-base"
++      ],
++      "cacheVariables": {
++        "BUILD_REPO_INFO": "release"
 +      }
-+    };
-+    checkType(preceding);
-+    checkType(following);
-+
-+    if ((preceding.isNone() == following.isNone()) &&
-
++    },
+     {
+       "name": "nightly-package-x64",
+       "inherits": [
+@@ -363,6 +382,44 @@
+       },
+       "displayName": "Nightly FIPS build (dynamic glibc, Enterprise, ARM64)"
+     },
++    {
++      "name": "release-package-x64",
++      "inherits": [
++        "release-package-base",
++        "x64"
++      ],
++      "displayName": "Release package build (static release, Enterprise, x64)"
++    },
++    {
++      "name": "release-package-arm64",
++      "inherits": [
++        "release-package-base",
++        "arm64"
++      ],
++      "displayName": "Release package build (static release, Enterprise, ARM64)"
++    },
++    {
++      "name": "release-package-x64-fips",
++      "inherits": [
++        "fips",
++        "release-package-x64"
++      ],
++      "cacheVariables": {
++        "CMAKE_EXE_LINKER_FLAGS": "-Wl,--build-id=sha1 -fno-stack-protector -fuse-ld=lld"
++      },
++      "displayName": "Release FIPS build (dynamic glibc, Enterprise, x64)"
++    },
++    {
++      "name": "release-package-arm64-fips",
++      "inherits": [
++        "fips",
++        "release-package-arm64"
++      ],
++      "cacheVariables": {
++        "CMAKE_EXE_LINKER_FLAGS": "-Wl,--build-id=sha1 -fno-stack-protector -fuse-ld=lld"
++      },
++      "displayName": "Release FIPS build (dynamic glibc, Enterprise, ARM64)"
++    },
+     {
+       "hidden": true,
+       "name": "developer-base",
+@@ -516,6 +573,22 @@
+       "name": "nightly-package-arm64-fips",
+       "configurePreset": "nightly-package-arm64-fips"
+     },
++    {
++      "name": "release-package-x64",
++      "configurePreset": "release-package-x64"
++    },
++    {
++      "name": "release-package-arm64",
++      "configurePreset": "release-package-arm64"
++    },
++    {
++      "name": "release-package-x64-fips",
++      "configurePreset": "release-package-x64-fips"
++    },
++    {
++      "name": "release-package-arm64-fips",
++      "configurePreset": "release-package-arm64-fips"
++    },
+     {
+       "name": "developer-x64",
+       "configurePreset": "developer-x64"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23789** (2026-11-28): split the wallclock longest test in this suite into 3 so the bucket d… (@dothebart)
+- **PR #23788** (2026-11-28): Split the wallclock longest test in this suite into 3 so the bucket distribution can improve (@dothebart)
 - **PR #23786** (2026-11-27): Fix changelog (@jbajic)
 - **PR #23781** (2026-11-26): Bug fix 3.12/adjust bucket count (@dothebart)
 - **PR #23778** (2026-11-26): adjust bucket counts to the reality (@dothebart)
-- **PR #23770** (closed): Bug fix/add missing testcase reference (@dothebart)
-- **PR #23766** (2026-11-25): [COR-1234] Reject zero-hop variable-length MATCH relationships (@bluepal-avanthi-dundigala)
-- **PR #23765** (2026-11-25): Split WindowNode.h/WindowNode.cpp and remove references to date library (@markuspf)
+- **PR #23771** (2026-11-28): Rename OpenAPI files to `openapi-{v0|v1|experimental}.json` (@Simran-B)
 
 ---
 
@@ -2428,68 +2328,3 @@ BTS-2542: the ShardDistributionReporter needs to follow smart edge collections t
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Add regressions test
-
-**RULE**:
-When implementing operations in `tests/js/client/aql/vector/aql-vector-wal-catchup-fp.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `3582777c`: Add regressions test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/js/client/aql/vector/aql-vector-wal-catchup-fp.js`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c++
-// Verified production-grade fix pattern:
-/*global assertEqual, assertTrue, assertFalse, fail */
-
-        testInsertWithoutVectorDuringIngestionIsRejected: function () {
-            if (!IM.debugCanUseFailAt()) {
-                return;
-            }
-            IM.debugSetFailAt("RocksDBVectorIndex::pauseBeforeIngestion");
-            createVectorIndex(collection);
-
-            assertTrue(
-                waitForVectorIndexState(collection, indexName,
-                    VectorIndexTrainingState.kIngesting, 60),
-                "Index should reach ingesting state"
-            );
-
-            try {
-                collection.insert({_key: specialKey});
-                fail();
-            } catch (e) {
-                assertEqual(internal.errors.ERROR_BAD_PARAMETER.code,
-                    e.errorNum);
-            }
-            assertFalse(collection.exists(specialKey));
-
-            IM.debugClearFailAt();
-
-            assertTrue(
-                waitForVectorIndexState(collection, indexName,
-                    VectorIndexTrainingState.kReady, 120),
-                "Index should reach ready state"
-            );
-        },
-
-        testReplaceWithoutVectorDuringIngestionIsRejected: function () {
-            if (!IM.debugC
-```
-
-**NEGATIVE CONSTRAINT**:
-```c++
-// Induced defect failure mode:
-/*global assertEqual, assertTrue, assertFalse */
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3582777c` are properly handled with clean fallback behavior.

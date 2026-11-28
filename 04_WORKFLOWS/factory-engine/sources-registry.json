@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-28T22:26:55.983Z",
-    "lastVerified": "2026-11-28T22:26:55.983Z",
+    "lastChecked": "2026-11-28T22:36:44.242Z",
+    "lastVerified": "2026-11-28T22:36:44.242Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-28T21:59:54.028Z",
+    "lastChecked": "2026-11-28T22:36:37.766Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-28T21:59:54.028Z"
+    "lastVerified": "2026-11-28T22:36:37.766Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -821,13 +821,13 @@
     "officialUrl": "https://github.com/dkhamsing/open-source-ios-apps",
     "sourceType": "github",
     "technology": "Multi-language",
-    "lastChecked": "2026-11-26T16:30:48.499Z",
-    "lastVerified": "2026-11-26T16:30:48.499Z",
+    "lastChecked": "2026-11-28T22:36:31.380Z",
+    "lastVerified": "2026-11-28T22:36:31.380Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "e84cfca113d5d36d1256cbd01c3310dd8cc4f548b1a5f9623c119311388cd8b9",
-    "promotedRulesCount": 1,
+    "contentHash": "1606b5d698a839b41debe7c8c3f05f8bf618fc484151aa77ab0e789271be37e9",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -1384,9 +1384,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-11-28T17:43:05.656Z",
+    "lastChecked": "2026-11-28T22:36:32.983Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-11-28T17:43:05.656Z"
+    "lastVerified": "2026-11-28T22:36:32.983Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3278,9 +3278,9 @@
   "taubyte-tau": {
     "name": "tau",
     "officialUrl": "https://github.com/taubyte/tau",
-    "lastChecked": "2026-11-28T00:38:16.481Z",
+    "lastChecked": "2026-11-28T22:36:30.302Z",
     "revisionIdentifier": "59816f6f",
-    "lastVerified": "2026-11-28T00:38:16.481Z"
+    "lastVerified": "2026-11-28T22:36:30.302Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -3412,9 +3412,9 @@
   "orf-gping": {
     "name": "gping",
     "officialUrl": "https://github.com/orf/gping",
-    "lastChecked": "2026-11-27T19:07:33.701Z",
+    "lastChecked": "2026-11-28T22:36:22.741Z",
     "revisionIdentifier": "fad1ee3c",
-    "lastVerified": "2026-11-27T19:07:33.701Z"
+    "lastVerified": "2026-11-28T22:36:22.741Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -5994,14 +5994,14 @@
     "officialUrl": "https://github.com/arangodb/arangodb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-11-27T23:21:52.040Z",
-    "lastVerified": "2026-11-27T23:21:52.040Z",
+    "lastChecked": "2026-11-28T22:36:40.296Z",
+    "lastVerified": "2026-11-28T22:36:40.296Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "fc0ca59ab6b3a75978c7c216f4182edfe4ea66bd52774c88b6ff6c4adabe5a45",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "contentHash": "7de6a10ada522ca1a7adaedd6cfc81d80c0d56b58773721062f6997800acafe6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13471,12 +13471,12 @@
     "officialUrl": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T08:29:14.105Z",
-    "lastVerified": "2026-11-25T08:29:14.105Z",
+    "lastChecked": "2026-11-28T22:36:25.733Z",
+    "lastVerified": "2026-11-28T22:36:25.733Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
-    "contentHash": "166aa0b9ba938d99a7acffcc010b8dceb07277b95a835ab24f85bae6224a16ee",
+    "contentHash": "617aac191b11f81c370ec531fcb8688970a318d743ebdf0d498314d3909e59b5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

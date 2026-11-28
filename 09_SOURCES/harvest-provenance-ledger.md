@@ -14193,3 +14193,8 @@ Every entry in this ledger must capture:
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `a3e3dc4f` | Multi-dimensional audit evidence | 2026-11-28T22:26:41.595Z |
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `572d2607` | Multi-dimensional audit evidence | 2026-11-28T22:26:48.456Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `5f391408` | Multi-dimensional audit evidence | 2026-11-28T22:26:52.334Z |
+| `learn-huggingface-ornith-ai-ornith-1-5-122b` | `https://huggingface.co/ornith-ai/Ornith-1.5-122B` | `hf-ornith-` | Multi-dimensional audit evidence | 2026-11-28T22:36:26.632Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `5844c133` | Multi-dimensional audit evidence | 2026-11-28T22:36:32.172Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `901e3c77` | Multi-dimensional audit evidence | 2026-11-28T22:36:41.069Z |
+| `learn-dom-d-0f21444c` | `project://dkhamsing-open-source-ios-apps` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md` | 2026-11-28T22:37:21.605Z |
+| `learn-dom-d-f1c6103c` | `project://arangodb-arangodb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/arangodb-arangodb-learnings.md` | 2026-11-28T22:38:11.267Z |

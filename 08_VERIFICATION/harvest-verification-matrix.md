@@ -14160,3 +14160,8 @@
 | `CYCLE-20261128-CLKM` | `2026-11-28T22:26:41.590Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11161` | Yes (`82d4c3bb...`) |
 | `CYCLE-20261128-CQV7` | `2026-11-28T22:26:48.451Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11162` | Yes (`0b674362...`) |
 | `CYCLE-20261128-CTUX` | `2026-11-28T22:26:52.329Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11163` | Yes (`dccc43ca...`) |
+| `CYCLE-20261128-P4ZM` | `2026-11-28T22:36:26.626Z` | `ornith-ai/Ornith-1.5-122B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md` | Yes (`617aac19...`) |
+| `CYCLE-20261128-P99I` | `2026-11-28T22:36:32.166Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md` | Yes (`1606b5d6...`) |
+| `CYCLE-20261128-PG4O` | `2026-11-28T22:36:41.064Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md` | Yes (`7de6a10a...`) |
+| `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T22:37:21.605Z` | `dkhamsing-open-source-ios-apps` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0F21444C` [Domain D] | Yes (`854d14c2...`) |
+| `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T22:38:11.267Z` | `arangodb-arangodb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F1C6103C` [Domain D] | Yes (`64474608...`) |
