@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-28T21:59:54.959Z",
+  "updated_at": "2026-11-28T22:18:07.187Z",
   "stats": {
-    "total_discovered": 11075,
-    "approved_pending_harvest": 10512,
+    "total_discovered": 11082,
+    "approved_pending_harvest": 10519,
     "harvested_count": 0,
     "rejected_count": 563,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10532,
+      "COMMUNITY_AND_EXPERT": 10539,
       "OFFICIAL_DOCUMENTATION": 300,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -239736,6 +239736,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
         "fileName": "orange-opensource-hurl-learnings.md"
+      }
+    },
+    "SRC-36D7C8EBC87B": {
+      "id": "SRC-36D7C8EBC87B",
+      "url": "https://github.com/codemirror/dev/issues/1797",
+      "title": "https://github.com/codemirror/dev/issues/1797",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:18:05.236Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-3455E9FDC701": {
+      "id": "SRC-3455E9FDC701",
+      "url": "https://github.com/laurent22/joplin/issues/17209",
+      "title": "https://github.com/laurent22/joplin/issues/17209",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:18:05.327Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-F311CFC8E7E0": {
+      "id": "SRC-F311CFC8E7E0",
+      "url": "https://github.com/user-attachments/assets/1d8718ee-496a-4ef3-86ab-c8f53fe401c2",
+      "title": "https://github.com/user-attachments/assets/1d8718ee-496a-4ef3-86ab-c8f53fe401c2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:18:05.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-31CD1F8A446C": {
+      "id": "SRC-31CD1F8A446C",
+      "url": "https://github.com/user-attachments/assets/beacf682-cf92-4406-a23c-25d02ba0777e",
+      "title": "https://github.com/user-attachments/assets/beacf682-cf92-4406-a23c-25d02ba0777e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:18:05.507Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-60A7A40D3BDD": {
+      "id": "SRC-60A7A40D3BDD",
+      "url": "https://github.com/atom/one-dark-syntax",
+      "title": "https://github.com/atom/one-dark-syntax",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:18:05.594Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-E666590B9BFB": {
+      "id": "SRC-E666590B9BFB",
+      "url": "https://github.com/atom/one-light-syntax",
+      "title": "https://github.com/atom/one-light-syntax",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:18:05.698Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-FF488BC976A7": {
+      "id": "SRC-FF488BC976A7",
+      "url": "https://github.com/rqlite/rqlite/pull/3088",
+      "title": "https://github.com/rqlite/rqlite/pull/3088",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:18:07.187Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
+        "fileName": "rqlite-rqlite-learnings.md"
       }
     }
   }

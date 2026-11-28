@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-LCZ4",
-    "timestamp": "2026-11-27T00:50:07.984Z",
-    "repository": "argmaxinc/whisperkit-coreml",
-    "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-    "contentHash": "d5199c68ff1a7f8cc9cbd435d5600197a6b26ca94a79f8caf3128b47516a3b07",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-LF4W",
-    "timestamp": "2026-11-27T00:50:10.784Z",
-    "repository": "indexable-inc/blaze",
-    "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "ef4d89904c508f44918b1843068b2fa106066bfdeefdbce6797d92a4d12d4e43",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-LO25",
-    "timestamp": "2026-11-27T00:50:22.349Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "7d745df17b2b252c84644e6664e649a60788a889b2bc835a8d1d99661bd241b9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-WJSQ",
     "timestamp": "2026-11-27T00:58:50.042Z",
     "repository": "Qwen/Qwen3-8B",
@@ -7492,6 +7447,51 @@
     "contentHash": "ccd46e9882c153a076af5332f2780d9d81d7b568c918f17ed12ba1eae0484f63",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-15CH",
+    "timestamp": "2026-11-28T22:17:47.345Z",
+    "repository": "Comfy-Org/Fibo-2.0",
+    "learningId": "learn-huggingface-comfy-org-fibo-2-0",
+    "contentHash": "ebc35e9e7afd3a7ffab6efdf721dc1e8af2f9fc1070577a464f110407f8b1d35",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-1AI6",
+    "timestamp": "2026-11-28T22:17:54.030Z",
+    "repository": "laurent22/joplin",
+    "learningId": "learn-github-laurent22-joplin",
+    "contentHash": "464f87e842319139e49dcfb6671719152c4295b37169b28b4f26a1c20341f531",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-1FM9",
+    "timestamp": "2026-11-28T22:18:00.657Z",
+    "repository": "rqlite/rqlite",
+    "learningId": "learn-github-rqlite-rqlite",
+    "contentHash": "5a87ef3f46e8a715bb798a7039b0bac5de3c90e92c6e2150f130ec3971be9877",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

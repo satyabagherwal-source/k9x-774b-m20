@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source**: github ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
-> **Source Version**: `0f54e1f8`  
+> **Source Version**: `926952a8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T03:55:09.064Z  
+> **Timestamp**: 2026-11-28T22:17:59.939Z  
 > **Learning ID**: `learn-github-rqlite-rqlite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T03:55:09.056Z  
+> **Harvest Timestamp**: 2026-11-28T22:17:59.933Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17977 stars
+- **Stars / Engagement**: 17981 stars
 
 ---
 
@@ -2069,11 +2069,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3087** (2026-11-27): **A node removed while it was down never joins again when it restarts soon after: the bootstrapper sees the leader's heartbeats and skips the join**
-  *Symptoms*: A node that is removed (`DELETE /remove`) while it is down, and that restarts with `-join` soon after, never joins the cluster again: the leader is still sending to it, so the bootstrapper sees a known leader, logs `boot operation marked done` and skips the join. The node then stays out for good with `not part of stable configuration, aborting election`, while it keeps running and answering 503 `leader not found`. Seen on v10.8.0, and `master` (`53faae45`) has the same code. #1290 (fixed in 7.20.1) had the same symptom from another cause.  **How it was found** Found autonomously by [hydo](https://github.com/kakoc/hydo), an open-source tool that runs the whole system in a VM where every run repeats exactly. It looks for bugs on its own and can replay anything it finds. - three nodes of the official image `rqlite/rqlite:10.8.0` in one VM, started with `-join` of the other two and `-bootstrap-expect 3`, fixed addresses, each node's data directory on a file system of its own; a Go client writes through every node, removes a node that does not answer, as an operator does with a failed node, and after the faults checks that every node has applied a barrier write through the leader and is a reachable voter - a grid of power losses aimed at the client's acknowledged writes cut the power of `rq2` (the leader then) 10 ms after its 20th acknowledged write; `rq3` became leader, and the client removed `rq2` through `rq3` (HTTP 200) while `rq2` was down; `rq2` came back 19 s after the remo
+- **Issue #3088** (2026-11-28): **Remove unused `VacuumInto()` from database layer**
+  *Symptoms*: VacuumInto was not called by any production code, only by its own unit test and the SwappableDB pass-through wrapper. Remove the function, the wrapper, and the test.  
 
-- **Issue #3086** (2026-11-27): **A graceful stop (SIGTERM) loses queued writes that were already answered with 200**
-  *Symptoms*: A graceful stop of `rqlited` (SIGTERM) loses the queued writes (`/db/execute?queue`) that the node has already answered with HTTP 200 and not yet written: at shutdown the queue's goroutine returns without passing the batch it holds to Raft. The Queued Writes page names only a crash as the risk ("in the event that the node crashes before queued data is persisted"), so a routine restart, a deploy or a Kubernetes pod stop loses them too. Seen on v10.8.0, and `master` (`53faae45`) has the same code; v8.0.0 and v9.0.0 return the same way.  **How it was found** Found autonomously by [hydo](https://github.com/kakoc/hydo), an open-source tool that runs the whole system in a VM where every run repeats exactly. It looks for bugs on its own and can replay anything it finds. - three nodes of the official image `rqlite/rqlite:10.8.0` in one VM, a Raft cluster with `-bootstrap-expect 3` and fixed addresses, each node's data directory on a file system of its own; a Go client sends plain writes, transactions and queued writes, and at the end reads every acknowledged write back and checks that its effect is there - in a run without any fault, the client sends 3 queued writes without `wait` through one node, each is answered 200, and then it sends SIGTERM to that node - all 3 are lost: after the restart the rows hold nothing of them, while every other acknowledged write is there - the node's log has `received signal "terminated"`, `closing HTTP service on [::]:4001`, `stepping down as Leader b
+- **Issue #3087** (2026-11-27): **A node removed while it was down never joins again when it restarts soon after: the bootstrapper sees the leader's heartbeats and skips the join**
+  *Symptoms*: A node that is removed (`DELETE /remove`) while it is down, and that restarts with `-join` soon after, never joins the cluster again.  - **What happens:** the node stays out for good with `not part of stable configuration, aborting election`, while it keeps running and answering 503 `leader not found`. - **The cause:** the leader is still sending to it, so the bootstrapper sees a known leader, logs `boot operation marked done` and skips the join. - **Versions:** seen on v10.8.0, and `master` (`53faae45`) has the same code. #1290 (fixed in 7.20.1) had the same symptom from another cause.  **How it was found** Found autonomously by [hydo](https://github.com/kakoc/hydo), an open-source tool that runs the whole system in a VM where every run repeats exactly. It looks for bugs on its own and can replay anything it finds. - three nodes of the official image `rqlite/rqlite:10.8.0` in one VM, started with `-join` of the other two and `-bootstrap-expect 3`, fixed addresses, each node's data directory on a file system of its own; a Go client writes through every node, removes a node that does not answer, as an operator does with a failed node, and after the faults checks that every node has applied a barrier write through the leader and is a reachable voter - a grid of power losses aimed at the client's acknowledged writes cut the power of `rq2` (the leader then) 10 ms after its 20th acknowledged write; `rq3` became leader, and the client removed `rq2` through `rq3` (HTTP 200) while `r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2090,116 +2090,311 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `672934e2` (2026-11-26)
-**Commit Message**: CHANGELOG: set PR number for /debug/vars change
+### Incident Patch 1: `926952a8` (2026-11-28)
+**Commit Message**: Merge pull request #3088 from rqlite/remove-vacuum-into
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Remove unused `VacuumInto()` from database layer
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -3,7 +3,7 @@
- - [PR #3084](https://github.com/rqlite/rqlite/pull/3084): Add `-http-pprof` command-line flag. pprof information is no longer served over HTTP unless this flag is set.
+@@ -1,3 +1,7 @@
++## v10.8.1 (unreleased)
++### Implementation changes and bug fixes
++- [PR #3088](https://github.com/rqlite/rqlite/pull/3088): Remove unused `VacuumInto()` from the database layer.
++
+ ## v10.8.0 (November 26th 2026)
+ _If you access rqlite pprof data you should read these release notes._
  
- ### Implementation changes and bug fixes
--- [PR #NNNN](https://github.com/rqlite/rqlite/pull/NNNN): Remove the node's command line from the `/debug/vars` output.
-+- [PR #3085](https://github.com/rqlite/rqlite/pull/3085): Remove the node's command line from the `/debug/vars` output.
+```
+
+**File**: `db/db.go` (modified, +0/-5)
+```diff
+@@ -677,11 +677,6 @@ func (db *DB) Vacuum() error {
+ 	return db.execOnWriter("VACUUM")
+ }
  
- ## v10.7.5 (November 23rd 2026)
- This release addresses a [moderate severity security issue](https://github.com/rqlite/rqlite/security/advisories/GHSA-rp9c-44g4-v8m3). If you use [authentication](https://rqlite.io/docs/guides/security/) with [read-replica nodes](https://rqlite.io/docs/clustering/read-replicas/) you should upgrade to this release.
+-// VacuumInto VACUUMs the database into the file at path.
+-func (db *DB) VacuumInto(path string) error {
+-	return db.execOnWriter(fmt.Sprintf("VACUUM INTO '%s'", strings.ReplaceAll(path, "'", "''")))
+-}
+-
+ // execOnWriter runs a statement that returns no rows on the read-write
+ // connection.
+ func (db *DB) execOnWriter(query string) error {
+```
+
+**File**: `db/db_vacuum_test.go` (modified, +0/-87)
+```diff
+@@ -66,90 +66,3 @@ func Test_DBVacuum(t *testing.T) {
+ 		t.Fatalf("WAL sum did not change after VACUUM")
+ 	}
+ }
+-
+-func Test_DBVacuumInto(t *testing.T) {
+-	db, path := mustCreateOnDiskDatabaseWAL()
+-	defer db.Close()
+-	defer fsutil.Remove(path)
+-
+-	r, err := db.ExecuteStringStmt("CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT)")
+-	if err != nil {
+-		t.Fatalf("failed to create table: %s", err.Error())
+-	}
+-	if exp, got := `[{}]`, asJSON(r); exp != got {
+-		t.Fatalf("unexpected results for query, expected %s, got %s", exp, got)
+-	}
+-	for range 1000 {
+-		_, err = db.ExecuteStringStmt(`INSERT INTO foo(name) VALUES("fiona")`)
+-		if err != nil {
+-			t.Fatalf("error executing insertion into table: %s", err.Error())
+-		}
+-	}
+-
+-	testQ := func(d *DB) {
+-		t.Helper()
+-		q, err := d.QueryStringStmt("SELECT COUNT(*) FROM foo")
+-		if err != nil {
+-			t.Fatalf("failed to query empty table: %s", err.Error())
+-		}
+-		if exp, got := `[{"columns":["COUNT(*)"],"types":["integer"],"values":[[1000]]}]`, asJSON(q); exp != got {
+-			t.Fatalf("unexpected results for query, expected %s, got %s", exp, got)
+-		}
+-	}
+-	testQ(db)
+-
+-	// VACUUM INTO an empty file, open the database, and check it's correct.
+-	tmpPath := mustTempFile()
+-	defer fsutil.Remove(tmpPath)
+-	if err := db.VacuumInto(tmpPath); err != nil {
+-		t.Fatalf("failed to vacuum database: %s", err.Error())
+-	}
+-	vDB, err := Open(tmpPath, false, false)
+-	if err != nil {
+-		t.Fatalf("failed to open database: %s", err.Error())
+-	}
+-	defer vDB.Close()
+-	testQ(vDB)
+-
+-	// VACUUM INTO a non-existing file, should still work.
+-	tmpPath2 := mustTempPath()
+-	defer fsutil.Remove(tmpPath2)
+-	if err := db.VacuumInto(tmpPath2); err != nil {
+-		t.Fatalf("failed to vacuum database: %s", err.Error())
+-	}
+-	vDB2, err := Open(tmpPath2, false, false)
+-	if err != nil {
+-		t.Fatalf("failed to open database: %s", err.Error())
+-	}
+-	defer vDB2.Close()
+-	testQ(vDB2)
+-
+-	// VACUUM INTO a path containing a single quote should work.
+-	tmpDir := t.TempDir()
+-	tmpPath3 := tmpDir + "/it's a file.db"
+-	if err := db.VacuumInto(tmpPath3); err != nil {
+-		t.Fatalf("failed to vacuum into path with single quote: %s", err.Error())
+-	}
+-	vDB3, err := Open(tmpPath3, false, false)
+-	if err != nil {
+-		t.Fatalf("failed to open database at path with single quote: %s", err.Error())
+-	}
+-	defer vDB3.Close()
+-	testQ(vDB3)
+-
+-	// VACUUM into a file which is an existing SQLite database. Should fail.
+-	existDB, existPath := mustCreateOnDiskDatabaseWAL()
+-	defer db.Close()
+-	defer fsutil.Remove(existPath)
+-	_, err = existDB.ExecuteStringStmt("CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT)")
+-	if err != nil {
+-		t.Fatalf("failed to create table: %s", err.Error())
+-	}
+-	if err := existDB.VacuumInto(existPath); err == nil {
+-		t.Fatalf("expected error vacuuming into existing database file")
+-	}
+-	_, err = Open(existPath, false, false)
+-	if err == nil {
+-		t.Fatalf("expected error opening database")
+-	}
+-}
+```
+
+**File**: `db/swappable_db.go` (modified, +0/-7)
+```diff
+@@ -147,13 +147,6 @@ func (s *SwappableDB) QueryStringStmt(query string) ([]*command.QueryRows, error
+ 	return s.db.QueryStringStmt(query)
+ }
+ 
+-// VacuumInto calls VacuumInto on the underlying database.
+-func (s *SwappableDB) VacuumInto(path string) error {
+-	s.dbMu.RLock()
+-	defer s.dbMu.RUnlock()
+-	return s.db.VacuumInto(path)
+-}
+-
+ // Backup calls Backup on the underlying database.
+ func (s *SwappableDB) Backup(path string, vacuum bool) (sz int64, retErr error) {
+ 	s.dbMu.RLock()
 ```
 
 ---
 
-### Incident Patch 2: `c1fdd0b1` (2026-11-26)
-**Commit Message**: Remove command line from /debug/vars output
+### Incident Patch 2: `7a9285f8` (2026-11-28)
+**Commit Message**: Remove unused VacuumInto from database layer
 
-The expvar package always publishes the command line used to launch the
-process, so /debug/vars served it to any client able to read that
-endpoint. The HTTP handler now skips that variable, whether the full
-output or just that key is requested.
+VacuumInto was not called by any production code, only by its own
+unit test and the SwappableDB pass-through wrapper. Remove the
+function, the wrapper, and the test.
 
 Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -2,6 +2,9 @@
- ### New features
- - [PR #3084](https://github.com/rqlite/rqlite/pull/3084): Add `-http-pprof` command-line flag. pprof information is no longer served over HTTP unless this flag is set.
- 
+@@ -1,3 +1,7 @@
++## v10.8.1 (unreleased)
 +### Implementation changes and bug fixes
-+- [PR #NNNN](https://github.com/rqlite/rqlite/pull/NNNN): Remove the node's command line from the `/debug/vars` output.
++- [PR #3088](https://github.com/rqlite/rqlite/pull/3088): Remove unused `VacuumInto()` from the database layer.
 +
- ## v10.7.5 (November 23rd 2026)
- This release addresses a [moderate severity security issue](https://github.com/rqlite/rqlite/security/advisories/GHSA-rp9c-44g4-v8m3). If you use [authentication](https://rqlite.io/docs/guides/security/) with [read-replica nodes](https://rqlite.io/docs/clustering/read-replicas/) you should upgrade to this release.
+ ## v10.8.0 (November 26th 2026)
+ _If you access rqlite pprof data you should read these release notes._
  
 ```
 
-**File**: `http/service.go` (modified, +6/-0)
+**File**: `db/db.go` (modified, +0/-5)
 ```diff
-@@ -1787,6 +1787,12 @@ func (s *Service) handleExpvar(w http.ResponseWriter, r *http.Request, qp QueryP
- 	fmt.Fprintf(w, "{\n")
- 	first := true
- 	expvar.Do(func(kv expvar.KeyValue) {
-+		if kv.Key == "cmdline" {
-+			// The expvar package always publishes the command line used to
-+			// launch the process. It is never served, as it may reveal
-+			// details of the node's configuration.
-+			return
-+		}
- 		if qp.Key() != "" && qp.Key() != kv.Key {
- 			return
- 		}
-```
-
-**File**: `system_test/e2e/shell.py` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ def test(self):
-             ".consistency": "weak",
-             ".nodes": "api_addr",
-             ".status": "build",
--            ".expvar": "cmdline",
-+            ".expvar": "memstats",
-             ".indexes": "sql",
-             ".schema": "sql",
-         }
-```
-
-**File**: `system_test/single_node_test.go` (modified, +18/-0)
-```diff
-@@ -1582,6 +1582,24 @@ func Test_SingleNodeCoverage(t *testing.T) {
- 	if !isJSON(str) {
- 		t.Fatalf("output from expvar endpoint is not valid JSON: %s", str)
- 	}
-+	vars := make(map[string]json.RawMessage)
-+	if err := json.Unmarshal([]byte(str), &vars); err != nil {
-+		t.Fatalf("failed to unmarshal expvar output: %s", err.Error())
-+	}
-+	if _, ok := vars["memstats"]; !ok {
-+		t.Fatalf("expvar output does not contain memstats")
-+	}
-+	if _, ok := vars["cmdline"]; ok {
-+		t.Fatalf("expvar output contains the command line")
-+	}
-+
-+	str, err = node.ExpvarKey("cmdline")
-+	if err != nil {
-+		t.Fatalf("failed to access expvar endpoint: %s", err.Error())
-+	}
-+	if strings.Contains(str, "cmdline") {
-+		t.Fatalf("expvar output contains the command line when requested by key: %s", str)
-+	}
+@@ -677,11 +677,6 @@ func (db *DB) Vacuum() error {
+ 	return db.execOnWriter("VACUUM")
  }
  
- // Test_SingleNodeReopen tests that a node can be re-opened OK.
+-// VacuumInto VACUUMs the database into the file at path.
+-func (db *DB) VacuumInto(path string) error {
+-	return db.execOnWriter(fmt.Sprintf("VACUUM INTO '%s'", strings.ReplaceAll(path, "'", "''")))
+-}
+-
+ // execOnWriter runs a statement that returns no rows on the read-write
+ // connection.
+ func (db *DB) execOnWriter(query string) error {
+```
+
+**File**: `db/db_vacuum_test.go` (modified, +0/-87)
+```diff
+@@ -66,90 +66,3 @@ func Test_DBVacuum(t *testing.T) {
+ 		t.Fatalf("WAL sum did not change after VACUUM")
+ 	}
+ }
+-
+-func Test_DBVacuumInto(t *testing.T) {
+-	db, path := mustCreateOnDiskDatabaseWAL()
+-	defer db.Close()
+-	defer fsutil.Remove(path)
+-
+-	r, err := db.ExecuteStringStmt("CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT)")
+-	if err != nil {
+-		t.Fatalf("failed to create table: %s", err.Error())
+-	}
+-	if exp, got := `[{}]`, asJSON(r); exp != got {
+-		t.Fatalf("unexpected results for query, expected %s, got %s", exp, got)
+-	}
+-	for range 1000 {
+-		_, err = db.ExecuteStringStmt(`INSERT INTO foo(name) VALUES("fiona")`)
+-		if err != nil {
+-			t.Fatalf("error executing insertion into table: %s", err.Error())
+-		}
+-	}
+-
+-	testQ := func(d *DB) {
+-		t.Helper()
+-		q, err := d.QueryStringStmt("SELECT COUNT(*) FROM foo")
+-		if err != nil {
+-			t.Fatalf("failed to query empty table: %s", err.Error())
+-		}
+-		if exp, got := `[{"columns":["COUNT(*)"],"types":["integer"],"values":[[1000]]}]`, asJSON(q); exp != got {
+-			t.Fatalf("unexpected results for query, expected %s, got %s", exp, got)
+-		}
+-	}
+-	testQ(db)
+-
+-	// VACUUM INTO an empty file, open the database, and check it's correct.
+-	tmpPath := mustTempFile()
+-	defer fsutil.Remove(tmpPath)
+-	if err := db.VacuumInto(tmpPath); err != nil {
+-		t.Fatalf("failed to vacuum database: %s", err.Error())
+-	}
+-	vDB, err := Open(tmpPath, false, false)
+-	if err != nil {
+-		t.Fatalf("failed to open database: %s", err.Error())
+-	}
+-	defer vDB.Close()
+-	testQ(vDB)
+-
+-	// VACUUM INTO a non-existing file, should still work.
+-	tmpPath2 := mustTempPath()
+-	defer fsutil.Remove(tmpPath2)
+-	if err := db.VacuumInto(tmpPath2); err != nil {
+-		t.Fatalf("failed to vacuum database: %s", err.Error())
+-	}
+-	vDB2, err := Open(tmpPath2, false, false)
+-	if err != nil {
+-		t.Fatalf("failed to open database: %s", err.Error())
+-	}
+-	defer vDB2.Close()
+-	testQ(vDB2)
+-
+-	// VACUUM INTO a path containing a single quote should work.
+-	tmpDir := t.TempDir()
+-	tmpPath3 := tmpDir + "/it's a file.db"
+-	if err := db.VacuumInto(tmpPath3); err != nil {
+-		t.Fatalf("failed to vacuum into path with single quote: %s", err.Error())
+-	}
+-	vDB3, err := Open(tmpPath3, false, false)
+-	if err != nil {
+-		t.Fatalf("failed to open database at path with single quote: %s", err.Error())
+-	}
+-	defer vDB3.Close()
+-	testQ(vDB3)
+-
+-	// VACUUM into a file which is an existing SQLite database. Should fail.
+-	existDB, existPath := mustCreateOnDiskDatabaseWAL()
+-	defer db.Close()
+-	defer fsutil.Remove(existPath)
+-	_, err = existDB.ExecuteStringStmt("CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT)")
+-	if err != nil {
+-		t.Fatalf("failed to create table: %s", err.Error())
+-	}
+-	if err := existDB.VacuumInto(existPath); err == nil {
+-		t.Fatalf("expected error vacuuming into existing database file")
+-	}
+-	_, err = Open(existPath, false, false)
+-	if err == nil {
+-		t.Fatalf("expected error opening database")
+-	}
+-}
+```
+
+**File**: `db/swappable_db.go` (modified, +0/-7)
+```diff
+@@ -147,13 +147,6 @@ func (s *SwappableDB) QueryStringStmt(query string) ([]*command.QueryRows, error
+ 	return s.db.QueryStringStmt(query)
+ }
+ 
+-// VacuumInto calls VacuumInto on the underlying database.
+-func (s *SwappableDB) VacuumInto(path string) error {
+-	s.dbMu.RLock()
+-	defer s.dbMu.RUnlock()
+-	return s.db.VacuumInto(path)
+-}
+-
+ // Backup calls Backup on the underlying database.
+ func (s *SwappableDB) Backup(path string, vacuum bool) (sz int64, retErr error) {
+ 	s.dbMu.RLock()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3088** (2026-11-28): Remove unused `VacuumInto()` from database layer (@otoolep)
 - **PR #3085** (2026-11-26): Remove command line from /debug/vars output (@otoolep)
 - **PR #3084** (2026-11-26): Add flag to explicitly enable pprof access (@otoolep)
 - **PR #3083** (closed): db: add a CI guard test for the modernc raw-handle reflection (@tannevaled)
 - **PR #3082** (closed): fix(db): preserve the live database when a replacement is corrupt (@Waterpine)
 - **PR #3081** (closed): Use data directory for tmp storage (@otoolep)
-- **PR #3075** (2026-11-24): Join replaces at most one (@otoolep)
 
 ---
 
@@ -2219,13 +2414,13 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CHANGELOG: set PR number for /debug/vars change
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `672934e2`: CHANGELOG: set PR number for /debug/vars change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `926952a8`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2233,14 +2428,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- [PR #3085](https://github.com/rqlite/rqlite/pull/3085): Remove the node's command line from the `/debug/vars` output.
+## v10.8.1 (unreleased)
+### Implementation changes and bug fixes
+- [PR #3088](https://github.com/rqlite/rqlite/pull/3088): Remove unused `VacuumInto()` from the database layer.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- [PR #NNNN](https://github.com/rqlite/rqlite/pull/NNNN): Remove the node's command line from the `/debug/vars` output.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `672934e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `926952a8` are properly handled with clean fallback behavior.

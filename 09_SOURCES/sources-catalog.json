@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "0f54e1f8",
+    "sourceVersion": "926952a8",
     "license": "MIT",
-    "contentHash": "6f3d05cec33c2cc087bc19c549b0571cd28eb7462bc1a9d9f95c4a0d9ea8261a",
-    "lastHarvestedAt": "2026-11-27T03:55:10.716Z",
+    "contentHash": "5a87ef3f46e8a715bb798a7039b0bac5de3c90e92c6e2150f130ec3971be9877",
+    "lastHarvestedAt": "2026-11-28T22:18:00.662Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "c8e3c011",
+    "sourceVersion": "c22ff6cc",
     "license": "NOASSERTION",
-    "contentHash": "6e114cfcc23a4c497d781bd1ddfbd7a8b8ea0266ed080fdc7d8bfdada86a1793",
-    "lastHarvestedAt": "2026-11-26T16:10:52.670Z",
+    "contentHash": "464f87e842319139e49dcfb6671719152c4295b37169b28b4f26a1c20341f531",
+    "lastHarvestedAt": "2026-11-28T22:17:54.036Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {
@@ -10615,8 +10615,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Fibo-2.0",
     "sourceVersion": "hf-comfy-org-fibo-2.0",
     "license": "Open-Source",
-    "contentHash": "67a0e20442b3b63634d212c86bd55e6c1043a6c20f8938c84d954590ee117897",
-    "lastHarvestedAt": "2026-11-25T07:56:57.496Z",
+    "contentHash": "ebc35e9e7afd3a7ffab6efdf721dc1e8af2f9fc1070577a464f110407f8b1d35",
+    "lastHarvestedAt": "2026-11-28T22:17:47.350Z",
     "learningId": "learn-huggingface-comfy-org-fibo-2-0"
   },
   "hf-ornith-ai-ornith-1.5-122b": {

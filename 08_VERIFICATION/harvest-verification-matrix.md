@@ -14153,3 +14153,6 @@
 | `CYCLE-20261128-PJ0T` | `2026-11-28T22:08:45.197Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11157` | Yes (`822a5634...`) |
 | `CYCLE-20261128-PPL1` | `2026-11-28T22:08:53.701Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11158` | Yes (`6a26a631...`) |
 | `CYCLE-20261128-PQ97` | `2026-11-28T22:08:54.571Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11159` | Yes (`ccd46e98...`) |
+| `CYCLE-20261128-15CH` | `2026-11-28T22:17:47.345Z` | `Comfy-Org/Fibo-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md` | Yes (`ebc35e9e...`) |
+| `CYCLE-20261128-1AI6` | `2026-11-28T22:17:54.030Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11160` | Yes (`464f87e8...`) |
+| `CYCLE-20261128-1FM9` | `2026-11-28T22:18:00.657Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md` | Yes (`5a87ef3f...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T22:09:00.986Z",
+  "last_updated": "2026-11-28T22:18:08.061Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27308,
+  "total_items": 27311,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114621,10 +114621,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "repository": "laurent22/joplin",
-      "source_version": "c8e3c011",
-      "content_hash": "bae79e54cb6d2ef0cdbc019c63b8e3da889060a6749d67d44655eed42d9f6bda",
+      "source_version": "c22ff6cc",
+      "content_hash": "c7b4532f520e300087dc4e22596f3876f24af463828486ae4b0f459b65e55132",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T16:10:53.305Z"
+      "persisted_at": "2026-11-28T22:17:54.571Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin",
@@ -114633,10 +114633,10 @@
       "relative_path": "08_VERIFICATION/laurent22-joplin-verification-protocol-empirical-defect-shield-for-laurent22-jop.md",
       "title": "Verification Protocol: Empirical Defect Shield for laurent22/joplin",
       "repository": "laurent22/joplin",
-      "source_version": "c8e3c011",
-      "content_hash": "7ef476b2b721b7abde28e0b2ce638713dc63ebae9b3ed9d9d7ff84dc300cdf7f",
+      "source_version": "c22ff6cc",
+      "content_hash": "2c0f40c6f3de255bd7360db649d33a26fe0f477245756e3225f08820c401f21d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:10:53.596Z"
+      "persisted_at": "2026-11-28T22:17:54.852Z"
     },
     "candidate_directive-test-a-lost-virtualtime-wakeup-and-drive_on_threads-advancing-over-busy-worker": {
       "item_id": "candidate_directive-test-a-lost-virtualtime-wakeup-and-drive_on_threads-advancing-over-busy-worker",
@@ -114730,9 +114730,9 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "repository": "laurent22-joplin-learnings",
       "source_version": "HEAD",
-      "content_hash": "26eff5048da73947dcb1e42dcdb4db1e25a375cbd125ba807125958f6e1cacd9",
+      "content_hash": "9bce1497a7bd7fd9b0abd94e87d5e1b7a73397229c01cf4c57b4c4515ecdd3d4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T16:11:03.804Z"
+      "persisted_at": "2026-11-28T22:18:06.264Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin-learnings",
@@ -114742,9 +114742,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for laurent22-joplin-learnings",
       "repository": "laurent22-joplin-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2914beedf713cd3098d98cc9800b4ec31b98183f3b1e89c8cc42ece1b56aff2",
+      "content_hash": "2b92c12ff2a544ed9d6b732b16fc6768a46bcf7541d6b106709b4b400a1b14f8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:11:04.071Z"
+      "persisted_at": "2026-11-28T22:18:06.498Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -221376,13 +221376,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T98P-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1KWG-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "sharkdp-fd-learnings",
+      "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf2860a348f8d5cdd6aa732695c8639722a83ea45609e9c5fbda34cc2c977349",
+      "content_hash": "751aaabedb169d0d32fe8e5655856ee1b68085ebd60fc1a0bf77d338fbe54fc3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T18:27:42.223Z"
+      "persisted_at": "2026-11-28T22:18:07.510Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -234336,8 +234336,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "0f54e1f8",
-      "content_hash": "6f3d05cec33c2cc087bc19c549b0571cd28eb7462bc1a9d9f95c4a0d9ea8261a",
+      "source_version": "926952a8",
+      "content_hash": "5a87ef3f46e8a715bb798a7039b0bac5de3c90e92c6e2150f130ec3971be9877",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -234392,7 +234392,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T03:55:10.364Z",
+      "verified_at": "2026-11-28T22:18:00.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234434,10 +234434,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "0f54e1f8",
-      "content_hash": "f616df6412b9de1b256d0e8b6e42fc0e1e75a944e7e324b46c14ad1390aa50e8",
+      "source_version": "926952a8",
+      "content_hash": "374dd39ad7c65a1b43dfa03abd5f1f3b311b3c8a64fed4164f5319e09a26ee51",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T03:55:11.322Z"
+      "persisted_at": "2026-11-28T22:18:01.248Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -234446,10 +234446,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "0f54e1f8",
-      "content_hash": "0d8304e5186131286ae8b9a0327a510592905e5eb144f9baf23acdbcf6465f4a",
+      "source_version": "926952a8",
+      "content_hash": "a01a3d2f64fafc47338ef67e6e8d833f4a6a996f99972f4cfa43d2ca5535ff56",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T03:55:11.582Z"
+      "persisted_at": "2026-11-28T22:18:01.531Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -257611,9 +257611,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "47cf047d3105c3ae7a14ef3ce91abfac7a01319fe926fb0e923d848bddc5a6dc",
+      "content_hash": "beab2995d584b2a85a509da20c5a3b2d563029748c5c7d2e496f2ea8d5eef210",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T03:55:17.857Z"
+      "persisted_at": "2026-11-28T22:18:07.826Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -257623,9 +257623,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "840e0ddbb4a39103d1150b59c572e5bc237319b92ea7674b9832346be1e690df",
+      "content_hash": "0193393b4504c93b8750390fd938d51357459307913c1d644e71c5d0048fb89a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T03:55:18.119Z"
+      "persisted_at": "2026-11-28T22:18:08.061Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -276309,8 +276309,8 @@
       "slug": "laurent22-joplin",
       "platform": "github",
       "source_url": "https://github.com/laurent22/joplin",
-      "source_version": "c8e3c011",
-      "content_hash": "6e114cfcc23a4c497d781bd1ddfbd7a8b8ea0266ed080fdc7d8bfdada86a1793",
+      "source_version": "c22ff6cc",
+      "content_hash": "464f87e842319139e49dcfb6671719152c4295b37169b28b4f26a1c20341f531",
       "dossier_path": "07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
       "promoted_rules": [
@@ -276333,6 +276333,11 @@
           "number": 10719,
           "title": "Fix failing fs-driver-rn tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11160,
+          "title": "update dependency katex to v0.18.4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276340,7 +276345,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:10:52.328Z",
+      "verified_at": "2026-11-28T22:17:53.699Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283689,7 +283694,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "67a0e20442b3b63634d212c86bd55e6c1043a6c20f8938c84d954590ee117897",
+      "content_hash": "ebc35e9e7afd3a7ffab6efdf721dc1e8af2f9fc1070577a464f110407f8b1d35",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "promoted_rules": [],
@@ -283698,7 +283703,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T07:56:57.243Z",
+      "verified_at": "2026-11-28T22:17:47.010Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283715,9 +283720,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "repository": "Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "9ea544392d4a803a4fe0696311202823327631ecce9a0194ce635117d895d34e",
+      "content_hash": "a54722dcad2a19963f7e4e0a01c98118c89797ab7a4a1fa81703791ec89eecbe",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T07:56:57.733Z"
+      "persisted_at": "2026-11-28T22:17:47.636Z"
     },
     "rule-9022": {
       "learning_id": "rule-9022",
@@ -283753,9 +283758,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e4da8c5a6fd36686252c31f40156951dcb1399f0dffd901d8b849251abf9cdb",
+      "content_hash": "3ac1ff8fb9062a119020a1a1a8db77666ab1e91d3e2850fd7fad06e09b0b7614",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T07:57:14.701Z"
+      "persisted_at": "2026-11-28T22:18:04.773Z"
     },
     "learn-huggingface-krafton-raon-1-mini-preview": {
       "learning_id": "learn-huggingface-krafton-raon-1-mini-preview",
@@ -375592,6 +375597,44 @@
       "content_hash": "28155d78f15cf2833610a127a15d1ba0731fff105b2b841d2d972b3fa01b8a32",
       "domain_letter": "D",
       "persisted_at": "2026-11-28T22:09:00.545Z"
+    },
+    "rule-11160": {
+      "learning_id": "rule-11160",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11160,
+      "title": "update dependency katex to v0.18.4",
+      "source_url": "https://github.com/laurent22/joplin",
+      "source_version": "c22ff6cc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:17:53.699Z"
+    },
+    "candidate_directive-update-dependency-katex-to-v0-18-4": {
+      "item_id": "candidate_directive-update-dependency-katex-to-v0-18-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1AQF-update-dependency-katex-to-v0-18-4.md",
+      "title": "update dependency katex to v0.18.4",
+      "repository": "laurent22/joplin",
+      "source_version": "c22ff6cc",
+      "content_hash": "2a973eea78f1fa14067a3bedfe0d6ef4f4840c5cc23720ea2e8537494e4d310a",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T22:17:54.328Z"
+    },
+    "candidate_directive-deps-update-dependency-katex-to-v0-18-4": {
+      "item_id": "candidate_directive-deps-update-dependency-katex-to-v0-18-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1JR0-deps-update-dependency-katex-to-v0-18-4.md",
+      "title": "deps): update dependency katex to v0.18.4",
+      "repository": "laurent22-joplin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c67823ed28cbf05e2a817373fc6b69999e8dee39d26e06c7e7beb30bdcc3b26",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T22:18:06.012Z"
     }
   },
   "ai-builder-brain": {

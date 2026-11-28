@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T22:08:54.585Z",
+  "last_updated": "2026-11-28T22:18:00.719Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "6f3d05cec33c2cc087bc19c549b0571cd28eb7462bc1a9d9f95c4a0d9ea8261a",
-      "verified_at": "2026-11-27T03:55:10.734Z",
+      "content_hash": "5a87ef3f46e8a715bb798a7039b0bac5de3c90e92c6e2150f130ec3971be9877",
+      "verified_at": "2026-11-28T22:18:00.718Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T03:55:10.734Z"
+      "last_updated": "2026-11-28T22:18:00.718Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "6e114cfcc23a4c497d781bd1ddfbd7a8b8ea0266ed080fdc7d8bfdada86a1793",
-      "verified_at": "2026-11-26T16:10:52.698Z",
+      "content_hash": "464f87e842319139e49dcfb6671719152c4295b37169b28b4f26a1c20341f531",
+      "verified_at": "2026-11-28T22:17:54.046Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:10:52.698Z"
+      "last_updated": "2026-11-28T22:17:54.046Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",
@@ -15951,14 +15951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-fibo-2-0",
-      "content_hash": "67a0e20442b3b63634d212c86bd55e6c1043a6c20f8938c84d954590ee117897",
-      "verified_at": "2026-11-25T07:56:57.512Z",
+      "content_hash": "ebc35e9e7afd3a7ffab6efdf721dc1e8af2f9fc1070577a464f110407f8b1d35",
+      "verified_at": "2026-11-28T22:17:47.358Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T07:56:57.512Z"
+      "last_updated": "2026-11-28T22:17:47.358Z"
     },
     "ornith-ai/Ornith-1.5-122B": {
       "repository": "ornith-ai/Ornith-1.5-122B",

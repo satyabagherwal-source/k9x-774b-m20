@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T22:09:00.545Z",
+  "last_updated": "2026-11-28T22:18:07.826Z",
   "total_records": 2932,
   "domains": {
     "A": {
@@ -10289,8 +10289,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "bae79e54cb6d2ef0cdbc019c63b8e3da889060a6749d67d44655eed42d9f6bda",
-      "created_at": "2026-11-26T16:10:53.305Z"
+      "content_hash": "c7b4532f520e300087dc4e22596f3876f24af463828486ae4b0f459b65e55132",
+      "created_at": "2026-11-28T22:17:54.571Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -10367,8 +10367,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "26eff5048da73947dcb1e42dcdb4db1e25a375cbd125ba807125958f6e1cacd9",
-      "created_at": "2026-11-26T16:11:03.804Z"
+      "content_hash": "9bce1497a7bd7fd9b0abd94e87d5e1b7a73397229c01cf4c57b4c4515ecdd3d4",
+      "created_at": "2026-11-28T22:18:06.264Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -16809,8 +16809,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "f616df6412b9de1b256d0e8b6e42fc0e1e75a944e7e324b46c14ad1390aa50e8",
-      "created_at": "2026-11-27T03:55:11.322Z"
+      "content_hash": "374dd39ad7c65a1b43dfa03abd5f1f3b311b3c8a64fed4164f5319e09a26ee51",
+      "created_at": "2026-11-28T22:18:01.248Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -23809,8 +23809,8 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-learnings-architecture-intelligence-rqlite-rqlite-learnings-core-i.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "47cf047d3105c3ae7a14ef3ce91abfac7a01319fe926fb0e923d848bddc5a6dc",
-      "created_at": "2026-11-27T03:55:17.857Z"
+      "content_hash": "beab2995d584b2a85a509da20c5a3b2d563029748c5c7d2e496f2ea8d5eef210",
+      "created_at": "2026-11-28T22:18:07.826Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants",
@@ -29161,8 +29161,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-research-knowledge-intelligence-comfy-org-fibo-2-0-core-in.md",
       "repository": "Comfy-Org/Fibo-2.0",
-      "content_hash": "9ea544392d4a803a4fe0696311202823327631ecce9a0194ce635117d895d34e",
-      "created_at": "2026-11-25T07:56:57.733Z"
+      "content_hash": "a54722dcad2a19963f7e4e0a01c98118c89797ab7a4a1fa81703791ec89eecbe",
+      "created_at": "2026-11-28T22:17:47.636Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants",
@@ -29170,8 +29170,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-learnings-research-knowledge-intelligence-hf-comfy-org-fib.md",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
-      "content_hash": "2e4da8c5a6fd36686252c31f40156951dcb1399f0dffd901d8b849251abf9cdb",
-      "created_at": "2026-11-25T07:57:14.701Z"
+      "content_hash": "3ac1ff8fb9062a119020a1a1a8db77666ab1e91d3e2850fd7fad06e09b0b7614",
+      "created_at": "2026-11-28T22:18:04.773Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants",

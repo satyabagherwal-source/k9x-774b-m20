@@ -14186,3 +14186,6 @@ Every entry in this ledger must capture:
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `5bb81892` | Multi-dimensional audit evidence | 2026-11-28T22:08:45.202Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `d25013e5` | Multi-dimensional audit evidence | 2026-11-28T22:08:53.706Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b610bbf8` | Multi-dimensional audit evidence | 2026-11-28T22:08:54.576Z |
+| `learn-huggingface-comfy-org-fibo-2-0` | `https://huggingface.co/Comfy-Org/Fibo-2.0` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-28T22:17:47.350Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `c22ff6cc` | Multi-dimensional audit evidence | 2026-11-28T22:17:54.036Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `926952a8` | Multi-dimensional audit evidence | 2026-11-28T22:18:00.662Z |
