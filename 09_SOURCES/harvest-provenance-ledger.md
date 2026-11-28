@@ -14219,3 +14219,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-28T23:38:05.682Z |
 | `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `abcfb149` | Multi-dimensional audit evidence | 2026-11-28T23:38:12.954Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `cbc54a4e` | Multi-dimensional audit evidence | 2026-11-28T23:38:21.469Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b-gguf` | `https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-11-28T23:47:54.147Z |
+| `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `b831ab1c` | Multi-dimensional audit evidence | 2026-11-28T23:47:56.991Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `a951c290` | Multi-dimensional audit evidence | 2026-11-28T23:48:09.729Z |

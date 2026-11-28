@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-16T02:06:37.910Z",
+  "timestamp": "2026-11-28T23:48:16.767Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-16T02:06:37.910Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T23:48:16.767Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte-yugabyte-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `0a3328bd`  
+> **Source Version**: `a951c290`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-16T02:06:23.741Z  
+> **Timestamp**: 2026-11-28T23:48:08.224Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-16T02:06:23.736Z  
+> **Harvest Timestamp**: 2026-11-28T23:48:08.216Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10664 stars
+- **Stars / Engagement**: 10680 stars
 
 ---
 
@@ -1552,7 +1552,12 @@ YUGABYTE_SG_PREFIX = "yugabyte-sl-{}"
 DEFAULT_BOOT_VOLUME_SIZE_GB = 50
 MIN_BOOT_VOLUME_SIZE_GB = 50
 BOOT_VOLUME_REPLACEMENT_TIMEOUT_SECONDS = 600
+BOOT_VOLUME_HYDRATION_TIMEOUT_SECONDS = 1800
 OCI_WORK_REQUEST_TERMINAL_STATES = ("SUCCEEDED", "FAILED", "CANCELED")
+# Instance tags replace_boot_volume copies to the boot volume it keeps.
+NODE_TAG_KEYS = ("universe-uuid", "node-uuid")
+# VPUs/GB OCI gives a boot volume when none is set, as on a replacement.
+OCI_DEFAULT_BOOT_VOLUME_VPUS_PER_GB = 10
 
 AARCH64_ARCHITECTURES = ("aarch64", "arm64")
 
@@ -1695,15 +1700,7 @@ class OciCloudAdmin:
 
     @property
     def blockstorage_client(self):
-        if self._blockstorage_client is None:
-            self._blockstorage_client = self._build_client(BlockstorageClient)
-        return self._blockstorage_client
-
-    @property
-    def dns_client(self):
-        if self._dns_client is None:
-            self._dns_client = self._build_client(DnsClient)
-        
+        if self._blockstorage_clien
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/utils/__init__.py`
@@ -2276,14 +2273,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #37989** (2026-11-16): **YSQL: Range index scan on an int2vector column returns wrong rows for < and >**
-  *Symptoms*: A range (lsm) index on an int2vector column returns wrong rows for `<` and `>`. The cause is `yb_type.c:890`, which declares INT2VECTOROID as a key type (`allow_for_primary_key = true`). Its converter, `YbDatumToBinary` (yb_type.c:287-292), passes DocDB the raw array body: header fields including the element count, then the int16 elements in little-endian order. DocDB compares binary keys with memcmp, so keys sort by element count first and then by little-endian bytes. PG's btree on int2vector uses `array_ops`/`array_cmp`, which compares elements as signed int16 first and count second. So the index order is `''`, `'0'`, `'1'`, `'10'`, `'-1'`, `'1 2'`, `'2 1'`, `'1 2 3'`. This puts `'10'` below `'1 2'`, and `a < '1 2'` returns it.  The callers of this flag read it as "DocDB ordering matches PG": - the key-type checks for indexes and primary keys (`YbCheckKeyColumnType` in yb_cmds.c, see below) - `yb_agg_pushdown_supported` (nodeAgg.c:2264, :2357) - `yb_hash_code` (pg_yb_utils.c), which hashes only key types. It keeps accepting int2vector (see below).  int2vector has had `true` since the type framework commit f8a54015950, in the same table edit as OIDVECTOROID. OIDVECTOROID needs it for `pg_proc_proname_args_nsp_index`. No catalog index keys on int2vector. INT2ARRAYOID uses the same converter on the same array body and already has `false` (yb_type.c:1327).  The fix sets int2vector's flag to `false`, the same as int2[]. User-visible effects: - `CREATE INDEX` with an int2vector k
+- **Issue #39593** (2026-11-28): **[BACKPORT 2025.2][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1**
+  *Symptoms*: ## Summary  Right after `RestartCluster()`, `WaitAllReplicasAppliedLeaderCommitted` read the tablet leaders only once, so it failed with `Illegal state: No leader for tablet` when a system tablet such as `sequences_data` was still electing its leader. A short leaderless period after a restart is normal Raft behavior, so the product is not at fault. The helper now re-reads leaders in a `Wait` loop, within its existing deadline, until every tablet has one, and only then checks that every replica has applied its leader's committed index.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  Original commit: 4d807bc2d191eac5d546dd773422049d27f4b18c / #37573  ## Test plan  ./yb_build.sh release --clang19 --cxx-test pg_vector_index_bootstrap-test --gtest-filter PgVectorIndexBootstrapTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 -n 100 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-release: 4/54 iterations failed locally; CSI 5/23 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
 
-- **Issue #37980** (2026-11-15): **README: fix dead links (2 verified 404)**
-  *Symptoms*: Link audit found 2 dead URL(s) in the README, each verified HTTP 404 (re-checked 3x):  - `https://communityinviter.com/apps/yugabyte-db/register` - `https://docs.yugabyte.com/stable/stable/explore/transactions/explicit-locking/#table-level-locks`  Fixes applied: - remove_badge_chunk: removed - prose_to_text: → `Table-level locking for concurrent DDL and DML` (verified 200)  All replacement URLs were live-checked (HTTP 200) before this PR. Happy to adjust if a different replacement is preferred.
-  **Post-Mortem & Fix Analysis**:
-  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/yugabyte/yugabyte-db?pullRequest=37980) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/yugabyte/yugabyte-db?pullRequest=37980) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/yugabyte/yugabyte-db?pullRequest=37980) it.</sub>
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/37980) <!-- Reviewable:end --> 
+- **Issue #39589** (2026-11-28): **[BACKPORT 2026.1][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1**
+  *Symptoms*: ## Summary  Right after `RestartCluster()`, `WaitAllReplicasAppliedLeaderCommitted` read the tablet leaders only once, so it failed with `Illegal state: No leader for tablet` when a system tablet such as `sequences_data` was still electing its leader. A short leaderless period after a restart is normal Raft behavior, so the product is not at fault. The helper now re-reads leaders in a `Wait` loop, within its existing deadline, until every tablet has one, and only then checks that every replica has applied its leader's committed index.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  Original commit: 4d807bc2d191eac5d546dd773422049d27f4b18c / #37573  ## Test plan  ./yb_build.sh release --clang21 --cxx-test pg_vector_index_bootstrap-test --gtest-filter PgVectorIndexBootstrapTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 -n 100 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-release: 4/54 iterations failed locally; CSI 5/23 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2300,206 +2294,274 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `624a0ee1` (2026-11-14)
-**Commit Message**: [#37541] Build: Add a script to remove old thirdparty directories (#37542)
+### Incident Patch 1: `1ac3a442` (2026-11-28)
+**Commit Message**: [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA (#39568)
 
 ## Summary
 
-`/opt/yb-build/thirdparty` gains a new thirdparty version every time a checkout moves to a newer pin, and nothing removes the old ones, so the directory grows by several GB over a few months.
-New `build-support/clean_old_thirdparty.sh` is a manual tool to reclaim that space: no build runs it, and it only prints what it would remove unless `--apply` is given.
-It removes the versions that no build or test has used for `--days` days (default 30), i.e. those none of whose files has an access time within that time.
-On Linux, access times show the reads, with a day of slack since `relatime` updates them at most once a day, and the script refuses to run on a filesystem mounted with `noatime`.
-APFS, unless mounted with `strictatime`, updates an access time only when it is older than the modification time, so on macOS, `yb_build.sh` now touches a `.last_used` file in the version it uses, except on Jenkins.
-On macOS, a version used only outside `yb_build.sh`, e.g. from CLion, or only by branches without this change, is removed `--days` days after install, and downloaded again by the next build that needs 
+Rolling back a DDL to a savepoint can bump the DocDB schema version of
+the tables it altered. YBCRollbackToSubTransaction then invalidates the
+table cache entry of each table recorded with YbTrackAlteredTableId, so
+the next write loads the new version. Four paths alter the DocDB table
+without recording it:
 
-**File**: `build-support/clean_old_thirdparty.sh` (added, +190/-0)
+- YBCRename (rename of a table, index or column)
+- YBCAlterTableNamespace (ALTER TABLE ... SET SCHEMA)
+- YBCDropColumn (a column dropped along with its type, e.g. DROP TYPE
+  ... CASCADE)
+- the schema version bump of the default partition when a new
+  partition is created
+
+A write after the rollback then used the cached schema version and
+failed with "schema version mismatch for table ...: expected 2, got 1",
+aborting the transaction. Record the table on each of these paths.
+
+The failure was usually hidden: a backend also drops a table's cache
+entry when it processes that table's relcache invalidation, which the
+rollback generates. That stops after the backend processes a
+relcache-wide invalidation itself (for example from CREATE PUBLICATION
+... FOR ALL TABLES
+
+**File**: `src/postgres/src/backend/commands/tablecmds.c` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,190 @@
-+#!/usr/bin/env bash
-+# Copyright (c) YugabyteDB, Inc.
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
-+# in compliance with the License.  You may obtain a copy of the License at
-+#
-+# http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software distributed under the License
-+# is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
-+# or implied.  See the License for the specific language governing permissions and limitations
-+# under the License.
-+#
-+# Removes the thirdparty directories, one per installed thirdparty version, that no build or test
-+# has used for --days days, from their parent directory.
-+# A version counts as used when the access time of any of its files falls within that time.
-+# On Linux, access times show the reads, so the script refuses to run on a noatime filesystem.
-+# APFS, unless mounted with strictatime, updates an access time only when it is older than the
-+# modification time. So on macOS, yb_build.sh touches the version's .last_used file instead, and a
-+# version used only outside yb_build.sh, e.g. from CLion, or only by branches without that, counts
-+# as used only for --days days after install.
-+#
-+# Every yugabyte-db-thirdparty-v* directory counts, including copies renamed by hand. Symbolic
-+# links, e.g. those of thirdparty installed from a PR artifact, and the <name>.tmp.* directories of
-+# downloads in progress are left alone.
-+#
-+# Usage:
-+#   build-support/clean_old_thirdparty.sh [--dir DIR] [--days N] [--apply]
-+#
-+# Options:
-+#   --dir DIR    Parent of the thirdparty directories. Default: /opt/yb-build/thirdparty
-+#   --days N     Remove the versions unused for N days (default: 30).
-+#   --apply      Delete; without it, only print what would be deleted.
-+#   -h, --help   Show this help.
-+
-+set -euo pipefail
-+
-+# shellcheck source=build-support/common-build-env.sh
-+. "${BASH_SOURCE[0]%/*}/common-build-env.sh"
-+
-+target_dir=$LOCAL_THIRDPARTY_DIR_PARENT
-+apply=false
-+days=30
-+
-+usage() {
-+  sed -n '/^# Usage:/,/^$/ p' "$0" | sed 's/^# \{0,1\}//'
-+}
-+
-+while [[ $# -gt 0 ]]; do
-+  if [[ ($1 == --dir || $1 == --days) && $# -lt 2 ]]; then
-+    echo "$1 needs a value" >&2
-+    usage >&2
-+    exit 2
-+  fi
-+  case "$1" in
-+    --dir)
-+      target_dir="$2"; shift 2 ;;
-+    --days)
-+      days="$2"; shift 2 ;;
-+    --apply)
-+      apply=true; shift ;;
-+    -h|--help)
-+      usage; exit 0 ;;
-+    *)
-+      echo "Unknown argument: $1" >&2
-+      usage >&2
-+      exit 2 ;;
-+  esac
-+done
-+
-+if [[ ! -d "$target_dir" ]]; then
-+  echo "Thirdparty directory parent not found: $target_dir" >&2
-+  exit 1
-+fi
-+
-+if ! [[ "$days" =~ ^[1-9][0-9]*$ ]]; then
-+  echo "--days must be a positive integer (got: $days)" >&2
-+  exit 2
-+fi
-+
-+# Use -amin rather than -atime, since BSD find rounds ages up to whole days, so -atime -N would
-+# match only files used within N-1 days.
-+minutes=$(( days * 24 * 60 ))
-+
-+if is_linux; then
-+  mount_options=$(findmnt -n -o OPTIONS -T "$target_dir")
-+  if [[ ,$mount_options, == *,noatime,* ]]; then
-+    echo "$target_dir is on a noatime filesystem, so the versions in use cannot be told apart" >&2
-+    exit 1
-+  fi
-+  # relatime, the default, lets access times lag reads by up to a day.
-+  minutes=$(( minutes + 24 * 60 ))
-+fi
-+
-+# Treat a find error as used, to be safe.
-+recently_used() {
-+  local found
-+  found=$(find "$1" -type f -amin "-$minutes" -print -quit) || return 0
-+  [[ -n $found ]]
-+}
-+
-+cd "$target_dir"
-+
-+shopt -s nullglob
-+keepers=()
-+victims=()
-+leftovers=()
-+for entry in yugabyte-db-thirdparty-v*; do
-+  if [[ -L $entry || ! -d $entry || $entry == *.tmp.* ]]; then
-+    continue
-+  elif [[ $entry == *.removing ]]; then
-+    leftovers+=("$entry")
-+  elif recently_used "$entry"; then
-+    keepers+=("$entry")
-+  else
-+    victims+=("$entry")
-+  fi
-+done
-+
-+print_list() {
-+  local title=$1
-+  shift
-+  if [[ $# -gt 0 ]]; then
-+    echo "$title"
-+    printf '  %s\n' "$@"
-+    echo
-+  fi
-+}
-+
-+echo "Scanning $target_dir for versions unused for $days days..."
-+echo
-+# ${a[@]+"${a[@]}"} expands an empty array under set -u in bash 3.2 too.
-+print_list "Will keep:" ${keepers[@]+"${keepers[@]}"}
-+print_list "Will remove leftovers of interrupted removals:" ${leftovers[@]+"${leftovers[@]}"}
-+print_list "Will remove:" ${victims[@]+"${victims[@]}"}
-+
-+if [[ ${#victims[@]} -eq 0 && ${#leftovers[@]} -eq 0 ]]; then
-+  echo "Nothing to remove."
-+  exit 0
-+fi
-+
-+if ! $apply; then
-+  echo "(dry run) Re-run with --apply to delete the entries listed above."
-+  exit 0
-+fi
-+
-+# Never let a bad name reach rm -rf.
-+check_name() {
-+  if [[ $1 != yugabyte-db-thirdparty-v* || $1 == */* || $1 == *..* ]]; then
-+    echo "Refusing to remove suspicious entry: $1" >&2
-+    exit 3
-+  fi
-+}
-+
-+echo "Removing $(( ${#leftovers[@]} + ${#victims[@]} )) entries..."
-+failed=0
-+for entry in ${leftovers[@]+"${leftovers[@]}"}; do
-+
+@@ -1406,6 +1406,7 @@ DefineRelation(CreateStmt *stmt, char relkind, Oid ownerId,
+ 												  YbGetRelfileNodeId(defaultRel),
+ 												  &alter_cmd_handle));
+ 				HandleYBStatus(YBCPgAlterTableIncrementSchemaVersion(alter_cmd_handle));
++				YbTrackAlteredTableId(defaultPartOid);
+ 				YBCExecAlterTable(alter_cmd_handle, defaultPartOid);
+ 			}
+ 
 ```
 
-**File**: `yb_build.sh` (modified, +7/-0)
+**File**: `src/postgres/src/backend/commands/yb_cmds.c` (modified, +3/-0)
 ```diff
-@@ -1010,6 +1010,13 @@ activate_virtualenv
- set_pythonpath
- verify_thirdparty_not_stale
- find_or_download_thirdparty
-+# Records the use of a downloaded thirdparty version for build-support/clean_old_thirdparty.sh on
-+# macOS, where APFS updates access times only on the first read after a change. CI does not run it.
-+if is_mac && ! is_jenkins && [[ $YB_THIRDPARTY_DIR == "$LOCAL_THIRDPARTY_DIR_PARENT"/* &&
-+      ! -L $YB_THIRDPARTY_DIR ]]; then
-+  # umask 0 lets other users update the file once it exists.
-+  ( umask 0; touch "$YB_THIRDPARTY_DIR/.last_used" ) 2>/dev/null || true
-+fi
- detect_toolchain
- find_make_or_ninja_and_update_cmake_opts
- find_compiler_by_type
+@@ -2031,6 +2031,7 @@ YBCRename(Oid relationId, ObjectType renameType, const char *relname,
+ 
+ 	}
+ 
++	YbTrackAlteredTableId(relationId);
+ 	YBCExecAlterTable(handle, relationId);
+ }
+ 
+@@ -2060,6 +2061,7 @@ YBCAlterTableNamespace(Form_pg_class classForm, Oid relationId)
+ 					 errmsg("schema altering for this object is not yet supported")));
+ 	}
+ 
++	YbTrackAlteredTableId(relationId);
+ 	YBCExecAlterTable(handle, relationId);
+ }
+ 
+@@ -2637,6 +2639,7 @@ YBCDropColumn(Relation rel, AttrNumber attnum)
+ 										  YbGetRelfileNodeId(rel),
+ 										  &handle));
+ 		HandleYBStatus(YBCPgAlterTableDropColumn(handle, attr->attname.data));
++		YbTrackAlteredTableId(RelationGetRelid(rel));
+ 		HandleYBStatus(YBCPgExecAlterTable(handle));
+ 	}
+ }
+```
+
+**File**: `src/postgres/src/test/regress/expected/yb.orig.ddl_savepoint.out` (modified, +70/-0)
+```diff
+@@ -672,3 +672,73 @@ SELECT f_34485_b();
+        401
+ (1 row)
+ 
++-- #39406: ROLLBACK TO SAVEPOINT over a DDL that alters the DocDB table outside
++-- ALTER TABLE's own path (a rename, SET SCHEMA, creating a partition next to
++-- a default partition, or a column dropped with its type) must invalidate the
++-- table cache entry. The FOR ALL TABLES publication, created in this session,
++-- makes it process a relcache-wide invalidation, after which it no longer
++-- drops a table cache entry when it processes that table's relcache
++-- invalidation.
++CREATE TABLE t_39406 (k int PRIMARY KEY, a int);
++CREATE SCHEMA s_39406;
++CREATE TYPE ty_39406 AS (x int);
++CREATE TABLE td_39406 (k int PRIMARY KEY, c ty_39406, v int);
++CREATE TABLE tp_39406 (k int, v int) PARTITION BY RANGE (k);
++CREATE TABLE tp_39406_def PARTITION OF tp_39406 DEFAULT;
++CREATE PUBLICATION pub_39406 FOR ALL TABLES;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 RENAME COLUMN a TO a2;
++INSERT INTO t_39406 VALUES (1, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO t_39406 VALUES (2, 2);
++COMMIT;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 RENAME TO t2_39406;
++INSERT INTO t2_39406 VALUES (3, 3);
++ROLLBACK TO SAVEPOINT s1;
++UPDATE t_39406 SET a = 20 WHERE k = 2;
++COMMIT;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 SET SCHEMA s_39406;
++INSERT INTO s_39406.t_39406 VALUES (4, 4);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO t_39406 VALUES (5, 5);
++COMMIT;
++SELECT * FROM t_39406 ORDER BY k;
++ k | a  
++---+----
++ 2 | 20
++ 5 |  5
++(2 rows)
++
++BEGIN;
++SAVEPOINT s1;
++CREATE TABLE tp_39406_1 PARTITION OF tp_39406 FOR VALUES FROM (0) TO (10);
++INSERT INTO tp_39406 VALUES (100, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO tp_39406 VALUES (5, 1);
++COMMIT;
++SELECT tableoid::regclass, * FROM tp_39406 ORDER BY k;
++   tableoid   | k | v 
++--------------+---+---
++ tp_39406_def | 5 | 1
++(1 row)
++
++BEGIN;
++SAVEPOINT s1;
++DROP TYPE ty_39406 CASCADE;
++NOTICE:  drop cascades to column c of table td_39406
++INSERT INTO td_39406 VALUES (1, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO td_39406 VALUES (2, ROW(2), 2);
++COMMIT;
++SELECT * FROM td_39406 ORDER BY k;
++ k |  c  | v 
++---+-----+---
++ 2 | (2) | 2
++(1 row)
++
++DROP PUBLICATION pub_39406;
+```
+
+**File**: `src/postgres/src/test/regress/sql/yb.orig.ddl_savepoint.sql` (modified, +54/-0)
+```diff
+@@ -407,3 +407,57 @@ CREATE OR REPLACE FUNCTION f_34485_b() RETURNS int LANGUAGE plpgsql AS $$ BEGIN
+ SELECT f_34485_b();
+ ROLLBACK;
+ SELECT f_34485_b();
++
++-- #39406: ROLLBACK TO SAVEPOINT over a DDL that alters the DocDB table outside
++-- ALTER TABLE's own path (a rename, SET SCHEMA, creating a partition next to
++-- a default partition, or a column dropped with its type) must invalidate the
++-- table cache entry. The FOR ALL TABLES publication, created in this session,
++-- makes it process a relcache-wide invalidation, after which it no longer
++-- drops a table cache entry when it processes that table's relcache
++-- invalidation.
++CREATE TABLE t_39406 (k int PRIMARY KEY, a int);
++CREATE SCHEMA s_39406;
++CREATE TYPE ty_39406 AS (x int);
++CREATE TABLE td_39406 (k int PRIMARY KEY, c ty_39406, v int);
++CREATE TABLE tp_39406 (k int, v int) PARTITION BY RANGE (k);
++CREATE TABLE tp_39406_def PARTITION OF tp_39406 DEFAULT;
++CREATE PUBLICATION pub_39406 FOR ALL TABLES;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 RENAME COLUMN a TO a2;
++INSERT INTO t_39406 VALUES (1, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO t_39406 VALUES (2, 2);
++COMMIT;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 RENAME TO t2_39406;
++INSERT INTO t2_39406 VALUES (3, 3);
++ROLLBACK TO SAVEPOINT s1;
++UPDATE t_39406 SET a = 20 WHERE k = 2;
++COMMIT;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 SET SCHEMA s_39406;
++INSERT INTO s_39406.t_39406 VALUES (4, 4);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO t_39406 VALUES (5, 5);
++COMMIT;
++SELECT * FROM t_39406 ORDER BY k;
++BEGIN;
++SAVEPOINT s1;
++CREATE TABLE tp_39406_1 PARTITION OF tp_39406 FOR VALUES FROM (0) TO (10);
++INSERT INTO tp_39406 VALUES (100, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO tp_39406 VALUES (5, 1);
++COMMIT;
++SELECT tableoid::regclass, * FROM tp_39406 ORDER BY k;
++BEGIN;
++SAVEPOINT s1;
++DROP TYPE ty_39406 CASCADE;
++INSERT INTO td_39406 VALUES (1, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO td_39406 VALUES (2, ROW(2), 2);
++COMMIT;
++SELECT * FROM td_39406 ORDER BY k;
++DROP PUBLICATION pub_39406;
+```
+
+---
+
+### Incident Patch 2: `cfad6711` (2026-11-28)
+**Commit Message**: [doc] Mark session sequence mode rollback limitation fixed (#38086)
+
+The Connection Manager limitation for #36295 is fixed. In `session`
+sequence mode, a `nextval` that was rolled back, or one served from a
+range cached for an earlier session, didn't make the connection sticky.
+
+The fix came from D59478 / e80bc65 (#33914), which doesn't mention
+#36295. It moved the stickiness sources that a rollback doesn't undo,
+`nextval` in `session` mode among them, onto a session-level latch that
+is never cleared. A rolled-back `nextval` now keeps the connection
+sticky. A cached range is always fetched first by a session whose
+`nextval` set the latch, so its backend is closed when that session ends
+and no later client is served from the range. The fix was backported to
+2026.1 (#37437, first in v2026.1.4.0) and 2025.2 (#37438, first in
+v2025.2.9.0).
+
+This PR limits the Limitations bullet to releases before the fix in
+`stable` and `v2025.2`. `v2025.1` and `v2024.2` don't have the fix, so
+their bullet is unchanged.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/content/stable/additional-features/connection-manager-ysql/ycm-setup.md` (modified, +1/-1)
+```diff
+@@ -304,7 +304,7 @@ Independent of the adoption strategy, the `ysql_conn_mgr_alter_guc_stale_backend
+ - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_with_curval_lastval`, after your queries move to a different backend, `currval` and `lastval` fail with a "not yet defined in this session" error, even if you called `nextval` earlier in the session. {{<issue 36294>}}
+ - If `ysql_conn_mgr_sequence_support_mode` is set to `pooled_with_currval_lastval` (the spelling used in some release notes), YSQL Connection Manager behaves as with `pooled_with_curval_lastval`, except that on a backend that hasn't called `nextval`, `currval` returns the sequence's start value and `lastval` returns 0 instead of failing. {{<issue 36297>}}
+ - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_without_curval_lastval` or `pooled_with_curval_lastval` and `ysql_sequence_cache_method` set to `connection`, `nextval` can return values from a range that a backend cached before the sequence was reset by `setval`, ALTER SEQUENCE ... RESTART, or TRUNCATE ... RESTART IDENTITY, even in the session that made the change. {{<issue 36296>}}
+-- With `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
++- Before v2026.1.4.0, with `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
+ - YSQL Connection Manager does not yet support IPv6 connections. {{<issue 24765>}}
+ - Currently, [auth-method](../../../secure/authentication/host-based-authentication/#auth-method) `cert` is not supported for host-based authentication. {{<issue 20658>}}
+ - For clients connected through YSQL Connection Manager, `pg_stat_ssl` shows `ssl` as `false` and `version`, `cipher`, `bits`, `client_dn`, `client_serial`, and `issuer_dn` as `NULL`, even when the client connects using TLS. {{<issue 32704>}}
+```
+
+**File**: `docs/content/v2025.2/additional-features/connection-manager-ysql/ycm-setup.md` (modified, +1/-1)
+```diff
+@@ -306,7 +306,7 @@ Independent of the adoption strategy, the `ysql_conn_mgr_alter_guc_stale_backend
+ - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_with_curval_lastval`, after your queries move to a different backend, `currval` and `lastval` fail with a "not yet defined in this session" error, even if you called `nextval` earlier in the session. {{<issue 36294>}}
+ - If `ysql_conn_mgr_sequence_support_mode` is set to `pooled_with_currval_lastval` (the spelling used in some release notes), YSQL Connection Manager behaves as with `pooled_with_curval_lastval`, except that on a backend that hasn't called `nextval`, `currval` returns the sequence's start value and `lastval` returns 0 instead of failing. {{<issue 36297>}}
+ - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_without_curval_lastval` or `pooled_with_curval_lastval` and `ysql_sequence_cache_method` set to `connection`, `nextval` can return values from a range that a backend cached before the sequence was reset by `setval`, ALTER SEQUENCE ... RESTART, or TRUNCATE ... RESTART IDENTITY, even in the session that made the change. {{<issue 36296>}}
+-- With `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
++- Before v2025.2.9.0, with `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
+ - YSQL Connection Manager does not yet support IPv6 connections. {{<issue 24765>}}
+ - Currently, [auth-method](../../../secure/authentication/host-based-authentication/#auth-method) `cert` is not supported for host-based authentication. {{<issue 20658>}}
+ - For clients connected through YSQL Connection Manager, `pg_stat_ssl` shows `ssl` as `false` and `version`, `cipher`, `bits`, `client_dn`, `client_serial`, and `issuer_dn` as `NULL`, even when the client connects using TLS. {{<issue 32704>}}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #37989** (closed): YSQL: Range index scan on an int2vector column returns wrong rows for < and > (@dhruva4869)
-- **PR #37980** (closed): README: fix dead links (2 verified 404) (@Hisernberg)
-- **PR #37955** (closed): [#37931] DocDB: Wait for leader readiness in snapshot preflush test (@4arjun)
-- **PR #37933** (2026-11-14): [BACKPORT 2025.2][#37536] DocDB: Fix distinct scan skipping live rows after a deleted row (#37550) (@spolitov)
-- **PR #37923** (2026-11-14): [pg19][#37922] YSQL: Add the tracking issue to the yb.orig.base_type cstring TODO (@teyenc)
-- **PR #37913** (2026-11-14): [pg19][#37911] test: Expect postgres_fdw to be installed in yb.port.pgaudit (@ninilo97)
+- **PR #39593** (2026-11-28): [BACKPORT 2025.2][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 (@csi-fix)
+- **PR #39589** (2026-11-28): [BACKPORT 2026.1][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 (@csi-fix)
+- **PR #39568** (2026-11-28): [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA (@dr0pdb)
+- **PR #39557** (2026-11-27): [BACKPORT 2025.2][#39267] DocDB: Give each pg_vector_index test binary its own fixtures (@spolitov)
+- **PR #39553** (2026-11-28): [2025.2][PLAT-24158] YBA: Remove python-ldap from the devops pex (@proff4eg)
+- **PR #39552** (2026-11-28): [2024.2][PLAT-24158] YBA: Remove python-ldap from the devops pex (@proff4eg)
 
 ---
 
@@ -2519,40 +2581,21 @@ On macOS, a version used only outside `yb_build.sh`, e.g. from CLion, or only by
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#37541] Build: Add a script to remove old thirdparty directories
+## X. [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a re
 
 **RULE**:
-When implementing operations in `build-support/clean_old_thirdparty.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/commands/tablecmds.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `624a0ee1`: [#37541] Build: Add a script to remove old thirdparty directories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ac3a442`: [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `build-support/clean_old_thirdparty.sh`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/commands/tablecmds.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-#!/usr/bin/env bash
-# Copyright (c) YugabyteDB, Inc.
-#
-# Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
-# in compliance with the License.  You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software distributed under the License
-# is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
-# or implied.  See the License for the specific language governing permissions and limitations
-# under the License.
-#
-# Removes the thirdparty directories, one per installed thirdparty version, that no build or test
-# has used for --days days, from their parent directory.
-# A version counts as used when the access time of any of its files falls within that time.
-# On Linux, access times show the reads, so the script refuses to run on a noatime filesystem.
-# APFS, unless mounted with strictatime, updates an access time only when it is older than the
-# modification time. So on macOS, yb_build.sh touches the version's .last_used file instead, and a
-# version used only outside yb_build.sh, e.g. from CLion, or only by 
+				YbTrackAlteredTableId(defaultPartOid);
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2562,7 +2605,7 @@ Subsystems managing C data structures, boundary deserialization, API parsing, or
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `624a0ee1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ac3a442` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

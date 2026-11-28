@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `9af8d525`  
+> **Source Version**: `a951c290`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T00:28:31.540Z  
+> **Timestamp**: 2026-11-28T23:48:08.224Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T00:28:31.533Z  
+> **Harvest Timestamp**: 2026-11-28T23:48:08.216Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2245,11 +2245,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39557** (2026-11-27): **[BACKPORT 2025.2][#39267] DocDB: Give each pg_vector_index test binary its own fixtures**
-  *Symptoms*: ## Summary  After the split of `pg_vector_index-test.cc` (#38340), `PgVectorIndexTest` and `PgVectorIndexColocationOnlyTest` stayed in `pg_vector_index_test_base.h` and were instantiated in several binaries, each defining only some of the fixture's scenario methods. Each binary now defines its own fixtures with only the scenarios it runs: - `pg_vector_index-test`: `PgVectorIndexTest`. - `pg_vector_index_bootstrap-test`: `PgVectorIndexBootstrapTest`. - `pg_vector_index_snapshot-test`: `PgVectorIndexSnapshotTest` and `PgVectorIndexColocationOnlyTest`. - `pg_vector_index_clone-test`: `PgVectorIndexCloneTest`, which takes over the clone helpers from the test base library.  Tests of the new fixtures are renamed accordingly. _automated · Claude Code (claude-opus-5-5)_  Original commit: c064bc802d95656b9b004c43856f58e4ba64cb90 / #39275  ## Test plan  - [x] All 8 binaries build (debug, clang21) and list 758 instances; no fixture is in more than one binary. - [x] One test per changed fixture, e.g. `./yb_build.sh debug --cxx-test pg_vector_index_clone-test --gtest_filter 'PgVectorIndexCloneTest.CloneKeepsUnflushedVectorIndexRows/Colocated'` - [ ] Jenkins runs the full suites. 
+- **Issue #39593** (2026-11-28): **[BACKPORT 2025.2][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1**
+  *Symptoms*: ## Summary  Right after `RestartCluster()`, `WaitAllReplicasAppliedLeaderCommitted` read the tablet leaders only once, so it failed with `Illegal state: No leader for tablet` when a system tablet such as `sequences_data` was still electing its leader. A short leaderless period after a restart is normal Raft behavior, so the product is not at fault. The helper now re-reads leaders in a `Wait` loop, within its existing deadline, until every tablet has one, and only then checks that every replica has applied its leader's committed index.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  Original commit: 4d807bc2d191eac5d546dd773422049d27f4b18c / #37573  ## Test plan  ./yb_build.sh release --clang19 --cxx-test pg_vector_index_bootstrap-test --gtest-filter PgVectorIndexBootstrapTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 -n 100 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-release: 4/54 iterations failed locally; CSI 5/23 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
 
-- **Issue #39550** (2026-11-27): **[BACKPORT 2026.2][#39414] CDC: Flush the pg_class catalog cache on a table DDL record in the walsender (#39519)**
-  *Symptoms*: ## Summary  With `ysql_yb_enable_replication_slot_transactional_ddl` on, a `test_decoding` slot printed the old schema name after `ALTER TABLE ... SET SCHEMA` in a transaction that wrote the table before the move. The wrong name appeared for the rows after the move and for every later transaction on the table. PostgreSQL, `pgoutput` and `wal2json` print the new name.  `test_decoding` takes the schema from `get_rel_namespace()`, a pg_class catalog cache lookup. On a DDL record, `ReorderBufferProcessTXN` only invalidated the relcache (`YBCInvalidateCachesForHistoricalReadContext`), so the pg_class row cached for the change before the DDL kept the old `relnamespace`. `pgoutput` and `wal2json` read the namespace from the relcache, so they were not affected.  Fix: on a DDL record that has a table, flush the pg_class catalog cache (`CatalogCacheFlushCatalog(RelationRelationId)`). The fix for #38981 already does this for `pg_namespace` on a DDL record without a table.  Original commit: 957732998e023826c39144d48e5cb604c9031137 / #39519  ## Test plan  New test, mirroring the issue's reproducer (adds a `RENAME TO` after the `SET SCHEMA`, plus a later transaction):  - [x] `./yb_build.sh fastdebug --java-test 'org.yb.pgsql.TestPgReplicationSlotWithTxnDdl#setSchemaAfterInsertInsideTransactionWithTestDecoding'`: passes. Without the C change it fails with `public.t2` for rows 2 and 3, as reported in the issue.  Regression:  - [x] `./yb_build.sh fastdebug --java-test 'org.yb.pgsql.TestPgRepl
+- **Issue #39589** (2026-11-28): **[BACKPORT 2026.1][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1**
+  *Symptoms*: ## Summary  Right after `RestartCluster()`, `WaitAllReplicasAppliedLeaderCommitted` read the tablet leaders only once, so it failed with `Illegal state: No leader for tablet` when a system tablet such as `sequences_data` was still electing its leader. A short leaderless period after a restart is normal Raft behavior, so the product is not at fault. The helper now re-reads leaders in a `Wait` loop, within its existing deadline, until every tablet has one, and only then checks that every replica has applied its leader's committed index.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  Original commit: 4d807bc2d191eac5d546dd773422049d27f4b18c / #37573  ## Test plan  ./yb_build.sh release --clang21 --cxx-test pg_vector_index_bootstrap-test --gtest-filter PgVectorIndexBootstrapTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 -n 100 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-release: 4/54 iterations failed locally; CSI 5/23 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2266,595 +2266,274 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14a19dae` (2026-11-27)
-**Commit Message**: [PLAT-22752] YBA: Earlyoom can't lock its memory on YBA-provisioned nodes (#38651)
+### Incident Patch 1: `1ac3a442` (2026-11-28)
+**Commit Message**: [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA (#39568)
 
-**Summary**
-Previously we raised DefaultLimitMEMLOCK to 50M in systemd's system.conf
-and user.conf.
-But YNP also sets * - memlock 64 in /etc/security/limits.conf.
-earlyoom runs under the yugabyte user's systemd, which goes through PAM,
-so pam_limits caps it at 64 KiB and the 50M never applies.
+## Summary
 
-Current diff changes the limit for memlock to be 50M as well. That is a
-best effort, it may be not completed (if limits already has different
-value), but earlyoom can still work without memlock (although not as
-effective)
+Rolling back a DDL to a savepoint can bump the DocDB schema version of
+the tables it altered. YBCRollbackToSubTransaction then invalidates the
+table cache entry of each table recorded with YbTrackAlteredTableId, so
+the next write loads the new version. Four paths alter the DocDB table
+without recording it:
 
-**File**: `managed/node-agent/resources/ynp/configs/config.j2` (modified, +3/-1)
+- YBCRename (rename of a table, index or column)
+- YBCAlterTableNamespace (ALTER TABLE ... SET SCHEMA)
+- YBCDropColumn (a column dropped along with its type, e.g. DROP TYPE
+  ... CASCADE)
+- the schema version bump of the default partition when a new
+  partition is created
+
+A write after the rollback then used the cached schema version and
+failed with "schema version mismatch for table ...: expected 2, got 1",
+aborting the transaction. Record the table on each of these paths.
+
+The failure was usually hidden: a backend also drops a table's cache
+entry when it processes that table's relcache invalidation, which the
+rollback generates. That stops after the backend processes a
+relcache-wide invalidation itself (for example from CREATE PUBLICATION
+... FOR ALL TABLES
+
+**File**: `src/postgres/src/backend/commands/tablecmds.c` (modified, +1/-0)
 ```diff
-@@ -129,7 +129,9 @@ core = unlimited
- data = unlimited
- fsize = unlimited
- sigpending = 119934
--memlock = 64
-+# KiB. 51200 = 50 MiB, the same size as DefaultLimitMEMLOCK=50M. pam_limits
-+# applies this hard cap to user@.service; 64 KiB left earlyoom unable to mlock.
-+memlock = 51200
- rss = unlimited
- nofile = 1048576
- msgqueue = 819200
+@@ -1406,6 +1406,7 @@ DefineRelation(CreateStmt *stmt, char relkind, Oid ownerId,
+ 												  YbGetRelfileNodeId(defaultRel),
+ 												  &alter_cmd_handle));
+ 				HandleYBStatus(YBCPgAlterTableIncrementSchemaVersion(alter_cmd_handle));
++				YbTrackAlteredTableId(defaultPartOid);
+ 				YBCExecAlterTable(alter_cmd_handle, defaultPartOid);
+ 			}
+ 
 ```
 
-**File**: `managed/node-agent/resources/ynp/modules/provision/configure_os/templates/precheck.j2` (modified, +18/-0)
+**File**: `src/postgres/src/backend/commands/yb_cmds.c` (modified, +3/-0)
 ```diff
-@@ -1,8 +1,12 @@
- is_cloud={{ is_cloud | default(false) }}
+@@ -2031,6 +2031,7 @@ YBCRename(Oid relationId, ObjectType renameType, const char *relname,
  
-+# check_ulimit RESOURCE EXPECTED [FAIL_BELOW]
-+# With FAIL_BELOW, a value below EXPECTED but at least FAIL_BELOW is reported as WARN rather
-+# than FAIL.
- check_ulimit() {
-     local resource=$1
-     local expected_value=$2
-+    local fail_below=$3
-     local current_value
-     local flag
+ 	}
  
-@@ -44,6 +48,11 @@ check_ulimit() {
-     if [ "$current_value" -ge "$expected_value" ]; then
-         echo "[PASS] $resource is set to $current_value (expected: $expected_value or higher)"
-         add_result "$resource" "PASS" "$resource is set to $current_value (expected: $expected_value or higher)"
-+    elif [ -n "$fail_below" ] && [ "$current_value" -ge "$fail_below" ]; then
-+        local msg="$resource is set to $current_value (expected: $expected_value or higher)."
-+        msg+=" Re-run node-agent-provision.sh to raise it."
-+        echo "[WARN] $msg"
-+        add_result "$resource" "WARN" "$msg"
-     else
-         echo "[FAIL] $resource is set to $current_value (expected: $expected_value or higher)"
-         add_result "$resource" "FAIL" "$resource is set to $current_value (expected: $expected_value or higher)"
-@@ -83,7 +92,16 @@ verify_sysctl() {
- # Verify ulimit settings
- {% if is_preflight_check %}
- {% for key in limits %}
-+{% if key == 'memlock' %}
-+# The standalone preflight runs inside the node agent and sees the agent's memlock. Nodes
-+# provisioned when limits.conf had "* - memlock 64" keep that limit until they are re-provisioned,
-+# and the node agent cannot raise it as it is not root. Only earlyoom needs the higher value, so a
-+# value at the previous requirement (64) only warns and does not fail universe creation or adding
-+# a node.
-+check_ulimit "{{ key }}" "{{ limits[key] }}" 64
-+{% else %}
- check_ulimit "{{ key }}" "{{ limits[key] }}"
-+{% endif %}
- {% endfor %}
- {% else %}
- # Right after provisioning, this shell predates the limits.conf changes, which only apply to new
++	YbTrackAlteredTableId(relationId);
+ 	YBCExecAlterTable(handle, relationId);
+ }
+ 
+@@ -2060,6 +2061,7 @@ YBCAlterTableNamespace(Form_pg_class classForm, Oid relationId)
+ 					 errmsg("schema altering for this object is not yet supported")));
+ 	}
+ 
++	YbTrackAlteredTableId(relationId);
+ 	YBCExecAlterTable(handle, relationId);
+ }
+ 
+@@ -2637,6 +2639,7 @@ YBCDropColumn(Relation rel, AttrNumber attnum)
+ 										  YbGetRelfileNodeId(rel),
+ 										  &handle));
+ 		HandleYBStatus(YBCPgAlterTableDropColumn(handle, attr->attname.data));
++		YbTrackAlteredTableId(RelationGetRelid(rel));
+ 		HandleYBStatus(YBCPgExecAlterTable(handle));
+ 	}
+ }
 ```
 
-**File**: `managed/node-agent/resources/ynp/modules/provision/configure_os/templates/run.j2` (modified, +91/-4)
+**File**: `src/postgres/src/test/regress/expected/yb.orig.ddl_savepoint.out` (modified, +70/-0)
 ```diff
-@@ -260,14 +260,96 @@ systemctl restart systemd-journald
- echo "systemd-journald restarted successfully."
+@@ -672,3 +672,73 @@ SELECT f_34485_b();
+        401
+ (1 row)
  
- # For earlyoom MEMLOCK requirement
-+# The hard cap comes from pam_limits.
-+# this default is what the user manager sets on the service once it is allowed to.
-+memlock_default="50M"
-+memlock_bytes=$((50 * 1024 * 1024))
- if ! grep -q "^DefaultLimitMEMLOCK=" /etc/systemd/system.conf; then
--    echo 'DefaultLimitMEMLOCK=50M' | tee -a /etc/systemd/system.conf
-+    echo "DefaultLimitMEMLOCK=${memlock_default}" | tee -a /etc/systemd/system.conf
- fi
- if ! grep -q "^DefaultLimitMEMLOCK=" /etc/systemd/user.conf; then
--    echo 'DefaultLimitMEMLOCK=50M' | tee -a /etc/systemd/user.conf
-+    echo "DefaultLimitMEMLOCK=${memlock_default}" | tee -a /etc/systemd/user.conf
- fi
- chmod 644 /etc/systemd/system.conf /etc/systemd/user.conf
- 
-+# Print the hard RLIMIT_MEMLOCK of the running user manager in bytes, or -1 for
-+# unlimited. Fails if the manager has no main process.
-+yb_user_manager_memlock() {
-+  local pid
-+  pid=$(systemctl show -p MainPID --value "user@$1.service")
-+  [[ -n "$pid" && "$pid" != 0 && -r "/proc/${pid}/limits" ]] || return 1
-+  awk '/^Max locked memory/ { print ($5 == "unlimited") ? -1 : $5 }' "/proc/${pid}/limits"
-+}
++-- #39406: ROLLBACK TO SAVEPOINT over a DDL that alters the DocDB table outside
++-- ALTER TABLE's own path (a rename, SET SCHEMA, creating a partition next to
++-- a default partition, or a column dropped with its type) must invalidate the
++-- table cache entry. The FOR ALL TABLES publication, created in this session,
++-- makes it process a relcache-wide invalidation, after which it no longer
++-- drops a table cache entry when it processes that table's relcache
++-- invalidation.
++CREATE TABLE t_39406 (k int PRIMARY KEY, a int);
++CREATE SCHEMA s_39406;
++CREATE TYPE ty_39406 AS (x int);
++CREATE TABLE td_39406 (k int PRIMARY KEY, c ty_39406, v int);
++CREATE TABLE tp_39406 (k int, v int) PARTITION BY RANGE (k);
++CREATE TABLE tp_39406_def PARTITION OF tp_39406 DEFAULT;
++CREATE PUBLICATION pub_39406 FOR ALL TABLES;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 RENAME COLUMN a TO a2;
++INSERT INTO t_39406 VALUES (1, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO t_39406 VALUES (2, 2);
++COMMIT;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 RENAME TO t2_39406;
++INSERT INTO t2_39406 VALUES (3, 3);
++ROLLBACK TO SAVEPOINT s1;
++UPDATE t_39406 SET a = 20 WHERE k = 2;
++COMMIT;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 SET SCHEMA s_39406;
++INSERT INTO s_39406.t_39406 VALUES (4, 4);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO t_39406 VALUES (5, 5);
++COMMIT;
++SELECT * FROM t_39406 ORDER BY k;
++ k | a  
++---+----
++ 2 | 20
++ 5 |  5
++(2 rows)
 +
-+# Best effort: make the yugabyte user manager apply the memlock default.
-+# earlyoom works without the higher memlock (it only cannot lock its memory), so
-+# if the limit cannot be applied, a warning is logged and the run goes on. The one
-+# failure is a manager that was stopped and cannot be started again.
-+# The manager cannot give its units more than the hard memlock pam gave it at
-+# start, so it is restarted when that is too low. Restarting stops every
-+# user-level unit (yb-node-agent, node_exporter, earlyoom), so it is done only
-+# then; otherwise the manager is re-executed to re-read user.conf, which keeps
-+# its units running. The manager is never restarted when this run is one of its
-+# processes.
-+restart_yb_user_manager_for_memlock() {
-+  local yb_uid unit hard
-+  local user_ctl
-+  yb_uid=$(id -u {{ yb_user }})
-+  unit="user@${yb_uid}.service"
-+  user_ctl="XDG_RUNTIME_DIR=/run/user/${yb_uid} systemctl --user"
-+  # Not running: the next start (linger or login) gets the new limits.
-+  systemctl is-active --quiet "$unit" || return 0
-+  if ! hard=$(yb_user_manager_memlock "$yb_uid"); then
-+    echo "WARNING: cannot read the memlock limit of ${unit}; not restarting it."
-+    return 0
-+  fi
-+  if [[ "$hard" == -1 || "$hard" -ge "$memlock_bytes" ]]; then
-+    # Re-execute to re-read user.conf. Unlike a restart, this keeps units running.
-+    if ! su - {{ yb_user }} -c "$user_ctl daemon-reexec"; then
-+      echo "WARNING: daemon-reexec of ${unit} failed; user-level services may not" \
-+        "get memlock ${memlock_default} until ${unit} restarts or the node reboots."
-+      return 0
-+    fi
-+    echo "${unit} memlock is ${hard}; no restart needed."
-+    return 0
-+  fi
-+  # Never stop the process tree this run belongs to.
-+  if grep -q "/user@${yb_uid}\.service/" /proc/self/cgroup; then
-+    echo "WARNING: provisioning runs under ${unit}; not restarting it. User-level" \
-+      "services keep memlock ${hard} until ${unit} restarts or the node reboots."
-+    return 0
-+  fi
-+  echo "${unit} memlock ${hard} is below ${memlock_bytes}; restarting it."
-+  # Not systemctl restart: stop returns once the unit is inactive, which can be before its
-+  # cgroup is removed, and a start then fails with "Failed to attach to cgroup ...: Device or
-+  # resource busy". Same sequence as ConfigureRootCgroups.
-+  systemctl stop "$unit" || true
-+  for _ in $(seq 1 30); do
-+    [[ -d "/sys/fs/cgroup/user.slice/user-${yb_uid}.slice/${unit}" ||
-+      -d "/sys/fs/cgroup/systemd/user.slice/user-${yb_uid}.slice/${unit}" ]] || break
-+    sleep 1
-+  done
-+  for attempt in $(seq 1 10); do
-+    systemctl reset-failed "$unit" 2>/dev/null || true
-+    systemctl start "$unit" || true
-+    systemctl is-active --quiet "$unit" && break
-+    echo "Waiting for ${unit} to start (attempt ${attempt})"
-+    sleep 2
-+  done
-+  # Not best effort: every user-level service, including the node agent, is down without it.
-+  if ! systemctl is-active --quiet "$unit"; then
-+    echo "Failed to start ${unit} after stopping it to apply memlock"
-+    exit 1
-+  fi
-+  hard=$(yb_user_manager_memlock "$yb_uid") || hard=0
-+  if [[ "$hard" != -1 && "$hard" -lt "$memlock_bytes" ]]; then
-+    echo "WARNING: ${unit} memlock is still ${hard} after restart (need" \
-+      "${memlock_bytes}). Check the memlock entries in /etc/security/limits.conf" \
-+      "and limits.d."
-+  fi
-+  return 0
-+}
++BEGIN;
++SAVEPOINT s1;
++CREATE TABLE tp_39406_1 PARTITION OF tp_39406 FOR VALUES FROM (0) TO (10);
++INSERT INTO tp_39406 VALUES (100, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO tp_39406 VALUES (5, 1);
++COMMIT;
++SELECT tableoid::regclass, * FROM tp_39406 ORDER BY k;
++   tableoid   | k | v 
++--------------+---+---
++ tp_39406_def | 5 | 1
++(1 row)
 +
- # Enable linger for user-level systemd services
- {% if use_system_level_systemd == 'False' %}
- yb_user_id=$(id -u {{ yb_user }})
-@@ -282,10 +364,10 @@ fi
- if [[ "$platform_el_version" -ge 8 ]]; then
-     # Stop user systemd service
-     su - {{ yb_user }} -c "XDG_RUNTIME_DIR=$runtime_dir systemctl --user exit >/dev/null 2>&1" || true
--    
++BEGIN;
++SAVEPOINT s1;
++DROP TYPE ty_39406 CASCADE;
++NOTICE:  drop cascades to column c of table td_39406
++INSERT INTO td_39406 VALUES (1, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO td_39406 VALUES (2, ROW(2), 2);
++COMMIT;
++SELECT * FROM td_39406 ORDER BY k;
++ k |  c  | v 
++---+-----+---
++ 2 | (2) | 2
++(1 row)
 +
-     stat
++DROP PUBLICATION pub_39406;
 ```
 
-**File**: `managed/node-agent/ynp/module/provision/configureos/module_test.go` (added, +416/-0)
+**File**: `src/postgres/src/test/regress/sql/yb.orig.ddl_savepoint.sql` (modified, +54/-0)
 ```diff
-@@ -0,0 +1,416 @@
-+// Copyright (c) YugabyteDB, Inc.
+@@ -407,3 +407,57 @@ CREATE OR REPLACE FUNCTION f_34485_b() RETURNS int LANGUAGE plpgsql AS $$ BEGIN
+ SELECT f_34485_b();
+ ROLLBACK;
+ SELECT f_34485_b();
 +
-+package configureos
-+
-+import (
-+	"context"
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"regexp"
-+	"strings"
-+	"testing"
-+)
-+
-+// Must match memlock_bytes in run.j2, the DefaultLimitMEMLOCK it writes (50M).
-+const requiredMemlockBytes = "52428800"
-+
-+func modulesPath(t *testing.T) string {
-+	t.Helper()
-+	if projectDir := os.Getenv("PROJECT_DIR"); projectDir != "" {
-+		return filepath.Join(projectDir, "resources", "ynp", "modules", "provision")
-+	}
-+	path, err := filepath.Abs(
-+		filepath.Join("..", "..", "..", "..", "resources", "ynp", "modules", "provision"))
-+	if err != nil {
-+		t.Fatalf("resolve modules path: %v", err)
-+	}
-+	return path
-+}
-+
-+// render renders the module's templates with the values config.j2 gives ConfigureOs, and checks
-+// that both scripts are valid shell.
-+func render(t *testing.T, systemLevel, isPreflightCheck bool) (run, precheck string) {
-+	t.Helper()
-+	useSystemLevel := "False"
-+	if systemLevel {
-+		useSystemLevel = "True"
-+	}
-+	values := map[string]any{
-+		"use_system_level_systemd": useSystemLevel,
-+		"is_preflight_check":       isPreflightCheck,
-+		"is_cloud":                 "False",
-+		"is_yb_prebuilt_image":     "False",
-+		"os_family":                "RedHat",
-+		"os_distribution":          "almalinux",
-+		"fd_limit":                 "1048576",
-+		"nproc_limit":              "64000",
-+		"vm_swappiness":            "0",
-+		"vm_max_map_count":         "262144",
-+		"kernel_core_pattern":      "/home/yugabyte/cores/core_%p_%t_%E",
-+		"yb_home_dir":              "/home/yugabyte",
-+		"yb_user_home":             "/home/yugabyte",
-+		"yb_user":                  "yugabyte",
-+		"limits": map[string]any{
-+			"memlock": "51200",
-+			"nofile":  "1048576",
-+		},
-+	}
-+	rendered, err := NewConfigureOs(modulesPath(t)).RenderTemplates(context.Background(), values)
-+	if err != nil {
-+		t.Fatalf("render templates: %v", err)
-+	}
-+	run = rendered.RenderedContent("run")
-+	precheck = rendered.RenderedContent("precheck")
-+	for name, script := range map[string]string{"run": run, "precheck": precheck} {
-+		path := filepath.Join(t.TempDir(), name+".sh")
-+		if err := os.WriteFile(path, []byte(script), 0o700); err != nil {
-+			t.Fatalf("write %s: %v", path, err)
-+		}
-+		if out, err := exec.Command("bash", "-n", path).CombinedOutput(); err != nil {
-+			t.Fatalf("rendered %s script has invalid shell syntax: %v\n%s", name, err, out)
-+		}
-+	}
-+	return run, precheck
-+}
-+
-+// shellFunc returns the definition of a top-level shell function in a rendered script, from its
-+// "name() {" line to the closing "}" at the start of a line. The run script changes /etc, so the
-+// tests only run the functions they cover.
-+func shellFunc(t *testing.T, script, name string) string {
-+	t.Helper()
-+	start := strings.Index(script, "\n"+name+"() {\n")
-+	if start < 0 {
-+		t.Fatalf("function %s not found in rendered script", name)
-+	}
-+	start++
-+	end := strings.Index(script[start:], "\n}\n")
-+	if end < 0 {
-+		t.Fatalf("end of function %s not found in rendered script", name)
-+	}
-+	return script[start : start+end+3]
-+}
-+
-+func shellLine(t *testing.T, script, pattern string) string {
-+	t.Helper()
-+	line := regexp.MustCompile(pattern).FindString(script)
-+	if line == "" {
-+		t.Fatalf("no line matching %q in rendered script", pattern)
-+	}
-+	return line + "\n"
-+}
-+
-+func writeFile(t *testing.T, path, content string, mode os.FileMode) {
-+	t.Helper()
-+	if err := os.WriteFile(path, []byte(content), mode); err != nil {
-+		t.Fatalf("write %s: %v", path, err)
-+	}
-+}
-+
-+func readFile(t *testing.T, path string) string {
-+	t.Helper()
-+	data, err := os.ReadFile(path)
-+	if err != nil && !os.IsNotExist(err) {
-+		t.Fatalf("read %s: %v", path, err)
-+	}
-+	return string(data)
-+}
-+
-+// The stand-in yugabyte user. It is not 1000 so that a developer's own user@1000.service, which
-+// go test may run under, never matches.
-+const ybUID = "4242"
-+
-+// userManagerEnv sets up stubs for the commands restart_yb_user_manager_for_memlock runs, in a
-+// state directory:
-+//   - active: present when user@<uid>.service is active.
-+//   - memlock, memlock_after: the manager's hard memlock before and after a restart, in bytes or
-+//     -1; a missing memlock file means it cannot be read.
-+//   - start_fails: present to make every start fail.
-+//   - reexec_fails: present to make the daemon-reexec fail.
-+//   - cgroup: stands in for /proc/self/cgroup.
-+//   - calls: the systemctl and su commands run, one per line.
-+func userManagerEnv(t *testing.T) (stateDir string, env []string) {
-+	t.Helper()
-+	dir := t.TempDir()
-+	stateDir = filepath.Join(dir, "state")
-+	stubDir := filepath.Join(dir, "bin")
-+	for _, d := range []string{stateDir, stubDir} {
-+		if err := os.MkdirAll(d, 0o755); err != nil {
-+			t.Fatalf("create %s: %v", d, err)
-+		}
-+	}
-+	writeFile(t, filepath.Join(stubDir, "id"), "#!/bin/bash\necho "+ybUID+"\n", 0o755)
-+	writeFile(t, filepath.Join(stubDir, "su"),
-+		"#!/bin/bash\necho \"su $*\" >> \"$STATE_DIR/calls\"
++-- #39406: ROLLBACK TO SAVEPOINT over a DDL that alters the DocDB table outside
++-- ALTER TABLE's own path (a rename, SET SCHEMA, creating a partition next to
++-- a default partition, or a column dropped with its type) must invalidate the
++-- table cache entry. The FOR ALL TABLES publication, created in this session,
++-- makes it process a relcache-wide invalidation, after which it no longer
++-- drops a table cache entry when it processes that table's relcache
++-- invalidation.
++CREATE TABLE t_39406 (k int PRIMARY KEY, a int);
++CREATE SCHEMA s_39406;
++CREATE TYPE ty_39406 AS (x int);
++CREATE TABLE td_39406 (k int PRIMARY KEY, c ty_39406, v int);
++CREATE TABLE tp_39406 (k int, v int) PARTITION BY RANGE (k);
++CREATE TABLE tp_39406_def PARTITION OF tp_39406 DEFAULT;
++CREATE PUBLICATION pub_39406 FOR ALL TABLES;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 RENAME COLUMN a TO a2;
++INSERT INTO t_39406 VALUES (1, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO t_39406 VALUES (2, 2);
++COMMIT;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 RENAME TO t2_39406;
++INSERT INTO t2_39406 VALUES (3, 3);
++ROLLBACK TO SAVEPOINT s1;
++UPDATE t_39406 SET a = 20 WHERE k = 2;
++COMMIT;
++BEGIN;
++SAVEPOINT s1;
++ALTER TABLE t_39406 SET SCHEMA s_39406;
++INSERT INTO s_39406.t_39406 VALUES (4, 4);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO t_39406 VALUES (5, 5);
++COMMIT;
++SELECT * FROM t_39406 ORDER BY k;
++BEGIN;
++SAVEPOINT s1;
++CREATE TABLE tp_39406_1 PARTITION OF tp_39406 FOR VALUES FROM (0) TO (10);
++INSERT INTO tp_39406 VALUES (100, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO tp_39406 VALUES (5, 1);
++COMMIT;
++SELECT tableoid::regclass, * FROM tp_39406 ORDER BY k;
++BEGIN;
++SAVEPOINT s1;
++DROP TYPE ty_39406 CASCADE;
++INSERT INTO td_39406 VALUES (1, 1);
++ROLLBACK TO SAVEPOINT s1;
++INSERT INTO td_39406 VALUES (2, ROW(2), 2);
++COMMIT;
++SELECT * FROM td_39406 ORDER BY k;
++DROP PUBLICATION pub_39406;
 ```
 
 ---
 
-### Incident Patch 2: `280fd390` (2026-11-27)
-**Commit Message**: [#32941] DocDB: Fix use-after-free in YCQL index updates on partition delete (#39498)
+### Incident Patch 2: `cfad6711` (2026-11-28)
+**Commit Message**: [doc] Mark session sequence mode rollback limitation fixed (#38086)
 
-Fixes #32941
-Supersedes #32944.
+The Connection Manager limitation for #36295 is fixed. In `session`
+sequence mode, a `nextval` that was rolled back, or one served from a
+range cached for an earlier session, didn't make the connection sticky.
 
-## Summary
+The fix came from D59478 / e80bc65 (#33914), which doesn't mention
+#36295. It moved the stickiness sources that a rollback doesn't undo,
+`nextval` in `session` mode among them, onto a session-level latch that
+is never cleared. A rolled-back `nextval` now keeps the connection
+sticky. A cached range is always fetched first by a session whose
+`nextval` set the latch, so its backend is closed when that session ends
+and no later client is served from the range. The fix was backported to
+2026.1 (#37437, first in v2026.1.4.0) and 2025.2 (#37438, first in
+v2025.2.9.0).
 
-A YCQL `DELETE` that gives the hash key but no range key removes a whole
-partition in one write
-operation. On a table with a secondary index this read freed memory on
-the tablet server.
+This PR limits the Limitations bullet to releases before the fix in
+`stable` and `v2025.2`. `v2025.1` and `v2024.2` don't have the fix, so
+their bullet is unchanged.
 
-```sql
-CREATE KEYSPACE IF NOT EXISTS test;
-USE test;
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-CREATE TABLE t (h INT, r INT, value INT, PRIMARY KEY ((h), r))
-  WITH transactions = { 'enabled' : true };
-CREATE INDEX idx ON t (value);
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-INSERT INTO t (h, r, value) VALUES (1, 1, 1);
-INSERT INTO t (h, r, value) VALUES (1, 2, 2);
-
-DELETE FROM t WHERE h = 1;   -- hash key given, range key omitted
+**File**: `docs/content/stable/additional-features/connection-manager-ysql/ycm-setup.md` (modified, +1/-1)
+```diff
+@@ -304,7 +304,7 @@ Independent of the adoption strategy, the `ysql_conn_mgr_alter_guc_stale_backend
+ - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_with_curval_lastval`, after your queries move to a different backend, `currval` and `lastval` fail with a "not yet defined in this session" error, even if you called `nextval` earlier in the session. {{<issue 36294>}}
+ - If `ysql_conn_mgr_sequence_support_mode` is set to `pooled_with_currval_lastval` (the spelling used in some release notes), YSQL Connection Manager behaves as with `pooled_with_curval_lastval`, except that on a backend that hasn't called `nextval`, `currval` returns the sequence's start value and `lastval` returns 0 instead of failing. {{<issue 36297>}}
+ - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_without_curval_lastval` or `pooled_with_curval_lastval` and `ysql_sequence_cache_method` set to `connection`, `nextval` can return values from a range that a backend cached before the sequence was reset by `setval`, ALTER SEQUENCE ... RESTART, or TRUNCATE ... RESTART IDENTITY, even in the session that made the change. {{<issue 36296>}}
+-- With `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
++- Before v2026.1.4.0, with `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
+ - YSQL Connection Manager does not yet support IPv6 connections. {{<issue 24765>}}
+ - Currently, [auth-method](../../../secure/authentication/host-based-authentication/#auth-method) `cert` is not supported for host-based authentication. {{<issue 20658>}}
+ - For clients connected through YSQL Connection Manager, `pg_stat_ssl` shows `ssl` as `false` and `version`, `cipher`, `bits`, `client_dn`, `client_serial`, and `issuer_dn` as `NULL`, even when the client connects using TLS. {{<issue 32704>}}
 ```
 
-**Cause**
-
-- `ApplyDelete()` calls `UpdateIndexes()` once for every row in the
-deleted partition.
-- Each call replaced `index_arena_`, which freed the previous arena.
-- `index_requests_` still held raw pointers to the index requests in the
-freed arenas.
-- `WriteQuery::UpdateQLIndexes()` reads those requests only after
-`Apply()` returns, so for a
-  partition of N rows it read N-1 freed requests.
-- Result: either the client got
-`Wrong Metadata Version. Other request entry schema version mismatch`,
-or the tablet server
-  
-
-**File**: `src/yb/docdb/cql_operation.cc` (modified, +9/-4)
+**File**: `docs/content/v2025.2/additional-features/connection-manager-ysql/ycm-setup.md` (modified, +1/-1)
 ```diff
-@@ -982,6 +982,14 @@ Status QLWriteOperation::ApplyForRegularColumns(const QLColumnValueMsg& column_v
- }
- 
- Status QLWriteOperation::Apply(const DocOperationApplyData& data) {
-+  // Index requests are allocated from index_arena_ and sent only after Apply() returns, so one
-+  // arena has to serve every UpdateIndexes() call of this attempt.
-+  index_requests_.clear();
-+  if (update_indexes_) {
-+    index_arena_ = SharedThreadSafeArena();
-+    index_requests_.reserve(request_.update_index_ids().size() * 2);
-+  }
-+
-   data.doc_write_batch->SetDocReadContext(doc_read_context_);
- 
-   QLTableRow existing_row;
-@@ -1470,10 +1478,7 @@ Status QLWriteOperation::UpdateIndexes(const QLTableRow& existing_row, const QLT
-   // index (one insert and one delete).
-   VLOG(2) << "Updating indexes, existing: " << existing_row.ToString() << ", new: "
-           << new_row.ToString();
--  const auto& index_ids = request_.update_index_ids();
--  index_arena_ = SharedThreadSafeArena();
--  index_requests_.reserve(index_ids.size() * 2);
--  for (const auto& index_id : index_ids) {
-+  for (const auto& index_id : request_.update_index_ids()) {
-     const auto* index = VERIFY_RESULT(index_map_.FindIndex(index_id));
-     bool index_key_changed = false;
-     bool index_pred_new_row = true;
-```
-
-**File**: `src/yb/integration-tests/cql-index-test.cc` (modified, +57/-0)
-```diff
-@@ -678,6 +678,63 @@ TEST_F(CqlIndexTest, ConcurrentUpdate2Columns) {
-   TestConcurrentModify2Columns("UPDATE t SET $0 = ? WHERE key = ?");
- }
- 
-+// A delete that gives the hash key but no range key removes every row of the partition in one
-+// write operation, which has to produce one index delete per row for each index. Primary-key-only
-+// indexes are maintained by the tablet server too in this case, so one of them is checked as well.
-+TEST_F(CqlIndexTest, RangeDeleteWithIndex) {
-+  constexpr auto kNumRows = 16;
-+  constexpr auto kNamespace = "test";
-+
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_allow_index_table_read_write) = true;
-+
-+  auto session = ASSERT_RESULT(EstablishSession(driver_.get()));
-+  ASSERT_OK(session.ExecuteQuery(
-+      "CREATE TABLE t (h INT, r INT, value INT, PRIMARY KEY ((h), r)) WITH "
-+      "transactions = { 'enabled' : true }"));
-+  const std::vector<std::string> indexes = {"value_idx", "pk_only_idx"};
-+  ASSERT_OK(session.ExecuteQuery("CREATE INDEX value_idx ON t (value)"));
-+  ASSERT_OK(session.ExecuteQuery("CREATE INDEX pk_only_idx ON t (r)"));
-+  for (const auto& index : indexes) {
-+    ASSERT_OK(client_->WaitUntilIndexPermissionsAtLeast(
-+        client::YBTableName(YQL_DATABASE_CQL, kNamespace, "t"),
-+        client::YBTableName(YQL_DATABASE_CQL, kNamespace, index),
-+        IndexPermissions::INDEX_PERM_READ_WRITE_AND_DELETE));
-+  }
-+
-+  // A second partition that must be left alone.
-+  for (int h = 1; h <= 2; ++h) {
-+    for (int r = 1; r <= kNumRows; ++r) {
-+      ASSERT_OK(session.ExecuteQuery(
-+          Format("INSERT INTO t (h, r, value) VALUES ($0, $1, $2)", h, r, h * 100 + r)));
-+    }
-+  }
-+  for (const auto& index : indexes) {
-+    ASSERT_EQ(
-+        ASSERT_RESULT(session.FetchValue<int64_t>(Format("SELECT COUNT(*) FROM $0", index))),
-+        2 * kNumRows);
-+  }
-+
-+  ASSERT_OK(session.ExecuteQuery("DELETE FROM t WHERE h = 1"));
-+
-+  // Exactly the rows of the other partition must remain, in the table and in both indexes.
-+  auto fetch_rows = [&session](const std::string& query) -> Result<std::vector<std::string>> {
-+    auto rows = StringSplit(VERIFY_RESULT(session.ExecuteAndRenderToString(query)), ';');
-+    std::sort(rows.begin(), rows.end());
-+    return rows;
-+  };
-+  // An index table lists the columns it stores in the order of the indexed table.
-+  std::vector<std::string> table_rows, pk_only_idx_rows;
-+  for (int r = 1; r <= kNumRows; ++r) {
-+    table_rows.push_back(Format("2,$0,$1", r, 200 + r));
-+    pk_only_idx_rows.push_back(Format("2,$0", r));
-+  }
-+  std::sort(table_rows.begin(), table_rows.end());
-+  std::sort(pk_only_idx_rows.begin(), pk_only_idx_rows.end());
-+  ASSERT_EQ(ASSERT_RESULT(fetch_rows("SELECT h, r, value FROM t")), table_rows);
-+  ASSERT_EQ(ASSERT_RESULT(fetch_rows("SELECT * FROM value_idx")), table_rows);
-+  ASSERT_EQ(ASSERT_RESULT(fetch_rows("SELECT * FROM pk_only_idx")), pk_only_idx_rows);
-+}
-+
- TEST_F(CqlIndexTest, SlowIndexResponse) {
-   constexpr auto kNumKeys = NonTsanVsTsan(3000, 1500);
-   constexpr auto kWriteBatchSize = NonTsanVsTsan(100, 30);
-```
-
----
-
-### Incident Patch 3: `16b7a56f` (2026-11-27)
-**Commit Message**: [#39480] DocDB: Fix BackupTxnTest.CommittedTransactionNotLoadedAfterRestart (#39481)
-
-## Summary
-
-The test had each restarted tserver's transaction loader sleep a fixed `kLoadDelay` through `TEST_inject_load_transaction_delay_ms`, and assumed tablet leaders would be elected before that sleep ended; when elections were slow (multi-second consensus-metadata fsyncs and vote timeouts), every loader had already finished, so CSI's failure was `loading_leaders == 0` ("Transactions loaded before the snapshot").
-`TransactionLoader` now waits in 10ms steps, re-reading the flag and checking `CheckForShutdown()`, so the test sets the delay to `std::numeric_limits<int32_t>::max()` before the restart and, once it has seen a leader still loading, lowers it so the loaders finish `kLoadDelay` after that check.
-Separately, `SnapshotTestUtil::WaitSnapshotInState` and `SnapshotTestUtil::GetRestorationState` now keep polling, with a 100ms sleep in the restoration poll, while the master leader is temporarily `ServiceUnavailable`, `LeaderHasNoLease` or `LeaderNotReadyToServe`; these failures showed up only in local TSAN runs, not in CSI.
-
-Introduced by d4792fc3f32 ([#38933] DocDB: Wait for the transactio
-
-**File**: `src/yb/client/backup-txn-test.cc` (modified, +6/-1)
-```diff
-@@ -654,8 +654,10 @@ void BackupTxnTest::TestCommittedTransactionNotLoadedAfterRestart(UsePitr use_pi
-   // So that participants get the transaction from the loader, not from WAL replay.
-   ASSERT_OK(cluster_->FlushTablets());
- 
-+  // Hold the loaders until the leaders are checked, since elections can outlast kLoadDelay.
-   ANNOTATE_UNPROTECTED_WRITE(FLAGS_TEST_inject_load_transaction_delay_ms) =
--      narrow_cast<int32_t>(ToMilliseconds(kLoadDelay));
-+      std::numeric_limits<int32_t>::max();
-+  const auto restart_start = CoarseMonoClock::Now();
-   ShutdownAllTServers(cluster_.get());
-   for (size_t i = 0; i != cluster_->num_tablet_servers(); ++i) {
-     ASSERT_OK(cluster_->mini_tablet_server(i)->Start(tserver::WaitTabletsBootstrapped::kFalse));
-@@ -670,6 +672,9 @@ void BackupTxnTest::TestCommittedTransactionNotLoadedAfterRestart(UsePitr use_pi
-     }
-   }
-   ASSERT_GT(loading_leaders, 0) << "Transactions loaded before the snapshot";
-+  // The loaders finish kLoadDelay from now.
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_TEST_inject_load_transaction_delay_ms) = narrow_cast<int32_t>(
-+      ToMilliseconds(CoarseMonoClock::Now() - restart_start + kLoadDelay));
- 
-   // The coordinator resends APPLY within a second after the leader gets the snapshot request, so
-   // without the fix the leader submits the snapshot operation first.
-```
-
-**File**: `src/yb/client/snapshot_test_util.cc` (modified, +17/-2)
-```diff
-@@ -31,6 +31,16 @@ using namespace std::literals;
- namespace yb {
- namespace client {
- 
-+namespace {
-+
-+// The master leader can briefly lose its lease or be re-elected on a slow host.
-+bool IsMasterLeaderNotReady(const Status& status) {
-+  return status.IsServiceUnavailable() || status.IsLeaderHasNoLease() ||
-+         status.IsLeaderNotReadyToServe();
-+}
-+
-+} // namespace
-+
- Result<master::SysSnapshotEntryPB::State> SnapshotTestUtil::SnapshotState(
-     const TxnSnapshotId& snapshot_id) {
-   auto snapshots = VERIFY_RESULT(ListSnapshots(snapshot_id));
-@@ -124,7 +134,11 @@ Status SnapshotTestUtil::WaitSnapshotInState(
-   master::SysSnapshotEntryPB::State last_state = master::SysSnapshotEntryPB::UNKNOWN;
-   auto status = WaitFor(
-       [this, &snapshot_id, state, &last_state]() -> Result<bool> {
--        last_state = VERIFY_RESULT(SnapshotState(snapshot_id));
-+        auto result = SnapshotState(snapshot_id);
-+        if (!result.ok() && IsMasterLeaderNotReady(result.status())) {
-+          return false;
-+        }
-+        last_state = VERIFY_RESULT(std::move(result));
-         return last_state == state;
-       },
-       duration* kTimeMultiplier, "Snapshot never reached state " + state_name);
-@@ -175,9 +189,10 @@ Result<master::SysSnapshotEntryPB_State> SnapshotTestUtil::GetRestorationState(
-       break;
-     }
-     auto status = StatusFromPB(resp.status());
--    if (!status.IsServiceUnavailable()) {
-+    if (!IsMasterLeaderNotReady(status)) {
-       return status;
-     }
-+    SleepFor(100ms);
-   }
-   if (resp.restorations().size() != 1) {
-     return STATUS_FORMAT(RuntimeError, "Wrong number of restorations, one expected but $0 found",
-```
-
-**File**: `src/yb/tablet/transaction_loader.cc` (modified, +6/-2)
-```diff
-@@ -165,8 +165,12 @@ class TransactionLoader::Executor {
-       current_key_.Clear();
-       docdb::AppendTransactionKeyPrefix(id, &current_key_);
-       if (key.empty()) { // The key only contains a transaction id - it is metadata record.
--        if (FLAGS_TEST_inject_load_transaction_delay_ms > 0) {
--          std::this_thread::sleep_for(FLAGS_TEST_inject_load_transaction_delay_ms * 1ms);
-+        // Re-reads the flag, so a test can change the delay while the loader waits.
-+        for (auto start = std::chrono::steady_clock::now();
-+             std::chrono::steady_clock::now() <
-+                 start + FLAGS_TEST_inject_load_transaction_delay_ms * 1ms;) {
-+          RETURN_NOT_OK(CheckForShutdown());
-+          std::this_thread::sleep_for(10ms);
-         }
-         RETURN_NOT_OK(LoadTransaction(id));
-         ++loaded_transactions;
+@@ -306,7 +306,7 @@ Independent of the adoption strategy, the `ysql_conn_mgr_alter_guc_stale_backend
+ - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_with_curval_lastval`, after your queries move to a different backend, `currval` and `lastval` fail with a "not yet defined in this session" error, even if you called `nextval` earlier in the session. {{<issue 36294>}}
+ - If `ysql_conn_mgr_sequence_support_mode` is set to `pooled_with_currval_lastval` (the spelling used in some release notes), YSQL Connection Manager behaves as with `pooled_with_curval_lastval`, except that on a backend that hasn't called `nextval`, `currval` returns the sequence's start value and `lastval` returns 0 instead of failing. {{<issue 36297>}}
+ - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_without_curval_lastval` or `pooled_with_curval_lastval` and `ysql_sequence_cache_method` set to `connection`, `nextval` can return values from a range that a backend cached before the sequence was reset by `setval`, ALTER SEQUENCE ... RESTART, or TRUNCATE ... RESTART IDENTITY, even in the session that made the change. {{<issue 36296>}}
+-- With `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
++- Before v2025.2.9.0, with `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
+ - YSQL Connection Manager does not yet support IPv6 connections. {{<issue 24765>}}
+ - Currently, [auth-method](../../../secure/authentication/host-based-authentication/#auth-method) `cert` is not supported for host-based authentication. {{<issue 20658>}}
+ - For clients connected through YSQL Connection Manager, `pg_stat_ssl` shows `ssl` as `false` and `version`, `cipher`, `bits`, `client_dn`, `client_serial`, and `issuer_dn` as `NULL`, even when the client connects using TLS. {{<issue 32704>}}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #39593** (2026-11-28): [BACKPORT 2025.2][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 (@csi-fix)
+- **PR #39589** (2026-11-28): [BACKPORT 2026.1][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 (@csi-fix)
+- **PR #39568** (2026-11-28): [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA (@dr0pdb)
 - **PR #39557** (2026-11-27): [BACKPORT 2025.2][#39267] DocDB: Give each pg_vector_index test binary its own fixtures (@spolitov)
-- **PR #39550** (2026-11-27): [BACKPORT 2026.2][#39414] CDC: Flush the pg_class catalog cache on a table DDL record in the walsender (#39519) (@dr0pdb)
-- **PR #39549** (2026-11-27): [#39548] DocDB: Raise ht lease duration in QLTabletTest.LeaderHtLeaseRevocation to outlive slow re-elections (@csi-fix)
-- **PR #39534** (2026-11-27): [BACKPORT 2026.1.3][#32941] DocDB: Fix use-after-free in YCQL index updates on partition delete (#39498) (@GauravSingh-yb)
-- **PR #39533** (2026-11-27): [BACKPORT 2026.1][#32941] DocDB: Fix use-after-free in YCQL index updates on partition delete (#39498) (@GauravSingh-yb)
-- **PR #39532** (2026-11-27): [BACKPORT 2026.2][#32941] DocDB: Fix use-after-free in YCQL index updates on partition delete (#39498) (@GauravSingh-yb)
+- **PR #39553** (2026-11-28): [2025.2][PLAT-24158] YBA: Remove python-ldap from the devops pex (@proff4eg)
+- **PR #39552** (2026-11-28): [2024.2][PLAT-24158] YBA: Remove python-ldap from the devops pex (@proff4eg)
 
 ---
 
@@ -2874,30 +2553,28 @@ Introduced by d4792fc3f32 ([#38933] DocDB: Wait for the transactio
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PLAT-22752] YBA: Earlyoom can't lock its memory on YBA-provisioned nodes
+## X. [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a re
 
 **RULE**:
-When implementing operations in `managed/node-agent/resources/ynp/configs/config.j2`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/commands/tablecmds.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14a19dae`: [PLAT-22752] YBA: Earlyoom can't lock its memory on YBA-provisioned nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ac3a442`: [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/node-agent/resources/ynp/configs/config.j2`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/commands/tablecmds.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-# KiB. 51200 = 50 MiB, the same size as DefaultLimitMEMLOCK=50M. pam_limits
-# applies this hard cap to user@.service; 64 KiB left earlyoom unable to mlock.
-memlock = 51200
+				YbTrackAlteredTableId(defaultPartOid);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-memlock = 64
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14a19dae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ac3a442` are properly handled with clean fallback behavior.

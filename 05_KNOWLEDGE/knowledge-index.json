@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T23:38:27.660Z",
+  "last_updated": "2026-11-28T23:48:17.493Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27345,
+  "total_items": 27350,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237720,8 +237720,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "9af8d525",
-      "content_hash": "376672c2d136fb64563cc45207dd3bfecbc8166583dcd6ef145a404598f0ed5a",
+      "source_version": "a951c290",
+      "content_hash": "046768a37bae373b924452d9ce605692abe859ef5faa7a6a6e932c004c702051",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -237789,6 +237789,11 @@
           "number": 10999,
           "title": "[PLAT-22752] YBA: Earlyoom can't lock its memory on YBA-provisioned nodes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11175,
+          "title": "[#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a re",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237796,7 +237801,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T00:28:32.552Z",
+      "verified_at": "2026-11-28T23:48:09.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237838,10 +237843,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-content-information-intelligence-yugabyte-yugabyte-db-core-.md",
       "title": "Content & Information Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "0a3328bd",
-      "content_hash": "4ad95c963184ae8f3921f07bbbe6ab6e87c72f21b8fb58a1f4eca2b877b7604b",
+      "source_version": "a951c290",
+      "content_hash": "dd275403707cc27fba0431f5194fe4777a419ced5d1e5e2bc1106fe7d5a6d305",
       "domain_letter": "I",
-      "persisted_at": "2026-11-16T02:06:24.887Z"
+      "persisted_at": "2026-11-28T23:48:10.360Z"
     },
     "agent_contract-agent-contract-yugabyte-yugabyte-db-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-yugabyte-yugabyte-db-autonomous-specialist-persona",
@@ -237862,10 +237867,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "9af8d525",
-      "content_hash": "7734196abee1e8dc7235076e99c7d4856b81f2aaf89c726ec2e7cf017dd174b8",
+      "source_version": "a951c290",
+      "content_hash": "9dae46e58248dd7e95ed32c9c36c70dd4173dd0f8287d8caa670f8c8909cc0a9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T00:28:33.659Z"
+      "persisted_at": "2026-11-28T23:48:10.633Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -237911,9 +237916,9 @@
       "title": "Content & Information Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8281027f9450ca2bc7389eec23eba96ff69a5f8ef6e976426a14f0c14f337ec",
+      "content_hash": "0e45b1dc071ede5cddfe9cac7b607508c30aeea323f99df627f83f2b9ab97cc1",
       "domain_letter": "I",
-      "persisted_at": "2026-11-16T02:06:38.123Z"
+      "persisted_at": "2026-11-28T23:48:17.206Z"
     },
     "agent_contract-agent-contract-yugabyte-yugabyte-db-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-yugabyte-yugabyte-db-learnings-autonomous-specialist-persona",
@@ -237935,9 +237940,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "311724c3e7bff9d324ab1d8816bf66e2f27bca5447004213e94fb396e627a829",
+      "content_hash": "b03adddd07895b97ef6078aaff7c44a1a43b5bf12ab38d369226fce9261bcd39",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T00:28:41.386Z"
+      "persisted_at": "2026-11-28T23:48:17.493Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -251254,8 +251259,8 @@
       "slug": "nasiko-labs-nasiko",
       "platform": "github",
       "source_url": "https://github.com/Nasiko-Labs/nasiko",
-      "source_version": "1c8de458",
-      "content_hash": "12630ab1bea36f4eede3f6f1b14d0898b337f04c3367339a7385a17c5ed128de",
+      "source_version": "b831ab1c",
+      "content_hash": "46558590824ed8009827d10930f7536b42f7ddb5e5cb0f5219d27c6180cc3e03",
       "dossier_path": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "promoted_rules": [
@@ -251293,6 +251298,11 @@
           "number": 10959,
           "title": "open the Authenticator app page in one load, with a way back to Settings",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11174,
+          "title": "list the evals-review mock variant on the harnesses route too",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251300,7 +251310,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T20:09:51.734Z",
+      "verified_at": "2026-11-28T23:47:56.662Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251342,10 +251352,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "1c8de458",
-      "content_hash": "14d48adfe0bac13095c998b8b7e2ef0f869eb9173260008aeebe04ed668fc7ea",
+      "source_version": "b831ab1c",
+      "content_hash": "b65f5e130399c48740e6d3337180dc7b8c77693b40ee1b19502fa66dc5d5f0e7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T20:09:52.478Z"
+      "persisted_at": "2026-11-28T23:47:57.620Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko",
@@ -251354,10 +251364,10 @@
       "relative_path": "08_VERIFICATION/nasiko-labs-nasiko-verification-protocol-empirical-defect-shield-for-nasiko-labs.md",
       "title": "Verification Protocol: Empirical Defect Shield for Nasiko-Labs/nasiko",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "1c8de458",
-      "content_hash": "fb57b524ece2c5470fbdc47fb2148434527d3ba7a268246dd0eb1ba1fef785aa",
+      "source_version": "b831ab1c",
+      "content_hash": "faa17c501a68c63006bdeff9acaa4e5f673b858e2aac6aac7c01c2d43227d184",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T20:09:52.712Z"
+      "persisted_at": "2026-11-28T23:47:57.928Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -251367,9 +251377,9 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdeb5bacbdb3b6a0f0d756d93484a6e9d9d1b87f86ffddd76f227bc57d76c782",
+      "content_hash": "15a436271992381f918c5c45dff52e58189ce74f45fc00219f61154be74db6d6",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T20:10:08.828Z"
+      "persisted_at": "2026-11-28T23:48:14.856Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings",
@@ -251379,9 +251389,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nasiko-labs-nasiko-learnings",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "478181a395be880c67f026e6709e8ee8bfc3f78b9340b4d16e5ddeebbdf494fa",
+      "content_hash": "0cf182b65650bf5539ba50a8b4b79c561a621b282e27f37ebf5c1ef7b9f9e2bb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T20:10:09.052Z"
+      "persisted_at": "2026-11-28T23:48:15.132Z"
     },
     "rule-8612": {
       "learning_id": "rule-8612",
@@ -284848,7 +284858,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
       "source_version": "hf-xhtoken-spark-x2.6-4b-gguf",
-      "content_hash": "9047342dc4393d826bd52eb108fbceceeba6a34db8f17447f1682bad8fd59e8e",
+      "content_hash": "86ae1699c175d9570c2be95303aa1e7a7f3d06607c3a562c1d442a96a3015823",
       "dossier_path": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md",
       "promoted_rules": [],
@@ -284857,7 +284867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T09:54:14.759Z",
+      "verified_at": "2026-11-28T23:47:53.795Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284874,9 +284884,9 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
       "source_version": "hf-xhtoken-spark-x2.6-4b-gguf",
-      "content_hash": "87a1a65c6e7c418de6f3dbd1485b8283938ffcf668488581dfd45792f9c85669",
+      "content_hash": "716c90b0055aef12e2786b95c6de812cd2ee76b84988d4208001db6bfd8b5a46",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T09:54:15.247Z"
+      "persisted_at": "2026-11-28T23:47:54.481Z"
     },
     "rule-9035": {
       "learning_id": "rule-9035",
@@ -284948,9 +284958,9 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f64b8bfb7f6c66c084b71253aa657574b5ce1ee45fe01c12158ffee0922d825",
+      "content_hash": "df3dc970d08e4b9f0ddf089b5fbad2a16c9b3bca7858cae45873cba8bc28e3d9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T09:54:34.193Z"
+      "persisted_at": "2026-11-28T23:48:15.737Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
@@ -376134,6 +376144,70 @@
       "content_hash": "39def6b0bb83fe4e91683f0f75e2846a59f86a87f87fa56ca27e748d5447e288",
       "domain_letter": "K",
       "persisted_at": "2026-11-28T23:38:27.244Z"
+    },
+    "rule-11174": {
+      "learning_id": "rule-11174",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11174,
+      "title": "list the evals-review mock variant on the harnesses route too",
+      "source_url": "https://github.com/Nasiko-Labs/nasiko",
+      "source_version": "b831ab1c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T23:47:56.662Z"
+    },
+    "candidate_directive-list-the-evals-review-mock-variant-on-the-harnesses-route-too": {
+      "item_id": "candidate_directive-list-the-evals-review-mock-variant-on-the-harnesses-route-too",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-93Q1-list-the-evals-review-mock-variant-on-the-harnesses-route-too.md",
+      "title": "list the evals-review mock variant on the harnesses route too",
+      "repository": "Nasiko-Labs/nasiko",
+      "source_version": "b831ab1c",
+      "content_hash": "34ae6c8bf4dfb4cd5572acbbe87c61b9592035e06b1b34c08c6eaf668df8a9ee",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T23:47:57.344Z"
+    },
+    "rule-11175": {
+      "learning_id": "rule-11175",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11175,
+      "title": "[#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a re",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "a951c290",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T23:48:09.402Z"
+    },
+    "candidate_directive-39406-ysql-fix-schema-version-mismatch-after-rollback-to-savepoint-over-a-re": {
+      "item_id": "candidate_directive-39406-ysql-fix-schema-version-mismatch-after-rollback-to-savepoint-over-a-re",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9IU7-39406-ysql-fix-schema-version-mismatch-after-rollback-to-savepoint-over-a-re.md",
+      "title": "[#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a re",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1016d2f222536c4d9868c4fbab56a17efa401e90f64b1280aff0f99e2846d51e",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-28T23:48:16.933Z"
+    },
+    "candidate_directive-ui-list-the-evals-review-mock-variant-on-the-harnesses-route-too": {
+      "item_id": "candidate_directive-ui-list-the-evals-review-mock-variant-on-the-harnesses-route-too",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9H0I-ui-list-the-evals-review-mock-variant-on-the-harnesses-route-too.md",
+      "title": "ui): list the evals-review mock variant on the harnesses route too",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f6a89815a40b6c7a2112c3de13d94aaeb601907d41dbf56317b700f72d2a76e",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T23:48:14.569Z"
     }
   },
   "ai-builder-brain": {

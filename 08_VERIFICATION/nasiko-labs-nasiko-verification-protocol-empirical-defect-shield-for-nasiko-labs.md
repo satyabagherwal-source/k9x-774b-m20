@@ -4,22 +4,22 @@
 {
   "source_repository": "Nasiko-Labs/nasiko",
   "source_url": "https://github.com/Nasiko-Labs/nasiko",
-  "source_version": "1c8de458",
+  "source_version": "b831ab1c",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-27T20:09:52.266Z",
+  "timestamp": "2026-11-28T23:47:57.343Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nasiko-labs-nasiko",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `1c8de458`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-27T20:09:52.266Z`  
+> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `b831ab1c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-28T23:47:57.343Z`  
 > **Learning ID**: `learn-github-nasiko-labs-nasiko`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Nasiko-Labs/nasiko` (Commit: `1c8de458`)
+- **Target Repository**: `Nasiko-Labs/nasiko` (Commit: `b831ab1c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T20:09:50.753Z  
+> **Harvest Timestamp**: 2026-11-28T23:47:55.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Open Runtime for AI Agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 11924 stars
+- **Stars / Engagement**: 11922 stars
 
 ---
 
@@ -2241,11 +2241,13 @@ class _Operation:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #367** (2026-11-16): **Remove files the private tree deleted before the sync manifest existed**
-  *Symptoms*: ## Problem  `docker compose up -d` fails on a fresh clone of this repo:  ``` ERR_PNPM_PACKAGE_MANAGER_NO_IMPORTER Cannot install with "frozen-lockfile" because pnpm-lock.yaml has no `importers["shared/config"]` entry. ```  `ui/shared/config` and `ui/shared/contracts` were deleted upstream, along with 400+ other UI files, but they are still here. The published `ui/pnpm-lock.yaml` is generated from the upstream tree, so it has no entry for these packages, and pnpm refuses to install.  ## Why they were never removed  The sync's reconcile pass deletes only paths recorded in `.sync-manifest`. These files were published before the manifest existed, so their upstream deletions never reached this repo. Files deleted from now on are in the manifest and are removed automatically, so this is a one-time cleanup.  ## What this deletes (426 files)  - `ui/` (416): leftovers from the React UI refactor, including the two orphaned packages. `ui/shared/ui/src/styles/SHADCN-LICENSE.md` is kept: shadcn code is still vendored and its MIT notice must stay with it - `gateway/src/` (2): the removed gateway; not a workspace member - `server/tests/fixtures/spa/` (8): moved to `spa/tests/fixtures/spa/`, which is what `spa/src/lib.rs` embeds  `LICENSE`, `.sync-marker` and `.sync-manifest` exist only in this repo on purpose and are kept.  Every deleted file was first added by a replayed upstream commit. None came from a public PR.  ## Verification  With these files removed, the `ui` stage of `server/Docke
+- **Issue #384** (2026-11-28): **Feat/evals language support**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- greptile_summary -->  <h2><ruby><rp>Confidence Score: 0/5 · Fix the harvest checks, settings saves, Python setup, and collection-error handling before merging.</rp></ruby><a href="https://app.greptile.com/api/retrigger?id=122539516&amp;sig=aad25254cb1b052ce7c0a2733b84f891d0724d7923da70e963c072551193ff65"><picture><source media="(prefers-color-scheme: dark)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2"><source media="(prefers-color-scheme: light)" srcset="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2"><img alt="Retrigger" src="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2" align="right"></picture></a><a href="https://app.greptile.com/-/switch-tenant?tenant=nasiko&amp;next=%2FNasiko-Labs%2Fnasiko%2Fpull%2F384&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile"><picture><source media="(prefers-color-scheme: dark)" srcset="https://greptile-static-assets.s3
 
-- **Issue #366** (2026-11-23): **chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates**
-  *Symptoms*: Bumps the npm_and_yarn group with 2 updates in the /ui directory: [storybook](https://github.com/storybookjs/storybook/tree/HEAD/code/core) and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).  Updates `storybook` from 10.6.0 to 10.6.2 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/storybookjs/storybook/releases">storybook's releases</a>.</em></p> <blockquote> <h2>v10.6.2</h2> <h2>10.6.2</h2> <ul> <li>Angular-Vite: Require <code>@​analogjs/vite-plugin-angular</code> 2.7.3 or later - <a href="https://redirect.github.com/storybookjs/storybook/pull/36525">#36525</a>, thanks <a href="https://github.com/valentinpalkovic"><code>@​valentinpalkovic</code></a>!</li> <li>CLI: Fix hidden output of CLI commands on Yarn 1 - <a href="https://redirect.github.com/storybookjs/storybook/pull/36419">#36419</a>, thanks <a href="https://github.com/kasperpeulen"><code>@​kasperpeulen</code></a>!</li> <li>Preact: Support Preact 11 - <a href="https://redirect.github.com/storybookjs/storybook/pull/36526">#36526</a>, thanks <a href="https://github.com/ghengeveld"><code>@​ghengeveld</code></a>!</li> <li>Security: Patch GHSA-f2ph-cmg5-wxc8 and GHSA-px85-f4q5-jh77 - <a href="https://redirect.github.com/storybookjs/storybook/pull/36726">#36726</a>, thanks <a href="https://github.com/Sidnioulz"><code>@​Sidnioulz</code></a>!</li> <li>Typescript: Explicitly type enhanceArgTypes - <a href="https://redirect.github.com/storybookjs/storybook/pull/35664">#
+- **Issue #376** (2026-11-28): **Proposal: run artifact-graded computer-use tasks in self-hosted Evals**
+  *Symptoms*: ## Problem  A self-hosted team can use Nasiko to compare models on coding replay tasks. We also want to compare harnesses on desktop work where the result is a saved document, spreadsheet or image. A user should be able to define the task once, run it on the same starting fixture with different harnesses and routed models, and inspect both the artifact grade and the cost of the attempt.  ## Proposed scope for one opt-in feature PR  - **Evals** owns a versioned task definition, including the instruction, public input fixture, expected output and a trusted artifact check. A durable run records the task version, environment, harness, pinned model config and trial. Results show the task first, then individual attempts, stop reason, artifact grade, elapsed time, screenshots and router-attributed usage. - **Execution** uses a common screenshot and input interface for OpenCode and Codex. Local Docker provides a self-hosted default. A Render desktop adapter is optional. Each trial gets a clean fixture, with references available only to the offline grader. Save-required tasks are graded from the on-disk artifact after execution. - **Settings and Chat** are thin clients of the same feature. Settings configures and tests a desktop environment using secret references. Chat can draft a task or start an approved run and return its saved Evals link. A repeated request uses the existing job ID. - **Compatibility and accounting.** Reuse Nasiko's job lifecycle, router configs, eval-scoped cred
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2262,200 +2264,356 @@ class _Operation:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13e070bf` (2026-11-27)
-**Commit Message**: Merge pull request #1243 from Nasiko-Labs/aditi/security-page-single-load
+### Incident Patch 1: `87395418` (2026-11-28)
+**Commit Message**: Merge pull request #1253 from Nasiko-Labs/fix/evals-review-screened-tasks
 
-fix(mt-ui): open the Authenticator app page in one load, with a way back to Settings
+fix(evals): let a person approve a task the reviewer models rejected
 [synced-from-private]
 
 
 
 ---
 
-### Incident Patch 2: `1d9c69aa` (2026-11-27)
-**Commit Message**: fix(mt-ui): open the Authenticator app page in one load, with a way back to Settings
+### Incident Patch 2: `745140a7` (2026-11-28)
+**Commit Message**: fix(ui): list the evals-review mock variant on the harnesses route too
 
-The Settings row was an in-app link, so /security rendered in the app's document and then
-reloaded itself into the clean one the server serves with the strict policy. The row is now a
-full page load (a new optional reloadDocument on personalSettingsLinks), so the page loads once.
-The reload on mount stays for other in-app arrivals.
-
-The page's link back now reads "Back to Settings" and goes to /settings.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-[synced-from-private]
-
-**File**: `ui/shared/app-core/src/edition/edition.ts` (modified, +12/-0)
-```diff
-@@ -134,6 +134,11 @@ export interface PersonalSettingsLink {
-    * group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
-    */
-   group?: 'workspace' | 'security'
-+  /**
-+   * The link is a full page load, not an in-app move: for a page the server serves as its own document (MT:
-+   * `/security`, which has a stricter Content-Security-Policy than the app's).
-+   */
-+  reloadDocument?: boolean
-   /** The layer's own check that the page exists on this server; the link is listed once it answers true. */
-   available?: (userId: string) => SlotQuery<boolean>
- }
-@@ -494,6 +499,13 @@ export interface StarterPack<T = unknown> {
-   query: SlotQuery<T>
-   /** `data` is undefined when the read failed: the layer decides what that means. */
-   offered: (data: T | undefined) => boolean
-+  /** A note at the top of the tab, such as what the plan includes for these agents; none without it. */
-+  note?: string
-+  /**
-+   * Where the pack is offered, what the Deploy page's model-key notice says in place of its own line, such as what the
-+   * plan includes for the agents a user deploys; without it the notice keeps its line.
-+   */
-+  deployNote?: string
- }
- 
- export const starterPack = <T>(s: StarterPack<T>) => s as unknown as StarterPack
-```
-
-**File**: `ui/shared/features/src/settings/SettingsLayout.tsx` (modified, +4/-1)
-```diff
-@@ -47,6 +47,7 @@ interface Row {
-   // core's — same widening `LayerNavItem` uses for the app sidebar (edition.ts).
-   to: string
-   section?: string
-+  reloadDocument?: boolean
- }
- 
- /** `rows` with each layer section inserted after the row it names (or appended). */
-@@ -89,7 +90,7 @@ export function SettingsLayout({
-   const linkRows = (g: 'workspace' | 'security') =>
-     links
-       .filter((l) => (l.group ?? 'security') === g)
--      .map((l): Row => ({ key: l.key, label: l.label, to: l.to }))
-+      .map((l): Row => ({ key: l.key, label: l.label, to: l.to, reloadDocument: l.reloadDocument }))
-   // A layer's section with its own `available` check is listed once that answers true (EE: Memory recall, absent
-   // while memory is off). Asked only for an admin, who alone sees the sections.
-   const sectionChecks = useQueries({
-@@ -169,6 +170,7 @@ export function SettingsLayout({
-     search: r.to === '/settings' ? { section: r.section } : undefined,
-     // Sections of the workspace page replace each other; a move between pages is pushed.
-     replace: r.to === '/settings' && !onSubPage,
-+    reloadDocument: r.reloadDocument,
-     'aria-current': current === r.key ? ('page' as const) : undefined,
-   })
-   const nav = (framed = false, onNavigate?: () => void) => (
-@@ -240,6 +242,7 @@ interface NavProps {
-     to: Row['to']
-     search: { section?: string } | undefined
-     replace: boolean
-+    reloadDocument: boolean | undefined
-     'aria-current': 'page' | undefined
-   }
-   /** Closes the sheet after a pick. */
-```
-
----
-
-### Incident Patch 3: `1ed6087f` (2026-11-27)
-**Commit Message**: fix(github): close the consent window after connecting instead of a 404
-
-The OAuth callback redirected to /agents.html?view=import, a page of the
-removed vanilla-JS UI, so connecting GitHub from Evals or Deploy left the
-popup (or the tab opened when popups are blocked) on a 404. Answer a
-small page that closes itself, or says it is done and links back; the
-page that started the connect keeps polling and updates in place.
+7d328d345 added `evals-review` to the mock variants but not to
+`HARNESS_MOCK_VARIANTS`, which a test keeps equal to them.
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 [synced-from-private]
 
-**File**: `server/src/github.rs` (modified, +50/-4)
+**File**: `ui/shared/features/src/harnesses/search.ts` (modified, +1/-0)
 ```diff
-@@ -252,7 +252,8 @@ async fn github_token(State(state): State<AppState>, claims: Claims) -> impl Int
- /// GitHub redirects the browser here after the user grants access.
- /// Verifies the HMAC-signed state (extracts `user_id` without needing
- /// the auth header), exchanges the code, encrypts the token, and upserts
--/// it into `user_identities`.  Redirects to the import-agent view on success.
-+/// it into `user_identities`.  On success, answers a page that closes the
-+/// consent window (`connected_page`).
- #[derive(Deserialize)]
- struct CallbackQuery {
-     code: String,
-@@ -370,9 +371,7 @@ async fn github_callback(
-     .execute(&state.db)
-     .await
-     {
--        Ok(r) if r.rows_affected() > 0 => {
--            Redirect::temporary("/agents.html?view=import&github_connected=true").into_response()
--        }
-+        Ok(r) if r.rows_affected() > 0 => connected_page(),
-         Ok(_) => {
-             warn!(
-                 user_id = %user_id,
-@@ -971,10 +970,57 @@ async fn github_clone(
-         .into_response()
+@@ -53,6 +53,7 @@ export const HARNESS_MOCK_VARIANTS = [
+   'flows-absent',
+   'evals-absent',
+   'evals-github-off',
++  'evals-review',
+   'hub-not-visible',
+   'hub-gate-error',
+   'hub-deleted',
+```
+
+---
+
+### Incident Patch 3: `5796468f` (2026-11-28)
+**Commit Message**: fix(evals): let a person approve a task the reviewer models rejected
+
+A person's verdict overrides the models', but the review route only took
+tasks still waiting for a person, so a task the gate kept and a reviewer
+rejected could never be approved, from the UI or the API.
+
+Any task the gate found reproducible is now reviewable. The task view
+carries `reviewable`, and the Evals page offers Approve on such a
+rejected task.
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+[synced-from-private]
+
+**File**: `docs/EVALS.md` (modified, +2/-2)
+```diff
+@@ -22,7 +22,7 @@ own machine, for repositories that are not on GitHub (see the end of this page).
+ | Dataset | You pick sessions. For each, the server lists the commits made during it (and up to two hours after) on every branch it worked on and the default branch, through your connected GitHub account, and links the session to the commit (or unbroken run of commits) that is its work. A long session whose matching commits are not one short run gives one task per commit, each from the request that led to it. The commit is split into the fix (gold patch) and its tests (test patch), Rust inline `#[cfg(test)]` modules included. A commit that changes no test, or only shared test helpers (`tests/common/mod.rs`), gives no task (`no_tests`): nothing could show the work was done. |
+ | Rewrite (P1) | A model rewrites the session's request as an issue. |
+ | Build and gate | The server builds an image per task (the repository at the commit before the fix, as a fresh one-commit repository, with opencode at the OpenCode harness image's version) and runs the tests several times: old code, old code + new tests, fix + new tests. This fills `FAIL_TO_PASS` and `PASS_TO_PASS` and drops flaky tests. Only the packages the task changes are built, and only the integration tests it changes when they are all one package's; a task no Cargo package owns is rejected rather than built as the whole workspace. |
+-| Screen (P3) | Reviewer models judge each task the way SWE-bench Verified did: is the request clear, would the tests accept any correct fix, how long would it take. A task is kept only if every score is 0 or 1 and nothing is flagged; a task no reviewer could judge waits for a person (Approve or Reject beside it on the Evals page, or `nasiko eval review`). |
++| Screen (P3) | Reviewer models judge each task the way SWE-bench Verified did: is the request clear, would the tests accept any correct fix, how long would it take. A task is kept only if every score is 0 or 1 and nothing is flagged; a task no reviewer could judge waits for a person (Approve or Reject beside it on the Evals page, or `nasiko eval review`). A person's verdict overrides the models', so a task the reviewers rejected after the gate kept it can still be approved (Approve beside it). |
+ | Run | You pick verified tasks and models. Each model is one of your LLM configs. A preflight call per model must come back priced. Then opencode replays every task per model in the task image, and each attempt is graded in a fresh container with no network: resolved only if every `FAIL_TO_PASS` and `PASS_TO_PASS` test passes (SWE-bench's rule). |
+ | Report | Resolved rate, match rate, cost, saving against the original sessions (and against the original model re-run, when you picked it), results by difficulty, and why attempts failed, each rate with a 95% range. Saved with the run. |
+ 
+@@ -95,7 +95,7 @@ screened the tasks still runs, and its scores are marked optimistic.
+ | `GET /api/evals/harnesses/{id}/sessions` | Its newest sessions, each eligible or with the reason it is not |
+ | `POST /api/evals/datasets` `{harness, session_ids, rewriter_id?, reviewer_ids?, gate_runs?}` | `202`, the dataset, harvesting |
+ | `GET /api/evals/datasets[/{id}]` | Your datasets; one with its tasks, the outcome per session and the models you can test |
+-| `GET /api/evals/tasks/{id}`, `POST /api/evals/tasks/{id}/review` | A task in full; a person's verdict |
++| `GET /api/evals/tasks/{id}`, `POST /api/evals/tasks/{id}/review` | A task in full; a person's verdict, on any task the gate found reproducible (`reviewable`) |
+ | `GET/PUT /api/evals/specs/{owner}/{repo}` | The repository's build and test settings, proposed on first use |
+ | `POST /api/evals/datasets/{id}/runs` `{task_ids, model_ids, attempts?}` | `202`, the run, queued |
+ | `GET /api/evals/runs[/{id}]` | Your runs; one with a result per attempt (score, resolved, cost, time, failure) and its report |
+```
+
+**File**: `server/src/evals/api.rs` (modified, +7/-3)
+```diff
+@@ -420,6 +420,9 @@ pub struct TaskView {
+     pub fail_to_pass: usize,
+     pub pass_to_pass: usize,
+     pub reject_reason: Option<String>,
++    /// Whether a person may approve or reject it (`POST /api/evals/tasks/{id}/review`): the gate
++    /// found it reproducible, whatever the reviewer models decided.
++    pub reviewable: bool,
+     pub original: OriginalView,
  }
  
-+/// Closes the window the connect flow opened. The page that started it (Deploy's GitHub tab,
-+/// Evals) stays where it was and polls `/api/github/user` until the connection shows up.
-+const CONNECTED_SCRIPT: &str = "window.close();";
-+
-+/// What the browser sees once GitHub is connected: the consent ran in a popup or a new tab,
-+/// so close it, or, where the browser refuses to (a tab it did not open by script), say so.
-+fn connected_page() -> axum::response::Response {
-+    let hash = base64::engine::general_purpose::STANDARD.encode(Sha256::digest(CONNECTED_SCRIPT));
-+    let csp = format!("default-src 'none'; script-src 'sha256-{hash}'; style-src 'unsafe-inline'");
-+    let body = format!(
-+        "<!doctype html><html><head><meta charset=\"utf-8\"><title>GitHub connected</title></head>\
-+         <body style=\"font-family:system-ui,sans-serif;margin:3rem;text-align:center\">\
-+         <p>GitHub is connected. You can close this tab and go back to Nasiko.</p>\
-+         <p><a href=\"/\">Open Nasiko</a></p>\
-+         <script>{CONNECTED_SCRIPT}</script></body></html>"
-+    );
-+    (
-+        [
-+            (header::CONTENT_TYPE, "text/html; charset=utf-8".to_string()),
-+            (header::CONTENT_SECURITY_POLICY, csp),
-+            (header::CACHE_CONTROL, "no-store".to_string()),
-+        ],
-+        body,
-+    )
-+        .into_response()
+@@ -502,6 +505,7 @@ async fn task_view(state: &AppState, row: &TaskRow) -> TaskView {
+         fail_to_pass: task.fail_to_pass.len(),
+         pass_to_pass: task.pass_to_pass.len(),
+         reject_reason: task.x_nasiko.reject_reason.clone(),
++        reviewable: super::review::reviewable(row),
+         original: OriginalView {
+             model: task.x_nasiko.orig.model.clone(),
+             cost_usd: super::attempt::original_cost_of(state, source).await,
+@@ -663,7 +667,7 @@ pub struct ReviewBody {
+     responses((status = 200, description = "The task, decided again"),
+               (status = 400, description = "`invalid_review`"),
+               (status = 404, description = "`not_found`"),
+-              (status = 409, description = "`not_reviewable`: only reproducible tasks are reviewed")))]
++              (status = 409, description = "`not_reviewable`: only tasks the gate found reproducible are reviewed")))]
+ pub async fn review_task(
+     State(state): State<AppState>,
+     claims: Claims,
+@@ -673,11 +677,11 @@ pub async fn review_task(
+     let result: ApiResult<Response> = async {
+         let user_id = user(&claims)?;
+         let row = users_task(&state, user_id, id).await?;
+-        if row.instance.0.x_nasiko.status != TaskStatus::Reproducible {
++        if !super::review::reviewable(&row) {
+             return Err(ApiError(
+                 StatusCode::CONFLICT,
+                 "not_reviewable",
+-                "only a reproducible task is reviewed",
++                "only a task the gate found reproducible is reviewed",
+             ));
+         }
+         if body.clarity > 3 || body.test_validity > 3 {
+```
+
+**File**: `server/src/evals/review.rs` (modified, +44/-0)
+```diff
+@@ -6,6 +6,7 @@ use anyhow::{Context, Result};
+ use nasiko_evals::prompt::{self, ChatPrompt, Distilled, ScreenVerdict};
+ use nasiko_evals::screen::{self, ScreenDecision};
+ use nasiko_evals::{TaskInstance, TaskStatus};
++use serde_json::Value;
+ use uuid::Uuid;
+ 
+ use super::jobs::{Job, JobKind};
+@@ -18,6 +19,23 @@ pub fn human_reviewer(username: &str) -> String {
+     format!("human:{username}")
+ }
+ 
++/// Whether a person may give the task a verdict: any task the gate proved reproducible, the ones
++/// the reviewer models kept or rejected included, since a person's verdict overrides theirs.
++pub fn reviewable(row: &TaskRow) -> bool {
++    match row.instance.0.x_nasiko.status {
++        TaskStatus::Reproducible | TaskStatus::Verified => true,
++        TaskStatus::Rejected => passed_gate(row.gate.as_ref().map(|g| &g.0)),
++        TaskStatus::Candidate => false,
++    }
 +}
 +
- #[cfg(test)]
- mod tests {
-     use super::*;
- 
-+    #[tokio::test]
-+    async fn connected_page_closes_itself_under_its_own_policy() {
-+        let response = connected_page();
-+        assert_eq!(response.status(), StatusCode::OK);
-+        let csp = response.headers()[header::CONTENT_SECURITY_POLICY]
-+            .to_str()
-+            .unwrap()
-+            .to_string();
-+        let body = axum::body::to_bytes(response.into_body(), usize::MAX)
-+            .await
-+            .unwrap();
-+        let body = String::from_utf8(body.to_vec()).unwrap();
-+        assert!(body.contains(&format!("<script>{CONNECTED_SCRIPT}</script>")));
-+        // The hash the policy allows is the hash of the script the page runs.
-+        let hash =
-+            base64::engine::general_purpose::STANDARD.encode(Sha256::digest(CONNECTED_SCRIPT));
-+        assert!(csp.contains(&format!("'sha256-{hash}'")), "{csp}");
-+        assert!(!body.contains("agents.html"));
++/// Whether the saved gate result (`{"verdict": GateVerdict, "runs": …}`) is reproducible.
++fn passed_gate(gate: Option<&Value>) -> bool {
++    gate.and_then(|g| g.pointer("/verdict/verdict"))
++        .and_then(Value::as_str)
++        == Some("reproducible")
++}
++
+ /// The reviewer name a model's verdict is recorded under: its LLM config.
+ pub fn config_reviewer(config_id: Uuid) -> String {
+     format!("config:{config_id}")
+@@ -176,3 +194,29 @@ async fn ask<T, E: std::error::Error + Send + Sync + 'static>(
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use nasiko_evals::gate::{GateRejection, GateVerdict, TestLists};
++    use serde_json::json;
++
++    fn saved(verdict: GateVerdict) -> Value {
++        json!({"verdict": verdict, "runs": []})
 +    }
 +
-     /// Requires a live Redis (see module-level test infra requirements in
-     /// oss/server/tests/*). Verifies the OAuth `state` single-use marker
-     /// (SEC fix #5): a fresh state may be consumed exactly once, and a second
++    #[test]
++    fn only_a_gate_that_found_the_task_reproducible_counts_as_passed() {
++        let lists = TestLists {
++            fail_to_pass: vec!["t".into()],
++            pass_to_pass: vec![],
++            flaky: vec![],
++        };
++        assert!(passed_gate(Some(&saved(GateVerdict::Reproducible(lists)))));
++        let rejected = GateVerdict::Rejected {
++            reason: GateRejection::NoFailToPass,
++        };
++        assert!(!passed_gate(Some(&saved(rejected))));
++        assert!(!passed_gate(None));
++    }
++}
+```
+
+**File**: `server/tests/eval_api.rs` (modified, +28/-1)
+```diff
+@@ -629,7 +629,7 @@ async fn a_run_is_queued_shown_cancelled_and_deleted_by_its_owner_only() {
+ 
+ #[tokio::test]
+ #[serial]
+-async fn a_person_decides_a_task_no_reviewer_could() {
++async fn a_person_decides_any_task_the_gate_found_reproducible() {
+     let server = start(true).await;
+     let db = &server.db;
+     let dev = seed_user(db, "dev").await;
+@@ -647,6 +647,20 @@ async fn a_person_decides_a_task_no_reviewer_could() {
+     assert_eq!(body["data"]["status"], "verified");
+     assert_eq!(body["data"]["difficulty"], "15 min - 1 hour");
+ 
++    // A rejected task the gate found reproducible stays reviewable, so it can be approved
++    // again (the same holds for one the reviewer models rejected).
++    sqlx::query("UPDATE eval_tasks SET gate = $2 WHERE id = $1")
++        .bind(task)
++        .bind(json!({"verdict": {"verdict": "reproducible"}, "runs": []}))
++        .execute(db)
++        .await
++        .unwrap();
++    let rejected = json!({"clarity": 0, "test_validity": 0, "effort": "<15 min fix",
++                          "other_problems": ["rejected by a person"]});
++    let (status, body) = call(&server, dev, reqwest::Method::POST, &review, Some(rejected)).await;
++    assert_eq!(status, 200, "{body}");
++    assert_eq!(body["data"]["status"], "rejected");
++    assert_eq!(body["data"]["reviewable"], true);
+     let (status, body) = call(
+         &server,
+         dev,
+@@ -655,6 +669,19 @@ async fn a_person_decides_a_task_no_reviewer_could() {
+         Some(json!({"clarity": 0, "test_validity": 0, "effort": "<15 min fix"})),
+     )
+     .await;
++    assert_eq!(status, 200, "{body}");
++    assert_eq!(body["data"]["status"], "verified");
++
++    // A task the gate rejected has nothing a person could keep.
++    let (_, gated) = ready_dataset(db, dev, "rejected").await;
++    let (status, body) = call(
++        &server,
++        dev,
++        reqwest::Method::POST,
++        &format!("/api/evals/tasks/{gated}/review"),
++        Some(json!({"clarity": 0, "test_validity": 0, "effort": "<15 min fix"})),
++    )
++    .await;
+     assert_eq!(
+         (status, body["code"].as_str()),
+         (409, Some("not_reviewable"))
+```
+
+**File**: `ui/shared/features/src/evals/EvalsPage.test.tsx` (modified, +22/-0)
+```diff
+@@ -95,6 +95,28 @@ describe('Evals (docs/superpowers/specs/2026-11-23-evals-design.md)', () => {
+     expect(within(dataset).queryByRole('button', { name: `Approve ${title}` })).toBeNull()
+   })
+ 
++  it('a person can still approve a task the reviewers rejected, and it can run', async () => {
++    configureMocks({ variant: 'evals-review' })
++    renderApp('/evals')
++    const open = usable(await sessionBoxes()).slice(0, 3)
++    for (const box of open) await userEvent.click(box)
++    await userEvent.click(screen.getByRole('button', { name: copy.generate(open.length) }))
++
++    const dataset = await screen.findByRole('region', { name: copy.steps.dataset }, T)
++    const reject = (await within(dataset).findAllByRole('button', { name: /^Reject / }, T))[0]!
++    const title = reject.getAttribute('aria-label')!.replace(/^Reject /, '')
++    const box = within(dataset).getByRole('checkbox', { name: new RegExp(`^${title}`) })
++    await userEvent.click(reject)
++    // Rejected: still not runnable, but Approve stays offered (and Reject is gone).
++    await waitFor(
++      () => expect(within(dataset).queryByRole('button', { name: `Reject ${title}` })).toBeNull(),
++      T,
++    )
++    expect(box).toHaveAttribute('data-disabled')
++    await userEvent.click(within(dataset).getByRole('button', { name: `Approve ${title}` }))
++    await waitFor(() => expect(box).not.toHaveAttribute('data-disabled'), T)
++  })
++
+   it('asks to connect GitHub when it is not, and offers no session', async () => {
+     configureMocks({ variant: 'evals-github-off' })
+     renderApp('/evals')
+```
+
+**File**: `ui/shared/features/src/evals/EvalsPage.tsx` (modified, +13/-10)
+```diff
+@@ -58,6 +58,7 @@ import {
+ import { copy } from './copy'
+ import {
+   building,
++  canApprove,
+   comparison,
+   defaultPicks,
+   needsReview,
+@@ -685,7 +686,7 @@ function DatasetStep({
+                   disabled={!runnable}
+                   onChange={(on) => setPicks((p) => ({ ...p, tasks: toggle(p.tasks, t.id, on) }))}
+                   actions={
+-                    needsReview(t) ? (
++                    canApprove(t) ? (
+                       <span className="flex shrink-0 gap-1">
+                         <Button
+                           size="sm"
+@@ -696,15 +697,17 @@ function DatasetStep({
+                         >
+                           {copy.dataset.approveShort}
+                         </Button>
+-                        <Button
+-                          size="sm"
+-                          variant="ghost"
+-                          disabled={reviewing}
+-                          aria-label={copy.dataset.reject(t.title)}
+-                          onClick={() => review.mutate({ taskId: t.id, approve: false })}
+-                        >
+-                          {copy.dataset.rejectShort}
+-                        </Button>
++                        {needsReview(t) ? (
++                          <Button
++                            size="sm"
++                            variant="ghost"
++                            disabled={reviewing}
++                            aria-label={copy.dataset.reject(t.title)}
++                            onClick={() => review.mutate({ taskId: t.id, approve: false })}
++                          >
++                            {copy.dataset.rejectShort}
++                          </Button>
++                        ) : null}
+                       </span>
+                     ) : null
+                   }
+```
+
+**File**: `ui/shared/features/src/evals/copy.ts` (modified, +1/-1)
+```diff
+@@ -86,7 +86,7 @@ export const copy = {
+       'None of these sessions could be linked to a single commit, so there is nothing to run.',
+     tasks: 'Tasks',
+     tasksHint:
+-      'Each task is a request from a session, its real fix and the tests that prove it. Only verified tasks run; approve the ones that need review.',
++      'Each task is a request from a session, its real fix and the tests that prove it. Only verified tasks run; approve the ones that need review, or one the reviewers rejected that you would keep.',
+     approveShort: 'Approve',
+     rejectShort: 'Reject',
+     approve: (task: string) => `Approve ${task}`,
+```
+
+**File**: `ui/shared/features/src/evals/logic.ts` (modified, +4/-0)
+```diff
+@@ -95,6 +95,10 @@ export const runnable = (tasks: readonly EvalTask[]) => tasks.filter((t) => t.st
+ /** The gate kept the task and no reviewer model judged it: a person approves or rejects it. */
+ export const needsReview = (t: EvalTask) => t.status === 'reproducible' && t.stage === 'review'
+ 
++/** A person can approve a task waiting for review, and one the reviewers rejected after the gate kept it. */
++export const canApprove = (t: EvalTask) =>
++  needsReview(t) || (t.status === 'rejected' && t.reviewable === true)
++
+ /** What a dataset starts with ticked: every runnable task, and the models the sessions used. */
+ export function defaultPicks(dataset: EvalDataset): { tasks: string[]; models: string[] } {
+   return {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #384** (closed): Feat/evals language support (@pratyushjaiswal0806-dot)
 - **PR #367** (2026-11-16): Remove files the private tree deleted before the sync manifest existed (@nasiko-neeraj)
 - **PR #366** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #365** (closed): Remove duplicate GitHub badges (@shrawansaproo01)
 - **PR #356** (closed): fix(llm-router): stop dropping tool_choice "none" and related tool controls (@Prudhvi-Raj1806)
 - **PR #355** (closed): Bump the npm_and_yarn group across 1 directory with 3 updates (@dependabot[bot])
-- **PR #344** (closed): feat: add reproducible compaction and routing benchmarks (@AbhiramMandala)
 
 ---
 
@@ -2475,32 +2633,21 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mt-ui): open the Authenticator app page in one load, with a way back to Settings
+## X. ui): list the evals-review mock variant on the harnesses route too
 
 **RULE**:
-When implementing operations in `ui/shared/app-core/src/edition/edition.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/shared/features/src/harnesses/search.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d9c69aa`: mt-ui): open the Authenticator app page in one load, with a way back to Settings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `745140a7`: ui): list the evals-review mock variant on the harnesses route too. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/shared/app-core/src/edition/edition.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/shared/features/src/harnesses/search.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  /**
-   * The link is a full page load, not an in-app move: for a page the server serves as its own document (MT:
-   * `/security`, which has a stricter Content-Security-Policy than the app's).
-   */
-  reloadDocument?: boolean
-  /** A note at the top of the tab, such as what the plan includes for these agents; none without it. */
-  note?: string
-  /**
-   * Where the pack is offered, what the Deploy page's model-key notice says in place of its own line, such as what the
-   * plan includes for the agents a user deploys; without it the notice keeps its line.
-   */
-  deployNote?: string
+  'evals-review',
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2510,7 +2657,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d9c69aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `745140a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

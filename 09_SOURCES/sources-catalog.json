@@ -4293,10 +4293,10 @@
     "repository": "Nasiko-Labs/nasiko",
     "platform": "github",
     "sourceUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "sourceVersion": "1c8de458",
+    "sourceVersion": "b831ab1c",
     "license": "NOASSERTION",
-    "contentHash": "12630ab1bea36f4eede3f6f1b14d0898b337f04c3367339a7385a17c5ed128de",
-    "lastHarvestedAt": "2026-11-27T20:09:52.017Z",
+    "contentHash": "46558590824ed8009827d10930f7536b42f7ddb5e5cb0f5219d27c6180cc3e03",
+    "lastHarvestedAt": "2026-11-28T23:47:56.991Z",
     "learningId": "learn-github-nasiko-labs-nasiko"
   },
   "berty-berty": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "9af8d525",
+    "sourceVersion": "a951c290",
     "license": "NOASSERTION",
-    "contentHash": "376672c2d136fb64563cc45207dd3bfecbc8166583dcd6ef145a404598f0ed5a",
-    "lastHarvestedAt": "2026-11-28T00:28:32.897Z",
+    "contentHash": "046768a37bae373b924452d9ce605692abe859ef5faa7a6a6e932c004c702051",
+    "lastHarvestedAt": "2026-11-28T23:48:09.729Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -10815,8 +10815,8 @@
     "sourceUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
     "sourceVersion": "hf-xhtoken-spark-x2.6-4b-gguf",
     "license": "Open-Source",
-    "contentHash": "9047342dc4393d826bd52eb108fbceceeba6a34db8f17447f1682bad8fd59e8e",
-    "lastHarvestedAt": "2026-11-25T09:54:15.013Z",
+    "contentHash": "86ae1699c175d9570c2be95303aa1e7a7f3d06607c3a562c1d442a96a3015823",
+    "lastHarvestedAt": "2026-11-28T23:47:54.147Z",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf"
   },
   "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb": {

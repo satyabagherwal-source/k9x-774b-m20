@@ -14186,3 +14186,6 @@
 | `CYCLE-20261128-WF72` | `2026-11-28T23:38:05.678Z` | `AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md` | Yes (`c6c79cfc...`) |
 | `CYCLE-20261128-WKT1` | `2026-11-28T23:38:12.949Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11172` | Yes (`9239dade...`) |
 | `CYCLE-20261128-WRDK` | `2026-11-28T23:38:21.464Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11173` | Yes (`81fc1d48...`) |
+| `CYCLE-20261128-919A` | `2026-11-28T23:47:54.142Z` | `XHToken/Spark-X2.6-4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md` | Yes (`86ae1699...`) |
+| `CYCLE-20261128-93GA` | `2026-11-28T23:47:56.986Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11174` | Yes (`46558590...`) |
+| `CYCLE-20261128-9DA4` | `2026-11-28T23:48:09.724Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11175` | Yes (`046768a3...`) |

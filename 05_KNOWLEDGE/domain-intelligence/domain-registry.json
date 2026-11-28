@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T23:38:27.450Z",
+  "last_updated": "2026-11-28T23:48:17.206Z",
   "total_records": 2939,
   "domains": {
     "A": {
@@ -17830,8 +17830,8 @@
       "title": "Content & Information Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-content-information-intelligence-yugabyte-yugabyte-db-core-.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "4ad95c963184ae8f3921f07bbbe6ab6e87c72f21b8fb58a1f4eca2b877b7604b",
-      "created_at": "2026-11-16T02:06:24.887Z"
+      "content_hash": "dd275403707cc27fba0431f5194fe4777a419ced5d1e5e2bc1106fe7d5a6d305",
+      "created_at": "2026-11-28T23:48:10.360Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -17899,8 +17899,8 @@
       "title": "Content & Information Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-learnings-content-information-intelligence-yugabyte-yugabyt.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "c8281027f9450ca2bc7389eec23eba96ff69a5f8ef6e976426a14f0c14f337ec",
-      "created_at": "2026-11-16T02:06:38.123Z"
+      "content_hash": "0e45b1dc071ede5cddfe9cac7b607508c30aeea323f99df627f83f2b9ab97cc1",
+      "created_at": "2026-11-28T23:48:17.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-embeddinggemma-2-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-embeddinggemma-2-gguf-core-invariants",
@@ -21917,8 +21917,8 @@
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "repository": "Nasiko-Labs/nasiko",
-      "content_hash": "14d48adfe0bac13095c998b8b7e2ef0f869eb9173260008aeebe04ed668fc7ea",
-      "created_at": "2026-11-27T20:09:52.478Z"
+      "content_hash": "b65f5e130399c48740e6d3337180dc7b8c77693b40ee1b19502fa66dc5d5f0e7",
+      "created_at": "2026-11-28T23:47:57.620Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -21926,8 +21926,8 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-learnings-architecture-intelligence-nasiko-labs-nasiko-learni.md",
       "repository": "nasiko-labs-nasiko-learnings",
-      "content_hash": "fdeb5bacbdb3b6a0f0d756d93484a6e9d9d1b87f86ffddd76f227bc57d76c782",
-      "created_at": "2026-11-27T20:10:08.828Z"
+      "content_hash": "15a436271992381f918c5c45dff52e58189ce74f45fc00219f61154be74db6d6",
+      "created_at": "2026-11-28T23:48:14.856Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants",
@@ -29427,8 +29427,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-research-knowledge-intelligence-xhtoken-spark-x2-6.md",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "content_hash": "87a1a65c6e7c418de6f3dbd1485b8283938ffcf668488581dfd45792f9c85669",
-      "created_at": "2026-11-25T09:54:15.247Z"
+      "content_hash": "716c90b0055aef12e2786b95c6de812cd2ee76b84988d4208001db6bfd8b5a46",
+      "created_at": "2026-11-28T23:47:54.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar",
@@ -29454,8 +29454,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-learnings-research-knowledge-intelligence-hf-xhtok.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
-      "content_hash": "0f64b8bfb7f6c66c084b71253aa657574b5ce1ee45fe01c12158ffee0922d825",
-      "created_at": "2026-11-25T09:54:34.193Z"
+      "content_hash": "df3dc970d08e4b9f0ddf089b5fbad2a16c9b3bca7858cae45873cba8bc28e3d9",
+      "created_at": "2026-11-28T23:48:15.737Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv",
