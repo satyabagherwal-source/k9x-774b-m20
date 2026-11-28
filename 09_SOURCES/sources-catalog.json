@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "9d1c0fc3",
+    "sourceVersion": "59703441",
     "license": "MIT",
-    "contentHash": "818fa7fedad4054a88e335d2529422ba092975653d752bb7aea87840a960a79e",
-    "lastHarvestedAt": "2026-11-27T17:41:49.345Z",
+    "contentHash": "5bc595509d0f9c3f3acc93b67364450d07c2570ebc4ae0158941d66d980dbb05",
+    "lastHarvestedAt": "2026-11-28T21:08:28.254Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
@@ -10495,8 +10495,8 @@
     "sourceUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B",
     "sourceVersion": "hf-xhtoken-spark-x2.6-4b",
     "license": "Open-Source",
-    "contentHash": "453b11a8f8dc37797803bb305fa1dc18bfbefc255425965f29de46c040a17181",
-    "lastHarvestedAt": "2026-11-25T06:56:10.579Z",
+    "contentHash": "1bf62bf919257ffaf8c3ca0edf94e6e376433097a86772a19709d0e00364c56a",
+    "lastHarvestedAt": "2026-11-28T21:08:26.075Z",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b"
   },
   "hf-internscience-sage-a1.5": {

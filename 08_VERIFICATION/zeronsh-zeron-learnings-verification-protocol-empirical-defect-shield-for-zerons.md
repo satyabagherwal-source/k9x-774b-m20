@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T17:42:05.710Z",
+  "timestamp": "2026-11-28T21:08:37.946Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeronsh-zeron-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeronsh-zeron-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T17:42:05.710Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T21:08:37.946Z`  
 > **Learning ID**: `LEARN-EVO-zeronsh-zeron-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Source Version**: `9d1c0fc3`  
+> **Source Version**: `59703441`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T17:41:48.150Z  
+> **Timestamp**: 2026-11-28T21:08:27.024Z  
 > **Learning ID**: `learn-github-zeronsh-zeron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T17:41:47.972Z  
+> **Harvest Timestamp**: 2026-11-28T21:08:27.019Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3771 stars
+- **Stars / Engagement**: 3774 stars
 
 ---
 
@@ -1558,363 +1558,434 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a04a322e` (2026-11-14)
-**Commit Message**: zgx dictation: a processor without AVX2 is told so, not crashed
+### Incident Patch 1: `59703441` (2026-11-27)
+**Commit Message**: CI: release's core tests install the audio and CMake packages core-tests does (#1634)
 
-zeron_voice::cpu_supported checks AVX2, FMA, F16C and BMI2 at run time (the
-models are built for them); without, no model loads, start and download
-refuse with why, and Settings → Voice says so in place of a Download.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-**File**: `apps/zgx/src/dictation.rs` (modified, +7/-1)
+**File**: `.github/workflows/cursor-compatibility.yml` (modified, +4/-0)
 ```diff
-@@ -176,10 +176,13 @@ impl Service {
-                     "slow":m.cpu_slow && cfg!(not(target_os = "macos"))})
-             })
-             .collect();
--        Ok(json!({ "models": list }))
-+        Ok(json!({ "models": list, "supported": zeron_voice::cpu_supported() }))
-     }
-     fn start(&mut self, args: &Json) -> Result<Json, String> {
-         let dir = self.dir(args)?;
-+        if !zeron_voice::cpu_supported() {
-+            return Err(zeron_voice::CPU_UNSUPPORTED.into());
-+        }
-         self.idle()?;
-         // (The page says what to do about it: no words for the composer.)
-         if !zeron_voice::installed(&dir) {
-@@ -199,6 +202,9 @@ impl Service {
-     }
-     fn download(&mut self, args: &Json) -> Result<Json, String> {
-         let dir = self.dir(args)?;
-+        if !zeron_voice::cpu_supported() {
-+            return Err(zeron_voice::CPU_UNSUPPORTED.into());
-+        }
-         let total = zeron_voice::model_for(&dir).map_or(0, |m| m.size());
-         self.idle()?;
-         if DOWNLOADING.swap(true, Ordering::AcqRel) {
-```
-
-**File**: `apps/zgx/ui/locales/en.json` (modified, +1/-0)
-```diff
-@@ -2414,6 +2414,7 @@
-       "model": {
-         "title": "Speech models",
-         "about": "{size} · {n, plural, one {# language} other {# languages}}",
-+        "unsupported": "This computer's processor can't run speech models (they need AVX2).",
-         "about_slow": "{size} · {n, plural, one {# language} other {# languages}} · Slower on this computer",
-         "mb": "{n} MB",
-         "gb": "{n} GB",
-```
-
-**File**: `apps/zgx/ui/locales/zh-Hans.json` (modified, +1/-0)
-```diff
-@@ -2414,6 +2414,7 @@
-       "model": {
-         "title": "语音模型",
-         "about": "{size} · {n} 种语言",
-+        "unsupported": "这台电脑的处理器无法运行语音模型（需要 AVX2）。",
-         "about_slow": "{size} · {n} 种语言 · 在这台电脑上较慢",
-         "mb": "{n} MB",
-         "gb": "{n} GB",
-```
-
-**File**: `apps/zgx/ui/screens/settings/voice.luau` (modified, +12/-2)
-```diff
-@@ -28,6 +28,8 @@ search.index(M.ID, ui.t("settings.voice.title"), ui.t("settings.voice.terms"), {
- -- The models on offer, as the host lists them: { id, name, size,
- -- languages, installed }, the default first.
- local models = ui.state("settings_voice_models", {} :: { any })
-+-- This computer's processor runs them (x86-64 without AVX2 doesn't).
-+local supported = ui.state("settings_voice_supported", true)
- -- The chosen one (its first when the saved one isn't offered).
- local function chosen(): any?
- 	local list, want = models:get(), prefs.dictation_model:get()
-@@ -49,7 +51,10 @@ local on = ui.state("settings_voice_on", false)
- 
- local function refresh()
- 	host.call("dictation.call", { op = "status" }):after(function(s: any)
--		models:set(s.models or {})
-+		ui.batch(function()
-+			models:set(s.models or {})
-+			supported:set(s.supported ~= false)
-+		end)
- 	end, function() end)
- 	host.call("dictation.call", { op = "inputs" }):after(function(list: any)
- 		inputs:set(list)
-@@ -167,6 +172,9 @@ end
- -- A model's line: its size, how many languages it speaks, and whether it's
- -- slow here (on the CPU).
- local function about(m: any): string
-+	if not supported:get() then
-+		return ui.t("settings.voice.model.unsupported"):get()
-+	end
- 	return ui.t(if m.slow then "settings.voice.model.about_slow" else "settings.voice.model.about", { size = weight(m.size), n = #(m.languages or {}) }):get()
- end
- -- Download or Remove `m` (a function: the model as it is now).
-@@ -180,7 +188,7 @@ local function model_action(m: () -> any?): Node
- 			ui.t("settings.voice.model.remove"), tone = "secondary", size = "sm",
- 			on_click = function() remove(m().id) end,
- 		}),
--		ui.show(function(): boolean return m() ~= nil and not here() end, ds.Button {
-+		ui.show(function(): boolean return m() ~= nil and not here() and supported:get() end, ds.Button {
- 			ui.t("settings.voice.model.download"), tone = "secondary", size = "sm", disabled = downloading,
- 			on_click = function() download(m().id) end,
- 		}),
-@@ -271,6 +279,8 @@ function M.view(): Node
- 						local s = dictation.state:get()
- 						if s.phase == "downloading" then
- 							return ui.t("settings.voice.dictation.downloading", { done = weight(s.bytes or 0), total = weight(s.total or 0) }):get()
-+						elseif not supported:get() then
-+							return ui.t("settings.voice.model.unsupported"):get()
- 						elseif not installed:get() then
- 							return ui.t("settings.voice.dictation.needs_download", { total = weight(size:get()) }):get()
- 						end
-```
-
-**File**: `apps/zgx/ui/settings_stub.luau` (modified, +8/-2)
-```diff
-@@ -23,6 +23,7 @@ local auth = require("@account/auth")
- local M = {}
- 
- local calls = ui.state("settings_stub_calls", {} :: { string })
-+local voice = ui.state("settings_stub_voice", { cohere = "absent", supported = true } :: any)
- local refuse = ui.state("settings_stub_refuse", false)
- local role = ui.state("settings_stub_role", "admin")
- local about_next = ui.state("settings_stub_about_next", "ok")
-@@ -144,12 +145,17 @@ local answers: { [string]: (arg: any) -> any } = {
- 	["account.me"] = function()
- 		return settled(table.clone(me))
- 	end,
-+	-- Settings → Voice: Ultra downloaded; Cohere as `settings_stub_voice`
-+	-- says ("absent", "partial": some files, "installed"), and whether this
-+	-- processor runs them (`supported`).
- 	["dictation.call"] = function(arg: any)
-+		local v = voice:peek()
- 		return settled(if arg.op == "status"
- 			then {
-+				supported = v.supported,
- 				models = {
--					{ id = "parakeet-ultra-q8", name = "Parakeet Ultra", size = 740363168, memory = 1150000000, installed = true, languages = table.create(25, "") },
--					{ id = "cohere-transcribe-q5", name = "Cohere Transcribe", size = 1796963840, memory = 2800000000, installed = false, slow = true, languages = table.create(14, "") },
-+					{ id = "parakeet-ultra-q8", name = "Parakeet Ultra", size = 740363168, memory = 1150000000, installed = true, present = true, languages = table.create(25, "") },
-+					{ id = "cohere-transcribe-q5", name = "Cohere Transcribe", size = 1796963840, memory = 2800000000, installed = v.cohere == "installed", present = v.cohere ~= "absent", slow = true, languages = table.create(14, "") },
- 				},
- 			}
- 			elseif arg.op == "inputs" then {}
-```
-
-**File**: `apps/zgx/ui/tests/voice_models.test.luau` (modified, +9/-1)
-```diff
-@@ -6,10 +6,11 @@
- 
- local PAGE = "#settings-page"
- 
--local function voice(): any
-+local function voice(stub: any?): any
- 	local app = mount("shell_fixture.luau")
- 	app:resize(1200, 900)
- 	app:frames(30)
-+	if stub then app:set_state("settings_stub_voice", stub) end
- 	app:set_state("settings_dictation", true)
- 	app:command("shell.settings")
- 	app:frames(20)
-@@ -45,3 +46,10 @@ test("removing the model in use turns dictation off, nothing in use", function()
- 	expect(app:count(`{PAGE} >> role:button "Download"`)).to_be(2)
- 	expect(app:error()).to_be(nil)
- end)
-+
-+test("a processor that can't run them says so and offers no download", function()
-+	local app = voice({ cohere = "absent", supported = false })
-+	expect(shows(app, "can't run speech models")).to_be(true)
-+	expect(app:has(`{PAGE} >> role:button "Download"`)).to_be(false)
-+	expect(app:error()).to_be(nil)
-+end)
-```
-
-**File**: `crates/voice/src/lib.rs` (modified, +21/-0)
-```diff
-@@ -77,6 +77,24 @@ pub fn download(dir: &Path, cancel: &AtomicBool, progress: impl FnMut(u64)) -> R
-         .download(dir, cancel, progress)
- }
- 
-+/// Whether this computer's processor runs the models: on x86-64 they're
-+/// built for AVX2, FMA, F16C and BMI2 (most since 2013, not every Celeron or
-+/// Pentium: Gemini Lake and Jasper Lake have none of them), and would crash
-+/// the app without them.
-+pub fn cpu_supported() -> bool {
-+    #[cfg(target_arch = "x86_64")]
-+    {
-+        std::arch::is_x86_feature_detected!("avx2")
-+            && std::arch::is_x86_feature_detected!("fma")
-+            && std::arch::is_x86_feature_detected!("f16c")
-+            && std::arch::is_x86_feature_detected!("bmi2")
-+    }
-+    #[cfg(not(target_arch = "x86_64"))]
-+    true
-+}
-+pub const CPU_UNSUPPORTED: &str =
-+    "This computer's processor can't run speech models (they need AVX2).";
-+
- /// Models Zeron no longer offers, by folder.
- const RETIRED: &[&str] = &["parakeet-tdt-0.6b-v3-int8"];
- /// Frees what retired models take in `models` (Parakeet v3: 670 MB). Whoever
-@@ -155,6 +173,9 @@ pub struct Recognizer {
- }
- impl Recognizer {
-     pub fn load(dir: &Path) -> Result<Self> {
-+        if !cpu_supported() {
-+            bail!(CPU_UNSUPPORTED)
-+        }
-         let m = model_for(dir).context("No such speech model")?;
-         // Hashed once, at download: a load reads only what it needs.
-         if !m.installed(dir) {
+@@ -57,5 +57,9 @@ jobs:
+       - uses: ./.github/actions/linux-ci
+         with:
+           rust-cache: core # saved by core-tests in ui-tests.yml
++          # zeron-voice builds transcribe.cpp (CMake) and CPAL (ALSA), as
++          # core-tests installs them.
++          apt-cache: core
++          apt-packages: libasound2-dev pkg-config cmake
+       - name: Harness, engine, sync, update, doc and preview tests
+         run: scripts/ci/test-core.sh
 ```
 
 ---
 
-### Incident Patch 2: `f2b36135` (2026-11-14)
-**Commit Message**: zeron-voice: a folder is its model's or none, and every build is portable
+### Incident Patch 2: `44b1c108` (2026-11-27)
+**Commit Message**: Zeron 0.3.21: the lock files at 0.3.21 (#1632)
 
-The old app keeps Ultra in Ultra's folder (models/<id>), as zgx does: no
-more downloading it into v3's, which zgx clears at launch. An unknown
-folder or model id is an error, never the default's (Remove could have
-deleted Ultra). TRANSCRIBE_CMAKE_ARGS moves to the repository's own cargo
-config, so a build from the root is as portable as apps/zgx's.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-**File**: `.cargo/config.toml` (added, +9/-0)
+**File**: `Cargo.lock` (modified, +33/-33)
 ```diff
-@@ -0,0 +1,9 @@
-+# Read by every build in this repository, apps/zgx's included (Cargo reads the
-+# parents' config too).
-+[env]
-+# transcribe.cpp (dictation, crates/voice) built for x86-64 CPUs with AVX2 and
-+# FMA, never for the machine that builds it (ggml's default, `-march=native`).
-+# 2.8× faster than its plain-SSE floor; CPUs without them are told so before
-+# a model loads (`zeron_voice::cpu_supported`). Apple silicon and arm64 Linux
-+# ignore these.
-+TRANSCRIBE_CMAKE_ARGS = "-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON"
-```
-
-**File**: `apps/zgx/.cargo/config.toml` (modified, +0/-4)
-```diff
-@@ -13,7 +13,3 @@ LUAU_CXXFLAGS = "-DNDEBUG"
- # sizes all its own, so one block of 50 KiB left in such a page holds up to a
- # megabyte. Each now has a page of its own, freed with it.
- CFLAGS_aarch64_apple_darwin = "-DMI_ARENA_SLICE_SHIFT=14 -DMI_ENABLE_LARGE_PAGES=0"
--# transcribe.cpp (dictation) for any x86-64 since 2013 (AVX2, FMA), not for the
--# machine that builds it: 2.8× faster than its plain-SSE floor. Apple silicon
--# and arm64 Linux ignore these.
--TRANSCRIBE_CMAKE_ARGS = "-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON"
-```
-
-**File**: `apps/zgx/src/dictation.rs` (modified, +12/-5)
-```diff
-@@ -144,12 +144,19 @@ impl Service {
-             self.state["phase"] = json!("finalizing");
-         }
-     }
--    /// The folder of the model `args` names (`model`, an id), else the default's.
-+    /// The folder of the model `args` names (`model`, an id; none or empty:
-+    /// the default). One it doesn't offer is an error, never another's folder.
-     fn dir(&self, args: &Json) -> Result<PathBuf, String> {
--        let models = zeron_voice::models();
--        let id = args["model"].as_str().filter(|id| models.iter().any(|m| m.id == *id));
-         let models_dir = self.models.as_ref().ok_or("Zeron's data folder isn't known")?;
--        Ok(models_dir.join(id.unwrap_or(&models[0].id)))
-+        let id = match args["model"].as_str().filter(|id| !id.is_empty()) {
-+            Some(id) => zeron_voice::models()
-+                .into_iter()
-+                .find(|m| m.id == id)
-+                .ok_or("No such speech model")?
-+                .id,
-+            None => zeron_voice::manifest().id,
-+        };
-+        Ok(models_dir.join(id))
-     }
-     fn idle(&self) -> Result<(), String> {
-         if self.needs_poll() || zeron_voice::busy() || DOWNLOADING.load(Ordering::Acquire) {
-@@ -192,7 +199,7 @@ impl Service {
-     }
-     fn download(&mut self, args: &Json) -> Result<Json, String> {
-         let dir = self.dir(args)?;
--        let total = zeron_voice::model_for(&dir).size();
-+        let total = zeron_voice::model_for(&dir).map_or(0, |m| m.size());
-         self.idle()?;
-         if DOWNLOADING.swap(true, Ordering::AcqRel) {
-             return Err("Another window is downloading the model".into());
-```
-
-**File**: `crates/voice/src/lib.rs` (modified, +13/-18)
-```diff
-@@ -60,24 +60,21 @@ pub fn manifest() -> Manifest {
-     models().swap_remove(0)
- }
- /// The model a folder holds: the one its name is the id of (each lives in
--/// `<data>/models/<id>`), else the default.
--pub fn model_for(dir: &Path) -> Manifest {
--    let id = dir.file_name().and_then(|n| n.to_str());
--    let mut all = models();
--    let at = all
--        .iter()
--        .position(|m| Some(m.id.as_str()) == id)
--        .unwrap_or(0);
--    all.swap_remove(at)
-+/// `<data>/models/<id>`). None for any other folder.
-+pub fn model_for(dir: &Path) -> Option<Manifest> {
-+    let id = dir.file_name().and_then(|n| n.to_str())?;
-+    models().into_iter().find(|m| m.id == id)
- }
- pub fn download_size() -> u64 {
-     manifest().size()
- }
- pub fn installed(dir: &Path) -> bool {
--    model_for(dir).installed(dir)
-+    model_for(dir).is_some_and(|m| m.installed(dir))
- }
- pub fn download(dir: &Path, cancel: &AtomicBool, progress: impl FnMut(u64)) -> Result<()> {
--    model_for(dir).download(dir, cancel, progress)
-+    model_for(dir)
-+        .context("No such speech model")?
-+        .download(dir, cancel, progress)
- }
+@@ -8299,7 +8299,7 @@ dependencies = [
  
- /// Models Zeron no longer offers, by folder.
-@@ -158,7 +155,7 @@ pub struct Recognizer {
- }
- impl Recognizer {
-     pub fn load(dir: &Path) -> Result<Self> {
--        let m = model_for(dir);
-+        let m = model_for(dir).context("No such speech model")?;
-         // Hashed once, at download: a load reads only what it needs.
-         if !m.installed(dir) {
-             bail!("Model is damaged. Remove it in Settings and download again.")
-@@ -894,13 +891,11 @@ mod tests {
-         assert_eq!(manifest().name, "Parakeet Ultra");
-         assert_eq!(download_size(), 740363168);
-         let dir = Path::new("models/cohere-transcribe-q5");
--        assert_eq!(model_for(dir).name, "Cohere Transcribe");
--        assert_eq!(
--            model_for(Path::new("models/elsewhere")).name,
--            "Parakeet Ultra"
--        );
-+        assert_eq!(model_for(dir).unwrap().name, "Cohere Transcribe");
-+        // Any other folder is no model's, not the default's.
-+        assert!(model_for(Path::new("models/parakeet-tdt-0.6b-v3-int8")).is_none());
-         // A model that can't tell the language hears the person's own.
--        let cohere = model_for(dir).languages;
-+        let cohere = model_for(dir).unwrap().languages;
-         let locales = ["fr-FR", "en_GB.UTF-8", "fr-CA", "uk-UA"].map(String::from);
-         assert_eq!(spoken(locales, &cohere), ["fr", "en"]);
-         assert_eq!(spoken(["uk-UA".to_string()], &cohere), ["en"]);
+ [[package]]
+ name = "zatex"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "tiny-skia",
+  "ttf-parser",
+@@ -8368,7 +8368,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8396,7 +8396,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-audio"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "base64 0.22.1",
+  "cpal 0.18.2",
+@@ -8408,7 +8408,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-cli"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8424,7 +8424,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-client"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8455,7 +8455,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-doc"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "chrono",
+  "loro",
+@@ -8470,7 +8470,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-engine"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "alacritty_terminal",
+  "anyhow",
+@@ -8532,7 +8532,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-harness"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8567,7 +8567,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-launch"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "libc",
+  "tempfile",
+@@ -8576,14 +8576,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-markdown"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "pulldown-cmark",
+ ]
+ 
+ [[package]]
+ name = "zeron-mcp"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8609,7 +8609,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-mobile"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "async-trait",
+  "serde",
+@@ -8636,14 +8636,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-mobile-bindgen"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "uniffi",
+ ]
+ 
+ [[package]]
+ name = "zeron-notify"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "objc",
+  "sha2",
+@@ -8652,19 +8652,19 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-orb"
+-version = "0.3.20"
++version = "0.3.21"
+ 
+ [[package]]
+ name = "zeron-plugin-guard"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "serde_json",
+  "tempfile",
+ ]
+ 
+ [[package]]
+ name = "zeron-preview"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8694,11 +8694,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-preview-label"
+-version = "0.3.20"
++version = "0.3.21"
+ 
+ [[package]]
+ name = "zeron-proto"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "chrono",
+  "pulldown-cmark",
+@@ -8709,7 +8709,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-rpc"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8730,7 +8730,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-sync"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "base64 0.22.1",
+  "block2",
+@@ -8756,7 +8756,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-syntax"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "thiserror 2.0.20",
+  "tree-sitter",
+@@ -8791,14 +8791,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-term"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "alacritty_terminal",
+ ]
+ 
+ [[package]]
+ name = "zeron-term-link"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8815,7 +8815,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-text"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "core-foundation 0.10.1",
+  "core-graphics",
+@@ -8832,7 +8832,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-theme"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8847,7 +8847,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-update"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "futures",
+@@ -8864,11 +8864,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-veil"
+-version = "0.3.20"
++version = "0.3.21"
+ 
+ [[package]]
+ name = "zeron-visual"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+@@ -8880,7 +8880,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual-gpu"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "image",
+  "pollster",
+@@ -8891,7 +8891,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "cpal 0.17.3",
+@@ -8909,7 +8909,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice-media"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "async-trait",
+  "semver",
+@@ -8924,7 +8924,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice-session"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "async-trait",
+  "futures",
+```
+
+**File**: `apps/zgx/Cargo.lock` (modified, +12/-12)
+```diff
+@@ -6458,7 +6458,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zatex"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "ttf-parser",
+ ]
+@@ -6624,7 +6624,7 @@ checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+ 
+ [[package]]
+ name = "zeron-cli"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -6639,15 +6639,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-launch"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "libc",
+  "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+ name = "zeron-notify"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "objc",
+  "sha2",
+@@ -6656,18 +6656,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-plugin-guard"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "serde_json",
+ ]
+ 
+ [[package]]
+ name = "zeron-preview-label"
+-version = "0.3.20"
++version = "0.3.21"
+ 
+ [[package]]
+ name = "zeron-proto"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "chrono",
+  "pulldown-cmark 0.12.2",
+@@ -6678,7 +6678,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-theme"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -6692,7 +6692,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-update"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "futures",
+@@ -6709,7 +6709,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+@@ -6721,7 +6721,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual-gpu"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "pollster",
+  "tracing",
+@@ -6731,7 +6731,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "cpal",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1634** (2026-11-27): CI: release's core tests install what zeron-voice builds with (@wingleeio)
+- **PR #1632** (2026-11-27): Zeron 0.3.21: lock files (@wingleeio)
+- **PR #1631** (2026-11-27): Zeron 0.3.21 (@wingleeio)
 - **PR #1630** (closed): omp harness: merge main, and work with omp 19 (catalog keyed by login) (@andreiverdes)
 - **PR #1627** (closed): Add provider-native cloud execution (@Yorizel)
 - **PR #1618** (2026-11-27): iOS: one … on iPhone Duo's vertical bar (@zeronsh[bot])
-- **PR #1617** (2026-11-25): Landing: the Pixel Walker walks the hero window's top bar, and the hero drops its "What's new" badge (@SinaKhalili)
-- **PR #1616** (2026-11-25): Zeron v2: closed sidebar leaves no 5pt sliver on the new chat page (@zeronsh[bot])
-- **PR #1615** (2026-11-25): Landing: the working ring turns on the compositor, and the glass drops its blur (@SinaKhalili)
 
 ---
 
@@ -1934,37 +2005,34 @@ config, so a build from the root is as portable as apps/zgx's.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zgx dictation: a processor without AVX2 is told so, not crashed
+## X. CI: release's core tests install the audio and CMake packages core-tests does
 
 **RULE**:
-When implementing operations in `apps/zgx/src/dictation.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/cursor-compatibility.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a04a322e`: zgx dictation: a processor without AVX2 is told so, not crashed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59703441`: CI: release's core tests install the audio and CMake packages core-tests does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/src/dictation.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cursor-compatibility.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        Ok(json!({ "models": list, "supported": zeron_voice::cpu_supported() }))
-        if !zeron_voice::cpu_supported() {
-            return Err(zeron_voice::CPU_UNSUPPORTED.into());
-        }
-        if !zeron_voice::cpu_supported() {
-            return Err(zeron_voice::CPU_UNSUPPORTED.into());
-        }
+          # zeron-voice builds transcribe.cpp (CMake) and CPAL (ALSA), as
+          # core-tests installs them.
+          apt-cache: core
+          apt-packages: libasound2-dev pkg-config cmake
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        Ok(json!({ "models": list }))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a04a322e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59703441` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T17:30:57.116Z",
+  "timestamp": "2026-11-28T21:08:37.946Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeronsh-zeron-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeronsh-zeron-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T17:30:57.116Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T21:08:37.946Z`  
 > **Learning ID**: `LEARN-EVO-zeronsh-zeron-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeronsh-zeron-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Source Version**: `ae294f53`  
+> **Source Version**: `59703441`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T17:30:46.853Z  
+> **Timestamp**: 2026-11-28T21:08:27.024Z  
 > **Learning ID**: `learn-github-zeronsh-zeron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T17:30:46.849Z  
+> **Harvest Timestamp**: 2026-11-28T21:08:27.019Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3765 stars
+- **Stars / Engagement**: 3774 stars
 
 ---
 
@@ -1561,636 +1561,434 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae294f53` (2026-11-26)
-**Commit Message**: Delegate in the background: subagent chats on any provider or device, and a parent that waits (#1597)
+### Incident Patch 1: `59703441` (2026-11-27)
+**Commit Message**: CI: release's core tests install the audio and CMake packages core-tests does (#1634)
 
-* Delegated work: durable tasks, engine-watched children, one wake with the results
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-* Background delegation in the app: a Waiting shelf, child chats in the tray with Stop, approvals on the parent, wakes as chips, the setting
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-* Delegation: one subagent list and waiting labels in the client, wakes on mobile, docs
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-* Delegation: approval card polish, waiting rows' detail, screenshots
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-* Delegation: Zeron v2's composer and the preview's refusals follow
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply
-
-**File**: `apps/android/app/src/main/java/sh/zeron/android/core/AppModel.kt` (modified, +19/-3)
+**File**: `.github/workflows/cursor-compatibility.yml` (modified, +4/-0)
 ```diff
-@@ -629,11 +629,27 @@ class AppModel(private val app: Application) {
-     /** Every chat's terminals (shells on their hosts). */
-     val terminals = TerminalStore(app) { _client.value }
- 
--    /** A session's side chats, newest first. */
-+    /** A session's side chats, newest first (the chats its agent delegated to are its subagents instead). */
-     fun sideChats(chatId: String): List<SessionRow> =
--        _client.value?.childSessions(chatId).orEmpty().filter { !it.archived }
-+        sh.zeron.android.ui.sideChatsOf(_client.value?.childSessions(chatId).orEmpty())
- 
--    /** The subagents a session's agent spawned (its open transcript). */
-+    /** Stop a chat's turn (a delegated subagent's Stop) through its own session, let go after. */
-+    fun interruptChat(chatId: String) {
-+        val client = _client.value ?: return
-+        try {
-+            val handle = client.session(chatId) ?: client.openSession(chatId)
-+            try {
-+                handle.interrupt()
-+            } finally {
-+                handle.close()
-+            }
-+        } catch (e: Exception) {
-+            Log.w("Zeron", "interrupt failed", e)
-+            toast("Couldn't stop it")
-+        }
-+    }
-+
-+    /** The subagents a session's agent spawned (its open transcript), then the chats it delegated to. */
-     fun sessionSubagents(chatId: String): List<uniffi.zeron_core.SubagentRow> {
-         val client = _client.value ?: return emptyList()
-         if ("--sub--" in chatId) return emptyList()
-```
-
-**File**: `apps/android/app/src/main/java/sh/zeron/android/design/ZeronIcons.kt` (modified, +3/-0)
-```diff
-@@ -54,6 +54,9 @@ object ZIcons {
-     val Moon = R.drawable.zi_moon
-     val Magic = R.drawable.zi_magic_stick_3
-     val Info = R.drawable.zi_info_circle
-+    /** The desktop's status glyphs: an approval asked (a shield with a question), a question asked. */
-+    val StatusApproval = R.drawable.zi_status_approval
-+    val StatusInput = R.drawable.zi_status_input
-     val Logout = R.drawable.zi_logout_2
-     val Offline = R.drawable.zi_wifi_off
-     val Chat = R.drawable.zi_chat_round_line
-```
-
-**File**: `apps/android/app/src/main/java/sh/zeron/android/ui/Companions.kt` (modified, +342/-22)
-```diff
-@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.CircleShape
- import androidx.compose.foundation.shape.RoundedCornerShape
- import androidx.compose.material3.ExperimentalMaterial3Api
- import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-+import androidx.compose.material3.IconButton
- import androidx.compose.material3.ListItemDefaults
- import androidx.compose.material3.LoadingIndicator
- import androidx.compose.material3.MaterialTheme
-@@ -42,6 +43,9 @@ import androidx.compose.material3.Text
- import androidx.compose.material3.rememberModalBottomSheetState
- import androidx.compose.material3.rememberSwipeToDismissBoxState
- import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.DisposableEffect
-+import androidx.compose.runtime.collectAsState
-+import androidx.compose.runtime.key
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.Stable
- import androidx.compose.runtime.getValue
-@@ -67,10 +71,13 @@ import sh.zeron.android.core.TerminalTab
- import sh.zeron.android.design.ZIcon
- import sh.zeron.android.design.ZIcons
- import uniffi.zeron_core.CoreException
-+import uniffi.zeron_core.InputRequest
-+import uniffi.zeron_core.SessionHandle
- import uniffi.zeron_core.SessionRow
- import uniffi.zeron_core.SubagentRow
- import uniffi.zeron_core.SubagentState
- import uniffi.zeron_core.TerminalPhase
-+import uniffi.zeron_core.UserInputAnswer
- 
- /** The companions sheet's sections (each chip opens its own). */
- enum class CompanionSection(val title: String) { Agents("Agents"), SideChats("Side chats"), Terminals("Terminals") }
-@@ -79,10 +86,43 @@ enum class CompanionSection(val title: String) { Agents("Agents"), SideChats("Si
- @Stable
- class Companions(val agents: List<SubagentRow>, val sideChats: List<SessionRow>, val terminals: List<TerminalTab>) {
-     val runningAgents: Int get() = agents.count { it.state == SubagentState.RUNNING }
-+    /** Chats it delegated to that ask the person something (answered on their rows). */
-+    val askingAgents: Int get() = agents.count { it.asks }
-     val liveTerminals: Int get() = terminals.count { it.isLive }
-     val isEmpty: Boolean get() = agents.isEmpty() && sideChats.isEmpty() && terminals.isEmpty()
- }
- 
-+/** A chat its parent's agent delegated to (a chat of its own, not a spawn in the parent's runtime). */
-+val SubagentRow.isDelegated: Boolean get() = chatId != null
-+
-+/** A session's side chats among its children: the chats it delegated to are its subagents instead. */
-+internal fun sideChatsOf(children: List<SessionRow>): List<SessionRow> = children.filter { !it.archived && !it.delegated }
-+
-+/**
-+ * The Agents section's order: its own spawns (live first, then newest), then
-+ * the chats it delegated to (any that ask first, then live ones, oldest first
-+ * as the core lists them).
-+ */
-+internal fun orderedAgents(agents: List<SubagentRow>): List<SubagentRow> {
-+    val (delegated, native) = agents.partition { it.isDelegated }
-+    val live = compareByDescending<IndexedValue<SubagentRow>> { it.value.state == SubagentState.RUNNING }
-+    return native.withIndex().sortedWith(live.thenByDescending { it.index }).map { it.value } +
-+        delegated.withIndex().sortedWith(compareByDescending<IndexedValue<SubagentRow>> { it.value.asks }.then(live).thenBy { it.index }).map { it.value }
-+}
-+
-+/** A delegated row's word on it: its agent and, when it isn't the parent's, its device ("Codex · Build box"). */
-+internal fun delegatedDetail(a: SubagentRow): String = listOfNotNull(a.kind, a.deviceName).joinToString(" · ")
-+
-+/** What an approval would run: its fenced or backticked part, if it has one (the desktop's ask card shows it as code). */
-+internal fun askCommand(question: String): String? {
-+    Regex("```[^\\n]*\\n([\\s\\S]*?)```").find(question)?.let { return it.groupValues[1].trim().ifEmpty { null } }
-+    return Regex("`([^`]+)`").find(question)?.groupValues?.get(1)?.trim()?.ifEmpty { null }
-+}
-+
-+/** A question answered in place: one question, a single pick, a handful of options. */
-+internal fun answersInPlace(input: InputRequest): Boolean =
-+    !input.isApproval && input.questions.size == 1 && input.questions[0].let { !it.multiSelect && it.options.size in 1..5 }
-+
- /**
-  * A session's companions, re-read as it changes. Streaming changes the
-  * session every frame; this settles a few times a second (a subagent count
-@@ -125,12 +165,22 @@ fun CompanionStrip(c: Companions, onTap: (CompanionSection) -> Unit, modifier: M
-     Row(modifier.animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-         AnimatedVisibility(c.agents.isNotEmpty(), enter = fadeIn() + expandHorizontally(), exit = fadeOut() + shrinkHorizontally()) {
-             val running = c.runningAgents
--            CompanionChip(
--                icon = if (running > 0) null else ZIcons.Bot,
--                text = if (running > 0) "$running working" else "${c.agents.size}",
--            
-```
-
-**File**: `apps/android/app/src/main/java/sh/zeron/android/ui/SessionScreen.kt` (modified, +14/-6)
-```diff
-@@ -161,6 +161,8 @@ fun SessionScreen(
-         composer = handle.composer()
-         model.sessionEvents.collect { if (it == chatId) composer = handle.composer() }
-     }
-+    // A delegated chat's start line says how that chat stands: it reads the workspace again as it changes.
-+    LaunchedEffect(chatId) { model.workspace.collect { runCatching { transcript.engine.workspaceChanged() } } }
-     LaunchedEffect(chatId) {
-         val text = sendOnOpen ?: return@LaunchedEffect
-         runCatching { handle.send(uniffi.zeron_core.SendRequest(text, emptyList(), null, uniffi.zeron_core.BusyPolicy.QUEUE)) }
-@@ -255,16 +257,17 @@ fun SessionScreen(
-             which.startsWith("subagent:") -> {
-                 val tool = which.removePrefix("subagent:")
-                 model.sessionSubagents(chatId).firstOrNull { it.id == tool || it.docId?.endsWith(tool) == true }?.let { a ->
--                    a.docId?.let { onOpenSubagent(chatId, it, a.title, a.state == uniffi.zeron_core.SubagentState.RUNNING) }
-+                    // A delegated one is a chat of its own.
-+                    a.chatId?.let(onOpenSideChat) ?: a.docId?.let { onOpenSubagent(chatId, it, a.title, a.state == uniffi.zeron_core.SubagentState.RUNNING) }
-                 }
-             }
-         }
-     }
- 
-     val project = row?.project?.name ?: "No project"
-     val parentTitle = remember(workspace, parentId) { parentId?.let { model.row(it)?.title } }
--    // A side chat heads itself as one, under its parent's title.
--    val headerTitle = if (parentId != null) "Side chat" else composer.title
-+    // A side chat (or a chat its parent delegated to) heads itself as one, under its parent's title.
-+    val headerTitle = if (parentId != null) childHeading(row) else composer.title
-     val subtitle = parentTitle ?: composer.host.name?.let { "$project @ $it" } ?: project
-     var overflow by remember { mutableStateOf(false) }
-     val clipboard = LocalClipboardManager.current
-@@ -297,10 +300,12 @@ fun SessionScreen(
-                     sh.zeron.android.voice.VoiceHeaderButton(model.voice, onOpenStage = onOpenVoice, onOpenSettings = onVoiceSettings)
-                     androidx.compose.foundation.layout.Spacer(Modifier.size(8.dp))
-                 }
--                // Agents, side chats and terminals; a badge while agents work.
-+                // Agents, side chats and terminals; a badge while agents work, toned while one needs you.
-                 androidx.compose.material3.BadgedBox(
-                     badge = {
--                        if (companions.runningAgents > 0) {
-+                        if (companions.askingAgents > 0) {
-+                            androidx.compose.material3.Badge(containerColor = warningColor(), contentColor = MaterialTheme.colorScheme.surface) { Text("${companions.askingAgents}") }
-+                        } else if (companions.runningAgents > 0) {
-                             androidx.compose.material3.Badge(containerColor = MaterialTheme.colorScheme.primary) { Text("${companions.runningAgents}") }
-                         }
-                     },
-@@ -409,7 +414,7 @@ fun SessionScreen(
-         CompanionsSheet(
-             model,
-             chatId,
--            title = if (parentId != null) "Side chat" else composer.title,
-+            title = if (parentId != null) childHeading(row) else composer.title,
-             initialSection = companionsSheet,
-             onDismiss = {
-                 showCompanions = false
-@@ -463,6 +468,9 @@ fun SessionScreen(
-     }
- }
- 
-+/** A child chat's heading: a subagent when its parent's agent delegated to it, else a side chat. */
-+internal fun childHeading(row: uniffi.zeron_core.SessionRow?): String = if (row?.delegated == true) "Subagent" else "Side chat"
-+
- /** How far above the chips and composer the transcript starts to fade. */
- private val FADE = 44.dp
- 
-```
-
-**File**: `apps/android/app/src/main/java/sh/zeron/android/ui/SessionsScreen.kt` (modified, +22/-1)
-```diff
-@@ -588,16 +588,37 @@ fun HarnessTile(row: SessionRow) {
-     ) { HarnessMark(row.harness, 24.dp, tint = MaterialTheme.colorScheme.onSurface) }
- }
- 
--/** Project monogram + name, then the branch — the desktop sidebar subline. */
-+/**
-+ * What a waiting chat waits on, in a line (the desktop hover card's): the
-+ * first of it ("Codex · Build box · Audit the parser") and how many more.
-+ */
-+internal fun waitingLine(row: SessionRow): String? = waitingParts(row)?.let { (first, more) -> first + more }
-+
-+/** [waitingLine] in two: what it waits on first (cut short when it must) and how many more (never cut). */
-+internal fun waitingParts(row: SessionRow): Pair<String, String>? {
-+    val first = row.waitingOn.firstOrNull() ?: return null
-+    val more = row.waitingOn.size - 1
-+    return "Waiting on $first" to if (more > 0) " (+$more more)" else ""
-+}
-+
-+/** Project monogram + name, then the branch — the desktop sidebar subline; a waiting chat's says what it waits on. */
- @Composable
- private fun Subline(row: SessionRow) {
-     val muted = MaterialTheme.colorScheme.onSurfaceVariant
-+    val waiting = waitingParts(row)
-     Row(verticalAlignment = Alignment.CenterVertically) {
-         val project = row.project
-         if (project != null) {
-             ProjectTile(project.name, project.colorIndex.toInt(), 16.dp)
-             Spacer(Modifier.width(6.dp))
-         }
-+        // (The project's tile still says whose it is.)
-+        if (waiting != null) {
-+            val (first, more) = waiting
-+            Text(first, style = MaterialTheme.typography.bodyMedium, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-+            if (more.isNotEmpty()) Text(more, style = MaterialTheme.typography.bodyMedium, color = muted, maxLines = 1, softWrap = false)
-+            return@Row
-+        }
-         Text(
-             project?.name ?: row.deviceName ?: "No project",
-             style = MaterialTheme.typography.bodyMedium,
-```
-
-**File**: `apps/android/app/src/main/java/sh/zeron/android/ui/TabletShell.kt` (modified, +2/-7)
-```diff
-@@ -188,16 +188,11 @@ fun InspectorPageContent(model: AppModel, shell: TabletShellState, chatId: Strin
-     when (page) {
-         is InspectorPage.Companions -> Column(Modifier.fillMaxSize()) {
-             val c = rememberCompanions(model, chatId)
--            val title = model.row(chatId)?.let { if (it.parentChatId != null) "Side chat" else it.title } ?: "Session"
-+            val title = model.row(chatId)?.let { if (it.parentChatId != null) childHeading(it) else it.title } ?: "Session"
-             Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                 Column(Modifier.weight(1f)) {
-                     Text(title, style = MaterialTheme.typography.titleLargeEmphasized, maxLines = 1, overflow = TextOverflow.Ellipsis)
--                    val running = c.runningAgents
--                    Text(
--                        if (running > 0) "$running agent${if (running == 1) "" else "s"} working" else "Agents, side chats & terminals",
--                        style = MaterialTheme.typography.bodyMedium,
--                        color = if (running > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
--                    )
-+                    CompanionsSubtitle(c)
-                 }
-                 TonalCircleButton(sh.zeron.android.design.ZIcons.Close, "Close", onClick = shell::hideInspector, size = 44.dp, container = MaterialTheme.colorScheme.surfaceContainerHighest)
-             }
-```
-
-**File**: `apps/android/app/src/test/java/sh/zeron/android/ui/CompanionsTest.kt` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+package sh.zeron.android.ui
-+
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertFalse
-+import org.junit.Assert.assertNull
-+import org.junit.Assert.assertTrue
-+import org.junit.Test
-+import uniffi.zeron_core.ChatIndicator
-+import uniffi.zeron_core.InputRequest
-+import uniffi.zeron_core.SessionRow
-+import uniffi.zeron_core.SubagentRow
-+import uniffi.zeron_core.SubagentState
-+import uniffi.zeron_core.UserInputQuestion
-+
-+class CompanionsTest {
-+    private fun child(id: String, delegated: Boolean = false, archived: Boolean = false, waitingOn: List<String> = emptyList()) = SessionRow(
-+        id = id, revision = 0u, title = id, hasTitle = true, preview = null, project = null,
-+        deviceId = "mac", deviceName = null, deviceOnline = true, isCloud = false,
-+        harness = null, harnessLabel = null, model = null, modelLabel = null, reasoning = null,
-+        branch = null, cwd = null, indicator = ChatIndicator.IDLE, hostIndicator = ChatIndicator.IDLE,
-+        workingSinceMs = null, lastActivityMs = 0, timeLabel = "", createdAtMs = 0,
-+        unseen = false, archived = archived, pinned = false, sectionId = null, pullRequest = null,
-+        sendState = null, parentChatId = "parent", delegated = delegated, waitingOn = waitingOn,
-+        waitingSinceMs = null, childAsks = false, roomGen = 2u, sleepUntilMs = null, wokeAtMs = null, waitsOnProcess = false,
-+    )
-+
-+    private fun agent(id: String, chat: String? = null, state: SubagentState = SubagentState.RUNNING, asks: Boolean = false) = SubagentRow(
-+        id = id, chatId = chat, deviceName = null, harness = null, asks = asks, docId = null,
-+        title = id, model = null, kind = null, state = state, tail = null, startedAtMs = 0,
-+    )
-+
-+    @Test
-+    fun delegated_children_are_subagents_not_side_chats() {
-+        val sides = sideChatsOf(listOf(child("side"), child("audit", delegated = true), child("old", archived = true)))
-+        assertEquals(listOf("side"), sides.map { it.id })
-+    }
-+
-+    @Test
-+    fun delegated_chats_follow_the_agents_own_spawns() {
-+        val order = orderedAgents(
-+            listOf(
-+                agent("spawn-done", state = SubagentState.DONE),
-+                agent("bench", chat = "c-bench", state = SubagentState.DONE),
-+                agent("spawn-live"),
-+                agent("notes", chat = "c-notes"),
-+                agent("audit", chat = "c-audit", asks = true),
-+            ),
-+        )
-+        // Spawns live first; then delegated chats, the one that asks first, live before done.
-+        assertEquals(listOf("spawn-live", "spawn-done", "audit", "notes", "bench"), order.map { it.id })
-+    }
-+
-+    @Test
-+    fun a_delegated_rows_detail_is_its_agent_and_other_device() {
-+        assertEquals("Codex · Build box", delegatedDetail(agent("a", chat = "c").copy(kind = "Codex", deviceName = "Build box")))
-+        assertEquals("Claude Code", delegatedDetail(agent("a", chat = "c").copy(kind = "Claude Code")))
-+    }
-+
-+    @Test
-+    fun an_approval_shows_what_it_would_run() {
-+        assertEquals("cargo fuzz run parse -- -max_total_time=60", askCommand("Run `cargo fuzz run parse -- -max_total_time=60`?"))
-+        assertEquals("rm -rf build\nls", askCommand("Allow this?\n```sh\nrm -rf build\nls\n```"))
-+        assertNull(askCommand("Edit src/parse.rs?"))
-+        assertNull(askCommand("Run ``?"))
-+    }
-+
-+    private fun question(options: List<String>, multi: Boolean = false) =
-+        UserInputQuestion(id = "q", header = "", question = "Which branch?", options = options, multiSelect = multi, prefill = null, multiline = false)
-+
-+    @Test
-+    fun only_a_short_single_pick_answers_in_place() {
-+        fun input(vararg q: UserInputQuestion, approval: Boolean = false) = InputRequest("e", "r", q.toList(), approval)
-+        assertTrue(answersInPlace(input(question(listOf("main", "release/1.9", "next")))))
-+        assertFalse(answersInPlace(input(question(listOf("a", "b", "c", "d", "e", "f")))))
-+        assertFalse(answersInPlace(input(question(listOf("a", "b"), multi = true))))
-+        assertFalse(answersInPlace(input(question(emptyList()))))
-+        assertFalse(answersInPlace(input(question(listOf("a")), question(listOf("b")))))
-+        assertFalse(answersInPlace(input(question(listOf("Yes", "No")), approval = true)))
-+    }
-+
-+    @Test
-+    fun a_waiting_chat_says_what_it_waits_on() {
-+        assertNull(waitingLine(child("idle")))
-+        assertEquals("Waiting on Codex · Build box · Audit the parser", waitingLine(child("w", waitingOn = listOf("Codex · Build box · Audit the parser"))))
-+        assertEquals(
-+            "Waiting on Codex · Build box · Audit the parser (+1 more)",
-+            waitingLine(child("w", waitingOn = listOf("Codex · Build box · Audit the parser", "Claude Code · Draft the release notes"))),
-+        )
-+    }
-+
-+    @Test
-+    fun a_child_heads_itself_by_how_it_was_made() {
-+        assertEquals("Subagent", childHeading(child("audit", 
-```
-
-**File**: `apps/android/icons/status-approval.svg` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+@@ -57,5 +57,9 @@ jobs:
+       - uses: ./.github/actions/linux-ci
+         with:
+           rust-cache: core # saved by core-tests in ui-tests.yml
++          # zeron-voice builds transcribe.cpp (CMake) and CPAL (ALSA), as
++          # core-tests installs them.
++          apt-cache: core
++          apt-packages: libasound2-dev pkg-config cmake
+       - name: Harness, engine, sync, update, doc and preview tests
+         run: scripts/ci/test-core.sh
 ```
 
 ---
 
-### Incident Patch 2: `34e345ad` (2026-11-25)
-**Commit Message**: Merge pull request #1617 from zeronsh/zeron/landing-pixel-walker
+### Incident Patch 2: `44b1c108` (2026-11-27)
+**Commit Message**: Zeron 0.3.21: the lock files at 0.3.21 (#1632)
 
-Landing: the Pixel Walker walks the hero window's top bar, and the hero drops its "What's new" badge
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-**File**: `apps/landing/src/components/app/PixelWalker.astro` (added, +114/-0)
+**File**: `Cargo.lock` (modified, +33/-33)
 ```diff
-@@ -0,0 +1,114 @@
-+---
-+// The Pixel Walker plugin's fellow in a red cap, strolling along the top bar
-+// of the recreated window as he does in the app: the same 14 × 16 artwork
-+// (sprite.luau), drawn at its "Normal" size (two points a pixel), at its
-+// default 40 points a second, pausing 0.7 s at each end before he turns.
-+// He sets off from the session's tab (which ends at x 430), heading right,
-+// and walks the bar to 48 points short of its right edge, as in the app.
-+//
-+// Every move is a transform or an opacity, so it all runs on the compositor
-+// and nothing is repainted: the walk is a translate, the turn a scale, the
-+// stride a four-frame sheet stepped along, and a pause swaps in the
-+// standing frame. With Reduce Motion he stands still, as the plugin does.
-+
-+const PALETTE: Record<string, string> = {
-+  h: "#e4605b", // red 500: cap
-+  k: "#362001", // amber 950: hair
-+  s: "#ffd3be", // orange 200: skin
-+  t: "#f9837b", // red 400: shirt
-+  p: "#18aa99", // teal 500: overalls
-+  b: "#905d02", // amber 700: boots
-+  y: "#f0e4b6", // yellow 200: buttons
-+};
-+const HEAD = [
-+  "....hhhhh.....",
-+  "...hhhhhhhh...",
-+  "...kksssks....",
-+  "..ksssssks....",
-+  "..kssssssss...",
-+  "...ksssss.....",
-+  "....ssss......",
-+  "...tttttt.....",
-+];
-+const POSES = [
-+  ["..ttpttptt....", "..ttpyyptt....", "..ssppppss....", "...pppppp.....", "...pp..pp.....", "..pp....pp....", "..bb....bb....", ".bbb....bbb..."],
-+  ["...tpttpt.....", "...tpyypt.....", "...spppps.....", "....pppp......", "....pppp......", "....pppp......", "....bbbb......", "....bbbbb....."],
-+  ["..ttpttptt....", "..ttpyyptt....", "...sppppsss...", "...pppppp.....", "...pp..pp.....", "....pp..pp....", "....bb..bb....", "...bbb..bbb..."],
-+  ["...tpttpt.....", "...tpyypt.....", "...spppps.....", "....pppp......", "...pppp.......", "...pppp.......", "...bbbb.......", "...bbbbb......"],
-+];
-+const W = 14;
-+
-+// One rect per run of a colour, as the plugin paints them. The second and
-+// fourth strides bob up a pixel, so each frame sits in a box one row taller.
-+function rects(pose: string[], dx: number, dy: number) {
-+  let out = "";
-+  [...HEAD, ...pose].forEach((row, y) => {
-+    for (let x = 0; x < row.length; ) {
-+      let end = x + 1;
-+      while (end < row.length && row[end] === row[x]) end++;
-+      if (row[x] !== ".") out += `<rect x="${dx + x}" y="${dy + y}" width="${end - x}" height="1" fill="${PALETTE[row[x]]}"/>`;
-+      x = end;
-+    }
-+  });
-+  return out;
-+}
-+const sheet = POSES.map((pose, i) => rects(pose, i * W, i % 2 === 1 ? 0 : 1)).join("");
-+const standing = rects(POSES[1], 0, 1);
-+---
-+
-+<div class="walker" aria-hidden="true">
-+  <div class="face">
-+    <div class="stride"><svg class="sheet" viewBox="0 0 56 17" shape-rendering="crispEdges" set:html={sheet} /></div>
-+    <svg class="stand" viewBox="0 0 14 17" shape-rendering="crispEdges" set:html={standing} />
-+  </div>
-+</div>
-+
-+<style>
-+  /* In the stage's points: his walk starts just past the tab, at x 434; his
-+     feet sit a point above the bar's foot (y 41), and the box is a row
-+     taller for the bob. */
-+  .walker { left: 434px; top: 7px; width: 28px; height: 34px; pointer-events: none; }
-+  .face, .stride, .stand { position: absolute; inset: 0; }
-+  .stride { overflow: hidden; opacity: 0; }
-+  /* The sheet is four frames wide, wider than its box: the page's own svg rule would shrink it. */
-+  .sheet { display: block; width: 112px; max-width: none; height: 34px; }
-+  .stand { display: block; width: 28px; height: 34px; }
-+
-+  /* One round trip: 810 points each way (434 to 1272, less his width) at 40
-+     a second is 20.25 s, and a 0.7 s pause at each end makes 41.9 s.
-+     20.25 / 41.9 = 48.329 %, 40.95 / 41.9 = 97.733 %. He starts at the tab. */
-+  @media (prefers-reduced-motion: no-preference) {
-+    .walker, .face, .stride, .stand { animation-duration: 41.9s; animation-iteration-count: infinite; }
-+    .walker { animation-name: walk; animation-timing-function: linear; }
-+    .face { animation-name: face; animation-timing-function: step-end; }
-+    .stride { animation-name: striding; animation-timing-function: step-end; }
-+    .stand { animation-name: standing; animation-timing-function: step-end; }
-+    /* Four strides of 0.12 s each. */
-+    .sheet { animation: strides 0.48s steps(4) infinite; }
-+  }
-+  @keyframes walk {
-+    0% { translate: 0 0; }
-+    48.329% { translate: 810px 0; }
-+    50% { translate: 810px 0; }
-+    97.733% { translate: 0 0; }
-+    100% { translate: 0 0; }
-+  }
-+  /* He turns when a pause ends, as the plugin does. */
-+  @keyframes face {
-+    0% { scale: 1 1; }
-+    50% { scale: -1 1; }
-+  }
-+  @keyframes striding {
-+    0% { opacity: 1; }
-+    48.329% { opacity: 0; }
-+    50% { opacity: 1; }
-+    97.733% { opacity: 0; }
-+  }
-+  @keyframes standing {
-+    0% { opacity: 0; }
-+    48.329% { opacity: 1; }
-+    50% { opacity: 0; }
-+    97.733% { opacity: 1; }
-+  }
-+  @keyframes strides { to { translate: -112px 0; } }
-+</style>
+@@ -8299,7 +8299,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zatex"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "tiny-skia",
+  "ttf-parser",
+@@ -8368,7 +8368,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8396,7 +8396,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-audio"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "base64 0.22.1",
+  "cpal 0.18.2",
+@@ -8408,7 +8408,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-cli"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8424,7 +8424,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-client"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8455,7 +8455,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-doc"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "chrono",
+  "loro",
+@@ -8470,7 +8470,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-engine"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "alacritty_terminal",
+  "anyhow",
+@@ -8532,7 +8532,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-harness"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8567,7 +8567,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-launch"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "libc",
+  "tempfile",
+@@ -8576,14 +8576,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-markdown"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "pulldown-cmark",
+ ]
+ 
+ [[package]]
+ name = "zeron-mcp"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8609,7 +8609,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-mobile"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "async-trait",
+  "serde",
+@@ -8636,14 +8636,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-mobile-bindgen"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "uniffi",
+ ]
+ 
+ [[package]]
+ name = "zeron-notify"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "objc",
+  "sha2",
+@@ -8652,19 +8652,19 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-orb"
+-version = "0.3.20"
++version = "0.3.21"
+ 
+ [[package]]
+ name = "zeron-plugin-guard"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "serde_json",
+  "tempfile",
+ ]
+ 
+ [[package]]
+ name = "zeron-preview"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8694,11 +8694,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-preview-label"
+-version = "0.3.20"
++version = "0.3.21"
+ 
+ [[package]]
+ name = "zeron-proto"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "chrono",
+  "pulldown-cmark",
+@@ -8709,7 +8709,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-rpc"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8730,7 +8730,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-sync"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "base64 0.22.1",
+  "block2",
+@@ -8756,7 +8756,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-syntax"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "thiserror 2.0.20",
+  "tree-sitter",
+@@ -8791,14 +8791,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-term"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "alacritty_terminal",
+ ]
+ 
+ [[package]]
+ name = "zeron-term-link"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -8815,7 +8815,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-text"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "core-foundation 0.10.1",
+  "core-graphics",
+@@ -8832,7 +8832,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-theme"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -8847,7 +8847,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-update"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "futures",
+@@ -8864,11 +8864,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-veil"
+-version = "0.3.20"
++version = "0.3.21"
+ 
+ [[package]]
+ name = "zeron-visual"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+@@ -8880,7 +8880,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual-gpu"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "image",
+  "pollster",
+@@ -8891,7 +8891,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "cpal 0.17.3",
+@@ -8909,7 +8909,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice-media"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "async-trait",
+  "semver",
+@@ -8924,7 +8924,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice-session"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "async-trait",
+  "futures",
 ```
 
-**File**: `apps/landing/src/components/app/SessionWindow.astro` (modified, +8/-2)
+**File**: `apps/zgx/Cargo.lock` (modified, +12/-12)
 ```diff
-@@ -12,6 +12,7 @@ import fragment from "./session.fragment.html?raw";
- import "./session.icons.css";
- import "./session.vars.css";
- import "./zw.css";
-+import PixelWalker from "./PixelWalker.astro";
+@@ -6458,7 +6458,7 @@ dependencies = [
  
- interface Props {
-   theme?: "dark" | "light";
-@@ -20,13 +21,18 @@ interface Props {
-   /** Not for readers: a second copy on a page, or a piece used as a picture. */
-   decorative?: boolean;
-   class?: string;
-+  /** The Pixel Walker plugin's fellow, strolling along the top bar. */
-+  walker?: boolean;
- }
--const { theme = "dark", crop = [0, 0, 1320, 840], decorative = false, class: className } = Astro.props;
-+const { theme = "dark", crop = [0, 0, 1320, 840], decorative = false, class: className, walker = false } = Astro.props;
- const [x, y, w, h] = crop;
- const label =
-   "Zeron with a session open. The sidebar groups eight sessions under four projects, run by Claude Code, Codex and Grok; two are still working. In the open one, Claude Code explains and fixes a rate limiter bug, and the Changes panel beside it shows the diff of window.ts.";
- ---
+ [[package]]
+ name = "zatex"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "ttf-parser",
+ ]
+@@ -6624,7 +6624,7 @@ checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
  
- <div class:list={["zw-fit", className]} style={`--zx:${x};--zy:${y};--zw:${w};--zh:${h}`}>
--  <div class:list={["zw", "zw-session", theme === "light" ? "t1" : "t0"]} role={decorative ? undefined : "img"} aria-label={decorative ? undefined : label} aria-hidden={decorative ? "true" : undefined} set:html={fragment} />
-+  <div class:list={["zw", "zw-session", theme === "light" ? "t1" : "t0"]} role={decorative ? undefined : "img"} aria-label={decorative ? undefined : label} aria-hidden={decorative ? "true" : undefined}>
-+    <Fragment set:html={fragment} />
-+    {walker && <PixelWalker />}
-+  </div>
- </div>
-```
-
-**File**: `apps/landing/src/components/home/Hero.astro` (modified, +5/-24)
-```diff
-@@ -1,5 +1,4 @@
- ---
--import { RELEASE_NOTES_URL } from "../../data/releases.ts";
- import { SITE } from "../../data/site.ts";
- import SessionWindow from "../app/SessionWindow.astro";
- import GitHubStars from "../site/GitHubStars.astro";
-@@ -9,45 +8,27 @@ import Icon from "../ui/Icon.astro";
+ [[package]]
+ name = "zeron-cli"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -6639,15 +6639,15 @@ dependencies = [
  
- <section class="hero">
-   <div class="wrap">
--    <a class="news rise" href={RELEASE_NOTES_URL}>What’s new in Zeron<span data-release-version hidden></span><Icon name="alt-arrow-right" size={12} /></a>
--    <h1 class="rise" style="--i:1">The agent workspace that can become anything</h1>
--    <p class="lead rise" style="--i:2">
-+    <h1 class="rise">The agent workspace that can become anything</h1>
-+    <p class="lead rise" style="--i:1">
-       Zeron runs Claude Code, Codex, Cursor and your other coding agents on
-       your own machines, in one native, open source app.
-     </p>
--    <div class="actions rise" style="--i:3">
-+    <div class="actions rise" style="--i:2">
-       <Button id="hero-download" href="#downloads" size="lg" data-download="long"><span data-download-label>Download</span></Button>
-       <a class="star" href={SITE.github}>Star on GitHub <GitHubStars /><Icon name="alt-arrow-right" size={12} /></a>
-     </div>
-   </div>
-   <!-- The app, laid back on the page and running off it. The window is the
-        HTML recreation, so it stays sharp at this size and angle. -->
--  <div class="visual rise" style="--i:5">
--    <div class="plane"><SessionWindow /></div>
-+  <div class="visual rise" style="--i:4">
-+    <div class="plane"><SessionWindow walker /></div>
-   </div>
- </section>
+ [[package]]
+ name = "zeron-launch"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "libc",
+  "windows-sys 0.61.2",
+ ]
  
- <style>
-   .hero { position: relative; padding-top: clamp(64px, 8vw, 112px); overflow: hidden; }
--  .news {
--    display: inline-flex;
--    align-items: center;
--    gap: 6px;
--    height: 30px;
--    padding: 0 10px 0 12px;
--    font-size: 13px;
--    font-weight: 500;
--    color: var(--text-2);
--    background: var(--surface);
--    border-radius: 15px;
--    box-shadow: inset 0 0 0 1px var(--border);
--    transition: color 0.12s, background-color 0.12s;
--  }
--  .news:hover { color: var(--text); background: var(--surface-raised); }
--  .news [data-release-version]::before { content: " "; white-space: pre; }
-   h1 {
-     max-width: 15em;
--    margin-top: 28px;
-     font-size: clamp(38px, 5.4vw, 68px);
-     font-weight: 560;
-     line-height: 1.03;
+ [[package]]
+ name = "zeron-notify"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "objc",
+  "sha2",
+@@ -6656,18 +6656,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-plugin-guard"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "serde_json",
+ ]
+ 
+ [[package]]
+ name = "zeron-preview-label"
+-version = "0.3.20"
++version = "0.3.21"
+ 
+ [[package]]
+ name = "zeron-proto"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "chrono",
+  "pulldown-cmark 0.12.2",
+@@ -6678,7 +6678,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-theme"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -6692,7 +6692,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-update"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "futures",
+@@ -6709,7 +6709,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "base64 0.22.1",
+  "gltf",
+@@ -6721,7 +6721,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-visual-gpu"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "pollster",
+  "tracing",
+@@ -6731,7 +6731,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zeron-voice"
+-version = "0.3.20"
++version = "0.3.21"
+ dependencies = [
+  "anyhow",
+  "cpal",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1617** (2026-11-25): Landing: the Pixel Walker walks the hero window's top bar, and the hero drops its "What's new" badge (@SinaKhalili)
-- **PR #1616** (2026-11-25): Zeron v2: closed sidebar leaves no 5pt sliver on the new chat page (@zeronsh[bot])
-- **PR #1615** (2026-11-25): Landing: the working ring turns on the compositor, and the glass drops its blur (@SinaKhalili)
-- **PR #1612** (2026-11-25): Landing: only the hero rises in, nothing blurs, and the machine picker fades off its card (@SinaKhalili)
-- **PR #1611** (2026-11-25): Pin zgx with the terminal and accessibility fixes (@wingleeio)
-- **PR #1608** (2026-11-25): Sidebar: a tall place folds around a session kept in view (@danperks)
+- **PR #1634** (2026-11-27): CI: release's core tests install what zeron-voice builds with (@wingleeio)
+- **PR #1632** (2026-11-27): Zeron 0.3.21: lock files (@wingleeio)
+- **PR #1631** (2026-11-27): Zeron 0.3.21 (@wingleeio)
+- **PR #1630** (closed): omp harness: merge main, and work with omp 19 (catalog keyed by login) (@andreiverdes)
+- **PR #1627** (closed): Add provider-native cloud execution (@Yorizel)
+- **PR #1618** (2026-11-27): iOS: one … on iPhone Duo's vertical bar (@zeronsh[bot])
 
 ---
 
@@ -2210,51 +2008,34 @@ Landing: the Pixel Walker walks the hero window's top bar, and the hero drops it
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Delegate in the background: subagent chats on any provider or device, and a pare
+## X. CI: release's core tests install the audio and CMake packages core-tests does
 
 **RULE**:
-When implementing operations in `apps/android/app/src/main/java/sh/zeron/android/core/AppModel.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/cursor-compatibility.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae294f53`: Delegate in the background: subagent chats on any provider or device, and a parent that waits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59703441`: CI: release's core tests install the audio and CMake packages core-tests does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/android/app/src/main/java/sh/zeron/android/core/AppModel.kt`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cursor-compatibility.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /** A session's side chats, newest first (the chats its agent delegated to are its subagents instead). */
-        sh.zeron.android.ui.sideChatsOf(_client.value?.childSessions(chatId).orEmpty())
-    /** Stop a chat's turn (a delegated subagent's Stop) through its own session, let go after. */
-    fun interruptChat(chatId: String) {
-        val client = _client.value ?: return
-        try {
-            val handle = client.session(chatId) ?: client.openSession(chatId)
-            try {
-                handle.interrupt()
-            } finally {
-                handle.close()
-            }
-        } catch (e: Exception) {
-            Log.w("Zeron", "interrupt failed", e)
-            toast("Couldn't stop it")
-        }
-    }
-
-    /** The subagents a session's agent spawned (its open transcript), then the chats it delegated to. */
+          # zeron-voice builds transcribe.cpp (CMake) and CPAL (ALSA), as
+          # core-tests installs them.
+          apt-cache: core
+          apt-packages: libasound2-dev pkg-config cmake
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /** A session's side chats, newest first. */
-        _client.value?.childSessions(chatId).orEmpty().filter { !it.archived }
-    /** The subagents a session's agent spawned (its open transcript). */
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae294f53` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59703441` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

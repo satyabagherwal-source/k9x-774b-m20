@@ -14166,3 +14166,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-recursivesi-flint` | `https://huggingface.co/RecursiveSI/flint` | `hf-recursi` | Multi-dimensional audit evidence | 2026-11-28T20:59:34.460Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `d41783f2` | Multi-dimensional audit evidence | 2026-11-28T20:59:35.960Z |
 | `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `3415e2ae` | Multi-dimensional audit evidence | 2026-11-28T20:59:40.877Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b` | `https://huggingface.co/XHToken/Spark-X2.6-4B` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-11-28T21:08:26.075Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `59703441` | Multi-dimensional audit evidence | 2026-11-28T21:08:28.254Z |

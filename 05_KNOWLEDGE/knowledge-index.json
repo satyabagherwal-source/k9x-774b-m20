@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T20:59:48.689Z",
+  "last_updated": "2026-11-28T21:08:40.123Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27278,
+  "total_items": 27281,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf1373327746eb54c6414e9d66a312e7fff97e7dd3f8c6bf9132198e863ae170",
+      "content_hash": "3237d5125bec8c6c3ec7217e69e4ac595e8dfa5693ee274b3586a32298ff3fde",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T19:54:11.013Z"
+      "persisted_at": "2026-11-28T21:08:40.123Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -247131,8 +247131,8 @@
       "slug": "zeronsh-zeron",
       "platform": "github",
       "source_url": "https://github.com/zeronsh/zeron",
-      "source_version": "9d1c0fc3",
-      "content_hash": "818fa7fedad4054a88e335d2529422ba092975653d752bb7aea87840a960a79e",
+      "source_version": "59703441",
+      "content_hash": "5bc595509d0f9c3f3acc93b67364450d07c2570ebc4ae0158941d66d980dbb05",
       "dossier_path": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "promoted_rules": [
@@ -247185,6 +247185,11 @@
           "number": 10937,
           "title": "zgx dictation: a processor without AVX2 is told so, not crashed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11149,
+          "title": "release's core tests install the audio and CMake packages core-tests does",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247192,7 +247197,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T17:41:49.088Z",
+      "verified_at": "2026-11-28T21:08:28.004Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247246,10 +247251,10 @@
       "relative_path": "08_VERIFICATION/zeronsh-zeron-verification-protocol-empirical-defect-shield-for-zeronsh-zeron.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh/zeron",
       "repository": "zeronsh/zeron",
-      "source_version": "9d1c0fc3",
-      "content_hash": "e79026c2707d4213da6ead8e6f2c166545a6fc2a72f115bbd7d8757edb1ac4af",
+      "source_version": "59703441",
+      "content_hash": "63098f473a81a5ec4d5470f69518f2c7ad047c28afb07a2c3c821c13ee07dc82",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:41:49.950Z"
+      "persisted_at": "2026-11-28T21:08:28.911Z"
     },
     "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf": {
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
@@ -247397,9 +247402,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh-zeron-learnings",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a924c64f234783753fb7f9b605d10002c094f4f9cc3301c1ade3497ac6e8df9",
+      "content_hash": "c933788f31b564ac04ba94b2c0858f1b8ba88be29404c8e04c95c8ecf4469476",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:42:06.273Z"
+      "persisted_at": "2026-11-28T21:08:38.505Z"
     },
     "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning": {
       "item_id": "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning",
@@ -269293,10 +269298,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "repository": "zeronsh/zeron",
-      "source_version": "ae294f53",
-      "content_hash": "40d668f787115dd56ad7a058589383207b43f82d50a0a0ab6eeeffe76ad39fc9",
+      "source_version": "59703441",
+      "content_hash": "af2b9bf688a82304cdd13ee25143d4b357c7f04298ff2ef4d7cbdf23e23d132e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T17:30:48.205Z"
+      "persisted_at": "2026-11-28T21:08:28.706Z"
     },
     "rule-8821": {
       "learning_id": "rule-8821",
@@ -269409,9 +269414,9 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "2df8d1986af24010e1f75fe7478958bd189b101c0093e3eecf87970564ea9c85",
+      "content_hash": "7061d2a0e1fed8062b39e6a18571b5ab2eacbd3f782d2adca4a9bdd832d9a6b3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T17:30:57.429Z"
+      "persisted_at": "2026-11-28T21:08:38.300Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -282446,7 +282451,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B",
       "source_version": "hf-xhtoken-spark-x2.6-4b",
-      "content_hash": "453b11a8f8dc37797803bb305fa1dc18bfbefc255425965f29de46c040a17181",
+      "content_hash": "1bf62bf919257ffaf8c3ca0edf94e6e376433097a86772a19709d0e00364c56a",
       "dossier_path": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md",
       "promoted_rules": [],
@@ -282455,7 +282460,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T06:56:10.353Z",
+      "verified_at": "2026-11-28T21:08:25.805Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282472,9 +282477,9 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "repository": "XHToken/Spark-X2.6-4B",
       "source_version": "hf-xhtoken-spark-x2.6-4b",
-      "content_hash": "3c570269889744b8bac8c233d051f4d1d241616f804e8c3d7e69d83632cde576",
+      "content_hash": "268c06d051830d548dd1222c963c9a612a4b0e2e534448e6bae50014fc5c2a73",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T06:56:10.798Z"
+      "persisted_at": "2026-11-28T21:08:26.313Z"
     },
     "rule-9003": {
       "learning_id": "rule-9003",
@@ -282645,9 +282650,9 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "87365be1239f7b87660bb94b5db8799b8460b05e631129ca7b09a58424af23a2",
+      "content_hash": "aaba8fbca8985ce1519e4d565a7d69f85cf7fb864c1027e773e376dbe28c085f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T06:56:22.505Z"
+      "persisted_at": "2026-11-28T21:08:38.942Z"
     },
     "learn-huggingface-sensenova-sensenova-loop-9b": {
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b",
@@ -359489,13 +359494,13 @@
       "item_id": "candidate_directive-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WGIT-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-K905-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
       "title": "markdown: Fix image syntax for unpreviewable uploads rendering as text.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6712efbc61c6261c2fb6c8468f3f77a05d858ce59863ab7604b7703966b02e1",
+      "content_hash": "a03d30d0bde866f59b2df471edb26c899587f76f539f76b4cfefc1fcc78ed11c",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T19:54:10.474Z"
+      "persisted_at": "2026-11-28T21:08:39.703Z"
     },
     "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants",
@@ -359505,9 +359510,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "232cb03827673c0f763ce0c7b4a39590dbeac9efdec3e62d031d793951d76aeb",
+      "content_hash": "1cd0c4eccf4f909d74976e92e1caff9ce9a22fc80361a589e68b3e1ceb6ce451",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T19:54:10.762Z"
+      "persisted_at": "2026-11-28T21:08:39.908Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -375162,6 +375167,44 @@
       "content_hash": "f3aaac4d8a8d4413f92304957070de1877ec4d0b227943e0635471aecebecf78",
       "domain_letter": "K",
       "persisted_at": "2026-11-28T20:59:47.081Z"
+    },
+    "rule-11149": {
+      "learning_id": "rule-11149",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11149,
+      "title": "release's core tests install the audio and CMake packages core-tests does",
+      "source_url": "https://github.com/zeronsh/zeron",
+      "source_version": "59703441",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T21:08:28.004Z"
+    },
+    "candidate_directive-release-s-core-tests-install-the-audio-and-cmake-packages-core-tests-does": {
+      "item_id": "candidate_directive-release-s-core-tests-install-the-audio-and-cmake-packages-core-tests-does",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K0CW-release-s-core-tests-install-the-audio-and-cmake-packages-core-tests-does.md",
+      "title": "release's core tests install the audio and CMake packages core-tests does",
+      "repository": "zeronsh/zeron",
+      "source_version": "59703441",
+      "content_hash": "3acff50deb93bb92803e79410373c8cd0d5ed3d64df62d9db4cc5f986d8953be",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T21:08:28.499Z"
+    },
+    "candidate_directive-ci-release-s-core-tests-install-the-audio-and-cmake-packages-core-tests-does": {
+      "item_id": "candidate_directive-ci-release-s-core-tests-install-the-audio-and-cmake-packages-core-tests-does",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K7R5-ci-release-s-core-tests-install-the-audio-and-cmake-packages-core-tests-does.md",
+      "title": "CI: release's core tests install the audio and CMake packages core-tests does",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "63e5c0d89ea3521b4ed117882c71bb9daa52f62791c7a68295af5b377e22fd40",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T21:08:38.085Z"
     }
   },
   "ai-builder-brain": {

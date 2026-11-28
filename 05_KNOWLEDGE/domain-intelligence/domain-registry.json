@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T20:59:48.483Z",
+  "last_updated": "2026-11-28T21:08:39.908Z",
   "total_records": 2930,
   "domains": {
     "A": {
@@ -25833,8 +25833,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "40d668f787115dd56ad7a058589383207b43f82d50a0a0ab6eeeffe76ad39fc9",
-      "created_at": "2026-11-26T17:30:48.205Z"
+      "content_hash": "af2b9bf688a82304cdd13ee25143d4b357c7f04298ff2ef4d7cbdf23e23d132e",
+      "created_at": "2026-11-28T21:08:28.706Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -25860,8 +25860,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "2df8d1986af24010e1f75fe7478958bd189b101c0093e3eecf87970564ea9c85",
-      "created_at": "2026-11-26T17:30:57.429Z"
+      "content_hash": "7061d2a0e1fed8062b39e6a18571b5ab2eacbd3f782d2adca4a9bdd832d9a6b3",
+      "created_at": "2026-11-28T21:08:38.300Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -28928,8 +28928,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-c.md",
       "repository": "XHToken/Spark-X2.6-4B",
-      "content_hash": "3c570269889744b8bac8c233d051f4d1d241616f804e8c3d7e69d83632cde576",
-      "created_at": "2026-11-25T06:56:10.798Z"
+      "content_hash": "268c06d051830d548dd1222c963c9a612a4b0e2e534448e6bae50014fc5c2a73",
+      "created_at": "2026-11-28T21:08:26.313Z"
     },
     "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants",
@@ -28946,8 +28946,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-learnings-research-knowledge-intelligence-hf-xhtoken-sp.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
-      "content_hash": "87365be1239f7b87660bb94b5db8799b8460b05e631129ca7b09a58424af23a2",
-      "created_at": "2026-11-25T06:56:22.505Z"
+      "content_hash": "aaba8fbca8985ce1519e4d565a7d69f85cf7fb864c1027e773e376dbe28c085f",
+      "created_at": "2026-11-28T21:08:38.942Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants",
@@ -46877,8 +46877,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "232cb03827673c0f763ce0c7b4a39590dbeac9efdec3e62d031d793951d76aeb",
-      "created_at": "2026-11-28T19:54:10.762Z"
+      "content_hash": "1cd0c4eccf4f909d74976e92e1caff9ce9a22fc80361a589e68b3e1ceb6ce451",
+      "created_at": "2026-11-28T21:08:39.908Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

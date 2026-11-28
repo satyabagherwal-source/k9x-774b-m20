@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-ITZG",
-    "timestamp": "2026-11-26T23:24:11.212Z",
-    "repository": "linkerd/linkerd2",
-    "learningId": "learn-github-linkerd-linkerd2",
-    "contentHash": "11e09881a75c1274d969cf44a33b4c0cdea6addbefd9dbe02122373fe4e82fbf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-T7HP",
-    "timestamp": "2026-11-26T23:32:15.277Z",
-    "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-    "contentHash": "1ba5fb68be1f8ec8d62151405d7ea586a3843b702789a544be51013a3cab5d54",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261126-TEMX",
     "timestamp": "2026-11-26T23:32:24.537Z",
     "repository": "opentofu/opentofu",
@@ -7490,6 +7460,36 @@
     "repository": "jithin-sabu/purge-app",
     "learningId": "learn-github-jithin-sabu-purge-app",
     "contentHash": "ba7a1500daa5ae8f2b46f38410a6247c39ec3135a3588b479a7be2d2b9bad9fa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-JYHI",
+    "timestamp": "2026-11-28T21:08:26.070Z",
+    "repository": "XHToken/Spark-X2.6-4B",
+    "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
+    "contentHash": "1bf62bf919257ffaf8c3ca0edf94e6e376433097a86772a19709d0e00364c56a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-K060",
+    "timestamp": "2026-11-28T21:08:28.248Z",
+    "repository": "zeronsh/zeron",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "5bc595509d0f9c3f3acc93b67364450d07c2570ebc4ae0158941d66d980dbb05",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

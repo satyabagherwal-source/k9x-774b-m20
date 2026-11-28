@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T20:59:40.883Z",
-  "total_cycles_completed": 13402,
-  "total_learnings_persisted": 13402,
-  "total_rules_promoted": 12078,
+  "last_updated": "2026-11-28T21:08:28.259Z",
+  "total_cycles_completed": 13404,
+  "total_learnings_persisted": 13404,
+  "total_rules_promoted": 12079,
   "history": [
-    {
-      "timestamp": "2026-11-28T00:28:22.261Z",
-      "repository": "webrecorder/browsertrix-crawler",
-      "learningId": "learn-github-webrecorder-browsertrix-crawler",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T00:28:27.978Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T00:28:32.903Z",
       "repository": "yugabyte/yugabyte-db",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-28T20:59:40.883Z",
       "repository": "jithin-sabu/purge-app",
       "learningId": "learn-github-jithin-sabu-purge-app",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:08:26.081Z",
+      "repository": "XHToken/Spark-X2.6-4B",
+      "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:08:28.259Z",
+      "repository": "zeronsh/zeron",
+      "learningId": "learn-github-zeronsh-zeron",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-28T20:59:46.243Z",
-    "lastVerified": "2026-11-28T20:59:46.243Z",
+    "lastChecked": "2026-11-28T21:08:37.592Z",
+    "lastVerified": "2026-11-28T21:08:37.592Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -199,8 +199,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T20:28:12.506Z",
-    "lastVerified": "2026-11-28T20:28:12.506Z",
+    "lastChecked": "2026-11-28T21:08:37.584Z",
+    "lastVerified": "2026-11-28T21:08:37.584Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -575,8 +575,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T15:27:45.119Z",
-    "lastVerified": "2026-11-28T15:27:45.119Z",
+    "lastChecked": "2026-11-28T21:08:32.690Z",
+    "lastVerified": "2026-11-28T21:08:32.690Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -2650,12 +2650,12 @@
     "lastVerified": "2026-11-26T19:37:08.978Z"
   },
   "nats-io-nats.go": {
-    "name": "nats-io/nats.go",
+    "name": "nats.go",
     "officialUrl": "https://github.com/nats-io/nats.go",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-27T23:12:57.388Z",
-    "lastVerified": "2026-11-27T23:12:57.388Z",
+    "lastChecked": "2026-11-28T21:08:30.216Z",
+    "lastVerified": "2026-11-28T21:08:30.216Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-go",
@@ -2664,7 +2664,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0360c971"
   },
   "caviraoss-longmemory": {
     "name": "LongMemory",
@@ -2766,14 +2767,14 @@
     "officialUrl": "https://github.com/zeronsh/zeron",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T17:41:47.972Z",
-    "lastVerified": "2026-11-27T17:41:47.972Z",
+    "lastChecked": "2026-11-28T21:08:27.019Z",
+    "lastVerified": "2026-11-28T21:08:27.019Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "818fa7fedad4054a88e335d2529422ba092975653d752bb7aea87840a960a79e",
+    "contentHash": "5bc595509d0f9c3f3acc93b67364450d07c2570ebc4ae0158941d66d980dbb05",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5399,9 +5400,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-11-27T21:56:41.188Z",
+    "lastChecked": "2026-11-28T21:08:35.009Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-11-27T21:56:41.188Z"
+    "lastVerified": "2026-11-28T21:08:35.009Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc",
@@ -13029,9 +13030,9 @@
   "chocoford-excalidrawz": {
     "name": "ExcalidrawZ",
     "officialUrl": "https://github.com/chocoford/ExcalidrawZ",
-    "lastChecked": "2026-11-26T14:44:30.458Z",
+    "lastChecked": "2026-11-28T21:08:27.707Z",
     "revisionIdentifier": "19216eb2",
-    "lastVerified": "2026-11-26T14:44:30.458Z"
+    "lastVerified": "2026-11-28T21:08:27.707Z"
   },
   "hf-autogluon-chronos-2": {
     "name": "autogluon/chronos-2",
@@ -13310,12 +13311,12 @@
     "officialUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T06:56:09.969Z",
-    "lastVerified": "2026-11-25T06:56:09.969Z",
+    "lastChecked": "2026-11-28T21:08:25.369Z",
+    "lastVerified": "2026-11-28T21:08:25.369Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b",
-    "contentHash": "453b11a8f8dc37797803bb305fa1dc18bfbefc255425965f29de46c040a17181",
+    "contentHash": "1bf62bf919257ffaf8c3ca0edf94e6e376433097a86772a19709d0e00364c56a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

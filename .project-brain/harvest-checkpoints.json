@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T20:59:40.886Z",
+  "last_updated": "2026-11-28T21:08:28.262Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "818fa7fedad4054a88e335d2529422ba092975653d752bb7aea87840a960a79e",
-      "verified_at": "2026-11-27T17:41:49.352Z",
+      "content_hash": "5bc595509d0f9c3f3acc93b67364450d07c2570ebc4ae0158941d66d980dbb05",
+      "verified_at": "2026-11-28T21:08:28.262Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T17:41:49.352Z"
+      "last_updated": "2026-11-28T21:08:28.262Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",
@@ -15771,14 +15771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b",
-      "content_hash": "453b11a8f8dc37797803bb305fa1dc18bfbefc255425965f29de46c040a17181",
-      "verified_at": "2026-11-25T06:56:10.593Z",
+      "content_hash": "1bf62bf919257ffaf8c3ca0edf94e6e376433097a86772a19709d0e00364c56a",
+      "verified_at": "2026-11-28T21:08:26.083Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T06:56:10.593Z"
+      "last_updated": "2026-11-28T21:08:26.083Z"
     },
     "InternScience/Sage-A1.5": {
       "repository": "InternScience/Sage-A1.5",

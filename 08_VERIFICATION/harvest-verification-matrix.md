@@ -14133,3 +14133,5 @@
 | `CYCLE-20261128-8KAG` | `2026-11-28T20:59:34.456Z` | `RecursiveSI/flint` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md` | Yes (`e3e43ff8...`) |
 | `CYCLE-20261128-8LG3` | `2026-11-28T20:59:35.955Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11147` | Yes (`310bfe7f...`) |
 | `CYCLE-20261128-8P8O` | `2026-11-28T20:59:40.872Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11148` | Yes (`ba7a1500...`) |
+| `CYCLE-20261128-JYHI` | `2026-11-28T21:08:26.070Z` | `XHToken/Spark-X2.6-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md` | Yes (`1bf62bf9...`) |
+| `CYCLE-20261128-K060` | `2026-11-28T21:08:28.248Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11149` | Yes (`5bc59550...`) |
