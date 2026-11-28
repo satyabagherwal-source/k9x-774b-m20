@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source**: github ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
-> **Source Version**: `87417f36`  
+> **Source Version**: `f3edeb9b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T17:48:07.822Z  
+> **Timestamp**: 2026-11-28T21:28:00.865Z  
 > **Learning ID**: `learn-github-ratatui-ratatui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T17:48:07.817Z  
+> **Harvest Timestamp**: 2026-11-28T21:28:00.859Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23450 stars
+- **Stars / Engagement**: 23465 stars
 
 ---
 
@@ -961,207 +961,310 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87417f36` (2026-11-25)
-**Commit Message**: fix(crossterm): make the crossterm_0_28 feature select only crossterm 0.28 (#2963)
+### Incident Patch 1: `0b1cb636` (2026-11-28)
+**Commit Message**: fix(list)!: keep ListState navigation within the rendered item count (#2943)
 
-<!-- Please read CONTRIBUTING.md before submitting any pull request. -->
+Follow-up to #2424. That PR made bounded navigation opt-in, so by
+default `select_next` on the last item still produced an index past the
+end until the next render, and `items[state.selected().unwrap()]`
+between input handling and rendering could still panic (#2421). It also
+stored the mode as `Option<SelectionMode>` with the getter reporting
+`None` as `Clamp`, so `ListState::default()` and
+`with_selection_mode(SelectionMode::Clamp)` looked identical but behaved
+differently.
 
-Fixes #2962
+This makes bounded navigation the default and breaking:
 
-## What
+- Rendering always records the item count, and navigation
+(`select_next`, `select_previous`, `select_last`, `scroll_down_by`,
+`scroll_up_by`) stays within it. `selected()` is a valid index into the
+items that were last rendered.
+- `SelectionMode` is just `Clamp` (default) and `Wrap`, with no hidden
+unset state.
+- The state only knows the items as of the last render. Selecting the
+last item and then adding items leaves the selection where it was.
+Before the first render the count is unknown (unless supplied with
+`with_item_count`) and navigation behaves as before, so `select_las
 
-`ratatui = { default-features = false, features = ["crossterm_0_28"] }`
-now builds the crossterm
-backend on crossterm 0.28 only, and `ratatui::crossterm` is crossterm
-0.28. Before, the backend
-still used crossterm 0.29, so an application on crossterm 0.28 got
-mismatched types (see the issue
-for a reproduction).
-
-## Root cause
-
-`ratatui` depended on `ratatui-crossterm` with its default features,
-which enable
-`crossterm_0_29`. `ratatui-crossterm` re-exports the newest enabled
-version, so 0.29 always won.
-
-## The change
-
-- The workspace dependency on `ratatui-crossterm` sets `default-features
-= false` (only `ratatui`
-  uses it).
-- `crossterm_0_28` and `crossterm_0_29` each enable
-`dep:ratatui-crossterm`, their crossterm
-  version, `ratatui-crossterm/underline-color` and `std`.
-- `crossterm` now enables `crossterm_0_29`, so default features and
-`features = ["crossterm"]`
-  keep crossterm 0.29.
-- The `cfg(feature = "crossterm")` gates in `ratatui/src/lib.rs` and
-`prelude.rs` become
-`cfg(any(feature = "crosster
-
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `BREAKING-CHANGES.md` (modified, +23/-0)
 ```diff
-@@ -57,7 +57,7 @@ rand_chacha = "0.10"
- ratatui = { path = "ratatui", version = "0.30.2" }
- ratatui-calendar = { path = "ratatui-calendar", version = "0.1.0", default-features = false }
- ratatui-core = { path = "ratatui-core", version = "0.1.2" }
--ratatui-crossterm = { path = "ratatui-crossterm", version = "0.1.2" }
-+ratatui-crossterm = { path = "ratatui-crossterm", version = "0.1.2", default-features = false }
- ratatui-macros = { path = "ratatui-macros", version = "0.7.2" }
- ratatui-termina = { path = "ratatui-termina", version = "0.1.0" }
- ratatui-termion = { path = "ratatui-termion", version = "0.1.2" }
+@@ -11,6 +11,7 @@ GitHub with a [breaking change] label.
+ This is a quick summary of the sections below:
+ 
+ - [v0.31.0](#v0310)
++  - `ListState` navigation stays within the rendered item count
+   - `Flex::SpaceBetween` with a single item now preserves fixed-size constraints
+   - `Scrollbar` thumb now reaches the end of the track when the content is fully scrolled
+   - `Backend` adds cursor save and restore methods
+@@ -112,6 +113,28 @@ This is a quick summary of the sections below:
+ 
+ ## v0.31.0
+ 
++### `ListState` navigation stays within the rendered item count
++
++Rendering a `List` now records the number of items in its `ListState`. Navigation methods
++(`select_next`, `select_previous`, `select_last`, `scroll_down_by`, `scroll_up_by`) stay within
++that count, so `selected()` is a valid index into the items that were last rendered. Previously
++`select_next` on the last item selected an index past the end until the next render clamped it,
++which panicked when used to index the items.
++
++The state only knows the items as of the last render. Selecting the last item and then adding more
++items leaves the selection where it was. Apps that follow the end of a growing list (logs, chat)
++must update the count before calling `select_last`, or call it after rendering:
++
++```diff
++ self.items.push(item);
+++*self.state.item_count_mut() = Some(self.items.len());
++ self.state.select_last();
++```
++
++Navigation wraps instead of clamping with `ListState::with_selection_mode(SelectionMode::Wrap)`.
++Before the first render the count is unknown unless supplied with `ListState::with_item_count`,
++and navigation behaves as before.
++
+ ### `Flex::SpaceBetween` with a single item now preserves fixed-size constraints
+ 
+ Previously, `Flex::SpaceBetween` stretched a single layout item to fill the full area, even when the
 ```
 
-**File**: `ratatui/Cargo.toml` (modified, +17/-5)
+**File**: `examples/apps/todo-list/src/main.rs` (modified, +1/-1)
 ```diff
-@@ -29,11 +29,23 @@ rustdoc-args = ["--cfg", "docsrs"]
- default = ["all-widgets", "crossterm", "layout-cache", "macros", "underline-color"]
- #! Generally an application will only use one backend, so you should only enable one of the following features:
- ## enables the [`CrosstermBackend`](backend::CrosstermBackend) backend and adds a dependency on [`crossterm`].
--crossterm = ["dep:ratatui-crossterm", "std"]
--## selects the crossterm 0.28.x backend implementation
--crossterm_0_28 = ["crossterm", "ratatui-crossterm/crossterm_0_28"]
--## selects the crossterm 0.29.x backend implementation (default)
--crossterm_0_29 = ["crossterm", "ratatui-crossterm/crossterm_0_29"]
-+## This uses crossterm 0.29.x.
-+crossterm = ["crossterm_0_29"]
-+## enables the crossterm backend with crossterm 0.28.x. Disable the default features to use it, as
-+## the default `crossterm` feature selects crossterm 0.29.x.
-+crossterm_0_28 = [
-+  "dep:ratatui-crossterm",
-+  "ratatui-crossterm/crossterm_0_28",
-+  "ratatui-crossterm/underline-color",
-+  "std",
-+]
-+## enables the crossterm backend with crossterm 0.29.x.
-+crossterm_0_29 = [
-+  "dep:ratatui-crossterm",
-+  "ratatui-crossterm/crossterm_0_29",
-+  "ratatui-crossterm/underline-color",
-+  "std",
-+]
- ## enables the [`TermionBackend`](backend::TermionBackend) backend and adds a dependency on [`termion`].
- termion = ["dep:ratatui-termion", "std"]
- ## enables the [`TerminaBackend`](backend::TerminaBackend) backend and adds a dependency on [`termina`].
-```
-
-**File**: `ratatui/src/lib.rs` (modified, +4/-4)
-```diff
-@@ -525,7 +525,7 @@ pub use palette;
- pub use ratatui_core::terminal::{CompletedFrame, Frame, Terminal, TerminalOptions, Viewport};
- pub use ratatui_core::{buffer, layout};
- /// re-export the `crossterm` crate so that users don't have to add it as a dependency
--#[cfg(feature = "crossterm")]
-+#[cfg(any(feature = "crossterm_0_28", feature = "crossterm_0_29"))]
- pub use ratatui_crossterm::crossterm;
- #[cfg(feature = "macros")]
- pub use ratatui_macros as macros;
-@@ -539,7 +539,7 @@ pub use ratatui_termion::termion;
- #[cfg(feature = "termwiz")]
- pub use ratatui_termwiz::termwiz;
- 
--#[cfg(feature = "crossterm")]
-+#[cfg(any(feature = "crossterm_0_28", feature = "crossterm_0_29"))]
- #[doc(inline)]
- pub use crate::init::{
-     DefaultTerminal, init, init_with_options, restore, run, run_with_options, try_init,
-@@ -549,7 +549,7 @@ pub use crate::init::{
- /// Re-exports for the backend implementations.
- pub mod backend {
-     pub use ratatui_core::backend::{Backend, ClearType, ScrollByRegion, TestBackend, WindowSize};
--    #[cfg(feature = "crossterm")]
-+    #[cfg(any(feature = "crossterm_0_28", feature = "crossterm_0_29"))]
-     pub use ratatui_crossterm::{CrosstermBackend, FromCrossterm, IntoCrossterm};
-     #[cfg(feature = "termina")]
-     pub use ratatui_termina::{FromTermina, IntoTermina, TerminaBackend};
-@@ -563,5 +563,5 @@ pub mod prelude;
- pub use ratatui_core::{style, symbols, text};
- pub mod widgets;
- pub use ratatui_widgets::border;
--#[cfg(feature = "crossterm")]
-+#[cfg(any(feature = "crossterm_0_28", feature = "crossterm_0_29"))]
- pub mod init;
-```
-
-**File**: `ratatui/src/prelude.rs` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@
- 
- #[doc(no_inline)]
- pub use ratatui_core::backend::{self, Backend};
--#[cfg(feature = "crossterm")]
-+#[cfg(any(feature = "crossterm_0_28", feature = "crossterm_0_29"))]
- #[doc(no_inline)]
- pub use ratatui_crossterm::{CrosstermBackend, FromCrossterm, IntoCrossterm};
- 
-```
-
-**File**: `xtask/src/commands/check.rs` (modified, +45/-1)
-```diff
-@@ -1,6 +1,8 @@
- use color_eyre::Result;
-+use color_eyre::eyre::bail;
-+use duct::cmd;
- 
--use crate::{CROSSTERM_COMMON_FEATURES, CROSSTERM_VERSION_FEATURES, Run, run_cargo};
-+use crate::{CROSSTERM_COMMON_FEATURES, CROSSTERM_VERSION_FEATURES, ExpressionExt, Run, run_cargo};
- 
- /// Run cargo check
- #[derive(Clone, Debug, clap::Args)]
-@@ -28,6 +30,7 @@ impl Run for Check {
-                     features.as_str(),
-                 ];
-                 run_cargo(command)?;
-+                check_ratatui_crossterm_version(crossterm_feature)?;
-             }
- 
-             run_cargo(vec![
-@@ -47,3 +50,44 @@ impl Run for Check {
-         }
+@@ -106,7 +106,7 @@ impl FromIterator<(Status, &'static str, &'static str)> for TodoList {
+             .map(|(status, todo, info)| TodoItem::new(status, todo, info))
+             .collect::<Vec<_>>();
+         // Choosing a mode enables item-count tracking on the first render.
+-        let state = ListState::default().with_selection_mode(SelectionMode::Clamp);
++        let state = ListState::default();
+         Self { items, state }
      }
  }
-+
-+/// Check that `ratatui` built with only `crossterm_feature` depends on that crossterm version
-+/// alone, so an application using the same crossterm version gets matching types.
-+fn check_ratatui_crossterm_version(crossterm_feature: &str) -> Result<()> {
-+    let tree = cmd(
-+        "cargo",
-+        [
-+            "tree",
-+            "--package",
-+            "ratatui",
-+            "--no-default-features",
-+            "--features",
-+            crossterm_feature,
-+            "--edges",
-+            "normal",
-+            "--prefix",
-+            "none",
-+            "--format",
-+            "{p}",
-+        ],
-+    )
-+    .stdout_capture()
-+    .run_with_trace()?;
-+    let tree = String::from_utf8(tree.stdout)?;
-+    let expected = crossterm_feature.replace("crossterm_0_", "crossterm v0.");
-+    let crossterm_versions: Vec<&str> = tree
-+        .lines()
-+        .filter(|line| line.starts_with("crossterm v"))
-+        .collect();
-+    if crossterm_versions.is_empty()
-+        || crossterm_versions
-+            .iter()
-+            .any(|version| !version.starts_with(&expected))
-+    {
-+        bail!(
-+            "ratatui with only the `{crossterm_feature}` feature should depend on {expected} \
-+            only, but it depends on {crossterm_versions:?}"
-+        );
+```
+
+**File**: `ratatui-widgets/src/list/rendering.rs` (modified, +32/-29)
+```diff
+@@ -31,10 +31,7 @@ impl StatefulWidget for &List<'_> {
+     type State = ListState;
+ 
+     fn render(self, area: Rect, buf: &mut Buffer, state: &mut Self::State) {
+-        if state.item_count.is_some() || state.selection_mode.is_some() {
+-            state.item_count = Some(self.items.len());
+-            state.clamp_selected();
+-        }
++        state.update_selection_for_render(self.items.len());
+ 
+         let area = area.intersection(buf.area);
+         if area.is_empty() {
+@@ -313,46 +310,48 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn bounded_navigation_is_opt_in() {
++    fn navigation_is_bounded_after_render() {
+         let list = List::new(["one", "two", "three"]);
+         let mut state = ListState::default().with_selected(Some(2));
+         assert_eq!(state.selection_mode(), SelectionMode::Clamp);
+-        let original_state = state;
+-        stateful_widget(list.clone(), &mut state, 10, 3);
+-        assert_eq!(state, original_state);
++        assert_eq!(state.item_count(), None);
++        stateful_widget(list, &mut state, 10, 3);
++        assert_eq!(state.item_count(), Some(3));
+         state.select_next();
+-        assert_eq!(state.selected(), Some(3));
+-
+-        stateful_widget(list.clone(), &mut state, 10, 3);
+         assert_eq!(state.selected(), Some(2));
+-        state.select_last();
+-        assert_eq!(state.selected(), Some(usize::MAX));
+         state.select(None);
+         state.select_previous();
+-        assert_eq!(state.selected(), Some(usize::MAX));
++        assert_eq!(state.selected(), Some(2));
 +    }
-+    Ok(())
+ 
++    #[test]
++    fn select_last_uses_rendered_count() {
++        let mut state = ListState::default();
++        stateful_widget(List::new(["one", "two"]), &mut state, 10, 3);
++        state.select_last();
++        assert_eq!(state.selected(), Some(1));
++
++        // Items added after rendering are unknown until the count is updated or the list renders.
++        state.select_last();
++        assert_eq!(state.selected(), Some(1));
+         *state.item_count_mut() = Some(3);
+-        stateful_widget(list.clone(), &mut state, 10, 3);
+-        state.select_next();
++        state.select_last();
+         assert_eq!(state.selected(), Some(2));
++    }
+ 
+-        *state.item_count_mut() = None;
+-        stateful_widget(list, &mut state, 10, 3);
+-        state.select_next();
+-        assert_eq!(state.selected(), Some(3));
+-
+-        stateful_widget(List::default(), &mut state, 10, 3);
+-        state.select_first();
+-        assert_eq!(state.selected(), Some(0));
++    #[test]
++    fn navigation_is_unbounded_before_first_render() {
++        let mut state = ListState::default();
++        state.select_last();
++        assert_eq!(state.selected(), Some(usize::MAX));
++        stateful_widget(List::new(["one", "two", "three"]), &mut state, 10, 3);
++        assert_eq!(state.selected(), Some(2));
+     }
+ 
+     #[rstest]
+     #[case::clamp(SelectionMode::Clamp, Some(2))]
+     #[case::wrap(SelectionMode::Wrap, Some(0))]
+-    fn selection_mode_enables_count_tracking(
+-        #[case] mode: SelectionMode,
+-        #[case] next: Option<usize>,
+-    ) {
++    fn rendering_refreshes_item_count(#[case] mode: SelectionMode, #[case] next: Option<usize>) {
+         let mut state_from_mut = ListState::default();
+         *state_from_mut.selection_mode_mut() = mode;
+         for mut state in [
+@@ -1373,9 +1372,13 @@ mod tests {
+         let expected = buf.clone();
+         let widget = List::new(["item 1", "item 2"]);
+         let mut state = ListState::default().with_offset(4).with_selected(Some(10));
+-        let expected_state = state;
+         StatefulWidget::render(&widget, area, &mut buf, &mut state);
+         assert_eq!(buf, expected, "rendering into {area:?}");
++        // The item count is recorded even when nothing is drawn, so navigation stays bounded.
++        let expected_state = ListState::default()
++            .with_offset(4)
++            .with_selected(Some(1))
++            .with_item_count(Some(2));
+         assert_eq!(state, expected_state);
+     }
+ 
+```
+
+**File**: `ratatui-widgets/src/list/state.rs` (modified, +57/-35)
+```diff
+@@ -16,16 +16,25 @@
+ /// [`item_count`]: ListState::item_count()
+ /// [`selection_mode`]: ListState::selection_mode()
+ ///
+-/// By default, navigation can select an index beyond the list's bounds; rendering clamps it.
+-/// Choose [`with_selection_mode`](Self::with_selection_mode) to enable bounded navigation after
+-/// rendering discovers the item count. Supply [`with_item_count`](Self::with_item_count) to enable
+-/// it before rendering. Rendering refreshes the count once either option is enabled. If items
+-/// change between renders, update [`item_count_mut`](Self::item_count_mut) before navigating.
+-/// Direct selection assignments are only clamped during rendering, so you can select an item
++/// Rendering records the number of items, and navigation methods such as
++/// [`select_next`](Self::select_next) stay within that count, so [`selected`] is a valid index
++/// into the items that were last rendered. By default navigation stops at the first and last
++/// items; choose [`SelectionMode::Wrap`] with [`with_selection_mode`](Self::with_selection_mode)
++/// to continue from the other end.
++///
++/// The state only knows about the items as of the last render. Selecting the last item and then
++/// adding more items leaves the selection where it was; it does not follow the end of the list.
++/// If items change before the next render, update [`item_count_mut`](Self::item_count_mut) before
++/// navigating. Before the first render the count is unknown unless supplied with
++/// [`with_item_count`](Self::with_item_count), and navigation is unbounded until rendering clamps
++/// it. Direct selection assignments are only clamped during rendering, so you can select an item
+ /// that will be added on the next render.
+ ///
+-/// Serialization preserves the offset and selection. Reapply any navigation settings after
+-/// deserialization.
++/// Equality and hashing compare all four fields, so a state compares unequal to an otherwise
++/// identical one after rendering records the item count.
++///
++/// Serialization preserves the offset, selection and selection mode. The item count is not
++/// serialized; rendering or [`item_count_mut`](Self::item_count_mut) restores it.
+ ///
+ /// See the list in the [Examples] directory for a more in-depth example of the various
+ /// configuration options and for how to handle state.
+@@ -61,16 +70,22 @@ pub struct ListState {
+     pub(crate) offset: usize,
+     pub(crate) selected: Option<usize>,
+     #[cfg_attr(feature = "serde", serde(skip))]
+-    pub(crate) item_count: Option<usize>,
+-    #[cfg_attr(feature = "serde", serde(skip))]
+-    pub(super) selection_mode: Option<SelectionMode>,
++    item_count: Option<usize>,
++    #[cfg_attr(
++        feature = "serde",
++        serde(default, skip_serializing_if = "SelectionMode::is_clamp")
++    )]
++    selection_mode: SelectionMode,
+ }
+ 
+ /// How list navigation behaves at the first and last items.
+ ///
+ /// This applies to [`ListState::select_next`], [`ListState::select_previous`],
+ /// [`ListState::scroll_down_by`] and [`ListState::scroll_up_by`] when the item count is known.
+ /// Direct selection assignments are clamped during rendering instead of wrapping.
++///
++/// The mode takes effect once the item count is known: after the first render, or immediately
++/// when supplied with [`ListState::with_item_count`]. Before that, navigation is unbounded.
+ #[derive(Debug, Default, Clone, Copy, Eq, PartialEq, Hash)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+ pub enum SelectionMode {
+@@ -81,6 +96,17 @@ pub enum SelectionMode {
+     Wrap,
+ }
+ 
++impl SelectionMode {
++    #[cfg(feature = "serde")]
++    #[expect(
++        clippy::trivially_copy_pass_by_ref,
++        reason = "serde's skip_serializing_if passes a reference"
++    )]
++    const fn is_clamp(&self) -> bool {
++        matches!(self, Self::Clamp)
++    }
 +}
++
+ impl ListState {
+     /// Sets the index of the first item to be displayed
+     ///
+@@ -118,10 +144,9 @@ impl ListState {
+ 
+     /// Sets the number of items in the list
+     ///
+-    /// `Some(count)` enables bounded navigation before rendering. Rendering refreshes the count
+-    /// when a count or selection mode has been supplied. `None` clears the count; rendering
+-    /// discovers it again if a mode was explicitly chosen. This does not change the selection.
+-    /// The count is not serialized.
++    /// `Some(count)` enables bounded navigation before the first render. Rendering replaces the
++    /// count with the number of items rendered. This does not change the selection. The count is
++    /// not serialized.
+     ///
+     /// # Examples
+     ///
+@@ -138,9 +163,7 @@ impl ListState {
+ 
+     /// Sets whether navigation clamps at the ends or wraps around.
+     ///
+-    /// Enables item-count tracking during rendering, including when choosing
+-    /// [`SelectionMode::Clamp`]. Supply [`with_item_count`](Self::with_item_count) to enable bounded
+-    /// navigation before rendering. The mode is not seri
+```
+
+**File**: `ratatui/tests/state_serde.rs` (modified, +6/-2)
+```diff
+@@ -244,9 +244,13 @@ fn list_state_preserves_serialized_format() {
+         .with_selected(Some(2))
+         .with_selection_mode(SelectionMode::Wrap);
+     let json = serde_json::to_string(&state).unwrap();
+-    assert_eq!(json, r#"{"offset":0,"selected":2}"#);
++    assert_eq!(json, r#"{"offset":0,"selected":2,"selection_mode":"Wrap"}"#);
+     let restored: ListState = serde_json::from_str(&json).unwrap();
+     assert_eq!(restored.selected(), state.selected());
+     assert_eq!(restored.item_count(), None);
+-    assert_eq!(restored.selection_mode(), SelectionMode::Clamp);
++    assert_eq!(restored.selection_mode(), SelectionMode::Wrap);
++
++    let untracked = ListState::default().with_selected(Some(2));
++    let json = serde_json::to_string(&untracked).unwrap();
++    assert_eq!(json, r#"{"offset":0,"selected":2}"#);
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1190,28 +1293,50 @@ version, so 0.29 always won.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. crossterm): make the crossterm_0_28 feature select only crossterm 0.28
+## X. list)!: keep ListState navigation within the rendered item count
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `BREAKING-CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87417f36`: crossterm): make the crossterm_0_28 feature select only crossterm 0.28. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b1cb636`: list)!: keep ListState navigation within the rendered item count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `BREAKING-CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-ratatui-crossterm = { path = "ratatui-crossterm", version = "0.1.2", default-features = false }
+  - `ListState` navigation stays within the rendered item count
+### `ListState` navigation stays within the rendered item count
+
+Rendering a `List` now records the number of items in its `ListState`. Navigation methods
+(`select_next`, `select_previous`, `select_last`, `scroll_down_by`, `scroll_up_by`) stay within
+that count, so `selected()` is a valid index into the items that were last rendered. Previously
+`select_next` on the last item selected an index past the end until the next render clamped it,
+which panicked when used to index the items.
+
+The state only knows the items as of the last render. Selecting the last item and then adding more
+items leaves the selection where it was. Apps that follow the end of a growing list (logs, chat)
+must update the count before calling `select_last`, or call it after rendering:
+
+```diff
+ self.items.push(item);
++*self.state.item_count_mut() = Some(self.items.len());
+ self.state.select_last();
+```
+
+Navigation wraps instead of clamping with `ListState::with_selection_mode(SelectionMode::Wrap)`.
+Before the first render the count is unknown unless supplied with `ListState::with_item_count`,
+and navigation behaves as before.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-ratatui-crossterm = { path = "ratatui-crossterm", version = "0.1.2" }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87417f36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b1cb636` are properly handled with clean fallback behavior.

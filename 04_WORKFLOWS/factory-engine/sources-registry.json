@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-28T21:17:22.808Z",
-    "lastVerified": "2026-11-28T21:17:22.808Z",
+    "lastChecked": "2026-11-28T21:28:20.332Z",
+    "lastVerified": "2026-11-28T21:28:20.332Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -400,22 +400,21 @@
     "revisionIdentifier": "40d4f79e"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T20:46:53.104Z",
-    "lastVerified": "2026-11-28T20:46:53.104Z",
+    "lastChecked": "2026-11-28T21:28:15.987Z",
+    "lastVerified": "2026-11-28T21:28:15.987Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "2c56d4760fd39be0bfb7804b2469bfb60c2c5ee3d64c202a8a44976e3c1ee5ca",
+    "contentHash": "93dffa366341e787b9b829918d04fe01e26da9a6eeb3ca2678b72689d9755880",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "341e54b8"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -753,8 +752,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T15:54:23.110Z",
-    "lastVerified": "2026-11-28T15:54:23.110Z",
+    "lastChecked": "2026-11-28T21:28:06.795Z",
+    "lastVerified": "2026-11-28T21:28:06.795Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -2806,9 +2805,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-11-27T23:30:28.974Z",
+    "lastChecked": "2026-11-28T21:28:04.412Z",
     "revisionIdentifier": "18fcfdda",
-    "lastVerified": "2026-11-27T23:30:28.974Z"
+    "lastVerified": "2026-11-28T21:28:04.412Z"
   },
   "ontos-ai-knowhere": {
     "name": "knowhere",
@@ -2895,22 +2894,21 @@
     "revisionIdentifier": "0afa01aa"
   },
   "ratatui-ratatui": {
-    "name": "ratatui",
+    "name": "ratatui/ratatui",
     "officialUrl": "https://github.com/ratatui/ratatui",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T17:59:32.502Z",
-    "lastVerified": "2026-11-27T17:59:32.502Z",
+    "lastChecked": "2026-11-28T21:28:00.859Z",
+    "lastVerified": "2026-11-28T21:28:00.859Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "65a5d7aea28e8801619eeb6b222dab1be920766530f4f8911c9eb6885ac703ca",
-    "promotedRulesCount": 1,
+    "contentHash": "83d223ebcd2bb39dd52f4ae33367a73bf138d22cd79b7a57a583bedaf08d766a",
+    "promotedRulesCount": 0,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "87417f36"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
     "name": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -5514,8 +5512,8 @@
     "officialUrl": "https://github.com/sfu-db/connector-x",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T22:14:11.524Z",
-    "lastVerified": "2026-11-27T22:14:11.524Z",
+    "lastChecked": "2026-11-28T21:28:09.255Z",
+    "lastVerified": "2026-11-28T21:28:09.255Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sfu-db-connector-x",
@@ -13086,12 +13084,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "yazinsai-openoats": {
-    "name": "yazinsai/OpenOats",
+    "name": "OpenOats",
     "officialUrl": "https://github.com/yazinsai/OpenOats",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-11-26T15:02:18.073Z",
-    "lastVerified": "2026-11-26T15:02:18.073Z",
+    "lastChecked": "2026-11-28T21:28:02.125Z",
+    "lastVerified": "2026-11-28T21:28:02.125Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yazinsai-openoats",
@@ -13100,7 +13098,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d8caac78"
   },
   "hf-openai-clip-vit-large-patch14": {
     "name": "openai/clip-vit-large-patch14",
@@ -13345,12 +13344,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen3-14B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T07:12:55.183Z",
-    "lastVerified": "2026-11-25T07:12:55.183Z",
+    "lastChecked": "2026-11-28T21:27:59.420Z",
+    "lastVerified": "2026-11-28T21:27:59.420Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen3-14b",
-    "contentHash": "33f74f97b3d76b32ef0136e0d55001acf20753b5df6645255e19b712dd37e6ee",
+    "contentHash": "3e985263d93b4a2f50a2e1f44fb969f2a0b7f07efe5de25d739eca5f0f615692",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

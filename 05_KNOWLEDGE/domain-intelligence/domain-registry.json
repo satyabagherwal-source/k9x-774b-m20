@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T21:17:25.364Z",
+  "last_updated": "2026-11-28T21:28:22.974Z",
   "total_records": 2930,
   "domains": {
     "A": {
@@ -16009,8 +16009,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7fb1aa9d5a9e8665eb044886a6eb837de37cdceec48119e9a036d2bfaccb61c0",
-      "created_at": "2026-11-28T15:36:18.323Z"
+      "content_hash": "639ec63989df5204d61c3e3982382299c6f4fbe253a06d4def7a8e37606f1d0e",
+      "created_at": "2026-11-28T21:28:17.401Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16459,8 +16459,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "f63138b57561d496b6f4ecfeda33136498d1221520aa63d143dd4f02938727a4",
-      "created_at": "2026-11-28T15:36:48.370Z"
+      "content_hash": "0b13b9f15635b0dbe3f17873be78116fd5a29ad19a718304b3a7d0bd3b6cfe07",
+      "created_at": "2026-11-28T21:28:22.974Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -25914,8 +25914,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "339c262aaf667ea6930a0cea51e10997825127e01ab97a756a88e96264c51913",
-      "created_at": "2026-11-26T17:48:09.481Z"
+      "content_hash": "2cb95bd5093061b1946ab8df6114a4f2565931ddbb716fcabe25be19873e6eca",
+      "created_at": "2026-11-28T21:28:02.110Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -25923,8 +25923,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "12ada7dd24a497ff31acc79b5008189b1b16af43ff06d4a0813494651fb1ea3e",
-      "created_at": "2026-11-26T17:48:27.972Z"
+      "content_hash": "de8ef94b7ed724135faaace605c91dae04ac4d54c8337c85f0f011ef8ac2fa88",
+      "created_at": "2026-11-28T21:28:21.154Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -29042,8 +29042,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-14B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-14b-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants.md",
       "repository": "Qwen/Qwen3-14B",
-      "content_hash": "576927d15d3d0596172c67bf90558f4c213deb6f8824f12d7da452318589b4f0",
-      "created_at": "2026-11-25T07:12:56.061Z"
+      "content_hash": "4f5917a621cd2bca5976abca48c40c3a04fe1e48c556b06bcc1ea6088258252f",
+      "created_at": "2026-11-28T21:28:00.403Z"
     },
     "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-core-inva",
@@ -29060,8 +29060,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-14b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-14b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-14b-le.md",
       "repository": "hf-qwen-qwen3-14b-learnings",
-      "content_hash": "2debcb9a2cb8c01a9fcec70be778c58cae288c26793642a95dc03e7faebca15f",
-      "created_at": "2026-11-25T07:13:10.834Z"
+      "content_hash": "bc184267e477eb0d976a306cb0c727570bf2a5a1f5be63e0a0ba16b317a6c524",
+      "created_at": "2026-11-28T21:28:21.831Z"
     },
     "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-margelo-react-native-vision-camera-learnings",

@@ -14137,3 +14137,6 @@
 | `CYCLE-20261128-K060` | `2026-11-28T21:08:28.248Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11149` | Yes (`5bc59550...`) |
 | `CYCLE-20261128-V7NK` | `2026-11-28T21:17:11.168Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | Yes (`15fc3ab2...`) |
 | `CYCLE-20261128-VDGD` | `2026-11-28T21:17:18.685Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11150` | Yes (`895f6eb3...`) |
+| `CYCLE-20261128-94F4` | `2026-11-28T21:28:00.160Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | Yes (`3e985263...`) |
+| `CYCLE-20261128-95GP` | `2026-11-28T21:28:01.513Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md` | Yes (`83d223eb...`) |
+| `CYCLE-20261128-9HBO` | `2026-11-28T21:28:16.884Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`93dffa36...`) |

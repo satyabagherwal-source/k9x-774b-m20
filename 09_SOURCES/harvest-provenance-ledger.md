@@ -14170,3 +14170,6 @@ Every entry in this ledger must capture:
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `59703441` | Multi-dimensional audit evidence | 2026-11-28T21:08:28.254Z |
 | `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-11-28T21:17:11.172Z |
 | `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `dd8d66ae` | Multi-dimensional audit evidence | 2026-11-28T21:17:18.688Z |
+| `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-28T21:28:00.164Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `f3edeb9b` | Multi-dimensional audit evidence | 2026-11-28T21:28:01.517Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `72c5fcbb` | Multi-dimensional audit evidence | 2026-11-28T21:28:16.888Z |

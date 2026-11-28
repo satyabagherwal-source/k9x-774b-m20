@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T21:17:18.693Z",
-  "total_cycles_completed": 13406,
-  "total_learnings_persisted": 13406,
-  "total_rules_promoted": 12080,
+  "last_updated": "2026-11-28T21:28:16.893Z",
+  "total_cycles_completed": 13409,
+  "total_learnings_persisted": 13409,
+  "total_rules_promoted": 12081,
   "history": [
-    {
-      "timestamp": "2026-11-28T00:38:19.370Z",
-      "repository": "JuulLabs/kable",
-      "learningId": "learn-github-juullabs-kable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T00:38:26.852Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T00:50:34.980Z",
-      "repository": "AngelSlim/Hy4-flash-GGUF",
-      "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T00:50:51.976Z",
       "repository": "ydb-platform/ydb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-28T21:17:18.693Z",
       "repository": "MetrolistGroup/Metrolist",
       "learningId": "learn-github-metrolistgroup-metrolist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:28:00.169Z",
+      "repository": "Qwen/Qwen3-14B",
+      "learningId": "learn-huggingface-qwen-qwen3-14b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:28:01.584Z",
+      "repository": "ratatui/ratatui",
+      "learningId": "learn-github-ratatui-ratatui",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:28:16.893Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

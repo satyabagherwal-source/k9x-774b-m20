@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "341e54b8",
+    "sourceVersion": "72c5fcbb",
     "license": "Apache-2.0",
-    "contentHash": "2c56d4760fd39be0bfb7804b2469bfb60c2c5ee3d64c202a8a44976e3c1ee5ca",
-    "lastHarvestedAt": "2026-11-28T20:05:45.551Z",
+    "contentHash": "93dffa366341e787b9b829918d04fe01e26da9a6eeb3ca2678b72689d9755880",
+    "lastHarvestedAt": "2026-11-28T21:28:16.888Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "87417f36",
+    "sourceVersion": "f3edeb9b",
     "license": "MIT",
-    "contentHash": "65a5d7aea28e8801619eeb6b222dab1be920766530f4f8911c9eb6885ac703ca",
-    "lastHarvestedAt": "2026-11-26T17:48:09.023Z",
+    "contentHash": "83d223ebcd2bb39dd52f4ae33367a73bf138d22cd79b7a57a583bedaf08d766a",
+    "lastHarvestedAt": "2026-11-28T21:28:01.517Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
@@ -10525,8 +10525,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-14B",
     "sourceVersion": "hf-qwen-qwen3-14b",
     "license": "Open-Source",
-    "contentHash": "33f74f97b3d76b32ef0136e0d55001acf20753b5df6645255e19b712dd37e6ee",
-    "lastHarvestedAt": "2026-11-25T07:12:55.828Z",
+    "contentHash": "3e985263d93b4a2f50a2e1f44fb969f2a0b7f07efe5de25d739eca5f0f615692",
+    "lastHarvestedAt": "2026-11-28T21:28:00.164Z",
     "learningId": "learn-huggingface-qwen-qwen3-14b"
   },
   "solaceproducts-solace-agent-mesh": {

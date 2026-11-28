@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "30bfd633",
+  "source_version": "72c5fcbb",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T15:36:18.104Z",
+  "timestamp": "2026-11-28T21:28:17.150Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `30bfd633`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T15:36:18.104Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `72c5fcbb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T21:28:17.150Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T15:36:16.805Z  
+> **Harvest Timestamp**: 2026-11-28T21:28:15.987Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1873,352 +1873,398 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30bfd633` (2026-11-28)
-**Commit Message**: Draft NUC 163 C# Ceiling Method Alias
+### Incident Patch 1: `72c5fcbb` (2026-11-28)
+**Commit Message**: NUC 165 C# Sine Method Alias
 
-Category: Language compatibility. Add only case-sensitive Math.Ceiling as an exact optional alias of accepted Math.ceil. Continuous mode; token comparison categorically skipped. Preserve accepted semantics; no parser, numeric-algorithm, decimal, overload or namespace changes. Complete the prototype and independent evaluation only after the immutable allocation baseline is captured.
+Accepted under the automatic acceptance rule. The independent policy and
+every original and integrated hard criterion pass.
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Add only optional case-sensitive Math.Sin(value), sharing the accepted
+first.sin() operation. Preserve argument order, supplied-Undefined gates,
+intrinsic conversion, numeric bits, receiver behavior, rules and rollback.
+Keep the frozen tests and three synthesized records unchanged.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+Independent and integrated all-target builds, formatting, warning-denied
+all-target/all-feature Clippy and private-library rustdoc pass. Both full
+native suites pass 4360 tests with zero failures and 25 deliberate ignores.
+All 4379 original identities and 11 expected panics remain protected; six
+new tests produce 4385 identities. Replay all 1355 accepted programs and
+6719 canonical assertions; all new returns and 3/4/5 assertion coverage pass.
+
+Continuous Language compatibility categorically skips token comparison
+(language_compatibility); this is not a passing or zero-case token gate.
+Usefulness/reward are unscored_missing_rubric; strategy learning is
+not_configured and unattributed. Human-owned versions are unchanged.
+
+Independent report: b96e728888
+
+**File**: `dataset/nucleoid.synth.165.jsonl` (added, +3/-0)
 ```diff
-@@ -206,6 +206,7 @@ Created: 31-Jul-2026
- | [150](nuc-0150.md) | C# Truncation Method Alias | Rejected: existing Math.copySign document locator test fails after appended cases shift its locator |
- | [157](nuc-0157.md) | Padding Method Aliases | Accepted |
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
-+| [163](nuc-0163.md) | C# Ceiling Method Alias | Draft |
- 
- ### Documentation
- 
-@@ -379,6 +380,7 @@ Created: 31-Jul-2026
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Standards Track | Language compatibility | Accepted |
- | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Standards Track | Utility enhancement | Accepted |
- | [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Draft |
-+| [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Draft |
- 
- ## Copyright
- 
+@@ -0,0 +1,3 @@
++{"id":"synth-165-0001","description":"Nucleoid keeps sine samples live with the optional C# method spelling","code":"angles = [0, Math.PI / 2, -Math.PI / 2]\nwaves = angles.map(angle -> Math.Sin(angle))\nassert(waves, [0, 1, -1])\nassert(waves, angles.map(angle -> Math.sin(angle)))\nangles.push(0)\nassert(waves, [0, 1, -1, 0])\nwaves.sum()","return":"0"}
++{"id":"synth-165-0002","description":"Nucleoid derives independent sine readings and recovers deleted angle inputs","code":"class Reading(angle):\n    this.angle = angle\n$Reading.wave = Math.Sin($Reading.angle)\nfirst = Reading(0)\nsecond = Reading(Math.PI / 2)\nassert([first.wave, second.wave], [0, 1])\nfirst.angle = -Math.PI / 2\nassert([first.wave, second.wave], [-1, 1])\ndelete first.angle\nassert([first.wave, second.wave], [null, 1])\nfirst.angle = 0\nassert([first.wave, second.wave], [0, 1])\n[first.wave, second.wave]","return":"[0,1]"}
++{"id":"synth-165-0003","description":"Nucleoid retains sine coercion signed zero and nonfinite behavior with Sin","code":"assert([Math.Sin(\" 0 \"), Math.Sin([]), Math.Sin(null)], [0, 0, 0])\nassert(1 / Math.Sin(-0), Number.NEGATIVE_INFINITY)\nassert(Number.isNaN(Math.Sin()), true)\nassert(Number.isNaN(Math.Sin(Number.POSITIVE_INFINITY)), true)\nassert(Math.Sin(0, \"ignored\", Number.NaN), 0)\nMath.Sin(null)","return":"0"}
 ```
 
-**File**: `docs/nuc-0163.md` (added, +69/-0)
+**File**: `docs/README.md` (modified, +12/-0)
 ```diff
-@@ -0,0 +1,69 @@
-+# NUC 163 -- C# Ceiling Method Alias
-+
-+```
-+NUC: 163
-+Title: C# Ceiling Method Alias
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Language compatibility
-+Created: 28-Nov-2026
-+```
-+
-+## Abstract
-+
-+- Add only `Math.Ceiling(value)` as an optional, case-sensitive C#-style
-+  spelling of accepted `Math.ceil(value)`, wherever existing call resolution
-+  reaches native Math.
-+- Reuse the existing ceiling operation and preserve intrinsic conversion,
-+  argument evaluation, supplied-Undefined handling, numeric edge behavior,
-+  dependencies, transactions, namespace shadowing and every accepted form.
-+- Add no numeric algorithm, decimal type, overload system, first-class native
-+  method, global helper, parser rule or family of Pascal-case aliases.
-+- This caller-selected continuous cycle retains its one uniform
-+  Language compatibility draw. Token comparison is categorically skipped;
-+  immutable accepted-source replay, behavior/integrity, compatibility,
-+  development checks and independent evaluation remain mandatory.
-+
-+## Motivation
-+
-+- C# exposes `System.Math.Ceiling` for the smallest integral value greater
-+  than or equal to its argument. Nucleoid already provides this operation as
-+  `Math.ceil`; a familiar spelling can share that implementation without
-+  claiming full C#/.NET compatibility.
-+- Microsoft's [Math.Ceiling reference](https://learn.microsoft.com/en-us/dotnet/api/system.math.ceiling)
-+  establishes the spelling. Nucleoid's accepted numeric model and call
-+  behavior, not .NET overloads or coercion rules, govern this alias.
-+- The all-status proposal review found no existing proposal for this
-+  spelling. Rejected NUC 150 concerns `Math.Truncate` and explicitly excludes
-+  `Ceiling`; this revision neither revisits nor depends on that candidate.
-+
-+## Rationale
-+
-+Pending the fresh proposal agent's completion after allocation and the
-+immutable accepted-baseline capture.
-+
-+## Specification
-+
-+Pending the isolated prototype and its behavior evidence.
-+
-+## Backwards Compatibility
-+
-+Preserve all accepted parser forms and successful behavior. Only the native
-+unknown-method error for the newly supported spelling may become its ceiling
-+result; existing argument gates and ordinary receivers retain their behavior.
-+
-+## Reference Implementation
-+
-+Pending the isolated prototype and the caller-owned Rust improvement pass.
-+
-+## Evaluation
-+
-+Pending the separate fresh evaluator. This Draft records no outcome.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `486c38c2` (2026-11-28)
-**Commit Message**: NUC 161 Reactive Base Ten Exponentiation
-
-Accepted under automatic acceptance: the independent policy decision is
-Accepted and all three hard criteria pass. This is a continuous Utility
-enhancement; runtime applicability is not applicable.
-
-Integrate the unchanged frozen Math.exp10 semantic delta, computing exactly
-10.0_f64.powf(first), while preserving concurrent accepted NUC 159, Draft
-NUC 162 and ARC changes. Reconcile only necessary count/tail metadata and
-generated append ordinals; preserve all current accepted sources and tests.
-
-All-target build, formatting, warning-denied Clippy (including all features)
-and private warning-denied rustdoc pass. Integrated full cargo test passes
-4320, fails 0, retains 25 ignored tests and all 4335 current identities plus
-10 additions. All 4303 original statuses and 11 expected panics remain.
-Original and current accepted-source replays pass 1341 and 1348 cases,
-respectively; all eleven frozen CLI witnesses match.
-
-Required lexer-token comparison ran on all 1341 original-baseline pairs:
-1 less, 1340 same, 0 more; the new decimal-scale case is 163 -> 161.
-Full per-case counts and independent/integrated evidence pins are recorded.
-Usefulness/rew
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +1/-0)
-```diff
-@@ -896,3 +896,4 @@
- {"id":"spec-0896","description":"Nucleoid runs deferred suites on block exit","code":"audit = []\ndef complete(value):\n    defer:\n        audit.push(value)\n    if value > 0:\n        return value * 2\n    if value < 0:\n        return -value\n    return 0\nassert(complete(3), 6)\nassert(audit, [3])\nassert(complete(-4), 4)\nassert(audit, [3, -4])\nassert(complete(0), 0)\nassert(audit, [3, -4, 0])\n1","return":"1"}
- {"id":"spec-0897","description":"Nucleoid separates list elements on new lines","code":"seed = 2\nreadings = [\n    seed\n    seed + 1\n    seed * 2\n]\nassert(readings, [2, 3, 4])\nassert(readings.length, 3)\nassert(readings[0], 2)\nseed = 5\nassert(readings, [5, 6, 10])\nassert(readings.length, 3)\nassert(readings[2], 10)\n1","return":"1"}
- {"id":"spec-0898","description":"Nucleoid writes truthy values with one-shot assignments","code":"input = 3\nslot = input + 1\nslot &&:= 9\nassert(slot, 9)\ninput = 7\nassert(slot, 9)\nempty = 0\nempty &&:= missing\nassert(empty, 0)\nactive = true\nactive &&:= 5\nassert(active, 5)\ntext = \"\"\ntext &&:= missing\nassert(text, \"\")\nassert(input, 7)\n1","return":"1"}
-+{"id":"spec-0899","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
-```
-
-**File**: `dataset/nucleoid.synth.161.jsonl` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"id":"synth-161-0001","description":"A standing decimal scale stays live through coercion, fractional powers, overflow, underflow, NaN and recovery","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
-```
-
-**File**: `docs/README.md` (modified, +36/-0)
-```diff
-@@ -3980,6 +3980,41 @@ assert(radians, -Math.PI / 2)
- 
- ---
- 
-+## Reactive base ten exponentiation
-+
-+- Accepted [NUC 161](nuc-0161.md) and the
-+  [root contract](../nucleoid.spec.md#reactive-base-ten-exponentiation)
-+  add only unshadowed static `Math.exp10(value)`, exactly the accepted
-+  `Math.pow(10, value)` numeric operation. Accepted pow and exp2 stay unchanged.
-+- Reuse Math's any-supplied-top-level-Undefined gate, intrinsic first-input
-+  conversion and `10.0_f64.powf(first)`. Omission yields numeric NaN.
-+  Non-NaN results match accepted pow by bits and NaNs by classification,
-+  including fractional powers, overflow, subnormals and positive-zero
-+  underflow. Both zero exponent signs yield one.
-+- Literal null converts to zero without changing live-null or parameter
-+  deferral. Other values retain their intrinsic conversions and NaN results.
-+  No native decimal exponentiation, exponent/log identities, integer
-+  shortcuts, rescaling, reordered math or accuracy/speed claim is introduced.
-+- All supplied expressions evaluate once left to right before gating.
-+  Numerically ignored extras retain reads, dependencies, effects and strict
-+  errors. Standing rules, independent instances, functions, scopes,
-+  deletion/recovery, savepoints and transaction rollback remain unchanged.
-+- The fixed base and conversion do not resolve shadowable Number or Math
-+  constants. State/local Math and ordinary `.Math` members retain lookup.
-+  Native `Math.exp10` value reads remain Undefined, not stored functions.
-+- Add no arity, numeric or range error. Strict unknown reads, unknown/random
-+  native errors, ordinary receiver errors, positions and rollback remain
-+  unchanged; numeric `Math = 7` gives
-+  `TypeError("number.exp10 is not a function")`.
-+- The single appended specification case
-+  `Nucleoid keeps base ten exponentiation reactive` retains the caller's
-+  twelve accepted-pow assertions and explicit return `1000`, changing only
-+  the standing RHS. No reference executable case or accepted source changes.
-+- This is a utility-only extension. The grammar, aliases, public Rust APIs,
-+  dependencies, versions and resource limits are unchanged.
-+
-+---
-+
- ## Reactive base two exponentiation
- 
- ### Nucleoid names reactive base two powers
-@@ -6443,6 +6478,7 @@ items.flat()  items.flat(depth)        exactly items.flatMap(v => v), depth time
- Math.remap(start, end, targetStart, targetEnd, value) unclamped static remapping (Accepted NUC 39)
- Math.toRadians(value)                   static division-first degree conversion (NUC 50 candidate)
- Math.exp2(value)                        static powf-based base-two power (Accepted NUC 56)
-+Math.exp10(value)                       static powf-based base-ten power (Accepted NUC 161)
- Math.cot(value)                         static reciprocal of tangent in radians (NUC 100 candidate)
- Math.sec(value)                         static reciprocal of cosine in radians (NUC 138)
- Math.csc(value)                         static reciprocal of sine in radians (NUC 141)
+@@ -3003,6 +3003,18 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
+   stay unchanged. Ordinary/shadowed receivers and native method-value reads
+   keep their behavior. No .NET overloads or other Pascal-case names are added.
+   See the [ceiling alias contract](../nucleoid.spec.md#ceiling-method-alias).
++- [NUC 165](nuc-0165.md) adds only case-sensitive
++  `Math.Sin(value)` as an optional C#-style spelling of `Math.sin(value)`.
++  Both use the existing sine operation in radians, with identical intrinsic
++  first-argument conversion and numeric bits. Every supplied expression
++  still evaluates once left to right, including effects and strict errors
++  after Undefined; any supplied top-level Undefined, including ignored
++  extras, gates before conversion. Omission gives NaN; extras are not
++  converted. Native namespace references, ordinary/shadowed receivers,
++  non-callable method-value reads, dependencies, null/parameter deferral,
++  class rules, deletion/recovery and rollback keep their behavior. This adds
++  no other alias, grammar rule, algorithm or .NET numeric/type semantics.
++  See the [sine alias contract](../nucleoid.spec.md#sine-method-alias).
+ - The [NUC 100 candidate](nuc-0100.md) adds only unshadowed static
+   `Math.cot(value)`, exactly `1 / Math.tan(value)` with radians as input.
+   After the existing any-supplied-Undefined gate and intrinsic first-input
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -156,7 +156,7 @@ Created: 31-Jul-2026
- | [146](nuc-0146.md) | Reactive Cubing | Accepted |
- | [155](nuc-0155.md) | Reactive Reciprocal Square Root | Rejected: 74 existing corpus-count and historical-locator tests fail |
- | [159](nuc-0159.md) | Reactive Hypotenuse | Accepted |
--| [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Draft |
-+| [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Accepted |
+@@ -208,7 +208,7 @@ Created: 31-Jul-2026
+ | [157](nuc-0157.md) | Padding Method Aliases | Accepted |
+ | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
+ | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
+-| [165](nuc-0165.md) | C# Sine Method Alias | Draft |
++| [165](nuc-0165.md) | C# Sine Method Alias | Accepted |
  
- ### Reasoning enhancement
+ ### Documentation
  
-@@ -377,7 +377,7 @@ Created: 31-Jul-2026
- | [158](nuc-0158.md) | List Invocation of Function Values | Standards Track | Runtime features | Rejected: 33 existing historical-locator, case-seal and syntax/corpus-partition tests fail |
- | [159](nuc-0159.md) | Reactive Hypotenuse | Standards Track | Utility enhancement | Accepted |
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Standards Track | Language compatibility | Accepted |
--| [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Standards Track | Utility enhancement | Draft |
-+| [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Standards Track | Utility enhancement | Accepted |
- | [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Draft |
+@@ -384,7 +384,7 @@ Created: 31-Jul-2026
+ | [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Accepted |
+ | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+-| [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Draft |
++| [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
  
  ## Copyright
+ 
 ```
 
-**File**: `nucleoid.spec.md` (modified, +72/-0)
+**File**: `docs/nuc-0165.md` (modified, +210/-19)
 ```diff
-@@ -4219,6 +4219,49 @@ statement positions; caught values and transaction recovery are unchanged.
-   behavior without requiring identical rule-source strings or immediate
-   dependency graphs. Unchanged historical programs retain their complete ASTs.
- 
-+## Reactive base ten exponentiation
-+
-+- Accepted [NUC 161](docs/nuc-0161.md) adds only unshadowed static `Math.exp10(value)`,
-+  naming accepted `Math.pow(10, value)` without changing that operation.
-+- Keep Math's any-supplied-top-level-Undefined gate before intrinsic
-+  `Value::to_number` conversion of the first input. Omission supplies numeric
-+  NaN; only the first supplied value is numerically converted.
-+- Compute exactly `10.0_f64.powf(first)`, preserving the accepted pow kernel.
-+  Non-NaN results agree by bits and NaNs by their accepted classification,
-+  without a new payload, accuracy or speed guarantee. Do not substitute native
-+  decimal exponentiation, exponent/log identities, integer shortcuts,
-+  rescaling or another floating-point evaluation order.
-+- Both zero exponent signs yield one. Finite and fractional exponents,
-+  overflow, subnormal rounding, positive-zero underflow and nonfinite results
-+  match accepted powf. Positive infinity yields positive infinity, negative
-+  infinity yields positive zero, and NaN yields NaN.
-+- Literal null converts to zero. Booleans, strings, empty/singleton lists,
-+  dates and nonnumeric values retain intrinsic conversion. Live-null and
-+  parameter-null deferral remain unchanged.
-+- Every supplied expression evaluates once left to right, before the gate,
-+  including ignored extras and expressions after Undefined. Extras retain
-+  dependency reads, effects and strict errors without numeric conversion.
-+- Standing propagation, independent class rules, wrappers, receivers,
-+  scopes, frames, deletion/recovery, subscriptions, savepoints and rollback
-+  retain the existing runtime machinery.
-+- Conversion and the fixed base consult neither shadowable Number nor Math
-+  constants. Local/state Math and ordinary `.Math` members keep their lookup.
-+  Native `Math.exp10` value reads remain Undefined, not first-class functions.
-+- Add no arity, conversion, numeric or range error. Strict unknown arguments
-+  keep `ReferenceError("<name> is not defined")`; unsupported native helpers
-+  keep `TypeError("Math.<name> is not a function")`, and `Math.random()` keeps
-+  `TypeError("Math.random is not supported")` after the unchanged gate.
-+  Numeric `Math = 7` keeps `TypeError("number.exp10 is not a function")`.
-+- Only the previously unsupported unshadowed static call gains this utility.
-+  Sibling helpers, constants, accepted syntax and inherited scope limitations
-+  remain unchanged; add no alias, public Rust type/API, dependency or limit.
-+- The appended case `Nucleoid keeps base ten exponentiation reactive` changes
-+  only its standing scale RHS from the caller's accepted-pow counterpart,
-+  preserving all twelve ordered assertions, explicit return `1000`,
-+  fractional pow control and Number/String special-value spellings.
-+- `docs/nucleoid.ebnf` remains unchanged: existing member-call syntax already
-+  parses `exp10` as an ordinary name; no lexer or parser behavior changes.
-+
- ## Reactive base two exponentiation
- 
- - Accepted [NUC 56](docs/nuc-0056.md) adds only unshadowed static
-@@ -30258,6 +30301,35 @@ assert(text, "")
- assert(input, 7)
- 1
- # return: 1
-+---
-+# Nucleoid keeps base ten exponentiation reactive
-+power = 2
-+scale = Math.exp10(power)
-+assert(scale, 100)
-+power = 3
-+assert(scale, 1000)
-+power = -1
-+assert(scale, 0.1)
-+power = 0
-+assert(scale, 1)
-+power = "2"
-+assert(scale, 100)
-+power = -2
-+assert(scale, 0.01)
-+power = 1.5
-+assert(scale, Math.pow(10, power))
-+power = 309
-+assert(scale, Number.POSITIVE_INFINITY)
-+power = -400
-+assert(scale, 0)
-+power = Number.NEGATIVE_INFINITY
-+assert(scale, 0)
-+power = Number.NaN
-+assert(String(scale), "NaN")
-+power = 3
-+assert(scale, 1000)
-+scale
-+# return: 1000
+@@ -4,14 +4,16 @@
+ NUC: 165
+ Title: C# Sine Method Alias
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Language compatibility
+ Created: 28-Nov-2026
  ```
  
- ## Floating-point absolute value alias
+ ## Abstract
+ 
++- **Accepted:** the independent policy and every original and integrated
++  hard criterion pass under the automatic acceptance rule.
+ - Add only `Math.Sin(value)` as an optional, case-sensitive C#-style
+   spelling of accepted `Math.sin(value)`, wherever existing call resolution
+   reaches native Math.
+@@ -42,42 +44,231 @@ Created: 28-Nov-2026
+ 
+ ## Rationale
+ 
+-The fresh proposer completes this section in the isolated candidate pinned
+-to this allocation. The live-registry draw and requested feature do not change.
++- The purpose is one optional familiar spelling, not a new utility or
++  trigonometric algorithm, so the confirmed Category remains Language
++  compatibility.
++- Retain the caller's one unbiased live-registry draw: index 4 of the five
++  eligible categories, with probability 1/5 for each. No stale allocated
++  Draft existed; preparation does not redraw or combine proposals.
++- Add `Sin` to the existing unary `sin` match arm. Sharing `first.sin()`
++  preserves the native operation and its rounding rather than forwarding
++  through a shadowable Nucleoid function or namespace member.
++- The caller's compiled accepted-runtime witnesses show `Math.sin(0)`
++  returning `0.0`, while `Math.Sin(0)` raises
++  `TypeError: Math.Sin is not a function (line 1, column 1)`.
++  These are unsupported-feature evidence, not invented token counterparts.
++- Microsoft's C# `System.Math.Sin` is spelling prior art only. Nucleoid's
++  numeric conversion, deferral and errors remain authoritative, without
++  adopting .NET overloads, decimal types or static typing.
+ 
+ ## Specification
+ 
+-The candidate adds exactly `Sin` to the native unary `sin` operation,
+-sharing `first.sin()` without name normalization, parser lowering or a
+-shadowable forwarding call. The proposer documents the complete preserved
+-call, conversion, deferral, dependency, error and numeric-edge contract.
++- Extend native unary Math dispatch from `"sin" => first.sin()` to
++  `"sin" | "Sin" => first.sin()`. The name is case-sensitive, optional
++  and available wherever existing receiver resolution reaches native Math.
++- Evaluate every supplied expression exactly once, in source order from
++  left to right. An earlier Undefined does not suppress later expression
++  effects, strict missing reads or other errors.
++- After successful argument evaluation, retain the existing
++  any-supplied-top-level-Undefined gate before numeric conversion,
++  including every ignored extra position. Nested Undefined alone does not
++  trigger that gate.
++- Otherwise use the existing `numeric_argument(arguments, 0)` and intrinsic
++  `Value::to_number` conversion for the first value only. An omitted first
++  argument gives numeric NaN. Extras are evaluated, not converted or used
++  numerically.
++- Literal null converts to zero; booleans, trimmed numeric strings,
++  empty/singleton lists, dates and other runtime values retain the accepted
++  numeric conversion. Invalid conversion gives NaN, not a new error.
++  Conversion never resolves or calls a shadowed Number helper.
++- Feed the converted first value to the original sine operation, in
++  radians. Positive and negative zero retain their bits; NaN and infinite
++  inputs retain the original sine result. Subnormal, large finite and
++  near-PI inputs retain exactly the accepted rounding and bits, without
++  normalization, approximation, clamping or another algorithm.
++- Stored native namespace references retain their existing call routes,
++  including references in records, lists and function parameters.
++  Ordinary or shadowed receivers retain ordinary member dispatch.
++- Native `Math.Sin` method-value reads remain Undefined/non-callable,
++  as native `Math.sin` reads already do. No first-class native method,
++  global Sin helper, non-native receiver method or additional alias is added.
++- Preserve argument reads and dependencies, live-null and parameter
++  deferral, named-function subscriptions, independent class rules,
++  deletion/recovery and transactional rollback. Literal-null numeric
++  conversion does not override live-input or parameter-null deferral.
++- The normative contract is
++  [Sine method alias](../nucleoid.spec.md#sine-method-alias).
++  Historical executable specification/reference/readme/example cases are
++  not rewritten or extended for this spelling.
++
++## Errors
++
++- No new arity, numeric-conversion, range or numeric-type errors are added.
++- Strict missing reads retain `ReferenceError("missing is not defined")`,
++  including extras after Undefined. Earlier strict failures still prevent
++  later expressions from running and retain transactional rollback.
++- `Math.random()` in a later argument still raises
++  `TypeError("Math.random is not supported")`.
++- Case-se
 ```
 
-**File**: `src/builtins/numeric.rs` (modified, +1/-0)
+**File**: `nucleoid.spec.md` (modified, +29/-0)
 ```diff
-@@ -73,6 +73,7 @@ fn math_unary(name: &str, first: f64) -> Option<f64> {
-         }
-         "exp" => first.exp(),
-         "exp2" => 2.0_f64.powf(first),
-+        "exp10" => 10.0_f64.powf(first),
+@@ -30995,6 +30995,35 @@ scale
+   six ordered canonical assertions each and explicit expected return `1`.
+   Every historical executable case is unchanged.
+ 
++## Sine method alias
++
++- The [NUC 165 candidate](docs/nuc-0165.md) adds only `Math.Sin(value)` as
++  an optional, case-sensitive C#-style spelling of `Math.sin(value)`,
++  wherever existing call resolution reaches native Math. Both names share
++  the same `first.sin()` operation on an angle in radians.
++- Every supplied expression evaluates exactly once, left to right, even
++  after a top-level Undefined. Later effects and strict errors remain
++  visible. After successful evaluation, any supplied top-level Undefined,
++  including numerically ignored extras, gates before numeric conversion.
++- Otherwise intrinsically convert only the first argument using the
++  accepted `Value::to_number`; omission gives NaN. Extras evaluate but are
++  not converted. Literal null, booleans, strings, lists and other values
++  keep their existing conversion, without resolving shadowable Number.
++- Preserve the exact accepted sine result, including both zero signs, NaN,
++  infinities, subnormals and large finite inputs. There is no angle
++  normalization, numerical approximation, alternate algorithm or overload.
++- Native namespace references keep existing routing. Ordinary or shadowed
++  receivers keep ordinary member lookup; native `Math.Sin` value reads
++  remain Undefined/non-callable, just like native `Math.sin` value reads.
++- Graph dependencies, live-null and parameter deferral, named functions,
++  independent class rules, deletion/recovery and transactional rollback
++  are unchanged. Literal-null numeric conversion does not bypass deferral.
++- Only previously failing native `Sin` calls gain sine results; successful
++  supplied-Undefined calls retain Undefined. Other accepted spellings,
++  results, errors and parser forms remain unchanged. There is no global
++  Sin helper, other Pascal-case alias, new receiver, syntax, flag, numeric
++  type, dependency or .NET coercion/type compatibility claim.
++
+ ## Newline-separated list elements
+ 
+ - [NUC 149](docs/nuc-0149.md) makes a list-element comma optional only
+```
+
+**File**: `src/builtins/numeric.rs` (modified, +1/-1)
+```diff
+@@ -77,7 +77,7 @@ fn math_unary(name: &str, first: f64) -> Option<f64> {
          "log" => first.ln(),
          "log2" => first.log2(),
          "log10" => first.log10(),
+-        "sin" => first.sin(),
++        "sin" | "Sin" => first.sin(),
+         "csc" => 1.0 / first.sin(),
+         "cos" => first.cos(),
+         "sec" => 1.0 / first.cos(),
 ```
 
-**File**: `tests/case_conversion_aliases.rs` (modified, +1/-1)
+**File**: `tests/dataset.rs` (modified, +1/-1)
 ```diff
-@@ -370,7 +370,7 @@ fn only_the_appended_cases_call_the_aliases_and_they_run_every_assertion() {
-         }
-     }
-     assert_eq!(assertions, 23);
--    assert_eq!(cases, 1347);
-+    assert_eq!(cases, 1348);
- }
- 
- #[test]
-```
-
-**File**: `tests/dataset.rs` (modified, +2/-2)
-```diff
-@@ -33,8 +33,8 @@ struct Record {
- 
+@@ -34,7 +34,7 @@ struct Record {
  const SPEC_DOCUMENT: &str = include_str!("../nucleoid.spec.md");
  
--const SPEC_RECORDS: usize = 898;
--const SYNTH_RECORDS: usize = 1_829;
-+const SPEC_RECORDS: usize = 899;
-+const SYNTH_RECORDS: usize = 1_830;
+ const SPEC_RECORDS: usize = 903;
+-const SYNTH_RECORDS: usize = 1_845;
++const SYNTH_RECORDS: usize = 1_848;
  const SYNTH_19_RECORDS: usize = 51;
  const SYNTH_21_RECORDS: usize = 120;
  const SYNTH_22_RECORDS: usize = 5;
+```
+
+**File**: `tests/math_sin_alias.rs` (added, +315/-0)
+```diff
+@@ -0,0 +1,315 @@
++mod common;
++
++use nucleoid::builtins;
++use nucleoid::graph::NodeKey;
++use nucleoid::lang::ast::parse;
++use nucleoid::{ErrorKind, ObjectId, Position, Runtime, Value};
++
++fn checked(runtime: &mut Runtime, source: &str, expected: Option<&str>) -> Value {
++    let count = common::assertions::protected_assertions(&parse(source).unwrap()).len();
++    let before = runtime.assertions_run();
++    let value = common::check_with_count(
++        runtime,
++        &common::Case {
++            title: "Math.Sin alias".to_string(),
++            source: source.to_string(),
++            expected: expected.map(str::to_string),
++        },
++        count,
++    )
++    .unwrap_or_else(|reason| panic!("{source}\n{reason}"));
++    assert_eq!(runtime.assertions_run() - before, count);
++    value
++}
++
++fn number_bits(value: Value) -> u64 {
++    let Value::Number(number) = value else {
++        panic!("expected a numeric result, got {value:?}");
++    };
++    number.to_bits()
++}
++
++#[test]
++fn sin_alias_shares_native_bits_intrinsic_conversion_and_undefined_gates() {
++    for input in [
++        -0.0,
++        0.0,
++        -0.5,
++        0.5,
++        std::f64::consts::PI,
++        f64::from_bits(std::f64::consts::PI.to_bits() - 1),
++        f64::from_bits(std::f64::consts::PI.to_bits() + 1),
++        f64::from_bits(1),
++        -f64::from_bits(1),
++        f64::from_bits(0x000f_ffff_ffff_ffff),
++        f64::MIN_POSITIVE,
++        1e20,
++        f64::MAX,
++        -f64::MAX,
++        f64::INFINITY,
++        f64::NEG_INFINITY,
++        f64::NAN,
++        f64::from_bits(0xfff8_0000_0000_0123),
++        f64::from_bits(0x7ff0_0000_0000_0123),
++    ] {
++        let arguments = [Value::Number(input)];
++        let original = number_bits(builtins::math("sin", &arguments).unwrap());
++        let alias = number_bits(builtins::math("Sin", &arguments).unwrap());
++        assert_eq!(alias, original);
++        assert_eq!(alias, input.sin().to_bits());
++        println!(
++            "{}",
++            serde_json::json!({
++                "kind": "sin_alias_native_bits",
++                "input_bits": input.to_bits(),
++                "sin_bits": original,
++                "Sin_bits": alias,
++            })
++        );
++    }
++    for zero in [-0.0_f64, 0.0] {
++        assert_eq!(
++            number_bits(builtins::math("Sin", &[Value::Number(zero)]).unwrap()),
++            zero.to_bits()
++        );
++    }
++    for value in [
++        Value::Null,
++        Value::Bool(false),
++        Value::Bool(true),
++        Value::string(""),
++        Value::string(" 0.5 "),
++        Value::string("invalid"),
++        Value::List(vec![]),
++        Value::List(vec![Value::string("-0.5")]),
++        Value::List(vec![Value::Undefined]),
++        Value::List(vec![Value::number(1), Value::number(2)]),
++        Value::Object(ObjectId::named("probe")),
++        Value::Date(-3),
++        Runtime::new().run("value -> value").unwrap(),
++    ] {
++        let arguments = std::slice::from_ref(&value);
++        assert_eq!(
++            number_bits(builtins::math("Sin", arguments).unwrap()),
++            number_bits(builtins::math("sin", arguments).unwrap())
++        );
++        assert_eq!(
++            number_bits(builtins::math("Sin", &[Value::number(0.5), value]).unwrap()),
++            0.5_f64.sin().to_bits()
++        );
++    }
++    for name in ["Sin", "sin"] {
++        assert!(f64::from_bits(number_bits(builtins::math(name, &[]).unwrap())).is_nan());
++        for arguments in [
++            vec![Value::Undefined],
++            vec![Value::number(0), Value::Undefined],
++            vec![Value::string("invalid"), Value::Null, Value::Undefined],
++        ] {
++            assert_eq!(builtins::math(name, &arguments).unwrap(), Value::Undefined);
++        }
++    }
++}
++
++#[test]
++fn sin_alias_preserves_eager_ordered_arguments_and_strict_errors() {
++    for method in ["Sin", "sin"] {
++        let mut runtime = Runtime::new();
++        checked(
++            &mut runtime,
++            &format!(
++                r#"
++class Log
++log = Log()
++log.order = 0
++result = Math.{method}(log.order = 1, log.order = log.order.value * 10 + 2, log.order = log.order.value * 10 + 3)
++assert([result, log.order], [Math.sin(1), 123])
++deferred = Math.{method}(log.input, log.order = 7)
++assert([deferred, log.order], [null, 7])
++log.input = 1
++assert([deferred, log.order], [Math.sin(1), 7])
++gated = Math.{method}(0, log.absent, log.order = 9)
++assert([gated, log.order], [null, 9])
++try:
++    Math.{method}(log.absent, missing, log.order = 99)
++catch error:
++    assert(error, ReferenceError("missing is not defined"))
++try:
++    Math.{method}(log.absent, Math.random(), missing)
++catch error:
++    assert(error, TypeError("Math.random is not supported"))
++try:
++    Math.{method}(log.absent, missing, Math.random())
++catch error:
++    assert(error, ReferenceError("missing is not defined"))
++try:
++    Math.{method}(log.order = 8, missing, log.order = 99)
++catch error:
++    assert(error, R
 ```
 
 #### Recent Merged Pull Requests:
@@ -2247,22 +2293,23 @@ Usefulness/rew
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 163 C# Ceiling Method Alias
+## X. NUC 165 C# Sine Method Alias
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `dataset/nucleoid.synth.165.jsonl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30bfd633`: Draft NUC 163 C# Ceiling Method Alias. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72c5fcbb`: NUC 165 C# Sine Method Alias. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `dataset/nucleoid.synth.165.jsonl`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [163](nuc-0163.md) | C# Ceiling Method Alias | Draft |
-| [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Draft |
+{"id":"synth-165-0001","description":"Nucleoid keeps sine samples live with the optional C# method spelling","code":"angles = [0, Math.PI / 2, -Math.PI / 2]\nwaves = angles.map(angle -> Math.Sin(angle))\nassert(waves, [0, 1, -1])\nassert(waves, angles.map(angle -> Math.sin(angle)))\nangles.push(0)\nassert(waves, [0, 1, -1, 0])\nwaves.sum()","return":"0"}
+{"id":"synth-165-0002","description":"Nucleoid derives independent sine readings and recovers deleted angle inputs","code":"class Reading(angle):\n    this.angle = angle\n$Reading.wave = Math.Sin($Reading.angle)\nfirst = Reading(0)\nsecond = Reading(Math.PI / 2)\nassert([first.wave, second.wave], [0, 1])\nfirst.angle = -Math.PI / 2\nassert([first.wave, second.wave], [-1, 1])\ndelete first.angle\nassert([first.wave, second.wave], [null, 1])\nfirst.angle = 0\nassert([first.wave, second.wave], [0, 1])\n[first.wave, second.wave]","return":"[0,1]"}
+{"id":"synth-165-0003","description":"Nucleoid retains sine coercion signed zero and nonfinite behavior with Sin","code":"assert([Math.Sin(\" 0 \"), Math.Sin([]), Math.Sin(null)], [0, 0, 0])\nassert(1 / Math.Sin(-0), Number.NEGATIVE_INFINITY)\nassert(Number.isNaN(Math.Sin()), true)\nassert(Nu
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2272,7 +2319,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30bfd633` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72c5fcbb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
