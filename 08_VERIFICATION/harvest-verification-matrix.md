@@ -14175,3 +14175,7 @@
 | `CYCLE-20261128-L1WR` | `2026-11-28T23:01:15.627Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11168` | Yes (`bb525a41...`) |
 | `CYCLE-20261128-WG6L` | `2026-11-28T23:10:07.341Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | Yes (`2e101c58...`) |
 | `CYCLE-20261128-WLZX` | `2026-11-28T23:10:14.877Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11169` | Yes (`a85c72ed...`) |
+| `CYCLE-20261128-7OM3` | `2026-11-28T23:18:51.483Z` | `Nanbeige/Nanbeige4.3-33B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md` | Yes (`d38af77f...`) |
+| `CYCLE-20261128-7U7F` | `2026-11-28T23:18:58.731Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11170` | Yes (`4d74b71c...`) |
+| `CYCLE-20261128-809W` | `2026-11-28T23:19:06.596Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11171` | Yes (`7f392044...`) |
+| `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T23:19:39.364Z` | `starrocks-starrocks` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-353E0308` [Domain H] | Yes (`4cb71388...`) |

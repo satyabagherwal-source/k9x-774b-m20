@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T23:10:14.887Z",
-  "total_cycles_completed": 13441,
-  "total_learnings_persisted": 13441,
-  "total_rules_promoted": 12100,
+  "last_updated": "2026-11-28T23:19:06.606Z",
+  "total_cycles_completed": 13444,
+  "total_learnings_persisted": 13444,
+  "total_rules_promoted": 12102,
   "history": [
-    {
-      "timestamp": "2026-11-28T03:08:07.629Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T03:17:36.900Z",
-      "repository": "AtomicChat/Inkling-2-Mini-GGUF",
-      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T03:17:53.661Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T03:26:33.101Z",
       "repository": "Agent-Field/agentfield",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-28T23:10:14.887Z",
       "repository": "mattermost/mattermost",
       "learningId": "learn-github-mattermost-mattermost",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T23:18:51.493Z",
+      "repository": "Nanbeige/Nanbeige4.3-33B",
+      "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T23:18:58.741Z",
+      "repository": "NervJS/taro",
+      "learningId": "learn-github-nervjs-taro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T23:19:06.606Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

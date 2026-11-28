@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-WW53",
-    "timestamp": "2026-11-27T01:55:05.271Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "34597999345b3f334b7e9b429c9b14cc0e5c6b41753c78176a30db70815ab037",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-DD6A",
-    "timestamp": "2026-11-27T02:07:53.842Z",
-    "repository": "lilylilith/QI_2.1_AnyAngle",
-    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-    "contentHash": "bc042f6e2d8a34df8d159f47d8854d58d1cc019f1e2bbdc6d35be3ad1f8f8b65",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-QLQ8",
-    "timestamp": "2026-11-27T02:18:11.456Z",
-    "repository": "BAAI/bge-large-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
-    "contentHash": "f75797e7fa56a402608054749c081a378baf1a5656952df76ccf21ed93bb7a08",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-QQZ5",
     "timestamp": "2026-11-27T02:18:18.257Z",
     "repository": "react/metro",
@@ -7490,6 +7445,51 @@
     "repository": "mattermost/mattermost",
     "learningId": "learn-github-mattermost-mattermost",
     "contentHash": "a85c72ed0498e522998285b6a1aa6ed6858b44539c1bfa3de3d6a5498d169f2d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-7OM3",
+    "timestamp": "2026-11-28T23:18:51.483Z",
+    "repository": "Nanbeige/Nanbeige4.3-33B",
+    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
+    "contentHash": "d38af77f5781ea9176a561a2e44bc2a786644771b3f7d0ffbcdb03eb9bcbcb8c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-7U7F",
+    "timestamp": "2026-11-28T23:18:58.731Z",
+    "repository": "NervJS/taro",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "4d74b71cc87fecffadb090801be37be7cde428d0215c58efc6214895f467df21",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-809W",
+    "timestamp": "2026-11-28T23:19:06.596Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "7f392044f74a4e71565eccbdd8d62225b12ae83688a981239ee28a40588e0053",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

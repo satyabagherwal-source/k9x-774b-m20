@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T23:10:14.891Z",
+  "last_updated": "2026-11-28T23:19:06.609Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3726,14 +3726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nervjs-taro",
-      "content_hash": "51e145933436ae95f8be2526ffa1adf0876e90fcb584da938173ca01b959fc71",
-      "verified_at": "2026-11-26T17:06:21.054Z",
+      "content_hash": "4d74b71cc87fecffadb090801be37be7cde428d0215c58efc6214895f467df21",
+      "verified_at": "2026-11-28T23:18:58.743Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T17:06:21.054Z"
+      "last_updated": "2026-11-28T23:18:58.743Z"
     },
     "kubeedge/kubeedge": {
       "repository": "kubeedge/kubeedge",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "ec21e306b39f2ce32dda9da18d41a690b3ceedae64cdce2a22efef302c5b6e2e",
-      "verified_at": "2026-11-27T23:57:41.923Z",
+      "content_hash": "7f392044f74a4e71565eccbdd8d62225b12ae83688a981239ee28a40588e0053",
+      "verified_at": "2026-11-28T23:19:06.609Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T23:57:41.923Z"
+      "last_updated": "2026-11-28T23:19:06.609Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -16086,14 +16086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-      "content_hash": "c266145e69b7710ad8583c4f61dc2ea62bc7c7300850b4053b54e83226405023",
-      "verified_at": "2026-11-25T09:08:01.686Z",
+      "content_hash": "d38af77f5781ea9176a561a2e44bc2a786644771b3f7d0ffbcdb03eb9bcbcb8c",
+      "verified_at": "2026-11-28T23:18:51.495Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T09:08:01.686Z"
+      "last_updated": "2026-11-28T23:18:51.495Z"
     },
     "kajisho5/ffmpeg-skill": {
       "repository": "kajisho5/ffmpeg-skill",

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T23:10:21.465Z",
-  "total_records": 2937,
+  "last_updated": "2026-11-28T23:19:40.386Z",
+  "total_records": 2938,
   "domains": {
     "A": {
       "total": 29,
@@ -1799,7 +1799,7 @@
       ]
     },
     "H": {
-      "total": 716,
+      "total": 717,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2516,7 +2516,8 @@
         "domain_intelligence-technical-construction-intelligence-callstack-react-native-builder-bob-core-inva",
         "DOM-H-F654669C",
         "domain_intelligence-technical-construction-intelligence-callstack-react-native-builder-bob-learnings",
-        "DOM-H-CE212697"
+        "DOM-H-CE212697",
+        "DOM-H-353E0308"
       ]
     },
     "I": {
@@ -10768,8 +10769,8 @@
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "repository": "NervJS/taro",
-      "content_hash": "92178d79a813861784c67bac173e2f8a6588c5fd2e194f0400f4f6f83fe2feb8",
-      "created_at": "2026-11-26T17:06:21.439Z"
+      "content_hash": "20efe6b28bc51d1200c769dea58bf7326c33e1d16349abd2f6fe87e7ffe02b12",
+      "created_at": "2026-11-28T23:18:59.178Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-core-invariants",
@@ -10855,8 +10856,8 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-learnings-technical-construction-intelligence-nervjs-taro-learnings-.md",
       "repository": "nervjs-taro-learnings",
-      "content_hash": "51cc8fcc8994d9d774a03763b0f42867af0ca614f928503bd45c6079ceeca094",
-      "created_at": "2026-11-26T17:06:29.511Z"
+      "content_hash": "8b6ca43ecfd481ac04cfd6c60cc06ad8a50a495d95d13d1e99c73cf3ce890945",
+      "created_at": "2026-11-28T23:19:11.088Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants",
@@ -17498,8 +17499,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "d1bfa3347a62be7671a440f87f3b6e418496a7f0625a8ff17b6ac0f1f7a03241",
-      "created_at": "2026-11-27T23:57:42.397Z"
+      "content_hash": "9a7f5776bd62dd0aea74aceb7d5089c1e13f96afec8e82f1766cc10b32c8a558",
+      "created_at": "2026-11-28T23:19:07.061Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -17576,8 +17577,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "4b10835749817b824c2ed6cc83082f87815fc7dddff0f90fb0651acc4745e9e4",
-      "created_at": "2026-11-27T23:57:47.544Z"
+      "content_hash": "8884749493d99f67971f4c697adca2689ec652073ed99daf1c0c2e7723aa8194",
+      "created_at": "2026-11-28T23:19:40.386Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -38616,8 +38617,8 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-research-knowledge-intelligence-nanbeige-nanbeige4-3.md",
       "repository": "Nanbeige/Nanbeige4.3-33B",
-      "content_hash": "b3582ecadc2ee1a1a05418dcd955e47a96d17843b037001fa4bd1191249a1856",
-      "created_at": "2026-11-25T09:08:01.975Z"
+      "content_hash": "3f6a33db39e37687a84a192b8d7a951123baa323245e9cd3adfb69812c64d16e",
+      "created_at": "2026-11-28T23:18:51.723Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-invar",
@@ -38625,8 +38626,8 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-33b-learnings-research-knowledge-intelligence-hf-nanbeig.md",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
-      "content_hash": "980cf4e9eae1791a9c92625ddbf0f1fa8c7a4d3ab49603a50431b9f742ab84f5",
-      "created_at": "2026-11-25T09:08:11.704Z"
+      "content_hash": "31cf13f4edad361e2942467d9d51aaaff6ce08e3f3717b4e3c689ce8a368cea9",
+      "created_at": "2026-11-28T23:19:10.370Z"
     },
     "DOM-H-D7B01097": {
       "record_id": "DOM-H-D7B01097",
@@ -49901,6 +49902,48 @@
       "repository": "react-hook-form-react-hook-form-learnings",
       "content_hash": "499ff8f314059ebbaa01c8fcdf7dcb932bef8095f0ae8a4538a9de92ddfbe177",
       "created_at": "2026-11-28T22:47:56.273Z"
+    },
+    "DOM-H-353E0308": {
+      "record_id": "DOM-H-353E0308",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "[BugFix] Check the memory limit when the BE folds a constant expression",
+      "content": "When implementing operations in `be/src/exec/pipeline/set/union_const_source_operator.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "4cb71388ab745020158a4d6d229a6eb494fa5ec1f64730a799fb6f37ed0b7bd0",
+      "summary": "Prevents defects observed in production commit `34874b56`: [BugFix] Check the memory limit when the BE folds a constant expression. Unvalida -> When implementing operations in `be/src/exec/pipeline/set/union_const_source_operator.cpp`, engineers MUST enforce rigorous boundary validat",
+      "provenance": {
+        "source_uri": "project://starrocks-starrocks/starrocks-starrocks-learnings.md",
+        "source_version": "34874b56",
+        "observed_at": "2026-11-28T23:19:05.398Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (starrocks-starrocks)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of starrocks-starrocks"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-28T23:19:39.324Z"
     }
   }
 }

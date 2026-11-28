@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T23:10:21.217Z",
+  "last_updated": "2026-11-28T23:19:40.158Z",
   "directives": [
     {
       "id": "CD-001",
@@ -78152,6 +78152,39 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AD3765-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-11-28"
+    },
+    {
+      "id": "CD-7UDZ",
+      "directive_title": "修复 Slider 属性别名错位导致 min/max/step 失效",
+      "source_repo": "NervJS/taro",
+      "source_commit": "af39ab07",
+      "staged_file": "11_INBOX/candidate-directives/CD-7UDZ-slider-min-max-step.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8Q5W",
+      "directive_title": "[BugFix] Check the memory limit when the BE folds a constant expression",
+      "source_repo": "starrocks-starrocks-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8Q5W-bugfix-check-the-memory-limit-when-the-be-folds-a-constant-expression.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-83L7",
+      "directive_title": "alipay): 修复 Slider 属性别名错位导致 min/max/step 失效",
+      "source_repo": "nervjs-taro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-83L7-alipay-slider-min-max-step.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "H"
     }
   ]
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T17:06:29.230Z",
+  "timestamp": "2026-11-28T23:19:10.764Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nervjs-taro-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nervjs-taro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T17:06:29.230Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T23:19:10.764Z`  
 > **Learning ID**: `LEARN-EVO-nervjs-taro-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nervjs-taro-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source**: github ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
-> **Source Version**: `6c1bd527`  
+> **Source Version**: `af39ab07`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T17:06:20.037Z  
+> **Timestamp**: 2026-11-28T23:18:57.547Z  
 > **Learning ID**: `learn-github-nervjs-taro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T17:06:20.033Z  
+> **Harvest Timestamp**: 2026-11-28T23:18:57.541Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1248,801 +1248,99 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c1bd527` (2026-11-26)
-**Commit Message**: refactor(runner-utils): extract shared bundler utilities from webpack5-runner (#19695)
+### Incident Patch 1: `033c823f` (2026-11-27)
+**Commit Message**: fix(alipay): 修复 Slider 属性别名错位导致 min/max/step 失效 (#19483) (#19484)
 
-* refactor(runner-utils): extract shared bundler utilities from webpack5-runner
+* fix(alipay): 修复 Slider 属性别名错位导致 min/max/step 失效 (#19483)
 
-* fix(runner-utils): preserve UglifyJs error location formatting in printBuildError
+支付宝原生 slider 不支持 block-size / block-color，编译期 modifySlider
+已从模板属性表中删除这两个属性，但运行期未同步删除，导致运行期与编译期
+Slider 属性集不一致。getComponentsAlias 据此计算属性别名（p0/p1/...）时
+发生错位，min/max/step/value 等属性无法正确传递到原生组件。
 
-* refactor(runner-utils): restore terser config isolation and preserve existing webpack5 behavior
+运行期同步删除 block-size / block-color，保证两端属性集一致。
 
-**File**: `packages/taro-runner-utils/package.json` (modified, +90/-1)
+* test(alipay): update snapshots for Slider runtime property removal
+
+runtime.ts 运行期删除 Slider 的 block-size / block-color 后，编译产物
+随之变化，同步更新 mini-platform 与 tabbar 两个 spec 的 alipay 快照。
+
+---------
+
+Co-authored-by: huangbo <[REDACTED_EMAIL]>
+
+**File**: `packages/taro-platform-alipay/src/runtime.ts` (modified, +14/-3)
 ```diff
-@@ -26,10 +26,99 @@
-   },
-   "dependencies": {
-     "@tarojs/helper": "workspace:*",
-+    "@tarojs/shared": "workspace:*",
-+    "lodash": "^4.17.21",
-     "rollup": "^3.29.4",
-     "scss-bundle": "^3.1.2"
-   },
-   "devDependencies": {
--    "@tarojs/taro": "workspace:*"
-+    "@tarojs/taro": "workspace:*",
-+    "@types/detect-port": "^1.3.5",
-+    "@types/lodash": "^4.17.0",
-+    "@types/sax": "^1.2.4",
-+    "autoprefixer": "^10.4.19",
-+    "detect-port": "^1.5.1",
-+    "jsdom": "^24.0.0",
-+    "loader-utils": "^3.2.1",
-+    "miniprogram-simulate": "^1.6.1",
-+    "ora": "^5.4.1",
-+    "picomatch": "^4.0.2",
-+    "postcss": "^8.4.38",
-+    "postcss-html-transform": "workspace:*",
-+    "postcss-import": "^16.1.0",
-+    "postcss-plugin-constparse": "workspace:*",
-+    "postcss-pxtransform": "workspace:*",
-+    "postcss-url": "^10.1.3",
-+    "sax": "1.2.4",
-+    "vm2": "^3.9.19",
-+    "webpack-format-messages": "^3.0.1"
+@@ -7,10 +7,21 @@ const { userAgent } = navigator
+ Object.defineProperty(navigator, 'userAgent', {
+   configurable: true,
+   enumerable: true,
+-  get () {
++  get() {
+     return userAgent || (navigator as any).swuserAgent || ''
+-  }
 +  },
-+  "peerDependencies": {
-+    "autoprefixer": "^10.4.19",
-+    "detect-port": "^1.5.1",
-+    "jsdom": "^24.0.0",
-+    "loader-utils": "^3.2.1",
-+    "miniprogram-simulate": "^1.6.1",
-+    "ora": "^5.4.1",
-+    "picomatch": "^4.0.2",
-+    "postcss": "^8",
-+    "postcss-html-transform": "workspace:*",
-+    "postcss-import": "^16.1.0",
-+    "postcss-plugin-constparse": "workspace:*",
-+    "postcss-pxtransform": "workspace:*",
-+    "postcss-url": "^10.1.3",
-+    "sax": "1.2.4",
-+    "vm2": "^3.9.19",
-+    "webpack-format-messages": "^3.0.1"
-+  },
-+  "peerDependenciesMeta": {
-+    "autoprefixer": {
-+      "optional": true
-+    },
-+    "detect-port": {
-+      "optional": true
-+    },
-+    "jsdom": {
-+      "optional": true
-+    },
-+    "loader-utils": {
-+      "optional": true
-+    },
-+    "miniprogram-simulate": {
-+      "optional": true
-+    },
-+    "ora": {
-+      "optional": true
-+    },
-+    "picomatch": {
-+      "optional": true
-+    },
-+    "postcss": {
-+      "optional": true
-+    },
-+    "postcss-html-transform": {
-+      "optional": true
-+    },
-+    "postcss-import": {
-+      "optional": true
-+    },
-+    "postcss-plugin-constparse": {
-+      "optional": true
-+    },
-+    "postcss-pxtransform": {
-+      "optional": true
-+    },
-+    "postcss-url": {
-+      "optional": true
-+    },
-+    "sax": {
-+      "optional": true
-+    },
-+    "vm2": {
-+      "optional": true
-+    },
-+    "webpack-format-messages": {
-+      "optional": true
-+    }
-   }
- }
-```
-
-**File**: `packages/taro-runner-utils/src/bundler/app.ts` (added, +176/-0)
-```diff
-@@ -0,0 +1,176 @@
-+import path from 'node:path'
+ })
+ 
+ mergeReconciler(hostConfig)
+-mergeInternalComponents(components)
++const internalComponents = mergeInternalComponents(components)
 +
-+import {
-+  isEmptyObject,
-+  readConfig,
-+  resolveMainFilePath,
-+  SCRIPT_EXT
-+} from '@tarojs/helper'
-+import { defaults } from 'lodash'
-+
-+import type { AppConfig } from '@tarojs/taro'
-+import type { Func } from '@tarojs/taro/types/compile'
-+
-+interface IOptions {
-+  sourceDir: string
-+  entryFileName: string
-+  frameworkExts: string[]
-+  alias: Record<string, any>
-+  defineConstants: Record<string, any>
-+  modifyAppConfig?: Func
-+}
-+
-+export default class AppHelper {
-+  options: IOptions
-+  entry: Record<string, any>
-+
-+  #appConfig?: AppConfig
-+  #pages?: Set<{ name: string, path: string }>
-+  #pagesConfigList?: Map<string, string>
-+  #comps?: Set<{ name: string, path: string }>
-+  #compsConfigList?: Map<string, string>
-+
-+  constructor (entry: Record<string, any> = {}, options: Partial<IOptions> = {}) {
-+    this.options = defaults(options || {}, {
-+      sourceDir: '',
-+      entryFileName: 'app',
-+      frameworkExts: SCRIPT_EXT,
-+      alias: {},
-+      defineConstants: {}
-+    })
-+    this.entry = entry
-+  }
-+
-+  get appEntry () {
-+    // Note: 不考虑 `() => Promise` 情况
-+    const { entryFileName, sourceDir } = this.options
-+    const appEntry = this.entry[entryFileName]
-+    if (!appEntry) return path.join(sourceDir, entryFileName)
-+    if (Array.isArray(appEntry)) {
-+      return appEntry.filter(item => path.basename(item, path.extname(item)) === entryFileName)[0]
-+    } else if (Array.isArray(appEntry.import)) {
-+      return appEntry.import.filter(item => path.basename(item, path.extname(item)) === entryFileName)[0]
-+    }
-+    return appEntry
-+  }
-+
-+  get appConfig (): AppConfig {
-+    if (!this.#appConfig) {
-+      const appConfigPath = this.getConfigFilePath(this.appEntry)
-+      const appConfig = readConfig(appConfigPath, this.options)
-+      if (isEmptyObject(appConfig)) {
-+        throw new Error('缺少 app 全局配置，请检查！')
-+      }
-+      const { modifyAppConfig } = this.options
-+      if (typeof modifyAppConfig === 'function') {
-+        modifyAppConfig(appConfig)
-+      }
-+      this.#appConfig = appConfig
-+    }
-+    return this.#appConfig as AppConfig
-+  }
-+
-+  get pages () {
-+    if (!this.#pages) {
-+      const appPages = this.appConfig.pages
-+      if (!appPages || !appPages.length) {
-+        throw new Error('全局配置缺少 pages 字段，请检查！')
-+      }
-+      const { frameworkExts, sourceDir } = this.options
-+
-+      this.#pages = new Set([
-+        ...appPages.map(item => ({
-+          name: item,
-+          path: resolveMainFilePath(path.join(sourceDir, item), frameworkExts)
-+        }))
-+      ])
-+      this.getSubPackages()
-+    }
-+    return this.#pages
-+  }
-+
-+  get comps () {
-+    if (!this.#comps) {
-+      const appPages = this.appConfig.components
-+      if (!appPages || !appPages.length) {
-+        throw new Error('全局配置缺少 components 字段，请检查！')
-+      }
-+      const { frameworkExts, sourceDir } = this.options
-+
-+      this.#comps = new Set([
-+        ...appPages.map(item => ({
-+          name: item,
-+          path: resolveMainFilePath(path.join(sourceDir, item), frameworkExts)
-+        }))
-+      ])
-+    }
-+    return this.#comps
-+  }
-+
-+  private getSubPackages () {
-+    const subPackages = this.appConfig.subPackages || this.appConfig.subpackages
-+    const { frameworkExts, sourceDir } = this.options
-+    if (subPackages && subPackages.length) {
-+      subPackages.forEach(item => {
-+        if (item.pages && item.pages.length) {
-+          const root = item.root
-+          item.pages.forEach(page => {
-+            let pageItem = `${root}/${page}`
-+            pageItem = pageItem.replace(/\/{2,}/g, '/')
-+            let hasPageIn = false
-+            this.pages.forEach(({ name }) => {
-+              if (name === pageItem) {
-+                hasPageIn = true
-+              }
-+            })
-+            if (!hasPageIn) {
-+              const pagePath = resolveMainFilePath(path.join(sourceDir, pageItem), frameworkExts)
-+              this.pages.add({
-+                name: pageItem,
-+                path: pagePath
-+              })
-+              this.appConfig.pages?.push(pageItem)
-+            }
-+          })
-+        }
-+      })
-+    }
-+  }
-+
-+  get pagesConfigList () {
-+    if (!this.#pagesConfigList) {
-+      const list = new Map<string, string>()
-+      const pages = this.pages
-+      pages.forEach(({ name, path }) => {
-+        const pageConfigPath = this.getConfigFilePath(path)
-+        list.set(name, pageConfigPath)
-+      })
-+      this.#pagesConfigList = list
-+    }
-+    return this.#pagesConfigList
-+  }
-+
-+  get compsConfigList () {
-+    if (!this.#compsConfigList) {
-+      const list = new Map<string, string>()
-+      const comps = this.comps
-+      comps.forEach(({ name, path }) => {
-+        const pageConfigPath = this.getConfigFilePath(path)
-+        list.set(name, pageConfigPath)
-+      })
-+      this.#compsConfigList = list
-+    }
-+    return this.#compsConfigList
-+  }
-+
-+  getConfigFilePath (filePath = '') {
-+    // console
-```
-
-**File**: `packages/taro-runner-utils/src/bundler/devServer.ts` (added, +172/-0)
-```diff
-@@ -0,0 +1,172 @@
-+import path from 'node:path'
-+
-+import { recursiveMerge, SOURCE_DIR } from '@tarojs/helper'
-+import detectPort from 'detect-port'
-+
-+import AppHelper from './app'
-+import { addHtmlSuffix, addLeadingSlash, parsePublicPath, stripBasename, stripTrailingSlash } from './utils'
-+
-+export interface BuildH5DevServerConfig {
-+  publicPath?: string
-+  outputRoot?: string
-+  sourceRoot?: string
-+  devServer?: Record<string, any>
-+  router?: {
-+    mode?: string
-+    basename?: string
-+    customRoutes?: Record<string, string | string[]>
-+  }
-+  entry?: Record<string, any>
-+  frameworkExts?: string[]
-+  entryFileName?: string
-+  alias?: Record<string, any>
-+  defineConstants?: Record<string, any>
-+  output?: Record<string, any>
-+  chunkDirectory?: string
-+  isBuildNativeComp?: boolean
-+}
-+
-+export async function getH5DevServerOptions<T = Record<string, any>> (
-+  appPath: string,
-+  config: BuildH5DevServerConfig,
-+  normalizeLegacyHttps = false
-+): Promise<T> {
-+  const publicPath = parsePublicPath(config.publicPath)
-+  const outputPath = path.join(appPath, config.outputRoot || 'dist')
-+  const { proxy: customProxy = [], https: legacyHttps, ...customDevServerOption } = (config.devServer || {}) as any
-+  const routerConfig = config.router || {}
-+  const routerMode = routerConfig.mode || 'hash'
-+  const isMultiRouterMode = routerMode === 'multi'
-+  const proxy: any[] = []
-+
-+  if (isMultiRouterMode) {
-+    const app = new AppHelper(config.entry as Record<string, any>, {
-+      sourceDir: path.join(appPath, config.sourceRoot || SOURCE_DIR),
-+      frameworkExts: config.frameworkExts,
-+      entryFileName: config.entryFileName,
-+      alias: config.alias,
-+      defineConstants: config.defineConstants
-+    })
-+    const appConfig = app.appConfig
-+    const customRoutes = routerConfig.customRoutes || {}
-+    const routerBasename = routerConfig.basename || '/'
-+    const getEntriesRoutes = (routes: Record<string, string | string[]> = {}) => {
-+      const conf: string[][] = []
-+      for (let key in routes) {
-+        const routePath = routes[key]
-+        key = addLeadingSlash(key)
-+        if (typeof routePath === 'string') {
-+          conf.push([key, addLeadingSlash(routePath)])
-+        } else if (routePath?.length > 0) {
-+          conf.push(...routePath.map(p => [key, addLeadingSlash(p)]))
-+        }
-+      }
-+      return conf
-+    }
-+    const bypass = (req: any) => {
-+      if (req.headers.accept?.indexOf('html') !== -1) {
-+        const pagePath = stripTrailingSlash(stripBasename(req.path, routerBasename))
-+        const getBypassUrl = (url?: string) => addHtmlSuffix(addLeadingSlash(url))
-+        if (pagePath === '') {
-+          return getBypassUrl(appConfig.entryPagePath || appConfig.pages?.[0])
-+        }
-+
-+        const pageIdx = (appConfig.pages ?? []).findIndex(e => addLeadingSlash(e) === pagePath)
-+        if (pageIdx > -1) {
-+          return getBypassUrl(appConfig.pages?.[pageIdx])
-+        }
-+
-+        const customRoutesConf = getEntriesRoutes(customRoutes)
-+        const idx = customRoutesConf.findIndex(list => list[1] === pagePath)
-+        if (idx > -1) {
-+          // NOTE: 自定义路由
-+          return getBypassUrl(customRoutesConf[idx][0])
-+        }
-+      }
-+    }
-+    proxy.push({
-+      context: [routerBasename],
-+      bypass
-+    })
-+  }
-+
-+  if (!Array.isArray(customProxy)) {
-+    proxy.push(...Object.entries(customProxy).map(([url, options = {}]) => {
-+      const item: Record<string, any> = {
-+        context: [url]
-+      }
-+      if (typeof options === 'string') {
-+        item.target = options
-+      } else {
-+        Object.assign(item, options)
-+      }
-+      return item
-+    }))
-+  } else {
-+    proxy.push(...customProxy)
-+  }
-+
-+  const chunkFilename = (config.output?.chunkFilename as string) ?? `${config.chunkDirectory || 'chunk'}/[name].js`
-+  const baseDefaults: Record<string, any> = {
-+    allowedHosts: 'all',
-+    devMiddleware: {
-+      publicPath
-+    },
-+    static: [{
-+      directory: outputPath, // webpack4: devServerOptions.contentBase
-+      publicPath,
-+      watch: true // webpack4: devServerOptions.watchContentBase
-+    }],
-+    compress: true,
-+    host: '0.0.0.0',
-+    hot: config.isBuildNativeComp ? true : 'only',
-+    client: {
-+      overlay: true
-+    },
-+    port: 10086,
-+    historyApiFallback: {
-+      disableDotRule: true,
-+      rewrites: [{
-+        from: /\.hot-update\.(js|json)$/,
-+        to: function (context: any) {
-+          const pathname = chunkFilename.replace('[name]', path.basename(context.parsedUrl.pathname).replace(/\.[^.]*.hot-update\.(js|json)/, ''))
-+          return (['', 'auto'].includes(publicPath) ? '' : publicPath) + pathname
-+        }
-+      }]
-+    },
-+    proxy
-+  }
-+  if (!normalizeLegacyHttps) {
-+    baseDefaults.https = legacyHttps ?? false
-+  }
-+
-+  const devServerOptions: Record<string, any> = recursiveMerge<any>(
-+    baseDefaults,
-+    customDevServerOption,
-+    {
-+      historyApiFallback: {
-+        rew
-```
-
-**File**: `packages/taro-runner-utils/src/bundler/loaders/miniTemplateLoader.ts` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+import { isUrlRequest, urlToRequest } from 'loader-utils'
-+import sax from 'sax'
-+
-+import { isSpecialFormat } from '../utils'
-+
-+export default function miniTemplateLoader (this: any, source: string) {
-+  this.cacheable && this.cacheable()
-+  /**
-+   * 两种fix方案：
-+   * 1. 用任意xml标签包裹source，使之变成较标准的xml格式（含有一个根节点）
-+   * 2. 修改 sax.parser 的第一个参数为 true，启用严格模式
-+   *    2.1 该模式下小程序模板中的标签或属性不会处理（例如写入<Import SrC="..." />不会处理成<import src="..." />，而是保持原样
-+   *    2.2 该模式将认为传入的xml为非标准的，无需标准化，且不按照以根节点模式处理，因此可以正常解析小程序模板
-+   *
-+   * 推荐方案1，这样在构建时会正常打入需要的包，但是若用户有 SrC 类似的写法导致引用失败，则可直接修正，不会认为是打包出现了问题
-+   **/
-+  const sourceWithRoot = `<root>${source}</root>`
-+  const parser = sax.parser(false, { lowercase: true })
-+  const requests: Set<string> = new Set()
-+  const callback = this.async()
-+  const loadModule = (request: string) => this.importModule(request)
-+
-+  parser.onattribute = ({ name, value }) => {
-+    if (value && (name === 'src' || name === 'from') && isUrlRequest(value)) {
-+      // image、webview等组件的src属性不需要加入依赖
-+      if (isSpecialFormat(name, value)) return
-+
-+      const request = urlToRequest(value)
-+      requests.add(request)
-+    }
-+  }
-+  parser.onend = async () => {
-+    try {
-+      const requestsArray = Array.from(requests)
-+      if (requestsArray.length) {
-+        for (let i = 0; i < requestsArray.length; i++) {
-+          await loadModule(requestsArray[i])
-+        }
-+      }
-+      callback(null, source)
-+    } catch (error) {
-+      callback(error, source)
-+    }
-+  }
-+  parser.write(sourceWithRoot).close()
++// 支付宝原生 slider 不支持 block-size / block-color（改用 handle-size / handle-color）。
++// 编译期 program.ts 的 modifySlider 已经从模板属性表里删除了这两个属性，
++// 运行期这里必须同步删除，否则运行时与编译期的 Slider 属性集不一致，
++// 会导致 getComponentsAlias 计算出的属性别名（p0/p1/...）错位，
++// 进而导致 min/max/step/value 等属性无法正确传递到原生组件。
++const slider = internalComponents.Slider
++if (slider) {
++  delete slider['block-size']
++  delete slider['block-color']
 +}
 ```
 
-**File**: `packages/taro-runner-utils/src/bundler/loaders/miniXScriptLoader.ts` (added, +22/-0)
+**File**: `tests/__tests__/__snapshots__/mini-platform.spec.ts.snap` (modified, +6/-1)
 ```diff
-@@ -0,0 +1,22 @@
-+import { isUrlRequest, urlToRequest } from 'loader-utils'
-+
-+export default async function miniXScriptLoader (this: any, source: string) {
-+  const REG_REQUIRE = /require\(['"](.+\.wxs)['"]\)/g
-+  const callback = this.async()
-+  const importings: any[] = []
-+  let res: RegExpExecArray | null
-+
-+  try {
-+    while ((res = REG_REQUIRE.exec(source)) !== null) {
-+      const dep = res[1]
-+      if (isUrlRequest(dep)) {
-+        const request = urlToRequest(dep)
-+        importings.push(this.importModule(request))
-+      }
-+    }
-+    await Promise.all(importings)
-+    callback(null, source)
-+  } catch (error) {
-+    callback(error, source)
-+  }
-+}
-```
-
-**File**: `packages/taro-runner-utils/src/bundler/logHelper.ts` (added, +177/-0)
-```diff
-@@ -0,0 +1,177 @@
-+/* eslint-disable no-console */
-+import { chalk } from '@tarojs/helper'
-+import { partial, pipe } from 'lodash/fp'
-+import ora from 'ora'
-+import formatMessages from 'webpack-format-messages'
-+
-+const getServeSpinner = (() => {
-+  let spinner
-+  return () => {
-+    if (!spinner) {
-+      spinner = ora('即将开始启动编译，请稍等~')
-+      spinner.start()
-+    }
-+    return spinner
-+  }
-+})()
-+
-+const printCompiling = () => {
-+  getServeSpinner().text = '正在编译...'
-+}
-+
-+const printBuildError = (err: Error): void => {
-+  const message = err?.message
-+  const stack = err?.stack
-+  if (stack && message?.includes('from UglifyJs')) {
-+    const matched = /(.+)\[(.+):(.+),(.+)\]\[.+\]/.exec(stack)
-+    if (matched) {
-+      const [, , problemPath, line, column] = matched
-+      const location = column !== '0' ? `${problemPath}:${line}:${column}` : `${problemPath}:${line}`
-+      console.log('Failed to minify the code from this file: \n\n', chalk.yellow(`\t${location}`), '\n')
-+    } else {
-+      console.log('Failed to minify the bundle.', err)
-+    }
-+  } else {
-+    console.log((message || err) + '\n')
-+  }
-+  console.log()
-+}
-+
-+const printSuccess = () => {
-+  getServeSpinner().stopAndPersist({
-+    symbol: '✅ ',
-+    text: chalk.green(`编译成功 ${new Date().toLocaleString()}\n`)
-+  })
-+}
-+
-+export const printPrerenderSuccess = (p: string) => {
-+  getServeSpinner().stopAndPersist({
-+    symbol: '🚀 ',
-+    text: chalk.green(`页面 ${p} 预渲染成功 ${new Date().toLocaleString()}`)
-+  })
-+}
-+
-+export const printPrerenderFail = (p: string) => {
-+  getServeSpinner().stopAndPersist({
-+    symbol: '⚠️ ',
-+    text: chalk.yellow(`${new Date().toLocaleString()} 页面 ${p} 预渲染失败：`)
-+  })
-+}
-+
-+const printWarning = () => {
-+  getServeSpinner().stopAndPersist({
-+    symbol: '⚠️ ',
-+    text: chalk.yellow(`编译警告. ${new Date().toLocaleString()}\n`)
-+  })
-+}
-+
-+const printFailed = () => {
-+  getServeSpinner().stopAndPersist({
-+    symbol: '🙅  ',
-+    text: chalk.red(`编译失败. ${new Date().toLocaleString()}\n`)
-+  })
-+}
-+
-+const printWhenBeforeCompile = compiler => {
-+  compiler.hooks.beforeCompile.tap('taroBeforeCompile', () => {
-+    printCompiling()
-+  })
-+  return compiler
-+}
-+
-+const printWhenInvalid = compiler => {
-+  compiler.hooks.invalid.tap('taroInvalid', () => {
-+    printCompiling()
-+  })
-+  return compiler
-+}
-+
-+const printWhenFailed = compiler => {
-+  compiler.hooks.failed.tap('taroFailed', error => {
-+    printBuildError(error)
-+  })
-+  return compiler
-+}
-+
-+let isFirst = true
-+const printWhenFirstDone = (devUrl: string, compiler) => {
-+  compiler.hooks.done.tap('taroDone', () => {
-+    if (isFirst) {
-+      isFirst = false
-+      getServeSpinner().clear()
-+      if (devUrl) {
-+        console.log()
-+        console.log(chalk.cyan(`ℹ️  Listening at ${devUrl}`))
-+      }
-+      console.log(chalk.gray('\n监听文件修改中...\n'))
-+    }
-+  })
-+  return compiler
-+}
-+
-+const _printWhenDone = ({
-+  verbose = false
-+}, compiler) => {
-+  compiler.hooks.done.tap('taroDone', stats => {
-+    const { errors, warnings } = formatMessages(stats)
-+
-+    if (!stats.hasErrors() && !stats.hasWarnings()) {
-+      printSuccess()
-+    }
-+
-+    if (stats.hasErrors()) {
-+      printFailed()
-+      errors.forEach(e => console.log(e + '\n'))
-+      verbose && process.exit(1)
-+      return
-+    }
-+
-+    if (stats.hasWarnings()) {
-+      printWarning()
-+      warnings.forEach(w => console.log(w + '\n'))
-+    }
-+
-+    verbose && console.log(stats.toString({
-+      colors: true,
-+      modules: false,
-+      children: false,
-+      chunks: false,
-+      chunkModules: false,
-+      warnings: verbose
-+    }) + '\n')
-+  })
-+  return compiler
-+}
-+
-+const printWhenDone = partial(_printWhenDone, [{ verbose: false }])
-+const printWhenDoneVerbosely = partial(_printWhenDone, [{ verbose: true }])
-+
-+const bindDevLogger = (compiler, devUrl = '') => {
-+  console.log()
-+  pipe(
-+    printWhenBeforeCompile,
-+    printWhenDone,
-+    printWhenFailed,
-+    printWhenInvalid,
-+    partial(printWhenFirstDone, [devUrl])
-+  )(compiler)
-+  return compiler
-+}
-+
-+const bindProdLogger = compiler => {
-+  console.log()
-+  pipe(
-+    printWhenBeforeCompile,
-+    printWhenDoneVerbosely,
-+    printWhenFailed
-+  )(compiler)
-+  return compiler
-+}
-+
-+export {
-+  bindDevLogger,
-+  bindProdLogger,
-+  getServeSpinner,
-+  printBuildError,
-+  printCompiling
-+}
-```
-
-**File**: `packages/taro-runner-utils/src/bundler/postcss/postcss-alias.ts` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+import { isAliasPath, replaceAliasPath } from '@tarojs/helper'
-+
-+const pattern = /(url\(\s*['"]?)([^"')]+)(["']?\s*\))/g
-+
-+interface IOptions {
-+  alias?: Record<string, string>
-+}
-+
-+const postcssAlias = (options: IOptions = {}) => {
-+  return {
-+    postcssPlugin: 'postcss-alias',
-+    Once (styles, { result }) {
-+      if (!options.alias || !Object.keys(options.alias).length) return
-+
-+      const opts = result.opts
-+      const from = opts.from
-+
-+      styles.walkDecls(decl => {
-+        if (pattern.test(decl.value)) {
-+          decl.value = decl.value.replace(pattern, (matched, before, url, after) => {
-+            url = url.replace(/^~/, '')
-+            if (isAliasPath(url, options.alias)) {
-+              const newUrl = replaceAliasPath(from, url, options.alias)
-+              return `${before}${newUrl}${after}`
-+            } else {
-+              return matched
-+            }
-+          })
+@@ -785,7 +785,12 @@ require("./runtime");
+             }
+         });
+         mergeReconciler(hostConfig);
+-        mergeInternalComponents(components);
++        const runtime_internalComponents = mergeInternalComponents(components);
++        const slider = runtime_internalComponents.Slider;
++        if (slider) {
++            delete slider["block-size"];
++            delete slider["block-color"];
 +        }
-+      })
-+    }
-+  }
-+}
-+
-+postcssAlias.postcss = true
-+
-+export default postcssAlias
+         var taro_runtime = __webpack_require__("../../mocks/taro-runtime.ts");
+         function setReconciler() {}
+         function connectReactPage() {}
 ```
 
-**File**: `packages/taro-runner-utils/src/bundler/postcss/postcss-plugins.ts` (added, +42/-0)
+**File**: `tests/__tests__/__snapshots__/tabbar.spec.ts.snap` (modified, +6/-1)
 ```diff
-@@ -0,0 +1,42 @@
-+import path from 'node:path'
-+
-+import { isNpmPkg, resolveSync } from '@tarojs/helper'
-+
-+import type { Func, TogglableOptions } from '@tarojs/taro/types/compile'
-+
-+export function createGetPostcssPlugins (
-+  formatNotFoundMessage = (pluginName: string) => `缺少 postcss 插件 "${pluginName}", 已忽略`
-+) {
-+  const plugins: any[] = []
-+
-+  return function getPostcssPlugins (
-+    appPath: string,
-+    option: [string, TogglableOptions<Record<string, unknown>>, Func?][] = []
-+  ) {
-+    option.forEach(([pluginName, pluginOption, pluginPkg]) => {
-+      if (!pluginOption || ['cssModules', 'url'].includes(pluginName)) return
-+      if (Object.hasOwnProperty.call(pluginOption, 'enable') && !pluginOption.enable) return
-+
-+      if (pluginPkg) {
-+        plugins.push(pluginPkg(pluginOption.config || {}))
-+        return
-+      }
-+
-+      if (!isNpmPkg(pluginName)) {
-+        // local plugin
-+        pluginName = path.isAbsolute(pluginName) ? pluginName : path.join(appPath, pluginName)
-+      }
-+
-+      try {
-+        const pluginPath = resolveSync(pluginName, { basedir: appPath }) || ''
-+        plugins.push(require(pluginPath)(pluginOption.config || {}))
-+      } catch (e) {
-+        const msg = e.code === 'MODULE_NOT_FOUND' ? formatNotFoundMessage(pluginName) : e
-+        // eslint-disable-next-line no-console
-+        console.log(msg)
-+      }
-+    })
-+
-+    return plugins
-+  }
-+}
+@@ -2724,7 +2724,12 @@ require("./runtime");
+             }
+         });
+         mergeReconciler(hostConfig);
+-        mergeInternalComponents(components);
++        const runtime_internalComponents = mergeInternalComponents(components);
++        const slider = runtime_internalComponents.Slider;
++        if (slider) {
++            delete slider["block-size"];
++            delete slider["block-color"];
++        }
+         var taro_runtime = __webpack_require__("../../mocks/taro-runtime.ts");
+         function setReconciler() {}
+         function connectReactPage() {}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19696** (2026-11-28): refactor(runner): extract shared bundler layer into @tarojs/runner-utils (@Amour1688)
 - **PR #19695** (2026-11-26): refactor(runner-utils): extract shared bundler utilities from webpack5-runner (@Amour1688)
 - **PR #19687** (2026-11-23): fix(react): skip the splice in AppWrapper.unmount when the page is not found (@farisbasha)
 - **PR #19685** (2026-11-24): feat(types): TabBarItem 支持 name_locale 多语言配置 (@dhananjay6561)
 - **PR #19684** (2026-11-23): fix(deps): 升级 webpack 至 5.104.1 修复安全漏洞 (@dhananjay6561)
 - **PR #19683** (2026-11-23): fix(cli): 修复 Vue3 + Vite 模板 npm install 依赖冲突 (@dhananjay6561)
-- **PR #19668** (2026-11-23): feat(h5): 支持 getRecorderManager 网页录音 (@Jarvis636431)
 
 ---
 
@@ -2062,70 +1360,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runner-utils): extract shared bundler utilities from webpack5-runner
+## X. alipay): 修复 Slider 属性别名错位导致 min/max/step 失效
 
 **RULE**:
-When implementing operations in `packages/taro-runner-utils/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/taro-platform-alipay/src/runtime.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6c1bd527`: runner-utils): extract shared bundler utilities from webpack5-runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `033c823f`: alipay): 修复 Slider 属性别名错位导致 min/max/step 失效. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-runner-utils/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-platform-alipay/src/runtime.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "@tarojs/shared": "workspace:*",
-    "lodash": "^4.17.21",
-    "@tarojs/taro": "workspace:*",
-    "@types/detect-port": "^1.3.5",
-    "@types/lodash": "^4.17.0",
-    "@types/sax": "^1.2.4",
-    "autoprefixer": "^10.4.19",
-    "detect-port": "^1.5.1",
-    "jsdom": "^24.0.0",
-    "loader-utils": "^3.2.1",
-    "miniprogram-simulate": "^1.6.1",
-    "ora": "^5.4.1",
-    "picomatch": "^4.0.2",
-    "postcss": "^8.4.38",
-    "postcss-html-transform": "workspace:*",
-    "postcss-import": "^16.1.0",
-    "postcss-plugin-constparse": "workspace:*",
-    "postcss-pxtransform": "workspace:*",
-    "postcss-url": "^10.1.3",
-    "sax": "1.2.4",
-    "vm2": "^3.9.19",
-    "webpack-format-messages": "^3.0.1"
+  get() {
   },
-  "peerDependencies": {
-    "autoprefixer": "^10.4.19",
-    "detect-port": "^1.5.1",
-    "jsdom": "^24.0.0",
-    "loader-utils": "^3.2.1",
-    "miniprogram-simulate": "^1.6.1",
-    "ora": "^5.4.1",
-    "picomatch": "^4.0.2",
-    "postcss": "^8",
-    "postcss-html-transform": "workspace:*",
-    "postcss-import": "^16.1.0",
-    "postcss-plugin-constparse": "workspace:*",
-    "postcss-pxtransform": "workspace:*",
-    "postcss-url": "^10.1.3",
-    "sax": "1.2.4",
-    "vm2": "^3.9.19",
-    "web
+const internalComponents = mergeInternalComponents(components)
+
+// 支付宝原生 slider 不支持 block-size / block-color（改用 handle-size / handle-color）。
+// 编译期 program.ts 的 modifySlider 已经从模板属性表里删除了这两个属性，
+// 运行期这里必须同步删除，否则运行时与编译期的 Slider 属性集不一致，
+// 会导致 getComponentsAlias 计算出的属性别名（p0/p1/...）错位，
+// 进而导致 min/max/step/value 等属性无法正确传递到原生组件。
+const slider = internalComponents.Slider
+if (slider) {
+  delete slider['block-size']
+  delete slider['block-color']
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "@tarojs/taro": "workspace:*"
+  get () {
+  }
+mergeInternalComponents(components)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6c1bd527` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `033c823f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

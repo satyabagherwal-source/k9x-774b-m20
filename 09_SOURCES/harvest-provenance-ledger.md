@@ -14208,3 +14208,7 @@ Every entry in this ledger must capture:
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `55b8042c` | Multi-dimensional audit evidence | 2026-11-28T23:01:15.632Z |
 | `learn-huggingface-huggingfacebio-carbon-x` | `https://huggingface.co/HuggingFaceBio/Carbon-X` | `hf-hugging` | Multi-dimensional audit evidence | 2026-11-28T23:10:07.345Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `bb899772` | Multi-dimensional audit evidence | 2026-11-28T23:10:14.881Z |
+| `learn-huggingface-nanbeige-nanbeige4-3-33b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-33B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-11-28T23:18:51.487Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `af39ab07` | Multi-dimensional audit evidence | 2026-11-28T23:18:58.736Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `34874b56` | Multi-dimensional audit evidence | 2026-11-28T23:19:06.601Z |
+| `learn-dom-h-353e0308` | `project://starrocks-starrocks` | `34874b56` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/starrocks-starrocks-learnings.md` | 2026-11-28T23:19:39.364Z |

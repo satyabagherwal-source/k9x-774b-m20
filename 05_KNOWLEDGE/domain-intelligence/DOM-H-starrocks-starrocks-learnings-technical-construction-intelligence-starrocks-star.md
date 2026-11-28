@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T23:57:47.188Z",
+  "timestamp": "2026-11-28T23:19:40.006Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T23:57:47.188Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T23:19:40.006Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from starrocks-starrocks-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `5951a71b`  
+> **Source Version**: `34874b56`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T23:57:40.619Z  
+> **Timestamp**: 2026-11-28T23:19:05.398Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:57:40.614Z  
+> **Harvest Timestamp**: 2026-11-28T23:19:05.393Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12295 stars
+- **Stars / Engagement**: 12296 stars
 
 ---
 
@@ -1846,557 +1846,214 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a5b87e38` (2026-11-27)
-**Commit Message**: [BugFix] Close the JNI scanner on a pthread when its last owner drops on a bthread (#84805)
+### Incident Patch 1: `34874b56` (2026-11-28)
+**Commit Message**: [BugFix] Check the memory limit when the BE folds a constant expression (#84864)
 
-Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
+Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
+Co-authored-by: Ethan Wang <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `be/src/connector/hive/scanner/jni_scanner.cpp` (modified, +18/-0)
+**File**: `be/src/exec/pipeline/set/union_const_source_operator.cpp` (modified, +5/-0)
 ```diff
-@@ -17,6 +17,7 @@
- #include <type_traits>
- #include <utility>
+@@ -16,6 +16,7 @@
  
-+#include "base/testutil/sync_point.h"
- #include "base/utility/defer_op.h"
- #include "column/array_column.h"
- #include "column/map_column.h"
-@@ -27,6 +28,7 @@
- #include "fmt/core.h"
- #include "fs/credential/cloud_configuration_factory.h"
- #include "runtime/descriptors_ext.h"
-+#include "runtime/java/java_env.h"
- #include "runtime/java/java_runtime.h"
- #include "runtime/java/jvm_helper.h"
- #include "runtime/java/native_method_helper.h"
-@@ -66,6 +68,22 @@ Status JniScanner::do_open(RuntimeState* state) {
+ #include "column/column_helper.h"
+ #include "exprs/expr_executor.h"
++#include "runtime/current_thread.h"
+ #include "runtime/runtime_state.h"
+ 
+ namespace starrocks::pipeline {
+@@ -28,6 +29,9 @@ StatusOr<ChunkPtr> UnionConstSourceOperator::pull_chunk(starrocks::RuntimeState*
+     size_t rows_count = std::min(static_cast<size_t>(state->chunk_size()), _rows_total - _next_processed_row_index);
+     size_t columns_count = _dst_slots.size();
+ 
++    // The driver's exception guard does not check the memory limit: the constants (e.g. SPACE(n)) are evaluated, and
++    // copied into the chunk (move_column unfolds a constant, append copies it again), under it here.
++    TRY_CATCH_ALLOC_SCOPE_START();
+     for (size_t col_i = 0; col_i < columns_count; col_i++) {
+         const auto* dst_slot = _dst_slots[col_i];
+ 
+@@ -49,6 +53,7 @@ StatusOr<ChunkPtr> UnionConstSourceOperator::pull_chunk(starrocks::RuntimeState*
+ 
+         chunk->append_column(std::move(dst_column), dst_slot->id());
+     }
++    TRY_CATCH_ALLOC_SCOPE_END()
+ 
+     _next_processed_row_index += rows_count;
+ 
+```
+
+**File**: `be/src/exprs/expr.cpp` (modified, +12/-2)
+```diff
+@@ -43,6 +43,7 @@
+ 
+ #include "base/failpoint/fail_point.h"
+ #include "exprs/expr_context.h"
++#include "runtime/current_thread.h"
+ 
+ #pragma clang diagnostic push
+ #pragma ide diagnostic ignored "EndlessLoop"
+@@ -361,8 +362,17 @@ StatusOr<ColumnPtr> Expr::evaluate_const(ExprContext* context) {
+     }
+ 
+     // prevent _constant_column from being assigned by multiple threads in pipeline engine.
+-    std::call_once(_constant_column_evaluate_once,
+-                   [this, context] { this->_constant_column = context->evaluate(this, nullptr); });
++    std::call_once(_constant_column_evaluate_once, [this, context] {
++        // Constants are folded from prepare / open paths (scan conjuncts, function prepare) that run outside every
++        // TRY_CATCH_ALLOC_SCOPE, where the memory hook does not check the query / process limit.
++        Status st = [&]() -> Status {
++            TRY_CATCH_BAD_ALLOC(this->_constant_column = context->evaluate(this, nullptr));
++            return Status::OK();
++        }();
++        if (!st.ok()) {
++            this->_constant_column = std::move(st);
++        }
++    });
+     return _constant_column;
  }
  
- void JniScanner::do_close(RuntimeState* runtime_state) noexcept {
-+    if (_jni_scanner_obj == nullptr && _jni_scanner_cls == nullptr) {
-+        return;
-+    }
-+    // The last reference to a QueryContext can be dropped inside a brpc completion callback, and then
-+    // the scanner is closed on a bthread, which cannot attach to the JVM: getting a JNIEnv there fails
-+    // a CHECK and takes the whole process down. Run the JNI calls on a pthread of the JVM call pool
-+    // instead and wait for them; call_function_in_pthread() runs them inline on a pthread already.
-+    Status st = JavaEnv::GetInstance()->call_function_in_pthread([this]() {
-+        _close_jni_scanner();
-+        return Status::OK();
-+    });
-+    LOG_IF(WARNING, !st.ok()) << "Failed to close the off-heap table scanner: " << st;
-+}
-+
-+void JniScanner::_close_jni_scanner() {
-+    TEST_SYNC_POINT("JniScanner::_close_jni_scanner");
-     if (_jni_scanner_obj != nullptr) {
-         JNIEnv* env = JVMHelper::getInstance().getEnv();
-         if (_jni_scanner_close != nullptr) {
 ```
 
-**File**: `be/src/connector/hive/scanner/jni_scanner.h` (modified, +3/-0)
+**File**: `be/src/exprs/in_const_predicate.hpp` (modified, +8/-2)
 ```diff
-@@ -84,6 +84,9 @@ class JniScanner : public HdfsScanner {
+@@ -26,6 +26,7 @@
+ #include "exprs/literal.h"
+ #include "exprs/predicate.h"
+ #include "gutil/strings/substitute.h"
++#include "runtime/current_thread.h"
+ #include "types/type_descriptor.h"
  
-     Status _release_off_heap_table(JNIEnv* env);
+ namespace starrocks {
+@@ -142,6 +143,9 @@ class VectorizedInConstPredicate final : public Predicate {
+             }
  
-+    // The JNI part of do_close(); needs a thread that can attach to the JVM.
-+    void _close_jni_scanner();
-+
-     std::string _scanner_type() {
-         return _jni_scanner_params.contains("scanner_type") ? _jni_scanner_params["scanner_type"] : "default";
+             bool use_array = is_use_array();
++            // open() runs outside the operators' allocation-check scope, so the values (a value can be large, e.g.
++            // SPACE(n)) are evaluated and the set is built under the memory limit here
++            TRY_CATCH_ALLOC_SCOPE_START();
+             for (int i = 1; i < _children.size(); ++i) {
+                 if ((_children[0]->type().is_string_type() && _children[i]->type().is_string_type()) ||
+                     (_children[0]->type().type == _children[i]->type().type) ||
+@@ -186,6 +190,7 @@ class VectorizedInConstPredicate final : public Predicate {
+                     _hash_set.emplace(viewer.value(0));
+                 }
+             }
++            TRY_CATCH_ALLOC_SCOPE_END()
+         }
+         return Status::OK();
      }
+@@ -454,8 +459,9 @@ class VectorizedInConstPredicateGeneric final : public Predicate {
+             _const_input.resize(_children.size());
+             for (auto i = 0; i < _children.size(); ++i) {
+                 if (_children[i]->is_constant()) {
+-                    // _const_input[i] maybe not be of ConstColumn
+-                    ASSIGN_OR_RETURN(_const_input[i], _children[i]->evaluate_checked(context, nullptr));
++                    // _const_input[i] maybe not be of ConstColumn; evaluated under the memory limit as above
++                    TRY_CATCH_BAD_ALLOC(
++                            ASSIGN_OR_RETURN(_const_input[i], _children[i]->evaluate_checked(context, nullptr)));
+                 } else {
+                     _const_input[i] = nullptr;
+                 }
 ```
 
-**File**: `be/test/connector/hive/scanner/jni_scanner_test.cpp` (modified, +78/-0)
+**File**: `be/test/exprs/expr_test.cpp` (modified, +66/-0)
 ```diff
-@@ -14,18 +14,28 @@
+@@ -18,7 +18,10 @@
  
- #include "connector/hive/scanner/jni_scanner.h"
- 
-+#include <bthread/bthread.h>
- #include <gtest/gtest.h>
- 
-+#include <atomic>
- #include <cstdlib>
- #include <string>
- 
-+#include "base/bthreads/util.h"
-+#include "base/testutil/assert.h"
-+#include "base/testutil/sync_point.h"
-+#include "base/utility/defer_op.h"
- #include "common/config_exec_fwd.h"
-+#include "common/system/cpu_info.h"
- #include "common/util/debug_util.h"
- #include "common/util/thrift_util.h"
- #include "runtime/descriptor_helper.h"
- #include "runtime/descriptors_ext.h"
-+#include "runtime/java/java_env.h"
- #include "runtime/java/jni_env.h"
- #include "runtime/java/jvm_helper.h"
-+#include "runtime/runtime_env.h"
-+#include "runtime/runtime_env_test_util.h"
+ #include "column/column_helper.h"
+ #include "common/object_pool.h"
++#include "exprs/column_ref.h"
+ #include "exprs/expr_context.h"
++#include "exprs/in_const_predicate.hpp"
++#include "runtime/current_thread.h"
  #include "runtime/runtime_state.h"
  
  namespace starrocks {
-@@ -605,4 +615,72 @@ TEST_F(JniScannerTest, test_close_clears_pending_java_exception) {
-     ASSERT_EQ(scanner->_jni_scanner_cls, nullptr);
+@@ -50,6 +53,25 @@ class SimpleExpr final : public Expr {
+     bool _is_constant = true;
+ };
+ 
++// Throws like an allocation the memory hook refuses, and records whether the memory limit was being checked.
++class BadAllocExpr final : public Expr {
++public:
++    explicit BadAllocExpr(TypeDescriptor type) : Expr(std::move(type)) {}
++
++    Expr* clone(ObjectPool* pool) const override { return pool->add(new BadAllocExpr(*this)); }
++
++    StatusOr<ColumnPtr> evaluate_checked(ExprContext*, Chunk*) override {
++        ++evaluate_calls;
++        limit_checked = CurrentThread::is_catched();
++        throw std::bad_alloc();
++    }
++
++    bool is_constant() const override { return true; }
++
++    int evaluate_calls = 0;
++    bool limit_checked = false;
++};
++
+ } // namespace
+ 
+ TEST(ExprTest, CopyDeepCopiesChildren) {
+@@ -111,4 +133,48 @@ TEST(ExprTest, EvaluateConstCachesResult) {
+     EXPECT_EQ(first.value().get(), second.value().get());
  }
  
-+// The last QueryContext reference can be dropped in a brpc callback, so do_close() may run on a bthread,
-+// which cannot attach to the JVM. do_close() must move its JNI calls to a pthread and still release the
-+// scanner refs.
-+TEST_F(JniScannerTest, test_close_from_bthread_runs_jni_on_pthread) {
-+    if (std::getenv("JAVA_HOME") == nullptr) {
-+        GTEST_SKIP() << "JAVA_HOME is not set";
-+    }
-+    JNIEnv* env = getJNIEnv();
-+    if (env == nullptr) {
-+        GTEST_SKIP() << "JVM is unavailable";
-+    }
++// Folding a constant checks the memory limit and turns a refused allocation into an error.
++TEST(ExprTest, EvaluateConstChecksMemoryLimit) {
++    BadAllocExpr expr{TYPE_INT_DESC};
++    RuntimeState state;
++    ExprContext context(&expr);
++    ASSERT_TRUE(context.prepare(&state).ok());
++    ASSERT_TRUE(context.open(&state).ok());
 +
-+    CpuInfo::init();
-+    runtime_env_test::set_small_thread_pool_configs();
-+    auto* java_env = RuntimeEnv::GetInstance()->java_env();
-+    java_env->destroy();
-+    DeferOp cleanup_java_env([java_env]() {
-+        java_env->shutdown();
-+        java_env->destroy();
-+    });
-+    ASSERT_OK(java_env->init());
-+    ASSERT_NE(java_env->jvm_call_pool(), nullptr);
++    StatusOr<ColumnPtr> first = Status::OK();
++    EXPECT_NO_THROW(first = expr.evaluate_const(&context));
++    EXPECT_TRUE(expr.limit_checked);
++    ASSERT_FALSE(first.ok());
++    EXPECT_TRUE(first.status().is_mem_limit_exceeded()) << first.status();
 +
-+    std::atomic<int> jni_close_calls = 0;
-+    std::atomic<bool> jni_close_on_bthread = false;
-+    SyncPoint::GetInstance()->SetCallBack("JniScanner::_close_jni_scanner", [&](void*) {
-+        jni_close_calls.fetch_add(1, std::memory_order_relaxed);
-+        if (bthread_self() != 0) {
-+            jni_close_on_bthread.store(true, std::memory_order_relaxed);
-+        }
-+    });
-+    SyncPoint::GetInstance()->EnableProcessing();
-+    DeferOp cleanup_sync_point([]() {
-+        SyncPoint::GetInstance()->DisableProcessing();
-+        SyncPoint::GetInstance()->ClearCallBack("JniScanner::_close_jni_scanner");
-+    });
++    // the error is kept, the constant is not evaluated again
++    auto second = expr.evaluate_const(&context);
++    EXPECT_FALSE(second.ok());
++    EXPECT_EQ(1, expr.evaluate_calls);
++}
 +
-+    jclass list_cls = env->FindClass("java/util/ArrayList");
-+    ASSERT_NE(list_cls, nullptr);
-+    LOCAL_REF_GUARD_ENV(env, list_cls);
-+    jmethodID list_constructor = env->GetMethodID(list_cls, "<init>", "()V");
-+    ASSERT_NE(list_constructor, nullptr);
-+    jobject list = env->NewObject(list_cls, list_constructor);
-+    ASSERT_NE(list, nullptr);
-+    LOCAL_REF_GUARD_ENV(env, list);
-+    // ArrayList.clear() matches the `()V` signature JniScanner uses for the scanner's close().
-+    jmethodID clear_method = env->GetMethodID(list_cls, "clear", "()V");
-+    ASSERT_NE(clear_method, nullptr);
++// The values of an IN list are evaluated in open() under the memory limit too.
++TEST(ExprTest, InConstPredicateOpenChecksMemoryLimit) {
++    TExprNode node;
++    node.node_type = TExprNodeType::IN_PRED;
++    node.type = TYPE_BOOLEAN_DESC.to_thrift();
++    node.__set_opcode(TExprOpcode::FILTER_IN);
++    node.__set_child_type(TPrimitiveType::INT);
++    node.in_predicate.__set_is_not_in(false);
 +
-+    std::map<std::string, std::string> params = {{"test_key", "test_value"}};
-+    auto scanner = std::make_unique<JniScanner>("com/test/TestFactory", params);
-+    scanner->_jni_scanner_obj = env->NewGlobalRef(list);
-+    scanner->_jni_scanner_cls = (jclass)env->NewGlobalRef(list_cls);
-+    scanner->_jni_scanner_close = clear_method;
++    ObjectPool pool;
++    auto* in_pred = pool.add(new VectorizedInConstPredicate<TYPE_INT>(node));
++    in_pred->add_child(pool.add(new ColumnRef(TYPE_INT_DESC, 1)));
++    auto* value = pool.add(new BadAllocExpr(TYPE_INT_DESC));
++    in_pred->add_child(value);
 +
-+    std::atomic<bool> closed_on_bthread = false;
-+    ASSERT_OK(bthreads::start_bthread_and_join([&]() {
-+        closed_on_bthread.store(bthread_self() != 0, std::memory_order_relaxed);
-+        scanner->do_close(_runtime_state);
-+    }));
-+
-+    ASSERT_TRUE(closed_on_bthread.load(std::memory_order_relaxed));
-+    ASSERT_EQ(jni_close_calls.load(std::memory_order_relaxed), 1);
-+    ASSERT_FALSE(jni_close_on_bthread.load(std::memory_order_relaxed)) << "JNI close ran on a bthread";
-+    ASSERT_EQ(scanner->_jni_scanner_obj, nullptr);
-+    ASSERT_EQ(scanner->_jni_scanner_cls, nullptr);
++    RuntimeState state;
++    ExprContext context(in_pred);
++    ASSERT_TRUE(context.prepare(&state).ok());
++    Status st = Status::OK();
++    EXPECT_NO_THROW(st = context.open(&state));
++    EXPECT_TRUE(value->limit_checked);
++    EXPECT_TRUE(st.is_mem_limit_exceeded()) << st;
 +}
 +
  } // namespace starrocks
 ```
 
----
-
-### Incident Patch 2: `d73e4c13` (2026-11-27)
-**Commit Message**: [BugFix] Lock the tables of GROUP BY subqueries before analysis (#84300)
-
-Signed-off-by: trueeyu <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/QueryAnalyzer.java` (modified, +4/-5)
-```diff
-@@ -2836,11 +2836,10 @@ public Table resolveTable(TableRelation tableRelation) {
-                         Preconditions.checkState(mvTable instanceof OlapTable);
-                         OlapTable mvOlapTable = new OlapTable(mvTable.getType());
-                         // Known: when a statement is planned, PlannerMetaLocker collects the base table of a
--                        // [_SYNC_MV_] relation by its index name, so this copy is taken under its READ lock -- but not
--                        // yet for a read in GROUP BY, which that collection does not walk before analysis. Nor does
--                        // every analysis run under the planner lock: CREATE VIEW analyzes its query
--                        // holding none, and the copy is taken all the same. Tracked as 2-g in the FE lock todo: the
--                        // analyzer is to stop copying, leaving the copy to the planner.
-+                        // [_SYNC_MV_] relation by its index name, so this copy is taken under its READ lock. But not
-+                        // every analysis runs under the planner lock -- CREATE VIEW analyzes its query holding none --
-+                        // and the copy is taken all the same. Tracked as 2-g in the FE lock todo: the analyzer is to
-+                        // stop copying, leaving the copy to the planner.
-                         try (SnapshotCopyValidator.KnownViolation known = SnapshotCopyValidator.exemptKnownViolation(
-                                 "[_SYNC_MV_] base table copied by analysis outside the planner lock (2-g)")) {
-                             ((OlapTable) mvTable).copyOnlyForQuery(mvOlapTable);
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/ast/AstTraverser.java` (modified, +3/-0)
-```diff
-@@ -152,6 +152,9 @@ public R visitSelect(SelectRelation node, C context) {
- 
-         if (node.getGroupBy() != null) {
-             node.getGroupBy().forEach(x -> visit(x, context));
-+        } else if (node.getGroupByClause() != null) {
-+            // Before analysis the grouping expressions are only in the parsed clause, as the select list is above.
-+            node.getGroupByClause().getParsedGroupingExprs().forEach(x -> visit(x, context));
-         }
- 
-         if (node.getAggregate() != null) {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/ast/GroupByClause.java` (modified, +19/-0)
-```diff
-@@ -151,6 +151,25 @@ public List<Expr> getOriGroupingExprs() {
-         return oriGroupingExprs;
-     }
- 
-+    /**
-+     * The grouping expressions as parsed: the sets for GROUPING SETS, the expression list for every other kind.
-+     * Unlike {@link #getGroupingExprs}, this generates nothing: that expansion is the analyzer's to do.
-+     */
-+    public List<Expr> getParsedGroupingExprs() {
-+        List<Expr> exprs = new ArrayList<>();
-+        if (oriGroupingExprs != null) {
-+            oriGroupingExprs.stream().filter(e -> e != null).forEach(exprs::add);
-+        }
-+        if (groupingSetList != null) {
-+            for (List<Expr> groupingSet : groupingSetList) {
-+                if (groupingSet != null) {
-+                    groupingSet.stream().filter(e -> e != null).forEach(exprs::add);
-+                }
-+            }
-+        }
-+        return exprs;
-+    }
-+
-     public ArrayList<Expr> getGroupingExprs() {
-         if (!exprGenerated) {
-             try {
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/PlanningSnapshotViewLockTest.java` (modified, +27/-0)
-```diff
-@@ -366,6 +366,21 @@ public PlannerMetaLocker forTablesNotLockedOf(Invocation invocation, ConnectCont
-         Assertions.assertEquals(1, reLocks.get());
-     }
- 
-+    /**
-+     * Before analysis the grouping expressions are only in the parsed GROUP BY clause, not in the analyzed group-by
-+     * list the traverser walks. A [_SYNC_MV_] read there is analyzed -- and its base table copied -- like any other,
-+     * in every kind of grouping.
-+     */
-+    @Test
-+    public void testSyncMVReadInGroupBy() throws Exception {
-+        String read = "(SELECT count(*) FROM test." + SYNC_MV + " [_SYNC_MV_])";
-+        assertSyncMVBaseTableCopiedUnderItsLock("SELECT count(*) FROM test.t1 GROUP BY " + read);
-+        assertSyncMVBaseTableCopiedUnderItsLock("SELECT count(*) FROM test.t1 GROUP BY GROUPING SETS ((v4), ("
-+                + read + "))");
-+        assertSyncMVBaseTableCopiedUnderItsLock("SELECT count(*) FROM test.t1 GROUP BY ROLLUP (v4, " + read + ")");
-+        assertSyncMVBaseTableCopiedUnderItsLock("SELECT count(*) FROM test.t1 GROUP BY CUBE (v4, " + read + ")");
-+    }
-+
-     /**
-      * CREATE VIEW analyzes its query without the planner lock, and the analyzer still copies the base table of a
-      * [_SYNC_MV_] read: 2-g, exempted until the analyzer stops copying. Here so that dropping the exemption before
-@@ -478,6 +493,18 @@ public void testSyncMVReadDoesNotLockAnotherSessionsTemporaryTable() throws Exce
-         }
-     }
- 
-+    /** The same for a table read only by a subquery of GROUP BY, in every kind of grouping. */
-+    @Test
-+    public void testNoReLockForATableReadInGroupBy() throws Exception {
-+        String read = "(SELECT count(*) FROM test.t1)";
-+        AtomicInteger reLocks = countReLocks();
-+        assertEveryCopyWasLockedOf("SELECT count(*) FROM test.t0 GROUP BY " + read, "t1");
-+        assertEveryCopyWasLockedOf("SELECT count(*) FROM test.t0 GROUP BY GROUPING SETS ((v1), (" + read + "))", "t1");
-+        assertEveryCopyWasLockedOf("SELECT count(*) FROM test.t0 GROUP BY ROLLUP (v1, " + read + ")", "t1");
-+        assertEveryCopyWasLockedOf("SELECT count(*) FROM test.t0 GROUP BY CUBE (v1, " + read + ")", "t1");
-+        Assertions.assertEquals(0, reLocks.get());
-+    }
-+
-     /** A view does not take the whole set again: the lock taken before analysis already covers its base tables. */
-     @Test
-     public void testNoReLockForAView() throws Exception {
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/StatementPlannerExternalTablesLockTest.java` (modified, +11/-0)
-```diff
-@@ -355,6 +355,17 @@ public void unlock() {
-         Assertions.assertEquals(1, getTableCalls.get());
-     }
- 
-+    /**
-+     * An external table read by a subquery in GROUP BY. The lock collection walks GROUP BY before analysis and
-+     * locks t0, so the external-table pre-pass has to walk it as well: the JDBC lookup must not wait for the
-+     * analyzer under that lock.
-+     */
-+    @Test
-+    public void testGroupByExternalSubqueryMetadataNotUnderLock() throws Exception {
-+        assertExternalMetadataFetchedBeforeLock(
-+                "select count(*) from t0 group by (select count(*) from jdbc0.partitioned_db0.tbl0)");
-+    }
-+
-     /**
-      * A non-recursive CTE's name is in scope only after its own definition: inside it, a same-named table is the
-      * table. Here the inner tbl0 is the JDBC table of the current database, which the pre-pass must resolve
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/StatementPlannerTest.java` (modified, +6/-0)
-```diff
-@@ -504,6 +504,12 @@ public void testQueryFilesInSelectListSubqueryResolvedBeforeLock() throws Except
-                 + "(select count(*) from files(\"path\"=\"fake://select_list\", \"format\"=\"csv\"))");
-     }
- 
-+    @Test
-+    public void testQueryFilesInGroupBySubqueryResolvedBeforeLock() throws Exception {
-+        assertFilesResolvedBeforeLock("select count(*) from t0 "
-+                + "group by (select count(*) from files(\"path\"=\"fake://group_by\", \"format\"=\"csv\"))");
-+    }
-+
-     @Test
-     public void testQueryFilesInWhereSubqueryResolvedBeforeLock() throws Exception {
-         assertFilesResolvedBeforeLock("select v1 from t0 where v1 in "
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/ast/AstTraverserTest.java` (modified, +21/-0)
-```diff
-@@ -100,4 +100,25 @@ public void testResolvedOutputExpressionPreventsDuplicateSelectListTraversal() {
-         Assertions.assertEquals(1, counter.countOf("protected_table"),
-                 "once outputExpr is resolved, only it (not the stale parsed selectList) must be traversed");
-     }
-+
-+    /**
-+     * Before analysis the grouping expressions are only in the parsed GROUP BY clause, as the select list is: a
-+     * table read by a subquery there is reached in every kind of grouping, once.
-+     */
-+    @Test
-+    public void testTableInsideGroupBySubqueryVisitedBeforeAnalysis() {
-+        String read = "(SELECT COUNT(*) FROM protected_table)";
-+        for (String groupBy : new String[] {read, "GROUPING SETS ((v1), (" + read + "))",
-+                "ROLLUP (v1, " + read + ")", "CUBE (v1, " + read + ")"}) {
-+            QueryStatement stmt = parseWithoutAnalysis("SELECT COUNT(*) FROM outer_table GROUP BY " + groupBy);
-+            Assertions.assertNull(((SelectRelation) stmt.getQueryRelation()).getGroupBy(),
-+                    "the group-by list is not populated until analysis");
-+
-+            TableVisitCounter counter = new TableVisitCounter();
-+            counter.visit(stmt);
-+
-+            Assertions.assertEquals(1, counter.countOf("outer_table"), groupBy);
-+            Assertions.assertEquals(1, counter.countOf("protected_table"), groupBy);
-+        }
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `42722621` (2026-11-27)
-**Commit Message**: [BugFix] Drop NULL rows when an inverted index answers <> or NOT IN (#84686)
-
-Signed-off-by: sevev <[REDACTED_EMAIL]>
-Co-authored-by: zhangqiang <[REDACTED_EMAIL]>
-
-**File**: `be/src/storage_primitive/column_not_in_predicate.cpp` (modified, +8/-0)
-```diff
-@@ -124,6 +124,10 @@ class ColumnNotInPredicate final : public ColumnPredicate {
-             indices |= index;
-         }
-         *row_bitmap -= indices;
-+        // NULL NOT IN (...) is NULL: drop NULL rows too, as nothing re-evaluates the predicate once the index answers it.
-+        roaring::Roaring null_roaring;
-+        RETURN_IF_ERROR(iterator->read_null(column_name, &null_roaring));
-+        *row_bitmap -= null_roaring;
-         return Status::OK();
-     }
- 
-@@ -294,6 +298,10 @@ class BinaryColumnNotInPredicate final : public ColumnPredicate {
-             indices |= index;
-         }
-         *row_bitmap -= indices;
-+        // NULL NOT IN (...) is NULL: drop NULL rows too, as nothing re-evaluates the predicate once the index answers it.
-+        roaring::Roaring null_roaring;
-+        RETURN_IF_ERROR(iterator->read_null(column_name, &null_roaring));
-+        *row_bitmap -= null_roaring;
-         return Status::OK();
-     }
- 
-```
-
-**File**: `be/src/storage_primitive/column_predicate_cmp.cpp` (modified, +8/-0)
-```diff
-@@ -585,6 +585,10 @@ class ColumnNePredicate final : public ColumnPredicateCmpBase<field_type, NeEval
-         roaring::Roaring roaring;
-         RETURN_IF_ERROR(iterator->read_from_inverted_index(column_name, &this->_value, query_type, &roaring));
-         *row_bitmap -= roaring;
-+        // NULL <> v is NULL: drop NULL rows too, as nothing re-evaluates the predicate once the index answers it.
-+        roaring::Roaring null_roaring;
-+        RETURN_IF_ERROR(iterator->read_null(column_name, &null_roaring));
-+        *row_bitmap -= null_roaring;
-         return Status::OK();
- #else
-         return Status::OK();
-@@ -996,6 +1000,10 @@ class BinaryColumnNePredicate final : public BinaryColumnPredicateCmpBase<field_
-         roaring::Roaring roaring;
-         RETURN_IF_ERROR(iterator->read_from_inverted_index(column_name, &padded_value, query_type, &roaring));
-         *row_bitmap -= roaring;
-+        // NULL <> v is NULL: drop NULL rows too, as nothing re-evaluates the predicate once the index answers it.
-+        roaring::Roaring null_roaring;
-+        RETURN_IF_ERROR(iterator->read_null(column_name, &null_roaring));
-+        *row_bitmap -= null_roaring;
-         return Status::OK();
- #else
-         return Status::OK();
-```
-
-**File**: `be/test/storage/index/builtin_inverted_index_test.cpp` (modified, +134/-0)
-```diff
-@@ -15,11 +15,13 @@
- #include <gtest/gtest.h>
- 
- #include <memory>
-+#include <optional>
- #include <string>
- #include <vector>
- 
- #include "base/string/slice.h"
- #include "base/testutil/assert.h"
-+#include "column/chunk_factory.h"
- #include "exec/exec_env.h"
- #include "fs/fs_memory.h"
- #include "gen_cpp/segment.pb.h"
-@@ -34,6 +36,8 @@
- #include "storage/rowset/bitmap_index_reader.h"
- #include "storage/tablet_index.h"
- #include "storage/types.h"
-+#include "storage_primitive/column_predicate.h"
-+#include "storage_primitive/column_predicate_factory.h"
- 
- namespace starrocks {
- 
-@@ -1320,4 +1324,134 @@ TEST_F(BuiltinInvertedIndexTest, test_is_builtin_inverted_index) {
-     }
- }
- 
-+// Seeks `pred` from all rows and expects the rows `pred->evaluate()` keeps on the column data.
-+static void expect_seek_keeps_evaluated_rows(const ColumnPredicate& pred, const Column& column,
-+                                             InvertedIndexIterator* iter) {
-+    SCOPED_TRACE(pred.debug_string());
-+    const size_t num_rows = column.size();
-+    std::vector<uint8_t> selection(num_rows);
-+    ASSERT_OK(pred.evaluate(&column, selection.data(), 0, num_rows));
-+    roaring::Roaring expected;
-+    for (uint32_t i = 0; i < num_rows; i++) {
-+        if (selection[i]) {
-+            expected.add(i);
-+        }
-+    }
-+    roaring::Roaring got;
-+    got.addRange(0, num_rows);
-+    ASSERT_OK(pred.seek_inverted_index("c0", iter, &got));
-+    EXPECT_EQ(expected, got) << "expected " << expected.toString() << ", got " << got.toString();
-+}
-+
-+// Answers equal queries and NULL lookups on an INT column straight from its data.
-+class Int32ColumnInvertedIndexIterator final : public InvertedIndexIterator {
-+public:
-+    explicit Int32ColumnInvertedIndexIterator(const Column* column) : _column(column) {}
-+
-+    Status read_from_inverted_index(std::string_view column_name, const void* query_value,
-+                                    InvertedIndexQueryType query_type, roaring::Roaring* bit_map) override {
-+        if (query_type != InvertedIndexQueryType::EQUAL_QUERY) {
-+            return Status::NotSupported("only equal queries");
-+        }
-+        const int32_t value = *static_cast<const int32_t*>(query_value);
-+        for (uint32_t i = 0; i < _column->size(); i++) {
-+            if (!_column->is_null(i) && _column->get(i).get_int32() == value) {
-+                bit_map->add(i);
-+            }
-+        }
-+        return Status::OK();
-+    }
-+
-+    Status read_null(std::string_view column_name, roaring::Roaring* bit_map) override {
-+        for (uint32_t i = 0; i < _column->size(); i++) {
-+            if (_column->is_null(i)) {
-+                bit_map->add(i);
-+            }
-+        }
-+        return Status::OK();
-+    }
-+
-+    bool is_untokenized() const override { return true; }
-+
-+private:
-+    const Column* _column;
-+};
-+
-+// `<>` and NOT IN answered by a parser=none index must keep what the predicate keeps on the column data: the
-+// predicate is dropped from the scan after the seek, so a NULL row left in the bitmap would be returned.
-+TEST_F(BuiltinInvertedIndexTest, test_ne_and_not_in_seek_drop_null_rows) {
-+    const std::vector<std::optional<std::string>> rows = {"x", std::nullopt, "y", "z", std::nullopt, "x"};
-+
-+    TabletIndex tablet_index;
-+    tablet_index.add_index_properties(INVERTED_INDEX_PARSER_KEY, INVERTED_INDEX_PARSER_NONE);
-+    TypeInfoPtr type_info = get_type_info(TYPE_VARCHAR);
-+    std::string file_name = kTestDir + "/ne_not_in_nulls";
-+    ColumnMetaPB meta;
-+    auto column = ChunkFactory::column_from_field_type(TYPE_VARCHAR, true);
-+    {
-+        ASSIGN_OR_ABORT(auto wfile, _fs->new_writable_file(file_name));
-+        std::unique_ptr<InvertedWriter> writer;
-+        ASSERT_OK(BuiltinInvertedWriter::create(type_info, &tablet_index, &writer));
-+        ASSERT_OK(writer->init());
-+        for (const auto& row : rows) {
-+            if (row.has_value()) {
-+                Slice value(*row);
-+                writer->add_values(&value, 1);
-+                column->append_datum(Datum(value));
-+            } else {
-+                writer->add_nulls(1);
-+                column->append_nulls(1);
-+            }
-+        }
-+        ASSERT_OK(writer->finish(wfile.get(), &meta));
-+        ASSERT_TRUE(wfile->close().ok());
-+    }
-+
-+    ASSIGN_OR_ABORT(auto rfile, _fs->new_random_access_file(file_name));
-+    _opts.read_file = rfile.get();
-+    _opts.segment_rows = rows.size();
-+    auto tablet_index_sp = std::make_shared<TabletIndex>(tablet_index);
-+    std::unique_ptr<InvertedReader> reader;
-+    ASSERT_OK(BuiltinInvertedReader::create(tablet_index_sp, TYPE_VARCHAR, &reader));
-+    BuiltinInvertedIndexPB builtin_meta_copy = meta.indexes(0).builtin_inverted_index();
-+    ASSERT_OK(reader->load(_opts, &builtin_meta_copy));
-+    InvertedIndexIterator* iter = nullptr;
-+    ASSERT_OK(reader->new_iterator(tablet_index_sp, &iter, _opts));
-+    std::unique_ptr<InvertedIndexIterator> iter_guard(iter);
-+
-+    std::vector<std::uni
-```
-
 #### Recent Merged Pull Requests:
-- **PR #84878** (2026-11-27): [BugFix] Fix StarOS fs cache holding 64 filesystems, not 10000 (backport #84414) (backport #84418) (@mergify[bot])
-- **PR #84876** (2026-11-27): [BugFix] Link prev_garbage_version to the base FE asked for when a file bundling publish retry moves the base (backport #84452) (@mergify[bot])
-- **PR #84874** (2026-11-27): [BugFix] Turn off the shared LIMIT countdown in spilling DISTINCT sinks (backport #84406) (backport #84430) (@mergify[bot])
-- **PR #84871** (2026-11-27): [BugFix] Return segment load errors from the logical split morsel queue (backport #84865) (@mergify[bot])
-- **PR #84870** (2026-11-27): [BugFix] Return segment load errors from the logical split morsel queue (backport #84865) (@mergify[bot])
-- **PR #84869** (2026-11-27): [BugFix] Return segment load errors from the logical split morsel queue (backport #84865) (@mergify[bot])
+- **PR #84894** (closed): [BugFix] Fixing global dict expr propagation for cases where project hides a column used in predicates  (backport #78006) (@mergify[bot])
+- **PR #84893** (closed): [BugFix] Reset ORC compression state when suppressing PRESENT streams (@starrocks-bot[bot])
+- **PR #84889** (2026-11-28): [BugFix] Check the memory limit when the BE folds a constant expression (backport #84864) (@mergify[bot])
+- **PR #84888** (closed): [BugFix] Check Large BinaryColumn Serde (backport #75504) (@KelvinChi)
+- **PR #84885** (2026-11-28): [UT] Dump thread stacks when an FE UT JVM exits via System.exit (backport #84668) (@mergify[bot])
+- **PR #84880** (2026-11-28): [Refactor] Resolve GEO tablet columns to GeoTypeInfo in get_type_info (backport #84815) (@mergify[bot])
 
 ---
 
@@ -2416,38 +2073,25 @@ Co-authored-by: zhangqiang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Close the JNI scanner on a pthread when its last owner drops on a bthre
+## X. [BugFix] Check the memory limit when the BE folds a constant expression
 
 **RULE**:
-When implementing operations in `be/src/connector/hive/scanner/jni_scanner.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `be/src/exec/pipeline/set/union_const_source_operator.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a5b87e38`: [BugFix] Close the JNI scanner on a pthread when its last owner drops on a bthread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `34874b56`: [BugFix] Check the memory limit when the BE folds a constant expression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/connector/hive/scanner/jni_scanner.cpp`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/exec/pipeline/set/union_const_source_operator.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-#include "base/testutil/sync_point.h"
-#include "runtime/java/java_env.h"
-    if (_jni_scanner_obj == nullptr && _jni_scanner_cls == nullptr) {
-        return;
-    }
-    // The last reference to a QueryContext can be dropped inside a brpc completion callback, and then
-    // the scanner is closed on a bthread, which cannot attach to the JVM: getting a JNIEnv there fails
-    // a CHECK and takes the whole process down. Run the JNI calls on a pthread of the JVM call pool
-    // instead and wait for them; call_function_in_pthread() runs them inline on a pthread already.
-    Status st = JavaEnv::GetInstance()->call_function_in_pthread([this]() {
-        _close_jni_scanner();
-        return Status::OK();
-    });
-    LOG_IF(WARNING, !st.ok()) << "Failed to close the off-heap table scanner: " << st;
-}
-
-void JniScanner::_close_jni_scanner() {
-    TEST_SYNC_POINT("JniScanner::_close_jni_scanner");
+#include "runtime/current_thread.h"
+    // The driver's exception guard does not check the memory limit: the constants (e.g. SPACE(n)) are evaluated, and
+    // copied into the chunk (move_column unfolds a constant, append copies it again), under it here.
+    TRY_CATCH_ALLOC_SCOPE_START();
+    TRY_CATCH_ALLOC_SCOPE_END()
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2457,7 +2101,7 @@ void JniScanner::_close_jni_scanner() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a5b87e38` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `34874b56` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

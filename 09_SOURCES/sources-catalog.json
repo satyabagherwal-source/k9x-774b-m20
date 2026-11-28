@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "6c1bd527",
+    "sourceVersion": "af39ab07",
     "license": "NOASSERTION",
-    "contentHash": "51e145933436ae95f8be2526ffa1adf0876e90fcb584da938173ca01b959fc71",
-    "lastHarvestedAt": "2026-11-26T17:06:21.035Z",
+    "contentHash": "4d74b71cc87fecffadb090801be37be7cde428d0215c58efc6214895f467df21",
+    "lastHarvestedAt": "2026-11-28T23:18:58.736Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "5951a71b",
+    "sourceVersion": "34874b56",
     "license": "Apache-2.0",
-    "contentHash": "ec21e306b39f2ce32dda9da18d41a690b3ceedae64cdce2a22efef302c5b6e2e",
-    "lastHarvestedAt": "2026-11-27T23:57:41.915Z",
+    "contentHash": "7f392044f74a4e71565eccbdd8d62225b12ae83688a981239ee28a40588e0053",
+    "lastHarvestedAt": "2026-11-28T23:19:06.601Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -10705,8 +10705,8 @@
     "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
     "sourceVersion": "hf-nanbeige-nanbeige4.3-33b",
     "license": "Open-Source",
-    "contentHash": "c266145e69b7710ad8583c4f61dc2ea62bc7c7300850b4053b54e83226405023",
-    "lastHarvestedAt": "2026-11-25T09:08:01.665Z",
+    "contentHash": "d38af77f5781ea9176a561a2e44bc2a786644771b3f7d0ffbcdb03eb9bcbcb8c",
+    "lastHarvestedAt": "2026-11-28T23:18:51.487Z",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b"
   },
   "kajisho5-ffmpeg-skill": {

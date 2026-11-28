@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T23:10:21.970Z",
+  "last_updated": "2026-11-28T23:19:40.844Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-28T21:59:56.906Z",
@@ -793,9 +793,9 @@
       "staged_for_review": 1
     },
     "starrocks-starrocks-learnings.md": {
-      "processed_at": "2026-11-27T23:57:46.640Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-11-28T23:19:39.364Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "pimalaya-himalaya-learnings.md": {
       "processed_at": "2026-11-27T21:56:44.700Z",
@@ -1628,7 +1628,7 @@
       "staged_for_review": 0
     },
     "hf-nanbeige-nanbeige4.3-33b-learnings.md": {
-      "processed_at": "2026-11-25T09:08:11.406Z",
+      "processed_at": "2026-11-28T23:19:10.108Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2103,7 +2103,7 @@
       "staged_for_review": 0
     },
     "nervjs-taro-learnings.md": {
-      "processed_at": "2026-11-26T17:06:29.085Z",
+      "processed_at": "2026-11-28T23:19:10.606Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4088,7 +4088,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5496,
-  "total_canonical_promoted": 612,
-  "total_staged_for_review": 4184
+  "total_dossiers_evaluated": 5499,
+  "total_canonical_promoted": 613,
+  "total_staged_for_review": 4185
 }

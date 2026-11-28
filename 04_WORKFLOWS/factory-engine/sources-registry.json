@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-28T23:10:18.566Z",
-    "lastVerified": "2026-11-28T23:10:18.566Z",
+    "lastChecked": "2026-11-28T23:19:09.940Z",
+    "lastVerified": "2026-11-28T23:19:09.940Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-28T22:36:37.766Z",
+    "lastChecked": "2026-11-28T23:19:02.883Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-28T22:36:37.766Z"
+    "lastVerified": "2026-11-28T23:19:02.883Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1153,14 +1153,14 @@
     "officialUrl": "https://github.com/NervJS/taro",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-26T17:06:20.033Z",
-    "lastVerified": "2026-11-26T17:06:20.033Z",
+    "lastChecked": "2026-11-28T23:18:57.541Z",
+    "lastVerified": "2026-11-28T23:18:57.541Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nervjs-taro",
-    "contentHash": "51e145933436ae95f8be2526ffa1adf0876e90fcb584da938173ca01b959fc71",
+    "contentHash": "4d74b71cc87fecffadb090801be37be7cde428d0215c58efc6214895f467df21",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1719,9 +1719,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-11-28T18:36:20.553Z",
+    "lastChecked": "2026-11-28T23:18:57.959Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-11-28T18:36:20.553Z"
+    "lastVerified": "2026-11-28T23:18:57.959Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3507,12 +3507,12 @@
     "revisionIdentifier": "cbb61e6f"
   },
   "kumahq-kuma": {
-    "name": "kumahq/kuma",
+    "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T01:18:51.873Z",
-    "lastVerified": "2026-11-28T01:18:51.873Z",
+    "lastChecked": "2026-11-28T23:18:55.562Z",
+    "lastVerified": "2026-11-28T23:18:55.562Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kumahq-kuma",
@@ -3521,7 +3521,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8d73e835"
   },
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
@@ -3760,9 +3761,9 @@
   "ekzhang-bore": {
     "name": "bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-11-27T19:44:04.417Z",
+    "lastChecked": "2026-11-28T23:18:47.873Z",
     "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-11-27T19:44:04.417Z"
+    "lastVerified": "2026-11-28T23:18:47.873Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -6277,14 +6278,14 @@
     "officialUrl": "https://github.com/StarRocks/starrocks",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-11-27T23:57:40.614Z",
-    "lastVerified": "2026-11-27T23:57:40.614Z",
+    "lastChecked": "2026-11-28T23:19:05.393Z",
+    "lastVerified": "2026-11-28T23:19:05.393Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "ec21e306b39f2ce32dda9da18d41a690b3ceedae64cdce2a22efef302c5b6e2e",
+    "contentHash": "7f392044f74a4e71565eccbdd8d62225b12ae83688a981239ee28a40588e0053",
     "promotedRulesCount": 1,
-    "recentFixesCount": 21,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13521,12 +13522,12 @@
     "officialUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T09:07:47.736Z",
-    "lastVerified": "2026-11-25T09:07:47.736Z",
+    "lastChecked": "2026-11-28T23:18:50.761Z",
+    "lastVerified": "2026-11-28T23:18:50.761Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-    "contentHash": "c266145e69b7710ad8583c4f61dc2ea62bc7c7300850b4053b54e83226405023",
+    "contentHash": "d38af77f5781ea9176a561a2e44bc2a786644771b3f7d0ffbcdb03eb9bcbcb8c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

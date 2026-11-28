@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-28T22:47:55.668Z",
+  "updated_at": "2026-11-28T23:19:39.360Z",
   "statistics": {
-    "total_nodes": 612,
+    "total_nodes": 613,
     "total_edges": 242,
     "domain_distribution": {
       "D": 362,
       "M": 1,
-      "H": 123,
+      "H": 124,
       "J": 23,
       "K": 37,
       "L": 9,
@@ -13652,6 +13652,28 @@
       ],
       "created_at": "2026-11-28T22:47:55.668Z",
       "updated_at": "2026-11-28T22:47:55.668Z"
+    },
+    "DOM-H-353E0308": {
+      "id": "DOM-H-353E0308",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "[BugFix] Check the memory limit when the BE folds a constant expression",
+      "summary": "Prevents defects observed in production commit `34874b56`: [BugFix] Check the memory limit when the BE folds a constant expression. Unvalida -> When implementing operations in `be/src/exec/pipeline/set/union_const_source_operator.cpp`, engineers MUST enforce rigorous boundary validat",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://starrocks-starrocks/starrocks-starrocks-learnings.md",
+        "source_version": "34874b56",
+        "observed_at": "2026-11-28T23:19:05.398Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (starrocks-starrocks)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-11-28T23:19:39.360Z",
+      "updated_at": "2026-11-28T23:19:39.360Z"
     }
   },
   "edges": [

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T23:10:21.698Z",
+  "last_updated": "2026-11-28T23:19:40.623Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27333,
+  "total_items": 27338,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213383,8 +213383,8 @@
       "slug": "nervjs-taro",
       "platform": "github",
       "source_url": "https://github.com/NervJS/taro",
-      "source_version": "6c1bd527",
-      "content_hash": "51e145933436ae95f8be2526ffa1adf0876e90fcb584da938173ca01b959fc71",
+      "source_version": "af39ab07",
+      "content_hash": "4d74b71cc87fecffadb090801be37be7cde428d0215c58efc6214895f467df21",
       "dossier_path": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "promoted_rules": [
@@ -213412,6 +213412,11 @@
           "number": 10732,
           "title": "extract shared bundler utilities from webpack5-runner",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11170,
+          "title": "修复 Slider 属性别名错位导致 min/max/step 失效",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213419,7 +213424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T17:06:20.819Z",
+      "verified_at": "2026-11-28T23:18:58.496Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213461,10 +213466,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "repository": "NervJS/taro",
-      "source_version": "6c1bd527",
-      "content_hash": "92178d79a813861784c67bac173e2f8a6588c5fd2e194f0400f4f6f83fe2feb8",
+      "source_version": "af39ab07",
+      "content_hash": "20efe6b28bc51d1200c769dea58bf7326c33e1d16349abd2f6fe87e7ffe02b12",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T17:06:21.439Z"
+      "persisted_at": "2026-11-28T23:18:59.178Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro",
@@ -213473,10 +213478,10 @@
       "relative_path": "08_VERIFICATION/nervjs-taro-verification-protocol-empirical-defect-shield-for-nervjs-taro.md",
       "title": "Verification Protocol: Empirical Defect Shield for NervJS/taro",
       "repository": "NervJS/taro",
-      "source_version": "6c1bd527",
-      "content_hash": "b1c40a33005e06eca0f3c38f9889c89034b828a266d697d38cd3ac3abbd55f6e",
+      "source_version": "af39ab07",
+      "content_hash": "fca335f7f79319deda49838c4ded339c8925dc47a231661388cbcb86069d0f11",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T17:06:21.655Z"
+      "persisted_at": "2026-11-28T23:18:59.363Z"
     },
     "learn-github-rook-rook": {
       "learning_id": "learn-github-rook-rook",
@@ -213996,9 +214001,9 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "51cc8fcc8994d9d774a03763b0f42867af0ca614f928503bd45c6079ceeca094",
+      "content_hash": "8b6ca43ecfd481ac04cfd6c60cc06ad8a50a495d95d13d1e99c73cf3ce890945",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T17:06:29.511Z"
+      "persisted_at": "2026-11-28T23:19:11.088Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings",
@@ -214008,9 +214013,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nervjs-taro-learnings",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "3aeef7e58f831680769a2d827f864d60da1f4bf37e7b08f28e88ccb1e04bfe8a",
+      "content_hash": "6882e57247316181c1661dde1eda2ca4577aa04e768ceecffa7d793193a2e8c5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T17:06:29.683Z"
+      "persisted_at": "2026-11-28T23:19:11.297Z"
     },
     "learn-github-krishhgg-insomnia": {
       "learning_id": "learn-github-krishhgg-insomnia",
@@ -236572,8 +236577,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "5951a71b",
-      "content_hash": "ec21e306b39f2ce32dda9da18d41a690b3ceedae64cdce2a22efef302c5b6e2e",
+      "source_version": "34874b56",
+      "content_hash": "7f392044f74a4e71565eccbdd8d62225b12ae83688a981239ee28a40588e0053",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -236656,6 +236661,11 @@
           "number": 10993,
           "title": "[BugFix] Close the JNI scanner on a pthread when its last owner drops on a bthre",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11171,
+          "title": "[BugFix] Check the memory limit when the BE folds a constant expression",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236663,7 +236673,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T23:57:41.627Z",
+      "verified_at": "2026-11-28T23:19:06.355Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236705,10 +236715,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "5951a71b",
-      "content_hash": "d1bfa3347a62be7671a440f87f3b6e418496a7f0625a8ff17b6ac0f1f7a03241",
+      "source_version": "34874b56",
+      "content_hash": "9a7f5776bd62dd0aea74aceb7d5089c1e13f96afec8e82f1766cc10b32c8a558",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T23:57:42.397Z"
+      "persisted_at": "2026-11-28T23:19:07.061Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -236717,10 +236727,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "5951a71b",
-      "content_hash": "b48b9c8263f1e701c69ee7e34e4335ec6b8a8d182e32a6b2c1b68fbde4fdfcad",
+      "source_version": "34874b56",
+      "content_hash": "17861ffb62c0ba09b5d0d91e2257269b7c0c2563b60f3979d50f513e14a86f20",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:57:42.614Z"
+      "persisted_at": "2026-11-28T23:19:07.250Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -236833,9 +236843,9 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b10835749817b824c2ed6cc83082f87815fc7dddff0f90fb0651acc4745e9e4",
+      "content_hash": "8884749493d99f67971f4c697adca2689ec652073ed99daf1c0c2e7723aa8194",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T23:57:47.544Z"
+      "persisted_at": "2026-11-28T23:19:40.386Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings",
@@ -236845,9 +236855,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "f386ce61420a473be900c7ec25d11a4683fa1cbe1c5362e87fde78bc9a0c691c",
+      "content_hash": "e3816556149990e9e5d1adad44e21f55abd4725f36e8e3785c320586f5b44497",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:57:47.774Z"
+      "persisted_at": "2026-11-28T23:19:40.623Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -284565,7 +284575,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "c266145e69b7710ad8583c4f61dc2ea62bc7c7300850b4053b54e83226405023",
+      "content_hash": "d38af77f5781ea9176a561a2e44bc2a786644771b3f7d0ffbcdb03eb9bcbcb8c",
       "dossier_path": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "promoted_rules": [
@@ -284590,7 +284600,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T09:08:01.400Z",
+      "verified_at": "2026-11-28T23:18:51.218Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321291,9 +321301,9 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
       "repository": "Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "b3582ecadc2ee1a1a05418dcd955e47a96d17843b037001fa4bd1191249a1856",
+      "content_hash": "3f6a33db39e37687a84a192b8d7a951123baa323245e9cd3adfb69812c64d16e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T09:08:01.975Z"
+      "persisted_at": "2026-11-28T23:18:51.723Z"
     },
     "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks": {
       "item_id": "candidate_directive-zgx-prevent-streaming-veil-from-replaying-finished-and-previous-blocks",
@@ -321315,9 +321325,9 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
       "source_version": "HEAD",
-      "content_hash": "980cf4e9eae1791a9c92625ddbf0f1fa8c7a4d3ab49603a50431b9f742ab84f5",
+      "content_hash": "31cf13f4edad361e2942467d9d51aaaff6ce08e3f3717b4e3c689ce8a368cea9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T09:08:11.704Z"
+      "persisted_at": "2026-11-28T23:19:10.370Z"
     },
     "rule-9808": {
       "learning_id": "rule-9808",
@@ -375962,6 +375972,70 @@
       "content_hash": "7fe737b3589dc6d69e4801e091080a5d5fec5109872b6b6b947368ac49008fc0",
       "domain_letter": "G",
       "persisted_at": "2026-11-28T23:10:20.054Z"
+    },
+    "rule-11170": {
+      "learning_id": "rule-11170",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11170,
+      "title": "修复 Slider 属性别名错位导致 min/max/step 失效",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "af39ab07",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T23:18:58.496Z"
+    },
+    "candidate_directive-slider-min-max-step": {
+      "item_id": "candidate_directive-slider-min-max-step",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7UDZ-slider-min-max-step.md",
+      "title": "修复 Slider 属性别名错位导致 min/max/step 失效",
+      "repository": "NervJS/taro",
+      "source_version": "af39ab07",
+      "content_hash": "43b1e4dfe721f9505c09de81595babb5b5ec52141f32f28a76216daeb3ba94b6",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T23:18:58.968Z"
+    },
+    "rule-11171": {
+      "learning_id": "rule-11171",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11171,
+      "title": "[BugFix] Check the memory limit when the BE folds a constant expression",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "34874b56",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T23:19:06.355Z"
+    },
+    "candidate_directive-bugfix-check-the-memory-limit-when-the-be-folds-a-constant-expression": {
+      "item_id": "candidate_directive-bugfix-check-the-memory-limit-when-the-be-folds-a-constant-expression",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8Q5W-bugfix-check-the-memory-limit-when-the-be-folds-a-constant-expression.md",
+      "title": "[BugFix] Check the memory limit when the BE folds a constant expression",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c218ed21623b6ab206a030a9a56074b192ed1a8188967fead18d850a47fa819",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T23:19:40.158Z"
+    },
+    "candidate_directive-alipay-slider-min-max-step": {
+      "item_id": "candidate_directive-alipay-slider-min-max-step",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-83L7-alipay-slider-min-max-step.md",
+      "title": "alipay): 修复 Slider 属性别名错位导致 min/max/step 失效",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8693135e061e7d20fca53aec4b15a4871e65922178a793e51f0a7f3bfd2817db",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T23:19:10.891Z"
     }
   },
   "ai-builder-brain": {
