@@ -14138,3 +14138,4 @@ Every entry in this ledger must capture:
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `f89b086a` | Multi-dimensional audit evidence | 2026-11-28T18:45:26.042Z |
 | `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-28T18:58:24.045Z |
 | `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `04fd5031` | Multi-dimensional audit evidence | 2026-11-28T18:58:32.030Z |
+| `learn-huggingface-comfy-org-z_image_turbo` | `https://huggingface.co/Comfy-Org/z_image_turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-28T19:13:15.728Z |

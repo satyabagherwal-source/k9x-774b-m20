@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T18:58:32.037Z",
-  "total_cycles_completed": 13374,
-  "total_learnings_persisted": 13374,
+  "last_updated": "2026-11-28T19:13:15.735Z",
+  "total_cycles_completed": 13375,
+  "total_learnings_persisted": 13375,
   "total_rules_promoted": 12062,
   "history": [
-    {
-      "timestamp": "2026-11-27T22:05:08.123Z",
-      "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
-      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-27T22:05:17.300Z",
       "repository": "moby/buildkit",
@@ -1403,6 +1396,13 @@
       "repository": "makecindy/cindy",
       "learningId": "learn-github-makecindy-cindy",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T19:13:15.735Z",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "learningId": "learn-huggingface-comfy-org-z_image_turbo",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

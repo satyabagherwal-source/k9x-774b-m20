@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T18:58:39.619Z",
+  "last_updated": "2026-11-28T19:13:29.355Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4dfb3f00be0263333d45329eee1ac0ccf68c7a534dac5f7410f31476685a6db1",
+      "content_hash": "0fbd718b3d96310c8fc035f0bb45744e97f36ed44999e3f4fcb583086c24f7f6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T18:45:32.687Z"
+      "persisted_at": "2026-11-28T19:13:29.355Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -280503,7 +280503,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/z_image_turbo",
       "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "d57c8cdb5f67ec713e948151e778cc1c96c474805e8ee607199a825830eef1b3",
+      "content_hash": "755019594ec388f440d7df05756775851b244727eeada693ca50f401e6ca5899",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "promoted_rules": [],
@@ -280512,7 +280512,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T05:19:43.001Z",
+      "verified_at": "2026-11-28T19:13:15.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280525,13 +280525,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "95144848c58d616ec5ea568a1934789fde52dd732e3aad5330b771a80cab4d23",
+      "source_version": "hf-comfy-org-z_image_turbo",
+      "content_hash": "834c463b8f796aa9bb156740ea34a3a2528adf5d30f1528286642e4275634715",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T07:22:23.115Z"
+      "persisted_at": "2026-11-28T19:13:16.015Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -280593,9 +280593,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9e57f57ce053ef854d5f27ed9458c7c1544202f8576140f717062a841a01b79",
+      "content_hash": "d8409ac1150092a89d25e20dc7f5805c4f91b4061bb3e3bffe4ef81c76ab71f0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T07:22:42.444Z"
+      "persisted_at": "2026-11-28T19:13:27.386Z"
     },
     "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn": {
       "item_id": "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn",
@@ -348579,9 +348579,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z_image_turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z_image_turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "af7de360778cf9013aacf771733b45f8eca0550b4b38e511e864948f4e50efc8",
+      "content_hash": "6e8562158d88019affa201cebdf155dc6a73efdc3eafea3dfb228239705a57bc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T05:20:33.473Z"
+      "persisted_at": "2026-11-28T19:13:27.972Z"
     },
     "rule-10463": {
       "learning_id": "rule-10463",
@@ -359419,13 +359419,13 @@
       "item_id": "candidate_directive-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-G6W0-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-G4KL-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
       "title": "markdown: Fix image syntax for unpreviewable uploads rendering as text.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e9e49e64a0fa208aba211f6a6e702d3c5f8cffb3d3222451c2695435da1064c",
+      "content_hash": "4cd653fd428b738412a1286d059e7fd635427ff34b86c539597780e384e1afb6",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T18:45:32.259Z"
+      "persisted_at": "2026-11-28T19:13:28.874Z"
     },
     "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants",
@@ -359435,9 +359435,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9b61680c041bd2f7ed49b3d3e20339b7657e4b98a7be6d4abfd44cb52ae9b58",
+      "content_hash": "3e05a352ee43f97ef9e1af436f0d084c7f8f447aaab82897eacd1a0e9e1f352d",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T18:45:32.481Z"
+      "persisted_at": "2026-11-28T19:13:29.123Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",

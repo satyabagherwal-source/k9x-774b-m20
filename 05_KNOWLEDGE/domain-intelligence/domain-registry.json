@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T18:58:39.309Z",
+  "last_updated": "2026-11-28T19:13:29.123Z",
   "total_records": 2924,
   "domains": {
     "A": {
@@ -28536,10 +28536,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "95144848c58d616ec5ea568a1934789fde52dd732e3aad5330b771a80cab4d23",
-      "created_at": "2026-11-25T07:22:23.115Z"
+      "content_hash": "834c463b8f796aa9bb156740ea34a3a2528adf5d30f1528286642e4275634715",
+      "created_at": "2026-11-28T19:13:16.015Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari",
@@ -28547,8 +28547,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "d9e57f57ce053ef854d5f27ed9458c7c1544202f8576140f717062a841a01b79",
-      "created_at": "2026-11-25T07:22:42.444Z"
+      "content_hash": "d8409ac1150092a89d25e20dc7f5805c4f91b4061bb3e3bffe4ef81c76ab71f0",
+      "created_at": "2026-11-28T19:13:27.386Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv",
@@ -44570,8 +44570,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z_image_turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z_image_turbo-learnings",
-      "content_hash": "af7de360778cf9013aacf771733b45f8eca0550b4b38e511e864948f4e50efc8",
-      "created_at": "2026-11-25T05:20:33.473Z"
+      "content_hash": "6e8562158d88019affa201cebdf155dc6a73efdc3eafea3dfb228239705a57bc",
+      "created_at": "2026-11-28T19:13:27.972Z"
     },
     "DOM-D-C25EA6D9": {
       "record_id": "DOM-D-C25EA6D9",
@@ -46871,8 +46871,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a9b61680c041bd2f7ed49b3d3e20339b7657e4b98a7be6d4abfd44cb52ae9b58",
-      "created_at": "2026-11-28T18:45:32.481Z"
+      "content_hash": "3e05a352ee43f97ef9e1af436f0d084c7f8f447aaab82897eacd1a0e9e1f352d",
+      "created_at": "2026-11-28T19:13:29.123Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",
