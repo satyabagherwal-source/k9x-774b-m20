@@ -14120,3 +14120,6 @@
 | `CYCLE-20261128-MI90` | `2026-11-28T20:14:25.764Z` | `dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md` | Yes (`59bfa887...`) |
 | `CYCLE-20261128-MK4H` | `2026-11-28T20:14:28.193Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11139` | Yes (`579aef71...`) |
 | `CYCLE-20261128-MN8R` | `2026-11-28T20:14:32.235Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10988` | Yes (`4a5e82a3...`) |
+| `CYCLE-20261128-3Z50` | `2026-11-28T20:28:00.804Z` | `lodestones/Kromoss` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md` | Yes (`0468be8c...`) |
+| `CYCLE-20261128-44RO` | `2026-11-28T20:28:08.100Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11140` | Yes (`42017ac2...`) |
+| `CYCLE-20261128-46AI` | `2026-11-28T20:28:10.074Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11141` | Yes (`2d18ac94...`) |

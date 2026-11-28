@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T22:36:18.158Z",
+  "timestamp": "2026-11-28T20:28:17.251Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-chaos-mesh-chaos-mesh-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [chaos-mesh-chaos-mesh-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T22:36:18.158Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T20:28:17.251Z`  
 > **Learning ID**: `LEARN-EVO-chaos-mesh-chaos-mesh-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source**: github ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
-> **Source Version**: `5fc7f346`  
+> **Source Version**: `47a14782`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T22:36:12.837Z  
+> **Timestamp**: 2026-11-28T20:28:08.470Z  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:36:12.603Z  
+> **Harvest Timestamp**: 2026-11-28T20:28:08.463Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Chaos Engineering Platform for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8001 stars
+- **Stars / Engagement**: 8000 stars
 
 ---
 
@@ -942,11 +942,13 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5272** (2026-11-26): **fix(dashboard): retry pause and resume on write conflicts**
-  *Symptoms*: ## What problem does this PR solve?  Dashboard pause and resume requests can return HTTP 500 when a controller updates the same Kubernetes object between the read and the patch. This caused the Dashboard permission test to fail in the [Integration Test workflow](https://github.com/chaos-mesh/chaos-mesh/actions/runs/45630318658/job/139261496238#step:10:3835).  ## What's changed and how does it work?  Retry conflicting annotation patches for experiments and schedules. Each attempt reads the current object, verifies its UID, and patches against its resource version.  Dashboard API tests pass for pause and resume after a concurrent update. They also verify that a request for the old UID leaves a same-named replacement untouched.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [x] Unit test - [ ] E2E test - [ ] Manual test  ### Side effects  - [ ] **Breaking backward compatibility**  ## DCO  Commits are signed off for DCO. 
+- **Issue #5282** (2026-11-28): **fix(httpchaos): backport chaos-tproxy v0.6.0 to release-2.8**
+  *Symptoms*: ## What problem does this PR solve?  External HTTP requests to the target Pod can keep timing out after HTTPChaos reports recovery.  ## What's changed and how does it work?  Backport #5242 to `release-2.8`. The Chaos Daemon now uses `chaos-tproxy` v0.6.0, which announces the restored MAC address so external clients can reach the Pod again.  The original PR records ARM64 verification for both Pod IP and Service access after manual stop and experiment expiration.
 
-- **Issue #5268** (2026-11-26): **feat(api): validate JVM, stress and physical machine chaos rules in the CRD schema**
-  *Symptoms*: ## What problem does this PR solve?  Part of #5220. This is the second of the two PRs we talked about on the issue, covering JVMChaos, StressChaos, KernelChaos, TimeChaos and PhysicalMachineChaos.  It's stacked on #5267 to avoid conflicts in the generated CRDs, the test file and the CHANGELOG, so only the last commit is new here until that one merges. I'll rebase once it does.  ## What's changed and how does it work?  I put CEL rules on the spec types for the checks that are easy to write and verify: the JVMChaos per-action fields (stress CPU count or memory type, class, method, exception, return value, latency, rule data, and the MySQL connector version and fault), the StressChaos "missing stressors" checks, and the PhysicalMachineChaos stress-cpu, stress-mem, disk payload, disk-fill, process and user_defined required fields. Each PhysicalMachineChaos rule only fires for its own action, like the webhook does, and all messages match the Go ones. The rules show up in the Schedule, Workflow and WorkflowNode CRDs too.  KernelChaos and TimeChaos don't get anything, since their webhook checks are only duration and time offset parsing plus selectors. For PhysicalMachineChaos I tried the "configuration corresponding to action is required" check as one rule over all 43 actions, but it went over the CEL cost budget once nested in Workflow templates, so it stays in Go. Same for the size, percent, correlation and DNS checks that need parsing or dynamic messages. I also left the network,
+- **Issue #5281** (2026-11-28): **chore(release): prepare v2.8.9**
+  *Symptoms*: ## Why  Prepare Chaos Mesh v2.8.9 for release.  ## What changed  - Finalize the 2.8.9 changelog and reset the Unreleased section. - Set the Helm chart's default image tag to `v2.8.9`. 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/chaos-mesh/chaos-mesh/pull/5281?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=chaos-mesh) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 45.69%. Comparing base ([`78609fc`](https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/78609fc40819104dbebbe10ddb237c9c219c9022?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=chaos-mesh)) to head ([`50d581d`](https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/50d581d268948541506e3eeeab3635b6a4053513?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=chaos-mesh)). :warning: Report is 1 commits behind head on release-2.8.  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -963,755 +965,154 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fc7f346` (2026-11-27)
-**Commit Message**: fix(controllers): preserve recovery state across retries (#5265)
+### Incident Patch 1: `47a14782` (2026-11-28)
+**Commit Message**: fix(ui): improve token generator copy and close controls (#5279)
 
-* fix(controllers): preserve recovery state across retries
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-
-* docs(changelog): link the controller fixes
+* fix(ui): improve token generator copy and close controls
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
-* docs(changelog): consolidate controller recovery fixes
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-
-* fix(controllers): clean cleared serial children and preserve azure diskdetach recovery phase
+* docs(changelog): link token generator layout fix
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ---------
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +5/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -82,6 +82,11 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+@@ -80,6 +80,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
+ ### Fixed
+ 
++- Keep the Copy button clear of long commands and move Close to the header in the Dashboard token generator. [#5279](https://github.com/chaos-mesh/chaos-mesh/pull/5279)
  - Fix intermittent Dashboard errors when pausing or resuming experiments and schedules during concurrent Kubernetes updates. [#5272](https://github.com/chaos-mesh/chaos-mesh/pull/5272)
  - Report target ID encoding errors before creating records for AWSChaos, AzureChaos, and GCPChaos. Go callers that used `Id()` on a cloud selector now call it on the target returned by `Select()`. [#4964](https://github.com/chaos-mesh/chaos-mesh/pull/4964)
-+- Preserve existing Schedule runs after failed writes and return errors for missing experiment specs. Retain AzureChaos and BlockChaos settings in Workflow Schedule templates and retry failed Schedule creation. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
-+- Preserve existing parallel and conditional Workflow branches on retry and wait for stale children to finish deleting. Scope cleanup and StatusChecks to the owning namespace, surface StatusCheck creation errors, and allow failed checks to abort Workflows without existing annotations. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
-+- Keep experiment records attached to their original Kubernetes UID during concurrent writes and honor a zero or lowered record-event limit. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
-+- Preserve the recovery phase when NetworkChaos partition, HTTPChaos, or IOChaos encounters an invalid target ID or when DNSChaos cannot list DNS Pods. Finish HTTPChaos recovery for stopped Pods without child configuration. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
-+- Report a missing Azure credentials Secret name and handle VMs without attached data disks. Reject malformed GCPChaos recovery records before issuing requests and keep JVMChaos uninjected when rule generation fails. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
- - Return an error when the Helm chart repository responds with a non-success HTTP status. [#5256](https://github.com/chaos-mesh/chaos-mesh/pull/5256)
- - Set the Pod owner reference on newly created PodIOChaos resources even when the Kubernetes client omits Pod type metadata. [#5256](https://github.com/chaos-mesh/chaos-mesh/pull/5256)
- - Return a validation error when a Workflow chaos template omits its experiment specification. [#5256](https://github.com/chaos-mesh/chaos-mesh/pull/5256)
+ - Preserve existing Schedule runs after failed writes and return errors for missing experiment specs. Retain AzureChaos and BlockChaos settings in Workflow Schedule templates and retry failed Schedule creation. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
 ```
 
-**File**: `api/v1alpha1/chaos_contract_test.go` (added, +152/-0)
+**File**: `ui/app/src/components/RBACGenerator/CopyableCodeBlock.tsx` (modified, +14/-19)
 ```diff
-@@ -0,0 +1,152 @@
-+// Copyright Chaos Mesh Authors.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package v1alpha1
-+
-+import (
-+	"encoding/json"
-+	"fmt"
-+	"strings"
-+	"time"
-+
-+	. "github.com/onsi/ginkgo/v2"
-+	. "github.com/onsi/gomega"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+)
-+
-+var _ = Describe("Chaos API contracts", func() {
-+	DescribeTable("preserves the experiment spec through Workflow and Schedule templates",
-+		func(ctx SpecContext, kind TemplateType, field, actionSpec string) {
-+			scheme := runtime.NewScheme()
-+			Expect(AddToScheme(scheme)).To(Succeed())
-+			obj, err := scheme.New(SchemeGroupVersion.WithKind(string(kind)))
-+			Expect(err).NotTo(HaveOccurred())
-+			expected, ok := obj.(InnerObject)
-+			Expect(ok).To(BeTrue())
-+			fixture := json.NewDecoder(strings.NewReader(actionSpec))
-+			fixture.DisallowUnknownFields()
-+			Expect(fixture.Decode(expected)).To(Succeed())
-+			Expect(json.Unmarshal([]byte(`{"spec":{"duration":"2m","remoteCluster":"edge"}}`), expected)).To(Succeed())
-+
-+			originalTemplate := []byte(fmt.Sprintf(`{%q:{"duration":"1m"}}`, field))
-+			workflow := &EmbedChaos{}
-+			Expect(json.Unmarshal(originalTemplate, workflow)).To(Succeed())
-+			Expect(workflow.RestoreChaosSpec(expected)).To(Succeed())
-+			workflowChaos, err := workflow.SpawnNewObject(kind)
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(workflowChaos).To(Equal(expected))
-+
-+			schedule := &ScheduleItem{}
-+			Expect(json.Unmarshal(originalTemplate, schedule)).To(Succeed())
-+			Expect(schedule.RestoreChaosSpec(expected)).To(Succeed())
-+			scheduleChaos, err := schedule.SpawnNewObject(ScheduleTemplateType(kind))
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(scheduleChaos).To(Equal(expected))
-+
-+			list, err := workflow.SpawnNewList(kind)
-+			Expect(err).NotTo(HaveOccurred())
-+			Expect(json.Unmarshal([]byte(`{"items":[{"metadata":{"name":"first"}},{"metadata":{"name":"second"}}]}`), list)).To(Succeed())
-+			items := list.GetItems()
-+			Expect(items).To(HaveLen(2))
-+			Expect(items[0]).To(BeAssignableToTypeOf(expected))
-+			Expect(items[1]).To(BeAssignableToTypeOf(expected))
-+			Expect(items[0].GetName()).To(Equal("first"))
-+			Expect(items[1].GetName()).To(Equal("second"))
-+
-+			By("admitting metadata updates while protecting the experiment spec")
-+			expected.SetName("experiment")
-+			Expect(expected.Default(ctx, expected)).To(Succeed())
-+			Expect(expected.ValidateCreate(ctx, expected)).Error().NotTo(HaveOccurred())
-+			updated := expected.DeepCopyObject().(InnerObject)
-+			updated.SetAnnotations(map[string]string{"test": "updated"})
-+			Expect(expected.ValidateUpdate(ctx, expected, updated)).Error().NotTo(HaveOccurred())
-+			Expect(expected.ValidateDelete(ctx, expected)).Error().NotTo(HaveOccurred())
-+
-+			Expect(json.Unmarshal([]byte(`{"spec":{"duration":"3m"}}`), updated)).To(Succeed())
-+			Expect(expected.ValidateUpdate(ctx, expected, updated)).Error().To(MatchError(ErrCanNotUpdateChaos))
-+
-+			unrelated := &corev1.Pod{}
-+			Expect(expected.ValidateCreate(ctx, unrelated)).Error().To(MatchError(ContainSubstring("expected type")))
-+			Expect(expected.ValidateUpdate(ctx, unrelated, expected)).Error().To(MatchError(ContainSubstring("expected type")))
-+			Expect(expected.ValidateUpdate(ctx, expected, unrelated)).Error().To(MatchError(ContainSubstring("expected type")))
-+			Expect(expected.ValidateDelete(ctx, unrelated)).Error().To(MatchError(ContainSubstring("expected type")))
-+
-+			By("measuring the duration from the creation timestamp")
-+			start := time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)
-+			expected.SetCreationTimestamp(metav1.NewTime(start))
-+			checkDuration := func(elapsed, wantRemaining time.Duration, wantExpired bool) {
-+				GinkgoHelper()
-+				expired, remaining, err := expected.DurationExceeded(start.Add(elapsed))
-+				Expect(err).NotTo(HaveOccurred())
-+				Expect(expired).To(Equal(wantExpired))
-+				Expect(remaining).To(Equal(wantRemaining))
-+			}
-+			checkDuration(time.Minute, time.Minute, false)
-+			checkDuration(2*time.Minute, 0, false)
-+			checkDuration(3*time.Minute, 0, true)
-+			Expect(json.Unmarshal([]byte(`{"spec":{"duration":null}}`), expected)).To(Succeed())
-+			checkDuration(3*time.Minute, 0, false)
-+			Expect(json.Unmarshal([]byte(`{"spec":{"duration":"invalid"}}`), expected)).To(Succeed())
-+			expired, remaining, err := expected.DurationExceeded(start)
-+			Expect(err).To(HaveOccurred())
-
-```
-
-**File**: `api/v1alpha1/zz_generated.schedule.chaosmesh.go` (modified, +45/-0)
-```diff
-@@ -64,62 +64,107 @@ var allScheduleTemplateType = []ScheduleTemplateType{
- func (it *ScheduleItem) SpawnNewObject(templateType ScheduleTemplateType) (GenericChaos, error) {
- 	switch templateType {
- 	case ScheduleTypeAWSChaos:
-+		if it.AWSChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing AWSChaos spec")
-+		}
- 		result := AWSChaos{}
- 		result.Spec = *it.AWSChaos
- 		return &result, nil
- 	case ScheduleTypeAzureChaos:
-+		if it.AzureChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing AzureChaos spec")
-+		}
- 		result := AzureChaos{}
- 		result.Spec = *it.AzureChaos
- 		return &result, nil
- 	case ScheduleTypeBlockChaos:
-+		if it.BlockChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing BlockChaos spec")
-+		}
- 		result := BlockChaos{}
- 		result.Spec = *it.BlockChaos
- 		return &result, nil
- 	case ScheduleTypeDNSChaos:
-+		if it.DNSChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing DNSChaos spec")
-+		}
- 		result := DNSChaos{}
- 		result.Spec = *it.DNSChaos
- 		return &result, nil
- 	case ScheduleTypeGCPChaos:
-+		if it.GCPChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing GCPChaos spec")
-+		}
- 		result := GCPChaos{}
- 		result.Spec = *it.GCPChaos
- 		return &result, nil
- 	case ScheduleTypeHTTPChaos:
-+		if it.HTTPChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing HTTPChaos spec")
-+		}
- 		result := HTTPChaos{}
- 		result.Spec = *it.HTTPChaos
- 		return &result, nil
- 	case ScheduleTypeIOChaos:
-+		if it.IOChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing IOChaos spec")
-+		}
- 		result := IOChaos{}
- 		result.Spec = *it.IOChaos
- 		return &result, nil
- 	case ScheduleTypeJVMChaos:
-+		if it.JVMChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing JVMChaos spec")
-+		}
- 		result := JVMChaos{}
- 		result.Spec = *it.JVMChaos
- 		return &result, nil
- 	case ScheduleTypeKernelChaos:
-+		if it.KernelChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing KernelChaos spec")
-+		}
- 		result := KernelChaos{}
- 		result.Spec = *it.KernelChaos
- 		return &result, nil
- 	case ScheduleTypeNetworkChaos:
-+		if it.NetworkChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing NetworkChaos spec")
-+		}
- 		result := NetworkChaos{}
- 		result.Spec = *it.NetworkChaos
- 		return &result, nil
- 	case ScheduleTypePhysicalMachineChaos:
-+		if it.PhysicalMachineChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing PhysicalMachineChaos spec")
-+		}
- 		result := PhysicalMachineChaos{}
- 		result.Spec = *it.PhysicalMachineChaos
- 		return &result, nil
- 	case ScheduleTypePodChaos:
-+		if it.PodChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing PodChaos spec")
-+		}
- 		result := PodChaos{}
- 		result.Spec = *it.PodChaos
- 		return &result, nil
- 	case ScheduleTypeStressChaos:
-+		if it.StressChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing StressChaos spec")
-+		}
- 		result := StressChaos{}
- 		result.Spec = *it.StressChaos
- 		return &result, nil
- 	case ScheduleTypeTimeChaos:
-+		if it.TimeChaos == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing TimeChaos spec")
-+		}
- 		result := TimeChaos{}
- 		result.Spec = *it.TimeChaos
- 		return &result, nil
- 	case ScheduleTypeWorkflow:
-+		if it.Workflow == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing Workflow spec")
-+		}
- 		result := Workflow{}
- 		result.Spec = *it.Workflow
- 		return &result, nil
-```
-
-**File**: `cmd/chaos-builder/generate_test.go` (added, +134/-0)
-```diff
-@@ -0,0 +1,134 @@
-+// Copyright 2021 Chaos Mesh Authors.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+//
-+
-+package main
-+
-+import (
-+	"go/parser"
-+	"go/token"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+
-+	. "github.com/onsi/gomega"
-+)
-+
-+func TestGenerateBuildsAPIAndTemplateArtifacts(t *testing.T) {
-+	g := NewWithT(t)
-+	root := t.TempDir()
-+	apiDir := filepath.Join(root, "api", "v1alpha1")
-+	uiDir := filepath.Join(root, "ui", "app", "src", "api")
-+	g.Expect(os.MkdirAll(apiDir, 0o755)).To(Succeed())
-+	g.Expect(os.MkdirAll(uiDir, 0o755)).To(Succeed())
-+
-+	fixtures := map[string]string{
-+		"pod.go": `package v1alpha1
-+// +chaos-mesh:experiment
-+// +chaos-mesh:oneshot=in.Spec.Action == PodKillAction
-+type PodChaos struct{}`,
-+		"http.go": `package v1alpha1
-+// +chaos-mesh:experiment
-+// +chaos-mesh:webhook:enableUpdate
-+type HTTPChaos struct{}`,
-+		"workflow.go": `package v1alpha1
-+// +chaos-mesh:experiment
-+type Workflow struct{}`,
-+		"statuscheck.go": `package v1alpha1
-+// +chaos-mesh:base
-+type StatusCheck struct{}`,
-+		"zz_generated.previous.go": "this invalid Go file must be ignored",
-+		"readme.txt":               "this file must be ignored",
-+	}
-+	for name, source := range fixtures {
-+		g.Expect(os.WriteFile(filepath.Join(apiDir, name), []byte(source), 0o600)).To(Succeed())
-+	}
-+	g.Expect(generate(root)).To(Succeed())
-+
-+	readGo := func(name string) string {
-+		t.Helper()
-+		path := filepath.Join(apiDir, name)
-+		content, err := os.ReadFile(path)
-+		g.Expect(err).NotTo(HaveOccurred())
-+		_, err = parser.ParseFile(token.NewFileSet(), path, content, parser.AllErrors)
-+		g.Expect(err).NotTo(HaveOccurred())
-+		return string(content)
-+	}
-+	api := readGo("zz_generated.chaosmesh.go")
-+	g.Expect(api).To(ContainSubstring("func (in *PodChaos) IsOneShot()"))
-+	g.Expect(api).To(ContainSubstring("if in.Spec.Action == PodKillAction"))
-+	g.Expect(api).To(ContainSubstring("func (in *StatusCheck) ValidateCreate("))
-+	for kind, allowsUpdate := range map[string]bool{"HTTPChaos": true, "PodChaos": false} {
-+		_, function, found := strings.Cut(api, "func (in *"+kind+") ValidateUpdate(")
-+		g.Expect(found).To(BeTrue(), "expected validation method for %s", kind)
-+		body, _, found := strings.Cut(function, "\n}")
-+		g.Expect(found).To(BeTrue())
-+		g.Expect(strings.Contains(body, "ErrCanNotUpdateChaos")).To(Equal(!allowsUpdate), "unexpected update policy for %s", kind)
-+	}
-+	g.Expect(api).To(ContainSubstring("allScheduleItem.register(KindWorkflow"))
-+	g.Expect(api).NotTo(ContainSubstring("func (in *Workflow) IsOneShot()"))
-+
-+	webhookTests := readGo("zz_generated.chaosmesh_test.go")
-+	g.Expect(webhookTests).To(ContainSubstring("func TestPodChaosGetDuration("))
-+	workflowTests := readGo("zz_generated.workflow.chaosmesh_test.go")
-+	g.Expect(workflowTests).To(ContainSubstring("func TestChaosKindMapShouldContainsHTTPChaos("))
-+
-+	workflow := readGo("zz_generated.workflow.chaosmesh.go")
-+	g.Expect(workflow).To(ContainSubstring("TypePodChaos TemplateType"))
-+	g.Expect(workflow).To(ContainSubstring("json:\"httpChaos,omitempty\""))
-+	g.Expect(workflow).NotTo(ContainSubstring("TypeWorkflow TemplateType"))
-+	schedule := readGo("zz_generated.schedule.chaosmesh.go")
-+	g.Expect(schedule).To(ContainSubstring("ScheduleTypeWorkflow ScheduleTemplateType"))
-+	g.Expect(schedule).To(ContainSubstring("case ScheduleTypeWorkflow:"))
-+	g.Expect(schedule).To(ContainSubstring("*it.Workflow = chaos.Spec"))
-+	g.Expect(schedule).NotTo(ContainSubstring("ScheduleTypeStatusCheck"))
-+
-+	frontend, err := os.ReadFile(filepath.Join(uiDir, "zz_generated.frontend.chaos-mesh.ts"))
-+	g.Expect(err).NotTo(HaveOccurred())
-+	g.Expect(string(frontend)).To(ContainSubstring("['HTTPChaos', 'httpChaos']"))
-+	g.Expect(string(frontend)).To(ContainSubstring("['PodChaos', 'podChaos']"))
-+	g.Expect(string(frontend)).NotTo(ContainSubstring("['Workflow'"))
-+}
-+
-+func TestGeneratePreservesOutputsWhenInputIsInvalid(t *testing.T) {
-+	for _, example := range []struct{ name, source, wantErr string }{
-+		{"invalid Go syntax", "package v1alpha1\ntype broken struct {", "broken.go"},
-+		{"marker on a function", "package v1alpha1\n// +chaos-mesh:experiment\nfunc f() {}", "node is not a *ast.GenDecl"},
-+		{"marker on a variable", "package v1alpha1\n// +chaos-mesh:base\nvar v = 1", "node.Tok is not token.TYPE"},
-+	} {
-+		t.Run(example.name, func(t *testing.T) {
-+			g := NewWithT(t)
-+			root := t.TempDir()
-+			apiDir := filepath.Join(root, "api", "v1alpha1")
-+			g.Expect(os.Mkd
-```
-
-**File**: `cmd/chaos-builder/main.go` (modified, +30/-54)
-```diff
-@@ -42,6 +42,13 @@ type metadata struct {
+@@ -25,40 +25,35 @@ interface CopyableCodeBlockProps {
+   singleLine?: boolean
  }
  
- func main() {
-+	if err := generate("."); err != nil {
-+		log.Error(err, "generate chaos API")
-+		os.Exit(1)
-+	}
-+}
-+
-+func generate(root string) error {
- 	var implCode strings.Builder
- 	implCode.WriteString(boilerplate + implImport)
+-const CodeBlock = styled('pre')(({ theme }) => ({
+-  padding: theme.spacing(3),
++const CodePanel = styled(Box)(({ theme }) => ({
++  display: 'flex',
++  gap: theme.spacing(1),
+   background: theme.palette.background.default,
+   borderRadius: 4,
+ }))
  
-@@ -57,11 +64,11 @@ func main() {
- 
- 	frontendGenerator := newFrontendCodeGenerator(nil)
- 
--	filepath.Walk("./api/v1alpha1", func(path string, info os.FileInfo, err error) error {
-+	apiDir := filepath.Join(root, "api", "v1alpha1")
-+	err := filepath.Walk(apiDir, func(path string, info os.FileInfo, err error) error {
- 		log := log.WithValues("file", path)
- 
- 		if err != nil {
--			log.Error(err, "fail to walk in directory")
- 			return err
- 		}
- 		if info.IsDir() {
-@@ -77,7 +84,6 @@ func main() {
- 		fset := token.NewFileSet()
- 		file, err := parser.ParseFile(fset, path, nil, parser.ParseComments)
- 		if err != nil {
--			log.Error(err, "fail to parse file")
- 			return err
- 		}
- 
-@@ -102,11 +108,9 @@ func main() {
- 						if err != nil {
- 							return err
- 						}
--						if strings.Contains(comment.Text, "+chaos-mesh:base") {
--							if baseType.Name.Name != "Workflow" {
--								implCode.WriteString(generateImpl(baseType.Name.Name, oneShotExp, false, enableUpdate))
--								initImpl.WriteString(generateInit(baseType.Name.Name, false))
--							}
-+						if baseType.Name.Name != "Workflow" {
-+							implCode.WriteString(generateImpl(baseType.Name.Name, oneShotExp, false, enableUpdate))
-+							initImpl.WriteString(generateInit(baseType.Name.Name, false))
- 						}
- 						continue out
- 					}
-@@ -143,61 +147,33 @@ func main() {
- 
- 		return nil
- 	})
-+	if err != nil {
-+		return errors.Wrap(err, "read chaos API declarations")
-+	}
- 
- 	implCode.WriteString(fmt.Sprintf(`
- func init() {
- %s
- %s
- }
- `, initImpl.String(), scheduleImpl.String()))
--	file, err := os.Create("./api/v1alpha1/zz_generated.chaosmesh.go")
--	if err != nil {
--		log.Error(err, "fail to create file")
--		os.Exit(1)
--	}
--	fmt.Fprint(file, implCode.String())
--	file.Close()
+-interface CopyButtonProps {
+-  singleLine: boolean
+-}
 -
- 	testCode.WriteString(testInit)
--	file, err = os.Create("./api/v1alpha1/zz_generated.chaosmesh_test.go")
--	if err != nil {
--		log.Error(err, "fail to create file")
--		os.Exit(1)
--	}
--	fmt.Fprint(file, testCode.String())
--	file.Close()
--
--	file, err = os.Create("./api/v1alpha1/zz_generated.workflow.chaosmesh.go")
--	if err != nil {
--		log.Error(err, "fail to create file")
--		os.Exit(1)
--	}
--	fmt.Fprint(file, workflowGenerator.Render())
--	file.Close()
--
--	file, err = os.Create("./api/v1alpha1/zz_generated.workflow.chaosmesh_test.go")
--	if err != nil {
--		log.Error(err, "fail to create file")
--		os.Exit(1)
--	}
--	fmt.Fprint(file, workflowTestGenerator.Render())
--	file.Close()
--
--	file, err = os.Create("./api/v1alpha1/zz_generated.schedule.chaosmesh.go")
--	if err != nil {
--		log.Error(err, "fail to create file")
--		os.Exit(1)
--	}
--	fmt.Fprint(file, scheduleGenerator.Render())
--	file.Close()
--
--	file, err = os.Create("./ui/app/src/api/zz_generated.frontend.chaos-mesh.ts")
--	if err != nil {
--		log.Error(err, "fail to create file")
--		os.Exit(1)
-+	for _, output := range []struct {
-+		path    string
-+		content string
-+	}{
-+		{filepath.Join(apiDir, "zz_generated.chaosmesh.go"), implCode.String()},
-+		{filepath.Join(apiDir, "zz_generated.chaosmesh_test.go"), testCode.String()},
-+		{filepath.Join(apiDir, "zz_generated.workflow.chaosmesh.go"), workflowGenerator.Render()},
-+		{filepath.Join(apiDir, "zz_generated.workflow.chaosmesh_test.go"), workflowTestGenerator.Render()},
-+		{filepath.Join(apiDir, "zz_generated.schedule.chaosmesh.go"), scheduleGenerator.Render()},
-+		{filepath.Join(root, "ui", "app", "src", "api", "zz_generated.frontend.chaos-mesh.ts"), frontendGenerator.Render()},
-+	} {
-+		if err := os.WriteFile(output.path, []byte(output.content), 0o666); err != nil {
-+			return errors.Wrapf(err, "write %s", output.path)
-+		}
- 	}
--	fmt.Fprint(file, frontendGenerator.Render())
--	file.Close()
-+	return nil
- }
+-const CopyButton = styled(Box, {
+-  shouldForwardProp: (prop) => prop !== 'singleLine',
+-})<CopyButtonProps>(({ theme, singleLine }) => ({
+-  position: 'absolute',
+-  top: singleLine ? '50%' : theme.spacing(6),
+-  right: singleLine ? theme.spacing(1) : theme.spacing(3),
+-  transform: singleLine ? 'translateY(-50%)' : undefined,
++const CodeBlock = styled('pre')(({ theme }) => ({
++  flex: '1 1 0',
++  minInlineSize: 0,
++  margin: 0,
++  padding: theme.spacing(3),
+ }))
  
- func getType(fset *token.FileSet, node ast.Node, comment *ast.Comment) (*ast.TypeSpec, error) {
+ const CopyableCodeBlock = ({ text, copyLabel, onCopy, height, singleLine = false }: CopyableCodeBlockProps) => (
+-  <Box position="relative">
++  <CodePanel alignItems={singleLine ? 'center' : 'flex-start'}>
+     <CodeBlock
+       style={
+         singleLine
+-          ? { overflowX: 'auto', whiteSpace: 'pre', paddingRight: 80 }
++          ? { overflowX: 'auto', whiteSpace: 'pre' }
+           : { height, overflow: height ? 'auto' : undefined, whiteSpace: 'pre-wrap' }
+       }
+     >
+       {text}
+     </CodeBlock>
+-    <CopyButton singleLine={singleLine}>
+-      <Button onClick={() => onCopy(text)}>{copyLabel}</Button>
+-    </CopyButton>
+-  </Box>
++    <Button sx={{ flex: '0 0 auto', mr: singleLine ? 1 : 3, mt: singleLine ? 0 : 3 }} onClick={() => onCopy(text)}>
++      {copyLabel}
++    </Button>
++  </CodePanel>
+ )
+ 
+ export default CopyableCodeBlock
 ```
 
-**File**: `cmd/chaos-builder/schedule.go` (modified, +3/-0)
+**File**: `ui/app/src/components/TopContainer/Auth.tsx` (modified, +22/-14)
 ```diff
-@@ -184,6 +184,9 @@ func generateScheduleItem(typeName string) string {
+@@ -19,7 +19,18 @@ import ConfirmDialog from '@/mui-extends/ConfirmDialog'
+ import Space from '@/mui-extends/Space'
+ import { useGetCommonConfig } from '@/openapi'
+ import GoogleIcon from '@mui/icons-material/Google'
+-import { Box, Button, Divider, IconButton, Link, Typography, createSvgIcon } from '@mui/material'
++import {
++  Box,
++  Button,
++  Dialog,
++  DialogContent,
++  DialogTitle,
++  Divider,
++  IconButton,
++  Link,
++  Typography,
++  createSvgIcon,
++} from '@mui/material'
+ import { useState } from 'react'
+ import { useNavigate } from 'react-router'
+ 
+@@ -103,20 +114,17 @@ const Auth: ReactFCWithChildren<AuthProps> = ({ open }) => {
+         </>
+       )}
+ 
+-      <ConfirmDialog
+-        open={tokenGenOpen}
+-        title={i18n('settings.addToken.generator')}
+-        dialogProps={{
+-          PaperProps: {
+-            style: { width: 750, maxWidth: 'unset' }, // max-width: 600
+-          },
+-        }}
+-      >
+-        <RBACGenerator />
+-        <Box mt={3} textAlign="right">
+-          <Button onClick={() => setTokenGenOpen(false)}>{i18n('common.close')}</Button>
++      <Dialog open={tokenGenOpen} PaperProps={{ style: { width: 750, maxWidth: 'unset' } }}>
++        <Box display="flex" alignItems="center" justifyContent="space-between" pr={4}>
++          <DialogTitle sx={{ p: 4 }}>{i18n('settings.addToken.generator')}</DialogTitle>
++          <Button sx={{ flexShrink: 0 }} onClick={() => setTokenGenOpen(false)}>
++            {i18n('common.close')}
++          </Button>
+         </Box>
+-      </ConfirmDialog>
++        <DialogContent sx={{ p: 4 }}>
++          <RBACGenerator />
++        </DialogContent>
++      </Dialog>
+     </ConfirmDialog>
+   )
  }
- 
- const scheduleFillingEntryTemplate = `	case ScheduleType{{.Type}}:
-+		if it.{{.Type}} == nil {
-+			return nil, errors.Wrap(errInvalidValue, "missing {{.Type}} spec")
-+		}
- 		result := {{.Type}}{}
- 		result.Spec = *it.{{.Type}}
- 		return &result, nil
-```
-
-**File**: `controllers/chaosimpl/awschaos/lifecycle_test.go` (added, +165/-0)
-```diff
-@@ -0,0 +1,165 @@
-+// Copyright 2021 Chaos Mesh Authors.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+//
-+
-+package awschaos_test
-+
-+import (
-+	"fmt"
-+	"net/http"
-+	"net/http/httptest"
-+	"net/url"
-+	"testing"
-+
-+	"github.com/go-logr/logr"
-+	. "github.com/onsi/gomega"
-+	corev1 "k8s.io/api/core/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-+
-+	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
-+	"github.com/chaos-mesh/chaos-mesh/controllers/chaosimpl/awschaos/detachvolume"
-+	"github.com/chaos-mesh/chaos-mesh/controllers/chaosimpl/awschaos/ec2restart"
-+	"github.com/chaos-mesh/chaos-mesh/controllers/chaosimpl/awschaos/ec2stop"
-+	impltypes "github.com/chaos-mesh/chaos-mesh/controllers/chaosimpl/types"
-+	"github.com/chaos-mesh/chaos-mesh/pkg/selector/aws"
-+)
-+
-+func TestEC2ActionsAndRecovery(t *testing.T) {
-+	for _, scenario := range []struct {
-+		name, apply, recover string
-+	}{
-+		{"stop", "StopInstances", "StartInstances"},
-+		{"restart", "RebootInstances", ""},
-+		{"detach", "DetachVolume", "AttachVolume"},
-+	} {
-+		t.Run(scenario.name, func(t *testing.T) {
-+			g := NewWithT(t)
-+			requests := make(chan url.Values, 8)
-+			reject := make(chan string, 1)
-+			api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				if r.Method != http.MethodPost || r.ParseForm() != nil || r.Header.Get("Authorization") == "" || r.Header.Get("X-Amz-Security-Token") != "fixture-token" {
-+					http.Error(w, "invalid EC2 request", http.StatusBadRequest)
-+					return
-+				}
-+				requests <- r.PostForm
-+				action := r.PostForm.Get("Action")
-+				select {
-+				case fail := <-reject:
-+					if action != fail {
-+						http.Error(w, "unexpected action", http.StatusBadRequest)
-+						return
-+					}
-+					w.Header().Set("Content-Type", "text/xml")
-+					w.WriteHeader(http.StatusForbidden)
-+					_, _ = fmt.Fprint(w, "<Response><Errors><Error><Code>UnauthorizedOperation</Code><Message>fixture denied</Message></Error></Errors></Response>")
-+					return
-+				default:
-+				}
-+				w.Header().Set("Content-Type", "text/xml")
-+				_, _ = fmt.Fprintf(w, "<%sResponse xmlns=\"http://ec2.amazonaws.com/doc/2016-11-15/\"><requestId>fixture</requestId><return>true</return></%sResponse>", action, action)
-+			}))
-+			t.Cleanup(api.Close)
-+			t.Setenv("AWS_ENDPOINT_URL_EC2", api.URL)
-+			t.Setenv("AWS_IGNORE_CONFIGURED_ENDPOINT_URLS", "false")
-+			t.Setenv("AWS_EC2_METADATA_DISABLED", "true")
-+			t.Setenv("AWS_MAX_ATTEMPTS", "1")
-+			t.Setenv("AWS_CONFIG_FILE", t.TempDir()+"/config")
-+			t.Setenv("AWS_SHARED_CREDENTIALS_FILE", t.TempDir()+"/credentials")
-+
-+			secret := &corev1.Secret{
-+				ObjectMeta: metav1.ObjectMeta{Name: "credentials", Namespace: "fixture"},
-+				Data: map[string][]byte{
-+					"aws_access_key_id": []byte("fixture-access"), "aws_secret_access_key": []byte("fixture-secret"),
-+					"aws_session_token": []byte("fixture-token"),
-+				},
-+			}
-+			kube := fake.NewClientBuilder().WithObjects(secret).Build()
-+			implementations := map[string]impltypes.ChaosImpl{
-+				"stop": ec2stop.NewImpl(kube, logr.Discard()), "restart": ec2restart.NewImpl(kube, logr.Discard()),
-+				"detach": detachvolume.NewImpl(kube, logr.Discard()),
-+			}
-+			impl := implementations[scenario.name]
-+			selected := v1alpha1.AWSSelector{AWSRegion: "us-east-1", Ec2Instance: "i-fixture",
-+				EbsVolume: new("vol-fixture"), DeviceName: new("/dev/sdf")}
-+			chaos := &v1alpha1.AWSChaos{ObjectMeta: metav1.ObjectMeta{Namespace: secret.Namespace}}
-+			chaos.Spec.AWSSelector = selected
-+			if scenario.name == "stop" {
-+				selected.Endpoint = &api.URL
-+			}
-+			chaos.Spec.SecretName = &secret.Name
-+			targets, err := aws.New().Select(t.Context(), &selected)
-+			g.Expect(err).NotTo(HaveOccurred())
-+			g.Expect(targets).To(HaveLen(1))
-+			records := []*v1alpha1.Record{{Id: targets[0].Id()}}
-+
-+			checkRequest := func(action string) {
-+				t.Helper()
-+				var sent url.Values
-+				g.Expect(requests).To(Receive(&sent))
-+				g.Expect(sent.Get("Action")).To(Equal(action))
-+				if scenario.name == "detach" {
-+					g.Expect(sent.Get("InstanceId")).To(Equal(selected.Ec2Instance))
-+					g.Expect(sent.Get("VolumeId")).To(Equal("vol-fixture"))
-+					g.Expect(sent.Get("Device")).To(Equal("/dev/sdf"))
-+					if action == "DetachVolume" {
-+						g.Expect(sent.Get("Force")).To(Equal("true"))
-+					}
-+				} else {
-+					g.Expect(sent.Get("InstanceId.1")
-```
-
-**File**: `controllers/chaosimpl/azurechaos/diskdetach/impl.go` (modified, +24/-12)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"context"
- 	"encoding/json"
- 	"errors"
-+	"fmt"
- 
- 	"github.com/Azure/azure-sdk-for-go/services/compute/mgmt/2019-07-01/compute"
- 	"github.com/go-logr/logr"
-@@ -63,19 +64,24 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
- 		return v1alpha1.NotInjected, err
- 	}
- 
-+	var disks []compute.DataDisk
-+	if vm.StorageProfile != nil && vm.StorageProfile.DataDisks != nil {
-+		disks = *vm.StorageProfile.DataDisks
-+	}
- 	diskIndex := -1
--	for index, disk := range *vm.StorageProfile.DataDisks {
--		if *disk.Lun == int32(*azurechaos.Spec.LUN) && *disk.Name == *azurechaos.Spec.DiskName {
-+	for index, disk := range disks {
-+		if disk.Lun != nil && disk.Name != nil && *disk.Lun == int32(*azurechaos.Spec.LUN) && *disk.Name == *azurechaos.Spec.DiskName {
- 			diskIndex = index
- 			break
- 		}
- 	}
- 	if diskIndex == -1 {
--		impl.Log.Error(err, "fail to get the disk, please check the LUN and diskName")
-+		err := fmt.Errorf("disk %q at LUN %d is not attached to VM %q", *azurechaos.Spec.DiskName, *azurechaos.Spec.LUN, azurechaos.Spec.VMName)
-+		impl.Log.Error(err, "fail to get the disk")
- 		return v1alpha1.NotInjected, err
- 	}
- 
--	newDiskList := append((*vm.StorageProfile.DataDisks)[:diskIndex], (*vm.StorageProfile.DataDisks)[diskIndex+1:]...)
-+	newDiskList := append(disks[:diskIndex], disks[diskIndex+1:]...)
- 	vm.StorageProfile.DataDisks = &newDiskList
- 
- 	_, err = vmClient.CreateOrUpdate(ctx, azurechaos.Spec.ResourceGroupName, azurechaos.Spec.VMName, vm)
-@@ -104,6 +110,13 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
- 		return v1alpha1.Injected, err
- 	}
- 
-+	var selected v1alpha1.AzureSelector
-+	err = json.Unmarshal([]byte(records[index].Id), &selected)
-+	if err != nil {
-+		impl.Log.Error(err, "fail to unmarshal the selector")
-+		return v1alpha1.Injected, err
-+	}
-+
- 	disk, err := disksClient.Get(ctx, azurechaos.Spec.ResourceGroupName, *azurechaos.Spec.DiskName)
- 	if err != nil {
- 		impl.Log.Error(err, "fail to get the disk detail")
-@@ -115,7 +128,13 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
- 		return v1alpha1.Injected, err
- 	}
- 
--	newDiskList := *vm.StorageProfile.DataDisks
-+	if vm.StorageProfile == nil {
-+		return v1alpha1.Injected, errors.New("VM has no storage profile")
-+	}
-+	var newDiskList []compute.DataDisk
-+	if vm.StorageProfile.DataDisks != nil {
-+		newDiskList = *vm.StorageProfile.DataDisks
-+	}
- 	newDiskList = append(newDiskList, compute.DataDisk{
- 		Lun:          new(int32(*azurechaos.Spec.LUN)),
- 		Name:         azurechaos.Spec.DiskName,
-@@ -126,13 +145,6 @@ func (impl *Impl) Recover(ctx context.Context, index int, records []*v1alpha1.Re
- 	})
- 	vm.StorageProfile.DataDisks = &newDiskList
- 
--	var selected v1alpha1.AzureSelector
--	err = json.Unmarshal([]byte(records[index].Id), &selected)
--	if err != nil {
--		impl.Log.Error(err, "fail to unmarshal the selector")
--		return v1alpha1.NotInjected, err
--	}
--
- 	_, err = vmClient.CreateOrUpdate(ctx, azurechaos.Spec.ResourceGroupName, azurechaos.Spec.VMName, vm)
- 	if err != nil {
- 		impl.Log.Error(err, "fail to attach the disk")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5272** (2026-11-26): fix(dashboard): retry pause and resume on write conflicts (@g1eny0ung)
-- **PR #5268** (2026-11-26): feat(api): validate JVM, stress and physical machine chaos rules in the CRD schema (@cvas22)
-- **PR #5267** (2026-11-25): feat(api): validate NetworkChaos, cloud, IO, HTTP and DNS chaos rules in the CRD schema (@cvas22)
-- **PR #5266** (closed): docs(changelog): consolidate daemon and dashboard fixes (@g1eny0ung)
-- **PR #5265** (2026-11-27): fix(controllers): preserve recovery state across retries (@g1eny0ung)
-- **PR #5264** (2026-11-22): fix(dashboard): protect resource identity and Helm lifecycle (@g1eny0ung)
+- **PR #5282** (2026-11-28): fix(httpchaos): backport chaos-tproxy v0.6.0 to release-2.8 (@g1eny0ung)
+- **PR #5281** (2026-11-28): chore(release): prepare v2.8.9 (@g1eny0ung)
+- **PR #5279** (2026-11-28): fix(ui): improve token generator copy and close controls (@g1eny0ung)
+- **PR #5278** (closed): fix(helm): bind the DNS server in controllerManager.targetNamespace (@rida-ghreizy)
+- **PR #5277** (closed): fix(ui): drop the AM/PM marker from 24-hour Dashboard timestamps (@rida-ghreizy)
+- **PR #5276** (closed): fix(ui): convert NetworkChaos target selectors when importing a workflow (@rida-ghreizy)
 
 ---
 
@@ -1731,13 +1132,13 @@ Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. controllers): preserve recovery state across retries
+## X. ui): improve token generator copy and close controls
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fc7f346`: controllers): preserve recovery state across retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47a14782`: ui): improve token generator copy and close controls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1745,11 +1146,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Preserve existing Schedule runs after failed writes and return errors for missing experiment specs. Retain AzureChaos and BlockChaos settings in Workflow Schedule templates and retry failed Schedule creation. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
-- Preserve existing parallel and conditional Workflow branches on retry and wait for stale children to finish deleting. Scope cleanup and StatusChecks to the owning namespace, surface StatusCheck creation errors, and allow failed checks to abort Workflows without existing annotations. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
-- Keep experiment records attached to their original Kubernetes UID during concurrent writes and honor a zero or lowered record-event limit. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
-- Preserve the recovery phase when NetworkChaos partition, HTTPChaos, or IOChaos encounters an invalid target ID or when DNSChaos cannot list DNS Pods. Finish HTTPChaos recovery for stopped Pods without child configuration. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
-- Report a missing Azure credentials Secret name and handle VMs without attached data disks. Rejec
+- Keep the Copy button clear of long commands and move Close to the header in the Dashboard token generator. [#5279](https://github.com/chaos-mesh/chaos-mesh/pull/5279)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1759,7 +1156,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fc7f346` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47a14782` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

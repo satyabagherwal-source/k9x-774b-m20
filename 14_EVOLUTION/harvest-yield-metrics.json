@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T20:14:32.246Z",
-  "total_cycles_completed": 13389,
-  "total_learnings_persisted": 13389,
-  "total_rules_promoted": 12069,
+  "last_updated": "2026-11-28T20:28:10.086Z",
+  "total_cycles_completed": 13392,
+  "total_learnings_persisted": 13392,
+  "total_rules_promoted": 12071,
   "history": [
-    {
-      "timestamp": "2026-11-27T23:21:53.612Z",
-      "repository": "arangodb/arangodb",
-      "learningId": "learn-github-arangodb-arangodb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-27T23:21:54.107Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-27T23:30:27.038Z",
-      "repository": "grpc/grpc-rust",
-      "learningId": "learn-github-grpc-grpc-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-27T23:30:33.395Z",
       "repository": "ShiftHackZ/SDAI-KMP",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-28T20:14:32.246Z",
       "repository": "ShiftHackZ/SDAI-KMP",
       "learningId": "learn-github-shifthackz-sdai-kmp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T20:28:00.816Z",
+      "repository": "lodestones/Kromoss",
+      "learningId": "learn-huggingface-lodestones-kromoss",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T20:28:08.112Z",
+      "repository": "wquguru/cicada",
+      "learningId": "learn-github-wquguru-cicada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T20:28:10.086Z",
+      "repository": "chaos-mesh/chaos-mesh",
+      "learningId": "learn-github-chaos-mesh-chaos-mesh",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

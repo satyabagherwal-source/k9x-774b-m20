@@ -14153,3 +14153,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-11-28T20:14:25.769Z |
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `4258eab3` | Multi-dimensional audit evidence | 2026-11-28T20:14:28.198Z |
 | `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/SDAI-KMP` | `1596e0b5` | Multi-dimensional audit evidence | 2026-11-28T20:14:32.240Z |
+| `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-11-28T20:28:00.809Z |
+| `learn-github-wquguru-cicada` | `https://github.com/wquguru/cicada` | `7a1b9f93` | Multi-dimensional audit evidence | 2026-11-28T20:28:08.105Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `47a14782` | Multi-dimensional audit evidence | 2026-11-28T20:28:10.079Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T20:14:32.249Z",
+  "last_updated": "2026-11-28T20:28:10.090Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "bd78262ebe31bcc7efd5f3a58efa1a67fa6c30ca6c1e8fcaed11f108205c2f9c",
-      "verified_at": "2026-11-27T22:36:14.004Z",
+      "content_hash": "2d18ac94cda41d62b0533adbf8d9dc2690f856833fdcfc95b01baaf011f28257",
+      "verified_at": "2026-11-28T20:28:10.089Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T22:36:14.005Z"
+      "last_updated": "2026-11-28T20:28:10.089Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -15621,14 +15621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lodestones-kromoss",
-      "content_hash": "6b8a8f6edf2f30c8dbc88eac4154107e13171b9a8d9e73519a21c32c95efb322",
-      "verified_at": "2026-11-25T06:21:05.539Z",
+      "content_hash": "0468be8ca27d748f92a129e568517ca36d1fc7303b0d3224e6abf3d1b367aacc",
+      "verified_at": "2026-11-28T20:28:00.820Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T06:21:05.539Z"
+      "last_updated": "2026-11-28T20:28:00.820Z"
     },
     "HemmingwayAI/Hemmingway-1": {
       "repository": "HemmingwayAI/Hemmingway-1",
@@ -18396,14 +18396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wquguru-cicada",
-      "content_hash": "3b2711e6fc0cf734aec343692419f932972c88b3862fa4ba26bd2c6351b0c283",
-      "verified_at": "2026-11-26T14:04:08.624Z",
+      "content_hash": "42017ac2509ea44fdb4c17b0c9b76d86e88d1d5e715e259a3592ac63438930d1",
+      "verified_at": "2026-11-28T20:28:08.116Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T14:04:08.624Z"
+      "last_updated": "2026-11-28T20:28:08.116Z"
     },
     "heymrun/heym": {
       "repository": "heymrun/heym",

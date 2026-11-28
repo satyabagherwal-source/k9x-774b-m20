@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-WN5E",
-    "timestamp": "2026-11-26T22:38:56.306Z",
-    "repository": "keybase/client",
-    "learningId": "learn-github-keybase-client",
-    "contentHash": "7cf7f093b163982ad5d7c0636a4fc962289d1344709eec4dba26f550f4bf10ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-WOXY",
-    "timestamp": "2026-11-26T22:38:58.630Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "146b86cffff9da83c209c25b7a2e701ebf402f6ea6dff69726663148addfa130",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-WSGC",
-    "timestamp": "2026-11-26T22:39:03.180Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "705cb1f43cfc3ad88e16aeeebfede4814594e19f74e93244aa280c039e2337d2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261126-BXHO",
     "timestamp": "2026-11-26T22:50:49.548Z",
     "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -7490,6 +7445,51 @@
     "repository": "ShiftHackZ/SDAI-KMP",
     "learningId": "learn-github-shifthackz-sdai-kmp",
     "contentHash": "4a5e82a3a057f85c32ab6309e6869fd359eeaebfd53be48cb2ab0ddad0d6278b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-3Z50",
+    "timestamp": "2026-11-28T20:28:00.804Z",
+    "repository": "lodestones/Kromoss",
+    "learningId": "learn-huggingface-lodestones-kromoss",
+    "contentHash": "0468be8ca27d748f92a129e568517ca36d1fc7303b0d3224e6abf3d1b367aacc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-44RO",
+    "timestamp": "2026-11-28T20:28:08.100Z",
+    "repository": "wquguru/cicada",
+    "learningId": "learn-github-wquguru-cicada",
+    "contentHash": "42017ac2509ea44fdb4c17b0c9b76d86e88d1d5e715e259a3592ac63438930d1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-46AI",
+    "timestamp": "2026-11-28T20:28:10.074Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "2d18ac94cda41d62b0533adbf8d9dc2690f856833fdcfc95b01baaf011f28257",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

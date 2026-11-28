@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T20:14:39.107Z",
+  "last_updated": "2026-11-28T20:28:17.401Z",
   "directives": [
     {
       "id": "CD-001",
@@ -77459,6 +77459,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9D71C0-native-reproducibility-and-prepare-sdai-.md",
       "staged_date": "2026-11-28"
+    },
+    {
+      "id": "CD-451Q",
+      "directive_title": "CI typechecks the iOS app and checks the UI strings on every push",
+      "source_repo": "wquguru/cicada",
+      "source_commit": "7a1b9f93",
+      "staged_file": "11_INBOX/candidate-directives/CD-451Q-ci-typechecks-the-ios-app-and-checks-the-ui-strings-on-every-push.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-46K8",
+      "directive_title": "improve token generator copy and close controls",
+      "source_repo": "chaos-mesh/chaos-mesh",
+      "source_commit": "47a14782",
+      "staged_file": "11_INBOX/candidate-directives/CD-46K8-improve-token-generator-copy-and-close-controls.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-28",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-4AHL",
+      "directive_title": "build: CI typechecks the iOS app and checks the UI strings on every push",
+      "source_repo": "wquguru-cicada-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4AHL-build-ci-typechecks-the-ios-app-and-checks-the-ui-strings-on-every-push.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-4BY1",
+      "directive_title": "ui): improve token generator copy and close controls",
+      "source_repo": "chaos-mesh-chaos-mesh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4BY1-ui-improve-token-generator-copy-and-close-controls.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "I"
     }
   ]
 }

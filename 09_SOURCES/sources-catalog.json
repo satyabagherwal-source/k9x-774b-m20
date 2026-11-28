@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "5fc7f346",
+    "sourceVersion": "47a14782",
     "license": "Apache-2.0",
-    "contentHash": "bd78262ebe31bcc7efd5f3a58efa1a67fa6c30ca6c1e8fcaed11f108205c2f9c",
-    "lastHarvestedAt": "2026-11-27T22:36:13.996Z",
+    "contentHash": "2d18ac94cda41d62b0533adbf8d9dc2690f856833fdcfc95b01baaf011f28257",
+    "lastHarvestedAt": "2026-11-28T20:28:10.079Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -10405,8 +10405,8 @@
     "sourceUrl": "https://huggingface.co/lodestones/Kromoss",
     "sourceVersion": "hf-lodestones-kromoss",
     "license": "Open-Source",
-    "contentHash": "6b8a8f6edf2f30c8dbc88eac4154107e13171b9a8d9e73519a21c32c95efb322",
-    "lastHarvestedAt": "2026-11-25T06:21:05.520Z",
+    "contentHash": "0468be8ca27d748f92a129e568517ca36d1fc7303b0d3224e6abf3d1b367aacc",
+    "lastHarvestedAt": "2026-11-28T20:28:00.809Z",
     "learningId": "learn-huggingface-lodestones-kromoss"
   },
   "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16": {
@@ -12223,10 +12223,10 @@
     "repository": "wquguru/cicada",
     "platform": "github",
     "sourceUrl": "https://github.com/wquguru/cicada",
-    "sourceVersion": "be9785d5",
+    "sourceVersion": "7a1b9f93",
     "license": "Apache-2.0",
-    "contentHash": "3b2711e6fc0cf734aec343692419f932972c88b3862fa4ba26bd2c6351b0c283",
-    "lastHarvestedAt": "2026-11-26T14:04:08.603Z",
+    "contentHash": "42017ac2509ea44fdb4c17b0c9b76d86e88d1d5e715e259a3592ac63438930d1",
+    "lastHarvestedAt": "2026-11-28T20:28:08.105Z",
     "learningId": "learn-github-wquguru-cicada"
   },
   "heymrun-heym": {

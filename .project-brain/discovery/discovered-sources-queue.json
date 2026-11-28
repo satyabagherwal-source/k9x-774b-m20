@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-28T19:36:08.299Z",
+  "updated_at": "2026-11-28T20:28:16.901Z",
   "stats": {
-    "total_discovered": 11055,
-    "approved_pending_harvest": 10496,
+    "total_discovered": 11063,
+    "approved_pending_harvest": 10500,
     "harvested_count": 0,
-    "rejected_count": 559,
+    "rejected_count": 563,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10512,
+      "COMMUNITY_AND_EXPERT": 10520,
       "OFFICIAL_DOCUMENTATION": 300,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -239324,6 +239324,154 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
         "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
+      }
+    },
+    "SRC-B159EFB69DD7": {
+      "id": "SRC-B159EFB69DD7",
+      "url": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+      "title": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-28T20:28:14.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
+        "fileName": "wquguru-cicada-learnings.md"
+      }
+    },
+    "SRC-C7FE4D0D5B01": {
+      "id": "SRC-C7FE4D0D5B01",
+      "url": "http://schemas.openxmlformats.org/package/2006/content-types",
+      "title": "http://schemas.openxmlformats.org/package/2006/content-types",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-28T20:28:14.912Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
+        "fileName": "wquguru-cicada-learnings.md"
+      }
+    },
+    "SRC-D869EC54482A": {
+      "id": "SRC-D869EC54482A",
+      "url": "http://schemas.openxmlformats.org/package/2006/relationships",
+      "title": "http://schemas.openxmlformats.org/package/2006/relationships",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-28T20:28:15.028Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
+        "fileName": "wquguru-cicada-learnings.md"
+      }
+    },
+    "SRC-73ECFE7FD07F": {
+      "id": "SRC-73ECFE7FD07F",
+      "url": "http://sche/",
+      "title": "http://sche/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-28T20:28:15.140Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
+        "fileName": "wquguru-cicada-learnings.md"
+      }
+    },
+    "SRC-CC21ED8E0454": {
+      "id": "SRC-CC21ED8E0454",
+      "url": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/pull/5281?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/pull/5281?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T20:28:16.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-4BB6B6528E46": {
+      "id": "SRC-4BB6B6528E46",
+      "url": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/78609fc40819104dbebbe10ddb237c9c219c9022?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/78609fc40819104dbebbe10ddb237c9c219c9022?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T20:28:16.626Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-4DEAC3A572EF": {
+      "id": "SRC-4DEAC3A572EF",
+      "url": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/50d581d268948541506e3eeeab3635b6a4053513?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/50d581d268948541506e3eeeab3635b6a4053513?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T20:28:16.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-52F8C3EC51F2": {
+      "id": "SRC-52F8C3EC51F2",
+      "url": "https://github.com/chaos-mesh/chaos-mesh/pull/5279",
+      "title": "https://github.com/chaos-mesh/chaos-mesh/pull/5279",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T20:28:16.901Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T20:14:39.327Z",
+  "last_updated": "2026-11-28T20:28:17.699Z",
   "total_records": 2927,
   "domains": {
     "A": {
@@ -25338,8 +25338,8 @@
       "title": "Architecture Intelligence: wquguru/cicada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-architecture-intelligence-wquguru-cicada-core-invariants.md",
       "repository": "wquguru/cicada",
-      "content_hash": "b1ff52e12284b601cc05f97e7c48aa40bcd9fa0421fc1cc406d0e4c6efb6c933",
-      "created_at": "2026-11-26T14:04:09.073Z"
+      "content_hash": "082ebd2d7cd652e6871500e50fcb3c1ea8366f69f7ba751d749c33c0d7a04b35",
+      "created_at": "2026-11-28T20:28:08.768Z"
     },
     "domain_intelligence-technical-construction-intelligence-inikulin-parse5-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-inikulin-parse5-learnings-core-invariants",
@@ -25356,8 +25356,8 @@
       "title": "Architecture Intelligence: wquguru-cicada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-learnings-architecture-intelligence-wquguru-cicada-learnings-core.md",
       "repository": "wquguru-cicada-learnings",
-      "content_hash": "208052ede026d12e9b67c3ed717729a32aa29f8104061910220fa2b9d2bfdc09",
-      "created_at": "2026-11-26T14:04:22.564Z"
+      "content_hash": "858b2bab34df720a01f19ed44c7c9325c193d6878cd287818f219490a8365403",
+      "created_at": "2026-11-28T20:28:15.800Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-css-select-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-css-select-core-invariants",
@@ -25749,8 +25749,8 @@
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "f58d35145c178ef4ce92822842227c753759fa89b53037dc85a9e03ba3f1a5df",
-      "created_at": "2026-11-26T11:39:50.675Z"
+      "content_hash": "2b9e0905bcbc079c7bf00e50e944ff724828fc45d6d0a0868c0f4cabcecf8cb7",
+      "created_at": "2026-11-28T20:28:10.712Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants",
@@ -25767,8 +25767,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "4415f64e3275646008f624686a3445aea9c3a2bd9f7c62deaa2a6818ec0df7c5",
-      "created_at": "2026-11-26T11:40:01.342Z"
+      "content_hash": "ea5ac757d23b8b0375372386f40697ca1fd5f4f1ddffa96981b76e3e34d5d405",
+      "created_at": "2026-11-28T20:28:17.699Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -28826,8 +28826,8 @@
       "title": "Research & Knowledge Intelligence: lodestones/Kromoss Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-kromoss-research-knowledge-intelligence-lodestones-kromoss-core-in.md",
       "repository": "lodestones/Kromoss",
-      "content_hash": "cd7a290cbd37cff0915009f78b47d67c3d75a5b9873e614e2a3edfab65b83651",
-      "created_at": "2026-11-25T06:21:05.795Z"
+      "content_hash": "74a5ebff25a87b3a322d9691e4956f09ef7fe3824952a863b8b49ee286c43513",
+      "created_at": "2026-11-28T20:28:01.143Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lodestones-kromoss-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lodestones-kromoss-learnings-core-invariants",
@@ -28835,8 +28835,8 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-kromoss-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-kromoss-learnings-research-knowledge-intelligence-hf-lodestones-kr.md",
       "repository": "hf-lodestones-kromoss-learnings",
-      "content_hash": "cb7aa7fa6ef283479581fb8fcb603df49e81a26b34e698c12f809113125e3f8d",
-      "created_at": "2026-11-25T06:21:24.183Z"
+      "content_hash": "149d5693a23d4e71112e0cfe99c1cdb267b376fd65e0d85161e862924e4db9fa",
+      "created_at": "2026-11-28T20:28:14.382Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants",

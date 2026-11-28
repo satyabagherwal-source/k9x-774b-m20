@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T14:04:22.226Z",
+  "timestamp": "2026-11-28T20:28:15.346Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-wquguru-cicada-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [wquguru-cicada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T14:04:22.226Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T20:28:15.346Z`  
 > **Learning ID**: `LEARN-EVO-wquguru-cicada-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from wquguru-cicada-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/wquguru-cicada-learnings.md`  
 > **Source**: github ([https://github.com/wquguru/cicada](https://github.com/wquguru/cicada))  
-> **Source Version**: `be9785d5`  
+> **Source Version**: `7a1b9f93`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T14:04:07.349Z  
+> **Timestamp**: 2026-11-28T20:28:06.517Z  
 > **Learning ID**: `learn-github-wquguru-cicada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wquguru-cicada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wquguru/cicada](https://github.com/wquguru/cicada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T14:04:07.343Z  
+> **Harvest Timestamp**: 2026-11-28T20:28:06.509Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 知了 Cicada · 任何会议和直播的实时字幕、同声传译、AI 会议纪要，Mac、Windows、Linux、Android 免费开源。Live subtitles, interpreting and meeting notes for any call or stream, on Mac, Windows, Linux and Android.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3402 stars
+- **Stars / Engagement**: 3714 stars
 
 ---
 
@@ -77,47 +77,27 @@ struct Segment {
     var text: String
     let sourceCode: String
     var translation: String?
-    /// The sentence's audio, 16 kHz mono, when telling voices apart is on.
     var voiceSamples: [Float]? = nil
-    /// Where it sits in the recognizer's audio (seconds; `clock` changes with each new recognizer),
-    /// and whether Cicada ended it at a pause: what deciding a join needs (`HeardText.continues`).
     var start = 0.0, end = 0.0, clock = 0
     var cut = false
-    /// Cicada ended it where a sentence or clause ends, on purpose: the next line doesn't join it.
     var split = false
-    /// The record's own recognizer heard it too and will settle its words (`onRefined`).
     var refining = false
 }
 
-/// System audio → language detection → on-device transcription → translation.
-/// UI-free: it reports through the callbacks below.
-/// 电脑和会议室 runs two: the main one on the Mac's audio, a `.room` one on the microphone, each
-/// with its own language, pauses and model, as Feishu keeps online and room streams apart.
 @MainActor
 final class ListenEngine {
     enum Role { case main, room }
-    /// Segment ids from here up are the room engine's.
     static let roomIDs = 1_000_000
-    /// `.room`: the microphone side of 电脑和会议室 (no prompts, offers or remembered language).
     let role: Role
-    /// A language picked by hand is the meeting's: the people at the table may speak another
-    /// (yours, from 同声传译's 我说), so the room side always detects, starting with yours.
     private var sourceMode: SourceMode { role == .room ? .auto : settings.sourceMode }
-    // Outputs
     var onSubtitle: ((_ source: String, _ translation: String) -> Void)?
     var onStatus: ((String) -> Void)?
     var onStateChange: (() -> Void)?
-    /// A finished sentence; `secondsAgo` ≈ how long ago it started.
     var onFinal: ((Segment, _ secondsAgo: Double) -> Void)?
     var onTranslated: ((_ segmentID: Int, _ translation: String) -> Void)?
-    /// The record's own recognizer settled segment `id` (`RecordRefiner`): its text for the meeting
-    /// record, "" when it heard nothing there.
     var onRefined: ((_ segmentID: Int, _ text: String) -> Void)?
-    /// Diagnostics: how long a sentence took from its last new words to its translation on screen.
     var onTiming: ((SentenceTiming) -> Void)?
-    /// The recognizer heard words (a draft or a line), whether or not they are shown.
     var onWords: (() -> Void)?
-    /// The room mic stayed digital silence even after it was opened again (`RoomMic.onSilent`).
     private(set) var roomMicSilent = false
 
     let settings: AppSettings
@@ -126,30 +106,20 @@ final class ListenEngine {
     private(set) var isRunning = false
     private(set) var statusText = L("准备就绪")
     private(set) var activeLang: Lang?
-    /// Where "auto" stands on the language, and when to check it next.
     private var detection = LanguageDetection()
     var languageConfirmed: Bool { detection.confirmed }
     var detecting: Bool { detection.checking }
     private(set) var candidates: [Lang] = []
     private(set) var installedLocales: Set<String> = []
-    /// The speech model fetched in the background so "auto" has two to compare.
     private(set) var fetchingModel: (lang: Lang, progress: Progress)?
     private var fetchFailed: Set<String> = []
-    /// Debug (`models:`): treat only these as installed, plus what is fetched meanwhile, and these as the Mac's languages.
     var simulatedModels: Set<String>?
     var simulatedSystemLanguages: [String]?
-    /// Debug (`models:…@<s>`): a background download takes at least this long, like a slow network.
     var simulatedFetchDelay: Double = 0
-    /// Debug (`modelFail:`): every model download fails this way (offline, disk, limit, other).
     var simulatedModelFailure: String?
-    /// Debug (`network:`): pretend to be on or offline; nil follows the real network.
     var simulatedOnline: Bool? { didSet { networkChanged() } }
-    /// A model that couldn't be had while it was needed, shown in 听不出 with what to do.
     private(set) var modelProblem: ModelProblem?
-    /// Speech models downloading (locale → which and since when), the background fetch and the one
-    /// listening waits for alike: the card says how long it has taken.
     private var downloads: [String: (lang: Lang, since: Date)] = [:]
-    /// The download the card shows: the one listening waits for, else the background one.
     var downloading: (lang: Lang, since: Date, background: Bool)? {
         if let lang = activeLang, recognizer == nil || cloudListening, let d = downloads[lang.locale] {
             return (d.lang, d.since, fetchingModel?.lang == lang)
@@ -158,91 +128,180 @@ final class ListenEngine {
         return (d.lang, d.since, fetchingModel?.lang == d.lang)
     }
 
-    /// A service hearing the meeting (`CloudStream`): 先用○○听 while the model it needs downloads,
-    /// or the user's own recognition server.
     private struct CloudSession {
-        /// What listening was before, restored by 换回等待.
         var replaced: (lang: Lang?, confirmed: Bool)
-        /// The model being waited for: once it is on the Mac, listening goes back to it.
         let awaiting: Lang?
-        /// Who was hearing the meeting when it went to a service, and whether it was the user's own
-        /// recognition server (rather than 先用○○听): a change in settings must not move the audio elsewhere.
         let via: (provider: AIProvider.Kind?, server: Bool)
-        /// The language the service says is spoken.
         var lang: Lang?
         var failures = 0
     }
-    /// nil while this Mac listens.
     private var cloud: CloudSession?
     var cloudListening: Bool { cloud != nil }
-    /// The user's own service stopped answering in this meeting: listening went back to this Mac.
     private var serverFellBack = false
-    /// The meeting is recognized by the user's own service (`Recognition.serverPreferred`).
     var serverHears: Bool {
         Recognition.serverPreferred && !serverFellBack && translator?.ling.transcribes == true
     }
-    /// Back on this Mac after the service listened (its name), shown for a few seconds.
     private(set) var cloudBack: (name: String, at: Date)?
-    /// The service that can hear audio (Ling's Ming, or a custom service's speech model); nil when
-    /// there is none.
     var cloudService: String? {
         guard let ling = translator?.ling, ling.hearsAudio || ling.transcribes else { return nil }
         return ling.config().provider.name
     }
-    /// 先用○○听 is offered: a model listening needs has been downloading a while, or couldn't be had.
     var offersCloud: Bool {
         guard isRunning, !cloudListening, cloudService != nil else { return false }
-        // Something already shows the meeting in its language: the download only adds a comparison.
         guard recognizer == nil || !recordable else { return false }
         if modelProblem != nil { return true }
         guard let d = downloading else { return false }
         return Date().timeIntervalSince(d.since) >= Self.cloudOfferAfter
     }
-    /// The 132 MB English model took 97 s on a fast link: most downloads end before the offer shows.
     static let cloudOfferAfter = 90.0
     private let pathMonitor = NWPathMonitor()
     private var realOnline = true
     private var online: Bool { simulatedOnline ?? realOnline }
     private var systemLanguages: [String] { simulatedSystemLanguages ?? Locale.preferredLanguages }
-    /// When words were first heard this run: 听不出 is offered once the language stays unknown long after.
     private var firstHeardAt: Date?
     private var askShown = false
 
     private var audioTap: AudioSource?
-    /// 会议室: the microphone Cicada listens to the room with; nil leaves the input on its default.
     var roomDevice: (() -> OutputDevice?)?
-    /// The Mac reading a translation aloud, or the talk key held: the room mic hears silence then.
     private var roomMuted = false
     private var startedAt = Date()
     private var recognizer: RecognitionStream?
     private var resultsTask: Task<Void, Never>?
-    /// The record's recognizer for the current transcriber (`Recognition.recordTrack`). Its lines
-    /// keep settling after `stop()`, so it has a generation of its own.
     private var refiner: RecordRefiner?
     private var refinerGen = 0
     private var recordTask: Task<Void, Never>?
-    /// The room engine's clocks and segment ids start far above the main one's, so lines from the two
-    /// never look like one recognizer's (joins, translations).
     private var generation: Int
     private var lastForeignCheck = Date.distantPast
-    /// When the recognizer last wrote anything: speech, even where the loudness gate heard none.
     private var lastWordsAt = Date.distantPast
-    /// Sentences finished before detection settled the language: recorded once it confirms the
-    /// language they were heard in, dropped on a switch (the replay into the new model redoes them).
     private var unconfirmed: [(seg: Segment, at: Date, duration: Double)] = []
     private var recordable: Bool {
         sourceMode != .auto || detection.settledEnough
             || legacySingleLanguage || cloudListening
-            // The room side's 听不出 never reaches the panel (it reads the main engine): held lines would
-            // stay held all meeting. Measured: a show from a phone across the table scored 0.56–0.71 for
-            // Chinese, never confirmed, and not one room line was written in 40 s.
             || role == .room
     }
-    /// macOS 14/15 with one Dictation language: nothing to compare it with and none Cicada could
-    /// fetch, and every check takes the recognizer from the meeting. It is taken as heard.
     private var legacySingleLanguage: Bool { Recognition.legacy && candidates.count < 2 }
-    /// The only model there is checked the audio and it isn't its language (`LanguageDetection.Verdict.notThis`).
-    var mismatch: Bool { detection.mi
+    var mismatch: Bool { detection.mismatch }
+    var blockedByModel: Bool { isRunning && modelProblem?.picked == true && recognizer == nil && modelProblem?.lang == activeLang }
+    var hidesSource: Bool { mismatch && !recordable }
+    var identifyingLanguage: Bool {
+        isRunning && sourceMode == .auto && !recordable && firstHeardAt != nil
+    }
+    private static let holdUnknown = 180.0
+    private func updateHold() {
+        router.holdAudio(sourceMode == .auto && !languageConfirmed ? Self.holdUnknown : 10)
+    }
+    private var failureStreak = 0
+
+    private var segments: [Segment] = []
+    private var nextSegmentID: Int
+    private var joinedAway: Set<Int> = []
+    private var volatileText = ""
+    private var volatileTranslation = ""
+    private var lastVolatileSent = ""
+    private var volatileInFlight = false
+    private var volatileEpoch = 0
+    private var tickTimer: Timer?
+    private var ticks = 0
+    private var volatileStartedAt = Date()
+    private var volatileStartClock = 0.0
+    private var volatileChangedAt = Date()
+    private var cutting = false
+    private var lastCut = ""
+    private var lastCutThrough = 0.0
+    private var cutAsked = false
+    private var volatileSentence: (head: String, end: Double)?
+    private var sentenceCutHead: String?
+    private var seenBoundaries: [(at: Int, kind: HeardText.Boundary, end: Double)] = []
+    private var pendingSplit: (near: Int, kind: HeardText.Boundary)?
+    private var cutAskedAt = Date.distantPast
+    private var carry: (text: String, start: Double)?
+    private var shownDraft: String {
+        guard let carry else { return volatileText }
+        return [carry.text, volatileText].filter { !$0.isEmpty }.joined(separator: joiner(for: activeLang?.code ?? ""))
+    }
+    private var finalTiming: [Int: (at: Date, recognize: Double?)] = [:]
+
+    init(settings: AppSettings, role: Role = .main) {
+        self.settings = settings
+        self.role = role
+        generation = role == .room ? Self.roomIDs : 0
+        nextSegmentID = role == .room ? Self.roomIDs : 0
+        pathMonitor.pathUpdateHandler = { [weak self] path in
+            let up = path.status == .satisfied
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    guard let self, self.realOnline != up else { return }
+                    self.realOnline = up
+                    self.networkChanged()
+                }
+            }
+        }
+        pathMonitor.start(queue: DispatchQueue(label: "cicada.network"))
+    }
+
+    var resolvedTarget: String { settings.resolvedTarget(source: activeLang?.code) }
+
+    func languageSummary() -> String {
+        let target = targetName(resolvedTarget)
+        if cloudListening, let service = cloudService {
+            return "\(activeLang?.name ?? "…") → \(target) · \(service)"
+        }
+        switch sourceMode {
+        case .fixed(let lang):
+            return "\(lang.name) → \(target)"
+        case .auto:
+            guard let lang = activeLang else { return L("自动识别 → \(target)") }
+            if detecting || !languageConfirmed { return L("\(lang.name)（识别中…）→ \(target)") }
+            return "\(lang.name) → \(target)"
+        }
+    }
+
+    private func setStatus(_ text: String) {
+        statusText = text
+        onStatus?(text)
+        onStateChange?()
+    }
+
+    // MARK: Models
+
+    func shareModels(from main: ListenEngine) {
+        installedLocales = main.installedLocales
+        candidates = main.candidates
+    }
+
+    func refreshInstalledLocales() async {
+        installedLocales = await Recognition.installedLocales()
+        if let simulatedModels { installedLocales.formIntersection(simulatedModels) }
+        candidates = sourceLanguages.filter { installedLocales.contains($0.locale) }
+        debugLog("installed speech models: \(installedLocales.sorted()) candidates=\(candidates.map(\.locale))")
+        if cloudListening { cloudModelArrived() }
+        onStateChange?()
+        fetchSecondModel()
+    }
+
+    private func fetchSecondModel(besides starting: Lang? = nil) {
+        guard !Recognition.cloudOnly, sourceMode == .auto, fetchingModel == nil, candidates.count < 2 else { return }
+        let last = UserDefaults.standard.string(forKey: "lastDetected")
+        let busy = starting ?? (isRunning ? activeLang : nil)
+        guard let lang = likelySourceLanguages(last: last, systemLanguages: systemLanguages).first(where: {
+            !installedLocales.contains($0.locale) && !fetchFailed.contains($0.locale) && $0 != busy
+        }) else { return }
+        fetchingModel = (lang, Progress())
+        downloads[lang.locale] = (lang, Date())
+        Task { [weak self] in
+            var ok = false
+            do {
+                if await Recognition.status(lang.locale) == .unsupported {
+                    debugLog("model fetch: \(lang.locale) unsupported")
+                } else {
+                    try await Recognition.install(lang.locale) { progress in
+                        self?.fetchingModel = (lang, progress)
+                        self?.onStateChange?()
+                        debugLog("model fetch: downloading \(lang.locale)")
+                    }
+                    if let delay = self?.simulatedFetchDelay, delay > 0 { try await Task.sleep(for: .seconds(delay)) }
+                    if let fail = self?.simulatedModelFailure { throw ModelProblem.simulated(fail) }
+                    ok = t
 ```
 
 ### Core Architecture Module: `Sources/Cicada/SpeakEngine.swift`
@@ -277,7 +336,6 @@ enum AudioDevices {
 
     static func outputs() -> [OutputDevice] { devices(scope: kAudioObjectPropertyScopeOutput) }
 
-    /// Devices with streams on one side (output or input), minus Cicada's own aggregate devices.
     static func devices(scope: AudioObjectPropertyScope) -> [OutputDevice] {
         var addr = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDevices,
                                               mScope: kAudioObjectPropertyScopeGlobal,
@@ -303,7 +361,6 @@ enum AudioDevices {
 
     static func name(_ device: AudioObjectID) -> String? { string(device, kAudioObjectPropertyName) }
 
-    /// The system output (speakers or headphones): voice previews play here, not into the room.
     static var defaultOutput: OutputDevice? {
         var id = AudioObjectID(0)
         var size = UInt32(MemoryLayout<AudioObjectID>.size)
@@ -316,45 +373,29 @@ enum AudioDevices {
 
 // MARK: - Speak engine
 
-/// Hold to talk: microphone → Ming's audio model (what was said + its translation in one call),
-/// or on-device transcription → translation when that fails → voice → chosen output device
-/// (a virtual microphone for the call). The on-device transcriber always runs: it shows the words
-/// while the key is held and is the fallback transcript.
 @MainActor
 final class SpeakEngine {
     enum Phase { case idle, listening, translating, speaking }
 
     var onLive: ((_ phase: Phase, _ source: String, _ translation: String) -> Void)?
-    /// A finished utterance for the meeting record.
     var onUtterance: ((_ source: String, _ translation: String, _ from: String, _ to: String, _ secondsAgo: Double) -> Void)?
     var onStatus: ((String) -> Void)?
-    /// Why a press of the talk key went nowhere: shown while the key is held.
     var onNotice: ((String) -> Void)?
-    /// Translator shared with the listening side.
     var translate: ((_ text: String, _ from: String, _ to: String, _ trace: TranslateTrace) async -> String?)?
-    /// The press as a WAV → (what was said, translation); nil when Ming is unavailable or its reply is unusable.
     var interpret: ((_ wav: Data, _ from: String, _ to: String, _ trace: TranslateTrace) async -> (original: String, translation: String)?)?
-    /// Diagnostics: key released → transcript → translation → voice finished.
     var onTiming: ((SentenceTiming) -> Void)?
-    /// Key released → the first sound of the translation went out, for every real press.
     var onLatency: ((Double) -> Void)?
-    /// Set by the sound test: the next press is a rehearsal. It reports every stage here and stays
-    /// out of the meeting record and the diagnostics.
     var probe: SpeakProbe?
     private var releasedAt: Date?
-    /// When the latest `speak` call started sending audio, and how it was voiced.
     private(set) var firstAudioAt: Date?
     private(set) var lastVoice = ""
-    /// The real microphone to record from; the system default may be the virtual mic.
     var inputDevice: (() -> OutputDevice?)?
-    /// Language the room speaks (for "follow the room").
     var roomLanguage: (() -> String?)?
 
     let settings: AppSettings
     private(set) var phase: Phase = .idle {
         didSet {
             if phase == .idle { unitIdle() }
-            // Hands-free: a sentence said while the last one was translated waits its turn.
             if handsFree, phase == .idle || phase == .speaking, !segments.isEmpty {
                 DispatchQueue.main.async { [weak self] in MainActor.assumeIsolated { self?.nextSegment() } }
             }
@@ -362,19 +403,9 @@ final class SpeakEngine {
     }
 
     private var mic = AVAudioEngine()
-    /// The mic with echo cancellation, shared with 电脑和会议室's room (`VoiceMic`): used when
-    /// `echoCancel` is on, or whenever the room already has it running.
     private let voiceMic: VoiceMic
-    /// On by default (`speakVP:off` for the plain mic). With the meeting on the speakers and the
-    /// plain mic, Ming took the meeting's own English for what I said and sent it back into the
-    /// meeting, every press, even one nobody spoke in; through the unit my sentences came through
-    /// whole (an ESP32 speaker 10 cm from the mic as me, the MacBook's speakers at 56 %).
     var echoCancel = true
-    /// The real mic to cancel the echo for; nil when it is unknown or virtual (nothing to cancel there).
     private var echoInput: AudioObjectID? {
-        // The plain room mic open: the unit readied after each press made it start again, which
-        // gave the unit back, and every restart churned the system audio tap and the voice output
-        // too, so later presses lost most of what was said and voices didn't reach the meeting.
         guard micTaken?() != true, let d = inputDevice?(), !d.isVirtualMic else { return nil }
         return d.id
     }
@@ -386,23 +417,15 @@ final class SpeakEngine {
     private var finals: [String] = []
     private var volatile = ""
     private var pressStarted = Date()
-    /// The press went to the plain mic: echo cancellation wasn't to be had (打开麦克风 holds the mic
-    /// without it, and lets go of the unit the press would need).
     private var pressPlain = false
-    /// Whether the plain room mic holds the mic (打开麦克风 without echo cancellation).
     var micTaken: (() -> Bool)?
-    /// The share of a stretch the Mac played its meeting through to the mic (`EchoGate.playedShare`).
     var playedShare: ((Date, Date) -> Double)?
-    /// Over this share, what the plain mic heard is the meeting's echo as much as you: Ming sent the
-    /// other side's own words back to them (as the ports drop it, Windows `EchoShare`).
     static let echoShare = 0.5
     private nonisolated(unsafe) var micRecorder: AVAudioFile?
     private nonisolated(unsafe) var micRecordURL: URL?
-    /// This press's audio as 16 kHz mono 16-bit samples for Ming; only touched on `micQueue`.
     private nonisolated(unsafe) var pressSamples: [Int16] = []
     private nonisolated(unsafe) var pressConverter = PCMConverter()
     private nonisolated static let pressFormat = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: 16_000, channels: 1, interleaved: false)!
-    /// Ming takes at most this much of a press (the talk key is meant for a sentence or two).
     private nonisolated static let pressLimit = 16_000 * 60
 
     private let synth = AVSpeechSynthesizer()
@@ -410,12 +433,9 @@ final class SpeakEngine {
     private var player = AVAudioPlayerNode()
     private var outObserver: NSObjectProtocol?
     private var outFormat: AVAudioFormat?
-    /// Where the output was last pointed, to wire a replaced engine the same way.
     private var outDevice: OutputDevice?
     private var outDeviceUID: String?
-    /// The device the latest `speak` call played to.
     private(set) var lastDevice: OutputDevice?
-    /// Debug: also write synthesized speech here.
     var debugOutputURL: URL?
 
     init(settings: AppSettings, voiceMic: VoiceMic) {
@@ -426,9 +446,88 @@ final class SpeakEngine {
 
     // MARK: Hands-free
 
-    /// 不用按键: the mic through echo cancellation the whole time, and every sentence I say is
-    /// interpreted as a press would be (`HandsFreeDetector` says where it starts and ends). Set by the
-    //
+    var handsFree = false {
+        didSet { if handsFree != oldValue { refreshHandsFree() } }
+    }
+    static let handsFreeVoiced = 0.8
+    private var pressHandsFree = false
+    var meetingSaid: ((_ text: String, _ from: Date, _ to: Date) async -> Bool)?
+    private var handsFreeInput: AudioObjectID?
+    private var handsFreeTimer: Timer?
+    private var segments: [(buffers: [AVAudioPCMBuffer], start: Date, end: Date)] = []
+    private nonisolated(unsafe) var detector = HandsFreeDetector()
+    private nonisolated(unsafe) var recent: [AVAudioPCMBuffer] = []
+    private nonisolated(unsafe) var recentSeconds = 0.0
+    private nonisolated(unsafe) var segment: [AVAudioPCMBuffer]?
+    private nonisolated(unsafe) var segmentStart = Date()
+    private nonisolated(unsafe) var dump: FileHandle?
+    func setHandsFreeDump(_ path: String?) {
+        micQueue.sync {
+            try? dump?.close()
+            dump = nil
+            guard let path else { return }
+            FileManager.default.createFile(atPath: path, contents: nil)
+            dump = FileHandle(forWritingAtPath: path)
+        }
+    }
+    private nonisolated static let lookback = 0.8
+
+    func refreshHandsFree() {
+        let want = handsFree && settings.speakEnabled && echoCancel && analyzerFormat != nil ? echoInput : nil
+        if let d = handsFreeInput, want != d || !voiceMic.serves("handsfree", input: d) { stopHandsFree() }
+        if handsFree, handsFreeTimer == nil {
+            handsFreeTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+                MainActor.assumeIsolated { self?.refreshHandsFree() }
+            }
+        } else if !handsFree {
+            handsFreeTimer?.invalidate()
+            handsFreeTimer = nil
+        }
+        guard let d = want, handsFreeInput == nil else { return }
+        handsFreeInput = d
+        voiceMic.advancedDucking = true
+        voiceMic.prepare(input: d) { [weak self] ok in
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    guard self.handsFreeInput == d else {
+                        if self.phase == .idle { self.unitIdle() }
+                        return
+                    }
+                    let queue = self.micQueue
+                    let attached = ok && self.voiceMic.attach("handsfree", input: d) { [weak self] buf in
+                        queue.async { self?.hear(buf) }
+                    }
+                    if !attached { self.handsFreeInput = nil }
+                    debugLog("hands-free: \(attached ? "listening" : "mic not ready, trying again")")
+                }
+            }
+        }
+    }
+
+    private func stopHandsFree() {
+        guard handsFreeInput != nil else { return }
+        handsFreeInput = nil
+        voiceMic.detach("handsfree")
+        micQueue.sync { detector.reset(); segment = nil; recent = []; recentSeconds = 0 }
+        voiceMic.advancedDucking = false
+        if phase == .idle { unitIdle() }
+        debugLog("hands-free: stopped")
+    }
+
+    private nonisolated func hear(_ buf: AVAudioPCMBuffer) {
+        let n = Int(buf.frameLength)
+        guard n > 0, let d = buf.floatChannelData?[0] else { return }
+        let seconds = Double(n) / buf.format.sampleRate
+        dump?.write(Data(bytes: d, count: n * 4))
+        if feeding {
+            segment = nil
+            detector.reset()
+            return
+        }
+        recent.append(buf)
+        recentSeconds += seconds
+        while recentSeconds - Double(rece
 ```
 
 ### Core Architecture Module: `android/core/src/main/kotlin/cicada/AICheck.kt`
@@ -438,30 +537,13 @@ package cicada
 import cicada.Strings.L
 import cicada.Strings.LF
 
-/// What the last look at the AI service found, step by step (AICheck.swift): can this phone reach
-/// it, does it take the key, does the text model answer, does the hear model take audio. A failed
-/// step stops the ones after it, so the settings can say exactly where it broke and offer the one
-/// thing that fixes it. The port has a fourth step the Mac doesn't: it hears through the service.
-///
-/// Most of the time the answer comes from real requests (hearing, notes, translation): every call
-/// reports back here, so a meeting keeps the steps current without any extra request. An explicit
-/// check runs only when the service, model or key changes, at launch, on 重新检查, and when the
-/// network changes after the service was unreachable. Immutable: LingClient swaps in a new one.
 data class AICheck(
     val steps: List<Step> = StepID.values().map { Step(it, State.Untested) },
-    /** When the newest result came in (epoch ms); null before any. */
     val at: Long? = null,
-    /** The newest result came from a real request in a meeting, not from a check. */
     val passive: Boolean = false,
-    /** Where the phone's proxy stands when the service can't be reached: only read, to word the hint. */
     val proxy: ProxyHint? = null,
-    /** OpenRouter only: dollars left (the smaller of the key's limit and the account's credits). */
     val balance: Double? = null,
-    /** A custom service: how long one real sentence took, and whether the model thought first. */
     val translate: Speed? = null,
-    /** A custom service whose notes go to another model or server: how that one answered. Null
-     *  while notes use the translation model (then `steps` say it all). A notes failure doesn't
-     *  stop translation: `failure` and `passed` stay about translation. */
     val notes: Notes? = null,
 ) {
     sealed class Notes {
@@ -477,8 +559,6 @@ data class AICheck(
     }
 
     data class Speed(val seconds: Double, val thinks: Boolean) {
-        /// A sentence that takes this long often misses the 6 s a translation is given
-        /// (Translator.translate) and falls back to Google.
         val slow get() = thinks || seconds >= SLOW_AFTER
         companion object { const val SLOW_AFTER = 3.0 }
     }
@@ -489,19 +569,15 @@ data class AICheck(
 
     sealed class State {
         object Running : State()
-        /** `seconds` of the request that proved it; null when it came with another step's request. */
         data class Ok(val seconds: Double? = null) : State()
-        /** 429: the service is busy but the key works. Counts as passed. */
         object Busy : State()
         data class Fail(val reason: Reason, val code: Int? = null) : State()
         object Skipped : State()
-        /** Nothing has proven it yet. */
         object Untested : State()
     }
 
     data class Step(val id: StepID, val state: State)
 
-    /// A phone has no proxy app port to look for (the Mac's appRunning): only the system's.
     enum class ProxyHint { SystemOn, None }
 
     data class Failure(val step: StepID, val reason: Reason, val code: Int?)
@@ -510,32 +586,24 @@ data class AICheck(
 
     fun with(id: StepID, state: State) = copy(steps = steps.map { if (it.id == id) Step(id, state) else it })
 
-    /// The first step that failed, and why.
     val failure: Failure? get() {
         for (s in steps) { val st = s.state; if (st is State.Fail) return Failure(s.id, st.reason, st.code) }
         return null
     }
 
     val running get() = steps.any { it.state == State.Running } || notes == Notes.Running
-    /** Translation works but the notes' own model or server doesn't (a busy one fixes itself). */
     val notesFailed get() = notes?.reason.let { it != null && it != Reason.Busy }
     val busy get() = steps.any { it.state == State.Busy }
-    /** Every step passed (busy counts; a step nothing has tested yet does not block). */
     val passed get() = at != null && failure == null && !running
     val lowBalance get() = (balance ?: Double.POSITIVE_INFINITY) < LOW_BALANCE
-    /** Text works but every sentence is slow (a thinking model): translations will fall back. */
     val slow get() = textFailure == null && translate?.slow == true
-    /** The failure, unless it is only the hear model's (a custom service's rows show that apart). */
     val textFailure get() = failure?.takeIf { it.step != StepID.Hear }
 
-    /** Something only the user can fix (a busy service fixes itself). */
     val needsUser: Boolean get() {
         val f = failure ?: return lowBalance
         return f.reason != Reason.Busy && f.reason != Reason.ServerError
     }
 
-    /// `step` failed and the ones after it were never reached. `reached`: a reply came back, so the
-    /// steps that request proves before it passed (false when nothing was sent, like a management key).
     fun fail(step: StepID, reason: Reason, code: Int? = null, reached: Boolean = true): AICheck {
         val proves = proves(step)
         var after = false
@@ -544,9 +612,7 @@ data class AICheck(
                 s.id == step -> { after = true; Step(s.id, State.Fail(reason, code)) }
                 after -> Step(s.id, State.Skipped)
                 reached && s.id in proves && !isOk(s.state) -> Step(s.id, State.Ok())
-                // The text step comes before hearing but a hear request says nothing about it.
                 s.id !in proves && s.state == State.Skipped -> Step(s.id, State.Untested)
-                // Nothing was sent: the step a check had started on was never tried.
                 s.state == State.Running -> Step(s.id, State.Untested)
                 else -> s
             }
@@ -554,9 +620,6 @@ data class AICheck(
         return copy(steps = next, proxy = if (reason == Reason.Unreachable) proxy else null)
     }
 
-    /// One request proved `step` and what it rests on (a chat proves the address, the key and the
-    /// text model; heard audio the address, the key and the hear model). Clears what failed before;
-    /// steps that were skipped are open again.
     fun pass(step: StepID, seconds: Double?): AICheck {
         val proves = proves(step)
         val next = steps.map { s ->
@@ -572,7 +635,6 @@ data class AICheck(
 
     // MARK: Words
 
-    /// Why the failed step failed, in one sentence. `model`: the text model; `hearModel`: the hear model.
     fun message(service: String, host: String, model: String, hearModel: String): String? {
         val f = failure ?: return if (busy) LF("%@ 现在很忙，key 没问题。开会时会自动重试。", service) else null
         return when (f.reason) {
@@ -589,10 +651,6 @@ data class AICheck(
         }
     }
 
-    /// What stops listening or the notes until the user changes something (the Mac's
-    /// AIServiceStrip.blocking): (what's wrong, what it stops). Not the network, a busy service or
-    /// a server error: those fix themselves. Said beyond 设置, on the listening notification and the
-    /// live screens. Models by their short name (after the last "/").
     fun blocking(service: String, textModel: String, hearModel: String): Pair<String, String>? {
         val f = failure ?: return null
         val stops = L("修好之前听不了")
@@ -608,15 +666,92 @@ data class AICheck(
         }
     }
 
-    /// Why translations are slow, and what to do (a custom service).
-    /// `googleOff`: 语音和文字只发给你的服务 is on, so a sentence that takes too long isn't handed to Google.
     fun slowLine(googleOff: Boolean = false): String? {
         val t = translate?.takeIf { slow } ?: return null
         val secs = String.format(Strings.locale, "%.1f", t.seconds)
         if (googleOff) return if (t.thinks) LF("这个模型先思考再回答，翻一句要 %@ 秒，超过 6 秒这句就不等它了。在服务端关掉思考，或换一个不思考的模型。", secs)
             else LF("翻一句要 %@ 秒，超过 6 秒这句就不等它了。换一个更小的模型会快一些。", secs)
         return if (t.thinks) LF("这个模型先思考再回答，翻一句要 %@ 秒，超过 6 秒会改用 Google。在服务端关掉思考，或换一个不思考的模型。", secs)
-        else LF("翻一句要 %@ 秒，超过 6 秒会改用 Go
+        else LF("翻一句要 %@ 秒，超过 6 秒会改用 Google。换一个更小的模型会快一些。", secs)
+    }
+
+    fun notesLine(host: String, model: String, sharedKey: Boolean): String? {
+        val n = notes as? Notes.Fail ?: return null
+        return when (n.why) {
+            Reason.InvalidKey, Reason.MgmtKey ->
+                if (sharedKey) LF("%@ 不认上面的 key，给它单独填一个。", host) else LF("%@ 说这个 key 无效，可能没复制全，或已删除。", host)
+            Reason.Unreachable -> LF("这台手机访问不到 %@。", host)
+            Reason.BadAddress -> L("地址要用 https；这台手机和局域网里的服务可以用 http。")
+            Reason.NoCredit -> LF("%@ 账户余额不足。", host)
+            Reason.NoModel -> LF("%@ 上找不到 %@ 这个模型。", host, model)
+            Reason.NoJSON -> L("这个模型没按要求返回 JSON，写不了纪要。换一个通用模型。")
+            Reason.Deaf, Reason.Busy -> null
+            Reason.ServerError -> LF("%@ 暂时出错（HTTP %lld），稍后再试。", host, n.code ?: 0)
+        }
+    }
+
+    fun proxyLine(service: String, host: String): String? {
+        if (failure?.reason != Reason.Unreachable) return null
+        return when (proxy ?: return null) {
+            ProxyHint.SystemOn -> LF("开了代理也连不上：换一个节点，或检查代理软件是否放过 %@。", host)
+            ProxyHint.None -> LF("这台手机没开代理。在国内通常要开代理才能用 %@。", service)
+        }
+    }
+
+    fun balanceLine(service: String): String? {
+        val b = balance ?: return null
+        if (!lowBalance) return null
+        return LF("%@ 余额快用完了（还剩 $%@）", service, String.format(java.util.Locale.US, "%.2f", maxOf(0.0, b)))
+    }
+
+    val summary: String get() {
+        val parts = steps.joinToString(" ") { s ->
+            val v = when (val st = s.state) {
+                State.Running -> "running"
+                is State.Ok -> st.seconds?.let { "ok(${String.format(java.util.Locale.US, "%.1f", it)}s)" } ?: "ok"
+                State.Busy -> "busy"
+                is State.Fail -> "fail(${lower(st.reason.name)}${st.code?.let { " $it" } ?: ""})"
+                State.Skipped -> "skipped"
+                State.Untested -> "untested"
+            }
+            "${lower(s.id.name)}=$v"
+        }
+        return parts + (proxy?.let { " proxy=${lower(it.name)}" } ?: "") +
+            (balance?.let { " balance=${String.format(java.util.Locale.US, "%.2f", it)}" } ?: "") + (if (passive) " passive" else "") +
+            (translate?.let { " translate=${String.format(java.util.Locale.US, "%.1f", it.seconds)}s${if (it.thinks) " thinks" else ""}" } ?: "") +
+            (notes?.let { " notes=$it" } ?: "")
+    }
+
+    companion object {
+        const val LOW_BALANCE = 0.5
+
+        fun isOk(s: State) = s is State.Ok
+
+        fun proves(step: StepID): Set<StepID> = when (step) {
+            StepID.Reach -> setOf(StepID.Reach)
+            StepID.Key -> setOf(StepID.Reach, StepID.Key)
+            StepID.Text -> setOf(StepID.Reach, StepID.Key, StepID.Text)
+            StepID.Hear -> setOf(StepID.Reach, StepID.Key, StepID.Hear)
+        }
+
+        fun lower(name: String) = name.replaceFirstChar { it.lowercaseChar() }
+
+        fun reasonNamed(name: String): Reason? = Reason.values().firstOrNull { lower(it.name).equals(name, ignoreCase = true) }
+
+        fun title(id: StepID, host: String): String = when (id) {
+            StepID.Reach -> LF("连上 %@", host)
+            StepID.Key -> L("key 可以用")
+            StepID.Text -> L("纪要和翻译")
+            StepID.Hear -> L("听对方")
+        }
+
+        fun classify(e: LingException, step: StepID): Failure? = when (e.kind) {
+            LingException.Kind.Network, LingException.Kind.Timeout -> Failure(StepID.Reach, Reason.Unreachable, null)
+            LingException.Kind.InvalidKey -> Failure(StepID.Key, Reason.InvalidKey, null)
+            LingException.Kind.RateLimited -> Failure(step, Reason.Busy, null)
+            LingException.Kind.Http -> when {
+                e.status == 402 -> Failure(StepID.Key, Reason.NoCredit, 402)
+                step == Step
 ```
 
 ### Core Architecture Module: `android/core/src/main/kotlin/cicada/Audio.kt`
@@ -630,19 +765,13 @@ import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-/// Where listening gets its sound: 16 kHz mono Int16, pushed from any thread. On Android the
-/// playback capture or the microphone; in tests, the CLI and the sample meeting, a file.
 interface AudioSource {
-    /// Set before start(); called on the source's own thread.
     var onSamples: ((ShortArray) -> Unit)?
-    /// Called once when the source can't go on: null when a file finished, else why.
     var onEnded: ((String?) -> Unit)?
     fun start()
     fun stop()
 }
 
-/// Debug (the Mac's silentListen): a meeting with no audio at all, its lines given by
-/// ListenEngine.debugHeard, to try what follows a finished sentence without playing anything.
 class SilentAudioSource : AudioSource {
     override var onSamples: ((ShortArray) -> Unit)? = null
     override var onEnded: ((String?) -> Unit)? = null
@@ -650,7 +779,6 @@ class SilentAudioSource : AudioSource {
     override fun stop() {}
 }
 
-/// Plays 16 kHz samples into listening, in real time or as fast as it can (`speed` 0).
 class PcmAudioSource(private val load: () -> ShortArray, private val speed: Double = 1.0) : AudioSource {
     override var onSamples: ((ShortArray) -> Unit)? = null
     override var onEnded: ((String?) -> Unit)? = null
@@ -664,7 +792,7 @@ class PcmAudioSource(private val load: () -> ShortArray, private val speed: Doub
             val pcm = try { load() } catch (e: Exception) {
                 Log.d("file source: unreadable ${e.javaClass.simpleName}"); onEnded?.invoke("unreadable"); return@Thread
             }
-            val chunk = Segmenter.RATE / 10 // 100 ms, like a capture callback
+            val chunk = Segmenter.RATE / 10
             val started = System.nanoTime()
             var i = 0
             while (i < pcm.size && !stopped) {
@@ -676,7 +804,6 @@ class PcmAudioSource(private val load: () -> ShortArray, private val speed: Doub
                 }
                 i += chunk
             }
-            // A second of silence so the last sentence's pause is heard.
             onSamples?.invoke(ShortArray(Segmenter.RATE))
             onEnded?.invoke(null)
         }, "PcmAudioSource").apply { isDaemon = true }.start()
@@ -685,7 +812,6 @@ class PcmAudioSource(private val load: () -> ShortArray, private val speed: Doub
     override fun stop() { stopped = true }
 }
 
-/// One stretch of speech as sent to Ming: the bytes and their media type.
 class Clip(val bytes: ByteArray, val type: String) {
     companion object { fun wav(pcm: ShortArray) = Clip(Wav.bytes(pcm), "audio/wav") }
 }
@@ -700,7 +826,6 @@ object Wav {
         return b.array()
     }
 
-    /// A PCM16 WAV of any rate and channel count, as 16 kHz mono.
     fun read(input: InputStream): ShortArray {
         val all = input.use { it.readBytes() }
         val b = ByteBuffer.wrap(all).order(ByteOrder.LITTLE_ENDIAN)
@@ -735,7 +860,6 @@ object Wav {
         throw IllegalArgumentException("no data chunk")
     }
 
-    /// Box average then pick: plenty for speech going to a recognizer.
     fun resample(mono: DoubleArray, rate: Int): ShortArray {
         fun clamp(x: Double) = x.coerceIn(Short.MIN_VALUE.toDouble(), Short.MAX_VALUE.toDouble()).toInt().toShort()
         if (rate == Segmenter.RATE) return ShortArray(mono.size) { clamp(mono[it]) }
@@ -764,17 +888,11 @@ object Wav {
 ```
 package cicada
 
-/// A word the AI service said speech recognition got wrong in a finished line ("莫拉" → "Morpho"),
-/// field for field the Mac's LineFix. The line keeps what was heard (`src`) and carries its fixes,
-/// so a record moves between the platforms unchanged.
 data class LineFix(
     var from: String,
     var to: String,
-    /// Waiting for the user (a name sound can't check): not applied until confirmed.
     var ask: Boolean? = null,
-    /// The user said no (改回 or 不对): kept so the same line isn't fixed that way again.
     var off: Boolean? = null,
-    /// The user's own: said 对, or wrote it (改这句…). A later pass never drops or overrides it.
     var user: Boolean? = null,
 ) {
     val applied: Boolean get() = ask != true && off != true
@@ -786,11 +904,6 @@ data class LineFix(
     }
 }
 
-/// 改正听错的词 (the Mac's Correction.swift): which of the service's proposed fixes to take, and
-/// the line as shown once they are in. The service's own confidence isn't enough: in a 21-minute
-/// test it rated "快销 → 区块" and "苍蝇 → 方向" above 0.85. So a Chinese word may only be swapped
-/// for one that sounds alike (pinyin), a Latin word only for a near spelling, and a new name only
-/// once the user says so.
 object Correction {
     data class Edit(val from: String, val to: String, val confidence: Double)
 
@@ -800,43 +913,31 @@ object Correction {
     const val SPELLING_AT = 0.8
     const val ASK_AT = 0.8
 
-    /// Toneless lowercase pinyin of one character ("" when it has none). The app sets the phone's
-    /// ICU transform ("Han-Latin; Latin-ASCII"), the counterpart of the Mac's system transform;
-    /// the tests and the CLI set a table generated from the same transform. Unset: nothing sounds alike.
     @Volatile var pinyinOf: (Char) -> String = { "" }
 
     private fun word(c: Char) = c.code < 128 && c.isLetterOrDigit()
 
-    /// The part an edit changes, as a word: "解除质压" → "解除质押" is "质压" → "质押" (at least two
-    /// characters, so one refusal doesn't block every 压 → 押), and a Latin word stays whole
-    /// ("Un450P三" → "Uniswap V3", not "450P三" → "iswap V3").
     fun core(from: String, to: String): Pair<String, String> {
         val a = from; val b = to
         var i = 0
         while (i < minOf(a.length, b.length) && a[i] == b[i]) i++
         var j = 0
         while (j < minOf(a.length, b.length) - i && a[a.length - 1 - j] == b[b.length - 1 - j]) j++
-        // Only a change that starts or ends inside a Latin word takes the rest of the word.
         if ((i < a.length && word(a[i])) || (i < b.length && word(b[i]))) { while (i > 0 && word(a[i - 1])) i-- }
         if ((a.length - j - 1 >= 0 && word(a[a.length - j - 1])) || (b.length - j - 1 >= 0 && word(b[b.length - j - 1]))) {
             while (j > 0 && word(a[a.length - j])) j--
         }
-        // Two characters at least, taken from the Chinese side: "FFT制押" → "FFT质押" is "制押" → "质押".
         while (a.length - j - i < 2 || b.length - j - i < 2) {
             if (j > 0 && !word(a[a.length - j])) j-- else if (i > 0 && !word(a[i - 1])) i-- else break
         }
         return a.substring(i, maxOf(i, a.length - j)) to b.substring(i, maxOf(i, b.length - j))
     }
 
-    /// A fix as the UI names it (听成 X → Y, 已改回 X): the changed words, or the whole fix when
-    /// it only adds or drops words ("in" → "in now", whose changed part alone would be "" → "now").
     fun label(f: LineFix): Pair<String, String> {
         val c = core(f.from, f.to)
         return if (c.first.isEmpty() || c.second.isEmpty()) f.from to f.to else c
     }
 
-    /// `known`: the user confirmed this heard form for this word (the word list). `rejected`: they
-    /// said no to it in this meeting.
     fun decide(e: Edit, known: (String, String) -> Boolean, rejected: (String, String) -> Boolean): Verdict {
         val (cf, ct) = core(e.from, e.to)
         if (cf.isEmpty() || ct.isEmpty() || cf.lowercase() == ct.lowercase() || rejected(e.from, e.to) || rejected(cf, ct)) return Verdict.Drop
@@ -846,18 +947,12 @@ object Correction {
         if (!latinFrom && !latinTo && han(cf) && han(ct) && soundsAlike(cf, ct)) return Verdict.Apply
         if (latinFrom && latinTo && cf.all { it.code < 128 } && ct.all { it.code < 128 } && e.confidence >= SPELLING_AT &&
             distance(cf.lowercase(), ct.lowercase()) <= 2) return Verdict.Apply
-        // A new name (Chinese heard as a Latin name, or a respelled one): sound can't check it. A
-        // name has a capital or a digit; "X平台 → X platform" is a translation, and one 对 to it
-        // taught the word list 平台 → platform, which then rewrote every 平台 in the meeting.
         if (latinTo && e.confidence >= ASK_AT && nameShaped(ct)) return Verdict.Ask
         return Verdict.Drop
     }
 
-    /// Latin text that could be a name: a capital or a digit in it (Morpho, GPT4o), not "platform".
     fun nameShaped(s: String): Boolean = s.any { it.code < 128 && (it.isUpperCase() || it.isDigit()) }
 
-    /// A Chinese word "fixed" into a plain English one (平台 → platform): a translation, not a
-    /// misheard name.
     fun translation(heard: String, word: String): Boolean =
         han(heard) && word.any { it.code < 128 && it.isLetter() } && word.all { it.code < 128 } && !nameShaped(word)
 
@@ -871,8 +966,6 @@ object Correction {
         return "" to syllable
     }
 
-    /// Same number of syllables, and on average three quarters alike: a syllable counts whole when
-    /// equal, half when its initial or its final matches (质/追, 销/照). 苍蝇/方向 is a quarter.
     fun soundsAlike(a: String, b: String): Boolean {
         val x = pinyin(a); val y = pinyin(b)
         if (x.size != y.size || x.isEmpty() || x.any { it.isEmpty() } || y.any { it.isEmpty() }) return false
@@ -901,11 +994,7 @@ object Correction {
         return row[b.length]
     }
 
-    /// The service's reply to a sentence sent with fixes asked for:
-    /// {"translation": "…", "fixes": [{"from", "to", "confidence"}]}. Null when it isn't that shape.
-    /// Fixes whose words aren't in the subtitle are dropped: the service sometimes quotes them rephrased.
     fun parse(reply: String, subtitle: String): Pair<String, List<Edit>>? {
-        // Asked for JSON in the prompt only: take the outermost {…}, fenced or not.
         val open = reply.indexOf('{'); val close = reply.lastIndexOf('}')
         if (open < 0 || close <= open) return null
         val o = Json.parseObject(reply.substring(open, close + 1)) ?: return null
@@ -920,9 +1009,6 @@ object Correction {
         return translation.trim() to edits
     }
 
-    /// What a line's fixes become after the service answered for it again (a joined line): the
-    /// user's decisions stay (said no, said yes, wrote it), and of the rest only what is proposed
-    /// again. So a pass that no longer proposes a fix takes it back.
     fun merge(old: List<LineFix>, new: List<LineFix>): List<LineFix> {
         val kept = old.filter { it.off == true || it.user == true }
         val fresh = new.filter { n ->
@@ -934,14 +1020,85 @@ object Correction {
 
     data class UserEdit(val fix: LineFix, val heard: String, val swap: Boolean)
 
-    /// 改这句…: the user rewrote the line as shown. What changed, as a fix on top of the others: the
-    /// changed span grown to whole tokens (a Latin word, or one CJK character), and further, a token
-    /// at a time, until it holds a letter and is the only such span in the line. An added word
-    /// ("lock that in." → "lock that in now.") is then "in" → "in now" on this line, never "." on
-    /// every line. `swap` is whether words were replaced (not only added or dropped): only a swap
-    /// may go to the rest of the meeting and teach the word list. `heard` is the words in `src`
-    /// when they are there, else the heard words of the fix the user corrected again.
-    fun userEdit(shown: String,
+    fun userEdit(shown: String, edited: String, src: String, fixes: List<LineFix>): UserEdit? {
+        val new = edited.trim()
+        if (new.isEmpty() || new == shown) return null
+        val a = shown.codePoints().toArray(); val b = new.codePoints().toArray()
+        fun str(x: IntArray, from: Int, to: Int) = String(x, from, to - from)
+        var p = 0
+        while (p < minOf(a.size, b.size) && a[p] == b[p]) p++
+        var q = 0
+        while (q < minOf(a.size, b.size) - p && a[a.size - 1 - q] == b[b.size - 1 - q]) q++
+        val swap = a.size - p - q > 0 && b.size - p - q > 0
+        fun latin(c: Int) = c < 128 && Character.isLetterOrDigit(c)
+        val tokens = mutableListOf<IntRange>()
+        var k = 0
+        while (k < a.size) {
+            var e = k + 1
+            if (latin(a[k])) while (e < a.size && latin(a[e])) e++
+            tokens.add(k until e)
+            k = e
+        }
+        var start = p; var end = a.size - q
+        tokens.firstOrNull { start in it }?.let { start = it.first }
+        if (end > start) tokens.firstOrNull { end - 1 in it }?.let { end = it.last + 1 }
+        fun span() = str(a, start, end)
+        fun count(x: String): Int {
+            if (x.isEmpty()) return 0
+            var n = 0; var at = shown.indexOf(x)
+            while (at >= 0) { n++; at = shown.indexOf(x, at + x.length) }
+            return n
+        }
+        fun replacement() = str(b, start, b.size - (a.size - end))
+        while (span().codePoints().noneMatch { Character.isLetterOrDigit(it) } || count(span()) != 1 || replacement().isEmpty()) {
+            val before = tokens.lastOrNull { it.last + 1 <= start }
+            val after = tokens.firstOrNull { it.first >= end }
+            if (before != null) start = before.first else if (after != null) end = after.last + 1 else break
+        }
+        val from = span()
+        val to = replacement()
+        if (from.isEmpty() || from == to) return null
+        var heard = from
+        if (!src.contains(from)) fixes.firstOrNull { it.applied && from.contains(it.to) }?.let { heard = core(it.from, it.to).first }
+        return UserEdit(LineFix(from, to, user = true), heard, swap)
+    }
+
+    class Applied(val text: String, val marks: List<IntRange>)
+
+    fun word(s: String, text: String): Int? {
+        if (s.isEmpty()) return null
+        var from = 0
+        while (from < text.length) {
+            val at = text.indexOf(s, from)
+            if (at < 0) return null
+            val end = at + s.length
+            val before = at > 0 && word(text[at - 1])
+            val after = end < text.length && word(text[end])
+            if (!(word(s.first()) && before) && !(word(s.last()) && after)) return at
+            from = at + 1
+        }
+        return null
+    }
+
+    fun apply(fixes: List<LineFix>, src: String): Applied {
+        var text = src
+        val spans = mutableListOf<Pair<String, Int>>()
+        val ordered = fixes.filter { it.user != true } + fixes.filter { it.user == true }
+        for (f in ordered) {
+            if (!f.applied || f.from.isEmpty()) continue
+            val start = word(f.from, text) ?: text.indexOf(f.from)
+            if (start < 0) continue
+            val delta = f.to.length - f.from.length
+            for (k in spans.indices) if (spans[k].second > start) spans[k] = spans[k].first to spans[k].second + delta
+            text = text.substring(0, start) + f.to + text.substring(start + f.from.length)
+            spans.add(f.to to start)
+        }
+        val marks = spans.filter { (w, o) -> o + w.length <= text.length && w.isNotEmpty() }
+            .map { (w, o) -> o until o + w.length }.sortedBy { it.first }
+        return Applied(text, marks)
+    }
+}
+
 ```
 
 ### Core Architecture Module: `android/core/src/main/kotlin/cicada/Ed25519.kt`
@@ -951,15 +1108,8 @@ package cicada
 import java.math.BigInteger
 import java.security.MessageDigest
 
-/// Ed25519 signing (RFC 8032), for the share service's device key (ShareClient). Android has it
-/// built in only from Android 13 (API 33) and the app runs from Android 10, so this is the RFC's
-/// reference algorithm on BigInteger, with the platform's SHA-512: slow by crypto standards (tens
-/// of milliseconds a signature), which is nothing for one request. Signing only; the server
-/// verifies. Tested against RFC 8032's vectors and the JDK's own Ed25519 (cli Tests).
-/// Not constant-time: the key only names this phone to the share service (rate limits and owning
-/// its links), and nothing else on the phone can time the signing.
 object Ed25519 {
-    private val TWO = BigInteger.valueOf(2) // BigInteger.TWO is Android 13+
+    private val TWO = BigInteger.valueOf(2)
     private val P = BigInteger.ONE.shiftLeft(255).subtract(BigInteger.valueOf(19))
     private val Q = BigInteger.ONE.shiftLeft(252).add(BigInteger("27742317777372353535851937790883648493"))
     private val D = BigInteger.valueOf(-121665).multiply(inv(BigInteger.valueOf(121666))).mod(P)
@@ -978,10 +1128,9 @@ object Ed25519 {
         val x2 = yy.subtract(BigInteger.ONE).multiply(inv(D.multiply(yy).add(BigInteger.ONE))).mod(P)
         var x = x2.modPow(P.add(BigInteger.valueOf(3)).shiftRight(3), P)
         if (x.multiply(x).subtract(x2).mod(P).signum() != 0) x = x.multiply(SQRT_M1).mod(P)
-        return if (x.testBit(0)) P.subtract(x) else x // the base point's x is even
+        return if (x.testBit(0)) P.subtract(x) else x
     }
 
-    // Extended coordinates (X, Y, Z, T), x = X/Z, y = Y/Z, xy = T/Z.
     private fun add(a: Array<BigInteger>, b: Array<BigInteger>): Array<BigInteger> {
         val pa = a[1].subtract(a[0]).multiply(b[1].subtract(b[0])).mod(P)
         val pb = a[1].add(a[0]).multiply(b[1].add(b[0])).mod(P)
@@ -1031,10 +1180,8 @@ object Ed25519 {
         return a to h.copyOfRange(32, 64)
     }
 
-    /// The 32-byte public key of a 32-byte private seed.
     fun publicKey(seed: ByteArray): ByteArray = compress(mul(expand(seed).first, G))
 
-    /// A 64-byte signature of `message`.
     fun sign(seed: ByteArray, message: ByteArray, publicKey: ByteArray = publicKey(seed)): ByteArray {
         val (a, prefix) = expand(seed)
         val r = number(sha512(prefix, message)).mod(Q)
@@ -1058,17 +1205,11 @@ import java.time.format.FormatStyle
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
-/// What the transcript shows for the other side's lines (the Mac's SpeakerLabels, SpeakerID.swift).
-/// A voice gets a number only once it has `SHOWN_AFTER` substantive lines, and only when at least
-/// two voices have, so a one-to-one call stays 对方. Numbers follow the order voices got there.
-/// The voices come from SpeakerTagger (Speakers.kt) or records made on another platform.
 object SpeakerLabels {
     const val SHOWN_AFTER = 5
 
-    /// Speaker numbers on (设置 › 说话人识别), kept in step by the app.
     @Volatile var voices = true
 
-    /// Long enough to say whose voice it is: three words, or four characters of CJK.
     fun substantive(text: String): Boolean {
         val words = text.split(Regex("\\s+")).filter { w -> w.any { it.isLetter() } }
         if (words.size >= 3) return true
@@ -1077,7 +1218,6 @@ object SpeakerLabels {
         }.count() >= 4
     }
 
-    /// Voice id → 1-based speaker number, for the voices on show.
     fun voiceNumbers(lines: List<TranscriptLine>): Map<Int, Int> {
         val count = HashMap<Int, Int>(); val reached = HashMap<Int, Int>()
         lines.forEachIndexed { i, l ->
@@ -1091,7 +1231,6 @@ object SpeakerLabels {
         return shown.mapIndexed { i, v -> v to i + 1 }.toMap()
     }
 
-    /// Line id → 1-based speaker number; lines without one show as 对方.
     fun numbers(lines: List<TranscriptLine>): Map<String, Int> {
         if (!voices) return emptyMap()
         val number = voiceNumbers(lines)
@@ -1100,7 +1239,6 @@ object SpeakerLabels {
         return out
     }
 
-    /// Speaker number → name: the user's, else Ling's guess (unless the user turned it down).
     fun names(s: Session): Map<Int, String> {
         if (s.voiceNames == null && s.voiceGuesses == null) return emptyMap()
         val out = HashMap<Int, String>()
@@ -1112,20 +1250,17 @@ object SpeakerLabels {
         return out
     }
 
-    /// Speaker number → its voice id (to store a name under the voice).
     fun voiceOf(lines: List<TranscriptLine>, number: Int): Int? = voiceNumbers(lines).entries.firstOrNull { it.value == number }?.key
 
     fun label(number: Int, names: Map<Int, String>): String = names[number] ?: Strings.LF("说话人 %lld", number)
 
-    /// The notes with names: Ling wrote "说话人 6" before anyone named them (SpeakerLabels.named on
-    /// the Mac). A copy; the record keeps what Ling wrote.
     fun named(notes: MeetingNotes, names: Map<Int, String>): MeetingNotes {
         val n = MeetingNotes.from(notes.toJson())
         if (names.isEmpty()) return n
         fun swap(text: String): String {
             if (!text.contains("说话人") && !text.contains("Speaker")) return text
             var out = text
-            for ((k, name) in names.entries.sortedByDescending { it.key }) // 说话人 12 before 说话人 1
+            for ((k, name) in names.entries.sortedByDescending { it.key })
                 for (form in listOf("说话人 $k", "说话人$k", "Speaker $k")) out = out.replace(form, name)
             return out
         }
@@ -1135,12 +1270,8 @@ object SpeakerLabels {
         return n
     }
 
-    /// Whether lines say who spoke. An imported file has no "other side" to call 对方: its lines
-    /// are named only once its voices are told apart.
     fun saysWho(s: Session, numbers: Map<String, Int>): Boolean = s.sourceFile == null || numbers.isNotEmpty()
 
-    /// Who said a line: 你 · 同传 (said with 我说, so the other side heard its translation), a
-    /// speaker's name or number, else 对方 (未识别 once others have numbers).
     fun speakerName(l: TranscriptLine, numbers: Map<String, Int>, names: Map<Int, String>): String {
         if (l.speaker == "me") return Strings.L("你 · 同传")
         numbers[l.id]?.let { return label(it, names) }
@@ -1148,8 +1279,6 @@ object SpeakerLabels {
     }
 }
 
-/// Exports, as the Mac writes them (TranscriptExport, SessionStore.swift): Markdown, SRT subtitles
-/// and a Word document. Plain JVM, so the CLI tests them.
 object TranscriptExport {
     fun header(s: Session): String {
         val mins = (s.durationSeconds / 60).toInt()
@@ -1200,7 +1329,6 @@ object TranscriptExport {
         s.lines.forEachIndexed { i, l ->
             val next = if (i + 1 < s.lines.size) s.lines[i + 1].t else l.t + 4
             val end = maxOf(l.t + 1, minOf(next, l.t + 8))
-            // Your own lines (我说) say so, as the record does.
             val tag = if (l.speaker == "me") "[${Strings.L("同传")}] " else ""
             b.append("${i + 1}\n${ts(l.t)} --> ${ts(end)}\n$tag${l.shown}\n")
             l.dst?.takeIf { it != l.shown && it.isNotEmpty() }?.let { b.append("$it\n") }
@@ -1209,8 +1337,6 @@ object TranscriptExport {
         return b.toString()
     }
 
-    /// A .docx with the Mac's layout: title, header, notes, then the transcript. Written as
-    /// WordprocessingML by hand (a zip of three XML files): no library.
     fun docx(s: Session): ByteArray {
         val body = StringBuilder()
         fun add(text: String, size: Double, bold: Boolean = false, color: String = "000000", after: Double = 4.0) {
@@ -1236,7 +1362,26 @@ object TranscriptExport {
                 add("", 6.0, after = 4.0)
             }
             if (n.conclusions.isNotEmpty()) { add(Strings.L("结论"), 12.0, bold = true, after = 3.0); for (c in n.conclusions) add("• ${c.text}", 11.0, after = 2.0) }
-            if (n.todos.isNotEmpty()) { add(Strings.L("待办"), 12.0, bold = true, after = 3.0); for (t in n.todos) add("☐ ${t.withOwner}", 11.0, af
+            if (n.todos.isNotEmpty()) { add(Strings.L("待办"), 12.0, bold = true, after = 3.0); for (t in n.todos) add("☐ ${t.withOwner}", 11.0, after = 2.0) }
+            add(Strings.L("文字记录"), 15.0, bold = true, after = 6.0)
+        }
+        val numbers = SpeakerLabels.numbers(s.lines); val names = SpeakerLabels.names(s)
+        for (l in s.lines) {
+            add("[${Languages.clock(l.t)}]" + if (SpeakerLabels.saysWho(s, numbers)) " ${SpeakerLabels.speakerName(l, numbers, names)}" else "", 9.0, bold = true, color = "555555", after = 2.0)
+            add(l.shown, 11.0, after = 2.0)
+            l.dst?.takeIf { it != l.shown && it.isNotEmpty() }?.let { add(it, 11.0, color = "4D4D4D", after = 10.0) }
+        }
+        val doc = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>" +
+            "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body>$body" +
+            "<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1440\" w:right=\"1440\" w:bottom=\"1440\" w:left=\"1440\"/></w:sectPr></w:body></w:document>"
+        val types = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>" +
+            "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">" +
+            "<Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>" +
+            "<Default Extension=\"xml\" ContentType=\"application/xml\"/>" +
+            "<Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+        val rels = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>" +
+            "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">" +
+            "<Relationship Id=\"rId1\" Type=\"http://sche
 ```
 
 ### Core Architecture Module: `android/core/src/main/kotlin/cicada/FolderExport.kt`
@@ -1249,25 +1394,16 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/// 存到文件夹: the file a settled meeting becomes (docs/folder-export.md, the Mac's
-/// FolderExport.swift). The name and frontmatter are a contract with the Mac and the other ports
-/// (Tests/fixtures/folder-export); the body is 导出 Markdown's. The app writes it through SAF.
 object FolderExportFormat {
-    /// The record's own name: what the user called it, else the notes' title, else the imported
-    /// file's name. Never displayTitle, which is localized and carries a date.
     fun name(s: Session): String {
         if (s.renamed ?: !s.title.startsWith("会议 ")) return s.title
         s.notes?.title?.takeIf { it.isNotEmpty() }?.let { return it }
-        // Swift's deletingPathExtension: ".hidden" keeps its name.
         s.sourceFile?.let { f -> val dot = f.lastIndexOf('.'); return if (dot > 0) f.substring(0, dot) else f }
         return ""
     }
 
     private val banned = "/\\:*?\"<>|#^[]".codePoints().toArray().toSet()
 
-    /// A name every system accepts and a vault can link to: no path, wildcard or link characters,
-    /// at most 120 UTF-8 bytes (vaults sync between systems, so the union of their rules). By code
-    /// point, so an emoji is never cut in half.
     fun safeName(name: String): String {
         val spaced = StringBuilder()
         name.codePoints().forEach { cp -> if (cp in banned || cp < 0x20) spaced.append(' ') else spaced.appendCodePoint(cp) }
@@ -1293,7 +1429,6 @@ object FolderExportFormat {
         return if (safe.isEmpty()) date else "$date $safe"
     }
 
-    /// `stem.md`, or `stem 2.md`, `stem 3.md`… when a name is taken.
     fun fileName(stem: String, taken: (String) -> Boolean): String {
         var n = 1
         while (true) {
@@ -1303,8 +1438,6 @@ object FolderExportFormat {
         }
     }
 
-    /// A JSON-style double-quoted string, which YAML reads as is. Not Json.write's: that escapes "/"
-    /// as the Mac's JSONEncoder does, and the frontmatter keeps it.
     fun quote(s: String): String {
         val b = StringBuilder("\"")
         s.codePoints().forEach { cp ->
@@ -1352,9 +1485,6 @@ object FolderExportFormat {
         DateTimeFormatter.ofPattern(pattern, Locale.ROOT).withZone(zone).format(at)
 }
 
-/// What 存到文件夹 wrote, next to the records (FolderExport.json, as on the Mac): the folder (here a
-/// SAF tree URI), each record's file name, and the records still to write. `uris` is Android's own:
-/// each file's document URI, a hint only (a path-based provider changes it on rename).
 class FolderExportIndex(
     var folder: String = "",
     val files: MutableMap<String, String> = mutableMapOf(),
@@ -1400,13 +1530,6 @@ package cicada
 
 import java.math.BigDecimal
 
-/// A small JSON reader and writer, so the engines need neither org.json (Android only, unsorted)
-/// nor a library. Values are Map<String, Any?> (insertion-ordered), List<Any?>, String, Long,
-/// Double, Boolean and null.
-///
-/// `write(pretty = true)` produces what the Mac's JSONEncoder writes with [.prettyPrinted,
-/// .sortedKeys], byte for byte: `"key" : value`, two-space indent, `[\n\n  ]` for an empty array,
-/// `\/` for a slash, shortest doubles with no ".0", so a record read and written back is unchanged.
 object Json {
     class ParseException(message: String) : Exception(message)
 
@@ -1515,8 +1638,6 @@ object Json {
         }
     }
 
-    /// `slashes = false` writes "/" as it is, like JSONEncoder's .withoutEscapingSlashes (the share
-    /// document, ShareProjection.swift).
     fun write(value: Any?, pretty: Boolean = true, slashes: Boolean = true): String {
         val b = StringBuilder()
         emit(b, value, pretty, 0, slashes)
@@ -1532,7 +1653,6 @@ object Json {
             is Double -> b.append(number(v))
             is Float -> b.append(number(v.toDouble()))
             is Map<*, *> -> {
-                // Sorted like Swift's .sortedKeys; nulls are left out, as Swift leaves out nil optionals.
                 val entries = v.entries.filter { it.value != null }.sortedBy { it.key as String }
                 if (entries.isEmpty()) { b.append(if (pretty) "{\n\n" + "  ".repeat(depth) + "}" else "{}"); return }
                 b.append('{')
@@ -1561,8 +1681,6 @@ object Json {
         }
     }
 
-    /// Shortest round-trip digits, as Swift prints a Double: "2" not "2.0", no exponent for the
-    /// values records hold.
     fun number(d: Double): String {
         if (d.isNaN() || d.isInfinite()) return "0"
         if (d == Math.rint(d) && Math.abs(d) < 1e15) return d.toLong().toString()
@@ -1589,8 +1707,6 @@ object Json {
     }
 }
 
-// Lenient accessors for decoded JSON.
-
 @Suppress("UNCHECKED_CAST")
 fun Any?.obj(): Map<String, Any?>? = this as? Map<String, Any?>
 fun Any?.arr(): List<Any?> = this as? List<Any?> ?: emptyList()
@@ -1616,8 +1732,6 @@ import java.net.SocketTimeoutException
 import java.net.URL
 import java.util.Base64
 
-/// Turns the key into bytes on disk and back. Android wraps it with a Keystore key (this app
-/// only); the plain one is for the CLI and tests.
 interface KeyProtector {
     val tag: String
     fun protect(data: ByteArray): ByteArray
@@ -1630,10 +1744,6 @@ object PlainProtector : KeyProtector {
     override fun unprotect(data: ByteArray) = data
 }
 
-/// The user's AI keys, one file per service in the app's private folder (`ling-api-key`,
-/// `ai-key-<service>`, as on the Mac): never in settings, logs or exports. `service` says which
-/// one is in use; switching services keeps the others' keys. On Android each file holds
-/// "keystore:" + base64 of the Keystore-sealed bytes. `file` pins one file (the CLI reads the Mac's).
 class AIKey(private val protector: KeyProtector, private val file: File? = null, var service: () -> String = { "ling" }) {
     val path: File get() = file ?: Paths.keyFile(service())
     private val cache = HashMap<String, String?>()
@@ -1679,14 +1789,11 @@ class AIKey(private val protector: KeyProtector, private val file: File? = null,
         cache[p.path] = null
     }
 
-    /// Reads the files again (a dev build's key pushed in with adb).
     @Synchronized fun reload() { cache.clear() }
 
-    /// Another key file in the same store, sealed the same way (the custom service's notes key).
     fun sibling(service: String) = AIKey(protector, service = { service })
 
     companion object {
-        /// "sk-••••••••••••3f9a" for display.
         fun masked(key: String) = if (key.length <= 8) "sk-…" else key.take(3) + "•".repeat(12) + key.takeLast(4)
     }
 }
@@ -1695,31 +1802,21 @@ enum class Priority { Speak, Translate, Notes }
 
 enum class KeyState { None, Unchecked, Checking, Ok, Invalid, Unreachable }
 
-/// 继续 on the key step with a key already saved (the guide opened again from 设置): an empty field,
-/// or the saved key again, keeps it, unless it was found invalid. Onboarding opens past the key step
-/// on the same condition.
 fun keepsSavedKey(typed: String, saved: String?, state: KeyState) =
     saved != null && state != KeyState.Invalid && (typed.isEmpty() || typed == saved)
 
-/// `retryAfter`: seconds the service asked us to wait (a 429's Retry-After), when it said.
 class LingException(val kind: Kind, val status: Int = 0, val retryAfter: Double? = null) : Exception(if (kind == Kind.Http) "http$status" else kind.name) {
     enum class Kind { NoKey, InvalidKey, RateLimited, Hijacked, Timeout, Http, Network, Parse }
 }
 
-/// Time for LingClient's start gate, in ms; tests hand in one that moves on by itself.
 open class GateClock {
     open fun now(): Long = System.currentTimeMillis()
-    /// Waits on `lock` (held) for `ms`, or until notified; 0 is until notified.
     open fun wait(lock: Object, ms: Long) = lock.wait(ms)
 }
 
-/// How requests leave the app: HttpURLConnection, or a fake in tests.
 interface Transport {
-    /// `retryAfter`: the Retry-After header, as sent.
     class Response(val status: Int, val body: String, val retryAfter: String? = null)
-    /// A reply read as it arrives (speech): its type and the open body, which the caller closes.
     class Stream(val status: Int, val contentType: String, val body: InputStream)
-    /// Throws SocketTimeoutException on a timeout and IOException when the network fails.
     fun send(url: String, method: String, body: String?, headers: Map<String, String>, timeoutMs: Int): Response
     fun stream(url: String, body: String, headers: Map<String, String>, timeoutMs: Int): Stream =
         send(url, "POST", body, headers, timeoutMs).let { Stream(it.status, "application/json", it.body.byteInputStream()) }
@@ -1761,54 +1858,98 @@ object UrlTransport : Transport {
     }
 }
 
-/// One instance for the app, for whichever AI service the settings name (`config`, read on every
-/// call). Request *starts* go through one gate in priority order: Ling allows about 2 a second
-/// across every model (≥ 0.6 s apart, overlapping is fine), the aggregators far more. Ling's
-/// gateway shapes every call (see Ling.swift): thinking is always disabled, and the content goes in
-/// the system message with a fixed user instruction, because a question-like user message gets a
-/// search essay back; such replies are dropped. The other services get the same messages.
-/// Calls block: run them off the main thread.
 class LingClient(
     private val key: AIKey,
     private val transport: Transport = UrlTransport,
     val config: () -> AIConfig = { Providers.configFrom(AppSettings()) },
     private val clock: GateClock = GateClock(),
-    /** The custom service's notes server's own key (另一个服务): `ai-key-custom-notes`, as on the Mac. */
     private val notesKeys: AIKey = key.sibling(NOTES_KEY),
 ) {
     companion object {
-        /// The key file of the custom service's notes server.
         const val NOTES_KEY = "custom-notes"
         val BASE = Providers.LING.base!!
         val DEFAULT_MODEL = Providers.LING.textModels[0].id
         val AUDIO_MODEL = Providers.LING.hearModels[0].id
 
-        /// A chat reply's text holds a JSON object (a fence or a sentence around it is fine).
         fun answersJSON(text: String?): Boolean {
             if (text == null) return false
             val a = text.indexOf('{'); val z = text.lastIndexOf('}')
             return a in 0 until z && Json.parseObject(text.substring(a, z + 1)) != null
         }
 
-        /// Seconds before each retry of a 429 (Ling.swift › retryWaits). Notes retry a few times; the
-        /// rest fail fast so the caller can fall back, except heard audio. A meeting's: there a lost
-        /// reply loses the words, and Ling's 429s came in runs of up to ~10 s (two in a row lost a line
-        /// with one retry, about 2 a minute in 2026-11 testing), so it keeps at it for about 15 s. What
-        /// the user says (Speak) retries once: late is worse than a short "try again". `patient`
-        /// (the final notes) keeps at it for about a minute: a model limited upstream (OpenRouter's
-        /// Ling 3.1 by DeepInfra, 2026-11) came back after ~15 s, and a meeting left without its
-        /// notes is worse than notes a little late.
         fun retryWaits(priority: Priority, audio: Boolean = false, patient: Boolean = false): List<Double> = when {
             priority == Priority.Notes -> if (patient) listOf(1.0, 2.0, 4.0, 8.0, 16.0, 30.0) else listOf(1.0, 2.0, 4.0)
             audio -> if (priority == Priority.Translate) listOf(1.0, 2.0, 4.0, 8.0) else listOf(1.0)
             else -> emptyList()
         }
 
-        /// Longest Retry-After worth waiting for; longer is an outage, not a busy moment.
         const val MAX_PAUSE = 30.0
 
-        /// A Retry-After header in seconds: a number, or an HTTP date. Null when absent or unreadable.
-       
+        fun retryAfterSeconds(value: String?, nowMs: Long = System.currentTimeMillis()): Double? {
+            val v = value?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+            v.toDoubleOrNull()?.let { return maxOf(0.0, it) }
+            return try {
+                val at = java.time.ZonedDateTime.parse(v, java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli()
+                maxOf(0.0, (at - nowMs) / 1000.0)
+            } catch (_: java.time.format.DateTimeParseException) { null }
+        }
+        const val TTS_RATE = 24000
+        val MODEL_REASONS = setOf(AICheck.Reason.Busy, AICheck.Reason.Deaf, AICheck.Reason.NoModel, AICheck.Reason.NoJSON)
+        private val HIJACK_PREFIXES = listOf("根据现有检索证据", "暂未找到足够可靠的信息", "根据检索", "作为一个人工智能语言模型")
+        @Volatile var spacing: Double? = null
+
+        fun silenceWav(seconds: Double = 0.5): ByteArray = Wav.bytes(ShortArray((16000 * seconds).toInt()))
+
+        fun pcmFromWav(wav: ByteArray): ByteArray {
+            if (wav.size < 12 || String(wav, 0, 4, Charsets.US_ASCII) != "RIFF") return wav
+            var at = 12
+            while (at + 8 <= wav.size) {
+                val size = (wav[at + 4].toInt() and 0xff) or ((wav[at + 5].toInt() and 0xff) shl 8) or
+                    ((wav[at + 6].toInt() and 0xff) shl 16) or ((wav[at + 7].toInt() and 0xff) shl 24)
+                if (String(wav, at, 4, Charsets.US_ASCII) == "data") return wav.copyOfRange(at + 8, minOf(wav.size, at + 8 + size))
+                at += 8 + size + (size and 1)
+            }
+            return ByteArray(0)
+        }
+    }
+
+    @Volatile var keyState = if (currentKey() == null) KeyState.None else KeyState.Unchecked; private set
+    @Volatile var rateLimitedAt: Long? = null; private set
+    @Volatile var aiCheck = AICheck(); private set
+    @Volatile var lastVoice: Pair<Boolean, Long>? = null; private set
+    @Volatile var textCatalog: List<String> = emptyList(); private set
+    @Volatile var hearCatalog: List<String> = emptyList(); private set
+    @Volatile var proxyHint: (() -> AICheck.ProxyHint)? = null
+    @Volatile var simulateCheck: AICheck.Reason? = null
+    @Volatile var simulateBalance: Double? = null
+    private val checkLock = Any()
+    @Volatile private var noTemplateKwargs: Set<String> = emptySet()
+    @Volatile var notesCatalog: List<String> = emptyList(); private set
+    private val listeners = mutableListOf<() -> Unit>()
+
+    fun onChange(listener: () -> Unit) { synchronized(listeners) { listeners.add(listener) } }
+    private fun changed() { synchronized(listeners) { listeners.toList() }.forEach { it() } }
+
+    val provider: Provider get() = config().provider
+
+    fun currentKey(): String? {
+        val c = config()
+        val k = key.read()
+        if (k == null && c.provider.id == "custom" && c.base != null && Providers.isNearby(c.base)) return ""
+        return k
+    }
+
+    val hasKey get() = currentKey() != null
+
+    fun notesKey(): String? {
+        if (config().notesOwnService) notesKeys.read()?.let { return it }
+        return currentKey()
+    }
+    val notesHasOwnKey get() = config().notesOwnService && notesKeys.read() != null
+    fun setNotesKey(raw: String): Boolean = raw.trim().isNotEmpty() && notesKeys.save(raw)
+    fun removeNotesKey() = notesKeys.remove()
+    val usable get() = hasKey && keyState != KeyState.Invalid
+    val speaks get() = usable && c
 ```
 
 
@@ -1838,100 +1979,559 @@ class LingClient(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `820ec6ea` (2026-11-25)
-**Commit Message**: fix(ios): listening to the room no longer stops a video playing in another app, and starting one no longer pauses listening
+### Incident Patch 1: `dc4985ae` (2026-11-28)
+**Commit Message**: build: CI typechecks the iOS app and checks the UI strings on every push
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `ios/Sources/Cicada/RoomListen.swift` (modified, +3/-4)
+**File**: `.github/workflows/build.yml` (modified, +2/-0)
 ```diff
-@@ -248,7 +248,6 @@ final class RoomListen: ObservableObject {
-             startedAt = s.startedAt
-             notes.begin(s.id)
-             audio.voices = voices
--            audio.mix = speakerMode
-             audio.onInterruption = { [weak self] began in self?.interrupted(began) }
-             // 保存会议录音 off: nothing is written; voiceprints still read the last minute in memory.
-             let keep = UserDefaults.standard.bool(forKey: Pref.recordAudio)
-@@ -814,8 +813,6 @@ final class RoomListen: ObservableObject {
- /// the meeting's recording, a level and the last minute of 16 kHz audio for voiceprints.
- final class RoomAudio: @unchecked Sendable {
-     var voices = true
--    /// 手机外放: other apps keep playing beside us (without it, starting stops their audio).
--    var mix = false
-     var onLevel: (@MainActor (Float) -> Void)?
-     /// true when a call, Siri or another app takes the audio, false when it gives it back.
-     var onInterruption: (@MainActor (Bool) -> Void)?
-@@ -888,7 +885,9 @@ final class RoomAudio: @unchecked Sendable {
-         let session = AVAudioSession.sharedInstance()
-         // .measurement: no voice processing, which would duck what the room says as "echo".
-         // .defaultToSpeaker sends every app's sound to the speaker, not the earpiece, while we record.
--        try session.setCategory(.playAndRecord, mode: .measurement, options: mix ? [.defaultToSpeaker, .mixWithOthers] : [.defaultToSpeaker])
-+        // .mixWithOthers in both modes: listening plays nothing, and a non-mixable session would stop
-+        // a video that's playing when 开始听 is tapped, and be stopped itself when one starts.
-+        try session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .mixWithOthers])
-         try session.setActive(true)
-         engine = AVAudioEngine()
-         queue.sync {
+@@ -13,6 +13,8 @@ jobs:
+     steps:
+       - uses: actions/checkout@v4
+       - run: python3 scripts/lint.py
++      - run: ios/scripts/typecheck.sh
++      - run: python3 scripts/strings.py
+       - run: scripts/test.sh
+       - run: scripts/package.sh
+       - uses: actions/upload-artifact@v4
 ```
 
 ---
 
-### Incident Patch 2: `af02e965` (2026-11-25)
-**Commit Message**: fix(ios): with Their language on Auto-detect, a meeting heard from across the room shows its lines within seconds instead of holding them for 90 s
+### Incident Patch 2: `7042a420` (2026-11-28)
+**Commit Message**: build(ios): the shared-sources check no longer rejects SwiftUI, which iOS has
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `ios/Sources/Cicada/RoomListen.swift` (modified, +7/-0)
+**File**: `ios/scripts/typecheck.sh` (modified, +1/-1)
 ```diff
-@@ -443,6 +443,13 @@ final class RoomListen: ObservableObject {
+@@ -7,7 +7,7 @@ files=()
+ while IFS= read -r line; do [[ -z $line || $line == \#* ]] || files+=("$line"); done < ios/shared-sources.txt
+ shared=("${files[@]}")
+ while IFS= read -r f; do files+=("$f"); done < <(find ios/Sources -name '*.swift' | sort)
+-bad=$(awk '/^#if (os\(macOS\)|canImport\(AppKit\)|!CICADA_IOS)/{g=1} /^#endif/{g=0} !g && /^import (AppKit|CoreAudio|Carbon|SwiftUI|ServiceManagement|IOKit)$/{print FILENAME": "$0}' "${shared[@]}")
++bad=$(awk '/^#if (os\(macOS\)|canImport\(AppKit\)|!CICADA_IOS)/{g=1} /^#endif/{g=0} !g && /^import (AppKit|CoreAudio|Carbon|ServiceManagement|IOKit)$/{print FILENAME": "$0}' "${shared[@]}")
+ if [[ -n $bad ]]; then echo "Mac-only imports in shared sources:"; echo "$bad"; exit 1; fi
+ xcrun swiftc -typecheck -swift-version 5 -module-name Cicada -sdk "$(xcrun --show-sdk-path --sdk "$SDK")" "${TARGET[@]}" \
+   -D CICADA_IOS "${files[@]}"
+```
+
+---
+
+### Incident Patch 3: `a3687c2b` (2026-11-28)
+**Commit Message**: refactor(linux): remove code comments
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `linux/bin/cicada` (modified, +0/-2)
+```diff
+@@ -1,5 +1,3 @@
+ #!/bin/sh
+-# Starts Cicada from this tree (an install under ~/.local/lib/cicada, or a checkout's linux/).
+-# --dev: the dev build (own app id, records in ~/.local/share/cicada-dev, the control socket).
+ here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+ PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m cicada.app "$@"
+```
+
+**File**: `linux/cicada/__init__.py` (modified, +0/-4)
+```diff
+@@ -1,11 +1,7 @@
+-"""Cicada (知了) for Linux. `core` is the UI-free engine (stdlib only, runs and is tested on the
+-Mac too); `app` is the GTK desktop app."""
+-
+ from pathlib import Path as _Path
  
-     private func handle(_ piece: Recognition.Piece, _ gen: Int) {
-         guard gen == generation else { return }
-+        // Words heard are a voice too: across a room the level stays under the voice mark (a laptop
-+        // a metre away peaked at 0.26), and without this 自动识别 never checked and held every line 90 s.
-+        if !piece.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-+            heardVoice = true
-+            lastVoiceAt = Date()
-+            if !settled, status.isEmpty { status = L("正在识别语言…") }
-+        }
-         // 自动识别 not settled: a line in what may be the wrong language waits, and no draft shows.
-         guard settled else {
-             if piece.isFinal { held.append(piece) }
+ 
+ def _version() -> str:
+-    # One version for every platform: VERSION at the repo root, copied next to cicada/ in a build.
+     here = _Path(__file__).resolve().parent.parent
+     for p in (here / "VERSION", here.parent / "VERSION"):
+         try:
 ```
 
----
-
-### Incident Patch 3: `62f9e1b1` (2026-11-25)
-**Commit Message**: docs(site): the Windows record scrolling and Linux notes search fixes in the changelog
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `site/changelog.json` (modified, +16/-0)
+**File**: `linux/cicada/app/__init__.py` (modified, +1/-2)
 ```diff
-@@ -24,6 +24,22 @@
-         ],
-         "title": "在会议记录里搜索，点开会议会直接跳到找到的那句并高亮。",
-         "text": "以前只会筛出会议列表。现在会打开文字记录、标出每一处，左侧显示“本场 1 / 3”，按回车或上下箭头逐个跳；识别错的同音名字也一起找到。"
-+      },
-+      {
-+        "kind": "fixed",
-+        "platforms": [
-+          "windows"
-+        ],
-+        "title": "会议进行中看会议记录，每来一句新的话页面不会再跳回顶部。",
-+        "text": "现在停在你看到的位置；搜索时也不会再被拉回当前找到的那句。"
-+      },
-+      {
-+        "kind": "fixed",
-+        "platforms": [
-+          "linux"
-+        ],
-+        "title": "在笔记窗口的文字记录里搜索，会滚到找到的那句。",
-+        "text": "以前计数会变，但那句可能停在看不到的地方。"
-       }
-     ]
-   },
+@@ -1,2 +1 @@
+-"""The GTK 3 desktop app: tray (when the desktop has one), notes window / subtitle bar, records,
+-settings, onboarding. Only system libraries: PyGObject, GTK 3, libpulse (through ctypes)."""
++pass
+```
+
+**File**: `linux/cicada/app/aicheck_view.py` (modified, +0/-19)
+```diff
+@@ -1,6 +1,3 @@
+-"""The AI service's check, step by step (AICheckView.swift): the settings and the onboarding show the
+-same list. Every step that ran shows its result; the one that failed says why in one line and
+-offers the one thing that fixes it. Also the words the tray, the checklist and 开始听 use."""
+ from __future__ import annotations
+ 
+ from gi.repository import Gtk
+@@ -17,7 +14,6 @@
+ 
+ 
+ def recommended(app, kind: str) -> str | None:
+-    """The service's first recommended text or hear model, when it isn't the one in use."""
+     c = app.ling.config()
+     models = c.provider.text_models if kind == "text" else c.provider.hear_models
+     current = c.text_model if kind == "text" else c.hear_model
+@@ -30,7 +26,6 @@ def top_up_url(provider) -> str:
+ 
+ 
+ def actions(app, change_key, recheck_in_step: bool = True) -> list:
+-    """(title, run) for the failed step: one primary fix, at most one other."""
+     from .settings_window import open_uri
+     ling = app.ling
+     f = ling.check_result.failure
+@@ -40,7 +35,6 @@ def actions(app, change_key, recheck_in_step: bool = True) -> list:
+     reason = f[1]
+     recheck = [(L("重新检查"), app.recheck)] if recheck_in_step else []
+     if reason == aicheck.UNREACHABLE:
+-        # A proxy has nothing to do with a server on this computer or the local network.
+         if is_nearby(ling.service_host):
+             return recheck
+         return [(L("怎么设置代理"), lambda: open_uri(aicheck.help_url(strings.language)))] + recheck
+@@ -63,8 +57,6 @@ def actions(app, change_key, recheck_in_step: bool = True) -> list:
+ 
+ 
+ def steps_widget(app, change_key, recheck_in_step: bool = True, width_chars: int = 46) -> Gtk.Widget:
+-    """The step list: a disc, the step's name and seconds; under the failed one, why, the proxy hint
+-    and its buttons (the first dark)."""
+     ling = app.ling
+     r = ling.check_result
+     c = ling.config()
+@@ -117,13 +109,10 @@ def steps_widget(app, change_key, recheck_in_step: bool = True, width_chars: int
+ 
+ 
+ def show_steps(r) -> bool:
+-    """The list shows while something is wrong or being checked; all passed folds into one line."""
+     return r.running or r.failure is not None or r.busy or (r.at is not None and not r.passed)
+ 
+ 
+ def passed_line(app) -> str | None:
+-    """All passed, in one line: "文字 1.8 秒 · 听 2.1 秒", or "12 分钟前开会时用过" when the newest
+-    evidence came from a meeting."""
+     r = app.ling.check_result
+     if not r.passed or r.busy:
+         return None
+@@ -139,8 +128,6 @@ def passed_line(app) -> str | None:
+ 
+ 
+ def strip_words(app):
+-    """(title, detail) for the tray's first item and the checklist: only failures the user must fix
+-    (AIServiceStrip.swift). On Linux the service hears too, so nothing goes on without it."""
+     ling = app.ling
+     r = ling.check_result
+     if not ling.has_key or not r.needs_user:
+@@ -157,8 +144,6 @@ def strip_words(app):
+ 
+ 
+ def blocking(app) -> str | None:
+-    """What stops Cicada until the user changes something (AIServiceStrip.blocking): the tray's dot
+-    and the notification. Not the network, a busy service or one that errs."""
+     from ..core import problem
+     ling = app.ling
+     if not ling.has_key:
+@@ -168,15 +153,11 @@ def blocking(app) -> str | None:
+ 
+ 
+ def blocking_detail(app) -> str:
+-    """The line under blocking(): why, unless that only says the title again (余额不足, 听不了声音,
+-    找不到模型), then where it's fixed."""
+     why = app.ling.message() or ""
+     return why if why and why != blocking(app) else L("在 设置 › AI 服务 里换一个")
+ 
+ 
+ def key_hint(app, key: str):
+-    """A pasted key that belongs elsewhere: (what it is, the service it fits or None), else None.
+-    A management key can't call models; another service's key goes there with one click."""
+     owner = aicheck.owner(key)
+     if owner is None:
+         return None
+```
+
+**File**: `linux/cicada/app/capture.py` (modified, +5/-24)
+```diff
+@@ -1,12 +1,3 @@
+-"""System audio on Linux: the monitor of the default output, read through libpulse-simple (ctypes).
+-PulseAudio and PipeWire (through pipewire-pulse, Ubuntu's default since 22.10) both serve it, and
+-reading a monitor needs no permission. Cicada itself plays nothing while it listens, so unlike the
+-Mac's process tap there is nothing of its own to leave out.
+-
+-Two things a meeting outlives: the default output changing (headphones plugged in, a Bluetooth
+-headset connecting; PipeWire moves the stream itself, plain PulseAudio leaves it on the old device,
+-so it is reopened when the default changes) and the sound server going away for a moment (suspend
+-and resume, a restart; the stream is reopened for up to 20 s before listening gives up)."""
+ from __future__ import annotations
+ 
+ import ctypes
+@@ -23,7 +14,7 @@
+ 
+ PA_SAMPLE_S16LE = 3
+ PA_STREAM_RECORD = 2
+-CHUNK = RATE // 10  # 100 ms per read, like a capture callback
++CHUNK = RATE // 10
+ 
+ 
+ class _Spec(ctypes.Structure):
+@@ -57,7 +48,6 @@ def _pulse():
+ 
+ 
+ class _ServerInfo(ctypes.Structure):
+-    # pa_server_info, as far as default_source_name.
+     _fields_ = [("user_name", ctypes.c_char_p), ("host_name", ctypes.c_char_p), ("server_version", ctypes.c_char_p),
+                 ("server_name", ctypes.c_char_p), ("sample_spec", _Spec), ("default_sink_name", ctypes.c_char_p),
+                 ("default_source_name", ctypes.c_char_p)]
+@@ -91,17 +81,14 @@ def _libpulse():
+ 
+ 
+ def default_sink() -> str | None:
+-    """The sound server's default output, or None when it can't be asked (a few ms, blocking)."""
+     return _server_info().get("sink")
+ 
+ 
+ def default_source() -> str | None:
+-    """The sound server's default input, or None when it can't be asked."""
+     return _server_info().get("source")
+ 
+ 
+ def sources_text() -> str:
+-    """`pactl list sources` in English (roommic.parse_sources reads it); empty without pactl."""
+     try:
+         return subprocess.run(["pactl", "list", "sources"], env={**os.environ, "LC_ALL": "C"}, capture_output=True,
+                               text=True, timeout=3).stdout
+@@ -132,11 +119,11 @@ def got(_c, info, _u):
+         while time.monotonic() < deadline:
+             l.pa_mainloop_iterate(loop, 0, None)
+             state = l.pa_context_get_state(ctx)
+-            if state in (5, 6):  # FAILED, TERMINATED
++            if state in (5, 6):
+                 return {}
+-            if state == 4 and op is None:  # READY
++            if state == 4 and op is None:
+                 op = l.pa_context_get_server_info(ctx, got, None)
+-            if op is not None and l.pa_operation_get_state(op) != 0:  # no longer RUNNING
++            if op is not None and l.pa_operation_get_state(op) != 0:
+                 l.pa_operation_unref(op)
+                 break
+             time.sleep(0.005)
+@@ -156,9 +143,6 @@ def available() -> bool:
+ 
+ 
+ class SystemAudio(AudioSource):
+-    """16 kHz mono from "@DEFAULT_MONITOR@" (or a microphone, `device`): the server resamples and
+-    downmixes for us. `name` is what the sound settings and GNOME's privacy menu show."""
+-
+     def __init__(self, device: str = "@DEFAULT_MONITOR@", name: str | None = None):
+         self.device = device
+         self.name = name
+@@ -175,16 +159,13 @@ def stop(self) -> None:
+ 
+     def _open(self, lib):
+         spec = _Spec(PA_SAMPLE_S16LE, RATE, 1)
+-        # fragsize: hand data over every 100 ms rather than in the server's default 2 s blocks.
+         attr = _Attr(0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, CHUNK * 2)
+         err = ctypes.c_int(0)
+-        # The stream's name is what the sound settings and GNOME's privacy menu show.
+         s = lib.pa_simple_new(None, b"Cicada", PA_STREAM_RECORD, self.device.encode(), (self.name or L("知了 · 系统声音")).encode(),
+                               ctypes.byref(spec), None, ctypes.byref(attr), ctypes.byref(err))
+         return s, (None if s else lib.strerror(err.value).decode())
+ 
+     def _reopen(self, lib, why: str):
+-        """The server went away: try again for a while (it is back within seconds after resume)."""
+         deadline = time.monotonic() + 20
+         while not self._stop.is_set() and time.monotonic() < deadline:
+             time.sleep(1)
+@@ -224,7 +205,7 @@ def _run(self) -> None:
+                     sink = default_sink()
+                     continue
+                 reads += 1
+-                if self.device == "@DEFAULT_MONITOR@" and reads % 30 == 0:  # every 3 s: did the default output change?
++                if self.device == "@DEFAULT_MONITOR@" and reads % 30 == 0:
+                     now = default_sink()
+                     if now and sink and now != sink:
+                         Log.d("tap: default output changed, reopening")
+```
+
+**File**: `linux/cicada/app/debug.py` (modified, +16/-85)
+```diff
+@@ -1,39 +1,3 @@
+-"""The dev build's control socket ($XDG_RUNTIME_DIR/cicada-dev.sock, this user only), the Linux
+-counterpart of tools/lsctl and the Windows named pipe; scripts/cicadactl talks to it. One command
+-per connection, one JSON line back. Never in release builds.
+-
+-  state | start | stop | feed <wav> | sample | view notes|subtitles | show records|notes|settings|onboarding
+-  target <code> | key-reload | windows | select <record id> | append <record id> <n> (a growing meeting)
+-  provider ling|openrouter|zenmux|custom | ai-model hear|text|voice|notes <id> (设置 › AI 服务; "" back to the recommended) |
+-  ai-base text|voice|hear|notes <url> (其他（兼容 OpenAI）'s addresses; "" for voice/hear/notes: the text one)
+-  ai-notes same|own (纪要: 同一个服务 / 另一个服务, the Mac's aiCustomNotesOwn)
+-  ai-custom-only on|off (语音和文字只发给你的服务, the Mac's aiCustomOnly)
+-  speak-enable on|off | speak on|off (同声传译) | quit
+-  calls <program=name,…>|none|real (meeting apps in a call) | endtimes <silence> <countdown> <grace>|off | endkeep
+-  notes-tab notes|transcript | notes-search <text> | notes-wide on|off | onboarding-step <n> | settings-scroll <0-1>
+-  records-search <text> (typed into the records window's Ctrl+F search) | records-search-step 1|-1 (Enter / the arrows):
+-           how many meetings it finds, the shown one, its matches and the line being looked at
+-  settings-models on|off (unfold 自己选模型)
+-  ai-check-sim <reason|lowBalance|off> (every check ends this way: screenshots of each state) | ai-check (check now)
+-  ask settings|fix|close (answer the 开始听 dialog a failed check put up) | settings-ai (设置 at AI 服务) | tray-menu
+-  pill (the records window capsule's widget sizes)
+-  listen-source system|room|both (听哪里) | room-mic [<source>|auto] | lines [<record id>] (each line's via)
+-  online both|no (answer 线上也有人？) | room-mic-force <source>|"" (a null sink's monitor as the room mic)
+-  hide notes | problem-wait <seconds>|off (how long unreachable lasts before its notification; off: 2 min)
+-  codecs (AAC encoder / decoders here) | play [<seconds>] | pause | rate (next speed) | playstate (the shown record's
+-  recording: state, time, length, rate, the highlighted line, following, the 回到正在播放 capsule, the scroll) |
+-  follow (press 回到正在播放) | play-line <index> (click a line) | line-rect <index>|pill (on the screen) |
+-  settings-general (设置 at 通用)
+-  share <record id>[,full][,pw] | unshare <record id> | share-last (how the last ended) | shareSheet <record id>|""
+-  share-ui scope notes|full | days 7|30|365 | names|pw|summary on|off | options (更改) | go | strip | back | confirm
+-           | copy all|link|password | revoke | close | state
+-  export-folder <path>|off|on (存到文件夹: choose a folder as 存到这里 does, and its check) |
+-  export-state (folder, problem, index, the records not written yet) | export-all (也存一份) | export-retry |
+-  export-choose (open 存到哪里, as 更改… does; answer it with the dialog itself)
+-  voice <lang> | voice <lang>=<id> (the voice a language uses: "voice en=clone", "voice zh=灵小锋")
+-  voice-clone <wav>|off|state (我自己的声音 from a 16 kHz WAV: Ming hears it, the Mac's checks, then kept; state
+-           says the last result and the files' modes) | voice-preview [<lang>] (试听 in that language: what played)
+-  voice-dialog open|feed <wav>|finish|play original|clone|save|close|state (the record sheet, a WAV as the mic)"""
+ from __future__ import annotations
+ 
+ import os
+@@ -80,7 +44,7 @@ def _serve(app, server) -> None:
+                         break
+                     data += chunk
+                 reply = _on_main(app, data.decode().strip())
+-            except Exception as e:  # noqa: BLE001 - report, don't kill the server
++            except Exception as e:  # noqa: BLE001
+                 reply = {"ok": False, "error": "%s: %s" % (type(e).__name__, e)}
+             conn.sendall((jsonfmt.write(reply, pretty=False) + "\n").encode())
+ 
+@@ -139,8 +103,6 @@ def updates_notified():
+ 
+ 
+ def _export(app, cmd: str, arg: str) -> dict:
+-    """存到文件夹. Waits for the exporter's worker (it never waits for the main loop), so the reply
+-    says what happened."""
+     ex = app.folder_export
+     if cmd == "export-folder":
+         if arg == "off":
+@@ -200,7 +162,6 @@ def command(app, line: str) -> dict:
+                 "endTimes": list(app.end_times) if app.end_times else None,
+                 "inCall": dict(app.end_watch.in_call) if app.end_watch else None}
+     if cmd == "start":
+-        # Later, not here: 开始听 may ask first (a deaf hear model), and its dialog runs its own loop.
+         if not listen.listening:
+             GLib.idle_add(lambda: app.toggle_listening() and False)
+         return {"ok": True}
+@@ -230,41 +191,40 @@ def command(app, line: str) -> dict:
+         d.response({"settings": Gtk.ResponseType.CANCEL, "fix": Gtk.ResponseType.ACCEPT}.get(arg, Gtk.ResponseType.CLOSE))
+         return {"ok": True}
+     if cmd == "tray-menu":
+-        # The top-bar menu's items (opening it takes a real click on the top bar).
+       
+```
+
+**File**: `linux/cicada/app/folder_export_view.py` (modified, +6/-25)
+```diff
+@@ -1,8 +1,3 @@
+-"""存到文件夹 on screen (the Mac's FolderExportViews.swift): 设置 › 会后存一份's card, the 存到哪里 dialog
+-and the record's line under its title. The work is core/folder_export.py's.
+-
+-Linux has no privacy prompt (the .deb isn't sandboxed): a folder Cicada can't write is its
+-permissions, so the Mac's 去系统设置 and "macOS 可能会问…" have no counterpart here."""
+ from __future__ import annotations
+ 
+ import os
+@@ -16,7 +11,6 @@
+ 
+ 
+ def open_folder(path: str) -> None:
+-    """Never creates it: under a drive that isn't mounted that would be a stray folder."""
+     if not os.path.isdir(path):
+         return
+     try:
+@@ -26,25 +20,20 @@ def open_folder(path: str) -> None:
+ 
+ 
+ def documents_dir() -> str:
+-    """GLib's XDG documents folder; unset, it answers the home folder: then xdg-user-dir, ~/Documents."""
+     d = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS)
+     if d and os.path.normpath(d) != os.path.normpath(os.path.expanduser("~")):
+         return d
+     return fx.documents_dir()
+ 
+ 
+ class FolderExportCard:
+-    """设置 › 会后存一份. Rebuilt from a state key (as WordList is), so the window's show_all never brings
+-    back a row that shouldn't show."""
+-
+     def __init__(self, app, group, window):
+         self.app = app
+         self.window = window
+         self.box = ui.vbox(8)
+         self._key = None
+         self.widget = group(L("会后存一份"), self.box)
+         self.refresh()
+-        # Opened again: a vault opened in Obsidian since may now hold the folder.
+         window.connect("show", lambda *_: (setattr(self, "_vault_for", None), self.refresh()))
+ 
+     def refresh(self) -> None:
+@@ -61,7 +50,7 @@ def refresh(self) -> None:
+         sw = Gtk.Switch()
+         sw.set_valign(Gtk.Align.CENTER)
+         sw.set_active(ex.on)
+-        sw.connect("notify::active", self._toggled)  # after set_active: only the user's clicks
++        sw.connect("notify::active", self._toggled)
+         rows = [ui.prow(L("存到文件夹"), sw, L("纪要和文字记录存成 Markdown；文件夹同步到哪，内容就到哪"))]
+         if ex.on and folder:
+             short = fx.short_path(folder)
+@@ -74,12 +63,12 @@ def refresh(self) -> None:
+             controls = ui.hbox(8)
+             if key[-1]:
+                 tag = ui.text(L("Obsidian 库"), 11, "", wrap=False, ellipsize=False)
+-                ui.pad(tag, 1, 6)  # a margin: GTK 3 ignores CSS padding on an EventBox
++                ui.pad(tag, 1, 6)
+                 t = ui.panel(tag, "foldertag")
+                 t.set_valign(Gtk.Align.CENTER)
+                 controls.pack_start(t, False, False, 0)
+             opener = ui.soft_button(L("打开"), lambda: open_folder(folder))
+-            opener.set_sensitive(key[-2])  # nothing to open while the folder is gone
++            opener.set_sensitive(key[-2])
+             controls.pack_start(opener, False, False, 0)
+             controls.pack_start(ui.soft_button(L("更改…"), self._choose), False, False, 0)
+             sub = ui.text(short, 11, "tertiary", wrap=False)
+@@ -97,7 +86,6 @@ def refresh(self) -> None:
+         self.box.show_all()
+ 
+     def _vault(self, folder):
+-        """Obsidian 库 or not, read once per folder: refresh runs on every change, meetings included."""
+         if not folder:
+             return None
+         if getattr(self, "_vault_for", None) != folder:
+@@ -108,7 +96,6 @@ def _problem(self, ex, short: str) -> Gtk.Widget:
+         waiting = len(ex.index.pending)
+         if ex.problem == fx.DENIED:
+             title = LF("没有权限写入 %@", short)
+-            # Linux asks no one: the folder's own permissions are what to change.
+             detail = LF("%lld 场会议没存上，允许后自动补存", waiting) if waiting else L("改一下这个文件夹的权限，或换个文件夹")
+         elif ex.problem == fx.MISSING:
+             title, detail = LF("找不到 %@", short), L("接上或换个文件夹后自动补存")
+@@ -124,21 +111,18 @@ def _toggled(self, sw, _p) -> None:
+         elif ex.folder:
+             ex.choose(ex.folder)
+         else:
+-            # Not inside the switch's own signal: the dialog's refresh replaces the switch.
+             GLib.idle_add(lambda: self._choose() and False)
+ 
+     def _choose(self) -> None:
+         picked = choose_folder(self.window, self.app.folder_export.folder)
+         if picked:
+             self.app.folder_export.choose(picked)
+         else:
+-            self._key = None  # the switch flipped on for a dialog that was cancelled: back off
++            self._key = None
+             self.refresh()
+ 
+ 
+ def choose_folder(parent, current: str | None) -> str | None:
+-    """存到哪里: an Obsidian vault first (a new Cicada folder in it), then Documents › Cicada, or any
+-    folder through the system's folder dialog."""
+     options = [(LF("Obsidian 库「%@」", os.path.basename(v)), L("在库里新建 Cicada 文件夹"), os.path.join(v, "Cicada"))
+                for v in fx.all_vaults()[:3]]
+     docs = documents_dir()
+@@ -147,18 +131,17 @@ def choose_folder(parent, current: str | None) -> str | None:
+     d = Gtk.Dialog(transient_for=parent, modal=True)
+     d.set_title(L("存到哪里"))
+     d.set_resizable(False)
+-    
+```
+
+**File**: `linux/cicada/app/main.py` (modified, +36/-187)
+```diff
+@@ -1,5 +1,3 @@
+-"""Entry point and Controller: wires the engines to the windows, as AppModel does on the Mac.
+-Engine events arrive on worker threads; everything that touches GTK runs on the main loop."""
+ from __future__ import annotations
+ 
+ import os
+@@ -11,9 +9,6 @@
+ import time
+ from datetime import datetime, timezone
+ 
+-# GNOME on Wayland gives a client no way to stay on top or refuse focus; its X11 server (XWayland,
+-# always there on Ubuntu) does, and Mutter honours "above" and the input hint for X11 windows. So
+-# the app speaks X11 whenever it can. Must be set before GTK loads.
+ if os.environ.get("DISPLAY") and "GDK_BACKEND" not in os.environ:
+     os.environ["GDK_BACKEND"] = "x11"
+ 
+@@ -38,12 +33,10 @@
+ from . import capture  # noqa: E402
+ from .capture import SystemAudio  # noqa: E402
+ 
+-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # linux/ or the installed tree
++ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ 
+ 
+ def resource_dirs() -> list:
+-    """The strings tables: an installed tree has them under lproj/; a checkout reads the Mac's
+-    Resources/ and linux/strings/ directly."""
+     installed = os.path.join(ROOT, "lproj")
+     if os.path.isdir(installed):
+         return [installed]
+@@ -69,16 +62,13 @@ def __init__(self, application: Gtk.Application):
+         self.application = application
+         self.settings = AppSettings.load()
+         strings.load(self.settings.ui_code, resource_dirs())
+-        # The AI service in use (设置 › AI 服务): its key file, address and models, read on every call.
+         self.key = AIKey(service=lambda: self.settings.aiProvider)
+         self.ling = LingClient(self.key, config=self.settings.ai_config)
+         self.store = SessionStore()
+         self.notes = NotesEngine(self.ling, self.store)
+-        # 纪要语言 for notes written outside a meeting too (生成纪要 in the records window).
+         self.translator = Translator(self.ling)
+         self.translator.google_off = self.settings.google_off
+         self.listen = ListenEngine(self.ling, self.translator, self.store, self.notes, self.settings)
+-        # 改正听错的词: the word list beside the records, and the fixes the translation brings back.
+         from ..core import vocabulary
+         from ..core.live_fixes import LiveFixes
+         self.vocabulary = vocabulary.Vocabulary(vocabulary.default_path())
+@@ -88,31 +78,22 @@ def __init__(self, application: Gtk.Application):
+         self.listen.fixes = self.fixes
+         self.translator.fix_context = self.fixes.context
+         self.translator.on_fixes = self.fixes.received
+-        # 同声传译: my microphone → the AI service → 知了 麦克风. The listen side's loudness feeds its echo check.
+         from ..core.speak import SpeakEngine
+         from .room import TALK_MIC, TALK_SINK, EchoCanceller, Player, VirtualMic
+         self.room = VirtualMic()
+-        # The talk key's microphone with the meeting's voices taken out, made with 知了 麦克风 (as the
+-        # Mac makes its voice unit ahead): what I say while they talk goes out instead of being dropped.
+         self.talk_echo = EchoCanceller(TALK_SINK, TALK_MIC, "talk-sink", agc_off=True)
+         self._talk_echo_lock = threading.Lock()
+-        # 电脑和会议室: the online voices taken out of the room mic (module-echo-cancel).
+         self.echo = EchoCanceller()
+-        # Debug (roomEcho on): the room mic through the canceller. Off by default, as on the Mac: there
+-        # the system's echo cancellation let no echo through but lost most of what the table said;
+-        # the measured gate (roommic.EchoGate) and EchoMatch are what's left on by default.
+         self.room_echo_cancel = False
+-        self.headset_default = False  # the default input is a Bluetooth headset's (the room uses another mic)
++        self.headset_default = False
+         self.forced_room_mic = None
+         self.speak = SpeakEngine(self.ling, self.translator, self.settings, self.store, self.listen, player=lambda: Player())
+         self.listen.loudness = self.speak.loudness
+-        # 说话人识别: voiceprints (native/voiceprint.c), Ling's guesses at names.
+         from ..core import speakers
+         self.speakers = speakers.Tagger()
+         self.listen.speakers = self.speakers
+         self.namer = speakers.Namer(self.ling, self.store, self.changed)
+         self.listen.on_voice = self.namer.guess
+-        # 保存会议录音: only where GStreamer can write AAC (stock Ubuntu can't, see media.py).
+         self.listen.recorder = self._recorder
+         threading.Thread(target=self._finish_recordings, name="Rewrap", daemon=True).start()
+         self.notes.voices = lambda: self.settings.speakerVoices
+@@ -122,7 +103,6 @@ def __init__(self, application: Gtk.Application):
+         self.store.on_change(lambda _id: self.changed())
+         self.store.on_words(self._words)
+         self.ling.on_change(self.changed)
+-        # 存到文件夹 (设置 › 通用): written once a record is settled, rewritten when it changes.
+   
 ```
 
 #### Recent Merged Pull Requests:
@@ -1960,36 +2560,32 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): listening to the room no longer stops a video playing in another app, and 
+## X. build: CI typechecks the iOS app and checks the UI strings on every push
 
 **RULE**:
-When implementing operations in `ios/Sources/Cicada/RoomListen.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wquguru/cicada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wquguru/cicada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `820ec6ea`: ios): listening to the room no longer stops a video playing in another app, and starting one no longer pauses listening. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dc4985ae`: build: CI typechecks the iOS app and checks the UI strings on every push. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/Sources/Cicada/RoomListen.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // .mixWithOthers in both modes: listening plays nothing, and a non-mixable session would stop
-        // a video that's playing when 开始听 is tapped, and be stopped itself when one starts.
-        try session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .mixWithOthers])
+      - run: ios/scripts/typecheck.sh
+      - run: python3 scripts/strings.py
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            audio.mix = speakerMode
-    /// 手机外放: other apps keep playing beside us (without it, starting stops their audio).
-    var mix = false
-        try session.setCategory(.playAndRecord, mode: .measurement, options: mix ? [.defaultToSpeaker, .mixWithOthers] : [.defaultToSpeaker])
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `820ec6ea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dc4985ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
