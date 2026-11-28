@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "d26fc7e4",
+    "sourceVersion": "55b8042c",
     "license": "Apache-2.0",
-    "contentHash": "5b7656e23bd55ba2408f1789483acb1492a10cd377c70381ecb6b6d729019f0d",
-    "lastHarvestedAt": "2026-11-27T19:26:55.513Z",
+    "contentHash": "bb525a4151acc5c143e4f169a9ea7fa3b354f98d46f2ae4a4f24829ce785b1c0",
+    "lastHarvestedAt": "2026-11-28T23:01:15.632Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -13445,8 +13445,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
     "sourceVersion": "hf-inclusionai-lingsante-3.1-air-vl",
     "license": "Open-Source",
-    "contentHash": "060d8c64aef561505f6c9356459677681ac0abc289b39283b751f3df1495900f",
-    "lastHarvestedAt": "2026-11-25T08:56:01.688Z",
+    "contentHash": "44b5919dca293962d61db1efbb9cc62d7383db54879f1fd484ecc2f221a630a6",
+    "lastHarvestedAt": "2026-11-28T23:01:12.906Z",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl"
   },
   "hf-thinkingmachines-tml-d24-varloop-research": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-28T22:47:27.085Z",
+  "updated_at": "2026-11-28T23:01:24.865Z",
   "stats": {
-    "total_discovered": 11118,
-    "approved_pending_harvest": 10555,
+    "total_discovered": 11119,
+    "approved_pending_harvest": 10556,
     "harvested_count": 0,
     "rejected_count": 563,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10574,
+      "COMMUNITY_AND_EXPERT": 10575,
       "OFFICIAL_DOCUMENTATION": 301,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -240682,6 +240682,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
         "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-D371EDFEB895": {
+      "id": "SRC-D371EDFEB895",
+      "url": "https://github.com/GitoxideLabs/gitoxide/security/advisories/new",
+      "title": "https://github.com/GitoxideLabs/gitoxide/security/advisories/new",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T23:01:24.865Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
       }
     }
   }

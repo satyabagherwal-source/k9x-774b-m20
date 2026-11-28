@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T19:27:04.084Z",
+  "timestamp": "2026-11-28T23:01:25.094Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T19:27:04.084Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T23:01:25.094Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gitoxidelabs-gitoxide-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `d26fc7e4`  
+> **Source Version**: `55b8042c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T19:26:54.194Z  
+> **Timestamp**: 2026-11-28T23:01:14.060Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T19:26:54.059Z  
+> **Harvest Timestamp**: 2026-11-28T23:01:14.054Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12178 stars
+- **Stars / Engagement**: 12179 stars
 
 ---
 
@@ -117,7 +117,7 @@ pub(crate) mod function {
         W1: io::Write,
         W2: io::Write,
     {
-        let g = Graph::at(path.as_ref(), object_hash, None)?;
+        let g = Graph::at(path.as_ref(), object_hash)?;
 
         #[expect(clippy::unnecessary_wraps)]
         fn noop_processor(_commit: &gix::commitgraph::file::Commit<'_>) -> std::result::Result<(), std::fmt::Error> {
@@ -1641,13 +1641,13 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3258** (2026-11-28): **perf(gix-object): faster commit trailer and hex id parsing**
+  *Symptoms*: An AI agent (Claude Code) wrote this PR through @g4lb's account. Motivation: every history walk (`log`, `blame`, rev-walks) parses commits.  - `trailer_block_start()` collected all body lines into a `Vec`. It now walks the lines from the end. - `parse::hex_hash()` stopped at the first non-hex byte, which blocked vectorization. It now checks all bytes.  The results do not change.  | Benchmark | Before | After | Change | |---|---:|---:|---:| | `summary()` + `trailers()`, 40-line body | 595 ns | 207 ns | -65.3% | | `CommitRef::from_bytes`, 64 parents | 1.21 µs | 647 ns | -46.7% | | `CommitRef::from_bytes`, 7 fixtures | 2.07 µs | 1.89 µs | -9.0% | | `TagRef::from_bytes`, 4 fixtures | 399 ns | 358 ns | -10.4% |  - `cargo test -p gix-object` passes with `sha1` and `sha256`. - Old and new output matched on 285k random objects. 
+
 - **Issue #3251** (2026-11-25): **Evaluate replacing delta's git2 usage with Gitoxide; benchmark build times and config/discovery performance**
   *Symptoms*: ## Motivation  [delta](https://github.com/dandavison/delta) is a widely used Rust Git diff renderer that currently depends on `git2` (libgit2). Its direct use appears comparatively narrow: repository discovery and Git configuration access, rather than computing diffs. This makes it a useful real-world candidate for evaluating a migration to Gitoxide, especially `gix-discover` and `gix-config` / the relevant `gix` APIs.  Source: [delta's Git configuration module](https://github.com/dandavison/delta/blob/main/src/git_config/mod.rs). It uses `git2::Repository::discover`, `repo.config()`, `git2::Config::open_default`, configuration snapshots, and typed configuration getters.  A migration could potentially reduce build complexity/time by removing native libgit2 and its dependencies, and improve repository discovery or configuration-read performance. These are **hypotheses to measure**, not established improvements.  ## Proposed investigation  - Establish whether Gitoxide already offers the configuration and repository-discovery behavior delta needs, including configuration precedence, includes/conditional includes, environment overrides, typed access, and discovery edge cases. - Prototype the replacement in delta or a representative standalone benchmark, preserving existing behavior. - **Measure compile times** before and after: clean build, incremental build, and ideally dependency compilation separately, on the same toolchain, hardware, and feature configuration. Report reproduc
   **Post-Mortem & Fix Analysis**:
   > Looked into it via https://github.com/Byron/delta/tree/git2-to-gix, but concluded that it needs stashing support to fully replace `git2`. There is also `gitu` which needs most of the features.  Without a full replacement, it's not making anything better.  Lastly, I noticed that `gix` comes with a couple of dependencies that one won't need to interact with a repo in basic ways.
-
-- **Issue #3246** (2026-11-25): **fix(gix-imara-diff): make histogram diffs match `git diff --histogram`**
-  *Symptoms*: This pull request was written by Claude Code, an AI agent, which also made the change and ran the checks below. It is opened from the GitHub account of daniel-kindl.  ### Motivation  Diffy (https://github.com/daniel-kindl/diffy) is a code review desktop app. It stores review comments at hunk positions, so it needs hunks identical to `git diff --histogram`, with Git as its test oracle. In a comparison of 3,732 file pairs from git.git, tokio and ripgrep, gix-imara-diff was the closest crate, with 5 pairs that differ from Git 2.55.0. This change makes it identical on each of them.  ### Changes  The histogram diff and its postprocessing differed from Git's `xdiff/` in four steps (line numbers for 0.3.4 and Git 2.55.0):  | Step | Before | Git | |------|--------|-----| | 1. Skip after a match | skips later occurrences while the old-file position is not greater than `end2`, the match end in the new file (`src/histogram/lcs.rs:135`) | compares with `ae`, the match end in the old file (`xdiff/xhistogram.c:212`) | | 2. Occurrence limit | `MAX_CHAIN_LEN` is 63 (`src/histogram.rs:14`) | accepts up to 64 occurrences (`xdiff/xhistogram.c:289`, `:294`) | | 3. Common prefix and suffix | stripped before the histogram diff (`src/lib.rs:276-277`) | not stripped for histogram (`xdiff/xprepare.c:461`) | | 4. Diff again after a slide | none | diffs a group again with Myers if it moved and the group in the other file isn't empty, for histogram only (`xdiff/xdiffi.c:921-955`, added in Git 2.54 by e4
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1664,833 +1664,273 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e1c01c5` (2026-11-25)
-**Commit Message**: fix(gix-tix): avoid symlink probes during incremental status
+### Incident Patch 1: `55b8042c` (2026-11-28)
+**Commit Message**: Merge pull request #3258 from g4lb/perf/gix-object-trailers-hex
 
-The incremental changes pane matches refreshed paths against cached
-rows using `core.ignoreCase`. Looking up all filesystem capabilities
-for this setting can create a temporary symlink, whose removal
-schedules another refresh.
+perf(gix-object): faster commit trailer and hex id parsing
 
-Read the case setting directly in `update_worktree_changes`. The
-regression exercises a scoped refresh under a configuration filter
-and checks that the worktree directory's timestamp does not change.
-
-Port of 3f2e561 from `tix-improvements` to this branch's incremental
-status path.
-
-**File**: `gix-tix/spec.md` (modified, +2/-0)
+**File**: `gix-object/src/commit/message/body.rs` (modified, +15/-22)
 ```diff
-@@ -2333,6 +2333,8 @@ views.
-   object-type hints are advisory; status refresh uses every reported path regardless
-   of its hints. Ignored directories stay excluded even when a negated pattern
-   matches a descendant, such as `!out/` beneath an ignored build tree.
-+- The changes pane reads `core.ignoreCase` directly when matching refreshed
-+  paths against cached rows, keeping symlink probes out of the worktree event stream.
- - Worktree updates retain the history selection and restore changed-path
-   selection by raw path and relative viewport position. They never select the
-   newest commit merely because status changed.
-```
-
-**File**: `gix-tix/src/lib.rs` (modified, +36/-1)
-```diff
-@@ -8448,7 +8448,10 @@ fn update_worktree_changes(
-             load_unstaged_changes_without_lines(repository, patterns)?,
-             line_diff_pool,
-         )?;
--        let ignore_case = repository.filesystem_options()?.ignore_case;
-+        let ignore_case = repository
-+            .config_snapshot()
-+            .boolean("core.ignoreCase")
-+            .unwrap_or_default();
-         replace_cached_changes(repository, cached, unstaged, |change| {
-             change.group == ChangeGroup::Unstaged
-                 && scopes
-@@ -12225,6 +12228,38 @@ added
-         Ok(())
-     }
+@@ -70,25 +70,21 @@ fn trim_line_ending(mut line: &[u8]) -> &[u8] {
+     line
+ }
  
-+    #[cfg(unix)]
-+    #[test]
-+    fn incremental_worktree_status_does_not_write_to_the_worktree() -> gix_error::TestResult {
-+        let (root, ()) = gix_testtools::scripted_fixture_read_only_with_post("history.sh", 2, |state| {
-+            if let gix_testtools::FixtureState::Uninitialized(path) = state {
-+                std::fs::File::open(path)?.set_modified(std::time::UNIX_EPOCH + Duration::from_secs(1_000_000_000))?;
-+            }
-+            Ok(())
-+        })?;
-+        let repo = test_repository::open(&root)?;
-+        let options = repo
-+            .open_options()
-+            .clone_without_trust()
-+            .filter_config_section(|_| false);
-+        let repo = gix::open_opts(&root, options)?;
-+        let mut pool = LineDiffPool::new(&root, false, 1);
-+        let mut cached = load_worktree_changes(&repo, &mut pool)?;
-+        let parts = WorktreeStatusParts {
-+            staged: false,
-+            scopes: HashSet::from([BString::from("main")]),
-+        };
-+        let before = std::fs::metadata(&root)?.modified()?;
-+        let full_refresh = update_worktree_changes(&repo, &mut cached, &parts, &mut pool)?;
-+        assert!(!full_refresh, "the fixture exercises scoped status");
-+        assert_eq!(
-+            std::fs::metadata(&root)?.modified()?,
-+            before,
-+            "refreshing the changes pane must not create temporary entries that invalidate the monitor"
-+        );
-+        Ok(())
-+    }
-+
-     #[test]
-     fn incremental_worktree_status_matches_a_full_refresh() -> gix_testtools::Result {
-         let fixture = gix_testtools::scripted_fixture_writable("history.sh")?;
-```
-
----
-
-### Incident Patch 2: `2ee206d3` (2026-11-23)
-**Commit Message**: fix(gix): resolve branch tracking refs without loading remote URLs
-
-Instead of constructing remotes internally which can fail on malformed
-but unrelated fields, read everything directly while applying the usual
-trust filter.
-
-<!-- agent -->
-A malformed push URL could prevent `@{upstream}` and `gix status
---ahead-behind` from resolving an otherwise valid local tracking ref.
-Resolve fetch and push tracking names from configuration without
-constructing a remote, while honoring the repository configuration
-section filter and leaving remote-backed push selection unchanged.
-
-For upstreams, use the first configured merge ref and the first
-matching fetch mapping, honor exclusions, and fall back to the merge
-ref for the `.` remote when there is no mapping. Check tracking names
-and revision selectors against Git.
-
-Assisted-by: GPT 6.2 Sol
-Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
-
-**File**: `gitoxide-core/src/repository/status.rs` (modified, +2/-8)
-```diff
-@@ -232,14 +232,8 @@ fn print_ahead_behind(repo: &gix::Repository, out: &mut dyn io::Write) -> Result
-     let Some(mut branch) = repo.head()?.try_into_referent() else {
-         return Ok(());
-     };
--    let direction = gix::remote::Direction::Fetch;
--    let upstream_name = if branch.remote_name(direction).is_some_and(|name| name == ".") {
--        // A local upstream uses branch.<name>.merge directly, without a fetch refspec mapping.
--        branch.remote_ref_name(direction)
--    } else {
--        branch.remote_tracking_ref_name(direction)
--    };
--    let Some(upstream_name) = upstream_name
-+    let Some(upstream_name) = branch
-+        .remote_tracking_ref_name(gix::remote::Direction::Fetch)
-         .transpose()
-         .or_raise(|| message("Could not resolve the current branch's upstream"))?
-     else {
-```
-
-**File**: `gix/src/repository/config/branch.rs` (modified, +197/-94)
-```diff
-@@ -1,14 +1,15 @@
- use std::collections::BTreeSet;
- 
--use crate::error::{ErrorExt, ResultExt, bail, message, validation};
-+use crate::error::{ResultExt, bail, message, validation};
- use gix_ref::{FullName, FullNameRef};
-+use gix_refspec::{RefSpec, RefSpecRef, parse::Operation};
- 
- use crate::{
-     Result,
--    bstr::{BStr, ByteSlice},
-+    bstr::{BStr, BString, ByteSlice},
-     config::{
-         cache::util::ApplyLeniencyDefault,
--        tree::{Branch, Push},
-+        tree::{Branch, Push, Remote},
-     },
-     push, remote,
- };
-@@ -40,123 +41,165 @@ impl crate::Repository {
-     /// The value is also fast to retrieve compared to its tracking branch.
-     ///
-     /// See also [`Reference::remote_ref_name()`](crate::Reference::remote_ref_name()).
-+    ///
-+    /// # Example
-+    ///
-+    /// Given this Git configuration:
-+    ///
-+    /// ```gitconfig
-+    /// [branch "main"]
-+    ///     remote = origin
-+    ///     merge = refs/heads/topic
-+    /// [remote "origin"]
-+    ///     url = https://example.com/project.git
-+    ///     fetch = +refs/heads/*:refs/remotes/origin/*
-+    ///     push = refs/heads/main:refs/heads/publish
-+    /// ```
-+    ///
-+    /// Passing `refs/heads/main` as `name` returns `Some(Ok(...))` with a different name for each direction:
-+    ///
-+    /// * `Fetch` returns `refs/heads/topic`: the configured merge ref.
-+    /// * `Push` returns `refs/heads/publish`: the destination selected by the push refspec.
-+    ///
-+    /// Neither result is mapped to a local `refs/remotes/origin/*` tracking ref.
-     #[doc(alias = "branch_upstream_name", alias = "git2")]
-     pub fn branch_remote_ref_name(&self, name: &FullNameRef, direction: remote::Direction) -> Option<Result<FullName>> {
-         match direction {
--            remote::Direction::Fetch => {
--                let short_name = name.shorten();
--                self.config
--                    .resolved
--                    .string_filter_by(
--                        "branch",
--                        Some(short_name),
--                        Branch::MERGE.name,
--                        self.filter_config_section(),
--                    )
--                    .map(|name| {
--                        if name.starts_with(b"refs/") {
--                            crate::config::tree::branch::Merge::try_into_fullrefname(name)
--                        } else {
--                            gix_ref::Category::LocalBranch.to_full_name(name.as_bstr()).or_error()
--                        }
--                        .or_raise(|| validation("The configured name of the remote ref to merge wasn't valid"))
--                    })
--            }
-+            remote::Direction::Fetch => self.branch_merge_ref_name(name).transpose(),
-             remote::Direction::Push => {
-                 let remote = match self.branch_remote_or_default(name, direction)? {
-                     Ok(r) => r,
-                     Err(err) => return Some(Err(err)),
-                 };
--                if remote.push_specs.is_empty() {
--                    let push_default = match self.push_default() {
--                        Ok(v) => v,
--                        Err(err) => return Some(Err(err)),
--                    };
--                    match push_default {
--                        push::Default::Nothing => None,
--                        push::Default::Current | push::Default::Matching => Some(Ok(name.to_owned())),
--                        push::Default::Upstream => self.branch_remote_ref_name(name, remote::Direction::Fetch),
--                        push::Default::Simple => match self.branch_remote_ref_name(name, remote::Direction::Fetch)? {
--                            Ok(fetch_ref) if fetch_ref.as_ref() == name => Some(Ok(fetch_ref)),
--                            Err(err) => Some(Err(err)),
--                            Ok(_different_fetch_ref) => None,
--                        },
--                    }
--                } else {
--                    matching_remote(name, remote.push_specs.iter()).map(|res| res.or_error())
--                }
-+                self.push_remote_ref_name(name, remote.push_specs.iter().map(RefSpec::to_ref))
-+                    .map(|out| out.map(|(remote_ref, _)| remote_ref))
-+                    .transpose()
-             }
-         }
-     }
- 
-     /// Return the validated name of the reference that tracks the corresponding reference of `name` on the remote for
-     /// `direction`. Note that a branch with that name might not actually exist.
-     ///
--    /// * with `remote` being [remote::Direction::Fetch], we return the tracking branch that is on the destination
-+    /// * For [remote::Direction::Fetch], we return the tracking branch that is on the destination
-     ///   side of a `src:dest` refspec. For instance, with `name` being `main` and the default refspec
-     ///   `refs/heads/*:refs/remotes/origin/*`, `refs/heads/main` would match and produce `refs/remotes/origin/main`.
--    /// * with `remote` being [remote::Direction::Push], 
-```
-
-**File**: `gix/src/repository/config/remote.rs` (modified, +3/-3)
-```diff
-@@ -21,12 +21,12 @@ impl crate::Repository {
-     /// # Ok(()) }
-     /// ```
-     pub fn remote_names(&self) -> remote::Names {
-+        let filter = self.filter_config_section();
-         self.config
-             .resolved
-             .sections_by_name(Remote.name())
-             .map(|it| {
--                let filter = self.filter_config_section();
--                it.filter(move |s| filter(s.meta()))
-+                it.filter(|s| filter(s.meta()))
-                     .filter_map(|section| section.header().subsection_name().map(ToOwned::to_owned))
-                     .collect()
-             })
-@@ -66,7 +66,7 @@ impl crate::Repository {
-             .then(|| {
-                 self.config
-                     .resolved
--                    .string_filter(Remote::PUSH_DEFAULT, &mut self.filter_config_section())
-+                    .string_filter(Remote::PUSH_DEFAULT, self.filter_config_section())
-             })
-             .flatten();
-         name.or_else(|| {
-```
-
-**File**: `gix/tests/fixtures/make_head_upstream.sh` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+#!/usr/bin/env bash
-+set -eu -o pipefail
-+
-+# Main has two commits of its own, and its upstream topic has one.
-+git init -q unconfigured
-+(
-+  cd unconfigured
-+  git commit -q --allow-empty -m root
-+  git branch topic
-+  git commit -q --allow-empty -m ahead-one
-+  git commit -q --allow-empty -m ahead-two
-+  git switch -q topic
-+  git commit -q --allow-empty -m behind
-+  git switch -q main
-+  git update-ref refs/tracking/topic topic
-+  git update-ref refs/tracking/fallback main
-+)
-+
-+for repo in local mapped local-mapped; do
-+  cp -R unconfigured "$repo"
-+done
-+
-+git -C local config branch.main.remote .
-+git -C local config --add branch.main.merge refs/heads/topic
-+git -C local config --add branch.main.merge refs/heads/main
-+git -C local-mapped config branch.main.remote .
-+git -C local-mapped config branch.main.merge refs/heads/topic
-+git -C local-mapped config remote...fetch refs/heads/topic:refs/tracking/fallback
-+
-+# Upstream lookup uses the first merge entry and the first matching fetch
-+# refspec. A literal object in a fetch spec cannot supply an unrelated upstream.
-+git -C mapped config branch.main.remote origin
-+git -C mapped config --add branch.main.merge refs/heads/topic
-+git -C mapped config --add branch.main.merge refs/heads/main
-+git -C mapped config --add remote.origin.fetch "$(git -C mapped rev-parse HEAD):refs/tracking/fallback"
-+git -C mapped config --add remote.origin.fetch '+refs/heads/*:refs/tracking/*'
-+git -C mapped config --add remote.origin.fetch '+refs/heads/topic:refs/tracking/fallback'
-+# This malformed push URL is irrelevant to resolving a local tracking ref.
-+git -C mapped config remote.origin.pushurl ssh://host
-+
-+cp -R mapped excluded
-+git -C excluded config --add remote.origin.fetch '^refs/heads/topic'
-+cp -R mapped gone
-+git -C gone update-ref -d refs/tracking/topic
-+
-+for repo in local mapped local-mapped; do
-+  git -C "$repo" rev-parse --symbolic-full-name --verify '@{upstream}' >"$repo/.git/upstream-baseline"
-+done
-```
-
-**File**: `gix/tests/gix/repository/config/remote.rs` (modified, +20/-0)
-```diff
-@@ -412,6 +412,26 @@ mod branch_remote {
-         Ok(())
-     }
- 
-+    #[test]
-+    fn push_tracking_does_not_require_a_usable_remote_url() -> TestResult {
-+        let repo = named_subrepo_opts(
-+            "make_remote_config_repos.sh",
-+            "fetch",
-+            gix::open::Options::isolated().config_overrides([
-+                "remote.remote_repo.pushurl=ssh://host",
-+                "remote.remote_repo.push=refs/heads/main:refs/heads/publish",
-+            ]),
-+        )?;
-+        assert!(repo.find_remote("remote_repo").is_err(), "the push URL is malformed");
-+        assert_eq!(
-+            repo.branch_remote_tracking_ref_name("refs/heads/main".try_into()?, remote::Direction::Push)
-+                .expect("the push destination has a local tracking ref")?,
-+            "refs/remotes/remote_repo/publish",
-+            "mapping the push destination does not need the remote URL"
-+        );
-+        Ok(())
-+    }
-+
-     #[test]
-     fn push_mapped() -> TestResult {
-         let repo = repo("push-mapped")?;
-```
-
-**File**: `gix/tests/gix/repository/revision.rs` (modified, +60/-0)
-```diff
-@@ -1,5 +1,65 @@
- use gix_testtools::TestResult;
- 
-+#[test]
-+fn upstream_tracking_ref_names_match_git() -> TestResult {
-+    use gix::sec::Trust;
-+
-+    let fixture = "make_head_upstream.sh";
-+    let direction = gix::remote::Direction::Fetch;
-+    for trust in [Trust::Full, Trust::Reduced] {
-+        for case in ["local", "mapped", "local-mapped"] {
-+            let repo =
-+                crate::util::named_subrepo_opts(fixture, case, crate::util::restricted().with_enforced_trust(trust))?;
-+            let head = repo.head_ref()?.expect("checked out branch");
-+            let tracking = head.remote_tracking_ref_name(direction).transpose()?;
-+            if trust == Trust::Reduced {
-+                assert_eq!(
-+                    tracking, None,
-+                    "the default filter rejects local tracking configuration"
-+                );
-+                assert!(
-+                    repo.rev_parse_single("@{upstream}").is_err(),
-+                    "the same filter applies to revspecs"
-+                );
-+                continue;
-+            }
-+            let expected = std::fs::read_to_string(repo.git_dir().join("upstream-baseline"))?;
-+            let name = tracking.expect("Git resolves an upstream");
-+            assert_eq!(
-+                name,
-+                expected.trim_end(),
-+                "{case} with {trust:?} trust: upstream matches Git"
-+            );
-+            assert_eq!(
-+                repo.rev_parse_single("@{upstream}")?,
-+                repo.find_reference(name.as_ref())?.peel_to_id()?,
-+                "{case} with {trust:?} trust: the revision selector resolves through the same lookup"
-+            );
-+            if case == "mapped" {
-+                assert!(
-+                    repo.find_remote("origin").is_err(),
-+                    "the fixture's malformed push URL prevents constructing the remote"
-+                );
-+            }
+-/// Split `input` into physical lines while keeping enough information to map
+-/// parser decisions back to the original byte slice.
++/// Split `input` into physical lines, from last to first, while keeping enough
++/// information to map parser decisions back to the original byte slice.
+ ///
+ /// This is different from using plain `.lines()` because trailer block detection
+ /// needs normalized line contents for parsing *and* exact byte offsets to slice
+ /// the original body at the eventual trailer boundary.
+-fn lines(input: &[u8]) -> Vec<Line<'_>> {
+-    let mut start = 0;
+-    input
+-        .lines_with_terminator()
+-        .map(|raw| {
+-            let line = Line {
+-                text: trim_line_ending(raw),
+-                start,
+-            };
+-            start += raw.len();
+-            line
+-        })
+-        .collect()
++fn lines_rev(input: &[u8]) -> impl Iterator<Item = Line<'_>> {
++    let mut end = input.len();
++    input.lines_with_terminator().rev().map(move |raw| {
++        end -= raw.len();
++        Line {
++            text: trim_line_ending(raw),
++            start: end,
 +        }
-+    }
-+
-+    let repo = crate::util::named_subrepo_opts(fixture, "excluded", crate::util::restricted())?;
-+    assert!(
-+        repo.branch_remote_tracking_ref_name("refs/heads/main".try_into()?, direction)
-+            .is_none(),
-+        "a negative fetch refspec can exclude a configured upstream"
-+    );
-+    let repo = crate::util::named_subrepo_opts(fixture, "gone", crate::util::restricted())?;
-+    assert_eq!(
-+        repo.branch_remote_tracking_ref_name("refs/heads/main".try_into()?, direction)
-+            .expect("the upstream is configured")?,
-+        "refs/tracking/topic",
-+        "the resolver returns the configured name even when the ref is missing"
-+    );
-+    Ok(())
-+}
-+
- #[test]
- fn corrupt_commit_graph_parents_retry_the_current_commit() -> TestResult {
-     use gix::revision::walk::Sorting;
-```
-
-**File**: `gix/tests/gix/revision/spec/from_bytes/mod.rs` (modified, +59/-35)
-```diff
-@@ -124,48 +124,72 @@ mod sibling_branch {
++    })
+ }
+ 
+ /// Find the byte position of a Git trailer separator in `line`.
+@@ -210,24 +206,21 @@ fn trailer_block_start(body: &[u8]) -> Option<usize> {
+         (trailer_lines > 0 && non_trailer_lines == 0) || (recognized_prefix && trailer_lines * 3 >= non_trailer_lines)
      }
  
-     fn push_tracking_matches_git(setup: &str) -> TestResult {
-+        use gix::{bstr::BStr, sec::Trust};
-+
-         let fixture = gix_testtools::scripted_fixture_read_only("make_push_tracking_revspecs.sh")?;
-         for mode in ["upstream", "current", "matching", "simple", "refspec"] {
--            let repo = gix::open_opts(fixture.join(format!("{setup}-{mode}")), crate::restricted())?;
--            let expected = std::fs::read_to_string(repo.workdir().expect("non-bare fixture").join("tracking-ref"))?;
-+            let case = format!("{setup}-{mode}");
-+            let path = fixture.join(&case);
-+            let expected = std::fs::read_to_string(path.join("tracking-ref"))?;
-             let expected = expected.trim_end();
--            for branch in ["", "HEAD", "main"] {
--                let parsed = parse_spec(format!("{branch}@{{push}}"), &repo);
--                assert_eq!(
--                    parsed.is_ok(),
--                    !expected.is_empty(),
--                    "{setup}-{mode}: tracking availability"
--                );
--                for op in ["p", "P"] {
--                    let spec = format!("{branch}@{{{op}}}");
--                    let short = repo.rev_parse(spec.as_str());
--                    assert_eq!(
--                        short.as_deref().ok(),
--                        parsed.as_deref().ok(),
--                        "{setup}-{mode}: {spec} resolves the same commit as @{{push}}"
--                    );
-+            let expected = (!expected.is_empty()).then(|| BStr::new(expected));
-+            let branch = "refs/heads/main".try_into()?;
-+            let reduced = gix::open_opts(&path, crate::restricted().with_enforced_trust(Trust::Reduced))?;
-+            assert_eq!(
-+                reduced
-+                    .branch_remote_tracking_ref_name(branch, gix::remote::Direction::Push)
-+                    .transpose()?,
-+                None,
-+                "{case}: the default filter rejects reduced-trust push tracking configuration"
-+            );
-+            for trust in [Trust::Full, Trust::Reduced] {
-+                let mut options = crate::restricted().with_enforced_trust(trust);
-+                if trust == Trust::Reduced {
-+                    options = options.filter_config_section(|meta| {
-+                        meta.source == gix::config::Source::Local || gix::config::section::is_trusted(meta)
-+                    });
-+                }
-+                let repo = gix::open_opts(&path, options)?;
-+                for branch in ["", "HEAD", "main"] {
-+                    let spec = format!("{branch}@{{push}}");
-+                    let parsed = parse_spec(&spec, &repo);
-                     assert_eq!(
--                        short
--                            .as_ref()
--                            .ok()
--                            .and_then(|spec| spec.first_reference())
--                            .map(gix::Reference::name),
--                        parsed
--                            .as_ref()
--                            .ok()
--                            .and_then(|spec| spec.first_reference())
--                            .map(gix::Reference::name),
--                        "{setup}-{mode}: {spec} resolves Git's push-tracking reference"
-+                        parsed.as_ref().ok().map(|spec| spec
-+                            .first_reference()
-+                            .expect("a successful push selector resolves a tracking reference")
-+                            .name()
-+                            .as_bstr()),
-+                        expected,
-+                        "{case} ({trust:?}): {spec} matches Git's symbolic result"
-                     );
-+                    for op in ["p", "P"] {
-+                        let spec = format!("{branch}@{{{op}}}");
-+                        let short = repo.rev_parse(spec.as_str());
-+                        assert_eq!(
-+                            short.as_deref().ok(),
-+                            parsed.as_deref().ok(),
-+                            "{case} ({trust:?}): {spec} resolves the same commit as @{{push}}"
-+                        );
-+                        assert_eq!(
-+                            short
-+                                .as_ref()
-+                                .ok()
-+                                .and_then(|spec| spec.first_reference())
-+                                .map(|reference| reference.name().as_bstr()),
-+                            expected,
-+                            "{case} ({trust:?}): {spec} resolves the same tracking reference as @{{push}}"
-+                        );
-+                    }
-                 }
-+                assert_eq!(
-+                    repo.branch_remote_tracking_ref_name(branch, gix::remote::Direction::Push)
-+                        .transpose()?
-+                        .as_ref()
-+                        .map(gix::refs::FullName::as_bstr),
-+                    expected,
-+  
+-    let lines = lines(body);
++    let mut lines = lines_rev(body).peekable();
+     let mut recognized_prefix = false;
+     let mut trailer_lines = 0usize;
+     let mut non_trailer_lines = 0usize;
+     let mut possible_continuation_lines = 0usize;
+     let mut saw_non_blank_line = false;
+ 
+-    for idx in (0..lines.len()).rev() {
+-        let line = &lines[idx];
++    while let Some(line) = lines.next() {
+         if is_blank_line(line.text) {
+             if !saw_non_blank_line {
+                 continue;
+             }
+             non_trailer_lines += possible_continuation_lines;
+-            return accepts_as_trailer_block(recognized_prefix, trailer_lines, non_trailer_lines).then_some(
+-                idx.checked_sub(1)
+-                    .map_or(0, |prev| lines[prev].start + lines[prev].text.len()),
+-            );
++            return accepts_as_trailer_block(recognized_prefix, trailer_lines, non_trailer_lines)
++                .then_some(lines.peek().map_or(0, |prev| prev.start + prev.text.len()));
+         }
+ 
+         saw_non_blank_line = true;
+```
+
+**File**: `gix-object/src/parse.rs` (modified, +2/-1)
+```diff
+@@ -99,7 +99,8 @@ pub(crate) fn any_header_field<'a>(i: &mut &'a [u8]) -> Result<(&'a BStr, Header
+ /// depending on `object_hash`. The entire input slice must be ASCII hex and
+ /// match the expected object hash length.
+ pub fn hex_hash(i: &[u8], hash_kind: gix_hash::Kind) -> Result<&BStr> {
+-    if i.len() != hash_kind.len_in_hex() || !i.iter().all(u8::is_ascii_hexdigit) {
++    // Check all bytes without stopping early, which lets the compiler vectorize the loop.
++    if i.len() != hash_kind.len_in_hex() || !i.iter().fold(true, |all_hex, b| all_hex & b.is_ascii_hexdigit()) {
+         bail!(crate::decode::empty_error());
+     }
+     Ok(i.as_bstr())
 ```
 
 ---
 
-### Incident Patch 3: `54cf2414` (2026-11-25)
-**Commit Message**: fix(gix)!: distinguish remote selectors from symbolic names
+### Incident Patch 2: `82621c6f` (2026-11-28)
+**Commit Message**: Merge pull request #3245 from GitoxideLabs/rust-1.100-alloc
 
-Rubber-stamped the tests, but took a long time to rework
-`remote::Name`, also adding `remote::ConfiguredName`.
-Overall, this API is far more capable, while supporting dot-remotes.
+Remove per-allocation limits and apply repository trust policies
 
-<!-- agent -->
-A branch's remote selector can name a configured remote even if it
-looks like a URL or path. Check for a trusted `[remote "…"]` subsection
-before interpreting the selector as a destination. Use the exact
-subsection bytes for lookup, refspec and proxy settings, and saving, so
-URL-shaped and non-UTF-8 names round-trip without changing identity.
-
-Resolve `remote = .` to the opened repository's Git directory, not the
-process working directory. For linked worktrees this preserves the
-opened worktree's `HEAD` while sharing refs and objects. A `[remote "."]`
-subsection can supply refspecs or override the destination with an
-explicit URL. `Repository::remote_at(".")` still takes a relative path.
-Keep URLs inferred from subsection names implicit on save unless the
-remote is renamed and the destination needs to be preserved explicitly.
-
-Validate newly assigned symbolic names under `refs/remotes/` and retain
-their original bytes when writin
-
-**File**: `gix-ref/src/store/file/transaction/prepare.rs` (modified, +5/-1)
+**File**: `SECURITY.md` (modified, +9/-0)
 ```diff
-@@ -174,7 +174,11 @@ impl Transaction<'_, '_> {
-                 if (is_effective && !direct_to_packed_refs) || is_symbolic {
-                     lock.with_mut(|file| match new {
-                         Target::Object(oid) => writeln!(file, "{oid}"),
--                        Target::Symbolic(name) => writeln!(file, "ref: {}", name.0),
-+                        Target::Symbolic(name) => {
-+                            file.write_all(b"ref: ")?;
-+                            file.write_all(name.as_bstr())?;
-+                            file.write_all(b"\n")
-+                        }
-                     })
-                     .or_raise(|| message("Could not write loose reference"))?;
-                     Some(lock.close().or_raise(|| message("Could not close reference lock"))?)
+@@ -1,5 +1,14 @@
+ # Security Policy
+ 
++## Resource exhaustion
++
++Gitoxide uses fallible allocations and structural checks where practical, but does not bound the total memory used by an operation.
++Compressed objects and delta chains can require much more memory than their size on disk.
++
++Services processing untrusted repositories or packs should run those operations in separate worker processes with OS-enforced
++memory limits. Limit worker concurrency and execution time as well, and handle worker termination as a failed operation.
++Repository trust settings control access to configuration and related resources; they do not provide memory containment.
++
+ ## Reporting a Vulnerability
+ 
+ Please feel free to [draft a GitHub advisory](https://github.com/GitoxideLabs/gitoxide/security/advisories/new), and I will work with you to disclose and or resolve the issue
 ```
 
-**File**: `gix-ref/tests/refs/file/transaction/prepare_and_commit/create_or_update/mod.rs` (modified, +25/-0)
+**File**: `gitoxide-core/src/commitgraph/verify.rs` (modified, +1/-1)
 ```diff
-@@ -757,6 +757,31 @@ fn cancellation_after_preparation_leaves_no_change() -> TestResult {
+@@ -41,7 +41,7 @@ pub(crate) mod function {
+         W1: io::Write,
+         W2: io::Write,
+     {
+-        let g = Graph::at(path.as_ref(), object_hash, None)?;
++        let g = Graph::at(path.as_ref(), object_hash)?;
+ 
+         #[expect(clippy::unnecessary_wraps)]
+         fn noop_processor(_commit: &gix::commitgraph::file::Commit<'_>) -> std::result::Result<(), std::fmt::Error> {
+```
+
+**File**: `gitoxide-core/src/pack/explode.rs` (modified, +0/-1)
+```diff
+@@ -232,7 +232,6 @@ pub fn pack_or_pack_index(
+                 traversal: algorithm,
+                 thread_limit,
+                 check: check.into(),
+-                alloc_limit_bytes: bundle.pack.alloc_limit_bytes,
+                 make_pack_lookup_cache: pack::cache::lru::StaticLinkedList::<64>::default,
+             },
+         )
+```
+
+**File**: `gitoxide-core/src/pack/index.rs` (modified, +0/-1)
+```diff
+@@ -84,7 +84,6 @@ pub fn from_pack(
+         thread_limit: ctx.thread_limit,
+         iteration_mode: ctx.iteration_mode.into(),
+         index_version: pack::index::Version::default(),
+-        alloc_limit_bytes: None,
+         compression: gix::zlib::Compression::BEST_SPEED,
+         shared_repository_permissions: gix::fs::SharedPermissions::Umask,
+     };
+```
+
+**File**: `gitoxide-core/src/pack/multi_index.rs` (modified, +3/-4)
+```diff
+@@ -14,8 +14,7 @@ pub fn verify(
+     mut progress: impl NestedProgress + 'static,
+     should_interrupt: &AtomicBool,
+ ) -> Result<()> {
+-    gix::odb::pack::multi_index::File::at(multi_index_path, None)?
+-        .verify_integrity_fast(&mut progress, should_interrupt)?;
++    gix::odb::pack::multi_index::File::at(multi_index_path)?.verify_integrity_fast(&mut progress, should_interrupt)?;
      Ok(())
  }
  
-+#[test]
-+fn symbolic_reference_preserves_target_bytes() -> TestResult {
-+    let (_keep, store) = empty_store()?;
-+    let referent = b"refs/remotes/team/\xff/main".as_bstr();
-+    store
-+        .transaction()
-+        .prepare(
-+            [RefEdit::update(
-+                "HEAD".try_into()?,
-+                Target::Symbolic(referent.try_into()?),
-+                PreviousValue::MustNotExist,
-+                "",
-+            )],
-+            Fail::Immediately,
-+            Fail::Immediately,
-+        )?
-+        .commit(committer().to_ref(&mut TimeBuf::default()))?;
-+    assert_eq!(
-+        std::fs::read(store.git_dir().join("HEAD"))?,
-+        b"ref: refs/remotes/team/\xff/main\n",
-+        "the loose symbolic reference stores the exact target bytes"
-+    );
-+    Ok(())
-+}
-+
- #[test]
- fn symbolic_reference_writes_reflog_if_previous_value_is_set() -> TestResult {
-     let (_keep, store) = empty_store()?;
+@@ -69,7 +68,7 @@ pub fn info(
+     }
+     #[cfg(feature = "serde")]
+     {
+-        let file = gix::odb::pack::multi_index::File::at(&multi_index_path, None)?;
++        let file = gix::odb::pack::multi_index::File::at(&multi_index_path)?;
+         serde_json::to_writer_pretty(
+             out,
+             &info::Statistics {
+@@ -88,7 +87,7 @@ pub fn entries(multi_index_path: PathBuf, format: OutputFormat, mut out: impl st
+     if format != OutputFormat::Human {
+         bail!(gix::error::unsupported("Only human format is supported right now"));
+     }
+-    let file = gix::odb::pack::multi_index::File::at(multi_index_path, None)?;
++    let file = gix::odb::pack::multi_index::File::at(multi_index_path)?;
+     for entry in file.iter() {
+         let entry = entry?;
+         writeln!(out, "{} {} {}", entry.oid, entry.pack_index, entry.pack_offset).or_error()?;
 ```
 
-**File**: `gix-tix/src/history.rs` (modified, +0/-1)
+**File**: `gitoxide-core/src/pack/receive.rs` (modified, +0/-1)
 ```diff
-@@ -1553,7 +1553,6 @@ fn snapshot_inner(
-     let fetch_remote = active_branch
-         .as_ref()
-         .and_then(|branch| repo.branch_remote_name(branch.shorten(), gix::remote::Direction::Fetch))
--        .map(|name| name.as_bstr().to_owned())
-         .or_else(|| repo.remote_default_name(gix::remote::Direction::Fetch));
-     let pins = pins
-         .into_iter()
+@@ -303,7 +303,6 @@ fn receive_pack_blocking(
+         shared_repository_permissions: gix::fs::SharedPermissions::Umask,
+         index_version: pack::index::Version::V2,
+         iteration_mode: pack::data::input::Mode::Verify,
+-        alloc_limit_bytes: None,
+         compression: gix::zlib::Compression::BEST_SPEED,
+     };
+     let outcome = pack::Bundle::write_to_directory(
 ```
 
-**File**: `gix-tix/src/lib.rs` (modified, +14/-1)
+**File**: `gitoxide-core/src/pack/verify.rs` (modified, +1/-1)
 ```diff
-@@ -5831,7 +5831,6 @@ fn active_branch_name(refs: &history::RefSnapshot) -> Option<BString> {
- fn push_remote_name(repository: &gix::Repository, branch: &BStr) -> BString {
-     repository
-         .branch_remote_name(branch, gix::remote::Direction::Push)
--        .map(|name| name.as_bstr().to_owned())
-         .or_else(|| repository.remote_default_name(gix::remote::Direction::Push))
-         .unwrap_or_else(|| "origin".into())
- }
-@@ -10447,6 +10446,20 @@ mod tests {
-         );
-         drop(repository);
- 
-+        assert!(git(&["config", "branch.main.remote", "./direct.git"])?.success());
-+        let repository = test_repository::open(fixture.path())?;
-+        assert_eq!(
-+            history::snapshot(&repository, &[], &[], false)?.fetch_remote,
-+            Some(BString::from("./direct.git")),
-+            "a direct destination takes precedence over the default named remote for fetch"
-+        );
-+        assert_eq!(
-+            push_remote_name(&repository, b"main".as_bstr()),
-+            "./direct.git",
-+            "a direct destination takes precedence over the default named remote for push"
-+        );
-+        drop(repository);
-+
-         assert!(git(&["config", "--unset", "branch.main.remote"])?.success());
-         let repository = test_repository::open(fixture.path())?;
-         assert_eq!(
+@@ -162,7 +162,7 @@ where
+         }
+         "" => match path.file_name() {
+             Some(file_name) if file_name == "multi-pack-index" => {
+-                let multi_index = gix::odb::pack::multi_index::File::at(path, None)?;
++                let multi_index = gix::odb::pack::multi_index::File::at(path)?;
+                 let res = multi_index.verify_integrity(
+                     &mut progress,
+                     should_interrupt,
 ```
 
-**File**: `gix-tix/src/ref_tree.rs` (modified, +3/-1)
+**File**: `gix-commitgraph/src/init.rs` (modified, +3/-24)
 ```diff
-@@ -1508,7 +1508,9 @@ pub(crate) fn resolve_remote_deletions(
-     for tracking in tracking_references {
-         match repository.upstream_branch_and_remote_for_tracking_branch(tracking.as_ref()) {
-             Ok(Some((upstream, remote))) => {
--                let Some(name) = remote.name() else { continue };
-+                let Some(name) = remote.name() else {
-+                    continue;
-+                };
-                 groups.entry(name.as_bstr().to_owned()).or_default().push(upstream);
-             }
-             Ok(None) => {}
-```
-
-**File**: `gix/src/clone/access.rs` (modified, +3/-1)
-```diff
-@@ -26,9 +26,11 @@ impl PrepareFetch {
-     /// Set the remote's name to the given value after it was configured using the function provided via
-     /// [`configure_remote()`](Self::configure_remote()).
+@@ -1,8 +1,6 @@
+-use crate::{File, Graph, MAX_COMMITS, Parent};
++use crate::{File, Graph, MAX_COMMITS};
+ use gix_error::Result;
+-use gix_error::{
+-    OptionExt, ResourceExhaustionKind, ResultExt, bail, corruption, message, resource_exhaustion, validation,
+-};
++use gix_error::{OptionExt, ResultExt, bail, corruption, message, validation};
+ use std::{
+     io::{BufRead, BufReader, Read},
+     path::Path,
+@@ -15,12 +13,8 @@ impl Graph {
+     /// Chain entries and graph files must use `object_hash`, typically the repository's hash kind.
+     /// Mismatches are reported as corruption.
      ///
-+    /// The name is written to config and, in a non-bare clone, used under `refs/remotes/`.
-+    /// It must be valid in that ref namespace; `.` and URLs are not accepted as names.
-     /// If not set here, it defaults to `origin` or the value of `clone.defaultRemoteName`.
-     pub fn with_remote_name(mut self, name: impl Into<BString>) -> Result<Self> {
--        self.remote_name = Some(crate::remote::name::validated(name)?);
-+        self.remote_name = Some(crate::remote::Name::symbol(name)?);
-         Ok(self)
+-    /// `alloc_limit_bytes` bounds a conservative capacity estimate for parent buffers derived from
+-    /// each file's EDGE chunk, including geometric buffer growth. `None` disables the limit.
+-    /// The mapped graph data itself is not allocated on the heap.
+-    ///
+     /// Filesystem errors retain their [`std::io::Error`] source, including when `path` does not exist.
+-    pub fn at(path: &Path, object_hash: gix_hash::Kind, alloc_limit_bytes: Option<usize>) -> Result<Self> {
++    pub fn at(path: &Path, object_hash: gix_hash::Kind) -> Result<Self> {
+         let metadata = path
+             .metadata()
+             .or_raise(|| message!("Could not access commit-graph path at \"{}\"", path.display()))?;
+@@ -39,21 +33,6 @@ impl Graph {
+             )
+             .validation_error())
+         }?;
+-        if let Some(limit) = alloc_limit_bytes {
+-            for file in &graph.files {
+-                if let Some(edges) = file.extra_edges_data() {
+-                    // shortcut: estimate from the whole EDGE chunk, scan individual lists if valid graphs hit the limit.
+-                    // Include the inline parent and spare capacity for traversal buffers that double when growing.
+-                    let parent_bytes = (edges.len() / 4 + 1).checked_mul(2 * std::mem::size_of::<Result<Parent>>());
+-                    if parent_bytes.is_none_or(|bytes| bytes > limit) {
+-                        bail!(resource_exhaustion(
+-                            ResourceExhaustionKind::AllocationLimit,
+-                            "Commit-graph parents require more memory than allowed",
+-                        ));
+-                    }
+-                }
+-            }
+-        }
+         Ok(graph)
      }
  
 ```
 
-**File**: `gix/src/clone/fetch/mod.rs` (modified, +32/-36)
-```diff
-@@ -45,27 +45,21 @@ impl PrepareFetch {
-             snapshot.append_config(&self.config_overrides, gix_config::Source::Api)?;
-         }
- 
--        let remote_name = match self.remote_name.as_ref() {
--            Some(name) => name.to_owned(),
--            None => repo
--                .config
--                .resolved
--                .string(crate::config::tree::Clone::DEFAULT_REMOTE_NAME)
--                .map(|n| crate::config::tree::Clone::DEFAULT_REMOTE_NAME.try_into_symbolic_name(n))
--                .transpose()?
--                .unwrap_or_else(|| {
--                    crate::config::tree::Clone::DEFAULT_REMOTE_NAME
--                        .default_value_or_panic()
--                        .into()
--                }),
-+        let remote_name = match &self.remote_name {
-+            Some(name) => name.clone(),
-+            None => {
-+                let key = &crate::config::tree::Clone::DEFAULT_REMOTE_NAME;
-+                let name = repo
-+                    .config
-+                    .resolved
-+                    .string(key)
-+                    .unwrap_or_else(|| key.default_value_or_panic().into());
-+                key.try_into_symbolic_name(name)?
-+            }
-         };
-+        let remote_name_bytes = remote_name.as_bstr();
- 
-         let mut remote = repo.remote_at(self.url.clone())?;
--        let branch_prefix = if repo.is_bare() {
--            "refs/heads/".to_owned()
--        } else {
--            format!("refs/remotes/{remote_name}/")
--        };
- 
-         // For shallow clones without custom configuration, we'll use a single-branch refspec
-         // to match git's behavior (matching git's single-branch behavior for shallow clones).
-@@ -146,28 +140,30 @@ impl PrepareFetch {
-         // Set up refspec based on whether we're doing a single-branch shallow clone,
-         // which requires a single ref to match Git unless it's overridden.
-         if remote.fetch_specs.is_empty() && self.revision.is_none() {
-+            let branch_prefix = if repo.is_bare() {
-+                Category::LocalBranch.prefix().to_owned()
-+            } else {
-+                remote::remote_tracking_ref(remote_name_bytes, b"")
-+            };
-             if let Some(target_ref) = &target_ref {
-                 // Single-branch refspec for shallow clones
--                let destination = match target_ref.category_and_short_name() {
-+                let mut spec = crate::bstr::BString::from("+");
-+                spec.push_str(target_ref.as_bstr());
-+                spec.push(b':');
-+                match target_ref.category_and_short_name() {
-                     Some((Category::LocalBranch, short_name)) => {
--                        format!("{branch_prefix}{short_name}")
-+                        spec.push_str(&branch_prefix);
-+                        spec.push_str(short_name);
-                     }
--                    _ => target_ref.to_string(),
--                };
--                remote = remote
--                    .with_refspecs(
--                        Some(format!("+{target_ref}:{destination}").as_str()),
--                        remote::Direction::Fetch,
--                    )
--                    .expect("valid refspec");
-+                    _ => spec.push_str(target_ref.as_bstr()),
-+                }
-+                remote = remote.with_refspecs(Some(spec), remote::Direction::Fetch)?;
-             } else if !use_single_branch_for_shallow {
-                 // Wildcard refspec for non-shallow clones or when target couldn't be determined
--                remote = remote
--                    .with_refspecs(
--                        Some(format!("+refs/heads/*:{branch_prefix}*").as_str()),
--                        remote::Direction::Fetch,
--                    )
--                    .expect("valid static spec");
-+                let mut spec = crate::bstr::BString::from("+refs/heads/*:");
-+                spec.push_str(&branch_prefix);
-+                spec.push(b'*');
-+                remote = remote.with_refspecs(Some(spec), remote::Direction::Fetch)?;
-             }
-         }
- 
-@@ -323,12 +319,12 @@ impl PrepareFetch {
-         if let Some(config) = config {
-             util::append_config_to_repo_config(&mut repo, config)?;
-         }
--        util::update_remote_head(&repo, &outcome.ref_map, reflog_message.as_ref(), remote_name.as_ref())?;
-+        util::update_remote_head(&repo, &outcome.ref_map, reflog_message.as_ref(), remote_name_bytes)?;
-         util::update_head(
-             &mut repo,
-             &outcome.ref_map,
-             reflog_message.as_ref(),
--            remote_name.as_ref(),
-+            remote_name_bytes,
-             self.ref_name.as_ref(),
-             self.revision.as_ref(),
-         )?;
-```
-
-**File**: `gix/src/clone/fetch/util.rs` (modified, +4/-5)
-```diff
-@@ -8,7 +8,7 @@ use gix_ref::{
- 
- use crate::{
-     Error, Repository, Result,
--    bstr::{BStr, BString, ByteSlice},
-+    bstr::{BStr, ByteSlice},
- };
- 
- enum WriteMode {
-@@ -17,11 +17,11 @@ enum WriteMode {
- }
- pub fn append_remote_to_local_config_file(
-     remote: &mut crate::Remote<'_>,
--    remote_name: BString,
-+    remote_name: crate::remote::Name,
- ) -> Result<gix_config::File> {
-     let mut config = gix_config::File::new(local_config_meta(remote.repo));
-     remote
--        .save_as_to(remote_name, &mut config)
-+        .save_as_validated(remote_name, &mut config)
-         .or_raise(|| message("Failed to store configured remote in memory"))?;
- 
-     write_to_local_config(&config, WriteMode::Append)
-@@ -189,8 +189,7 @@ pub(super) fn update_remote_head(
-     let Some(tracking_branch) = mapping.local.as_ref() else {
-         return Ok(());
-     };
--    let head_name =
--        gix_ref::FullName::try_from(BString::from(format!("refs/remotes/{remote_name}/HEAD"))).or_error()?;
-+    let head_name = gix_ref::FullName::try_from(crate::remote::remote_tracking_ref(remote_name, b"HEAD")).or_error()?;
-     repo.edit_reference(gix_ref::transaction::RefEdit::update_with_log(
-         head_name.clone(),
-         gix_ref::FullName::try_from(tracking_branch.clone()).or_error()?,
-```
-
 #### Recent Merged Pull Requests:
+- **PR #3258** (2026-11-28): perf(gix-object): faster commit trailer and hex id parsing (@g4lb)
 - **PR #3246** (2026-11-25): fix(gix-imara-diff): make histogram diffs match `git diff --histogram` (@daniel-kindl)
+- **PR #3245** (2026-11-28): Remove per-allocation limits and apply repository trust policies (@Byron)
 - **PR #3241** (2026-11-24): move experimental APIs to parallel major-zero releases (@Byron)
 - **PR #3240** (2026-11-24): validate pack offsets on lookup (@Byron)
 - **PR #3239** (closed): perf(gix-odb): validate pack offsets on lookup (@Havunen)
-- **PR #3238** (2026-11-23): Upgrade `sirocco` to 0.4 (@srijs)
-- **PR #3237** (2026-11-24): fix(gix-ignore): drop a `` that ends an ignore file without `
-`, like Git. (@AbuYahya94)
 
 ---
 
@@ -2510,32 +1950,66 @@ their original bytes when writin
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-tix): avoid symlink probes during incremental status
+## X. Empirical Invariant Guard in body.rs
 
 **RULE**:
-When implementing operations in `gix-tix/spec.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-object/src/commit/message/body.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e1c01c5`: gix-tix): avoid symlink probes during incremental status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `55b8042c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-tix/spec.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-object/src/commit/message/body.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- The changes pane reads `core.ignoreCase` directly when matching refreshed
-  paths against cached rows, keeping symlink probes out of the worktree event stream.
+/// Split `input` into physical lines, from last to first, while keeping enough
+/// information to map parser decisions back to the original byte slice.
+fn lines_rev(input: &[u8]) -> impl Iterator<Item = Line<'_>> {
+    let mut end = input.len();
+    input.lines_with_terminator().rev().map(move |raw| {
+        end -= raw.len();
+        Line {
+            text: trim_line_ending(raw),
+            start: end,
+        }
+    })
+    let mut lines = lines_rev(body).peekable();
+    while let Some(line) = lines.next() {
+            return accepts_as_trailer_block(recognized_prefix, trailer_lines, non_trailer_lines)
+                .then_some(lines.peek().map_or(0, |prev| prev.start + prev.text.len()));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+/// Split `input` into physical lines while keeping enough information to map
+/// parser decisions back to the original byte slice.
+fn lines(input: &[u8]) -> Vec<Line<'_>> {
+    let mut start = 0;
+    input
+        .lines_with_terminator()
+        .map(|raw| {
+            let line = Line {
+                text: trim_line_ending(raw),
+                start,
+            };
+            start += raw.len();
+            line
+        })
+        .collect()
+    let lines = lines(body);
+    for idx in (0..lines.len()).rev() {
+        let line = &lines[idx];
+            return accepts_as_trailer_block(recognized_prefix, trailer_lines, non_trailer_lines).then_some(
+                idx.checked_sub(1)
+                    .map_or(0, |prev| lines[prev].start + lines[prev].text.len()),
+            );
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e1c01c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `55b8042c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -14171,3 +14171,5 @@
 | `CYCLE-20261128-35SR` | `2026-11-28T22:47:20.859Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11166` | Yes (`165d411e...`) |
 | `CYCLE-20261128-37E6` | `2026-11-28T22:47:22.926Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11167` | Yes (`b2d56dad...`) |
 | `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T22:47:55.671Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CE212697` [Domain H] | Yes (`1b8a377f...`) |
+| `CYCLE-20261128-KZT1` | `2026-11-28T23:01:12.901Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | Yes (`44b5919d...`) |
+| `CYCLE-20261128-L1WR` | `2026-11-28T23:01:15.627Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11168` | Yes (`bb525a41...`) |

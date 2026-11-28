@@ -14204,3 +14204,5 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `6eec1532` | Multi-dimensional audit evidence | 2026-11-28T22:47:20.863Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d7c70414` | Multi-dimensional audit evidence | 2026-11-28T22:47:22.931Z |
 | `learn-dom-h-ce212697` | `project://react-hook-form-react-hook-form` | `170a9e75` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-11-28T22:47:55.671Z |
+| `learn-huggingface-inclusionai-lingsante-3-1-air-vl` | `https://huggingface.co/inclusionAI/LingSante-3.1-air-VL` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-11-28T23:01:12.906Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `55b8042c` | Multi-dimensional audit evidence | 2026-11-28T23:01:15.632Z |

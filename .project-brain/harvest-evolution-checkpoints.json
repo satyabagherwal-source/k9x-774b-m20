@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T22:47:56.706Z",
+  "last_updated": "2026-11-28T23:01:28.169Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-28T21:59:56.906Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-11-28T17:43:22.474Z",
+      "processed_at": "2026-11-28T23:01:26.746Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -643,7 +643,7 @@
       "staged_for_review": 1
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-11-27T19:27:03.709Z",
+      "processed_at": "2026-11-28T23:01:24.593Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3918,8 +3918,8 @@
       "staged_for_review": 1
     },
     "hf-inclusionai-lingsante-3.1-air-vl-learnings.md": {
-      "processed_at": "2026-11-25T08:56:48.879Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-11-28T23:01:26.099Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-thinkingmachines-tml-d24-varloop-research-learnings.md": {
@@ -4088,7 +4088,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5490,
+  "total_dossiers_evaluated": 5493,
   "total_canonical_promoted": 612,
-  "total_staged_for_review": 4180
+  "total_staged_for_review": 4182
 }

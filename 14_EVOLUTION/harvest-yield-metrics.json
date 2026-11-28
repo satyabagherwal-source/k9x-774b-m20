@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T22:47:22.936Z",
-  "total_cycles_completed": 13437,
-  "total_learnings_persisted": 13437,
-  "total_rules_promoted": 12098,
+  "last_updated": "2026-11-28T23:01:15.639Z",
+  "total_cycles_completed": 13439,
+  "total_learnings_persisted": 13439,
+  "total_rules_promoted": 12099,
   "history": [
-    {
-      "timestamp": "2026-11-28T02:50:16.712Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T02:59:01.388Z",
-      "repository": "yvgude/lean-ctx",
-      "learningId": "learn-github-yvgude-lean-ctx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T02:59:14.213Z",
       "repository": "dragonflydb/dragonfly",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-28T22:47:22.936Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T23:01:12.913Z",
+      "repository": "inclusionAI/LingSante-3.1-air-VL",
+      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T23:01:15.639Z",
+      "repository": "GitoxideLabs/gitoxide",
+      "learningId": "learn-github-gitoxidelabs-gitoxide",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

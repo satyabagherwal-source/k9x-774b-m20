@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-9ZUO",
-    "timestamp": "2026-11-27T01:37:16.992Z",
-    "repository": "projectcontour/contour",
-    "learningId": "learn-github-projectcontour-contour",
-    "contentHash": "691cd71c7e7471c231e46eb5c40ea0c4c2e4e5bbc04ebbd79815e7585bbeac1f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-LVLB",
-    "timestamp": "2026-11-27T01:46:31.343Z",
-    "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-    "contentHash": "ad0769d69a676a523c153172be186280b952bbdd0a003be4208422eb1aa0153e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-WN2B",
     "timestamp": "2026-11-27T01:54:53.507Z",
     "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "b2d56dadbde500899e962389bce7c31879716ff5c71e67282e7afb9a88804afb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-KZT1",
+    "timestamp": "2026-11-28T23:01:12.901Z",
+    "repository": "inclusionAI/LingSante-3.1-air-VL",
+    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
+    "contentHash": "44b5919dca293962d61db1efbb9cc62d7383db54879f1fd484ecc2f221a630a6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-L1WR",
+    "timestamp": "2026-11-28T23:01:15.627Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "bb525a4151acc5c143e4f169a9ea7fa3b354f98d46f2ae4a4f24829ce785b1c0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

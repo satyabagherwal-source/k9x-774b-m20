@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T22:47:22.939Z",
+  "last_updated": "2026-11-28T23:01:15.644Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "5b7656e23bd55ba2408f1789483acb1492a10cd377c70381ecb6b6d729019f0d",
-      "verified_at": "2026-11-27T19:26:55.524Z",
+      "content_hash": "bb525a4151acc5c143e4f169a9ea7fa3b354f98d46f2ae4a4f24829ce785b1c0",
+      "verified_at": "2026-11-28T23:01:15.643Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T19:26:55.524Z"
+      "last_updated": "2026-11-28T23:01:15.643Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -20286,14 +20286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-      "content_hash": "060d8c64aef561505f6c9356459677681ac0abc289b39283b751f3df1495900f",
-      "verified_at": "2026-11-25T08:56:01.704Z",
+      "content_hash": "44b5919dca293962d61db1efbb9cc62d7383db54879f1fd484ecc2f221a630a6",
+      "verified_at": "2026-11-28T23:01:12.917Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T08:56:01.704Z"
+      "last_updated": "2026-11-28T23:01:12.917Z"
     },
     "thinkingmachines/TML-d24-varloop-research": {
       "repository": "thinkingmachines/TML-d24-varloop-research",
