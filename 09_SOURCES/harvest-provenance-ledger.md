@@ -14144,3 +14144,5 @@ Every entry in this ledger must capture:
 | `learn-github-kirillzyusko-react-native-keyboard-controller` | `https://github.com/kirillzyusko/react-native-keyboard-controller` | `0aefc8eb` | Multi-dimensional audit evidence | 2026-11-28T19:36:02.969Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-11-28T19:44:59.701Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `14779136` | Multi-dimensional audit evidence | 2026-11-28T19:45:10.795Z |
+| `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-11-28T19:53:56.545Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `9a578f87` | Multi-dimensional audit evidence | 2026-11-28T19:53:58.737Z |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T19:45:10.800Z",
-  "total_cycles_completed": 13380,
-  "total_learnings_persisted": 13380,
+  "last_updated": "2026-11-28T19:53:58.781Z",
+  "total_cycles_completed": 13382,
+  "total_learnings_persisted": 13382,
   "total_rules_promoted": 12064,
   "history": [
-    {
-      "timestamp": "2026-11-27T22:45:40.886Z",
-      "repository": "kucherenko/jscpd",
-      "learningId": "learn-github-kucherenko-jscpd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-27T22:45:56.512Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-27T22:54:39.249Z",
       "repository": "scrapy/scrapy",
@@ -1403,6 +1389,20 @@
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T19:53:56.551Z",
+      "repository": "reflection/Beam-1.0-501B-A23B",
+      "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T19:53:58.781Z",
+      "repository": "metalbear-co/mirrord",
+      "learningId": "learn-github-metalbear-co-mirrord",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

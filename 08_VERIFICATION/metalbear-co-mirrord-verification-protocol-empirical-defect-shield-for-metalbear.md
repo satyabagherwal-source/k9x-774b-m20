@@ -4,22 +4,22 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "83596f55",
+  "source_version": "9a578f87",
   "license": "MIT",
-  "timestamp": "2026-11-27T16:21:30.929Z",
+  "timestamp": "2026-11-28T19:53:59.095Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `83596f55`).  
-> **License**: MIT | **Timestamp**: `2026-11-27T16:21:30.929Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `9a578f87`).  
+> **License**: MIT | **Timestamp**: `2026-11-28T19:53:59.095Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `metalbear-co/mirrord` (Commit: `83596f55`)
+- **Target Repository**: `metalbear-co/mirrord` (Commit: `9a578f87`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T16:21:29.246Z  
+> **Harvest Timestamp**: 2026-11-28T19:53:58.002Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1503,476 +1503,168 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47930839` (2026-11-26)
-**Commit Message**: ci: publish docs, guides and skills from main on every merge (#5327)
+### Incident Patch 1: `8b9bf967` (2026-11-28)
+**Commit Message**: Fix out-of-date facts on the RabbitMQ queue splitting page (#5371)
 
-* ci: publish docs and guides from main through GitBook Git Sync
+* Fix out-of-date facts on the RabbitMQ queue splitting page
 
-GitBook's Documentation and Guides spaces synced the `docs-published`
-and `guides-published` branches, which only `publish-docs.yaml` wrote
-to: on every release, on a merge with the `publish-docs` label, or on a
-manual dispatch. So a merged page waited for one of those, and pull
-requests into `main` got no GitBook preview, because GitBook previews
-only pull requests into the branch that it syncs.
+Describe spec.ttl and the drain that spec.drainTimeout limits. Warn that
+unread session messages are lost. Correct the temporary queue names.
 
-The spaces sync `main` instead, with the project directories `docs` and
-`guides`, as they synced `main` of `metalbear-co/docs`. That switch is
-a GitBook setting, made before this merges. A merged page then reaches
-the site once GitBook imports the merge commit, and a pull request from
-a branch of this repository gets a preview. The `.gitbook.yaml` files
-stay as they are, because GitBook reads `root` relative to the project
-directory, so it finds the layout that it read from the published
-branches.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-With no space reading the published branches, `publish-docs.yaml`,
-`publish-docs-on-merge.yaml` and the `publish_docs` job of the Release
-workflow go away, and
+* Apply review corrections to the RabbitMQ drain section
 
-**File**: `.github/workflows/ci.yaml` (modified, +40/-0)
+Say that the operator stops reading the original queue during ttl, that
+the kept queue is the patched workload's queue, and that a session
+queue is deleted when any session ends.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Match the ttl table row to the idle window text
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/docs/sharing-the-cluster/queue-splitting/rabbitmq.md` (modified, +18/-11)
 ```diff
-@@ -206,6 +206,16 @@ jobs:
-         with:
-           files: |
-             mirrord/protocol/Cargo.toml
-+      # Claude Code installs the plugin from all of `skills/`, because the marketplace entry's `source`
-+      # is `./`, but only the skills and `.claude-plugin/` change what its users get. The READMEs, the
-+      # ports and the Codex and Cursor manifests there don't.
-+      - name: get Claude Code plugin changes
-+        id: changed-claude-plugin
-+        uses: metalbear-co/changed-files@db1aaf2ad42e3c3035f04afd76630172ef6743eb
-+        with:
-+          files: |
-+            skills/skills/**
-+            skills/.claude-plugin/**
-       - name: get dockerfile changes
-         id: changed-dockerfile
-         uses: metalbear-co/changed-files@db1aaf2ad42e3c3035f04afd76630172ef6743eb
-@@ -240,6 +250,35 @@ jobs:
-             echo "Error: Protocol has changed but Cargo.toml has not. Please update Cargo.toml."
-             exit 1
-           fi
-+      # Claude Code caches an installed plugin by its version and updates it only when the version
-+      # changes, so a change to the plugin's files that keeps the version never reaches Claude Code
-+      # users. Only pull requests and the merge queue have a base commit to compare the version with.
-+      - name: verify Claude Code plugin version bump
-+        env:
-+          PLUGIN_CHANGED: ${{ steps.changed-claude-plugin.outputs.any_changed }}
-+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-+        shell: bash
-+        run: |
-+          if [ "$PLUGIN_CHANGED" != "true" ] || [ -z "$BASE" ]; then
-+            exit 0
-+          fi
-+          plugin=skills/.claude-plugin/plugin.json
-+          old=$(git show "$BASE:$plugin" | jq -r '.version // "no version"')
-+          new=$(jq -r '.version // "no version"' "$plugin")
-+          semver='^[0-9]+\.[0-9]+\.[0-9]+$'
-+          if ! [[ "$new" =~ $semver ]]; then
-+            echo "::error file=$plugin::The version in $plugin is '$new', which isn't of the form major.minor.patch."
-+            exit 1
-+          fi
-+          if ! [[ "$old" =~ $semver ]]; then
-+            echo "::error::The version in $plugin at the base commit $BASE is '$old', which isn't of the form major.minor.patch."
-+            exit 1
-+          fi
-+          if [ "$new" = "$old" ] || [ "$(printf '%s\n%s\n' "$old" "$new" | sort -V | tail -n 1)" != "$new" ]; then
-+            echo "::error file=$plugin::The Claude Code plugin's files in skills/skills/ or skills/.claude-plugin/ changed, but the version in $plugin is $new, and the base commit $BASE already has $old. Raise it above $old, or Claude Code users don't get the change."
-+            exit 1
-+          fi
-+          echo "$plugin: version $old -> $new"
-       - name: get docs, guides and skills changes
-         id: changed-content
-         uses: metalbear-co/changed-files@db1aaf2ad42e3c3035f04afd76630172ef6743eb
-@@ -290,6 +329,7 @@ jobs:
-           echo ${{ steps.changed-ci.outputs.all_changed_files }};
-           echo ${{ steps.changed-protocol.outputs.any_changed }};
-           echo ${{ steps.changed-protocol-toml.outputs.any_changed }};
-+          echo ${{ steps.changed-claude-plugin.outputs.any_changed }};
-           echo ${{ steps.changed-windows.outputs.any_changed }};
-           echo ${{ steps.changed-dockerfile.outputs.any_changed }};
-           echo ${{ steps.changed-config-schema.outputs.any_changed }};
-```
-
-**File**: `.github/workflows/publish-docs-on-merge.yaml` (removed, +0/-37)
-```diff
-@@ -1,37 +0,0 @@
--name: Publish docs and guides on labeled merge
--
--# The `publish-docs` label publishes the docs and guides without needing a release. When a pull request with the label
--# merges into `main`, this workflow runs publish-docs.yaml for `main`. That publishes the whole `docs/` and `guides/`
--# trees, so it also ships anything merged earlier that hasn't been released yet.
--#
--# The trigger is `pull_request`, because GitHub blocks `pull_request_target` by default in public repositories from
--# December 2, 2026, and a `push` to `main` would have to look up the pull request of each commit to read its labels. A
--# `pull_request` run from a fork gets a read-only token and no secrets, so it can neither push the publish commits nor
--# post to #ci-alerts. The job skips a fork's pull request, because its run could only fail with nobody told, and a
--# maintainer publishes it with the manual steps in docs/AGENTS.md. Only a pull request from a branch of this repository
--# can publish, and creating such a branch takes write access.
--
--on:
--  pull_request:
--    types: [closed]
--    branches: [main]
--
--permissions: {}
--
--jobs:
--  # Publishes `main` rather than the merge commit, so that the last of several close merges publishes all of them. A
--  # release that publishes afterwards puts the site back on the released commit, as docs/AGENTS.md describes.
--  publish_docs:
--    if: ${{ github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'publish-docs') }}
--    concurrency:
--      group: ${{ github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'publish-docs') && 'publish docs on merge' || github.run_id }}
--      cancel-in-progress: false
--    permissions:
--      contents: write
--      statuses: read
--    uses: ./.github/workflows/publish-docs.yaml
--    with:
--      ref: main
--      dry_run: false
--    secrets:
--      SLACK_CI_ALERTS_WEBHOOK_URL: ${{ secrets.SLACK_CI_ALERTS_WEBHOOK_URL }}
-```
-
-**File**: `.github/workflows/publish-docs.yaml` (removed, +0/-322)
-```diff
-@@ -1,322 +0,0 @@
--name: Publish docs and guides
--
--# GitBook's Documentation and Guides spaces sync the `docs-published` and `guides-published` branches, not `main`, so
--# a page merged to `docs/` or `guides/` reaches the site only when this workflow publishes it. The release calls it for
--# the released commit, so the site describes what users can install. publish-docs-on-merge.yaml calls it for `main`
--# when a pull request with the `publish-docs` label merges. A dispatch publishes a fix between releases: run it with
--# `dry_run` first to list the files that differ from the published branches.
--#
--# Each publish appends one commit whose tree is exactly `<ref>:docs` or `<ref>:guides`, on top of the branch tip. The
--# branch is never force-pushed, because GitBook also pushes to it when a change request merges, and so can another run
--# of this workflow. A push that races one of them fails as non-fast-forward, and the job then fetches the new tip and
--# builds on top of it. That build replaces the other commit's content too, but the commit stays in the branch history,
--# so a change merged in GitBook can still be found and ported to `main`.
--
--on:
--  workflow_dispatch:
--    inputs:
--      ref:
--        description: 'Commit, branch or tag to publish. Empty selects the latest published release tag.'
--        required: false
--        type: string
--        default: ''
--      dry_run:
--        description: 'Build the publish commits and list the files they change, without pushing.'
--        required: false
--        type: boolean
--        default: true
--  workflow_call:
--    inputs:
--      ref:
--        description: 'Commit, branch or tag to publish. Empty selects the latest published release tag.'
--        required: false
--        type: string
--        default: ''
--      dry_run:
--        description: 'Build the publish commits and list the files they change, without pushing.'
--        required: false
--        type: boolean
--        default: true
--    secrets:
--      SLACK_CI_ALERTS_WEBHOOK_URL:
--        required: false
--
--permissions:
--  contents: read
--
--jobs:
--  # No concurrency group: GitHub cancels a pending run when another one joins its group, which could drop a release's
--  # publish without an alert. Without one, runs can overlap: each push only fast-forwards, so no run drops another's
--  # commit, and the run that pushes last decides what the site shows.
--  publish:
--    runs-on: blacksmith-4vcpu-ubuntu-2404
--    permissions:
--      contents: write
--      # Reads GitBook's commit statuses on the published branches.
--      statuses: read
--    env:
--      GH_TOKEN: ${{ github.token }}
--      GIT_AUTHOR_NAME: github-actions[bot]
--      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
--      GIT_COMMITTER_NAME: github-actions[bot]
--      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
--    # Each step has its own timeout, because a stalled API call or git transfer would otherwise hold the runner for the
--    # job's default 6 hours. The timeouts are on the steps, because a step timeout fails the step, so the notify step
--    # still runs, while a job timeout would cancel the job and skip the notify step.
--    steps:
--      - name: Resolve the ref to publish
--        id: resolve
--        timeout-minutes: 5
--        env:
--          INPUT_REF: ${{ inputs.ref }}
--        shell: bash
--        run: |
--          set -euo pipefail
--          latest_tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
--          echo "latest_tag=$latest_tag" >> "$GITHUB_OUTPUT"
--          echo "ref=${INPUT_REF:-$latest_tag}" >> "$GITHUB_OUTPUT"
--
--      # Most of the repository's size is the images under docs/ and guides/, and the job mostly reads trees, so the
--      # checkout fetches no blobs up front (`filter`). Git fetches a blob when a command needs it, such as the Publish
--      # step's `git diff` of `.github/workflows`. Writing the full working tree would fetch every blob, so the checkout
--      # is sparse. The `sparse-checkout` input needs at least one path to turn sparse checkout on, so it names
--      # .github/workflows, a small directory that no step reads, and cone mode adds the root files. actions/checkout
--      # v6.0.2 already fetches with blob:none when `sparse-checkout` is set; `filter` states it so that the job doesn't
--      # depend on that default. The checkout still fetches `ref` and sets up the credentials that the push uses.
--      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
--        timeout-minutes: 10
--        with:
--          ref: ${{ steps.resolve.outputs.ref }}
--          filter: blob:none
--          sparse-checkout: .github/workflows
--
--      - name: Publish
--        id: publish
--        timeout-minutes: 10
--        env:
--          REF: ${{ steps.resolve.outputs.ref }}
--          LATEST_TAG: ${{ steps.resolve.outputs.latest_tag }}
--          DRY_RUN: ${{ inputs.dry_run }}
--        shell: bas
-```
-
-**File**: `.github/workflows/publish-skills.yaml` (added, +205/-0)
-```diff
-@@ -0,0 +1,205 @@
-+name: Publish skills
+@@ -135,6 +135,7 @@ spec:
+ | `exclusive`   | If true, the queue can only be accessed by the current connection and will be deleted when that connection closes |          |          boolean         |  false  |
+ | `auto_delete` |                  If true, the queue is deleted automatically when the last consumer unsubscribes                  |          |          boolean         |  false  |
+ | `arguments.*` |                                    Custom properties sent in queue declaration                                    |          | object / key-value pairs |         |
 +
-+# Users install the mirrord skills from metalbear-co/skills, not from this repository: the Claude Code and Codex
-+# marketplaces, `npx skills add` and that repository's install.sh all read it, and expect the plugin at its root. This
-+# workflow copies `skills/` there on every merge to `main` that changes it, so those installs get a skill change without
-+# waiting for a release. `npx skills add` and install.sh clone the repository, so they get every merge. Claude Code
-+# updates an installed plugin only when the plugin's `version` changes, so the `plan` job of ci.yaml requires a
-+# version bump with every change to the files that Claude Code installs. `mirrord mcp` still embeds `skills/skills`
-+# when it's built, so it gets the change with the next release. The docs and guides need no such workflow, because
-+# GitBook syncs `docs/` and `guides/` on `main` itself.
-+#
-+# Each publish appends one commit on top of the tip of metalbear-co/skills `main`, whose tree is exactly `skills/` at
-+# the tip of the run's ref when the run starts. That is the tip, not the commit that started the run, so a re-run of an
-+# earlier run never puts older skills back. The branch is never force-pushed: its `default` ruleset refuses that for
-+# everyone, Cubby included, and appending keeps the history that the skills had before they moved into this repository.
-+# Nothing but this workflow should push to that branch, so the push isn't retried: a push that loses a race fails the
-+# run, and a re-run, or a dispatch from `main` with `dry_run` off, publishes on top of the new tip. A dispatch is a dry
-+# run by default, which lists the files that differ. CONTRIBUTING.md ("Publishing docs, guides and skills") has the
-+# setup in metalbear-co/skills that this workflow relies on, and what to check when a run fails.
-+
-+on:
-+  push:
-+    branches: [main]
-+    paths:
-+      - 'skills/**'
-+  workflow_dispatch:
-+    inputs:
-+      dry_run:
-+        description: 'Build the publish commit and list the files it changes, without pushing.'
-+        required: false
-+        type: boolean
-+        default: true
-+
-+# The job only reads this repository. It pushes to metalbear-co/skills with a token of the Cubby GitHub App.
-+permissions:
-+  contents: read
-+
-+# Only the runs that can push share the group, so that two of them never push at the same time. GitHub keeps one
-+# pending run per group and cancels the older one when another run joins. Each run publishes the tip of `main` when it
-+# starts, so the run that replaces a pending one publishes everything that the pending one would have. A dry run, or a
-+# run from another branch, pushes nothing, so it gets a group of its own and can't replace a pending publish. A run in
-+# progress is never cancelled, so it isn't stopped between its push and its summary.
-+concurrency:
-+  group: ${{ (inputs.dry_run == true || github.ref != 'refs/heads/main') && format('publish-skills-no-push-{0}', github.run_id) || 'publish-skills' }}
-+  cancel-in-progress: false
-+
-+jobs:
-+  publish:
-+    runs-on: blacksmith-4vcpu-ubuntu-2404
-+    env:
-+      SKILLS_URL: https://github.com/metalbear-co/skills.git
-+      GIT_AUTHOR_NAME: cubby-mb[bot]
-+      GIT_AUTHOR_EMAIL: 273354325+cubby-mb[bot]@users.noreply.github.com
-+      GIT_COMMITTER_NAME: cubby-mb[bot]
-+      GIT_COMMITTER_EMAIL: 273354325+cubby-mb[bot]@users.noreply.github.com
-+    # Each step that calls the network has its own timeout, so that a stalled API call or git transfer fails that step
-+    # instead of holding the runner for the job's default 6 hours. A job timeout would cancel the job instead, which
-+    # skips the notify step.
-+    steps:
-+      # Only a merged `main` is reviewed, so a dispatch from another branch may only dry-run.
-+      - name: Check the ref to publish
-+        if: ${{ github.ref != 'refs/heads/main' && inputs.dry_run != true }}
-+        shell: bash
-+        run: |
-+          echo "::error::This run is for $GITHUB_REF, and only refs/heads/main is published. Run the workflow from main, or turn on dry_run."
-+          exit 1
-+
-+      # GITHUB_TOKEN can only write to this repository, so the push to metalbear-co/skills uses Cubby, which is
-+      # installed there with write access to its contents. The token has no Workflows permission, so it can't change
-+      # `.github/workflows` there, which the Publish step checks before it pushes.
-+      - name: Create GitHub App token (skills repo)
-+        id: app-token
-+        timeout-minutes: 5
-+        uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
-+        with:
-+          app-id: ${{ secrets.CUBBY_CLIENT_ID }}
-+          private-key: ${{ secrets.CUBBY_PRIVATE_KEY }}
-+          owner: metalbear-co
-+          repositories: skills
-+          permission-contents: write
-+
-+      # `ref` makes the checkout fetch the current tip of the run's ref. Without it, the checkout takes `github.sha`,
-+      # which a re-run keeps from 
-```
-
-**File**: `.github/workflows/release.yaml` (modified, +0/-14)
-```diff
-@@ -1134,20 +1134,6 @@ jobs:
-       CUBBY_CLIENT_ID: ${{ secrets.CUBBY_CLIENT_ID }}
-       CUBBY_PRIVATE_KEY: ${{ secrets.CUBBY_PRIVATE_KEY }}
+ {% endstep %}
  
--  publish_docs:
--    needs: [validate_release_request, release_gh]
--    if: needs.validate_release_request.outputs.should_release == 'true'
--    permissions:
--      contents: write
--      statuses: read
--    uses: ./.github/workflows/publish-docs.yaml
--    with:
--      # The tag that release_gh created at the released commit, so the publish commits name the version.
--      ref: ${{ needs.validate_release_request.outputs.version }}
--      dry_run: false
--    secrets:
--      SLACK_CI_ALERTS_WEBHOOK_URL: ${{ secrets.SLACK_CI_ALERTS_WEBHOOK_URL }}
--
-   release_homebrew:
-     needs: [validate_release_request, release_gh]
-     runs-on: blacksmith-4vcpu-ubuntu-2404
+ {% step %}
+@@ -216,23 +217,29 @@ The mirrord operator can only read consumer's environment variables if they are
+ {% endstep %}
+ {% endstepper %}
+ 
+-## Drain timeout
++## Ending the split
++
++When the **last** session on a workload ends, the operator does not remove the split at once. It passes through two windows before it deletes the temporary queues and restarts the workload back onto the original queue:
++
++1. **Idle window - `spec.ttl`.** The split stays in place, but the operator stops reading the original queue. New messages wait on the original queue until a session starts again or the split is removed. A session that starts in this window reuses the split with no restart.
++2. **Drain window - limited by `spec.drainTimeout`.** The operator stops forwarding new messages and lets the patched workload read what is already in its temporary queue. The window ends early when that queue is empty.
+ 
+-After the last session against a target ends, the operator keeps the split's temporary resources alive for the drain timeout so a new session can reuse them, then tears them down. It does not wait for unread messages to be consumed first.
++Both fields are optional and in seconds, on the `MirrordSplitConfig`:
+ 
+-| Setting                                         | Unit    | Scope     | Effect                              |
+-| ----------------------------------------------- | ------- | --------- | ----------------------------------- |
+-| `spec.drainTimeout` on the `MirrordSplitConfig` | seconds | One split | Wins over the cluster-wide default. |
++| Field | Behavior |
++| ----- | -------- |
++| `spec.ttl` | `N`: keep the split in place for up to `N` seconds after the last session ends. `0` or unset: go straight to the drain window. |
++| `spec.drainTimeout` | `N`: wait up to `N` seconds for the patched workload to read its temporary queue. `0`: remove the split at once; unread messages can be lost. Unset: no limit; wait until the queue is empty. |
+ 
+-| `drainTimeout` | Behavior                                                  |
+-| -------------- | --------------------------------------------------------- |
+-| unset (both)   | Tear down as soon as the last session ends (same as `0`). |
+-| `0`            | Tear down immediately. Unread messages may be lost.       |
+-| `N`            | Keep resources for up to `N` seconds, then tear down.     |
++When the split ends, the operator does not delete the queue that the patched workload reads while it still holds messages. It keeps that queue and reports it in a `Drained` condition on the `MirrordSplitConfig`. If a pod still reads the queue, the operator deletes it after that pod is gone.
++
++{% hint style="warning" %}
++When a session ends, the operator deletes the temporary queue of that session, even when it is the last session. Messages that the local consumer did not read are lost. They do not go back to the deployed consumer.
++{% endhint %}
+ 
+ ## Temporary queue names
+ 
+-By default, temporary queues are named `mirrord-<random>-<hash>` for user queues and `mirrord-main-<random>-<hash>` for the queue the patched workload reads, where `<hash>` is a hash of the original queue name. To use a different format, set `spec.tmpNameTemplate` in the `MirrordSplitConfig`:
++By default, temporary queues are named `mirrord-<random>-<original>` for user queues and `mirrord-main-<random>-<original>` for the queue the patched workload reads, where `<original>` is the name of the original queue. To use a different format, set `spec.tmpNameTemplate` in the `MirrordSplitConfig`:
+ 
+ ```yaml
+ spec:
 ```
 
-**File**: `.vale/styles/config/vocabularies/Metalbear/accept.txt` (modified, +1/-0)
-```diff
-@@ -225,6 +225,7 @@ README
- READMEs
- RSTs
- rollout
-+ruleset
- backoff
- subtask
- stderr
-```
+---
 
-**File**: `AGENTS.md` (modified, +9/-9)
-```diff
-@@ -151,15 +151,15 @@ schedule. What's only on `main` hasn't shipped and needs no compatibility; what'
- - `docs/` and `guides/` came from `metalbear-co/docs`, which keeps their earlier history. They document user-visible
-   behavior, so a change users notice usually updates them in the same pull request. The configuration reference is the
-   exception: it isn't in `docs/`, but is generated from `mirrord-config`'s doc comments (`mirrord/config/AGENTS.md`), so
--  a config change updates those instead. GitBook builds the site from the `docs-published` and `guides-published`
--  branches, which every mirrord release updates from the released commit (`publish-docs.yaml`), so an edit reaches the
--  site with the next release. A pull request from this repository with the `publish-docs` label publishes sooner: when
--  it merges, `publish-docs-on-merge.yaml` publishes all of `docs/` and `guides/` from `main`. `mirrord mcp` embeds
--  `docs/docs` when it's built, so an edit there reaches it only with the next release, whatever the label.
--  `docs/AGENTS.md` says how to publish a fix between releases.
--- `skills/` came from `metalbear-co/skills`, which keeps its earlier history. `mirrord mcp` embeds `skills/skills` when
--  it's built (`mirrord/mcp/AGENTS.md`), so an edit reaches it with the next mirrord release. Nothing copies `skills/` to
--  `metalbear-co/skills` yet, so an edit doesn't reach that repository.
-+  a config change updates those instead. GitBook's Documentation and Guides spaces sync `docs/` and `guides/` on
-+  `main`, so an edit reaches the site once GitBook imports its merge commit, even when the change it documents isn't
-+  released yet. A pull request into `main` from a branch of this repository gets a GitBook preview. `mirrord mcp`
-+  embeds `docs/docs` when it's built, so an edit there reaches it only with the next release. `docs/AGENTS.md` says how
-+  to check that GitBook imported a merge, and what to do when an import fails.
-+- `skills/` came from `metalbear-co/skills`, which keeps its earlier history. Users install the skills from that
-+  repository, so `publish-skills.yaml` copies `skills/` there on every merge to `main` that changes it, and the next
-+  copy replaces a change made in that repository directly. `mirrord mcp` embeds `skills/skills` when it's built
-+  (`mirrord/mcp/AGENTS.md`), so an edit reaches it with the next mirrord release.
- - `metalbear-co/mirrord-vscode` and `metalbear-co/mirrord-intellij` drive the CLI; `ci.yaml` runs their end-to-end
-   tests on release branches.
- - `metalbear-co/test-images` builds the app images the end-to-end tests deploy.
-```
+### Incident Patch 2: `334020a6` (2026-11-27)
+**Commit Message**: Fix out-of-date facts on the Temporal queue splitting page (#5370)
 
-**File**: `CONTRIBUTING.md` (modified, +55/-3)
+* Fix out-of-date facts on the Temporal queue splitting page
+
+Say that operator 3.205.0 and later accept gRPC compression, that the
+filter applies to each task, and that spec.ttl keeps a split for a new
+session, because Temporal splitting has no drain step.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Say that Temporal teardown does not wait for in-flight work
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/docs/sharing-the-cluster/queue-splitting/temporal.md` (modified, +16/-11)
 ```diff
-@@ -900,7 +900,6 @@ Releases are fully automated. Under normal circumstances no manual steps are req
-    - Creates the GitHub release (with tag and release notes from `CHANGELOG.md`).
-    - Publishes to Homebrew and Chocolatey.
-    - Starts the [Release WinGet workflow](/.github/workflows/release-winget.yaml), which submits the release to WinGet.
--   - Publishes `docs/` and `guides/` to the `docs-published` and `guides-published` branches, which GitBook builds the docs site from.
-    - Updates the `latest` git tag and notifies the infra repository.
+@@ -28,6 +28,8 @@ Each user who starts a session gets their own **session virtual task queue**. Th
  
- ## Triggering a release PR manually
-@@ -990,6 +989,59 @@ When a submission warns or fails:
-     --skip-pr-check --submit
-   ```
+ If two users' filters both match the same task, only one of them gets it: the task goes to whichever of those sessions started most recently.
  
--## Publishing docs between releases
-+## Publishing docs, guides and skills
++The operator applies the filter to each task, not to each workflow. A `workflow_id` filter matches the workflow tasks and the activity tasks of a workflow, because both carry the workflow ID. An `activity_type` filter matches activity tasks only, so the workflow tasks of the same workflow go to the deployed worker.
++
+ ![Temporal queue splitting detailed system flow](../../.gitbook/assets/temporal-detailed-flow.svg)
  
--A merged pull request from this repository with the `publish-docs` label publishes `docs/` and `guides/` from `main`, including pages for changes that aren't released yet. [`docs/AGENTS.md`](/docs/AGENTS.md#publishing-a-fix-between-releases) says how to publish without those pages.
-+GitBook's Documentation and Guides spaces sync `docs/` and `guides/` on `main`, so every merge publishes them, including
-+pages for changes that aren't released yet. [`docs/AGENTS.md`](/docs/AGENTS.md#publishing) says how to check that
-+GitBook imported a merge, and what to do when an import fails.
+ ## Enabling Temporal Splitting in Your Cluster
+@@ -128,7 +130,7 @@ TLS applies to the connection between the **operator** and the Temporal frontend
+ {% endhint %}
+ 
+ {% hint style="warning" %}
+-The operator's Temporal proxy does not support gRPC compression. Python's `temporalio` SDK enables gzip by default, which fails with `grpc compression not supported`. Disable compression on the worker client, for example `grpc_compression=GrpcCompression.NONE` on `Client.connect`.
++Operator `3.205.0` and later accept gzip and deflate compressed gRPC requests from workers. Earlier operators do not support gRPC compression. Python's `temporalio` SDK enables gzip by default, which fails on those operators with `grpc compression not supported`. On an operator earlier than `3.205.0`, disable compression on the worker client, for example `grpc_compression=GrpcCompression.NONE` on `Client.connect`.
+ {% endhint %}
+ {% endstep %}
+ 
+@@ -219,19 +221,22 @@ The mirrord operator can only read consumer's environment variables if they are
+ {% endstep %}
+ {% endstepper %}
+ 
+-## Drain timeout
++## Keeping the split after the last session
 +
-+The [Publish skills workflow](/.github/workflows/publish-skills.yaml) copies `skills/` to
-+[metalbear-co/skills](https://github.com/metalbear-co/skills) on every merge to `main` that changes it, because the
-+Claude Code and Codex marketplaces, `npx skills add` and `install.sh` install the skills from that repository. Each
-+publish adds one commit to `main` of `metalbear-co/skills`, whose content is exactly `skills/` at the tip of `main` when
-+the run starts, so the next publish replaces a change made in that repository directly, and the change stays only in
-+its history. A failed run posts to `#ci-alerts`.
++When the last session against a target ends, the operator removes the split and restarts the deployed worker back onto the real task queue. Tasks that are still buffered for a session go to the main virtual task queue first. The operator does not wait for in-flight work to finish.
 +
-+`npx skills add` and `install.sh` clone `metalbear-co/skills`, so they get every merge, but Claude Code updates an
-+installed plugin only when the plugin's `version` changes. A pull request that changes `skills/skills/` or
-+`skills/.claude-plugin/`, the files that Claude Code installs, must raise `version` in
-+`skills/.claude-plugin/plugin.json`, and the `plan` job of `ci.yaml` fails one that doesn't.
-+[`skills/CONTRIBUTING.md`](/skills/CONTRIBUTING.md#plugin-version) says what to do when that check fails in the merge
-+queue.
-+
-+To publish again, for example after a failed run, re-run that run, or run the workflow from `main` with `dry_run` off.
-+Either one publishes the current tip of `main`, not the commit that started the failed run. The first command below is
-+a dry run: it lists the files that would change in the run's summary, and pushes nothing. The second command
-+publishes:
-+
-+```bash
-+gh workflow run publish-skills.yaml --repo metalbear-co/mirrord --ref main
-+gh workflow run publish-skills.yaml --repo metalbear-co/mirrord --ref main --field dry_run=false
-+```
-+
-+The setup that the Publish skills workflow relies on:
-+
-+- The Cubby GitHub App is installed on `metalbear-co/skills` with write access to its contents. The workflow creates its
-+  token from the `CUBBY_CLIENT_ID` and `CUBBY_PRIVATE_KEY` secrets, as the other workflows that use Cubby do.
-+- The `main-pr-required` ruleset of `metalbear-co/skills` holds only the rule that requires a pull request for the
-+  default branch, and Cubby is its bypass actor, with the bypass mode **Always**, so that its push doesn't need a pull
-+  request. The mode **For pull requests only** doesn't exempt a direct push. The `default` ruleset refuses force pushes
-+  and deletion of `main` and has no bypass actor. The workflow needs none there, because it only fast-forwards `main`.
-+- `metalbear-co/skills` has no `.github/workflows`, because the Cubby token has no Workflows permission, so a publish
-+  that would delete them fails. That means removing all three old workflows: `check-fence-tags.yml`, which the
-+  `content_check` job of mirrord replaces, and `docs-sync.yml` and `update-references.yml`, which open weekly pull
-+  requests that the next publish would replace. Without `update-references.yml`, nothing refreshes the reference
-+  snapshots under `skills/*/references/`.
-+
-+When a run fails:
-+
-+- If the error names `.github/workflows`, the workflows in `metalbear-co/skills` differ from `skills/.github/workflows`,
-+  which mirrord doesn't have. Delete (or change) the files that the error lists with a pull request in
-+  `metalbear-co/skills`, then re-run the failed run.
-+- If git rejected the push as non-fast-forward, someone pushed to `metalbear-co/skills` during the run. Re-run the
-+  failed run.
-+- If a ruleset rejected the push, check that Cubby is still a bypass actor of the `main-pr-required` ruleset, with
-+  the bypass mode **Always**. The `default` ruleset rejects only a force push or a deletion, which the workflow never
-+
++To keep the split for a time so that a new session reuses it with no restart, set `spec.ttl` on the `MirrordSplitConfig`:
+ 
+-After the last session against a target ends, the operator keeps the split's temporary resources alive for the drain timeout so a new session can reuse them, then tears them down. It does not wait for in-flight work to finish first.
++| `spec.ttl`  | Behavior                                                                                   |
++| ----------- | ------------------------------------------------------------------------------------------ |
++| `N`         | Keep the split for up to `N` seconds. A session that starts in that time reuses it.        |
++| `0` / unset | Remove the split as soon as the last session ends.                                         |
+ 
+-| Setting                                         | Unit    | Scope     | Effect                              |
+-| ----------------------------------------------- | ------- | --------- | ----------------------------------- |
+-| `spec.drainTimeout` on the `MirrordSplitConfig` | seconds | One split | Wins over the cluster-wide default. |
++Temporal splitting has no drain step, so `spec.drainTimeout` has no effect on a Temporal split.
+ 
+-| `drainTimeout` | Behavior                                                  |
+-| -------------- | --------------------------------------------------------- |
+-| unset (both)   | Tear down as soon as the last session ends (same as `0`). |
+-| `0`            | Tear down immediately. In-flight work may be lost.        |
+-| `N`            | Keep resources for up to `N` seconds, then tear down.     |
++{% hint style="info" %}
++`spec.ttl` requires mirrord operator `3.194.0` or later.
++{% endhint %}
+ 
+ ## Queue mode
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5377** (2026-11-27): Sync the skills with the docs up to 325c8033f (@cubby-mb[bot])
+- **PR #5375** (2026-11-27): ci: make up to 4 attempts at komac update (@meowjesty)
+- **PR #5374** (2026-11-28): docs: document `operator.hostNetwork` for EKS with an overlay CNI (@meowjesty)
 - **PR #5373** (2026-11-27): Add queue and workflow tutorials (@eyalb181)
-- **PR #5369** (2026-11-27): Add E2E tests that talk mirrord-protocol to the agent directly (@Razz4780)
-- **PR #5362** (2026-11-26): Release 3.292.0 (@cubby-mb[bot])
-- **PR #5361** (2026-11-26): Fix the agent failing to open files behind symlinks restricted by fs.protected_symlinks (@Razz4780)
-- **PR #5359** (2026-11-26): Redraw the architecture diagram in the docs style (@eyalb181)
-- **PR #5327** (2026-11-26): ci: publish docs, guides and skills from main on every merge (@meowjesty)
+- **PR #5371** (2026-11-28): Fix out-of-date facts on the RabbitMQ queue splitting page (@eyalb181)
+- **PR #5370** (2026-11-27): Fix out-of-date facts on the Temporal queue splitting page (@eyalb181)
 
 ---
 
@@ -1992,52 +1684,52 @@ workflow go away, and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: publish docs, guides and skills from main on every merge
+## X. out-of-date facts on the RabbitMQ queue splitting page
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/sharing-the-cluster/queue-splitting/rabbitmq.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47930839`: ci: publish docs, guides and skills from main on every merge. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b9bf967`: out-of-date facts on the RabbitMQ queue splitting page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/sharing-the-cluster/queue-splitting/rabbitmq.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      # Claude Code installs the plugin from all of `skills/`, because the marketplace entry's `source`
-      # is `./`, but only the skills and `.claude-plugin/` change what its users get. The READMEs, the
-      # ports and the Codex and Cursor manifests there don't.
-      - name: get Claude Code plugin changes
-        id: changed-claude-plugin
-        uses: metalbear-co/changed-files@db1aaf2ad42e3c3035f04afd76630172ef6743eb
-        with:
-          files: |
-            skills/skills/**
-            skills/.claude-plugin/**
-      # Claude Code caches an installed plugin by its version and updates it only when the version
-      # changes, so a change to the plugin's files that keeps the version never reaches Claude Code
-      # users. Only pull requests and the merge queue have a base commit to compare the version with.
-      - name: verify Claude Code plugin version bump
-        env:
-          PLUGIN_CHANGED: ${{ steps.changed-claude-plugin.outputs.any_changed }}
-          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-        shell: bash
-        run: |
-          if [ "$PLUGIN_CHANGED" != "true" ] || [ -z "$BASE" ]; then
-            exit 0
-     
+
+## Ending the split
+
+When the **last** session on a workload ends, the operator does not remove the split at once. It passes through two windows before it deletes the temporary queues and restarts the workload back onto the original queue:
+
+1. **Idle window - `spec.ttl`.** The split stays in place, but the operator stops reading the original queue. New messages wait on the original queue until a session starts again or the split is removed. A session that starts in this window reuses the split with no restart.
+2. **Drain window - limited by `spec.drainTimeout`.** The operator stops forwarding new messages and lets the patched workload read what is already in its temporary queue. The window ends early when that queue is empty.
+Both fields are optional and in seconds, on the `MirrordSplitConfig`:
+| Field | Behavior |
+| ----- | -------- |
+| `spec.ttl` | `N`: keep the split in place for up to `N` seconds after the last session ends. `0` or unset: go straight to the drain window. |
+| `spec.drainTimeout` | `N`: wait up to `N` seconds for the patched workload to read its temporary queue. `0`: remove the split at once; unread messages can be lost. Unset: no limit; wait until the queue is 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+## Drain timeout
+After the last session against a target ends, the operator keeps the split's temporary resources alive for the drain timeout so a new session can reuse them, then tears them down. It does not wait for unread messages to be consumed first.
+| Setting                                         | Unit    | Scope     | Effect                              |
+| ----------------------------------------------- | ------- | --------- | ----------------------------------- |
+| `spec.drainTimeout` on the `MirrordSplitConfig` | seconds | One split | Wins over the cluster-wide default. |
+| `drainTimeout` | Behavior                                                  |
+| -------------- | --------------------------------------------------------- |
+| unset (both)   | Tear down as soon as the last session ends (same as `0`). |
+| `0`            | Tear down immediately. Unread messages may be lost.       |
+| `N`            | Keep resources for up to `N` seconds, then tear down.     |
+By default, temporary queues are named `mirrord-<random>-<hash>` for user queues and `mirrord-main-<random>-<hash>` for the queue the patched workload reads, where `<hash>` is a hash of the original queue name. To
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47930839` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b9bf967` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

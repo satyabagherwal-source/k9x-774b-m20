@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-LFCZ",
-    "timestamp": "2026-11-26T22:02:13.379Z",
-    "repository": "margelo/react-native-vision-camera",
-    "learningId": "learn-github-margelo-react-native-vision-camera",
-    "contentHash": "5baba2d13f30c00e39c5beda0873c4ee9e801faf0f5fb190adb710b27fe1685b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-W9YP",
-    "timestamp": "2026-11-26T22:10:39.601Z",
-    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "cdb06c7061824590d9f9456fa889c439175bee79f822ba23af1e00e73dc9c171",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261126-WFI2",
     "timestamp": "2026-11-26T22:10:46.778Z",
     "repository": "aws-amplify/amplify-js",
@@ -7492,6 +7462,36 @@
     "contentHash": "2925f9ac0f39e0f598aeb7a01747070d1c0ee9fdebdf6a35cd884d27ca30963f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-W5RX",
+    "timestamp": "2026-11-28T19:53:56.541Z",
+    "repository": "reflection/Beam-1.0-501B-A23B",
+    "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+    "contentHash": "e77eea094a7cee5d24ce791316c2c43c540458d8a839f956ccdc0ffbdf471cee",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-W7GS",
+    "timestamp": "2026-11-28T19:53:58.732Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "f044d523cc5fa8612a92760fccf04042bf7a0d34ddc37925cd89a93233f9e450",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

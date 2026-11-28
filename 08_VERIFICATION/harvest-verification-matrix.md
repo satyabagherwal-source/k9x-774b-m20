@@ -14111,3 +14111,5 @@
 | `CYCLE-20261128-95ED` | `2026-11-28T19:36:02.965Z` | `kirillzyusko/react-native-keyboard-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11135` | Yes (`cd0df8e7...`) |
 | `CYCLE-20261128-KNJL` | `2026-11-28T19:44:59.697Z` | `meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings.md` | Yes (`3b3e3352...`) |
 | `CYCLE-20261128-KW3R` | `2026-11-28T19:45:10.791Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11136` | Yes (`2925f9ac...`) |
+| `CYCLE-20261128-W5RX` | `2026-11-28T19:53:56.541Z` | `reflection/Beam-1.0-501B-A23B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md` | Yes (`e77eea09...`) |
+| `CYCLE-20261128-W7GS` | `2026-11-28T19:53:58.732Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md` | Yes (`f044d523...`) |

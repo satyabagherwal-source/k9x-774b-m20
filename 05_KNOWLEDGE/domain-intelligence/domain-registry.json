@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T19:45:16.161Z",
+  "last_updated": "2026-11-28T19:54:10.762Z",
   "total_records": 2924,
   "domains": {
     "A": {
@@ -19913,8 +19913,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "c51d8d366bf16005975f3ac8dc46a9062f634db378c35c78cc127047d4f09644",
-      "created_at": "2026-11-27T16:21:31.142Z"
+      "content_hash": "ae6ee083c5a372c5120e3d7ae1791924eaead56afbb75e9f7f53ce4dd81cba73",
+      "created_at": "2026-11-28T19:53:59.338Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -19940,8 +19940,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "ea24acfbfa7f68454a8c2bad8f68e8ed194e8ac63a67b4a1c6fa307b2542f36d",
-      "created_at": "2026-11-27T16:21:43.630Z"
+      "content_hash": "a0fa9afc562fd0f52221955311216559e68f8a102b3095883bc7f84afaac141c",
+      "created_at": "2026-11-28T19:54:08.850Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -28724,8 +28724,8 @@
       "title": "Research & Knowledge Intelligence: reflection/Beam-1.0-501B-A23B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-research-knowledge-intelligence-reflection-beam.md",
       "repository": "reflection/Beam-1.0-501B-A23B",
-      "content_hash": "edc8321b04db318ae01a16acc829cf901b4b98159e944a4a8beab2e873fa451e",
-      "created_at": "2026-11-25T05:54:33.819Z"
+      "content_hash": "44aa14b8ab778d1fcac1145a38a90ae758aacae00ae23c509596ffd95cb26ed2",
+      "created_at": "2026-11-28T19:53:56.826Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants",
@@ -28760,8 +28760,8 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-learnings-research-knowledge-intelligence-hf-re.md",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
-      "content_hash": "333e77688c8935204499eaad85bb7640b4f79776b5f75cf087be439557bdeda6",
-      "created_at": "2026-11-25T05:54:48.036Z"
+      "content_hash": "d0ebcd655d154bdb3af399804066ae99c14591ef30dc387a66b68254723b91a7",
+      "created_at": "2026-11-28T19:54:09.599Z"
     },
     "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea": {
       "record_id": "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea",
@@ -46871,8 +46871,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "bd0602563559258fc7891e67ec457fa9563684355a4ddc24cef19fbc815a2212",
-      "created_at": "2026-11-28T19:27:26.198Z"
+      "content_hash": "232cb03827673c0f763ce0c7b4a39590dbeac9efdec3e62d031d793951d76aeb",
+      "created_at": "2026-11-28T19:54:10.762Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

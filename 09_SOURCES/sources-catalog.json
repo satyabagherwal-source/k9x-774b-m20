@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "83596f55",
+    "sourceVersion": "9a578f87",
     "license": "MIT",
-    "contentHash": "c7bbcc71ac697ec15ef60fc176aa61cb1ddbc592db0149a5b43dd15d55186de3",
-    "lastHarvestedAt": "2026-11-27T16:21:30.671Z",
+    "contentHash": "f044d523cc5fa8612a92760fccf04042bf7a0d34ddc37925cd89a93233f9e450",
+    "lastHarvestedAt": "2026-11-28T19:53:58.737Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -9225,8 +9225,8 @@
     "sourceUrl": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
     "sourceVersion": "hf-reflection-beam-1.0-501b-a23b",
     "license": "Open-Source",
-    "contentHash": "e5594b0a5a7b20ecee31d20c31022f18dbfe68f86018496a9f714ac7345e08bc",
-    "lastHarvestedAt": "2026-11-25T05:54:33.486Z",
+    "contentHash": "e77eea094a7cee5d24ce791316c2c43c540458d8a839f956ccdc0ffbdf471cee",
+    "lastHarvestedAt": "2026-11-28T19:53:56.545Z",
     "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b"
   },
   "webrecorder-pywb": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T19:45:16.342Z",
+  "last_updated": "2026-11-28T19:54:11.013Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27242,
+  "total_items": 27243,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "92322def8185226ee83e5487a3fecdc4cdf830dabd22b8fea09852f7777d4111",
+      "content_hash": "bf1373327746eb54c6414e9d66a312e7fff97e7dd3f8c6bf9132198e863ae170",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T19:27:26.422Z"
+      "persisted_at": "2026-11-28T19:54:11.013Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -245276,8 +245276,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "83596f55",
-      "content_hash": "c7bbcc71ac697ec15ef60fc176aa61cb1ddbc592db0149a5b43dd15d55186de3",
+      "source_version": "9a578f87",
+      "content_hash": "f044d523cc5fa8612a92760fccf04042bf7a0d34ddc37925cd89a93233f9e450",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -245342,7 +245342,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T16:21:30.398Z",
+      "verified_at": "2026-11-28T19:53:58.365Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245384,10 +245384,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "83596f55",
-      "content_hash": "c51d8d366bf16005975f3ac8dc46a9062f634db378c35c78cc127047d4f09644",
+      "source_version": "9a578f87",
+      "content_hash": "ae6ee083c5a372c5120e3d7ae1791924eaead56afbb75e9f7f53ce4dd81cba73",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T16:21:31.142Z"
+      "persisted_at": "2026-11-28T19:53:59.338Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -245396,10 +245396,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "83596f55",
-      "content_hash": "87b7427a5bfa36affd2af6d49a36c359af04b5d91ad61e9dee47fcbf0aeaa4c0",
+      "source_version": "9a578f87",
+      "content_hash": "282fe8d6ecdd026d3ba1350bbf61feb750f1d4dec5e61cd4bd3cf896d6548ee1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T16:21:31.347Z"
+      "persisted_at": "2026-11-28T19:53:59.651Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -245560,9 +245560,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea24acfbfa7f68454a8c2bad8f68e8ed194e8ac63a67b4a1c6fa307b2542f36d",
+      "content_hash": "a0fa9afc562fd0f52221955311216559e68f8a102b3095883bc7f84afaac141c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T16:21:43.630Z"
+      "persisted_at": "2026-11-28T19:54:08.850Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -245572,9 +245572,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4d1607207ca0c30593d670ab2b17ae22ad19ece419adac1b83a321be414717c",
+      "content_hash": "7cfa0545b01291e2342faa0226e488e9a71e81115f1b9e29de5b82e63485e296",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T16:21:43.859Z"
+      "persisted_at": "2026-11-28T19:54:09.079Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -281288,7 +281288,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
       "source_version": "hf-reflection-beam-1.0-501b-a23b",
-      "content_hash": "e5594b0a5a7b20ecee31d20c31022f18dbfe68f86018496a9f714ac7345e08bc",
+      "content_hash": "e77eea094a7cee5d24ce791316c2c43c540458d8a839f956ccdc0ffbdf471cee",
       "dossier_path": "07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md",
       "promoted_rules": [],
@@ -281297,7 +281297,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T05:54:33.178Z",
+      "verified_at": "2026-11-28T19:53:56.198Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281314,9 +281314,9 @@
       "title": "Research & Knowledge Intelligence: reflection/Beam-1.0-501B-A23B Core Invariants",
       "repository": "reflection/Beam-1.0-501B-A23B",
       "source_version": "hf-reflection-beam-1.0-501b-a23b",
-      "content_hash": "edc8321b04db318ae01a16acc829cf901b4b98159e944a4a8beab2e873fa451e",
+      "content_hash": "44aa14b8ab778d1fcac1145a38a90ae758aacae00ae23c509596ffd95cb26ed2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T05:54:33.819Z"
+      "persisted_at": "2026-11-28T19:53:56.826Z"
     },
     "learn-github-dalance-procs": {
       "learning_id": "learn-github-dalance-procs",
@@ -281512,9 +281512,9 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
       "source_version": "HEAD",
-      "content_hash": "333e77688c8935204499eaad85bb7640b4f79776b5f75cf087be439557bdeda6",
+      "content_hash": "d0ebcd655d154bdb3af399804066ae99c14591ef30dc387a66b68254723b91a7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T05:54:48.036Z"
+      "persisted_at": "2026-11-28T19:54:09.599Z"
     },
     "candidate_directive-layoutanimations-keep-ancestor-opacity-and-clipping-during-shared-element-tran": {
       "item_id": "candidate_directive-layoutanimations-keep-ancestor-opacity-and-clipping-during-shared-element-tran",
@@ -359429,13 +359429,13 @@
       "item_id": "candidate_directive-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Y2H4-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WGIT-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
       "title": "markdown: Fix image syntax for unpreviewable uploads rendering as text.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa5ee22da53d714f13ebec9f630fa7d8e70f265f6d11f9bf4721b8702d3ac7c6",
+      "content_hash": "c6712efbc61c6261c2fb6c8468f3f77a05d858ce59863ab7604b7703966b02e1",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T19:27:25.964Z"
+      "persisted_at": "2026-11-28T19:54:10.474Z"
     },
     "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants",
@@ -359445,9 +359445,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd0602563559258fc7891e67ec457fa9563684355a4ddc24cef19fbc815a2212",
+      "content_hash": "232cb03827673c0f763ce0c7b4a39590dbeac9efdec3e62d031d793951d76aeb",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T19:27:26.198Z"
+      "persisted_at": "2026-11-28T19:54:10.762Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -374646,6 +374646,18 @@
       "content_hash": "90eaaa60d6ea284ba33aaed5027e30cbb3b6bfc7e67b26041742851be084769a",
       "domain_letter": "G",
       "persisted_at": "2026-11-28T19:45:15.059Z"
+    },
+    "candidate_directive-out-of-date-facts-on-the-rabbitmq-queue-splitting-page": {
+      "item_id": "candidate_directive-out-of-date-facts-on-the-rabbitmq-queue-splitting-page",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WF31-out-of-date-facts-on-the-rabbitmq-queue-splitting-page.md",
+      "title": "out-of-date facts on the RabbitMQ queue splitting page",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a694b55811754f121a2c573077d6d4592d119f30a867f10794ce49abbab2528f",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T19:54:08.611Z"
     }
   },
   "ai-builder-brain": {
