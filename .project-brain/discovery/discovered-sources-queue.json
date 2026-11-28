@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-28T18:27:43.641Z",
+  "updated_at": "2026-11-28T18:36:33.975Z",
   "stats": {
-    "total_discovered": 11044,
-    "approved_pending_harvest": 10485,
+    "total_discovered": 11046,
+    "approved_pending_harvest": 10487,
     "harvested_count": 0,
     "rejected_count": 559,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10501,
+      "COMMUNITY_AND_EXPERT": 10503,
       "OFFICIAL_DOCUMENTATION": 300,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -239082,6 +239082,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
         "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-C2EC247332C2": {
+      "id": "SRC-C2EC247332C2",
+      "url": "https://github.com/codewhale-hq/CodeWhale/security/policy",
+      "title": "https://github.com/codewhale-hq/CodeWhale/security/policy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T18:36:33.888Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+        "fileName": "hmbown-codewhale-learnings.md"
+      }
+    },
+    "SRC-4B3BCCE4E674": {
+      "id": "SRC-4B3BCCE4E674",
+      "url": "https://github.com/codewhale-hq/CodeWhale/issues/new?template=feature_request.yml",
+      "title": "https://github.com/codewhale-hq/CodeWhale/issues/new?template=feature_request.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T18:36:33.975Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+        "fileName": "hmbown-codewhale-learnings.md"
       }
     }
   }

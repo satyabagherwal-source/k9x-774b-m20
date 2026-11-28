@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T18:27:45.161Z",
+  "last_updated": "2026-11-28T18:36:36.382Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27224,
+  "total_items": 27230,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113253,10 +113253,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "repository": "gauthierpiarrette/highball",
-      "source_version": "8d514548",
-      "content_hash": "63661aaf164e384d3eba3837182a993275c0a3d0b212055703afffd5177d62f2",
+      "source_version": "0ca62a6a",
+      "content_hash": "48333dc2a3b670029652dd01d29493226ded331f5647453ba18a3f0cab48da56",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T12:29:04.489Z"
+      "persisted_at": "2026-11-28T18:36:20.481Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball",
@@ -113265,10 +113265,10 @@
       "relative_path": "08_VERIFICATION/gauthierpiarrette-highball-verification-protocol-empirical-defect-shield-for-gau.md",
       "title": "Verification Protocol: Empirical Defect Shield for gauthierpiarrette/highball",
       "repository": "gauthierpiarrette/highball",
-      "source_version": "8d514548",
-      "content_hash": "d84e7375ce67624aa57f655c0385205972693ee0a2b9e429b0b8164f384339df",
+      "source_version": "0ca62a6a",
+      "content_hash": "dacd41625a6d3290324bb07d1e5507385476d31e24394f8f521b770ba94a054d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:29:04.678Z"
+      "persisted_at": "2026-11-28T18:36:20.690Z"
     },
     "candidate_directive-build-deps-dev-bump-aquasec-trivy-from-0-76-1-to-0-76-2-in-docker-14733": {
       "item_id": "candidate_directive-build-deps-dev-bump-aquasec-trivy-from-0-76-1-to-0-76-2-in-docker-14733",
@@ -113338,9 +113338,9 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "repository": "gauthierpiarrette-highball-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c5d9e0419da22399d5c5386e97eae522ecca9f5c27c078723b0dedb8da1ec97",
+      "content_hash": "5722913bb6b1cba272e3228270511749dfb5a39b5d2943660dcea160815ecd4c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T12:29:15.029Z"
+      "persisted_at": "2026-11-28T18:36:36.182Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball-lea",
@@ -113350,9 +113350,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gauthierpiarrette-highball-learnings",
       "repository": "gauthierpiarrette-highball-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e540181ad0f4b86f07dc4a06e3b179c1f43534d8cf6ec9eac627d5594a68654",
+      "content_hash": "f5e90699fb7995e34dcd260cb3c53e4ffcfeea9fbab92e8af9e93df258780cc8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:29:15.219Z"
+      "persisted_at": "2026-11-28T18:36:36.382Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -231681,8 +231681,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "1ff54cfa",
-      "content_hash": "70fc713be6b2d1bb8ffcba8c59322e6068bccea8eacb21466b9a6ffcd076f4a0",
+      "source_version": "542bc935",
+      "content_hash": "67807c59eb92995de2d115f63577186542af051129ad1f4f398a506f4485b0ab",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232045,6 +232045,11 @@
           "number": 11120,
           "title": "Draft NUC 163 C# Ceiling Method Alias",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11132,
+          "title": "Draft NUC 165 C# Sine Method Alias",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232052,7 +232057,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T17:43:15.593Z",
+      "verified_at": "2026-11-28T18:36:29.964Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232106,10 +232111,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1ff54cfa",
-      "content_hash": "c6027c985a7a473966d7c1b66781d81d82db006ce97a26d516fe09843a183b0f",
+      "source_version": "542bc935",
+      "content_hash": "7d68e3e1134e38159a71f62091e90fb11c1ebd19f7c2b8ff798882344b35c3e0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:43:16.668Z"
+      "persisted_at": "2026-11-28T18:36:30.894Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233835,10 +233840,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1ff54cfa",
-      "content_hash": "2538c371192a69a4c854b1554411fe7c0fc04e2d30890d8433983c7c37be964e",
+      "source_version": "542bc935",
+      "content_hash": "de2def894daa683e2c8fd8b2026f3e75b86dd8c2ebee43fd9dac151132aef4a2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:43:16.444Z"
+      "persisted_at": "2026-11-28T18:36:30.691Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -233908,13 +233913,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "98e055e6",
-      "content_hash": "261c2eda6aef104230b23c43298e108f80cfa461ab284fcad99906b5f2b34e90",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "fbb57394",
+      "content_hash": "b6412d592aa6af600807890896e791d587c7e65529341b99ff45ae906923116e",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -234020,6 +234025,11 @@
           "number": 11077,
           "title": "Byte-Level Prefix Fingerprinting with Strict Wire-Ordering Serialization",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11130,
+          "title": "Exercise the managed shell finalizer in both platform fixtures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234027,7 +234037,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T09:08:19.744Z",
+      "verified_at": "2026-11-28T18:36:15.841Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234069,34 +234079,34 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "02e1c520",
-      "content_hash": "a23e691a7881b115b3b22cbeb9e6f8cbaa5ceaa0a0d46fc27d4dc3037dfd071c",
+      "source_version": "fbb57394",
+      "content_hash": "8665badaa9c0e895c281de97b3f032471f5a912b7b888b51765e5d6f7d0a5a1a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T15:18:20.545Z"
+      "persisted_at": "2026-11-28T18:36:16.571Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "98e055e6",
-      "content_hash": "c5530915c29068e9c8ade88d4337710ef1740601af4f1063d64cba19b9e04554",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:08:20.965Z"
+      "source_version": "fbb57394",
+      "content_hash": "676beb251727a56e0867be010a613798bd1284eec4e73cb80a7ffc770143b5a8",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T18:36:16.783Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "98e055e6",
-      "content_hash": "cdf68a222dcb07fe645478e70493fc92a1b26dbb6eaabf2e8884aaeb3b64d865",
+      "source_version": "fbb57394",
+      "content_hash": "c5f2200542d82a6039148ab698b56bf1656003f1bb35353b45a7d4f042f4d649",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:08:21.134Z"
+      "persisted_at": "2026-11-28T18:36:16.970Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -243326,9 +243336,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6267cd38d0253ba7c792065b8cf8b3c0d4debdb4fedbaf7ee7509d68e7d696fa",
+      "content_hash": "1cce641883cd41b6d7d69dcd8102009dba2c8eef158b08dcd6cd6f2f7c8f5968",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T15:18:36.144Z"
+      "persisted_at": "2026-11-28T18:36:34.557Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -243350,9 +243360,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3bf2959a64f53b84d3ab0ed32d85c422c875251004192f1d3653c94e7b432289",
+      "content_hash": "5316310bc6e2b6e1fa048fa1a88aa3564cfc089511a6899d792a3dd06126e20f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T15:18:36.324Z"
+      "persisted_at": "2026-11-28T18:36:34.759Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -243362,9 +243372,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ed374c9b4980fa9013039ad7dfa3c4b4bd63499194ac5107714f4fad8778408",
+      "content_hash": "fccf137559e8f3e85cc904b4cb8e6a0f0ad0fc43cd7fac68c21a16583b8ee763",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T15:18:36.482Z"
+      "persisted_at": "2026-11-28T18:36:34.942Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -273633,8 +273643,8 @@
       "slug": "gauthierpiarrette-highball",
       "platform": "github",
       "source_url": "https://github.com/gauthierpiarrette/highball",
-      "source_version": "8d514548",
-      "content_hash": "2856cbcee1380109db70082b888e7418f8d55ded9ad394571e89efa03e7a0353",
+      "source_version": "0ca62a6a",
+      "content_hash": "844dcdf93ac5b0e85914808ca7954e25f4d6ce8f9d9e9e4bf21719e8cd3e5415",
       "dossier_path": "07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
       "promoted_rules": [
@@ -273657,6 +273667,11 @@
           "number": 10677,
           "title": "highball tricks from a CLI built from source finds cabextract: outside any bundl",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11131,
+          "title": "Empirical Invariant Guard in EngineStore.swift",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273664,7 +273679,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T12:29:03.832Z",
+      "verified_at": "2026-11-28T18:36:19.741Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280286,7 +280301,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autogluon/chronos-2",
       "source_version": "hf-autogluon-chronos-2",
-      "content_hash": "586bcbee8f9dcbeebb6055273fb01151bb251d165ad5f678326bebda2f3b34c1",
+      "content_hash": "2078def9b62a702bd12c514283506d7910682710d8914844fc84a8bca6cff644",
       "dossier_path": "07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autogluon-chronos-2-learnings.md",
       "promoted_rules": [],
@@ -280295,7 +280310,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T04:51:55.796Z",
+      "verified_at": "2026-11-28T18:36:13.401Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280312,9 +280327,9 @@
       "title": "Research & Knowledge Intelligence: autogluon/chronos-2 Core Invariants",
       "repository": "autogluon/chronos-2",
       "source_version": "hf-autogluon-chronos-2",
-      "content_hash": "eceeea9c92d95c5cff1b09b9c8fdcc20a43729107a5dbee139e853eca7dbcd18",
+      "content_hash": "53c04367769450639248d8fd8834e9952a33f6b6ccef49e558d5ffbf40afe41a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T04:51:56.487Z"
+      "persisted_at": "2026-11-28T18:36:13.924Z"
     },
     "candidate_directive-security-re-pin-credential_redaction-rs-scanner-digest": {
       "item_id": "candidate_directive-security-re-pin-credential_redaction-rs-scanner-digest",
@@ -280336,9 +280351,9 @@
       "title": "Research & Knowledge Intelligence: hf-autogluon-chronos-2-learnings Core Invariants",
       "repository": "hf-autogluon-chronos-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "1909ca3c338a86062d6a94282683967112c0bccef5d1249956d2a9c548b64bc0",
+      "content_hash": "080b3dfd17bebfd40fb39627d052f04ab831b4a4365c649ffd076144678d63d2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T04:52:16.691Z"
+      "persisted_at": "2026-11-28T18:36:35.413Z"
     },
     "learn-huggingface-comfy-org-moss-image": {
       "learning_id": "learn-huggingface-comfy-org-moss-image",
@@ -374381,6 +374396,84 @@
       "content_hash": "5ba9ef4dbbc2886ce89e9896bc3f5391e0737f179aa9e27b2be8d41f35a416c3",
       "domain_letter": "H",
       "persisted_at": "2026-11-28T17:43:20.308Z"
+    },
+    "rule-11130": {
+      "learning_id": "rule-11130",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11130,
+      "title": "Exercise the managed shell finalizer in both platform fixtures",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "fbb57394",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T18:36:15.841Z"
+    },
+    "candidate_directive-exercise-the-managed-shell-finalizer-in-both-platform-fixtures": {
+      "item_id": "candidate_directive-exercise-the-managed-shell-finalizer-in-both-platform-fixtures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4NTN-exercise-the-managed-shell-finalizer-in-both-platform-fixtures.md",
+      "title": "Exercise the managed shell finalizer in both platform fixtures",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "22469e859ca0ae5f2a06ec3aafcb63921bc79fa90500096300b55f272dee3b0c",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T18:36:34.335Z"
+    },
+    "rule-11131": {
+      "learning_id": "rule-11131",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11131,
+      "title": "Empirical Invariant Guard in EngineStore.swift",
+      "source_url": "https://github.com/gauthierpiarrette/highball",
+      "source_version": "0ca62a6a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T18:36:19.741Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-enginestore-swift": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-enginestore-swift",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4P32-empirical-invariant-guard-in-enginestore-swift.md",
+      "title": "Empirical Invariant Guard in EngineStore.swift",
+      "repository": "gauthierpiarrette-highball-learnings",
+      "source_version": "HEAD",
+      "content_hash": "369241e1e30ee74d85310e728f83f5cd367ed9b67da974393f488675169c3bf6",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-28T18:36:35.969Z"
+    },
+    "rule-11132": {
+      "learning_id": "rule-11132",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11132,
+      "title": "Draft NUC 165 C# Sine Method Alias",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "542bc935",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T18:36:29.964Z"
+    },
+    "candidate_directive-draft-nuc-165-c-sine-method-alias": {
+      "item_id": "candidate_directive-draft-nuc-165-c-sine-method-alias",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4KUM-draft-nuc-165-c-sine-method-alias.md",
+      "title": "Draft NUC 165 C# Sine Method Alias",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "542bc935",
+      "content_hash": "123a0c9e3e9f3f44f15e1c291414549f004d9801db475426ca3ee0041807e9b8",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T18:36:30.482Z"
     }
   },
   "ai-builder-brain": {

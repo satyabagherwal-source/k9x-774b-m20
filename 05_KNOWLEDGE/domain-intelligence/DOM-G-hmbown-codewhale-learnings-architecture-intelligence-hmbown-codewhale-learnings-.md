@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T15:18:35.838Z",
+  "timestamp": "2026-11-28T18:36:34.189Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hmbown-codewhale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hmbown-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T15:18:35.838Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T18:36:34.189Z`  
 > **Learning ID**: `LEARN-EVO-hmbown-codewhale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from hmbown-codewhale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
-> **Source Version**: `02e1c520`  
+> **Source Version**: `fbb57394`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T15:18:18.973Z  
+> **Timestamp**: 2026-11-28T18:36:14.837Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T15:18:18.873Z  
+> **Harvest Timestamp**: 2026-11-28T18:36:14.831Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41215 stars
+- **Stars / Engagement**: 41220 stars
 
 ---
 
@@ -350,6 +350,600 @@ pub struct InitializeResponse {
     pub platform_os: String,
 }
 
+```
+
+### Core Architecture Module: `crates/command-contract/src/core_policy.rs`
+```
+pub struct ClearedConversation {
+    pub session_id: String,
+    pub model: String,
+    pub workspace: std::path::PathBuf,
+    pub mode: crate::types::CommandMode,
+    pub agent_preset: Option<String>,
+}
+
+pub enum ClearFailure {
+    Busy(Vec<String>),
+    Transition(String),
+}
+
+pub trait ClearContext {
+    fn start_empty_conversation(&mut self) -> Result<ClearedConversation, ClearFailure>;
+}
+
+pub enum EffortFailure {
+    Unknown,
+    Unavailable { model: String, labels: Vec<String> },
+}
+
+pub enum EffortChangeFailure {
+    Selection(EffortFailure),
+    Receipt(String),
+}
+
+pub trait EffortContext {
+    fn available_labels(&self) -> Vec<String>;
+    fn cycle(&mut self) -> (String, String);
+    fn set_supported_effort(&mut self, value: &str) -> Result<String, EffortFailure>;
+    fn cycle_checked(&mut self) -> Result<(String, String), String> {
+        Ok(self.cycle())
+    }
+    fn set_supported_effort_checked(&mut self, value: &str) -> Result<String, EffortChangeFailure> {
+        self.set_supported_effort(value)
+            .map_err(EffortChangeFailure::Selection)
+    }
+}
+
+pub trait FeedbackContext {
+    fn has_session(&self) -> bool;
+    fn safe_text(&self, text: &str) -> Result<String, String>;
+}
+
+pub enum FeedbackAction {
+    OpenPicker,
+    Feature,
+    Security,
+    Draft(String),
+    Review { id: String, change: Option<String> },
+}
+
+```
+
+### Core Architecture Module: `crates/command-contract/src/hooks.rs`
+```
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HookEntrySummary {
+    pub event_label: String,
+    pub label: String,
+    pub background: bool,
+    pub honors_background: bool,
+    pub timeout_display: String,
+    pub condition_summary: Option<String>,
+    pub command_preview: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct HooksListSnapshot {
+    pub enabled: bool,
+    pub hooks: Vec<HookEntrySummary>,
+    pub problem_summaries: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProjectHooksReview {
+    pub digest: String,
+    pub sanitized_contents: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HooksAction {
+    OpenExtensionsTab,
+    EditProjectHooks,
+}
+
+pub trait CommandHooksContext {
+    fn list_hooks(&self) -> HooksListSnapshot;
+    fn review_project_hooks(&self) -> Result<ProjectHooksReview, String>;
+    fn approve_project_hooks(&mut self, digest: &str) -> Result<(), String>;
+    fn revoke_project_hooks(&mut self) -> Result<(), String>;
+}
+
+```
+
+### Core Architecture Module: `crates/commands/src/core_policy.rs`
+```
+use codewhale_command_contract::core_policy::*;
+use codewhale_command_contract::handler::{
+    CommandCapabilities as Caps, CommandContexts, CommandHandler,
+};
+use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+use codewhale_command_contract::outcome::CommandResult;
+
+pub const SECURITY_POLICY_URL: &str = "https://github.com/codewhale-hq/CodeWhale/security/policy";
+pub const FEATURE_URL: &str =
+    "https://github.com/codewhale-hq/CodeWhale/issues/new?template=feature_request.yml";
+
+pub struct ClearCmd;
+impl<A: From<ClearedConversation>> RegisterCommand<CommandResult<A>> for ClearCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "clear",
+            aliases: &["qingping"],
+            usage: "/clear",
+            description_key: "cmd_clear_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::CLEAR.union(Caps::PRESENTATION),
+            handler: |ctx, _| clear(ctx).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn clear<A: From<ClearedConversation>>(
+    mut ctx: CommandContexts<'_>,
+) -> Result<CommandResult<A>, String> {
+    let lifecycle = ctx
+        .take_clear()
+        .ok_or("Command capability unavailable: conversation reset")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let success = text.translate("clear_conversation", &[])?;
+    match lifecycle.start_empty_conversation() {
+        Ok(receipt) => Ok(CommandResult::with_message_and_action(
+            success,
+            receipt.into(),
+        )),
+        Err(ClearFailure::Transition(reason)) => Err(reason),
+        Err(ClearFailure::Busy(blockers)) => {
+            let mut message = text.translate("clear_conversation_busy", &[])?;
+            for blocker in blockers {
+                message.push_str("\n  • ");
+                message.push_str(&blocker);
+            }
+            Err(message)
+        }
+    }
+}
+
+pub struct EffortCmd;
+impl<A> RegisterCommand<CommandResult<A>> for EffortCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "effort",
+            aliases: &["thinking", "reasoning", "reason"],
+            usage: "/effort [<none|minimal|low|medium|high|xhigh|ultra|max|auto|off>]",
+            description_key: "cmd_effort_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::EFFORT.union(Caps::PRESENTATION),
+            handler: |ctx, arg| effort(ctx, arg).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn effort<A>(mut ctx: CommandContexts<'_>, arg: Option<&str>) -> Result<CommandResult<A>, String> {
+    let effort = ctx
+        .take_effort()
+        .ok_or("Command capability unavailable: reasoning effort")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let arg = arg.unwrap_or("").trim().to_ascii_lowercase();
+    let label_list = |labels: Vec<String>| {
+        if labels.is_empty() {
+            "none|minimal|low|medium|high|xhigh|ultra|max|auto|off".to_string()
+        } else {
+            labels.join("|")
+        }
+    };
+    if arg.is_empty() {
+        let labels = label_list(effort.available_labels());
+        let (prev, next) = effort.cycle_checked()?;
+        return Ok(CommandResult::message(format!(
+            "Effort: {prev} → {next} (available: {labels})"
+        )));
+    }
+    match effort.set_supported_effort_checked(&arg) {
+        Err(EffortChangeFailure::Receipt(message)) => Err(message),
+        Ok(label) => Ok(CommandResult::message(format!("Effort set to {label}"))),
+        Err(EffortChangeFailure::Selection(EffortFailure::Unknown)) => Err(format!(
+            "{} — Usage: /effort <{}> (also /thinking)",
+            text.translate("cmd_effort_description", &[])?,
+            label_list(effort.available_labels())
+        )),
+        Err(EffortChangeFailure::Selection(EffortFailure::Unavailable { model, labels })) => {
+            Err(format!(
+                "'{arg}' not available for {model} — available: {}",
+                label_list(labels)
+            ))
+        }
+    }
+}
+
+pub struct FeedbackCmd;
+impl<A: From<FeedbackAction>> RegisterCommand<CommandResult<A>> for FeedbackCmd {
+    fn info() -> &'static CommandInfo {
+        &CommandInfo {
+            name: "feedback",
+            aliases: &[],
+            usage: "/feedback [bug [focus]|review <id>|edit <id> <change>|feature|security]",
+            description_key: "cmd_feedback_description",
+        }
+    }
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: Caps::FEEDBACK.union(Caps::PRESENTATION),
+            handler: |ctx, arg| feedback(ctx, arg).unwrap_or_else(CommandResult::error),
+        }
+    }
+}
+
+fn feedback<A: From<FeedbackAction>>(
+    mut ctx: CommandContexts<'_>,
+    arg: Option<&str>,
+) -> Result<CommandResult<A>, String> {
+    let report = ctx
+        .take_feedback()
+        .ok_or("Command capability unavailable: feedback")?;
+    let text = ctx
+        .into_parts()
+        .presentation
+        .ok_or("Command capability unavailable: presentation")?;
+    let help = || {
+        text.translate("feedback_help", &[]).map(|intro| format!("{intro}\n\n/feedback bug [focus]\n/feedback review <id>\n/feedback edit <id> <change>\n/feedback feature\n/feedback security"))
+    };
+    let raw = arg.map(str::trim).unwrap_or("");
+    if raw.is_empty() {
+        return Ok(CommandResult::action(FeedbackAction::OpenPicker.into()));
+    }
+    let (kind, rest) = raw.split_once(char::is_whitespace).unwrap_or((raw, ""));
+    let rest = rest.trim();
+    Ok(match kind.to_ascii_lowercase().as_str() {
+        "help" | "--help" | "-h" => CommandResult::message(help()?),
+        "1" | "bug" | "bug-report" | "bug_report" => {
+            if !report.has_session() {
+                return Err(text.translate("feedback_no_session", &[])?);
+            }
+            let focus = if rest.is_empty() {
+                String::new()
+            } else {
+                report.safe_text(rest)?
+            };
+            CommandResult::with_message_and_action(
+                text.translate("feedback_draft_requested", &[])?,
+                FeedbackAction::Draft(focus).into(),
+            )
+        }
+        "review" | "edit" => {
+            if !report.has_session() {
+                return Err(text.translate("feedback_no_session", &[])?);
+            };
+            let (id, change) = rest.split_once(char::is_whitespace).unwrap_or((rest, ""));
+            let editing = kind.eq_ignore_ascii_case("edit");
+            if id.is_empty()
+                || (editing && change.trim().is_empty())
+                || (!editing && !change.trim().is_empty())
+            {
+                return Err(help()?);
+            }
+            let change = if editing {
+                Some(report.safe_text(change)?)
+            } else {
+                None
+            };
+            CommandResult::action(
+                FeedbackAction::Review {
+                    id: id.into(),
+                    change,
+                }
+                .into(),
+            )
+        }
+        "2" | "feature" | "feature-request" | "feature_request" | "enhancement"
+            if rest.is_empty() =>
+        {
+            CommandResult::with_message_and_action(
+                format!(
+                    "Trying to open GitHub feature request template in your browser. If that fails, open this URL manually:\n\n{FEATURE_URL}"
+                ),
+                FeedbackAction::Feature.into(),
+            )
+        }
+        "3" | "security" | "vulnerability" | "private" if rest.is_empty() => {
+            CommandResult::with_message_and_action(
+                format!(
+                    "Review the project's security policy before reporting a vulnerability.\n\nTrying to open it in your browser. If that fails, open this URL manually:\n\n{SECURITY_POLICY_URL}\n\nDo not include sensitive security details in a public issue."
+                ),
+                FeedbackAction::Security.into(),
+            )
+        }
+        _ => CommandResult::error(help()?),
+    })
+}
+
+```
+
+### Core Architecture Module: `crates/commands/src/hooks.rs`
+```
+use std::collections::BTreeMap;
+
+use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
+use codewhale_command_contract::hooks::{HooksAction, HooksListSnapshot};
+use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+use codewhale_command_contract::model_setup::resolve_action;
+use codewhale_command_contract::outcome::CommandResult;
+
+const COMMAND_INFO: CommandInfo = CommandInfo {
+    name: "hooks",
+    aliases: &["hook", "gouzi"],
+    usage: "/hooks [list|events|edit|review|approve <digest>|revoke]",
+    description_key: "cmd_hooks_description",
+};
+
+pub struct HooksCmd;
+
+impl<A: TryFrom<HooksAction>> RegisterCommand<CommandResult<A>> for HooksCmd
+where
+    A::Error: std::fmt::Display,
+{
+    fn info() -> &'static CommandInfo {
+        &COMMAND_INFO
+    }
+
+    fn handler() -> CommandHandler<CommandResult<A>> {
+        CommandHandler::Contextual {
+            capabilities: CommandCapabilities::HOOKS,
+            handler: hooks,
+        }
+    }
+}
+
+fn hooks<A: TryFrom<HooksAction>>(
+    mut contexts: CommandContexts<'_>,
+    arg: Option<&str>,
+) -> CommandResult<A>
+where
+    A::Error: std::fmt::Display,
+{
+    if arg.is_none_or(|value| value.trim().is_empty()) {
+        return resolve_action(HooksAction::OpenExtensionsTab, None);
+    }
+    let sub = arg.map(str::trim).unwrap_or("list").to_ascii_lowercase();
+    if let Some(digest) = sub.strip_prefix("approve ") {
+        let Some(ctx) = contexts.take_hooks() else {
+            return CommandResult::error("Command capability unavailable: hooks");
+        };
+        return match ctx.approve_project_hooks(digest.trim()) {
+            Ok(()) => CommandResult::message(
+                "Approved these exact project hooks. They will load on your next session. Changes require another review.",
+            ),
+            Err(error) => CommandResult::error(error),
+        };
+    }
+    match sub.as_str() {
+        "" | "list" | "ls" | "show" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            render_list(&ctx.list_hooks())
+        }
+        "events" | "event" | "list-events" => events(),
+        "review" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            match ctx.review_project_hooks() {
+                Ok(review) => CommandResult::message(format!(
+                    "Project hooks can run shell commands, including scripts they reference. Review the file and those scripts before approval.\n\n{}\n\nTo approve these exact hooks: /hooks approve {}",
+                    review.sanitized_contents, review.digest
+                )),
+                Err(error) => CommandResult::error(error),
+            }
+        }
+        "revoke" => {
+            let Some(ctx) = contexts.take_hooks() else {
+                return CommandResult::error("Command capability unavailable: hooks");
+            };
+            match ctx.revoke_project_hooks() {
+                Ok(()) => CommandResult::message(
+                    "Project hook approval revoked. Pending hooks will be refused; already running commands are unaffected.",
+                ),
+                Err(_) => CommandResult::error("Could not revoke project hook approval"),
+            }
+        }
+        "edit" | "add" | "new" => resolve_action(HooksAction::EditProjectHooks, None),
+        other => CommandResult::error(format!(
+            "unknown subcommand `{other}`. Try `/hooks list`, `/hooks events`, `/hooks edit`, `/hooks review`, `/hooks approve <digest>`, or `/hooks revoke`."
+        )),
+    }
+}
+
+pub fn events<A>() -> CommandResult<A> {
+    let mut out = String::new();
+    out.push_str(
+        "Available hook events (use one of these as `event = \"...\"` in your `[[hooks.hooks]]` entry).\n\
+         Hooks are a TUI runtime feature: `codewhale exec`, the CLI dispatcher, the app-server,\n\
+         and the workflow tool do not fire them.\n\n",
+    );
+    let ordered = [
+        ("session_start", "fires once when the TUI launches"),
+        ("session_end", "fires once on graceful shutdown"),
+        ("turn_end", "fires after a turn completes (observer-only)"),
+        (
+            "message_submit",
+            "fires before model dispatch; can transform or block submitted text",
+        ),
+        (
+            "tool_call_before",
+            "fires before each tool call; can allow/deny/ask, rewrite input, add context",
+        ),
+        (
+            "tool_call_after",
+            "fires after each tool call (observer-only)",
+        ),
+        ("mode_change", "fires on Plan/Work transitions"),
+        ("on_error", "fires on transport / capacity / tool errors"),
+        (
+            "subagent_spawn",
+            "fires when a sub-agent starts (observer-only)",
+        ),
+        (
+            "subagent_complete",
+            "fires when a sub-agent completes, fails, or is cancelled (observer-only)",
+        ),
+        (
+            "shell_env",
+            "fires before each exec_shell; stdout KEY=VALUE lines are merged into its environment",
+        ),
+        (
+            "session_idle",
+            "fires when the session settles back to idle after a turn or a wait (observer-only)",
+        ),
+        (
+            "session_error",
+            "fires when a turn ends in a terminal failure; absorbed tool failures never fire it (observer-only)",
+        ),
+        (
+            "waiting_for_user",
+            "fires when an approval prompt opens, a question is presented, or a goal continuation parks (observer-only)",
+        ),
+        ("session_busy", "idle / waiting → in_progress"),
+    ];
+    for (event, desc) in ordered {
+        out.push_str(&format!("  - `{event}` — {desc}\n"));
+    }
+    out.push_str(
+        "\nOnly `message_submit`, `tool_call_before`, and `shell_env` can steer a turn.\n\
+         Observer-only means the *result* is ignored — the command still runs\n\
+         and can have any external side effect.\n\n\
+         Full contract: docs/HOOKS.md\n",
+    );
+    CommandResult::message(out.trim_end().to_string())
+}
+
+fn render_list<A>(snapshot: &HooksListSnapshot) -> CommandResult<A> {
+    if snapshot.hooks.is_empty() && snapshot.problem_summaries.is_empty() {
+        return CommandResult::message(
+            "No hooks configured. Add a `[[hooks.hooks]]` entry to `~/.codewhale/config.toml` to define one.",
+        );
+    }
+    if snapshot.hooks.is_empty() {
+        let mut out =
+            String::from("No runnable hooks. Every configured entry was rejected at load:\n\n");
+        for problem in &snapshot.problem_summaries {
+            out.push_str(&format!("  - {problem}\n"));
+        }
+        return CommandResult::message(out.trim_end().to_string());
+    }
+
+    let mut out = String::new();
+    out.push_str(&format!(
+        "{} configured hook(s) (global enabled: {}):\n\n",
+        snapshot.hooks.len(),
+        if snapshot.enabled {
+            "yes"
+        } else {
+            "no — all hooks suppressed"
+        }
+    ));
+
+    let mut by_event: BTreeMap<&str, Vec<_>> = BTreeMap::new();
+    for hook in &snapshot.hooks {
+        by_event
+            .entry(hook.event_label.as_str())
+            .or_default()
+            .push(hook);
+    }
+
+    for (event, hooks) in by_event {
+        out.push_str(&format!("### {event}\n"));
+        for hook in hooks {
+            let bg = if hook.background && hook.honors_background {
+                " [bg, submitted not awaited]"
+            } else {
+                ""
+            };
+            let condition = hook
+                .condition_summary
+                .as_deref()
+                .map(|c| format!(" if {c}"))
+                .unwrap_or_default();
+            out.push_str(&format!(
+                "  - {}{bg} (timeout {}){condition}\n      $ {}\n",
+                hook.label, hook.timeout_display, hook.command_preview
+            ));
+        }
+        out.push('\n');
+    }
+
+    if !snapshot.problem_summaries.is_empty() {
+        out.push_str("### configuration problems\n");
+        for problem in &snapshot.problem_summaries {
+            out.push_str(&format!("  - {problem}\n"));
+        }
+        out.push('\n');
+    }
+
+    if !snapshot.enabled {
+        out.push_str(
+            "Hooks are globally disabled — set `[hooks].enabled = true` in `config.toml` to fire them.\n",
+        );
+    }
+
+    CommandResult::message(out.trim_end().to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use codewhale_command_contract::hooks::CommandHooksContext;
+    use codewhale_command_contract::hooks::ProjectHooksReview;
+
+    #[derive(Default)]
+    struct MockHooksContext {
+        snapshot: HooksListSnapshot,
+        approved_digest: Option<String>,
+        revoked: bool,
+    }
+
+    impl CommandHooksContext for MockHooksContext {
+        fn list_hooks(&self) -> HooksListSnapshot {
+            self.snapshot.clone()
+        }
+        fn review_project_hooks(&self) -> Result<ProjectHooksReview, String> {
+            Ok(ProjectHooksReview {
+                digest: "abc123".to_string(),
+                sanitized_contents: "[[hooks]]".to_string(),
+            })
+        }
+        fn approve_project_hooks(&mut self, digest: &str) -> Result<(), String> {
+            self.approved_digest = Some(digest.to_string());
+            Ok(())
+        }
+        fn revoke_project_hooks(&mut self) -> Result<(), String> {
+            self.revoked = true;
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn bare_and_edit_hooks_dispatch_without_capability() {
+        let CommandHandler::Contextual {
+            capabilities,
+            handler,
+        } = HooksCmd::handler()
+        else {
+            panic!("expected contextual handler");
+        };
+        assert_eq!(capabilities, CommandCapabilities::HOOKS);
+        let res: CommandResult<HooksAction> = handler(CommandContexts::
 ```
 
 ### Core Architecture Module: `crates/config/src/hooks.rs`
@@ -663,50 +1257,7 @@ pub const SETUP_STATE_FILE_NAME: &str = "setup_state.json";
 /// release, which is nagging with extra steps.
 pub const TELEMETRY_NOTICE_VERSION: &str = "6";
 
-/// Canonical setup step ids. The ordering matches the first-run spine so a
-/// `BTreeMap<SetupStep, _>` renders in wizard order.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum SetupStep {
-    /// Language first, so later screens and constitution prose are localized.
-    Language,
-    /// Provider + key (or local runtime) and a default model.
-    ProviderModel,
-    /// Trust, approvals, sandbox, network — runtime posture (#3406).
-    TrustSandbox,
-    /// User-global constitution choice / checkpoint.
-    Constitution,
-    /// Operate/Fleet readiness: provider auth, worker runtime, roster, and
-    /// concurrency review. Plan-limit detection remains a separate product
-    /// decision; this step only records reviewed current facts.
-    OperateFleet,
-    /// Hotbar shortcuts are optional, but now have a first-class setup card.
-    Hotbar,
-    /// Tools / MCP / skills / plugins (later lanes; tracked for completeness).
-    ToolsMcp,
-    /// Remote / mobile runtime (later lane; tracked for completeness).
-    RemoteRuntime,
-    /// Persistence paths for setup state, config, constitution, memory, and notes.
-    Persistence,
-    /// Final verification / doctor / ready summary.
-    Verification,
-}
-
-impl SetupStep {
-    /// All steps in canonical first-run order.
-    pub const ALL: [SetupStep; 10] = [
-        SetupStep::Language,
-        SetupStep::ProviderModel,
-        SetupStep::TrustSandbox,
-        SetupStep::Constitution,
-        SetupStep::OperateFleet,
-        SetupStep::Hotbar,
-        SetupStep::ToolsMcp,
-        SetupStep::RemoteRuntime,
-        SetupStep::Persistence,
-        SetupStep::Verification,
-    ];
-}
+pub use codewhale_protocol::setup::SetupStep;
 
 /// Status of a single setup step. Shared vocabulary so `/setup`, `doctor`, and
 /// the context report never invent their own meanings.
@@ -881,6 +1432,51 @@ pub enum ConstitutionValidity {
 pub enum RuntimePostureSource {
     /// Not yet reviewed.
     #[default]
+    Unset,
+    /// Carried over from existing config without an explicit confirmation.
+    Inherited,
+    /// The user explicitly reviewed and confirmed the posture in setup.
+    Confirmed,
+}
+
+impl RuntimePostureSource {
+    /// True when posture has been inherited or confirmed (either satisfies
+    /// first-run readiness).
+    #[must_use]
+    pub fn is_reviewed(self) -> bool {
+        matches!(
+            self,
+            RuntimePostureSource::Inherited | RuntimePostureSource::Confirmed
+        )
+    }
+}
+
+/// The persisted, per-version setup-state record.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SetupState {
+    pub schema_version: u32,
+
+    /// Per-step status entries.
+    #[serde(default)]
+    pub steps: BTreeMap<SetupStep, StepEntry>,
+
+    // ── Constitution-first fields ───────────────────────────────────────
+    /// The user's constitution decision.
+    #[serde(default)]
+    pub constitution_choice: ConstitutionChoice,
+    /// Lane version (e.g. `"0.8.67"`) whose constitution checkpoint the user has
+    /// completed. Drives the once-per-version update checkpoint (#3794).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constitution_checkpoint_completed_for: Option<String>,
+    /// Language the constitution prose was authored/reviewed in.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub constitution_language: Option<String>,
+    /// Which surface is the active user-global law.
+    #[serde(default)]
+    pub constitution_source: ConstitutionSource,
+    /// Validity of the active user-global constitution file.
+    #[serde(default)]
+    pub constitution_validity: Constituti
 ```
 
 ### Core Architecture Module: `crates/config/src/state_dirs.rs`
@@ -1298,696 +1894,6 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `crates/core/src/fragments.rs`
-```
-//! Bounded context-fragment system with hard caps (issue #5264).
-//!
-//! Every context injection goes through a typed fragment with a
-//! `matches_text` recognizer, collected in one `crates/core` module.
-//! Hard caps: per-fragment byte cap, 10K-token ceiling, injected-item count.
-//! Project-instruction import (#3978, #4079) is a typed fragment.
-
-use std::collections::hash_map::DefaultHasher;
-use std::hash::{Hash, Hasher};
-use std::path::{Path, PathBuf};
-
-// Caps
-pub const MAX_FRAGMENT_TOKENS: usize = 10_000;
-pub const MAX_FRAGMENT_BYTES: usize = MAX_FRAGMENT_TOKENS * 4; // 40_000
-pub const DEFAULT_FRAGMENT_MAX_BYTES: usize = 4 * 1024;
-pub const MAX_FRAGMENTS_PER_CONTEXT: usize = 16;
-pub const INSTRUCTIONS_FILE_MAX_BYTES: usize = 100 * 1024;
-pub const MAX_INSTRUCTION_FILES: usize = 32;
-
-/// Stable fragment identities. Markers are public contract.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum FragmentId {
-    Workspace,
-    Permissions,
-    Route,
-    AgentTopology,
-    SkillsTools,
-    SessionRelay,
-    ProjectInstructions,
-    Constitution,
-}
-
-impl FragmentId {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Workspace => "workspace",
-            Self::Permissions => "permissions",
-            Self::Route => "route",
-            Self::AgentTopology => "agent_topology",
-            Self::SkillsTools => "skills_tools",
-            Self::SessionRelay => "session_relay",
-            Self::ProjectInstructions => "project_instructions",
-            Self::Constitution => "constitution",
-        }
-    }
-    #[must_use]
-    pub fn marker(self) -> &'static str {
-        match self {
-            Self::Workspace => "<!-- cw:ctx:workspace -->",
-            Self::Permissions => "<!-- cw:ctx:permissions -->",
-            Self::Route => "<!-- cw:ctx:route -->",
-            Self::AgentTopology => "<!-- cw:ctx:agent_topology -->",
-            Self::SkillsTools => "<!-- cw:ctx:skills_tools -->",
-            Self::SessionRelay => "<!-- cw:ctx:session_relay -->",
-            Self::ProjectInstructions => "<!-- cw:ctx:project_instructions -->",
-            Self::Constitution => "<!-- cw:ctx:constitution -->",
-        }
-    }
-    #[must_use]
-    pub fn role(self) -> FragmentRole {
-        match self {
-            Self::Workspace => FragmentRole::Workspace,
-            Self::Permissions => FragmentRole::Permissions,
-            Self::Route => FragmentRole::Route,
-            Self::AgentTopology => FragmentRole::AgentTopology,
-            Self::SkillsTools => FragmentRole::SkillsTools,
-            Self::SessionRelay => FragmentRole::SessionRelay,
-            Self::ProjectInstructions => FragmentRole::ProjectInstructions,
-            Self::Constitution => FragmentRole::Constitution,
-        }
-    }
-    #[must_use]
-    pub fn all() -> &'static [FragmentId] {
-        &[
-            Self::Workspace,
-            Self::Permissions,
-            Self::Route,
-            Self::AgentTopology,
-            Self::SkillsTools,
-            Self::SessionRelay,
-            Self::ProjectInstructions,
-            Self::Constitution,
-        ]
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum FragmentRole {
-    Workspace,
-    Permissions,
-    Route,
-    AgentTopology,
-    SkillsTools,
-    SessionRelay,
-    ProjectInstructions,
-    Constitution,
-}
-
-impl FragmentRole {
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Workspace => "workspace",
-            Self::Permissions => "permissions",
-            Self::Route => "route",
-            Self::AgentTopology => "agent_topology",
-            Self::SkillsTools => "skills_tools",
-            Self::SessionRelay => "session_relay",
-            Self::ProjectInstructions => "project_instructions",
-            Self::Constitution => "constitution",
-        }
-    }
-}
-
-#[must_use]
-pub fn estimate_tokens(text: &str) -> usize {
-    text.len().div_ceil(4)
-}
-
-/// Typed fragment trait with `matches_text` recognizer.
-pub trait ContextFragment {
-    fn fragment_id(&self) -> FragmentId;
-    fn marker(&self) -> &'static str;
-    fn content(&self) -> &str;
-    fn matches_text(&self, haystack: &str) -> bool {
-        haystack.contains(self.marker())
-    }
-    fn tokens_est(&self) -> usize {
-        estimate_tokens(self.content())
-    }
-    fn max_bytes(&self) -> usize;
-    fn is_within_token_ceiling(&self) -> bool {
-        self.tokens_est() <= MAX_FRAGMENT_TOKENS
-    }
-    fn is_within_byte_ceiling(&self) -> bool {
-        self.content().len() <= MAX_FRAGMENT_BYTES
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct BoundedFragment {
-    pub id: FragmentId,
-    pub role: FragmentRole,
-    pub marker: &'static str,
-    pub max_bytes: usize,
-    pub content: String,
-    pub content_hash: u64,
-}
-
-impl BoundedFragment {
-    #[must_use]
-    pub fn new(id: FragmentId, raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(id, raw, DEFAULT_FRAGMENT_MAX_BYTES)
-    }
-    #[must_use]
-    pub fn with_max_bytes(id: FragmentId, raw: impl Into<String>, max_bytes: usize) -> Self {
-        let clamped_max = max_bytes.min(MAX_FRAGMENT_BYTES);
-        let mut content = enforce_byte_cap(raw.into(), clamped_max);
-        if estimate_tokens(&content) > MAX_FRAGMENT_TOKENS {
-            content = enforce_byte_cap(content, MAX_FRAGMENT_BYTES);
-        }
-        let content_hash = hash_content(&content);
-        Self {
-            id,
-            role: id.role(),
-            marker: id.marker(),
-            max_bytes: clamped_max,
-            content,
-            content_hash,
-        }
-    }
-    #[must_use]
-    pub fn project_instructions(raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(FragmentId::ProjectInstructions, raw, MAX_FRAGMENT_BYTES)
-    }
-    #[must_use]
-    pub fn constitution(raw: impl Into<String>) -> Self {
-        Self::with_max_bytes(FragmentId::Constitution, raw, MAX_FRAGMENT_BYTES)
-    }
-    #[must_use]
-    pub fn render_marked(&self) -> String {
-        format!("{}\n{}", self.marker, self.content.trim_end())
-    }
-}
-
-impl ContextFragment for BoundedFragment {
-    fn fragment_id(&self) -> FragmentId {
-        self.id
-    }
-    fn marker(&self) -> &'static str {
-        self.marker
-    }
-    fn content(&self) -> &str {
-        &self.content
-    }
-    fn max_bytes(&self) -> usize {
-        self.max_bytes
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum FragmentCapError {
-    #[error("fragment {id:?} exceeds 10K-token ceiling: {tokens} tokens ({bytes} bytes)")]
-    TokenCeiling {
-        id: FragmentId,
-        tokens: usize,
-        bytes: usize,
-    },
-    #[error("fragment {id:?} exceeds byte ceiling: {bytes} > {max} bytes")]
-    ByteCeiling {
-        id: FragmentId,
-        bytes: usize,
-        max: usize,
-    },
-    #[error("context has too many fragments: {count} > {max}")]
-    TooManyFragments { count: usize, max: usize },
-}
-
-pub fn validate_fragment(fragment: &BoundedFragment) -> Result<(), FragmentCapError> {
-    if fragment.content.len() > MAX_FRAGMENT_BYTES {
-        return Err(FragmentCapError::ByteCeiling {
-            id: fragment.id,
-            bytes: fragment.content.len(),
-            max: MAX_FRAGMENT_BYTES,
-        });
-    }
-    let tokens = estimate_tokens(&fragment.content);
-    if tokens > MAX_FRAGMENT_TOKENS {
-        return Err(FragmentCapError::TokenCeiling {
-            id: fragment.id,
-            bytes: fragment.content.len(),
-            tokens,
-        });
-    }
-    Ok(())
-}
-
-pub fn validate_fragment_set(fragments: &[BoundedFragment]) -> Result<(), FragmentCapError> {
-    if fragments.len() > MAX_FRAGMENTS_PER_CONTEXT {
-        return Err(FragmentCapError::TooManyFragments {
-            count: fragments.len(),
-            max: MAX_FRAGMENTS_PER_CONTEXT,
-        });
-    }
-    for f in fragments {
-        validate_fragment(f)?;
-    }
-    Ok(())
-}
-
-// Project-instruction import (#3978)
-pub const PROJECT_INSTRUCTION_CANDIDATES: &[&str] = &[
-    "AGENTS.md",
-    ".agents/AGENTS.md",
-    "CLAUDE.md",
-    ".claude/instructions.md",
-    ".codewhale/instructions.md",
-    ".deepseek/instructions.md",
-    ".cursorrules",
-    ".cursor/rules",
-    ".clinerules",
-    ".windsurf/rules",
-    ".gemini",
-    ".github/copilot-instructions.md",
-    ".github/muse-instructions.md",
-];
-
-/// Workspace instruction formats not already owned by Codewhale's canonical
-/// project-context loader. The TUI uses this subset to avoid injecting
-/// `AGENTS.md` / `CLAUDE.md` / `instructions.md` twice while still importing
-/// additional agent rule formats through the typed fragment boundary.
-pub const ADDITIONAL_PROJECT_INSTRUCTION_CANDIDATES: &[&str] = &[
-    ".agents/AGENTS.md",
-    ".cursorrules",
-    ".cursor/rules",
-    ".clinerules",
-    ".windsurf/rules",
-    ".gemini",
-    ".github/copilot-instructions.md",
-    ".github/muse-instructions.md",
-];
-
-fn is_symlink(p: &Path) -> bool {
-    std::fs::symlink_metadata(p)
-        .map(|m| m.file_type().is_symlink())
-        .unwrap_or(false)
-}
-pub fn read_project_instruction_file(file: std::fs::File) -> Option<String> {
-    let meta = file.metadata().ok()?;
-    if !meta.is_file() {
-        return None;
-    }
-    use std::io::Read as _;
-    let mut buf = Vec::new();
-    file.take(INSTRUCTIONS_FILE_MAX_BYTES as u64 + 1)
-        .read_to_end(&mut buf)
-        .ok()?;
-    let observed_len = buf.len() as u64;
-    if meta.len().max(observed_len) > INSTRUCTIONS_FILE_MAX_BYTES as u64 {
-        buf.truncate(INSTRUCTIONS_FILE_MAX_BYTES);
-        let mut text = String::from_utf8_lossy(&buf).into_owned();
-        let mut end = INSTRUCTIONS_FILE_MAX_BYTES.min(text.len());
-        while end > 0 && !text.is_char_boundary(end) {
-            end -= 1;
-        }
-        text.truncate(end);
-        let omitted = meta
-            .len()
-            .max(observed_len)
-            .saturating_sub(INSTRUCTIONS_FILE_MAX_BYTES as u64);
-        text.push_str(&format!("\n[…truncated: {omitted} bytes omitted]"));
-     
-```
-
-### Core Architecture Module: `crates/core/src/lib.rs`
-```
-pub mod context_reference;
-pub mod fragments;
-pub mod prefix_cache;
-pub mod request;
-pub mod role;
-pub mod secret_eq;
-pub mod tool_parser;
-
-pub use context_reference::{
-    ContextReference, ContextReferenceKind, ContextReferenceSource, MediaAttachmentReference,
-    media_attachment_references,
-};
-
-use codewhale_config::{ConfigToml, ProviderKind};
-use codewhale_state::StateStore;
-
-/// Compatibility configuration.
-///
-/// Conversation execution and durable history belong to the held canonical
-/// RuntimeThreadManager/Engine. Legacy State data is retained for read-only
-/// recovery and bound alias publication, never as a second transcript writer.
-pub struct Runtime {
-    pub config: ConfigToml,
-    state: StateStore,
-}
-
-impl Runtime {
-    pub fn new(config: ConfigToml, state: StateStore) -> Self {
-        Self { config, state }
-    }
-
-    /// Existing compatibility data and receipts; no transcript controller.
-    pub fn state_store(&self) -> &StateStore {
-        &self.state
-    }
-
-    pub fn update_config(&mut self, config: ConfigToml) {
-        self.config = config;
-    }
-
-    /// Returns the default model provider from the resolved configuration.
-    pub fn provider_default(&self) -> ProviderKind {
-        self.config.provider
-    }
-}
-
-/// How many leading entries of `offered` repeat the end of `persisted`: the
-/// longest suffix of `persisted` that is also a prefix of `offered`.
-/// Longest persisted suffix repeated by an offered history prefix. Linear
-/// work preserves genuine repeated messages without an unbounded nested scan.
-pub fn persisted_overlap<T: PartialEq>(persisted: &[T], offered: &[T]) -> usize {
-    if offered.is_empty() {
-        return 0;
-    }
-    let mut failure = vec![0; offered.len()];
-    for index in 1..offered.len() {
-        let mut matched = failure[index - 1];
-        while matched > 0 && offered[index] != offered[matched] {
-            matched = failure[matched - 1];
-        }
-        if offered[index] == offered[matched] {
-            matched += 1;
-        }
-        failure[index] = matched;
-    }
-    let mut matched = 0;
-    for item in persisted {
-        if matched == offered.len() {
-            matched = failure[matched - 1];
-        }
-        while matched > 0 && *item != offered[matched] {
-            matched = failure[matched - 1];
-        }
-        if *item == offered[matched] {
-            matched += 1;
-        }
-    }
-    matched
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use uuid::Uuid;
-
-    fn temp_core_state(name: &str) -> StateStore {
-        let dir =
-            std::env::temp_dir().join(format!("codewhale-core-{name}-{}", Uuid::new_v4().simple()));
-        std::fs::create_dir_all(&dir).expect("create temp state dir");
-        StateStore::open(Some(dir.join("state.db"))).expect("open state store")
-    }
-
-    #[test]
-    fn runtime_bookkeeping_keeps_the_legacy_store_read_only() {
-        let store = temp_core_state("read-only-runtime");
-        let before = store.list_threads(Default::default()).unwrap();
-        let mut runtime = Runtime::new(ConfigToml::default(), store);
-        runtime.update_config(ConfigToml::default());
-        assert_eq!(
-            runtime
-                .state_store()
-                .list_threads(Default::default())
-                .unwrap()
-                .len(),
-            before.len()
-        );
-        let reopened = Runtime::new(runtime.config.clone(), runtime.state_store().clone());
-        assert!(
-            reopened
-                .state_store()
-                .list_threads(Default::default())
-                .unwrap()
-                .is_empty()
-        );
-    }
-}
-
-```
-
-### Core Architecture Module: `crates/core/src/prefix_cache.rs`
-```
-//! Prefix-cache stability manager (inspired by Reasonix's Pillar 1).
-//!
-//! DeepSeek's automatic prefix caching activates only when the *exact*
-//! byte prefix of a request matches the prior request. Any system-prompt
-//! drift, tool-list reordering, or message-rewriting busts the cache
-//! for every token after the changed byte.
-//!
-//! This module provides a `PrefixStabilityManager` that:
-//!
-//! 1. **Fingerprints** the immutable prefix (system prompt + tool specs)
-//!    at session start, using SHA-256 for strong collision resistance.
-//! 2. **Verifies** the current prefix against the pinned fingerprint before
-//!    every request.
-//! 3. **Attributes** every change: a header change the engine declared
-//!    (`/model`, `/mode`, goal edits, MCP or deferred-tool activation,
-//!    session sync) re-pins under a logged reason; an undeclared change is
-//!    *drift* — it is recorded and reported, and the original pin stays so
-//!    later checks keep counting the miss instead of quietly adopting it.
-//! 4. **Emits events** so the TUI can surface stability to the user.
-//!
-//! The invariant this guards: after session start, system and tools are
-//! frozen bytes; history only grows; a miss is allowed only when we log why.
-//!
-//! ## Three-region model (from Reasonix)
-//!
-//! ```text
-//! ┌─────────────────────────────────────────┐
-//! │ IMMUTABLE PREFIX                        │ ← fixed for session
-//! │   system + tool_specs                    │   cache hit candidate
-//! ├─────────────────────────────────────────┤
-//! │ APPEND-ONLY HISTORY                     │ ← grows monotonically
-//! │   [assistant₁][tool₁][assistant₂]...    │   preserves prefix of prior turns
-//! ├─────────────────────────────────────────┤
-//! │ LATEST USER TURN                        │ ← the only new content per request
-//! └─────────────────────────────────────────┘
-//! ```
-
-use std::collections::hash_map::DefaultHasher;
-use std::collections::{HashMap, VecDeque};
-use std::hash::{Hash, Hasher};
-
-use serde::{Deserialize, Serialize};
-
-use crate::request::{SystemPrompt, Tool};
-
-/// A snapshot of the immutable prefix's fingerprint.
-///
-/// Matching hashes show stable system text and the normalized OpenAI-style
-/// tool catalog. They do not measure provider cache hits or fingerprint every
-/// provider-specific wire transformation; request replay tests cover those.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrefixFingerprint {
-    /// SHA-256 of the system prompt text.
-    pub system_sha256: String,
-    /// SHA-256 of the full tool catalog JSON (names, descriptions, schemas).
-    pub tools_sha256: String,
-    /// SHA-256 of system_sha256 ++ tools_sha256 (combined).
-    pub combined_sha256: String,
-}
-
-impl PrefixFingerprint {
-    /// Compute a fingerprint from system prompt text and tool list.
-    ///
-    /// Tools are serialized to the same JSON shape the chat API receives
-    /// (`type`, `name`, `description`, `parameters`, `strict`) **in provider
-    /// wire order**, then SHA-256 hashed. Order is load-bearing: the provider
-    /// KV cache is order-sensitive, so sorting before hashing could read a
-    /// false-green while the real prefix cache misses every turn (ops C1,
-    /// DSH invariant). This also catches schema/description drift that
-    /// actually affects the API prefix, while ignoring internal-only fields
-    /// like `allowed_callers` (#2264).
-    ///
-    /// This entry point shares a process-local [`ToolCatalogCache`] with
-    /// every other call, so a stable tool set (the common case after the
-    /// first turn of a session) avoids the per-tool JSON serialization
-    /// and join entirely. Callers that hold their own cache — e.g.
-    /// [`PrefixStabilityManager`] — should use
-    /// [`Self::compute_with_tool_cache`] to share *that* cache instead
-    /// and avoid the thread-local lookup.
-    #[cfg(test)]
-    pub fn compute(system_text: &str, tools: Option<&[Tool]>) -> Self {
-        let mut cache = ToolCatalogCache::new();
-        Self::compute_with_tool_cache(system_text, tools, &mut cache)
-    }
-
-    /// Compute a fingerprint while reusing a [`ToolCatalogCache`] for the
-    /// tool-side work. The cache holds the joined+SHA-256'd catalog
-    /// under a content-derived identity so the per-tool JSON serialization
-    /// and the join only run on the first call for a given tool set.
-    ///
-    /// On a cache hit this function avoids the entire tool serialization
-    /// path, which can be 100+ microseconds for a 60-tool catalog.
-    pub fn compute_with_tool_cache(
-        system_text: &str,
-        tools: Option<&[Tool]>,
-        cache: &mut ToolCatalogCache,
-    ) -> Self {
-        let system_sha256 = sha256_hex(system_text.as_bytes());
-
-        let tools_sha256 = match tools {
-            Some(tools) if !tools.is_empty() => {
-                // `fingerprint_for` consults the cache first; on a hit
-                // it returns the pre-computed hex digest directly.
-                cache.fingerprint_for(tools).sha256_hex
-            }
-            _ => sha256_hex(b""),
-        };
-
-        let combined = format!("{system_sha256}:{tools_sha256}");
-        let combined_sha256 = sha256_hex(combined.as_bytes());
-        Self {
-            system_sha256,
-            tools_sha256,
-            combined_sha256,
-        }
-    }
-}
-
-/// A change record describing what drifted in the prefix.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PrefixChange {
-    /// The old fingerprint (before the change).
-    pub old: PrefixFingerprint,
-    /// The new fingerprint (after the change).
-    pub new: PrefixFingerprint,
-    /// Whether the system prompt component changed.
-    pub system_changed: bool,
-    /// Whether the tool set component changed.
-    pub tools_changed: bool,
-}
-
-impl PrefixChange {
-    /// Returns a human-readable description of what changed.
-    pub fn description(&self) -> String {
-        let mut parts = Vec::new();
-        if self.system_changed {
-            parts.push("system prompt");
-        }
-        if self.tools_changed {
-            parts.push("tool set");
-        }
-        if parts.is_empty() {
-            return "unknown (fingerprint mismatch but no component detected)".to_string();
-        }
-        format!("prefix cache invalidated: {} changed", parts.join(" and "))
-    }
-
-    /// Returns a short label for TUI chip display.
-    pub fn label(&self) -> &'static str {
-        if self.system_changed && self.tools_changed {
-            "sys+tools"
-        } else if self.system_changed {
-            "sys"
-        } else if self.tools_changed {
-            "tools"
-        } else {
-            "prefix"
-        }
-    }
-}
-
-/// Monitors and manages prefix-cache stability across turns.
-///
-/// This is the core abstraction, mirroring Reasonix's `ImmutablePrefix`
-/// concept but adapted to CodeWhale's existing architecture where the
-/// system prompt is rebuilt each turn and tools are registered at startup.
-///
-/// Usage:
-/// ```ignore
-/// let mgr = PrefixStabilityManager::new(system_text, tools);
-/// if mgr.check_and_update(system_text, tools) {
-///     println!("Prefix is stable (cache-friendly)");
-/// } else {
-///     let change = mgr.last_change().unwrap();
-///     println!("Prefix drifted: {}", change.description());
-/// }
-/// ```
-#[derive(Debug, Clone)]
-pub struct PrefixStabilityManager {
-    /// The pinned fingerprint from session start or last stabilization.
-    pinned: Option<PrefixFingerprint>,
-    /// The most recent fingerprint (computed during last check).
-    current: Option<PrefixFingerprint>,
-    /// The last detected change, if any.
-    last_change: Option<PrefixChange>,
-    /// Total number of prefix changes detected this session.
-    change_count: u64,
-    /// Total number of stability checks performed.
-    check_count: u64,
-    /// Why the current pin exists: `initial`, `resume`, or `change:<what>`.
-    pin_reason: Option<String>,
-    /// Bounded log of every attributed change and every undeclared drift.
-    history: VecDeque<PrefixHistoryEntry>,
-    /// Explanation of the most recent expected cache miss (a declared header
-    /// change, a history reset such as compaction, or undeclared drift).
-    last_miss_reason: Option<String>,
-    /// `<context_update>` snapshots appended this session (workspace drift
-    /// delivered as history, with the pinned header untouched).
-    context_update_count: u64,
-    /// Process-local cache for the tool-catalog JSON serialization. Avoids
-    /// re-running `logical_tool_fingerprint_json` + join on every `check_and_update`
-    /// when the tool set is unchanged (the common case once tools are
-    /// registered at session start).
-    tool_catalog_cache: ToolCatalogCache,
-}
-
-/// Maximum retained [`PrefixHistoryEntry`] records per session.
-const PREFIX_HISTORY_CAP: usize = 32;
-
-/// One attributed prefix event: a declared header change (re-pinned) or an
-/// undeclared drift (pin kept).
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct PrefixHistoryEntry {
-    /// `change:<what>` for declared header changes, `drift:<component>` for
-    /// undeclared changes, `reset:<what>` for history resets.
-    pub reason: String,
-    /// Whether the pin was replaced by this event.
-    pub repinned: bool,
-    /// Combined SHA-256 before the event.
-    pub from_sha256: String,
-    /// Combined SHA-256 the request actually carried.
-    pub to_sha256: String,
-}
-
-/// Outcome of [`PrefixStabilityManager::check`].
-#[derive(Debug, Clone)]
-pub enum PrefixCheck {
-    /// The request prefix matches the pin byte-for-byte.
-    Stable,
-    /// The prefix changed and the engine declared why; the pin moved.
-    Repinned {
-        reason: String,
-        change: PrefixChange,
-    },
-    /// The prefix changed with no declared reason. The pin did NOT move.
-    Drift { change: PrefixChange },
-}
-
-/// Default capacity for the tool-catalog serialization cache. Sized for
-/// "session + 1 or 2 forked subagent catalogs" without unbounded growth.
-const TOOL_CAT
-```
-
-### Core Architecture Module: `crates/core/src/request.rs`
-```
-//! Compatibility path for the shared protocol request types.
-pub use codewhale_protocol::request::*;
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2015,626 +1921,554 @@ pub use codewhale_protocol::request::*;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a82afef9` (2026-11-27)
-**Commit Message**: fix(engine): compaction summaries reuse the turn's cached prefix on DeepSeek
+### Incident Patch 1: `a94b3c1d` (2026-11-28)
+**Commit Message**: Exercise the managed shell finalizer in both platform fixtures
 
-What: manual /compact now sends the tools the last turn's request carried
-(Session::last_request_tools, recorded where the primary and RLM requests
-are prepared), as the auto and overflow-recovery passes already did. On
-DeepSeek the summary request sends the turn's tool_choice
-(default_tool_choice(false), {"type":"auto"}) instead of "none". A summary
-reply containing a tool call now takes the existing unusable-summary path
-(one conservative retry, then failure with history kept) instead of
-failing the pass outright. docs/CACHE.md (en and zh_hans) gains a
-"Compaction summary requests" section.
+Update the Windows blocked-reader fixture and the failed-wait receipt fixture to call the integrated finalizer. Across the final source, 14 native Engine checks and three TUI store-switch checks passed on macOS. Full-range preflight, rustfmt and diff checks passed.
 
-Why (#7564, reported by LmeSzinc): on deepseek-v4-flash every summary hit
-only the system prompt (17,920 tokens on two manual passes in two
-sessions, about 20k on auto passes) and missed 169k-765k tokens. Manual
-passes sent no tools, so the prefix diverged right after the system
-prompt. Auto passes sent tool_choice "none". DeepSeek thinking turns never
-send tool_choice, because the chat client drops auto/required but forwards
-none, and non-thinking turns send auto, so the summary was the only
-request that carried "n
+**File**: `crates/engine/src/tools/shell/tests.rs` (modified, +3/-4)
+```diff
+@@ -4447,8 +4447,7 @@ fn test_macos_provenance_not_triggered_on_unrelated_eperm() {
+ 
+ // Regression test for #828: shell spawns an orphaned background subprocess
+ // (simulating `nohup curl`) that keeps the pipe write-end open after the shell
+-// exits. collect_output() must not block indefinitely — it kills the whole
+-// process group first, allowing reader threads to get EOF and exit.
++// exits. The readers must see EOF when the manager finishes the process group.
+ #[cfg(unix)]
+ #[test]
+ fn test_orphaned_subprocess_does_not_block_collect_output() {
+@@ -4693,7 +4692,7 @@ fn killed_shell_does_not_wait_for_blocked_reader_threads() {
+     };
+ 
+     let started = std::time::Instant::now();
+-    shell.collect_output();
++    shell.finish_child();
+ 
+     assert!(
+         started.elapsed() < std::time::Duration::from_secs(1),
+@@ -5562,7 +5561,7 @@ fn failed_wait_retains_the_child_until_exit_is_observed() {
+     shell.child = Some(ShellChild::Pty(Box::new(child)));
+     shell.status = ShellStatus::Failed;
+     shell.wait_failed = true;
+-    shell.collect_output();
++    shell.finish_child();
+     manager.pin_job_receipt("pending-exit").unwrap();
+     manager.cleanup(Duration::ZERO);
+     assert_eq!(manager.unsettled_owned_job_count(), 1);
+```
+
+---
+
+### Incident Patch 2: `84cc165a` (2026-11-28)
+**Commit Message**: Search the active thread workspace from Quick Open and Files
+
+Route authenticated file discovery through the same recorded workspace as file reads. Preserve alias handling and contain suggestions to the resolved root. An unknown or unavailable conversation no longer falls back to unrelated files.
+
+An installed Chrome walkthrough passed four steps on the local development build. Both conversation searches returned the nested match with HTTP 200. Three native file search tests passed, including authenticated selection of a second workspace, 404 and 409 responses. Release preflight passed.
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ### Fixed
  
-+- **`/compact` and automatic compaction reuse the turn's prompt cache on DeepSeek:** the manual summary request now carries the tools the last turn sent, and on DeepSeek every summary request sends the turn's own `tool_choice` instead of `none`, so the cached system prompt, tools and history are no longer billed again as cache misses. A summary reply that calls a tool is treated as unusable and retried once with the stricter prompt; if that also fails, the conversation is kept unchanged. Thanks [@LmeSzinc](https://github.com/LmeSzinc) for the audit-log numbers that pinned this down. (#7564)
- - **Contained processes are killed when Codewhale exits on a signal:** process groups started for `sandbox run`, verifier gates, hooks, MCP servers and other contained helpers are now killed on SIGINT, SIGTERM or SIGHUP, a crashed MCP server's leftover processes are killed as soon as its exit is seen, and a timed-out or stopped verifier gate kills its whole process tree on Windows. (#6558)
- - **A failed or timed-out Python REPL round no longer leaves child processes behind:** the round, and REPL shutdown, now kill every process the interpreter started, not only the interpreter. (#6559)
- - **A lane start that fails after creating its worktree no longer orphans it:** the failed lane records the worktree and branch, and the worktree TTL applies. (#6558)
++- Quick Open and the Files filter find nested files in the active conversation’s workspace.
+ - Explicit Runtime shutdown stops the background shell jobs it owns, including jobs started before a thread's first turn. Their final status remains available to clients. Session store switches are refused while owned jobs are still active.
+ - Terminal notifications now report queued sends only after acceptance and clear an earlier hotbar or permission-save failure when its retry succeeds. (#7464)
+ 
 ```
 
-**File**: `crates/engine/src/client/test_cases_01.rs` (modified, +47/-32)
+**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +36/-0)
 ```diff
-@@ -1030,51 +1030,66 @@ fn compaction_summary_request_extends_the_parent_turn_prompt_bytes() {
-     ];
-     let system = SystemPrompt::Text("pinned system prompt".to_string());
-     let tools = vec![test_tool("read"), test_tool("bash")];
--    let effort = "high";
--    let parent = codewhale_core::request::prepare_primary_turn_request(
--        codewhale_core::request::PrimaryTurnRequest {
--            model: model.to_string(),
--            messages: history.clone(),
--            max_tokens: 64_000,
--            system: Some(system.clone()),
--            tools: Some(tools.clone()),
--            tool_choice: Some(json!({"type": "auto"})),
--            reasoning_effort: Some(effort.to_string()),
--        },
--    );
-     let config = crate::compaction::CompactionConfig {
-         model: model.to_string(),
-         ..Default::default()
-     };
--    let mut summary_history = history;
-+    let mut summary_history = history.clone();
-     summary_history.push(text(Role::User, "write the handoff summary"));
--    let summary = crate::compaction::compaction_summary_request(
--        summary_history,
--        &config,
--        Some(&system),
--        Some(&tools),
--        Some(effort),
--        8_192,
--    );
-+    let parent_for = |effort: &str| {
-+        codewhale_core::request::prepare_primary_turn_request(
-+            codewhale_core::request::PrimaryTurnRequest {
-+                model: model.to_string(),
-+                messages: history.clone(),
-+                max_tokens: 64_000,
-+                system: Some(system.clone()),
-+                tools: Some(tools.clone()),
-+                tool_choice: Some(json!({"type": "auto"})),
-+                reasoning_effort: Some(effort.to_string()),
-+            },
-+        )
-+    };
-+    let summary_for = |effort: &str, provider: ProviderKind| {
-+        crate::compaction::compaction_summary_request(
-+            summary_history.clone(),
-+            &config,
-+            Some(&system),
-+            Some(&tools),
-+            Some(effort),
-+            8_192,
-+            provider,
-+        )
-+    };
- 
-     // Chat Completions: system and history share one `messages` array.
-     let client = deepseek_request_boundary_client(
-         "https://api.deepseek.com/v1",
-         "http://127.0.0.1:9".into(),
-     );
--    let parent_body = client
--        .prepare_outbound_request(parent.clone(), true)
--        .expect("parent prepares")
--        .body;
--    let summary_body = client
--        .prepare_outbound_request(summary.clone(), false)
--        .expect("summary prepares")
--        .body;
--    assert_extends("chat", &parent_body["messages"], &summary_body["messages"]);
--    for key in ["model", "tools", "reasoning_effort", "thinking"] {
--        assert_eq!(parent_body.get(key), summary_body.get(key), "chat {key}");
-+    for effort in ["high", "off"] {
-+        let parent_body = client
-+            .prepare_outbound_request(parent_for(effort), true)
-+            .expect("parent prepares")
-+            .body;
-+        let summary_body = client
-+            .prepare_outbound_request(summary_for(effort, ProviderKind::Deepseek), false)
-+            .expect("summary prepares")
-+            .body;
-+        assert_extends("chat", &parent_body["messages"], &summary_body["messages"]);
-+        for key in ["model", "tools", "tool_choice", "reasoning_effort", "thinking"] {
-+            assert_eq!(
-+                parent_body.get(key),
-+                summary_body.get(key),
-+                "chat {effort} {key}"
-+            );
-+        }
+@@ -2692,6 +2692,42 @@ async fn workspace_file_search_auth_matching_and_bounds() -> Result<()> {
+             .await?;
+         assert_eq!(body, json!({"paths": expected}), "query={query:?}");
      }
- 
-+    let effort = "high";
-+    let parent = parent_for(effort);
-+    let summary = summary_for(effort, ProviderKind::OpenaiCodex);
-+    assert_eq!(summary.tool_choice, Some(json!("none")));
-+
-     // Responses (the Codex route where the 0% hit was recorded).
-     let parent_body =
-         responses::build_responses_body_for_provider(&parent, ProviderKind::OpenaiCodex, None);
++    let other_workspace = tmp.path().join("thread-workspace");
++    fs::create_dir_all(other_workspace.join("subfolder"))?;
++    fs::write(other_workspace.join("subfolder/thread-match.rs"), "")?;
++    let thread: Value = client
++        .post(format!("http://{addr}/v1/threads"))
++        .bearer_auth("file-search-token")
++        .json(&json!({ "workspace": other_workspace, "allow_shell": false }))
++        .send()
++        .await?
++        .error_for_status()?
++        .json()
++        .await?;
++    let thread_id = thread["id"].as_str().context("missing thread id")?;
++    let scoped = |id: &str| {
++        client
++            .get(search_url(&[("query", "match"), ("thread_id", id)]))
++            .bearer_auth("file-search-token")
++    };
++    let body: Value = scoped(thread_id)
++        .send()
++        .await?
++        .error_for_status()?
++        .json()
++        .await?;
++    assert_eq!(body, json!({ "paths": ["subfolder/thread-match.rs"] }));
++    assert_eq!(
++        scoped("missing-thread").send().await?.status(),
++        StatusCode::NOT_FOUND
++    );
++    fs::rename(&other_workspace, tmp.path().join("moved-workspace"))?;
++    let missing = scoped(thread_id).send().await?;
++    assert_eq!(missing.status(), StatusCode::CONFLICT);
++    assert_eq!(
++        missing.json::<Value>().await?["error"]["code"],
++        "thread_workspace_unavailable"
++    );
+     for (limit, expected_count) in [(None, 20), (Some("1"), 1), (Some("100"), 100)] {
+         let mut url = search_url(&[("query", "bounded")]);
+         if let Some(limit) = limit {
 ```
 
-**File**: `crates/engine/src/compaction.rs` (modified, +98/-26)
+**File**: `crates/app-server/src/runtime_api/workspace.rs` (modified, +32/-30)
 ```diff
-@@ -101,8 +101,8 @@ pub struct PreparedCompactionEnvelope {
-     pub input_token_ratio: (usize, usize),
-     /// Durable handoff owner; set by the engine, never added to the stable prefix.
-     pub session_id: Option<String>,
--    /// Exact tool prefix of the interrupted request. Tool execution remains
--    /// disabled on the summary call; retaining schemas preserves cache reuse.
-+    /// Exact tool prefix of the interrupted request. A summary reply that
-+    /// calls a tool is never executed; retaining schemas preserves cache reuse.
-     pub tools: Option<Vec<Tool>>,
-     /// Resolved reasoning tier the parent turn sends (#6540). Reasoning
-     /// routes render the effort into the head of the prompt, so a summary
-@@ -1877,30 +1877,36 @@ fn validate_compaction_summary(summary: &str) -> Result<String> {
- /// controls differ (output cap, streaming, tool choice), so the provider's
- /// prefix cache covers the history the turn already paid for (#6540).
- ///
--/// Known limit: `tool_choice: "none"` keeps the summary from executing tools.
--/// Anthropic Messages documents a `tool_choice` change as invalidating the
--/// cached *message* blocks (system and tools stay cached), so on those routes
--/// the history is still re-read uncached. The Responses builder forwards
--/// `none` (and sends `auto` for every other choice); its cache effect on
--/// Responses and Chat Completions routes has not been measured live.
-+/// On DeepSeek the summary sends the turn's own `tool_choice` (`auto`): a
-+/// `none` the turn never sends moved the cached prefix, and the reply is
-+/// rejected as unusable if it calls a tool (#7564). Other routes send
-+/// `tool_choice: "none"`. Anthropic Messages documents a `tool_choice` change
-+/// as invalidating the cached *message* blocks (system and tools stay cached),
-+/// so on those routes the history is still re-read uncached; the cache effect
-+/// on Responses and other Chat Completions routes has not been measured live.
- pub fn compaction_summary_request(
-     history: Vec<Message>,
-     config: &CompactionConfig,
-     system_prompt: Option<&SystemPrompt>,
-     tools: Option<&[Tool]>,
-     reasoning_effort: Option<&str>,
-     max_tokens: u32,
-+    provider: codewhale_config::ProviderKind,
- ) -> MessageRequest {
-     MessageRequest {
-         model: config.model.clone(),
-         messages: history,
-         max_tokens,
-         system: system_prompt.cloned(),
-         tools: tools.map(<[Tool]>::to_vec),
--        // Tool schemas stay for prefix parity; execution stays off.
-         tool_choice: tools
-             .filter(|tools| !tools.is_empty())
--            .map(|_| serde_json::json!("none")),
-+            .map(|_| match provider {
-+                codewhale_config::ProviderKind::Deepseek => {
-+                    crate::core::engine::tool_catalog::default_tool_choice(false)
-+                }
-+                _ => serde_json::json!("none"),
-+            }),
-         metadata: None,
-         thinking: None,
-         reasoning_effort: reasoning_effort.map(str::to_string),
-@@ -2021,6 +2027,7 @@ async fn create_summary(
-             tools,
-             reasoning_effort,
-             max_tokens,
-+            cost_route.provider,
-         );
+@@ -69,6 +69,7 @@ pub(super) struct WorkspaceFileSearchQuery {
+     #[serde(default)]
+     query: String,
+     limit: Option<usize>,
++    thread_id: Option<String>,
+ }
  
-         let accounting_origin = notice_sink.and_then(|sink| match sink.accounting_origin() {
-@@ -2184,27 +2191,27 @@ async fn create_summary(
-                 codewhale_models::stop_reason_detail(response.stop_reason.as_deref())
-             );
-         }
--        if response
-+        let summary = if response
-             .content
-             .iter()
-             .any(|block| matches!(block, ContentBlock::ToolUse { .. }))
-         {
--            anyhow::bail!(
-+            Err(anyhow::anyhow!(
-                 "Making room returned a tool call instead of a summary; the original conversation was preserved."
--            );
--        }
--
--        let summary = response
--            .content
--            .iter()
--            .filter_map(|block| match block {
--                ContentBlock::Text { text, .. } => Some(text.clone()),
--                _ => None,
--            })
--            .collect::<Vec<_>>()
--            .join("\n");
--
--        let summary = validate_compaction_summary(&summary);
-+            ))
+ #[derive(Debug, Serialize)]
+@@ -90,48 +91,51 @@ pub(super) async fn workspace_file_search(
+     if !(1..=100).contains(&limit) {
+         return Err(ApiError::bad_request("limit must be between 1 and 100"));
+     }
++    let workspace = scoped_workspace(&state, query.thread_id.as_deref()).await?;
+     if query.query.trim().is_empty() {
+         return Ok(Json(WorkspaceFileSearchResponse { paths: Vec::new() }));
+     }
+-    let paths = tokio::task::spawn_blocking(move || {
+-        collect_workspace_file_suggestions(&state.workspace, &query.query, limit)
++    let paths = tokio::task::spawn_blocking(move || -> Result<_, ApiError> {
++        let root = if query.thread_id.is_some() {
++            workspace
 +        } else {
-+            validate_compaction_summary(
-+                &response
-+                    .content
-+                    .iter()
-+                    .filter_map(|block| match block {
-+                        ContentBlock::Text { text, .. } => Some(text.clone()),
-+                        _ => None,
-+                    })
-+                    .collect::<Vec<_>>()
-+                    .join("\n"),
-+            )
++            workspace
++                .canonicalize()
++                .map_err(|_| ApiError::internal("workspace is unavailable"))?
 +        };
-         if let Err(error) = summary {
-             if quality_retry_used {
-                 return Err(error.context(
-@@ -4545,6 +4552,71 @@ mod tests {
-         assert!(!blocks[0].text.contains("(no summary available)"));
-     }
- 
-+    #[tokio::test]
-+    async fn tool_call_only_summary_is_unusable_and_retried_o
-```
-
-**File**: `crates/engine/src/core/engine/compaction.rs` (modified, +2/-1)
-```diff
-@@ -534,7 +534,8 @@ impl Engine {
-         let mut turn_status = TurnOutcomeStatus::Completed;
-         let mut turn_error = None;
- 
--        let prepared = self.prepare_compaction_envelope(self.config.compaction.clone());
-+        let mut prepared = self.prepare_compaction_envelope(self.config.compaction.clone());
-+        prepared.tools.clone_from(&self.session.last_request_tools);
-         let threshold_tokens = prepared.config.token_threshold;
-         let compaction_window_tokens = prepared.config.effective_context_window;
-         let pass = |path: Option<crate::compaction::CompactionPath>, usage: Usage| CompactionPass {
-```
-
-**File**: `crates/engine/src/core/engine/tests/compaction.rs` (modified, +144/-0)
-```diff
-@@ -756,3 +756,147 @@ fn a_request_that_cannot_fit_names_the_cause_and_one_next_step() {
-         "headless has no command layer: {message}"
-     );
++        Ok(collect_workspace_file_suggestions(
++            &root,
++            &query.query,
++            limit,
++        ))
+     })
+     .await
+     .map_err(|_| ApiError::internal("workspace file search failed"))??;
+     Ok(Json(WorkspaceFileSearchResponse { paths }))
  }
-+
-+#[tokio::test]
-+async fn manual_compaction_reuses_the_last_turn_request_header() {
-+    use wiremock::matchers::{method, path};
-+    use wiremock::{Mock, MockServer, Request, ResponseTemplate};
-+
-+    let _env_lock = lock_test_env();
-+    let _cost_scope = crate::cost_status::test_scope();
-+    let workspace = tempdir().expect("isolated compaction workspace");
-+    let _home = EnvVarGuard::set("CODEWHALE_HOME", workspace.path());
-+    let server = MockServer::start().await;
-+    Mock::given(method("POST"))
-+        .and(path("/v1/chat/completions"))
-+        .respond_with(|request: &Request| {
-+            let body: Value = serde_json::from_slice(&request.body).expect("request JSON");
-+            if body["stream"] == json!(true) {
-+                ResponseTemplate::new(200)
-+                    .insert_header("content-type", "text/event-stream")
-+                    .set_body_string(concat!(
-+                        "data: {\"id\":\"turn\",\"choices\":[{\"index\":0,",
-+                        "\"delta\":{\"content\":\"The store migration is transactional now.\"},",
-+                        "\"finish_reason\":null}]}\n\n",
-+                        "data: {\"id\":\"turn\",\"choices\":[{\"index\":0,",
-+                        "\"delta\":{},\"finish_reason\":\"stop\"}]}\n\n",
-+                        "data: [DONE]\n\n",
-+                    ))
-+            } else {
-+                ResponseTemplate::new(200).set_body_json(json!({
-+                    "id": "summary",
-+                    "object": "chat.completion",
-+                    "model": codewhale_config::descriptors::defaults::DEFAULT_TEXT_MODEL,
-+                    "choices": [{
-+                        "index": 0,
-+                        "message": { "role": "assistant", "content": "Primary request: keep the session store migration transactional. Completed: the migration was made transactional. Next: run session_store::roundtrip and report the result." },
-+                        "finish_reason": "stop",
-+                    }],
-+                    "usage": { "prompt_tokens": 41, "completion_tokens": 7, "total_tokens": 48 },
-+                }))
-+            }
+ 
+-fn collect_workspace_file_suggestions(
+-    root: &FsPath,
+-    query: &str,
+-    limit: usize,
+-) -> Result<Vec<String>, ApiError> {
++fn collect_workspace_file_suggestions(root: &FsPath, query: &str, limit: usize) -> Vec<String> {
+     use codewhale_runtime::working_set::{Workspace, rank_completion_candidates};
+ 
+-    let root = root
+-        .canonicalize()
+-        .map_err(|_| ApiError::internal("workspace is unavailable"))?;
+-    let workspace = Workspace::with_cwd(root.clone(), None);
++    let workspace = Workspace::with_cwd(root.to_owned(), None);
+     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(2);
+     // Reuse the composer's bounded discovery and ignore policy, without its
+     // divergent-cwd pass or symlink-directory traversal. No persistent index.
+     let candidates = workspace
+         .completion_discovery_candidates(20_000, &|| std::time::Instant::now() >= deadline);
+-    Ok(
+-        rank_completion_candidates(&candidates, query, candidates.len())
+-            .into_iter()
+-            .filter(|candidate| {
+-                let path = FsPath::new(candidate);
+-                path.components()
+-                    .all(|component| matches!(component, std::path::Component::Normal(_)))
+-                    && root
+-                        .join(path)
+-                        .canonicalize()
+-                        .is_ok_and(|resolved| resolved.starts_with(&root) && resolved.is_file())
+-            })
+-            .take(limit)
+-            .collect(),
+-    )
++    rank_completion_candidates(&candidates, query, candidates.len())
++        .into_iter()
++        .filter(|candidate| {
++            let path = FsPath::new(candidate);
++            path.components()
++                .all(|component| matches!(component, std::path::Component::Normal(_)))
++                && root
++                    .join(path)
++                    .canonicalize()
++                    .is_ok_and(|resolved| resolved.starts_with(root) && resolved.is_file())
 +        })
-+        .mount(&server)
-+        .await;
-+    let route_config = {
-+        let provider = Some("deepseek".to_string());
-+        let mut config: Config = Config::default();
-+        config.provider = provider;
-+        config
-+    }
-+    .with_legacy_root(
-+        Some("fixture-key".to_string()),
-+        Some(format!("{}/v1", server.uri())),
-+    );
-+    let (engine, handle) = Engine::new(
-+        EngineConfig {
-+            workspace: workspace.path().to_path_buf(),
-+            snapshots_enabled: false,
-+            subagents_enabled: false,
-+            ..EngineConfig::default()
-+        },
-+        &route_config,
-+    );
-+    let run_task = tokio::spawn(engine.run());
-+    let wait_for_terminal = |expect_compaction: bool| {
-+        let handle = &handle;
-+        async move {
-+            let mut rx = handle.rx_event.write().await;
-+            loop {
-+                let event = tokio::time::timeout(Duration::from_secs(30), rx.recv())
-+                    .await
-+                    .expect("engine terminal")
-+                    .expect("engine event channel");
-+                if let Event::TurnComplete {
-+                    compaction_id,
-+                    status,
-+                    error,
-+                    ..
-+                } = event
-+                {
-+                    assert_eq!(compaction_id.is_some(), expect_compaction);
-+                    assert_eq!(status, TurnOutcomeStatus::Completed, "{error:?}");
-+                    return;
++        .take(limit)
++        .collect()
+ }
+ 
+ #[derive(Debug, Serialize)]
+@@ -1187,8 +1191,7 @@ mod tests {
+         ] {
+             std::fs::write(root.join(name), "not returned")?;
+         }
+-        let paths = collect_workspace_file_suggestions(root, ".rs", 100)
+-            .map_err(|error| anyhow::anyhow!(error.message))?;
++        let paths = collect_workspace_file_suggestions(&root.canonicalize()?, ".rs", 100);
+         assert_eq!(paths, [".agents/guide.rs", "local.rs"]);
+         Ok(())
+     }
+@@ -1212,8 +1215,7 @@ mod tests {
+         symlink(&other, root.join(".agents"))?;
+         symlink(other.join("missing.rs"), root.join("broken.rs"))?;
+         symlink(&root, root.join("loop"))?;
+-        let paths = collect_workspace_file_suggestions(&root, ".rs", 100)
+-            .map_err(|error| anyhow::anyhow!(error.message))?;
++        let paths = collect_workspace_file_suggestions(&root.canonicalize()?, ".rs", 100);
+         assert_eq!(paths, ["alias.rs", "inside.rs"]);
+         Ok(())
+     }
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- Quick Open and the Files filter find nested files in the active conversation’s workspace.
+ - Explicit Runtime shutdown stops the background shell jobs it owns, including jobs started before a thread's first turn. Their final status remains available to clients. Session store switches are refused while owned jobs are still active.
+ - Terminal notifications now report queued sends only after acceptance and clear an earlier hotbar or permission-save failure when its retry succeeds. (#7464)
+ 
+```
+
+**File**: `docs/RUNTIME_API.md` (modified, +21/-19)
+```diff
+@@ -114,9 +114,9 @@ does not add account/Computer ownership scopes to Engine-local device tokens.
+ 
+ `GET /v1/workspace/files/search?query=runtime&limit=20` returns
+ `{"paths":["src/runtime.rs"]}` through the existing authenticated `/v1/*`
+-router. It searches only the server's configured workspace, not a thread's
+-workspace or the process's current directory. No workspace/path override is
+-accepted. The response contains workspace-relative file paths with `/`
++router. Pass `thread_id` to search the workspace recorded for that thread.
++Omit it to search the server's configured workspace. The response contains
++workspace-relative file paths with `/`
+ separators, never file contents, absolute paths, or directories.
+ 
+ - `query` is a literal partial filename/path, without an `@` prefix, at most
+@@ -2642,12 +2642,11 @@ know about. Input is attributable by route: `input` is the client's writer,
+   exited; observe the exit through `output` (`running` / `exit_code`) rather
+   than the acknowledgement
+ 
+-Every call resolves the thread's recorded workspace again. An unknown thread
+-is `404`; a workspace that is missing, replaced by a link or changed during
+-resolution is `409` `thread_workspace_unavailable`; and an identity that is not
+-one of this thread's live shells in that workspace (another thread's, another
+-workspace's, a reset shell's, or one from before an Engine restart) is `404`
+-`terminal_not_found`. The Engine never substitutes a shell with the same name.
++Every call resolves the thread's recorded workspace again, including directory
++aliases. An unknown thread returns `404`. A missing workspace or a path that
++fails validation during resolution returns `409` `thread_workspace_unavailable`.
++The Engine returns `404` `terminal_not_found` if the shell belongs to another
++thread or workspace, has been reset, or predates the current Engine process. The Engine never substitutes a shell with the same name.
+ 
+ Reconnect and restart semantics:
+ 
+@@ -3017,18 +3016,21 @@ thread deletion.
+   `memory`): show "not measured yet", never zero. An unknown thread is 404.
+ 
+ **Thread-scoped reads.** `GET /v1/git`, `/v1/changes`, `/v1/diff`,
+-`/v1/workspace/diff`, `/v1/git/graph`, `/v1/workspace/files` and
+-`/v1/workspace/files/read` accept an optional `thread_id`. With it, the route
++`/v1/workspace/diff`, `/v1/git/graph`, `/v1/workspace/files`,
++`/v1/workspace/files/search` and `/v1/workspace/files/read` accept an optional `thread_id`. With it, the route
+ reads the workspace recorded on that thread (the runtime store's thread record
+ is the only source) instead of the server's workspace, through the same
+-confined paths. Without it the route behaves exactly as before. An unknown
+-thread is 404; a recorded workspace that is not an absolute path, or that is
+-missing, replaced by a link or changed during resolution is 409 with
+-`error.code` `thread_workspace_unavailable`. Mutating git routes, file
+-writes, `/v1/workspace/status` and file search stay on the server workspace.
+-Clients must require the `thread_scoped_reads` capability on
+-`GET /v1/runtime/info` before sending `thread_id`: older Engines reject the
+-unknown query parameter.
++confined paths. Omitting the parameter uses the server workspace. An unknown
++thread returns 404. The Engine resolves the recorded absolute directory path,
++including an alias selected when the thread was created. If the directory
++is missing or the path fails validation during resolution, the Engine returns
++409 with `error.code` `thread_workspace_unavailable`. Mutating git routes, file
++writes and `/v1/workspace/status` stay on the server workspace.
++Check the `thread_scoped_reads` capability on `GET /v1/runtime/info` before
++sending `thread_id`. Engine 0.10.4 advertises the capability for other reads
++and returns HTTP 400 for scoped file search. A client receiving
++that response should show that search is unavailable for this conversation.
++Retrying without the thread ID would search the server workspace.
+ 
+ **Status unavailable.** `GET /v1/workspace/status` and `GET /v1/git` report
+ `status_unavailable: true` when `git status` could not be read (git failed to
+```
+
+**File**: `docs/zh_hans/RUNTIME_API.md` (modified, +13/-9)
+```diff
+@@ -103,8 +103,8 @@ Drive 保留现有 Runtime/控制权限，但不能铸造、列举或撤销设
+ ### 工作区文件建议
+ 
+ `GET /v1/workspace/files/search?query=runtime&limit=20` 通过既有的、需认证的
+-`/v1/*` 路由返回 `{"paths":["src/runtime.rs"]}`。它只搜索服务器配置的工作区，
+-不搜索线程的工作区或进程的当前目录。不接受任何工作区/路径覆盖参数。
++`/v1/*` 路由返回 `{"paths":["src/runtime.rs"]}`。传入 `thread_id` 时，搜索该线程记录的工作区。
++省略该参数时，搜索服务器配置的工作区。
+ 响应包含以 `/` 分隔的工作区相对文件路径，绝不包含文件内容、绝对路径或目录。
+ 
+ - `query` 是字面的文件名/路径片段，不带 `@` 前缀，最多 256 个 UTF-8 字节。缺失、
+@@ -1846,8 +1846,8 @@ token 但成本为 `0.0`。于 v0.8.10 加入（#564）。
+   `{ "terminal_id", "killed" }`，若它早已退出则 `killed: false`；通过
+   `output`（`running` / `exit_code`）观察退出，而不是看这次确认
+ 
+-每次调用都会重新解析线程记录的工作区。未知线程返回 `404`；缺失、被替换为链接
+-或在解析期间发生变化的工作区返回 `409` `thread_workspace_unavailable`；
++每次调用都会重新解析线程记录的工作区，包括目录别名。未知线程返回 `404`。
++工作区缺失或路径在解析期间未通过验证时返回 `409` `thread_workspace_unavailable`。
+ 不属于该线程在该工作区中的活动 shell 的标识（其他线程的、其他工作区的、
+ 已重置的，或 Engine 重启之前的）返回 `404` `terminal_not_found`。
+ Engine 从不以同名 shell 代替。
+@@ -2087,12 +2087,16 @@ POST 前保留预期指纹，并在响应及按键 GET 恢复时核对，之后
+   被解析出来的响应。
+ 
+ **线程范围的读取。** `GET /v1/git`、`/v1/changes`、`/v1/diff`、
+-`/v1/workspace/diff`、`/v1/git/graph`、`/v1/workspace/files` 与
+-`/v1/workspace/files/read` 接受可选的 `thread_id`。提供时，路由读取该线程记录的工作区
++`/v1/workspace/diff`、`/v1/git/graph`、`/v1/workspace/files`、
++`/v1/workspace/files/search` 与 `/v1/workspace/files/read` 接受可选的 `thread_id`。提供时，路由读取该线程记录的工作区
+ （唯一来源是运行时存储中的线程记录），而不是服务器的工作区，并走同样的受限路径。
+-不提供时行为与之前完全一致。未知线程返回 404；记录的工作区不是绝对路径、已不存在、被替换为链接或在解析期间发生变化时，
+-返回 409，`error.code` 为 `thread_workspace_unavailable`。会修改内容的 git 路由、文件写入、
+-`/v1/workspace/status` 与文件搜索仍使用服务器工作区。
++省略该参数时使用服务器工作区。未知线程返回 404。Engine 解析线程记录的目录绝对路径，
++包括创建线程时选定的目录别名。如果目录已不存在，或路径在解析期间未通过验证，
++则返回 409，`error.code` 为 `thread_workspace_unavailable`。会修改内容的 git 路由、文件写入、
++`/v1/workspace/status` 仍使用服务器工作区。
++发送 `thread_id` 前，应检查 `GET /v1/runtime/info` 的 `thread_scoped_reads` 能力。
++Engine 0.10.4 为其他读取操作声明了该能力，对线程内的文件搜索返回 HTTP 400。
++客户端应提示当前对话的文件搜索不可用。省略线程 ID 重试会搜索服务器的工作区。
+ 
+ **Git**（工作区仓库操作，APPS-106）
+ - `GET /v1/git` — 状态详情：`git_repo`、`branch`、`head`
+```
+
+---
+
+### Incident Patch 3: `db8084f4` (2026-11-28)
+**Commit Message**: Close the core command frontier and require scoped built-in registrations
+
+Scan relocated leaf implementations against the immutable topology and assert the exact capabilities used by each migrated command. A host refusing a worker view or missing auto-review text cannot leave UI or permissions half changed. The concrete legacy registrar is unused and private to the TUI.
+
+Local gates passed: 129 focused TUI tests, all 46 portable command and 86 contract tests, 71 manifest tests, 7 navigation proof fixtures, the live 14-registration dependency proof, crate boundaries and preflight. Independent review resolved the two portable-host failure cases.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -101,6 +101,7 @@ Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness
+ 
+ ### Added
+ 
++- All built-in slash commands now declare their host capabilities. Workflow confirmation, lane cancellation and workspace hook approval use the same controls as before. (#6145)
+ - **Serve the shared web app build from `codewhale web`:** `codewhale web` now serves a built `codewhale-app/apps/web/dist` directory when `CODEWHALE_WEB_DIST` points to a valid directory containing `index.html`, including `/plugin-host.html` (served with its own CSP: `sandbox allow-scripts`, `connect-src 'none'`, `frame-ancestors 'self'`), immutable `/static/*` hashed assets, bounded SPA route fallback, path-traversal/symlink refusal, and preserved auth-bootstrap cookie sessions; uses the embedded web client when unset and refuses to start when the directory is invalid. (#7237)
+ - **DSH P1/P2 host shims, client frame allowlist, and seat table lockstep:** added `@deepseek-ai/dsh-agent` and `@deepseek-ai/dsh-app-boot` module singletons plus read-only/owner-scoped `sessionPersistence`, `storageDomain`, `invariants`, and `permissionPresets` services in the extension host (keeping all mutating/escalation paths fail-closed); admitted `@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-tools`, and `@deepseek-ai/dsh-credentials` in `DSH_FRAME_MODULES`, synced `DSH_SEAT_TABLE` (41 entries) with desktop DSH slot aliases, and listed `npm:`/`git:`/`dsh:` sources in the plugin install error hint (§280).
+ - **Expanded DeepSeek Harness 0.2.2 host compatibility:** switched on the brokered `attachments` service, added pure-API exports (`ReasoningEffortId`, `KNOWN_SESSION_EVENT_TYPES`, `deriveEventMessage`, and streaming/message helpers) and plugin-scoped module shims (`@deepseek-ai/dsh-credentials`, `@deepseek-ai/dsh-settings` with read-only host `locale`, `@deepseek-ai/dsh-home-paths` and `@deepseek-ai/dsh-atomic-write` confined to the plugin `dataDir`, `@deepseek-ai/dsh-skill`, and `@deepseek-ai/dsh-typert-protocol`), and added `ctx.tools.guard` (deny-only), `subagents.getProvider('fork')`, command `invocation.agent.session`, `agentPresets`, `agentDefaultModel`, `sessionProjections`, `workspaceRegistry`, `typertGateway`, policy-guarded `web`, and read-only `tools/result` projection.
+```
+
+**File**: `crates/commands/src/constitution.rs` (modified, +2/-3)
+```diff
+@@ -1,6 +1,4 @@
+-use codewhale_command_contract::constitution::{
+-    CommandConstitutionContext, ConstitutionAction, ConstitutionLocale,
+-};
++use codewhale_command_contract::constitution::{ConstitutionAction, ConstitutionLocale};
+ use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
+ use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+ use codewhale_command_contract::model_setup::resolve_action;
+@@ -239,6 +237,7 @@ Common commands:
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use codewhale_command_contract::constitution::CommandConstitutionContext;
+ 
+     struct MockConstitutionContext {
+         locale: ConstitutionLocale,
+```
+
+**File**: `crates/commands/src/fleet_lane/fleet.rs` (modified, +7/-2)
+```diff
+@@ -152,8 +152,13 @@ where
+             let Some(fleet_ctx) = contexts.take_fleet() else {
+                 return CommandResult::error("Command capability unavailable: fleet");
+             };
+-            fleet_ctx.prepare_workers_view();
+-            resolve_action(FleetAction::OpenWorkers, None)
++            match A::try_from(FleetAction::OpenWorkers) {
++                Ok(action) => {
++                    fleet_ctx.prepare_workers_view();
++                    CommandResult::action(action)
++                }
++                Err(reason) => CommandResult::error(reason.to_string()),
++            }
+         }
+         "help" | "?" => {
+             let Some(fleet_ctx) = contexts.take_fleet() else {
+```
+
+**File**: `crates/commands/src/fleet_lane/mod.rs` (modified, +6/-1)
+```diff
+@@ -216,7 +216,12 @@ mod tests {
+         else {
+             panic!("expected contextual");
+         };
+-        let rejected = reject_handler(CommandContexts::empty(), None);
++        fleet.workers_prepared = false;
++        let rejected = reject_handler(
++            CommandContexts::empty().with_fleet(&mut fleet),
++            Some("workers"),
++        );
++        assert!(!fleet.workers_prepared);
+         assert!(rejected.is_error);
+         assert!(rejected.action.is_none());
+         assert_eq!(
+```
+
+**File**: `crates/commands/src/hooks.rs` (modified, +2/-1)
+```diff
+@@ -1,7 +1,7 @@
+ use std::collections::BTreeMap;
+ 
+ use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
+-use codewhale_command_contract::hooks::{CommandHooksContext, HooksAction, HooksListSnapshot};
++use codewhale_command_contract::hooks::{HooksAction, HooksListSnapshot};
+ use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
+ use codewhale_command_contract::model_setup::resolve_action;
+ use codewhale_command_contract::outcome::CommandResult;
+@@ -229,6 +229,7 @@ fn render_list<A>(snapshot: &HooksListSnapshot) -> CommandResult<A> {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use codewhale_command_contract::hooks::CommandHooksContext;
+     use codewhale_command_contract::hooks::ProjectHooksReview;
+ 
+     #[derive(Default)]
+```
+
+**File**: `crates/commands/src/workflow.rs` (modified, +36/-17)
+```diff
+@@ -409,33 +409,52 @@ fn auto<A>(
+     if arg.map(str::trim).is_some_and(|value| !value.is_empty()) {
+         return CommandResult::error("Usage: /auto");
+     }
++    let translations = || -> Result<_, String> {
++        Ok((
++            presentation.translate("auto_receipt_on", &[])?,
++            presentation.translate("auto_receipt_plan_note", &[])?,
++            presentation.translate("auto_receipt_broad_allows_paused", &[])?,
++        ))
++    };
++    let (on, plan, paused) = match translations() {
++        Ok(messages) => messages,
++        Err(reason) => return CommandResult::error(reason),
++    };
+     let receipt = match host.enable_auto_review() {
+         Ok(receipt) => receipt,
+         Err(reason) => return CommandResult::error(reason),
+     };
+-    let mut messages = Vec::new();
+-    for (show, key) in [
+-        (true, "auto_receipt_on"),
+-        (receipt.plan_mode, "auto_receipt_plan_note"),
+-        (
+-            receipt.broad_allows_paused,
+-            "auto_receipt_broad_allows_paused",
+-        ),
+-    ] {
+-        if show {
+-            match presentation.translate(key, &[]) {
+-                Ok(line) => messages.push(line),
+-                Err(reason) => return CommandResult::error(reason),
+-            }
+-        }
+-    }
+-    CommandResult::message(messages.join(" "))
++    let messages = [
++        Some(on),
++        receipt.plan_mode.then_some(plan),
++        receipt.broad_allows_paused.then_some(paused),
++    ];
++    CommandResult::message(messages.into_iter().flatten().collect::<Vec<_>>().join(" "))
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn auto_keeps_posture_when_a_receipt_translation_is_unavailable() {
++        struct Host;
++        impl CommandAutoReviewContext for Host {
++            fn enable_auto_review(&mut self) -> Result<AutoReviewReceipt, String> {
++                panic!("mutated before checking receipts")
++            }
++        }
++        impl codewhale_command_contract::facets::CommandPresentationContext for Host {
++            fn translate(&self, key: &str, _: &[(&str, &str)]) -> Result<String, String> {
++                match key {
++                    "auto_receipt_broad_allows_paused" => Err(key.into()),
++                    _ => Ok(key.into()),
 +                }
 +            }
 +        }
-+    };
++        assert!(auto::<()>(&mut Host, &Host, None).is_error);
++    }
 +
-+    handle
-+        .send(external_user_message_op(
-+            "Keep the session store migration transactional.",
-+            AppMode::Agent,
-+            &route_config,
-+        ))
-+        .await
-+        .expect("send turn");
-+    wait_for_terminal(false).await;
-+    handle
-+        .send(Op::CompactContext {
-+            id: "compact-header-parity".to_string(),
-+            route: resolved_route_for_test(
-+                &route_config,
-+                codewhale_config::descriptors::defaults::DEFAULT_TEXT_MODEL,
-+            ),
-+            compaction: Box::new(CompactionConfig::default()),
-+        })
-+        .await
-+        .expect("send manual compaction");
-+    wait_for_terminal(true).await;
-+    run_task.abort();
-+
-+    let bodies = server
-+        .received_requests()
-+        .await
-+        .expect("recorded requests")
-+        .iter()
-+        .map(|request| serde_json::from_slice::<Value>(&request.body).expect("request JSON"))
-+        .collect::<Vec<_>>();
-+    let turn = bodies
-+        .iter()
-+        .find(|body| body["stream"] == json!(true))
-+        .expect("turn request");
-+    let sum
+     #[test]
+     fn workflows_cannot_dispatch_confirmation_or_saved_sources() {
+         struct EmptyWorkspace;
 ```
 
-**File**: `crates/engine/src/core/engine/tests/test_cases_07.rs` (modified, +2/-2)
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -714,8 +714,8 @@ fn automatic_compaction_continues_one_task_and_preserves_failed_history() {
-                             if fail_summary {
-                                 assert_eq!(status, TurnOutcomeStatus::Failed, "{error:?}");
-                                 assert!(error.as_deref().is_some_and(|message| {
--                                    message.contains("tool call instead of a summary")
--                                        && message.contains("original conversation was preserved")
-+                                    message.contains("remained unusable after one conservative retry")
-+                                        && message.contains("no replacement checkpoint was committed")
-                                 }), "{error:?}");
-                             } else {
-                                 assert_eq!(status, TurnOutcomeStatus::Completed, "{error:?}");
+@@ -101,6 +101,7 @@ Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness
+ 
+ ### Added
+ 
++- All built-in slash commands now declare their host capabilities. Workflow confirmation, lane cancellation and workspace hook approval use the same controls as before. (#6145)
+ - **Serve the shared web app build from `codewhale web`:** `codewhale web` now serves a built `codewhale-app/apps/web/dist` directory when `CODEWHALE_WEB_DIST` points to a valid directory containing `index.html`, including `/plugin-host.html` (served with its own CSP: `sandbox allow-scripts`, `connect-src 'none'`, `frame-ancestors 'self'`), immutable `/static/*` hashed assets, bounded SPA route fallback, path-traversal/symlink refusal, and preserved auth-bootstrap cookie sessions; uses the embedded web client when unset and refuses to start when the directory is invalid. (#7237)
+ - **DSH P1/P2 host shims, client frame allowlist, and seat table lockstep:** added `@deepseek-ai/dsh-agent` and `@deepseek-ai/dsh-app-boot` module singletons plus read-only/owner-scoped `sessionPersistence`, `storageDomain`, `invariants`, and `permissionPresets` services in the extension host (keeping all mutating/escalation paths fail-closed); admitted `@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-tools`, and `@deepseek-ai/dsh-credentials` in `DSH_FRAME_MODULES`, synced `DSH_SEAT_TABLE` (41 entries) with desktop DSH slot aliases, and listed `npm:`/`git:`/`dsh:` sources in the plugin install error hint (§280).
+ - **Expanded DeepSeek Harness 0.2.2 host compatibility:** switched on the brokered `attachments` service, added pure-API exports (`ReasoningEffortId`, `KNOWN_SESSION_EVENT_TYPES`, `deriveEventMessage`, and streaming/message helpers) and plugin-scoped module shims (`@deepseek-ai/dsh-credentials`, `@deepseek-ai/dsh-settings` with read-only host `locale`, `@deepseek-ai/dsh-home-paths` and `@deepseek-ai/dsh-atomic-write` confined to the plugin `dataDir`, `@deepseek-ai/dsh-skill`, and `@deepseek-ai/dsh-typert-protocol`), and added `ctx.tools.guard` (deny-only), `subagents.getProvider('fork')`, command `invocation.agent.session`, `agentPresets`, `agentDefaultModel`, `sessionProjections`, `workspaceRegistry`, `typertGateway`, policy-guarded `web`, and read-only `tools/result` projection.
 ```
 
-**File**: `crates/engine/src/core/engine/turn_loop/preparation.rs` (modified, +2/-0)
+**File**: `crates/tui/src/commands/contract.rs` (modified, +2/-2)
 ```diff
-@@ -687,6 +687,7 @@ impl Engine {
-             .and_then(|limits| limits.context_tokens);
+@@ -120,7 +120,7 @@ use codewhale_net::network_policy::NetworkPolicy;
+ /// (`scripts/check-command-migration-manifest.py`) reads this exact
+ /// declaration by source regex and the Rust frontier tests assert it.
+ #[cfg_attr(not(test), expect(dead_code))]
+-pub(crate) const PENDING_GROUPS: &[&str] = &["core"];
++pub(crate) const PENDING_GROUPS: &[&str] = &[];
  
-         turn.stop_diagnostics.last_prepared_output_limit_tokens = Some(request.max_tokens);
-+        self.session.last_request_tools.clone_from(&request.tools);
- 
-         // Stream the response. Keep the request around (cloned into the
-         // first call) so we can resend it on a transparent retry below
-@@ -936,6 +937,7 @@ impl Engine {
-             );
-         turn.last_request_snapshot = Some(snapshot.clone());
-         turn.stop_diagnostics.last_prepared_output_limit_tokens = Some(request.max_tokens);
-+        self.session.last_request_tools.clone_from(&request.tools);
-         let _ = self
-             .send_event(Event::ToolRequestSnapshot { snapshot })
-             .await;
-```
-
-**File**: `crates/engine/src/core/session.rs` (modified, +3/-0)
-```diff
-@@ -445,6 +445,8 @@ pub struct Session {
-     /// (#5577). Cleared when history is rewritten (compaction, restore).
-     pub latest_parent_input_tokens: Option<u32>,
- 
-+    pub last_request_tools: Option<Vec<codewhale_models::Tool>>,
-+
-     pub agent_preset: Option<String>,
- }
- 
-@@ -521,6 +523,7 @@ impl Session {
-             tool_activation_cache: ToolActivationCache::default(),
-             messages_revision: 0,
-             latest_parent_input_tokens: None,
-+            last_request_tools: None,
-             agent_preset: None,
+ // ---------------------------------------------------------------------------
+ // Boundary-value mappings (D8)
+@@ -5817,7 +5817,7 @@ impl App {
+             navigation: NavigationAdapter { host: host.clone() },
+             voice_input: VoiceInputAdapter { host: host.clone() },
+             fleet: FleetAdapter { host: host.clone() },
+-            lane: LaneAdapter { host:host.clone() },
++            lane: LaneAdapter { host: host.clone() },
+             constitution: constitution::ConstitutionAdapter { host: host.clone() },
+             hooks: hooks::HooksAdapter { host },
          }
-     }
-```
-
----
-
-### Incident Patch 2: `ed8612f4` (2026-11-27)
-**Commit Message**: docs(credits): credit chuenchen309 for the CJK skill completion fix (PR 7563)
-
-check-contributor-credit.py requires every commit author in the release
-window on docs/CONTRIBUTORS.md, the CHANGELOG Contributors block and
-web/lib/release-credits.ts. Check: all 11 contributors credited.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -79,6 +79,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **The shared pet companion (`codewhale pet serve`)** and, in the terminal, sound, replay export, the browser appearance studio, source selection, the pixel, particle, cove, braille and whale-girl views, view cycling and avatar packs; `/pet inspect|status|appearance|style|source|export|sound|avatar|action|view` and the F6 and F8 keys. F5 still opens replies and agents. Files left in `~/.codewhale/pet-shared` are neither read nor deleted. Plugins can still register avatar packs; the terminal no longer draws them.
- - **The `SUPERFAST_ENABLED`, `SUPERFAST_PROVIDER`, `SUPERFAST_BASE_URL`, `SUPERFAST_MODEL` and `SUPERFAST_TIMEOUT_MS` variables** and the gate's separate 150 ms call. Setting any of them logs one warning naming `[auto.router] shadow_gate`. (#6603)
- 
-+### Contributors
-+
-+Thanks to [@chuenchen309](https://github.com/chuenchen309) and [@NieZhuZhu](https://github.com/NieZhuZhu).
-+
- ## [0.10.5] - 2026-11-24
- 
- Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness 0.2.2 host compatibility (with 13/33 pinned packages passing the full local Engine lifecycle and 15/36 cold-activating in the extension host), serves the shared `codewhale-app` web build from `codewhale web`, adds external ACP agent selection in `/model`, unifies the `codewhale-design` 5.5.0 Obsidian/Porcelain Whale Dark/Light palette and Title Case permission dial across all 15 TUI locales, aligns telemetry disclosures to first-party-only collection, and lands community security and reliability fixes.
-```
-
-**File**: `crates/tui/CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -79,6 +79,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **The shared pet companion (`codewhale pet serve`)** and, in the terminal, sound, replay export, the browser appearance studio, source selection, the pixel, particle, cove, braille and whale-girl views, view cycling and avatar packs; `/pet inspect|status|appearance|style|source|export|sound|avatar|action|view` and the F6 and F8 keys. F5 still opens replies and agents. Files left in `~/.codewhale/pet-shared` are neither read nor deleted. Plugins can still register avatar packs; the terminal no longer draws them.
- - **The `SUPERFAST_ENABLED`, `SUPERFAST_PROVIDER`, `SUPERFAST_BASE_URL`, `SUPERFAST_MODEL` and `SUPERFAST_TIMEOUT_MS` variables** and the gate's separate 150 ms call. Setting any of them logs one warning naming `[auto.router] shadow_gate`. (#6603)
- 
-+### Contributors
-+
-+Thanks to [@chuenchen309](https://github.com/chuenchen309) and [@NieZhuZhu](https://github.com/NieZhuZhu).
-+
- ## [0.10.5] - 2026-11-24
- 
- Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness 0.2.2 host compatibility (with 13/33 pinned packages passing the full local Engine lifecycle and 15/36 cold-activating in the extension host), serves the shared `codewhale-app` web build from `codewhale web`, adds external ACP agent selection in `/model`, unifies the `codewhale-design` 5.5.0 Obsidian/Porcelain Whale Dark/Light palette and Title Case permission dial across all 15 TUI locales, aligns telemetry disclosures to first-party-only collection, and lands community security and reliability fixes.
-```
-
-**File**: `docs/CONTRIBUTORS.md` (modified, +2/-1)
-```diff
-@@ -18,7 +18,7 @@ and [CHANGELOG.md](../CHANGELOG.md).
- 
- 448 people have code, co-authored commits, carried-forward pull requests or credited reports in Codewhale. GitHub's contributor count includes only commit authors and co-authors whose email is linked to their account, so it misses many of them. If your commits are missing there, add your commit email to your GitHub account and they will link.
- 
--[0gl20shk0sbt36](https://github.com/0gl20shk0sbt36) · [1Git2Clone](https://github.com/1Git2Clone) · [20bytes](https://github.com/20bytes) · [47Cid](https://github.com/47Cid) · [7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX) · [8sero](https://github.com/8sero) · [A-Corner](https://github.com/A-Corner) · [aboimpinto](https://github.com/aboimpinto) · [Aboysky](https://github.com/Aboysky) · [adity982](https://github.com/adity982) · [AdityaVG13](https://github.com/AdityaVG13) · [AGSaturn](https://github.com/AGSaturn) · [ai-dengwsh](https://github.com/ai-dengwsh) · [aiapienthusiast](https://github.com/aiapienthusiast) · [Aitensa](https://github.com/Aitensa) · [AiurArtanis](https://github.com/AiurArtanis) · [alitvak69](https://github.com/alitvak69) · [all-lopezg](https://github.com/all-lopezg) · [alphapku-ux](https://github.com/alphapku-ux) · [alvin1](https://github.com/alvin1) · [amuthantamil](https://github.com/amuthantamil) · [AnaheimEX](https://github.com/AnaheimEX) · [Andrea-Bruno](https://github.com/Andrea-Bruno) · [Angel-Hair](https://github.com/Angel-Hair) · [angziii](https://github.com/angziii) · [AnonymousUser443](https://github.com/AnonymousUser443) · [antarikshraya](https://github.com/antarikshraya) · [Anyexyz](https://github.com/Anyexyz) · [Apeiron0w0](https://github.com/Apeiron0w0) · [aqilaziz](https://github.com/aqilaziz) · [AquaZhang](https://github.com/AquaZhang) · [AresNing](https://github.com/AresNing) · [ArronAI007](https://github.com/ArronAI007) · [Artenx](https://github.com/Artenx) · [asdfg314284230](https://github.com/asdfg314284230) · [Asteria1028](https://github.com/Asteria1028) · [asto18089](https://github.com/asto18089) · [atmosuwiryo](https://github.com/atmosuwiryo) · [axobase001](https://github.com/axobase001) · [aznikline](https://github.com/aznikline) · [b84330808](https://github.com/b84330808) · [baendlorel](https://github.com/baendlorel) · [banqii](https://github.com/banqii) · [Beltran12138](https://github.com/Beltran12138) · [bevis-wong](https://github.com/bevis-wong) · [BH8GCJ](https://github.com/BH8GCJ) · [BigBenLabs](https://github.com/BigBenLabs) · [Biilow](https://github.com/Biilow) · [bistack](https://github.com/bistack) · [BrathonBai](https://github.com/BrathonBai) · [bruce6135](https://github.com/bruce6135) · [BryonGo](https://github.com/BryonGo) · [buiducnhat](https://github.com/buiducnhat) · [buko](https://github.com/buko) · [BX166](https://github.com/BX166) · [c020627](https://github.com/c020627) · [cacdcaecawae](https://github.com/cacdcaecawae) · [caeserchen](https://github.com/caeserchen) · [caiyilian](https://github.com/caiyilian) · [CCChisato](https://github.com/CCChisato) · [ccomma](https://github.com/ccomma) · [cenab](https://github.com/cenab) · [ChaceLyee2101](https://github.com/ChaceLyee2101) · [chatman-media](https://github.com/chatman-media) · [chennest](https://github.com/chennest) · [chinaqy110](https://github.com/chinaqy110) · [chnjames](https://github.com/chnjames) · [chuntseevolving](https://github.com/chuntseevolving) · [ci4ic4](https://github.com/ci4ic4) · [cian-lien](https://github.com/cian-lien) · [cmdcorp6534](https://github.com/cmdcorp6534) · [cmyyy](https://github.com/cmyyy) · [codepgq](https://github.com/codepgq) · [Colorful-glassblock](https://github.com/Colorful-glassblock) · [ComeFromTheMars](https://github.com/ComeFromTheMars) · [CrepuscularIRIS](https://github.com/CrepuscularIRIS) · [ct-jaryn](https://github.com/ct-jaryn) · [ctxyao](https://github.com/ctxyao) · [cy2311](https://github.com/cy2311) · [cyq1017](https://github.com/cyq1017) · [czf0718](https://github.com/czf0718) · [DarrellThomas](https://github.com/DarrellThomas) · [ddlw](https://github.com/ddlw) · [demian-welt](https://github.com/demian-welt) · [deosiree](https://github.com/deosiree) · [Dev-next-gen](https://github.com/Dev-next-gen) · [dfwqdyl-ui](https://github.com/dfwqdyl-ui) · [DI-HUO-MING-YI](https://github.com/DI-HUO-MING-YI) · [diegovskytl](https://github.com/diegovskytl) · [DieMoe233](https://github.com/DieMoe233) · [DingYong4223](https://github.com/DingYong4223) · [disappear00](https://github.com/disappear00) · [djairjr](https://github.com/djairjr) · [dmitri-0](https://github.com/dmitri-0) · [dmt4](https://github.com/dmt4) · [donglovejava](https://github.com/donglovejava) · [douglarek](https://github.com/douglarek) · [Dr3259](https://github.com/Dr3259) · [DracheTek](https://github.com/DracheTek) · [drpars](https://github.com/drpars) · [dsingal0](https://github.com/dsingal0) · [dst1213](https://github.com/dst1213) · [duanchao-lab](https://github.com/duanchao
-```
-
-**File**: `web/lib/release-credits.ts` (modified, +1/-1)
-```diff
-@@ -38,7 +38,7 @@ export const RELEASE_CONTRIBUTORS: string[] = [
-  * one. scripts/check-contributor-credit.py requires them here now; the release
-  * cut moves them into RELEASE_CONTRIBUTORS with that release's changelog block.
-  */
--export const UNRELEASED_CONTRIBUTORS: string[] = [];
-+export const UNRELEASED_CONTRIBUTORS: string[] = ["@chuenchen309"];
- 
- /**
-  * Contributors who helped with reports, reproductions, and verification.
-```
-
----
-
-### Incident Patch 3: `eb3a402d` (2026-11-27)
-**Commit Message**: fix(release): qualify the Windows piped-stdin import on x64 and ARM64
-
-The three executables on each Windows target in nightly 45843049590 stopped on Kernel32 PeekNamedPipe. Add only the observed pair. Microsoft documents Windows 2000 Professional for x64; the native ARM64 export probe in run 46009560246 resolved 450/450 on build 26200.9974. Keep machine profiles, minimum floors and the import checker intact.
-
-Replayed all six retained object dumps: x64 459/459, ARM64 450/450 for each executable. Verified a single rejected pair before the change and zero after. Engine preflight and diff checks passed. These checks do not execute the Windows binaries.
-
-**File**: `scripts/release/windows-import-floor.json` (modified, +40/-3)
-```diff
-@@ -6,7 +6,7 @@
-       "osArchitecture": "x64",
-       "qualification": {
-         "result": "PASS",
--        "kind": "reporter exact-OS export resolution plus 19 documented Microsoft named API minima",
-+        "kind": "reporter exact-OS export resolution plus 20 documented Microsoft named API minima",
-         "evidence": {
-           "issue": "https://github.com/codewhale-hq/Codewhale/issues/6953",
-           "binary": "https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.1/codewhale-windows-x64.exe",
-@@ -16,7 +16,7 @@
-           "previous_sha256": "f7b35a1e928f67884637f36b01fc72854f50690130f191bac3bcf62ece3c1d84"
-         },
-         "runtimeAcceptance": "Final 0.10.2 release bytes on 14393 not run",
--        "qualifiedPairs": 475,
-+        "qualifiedPairs": 476,
-         "namedApiContracts": [
-           {
-             "dll": "advapi32.dll",
-@@ -131,6 +131,12 @@
-             "symbol": "IsProcessorFeaturePresent",
-             "minimumClient": "Windows 2000 Professional",
-             "source": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-isprocessorfeaturepresent"
-+          },
-+          {
-+            "dll": "kernel32.dll",
-+            "symbol": "PeekNamedPipe",
-+            "minimumClient": "Windows 2000 Professional",
-+            "source": "https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-peeknamedpipe"
-           }
-         ],
-         "namedApiContractEvidence": {
-@@ -174,6 +180,16 @@
-                 "kernel32.dll!IsProcessorFeaturePresent"
-               ],
-               "scope": "api-ms-win-crt-math-l1-1-0.dll!cosf from f32::cos() in TUI/ratatui 5.4.0 live motion and kernel32.dll!IsProcessorFeaturePresent from the windows-2025-vs2026 runner's MSVC 14.52 / Visual Studio 18.12 toolchain update (not a Codewhale call site); documentation-backed static contracts, same limits as above"
-+            },
-+            {
-+              "candidateRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/45843049590",
-+              "source": "8838e415c0074e05931313e81e16de1c91210d99",
-+              "binarySha256": "6e1ee958ad1ca7f9fe4d607ff201dc2f401d396f393c5b22869994615cae2090",
-+              "importReceiptSha256": "5ca1eb5757ccf4e1b41db8493e09339db230eaf5b8782a2902146177935cd8f4",
-+              "pairs": [
-+                "kernel32.dll!PeekNamedPipe"
-+              ],
-+              "scope": "The Windows TUI reads piped stdin with PeekNamedPipe. Microsoft documents this Kernel32 export before the Windows 10 build 14393 floor."
-             }
-           ]
-         }
-@@ -533,6 +549,7 @@
-           "OpenThread",
-           "OutputDebugStringA",
-           "OutputDebugStringW",
-+          "PeekNamedPipe",
-           "PostQueuedCompletionStatus",
-           "Process32FirstW",
-           "Process32NextW",
-@@ -990,7 +1007,26 @@
-               }
-             }
-           }
--        }
-+        },
-+        "additionalExportProbes": [
-+          {
-+            "pairs": [
-+              "kernel32.dll!PeekNamedPipe"
-+            ],
-+            "time": "2026-11-27T13:44:14.6692724Z",
-+            "osBuild": "26200.9974",
-+            "processArchitecture": "ARM64",
-+            "source": "8838e415c0074e05931313e81e16de1c91210d99",
-+            "buildRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/45843049590",
-+            "probeRun": "https://github.com/codewhale-hq/Codewhale/actions/runs/46009560246",
-+            "binarySha256": "8707e805f714d9a2f684a899ee38cbca7279d7c702a9d41fcf72b6c59fb8a137",
-+            "importReceiptSha256": "6a678edcc271ceb97fc23438283fce7f9db74f81463c413dccfb5a0500421122",
-+            "probeReceiptSha256": "ef1cddbd19ae952531b11a5c16a62cbedba591e114a383d51383348c1152a6dc",
-+            "kernel32Sha256": "3b05fea371380c19022ca18c8ece9690057108954794038e9818f0dfeaf1cb46",
-+            "resolved": 450,
-+            "unresolved": 0
-+          }
-+        ]
-       },
-       "imports": {
-         "advapi32.dll": [
-@@ -1347,6 +1383,7 @@
-           "OpenThread",
-           "OutputDebugStringA",
-           "OutputDebugStringW",
-+          "PeekNamedPipe",
-           "PostQueuedCompletionStatus",
-           "Process32FirstW",
-           "Process32NextW",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2663,31 +2497,36 @@ Replayed all six retained object dumps: x64 459/459, ARM64 450/450 for each exec
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine): compaction summaries reuse the turn's cached prefix on DeepSeek
+## X. Exercise the managed shell finalizer in both platform fixtures
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/engine/src/tools/shell/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a82afef9`: engine): compaction summaries reuse the turn's cached prefix on DeepSeek. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a94b3c1d`: Exercise the managed shell finalizer in both platform fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/tools/shell/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`/compact` and automatic compaction reuse the turn's prompt cache on DeepSeek:** the manual summary request now carries the tools the last turn sent, and on DeepSeek every summary request sends the turn's own `tool_choice` instead of `none`, so the cached system prompt, tools and history are no longer billed again as cache misses. A summary reply that calls a tool is treated as unusable and retried once with the stricter prompt; if that also fails, the conversation is kept unchanged. Thanks [@LmeSzinc](https://github.com/LmeSzinc) for the audit-log numbers that pinned this down. (#7564)
+// exits. The readers must see EOF when the manager finishes the process group.
+    shell.finish_child();
+    shell.finish_child();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// exits. collect_output() must not block indefinitely — it kills the whole
+// process group first, allowing reader threads to get EOF and exit.
+    shell.collect_output();
+    shell.collect_output();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a82afef9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a94b3c1d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

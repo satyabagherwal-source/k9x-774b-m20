@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T18:27:45.161Z",
+  "last_updated": "2026-11-28T18:36:36.182Z",
   "total_records": 2922,
   "domains": {
     "A": {
@@ -9307,8 +9307,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "repository": "gauthierpiarrette/highball",
-      "content_hash": "63661aaf164e384d3eba3837182a993275c0a3d0b212055703afffd5177d62f2",
-      "created_at": "2026-11-26T12:29:04.489Z"
+      "content_hash": "48333dc2a3b670029652dd01d29493226ded331f5647453ba18a3f0cab48da56",
+      "created_at": "2026-11-28T18:36:20.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants",
@@ -9385,8 +9385,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-learnings-architecture-intelligence-gauthierpiarrette.md",
       "repository": "gauthierpiarrette-highball-learnings",
-      "content_hash": "8c5d9e0419da22399d5c5386e97eae522ecca9f5c27c078723b0dedb8da1ec97",
-      "created_at": "2026-11-26T12:29:15.029Z"
+      "content_hash": "5722913bb6b1cba272e3228270511749dfb5a39b5d2943660dcea160815ecd4c",
+      "created_at": "2026-11-28T18:36:36.182Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -16685,8 +16685,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "2538c371192a69a4c854b1554411fe7c0fc04e2d30890d8433983c7c37be964e",
-      "created_at": "2026-11-28T17:43:16.444Z"
+      "content_hash": "de2def894daa683e2c8fd8b2026f3e75b86dd8c2ebee43fd9dac151132aef4a2",
+      "created_at": "2026-11-28T18:36:30.691Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -16763,8 +16763,8 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "a23e691a7881b115b3b22cbeb9e6f8cbaa5ceaa0a0d46fc27d4dc3037dfd071c",
-      "created_at": "2026-11-27T15:18:20.545Z"
+      "content_hash": "8665badaa9c0e895c281de97b3f032471f5a912b7b888b51765e5d6f7d0a5a1a",
+      "created_at": "2026-11-28T18:36:16.571Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -19254,8 +19254,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "6267cd38d0253ba7c792065b8cf8b3c0d4debdb4fedbaf7ee7509d68e7d696fa",
-      "created_at": "2026-11-27T15:18:36.144Z"
+      "content_hash": "1cce641883cd41b6d7d69dcd8102009dba2c8eef158b08dcd6cd6f2f7c8f5968",
+      "created_at": "2026-11-28T18:36:34.557Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -28482,8 +28482,8 @@
       "title": "Research & Knowledge Intelligence: autogluon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-research-knowledge-intelligence-autogluon-chronos-2-core-.md",
       "repository": "autogluon/chronos-2",
-      "content_hash": "eceeea9c92d95c5cff1b09b9c8fdcc20a43729107a5dbee139e853eca7dbcd18",
-      "created_at": "2026-11-25T04:51:56.487Z"
+      "content_hash": "53c04367769450639248d8fd8834e9952a33f6b6ccef49e558d5ffbf40afe41a",
+      "created_at": "2026-11-28T18:36:13.924Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants",
@@ -28491,8 +28491,8 @@
       "title": "Research & Knowledge Intelligence: hf-autogluon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-learnings-research-knowledge-intelligence-hf-autogluon-ch.md",
       "repository": "hf-autogluon-chronos-2-learnings",
-      "content_hash": "1909ca3c338a86062d6a94282683967112c0bccef5d1249956d2a9c548b64bc0",
-      "created_at": "2026-11-25T04:52:16.691Z"
+      "content_hash": "080b3dfd17bebfd40fb39627d052f04ab831b4a4365c649ffd076144678d63d2",
+      "created_at": "2026-11-28T18:36:35.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants",

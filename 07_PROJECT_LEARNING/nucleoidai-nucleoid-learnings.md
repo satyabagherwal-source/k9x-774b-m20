@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `1ff54cfa`  
+> **Source Version**: `542bc935`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T17:43:15.231Z  
+> **Timestamp**: 2026-11-28T18:36:28.960Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:43:15.080Z  
+> **Harvest Timestamp**: 2026-11-28T18:36:28.955Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1859,458 +1859,523 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ff54cfa` (2026-11-28)
-**Commit Message**: NUC 162 Population Instance Removal
+### Incident Patch 1: `542bc935` (2026-11-28)
+**Commit Message**: Draft NUC 165 C# Sine Method Alias
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes and every policy check passes. Category
-Runtime features with an existing comparable feature (the accepted
-delete statement), so the token non-regression gate ran and passed:
-7 cases use fewer tokens, 1,347 the same and none more (1,457 against
-1,585 for the seven new cases). Counterparts judged fair. The
-independent evaluator's overall decision is Accepted, with two low and
-two informational findings.
+Category: Language compatibility
 
-Name.remove(instance) removes an instance from its class's population
-with every property it holds: the population is read first, then every
-argument once, left to right; the first argument must be an instance in
-Name's own population, as x in Name reads it (a subclass instance leaves
-through its own class), else TypeError("remove expects an instance of
-<Name>") before anything is deleted; its properties other than id go
-from the most recently added to the first, as delete instance.property
-deletes them, then the instance leaves as delete Name[index] removes it;
-the call is undefined, with the liveness and rollback of the accepted
-deletions. One dispa
+Allocate exactly Math.Sin(value) as the optional C#-style alias of accepted Math.sin(value). Share the accepted sine operation and preserve conversion, evaluation, Undefined propagation, dependencies, transactions and namespace shadowing. No parser change, new algorithm, native function value, overload system or other alias is requested.
 
-**File**: `README.md` (modified, +31/-0)
+Continuous mode; one unbiased live-registry draw, no stale allocated Draft. Token comparison is categorically skipped; all immutable baseline, behavior/integrity, compatibility, development and independent-evaluation checks remain mandatory. This two-document allocation records no outcome.
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3140,6 +3140,37 @@ hours
-   holds at most 100,000 items, and `close..<open` is empty. See the
-   [root contract](nucleoid.spec.md#integer-range-literals).
+@@ -208,6 +208,7 @@ Created: 31-Jul-2026
+ | [157](nuc-0157.md) | Padding Method Aliases | Accepted |
+ | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
+ | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
++| [165](nuc-0165.md) | C# Sine Method Alias | Draft |
  
-+## Population instance removal
-+
-+**Removing a car keeps a parking lot's free spaces live**
-+
-+```nuc
-+class Car(plate, level):
-+    this.plate = plate
-+    this.level = level
-+capacity = 3
-+free = capacity - Car.length
-+upstairs = Car.filter(car -> car.level == 2).map(car -> car.plate)
-+van = Car("AB-12", 1)
-+cab = Car("CD-34", 2)
-+bus = Car("EF-56", 2)
-+assert([free, upstairs], [0, ["CD-34", "EF-56"]])
-+Car.remove(cab)
-+assert([free, upstairs], [1, ["EF-56"]])
-+Car.map(car -> car.plate)
-+# return: ["AB-12","EF-56"]
-+```
-+
-+- [NUC 162](docs/nuc-0162.md) adds `Name.remove(instance)`, which removes
-+  an instance from its class's population in one statement: it deletes
-+  every property the instance holds and then the instance, as
-+  `delete cab.level`, `delete cab.plate` and `delete cab` do.
-+- The free spaces and the cars upstairs are standing declarations over the
-+  population, so they follow the departing car, while `delete cab` alone
-+  would still raise `TypeError("Cannot delete object 'cab'")` as long as
-+  the car holds its plate and level. See the
-+  [root contract](nucleoid.spec.md#population-instance-removal).
-+
- ## Padding method aliases
+ ### Documentation
  
- **Padding aliases keep a help desk's ticket board aligned**
+@@ -383,6 +384,7 @@ Created: 31-Jul-2026
+ | [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Accepted |
+ | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
++| [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Draft |
+ 
+ ## Copyright
+ 
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +30/-26)
+**File**: `docs/nuc-0165.md` (added, +92/-0)
 ```diff
-@@ -871,29 +871,33 @@
- {"id":"spec-0871","description":"Nucleoid keeps class-level integer range rules live","code":"class Shift(start, end):\n    this.start = start\n    this.end = end\nearly = Shift(6, 10)\n$Shift.hours = $Shift.start..<$Shift.end\n$Shift.lunch = 12 in $Shift.hours\nlate = Shift(11, 15)\nassert([early.hours, late.hours], [[6, 7, 8, 9], [11, 12, 13, 14]])\nassert([early.lunch, late.lunch], [false, true])\nearly.end = 13\nlate.start = 13\nassert([early.hours, late.hours], [[6, 7, 8, 9, 10, 11, 12], [13, 14]])\nassert([early.lunch, late.lunch], [true, false])\nstaffed = Shift.map(shift -> shift.hours.length).sum()\nassert(staffed, 9)\nShift(20, 23)\nstaffed","return":"12"}
- {"id":"spec-0872","description":"Nucleoid maps integer ranges to positions and coordinates","code":"columns = 3\nrows = 2\ncells = (0..<columns * rows).map(i -> [i % columns, Math.floor(i / columns)])\nassert(cells, [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]])\ncolumns = 4\nrows = 3\nassert([cells.length, cells[5], cells.at(-1)], [12, [1, 1], [3, 2]])\nrow = \"B\"\nseats = 3\nlabels = (1..=seats).map(n -> row + n)\nassert(labels, [\"B1\", \"B2\", \"B3\"])\nseats = 12\nrow = \"C\"\nassert([labels.length, labels[9], labels.at(-1)], [12, \"C10\", \"C12\"])\ncells.length","return":"12"}
- {"id":"spec-0873","description":"Nucleoid rolls back failed integer range updates","code":"first = 1\nlast = 4\ndays = first..=last\nfailure = \"\"\ntry:\n    last = 4.5\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Range bounds must be integers\"))\nassert([last, days], [4, [1, 2, 3, 4]])\ntry:\n    first = -200000\ncatch error:\n    failure = error\nassert([failure, first, days.length], [TypeError(\"Range is too large\"), 1, 4])\ntry:\n    last = 6\n    assert(days, [1, 2, 3, 4, 5, 6])\n    throw \"UNDO\"\ncatch error:\n    failure = error\nassert([failure, last, days], [\"UNDO\", 4, [1, 2, 3, 4]])\nlast = 7\ndays.sum()","return":"28"}
--{"id":"spec-0874","description":"Nucleoid pads strings with Python's and Ruby's rjust and ljust","code":"orders = [\"7\", \"42\", \"305\"]\nnumbers = orders.map(order -> order.rjust(4, \"0\"))\nitem = \"tea\"\nwidth = 8\nrow = item.ljust(width, \".\") + \"|\"\nassert(numbers, [\"0007\", \"0042\", \"0305\"])\nassert(row, \"tea.....|\")\norders.push(\"1234\")\nitem = \"honey\"\nwidth = 7\nassert(numbers, [\"0007\", \"0042\", \"0305\", \"1234\"])\nassert(row, \"honey..|\")\nassert([\"ab\".rjust(7, \"xy\"), \"ab\".ljust(7, \"xy\"), \"5\".rjust(3), \"long\".ljust(2)], [\"xyxyxab\", \"abxyxyx\", \"  5\", \"long\"])\nrow","return":"\"honey..|\""}
--{"id":"spec-0875","description":"Nucleoid pads strings with C#'s PadLeft and PadRight","code":"name = \"Zoë\"\ncode = \"7\"\ncell = name.PadRight(6, \"·\") + code.PadLeft(3, \"0\")\nassert(cell, \"Zoë···007\")\nname = \"Ana\"\ncode = \"12\"\nassert(cell, \"Ana···012\")\nassert([\"😀\".PadLeft(3), \"añejo\".PadRight(7, \"*\"), \"x\".PadLeft(4, \"😀é\")], [\"  😀\", \"añejo**\", \"😀é😀x\"])\nmark = String.fromCharCode(101, 769)\nassert([mark.PadLeft(3, \"-\"), mark.PadLeft(3, \"-\").length], [\"-\" + mark, 3])\ncell.length","return":"9"}
--{"id":"spec-0876","description":"Nucleoid keeps padding aliases live in class level rules","code":"class Room(floor, number):\n    this.floor = floor\n    this.number = number\n$Room.label = String($Room.floor).rjust(2, \"0\") + \"-\" + String($Room.number).PadLeft(3, \"0\")\nsuite = Room(3, 7)\nhall = Room(12, 45)\nassert([suite.label, hall.label], [\"03-007\", \"12-045\"])\nsuite.number = 120\nhall.floor = 4\nassert([suite.label, hall.label], [\"03-120\", \"04-045\"])\nsigns = Room.map(room -> room.label.ljust(8, \".\"))\nRoom(1, 1)\nassert(signs, [\"03-120..\", \"04-045..\", \"01-001..\"])\nsigns.length","return":"3"}
--{"id":"spec-0877","description":"Nucleoid rolls back failed updates through padding aliases","code":"width = 4\nfill = \"0\"\nticket = \"42\".rjust(width, fill)\nfailure = \"\"\ntry:\n    width = 1 / 0\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Padded string is too large\"))\nassert([width, ticket], [4, \"0042\"])\nids = []\ntags = ids.map(id -> id.PadRight(size, \"-\"))\ntry:\n    ids.push(\"a\")\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"size is not defined\"))\nassert([ids, tags], [[], []])\nsize = 3\nids.push(\"a\", \"bb\")\nassert(tags, [\"a--\", \"bb-\"])\ntry:\n    fill = \"*\"\n    size = 4\n    assert([ticket, tags], [\"**42\", [\"a---\", \"bb--\"]])\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert([ticket, fill, tags], [\"0042\", \"0\", [\"a--\", \"bb-\"]])\nticket","return":"\"0042\""}
--{"id":"spec-0878","description":"Nucleoid keeps the distance between two instances live with Math.hypot","code":"class Point(x, y):\n    this.x = x\n    this.y = y\nrobot = Point(1, 2)\ncharger = Point(9, 17)\ngap = Math.hypot(charger.x - robot.x, charger.y - robot.y)\nassert(gap, 17)\ncharger.x = 21\nassert(gap, 25)\nrobot.y = -4\nasser
-```
-
-**File**: `dataset/nucleoid.synth.162.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-162-0001","description":"Removing a fulfilled order deletes its own and derived properties and keeps the pending orders live","code":"class Order(item, qty, price):\n    this.item = item\n    this.qty = qty\n    this.price = price\n$Order.total = $Order.qty * $Order.price\ntea = Order(\"tea\", 2, 3)\njam = Order(\"jam\", 1, 5)\npending = Order.map(order -> order.item)\nrevenue = Order.map(order -> order.total).reduce((sum, total) -> sum + total, 0)\nassert([pending, revenue], [[\"tea\", \"jam\"], 11])\nOrder.remove(tea)\n[pending, revenue]","return":"[[\"jam\"],5]"}
-+{"id":"synth-162-0002","description":"Name.remove removes an instance that delete alone refuses while it holds properties","code":"class Sensor(name, reading):\n    this.name = name\n    this.reading = reading\nprobe = Sensor(\"probe\", 7)\nfailure = \"\"\ntry:\n    delete probe\ncatch error:\n    failure = error\nSensor.remove(probe)\n[failure, Sensor.length]","return":"[\"TypeError: Cannot delete object 'probe'\",0]"}
-+{"id":"synth-162-0003","description":"The variable named by a removed instance's id is unbound, so reading it raises a ReferenceError","code":"class Robot(name):\n    this.name = name\nr1 = Robot(\"r1\")\nr2 = Robot(\"r2\")\nRobot.remove(r1)\nseen = \"\"\ntry:\n    r1\ncatch error:\n    seen = error\n[seen, Robot.map(robot -> robot.name)]","return":"[\"ReferenceError: r1 is not defined\",[\"r2\"]]"}
-+{"id":"synth-162-0004","description":"A loop removes every finished task, tasks created without a name included","code":"class Task(title, done):\n    this.title = title\n    this.done = done\nTask(\"wash\", true)\nTask(\"cook\", false)\nTask(\"shop\", true)\nfor task in Task:\n    if task.done:\n        Task.remove(task)\nTask.map(task -> task.title)","return":"[\"cook\"]"}
-+{"id":"synth-162-0005","description":"A helper function removes the instance it receives, which delete cannot do through a parameter","code":"class Ticket(code):\n    this.code = code\nt1 = Ticket(\"A1\")\nt2 = Ticket(\"B2\")\ndef close(ticket) => Ticket.remove(ticket)\nclose(t2)\nTicket.map(ticket -> ticket.code)","return":"[\"A1\"]"}
-+{"id":"synth-162-0006","description":"A failed update restores the removed instance with its properties and dependents","code":"class Seat(row, number):\n    this.row = row\n    this.number = number\n$Seat.label = $Seat.row + $Seat.number\na1 = Seat(\"A\", 1)\nb2 = Seat(\"B\", 2)\nlabels = Seat.map(seat -> seat.label)\nfailure = \"\"\ntry:\n    Seat.remove(a1)\n    c3.row = \"C\"\ncatch error:\n    failure = error\nassert([labels, a1.label], [[\"A1\", \"B2\"], \"A1\"])\nSeat.remove(b2)\n[failure, labels]","return":"[\"ReferenceError: c3 is not defined\",[\"A1\"]]"}
-+{"id":"synth-162-0007","description":"A thrown block undoes the removal it made","code":"class Crate(weight):\n    this.weight = weight\nsmall = Crate(5)\nlarge = Crate(20)\nload = Crate.map(crate -> crate.weight).reduce((sum, weight) -> sum + weight, 0)\ntry:\n    Crate.remove(large)\n    assert(load, 5)\n    throw \"UNDO\"\ncatch error:\n    pass\nassert([load, Crate.length], [25, 2])\nCrate.remove(small)\n[load, Crate.length]","return":"[20,1]"}
-+{"id":"synth-162-0008","description":"A removal inside suppose is hypothetical","code":"class Guest(name):\n    this.name = name\nana = Guest(\"ana\")\nbo = Guest(\"bo\")\nwithout = suppose:\n    Guest.remove(ana)\n    Guest.map(guest -> guest.name)\nassert([without, Guest.length], [[\"bo\"], 2])\nGuest.remove(bo)\nGuest.map(guest -> guest.name)","return":"[\"ana\"]"}
-+{"id":"synth-162-0009","description":"A subclass instance leaves through its own class with the property its parent's rule derived","code":"class Animal(name, legs):\n    this.name = name\n    this.legs = legs\n$Animal.pairs = $Animal.legs / 2\nclass Bird extends Animal\nrobin = Bird(\"robin\", 2)\ncrow = Bird(\"crow\", 2)\ndog = Animal(\"dog\", 4)\nBird.remove(robin)\n[Bird.map(bird -> bird.name), Animal.map(animal -> animal.pairs)]","return":"[[\"crow\"],[2]]"}
-+{"id":"synth-162-0010","description":"Removing a subclass instance through its parent class raises a TypeError","code":"class Animal(name):\n    this.name = name\nclass Bird extends Animal\nrobin = Bird(\"robin\")\nfailure = \"\"\ntry:\n    Animal.remove(robin)\ncatch error:\n    failure = error\nBird.remove(robin)\n[failure, Bird.length]","return":"[\"TypeError: remove expects an instance of Animal\",0]"}
-+{"id":"synth-162-0011","description":"A value that is not an instance in the population raises a TypeError and deletes nothing","code":"class Robot(name):\n    this.name = name\na = Robot(\"a\")\nfailures = []\ntry:\n    Robot.remove(null)\ncatch error:\n    failures.push(error)\ntry:\n    Robot.remove(\"a\")\ncatch error:\n    failures.push(error)\nassert([Robot.length, a.name], [1, \"a\"])\nRobot.remove(a)\n[failures, Robot.length]","return":"[[\"TypeError: remove expects an instance of Robot\",\"TypeError: remove expects an instance of Robot\"],0]"}
-+{"id":"sy
-```
-
-**File**: `docs/README.md` (modified, +29/-0)
-```diff
-@@ -1548,6 +1548,33 @@ counter.doubled()
- - `Name[1:]`, `Name.at(-1)`, `Name.list()` and `Name.all()` read them by range, by position from either end, and all at once, in population order ([NUC 61](nuc-0061.md)).
- - `Name.first()` and `Name.last()` are the first and latest created instances, exactly `Name.at(0)` and `Name.at(-1)`, and `Name.first(predicate)` and `Name.last(predicate)` are `Name.find(predicate)` and `Name.findLast(predicate)` ([NUC 117](nuc-0117.md)).
- 
-+### Population instance removal
+@@ -0,0 +1,92 @@
++# NUC 165 -- C# Sine Method Alias
 +
 +```
-+class Robot(name, battery):
-+    this.name = name
-+    this.battery = battery
-+$Robot.low = $Robot.battery < 20
-+r1 = Robot("r1", 80)
-+r2 = Robot("r2", 15)
-+r3 = Robot("r3", 10)
-+charging = Robot.filter(robot -> robot.low).map(robot -> robot.name)
-+assert([Robot.length, charging], [3, ["r2", "r3"]])
-+Robot.remove(r2)
-+assert([Robot.length, charging], [2, ["r3"]])
-+r1.battery = 5
-+assert(charging, ["r1", "r3"])
-+charging.length
++NUC: 165
++Title: C# Sine Method Alias
++Author: Copilot <223556219+Copilot@users.noreply.github.com>
++Status: Draft
++Type: Standards Track
++Category: Language compatibility
++Created: 28-Nov-2026
 +```
 +
-+- This is the complete `Nucleoid removes an instance with every property it holds through its class`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is `2`.
-+- `Name.remove(instance)` ([NUC 162](nuc-0162.md)) removes an instance in `Name`'s own population, the one `Name.length` counts, in one statement. It deletes every property the instance holds, the most recently added first, so `r2.low`, which a class-level rule derived, goes before `r2.battery` and `r2.name`, and then the instance, which leaves its population as `delete Robot[1]` removes it. The variable named by its id, `r2`, is unbound.
-+- `delete` keeps its rule: `delete r2` alone raises `TypeError("Cannot delete object 'r2'")` while `r2` holds a property.
-+- Population counts, mappings, filters and class-level rules follow the removal, and a failure later in the statement or its transaction restores the instance, its properties, the variable and every dependent.
-+- Any other first argument, a subclass instance through its parent class among them, raises `TypeError("remove expects an instance of <Name>")` before anything is deleted, and the call is undefined. A subclass instance leaves through its own class. See the [removal contract](../nucleoid.spec.md#population-instance-removal).
++## Abstract
 +
- ### Subtypes
- 
- - A subtype names its supertype after the colon; `super(...)` invokes its constructor.
-@@ -1610,6 +1637,7 @@ assert(child.code, 7)
- - New attributes are `null` on existing instances.
- - `delete` removes an instance and returns whether anything was removed.
- - Deletion is refused while the instance still has properties.
-+- `Name.remove(instance)` deletes an instance's properties and then the instance in one statement; see [Population instance removal](#population-instance-removal) ([NUC 162](nuc-0162.md)).
- - A variable name is reusable after its instance is deleted.
- 
- Full detail: [NUC 3](nuc-0003.md); accepted compact headers: [NUC 14](nuc-0014.md); candidate bare calls: [NUC 16](nuc-0016.md); extends clauses: [NUC 78](nuc-0078.md); initializing constructor parameters: [NUC 87](nuc-0087.md).
-@@ -6491,6 +6519,7 @@ value[start:end]  value[-n:]           slice, negative counts from the end
- Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
- value[start:stop:step]  value[::-1]    stepped slice; a negative step walks backward (NUC 125)
- Name.list()  Name.all()                every instance, in population order (NUC 61)
-+Name.remove(instance)                  delete every property of an instance, then the instance (NUC 162)
- items.at(-1)  items.findLast(callback) read or search from the end (NUC 61)
- items.sum()  Name.sum(selector)        live numeric total (NUC 68)
- items.max()  Name.min(selector)        live numeric extreme (NUC 69)
++- Add only `Math.Sin(value)` as an optional, case-sensitive C#-style
++  spelling of accepted `Math.sin(value)`, wherever existing call resolution
++  reaches native Math.
++- Share the accepted sine operation and preserve intrinsic numeric
++  conversion, argument evaluation, supplied-Undefined handling, numeric
++  edge behavior, dependencies, transactions, namespace shadowing and every
++  accepted form.
++- Add no numeric algorithm, overload system, first-class native method,
++  global helper, parser rule or family of Pascal-case aliases.
++- This caller-selected continuous cycle retains its one uniform
++  Language compatibility draw. Token comparison is categorically skipped;
++  immutable accepted-source replay, behavior/integrity, compatibility,
++  development checks and independent evaluation remain mandatory.
++
++## Motivation
++
++- C# exposes `System.Math.Sin` for the sine of an angle in radians.
++  Nucleoid already exposes this operation as `Math.sin`; its familiar
++  spelling can share that implementation without claiming full C#/.NET
++  compatibility.
++- Microsoft's [Math.Sin reference](https://learn.microsoft.com/en-us/dotnet/api/system.math.sin)
++  establishes the spelling. Nucleoid's accepted numeric model and call
++  behavior, not .NET static types or coercion rules, govern this alias.
++- The caller reviewed every current proposal title and searched proposals,
++  runtime, tests, synthesized records and the normative specification for
++  this spelling. No existing proposal or protected `Sin` case was found.
++  This revision neither revisits nor depends on a rejected candidate.
++
++## Rationale
++
++The fresh proposer completes this section in the isolated candidate pinned
++to this allocation. The live-registry draw and requested feature do not change.
++
++## Specification
++
++The candidate adds exactly `Sin` to the native unary `sin` operation,
++sharing `first.sin()` without name normalization, parser lowering or a
++shadowable forwarding call. The proposer documents the complete preserved
++call, conversion, deferral, dependency, error and numeric-edge contract.
++
++## Backwards Compatibility
++
++Every accepted form, result, diagnostic, test identity and assertion remains
++protected. Only formerly unsupported native `Sin` calls may gain the
++existing sine result. Ordinary receivers and native method-value reads keep
++their accepted behavior.
++
++## Reference Implementation
++
++Pending a fresh proposal agent, immutable accepted baseline, focused
++prototype, the required Rust improvement pass and a frozen handoff.
++
++## Evaluation
++
++Pending a fresh independent evaluator and the caller's integrated
++hard-criteria checks. No acceptance or token comparison is claimed.
++Usefulness scoring is unconfigured and strategy learning is `not_configured`.
++
++## Rejected Ideas
++
++Other Pascal-case aliases, case-insensitive lookup, new trigonometric
++algorithms, .NET overloads and first-class native methods are out of scope.
++
++## Open Issues
++
++The proposer reports any missing prerequisite or feature-coupled blocker.
++
++## References
++
++- [NUC 1](nuc-0001.md)
++- [Nucleoid specification](../nucleoid.spec.md)
++- [Microsoft Math.Sin reference](https://learn.microsoft.com/en-us/dotnet/api/system.math.sin)
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++Licensed under the Apache License, Version 2.0.
 ```
 
-**File**: `docs/examples.md` (modified, +35/-0)
+---
+
+### Incident Patch 2: `2aa18225` (2026-11-28)
+**Commit Message**: NUC 163 C# Ceiling Method Alias
+
+Accepted under the automatic acceptance rule. Independent policy Accepted
+with zero core issues; all original and integrated hard criteria pass.
+
+Add only the case-sensitive Math.Ceiling alias to the existing first.ceil()
+arm, preserving coercions, argument evaluation, Undefined gating,
+numeric edge bits, dependencies, shadowing and transactions.
+
+No compile errors: all-target build, cargo fmt --check, warning-denied
+all-target/all-feature Clippy and warning-denied private rustdoc pass.
+Every test passes: independent 4326/0/25; integrated 4354/0/25.
+Backward compatible: preserve all 4345 allocation and 4373 current native
+identities, all eleven expected panics and every existing case/status.
+Both accepted-source replays pass: 1348 programs/6695 assertions at
+allocation and 1355/6719 on current main. All forty frozen CLI groups match.
+
+Preserve concurrent accepted NUC 162 at 1ff54cfa669be960aa3e6e4912a416e8060f54c6.
+The sole merge reconciliation keeps 903 spec records and adds three frozen
+synth records to the current 1842, yielding 1845. No old assertion,
+diagnostic, case, expected result, grammar, dependency or version changes.
+
+Continuous Language
+
+**File**: `dataset/nucleoid.synth.163.jsonl` (added, +3/-0)
 ```diff
-@@ -4638,6 +4638,41 @@ serving
-   elevators and their floors. See [NUC 148](nuc-0148.md) and the
-   [root contract](../nucleoid.spec.md#integer-range-literals).
- 
-+## Population instance removal
-+
-+**Removing shipped orders keeps a warehouse's pick list live**
-+
-+```nuc
-+class Order(item, qty, shipped):
-+    this.item = item
-+    this.qty = qty
-+    this.shipped = shipped
-+$Order.boxes = $Order.qty / 4
-+pick = Order.filter(order -> !order.shipped).map(order -> order.item)
-+boxes = Order.map(order -> order.boxes).reduce((total, count) -> total + count, 0)
-+Order("tea", 8, true)
-+Order("jam", 4, false)
-+Order("rye", 12, true)
-+assert([pick, boxes], [["jam"], 6])
-+for order in Order:
-+    if order.shipped:
-+        Order.remove(order)
-+assert([Order.length, pick, boxes], [1, ["jam"], 1])
-+Order("oat", 4, false)
-+[pick, boxes]
-+# return: [["jam","oat"],2]
-+```
-+
-+- A loop over the orders removes every shipped one with
-+  `Order.remove(order)`: its properties first, the box count that the
-+  class-level rule derived among them, and then the order. Inside the loop
-+  `delete order` would only unbind the loop variable, so the accepted
-+  spelling names each property and then deletes `Order[order.id]`.
-+- The orders are created without a name, so no variable is unbound, and
-+  the pick list and the box count follow every removal and the order
-+  created last. See [NUC 162](nuc-0162.md) and the
-+  [root contract](../nucleoid.spec.md#population-instance-removal).
-+
- ## Padding method aliases
- 
- **Padding aliases keep every order's receipt line aligned**
+@@ -0,0 +1,3 @@
++{"id":"synth-163-0001","description":"Nucleoid rounds upward with the optional C# Ceiling spelling and accepted ceil coercions","code":"values = [2.2, -2.2, 0, -0]\nrounded = values.map(value -> Math.Ceiling(value))\nassert(rounded, [3, -2, 0, 0])\nassert(rounded, values.map(value -> Math.ceil(value)))\nassert(1 / Math.Ceiling(-0.25), Number.NEGATIVE_INFINITY)\nassert([Math.Ceiling(null), Math.Ceiling(true), Math.Ceiling(\" 2.2 \"), Math.Ceiling([\"-2.2\"])], [0, 1, 3, -2])\nassert(Number.isNaN(Math.Ceiling()), true)\nassert(Number.isNaN(Math.Ceiling(Number.NaN)), true)\nassert([Math.Ceiling(Number.POSITIVE_INFINITY), Math.Ceiling(Number.NEGATIVE_INFINITY)], [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])\nrounded","return":"[3,-2,0,0]"}
++{"id":"synth-163-0002","description":"Nucleoid maintains independent upward-rounded class properties with Ceiling","code":"class Reading(input):\n    this.input = input\n$Reading.upper = Math.Ceiling($Reading.input)\nfirst = Reading(1.2)\nsecond = Reading(-1.2)\nassert([first.upper, second.upper], [2, -1])\nfirst.input = 2.2\nassert([first.upper, second.upper], [3, -1])\ndelete first.input\nassert([first.upper, second.upper], [null, -1])\nfirst.input = -0.25\nassert(1 / first.upper, Number.NEGATIVE_INFINITY)\nassert(second.upper, -1)\n[first.upper, second.upper]","return":"[0,-1]"}
++{"id":"synth-163-0003","description":"Nucleoid preserves eager extras, deferred Ceiling inputs and strict-error rollback","code":"class Reading\nreading = Reading()\nreading.order = 0\npending = Math.Ceiling(reading.input, reading.order = 7)\nassert([pending, reading.order], [null, 7])\nreading.input = -1.2\nassert([pending, reading.order], [-1, 7])\ntry:\n    Math.Ceiling(reading.order = 99, reading.missing, unknown)\ncatch error:\n    assert(error, ReferenceError(\"unknown is not defined\"))\nassert(reading.order, 7)\n[pending, reading.order]","return":"[-1,7]"}
+```
+
+**File**: `docs/README.md` (modified, +11/-0)
+```diff
+@@ -2992,6 +2992,17 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
+   the existing `Math.abs(value)` operation, preserving intrinsic coercion,
+   the supplied-Undefined gate and all accepted call behavior. See the
+   [absolute-value alias](#floating-point-absolute-value-alias).
++- [NUC 163](nuc-0163.md) adds only case-sensitive
++  `Math.Ceiling(value)` as exactly the existing `Math.ceil(value)` operation,
++  wherever existing call resolution reaches native Math, including stored
++  native namespace references. All supplied expressions still evaluate once
++  left to right, with strict errors even after Undefined; the top-level
++  supplied-Undefined gate includes ignored extras before intrinsic conversion
++  of the first value only. Omission gives NaN; coercions, infinities, NaN and
++  signed-zero behavior, dependencies, null deferral, class rules and rollback
++  stay unchanged. Ordinary/shadowed receivers and native method-value reads
++  keep their behavior. No .NET overloads or other Pascal-case names are added.
++  See the [ceiling alias contract](../nucleoid.spec.md#ceiling-method-alias).
+ - The [NUC 100 candidate](nuc-0100.md) adds only unshadowed static
+   `Math.cot(value)`, exactly `1 / Math.tan(value)` with radians as input.
+   After the existing any-supplied-Undefined gate and intrinsic first-input
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -111,7 +111,7 @@ Created: 31-Jul-2026
- | [151](nuc-0151.md) | Truthy Value Assignment | Accepted |
- | [152](nuc-0152.md) | Falsy Value Assignment | Rejected: protected truthy-assignment parser rejection test fails |
- | [158](nuc-0158.md) | List Invocation of Function Values | Rejected: 33 existing historical-locator, case-seal and syntax/corpus-partition tests fail |
--| [162](nuc-0162.md) | Population Instance Removal | Draft |
-+| [162](nuc-0162.md) | Population Instance Removal | Accepted |
+@@ -207,7 +207,7 @@ Created: 31-Jul-2026
+ | [150](nuc-0150.md) | C# Truncation Method Alias | Rejected: existing Math.copySign document locator test fails after appended cases shift its locator |
+ | [157](nuc-0157.md) | Padding Method Aliases | Accepted |
+ | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
+-| [163](nuc-0163.md) | C# Ceiling Method Alias | Draft |
++| [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
  
- ### Utility enhancement
+ ### Documentation
  
-@@ -379,7 +379,7 @@ Created: 31-Jul-2026
- | [159](nuc-0159.md) | Reactive Hypotenuse | Standards Track | Utility enhancement | Accepted |
+@@ -381,7 +381,7 @@ Created: 31-Jul-2026
  | [160](nuc-0160.md) | C# String Trimming Method Alias | Standards Track | Language compatibility | Accepted |
  | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Standards Track | Utility enhancement | Accepted |
--| [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Draft |
-+| [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Accepted |
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Draft |
+ | [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Accepted |
+-| [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Draft |
++| [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
 ```
 
-**File**: `docs/nuc-0162.md` (modified, +1084/-20)
+**File**: `docs/nuc-0163.md` (modified, +224/-9)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 162
- Title: Population Instance Removal
- Author: Can Mingir <canmingir@gmail.com>
+ NUC: 163
+ Title: C# Ceiling Method Alias
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Runtime features
+ Category: Language compatibility
  Created: 28-Nov-2026
-@@ -13,27 +13,34 @@ Created: 28-Nov-2026
- ## Abstract
- 
- - Class populations gain `Name.remove(instance)`, which removes one
--  instance of `Name` from the world model in one statement: every property
--  the instance holds, its own and those that class-level rules derive,
--  and then the instance itself, as deleting each property with
--  `delete instance.property` and then `delete instance` does at the
--  accepted revision.
--- Dependents follow, as they follow those deletions: population mappings,
--  filters, counts and reads of the removed instance's properties
--  re-evaluate, and a failed statement or transaction restores the
--  instance, its properties and their dependencies.
--- An argument that is not an instance of `Name` raises a `TypeError`,
--  further arguments are evaluated and ignored, and the call is undefined.
-+  instance in `Name`'s own population from the world model in one
-+  statement: every property the instance holds, its own and those that
-+  class-level rules derived, the most recently added first, and then the
-+  instance itself, as deleting each property with
-+  `delete instance.property` and then the instance with `delete instance`
-+  does at the accepted revision.
-+- Dependents follow, as they follow those deletions: population counts,
-+  mappings, filters and reads of the removed instance's properties
-+  re-evaluate, the variable named by the instance's id is unbound, and a
-+  failed statement or transaction restores the instance, its properties,
-+  the variable and their dependencies.
-+- Any other first argument, an instance of a subclass or of a parent class
-+  among them, raises `TypeError("remove expects an instance of <Name>")`
-+  before anything is deleted; further arguments are evaluated and ignored,
-+  and the call is undefined. A subclass instance leaves through its own
-+  class.
- - At the accepted revision every such call raises
--  `TypeError("<Name>.remove is not a function")`, and only those calls
--  change. `delete` keeps its accepted rule, so deleting an instance that
--  still has properties keeps raising
-+  `TypeError("<Name>.remove is not a function")`, and only calls whose
-+  arguments evaluate without error change. `delete` keeps its accepted
-+  rule, so deleting an instance that still has properties keeps raising
-   `TypeError("Cannot delete object '<id>'")`; lists, instances, user
-   methods, variables and object members named `remove` keep their
-   readings.
- - This continuous Runtime features proposal extends an existing comparable
-   feature, deletion, so the token comparison runs: each new case is paired
--  with its accepted spelling through `delete`.
-+  with its most compact accepted spelling through `delete`.
-+- The authoritative contract is
-+  [Population instance removal](../nucleoid.spec.md#population-instance-removal).
- 
- ## Motivation
- 
-@@ -48,6 +55,10 @@ Created: 28-Nov-2026
-   `TypeError("Cannot delete object 'a'")`, while `delete a.name` followed
-   by `delete a` removes the instance from `Robot`'s population, and
-   `Robot.remove(a)` raises `TypeError("Robot.remove is not a function")`.
-+- Inside a function, a method, a lambda or a loop, `delete r` only unbinds
-+  the parameter or loop variable `r`, so code that removes the instance it
-+  receives must name each property and then reach the instance through its
-+  population, as `delete Robot[r.id]` does.
- - The removal reuses the accepted deletion of properties and instances,
-   with their propagation and rollback, so dependents and transactions
-   behave as they already do for those deletions.
-@@ -57,19 +68,1072 @@ Created: 28-Nov-2026
+@@ -40,26 +40,241 @@ Created: 28-Nov-2026
  
  ## Rationale
  
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft: NUC 161 was another session's Draft, under an hour old, and the
-+  reference NUCs 2 to 11 have no allocation commit. It drew Runtime
-+  features with one tool-backed uniform draw over the five categories that
-+  NUC 1's registry marks eligible for automatic selection, index 1 with
-+  probability 1/5 at 07:57:04 on 28-Nov-2026 and no redraw, chose
-+  population instance removal, and recorded the requested change in the
-+  allocation commit `1772058f`, which this revision pins. Neither the
-+  ARC-requested nor the user-requested basis applies.
-+- **Runtime applicability: existing comparable.** The accepted `delete`
-+  statement removes properties (`delete a.name`) and an instance that holds
-+  none (`delete a`, `delete Robot[i]`), with propagation and rollback, so
-+  every new case has a behavior-equivalent accepted spelling and the token
-+  comparison runs in this continuous cycle.
-+- **Counterparts.** Every new case has a counterpart in accepted syntax
-+  among the extra baselines, with the case's document, title
+-Pending the fresh proposal agent's completion after allocation and the
+-immutable accepted-baseline capture.
++- Add exactly `Ceiling`, case sensitively, to the accepted `ceil` operation.
++  Reuse `first.ceil()` rather than forwarding through a shadowable method,
++  converting twice, lowering the parser or normalizing names.
++- Keep Nucleoid's intrinsic numeric conversion and binary floating-point
++  values; Microsoft's spelling is prior art, not a .NET decimal/double
++  overload, static-type or coercion contract.
++- Preserve native namespace-reference routes and ordinary member lookup.
++  This changes only the native method-name choice, not receiver protocols
++  or first-class native method values.
++- Keep all 1,348 accepted executable programs and their 6,695 canonical
++  assertions byte-intact. New focused Rust tests and three self-contained
++  synthesized records cover the alias without changing historical document
++  locators, generated spec exports or existing synthesized records.
++- The caller's one unbiased draw from the live NUC 1 registry selected index
++  4 of five eligible categories, Language compatibility, with probability
++  `1/5`. No stale allocated Draft existed; this revision does not redraw.
++- Continuous mode and the confirmed category require the categorical
++  `language_compatibility` token skip, not a passing gate, zero-case
++  comparison or invented before/after counts. Runtime applicability is not
++  applicable; all runtime-applicability flags remain unset.
+ 
+ ## Specification
+ 
+-Pending the isolated prototype and its behavior evidence.
++- Wherever existing call resolution reaches native Math,
++  `Math.Ceiling(value)` and `Math.ceil(value)` select the same unary ceiling
++  operation. Stored native namespace references and namespace arguments use
++  their existing routes.
++- Every supplied argument expression evaluates exactly once, left to right,
++  before native dispatch. An earlier Undefined does not suppress later
++  effects, strict reads or errors.
++- After successful argument evaluation, any supplied top-level Undefined,
++  including a numerically ignored extra, returns Undefined before conversion.
++  Otherwise intrinsically convert only the first value with `Value::to_number`
++  and apply `first.ceil()`. Omission gives numeric NaN; extras are not
++  converted.
++- Finite values round toward positive infinity. Literal null, booleans,
++  strings, lists and other accepted values retain `ceil` coercion. Nonfinite
++  values, subnormals and signed zeros use the same operation and result bits;
++  inputs between negative one and zero yield negative zero.
++- Retain dependencies, live-null and parameter deferral, named functions,
++  independent class rules, deletion/recovery and transaction rollback.
++  Ordinary identifiers, properties, `.Math` members and shadowed receivers
++  keep ordinary behavior.
++- Native `Math.Ceiling` value reads remain Undefined/non-callable, as
++  `Math.ceil` reads do. No global `Ceiling`, other Pascal-case aliases,
++  decimal type, overload system, wrapper, public API, version, dependency,
++  configuration or grammar change is added.
++- The normative contract is
++  [Ceiling method alias](../nucleoid.spec.md#ceiling-method-alias);
++  the built-in reference links it without changing any executable fence.
++
++## Errors
++
++- The alias introduces no new error type or diagnostic. Argument failures
++  retain their original kind, message, position and transaction rollback.
++- An undefined strict argument name such as `missing` still raises
++  `ReferenceError("missing is not defined")`, including after a supplied
++  Undefined or in an ignored extra.
++- A failing later `Math.random()` argument still raises
++  `TypeError("Math.random is not supported")`; argument order determines
++  the first failure.
++- Unsupported native spellings retain
++  `TypeError("Math.<name> is not a function")`, such as
++  `TypeError("Math.ceiling is not a function")`. Supplied Undefined retains
++  the existing early gate even for unsupported names.
++- Bare `Ceiling(1)` remains `ReferenceError("Ceiling is not defined")`
++  when no ordinary binding exists. Numeric receivers retain
++  `TypeError("number.Ceiling is not a function")`.
+ 
+ ## Backwards Compatibility
+ 
+-Preserve all accepted parser forms and successful behavior. Only the native
+-unknown-method error for the newly supported spelling may become its ceiling
+-result; existing argument gates and ordinary receivers retain their behavior.
++- Preserve every accepted parser form and successful result. Only formerly
++  unsupported native `Ceiling` calls without supplied Undefined gain the
++  `ceil` result in place of `TypeError("Math.Ceiling is not a function"
 ```
 
-**File**: `nucleoid.spec.md` (modified, +200/-0)
+**File**: `nucleoid.spec.md` (modified, +23/-0)
 ```diff
-@@ -29780,6 +29780,112 @@ last = 7
- days.sum()
- # return: 28
- ---
-+# Nucleoid removes orders and every property they hold from their population
-+
-+class Order(item, qty, price):
-+    this.item = item
-+    this.qty = qty
-+    this.price = price
-+$Order.total = $Order.qty * $Order.price
-+tea = Order("tea", 2, 4)
-+jam = Order("jam", 1, 6)
-+rye = Order("rye", 3, 5)
-+pending = Order.length
-+items = Order.map(order -> order.item)
-+large = Order.filter(order -> order.total > 7).map(order -> order.item)
-+assert([pending, items, large], [3, ["tea", "jam", "rye"], ["tea", "rye"]])
-+failure = ""
-+try:
-+    delete tea
-+catch error:
-+    failure = error
-+assert(failure, TypeError("Cannot delete object 'tea'"))
-+Order.remove(tea)
-+assert([pending, items, large], [2, ["jam", "rye"], ["rye"]])
-+Order.remove(rye)
-+assert([pending, items, large], [1, ["jam"], []])
-+Order("oat", 4, 2)
-+assert([pending, items, large], [2, ["jam", "oat"], ["oat"]])
-+items
-+# return: ["jam","oat"]
-+---
-+# Nucleoid removes departing cars with the properties class level rules derive
-+
-+class Car(plate, hours):
-+    this.plate = plate
-+    this.hours = hours
-+rate = 3
-+$Car.fee = $Car.hours * rate
-+$Car.ticket = $Car.plate + " " + $Car.fee
-+van = Car("VAN-1", 2)
-+bus = Car("BUS-2", 5)
-+board = Car.map(car -> car.ticket)
-+takings = Car.map(car -> car.fee).reduce((total, fee) -> total + fee, 0)
-+receipt = bus.ticket
-+assert([board, takings, receipt], [["VAN-1 6", "BUS-2 15"], 21, "BUS-2 15"])
-+Car.remove(bus)
-+assert([board, takings, receipt], [["VAN-1 6"], 6, null])
-+rate = 4
-+assert([board, takings, receipt], [["VAN-1 8"], 8, null])
-+Car("CAB-3", 1)
-+assert([board, takings], [["VAN-1 8", "CAB-3 4"], 12])
-+takings
-+# return: 12
-+---
-+# Nucleoid removes subclass instances with the properties their parent's rules derive
-+
-+class Vehicle(plate, axles):
-+    this.plate = plate
-+    this.axles = axles
-+$Vehicle.toll = $Vehicle.axles * 2
-+class Truck extends Vehicle
-+class Van extends Vehicle
-+rig = Truck("RIG-1", 5)
-+hauler = Truck("HAUL-2", 3)
-+camper = Van("CAMP-3", 2)
-+trucks = Truck.map(truck -> truck.plate)
-+tolls = Truck.map(truck -> truck.toll)
-+assert([trucks, tolls, Van.length], [["RIG-1", "HAUL-2"], [10, 6], 1])
-+Truck.remove(rig)
-+assert([trucks, tolls, Van.length], [["HAUL-2"], [6], 1])
-+Van.remove(camper)
-+assert([Truck.length, Van.length], [1, 0])
-+Truck("RIG-4", 6)
-+tolls
-+# return: [6,12]
-+---
-+# Nucleoid restores removed instances when the update that removes them fails
-+
-+class Task(name, hours, owner):
-+    this.name = name
-+    this.hours = hours
-+    this.owner = owner
-+$Task.cost = $Task.hours * 40
-+plan = Task("plan", 3, "ana")
-+build = Task("build", 8, "bo")
-+review = Task("review", 2, "ana")
-+budget = Task.map(task -> task.cost).reduce((total, cost) -> total + cost, 0)
-+mine = Task.filter(task -> task.owner == "ana").length
-+failure = ""
-+try:
-+    Task.remove(build)
-+    reveiw.hours = 10
-+catch error:
-+    failure = error
-+assert(failure, ReferenceError("reveiw is not defined"))
-+assert([Task.length, budget, mine, build.cost], [3, 520, 2, 320])
-+try:
-+    Task.remove(plan)
-+    Task.remove(review)
-+    assert([Task.length, budget, mine], [1, 320, 0])
-+    throw "UNDO"
-+catch error:
-+    assert(error, "UNDO")
-+assert([Task.length, budget, mine, plan.owner], [3, 520, 2, "ana"])
-+Task.remove(review)
-+[Task.length, budget, mine]
-+# return: [2,440,1]
-+---
- # Nucleoid pads strings with Python's and Ruby's rjust and ljust
+@@ -30458,6 +30458,29 @@ scale
+ - No global aliases, additional receivers, other math names, flags,
+   parser/lexer changes, public API changes or dependencies are introduced.
  
- orders = ["7", "42", "305"]
-@@ -30700,6 +30806,100 @@ scale
-   through `Nucleoid rolls back failed updates through Math.hypot` specify
-   the executable behavior. `tests/math_hypot.rs` executes the rest.
- 
-+## Population instance removal
++## Ceiling method alias
 +
-+- [NUC 162](docs/nuc-0162.md) adds `Name.remove(instance)` to class
-+  populations. In one statement it deletes every property the instance
-+  holds, its own and those that class-level rules derived, and then the
-+  instance itself, as `delete instance.property` for each property and then
-+  `delete instance` do. No token, keyword, syntax tree node or error type is
-+  added, and `delete` keeps its rule.
-+- **Receiver.** `Name` is any receiver that reads a declared class, as for
-+  every population query: the class's name, unless a local, a parameter or
-+  a variable of that name shadows it, or a variable that holds the class.
-+  Every other receiver keeps its accepted reading.
-+- **Evaluation.** The population and then every argument are evaluated
-+  once, left to right, as for every population call, and an argument's
-+  error propagates before anything is deleted. Arguments after the first
-+  are evaluated and ignored.
-+- **Membership.** The first argument must be an instance in `Name`'s own
-+  population, the population that `Name.length`, `Name.map(...)` and
-+  `x in Name` read, when the call runs after its arguments. Anything else
-+  raises `TypeError("remove expects an instance of <Name>")` at the running
-+  statement, before anything is deleted: no argument, `null`, an un
++- `Math.Ceiling(value)` is an optional, case-sensitive C#-style name for
++  `Math.ceil(value)`, wherever existing call resolution reaches native Math.
++  Both names share the existing `first.ceil()` operation: the smallest
++  integral value greater than or equal to the intrinsically converted input.
++- Every supplied expression evaluates once, left to right, even after a
++  top-level Undefined value. Strict reads and errors remain visible. The
++  any-supplied-top-level-Undefined gate runs before intrinsic first-value
++  conversion, including for numerically ignored extras; omission gives NaN.
++- Literal null, booleans, strings, lists and other values retain their
++  accepted numeric coercion. Extras are not converted. NaN, infinities,
++  subnormals and both zero signs retain the exact `ceil` behavior, including
++  negative zero for inputs between negative one and zero.
++- Dependencies, live-null and parameter deferral, named functions, independent
++  class rules, deletion/recovery and transaction rollback are unchanged.
++  Stored native namespace references use existing call routing; ordinary or
++  shadowed receivers and unsupported native method-value reads stay ordinary.
++- Only formerly unsupported native `Ceiling` calls without supplied Undefined
++  gain ceiling results. Other spellings, globals, receivers, parser forms,
++  errors and every accepted Math name retain their behavior. This adds no
++  .NET overload/coercion system, decimal type, wrapper, algorithm or flag.
++
+ ## Reactive secant
+ 
+ - NUC 138 adds only native static `Math.sec(value)`, with radians as input
+```
+
+**File**: `src/builtins/numeric.rs` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ fn math_unary(name: &str, first: f64) -> Option<f64> {
+             let square = first * first;
+             square * first
+         }
+-        "ceil" => first.ceil(),
++        "ceil" | "Ceiling" => first.ceil(),
+         "floor" => first.floor(),
+         "fract" => {
+             let floor = first.floor();
+```
+
+**File**: `tests/dataset.rs` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ struct Record {
+ const SPEC_DOCUMENT: &str = include_str!("../nucleoid.spec.md");
+ 
+ const SPEC_RECORDS: usize = 903;
+-const SYNTH_RECORDS: usize = 1_842;
++const SYNTH_RECORDS: usize = 1_845;
+ const SYNTH_19_RECORDS: usize = 51;
+ const SYNTH_21_RECORDS: usize = 120;
+ const SYNTH_22_RECORDS: usize = 5;
+```
+
+**File**: `tests/math_ceiling_alias.rs` (added, +288/-0)
+```diff
+@@ -0,0 +1,288 @@
++mod common;
++
++use nucleoid::builtins;
++use nucleoid::graph::NodeKey;
++use nucleoid::lang::ast::parse;
++use nucleoid::{ErrorKind, ObjectId, Position, Runtime, Value};
++
++fn checked(runtime: &mut Runtime, source: &str, expected: Option<&str>) -> Value {
++    let count = common::assertions::protected_assertions(&parse(source).unwrap()).len();
++    let before = runtime.assertions_run();
++    let value = common::check_with_count(
++        runtime,
++        &common::Case {
++            title: "Math.Ceiling alias".to_string(),
++            source: source.to_string(),
++            expected: expected.map(str::to_string),
++        },
++        count,
++    )
++    .unwrap_or_else(|reason| panic!("{source}\n{reason}"));
++    assert_eq!(runtime.assertions_run() - before, count);
++    value
++}
++
++fn number_bits(value: Value) -> u64 {
++    let Value::Number(number) = value else {
++        panic!("expected a numeric result, got {value:?}");
++    };
++    number.to_bits()
++}
++
++#[test]
++fn ceiling_shares_ceil_numeric_bits_coercions_and_supplied_undefined_gates() {
++    for input in [
++        -0.0,
++        0.0,
++        -0.25,
++        2.2,
++        -2.2,
++        f64::from_bits(1),
++        -f64::from_bits(1),
++        f64::MIN_POSITIVE,
++        f64::MAX,
++        -f64::MAX,
++        f64::INFINITY,
++        f64::NEG_INFINITY,
++        f64::NAN,
++        f64::from_bits(0xfff8_0000_0000_0123),
++        f64::from_bits(0x7ff0_0000_0000_0123),
++    ] {
++        let arguments = [Value::Number(input)];
++        assert_eq!(
++            number_bits(builtins::math("Ceiling", &arguments).unwrap()),
++            number_bits(builtins::math("ceil", &arguments).unwrap())
++        );
++    }
++    for (input, expected) in [(2.2, 3.0_f64), (-2.2, -2.0), (-0.25, -0.0), (0.0, 0.0)] {
++        assert_eq!(
++            number_bits(builtins::math("Ceiling", &[Value::Number(input)]).unwrap()),
++            expected.to_bits()
++        );
++    }
++    let values = [
++        Value::Null,
++        Value::Bool(false),
++        Value::Bool(true),
++        Value::string(""),
++        Value::string(" 2.2 "),
++        Value::string("invalid"),
++        Value::List(vec![]),
++        Value::List(vec![Value::string("-2.2")]),
++        Value::List(vec![Value::Undefined]),
++        Value::List(vec![Value::number(1), Value::number(2)]),
++        Value::Object(ObjectId::named("probe")),
++        Value::Class("Probe".to_string()),
++        Value::Date(-3),
++        Runtime::new().run("/probe/").unwrap(),
++        Runtime::new().run("value -> value").unwrap(),
++    ];
++    for input in values {
++        let arguments = std::slice::from_ref(&input);
++        assert_eq!(
++            number_bits(builtins::math("Ceiling", arguments).unwrap()),
++            number_bits(builtins::math("ceil", arguments).unwrap())
++        );
++        assert_eq!(
++            builtins::math("Ceiling", &[Value::number(2.2), input]).unwrap(),
++            Value::number(3)
++        );
++    }
++    for name in ["Ceiling", "ceil"] {
++        assert!(f64::from_bits(number_bits(builtins::math(name, &[]).unwrap())).is_nan());
++    }
++    for position in 0..5 {
++        let mut arguments = vec![Value::number(2.2); 5];
++        arguments[position] = Value::Undefined;
++        for name in ["Ceiling", "ceil", "unknown"] {
++            assert_eq!(builtins::math(name, &arguments).unwrap(), Value::Undefined);
++        }
++    }
++}
++
++#[test]
++fn native_namespace_routes_shadowing_and_method_value_reads_keep_their_behavior() {
++    checked(
++        &mut Runtime::new(),
++        r#"
++def Number(value) => 999
++assert(Math.Ceiling(" 2.2 "), 3)
++native = Math
++holder = {namespace: Math}
++def upward(namespace, value) => namespace.Ceiling(value)
++assert([native.Ceiling(1.2), holder.namespace.Ceiling(-1.2), upward(Math, 2.2), (Math).Ceiling(3.2), [Math][0].Ceiling(4.2)], [2, -1, 3, 4, 5])
++log = Object()
++log.order = 0
++reference = Math.Ceiling
++assert([Math.ceil, Math.Ceiling, reference], [null, null, null])
++reference(log.order = 1)
++none = null
++none.Ceiling(log.order = 2)
++log.absent.Ceiling(log.order = 3)
++assert(log.order, 0)
++record = {Ceiling: value -> value + 10, ceil: value -> value + 20}
++data = {Ceiling: 7}
++assert([record.Ceiling(2), record.ceil(2), data.Ceiling], [12, 22, 7])
++class Namespace:
++    def Ceiling(value) => value + 30
++namespace = Namespace()
++def scoped(Math) => Math.Ceiling(2)
++assert([scoped(record), scoped(namespace), scoped(null)], [12, 32, null])
++Math = record
++assert([Math.Ceiling(3), Math.ceil(3)], [13, 23])
++"#,
++        None,
++    );
++    assert!(builtins::math_constant("Ceiling").is_none());
++    assert!(builtins::math_constant("ceil").is_none());
++}
++
++#[test]
++fn all_argument_expressions_are_eager_ordered_once_and_strict_after_undefined() {
++    for method in ["Ceiling", "ceil"] {
++        checked(
++            &mut Runtime::new(),
++            &format!(
++                r#"
++class Log
++log = Log()
++log.order = 0
++result = Math.{method}(log.order = 1.2
 ```
 
 #### Recent Merged Pull Requests:
@@ -2339,51 +2404,22 @@ deletions. One dispa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 162 Population Instance Removal
+## X. Draft NUC 165 C# Sine Method Alias
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ff54cfa`: NUC 162 Population Instance Removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `542bc935`: Draft NUC 165 C# Sine Method Alias. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Population instance removal
-
-**Removing a car keeps a parking lot's free spaces live**
-
-```nuc
-class Car(plate, level):
-    this.plate = plate
-    this.level = level
-capacity = 3
-free = capacity - Car.length
-upstairs = Car.filter(car -> car.level == 2).map(car -> car.plate)
-van = Car("AB-12", 1)
-cab = Car("CD-34", 2)
-bus = Car("EF-56", 2)
-assert([free, upstairs], [0, ["CD-34", "EF-56"]])
-Car.remove(cab)
-assert([free, upstairs], [1, ["EF-56"]])
-Car.map(car -> car.plate)
-# return: ["AB-12","EF-56"]
-```
-
-- [NUC 162](docs/nuc-0162.md) adds `Name.remove(instance)`, which removes
-  an instance from its class's population in one statement: it deletes
-  every property the instance holds and then the instance, as
-  `delete cab.level`, `delete cab.plate` and `delete cab` do.
-- The free spaces and the cars upstairs are standing declarations over the
-  population, so they follow the departing car, while `delete cab` alone
-  would still raise `TypeError("Cannot delete object 'cab'")` as long as
-  the car holds its plate and level. See the
-  [root contract](nucleoid.spec.md#population-instance-removal).
-
+| [165](nuc-0165.md) | C# Sine Method Alias | Draft |
+| [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2393,4 +2429,4 @@ Car.map(car -> car.plate)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ff54cfa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `542bc935` are properly handled with clean fallback behavior.

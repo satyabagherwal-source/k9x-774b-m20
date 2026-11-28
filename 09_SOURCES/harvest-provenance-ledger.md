@@ -14130,3 +14130,7 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `c758b4dd` | Multi-dimensional audit evidence | 2026-11-28T18:00:50.615Z |
 | `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `c74413f5` | Multi-dimensional audit evidence | 2026-11-28T18:27:31.468Z |
 | `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `f42dfa23` | Multi-dimensional audit evidence | 2026-11-28T18:27:34.539Z |
+| `learn-huggingface-autogluon-chronos-2` | `https://huggingface.co/autogluon/chronos-2` | `hf-autoglu` | Multi-dimensional audit evidence | 2026-11-28T18:36:13.676Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `fbb57394` | Multi-dimensional audit evidence | 2026-11-28T18:36:16.108Z |
+| `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `0ca62a6a` | Multi-dimensional audit evidence | 2026-11-28T18:36:20.000Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `542bc935` | Multi-dimensional audit evidence | 2026-11-28T18:36:30.227Z |

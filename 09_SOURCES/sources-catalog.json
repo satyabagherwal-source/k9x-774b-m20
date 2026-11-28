@@ -2065,8 +2065,8 @@
     "sourceUrl": "https://huggingface.co/autogluon/chronos-2",
     "sourceVersion": "hf-autogluon-chronos-2",
     "license": "Open-Source",
-    "contentHash": "586bcbee8f9dcbeebb6055273fb01151bb251d165ad5f678326bebda2f3b34c1",
-    "lastHarvestedAt": "2026-11-25T04:51:56.116Z",
+    "contentHash": "2078def9b62a702bd12c514283506d7910682710d8914844fc84a8bca6cff644",
+    "lastHarvestedAt": "2026-11-28T18:36:13.676Z",
     "learningId": "learn-huggingface-autogluon-chronos-2"
   },
   "deeplethe-solid-glass": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "1ff54cfa",
+    "sourceVersion": "542bc935",
     "license": "Apache-2.0",
-    "contentHash": "70fc713be6b2d1bb8ffcba8c59322e6068bccea8eacb21466b9a6ffcd076f4a0",
-    "lastHarvestedAt": "2026-11-28T17:43:15.908Z",
+    "contentHash": "67807c59eb92995de2d115f63577186542af051129ad1f4f398a506f4485b0ab",
+    "lastHarvestedAt": "2026-11-28T18:36:30.227Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "02e1c520",
+    "sourceVersion": "fbb57394",
     "license": "MIT",
-    "contentHash": "f27ffb22a855059ff2a3241526c70652d8741fcfea543eb86c905c4177214251",
-    "lastHarvestedAt": "2026-11-27T15:18:20.123Z",
+    "contentHash": "b6412d592aa6af600807890896e791d587c7e65529341b99ff45ae906923116e",
+    "lastHarvestedAt": "2026-11-28T18:36:16.108Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -10563,10 +10563,10 @@
     "repository": "gauthierpiarrette/highball",
     "platform": "github",
     "sourceUrl": "https://github.com/gauthierpiarrette/highball",
-    "sourceVersion": "8d514548",
+    "sourceVersion": "0ca62a6a",
     "license": "GPL-3.0",
-    "contentHash": "2856cbcee1380109db70082b888e7418f8d55ded9ad394571e89efa03e7a0353",
-    "lastHarvestedAt": "2026-11-26T12:29:04.073Z",
+    "contentHash": "844dcdf93ac5b0e85914808ca7954e25f4d6ce8f9d9e9e4bf21719e8cd3e5415",
+    "lastHarvestedAt": "2026-11-28T18:36:20.000Z",
     "learningId": "learn-github-gauthierpiarrette-highball"
   },
   "hf-minimaxai-minimax-m3.1-flash": {

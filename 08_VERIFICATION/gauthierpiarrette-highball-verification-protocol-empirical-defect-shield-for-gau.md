@@ -4,22 +4,22 @@
 {
   "source_repository": "gauthierpiarrette/highball",
   "source_url": "https://github.com/gauthierpiarrette/highball",
-  "source_version": "8d514548",
+  "source_version": "0ca62a6a",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-26T12:29:04.305Z",
+  "timestamp": "2026-11-28T18:36:20.265Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gauthierpiarrette-highball",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball) (Revision: `8d514548`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-26T12:29:04.305Z`  
+> **Provenance**: Harvested from [gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball) (Revision: `0ca62a6a`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-11-28T18:36:20.265Z`  
 > **Learning ID**: `learn-github-gauthierpiarrette-highball`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gauthierpiarrette/highball` (Commit: `8d514548`)
+- **Target Repository**: `gauthierpiarrette/highball` (Commit: `0ca62a6a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T12:29:02.925Z  
+> **Harvest Timestamp**: 2026-11-28T18:36:18.731Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Run Windows games on Apple Silicon — free, open source, with an open compatibility database that tells you what actually works.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2356 stars
+- **Stars / Engagement**: 2372 stars
 
 ---
 
@@ -1111,16 +1111,14 @@ writePNG(render(scale: 2), args[2], scale: 2)
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #770** (2026-11-21): **Plant zoo 2 don't start**
-  *Symptoms*: ### What happened  Plant zoo 2 do not start on the Mac mini m4 24 GB  ### Chip and macOS  Apple M4, macOS 27.2.1  ### Highball version  0.10.26  ### Log  ~/Library/Application Support/Highball/logs/2026-11-21T142132Z-Games-steam.exe.log: # gin x64-sikarugir10.0_6-r28 bottle=Games renderer=d3dmetal # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe -silent -applaunch 3219030 # sync=msync winver=win10 dpi=96 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r28/renderers/d3dmetal-tsshim/wine:~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r28/frameworks/renderer/d3dmetal/wine:~/Library/Application S… ( 184 chars) # WINEDLLOVERRIDES=winemenubuilder.exe=d # CX_FWD_COMPAT_GL_CTX=1 # DXVK_CONFIG_FILE=C:\highball\dxvk.conf # DXVK_LOG_PATH=C:\highball\logs # DXMT_LOG_PATH=C:\highball\logs # HB_D3D12_REAL=Z:\Users\steindouma\Library\Application Support\Highball\engines\x64-sikarugir10.0_6-r28\renderers\d3dmetal-tsshim\wine\x86_64-windows\apd12.dll # MVK_CONFIG_LOG_LEVEL=2 #   dxvk.enableAsync = False … 17 lines … 0160:err:environ:init_peb starting L"C:\\Program Files (x86)\\Common Files\\Steam\\steamservice.exe" in experimental wow64 mode 016c:err:sync:RtlpWaitForCriticalSection section 00006FFFFFFB2440 "/Users/gcenx/Documents/GitHub/wine-private/dlls/ntdll/loader.c: loader_section" wait timed out in thread 016c, blocked by 01
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the report. The log ends the way Planet Zoo 2 always does here, with error c0000409. The game's anti tamper needs hardware debug registers, which Rosetta doesn't have, so it loops without a window and exits. Nothing in the settings works around it on the current engines. [The database issue](https://github.com/gauthierpiarrette/highball-db/issues/537) has the full analysis and is where updates go, so I'm closing this one in favour of it.
+- **Issue #806** (2026-11-27): **Steam not starting**
+  *Symptoms*: ### What happened  Background task says "Steam was already running, asked it to show its window   ### Chip and macOS  Apple M3, macOS 26.4.1  ### Highball version  0.10.29  ### Log  ~/Library/Application Support/Highball/logs/2026-11-27T161051Z-Games-steam.exe.log: # gin x64-sikarugir10.0_6-r30 bottle=Games renderer=dxmt # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe # sync=none (bottle asks msync) winver=win10 dpi=96 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r30/renderers/dxmt/wine:~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r30/frameworks/renderer/d9vk/wine # WINEDLLOVERRIDES=winemenubuilder.exe=d # CX_FWD_COMPAT_GL_CTX=1 # DXVK_CONFIG_FILE=C:\highball\dxvk.conf # DXVK_LOG_PATH=C:\highball\logs # DXMT_LOG_PATH=C:\highball\logs # MVK_CONFIG_LOG_LEVEL=2 #   dxvk.enableAsync = False … 2 lines … 00b4:err:hid:handle_DeviceMatchingCallback Ignoring HID device 0x7fd6ed704d80 (vid 0000, pid 0000): not a joystick or gamepad 00b4:err:hid:handle_DeviceMatchingCallback Ignoring HID device 0x7fd6ed704f20 (vid 05ac, pid 8104): not a joystick or gamepad 00b4:err:hid:handle_DeviceMatchingCallback Ignoring HID device 0x7fd6ed7050c0 (vid 0000, pid 0000): not a joystick or gamepad 00b4:err:hid:handle_DeviceMatchingCallback Ignoring HID device 0x7fd6ed705260 (vid 05ac, pid 8104): not a joystick or gamepad 00b4:err:hid:h
 
-- **Issue #753** (2026-11-24): **Move to... bottle picklist disappeared on pinned programs**
-  *Symptoms*: ### What happened  You can move a Steam/Epic/GOG game to another bottle but there is no way to move pins to another bottle right now.  I recall in an earlier build, there was a picklist to move a pin to another bottle - it seems to have disappeared:  <img width="932" height="803" alt="Screenshot 2026-11-18 at 8 52 27 PM" src="https://github.com/user-attachments/assets/9b5f0b04-14ff-4037-9aab-a9fb277113ac" />  NOTE: I do feel using a picklist across Steam/Epic/GOG/pinned games is cleaner UX-wise in case it simplifies implementation and eliminates multiple rows of "Also installed in"  ### Workaround  edit `bottle.json` in both bottles and manually cut & paste the pins you want to move (if there is a better way to do this, please let me know!)  ### Chip and macOS  macOS 27.2.1  ### Highball version  0.10.28  ### Log  _No response_
+- **Issue #781** (2026-11-27): **cant launch gta 5**
+  *Symptoms*: ### What happened  as it says I cant launch  ### Chip and macOS  Apple M6, macOS 27.0.1  ### Highball version  0.10.22  ### Log  ~/Library/Application Support/Highball/logs/2026-11-23T184844Z-Games-steam.exe.log: # gin x64-sikarugir10.0_6-r28 bottle=Games renderer=dxmt # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe # sync=none (bottle asks msync) winver=win10 dpi=192 dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r28/renderers/dxmt/wine:~/Library/Application Support/Highball/engines/x64-sikarugir10.0_6-r28/frameworks/renderer/d9vk/wine # WINEDLLOVERRIDES=winemenubuilder.exe=d # CX_FWD_COMPAT_GL_CTX=1 # DXVK_CONFIG_FILE=C:\highball\dxvk.conf # DXVK_LOG_PATH=C:\highball\logs #   dxvk.enableAsync = False … 1 lines … 00a8:err:environ:init_peb starting L"C:\\windows\\Microsoft.NET\\Framework\\v4.0.30319\\mscorsvw.exe" in experimental wow64 mode … 181 lines … 0100:err:system:NtUserChangeDisplaySettings Changing L"\\\\.\\DISPLAY1" display settings returned -2. 0100:err:explorer:initialize_display_settings Failed to initialize registry display settings for L"\\\\.\\DISPLAY1". … 176 lines … 0180:err:environ:init_peb starting L"C:\\Program Files (x86)\\Common Files\\Steam\\steamservice.exe" in experimental wow64 mode … 176 lines … 0188:err:module:alloc_tls_slot NtQueryInformationThread failed. … 348 lines … # the line above repeated 1 more
   **Post-Mortem & Fix Analysis**:
-  > Thanks for the report. As far as I can tell programs never had that menu, the one on the game page was only for Epic games, which move their folder along. #759 adds Move to… for programs too, next to Environment on the game page. It shows for programs that live outside the environment, like a game on another drive, since one installed inside an environment has its files there. The program keeps its name, cover, mode, arguments and display, and a Mac app made for it keeps working.
-  > This shipped in Highball 0.10.29 (https://github.com/gauthierpiarrette/highball/releases/tag/v0.10.29). Programs that live outside their environment have Move to on their page now. Thanks for the idea! If something about it doesn't work, comment here and I'll reopen it.
+  > Thanks for the report. The log only shows Steam starting, and the environment is on the Wine 10 engine, where GTA V doesn't run. Could you update Highball to 0.10.28 first, then press Play on GTA V's page in Highball rather than in Steam? Highball then offers the Wine 11 engine the game needs. If it still doesn't start, please say whether it's the Legacy or the Enhanced edition.
+  > thanks . IT was legacy version. wine 11 was the solution for me but this time steam doesn't work. it only show black windows. after I switched wine 10, steam window became visible again
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1137,199 +1135,208 @@ writePNG(render(scale: 2), args[2], scale: 2)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41318aa8` (2026-11-25)
-**Commit Message**: highball tricks from a CLI built from source finds cabextract: outside any bundle and without HIGHBALL_TOOLS it borrows the installed Highball.app's tools folder (/Applications or ~/Applications). Before, it put no tools folder on winetricks' PATH, so every verb that needs cabextract failed there (highball-db#941, udance4ever). (#795)
+### Incident Patch 1: `1be68b4f` (2026-11-27)
+**Commit Message**: Merge pull request #743 from trentrand/fix/steam-browser-in-process-gpu
 
-**File**: `Sources/HighballKit/WinetricksWine.swift` (modified, +10/-3)
+Steam's window and overlay draw under D3DMetal
+
+**File**: `Sources/HighballKit/EngineStore.swift` (modified, +1/-0)
 ```diff
-@@ -56,15 +56,22 @@ public enum WinetricksWine {
-         return out
-     }
- 
-+    /// Where an installed Highball keeps its tools, for a CLI that is not inside the app.
-+    public static let installedAppTools: [URL] = [URL(fileURLWithPath: "/Applications"),
-+                                                  FileManager.default.homeDirectoryForCurrentUser.appending(path: "Applications")]
-+        .map { $0.appending(path: "Highball.app/Contents/Resources/tools", directoryHint: .isDirectory) }
-+
-     /// `path` with Highball's tool folders in front. winetricks shells out to cabextract for
-     /// Microsoft's cabinet installers (the core fonts among them) and macOS does not ship it, so
-     /// the app bundles one under Resources/tools (highball#96). HIGHBALL_TOOLS names another
-     /// directory, for the CLI. Shared by recipes and `highball tricks`, whose PATH once lacked it
--    /// and failed every verb that needs cabextract (db#941).
--    public static func pathWithTools(_ path: String?) -> String? {
--        let tools = [ProcessInfo.processInfo.environment["HIGHBALL_TOOLS"].map { URL(fileURLWithPath: $0) },
-+    /// and failed every verb that needs cabextract (db#941). A CLI built from source is in no
-+    /// bundle, so without HIGHBALL_TOOLS it borrows the installed app's folder (db#941 again).
-+    public static func pathWithTools(_ path: String?, installedApps: [URL] = installedAppTools) -> String? {
-+        var tools = [ProcessInfo.processInfo.environment["HIGHBALL_TOOLS"].map { URL(fileURLWithPath: $0) },
-                      Bundle.main.resourceURL?.appending(path: "tools", directoryHint: .isDirectory)]
-             .compactMap { $0 }.filter { FileManager.default.fileExists(atPath: $0.path) }
-+        if tools.isEmpty, let app = installedApps.first(where: { FileManager.default.fileExists(atPath: $0.path) }) { tools = [app] }
-         guard !tools.isEmpty else { return path }
-         return (tools.map(\.path) + [path ?? ProcessInfo.processInfo.environment["PATH"] ?? "/usr/bin:/bin"]).joined(separator: ":")
-     }
+@@ -289,6 +289,7 @@ public struct EngineStore: Sendable {
+             var changed = false
+             if m.direct3D9 == nil, let d9 = fact.direct3D9 { m.direct3D9 = d9; changed = true }
+             if m.appDefaults == nil, let defaults = fact.appDefaults { m.appDefaults = defaults; changed = true }
++            if m.rendererAppDefaults == nil, let defaults = fact.rendererAppDefaults { m.rendererAppDefaults = defaults; changed = true }
+             guard changed else { continue }
+             if (try? m.save(to: engine.root.appending(path: "manifest.json"))) != nil { updated.append(engine.id) }
+         }
 ```
 
-**File**: `Tests/HighballKitTests/WinetricksWineTests.swift` (modified, +13/-0)
+**File**: `Sources/HighballKit/Manifest.swift` (modified, +15/-0)
 ```diff
-@@ -62,6 +62,19 @@ final class WinetricksWineTests: XCTestCase {
-         XCTAssertEqual(WinetricksWine.pathWithTools(engineBin), without, "a folder that is not there is not added")
+@@ -105,6 +105,11 @@ public struct EngineManifest: Codable, Sendable, Identifiable {
+     /// black, while the Wine 10 engine's Steam never touches Direct3D 11, so the engine asks for
+     /// CommandLineAppend = --disable-gpu (patch 0006), the software path (highball#202, 2026-09-26).
+     public var appDefaults: [String: [String: String]]?
++    /// `appDefaults` for launches in one renderer mode, keyed by the mode's raw value. A value here
++    /// replaces the engine's value of the same name for that mode. First use: Steam's browser gets
++    /// --in-process-gpu under D3DMetal and DXMT, whose overlay stays hidden on macOS 27 without it;
++    /// under DXVK the flag makes Steam's window flicker (highball#743).
++    public var rendererAppDefaults: [String: [String: [String: String]]]?
+     public var components: [String: Component]
+     public var baseEnv: [String: String]?
+     /// License ids that gate optional renderers (e.g. `apple-gptk-license-2023-08-17` → d3dmetal).
+@@ -188,6 +193,16 @@ public struct EngineManifest: Codable, Sendable, Identifiable {
+         return c >= w
      }
  
-+    /// A CLI built from source is in no bundle: without HIGHBALL_TOOLS it used no tools folder at
-+    /// all and every cabextract verb failed (db#941). It borrows the installed app's.
-+    func testACLIOutsideTheAppBorrowsTheInstalledAppsTools() throws {
-+        let tools = FileManager.default.temporaryDirectory.appending(path: "hb-apptools-\(UUID().uuidString)", directoryHint: .isDirectory)
-+        try FileManager.default.createDirectory(at: tools, withIntermediateDirectories: true)
-+        defer { try? FileManager.default.removeItem(at: tools) }
-+        unsetenv("HIGHBALL_TOOLS")
-+        let engineBin = "/engines/e/engine/bin:/usr/bin:/bin"
-+        let missing = tools.appending(path: "missing")
-+        XCTAssertEqual(WinetricksWine.pathWithTools(engineBin, installedApps: [missing, tools]), "\(tools.path):\(engineBin)")
-+        XCTAssertEqual(WinetricksWine.pathWithTools(engineBin, installedApps: [missing]), engineBin, "no app, no change")
++    /// The registry values a launch in `renderer` gets: `appDefaults` with that mode's
++    /// `rendererAppDefaults` on top.
++    public func appDefaults(for renderer: Renderer) -> [String: [String: String]] {
++        var defaults = appDefaults ?? [:]
++        for (exe, values) in rendererAppDefaults?[renderer.rawValue] ?? [:] {
++            defaults[exe, default: [:]].merge(values) { $1 }
++        }
++        return defaults
 +    }
 +
-     private func run(_ args: [String], env: [String: String]) throws -> String {
-         let p = Process()
-         p.executableURL = URL(fileURLWithPath: "/bin/sh")
+     /// True when a bottle on `current` already has everything `wanted` would bring: the same
+     /// engine, or a later revision of its line carrying every component it has.
+     ///
 ```
 
----
-
-### Incident Patch 2: `8d514548` (2026-11-25)
-**Commit Message**: Mac builds get their row in the activity strip, as Windows builds have: Starting while Steam for Mac gets the game going, then running with its time and a Quit button that asks the game to quit as Command Q would (every app from its folder, and the process Highball started). Before, a Mac build Highball started showed nothing once Steam or the game had it (highball#432, udance4ever). (#794)
-
-**File**: `Sources/HighballApp/ActivityStrip.swift` (modified, +26/-1)
+**File**: `Sources/HighballKit/WineRunner.swift` (modified, +10/-3)
 ```diff
-@@ -9,7 +9,7 @@ struct ActivityStrip: View {
-     @Environment(AppState.self) private var state
- 
-     var body: some View {
--        if state.busy || state.doneState != nil || state.postPlay != nil || state.funnelOffer || !state.runningSessions.isEmpty || !steamBottles.isEmpty {
-+        if state.busy || state.doneState != nil || state.postPlay != nil || state.funnelOffer || !state.runningSessions.isEmpty || !state.macRuns.isEmpty || !steamBottles.isEmpty {
-             VStack(spacing: 0) {
-                 Divider()
-                 VStack(spacing: 0) {
-@@ -23,6 +23,9 @@ struct ActivityStrip: View {
-                     ForEach(state.runningSessions) { session in
-                         sessionRow(session)
-                     }
-+                    ForEach(state.macRuns) { run in
-+                        macRow(run)
-+                    }
-                     ForEach(steamBottles, id: \.name) { bottle in
-                         steamRow(bottle)
-                     }
-@@ -158,6 +161,28 @@ struct ActivityStrip: View {
-         .padding(.horizontal, 14).padding(.vertical, 8)
-     }
- 
-+    /// A Mac build Highball started: starting while Steam for Mac gets it going, then running,
-+    /// with Quit, which asks it to quit as Command Q would (highball#432).
-+    private func macRow(_ run: AppState.MacRun) -> some View {
-+        TimelineView(.periodic(from: .now, by: 15)) { ctx in
-+            HStack(spacing: 10) {
-+                if run.starting {
-+                    ProgressView().controlSize(.small)
-+                } else {
-+                    Circle().fill(HB.good).frame(width: 8, height: 8).padding(.horizontal, 4)
-+                }
-+                Text(String(format: run.starting ? L("Starting %@") : L("%@ is running"), run.title)).font(.callout.weight(.medium)).lineLimit(1)
-+                Spacer(minLength: 12)
-+                if !run.starting {
-+                    Text(run.started.flatMap { ActivityText.minutes(since: $0, now: ctx.date) }.map { String(format: L("%d min"), $0) } ?? L("just started"))
-+                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-+                    Button(L("Quit")) { state.quitMacGame(run) }.controlSize(.small)
-+                }
+@@ -334,7 +334,7 @@ public struct WineRunner: Sendable {
+         let prefixVersion = Self.prefixWindowsVersion(prefix: bottle.url)
+         await syncMacFontSubstitutes()
+         await syncDllOverridesRegistry()
+-        await syncEngineAppDefaults()
++        await syncEngineAppDefaults(renderer: renderer ?? bottle.settings.renderer)
+         await syncKeyboardRegistry()
+         var note = headerNote
+         if linkedSteamView {
+@@ -702,10 +702,17 @@ public struct WineRunner: Sendable {
+     /// an engine change or a manifest update rewrites. Values an earlier engine wrote are left in
+     /// place: they name that engine's own switches (patch 0006's CommandLineAppend), which other
+     /// trees ignore. On failure the marker stays stale so the next launch retries.
+-    public func syncEngineAppDefaults() async {
+-        let defaults = engine.manifest.appDefaults ?? [:]
++    /// The values are the ones for the launch's mode (EngineManifest.appDefaults(for:)), so the
++    /// marker changes with the mode, and a value another mode sets is removed when this one doesn't.
++    public func syncEngineAppDefaults(renderer: Renderer) async {
++        let defaults = engine.manifest.appDefaults(for: renderer)
+         let wanted = Self.appDefaultsMarker(engineID: engine.id, defaults: defaults)
+         guard wanted != (bottle.settings.engineAppDefaultsSynced ?? "") else { return }
++        for (exe, values) in (engine.manifest.rendererAppDefaults ?? [:]).values.flatMap({ $0 }) {
++            for name in values.keys where defaults[exe]?[name] == nil {
++                _ = try? await run(["reg", "delete", #"HKCU\Software\Wine\AppDefaults\"# + exe, "/v", name, "/f"], renderer: .wined3d, label: "reg")
 +            }
-+            .padding(.horizontal, 14).padding(.vertical, 8)
 +        }
-+    }
-+
-     private func sessionRow(_ session: GameSession) -> some View {
-         TimelineView(.periodic(from: .now, by: 15)) { ctx in
-             HStack(spacing: 10) {
+         var allAdded = true
+         for exe in defaults.keys.sorted() {
+             for name in defaults[exe]!.keys.sorted() {
 ```
 
-**File**: `Sources/HighballApp/AppState.swift` (modified, +45/-2)
+**File**: `Tests/HighballKitTests/BundledEngineTests.swift` (modified, +15/-0)
 ```diff
-@@ -528,15 +528,21 @@ final class AppState {
- 
-     /// Follows a game Steam for Mac started for Highball by its process, whose path runs through
-     /// its steamapps/common folder: up to ten minutes for it to appear (Steam may update it first),
--    /// then until it quits. Only `highball play --wait` reads it (writeRunningGames).
-+    /// then until it quits. `highball play --wait` reads it (writeRunningGames), and the strip
-+    /// shows it starting, then running (macRuns).
-     private func watchMacSteamGame(_ id: String, markers: [String]) {
-+        macSteamStarting.insert(id)
-         Task { [weak self] in
-+            defer { self?.macSteamStarting.remove(id) }
-             var seen = false
-             for _ in 0..<300 {
-                 try? await Task.sleep(for: .seconds(2))
-                 let alive = SessionWatch.isAlive(markers: markers, ps: await Self.processList())
-                 guard let self else { return }
--                if alive, !seen { seen = true; self.macSteamRunning.insert(id) }
-+                if alive, !seen {
-+                    seen = true; self.macLaunchedAt[id] = Date()
-+                    self.macSteamStarting.remove(id); self.macSteamRunning.insert(id)
-+                }
-                 if seen, !alive { self.macSteamRunning.remove(id); return }
-             }
-             while seen {
-@@ -2810,6 +2816,43 @@ final class AppState {
-     var macSteamRunning: Set<String> = [] {
-         didSet { writeRunningGames() }
+@@ -309,6 +309,21 @@ final class BundledEngineTests: XCTestCase {
+         XCTAssertFalse(EngineManifest.satisfies(current: r35, wanted: try one("x64-crossover26.3-r18")), "r35 lacks D3DMetal 4")
      }
-+    /// Steam for Mac games Highball asked Steam to start whose process has not appeared yet.
-+    var macSteamStarting: Set<String> = []
-+
-+    /// A Mac build Highball started, for the strip: starting (a Steam for Mac game Steam has not
-+    /// started yet) or running, with a Quit for the running one. Windows builds have their
-+    /// sessions; Mac builds had nothing on screen (highball#432).
-+    struct MacRun: Identifiable, Equatable {
-+        let id: String
-+        let title: String
-+        let started: Date?
-+        let starting: Bool
-+    }
-+    var macRuns: [MacRun] {
-+        let running = Set(macGameProcesses.keys).union(macSteamRunning)
-+        return running.union(macSteamStarting).sorted().compactMap { id in
-+            guard let item = libraryItems.first(where: { $0.id == id }) else { return nil }
-+            return MacRun(id: id, title: displayTitle(item), started: macLaunchedAt[id], starting: !running.contains(id))
+ 
++    /// Under D3DMetal and DXMT on macOS 27 Steam's browser draws in its own process: without it
++    /// D3DMetal's separate GPU process dies on setDisplaySyncEnabled, and in both modes the in-game
++    /// overlay stays hidden. DXVK doesn't get the flag, since it makes Steam's window flicker there
++    /// (highball#743).
++    func testCurrentWine11EnginesGiveSteamsBrowserInProcessGPUUnderD3DMetalAndDXMTOnly() throws {
++        let all = try manifests()
++        for id in ["x64-crossover26.3-r34", "x64-crossover26.3-r35"] {
++            let m = try XCTUnwrap(all.first { $0.id == id })
++            for mode in Renderer.allCases {
++                XCTAssertEqual(m.appDefaults(for: mode)["steamwebhelper.exe"]?["CommandLineAppend"],
++                               [.d3dmetal, .dxmt].contains(mode) ? "--in-process-gpu" : nil, "\(id) \(mode.rawValue)")
++            }
 +        }
 +    }
 +
-+    /// Asks a running Mac build to quit as Command Q would: every app from its folder, and the
-+    /// process Highball started. A game may ask to save first, which is its own business. A
-+    /// process that is not an app gets a terminate instead.
-+    func quitMacGame(_ run: MacRun) {
-+        guard let item = libraryItems.first(where: { $0.id == run.id }) else { return }
-+        let started = macGameProcesses[run.id].flatMap { $0.isRunning ? $0 : nil }
-+        let folder = macFolder(for: item)
-+        appendLog("\(run.title): asking the Mac version to quit")
-+        Task { [weak self] in
-+            var pids = Set(await Task.detached { folder.map(MacGameWatch.processes(runningFrom:)) ?? [] }.value)
-+            if let started { pids.insert(started.processIdentifier) }
-+            let apps = pids.compactMap(NSRunningApplication.init(processIdentifier:)).filter { $0.activationPolicy == .regular }
-+            for app in apps { app.terminate() }
-+            if apps.isEmpty, let started { started.terminate() }
-+            if apps.isEmpty, started == nil { self?.appendLog("\(run.title): no app of its Mac version was found running") }
-+        }
+     /// Frame generation left Highball on 2026-09-27 at its author's request (itsOwen's lsfg-metal,
+     /// highball#171): no engine may ship the component any more. The revisions since are their
+     /// bases (r5 on the main line, r6 on the GPTK 4 line) with DXMT swapped and one file added.
+```
+
+**File**: `Tests/HighballKitTests/EngineAppDefaultsTests.swift` (modified, +29/-0)
+```diff
+@@ -52,6 +52,35 @@ final class EngineAppDefaultsTests: XCTestCase {
+         XCTAssertEqual(store.adoptKnownFacts(known: [known]), [], "a second pass changes nothing")
+     }
+ 
++    func testAModesDefaultsReplaceTheEnginesOfTheSameName() throws {
++        let manifestURL = URL(fileURLWithPath: #filePath)
++            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
++            .appending(path: "spike/engine-manifest.json")
++        var m = try EngineManifest.load(from: manifestURL)
++        m.appDefaults = ["steamwebhelper.exe": ["CommandLineAppend": "--a", "Other": "x"]]
++        m.rendererAppDefaults = ["d3dmetal": ["steamwebhelper.exe": ["CommandLineAppend": "--a --b"]]]
++        XCTAssertEqual(m.appDefaults(for: .d3dmetal), ["steamwebhelper.exe": ["CommandLineAppend": "--a --b", "Other": "x"]])
++        XCTAssertEqual(m.appDefaults(for: .dxvk), m.appDefaults)
++        XCTAssertNotEqual(WineRunner.appDefaultsMarker(engineID: "e", defaults: m.appDefaults(for: .d3dmetal)),
++                          WineRunner.appDefaultsMarker(engineID: "e", defaults: m.appDefaults(for: .dxvk)), "a mode change rewrites")
 +    }
-     @ObservationIgnored private var runningGamesWritten: Set<String>?
-     /// What RunningGames holds for `highball play --wait`: the sessions in environments, the Mac
-     /// builds Highball started (Epic and GOG ones by their process, Steam for Mac ones by watching).
++
++    func testInstalledEnginesAdoptTheModeDefaults() throws {
++        let home = FileManager.default.temporaryDirectory.appending(path: "hb-modedefaults-home-\(UUID().uuidString)")
++        defer { try? FileManager.default.removeItem(at: home) }
++        let paths = HighballPaths(home: home), store = EngineStore(paths: paths)
++        let manifestURL = URL(fileURLWithPath: #filePath)
++            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
++            .appending(path: "spike/engine-manifest.json")
++        var installed = try EngineManifest.load(from: manifestURL)
++        installed.id = "x64-crossover26.3-r35"; installed.appDefaults = nil; installed.rendererAppDefaults = nil
++        try FileManager.default.createDirectory(at: paths.engine(installed.id), withIntermediateDirectories: true)
++        try installed.save(to: paths.engine(installed.id).appending(path: "manifest.json"))
++        var known = installed; known.rendererAppDefaults = ["d3dmetal": ["steamwebhelper.exe": ["CommandLineAppend": "--in-process-gpu"]]]
++        XCTAssertEqual(store.adoptKnownFacts(known: [known]), [installed.id])
++        XCTAssertEqual(try store.engine(installed.id).manifest.rendererAppDefaults, known.rendererAppDefaults)
++    }
++
+     func testSettingsKeepTheSyncMarker() throws {
+         var s = BottleSettings(name: "t", engineID: "e")
+         s.engineAppDefaultsSynced = "e:steamwebhelper.exe{CommandLineAppend=--disable-gpu}"
+```
+
+**File**: `spike/engines/x64-crossover26.3-r34.json` (modified, +12/-0)
+```diff
+@@ -194,6 +194,18 @@
+     "Direct3D 9 on this engine (0.9.38): in the automatic modes, DXMT and D3DMetal, a Direct3D 9 game uses Wine's own Direct3D, because DXVK's d3d9 on this tree is the slow path (Half-Life 2 131 fps on wined3d against 17 on DXVK, Five Nights at Freddy's 40 fps on DXVK against 76 with the Wine 10 engine's DXVK, measured 2026-09-24/25, highball#198). The explicit DXVK mode still gets DXVK's d3d9.",
+     "r15 (2026-10-02): r14 plus patch 0016. Patch 0011 wrote PE's LastError into the TEB at every entry to unix code and again in user_mode_callback_return, which is only reached through a system call, so the second write copied libc's TSD slot, a heap pointer, into the TEB and the next return to PE code handed it to GetLastError(). Every window procedure and driver-load callback goes through that return, so the first display call of a process poisoned LastError on r11 to r14. The Rockstar Games Launcher installer reads it right after it measures the display and stops with 'make sure all instances of the Rockstar Games Launcher have been closed' (highball-db#272). Measured on an M4, macOS 27.0, with lasterr3.exe: 60687104 after GetSystemMetrics on r12 and r13, 0 on r7, and the expected value on this build."
+   ],
++  "rendererAppDefaults": {
++    "d3dmetal": {
++      "steamwebhelper.exe": {
++        "CommandLineAppend": "--in-process-gpu"
++      }
++    },
++    "dxmt": {
++      "steamwebhelper.exe": {
++        "CommandLineAppend": "--in-process-gpu"
++      }
++    }
++  },
+   "requires": [
+     "rosetta2"
+   ],
+```
+
+**File**: `spike/engines/x64-crossover26.3-r35.json` (modified, +12/-0)
+```diff
+@@ -172,6 +172,18 @@
+     "Direct3D 9 on this engine (0.9.38): in the automatic modes, DXMT and D3DMetal, a Direct3D 9 game uses Wine's own Direct3D, because DXVK's d3d9 on this tree is the slow path (Half-Life 2 131 fps on wined3d against 17 on DXVK, Five Nights at Freddy's 40 fps on DXVK against 76 with the Wine 10 engine's DXVK, measured 2026-09-24/25, highball#198). The explicit DXVK mode still gets DXVK's d3d9.",
+     "r15 (2026-10-02): r14 plus patch 0016. Patch 0011 wrote PE's LastError into the TEB at every entry to unix code and again in user_mode_callback_return, which is only reached through a system call, so the second write copied libc's TSD slot, a heap pointer, into the TEB and the next return to PE code handed it to GetLastError(). Every window procedure and driver-load callback goes through that return, so the first display call of a process poisoned LastError on r11 to r14. The Rockstar Games Launcher installer reads it right after it measures the display and stops with 'make sure all instances of the Rockstar Games Launcher have been closed' (highball-db#272). Measured on an M4, macOS 27.0, with lasterr3.exe: 60687104 after GetSystemMetrics on r12 and r13, 0 on r7, and the expected value on this build."
+   ],
++  "rendererAppDefaults": {
++    "d3dmetal": {
++      "steamwebhelper.exe": {
++        "CommandLineAppend": "--in-process-gpu"
++      }
++    },
++    "dxmt": {
++      "steamwebhelper.exe": {
++        "CommandLineAppend": "--in-process-gpu"
++      }
++    }
++  },
+   "requires": [
+     "rosetta2"
+   ],
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #810** (2026-11-27): CLI finds Highball.app wherever it is installed, and FEX switches show in the launch log (@gauthierpiarrette)
+- **PR #809** (2026-11-27): Recipe registry values named after a game's file follow the game to its Steam library (@gauthierpiarrette)
+- **PR #802** (2026-11-27): Remember which custom launch variables Steam inherited (@himbeles)
 - **PR #795** (2026-11-25): highball tricks borrows the installed app's cabextract when built from source (@gauthierpiarrette)
 - **PR #794** (2026-11-25): Mac builds show Starting, then running with Quit, in the activity strip (@gauthierpiarrette)
-- **PR #783** (2026-11-24): CLI: --wait follows Mac builds, JSON gets installedOnWindows and hidden (@gauthierpiarrette)
-- **PR #782** (2026-11-24): DXMT needs macOS 15: macOS 14 environments use DXVK instead (@gauthierpiarrette)
-- **PR #774** (2026-11-22): Two Chinese lines from #759 in the translator's wording (@gauthierpiarrette)
-- **PR #769** (2026-11-22): A preview engine opt-in also shows the later revisions of its line (@gauthierpiarrette)
+- **PR #792** (2026-11-27): Steam's built-in demos stay out of the library (@Abhishek-Chougule)
 
 ---
 
@@ -1349,42 +1356,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. highball tricks from a CLI built from source finds cabextract: outside any bundl
+## X. Empirical Invariant Guard in EngineStore.swift
 
 **RULE**:
-When implementing operations in `Sources/HighballKit/WinetricksWine.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/HighballKit/EngineStore.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41318aa8`: highball tricks from a CLI built from source finds cabextract: outside any bundle and without HIGHBALL_TOOLS it borrows the installed Highball.app's tools folder (/Applications or ~/Applications). Before, it put no tools folder on winetricks' PATH, so every verb that needs cabextract failed there (highball-db#941, udance4ever).. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1be68b4f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballKit/WinetricksWine.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballKit/EngineStore.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// Where an installed Highball keeps its tools, for a CLI that is not inside the app.
-    public static let installedAppTools: [URL] = [URL(fileURLWithPath: "/Applications"),
-                                                  FileManager.default.homeDirectoryForCurrentUser.appending(path: "Applications")]
-        .map { $0.appending(path: "Highball.app/Contents/Resources/tools", directoryHint: .isDirectory) }
-
-    /// and failed every verb that needs cabextract (db#941). A CLI built from source is in no
-    /// bundle, so without HIGHBALL_TOOLS it borrows the installed app's folder (db#941 again).
-    public static func pathWithTools(_ path: String?, installedApps: [URL] = installedAppTools) -> String? {
-        var tools = [ProcessInfo.processInfo.environment["HIGHBALL_TOOLS"].map { URL(fileURLWithPath: $0) },
-        if tools.isEmpty, let app = installedApps.first(where: { FileManager.default.fileExists(atPath: $0.path) }) { tools = [app] }
+            if m.rendererAppDefaults == nil, let defaults = fact.rendererAppDefaults { m.rendererAppDefaults = defaults; changed = true }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    /// and failed every verb that needs cabextract (db#941).
-    public static func pathWithTools(_ path: String?) -> String? {
-        let tools = [ProcessInfo.processInfo.environment["HIGHBALL_TOOLS"].map { URL(fileURLWithPath: $0) },
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41318aa8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1be68b4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
