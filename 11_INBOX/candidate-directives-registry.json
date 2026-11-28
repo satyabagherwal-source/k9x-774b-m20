@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T23:19:40.158Z",
+  "last_updated": "2026-11-28T23:29:17.829Z",
   "directives": [
     {
       "id": "CD-001",
@@ -78185,6 +78185,26 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-28",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-L3W8",
+      "directive_title": "NUC 166 Cloneable Runtime State",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L3W8-nuc-166-cloneable-runtime-state.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-7E57FB",
+      "directive_title": "NUC 166 Cloneable Runtime State",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7E57FB-nuc-166-cloneable-runtime-state.md",
+      "staged_date": "2026-11-28"
     }
   ]
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `711f4b42`  
+> **Source Version**: `2fea63b1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T01:26:52.003Z  
+> **Timestamp**: 2026-11-28T23:28:32.789Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T01:26:51.998Z  
+> **Harvest Timestamp**: 2026-11-28T23:28:32.784Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4250 stars
+- **Stars / Engagement**: 4251 stars
 
 ---
 
@@ -1140,6 +1140,7 @@ import (
 	"crypto/rand"
 	"crypto/x509"
 	"errors"
+	"io"
 	"net"
 	"strconv"
 	"strings"
@@ -1204,18 +1205,20 @@ func servingIDLocked() string {
 	return serving.id
 }
 
-// admissionCandidate returns the installed connection, installing an empty
-// one if none exists yet. A connection admitted again after a retirement with
-// no rebuild in between is the same build, so it keeps its clients and caches
-// and only gets a new ID. Lock-free: connectionStatusMu is held, and installs
-// take clientMu.
-func admissionCandidate() *Connection {
-	for {
-		if c := installedConn.Load(); c != nil {
-			return c
-		}
-		installedConn.CompareAndSwap(nil, &Connection{})
+func retireServingLocked() io.Closer {
+	if serving == nil {
+		return nil
 	}
+	conn := serving
+	serving = nil
+	if conn.done != nil {
+		close(conn.done)
+		conn.done = nil
+	}
+	if slot := conn.integrations.Swap(nil); slot != nil {
+		return slot.set
+	}
+	return nil
 }
 
 // RetireServingConnection is the point of no return: called before any
@@ -1227,7 +1230,7 @@ func RetireServingConnection() {
 		connectionStatusMu.Unlock()
 		return
 	}
-	serving = nil
+	set := retireServingLocked()
 	status := connectionStatus
 	if status.State == StateConnected {
 		status.State = StateConnecting
@@ -1235,6 +1238,9 @@ func RetireServingConnection() {
 	status.ConnectionID = ""
 	connectionStatus = status
 	connectionStatusMu.Unlock()
+	if set != nil {
+		_ = set.Close()
+	}
 	notifyConnectionChange(status)
 }
 
@@ -1281,7 +1287,79 @@ func GetConnectionStatus() ConnectionStatus {
 	return connectionStatus
 }
 
-// SetConnectionStatus updates the connection status and notifies callbacks
+// RegisterIntegrationBuilder is called at process setup before any admission
+// can run. The builder prepares the integration set without remote probes.
+func RegisterIntegrationBuilder(build func(context.Context, *Connection) (io.Closer, func())) {
+	buildIntegrations = build
+}
+
+// ReplaceIntegrations publishes a prepared replacement for the serving build.
+// Settings writers hold the context operation gate. Retirement also takes
+// connectionStatusMu, since shutdown does not wait for that gate.
+func ReplaceIntegrations(conn *Connection, before, after io.Closer) bool {
+	connectionStatusMu.Lock()
+	defer connectionStatusMu.Unlock()
+	if admissionsClosed || conn == nil || serving != conn || conn.Integrations() != before {
+		return false
+	}
+	conn.integrations.Store(&integrationSlot{set: after})
+	return true
+}
+
+var buildIntegrations func(context.Context, *Connection) (io.Closer, func())
+
+// AdmitStartup uses the same gate as a settings commit. The startup build can
+// warm its caches while a user is editing offline settings.
+func AdmitStartup(operation context.Context, conn *Connection, status ConnectionStatus) bool {
+	contextOpMu.Lock()
+	defer contextOpMu.Unlock()
+	return Admit(operation, conn, status)
+}
+
+// Admit publishes the exact build initialized for this operation. The caller
+// holds the context operation gate.
+func Admit(operation context.Context, conn *Connection, status ConnectionStatus) bool {
+	return admit(operation, conn, status, buildIntegrations)
+}
+
+func admit(operation context.Context, conn *Connection, status ConnectionStatus, build func(context.Context, *Connection) (io.Closer, func())) bool {
+	if conn == nil || operation.Err() != nil {
+		return false
+	}
+	var set io.Closer
+	var start func()
+	if build != nil {
+		set, start = build(operation, conn)
+	}
+
+	clientMu.RLock()
+	connectionStatusMu.Lock()
+	if admissionsClosed || serving != nil || Current() != conn || operation.Err() != nil {
+		connectionStatusMu.Unlock()
+		clientMu.RUnlock()
+		if set != nil {
+			_ = set.Close()
+		}
+		return false
+	}
+	conn.integrations.Store(&integrationSlot{set: set})
+	connectionAdmissions++
+	conn.id = bootNonce + "-" + strconv.FormatUint(connectionAdmissions, 10)
+	conn.done = make(chan struct{})
+	serving = conn
+	status, changed := updateConnectionStatusLocked(status)
+	connectionStatusMu.Unlock()
+	clientMu.RUnlock()
+	if changed {
+		connectionStatusChanged(status)
+	}
+	if start != nil {
+		start()
+	}
+	return true
+}
+
+// SetConnectionStatus updates health and progress for the installed build.
 func SetConnectionStatus(status ConnectionStatus) {
 	SetConnectionStatusIfCurrent(context.Background(), status)
 }
@@ -1290,49 +1368,44 @@ func SetConnectionStatus(status ConnectionStatus) {
 // overwriting a status published after its operation was cancelled.
 func SetConnectionStatusIfCurrent(operation context.Context, status ConnectionStatus) bool {
 	connectionStatusMu.Lock()
-	if operation.Err() != nil {
+	if operation.Err() != nil || status.State == StateConnected && serving == nil {
 		connectionStatusMu.Unlock()
 		return false
 	}
-	status.DisconnectedAt = outageStart(connectionStatus, status, time.Now())
-	if status.State == StateConnected && serving == nil {
-		if admissionsClosed {
-			connectionStatusMu.Unlock()
-			return false
-		}
-		connectionAdmissions++
-		serving = admissionCandidate()
-		serving.id = bootNonce + "-" + strconv.FormatUint(connectionAdmissions, 10)
+	status, changed := updateConnectionStatusLocked(status)
+	connectionStatusMu.Unlock()
+	if changed {
+		connectionStatusChanged(status)
 	}
+	return true
+}
+
+func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bool) {
+	status.DisconnectedAt = outageStart(connectionStatus, status, time.Now())
 	status.ConnectionID = servingIDLocked()
 	if connectionStatus == status {
-		connectionStatusMu.Unlock()
-		return true
+		return status, false
 	}
 	connectionStatus = status
 
-	// Publish-side recovery ownership: every route into an auth-shaped
-	// disconnect (bootstrap with expired credentials, failed retry, failed
-	// context switch) must leave a reconnect loop running — the browser no
-	// longer auto-retries auth failures. Owed survives later non-auth
-	// republications (a hung-plugin retry classifies "timeout") and is only
-	// settled by a successful connect or an explicit switch stop.
+	// Owed survives a failed recovery probe with a different classification.
 	switch {
 	case status.State == StateConnected || status.ErrorType == switchStoppedErrorType:
 		runtimeAuthRecoveryOwed.Store(false)
 	case status.State == StateDisconnected && isAuthClassification(status.ErrorType):
 		runtimeAuthRecoveryOwed.Store(true)
 	}
-	connectionStatusMu.Unlock()
+	return status, true
+}
+
+func connectionStatusChanged(status ConnectionStatus) {
 	if status.State == StateConnected {
 		resetInconclusiveStreak()
 	}
 	if status.State == StateDisconnected && runtimeAuthRecoveryOwed.Load() {
 		startRuntimeAuthRecovery()
 	}
-
 	notifyConnectionChange(status)
-	return true
 }
 
 func notifyConnectionChange(status ConnectionStatus) {
@@ -1371,69 +1444,283 @@ func MarkDisconnectedIfClusterUnreachable(message string) bool {
 	}) || current.ErrorType == switchStoppedErrorType {
 		return false
 	}
-	if current.State == StateDisconnected && current.Error == message {
-		return true
-	}
-	if clusterReachableNow(2 * time.Second) {
-		return false
-	}
+	if current.State == StateDisconnected && cu
+```
 
-	status := ConnectionStatus{
-		State:       StateDisconnected,
-		Context:     current.Context,
-		ClusterName: current.ClusterName,
-		Error:       message,
-		ErrorType:   ClassifyError(errors.New(message)),
-	}
-	return SetConnectionStatusIfCurrent(operation, status)
+### Core Architecture Module: `internal/k8s/coredns_rules.go`
+```
+package k8s
+
+import (
+	"sort"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	corev1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/labels"
+)
+
+const (
+	// MaxCoreDNSRuleExcerpts caps how many rules one response carries.
+	MaxCoreDNSRuleExcerpts = 5
+	// maxCoreDNSRuleChars caps one rule's text, in bytes.
+	maxCoreDNSRuleChars = 400
+	coreDNSCorefileKey  = "Corefile"
+)
+
+// CoreDNSRuleExcerpt is a rewrite or template rule copied from a stored CoreDNS
+// Corefile. It is text from a ConfigMap, not a statement about what CoreDNS
+// does: Radar does not know whether the rule runs or whether CoreDNS loaded
+// this version of the file.
+type CoreDNSRuleExcerpt struct {
+	Namespace string
+	Name      string
+	Key       string
+	// Line is the 1-based line of the rule's first line within the key.
+	Line int
+	Text string
+	// Truncated is set when Text was cut at the length cap or the rule's block
+	// never closed.
+	Truncated bool
 }
 
-func clusterReachableNow(timeout time.Duration) bool {
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-	return clusterLivenessProbe(ctx) == nil
+// CoreDNSRuleExcerpts returns the rewrite and template rules stored in
+// kube-system CoreDNS ConfigMaps, ordered by ConfigMap name and then file
+// order, capped at MaxCoreDNSRuleExcerpts. omitted is how many more exist.
+//
+// Callers show these only where DNS is already the subject (observed DNS
+// symptoms, a recent CoreDNS change) and gate them on the caller's access to
+// kube-system ConfigMaps.
+func CoreDNSRuleExcerpts(cache *ResourceCache) (excerpts []CoreDNSRuleExcerpt, omitted int) {
+	if cache == nil || cache.ConfigMaps() == nil {
+		return nil, 0
+	}
+	cms, err := cache.ConfigMaps().ConfigMaps("kube-system").List(labels.Everything())
+	if err != nil {
+		logConfigListError("ConfigMap", "kube-system", err)
+		return nil, 0
+	}
+	var coreDNS []*corev1.ConfigMap
+	for _, cm := range cms {
+		if cm != nil && strings.Contains(strings.ToLower(cm.Name), "coredns") {
+			coreDNS = append(coreDNS, cm)
+		}
+	}
+	sort.Slice(coreDNS, func(i, j int) bool { return coreDNS[i].Name < coreDNS[j].Name })
+	for _, cm := range coreDNS {
+		for _, rule := range corefileRules(cm.Data[coreDNSCorefileKey]) {
+			if len(excerpts) == MaxCoreDNSRuleExcerpts {
+				omitted++
+				continue
+			}
+			excerpts = append(excerpts, CoreDNSRuleExcerpt{
+				Namespace: cm.Namespace,
+				Name:      cm.Name,
+				Key:       coreDNSCorefileKey,
+				Line:      rule.line,
+				Text:      rule.text,
+				Truncated: rule.truncated,
+			})
+		}
+	}
+	return excerpts, omitted
 }
 
-func defaultClusterLivenessProbe(ctx context.Context) error {
-	client := GetClient()
-	if client == nil {
-		return errors.New("kubernetes client is not initialized")
-	}
-	restClient := client.Discovery().RESTClient()
-	if restClient == nil {
-		return errors.New("kubernetes discovery client is not initialized")
-	}
-	_, err := restClient.Get().AbsPath("/version").Do(ctx).Raw()
-	return err
+type corefileRule struct {
+	line      int
+	text      string
+	truncated bool
 }
 
-func isClusterUnreachableMessage(message string) bool {
-	lower := strings.ToLower(message)
-	if strings.Contains(lower, "kubernetes cluster unreachable") ||
-		strings.Contains(lower, "cluster unreachable") {
-		return true
+// corefileRules copies every rewrite and template directive that sits directly
+// inside a server block (or snippet), with its block when it has one. Blocks are
+// counted the way CoreDNS's parser counts them: every "{" token opens one and
+// every "}" token closes one. It reads structure only and never interprets a
+// rule.
+func corefileRules(corefile string) []corefileRule {
+	rawLines := strings.Split(corefile, "\n")
+	excerpt := func(first, last int) (string, bool) {
+		lines := make([]string, 0, last-first+1)
+		for _, l := range rawLines[first-1 : last] {
+			lines = append(lines, strings.TrimSpace(l))
+		}
+		text := strings.Join(lines, "\n")
+		if len(text) <= maxCoreDNSRuleChars {
+			return text, false
+		}
+		cut := maxCoreDNSRuleChars
+		for cut > 0 && !utf8.RuneStart(text[cut]) {
+			cut--
+		}
+		return text[:cut], true
 	}
-	return isHelmKubernetesOperationError(lower) && isTransportConnectivityError(lower)
+
+	var (
+		rules []corefileRule
+		depth int
+		// openLine is the first line of the rule being collected, 0 when none.
+		openLine int
+	)
+	finish := func(lastLine int, truncated bool) {
+		text, cut := excerpt(openLine, lastLine)
+		rules = append(rules, corefileRule{line: openLine, text: text, truncated: truncated || cut})
+		openLine = 0
+	}
+	tokens := corefileTokens(corefile)
+	for i := 0; i < len(tokens); i++ {
+		t := tokens[i]
+		newLine := i == 0 || tokens[i-1].endLine < t.line
+		if depth == 0 && newLine {
+			if next := corefileBraceless(tokens, i); next > i {
+				// The rest of the file is this server's directives.
+				depth, i = 1, next-1
+				continue
+			}
+		}
+		// A directive ends at the first line break outside its own block.
+		if openLine != 0 && newLine && depth == 1 {
+			finish(tokens[i-1].endLine, false)
+		}
+		// A directive starts on a new line, or straight after the brace that
+		// opened the server block.
+		atStart := newLine || (i > 0 && tokens[i-1].text == "{")
+		if openLine == 0 && atStart && depth == 1 && (t.text == "rewrite" || t.text == "template") {
+			openLine = t.line
+			continue
+		}
+		switch t.text {
+		case "{":
+			depth++
+		case "}":
+			if depth > 0 {
+				depth--
+			}
+			if openLine != 0 && depth == 0 {
+				// The server block closed on the rule's own line.
+				finish(t.endLine, false)
+			}
+		}
+	}
+	if openLine != 0 {
+		// Still inside the rule's block at the end of the file: it never closed.
+		finish(tokens[len(tokens)-1].endLine, depth > 1)
+	}
+	return rules
 }
 
-func isHelmKubernetesOperationError(lower string) bool {
-	kubernetesOperationPrefixes := []string{
-		"failed to build helm restclientgetter",
-		"failed to initialize helm action config",
-		"failed to build helm action config",
-		"failed to list helm releases",
-		"failed to get helm release",
-		"failed to get release",
-		"failed to get current release",
-		"failed to get current values",
-		"failed to get helm release history",
-		"failed to get helm release manifest",
-		"failed to get helm release values",
-		"failed to get manifest for revision",
-		"failed to get values for revision",
-		"failed to get release revision",
-		"failed to inspect release storage namespaces",
-		"failed to inspect existing r
+// corefileBraceless handles the one form CoreDNS accepts without braces: a
+// server block may list its addresses and then its directives with no "{" at
+// all, in which case its directives run to the end of the file. Given the index
+// of a top-level line, it returns the index of that server's first directive
+// token, or from when the line opens a block the usual way or is an import.
+func corefileBraceless(tokens []corefileToken, from int) int {
+	if tokens[from].text == "import" || tokens[from].text == "}" {
+		return from
+	}
+	// Addresses run to the end of their line, or on to the next while one ends
+	// with a comma.
+	i := from
+	for i < len(tokens) && tokens[i].text != "{" {
+		more := strings.HasSuffix(tokens[i].text, ",")
+		i++
+		if !more && i < len(tokens) && tokens[i-1].endLine < tokens[i].line {
+			break
+		}
+	}
+	if i >= len(tokens) || tokens[i].text == "{" {
+		return from
+	}
+	return i
+}
+
+type corefileToken struct {
+	text string
+	// line is the 1-based line the token starts on; endLine is where it ends,
+	// which differs only for quoted text that spans lines.
+	line, endLine int
+}
+
+// corefileTokens splits a Corefile the way CoreDNS's own lexer does
+// (github.com/coredns/caddy, caddyfile/lexer.go):
+//   - whitespace separates tokens;
+//   - a double quote at the start of a token opens quoted text, which may span
+//     lines and ends the token at the closing quote; \" is a literal quote;
+//   - "#" outside quotes starts a comment. At the start of a token it runs to
+//     the end of the line; inside a token it runs to the next whitespace.
+func corefileTokens(corefile string) []corefileToken {
+	var (
+		tokens                   []corefileToken
+		val                      []rune
+		line                     = 1
+		start                    int
+		comment, quoted, escaped bool
+		started                  bool
+	)
+	emit := func() {
+		tokens = append(tokens, corefileToken{text: string(val), line: start, endLine: line})
+		val, started = val[:0], false
+	}
+	for _, ch := range corefile {
+		if quoted {
+			if !escaped {
+				if ch == '\\' {
+					escaped = true
+					continue
+				}
+				if ch == '"' {
+					quoted = false
+					emit()
+					continue
+				}
+			}
+			if escaped && ch != '"' {
+				val = append(val, '\\')
+			}
+			val = append(val, ch)
+			escaped = false
+			if ch == '\n' {
+				line++
+			}
+			continue
+		}
+		if unicode.IsSpace(ch) {
+			if ch == '\r' {
+				continue
+			}
+			if started {
+				// The lexer forgets a comment when it returns a token, so one
+				// that began inside a token ends at the next whitespace.
+				emit()
+				comment = false
+			}
+			if ch == '\n' {
+				line++
+				comment = false
+			}
+			continue
+		}
+		if ch == '#' {
+			comment = true
+		}
+		if comment {
+			continue
+		}
+		if !started {
+			started, start = true, line
+			if ch == '"' {
+				quoted = true
+				continue
+			}
+		}
+		val = append(val, ch)
+	}
+	if started {
+		emit()
+	}
+	return tokens
+}
+
 ```
 
 ### Core Architecture Module: `internal/k8s/restart_loop.go`
@@ -2291,103 +2578,6 @@ func indexShortNames(resources []k8score.APIResource) map[shortNameKey]bool {
 			index[shortNameKey{strings.ToLower(name), ar.Group, 
 ```
 
-### Core Architecture Module: `internal/server/ai_engine.go`
-```
-package server
-
-import (
-	"context"
-	"log"
-
-	"github.com/skyhook-io/radar/internal/ai"
-	"github.com/skyhook-io/radar/internal/k8s"
-	prometheuspkg "github.com/skyhook-io/radar/internal/prometheus"
-)
-
-// aiEngine returns the AI investigation engine, both nil while it is off.
-func (s *Server) aiEngine() (*ai.Diagnoser, *ai.RunManager) {
-	s.aiMu.RLock()
-	defer s.aiMu.RUnlock()
-	return s.aiDiagnoser, s.aiRuns
-}
-
-func (s *Server) aiRunManager() *ai.RunManager {
-	_, runs := s.aiEngine()
-	return runs
-}
-
-// aiDeploymentSupported reports whether this Radar can run local AI
-// investigations at all, whatever is installed. The engine drives the CLI
-// against this server's own investigation MCP mount with no credentials, which
-// only works when MCP is mounted and unauthenticated. Under proxy/OIDC auth
-// (team and cloud deployments) the MCP requires identity headers a local CLI
-// can't supply, and investigations are the embedding host's job (e.g. Radar
-// Hub). An operator-managed shared installation is never a user's own machine.
-func (s *Server) aiDeploymentSupported() bool {
-	return s.configManagement() != "operator" && !s.authConfig.Enabled() &&
-		s.mcpInvestigationHandler != nil && s.aiInvestigationRefs != nil
-}
-
-// refreshAIEngine brings the engine in line with the agent CLIs installed now:
-// it turns the engine on when the first one appears, and keeps a running
-// engine's backends current (Diagnoser.Refresh). Called at startup, whenever a
-// client asks which agents exist, and before a run or follow-up starts, so
-// installing, moving or removing a CLI never needs a Radar restart. Detection
-// only resolves paths; it runs nothing.
-func (s *Server) refreshAIEngine(ctx context.Context) {
-	if !s.aiDeploymentSupported() {
-		return
-	}
-	s.aiMu.Lock()
-	defer s.aiMu.Unlock()
-	defer func() { s.aiChecked = true }()
-	if s.aiDiagnoser != nil {
-		if changed := s.aiDiagnoser.Refresh(ctx); len(changed) > 0 {
-			log.Printf("[ai] agent CLIs installed, moved or removed since startup: %v (default now %q)",
-				changed, s.aiDiagnoser.DefaultAgent())
-		}
-		return
-	}
-	d, err := ai.NewDetected(ctx, s.aiInvestigationRefs)
-	if err != nil {
-		return
-	}
-	// History store opens only when the engine actually enables, so a
-	// disabled feature never creates the DB. Open failure degrades to
-	// memory-only runs (the historical behavior), never blocks startup.
-	var store ai.RunStore
-	historyBroken := false
-	if s.aiHistoryDB != "" {
-		if st, err := ai.OpenRunStore(s.aiHistoryDB); err != nil {
-			log.Printf("[ai] run history disabled: could not open %s: %v", s.aiHistoryDB, err)
-			historyBroken = true
-		} else {
-			store = st
-		}
-	}
-	runs := ai.NewRunManager(d, s.ActualAddr, s.basePath, k8s.GetContextName, store)
-	runs.MetricsAvailability = func(ctx context.Context) ai.MetricsAvailability {
-		state := prometheuspkg.Availability(ctx)
-		return ai.MetricsAvailability{
-			Connected: state.State == prometheuspkg.AvailabilityConnected,
-			Address:   state.Address,
-		}
-	}
-	if historyBroken {
-		// Persistence was requested but isn't working. The UI must say history
-		// won't survive a restart, not just a log line.
-		runs.MarkHistoryUnavailable(s.aiHistoryDB)
-	}
-	s.aiDiagnoser, s.aiRuns = d, runs
-	if s.aiChecked {
-		// The startup block reports the engine chosen at boot; this is the
-		// only record of one turned on later.
-		log.Printf("[ai] AI investigations enabled via %s (agent CLI found since startup)", d.DefaultAgent())
-	}
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2415,160 +2605,202 @@ func (s *Server) refreshAIEngine(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `44fc4457` (2026-11-27)
-**Commit Message**: Grade a nested Flux HelmRelease or Kustomization by its own status (#2816)
+### Incident Patch 1: `42fe5e31` (2026-11-28)
+**Commit Message**: Expose the observed Kubernetes UID and version on request in get_resource (#2940)
 
-Fixes #2784.
+A client that saves a Kubernetes read can now tell whether the named
+object has been replaced or has changed since the read. Request
+`get_resource` with `include=identity`. The result includes
+`identity.uid` and `identity.resourceVersion` as opaque strings when the
+observed object has both.
 
-In the GitOps tree of a Flux Kustomization, a HelmRelease or
-Kustomization it applies is graded by Radar's topology estimate instead
-of its own status. A suspended child HelmRelease reads Healthy and is
-counted among the healthy resources in the header, while its own page
-says Suspended. The tree API shows `healthSource: radar` on that node.
+The pair comes from the object used for that same authorized read. The
+ordinary minified resource and Secret redaction stay intact, including
+when the caller requests other extras. Callers comparing a stored
+observation can require the pair before presenting a write.
 
-Flux inventory entries carry no health, so `nodeFromTopology` falls back
-to the topology estimate. When a managed node in a Flux tree is itself a
-Flux HelmRelease or Kustomization, the builder now takes sync and health
-from `rootStatus(obj, ToolFluxCD)`, the same path the related source
-objects (GitRepository, HelmRepository) in the same tree already use.
-Those nodes report `healthSource: controller`.
+Tests exercise a Deployment, an unstructured custom resource, a Secret,
+an unavailable version and a permission-denied read through the normal
+MCP handler. The tool catalog documents the option.
 
-Where to look: `pkg/gitops/tree/builder.go`, the managed loop. The
-override applies only when the tree is a Flux tree and the object Radar
-read is a Flux reconciler. If the object could not be read, or the
-member is anything else (a Deployment, a ConfigMap), the topology
-estimate stays as before. Header counts follow node health, so a
-Suspended child is no 
-
-**File**: `pkg/gitops/tree/builder.go` (modified, +11/-2)
+**File**: `docs/mcp.md` (modified, +1/-1)
 ```diff
-@@ -350,10 +350,19 @@ func (b *Builder) Build(ctx context.Context, kind, namespace, name, group string
- 			continue
- 		}
- 		obj := objects[refKey(res.Ref)]
-+		sync, health, source := res.Sync, res.Health, res.HealthSource
-+		// A Flux inventory entry carries no health. When it is itself a Flux
-+		// Kustomization or HelmRelease, its own conditions and spec.suspend
-+		// are the verdict, as on its own page; Radar's topology estimate
-+		// would read a suspended release as Healthy.
-+		if childTool, _ := classifyGitOpsKind(obj); tool == ToolFluxCD && childTool == string(ToolFluxCD) {
-+			s := rootStatus(obj, ToolFluxCD)
-+			sync, health, source = s.Sync, s.Health, HealthSourceController
-+		}
- 		if live, ok := findTopoNode(topoByRef, res.Ref); ok {
--			nodes[id] = mergeData(enrichNodeFromObject(nodeFromTopology(live, res.Ref, RoleDeclared, tool, res.Sync, res.Health, res.HealthSource), obj), res.Data)
-+			nodes[id] = mergeData(enrichNodeFromObject(nodeFromTopology(live, res.Ref, RoleDeclared, tool, sync, health, source), obj), res.Data)
- 		} else {
--			nodes[id] = mergeData(enrichNodeFromObject(syntheticNode(res.Ref, RoleDeclared, tool, res.Sync, res.Health, res.HealthSource), obj), res.Data)
-+			nodes[id] = mergeData(enrichNodeFromObject(syntheticNode(res.Ref, RoleDeclared, tool, sync, health, source), obj), res.Data)
- 		}
- 		if tool == ToolArgoCD && missing[refKey(res.Ref)] {
- 			node := nodes[id]
+@@ -1230,7 +1230,7 @@ For `get_cost` and `get_rightsizing`, see [Cost and rightsizing evidence limits]
+ | `top_resources` | Live metrics ranked like `kubectl top | sort`, joined with K8s context (status, restarts, owner, requests/limits). Use for CPU/memory/OOM/load symptoms. | `kind` (optional: `pods` default, `workloads`, `nodes`), `namespace` (optional), `sort` (optional: `cpu` default, `memory`), `limit` (optional, default 20, max 100) |
+ | `list_resources` | List resources of a kind with minified summaries + per-row `summaryContext` (managedBy / health / issueCount). Returns `{summary, next?, coverage, items}`: a sentence saying what the rows cover and what Radar did not read, what you can do to complete it when you can, then the same as data ([lists](#lists)). | `kind` (required), `group` (optional), `namespace` (optional), `context` (optional: default / `none`) |
+ | `search` | Find resources by content/term match (config keys, env refs, images, label values, CRD fields, webhook configs, status messages). Tokens AND'd; secret values and CA bundles never indexed. Supports `kind:`/`ns:`/`label:`/`image:` modifiers (a Kind, its plural, or a kubectl short name such as `netpol`, `ing`, `sa`, `quota`, from API discovery, so a CRD's own short names such as `vpa` work too) and CEL `filter`. Searches workloads, Pods, Services, Ingresses, IngressClasses, NetworkPolicies, ConfigMaps, Secrets (names only), PVCs, PVs, StorageClasses, HPAs, PDBs, ResourceQuotas, LimitRanges, ServiceAccounts, Roles, RoleBindings, ClusterRoles, ClusterRoleBindings, Nodes, Namespaces, Events (with `kind:Event`) and watched CRDs; a `kind:` term also searches a large CRD Radar watches only on demand. Endpoints, EndpointSlices and Leases are not searched; use `list_resources`. An IP address, `ip:port` or `[v6]:port` (a client address from a log) matches that whole address only (`10.0.1.2` never matches `10.0.1.23`): a hit with site `ip:<role>` holds it (`podIP`, `hostNetworkPod`, `clusterIP`, `externalIP`, `loadBalancerIP` from status, `node<AddressType>` such as `nodeInternalIP`; `exitedPodIP` is a finished pod's old IP, which a running pod may have been given since, and ranks below a running holder); other sites, such as a Pod's `status.hostIP` or a ConfigMap URL, only mention it. A query of one IP alone whose untruncated hits include no running holder adds `ipHint`: Pod IPs are reused, a deleted pod's IP no longer resolves, and the address may be outside the cluster. Trivy Operator reports match by CVE ID with package and installed/fixed versions, SBOM component, failed check ID and scanned image (`image:`); a secret finding's matched text is never indexed or reachable. Free tokens can land on different findings of one report, so use the CEL `report` binding (`report.vulnerabilities.exists(v, …)`) to match a single finding. A report is scan-time evidence: `summaryContext.managedBy` names the workload and `summaryContext.scanned` the scanned object (`missing` means Radar can't find it). By default Trivy Operator deletes an old ReplicaSet's reports after a rollout; with `vulnerabilityScannerScanOnlyCurrentRevisions: false` they stay, and `scanned.replicas: 0` usually marks one (a Deployment scaled to zero also reads 0). Trivy reports are returned only where the caller may list that report kind. Every result carries `coverage` (`status`, `narrowedBy`, `gaps`), and a partial result, an empty narrowed one, or one with hits that Radar's namespace collection or pin limited adds `coverageHint`; see [Search coverage](#search-coverage-and-cel-object-filters). | `query` (required), `filter` (optional CEL), `limit` (optional) |
+-| `get_resource` | Inspect one known resource: minified spec, status, and metadata, plus default-on `resourceContext` with relationships and available resource-specific summaries. Operational issues and static audit posture remain distinct; audit findings are mostly latent risk, though some (expired certificates, dangling references) can be live failures. See [integration documentation](integrations.md) for controller-specific context and limits. Optional supplemental data adds events, metrics, recent changes, rollback revisions, detailed issue context, or a Node drain estimate. `include=drain-plan` reuses the read-only REST drain estimator with the caller’s credentials and the removal drawer’s explicit options; it returns up to 100 current pods, full summary counts, `drainPlanTotalPods` and `drainPlanPodsTruncated`. It evaluates Eviction API/PDB eligibility, not controller-specific policy or eviction history. `include=issues` returns up to three `relatedIssues`, with `relatedIssuesTotal` and `relatedIssuesTruncated`; this is independent of `context=none`. `staleEnv` lists env vars that running containers read from a Secret or ConfigMap key and that started before that key's last data write, so they likely still hold the earlier value until restart: on a Secret or ConfigMap it names the consuming Pods, on a Pod or workloa
 ```
 
-**File**: `pkg/gitops/tree/flux_nested_status_test.go` (added, +114/-0)
+**File**: `internal/mcp/resource_identity_test.go` (added, +96/-0)
 ```diff
-@@ -0,0 +1,114 @@
-+package tree
+@@ -0,0 +1,96 @@
++package mcp
 +
 +import (
-+	"context"
++	"encoding/json"
++	"strings"
 +	"testing"
 +
++	"github.com/skyhook-io/radar/internal/k8s"
++	appsv1 "k8s.io/api/apps/v1"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 +	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+
-+	"github.com/skyhook-io/radar/pkg/topology"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	dynamicfake "k8s.io/client-go/dynamic/fake"
++	"k8s.io/client-go/kubernetes/fake"
 +)
 +
-+func fluxObject(apiVersion, kind, namespace, name string, suspend bool, ready, reason string) *unstructured.Unstructured {
-+	obj := &unstructured.Unstructured{Object: map[string]any{
-+		"apiVersion": apiVersion, "kind": kind,
-+		"metadata": map[string]any{"name": name, "namespace": namespace, "generation": int64(2)},
-+		"spec":     map[string]any{"suspend": suspend},
-+		"status": map[string]any{"conditions": []any{
-+			map[string]any{"type": "Ready", "status": ready, "reason": reason, "observedGeneration": int64(2)},
-+		}},
-+	}}
-+	return obj
-+}
-+
-+func healthyTopoNode(kind topology.NodeKind, apiVersion, namespace, name string) topology.Node {
-+	return topology.Node{
-+		ID: string(kind) + "/" + namespace + "/" + name, Kind: kind, Name: name, Status: topology.StatusHealthy,
-+		Data: map[string]any{"namespace": namespace, "apiVersion": apiVersion},
++func TestGetResourceObservedIdentity(t *testing.T) {
++	const secretValue = "private-example-secret"
++	m := metav1.ObjectMeta{Name: "web", Namespace: "alpha", UID: "web-deployment", ResourceVersion: "v-42", Generation: 12}
++	replicas := int32(2)
++	deployment := &appsv1.Deployment{ObjectMeta: m, Spec: appsv1.DeploymentSpec{Replicas: &replicas, Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"app": "web"}}}}
++	secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "settings", Namespace: "alpha", UID: "web-secret", ResourceVersion: "v-41"}, Data: map[string][]byte{"token": []byte(secretValue)}}
++	missing := &corev1.Pod{ObjectMeta: metav1.ObjectMeta{Name: "unversioned", Namespace: "alpha", UID: "pod-without-version"}}
++	if err := k8s.InitTestResourceCache(fake.NewSimpleClientset(fixtureNamespaces(deployment, secret, missing)...)); err != nil {
++		t.Fatal(err)
 +	}
-+}
++	t.Cleanup(k8s.ResetTestState)
 +
-+// A Flux object a Kustomization applies is graded by its own conditions and
-+// spec.suspend, as on its own page, not by Radar's topology estimate.
-+func TestNestedFluxReconcilerReadsItsOwnStatus(t *testing.T) {
-+	parent := &unstructured.Unstructured{Object: map[string]any{
-+		"apiVersion": "kustomize.toolkit.fluxcd.io/v1", "kind": "Kustomization",
-+		"metadata": map[string]any{"name": "apps", "namespace": "flux-system"},
-+		"spec":     map[string]any{"sourceRef": map[string]any{"kind": "GitRepository", "name": "repo"}},
-+		"status": map[string]any{"inventory": map[string]any{"entries": []any{
-+			map[string]any{"id": "podinfo_podinfo_helm.toolkit.fluxcd.io_HelmRelease", "v": "v2"},
-+			map[string]any{"id": "flux-system_infra_kustomize.toolkit.fluxcd.io_Kustomization", "v": "v1"},
-+			map[string]any{"id": "podinfo_gone_helm.toolkit.fluxcd.io_HelmRelease", "v": "v2"},
-+			map[string]any{"id": "podinfo_web_apps_Deployment", "v": "v1"},
-+		}}},
-+	}}
-+	parentRef := ResourceRef{Group: "kustomize.toolkit.fluxcd.io", Kind: "Kustomization", Namespace: "flux-system", Name: "apps"}
-+	hrRef := ResourceRef{Group: "helm.toolkit.fluxcd.io", Kind: "HelmRelease", Namespace: "podinfo", Name: "podinfo"}
-+	ksRef := ResourceRef{Group: "kustomize.toolkit.fluxcd.io", Kind: "Kustomization", Namespace: "flux-system", Name: "infra"}
-+	goneRef := ResourceRef{Group: "helm.toolkit.fluxcd.io", Kind: "HelmRelease", Namespace: "podinfo", Name: "gone"}
-+	depRef := ResourceRef{Group: "apps", Kind: "Deployment", Namespace: "podinfo", Name: "web"}
-+	getter := &fakeDynamic{objects: map[string]*unstructured.Unstructured{
-+		refKey(parentRef): parent,
-+		refKey(hrRef):     fluxObject("helm.toolkit.fluxcd.io/v2", "HelmRelease", "podinfo", "podinfo", true, "True", "UpgradeSucceeded"),
-+		refKey(ksRef):     fluxObject("kustomize.toolkit.fluxcd.io/v1", "Kustomization", "flux-system", "infra", false, "False", "BuildFailed"),
-+		refKey(depRef):    {Object: map[string]any{"apiVersion": "apps/v1", "kind": "Deployment", "metadata": map[string]any{"name": "web", "namespace": "podinfo"}}},
-+	}}
-+	topo := &topology.Topology{Nodes: []topology.Node{
-+		healthyTopoNode(topology.KindHelmRelease, "helm.toolkit.fluxcd.io/v2", "podinfo", "podinfo"),
-+		healthyTopoNode(topology.KindKustomization, "kustomize.toolkit.fluxcd.io/v1", "flux-system", "infra"),
-+		healthyTopoNode(topology.KindHelmRelease, "helm.toolkit.fluxcd.io/v2", "podinfo", "gone"),
-+		healthyTopoNode(topology.KindDeployment, "apps/v1", "podinfo", "web"),
-+	}}
-+	tree, _, err := newTestBuilder(t, getter, topo).Build(context.Background(), "Kustomization", "flux-system", "apps", "kustomize.toolkit.fluxcd.io")
-+	if err != nil {
-+		t.Fatalf("Build: %v", err)
++	const group = "example.test"
++	gvr := schema.GroupVersionResource{Group: group, Version: "v1", Resource: "widgets"}
++	widget := &unstructured.Unstructured{Object: map[string]any{"apiVersion": group + "/v1", "kind": "Widget", "metadata": map[string]any{"name": "web", "namespace": "alpha", "uid": "web-widget", "resourceVersion": "opaque-A"}}}
++	dynamic := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(), map[schema.GroupVersionResource]string{gvr: "WidgetList"}, widget)
++	if err := k8s.InitTestDynamicResourceCache(dynamic, []k8s.APIResource{{Name: "widgets", Kind: "Widget", Group: group, Version: "v1", Namespaced: true, Verbs: []string{"get", "list", "watch"}}}); err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(k8s.ResetTestDynamicState)
++	if _, err := k8s.GetResourceCache().ListDynamicWithGroup(t.Context(), "Widget", "alpha", group); err != nil {
++		t.Fatal(err)
 +	}
 +
-+	for _, tc := range []struct {
-+		name         string
-+		ref          ResourceRef
-+		sync, health string
-+		source       HealthSource
-+		tone         string
-+	}{
-+		{"suspended child HelmRelease", hrRef, "Synced", "Suspended", HealthSourceController, "degraded"},
-+		{"failing child Kustomization", ksRef, "OutOfSync", "Degraded", HealthSourceController, "unhealthy"},
-+		{"child whose object Radar could not read keeps the topology estimate", goneRef, "", "Healthy", HealthSourceRadar, "healthy"},
-+		{"non-Flux member keeps the topology estimate", depRef, "", "Healthy", HealthSourceRadar, "healthy"},
++	for _, tc := range []struct{ kind, group, name, include, context, uid, rv string }{
++		{"Deployment", "apps", "web", "identity", "none", "web-deployment", "v-42"},
++		{"Deployment", "apps", "web", "", "none", "", ""},
++		{"Widget", group, "web", "identity", "basic", "web-widget", "opaque-A"},
++		{"Secret", "", "settings", "issues, identity", "none", "web-secret", "v-41"},
++		{"Pod", "", "unversioned", "identity", "none", "", ""},
 +	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			n := findNode(t, tree, tc.ref)
-+			if n.Sync != tc.sync || n.Health != tc.health || n.HealthSource != tc.source || n.TopologyStatus != tc.tone {
-+				t.Errorf("node = sync %q health %q source %q tone %q, want %q/%q/%q/%q", n.Sync, n.Health, n.HealthSource, n.TopologyStatus, tc.sync, tc.health, tc.source, tc.tone)
++		result, _, err := handleGetResource(t.Context(), nil, getResourceInput{Kind: tc.kind, Group: tc.group, Namespace: "alpha", Name: tc.name, Include: tc.include, Context: tc.context})
++		if err != nil {
++			t.Fatalf("%s: %v", tc.kind, err)
++		}
++		body := extractText(t, result)
++		var row struct {
++			Identity *struct {
++				UID, ResourceVersion string
++				Generation           *int64
 +			}
-+		})
++			IncludeError  string
++			IdentityError string
++		}
++		if err := json.Unmarshal([]byte(body), &row); err != nil {
++			t.Fatal(err)
++		}
++		if row.IncludeError != "" || strings.Contains(body, secretValue) || strings.Contains(body, "cHJpdmF0ZS1leGFtcGxlLXNlY3JldA==") {
++			t.Fatalf("%s returned unexpected content: %s", tc.kind, body)
++		}
++		if (row.IdentityError != "") != (tc.name == "unversioned") {
++			t.Fatalf("expected an explanation only for the unversioned observation: %s", body)
++		}
++		if row.Identity != nil {
++			if tc.kind == "Deployment" {
++				if row.Identity.Generation == nil || *row.Identity.Generation != 12 {
++					t.Fatalf("wrong observed generation: %s", body)
++				}
++			} else if row.Identity.Generation != nil {
++				t.Fatalf("zero generation must be omitted: %s", body)
++			}
++		}
++		if tc.uid == "" {
++			if row.Identity != nil || strings.Contains(body, `"resourceVersion"`) {
++				t.Fatalf("unexpected identity: %s", body)
++			}
++		} else if row.Identity == nil || row.Identity.UID != tc.uid || row.Identity.ResourceVersion != tc.rv {
++			t.Fatalf("%s wrong identity: %s", tc.kind, body)
++		}
 +	}
-+	if tree.Summary.Degraded != 1 || tree.Summary.OutOfSync != 1 {
-+		t.Errorf("Summary = %+v, want the failing child as the one degraded and out-of-sync resource", tree.Summary)
++
++	ctx := withRestrictedUser(t, "limited-reader", []string{"alpha"})
++	seedSecretGetCanI(t, "limited-reader", nil, []string{"alpha"})
++	response, _, err := handleGetResource(ctx, nil, getResourceInput{Kind: "Secret", Namespace: "alpha", Name: "settings", Include: "identity", Context: "none"})
++	if response != nil || err == nil || !strings.HasPrefix(err.Error(), "user_forbidden:") {
++		t.Fatalf("denied identity read returned %+v, %v", response, err)
 +	}
 +}
-+
-+// An Argo Application that deploys a Flux HelmRelease keeps Argo's
+```
+
+**File**: `internal/mcp/tools.go` (modified, +14/-3)
+```diff
+@@ -794,7 +794,7 @@ type getResourceInput struct {
+ 	Group        string `json:"group,omitempty" jsonschema:"API group when the kind is ambiguous (e.g. cluster.x-k8s.io for CAPI Cluster vs CNPG Cluster)"`
+ 	Namespace    string `json:"namespace,omitempty" jsonschema:"namespace for namespaced kinds. Leave empty for cluster-scoped kinds (Node, ClusterRole, ClusterRoleBinding, IngressClass, PriorityClass, StorageClass, etc.)."`
+ 	Name         string `json:"name" jsonschema:"resource name"`
+-	Include      string `json:"include,omitempty" jsonschema:"optional extras, comma-separated: events, metrics, changes, revisions, issues, drain-plan. revisions lists rollback targets for Deployment/StatefulSet/DaemonSet/Rollout (Rollouts mark isStable, the revision an abort reverts to); fetch it before manage_workload rollback. issues adds up to 3 relatedIssues; pod/template differences in them are context, not proof of admission mutation. drain-plan (Node only) is a read-only estimate for a drain with force, DaemonSets ignored and emptyDir data deleted (see its options), not eviction history; a default manage_node drain doesn't force, so unmanaged pods it lists as evicted would stay behind and leave that drain incomplete. Separate from context. For logs use get_pod_logs / get_workload_logs or diagnose."`
++	Include      string `json:"include,omitempty" jsonschema:"comma-separated: events, metrics, changes, revisions, issues, drain-plan, identity (observed uid + resourceVersion). Before manage_workload rollback, get revisions for Deployment/StatefulSet/DaemonSet/Rollout; isStable is the Rollout abort target. issues adds up to 3 relatedIssues; pod/template differences in them are context, not proof of admission mutation. drain-plan (Node only) is a read-only estimate for a drain with force, DaemonSets ignored and emptyDir data deleted (see its options), not eviction history; a default manage_node drain doesn't force, so unmanaged pods it lists as evicted would stay behind and leave that drain incomplete. Independent of context. Logs: get_pod_logs, get_workload_logs or diagnose."`
+ 	Relationship string `json:"relationship,omitempty" jsonschema:"a field a partial-preview warning named, e.g. dependents: returns up to 200 of it"`
+ 	Context      string `json:"context,omitempty" jsonschema:"resourceContext tier: 'basic' (default; attaches relationships and available resource-specific summaries) or 'none' (bare minified resource, wrapped as {resource, ...} when warnings note Pod/template divergence or staleEnv lists env holding a pre-write Secret/ConfigMap value). For full diagnostic tier with logs + events bundled, use the diagnose tool for supported kinds."`
+ }
+@@ -1399,6 +1399,17 @@ func readMCPResource(ctx context.Context, input getResourceInput, tier resourcec
+ 		if err != nil {
+ 			return nil, nil, fmt.Errorf("failed to read resource metadata: %w", err)
+ 		}
++		if includes["identity"] {
++			if objectMeta.GetUID() == "" || objectMeta.GetResourceVersion() == "" {
++				result["identityError"] = "This observation has no complete UID and resourceVersion pair. It cannot guard a change."
++			} else {
++				identity := map[string]any{"uid": string(objectMeta.GetUID()), "resourceVersion": objectMeta.GetResourceVersion()}
++				if generation := objectMeta.GetGeneration(); generation > 0 {
++					identity["generation"] = generation
++				}
++				result["identity"] = identity
++			}
++		}
+ 		attachResourceExtras(ctx, cache, result, includes, canonicalKind, canonicalGroup, namespace, name, objectMeta.GetUID(), types.UID(objectMeta.GetAnnotations()[corev1.MirrorPodAnnotationKey]))
+ 		// The drain plan, metrics and revisions resolve the cluster client when
+ 		// they run, so a switch during them would pair this cluster's resource
+@@ -1637,14 +1648,14 @@ func attachResourceExtras(ctx context.Context, cache *k8s.ResourceCache, result
+ 	var unknown []string
+ 	for tok := range includes {
+ 		switch tok {
+-		case "events", "metrics", "logs", "changes", "revisions", "issues", "drain-plan":
++		case "events", "metrics", "logs", "changes", "revisions", "issues", "drain-plan", "identity":
+ 		default:
+ 			unknown = append(unknown, tok)
+ 		}
+ 	}
+ 	if len(unknown) > 0 {
+ 		sort.Strings(unknown)
+-		result["includeError"] = fmt.Sprintf("unknown include value(s): %s (valid: events, metrics, changes, revisions, issues, drain-plan)", strings.Join(unknown, ", "))
++		result["includeError"] = fmt.Sprintf("unknown include value(s): %s (valid: events, metrics, changes, revisions, issues, drain-plan, identity)", strings.Join(unknown, ", "))
+ 	}
+ 
+ }
+```
+
+**File**: `web/src/components/home/mcpToolCatalog.ts` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@ export const MCP_TOOL_CATALOG: MCPToolInfo[] = [
+       { arg: 'name', required: true, desc: 'resource name' },
+       { arg: 'namespace', desc: 'omit for cluster-scoped kinds (Node, ClusterRole, IngressClass, etc.)' },
+       { arg: 'group', desc: 'API group when the kind is ambiguous (e.g. serving.knative.dev for Knative Service vs core Service)' },
+-      { arg: 'include', desc: 'events, metrics, changes, issues, drain-plan (Node pod/PDB estimate), revisions (rollback targets for Deployment/StatefulSet/DaemonSet/Rollout)' },
++      { arg: 'include', desc: 'identity (observed UID and resourceVersion), events, metrics, changes, issues, drain-plan (Node pod/PDB estimate), revisions (rollback targets for Deployment/StatefulSet/DaemonSet/Rollout)' },
+       { arg: 'context', desc: 'resourceContext tier: basic (default) or none' },
+       { arg: 'relationship', desc: 'one relationship field a partial-preview warning named (e.g. dependents), returned with up to 200 entries' },
+     ],
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2979** (2026-11-28): Read internal/server's cluster state from the connection the request started on (@nadaverell)
+- **PR #2978** (2026-11-28): Read shared request packages from the request's connection (@nadaverell)
+- **PR #2977** (2026-11-28): Read each request's authorization from the connection it started on (@nadaverell)
+- **PR #2975** (2026-11-28): Don't load images from AI answers (@hisco)
 - **PR #2972** (2026-11-27): Align Velero permissions with one Cloud Owner switch (@nadaverell)
-- **PR #2959** (2026-11-26): Send NKP clusters to the NKP connect steps; name the basePath fix (@hisco)
-- **PR #2958** (2026-11-27): What's New for v1.22.0 (@arlenvasconcelos)
-- **PR #2957** (2026-11-27): Check live Kubernetes permissions for Cloud Owner grants (@nadaverell)
-- **PR #2956** (2026-11-26): feat(resources): match kubectl short names in kind filter and command palette (@rvandernoort)
-- **PR #2953** (2026-11-26): Build with Go 1.27 and keep JSON responses as fast as on Go 1.26 (@nadaverell)
+- **PR #2961** (2026-11-28): Stop reporting CoreDNS rewrite and template rules as issues (@hisco)
 
 ---
 
@@ -2582,45 +2814,3 @@ Suspended child is no
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Grade a nested Flux HelmRelease or Kustomization by its own status
-
-**RULE**:
-When implementing operations in `pkg/gitops/tree/builder.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `44fc4457`: Grade a nested Flux HelmRelease or Kustomization by its own status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gitops/tree/builder.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-		sync, health, source := res.Sync, res.Health, res.HealthSource
-		// A Flux inventory entry carries no health. When it is itself a Flux
-		// Kustomization or HelmRelease, its own conditions and spec.suspend
-		// are the verdict, as on its own page; Radar's topology estimate
-		// would read a suspended release as Healthy.
-		if childTool, _ := classifyGitOpsKind(obj); tool == ToolFluxCD && childTool == string(ToolFluxCD) {
-			s := rootStatus(obj, ToolFluxCD)
-			sync, health, source = s.Sync, s.Health, HealthSourceController
-		}
-			nodes[id] = mergeData(enrichNodeFromObject(nodeFromTopology(live, res.Ref, RoleDeclared, tool, sync, health, source), obj), res.Data)
-			nodes[id] = mergeData(enrichNodeFromObject(syntheticNode(res.Ref, RoleDeclared, tool, sync, health, source), obj), res.Data)
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-			nodes[id] = mergeData(enrichNodeFromObject(nodeFromTopology(live, res.Ref, RoleDeclared, tool, res.Sync, res.Health, res.HealthSource), obj), res.Data)
-			nodes[id] = mergeData(enrichNodeFromObject(syntheticNode(res.Ref, RoleDeclared, tool, res.Sync, res.Health, res.HealthSource), obj), res.Data)
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `44fc4457` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T23:19:40.623Z",
+  "last_updated": "2026-11-28T23:29:18.323Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27338,
+  "total_items": 27339,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231107,8 +231107,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "711f4b42",
-      "content_hash": "83e949288125adf49f8d546390d420a3385a0c1e869f25d0d58327d47170f361",
+      "source_version": "2fea63b1",
+      "content_hash": "26c7e8cfa4ed90587eec5322ea84669acec4585792c566f19ef2b08b94833396",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -231183,7 +231183,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T01:26:52.878Z",
+      "verified_at": "2026-11-28T23:28:33.171Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231225,10 +231225,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "711f4b42",
-      "content_hash": "5ee693d2095b3a15ed9a24db792fe843d06d5aebef8b9927d64854a942182605",
+      "source_version": "2fea63b1",
+      "content_hash": "4de54fe85e12fcb2c974a95bc929154d414ede1b1cf672c68595d6e56ee65123",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T01:26:53.577Z"
+      "persisted_at": "2026-11-28T23:28:33.710Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -231274,9 +231274,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b04b59b13af60b64ec78dd8142bb81716c668e683f0710d2db85b569bddf122",
+      "content_hash": "771a547dff0f5a9eaafc840fb42602805e7dcd5436dbd3faf4baffd1c574b7e0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T01:26:57.910Z"
+      "persisted_at": "2026-11-28T23:29:16.714Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -231726,8 +231726,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "d7c70414",
-      "content_hash": "b2d56dadbde500899e962389bce7c31879716ff5c71e67282e7afb9a88804afb",
+      "source_version": "9d4909a3",
+      "content_hash": "084f1f6e4cbcda9f548ddb256d6b51a3d4aefe66a401fb71610222dd8ecf68a5",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232112,7 +232112,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:47:22.683Z",
+      "verified_at": "2026-11-28T23:28:40.640Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232166,10 +232166,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d7c70414",
-      "content_hash": "c5e3e4cc4892820a3a1d6673c30e91c66d18f3a6dc825c56489971919f358787",
+      "source_version": "9d4909a3",
+      "content_hash": "35e481c416a4db2daaa433d758a9d0495f23923a49adf4dd8264733b93ba55dd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:47:23.569Z"
+      "persisted_at": "2026-11-28T23:28:41.655Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233369,9 +233369,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8529c8d584e014a7a6c998af84f03fcfc3ed4ed0b83ad2b546d4261779e030f",
+      "content_hash": "1eda3233d7460e450d387864db72adf292331600bda7001ba744009993e3e1f6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:28:23.209Z"
+      "persisted_at": "2026-11-28T23:29:18.323Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -233895,10 +233895,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d7c70414",
-      "content_hash": "5510fb817f7894ef40ec50961f25b47a57696a7a43a3fe5c59b98117330cab32",
+      "source_version": "9d4909a3",
+      "content_hash": "369051d6930e7a80992759224bdb1e5c88fe6d8e7c365c4d23981e21b86d0695",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T22:47:23.376Z"
+      "persisted_at": "2026-11-28T23:28:41.430Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -233920,9 +233920,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0808a2db0dad0d0c247c878c37ba1e9fc2c1ff8f5abb6503136d62d20af32ce1",
+      "content_hash": "75bfae96a494bbb27043bcbb70a73f2ec7f8814bdd401f737ca48e1b3470816b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:43:20.535Z"
+      "persisted_at": "2026-11-28T23:29:18.071Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -284754,7 +284754,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/briaai/Fibo-2.0-dev",
       "source_version": "hf-briaai-fibo-2.0-dev",
-      "content_hash": "b4261bcfbd4dca53734bbacc1b6c83af77265e044a9b71b660afc1c8bd2fd920",
+      "content_hash": "a7d69c86c38e7785128b74a2510b8066344b8c58b8f08ca03f51cd0b67d27265",
       "dossier_path": "07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md",
       "promoted_rules": [],
@@ -284763,7 +284763,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T09:24:56.007Z",
+      "verified_at": "2026-11-28T23:28:24.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284780,9 +284780,9 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "repository": "briaai/Fibo-2.0-dev",
       "source_version": "hf-briaai-fibo-2.0-dev",
-      "content_hash": "a2a493a3b21c02bd64fe6d4037162b4d9ae5a0e6ef860e1a8e774424edce5717",
+      "content_hash": "921e6079c9be23ea050df935478cce3c66e110c58745b67e07b5a7f11618947b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T09:24:56.483Z"
+      "persisted_at": "2026-11-28T23:28:24.945Z"
     },
     "rule-9034": {
       "learning_id": "rule-9034",
@@ -284818,9 +284818,9 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "f28c039d24d7d2c0a2460562c8f7ddde57789309268076386d3511bd02a60c8a",
+      "content_hash": "c280f9d0256b09c36791d040728a03e7758350cdd16716e72004e96f25404269",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T09:25:04.498Z"
+      "persisted_at": "2026-11-28T23:28:44.832Z"
     },
     "candidate_directive-session-prevent-killed-memory-tracker-panics-during-commit-cleanup": {
       "item_id": "candidate_directive-session-prevent-killed-memory-tracker-panics-during-commit-cleanup",
@@ -376036,6 +376036,18 @@
       "content_hash": "8693135e061e7d20fca53aec4b15a4871e65922178a793e51f0a7f3bfd2817db",
       "domain_letter": "H",
       "persisted_at": "2026-11-28T23:19:10.891Z"
+    },
+    "candidate_directive-nuc-166-cloneable-runtime-state": {
+      "item_id": "candidate_directive-nuc-166-cloneable-runtime-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L3W8-nuc-166-cloneable-runtime-state.md",
+      "title": "NUC 166 Cloneable Runtime State",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "770ad56055bdc5abb562cf1613b910d121dab572b598805341b9c2bd4653a236",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T23:29:17.829Z"
     }
   },
   "ai-builder-brain": {

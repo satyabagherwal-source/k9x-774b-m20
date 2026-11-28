@@ -14212,3 +14212,7 @@ Every entry in this ledger must capture:
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `af39ab07` | Multi-dimensional audit evidence | 2026-11-28T23:18:58.736Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `34874b56` | Multi-dimensional audit evidence | 2026-11-28T23:19:06.601Z |
 | `learn-dom-h-353e0308` | `project://starrocks-starrocks` | `34874b56` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/starrocks-starrocks-learnings.md` | 2026-11-28T23:19:39.364Z |
+| `learn-huggingface-briaai-fibo-2-0-dev` | `https://huggingface.co/briaai/Fibo-2.0-dev` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-11-28T23:28:24.697Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `2fea63b1` | Multi-dimensional audit evidence | 2026-11-28T23:28:33.455Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9d4909a3` | Multi-dimensional audit evidence | 2026-11-28T23:28:40.910Z |
+| `learn-dom-h-63f13c7f` | `project://skyhook-io-radar` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md` | 2026-11-28T23:29:16.170Z |

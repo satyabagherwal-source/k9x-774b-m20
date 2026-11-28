@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T21:28:22.598Z",
+  "timestamp": "2026-11-28T23:29:17.661Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T21:28:22.598Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T23:29:17.661Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `72c5fcbb`  
+> **Source Version**: `9d4909a3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T21:28:15.992Z  
+> **Timestamp**: 2026-11-28T23:28:40.264Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T21:28:15.987Z  
+> **Harvest Timestamp**: 2026-11-28T23:28:40.258Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1884,398 +1884,448 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72c5fcbb` (2026-11-28)
-**Commit Message**: NUC 165 C# Sine Method Alias
+### Incident Patch 1: `9d4909a3` (2026-11-28)
+**Commit Message**: NUC 166 Cloneable Runtime State
 
-Accepted under the automatic acceptance rule. The independent policy and
-every original and integrated hard criterion pass.
+Accepted under the automatic acceptance rule. The fresh independent
+evaluator's overall and core policy decisions are Accepted, without
+findings or blockers.
 
-Add only optional case-sensitive Math.Sin(value), sharing the accepted
-first.sin() operation. Preserve argument order, supplied-Undefined gates,
-intrinsic conversion, numeric bits, receiver behavior, rules and rollback.
-Keep the frozen tests and three synthesized records unchanged.
+The unchanged candidate and fresh current-main integration pass all-target
+builds, formatting, warning-denied all-target/all-feature Clippy, private
+library rustdoc and every unweakened existing/new test. Integrated native
+execution passes 4,395, fails none and retains 25 deliberate ignored tests.
+All 4,416 current-main identities and four new Clone tests are preserved.
 
-Independent and integrated all-target builds, formatting, warning-denied
-all-target/all-feature Clippy and private-library rustdoc pass. Both full
-native suites pass 4360 tests with zero failures and 25 deliberate ignores.
-All 4379 original identities and 11 expected panics remain protected; six
-new tests produce 4385 identities. Replay all 1355 accepted programs and
-6719 canonical assertions; all new returns and 3/4/5 assertion coverage pass.
+Original replay preserves 1,355 programs and 6,719 canonical assertions;
+current-main replay preserves 1,362 programs and 6,748 assertions.
+Concurrent Accepted NUC 164 and Draft NUC 167 remain unchanged.
 
-Continuous Language compatibility categorically skips token comparison
-(language_compatibility); this is not a passing or zero-case token gate.
-Usefulness/reward are unscored_missing_rubric; strategy learning is
-not_configured and unattributed. Human-owned versions are unchanged.
+Continuous Runtime features/new_feature skips token comparison entirely
+as new_runtime_feature, with no measured counts or passing token gate.
+Usefulness/reward remain unscored (missing_rubric); strategy learning is
+not_configured and unattributed, without a checkpoint.
 
-Independent report: b96e728888
+Independent report: 2589266b0ec04368fef311f674dc9522a73b5983
+Integrated hard criteria: 880f6a17d9f5ae29cbaa1b2cf68303868d3092ac
 
-**File**: `dataset/nucleoid.synth.165.jsonl` (added, +3/-0)
+Co-authored-by: Copilot <[RE
+
+**File**: `README.md` (modified, +16/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+{"id":"synth-165-0001","description":"Nucleoid keeps sine samples live with the optional C# method spelling","code":"angles = [0, Math.PI / 2, -Math.PI / 2]\nwaves = angles.map(angle -> Math.Sin(angle))\nassert(waves, [0, 1, -1])\nassert(waves, angles.map(angle -> Math.sin(angle)))\nangles.push(0)\nassert(waves, [0, 1, -1, 0])\nwaves.sum()","return":"0"}
-+{"id":"synth-165-0002","description":"Nucleoid derives independent sine readings and recovers deleted angle inputs","code":"class Reading(angle):\n    this.angle = angle\n$Reading.wave = Math.Sin($Reading.angle)\nfirst = Reading(0)\nsecond = Reading(Math.PI / 2)\nassert([first.wave, second.wave], [0, 1])\nfirst.angle = -Math.PI / 2\nassert([first.wave, second.wave], [-1, 1])\ndelete first.angle\nassert([first.wave, second.wave], [null, 1])\nfirst.angle = 0\nassert([first.wave, second.wave], [0, 1])\n[first.wave, second.wave]","return":"[0,1]"}
-+{"id":"synth-165-0003","description":"Nucleoid retains sine coercion signed zero and nonfinite behavior with Sin","code":"assert([Math.Sin(\" 0 \"), Math.Sin([]), Math.Sin(null)], [0, 0, 0])\nassert(1 / Math.Sin(-0), Number.NEGATIVE_INFINITY)\nassert(Number.isNaN(Math.Sin()), true)\nassert(Number.isNaN(Math.Sin(Number.POSITIVE_INFINITY)), true)\nassert(Math.Sin(0, \"ignored\", Number.NaN), 0)\nMath.Sin(null)","return":"0"}
+@@ -3309,6 +3309,22 @@ alice.allowed
+   syntax error. Rules render the test as `not in`. See the
+   [root contract](nucleoid.spec.md#negated-membership-with-in).
+ 
++## Rust library embedding
++
++- A library caller can copy a populated `nucleoid::Runtime` with
++  `let mut branch = runtime.clone();` and continue either runtime with `run`.
++  Rust's standard `clone_from` also supports replacing an existing destination.
++- Each copy retains the model, live dependencies, histories, functions,
++  class rules, objects and private execution bookkeeping. Cloning runs no
++  program or rule and preserves assertion failures and their executed count.
++- Mutable state is independent: changing, deleting, clearing or draining
++  diagnostics in one runtime does not change the other. Immutable function
++  syntax may be shared, and existing object IDs remain local to each copy.
++- This is a Rust library API, not new Nucleoid syntax. See
++  [NUC 166](docs/nuc-0166.md) and the
++  [normative contract](nucleoid.spec.md#runtime-cloning) for the complete copy
++  semantics and unchanged runtime limits, including run-time value nesting.
++
+ ## Benchmark
+ 
+ This is the comparation our sample order app in Nucleoid IDE against MySQL and Postgres with using Express.js and Sequelize libraries.
 ```
 
-**File**: `docs/README.md` (modified, +12/-0)
+**File**: `docs/README.md` (modified, +18/-0)
 ```diff
-@@ -3003,6 +3003,18 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
-   stay unchanged. Ordinary/shadowed receivers and native method-value reads
-   keep their behavior. No .NET overloads or other Pascal-case names are added.
-   See the [ceiling alias contract](../nucleoid.spec.md#ceiling-method-alias).
-+- [NUC 165](nuc-0165.md) adds only case-sensitive
-+  `Math.Sin(value)` as an optional C#-style spelling of `Math.sin(value)`.
-+  Both use the existing sine operation in radians, with identical intrinsic
-+  first-argument conversion and numeric bits. Every supplied expression
-+  still evaluates once left to right, including effects and strict errors
-+  after Undefined; any supplied top-level Undefined, including ignored
-+  extras, gates before conversion. Omission gives NaN; extras are not
-+  converted. Native namespace references, ordinary/shadowed receivers,
-+  non-callable method-value reads, dependencies, null/parameter deferral,
-+  class rules, deletion/recovery and rollback keep their behavior. This adds
-+  no other alias, grammar rule, algorithm or .NET numeric/type semantics.
-+  See the [sine alias contract](../nucleoid.spec.md#sine-method-alias).
- - The [NUC 100 candidate](nuc-0100.md) adds only unshadowed static
-   `Math.cot(value)`, exactly `1 / Math.tan(value)` with radians as input.
-   After the existing any-supplied-Undefined gate and intrinsic first-input
+@@ -6833,6 +6833,24 @@ assert(rows[1].length, 2)
+   [newline separator contract](../nucleoid.spec.md#newline-separated-list-elements)
+   is normative.
+ 
++## Rust runtime cloning
++
++- [NUC 166](nuc-0166.md) adds the Rust library's standard `Runtime: Clone`
++  capability. A populated runtime can be copied with `runtime.clone()` and
++  each copy can independently continue executing its existing model.
++- The copy retains live dependencies, graph structure, histories, classes,
++  functions, objects, transaction/propagation bookkeeping, assertion failures
++  and executed-assertion count. Cloning runs nothing and consumes no diagnostics.
++- Mutable state is independent; immutable function syntax may share
++  `Arc<Function>` storage. Function/class redefinitions, mutations, deletion,
++  rollback, diagnostic draining and `clear` affect only their own runtime.
++- Object IDs and node keys keep their meanings inside each copy.
++  `clone_from(&source)` replaces a destination with the same complete copy.
++  Existing execution errors, `clear` behavior and runtime limits are unchanged,
++  including the known run-time value-nesting gap.
++- The [normative library contract](../nucleoid.spec.md#runtime-cloning) governs
++  this API. It adds no Nucleoid syntax or built-in.
++
+ ## Copyright
+ 
+ Copyright 2020 Nucleoid
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -208,7 +208,7 @@ Created: 31-Jul-2026
- | [157](nuc-0157.md) | Padding Method Aliases | Accepted |
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
--| [165](nuc-0165.md) | C# Sine Method Alias | Draft |
-+| [165](nuc-0165.md) | C# Sine Method Alias | Accepted |
+@@ -112,7 +112,7 @@ Created: 31-Jul-2026
+ | [152](nuc-0152.md) | Falsy Value Assignment | Rejected: protected truthy-assignment parser rejection test fails |
+ | [158](nuc-0158.md) | List Invocation of Function Values | Rejected: 33 existing historical-locator, case-seal and syntax/corpus-partition tests fail |
+ | [162](nuc-0162.md) | Population Instance Removal | Accepted |
+-| [166](nuc-0166.md) | Cloneable Runtime State | Draft |
++| [166](nuc-0166.md) | Cloneable Runtime State | Accepted |
+ | [167](nuc-0167.md) | Population Clearing | Draft |
  
- ### Documentation
- 
-@@ -384,7 +384,7 @@ Created: 31-Jul-2026
- | [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Accepted |
+ ### Utility enhancement
+@@ -387,7 +387,7 @@ Created: 31-Jul-2026
  | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
- | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
--| [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Draft |
-+| [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
+-| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Draft |
++| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Accepted |
+ | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Draft |
  
  ## Copyright
- 
 ```
 
-**File**: `docs/nuc-0165.md` (modified, +210/-19)
+**File**: `docs/nuc-0166.md` (modified, +196/-14)
 ```diff
-@@ -4,14 +4,16 @@
- NUC: 165
- Title: C# Sine Method Alias
+@@ -4,7 +4,7 @@
+ NUC: 166
+ Title: Cloneable Runtime State
  Author: Copilot <223556219+Copilot@users.noreply.github.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Language compatibility
+ Category: Runtime features
  Created: 28-Nov-2026
- ```
- 
- ## Abstract
- 
-+- **Accepted:** the independent policy and every original and integrated
-+  hard criterion pass under the automatic acceptance rule.
- - Add only `Math.Sin(value)` as an optional, case-sensitive C#-style
-   spelling of accepted `Math.sin(value)`, wherever existing call resolution
-   reaches native Math.
-@@ -42,42 +44,231 @@ Created: 28-Nov-2026
+@@ -23,6 +23,9 @@ Created: 28-Nov-2026
+   inside each copy.
+ - Add no Nucleoid syntax, built-in, serialization format, alternate engine
+   or behavior change to existing programs.
++- Accepted under the automatic acceptance rule: fresh independent evaluation
++  and unchanged-candidate current-main integration pass every hard criterion,
++  with an Accepted independent policy decision and no findings.
+ - This continuous cycle retains its one uniform Runtime features draw.
+   Complete runtime cloning is a brand-new library capability
+   (`new_feature`), so token comparison is skipped entirely; immutable
+@@ -47,44 +50,223 @@ Created: 28-Nov-2026
  
  ## Rationale
  
--The fresh proposer completes this section in the isolated candidate pinned
--to this allocation. The live-registry draw and requested feature do not change.
-+- The purpose is one optional familiar spelling, not a new utility or
-+  trigonometric algorithm, so the confirmed Category remains Language
-+  compatibility.
-+- Retain the caller's one unbiased live-registry draw: index 4 of the five
-+  eligible categories, with probability 1/5 for each. No stale allocated
-+  Draft existed; preparation does not redraw or combine proposals.
-+- Add `Sin` to the existing unary `sin` match arm. Sharing `first.sin()`
-+  preserves the native operation and its rounding rather than forwarding
-+  through a shadowable Nucleoid function or namespace member.
-+- The caller's compiled accepted-runtime witnesses show `Math.sin(0)`
-+  returning `0.0`, while `Math.Sin(0)` raises
-+  `TypeError: Math.Sin is not a function (line 1, column 1)`.
-+  These are unsupported-feature evidence, not invented token counterparts.
-+- Microsoft's C# `System.Math.Sin` is spelling prior art only. Nucleoid's
-+  numeric conversion, deferral and errors remain authoritative, without
-+  adopting .NET overloads, decimal types or static typing.
+-To be completed by the fresh proposal agent against the pushed allocation.
++- Derive the standard Rust trait instead of adding a parallel `fork` method.
++  Every existing runtime field already implements `Clone`, so one additive
++  derive preserves the complete field set without a hand-maintained copy list.
++- Owned collections copy mutable values, histories, graph nodes and execution
++  bookkeeping. Existing `Arc<Function>` values share only immutable syntax;
++  each copied state owns its function bindings and class/method maps.
++- Treat this as `Runtime features`, with applicability `new_feature`: the
++  accepted complete-runtime API is absent, not merely longer to spell.
++  Public `State`/`Graph` cloning omits private diagnostics and bookkeeping;
++  hypothetical `suppose` does not create a persistent second runtime.
++- The caller's original-library witness fails with Rust error E0277:
++  `the trait bound Runtime: Clone is not satisfied`. It binds the compiled
++  library at the pinned allocation, not an invented language-token counterpart.
++- Preserve the caller's one live-registry draw: Runtime features, index 1
++  among five eligible categories, probability 1/5 per category, no redraw.
++  No hint, scoring rubric or strategy-selection receipt is configured.
  
  ## Specification
  
--The candidate adds exactly `Sin` to the native unary `sin` operation,
--sharing `first.sin()` without name normalization, parser lowering or a
--shadowable forwarding call. The proposer documents the complete preserved
--call, conversion, deferral, dependency, error and numeric-edge contract.
-+- Extend native unary Math dispatch from `"sin" => first.sin()` to
-+  `"sin" | "Sin" => first.sin()`. The name is case-sensitive, optional
-+  and available wherever existing receiver resolution reaches native Math.
-+- Evaluate every supplied expression exactly once, in source order from
-+  left to right. An earlier Undefined does not suppress later expression
-+  effects, strict missing reads or other errors.
-+- After successful argument evaluation, retain the existing
-+  any-supplied-top-level-Undefined gate before numeric conversion,
-+  including every ignored extra position. Nested Undefined alone does not
-+  trigger that gate.
-+- Otherwise use the existing `numeric_argument(arguments, 0)` and intrinsic
-+  `Value::to_number` conversion for the first value only. An omitted first
-+  argument gives numeric NaN. Extras are evaluated, not converted or used
-+  numerically.
-+- Literal null converts to zero; booleans, trimmed numeric strings,
-+  empty/singleton lists, dates and other runtime values retain the accepted
-+  numeric conversion. Invalid conversion gives NaN, not a new error.
-+  Conversion never resolves or calls a shadowed Number helper.
-+- Feed the converted first value to the original sine operation, in
-+  radians. Positive and negative zero retain their bits; NaN and infinite
-+  inputs retain the original sine result. Subnormal, large finite and
-+  near-PI inputs retain exactly the accepted rounding and bits, without
-+  normalization, approximation, clamping or another algorithm.
-+- Stored native namespace references retain their existing call routes,
-+  including references in records, lists and function parameters.
-+  Ordinary or shadowed receivers retain ordinary member dispatch.
-+- Native `Math.Sin` method-value reads remain Undefined/non-callable,
-+  as native `Math.sin` reads already do. No first-class native method,
-+  global Sin helper, non-native receiver method or additional alias is added.
-+- Preserve argument reads and dependencies, live-null and parameter
-+  deferral, named-function subscriptions, independent class rules,
-+  deletion/recovery and transactional rollback. Literal-null numeric
-+  conversion does not override live-input or parameter-null deferral.
+-To be completed and traced to the normative library contract.
 +- The normative contract is
-+  [Sine method alias](../nucleoid.spec.md#sine-method-alias).
-+  Historical executable specification/reference/readme/example cases are
-+  not rewritten or extended for this spelling.
-+
-+## Errors
-+
-+- No new arity, numeric-conversion, range or numeric-type errors are added.
-+- Strict missing reads retain `ReferenceError("missing is not defined")`,
-+  including extras after Undefined. Earlier strict failures still prevent
-+  later expressions from running and retain transactional rollback.
-+- `Math.random()` in a later argument still raises
-+  `TypeError("Math.random is not supported")`.
-+- Case-se
++  [Runtime cloning](../nucleoid.spec.md#runtime-cloning).
++- `Runtime` implements Rust's standard `Clone` trait. Calling `clone()` on
++  a populated runtime produces a complete independently executable runtime;
++  `clone_from(&source)` replaces an existing destination with that copy.
++- Preserve `State`, `Graph`, `Transaction`, `Stack`, assertion failures and
++  `assertions_run`, dependency `Tracking`, execution `depth`, `null_read`,
++  `undefined_read`, imperative nesting, active instance IDs and deleted-node
++  tracking. Do not substitute a fresh runtime or reset private fields.
++- Preserve stored values, object properties, classes, constructors, methods,
++  named functions, class-level declarations, histories, graph nodes, value
++  and shape dependencies, declaration order and queued propagation work.
++- Cloning executes or replays no program, drains no queue, re-evaluates no
++  rule and clears or consumes no diagnostics. Both runtimes initially retain
++  the same assertion failures, actual/expected values and executed count.
++- Each runtime owns independent mutable state and graph storage. Mutations,
++  propagation, function/class redefinitions, deletion/recovery, rollback,
++  diagnostic draining and clearing in one do not modify the other.
++- Immutable `Arc<Function>` syntax may remain shared. Existing object IDs
++  and node keys are copied unchanged and interpreted in the owning runtime,
++  rather than globally rekeyed.
++- Retain all existing runtime APIs, execution errors and limits. `clear`
++  continues to clear state, graph entries and assertion failures without
++  resetting `assertions_run`. The known run-time `Value` nesting gap is
++  neither fixed nor widened by a new limit in this proposal.
++- Add no source spelling, keyword, built-in, serialization format, dependency
++  or version change. No executable language example needs rewriting for
++  a Rust-only trait operation.
+ 
+ ## Errors
+ 
+-To be completed without changing accepted execution errors or runtime limits.
++- N/A: the trait adds no typed Nucleoid error; `clone()` returns `Runtime`
++  and `clone_from` returns `()`, not a language execution result.
++- Existing syntax/runtime errors, their exact messages and positions, and
++  transaction rollback behavior remain unchanged.
++- Existing allocation behavior and recursive `Value` cloning remain subject
++  to their existing limitations. This proposal does not promise a new
++  value-depth bound or panic recovery.
+ 
+ ## Backwards Compatibility
+ 
+-Preserve every accepted parser input, runtime result and existing test.
++- Preserve every accepted parser input and its behavior, including runtime
++  failures. The lexer, parser, evaluator and existing runtim
 ```
 
-**File**: `nucleoid.spec.md` (modified, +29/-0)
+**File**: `nucleoid.spec.md` (modified, +28/-0)
 ```diff
-@@ -30995,6 +30995,35 @@ scale
-   six ordered canonical assertions each and explicit expected return `1`.
+@@ -31285,3 +31285,31 @@ scale
+   assertions each and explicit expected return `1`. The nested case keeps
+   its outer comma and places each inner row's elements on separate lines.
    Every historical executable case is unchanged.
- 
-+## Sine method alias
 +
-+- The [NUC 165 candidate](docs/nuc-0165.md) adds only `Math.Sin(value)` as
-+  an optional, case-sensitive C#-style spelling of `Math.sin(value)`,
-+  wherever existing call resolution reaches native Math. Both names share
-+  the same `first.sin()` operation on an angle in radians.
-+- Every supplied expression evaluates exactly once, left to right, even
-+  after a top-level Undefined. Later effects and strict errors remain
-+  visible. After successful evaluation, any supplied top-level Undefined,
-+  including numerically ignored extras, gates before numeric conversion.
-+- Otherwise intrinsically convert only the first argument using the
-+  accepted `Value::to_number`; omission gives NaN. Extras evaluate but are
-+  not converted. Literal null, booleans, strings, lists and other values
-+  keep their existing conversion, without resolving shadowable Number.
-+- Preserve the exact accepted sine result, including both zero signs, NaN,
-+  infinities, subnormals and large finite inputs. There is no angle
-+  normalization, numerical approximation, alternate algorithm or overload.
-+- Native namespace references keep existing routing. Ordinary or shadowed
-+  receivers keep ordinary member lookup; native `Math.Sin` value reads
-+  remain Undefined/non-callable, just like native `Math.sin` value reads.
-+- Graph dependencies, live-null and parameter deferral, named functions,
-+  independent class rules, deletion/recovery and transactional rollback
-+  are unchanged. Literal-null numeric conversion does not bypass deferral.
-+- Only previously failing native `Sin` calls gain sine results; successful
-+  supplied-Undefined calls retain Undefined. Other accepted spellings,
-+  results, errors and parser forms remain unchanged. There is no global
-+  Sin helper, other Pascal-case alias, new receiver, syntax, flag, numeric
-+  type, dependency or .NET coercion/type compatibility claim.
++## Runtime cloning
 +
- ## Newline-separated list elements
++- The Rust library's `Runtime` implements the standard `Clone` trait.
++  `runtime.clone()` copies an already populated runtime; either copy can
++  continue with `run` independently, without reconstructing the model.
++- Copy every field: `State`, `Graph`, `Transaction`, `Stack`, assertion
++  failures, `assertions_run`, dependency `Tracking`, execution `depth`,
++  `null_read`, `undefined_read`, imperative nesting, active instance IDs
++  and deleted-node tracking. Preserve live declarations, dependency and
++  shape edges, histories, objects, classes, functions and pending work.
++- Cloning executes or replays no source, drains no propagation queue,
++  re-evaluates no rule and clears or consumes no diagnostic. Assertion
++  failures and their actual/expected values, and the executed-assertion
++  count, belong independently to each resulting runtime.
++- Mutable model state and graph storage are independent. Immutable
++  `Arc<Function>` syntax may be shared; subsequent function or class
++  redefinitions, property changes, propagation, deletion and rollback in
++  one runtime do not mutate the other runtime.
++- Existing object IDs and node keys are copied unchanged and interpreted
++  within each runtime, not globally rekeyed. `clone_from(&source)` replaces
++  its destination with a complete copy under the standard trait contract.
++- Existing `new`, `run`, `check`, `clear`, diagnostic and serialization
++  APIs keep their behavior. In particular, `clear` still clears model state,
++  graph entries and assertion failures without resetting `assertions_run`.
++- This adds no language syntax, built-in, serialization format or execution
++  error. Existing runtime limits and the known unbounded run-time `Value`
++  nesting gap, including recursive value cloning, remain unchanged.
+```
+
+**File**: `src/runtime.rs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ pub struct AssertionFailure {
+     pub expected: Value,
+ }
  
- - [NUC 149](docs/nuc-0149.md) makes a list-element comma optional only
+-#[derive(Debug)]
++#[derive(Debug, Clone)]
+ pub struct Runtime {
+     pub state: State,
+     pub graph: Graph,
 ```
 
-**File**: `src/builtins/numeric.rs` (modified, +1/-1)
+**File**: `tests/runtime_clone.rs` (added, +367/-0)
 ```diff
-@@ -77,7 +77,7 @@ fn math_unary(name: &str, first: f64) -> Option<f64> {
-         "log" => first.ln(),
-         "log2" => first.log2(),
-         "log10" => first.log10(),
--        "sin" => first.sin(),
-+        "sin" | "Sin" => first.sin(),
-         "csc" => 1.0 / first.sin(),
-         "cos" => first.cos(),
-         "sec" => 1.0 / first.cos(),
-```
-
-**File**: `tests/dataset.rs` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ struct Record {
- const SPEC_DOCUMENT: &str = include_str!("../nucleoid.spec.md");
- 
- const SPEC_RECORDS: usize = 903;
--const SYNTH_RECORDS: usize = 1_845;
-+const SYNTH_RECORDS: usize = 1_848;
- const SYNTH_19_RECORDS: usize = 51;
- const SYNTH_21_RECORDS: usize = 120;
- const SYNTH_22_RECORDS: usize = 5;
-```
-
-**File**: `tests/math_sin_alias.rs` (added, +315/-0)
-```diff
-@@ -0,0 +1,315 @@
+@@ -0,0 +1,367 @@
 +mod common;
 +
-+use nucleoid::builtins;
 +use nucleoid::graph::NodeKey;
 +use nucleoid::lang::ast::parse;
 +use nucleoid::{ErrorKind, ObjectId, Position, Runtime, Value};
 +
-+fn checked(runtime: &mut Runtime, source: &str, expected: Option<&str>) -> Value {
-+    let count = common::assertions::protected_assertions(&parse(source).unwrap()).len();
++fn checked(runtime: &mut Runtime, source: &str, expected: Value) {
++    let assertions = common::assertions::protected_assertions(&parse(source).unwrap()).len();
 +    let before = runtime.assertions_run();
 +    let value = common::check_with_count(
 +        runtime,
 +        &common::Case {
-+            title: "Math.Sin alias".to_string(),
++            title: "runtime clone continuation".to_string(),
 +            source: source.to_string(),
-+            expected: expected.map(str::to_string),
++            expected: None,
 +        },
-+        count,
++        assertions,
 +    )
 +    .unwrap_or_else(|reason| panic!("{source}\n{reason}"));
-+    assert_eq!(runtime.assertions_run() - before, count);
-+    value
++    assert_eq!(value, expected, "{source}");
++    assert_eq!(runtime.assertions_run() - before, assertions, "{source}");
 +}
 +
-+fn number_bits(value: Value) -> u64 {
-+    let Value::Number(number) = value else {
-+        panic!("expected a numeric result, got {value:?}");
-+    };
-+    number.to_bits()
++fn numbers(values: &[i32]) -> Value {
++    Value::List(values.iter().copied().map(Value::number).collect())
 +}
 +
-+#[test]
-+fn sin_alias_shares_native_bits_intrinsic_conversion_and_undefined_gates() {
-+    for input in [
-+        -0.0,
-+        0.0,
-+        -0.5,
-+        0.5,
-+        std::f64::consts::PI,
-+        f64::from_bits(std::f64::consts::PI.to_bits() - 1),
-+        f64::from_bits(std::f64::consts::PI.to_bits() + 1),
-+        f64::from_bits(1),
-+        -f64::from_bits(1),
-+        f64::from_bits(0x000f_ffff_ffff_ffff),
-+        f64::MIN_POSITIVE,
-+        1e20,
-+        f64::MAX,
-+        -f64::MAX,
-+        f64::INFINITY,
-+        f64::NEG_INFINITY,
-+        f64::NAN,
-+        f64::from_bits(0xfff8_0000_0000_0123),
-+        f64::from_bits(0x7ff0_0000_0000_0123),
-+    ] {
-+        let arguments = [Value::Number(input)];
-+        let original = number_bits(builtins::math("sin", &arguments).unwrap());
-+        let alias = number_bits(builtins::math("Sin", &arguments).unwrap());
-+        assert_eq!(alias, original);
-+        assert_eq!(alias, input.sin().to_bits());
-+        println!(
-+            "{}",
-+            serde_json::json!({
-+                "kind": "sin_alias_native_bits",
-+                "input_bits": input.to_bits(),
-+                "sin_bits": original,
-+                "Sin_bits": alias,
-+            })
-+        );
-+    }
-+    for zero in [-0.0_f64, 0.0] {
-+        assert_eq!(
-+            number_bits(builtins::math("Sin", &[Value::Number(zero)]).unwrap()),
-+            zero.to_bits()
-+        );
-+    }
-+    for value in [
-+        Value::Null,
-+        Value::Bool(false),
-+        Value::Bool(true),
-+        Value::string(""),
-+        Value::string(" 0.5 "),
-+        Value::string("invalid"),
-+        Value::List(vec![]),
-+        Value::List(vec![Value::string("-0.5")]),
-+        Value::List(vec![Value::Undefined]),
-+        Value::List(vec![Value::number(1), Value::number(2)]),
-+        Value::Object(ObjectId::named("probe")),
-+        Value::Date(-3),
-+        Runtime::new().run("value -> value").unwrap(),
-+    ] {
-+        let arguments = std::slice::from_ref(&value);
-+        assert_eq!(
-+            number_bits(builtins::math("Sin", arguments).unwrap()),
-+            number_bits(builtins::math("sin", arguments).unwrap())
-+        );
-+        assert_eq!(
-+            number_bits(builtins::math("Sin", &[Value::number(0.5), value]).unwrap()),
-+            0.5_f64.sin().to_bits()
-+        );
-+    }
-+    for name in ["Sin", "sin"] {
-+        assert!(f64::from_bits(number_bits(builtins::math(name, &[]).unwrap())).is_nan());
-+        for arguments in [
-+            vec![Value::Undefined],
-+            vec![Value::number(0), Value::Undefined],
-+            vec![Value::string("invalid"), Value::Null, Value::Undefined],
-+        ] {
-+            assert_eq!(builtins::math(name, &arguments).unwrap(), Value::Undefined);
-+        }
-+    }
++fn failures(runtime: &mut Runtime) -> Vec<(Value, Value)> {
++    runtime
++        .take_assertions()
++        .into_iter()
++        .map(|failure| (failure.actual, failure.expected))
++        .collect()
 +}
 +
 +#[test]
-+fn sin_alias_preserves_eager_ordered_arguments_and_strict_errors() {
-+    for method in ["Sin", "sin"] {
-+        let mut runtime = Runtime::new();
-+        checked(
-+            &mut runtime,
-+            &format!(
-+                r#"
-+class Log
-+log = Log()
-+log.order = 0
-+result = Math.{method}(log.order = 1, log.order = log.order.value * 10 + 2, log.order = log.order.value * 10 + 3)
-+assert([result, log.order], [Math.sin(1), 123])
-+deferred = Math.{method}(log.input, log.order = 7)
-+assert([deferred, log.order], [null, 7])
-+log.input = 1
-+assert([deferred, log.order], [Math.sin(1), 7])
-+gated = Math.{method}(0, log.absent, log.order = 9)
-+assert([gated, log.order], [null, 9])
-+try:
-+    Math.{method}(log.absent, missing, log.order = 99)
-+catch error:
-+    assert(error, ReferenceError("missing is not defined"))
-+try:
-+    Math.{method}(log.absent, Math.random(), missing)
-+catch error:
-+    assert(error, TypeError("Math.random is not supported"))
-+try:
-+    Math.{method}(log.absent, missing, Math.random())
-+catch error:
-+    assert(error, ReferenceError("missing is not defined"))
-+try:
-+    Math.{method}(log.order = 8, missing, log.order = 99)
-+catch error:
-+    assert(error, R
++fn clone_preserves_live_model_and_separates_continuations() {
++    let mut original = Runtime::new();
++    checked(
++        &mut original,
++        r#"
++seed = 2
++def adjust(value) => value * 3
++class Gauge(level):
++    this.level = level
++    def reading() => this.computed
++$Gauge.computed = adjust($Gauge.level) + seed
++gauge = Gauge(4)
++computed = gauge.computed
++members = Gauge.length
++seed = 3
++assert(seed@first, 2)
++assert(seed@last, 3)
++assert(gauge.computed, 15)
++assert(computed, 15)
++assert(gauge.reading(), 15)
++assert(members, 1)
++[seed, gauge.computed, computed, members]
++"#,
++        numbers(&[3, 15, 15, 1]),
++    );
++    let mut branch = original.clone();
++    assert_eq!(branch.assertions_run(), 6);
++    assert_eq!(original.assertions_run(), 6);
++    checked(
++        &mut branch,
++        r#"
++seed = 10
++gauge.level = 5
++second = Gauge(1)
++assert(seed@first, 2)
++assert(seed@previous, 3)
++assert(gauge.level@first, 4)
++assert(gauge.level@last, 5)
++assert(gauge.computed, 25)
++assert(computed, 25)
++assert(gauge.reading(), 25)
++assert(members, 2)
++assert(second.computed, 13)
++[seed, gauge.computed, computed, members, second.computed]
++"#,
++        numbers(&[10, 25, 25, 2, 13]),
++    );
++    checked(
++        &mut original,
++        r#"
++seed = 1
++gauge.level = 2
++assert(seed@previous, 3)
++assert(gauge.level@first, 4)
++assert(gauge.computed, 7)
++assert(computed, 7)
++assert(gauge.reading(), 7)
++assert(members, 1)
++[seed, gauge.computed, computed, members]
++"#,
++        numbers(&[1, 7, 7, 1]),
++    );
++    let gauge = ObjectId::named("gauge");
++    assert_eq!(
++        original.state.variable("gauge"),
++        Some(&Value::Object(gauge.clone()))
++    );
++    assert_eq!(
++        branch.state.variable("gauge"),
++        Some(&Value::Object(gauge.clone()))
++    );
++    assert_eq!(
++        original.state.property(&gauge, "level"),
++        Some(&Value::number(2))
++    );
++    assert_eq!(
++        branch.state.property(&gauge, "level"),
++        Some(&Value::number(5))
++    );
++    checked(
++        &mut branch,
++        r#"
++def adjust(value) => value * 5
++$Gauge.computed = adjust($Gauge.level) + seed + 1
++class Gauge(level):
++    this.level = level * 2
++    def reading() => this.computed + 100
++third = Gauge(2)
++assert(gauge.computed, 36)
++assert(computed, 36)
++assert(gauge.reading(), 136)
++assert(second.computed, 16)
++assert(third.level, 4)
++assert(third.computed, 31)
++assert(third.reading(), 131)
++assert(members, 3)
++[gauge.computed, computed, third.computed, members]
++"#,
++        numbers(&[36, 36, 31, 3]),
++    );
++    checked(
++        &mut original,
++        r#"
++other = Gauge(2)
++assert(adjust(2), 6)
++assert(gauge.computed, 7)
++assert(computed, 7)
++assert(gauge.reading(), 7)
++assert(other.level, 2)
++assert(other.computed, 7)
++assert(other.reading(), 7)
++assert(members, 2)
++[gauge.computed, computed, other.computed, members]
++"#,
++        numbers(&[7, 7, 7, 2]),
++    );
++    checked(
++        &mut branch,
++        "assert(members, 3); assert(gauge.reading(), 136); [members, computed]",
++        numbers(&[3, 36]),
++    );
++}
++
++#[test]
++fn clone_keeps_pending_dependencies_deletion_recovery_and_transaction_rollback() {
++    let mut original = Runtime::new();
++    checked(
++        &mut original,
++        r#"
++base = 3
++double = base * 2
++class Item(amount):
++    this.amount = amount
++$Item.total = $Item.amount + base
++item = Item(4)
++count = Item.length
++later = item.optional + base
++assert(double, 6)
++assert(item.total, 7)
++assert(count, 1)
++assert(later, null)
++[double, item.total, count]
++"#,
++        numbers(&[6, 7, 1]),
++    );
++    let mut branch = original.clone();
++    checked(
++        &mut branch,
++        r#"
++item.optional = 5
++assert(later, 8)
++delete base
++assert(double, null)
++assert(item.total, null)
++assert(later, null)
++[double, item.total, later, count
 ```
 
 #### Recent Merged Pull Requests:
@@ -2304,23 +2354,36 @@ Independent report: b96e728888
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 165 C# Sine Method Alias
+## X. NUC 166 Cloneable Runtime State
 
 **RULE**:
-When implementing operations in `dataset/nucleoid.synth.165.jsonl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72c5fcbb`: NUC 165 C# Sine Method Alias. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d4909a3`: NUC 166 Cloneable Runtime State. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `dataset/nucleoid.synth.165.jsonl`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-{"id":"synth-165-0001","description":"Nucleoid keeps sine samples live with the optional C# method spelling","code":"angles = [0, Math.PI / 2, -Math.PI / 2]\nwaves = angles.map(angle -> Math.Sin(angle))\nassert(waves, [0, 1, -1])\nassert(waves, angles.map(angle -> Math.sin(angle)))\nangles.push(0)\nassert(waves, [0, 1, -1, 0])\nwaves.sum()","return":"0"}
-{"id":"synth-165-0002","description":"Nucleoid derives independent sine readings and recovers deleted angle inputs","code":"class Reading(angle):\n    this.angle = angle\n$Reading.wave = Math.Sin($Reading.angle)\nfirst = Reading(0)\nsecond = Reading(Math.PI / 2)\nassert([first.wave, second.wave], [0, 1])\nfirst.angle = -Math.PI / 2\nassert([first.wave, second.wave], [-1, 1])\ndelete first.angle\nassert([first.wave, second.wave], [null, 1])\nfirst.angle = 0\nassert([first.wave, second.wave], [0, 1])\n[first.wave, second.wave]","return":"[0,1]"}
-{"id":"synth-165-0003","description":"Nucleoid retains sine coercion signed zero and nonfinite behavior with Sin","code":"assert([Math.Sin(\" 0 \"), Math.Sin([]), Math.Sin(null)], [0, 0, 0])\nassert(1 / Math.Sin(-0), Number.NEGATIVE_INFINITY)\nassert(Number.isNaN(Math.Sin()), true)\nassert(Nu
+## Rust library embedding
+
+- A library caller can copy a populated `nucleoid::Runtime` with
+  `let mut branch = runtime.clone();` and continue either runtime with `run`.
+  Rust's standard `clone_from` also supports replacing an existing destination.
+- Each copy retains the model, live dependencies, histories, functions,
+  class rules, objects and private execution bookkeeping. Cloning runs no
+  program or rule and preserves assertion failures and their executed count.
+- Mutable state is independent: changing, deleting, clearing or draining
+  diagnostics in one runtime does not change the other. Immutable function
+  syntax may be shared, and existing object IDs remain local to each copy.
+- This is a Rust library API, not new Nucleoid syntax. See
+  [NUC 166](docs/nuc-0166.md) and the
+  [normative contract](nucleoid.spec.md#runtime-cloning) for the complete copy
+  semantics and unchanged runtime limits, including run-time value nesting.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2330,7 +2393,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72c5fcbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d4909a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -14179,3 +14179,7 @@
 | `CYCLE-20261128-7U7F` | `2026-11-28T23:18:58.731Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11170` | Yes (`4d74b71c...`) |
 | `CYCLE-20261128-809W` | `2026-11-28T23:19:06.596Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11171` | Yes (`7f392044...`) |
 | `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T23:19:39.364Z` | `starrocks-starrocks` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-353E0308` [Domain H] | Yes (`4cb71388...`) |
+| `CYCLE-20261128-JYWK` | `2026-11-28T23:28:24.692Z` | `briaai/Fibo-2.0-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md` | Yes (`a7d69c86...`) |
+| `CYCLE-20261128-K5NU` | `2026-11-28T23:28:33.450Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md` | Yes (`26c7e8cf...`) |
+| `CYCLE-20261128-KBEX` | `2026-11-28T23:28:40.905Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`084f1f6e...`) |
+| `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T23:29:16.170Z` | `skyhook-io-radar` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-63F13C7F` [Domain H] | Yes (`338b932f...`) |

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-QQZ5",
-    "timestamp": "2026-11-27T02:18:18.257Z",
-    "repository": "react/metro",
-    "learningId": "learn-github-react-metro",
-    "contentHash": "36fe242bd778f2e3e518ceb7bea6fec4ee7baf9e3585e6701608d6dd6e0dc189",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-1UVI",
-    "timestamp": "2026-11-27T02:26:56.526Z",
-    "repository": "zai-org/GLM-5.3",
-    "learningId": "learn-huggingface-zai-org-glm-5-3",
-    "contentHash": "0cfd6450a865607bc463c0850532545bf7b725c7fc32cc83a08814503154baa6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-JLFI",
-    "timestamp": "2026-11-27T02:40:44.094Z",
-    "repository": "mudler/locate-anything.cpp-gguf",
-    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-    "contentHash": "af6b8df8cecf38b4845d73442628efbe9a73e1e71d27f45333d91ae263dea467",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-JXQ1",
     "timestamp": "2026-11-27T02:41:00.025Z",
     "repository": "gluesql/gluesql",
@@ -7492,6 +7447,51 @@
     "contentHash": "7f392044f74a4e71565eccbdd8d62225b12ae83688a981239ee28a40588e0053",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-JYWK",
+    "timestamp": "2026-11-28T23:28:24.692Z",
+    "repository": "briaai/Fibo-2.0-dev",
+    "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
+    "contentHash": "a7d69c86c38e7785128b74a2510b8066344b8c58b8f08ca03f51cd0b67d27265",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-K5NU",
+    "timestamp": "2026-11-28T23:28:33.450Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "26c7e8cfa4ed90587eec5322ea84669acec4585792c566f19ef2b08b94833396",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-KBEX",
+    "timestamp": "2026-11-28T23:28:40.905Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "084f1f6e4cbcda9f548ddb256d6b51a3d4aefe66a401fb71610222dd8ecf68a5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

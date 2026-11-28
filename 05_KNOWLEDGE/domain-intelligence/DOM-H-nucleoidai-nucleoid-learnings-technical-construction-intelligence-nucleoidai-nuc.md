@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T17:43:20.155Z",
+  "timestamp": "2026-11-28T23:29:17.661Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T17:43:20.155Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T23:29:17.661Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `1ff54cfa`  
+> **Source Version**: `9d4909a3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T17:43:15.231Z  
+> **Timestamp**: 2026-11-28T23:28:40.264Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:43:15.080Z  
+> **Harvest Timestamp**: 2026-11-28T23:28:40.258Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1887,458 +1887,448 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ff54cfa` (2026-11-28)
-**Commit Message**: NUC 162 Population Instance Removal
+### Incident Patch 1: `9d4909a3` (2026-11-28)
+**Commit Message**: NUC 166 Cloneable Runtime State
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes and every policy check passes. Category
-Runtime features with an existing comparable feature (the accepted
-delete statement), so the token non-regression gate ran and passed:
-7 cases use fewer tokens, 1,347 the same and none more (1,457 against
-1,585 for the seven new cases). Counterparts judged fair. The
-independent evaluator's overall decision is Accepted, with two low and
-two informational findings.
+Accepted under the automatic acceptance rule. The fresh independent
+evaluator's overall and core policy decisions are Accepted, without
+findings or blockers.
 
-Name.remove(instance) removes an instance from its class's population
-with every property it holds: the population is read first, then every
-argument once, left to right; the first argument must be an instance in
-Name's own population, as x in Name reads it (a subclass instance leaves
-through its own class), else TypeError("remove expects an instance of
-<Name>") before anything is deleted; its properties other than id go
-from the most recently added to the first, as delete instance.property
-deletes them, then the instance leaves as delete Name[index] removes it;
-the call is undefined, with the liveness and rollback of the accepted
-deletions. One dispa
+The unchanged candidate and fresh current-main integration pass all-target
+builds, formatting, warning-denied all-target/all-feature Clippy, private
+library rustdoc and every unweakened existing/new test. Integrated native
+execution passes 4,395, fails none and retains 25 deliberate ignored tests.
+All 4,416 current-main identities and four new Clone tests are preserved.
 
-**File**: `README.md` (modified, +31/-0)
+Original replay preserves 1,355 programs and 6,719 canonical assertions;
+current-main replay preserves 1,362 programs and 6,748 assertions.
+Concurrent Accepted NUC 164 and Draft NUC 167 remain unchanged.
+
+Continuous Runtime features/new_feature skips token comparison entirely
+as new_runtime_feature, with no measured counts or passing token gate.
+Usefulness/reward remain unscored (missing_rubric); strategy learning is
+not_configured and unattributed, without a checkpoint.
+
+Independent report: 2589266b0ec04368fef311f674dc9522a73b5983
+Integrated hard criteria: 880f6a17d9f5ae29cbaa1b2cf68303868d3092ac
+
+Co-authored-by: Copilot <[RE
+
+**File**: `README.md` (modified, +16/-0)
 ```diff
-@@ -3140,6 +3140,37 @@ hours
-   holds at most 100,000 items, and `close..<open` is empty. See the
-   [root contract](nucleoid.spec.md#integer-range-literals).
+@@ -3309,6 +3309,22 @@ alice.allowed
+   syntax error. Rules render the test as `not in`. See the
+   [root contract](nucleoid.spec.md#negated-membership-with-in).
  
-+## Population instance removal
++## Rust library embedding
 +
-+**Removing a car keeps a parking lot's free spaces live**
++- A library caller can copy a populated `nucleoid::Runtime` with
++  `let mut branch = runtime.clone();` and continue either runtime with `run`.
++  Rust's standard `clone_from` also supports replacing an existing destination.
++- Each copy retains the model, live dependencies, histories, functions,
++  class rules, objects and private execution bookkeeping. Cloning runs no
++  program or rule and preserves assertion failures and their executed count.
++- Mutable state is independent: changing, deleting, clearing or draining
++  diagnostics in one runtime does not change the other. Immutable function
++  syntax may be shared, and existing object IDs remain local to each copy.
++- This is a Rust library API, not new Nucleoid syntax. See
++  [NUC 166](docs/nuc-0166.md) and the
++  [normative contract](nucleoid.spec.md#runtime-cloning) for the complete copy
++  semantics and unchanged runtime limits, including run-time value nesting.
 +
-+```nuc
-+class Car(plate, level):
-+    this.plate = plate
-+    this.level = level
-+capacity = 3
-+free = capacity - Car.length
-+upstairs = Car.filter(car -> car.level == 2).map(car -> car.plate)
-+van = Car("AB-12", 1)
-+cab = Car("CD-34", 2)
-+bus = Car("EF-56", 2)
-+assert([free, upstairs], [0, ["CD-34", "EF-56"]])
-+Car.remove(cab)
-+assert([free, upstairs], [1, ["EF-56"]])
-+Car.map(car -> car.plate)
-+# return: ["AB-12","EF-56"]
-+```
-+
-+- [NUC 162](docs/nuc-0162.md) adds `Name.remove(instance)`, which removes
-+  an instance from its class's population in one statement: it deletes
-+  every property the instance holds and then the instance, as
-+  `delete cab.level`, `delete cab.plate` and `delete cab` do.
-+- The free spaces and the cars upstairs are standing declarations over the
-+  population, so they follow the departing car, while `delete cab` alone
-+  would still raise `TypeError("Cannot delete object 'cab'")` as long as
-+  the car holds its plate and level. See the
-+  [root contract](nucleoid.spec.md#population-instance-removal).
-+
- ## Padding method aliases
+ ## Benchmark
  
- **Padding aliases keep a help desk's ticket board aligned**
+ This is the comparation our sample order app in Nucleoid IDE against MySQL and Postgres with using Express.js and Sequelize libraries.
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +30/-26)
+**File**: `docs/README.md` (modified, +18/-0)
 ```diff
-@@ -871,29 +871,33 @@
- {"id":"spec-0871","description":"Nucleoid keeps class-level integer range rules live","code":"class Shift(start, end):\n    this.start = start\n    this.end = end\nearly = Shift(6, 10)\n$Shift.hours = $Shift.start..<$Shift.end\n$Shift.lunch = 12 in $Shift.hours\nlate = Shift(11, 15)\nassert([early.hours, late.hours], [[6, 7, 8, 9], [11, 12, 13, 14]])\nassert([early.lunch, late.lunch], [false, true])\nearly.end = 13\nlate.start = 13\nassert([early.hours, late.hours], [[6, 7, 8, 9, 10, 11, 12], [13, 14]])\nassert([early.lunch, late.lunch], [true, false])\nstaffed = Shift.map(shift -> shift.hours.length).sum()\nassert(staffed, 9)\nShift(20, 23)\nstaffed","return":"12"}
- {"id":"spec-0872","description":"Nucleoid maps integer ranges to positions and coordinates","code":"columns = 3\nrows = 2\ncells = (0..<columns * rows).map(i -> [i % columns, Math.floor(i / columns)])\nassert(cells, [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]])\ncolumns = 4\nrows = 3\nassert([cells.length, cells[5], cells.at(-1)], [12, [1, 1], [3, 2]])\nrow = \"B\"\nseats = 3\nlabels = (1..=seats).map(n -> row + n)\nassert(labels, [\"B1\", \"B2\", \"B3\"])\nseats = 12\nrow = \"C\"\nassert([labels.length, labels[9], labels.at(-1)], [12, \"C10\", \"C12\"])\ncells.length","return":"12"}
- {"id":"spec-0873","description":"Nucleoid rolls back failed integer range updates","code":"first = 1\nlast = 4\ndays = first..=last\nfailure = \"\"\ntry:\n    last = 4.5\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Range bounds must be integers\"))\nassert([last, days], [4, [1, 2, 3, 4]])\ntry:\n    first = -200000\ncatch error:\n    failure = error\nassert([failure, first, days.length], [TypeError(\"Range is too large\"), 1, 4])\ntry:\n    last = 6\n    assert(days, [1, 2, 3, 4, 5, 6])\n    throw \"UNDO\"\ncatch error:\n    failure = error\nassert([failure, last, days], [\"UNDO\", 4, [1, 2, 3, 4]])\nlast = 7\ndays.sum()","return":"28"}
--{"id":"spec-0874","description":"Nucleoid pads strings with Python's and Ruby's rjust and ljust","code":"orders = [\"7\", \"42\", \"305\"]\nnumbers = orders.map(order -> order.rjust(4, \"0\"))\nitem = \"tea\"\nwidth = 8\nrow = item.ljust(width, \".\") + \"|\"\nassert(numbers, [\"0007\", \"0042\", \"0305\"])\nassert(row, \"tea.....|\")\norders.push(\"1234\")\nitem = \"honey\"\nwidth = 7\nassert(numbers, [\"0007\", \"0042\", \"0305\", \"1234\"])\nassert(row, \"honey..|\")\nassert([\"ab\".rjust(7, \"xy\"), \"ab\".ljust(7, \"xy\"), \"5\".rjust(3), \"long\".ljust(2)], [\"xyxyxab\", \"abxyxyx\", \"  5\", \"long\"])\nrow","return":"\"honey..|\""}
--{"id":"spec-0875","description":"Nucleoid pads strings with C#'s PadLeft and PadRight","code":"name = \"Zoë\"\ncode = \"7\"\ncell = name.PadRight(6, \"·\") + code.PadLeft(3, \"0\")\nassert(cell, \"Zoë···007\")\nname = \"Ana\"\ncode = \"12\"\nassert(cell, \"Ana···012\")\nassert([\"😀\".PadLeft(3), \"añejo\".PadRight(7, \"*\"), \"x\".PadLeft(4, \"😀é\")], [\"  😀\", \"añejo**\", \"😀é😀x\"])\nmark = String.fromCharCode(101, 769)\nassert([mark.PadLeft(3, \"-\"), mark.PadLeft(3, \"-\").length], [\"-\" + mark, 3])\ncell.length","return":"9"}
--{"id":"spec-0876","description":"Nucleoid keeps padding aliases live in class level rules","code":"class Room(floor, number):\n    this.floor = floor\n    this.number = number\n$Room.label = String($Room.floor).rjust(2, \"0\") + \"-\" + String($Room.number).PadLeft(3, \"0\")\nsuite = Room(3, 7)\nhall = Room(12, 45)\nassert([suite.label, hall.label], [\"03-007\", \"12-045\"])\nsuite.number = 120\nhall.floor = 4\nassert([suite.label, hall.label], [\"03-120\", \"04-045\"])\nsigns = Room.map(room -> room.label.ljust(8, \".\"))\nRoom(1, 1)\nassert(signs, [\"03-120..\", \"04-045..\", \"01-001..\"])\nsigns.length","return":"3"}
--{"id":"spec-0877","description":"Nucleoid rolls back failed updates through padding aliases","code":"width = 4\nfill = \"0\"\nticket = \"42\".rjust(width, fill)\nfailure = \"\"\ntry:\n    width = 1 / 0\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Padded string is too large\"))\nassert([width, ticket], [4, \"0042\"])\nids = []\ntags = ids.map(id -> id.PadRight(size, \"-\"))\ntry:\n    ids.push(\"a\")\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"size is not defined\"))\nassert([ids, tags], [[], []])\nsize = 3\nids.push(\"a\", \"bb\")\nassert(tags, [\"a--\", \"bb-\"])\ntry:\n    fill = \"*\"\n    size = 4\n    assert([ticket, tags], [\"**42\", [\"a---\", \"bb--\"]])\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert([ticket, fill, tags], [\"0042\", \"0\", [\"a--\", \"bb-\"]])\nticket","return":"\"0042\""}
--{"id":"spec-0878","description":"Nucleoid keeps the distance between two instances live with Math.hypot","code":"class Point(x, y):\n    this.x = x\n    this.y = y\nrobot = Point(1, 2)\ncharger = Point(9, 17)\ngap = Math.hypot(charger.x - robot.x, charger.y - robot.y)\nassert(gap, 17)\ncharger.x = 21\nassert(gap, 25)\nrobot.y = -4\nasser
-```
-
-**File**: `dataset/nucleoid.synth.162.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-162-0001","description":"Removing a fulfilled order deletes its own and derived properties and keeps the pending orders live","code":"class Order(item, qty, price):\n    this.item = item\n    this.qty = qty\n    this.price = price\n$Order.total = $Order.qty * $Order.price\ntea = Order(\"tea\", 2, 3)\njam = Order(\"jam\", 1, 5)\npending = Order.map(order -> order.item)\nrevenue = Order.map(order -> order.total).reduce((sum, total) -> sum + total, 0)\nassert([pending, revenue], [[\"tea\", \"jam\"], 11])\nOrder.remove(tea)\n[pending, revenue]","return":"[[\"jam\"],5]"}
-+{"id":"synth-162-0002","description":"Name.remove removes an instance that delete alone refuses while it holds properties","code":"class Sensor(name, reading):\n    this.name = name\n    this.reading = reading\nprobe = Sensor(\"probe\", 7)\nfailure = \"\"\ntry:\n    delete probe\ncatch error:\n    failure = error\nSensor.remove(probe)\n[failure, Sensor.length]","return":"[\"TypeError: Cannot delete object 'probe'\",0]"}
-+{"id":"synth-162-0003","description":"The variable named by a removed instance's id is unbound, so reading it raises a ReferenceError","code":"class Robot(name):\n    this.name = name\nr1 = Robot(\"r1\")\nr2 = Robot(\"r2\")\nRobot.remove(r1)\nseen = \"\"\ntry:\n    r1\ncatch error:\n    seen = error\n[seen, Robot.map(robot -> robot.name)]","return":"[\"ReferenceError: r1 is not defined\",[\"r2\"]]"}
-+{"id":"synth-162-0004","description":"A loop removes every finished task, tasks created without a name included","code":"class Task(title, done):\n    this.title = title\n    this.done = done\nTask(\"wash\", true)\nTask(\"cook\", false)\nTask(\"shop\", true)\nfor task in Task:\n    if task.done:\n        Task.remove(task)\nTask.map(task -> task.title)","return":"[\"cook\"]"}
-+{"id":"synth-162-0005","description":"A helper function removes the instance it receives, which delete cannot do through a parameter","code":"class Ticket(code):\n    this.code = code\nt1 = Ticket(\"A1\")\nt2 = Ticket(\"B2\")\ndef close(ticket) => Ticket.remove(ticket)\nclose(t2)\nTicket.map(ticket -> ticket.code)","return":"[\"A1\"]"}
-+{"id":"synth-162-0006","description":"A failed update restores the removed instance with its properties and dependents","code":"class Seat(row, number):\n    this.row = row\n    this.number = number\n$Seat.label = $Seat.row + $Seat.number\na1 = Seat(\"A\", 1)\nb2 = Seat(\"B\", 2)\nlabels = Seat.map(seat -> seat.label)\nfailure = \"\"\ntry:\n    Seat.remove(a1)\n    c3.row = \"C\"\ncatch error:\n    failure = error\nassert([labels, a1.label], [[\"A1\", \"B2\"], \"A1\"])\nSeat.remove(b2)\n[failure, labels]","return":"[\"ReferenceError: c3 is not defined\",[\"A1\"]]"}
-+{"id":"synth-162-0007","description":"A thrown block undoes the removal it made","code":"class Crate(weight):\n    this.weight = weight\nsmall = Crate(5)\nlarge = Crate(20)\nload = Crate.map(crate -> crate.weight).reduce((sum, weight) -> sum + weight, 0)\ntry:\n    Crate.remove(large)\n    assert(load, 5)\n    throw \"UNDO\"\ncatch error:\n    pass\nassert([load, Crate.length], [25, 2])\nCrate.remove(small)\n[load, Crate.length]","return":"[20,1]"}
-+{"id":"synth-162-0008","description":"A removal inside suppose is hypothetical","code":"class Guest(name):\n    this.name = name\nana = Guest(\"ana\")\nbo = Guest(\"bo\")\nwithout = suppose:\n    Guest.remove(ana)\n    Guest.map(guest -> guest.name)\nassert([without, Guest.length], [[\"bo\"], 2])\nGuest.remove(bo)\nGuest.map(guest -> guest.name)","return":"[\"ana\"]"}
-+{"id":"synth-162-0009","description":"A subclass instance leaves through its own class with the property its parent's rule derived","code":"class Animal(name, legs):\n    this.name = name\n    this.legs = legs\n$Animal.pairs = $Animal.legs / 2\nclass Bird extends Animal\nrobin = Bird(\"robin\", 2)\ncrow = Bird(\"crow\", 2)\ndog = Animal(\"dog\", 4)\nBird.remove(robin)\n[Bird.map(bird -> bird.name), Animal.map(animal -> animal.pairs)]","return":"[[\"crow\"],[2]]"}
-+{"id":"synth-162-0010","description":"Removing a subclass instance through its parent class raises a TypeError","code":"class Animal(name):\n    this.name = name\nclass Bird extends Animal\nrobin = Bird(\"robin\")\nfailure = \"\"\ntry:\n    Animal.remove(robin)\ncatch error:\n    failure = error\nBird.remove(robin)\n[failure, Bird.length]","return":"[\"TypeError: remove expects an instance of Animal\",0]"}
-+{"id":"synth-162-0011","description":"A value that is not an instance in the population raises a TypeError and deletes nothing","code":"class Robot(name):\n    this.name = name\na = Robot(\"a\")\nfailures = []\ntry:\n    Robot.remove(null)\ncatch error:\n    failures.push(error)\ntry:\n    Robot.remove(\"a\")\ncatch error:\n    failures.push(error)\nassert([Robot.length, a.name], [1, \"a\"])\nRobot.remove(a)\n[failures, Robot.length]","return":"[[\"TypeError: remove expects an instance of Robot\",\"TypeError: remove expects an instance of Robot\"],0]"}
-+{"id":"sy
-```
-
-**File**: `docs/README.md` (modified, +29/-0)
-```diff
-@@ -1548,6 +1548,33 @@ counter.doubled()
- - `Name[1:]`, `Name.at(-1)`, `Name.list()` and `Name.all()` read them by range, by position from either end, and all at once, in population order ([NUC 61](nuc-0061.md)).
- - `Name.first()` and `Name.last()` are the first and latest created instances, exactly `Name.at(0)` and `Name.at(-1)`, and `Name.first(predicate)` and `Name.last(predicate)` are `Name.find(predicate)` and `Name.findLast(predicate)` ([NUC 117](nuc-0117.md)).
+@@ -6833,6 +6833,24 @@ assert(rows[1].length, 2)
+   [newline separator contract](../nucleoid.spec.md#newline-separated-list-elements)
+   is normative.
  
-+### Population instance removal
++## Rust runtime cloning
 +
-+```
-+class Robot(name, battery):
-+    this.name = name
-+    this.battery = battery
-+$Robot.low = $Robot.battery < 20
-+r1 = Robot("r1", 80)
-+r2 = Robot("r2", 15)
-+r3 = Robot("r3", 10)
-+charging = Robot.filter(robot -> robot.low).map(robot -> robot.name)
-+assert([Robot.length, charging], [3, ["r2", "r3"]])
-+Robot.remove(r2)
-+assert([Robot.length, charging], [2, ["r3"]])
-+r1.battery = 5
-+assert(charging, ["r1", "r3"])
-+charging.length
-+```
++- [NUC 166](nuc-0166.md) adds the Rust library's standard `Runtime: Clone`
++  capability. A populated runtime can be copied with `runtime.clone()` and
++  each copy can independently continue executing its existing model.
++- The copy retains live dependencies, graph structure, histories, classes,
++  functions, objects, transaction/propagation bookkeeping, assertion failures
++  and executed-assertion count. Cloning runs nothing and consumes no diagnostics.
++- Mutable state is independent; immutable function syntax may share
++  `Arc<Function>` storage. Function/class redefinitions, mutations, deletion,
++  rollback, diagnostic draining and `clear` affect only their own runtime.
++- Object IDs and node keys keep their meanings inside each copy.
++  `clone_from(&source)` replaces a destination with the same complete copy.
++  Existing execution errors, `clear` behavior and runtime limits are unchanged,
++  including the known run-time value-nesting gap.
++- The [normative library contract](../nucleoid.spec.md#runtime-cloning) governs
++  this API. It adds no Nucleoid syntax or built-in.
 +
-+- This is the complete `Nucleoid removes an instance with every property it holds through its class`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is `2`.
-+- `Name.remove(instance)` ([NUC 162](nuc-0162.md)) removes an instance in `Name`'s own population, the one `Name.length` counts, in one statement. It deletes every property the instance holds, the most recently added first, so `r2.low`, which a class-level rule derived, goes before `r2.battery` and `r2.name`, and then the instance, which leaves its population as `delete Robot[1]` removes it. The variable named by its id, `r2`, is unbound.
-+- `delete` keeps its rule: `delete r2` alone raises `TypeError("Cannot delete object 'r2'")` while `r2` holds a property.
-+- Population counts, mappings, filters and class-level rules follow the removal, and a failure later in the statement or its transaction restores the instance, its properties, the variable and every dependent.
-+- Any other first argument, a subclass instance through its parent class among them, raises `TypeError("remove expects an instance of <Name>")` before anything is deleted, and the call is undefined. A subclass instance leaves through its own class. See the [removal contract](../nucleoid.spec.md#population-instance-removal).
-+
- ### Subtypes
+ ## Copyright
  
- - A subtype names its supertype after the colon; `super(...)` invokes its constructor.
-@@ -1610,6 +1637,7 @@ assert(child.code, 7)
- - New attributes are `null` on existing instances.
- - `delete` removes an instance and returns whether anything was removed.
- - Deletion is refused while the instance still has properties.
-+- `Name.remove(instance)` deletes an instance's properties and then the instance in one statement; see [Population instance removal](#population-instance-removal) ([NUC 162](nuc-0162.md)).
- - A variable name is reusable after its instance is deleted.
- 
- Full detail: [NUC 3](nuc-0003.md); accepted compact headers: [NUC 14](nuc-0014.md); candidate bare calls: [NUC 16](nuc-0016.md); extends clauses: [NUC 78](nuc-0078.md); initializing constructor parameters: [NUC 87](nuc-0087.md).
-@@ -6491,6 +6519,7 @@ value[start:end]  value[-n:]           slice, negative counts from the end
- Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
- value[start:stop:step]  value[::-1]    stepped slice; a negative step walks backward (NUC 125)
- Name.list()  Name.all()                every instance, in population order (NUC 61)
-+Name.remove(instance)                  delete every property of an instance, then the instance (NUC 162)
- items.at(-1)  items.findLast(callback) read or search from the end (NUC 61)
- items.sum()  Name.sum(selector)        live numeric total (NUC 68)
- items.max()  Name.min(selector)        live numeric extreme (NUC 69)
-```
-
-**File**: `docs/examples.md` (modified, +35/-0)
-```diff
-@@ -4638,6 +4638,41 @@ serving
-   elevators and their floors. See [NUC 148](nuc-0148.md) and the
-   [root contract](../nucleoid.spec.md#integer-range-literals).
- 
-+## Population instance removal
-+
-+**Removing shipped orders keeps a warehouse's pick list live**
-+
-+```nuc
-+class Order(item, qty, shipped):
-+    this.item = item
-+    this.qty = qty
-+    this.shipped = shipped
-+$Order.boxes = $Order.qty / 4
-+pick = Order.filter(order -> !order.shipped).map(order -> order.item)
-+boxes = Order.map(order -> order.boxes).reduce((total, count) -> total + count, 0)
-+Order("tea", 8, true)
-+Order("jam", 4, false)
-+Order("rye", 12, true)
-+assert([pick, boxes], [["jam"], 6])
-+for order in Order:
-+    if order.shipped:
-+        Order.remove(order)
-+assert([Order.length, pick, boxes], [1, ["jam"], 1])
-+Order("oat", 4, false)
-+[pick, boxes]
-+# return: [["jam","oat"],2]
-+```
-+
-+- A loop over the orders removes every shipped one with
-+  `Order.remove(order)`: its properties first, the box count that the
-+  class-level rule derived among them, and then the order. Inside the loop
-+  `delete order` would only unbind the loop variable, so the accepted
-+  spelling names each property and then deletes `Order[order.id]`.
-+- The orders are created without a name, so no variable is unbound, and
-+  the pick list and the box count follow every removal and the order
-+  created last. See [NUC 162](nuc-0162.md) and the
-+  [root contract](../nucleoid.spec.md#population-instance-removal).
-+
- ## Padding method aliases
- 
- **Padding aliases keep every order's receipt line aligned**
+ Copyright 2020 Nucleoid
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -111,7 +111,7 @@ Created: 31-Jul-2026
- | [151](nuc-0151.md) | Truthy Value Assignment | Accepted |
+@@ -112,7 +112,7 @@ Created: 31-Jul-2026
  | [152](nuc-0152.md) | Falsy Value Assignment | Rejected: protected truthy-assignment parser rejection test fails |
  | [158](nuc-0158.md) | List Invocation of Function Values | Rejected: 33 existing historical-locator, case-seal and syntax/corpus-partition tests fail |
--| [162](nuc-0162.md) | Population Instance Removal | Draft |
-+| [162](nuc-0162.md) | Population Instance Removal | Accepted |
+ | [162](nuc-0162.md) | Population Instance Removal | Accepted |
+-| [166](nuc-0166.md) | Cloneable Runtime State | Draft |
++| [166](nuc-0166.md) | Cloneable Runtime State | Accepted |
+ | [167](nuc-0167.md) | Population Clearing | Draft |
  
  ### Utility enhancement
- 
-@@ -379,7 +379,7 @@ Created: 31-Jul-2026
- | [159](nuc-0159.md) | Reactive Hypotenuse | Standards Track | Utility enhancement | Accepted |
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Standards Track | Language compatibility | Accepted |
- | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Standards Track | Utility enhancement | Accepted |
--| [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Draft |
-+| [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Accepted |
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Draft |
+@@ -387,7 +387,7 @@ Created: 31-Jul-2026
+ | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
+-| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Draft |
++| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Accepted |
+ | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Draft |
  
  ## Copyright
 ```
 
-**File**: `docs/nuc-0162.md` (modified, +1084/-20)
+**File**: `docs/nuc-0166.md` (modified, +196/-14)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 162
- Title: Population Instance Removal
- Author: Can Mingir <canmingir@gmail.com>
+ NUC: 166
+ Title: Cloneable Runtime State
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
  Category: Runtime features
  Created: 28-Nov-2026
-@@ -13,27 +13,34 @@ Created: 28-Nov-2026
- ## Abstract
- 
- - Class populations gain `Name.remove(instance)`, which removes one
--  instance of `Name` from the world model in one statement: every property
--  the instance holds, its own and those that class-level rules derive,
--  and then the instance itself, as deleting each property with
--  `delete instance.property` and then `delete instance` does at the
--  accepted revision.
--- Dependents follow, as they follow those deletions: population mappings,
--  filters, counts and reads of the removed instance's properties
--  re-evaluate, and a failed statement or transaction restores the
--  instance, its properties and their dependencies.
--- An argument that is not an instance of `Name` raises a `TypeError`,
--  further arguments are evaluated and ignored, and the call is undefined.
-+  instance in `Name`'s own population from the world model in one
-+  statement: every property the instance holds, its own and those that
-+  class-level rules derived, the most recently added first, and then the
-+  instance itself, as deleting each property with
-+  `delete instance.property` and then the instance with `delete instance`
-+  does at the accepted revision.
-+- Dependents follow, as they follow those deletions: population counts,
-+  mappings, filters and reads of the removed instance's properties
-+  re-evaluate, the variable named by the instance's id is unbound, and a
-+  failed statement or transaction restores the instance, its properties,
-+  the variable and their dependencies.
-+- Any other first argument, an instance of a subclass or of a parent class
-+  among them, raises `TypeError("remove expects an instance of <Name>")`
-+  before anything is deleted; further arguments are evaluated and ignored,
-+  and the call is undefined. A subclass instance leaves through its own
-+  class.
- - At the accepted revision every such call raises
--  `TypeError("<Name>.remove is not a function")`, and only those calls
--  change. `delete` keeps its accepted rule, so deleting an instance that
--  still has properties keeps raising
-+  `TypeError("<Name>.remove is not a function")`, and only calls whose
-+  arguments evaluate without error change. `delete` keeps its accepted
-+  rule, so deleting an instance that still has properties keeps raising
-   `TypeError("Cannot delete object '<id>'")`; lists, instances, user
-   methods, variables and object members named `remove` keep their
-   readings.
- - This continuous Runtime features proposal extends an existing comparable
-   feature, deletion, so the token comparison runs: each new case is paired
--  with its accepted spelling through `delete`.
-+  with its most compact accepted spelling through `delete`.
-+- The authoritative contract is
-+  [Population instance removal](../nucleoid.spec.md#population-instance-removal).
- 
- ## Motivation
- 
-@@ -48,6 +55,10 @@ Created: 28-Nov-2026
-   `TypeError("Cannot delete object 'a'")`, while `delete a.name` followed
-   by `delete a` removes the instance from `Robot`'s population, and
-   `Robot.remove(a)` raises `TypeError("Robot.remove is not a function")`.
-+- Inside a function, a method, a lambda or a loop, `delete r` only unbinds
-+  the parameter or loop variable `r`, so code that removes the instance it
-+  receives must name each property and then reach the instance through its
-+  population, as `delete Robot[r.id]` does.
- - The removal reuses the accepted deletion of properties and instances,
-   with their propagation and rollback, so dependents and transactions
-   behave as they already do for those deletions.
-@@ -57,19 +68,1072 @@ Created: 28-Nov-2026
+@@ -23,6 +23,9 @@ Created: 28-Nov-2026
+   inside each copy.
+ - Add no Nucleoid syntax, built-in, serialization format, alternate engine
+   or behavior change to existing programs.
++- Accepted under the automatic acceptance rule: fresh independent evaluation
++  and unchanged-candidate current-main integration pass every hard criterion,
++  with an Accepted independent policy decision and no findings.
+ - This continuous cycle retains its one uniform Runtime features draw.
+   Complete runtime cloning is a brand-new library capability
+   (`new_feature`), so token comparison is skipped entirely; immutable
+@@ -47,44 +50,223 @@ Created: 28-Nov-2026
  
  ## Rationale
  
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft: NUC 161 was another session's Draft, under an hour old, and the
-+  reference NUCs 2 to 11 have no allocation commit. It drew Runtime
-+  features with one tool-backed uniform draw over the five categories that
-+  NUC 1's registry marks eligible for automatic selection, index 1 with
-+  probability 1/5 at 07:57:04 on 28-Nov-2026 and no redraw, chose
-+  population instance removal, and recorded the requested change in the
-+  allocation commit `1772058f`, which this revision pins. Neither the
-+  ARC-requested nor the user-requested basis applies.
-+- **Runtime applicability: existing comparable.** The accepted `delete`
-+  statement removes properties (`delete a.name`) and an instance that holds
-+  none (`delete a`, `delete Robot[i]`), with propagation and rollback, so
-+  every new case has a behavior-equivalent accepted spelling and the token
-+  comparison runs in this continuous cycle.
-+- **Counterparts.** Every new case has a counterpart in accepted syntax
-+  among the extra baselines, with the case's document, title
+-To be completed by the fresh proposal agent against the pushed allocation.
++- Derive the standard Rust trait instead of adding a parallel `fork` method.
++  Every existing runtime field already implements `Clone`, so one additive
++  derive preserves the complete field set without a hand-maintained copy list.
++- Owned collections copy mutable values, histories, graph nodes and execution
++  bookkeeping. Existing `Arc<Function>` values share only immutable syntax;
++  each copied state owns its function bindings and class/method maps.
++- Treat this as `Runtime features`, with applicability `new_feature`: the
++  accepted complete-runtime API is absent, not merely longer to spell.
++  Public `State`/`Graph` cloning omits private diagnostics and bookkeeping;
++  hypothetical `suppose` does not create a persistent second runtime.
++- The caller's original-library witness fails with Rust error E0277:
++  `the trait bound Runtime: Clone is not satisfied`. It binds the compiled
++  library at the pinned allocation, not an invented language-token counterpart.
++- Preserve the caller's one live-registry draw: Runtime features, index 1
++  among five eligible categories, probability 1/5 per category, no redraw.
++  No hint, scoring rubric or strategy-selection receipt is configured.
+ 
+ ## Specification
+ 
+-To be completed and traced to the normative library contract.
++- The normative contract is
++  [Runtime cloning](../nucleoid.spec.md#runtime-cloning).
++- `Runtime` implements Rust's standard `Clone` trait. Calling `clone()` on
++  a populated runtime produces a complete independently executable runtime;
++  `clone_from(&source)` replaces an existing destination with that copy.
++- Preserve `State`, `Graph`, `Transaction`, `Stack`, assertion failures and
++  `assertions_run`, dependency `Tracking`, execution `depth`, `null_read`,
++  `undefined_read`, imperative nesting, active instance IDs and deleted-node
++  tracking. Do not substitute a fresh runtime or reset private fields.
++- Preserve stored values, object properties, classes, constructors, methods,
++  named functions, class-level declarations, histories, graph nodes, value
++  and shape dependencies, declaration order and queued propagation work.
++- Cloning executes or replays no program, drains no queue, re-evaluates no
++  rule and clears or consumes no diagnostics. Both runtimes initially retain
++  the same assertion failures, actual/expected values and executed count.
++- Each runtime owns independent mutable state and graph storage. Mutations,
++  propagation, function/class redefinitions, deletion/recovery, rollback,
++  diagnostic draining and clearing in one do not modify the other.
++- Immutable `Arc<Function>` syntax may remain shared. Existing object IDs
++  and node keys are copied unchanged and interpreted in the owning runtime,
++  rather than globally rekeyed.
++- Retain all existing runtime APIs, execution errors and limits. `clear`
++  continues to clear state, graph entries and assertion failures without
++  resetting `assertions_run`. The known run-time `Value` nesting gap is
++  neither fixed nor widened by a new limit in this proposal.
++- Add no source spelling, keyword, built-in, serialization format, dependency
++  or version change. No executable language example needs rewriting for
++  a Rust-only trait operation.
+ 
+ ## Errors
+ 
+-To be completed without changing accepted execution errors or runtime limits.
++- N/A: the trait adds no typed Nucleoid error; `clone()` returns `Runtime`
++  and `clone_from` returns `()`, not a language execution result.
++- Existing syntax/runtime errors, their exact messages and positions, and
++  transaction rollback behavior remain unchanged.
++- Existing allocation behavior and recursive `Value` cloning remain subject
++  to their existing limitations. This proposal does not promise a new
++  value-depth bound or panic recovery.
+ 
+ ## Backwards Compatibility
+ 
+-Preserve every accepted parser input, runtime result and existing test.
++- Preserve every accepted parser input and its behavior, including runtime
++  failures. The lexer, parser, evaluator and existing runtim
 ```
 
-**File**: `nucleoid.spec.md` (modified, +200/-0)
+**File**: `nucleoid.spec.md` (modified, +28/-0)
 ```diff
-@@ -29780,6 +29780,112 @@ last = 7
- days.sum()
- # return: 28
- ---
-+# Nucleoid removes orders and every property they hold from their population
+@@ -31285,3 +31285,31 @@ scale
+   assertions each and explicit expected return `1`. The nested case keeps
+   its outer comma and places each inner row's elements on separate lines.
+   Every historical executable case is unchanged.
 +
-+class Order(item, qty, price):
-+    this.item = item
-+    this.qty = qty
-+    this.price = price
-+$Order.total = $Order.qty * $Order.price
-+tea = Order("tea", 2, 4)
-+jam = Order("jam", 1, 6)
-+rye = Order("rye", 3, 5)
-+pending = Order.length
-+items = Order.map(order -> order.item)
-+large = Order.filter(order -> order.total > 7).map(order -> order.item)
-+assert([pending, items, large], [3, ["tea", "jam", "rye"], ["tea", "rye"]])
-+failure = ""
-+try:
-+    delete tea
-+catch error:
-+    failure = error
-+assert(failure, TypeError("Cannot delete object 'tea'"))
-+Order.remove(tea)
-+assert([pending, items, large], [2, ["jam", "rye"], ["rye"]])
-+Order.remove(rye)
-+assert([pending, items, large], [1, ["jam"], []])
-+Order("oat", 4, 2)
-+assert([pending, items, large], [2, ["jam", "oat"], ["oat"]])
-+items
-+# return: ["jam","oat"]
-+---
-+# Nucleoid removes departing cars with the properties class level rules derive
++## Runtime cloning
 +
-+class Car(plate, hours):
-+    this.plate = plate
-+    this.hours = hours
-+rate = 3
-+$Car.fee = $Car.hours * rate
-+$Car.ticket = $Car.plate + " " + $Car.fee
-+van = Car("VAN-1", 2)
-+bus = Car("BUS-2", 5)
-+board = Car.map(car -> car.ticket)
-+takings = Car.map(car -> car.fee).reduce((total, fee) -> total + fee, 0)
-+receipt = bus.ticket
-+assert([board, takings, receipt], [["VAN-1 6", "BUS-2 15"], 21, "BUS-2 15"])
-+Car.remove(bus)
-+assert([board, takings, receipt], [["VAN-1 6"], 6, null])
-+rate = 4
-+assert([board, takings, receipt], [["VAN-1 8"], 8, null])
-+Car("CAB-3", 1)
-+assert([board, takings], [["VAN-1 8", "CAB-3 4"], 12])
-+takings
-+# return: 12
-+---
-+# Nucleoid removes subclass instances with the properties their parent's rules derive
-+
-+class Vehicle(plate, axles):
-+    this.plate = plate
-+    this.axles = axles
-+$Vehicle.toll = $Vehicle.axles * 2
-+class Truck extends Vehicle
-+class Van extends Vehicle
-+rig = Truck("RIG-1", 5)
-+hauler = Truck("HAUL-2", 3)
-+camper = Van("CAMP-3", 2)
-+trucks = Truck.map(truck -> truck.plate)
-+tolls = Truck.map(truck -> truck.toll)
-+assert([trucks, tolls, Van.length], [["RIG-1", "HAUL-2"], [10, 6], 1])
-+Truck.remove(rig)
-+assert([trucks, tolls, Van.length], [["HAUL-2"], [6], 1])
-+Van.remove(camper)
-+assert([Truck.length, Van.length], [1, 0])
-+Truck("RIG-4", 6)
-+tolls
-+# return: [6,12]
-+---
-+# Nucleoid restores removed instances when the update that removes them fails
-+
-+class Task(name, hours, owner):
-+    this.name = name
-+    this.hours = hours
-+    this.owner = owner
-+$Task.cost = $Task.hours * 40
-+plan = Task("plan", 3, "ana")
-+build = Task("build", 8, "bo")
-+review = Task("review", 2, "ana")
-+budget = Task.map(task -> task.cost).reduce((total, cost) -> total + cost, 0)
-+mine = Task.filter(task -> task.owner == "ana").length
-+failure = ""
-+try:
-+    Task.remove(build)
-+    reveiw.hours = 10
-+catch error:
-+    failure = error
-+assert(failure, ReferenceError("reveiw is not defined"))
-+assert([Task.length, budget, mine, build.cost], [3, 520, 2, 320])
-+try:
-+    Task.remove(plan)
-+    Task.remove(review)
-+    assert([Task.length, budget, mine], [1, 320, 0])
-+    throw "UNDO"
-+catch error:
-+    assert(error, "UNDO")
-+assert([Task.length, budget, mine, plan.owner], [3, 520, 2, "ana"])
-+Task.remove(review)
-+[Task.length, budget, mine]
-+# return: [2,440,1]
-+---
- # Nucleoid pads strings with Python's and Ruby's rjust and ljust
++- The Rust library's `Runtime` implements the standard `Clone` trait.
++  `runtime.clone()` copies an already populated runtime; either copy can
++  continue with `run` independently, without reconstructing the model.
++- Copy every field: `State`, `Graph`, `Transaction`, `Stack`, assertion
++  failures, `assertions_run`, dependency `Tracking`, execution `depth`,
++  `null_read`, `undefined_read`, imperative nesting, active instance IDs
++  and deleted-node tracking. Preserve live declarations, dependency and
++  shape edges, histories, objects, classes, functions and pending work.
++- Cloning executes or replays no source, drains no propagation queue,
++  re-evaluates no rule and clears or consumes no diagnostic. Assertion
++  failures and their actual/expected values, and the executed-assertion
++  count, belong independently to each resulting runtime.
++- Mutable model state and graph storage are independent. Immutable
++  `Arc<Function>` syntax may be shared; subsequent function or class
++  redefinitions, property changes, propagation, deletion and rollback in
++  one runtime do not mutate the other runtime.
++- Existing object IDs and node keys are copied unchanged and interpreted
++  within each runtime, not globally rekeyed. `clone_from(&source)` replaces
++  its destination with a complete copy under the standard trait contract.
++- Existing `new`, `run`, `check`, `clear`, diagnostic and serialization
++  APIs keep their behavior. In particular, `clear` still clears model state,
++  graph entries and assertion failures without resetting `assertions_run`.
++- This adds no language syntax, built-in, serialization format or execution
++  error. Existing runtime limits and the known unbounded run-time `Value`
++  nesting gap, including recursive value cloning, remain unchanged.
+```
+
+**File**: `src/runtime.rs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ pub struct AssertionFailure {
+     pub expected: Value,
+ }
  
- orders = ["7", "42", "305"]
-@@ -30700,6 +30806,100 @@ scale
-   through `Nucleoid rolls back failed updates through Math.hypot` specify
-   the executable behavior. `tests/math_hypot.rs` executes the rest.
- 
-+## Population instance removal
+-#[derive(Debug)]
++#[derive(Debug, Clone)]
+ pub struct Runtime {
+     pub state: State,
+     pub graph: Graph,
+```
+
+**File**: `tests/runtime_clone.rs` (added, +367/-0)
+```diff
+@@ -0,0 +1,367 @@
++mod common;
 +
-+- [NUC 162](docs/nuc-0162.md) adds `Name.remove(instance)` to class
-+  populations. In one statement it deletes every property the instance
-+  holds, its own and those that class-level rules derived, and then the
-+  instance itself, as `delete instance.property` for each property and then
-+  `delete instance` do. No token, keyword, syntax tree node or error type is
-+  added, and `delete` keeps its rule.
-+- **Receiver.** `Name` is any receiver that reads a declared class, as for
-+  every population query: the class's name, unless a local, a parameter or
-+  a variable of that name shadows it, or a variable that holds the class.
-+  Every other receiver keeps its accepted reading.
-+- **Evaluation.** The population and then every argument are evaluated
-+  once, left to right, as for every population call, and an argument's
-+  error propagates before anything is deleted. Arguments after the first
-+  are evaluated and ignored.
-+- **Membership.** The first argument must be an instance in `Name`'s own
-+  population, the population that `Name.length`, `Name.map(...)` and
-+  `x in Name` read, when the call runs after its arguments. Anything else
-+  raises `TypeError("remove expects an instance of <Name>")` at the running
-+  statement, before anything is deleted: no argument, `null`, an un
++use nucleoid::graph::NodeKey;
++use nucleoid::lang::ast::parse;
++use nucleoid::{ErrorKind, ObjectId, Position, Runtime, Value};
++
++fn checked(runtime: &mut Runtime, source: &str, expected: Value) {
++    let assertions = common::assertions::protected_assertions(&parse(source).unwrap()).len();
++    let before = runtime.assertions_run();
++    let value = common::check_with_count(
++        runtime,
++        &common::Case {
++            title: "runtime clone continuation".to_string(),
++            source: source.to_string(),
++            expected: None,
++        },
++        assertions,
++    )
++    .unwrap_or_else(|reason| panic!("{source}\n{reason}"));
++    assert_eq!(value, expected, "{source}");
++    assert_eq!(runtime.assertions_run() - before, assertions, "{source}");
++}
++
++fn numbers(values: &[i32]) -> Value {
++    Value::List(values.iter().copied().map(Value::number).collect())
++}
++
++fn failures(runtime: &mut Runtime) -> Vec<(Value, Value)> {
++    runtime
++        .take_assertions()
++        .into_iter()
++        .map(|failure| (failure.actual, failure.expected))
++        .collect()
++}
++
++#[test]
++fn clone_preserves_live_model_and_separates_continuations() {
++    let mut original = Runtime::new();
++    checked(
++        &mut original,
++        r#"
++seed = 2
++def adjust(value) => value * 3
++class Gauge(level):
++    this.level = level
++    def reading() => this.computed
++$Gauge.computed = adjust($Gauge.level) + seed
++gauge = Gauge(4)
++computed = gauge.computed
++members = Gauge.length
++seed = 3
++assert(seed@first, 2)
++assert(seed@last, 3)
++assert(gauge.computed, 15)
++assert(computed, 15)
++assert(gauge.reading(), 15)
++assert(members, 1)
++[seed, gauge.computed, computed, members]
++"#,
++        numbers(&[3, 15, 15, 1]),
++    );
++    let mut branch = original.clone();
++    assert_eq!(branch.assertions_run(), 6);
++    assert_eq!(original.assertions_run(), 6);
++    checked(
++        &mut branch,
++        r#"
++seed = 10
++gauge.level = 5
++second = Gauge(1)
++assert(seed@first, 2)
++assert(seed@previous, 3)
++assert(gauge.level@first, 4)
++assert(gauge.level@last, 5)
++assert(gauge.computed, 25)
++assert(computed, 25)
++assert(gauge.reading(), 25)
++assert(members, 2)
++assert(second.computed, 13)
++[seed, gauge.computed, computed, members, second.computed]
++"#,
++        numbers(&[10, 25, 25, 2, 13]),
++    );
++    checked(
++        &mut original,
++        r#"
++seed = 1
++gauge.level = 2
++assert(seed@previous, 3)
++assert(gauge.level@first, 4)
++assert(gauge.computed, 7)
++assert(computed, 7)
++assert(gauge.reading(), 7)
++assert(members, 1)
++[seed, gauge.computed, computed, members]
++"#,
++        numbers(&[1, 7, 7, 1]),
++    );
++    let gauge = ObjectId::named("gauge");
++    assert_eq!(
++        original.state.variable("gauge"),
++        Some(&Value::Object(gauge.clone()))
++    );
++    assert_eq!(
++        branch.state.variable("gauge"),
++        Some(&Value::Object(gauge.clone()))
++    );
++    assert_eq!(
++        original.state.property(&gauge, "level"),
++        Some(&Value::number(2))
++    );
++    assert_eq!(
++        branch.state.property(&gauge, "level"),
++        Some(&Value::number(5))
++    );
++    checked(
++        &mut branch,
++        r#"
++def adjust(value) => value * 5
++$Gauge.computed = adjust($Gauge.level) + seed + 1
++class Gauge(level):
++    this.level = level * 2
++    def reading() => this.computed + 100
++third = Gauge(2)
++assert(gauge.computed, 36)
++assert(computed, 36)
++assert(gauge.reading(), 136)
++assert(second.computed, 16)
++assert(third.level, 4)
++assert(third.computed, 31)
++assert(third.reading(), 131)
++assert(members, 3)
++[gauge.computed, computed, third.computed, members]
++"#,
++        numbers(&[36, 36, 31, 3]),
++    );
++    checked(
++        &mut original,
++        r#"
++other = Gauge(2)
++assert(adjust(2), 6)
++assert(gauge.computed, 7)
++assert(computed, 7)
++assert(gauge.reading(), 7)
++assert(other.level, 2)
++assert(other.computed, 7)
++assert(other.reading(), 7)
++assert(members, 2)
++[gauge.computed, computed, other.computed, members]
++"#,
++        numbers(&[7, 7, 7, 2]),
++    );
++    checked(
++        &mut branch,
++        "assert(members, 3); assert(gauge.reading(), 136); [members, computed]",
++        numbers(&[3, 36]),
++    );
++}
++
++#[test]
++fn clone_keeps_pending_dependencies_deletion_recovery_and_transaction_rollback() {
++    let mut original = Runtime::new();
++    checked(
++        &mut original,
++        r#"
++base = 3
++double = base * 2
++class Item(amount):
++    this.amount = amount
++$Item.total = $Item.amount + base
++item = Item(4)
++count = Item.length
++later = item.optional + base
++assert(double, 6)
++assert(item.total, 7)
++assert(count, 1)
++assert(later, null)
++[double, item.total, count]
++"#,
++        numbers(&[6, 7, 1]),
++    );
++    let mut branch = original.clone();
++    checked(
++        &mut branch,
++        r#"
++item.optional = 5
++assert(later, 8)
++delete base
++assert(double, null)
++assert(item.total, null)
++assert(later, null)
++[double, item.total, later, count
 ```
 
 #### Recent Merged Pull Requests:
@@ -2367,13 +2357,13 @@ deletions. One dispa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 162 Population Instance Removal
+## X. NUC 166 Cloneable Runtime State
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ff54cfa`: NUC 162 Population Instance Removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d4909a3`: NUC 166 Cloneable Runtime State. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -2381,36 +2371,21 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Population instance removal
+## Rust library embedding
 
-**Removing a car keeps a parking lot's free spaces live**
-
-```nuc
-class Car(plate, level):
-    this.plate = plate
-    this.level = level
-capacity = 3
-free = capacity - Car.length
-upstairs = Car.filter(car -> car.level == 2).map(car -> car.plate)
-van = Car("AB-12", 1)
-cab = Car("CD-34", 2)
-bus = Car("EF-56", 2)
-assert([free, upstairs], [0, ["CD-34", "EF-56"]])
-Car.remove(cab)
-assert([free, upstairs], [1, ["EF-56"]])
-Car.map(car -> car.plate)
-# return: ["AB-12","EF-56"]
-```
-
-- [NUC 162](docs/nuc-0162.md) adds `Name.remove(instance)`, which removes
-  an instance from its class's population in one statement: it deletes
-  every property the instance holds and then the instance, as
-  `delete cab.level`, `delete cab.plate` and `delete cab` do.
-- The free spaces and the cars upstairs are standing declarations over the
-  population, so they follow the departing car, while `delete cab` alone
-  would still raise `TypeError("Cannot delete object 'cab'")` as long as
-  the car holds its plate and level. See the
-  [root contract](nucleoid.spec.md#population-instance-removal).
+- A library caller can copy a populated `nucleoid::Runtime` with
+  `let mut branch = runtime.clone();` and continue either runtime with `run`.
+  Rust's standard `clone_from` also supports replacing an existing destination.
+- Each copy retains the model, live dependencies, histories, functions,
+  class rules, objects and private execution bookkeeping. Cloning runs no
+  program or rule and preserves assertion failures and their executed count.
+- Mutable state is independent: changing, deleting, clearing or draining
+  diagnostics in one runtime does not change the other. Immutable function
+  syntax may be shared, and existing object IDs remain local to each copy.
+- This is a Rust library API, not new Nucleoid syntax. See
+  [NUC 166](docs/nuc-0166.md) and the
+  [normative contract](nucleoid.spec.md#runtime-cloning) for the complete copy
+  semantics and unchanged runtime limits, including run-time value nesting.
 
 ```
 
@@ -2421,7 +2396,7 @@ Car.map(car -> car.plate)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ff54cfa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d4909a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

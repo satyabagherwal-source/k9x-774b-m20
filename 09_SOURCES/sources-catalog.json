@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d7c70414",
+    "sourceVersion": "9d4909a3",
     "license": "Apache-2.0",
-    "contentHash": "b2d56dadbde500899e962389bce7c31879716ff5c71e67282e7afb9a88804afb",
-    "lastHarvestedAt": "2026-11-28T22:47:22.931Z",
+    "contentHash": "084f1f6e4cbcda9f548ddb256d6b51a3d4aefe66a401fb71610222dd8ecf68a5",
+    "lastHarvestedAt": "2026-11-28T23:28:40.910Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "711f4b42",
+    "sourceVersion": "2fea63b1",
     "license": "Apache-2.0",
-    "contentHash": "83e949288125adf49f8d546390d420a3385a0c1e869f25d0d58327d47170f361",
-    "lastHarvestedAt": "2026-11-28T01:26:53.140Z",
+    "contentHash": "26c7e8cfa4ed90587eec5322ea84669acec4585792c566f19ef2b08b94833396",
+    "lastHarvestedAt": "2026-11-28T23:28:33.455Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -10765,8 +10765,8 @@
     "sourceUrl": "https://huggingface.co/briaai/Fibo-2.0-dev",
     "sourceVersion": "hf-briaai-fibo-2.0-dev",
     "license": "Open-Source",
-    "contentHash": "b4261bcfbd4dca53734bbacc1b6c83af77265e044a9b71b660afc1c8bd2fd920",
-    "lastHarvestedAt": "2026-11-25T09:24:56.257Z",
+    "contentHash": "a7d69c86c38e7785128b74a2510b8066344b8c58b8f08ca03f51cd0b67d27265",
+    "lastHarvestedAt": "2026-11-28T23:28:24.697Z",
     "learningId": "learn-huggingface-briaai-fibo-2-0-dev"
   },
   "vincentwei1021-video-shotcraft": {

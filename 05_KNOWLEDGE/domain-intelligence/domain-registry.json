@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T23:19:40.386Z",
-  "total_records": 2938,
+  "last_updated": "2026-11-28T23:29:18.071Z",
+  "total_records": 2939,
   "domains": {
     "A": {
       "total": 29,
@@ -1799,7 +1799,7 @@
       ]
     },
     "H": {
-      "total": 717,
+      "total": 718,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2517,7 +2517,8 @@
         "DOM-H-F654669C",
         "domain_intelligence-technical-construction-intelligence-callstack-react-native-builder-bob-learnings",
         "DOM-H-CE212697",
-        "DOM-H-353E0308"
+        "DOM-H-353E0308",
+        "DOM-H-63F13C7F"
       ]
     },
     "I": {
@@ -15861,8 +15862,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "5ee693d2095b3a15ed9a24db792fe843d06d5aebef8b9927d64854a942182605",
-      "created_at": "2026-11-28T01:26:53.577Z"
+      "content_hash": "4de54fe85e12fcb2c974a95bc929154d414ede1b1cf672c68595d6e56ee65123",
+      "created_at": "2026-11-28T23:28:33.710Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -15972,8 +15973,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "1b04b59b13af60b64ec78dd8142bb81716c668e683f0710d2db85b569bddf122",
-      "created_at": "2026-11-28T01:26:57.910Z"
+      "content_hash": "771a547dff0f5a9eaafc840fb42602805e7dcd5436dbd3faf4baffd1c574b7e0",
+      "created_at": "2026-11-28T23:29:16.714Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -16701,8 +16702,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "5510fb817f7894ef40ec50961f25b47a57696a7a43a3fe5c59b98117330cab32",
-      "created_at": "2026-11-28T22:47:23.376Z"
+      "content_hash": "369051d6930e7a80992759224bdb1e5c88fe6d8e7c365c4d23981e21b86d0695",
+      "created_at": "2026-11-28T23:28:41.430Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -16761,8 +16762,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "0808a2db0dad0d0c247c878c37ba1e9fc2c1ff8f5abb6503136d62d20af32ce1",
-      "created_at": "2026-11-28T17:43:20.535Z"
+      "content_hash": "75bfae96a494bbb27043bcbb70a73f2ec7f8814bdd401f737ca48e1b3470816b",
+      "created_at": "2026-11-28T23:29:18.071Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -29408,8 +29409,8 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-.md",
       "repository": "briaai/Fibo-2.0-dev",
-      "content_hash": "a2a493a3b21c02bd64fe6d4037162b4d9ae5a0e6ef860e1a8e774424edce5717",
-      "created_at": "2026-11-25T09:24:56.483Z"
+      "content_hash": "921e6079c9be23ea050df935478cce3c66e110c58745b67e07b5a7f11618947b",
+      "created_at": "2026-11-28T23:28:24.945Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants",
@@ -29417,8 +29418,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-learnings-research-knowledge-intelligence-hf-briaai-fibo-.md",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
-      "content_hash": "f28c039d24d7d2c0a2460562c8f7ddde57789309268076386d3511bd02a60c8a",
-      "created_at": "2026-11-25T09:25:04.498Z"
+      "content_hash": "c280f9d0256b09c36791d040728a03e7758350cdd16716e72004e96f25404269",
+      "created_at": "2026-11-28T23:28:44.832Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants",
@@ -49944,6 +49945,40 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-28T23:19:39.324Z"
+    },
+    "DOM-H-63F13C7F": {
+      "record_id": "DOM-H-63F13C7F",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "sort`, joined with K8s context (status, restarts, owner, requests/limits). Use for CPU/memory/OOM/load symptoms.: kind optional pods default workloads nodes namespace optional",
+      "content": "`kind` (optional: `pods` default, `workloads`, `nodes`), `namespace` (optional), `sort` (optional: `cpu` default, `memory`), `limit` (optional, default 20, max 100)",
+      "content_hash": "338b932f0293731db8d14b003c9d7df25a800e967566d93041a6ce24a1c57d03",
+      "summary": "`kind` (optional: `pods` default, `workloads`, `nodes`), `namespace` (optional), `sort` (optional: `cpu` default, `memory`), `limit` (option -> `kind` (optional: `pods` default, `workloads`, `nodes`), `namespace` (optional), `sort` (optional: `cpu` default, `memory`), `limit` (option",
+      "provenance": {
+        "source_uri": "project://skyhook-io-radar/skyhook-io-radar-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`top_resources`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (skyhook-io-radar)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of skyhook-io-radar"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-28T23:29:16.124Z"
     }
   }
 }
