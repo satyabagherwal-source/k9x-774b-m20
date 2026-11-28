@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "fa74d5c6",
+    "sourceVersion": "f89b086a",
     "license": "NOASSERTION",
-    "contentHash": "8cd086e9e7508d5ee260c684b2478ce9f9ec4a4341200bbf03da398fb8b141c0",
-    "lastHarvestedAt": "2026-11-27T19:52:27.433Z",
+    "contentHash": "5b9f774db1d28eb802020456cf5cfc692d51f23d5cb7b1be6b6297ac82a23000",
+    "lastHarvestedAt": "2026-11-28T18:45:26.042Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -13135,8 +13135,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-large-patch14",
     "sourceVersion": "hf-openai-clip-vit-large-patch14",
     "license": "Open-Source",
-    "contentHash": "46e0d6afe0f62f0c1dabddb549f6f0e3393d45a36280a104413bb8930a17d690",
-    "lastHarvestedAt": "2026-11-25T05:00:30.752Z",
+    "contentHash": "a1ad12fe0dfa4b9a9c7004f4bcf8d3ba023d06a5580376fe5647cfe0682d36cc",
+    "lastHarvestedAt": "2026-11-28T18:45:10.753Z",
     "learningId": "learn-huggingface-openai-clip-vit-large-patch14"
   },
   "hf-atomicchat-inkling-2-mini-uncensored-gguf": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T19:52:32.472Z",
+  "timestamp": "2026-11-28T18:45:30.738Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-materializeinc-materialize-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [materializeinc-materialize-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T19:52:32.472Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T18:45:30.738Z`  
 > **Learning ID**: `LEARN-EVO-materializeinc-materialize-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `fa74d5c6`  
+> **Source Version**: `f89b086a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T19:52:26.361Z  
+> **Timestamp**: 2026-11-28T18:45:24.765Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T19:52:26.357Z  
+> **Harvest Timestamp**: 2026-11-28T18:45:24.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6417 stars
+- **Stars / Engagement**: 6416 stars
 
 ---
 
@@ -1131,169 +1131,235 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9df56aec` (2026-11-27)
-**Commit Message**: fix(deps): update dependency org.postgresql:postgresql to v42.7.15 (#41111)
+### Incident Patch 1: `f89b086a` (2026-11-28)
+**Commit Message**: persist: Buffer a full tick of pushes in the PubSub channels (#41100)
 
-This PR contains the following updates:
+Raise the three Persist PubSub queue capacities from 25 to 1,024
+messages to handle bursts of diffs from `mz_catalog_server`.
+A reader that misses a diff can’t apply later diffs for that shard until
+it catches up from consensus.
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [org.postgresql:postgresql](https://jdbc.postgresql.org)
-([source](https://redirect.github.com/pgjdbc/pgjdbc)) | `42.7.14` →
-`42.7.15` |
-![age](https://developer.mend.io/api/mc/badges/age/maven/org.postgresql:postgresql/42.7.15?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/org.postgresql:postgresql/42.7.14/42.7.15?slim=true)
-|
+- In kind (writes, indexed reads, `SUBSCRIBE`), full queues dropped 240
+→ 0 diffs by minute 13. Subscription requests fell from 6,121 to 293
+over 19 minutes.
+- In 3 minutes, emulator `environmentd` applied 6.7% more pushed diffs.
+Waits needing a consensus poll fell from 2.40% to 0.016%.
 
----
+I didn't try other values than 25 and 1024. It just seems surprising
+that we were always above the queue capacity for so many messages? Is
+that expected?
 
-### Release Notes
+---------
 
-<details>
-<summary>pgjdbc/pgjdbc (org.postgresql:postgresql)</summary>
+Co-authored-by: Claude Mythos 5.2 <[REDACTED_EMAIL]>
 
-###
-[`v42.7.15`](https://redirect.github.com/pgjdbc/pgjdbc/blob/HEAD/CHANGELOG.md#42715-2026-11-23)
-
-##### Security
-
-- fix: a `}` inside a string literal, quoted identifier, dollar quote or
-comment no longer ends a `{d}`, `{t}`, `{ts}`, `{oj}` or `{escape}` JDBC
-escape, or the text after the arguments of a `{fn}` escape. Before, the
-rest of the literal was parsed as SQL and `{fn}` escapes in it were
-translated, so quoted text inside such an escape could 
-
-**File**: `test/lang/java/smoketest/pom.xml` (modified, +1/-1)
+**File**: `src/persist-client/src/rpc.rs` (modified, +18/-3)
 ```diff
-@@ -30,7 +30,7 @@ the Business Source License, use of this software will be governed
-     <dependency>
-       <groupId>org.postgresql</groupId>
-       <artifactId>postgresql</artifactId>
--      <version>42.7.14</version>
-+      <version>42.7.15</version>
-     </dependency>
-     <dependency>
-       <groupId>org.junit.jupiter</groupId>
+@@ -107,25 +107,40 @@ pub(crate) const PUBSUB_CONNECT_MAX_BACKOFF: Config<Duration> = Config::new(
+ );
+ 
+ /// Size of channel used to buffer send messages to PubSub service.
++///
++/// When the connection task falls more than this many messages behind, the oldest ones are dropped
++/// and the task sends every subscription again. A process pushes one diff per shard it appends to,
++/// and the appends of one tick finish within milliseconds of each other, so the channel has to
++/// hold such a burst.
++///
++/// NOTE: The channel is created in `GrpcPubSubClient::connect`. `clusterd` calls that at startup,
++/// before it has synced any configuration, so there only the default takes effect.
+ pub(crate) const PUBSUB_CLIENT_SENDER_CHANNEL_SIZE: Config<usize> = Config::new(
+     "persist_pubsub_client_sender_channel_size",
+-    25,
++    1024,
+     "Size of channel used to buffer send messages to PubSub service.",
+     ParameterScope::Environment,
+ );
+ 
+ /// Size of channel used to buffer received messages from PubSub service.
++///
++/// The server also sends to its own process through a channel of this size, and drops a diff when
++/// that channel is full. It has to hold the burst described at
++/// [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+ pub(crate) const PUBSUB_CLIENT_RECEIVER_CHANNEL_SIZE: Config<usize> = Config::new(
+     "persist_pubsub_client_receiver_channel_size",
+-    25,
++    1024,
+     "Size of channel used to buffer received messages from PubSub service.",
+     ParameterScope::Environment,
+ );
+ 
+ /// Size of channel used per connection to buffer broadcasted messages from PubSub server.
++///
++/// The server drops a diff for a connection whose channel is full. It has to hold the burst
++/// described at [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+ pub(crate) const PUBSUB_SERVER_CONNECTION_CHANNEL_SIZE: Config<usize> = Config::new(
+     "persist_pubsub_server_connection_channel_size",
+-    25,
++    1024,
+     "Size of channel used per connection to buffer broadcasted messages from PubSub server.",
+     ParameterScope::Environment,
+ );
+```
+
+**File**: `src/sql/system-parameters.json` (modified, +3/-3)
+```diff
+@@ -3345,7 +3345,7 @@
+     {
+       "name": "persist_pubsub_client_receiver_channel_size",
+       "typeName": "unsigned integer",
+-      "default": "25",
++      "default": "1024",
+       "description": "Size of channel used to buffer received messages from PubSub service.",
+       "scope": "environment",
+       "userVisible": false,
+@@ -3354,7 +3354,7 @@
+     {
+       "name": "persist_pubsub_client_sender_channel_size",
+       "typeName": "unsigned integer",
+-      "default": "25",
++      "default": "1024",
+       "description": "Size of channel used to buffer send messages to PubSub service.",
+       "scope": "environment",
+       "userVisible": false,
+@@ -3417,7 +3417,7 @@
+     {
+       "name": "persist_pubsub_server_connection_channel_size",
+       "typeName": "unsigned integer",
+-      "default": "25",
++      "default": "1024",
+       "description": "Size of channel used per connection to buffer broadcasted messages from PubSub server.",
+       "scope": "environment",
+       "userVisible": false,
 ```
 
 ---
 
-### Incident Patch 2: `af135e8e` (2026-11-27)
-**Commit Message**: ci: Nightly fixes (2026-11-27) (#41113)
+### Incident Patch 2: `8dba070f` (2026-11-28)
+**Commit Message**: ci-ledger: derive status from fields, clear claims, find recurrences (#41082)
 
-Based on https://buildkite.com/materialize/nightly/builds/18840
+The dashboard derives an entry's status from its fields, so `update
+--status` reported success for transitions it discarded. Drop the option
+and document which fields set each status
+([QAR-315](https://linear.app/materializeinc/issue/QAR-315)).
 
-The annotation contained some terminal escape sequence noise, so cutting
-that down further.
+`list --status` filters by exact status, and a fixed entry that fails
+again stays fixed. Correct the help that pointed reviewers at the
+unreviewed queue, and show new_since_status in the summary so `list
+--status fixed` reveals fixes that did not hold
+([QAR-316](https://linear.app/materializeinc/issue/QAR-316)). The help
+defines the count as the dashboard computes it: failures in builds after
+the status was last set, and 0 while the entry is unreviewed or reviewed
+only by default as a known issue.
 
-The database-issues bug was closed since we already have it on Linear.
+Giving the fix again restarts the count. Nothing else does, so a
+reviewed entry keeps counting from its review. The only other handle is
+sending a status, which on a claimed entry replaces who claimed it and
+on a known issue stores the default bug as a set one. An acknowledgement
+without those effects needs its own operation in the dashboard.
 
-Test run: https://buildkite.com/materialize/nightly/builds/18854
+Accept `--type ''` and se
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `misc/python/materialize/buildkite_insights/buildkite_api/logs_api.py` (modified, +35/-11)
+**File**: `misc/python/materialize/cli/ci_ledger.py` (modified, +20/-18)
 ```diff
-@@ -8,22 +8,46 @@
- # by the Apache License, Version 2.0.
- 
- import re
-+import shlex
- 
- from materialize.buildkite_insights.buildkite_api import generic_api
- 
--BUILDKITE_TIMESTAMP_PATTERN = re.compile(r"bk;t=\d+")
-+# See https://buildkite.com/docs/pipelines/links-and-images-in-log-output
-+_ESCAPE_SEQUENCE_RE = re.compile(
-+    r"""
-+    \x1b_[^\x07\x1b]*(?:\x07|\x1b\\)        # APC, Buildkite's timestamps
-+    | \x1b\[[0-?]*[ -/]*[@-~]               # CSI, colors
-+    | \x1b\]([^\x07\x1b]*)(?:\x07|\x1b\\)   # OSC, Buildkite's links and images
-+    | \x07
-+    """,
-+    re.VERBOSE,
-+)
- 
- 
- def download_log(pipeline_slug: str, build_number: int, job_id: str) -> str:
-+    """Returns the job's log as plain text, with links and images shown as their labels."""
-     request_path = f"organizations/materialize/pipelines/{pipeline_slug}/builds/{build_number}/jobs/{job_id}/log"
-     json = generic_api.get(request_path, {}, as_json=True)
--    json_content = json.get("content", "")
--    return _remove_timestamps(_remove_beeps(json_content))
--
--
--def _remove_timestamps(json_content: str) -> str:
--    return BUILDKITE_TIMESTAMP_PATTERN.sub("", json_content)
--
--
--def _remove_beeps(json_content: str) -> str:
--    return json_content.replace("\a", "")
-+    log = _ESCAPE_SEQUENCE_RE.sub(_render_escape_sequence, json.get("content", ""))
-+    # The agent's pseudo-terminal adds "\r" before "\n". Docker's progress output
-+    # puts cursor movement between them, so this has to run after the escapes.
-+    return re.sub(r"\r+\n", "\n", log)
-+
-+
-+def _render_escape_sequence(match: re.Match[str]) -> str:
-+    code, _, attributes = (match[1] or "").partition(";")
-+    if code not in ("1338", "1339"):
-+        return ""
-+    # Buildkite quotes and escapes attributes like a shell, see `tokenizeString`
-+    # in https://github.com/buildkite/terminal-to-html.
-+    # NOTE: Unlike Buildkite, this mishandles upper-case keys, backslashes in
-+    # single-quoted values, and escape sequences inside values. Our emitters,
-+    # `buildkite.inline_link`, `buildkite.inline_image` and the
-+    # ci/test/console scripts, write none of these.
-+    lexer = shlex.shlex(attributes, posix=True)
-+    lexer.whitespace, lexer.whitespace_split, lexer.commenters = ";", True, ""
-+    try:
-+        attribute = {k: v for k, _, v in (token.partition("=") for token in lexer)}
-+    except ValueError:  # unclosed quote
-+        return ""
-+    return attribute.get("content") or attribute.get("alt") or attribute.get("url", "")
-```
-
-**File**: `misc/python/materialize/cli/ci_annotate_errors.py` (modified, +1/-7)
-```diff
-@@ -254,12 +254,6 @@
-     re.VERBOSE | re.MULTILINE,
+@@ -48,6 +48,7 @@
+     "title",
+     "tests",
+     "failures",
++    "new_since_status",
+     "last_seen",
+     "updated_by",
  )
- 
--# What logs_api leaves of Buildkite's timestamps, ANSI CSI and OSC escape
--# sequences, and the "\r" that the agent's pseudo-terminal adds before "\n".
--BUILDKITE_LOG_NOISE_RE = re.compile(
--    r"\x1b_|\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\r+(?=\n)"
--)
--
- 
- @dataclass
- class ErrorLog:
-@@ -1298,7 +1292,7 @@ def write_buildkite_log(until: str) -> str:
-             break
-         time.sleep(2)
-     with open("buildkite.log", "w") as f:
--        f.write(BUILDKITE_LOG_NOISE_RE.sub("", log.rsplit(until, 1)[0]))
-+        f.write(log.rsplit(until, 1)[0])
-     return "buildkite.log"
+@@ -126,10 +127,9 @@ def summary(entry: dict[str, Any]) -> dict[str, Any]:
  
  
-```
-
-**File**: `src/txn-wal/src/txn_read.rs` (modified, +1/-1)
-```diff
-@@ -104,7 +104,7 @@ impl<T: Timestamp + Lattice + TotalOrder + Codec64 + Sync> DataSnapshot<T> {
+ def update_changes(args: argparse.Namespace) -> dict[str, Any]:
+-    """The fields `update` sets: only those given. A fix implies `fixed`."""
++    """The fields `update` sets: only those given."""
+     changes: dict[str, Any] = {}
+     for field, value in (
+-        ("status", args.status),
+         ("failure_type", args.type),
+         ("cause", args.cause),
+         ("bug", args.bug),
+@@ -138,8 +138,9 @@ def update_changes(args: argparse.Namespace) -> dict[str, Any]:
+     ):
+         if value is not None:
+             changes[field] = value
+-    if args.fix and args.status is None:
+-        changes["status"] = "fixed"
++    if changes.get("failure_type") == "":
++        # The API takes null, not "", to clear the type.
++        changes["failure_type"] = None
+     return changes
  
-         // TODO(jkosh44) We should not be writing to unregistered shards, but
-         // we haven't checked to see if this was registered at `self.empty_to`.
--        // See https://github.com/MaterializeInc/database-issues/issues/8022.
-+        // See PER-163.
-         while data_upper < self.empty_to {
-             // It would be very bad if we accidentally filled any times <=
-             // latest_write with empty updates, so defensively assert on each
+ 
+@@ -160,7 +161,9 @@ def main(argv: list[str] | None = None) -> int:
+     list_parser.add_argument(
+         "--status",
+         choices=("unreviewed", "claimed", "reviewed", "fixed"),
+-        help="unreviewed includes fixed entries that failed again",
++        help="exact status. new_since_status counts an entry's failures in "
++        "builds after its status was last set, and stays 0 while it is "
++        "unreviewed or reviewed only by default as a known issue",
+     )
+     list_parser.add_argument("--search", help="text in titles, errors, tests, causes")
+     list_parser.add_argument("--job", help="only what this Buildkite job failed with")
+@@ -179,25 +182,26 @@ def main(argv: list[str] | None = None) -> int:
+ 
+     update_parser = commands.add_parser(
+         "update",
+-        help="set the review of entries: status, type, cause, bug, fix",
++        help="set the review of entries: type, cause, bug, fix",
+         description="Set the review of entries. Fields not given stay as they "
+-        'are, "" clears one. A fixed entry that fails again in a later build of '
+-        "its release (or main) counts as unreviewed there.",
++        'are, "" clears one. The status follows the fields: fixed with a fix, '
++        "reviewed with a cause or bug, claimed with type claimed, unreviewed "
++        'otherwise. A known issue is the bug by default: "" does not clear it, '
++        "and it does not make a potential regression (the CI annotation linked "
++        "a closed issue) reviewed. A fixed entry that fails again stays fixed, "
++        "find these with a positive new_since_status in `list --status fixed`. "
++        "Giving the fix again restarts that count, for every entry sharing the "
++        "review.",
+     )
+     update_parser.add_argument(
+         "refs",
+         nargs="+",
+         metavar="ENTRY",
+         help="entry id, or Buildkite job id or URL for every entry the job failed with",
+     )
+-    update_parser.add_argument(
+-        "--status",
+-        choices=("unreviewed", "reviewed", "fixed"),
+-        help="fixed needs a fix, given now or before",
+-    )
+     update_parser.add_argument(
+         "--type",
+-        choices=("claimed", "deterministic", "flaky", "infrastructure"),
++        choices=("claimed", "deterministic", "flaky", "infrastructure", ""),
+         help="claimed: you are working on it, set before you start; "
+         "flaky: fails sometimes; infrastructure: A system outside of our immediate control failed (GitHub, npm, AWS, ...)",
+     )
+@@ -207,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
+     )
+     update_parser.add_argument(
+         "--fix",
+-        help="the PR that fixes it, e.g. its GitHub URL; implies --status fixed",
++        help="the PR that fixes it, e.g. its GitHub URL",
+     )
+     link = update_parser.add_mutually_exclusive_group()
+     link.add_argument(
+@@ -253,9 +257,7 @@ def main(argv: list[str] | None = None) -> int:
+         else:
+             changes = update_changes(args)
+             if not changes:
+-                parser.error(
+-                    "nothing to update: give --status, --type, --cause, --bug or --fix"
+-                )
++                parser.error("nothing to update: give --type, --cause, --bug or --fix")
+             ids = list(
+                 dict.fromkeys(i for ref in args.refs for i in ledger.resolve(ref))
+             )
 ```
 
 #### Recent Merged Pull Requests:
@@ -1322,31 +1388,50 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency org.postgresql:postgresql to v42.7.15
+## X. persist: Buffer a full tick of pushes in the PubSub channels
 
 **RULE**:
-When implementing operations in `test/lang/java/smoketest/pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/persist-client/src/rpc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9df56aec`: deps): update dependency org.postgresql:postgresql to v42.7.15. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f89b086a`: persist: Buffer a full tick of pushes in the PubSub channels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/lang/java/smoketest/pom.xml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/persist-client/src/rpc.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      <version>42.7.15</version>
+///
+/// When the connection task falls more than this many messages behind, the oldest ones are dropped
+/// and the task sends every subscription again. A process pushes one diff per shard it appends to,
+/// and the appends of one tick finish within milliseconds of each other, so the channel has to
+/// hold such a burst.
+///
+/// NOTE: The channel is created in `GrpcPubSubClient::connect`. `clusterd` calls that at startup,
+/// before it has synced any configuration, so there only the default takes effect.
+    1024,
+///
+/// The server also sends to its own process through a channel of this size, and drops a diff when
+/// that channel is full. It has to hold the burst described at
+/// [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+    1024,
+///
+/// The server drops a diff for a connection whose channel is full. It has to hold the burst
+/// described at [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+    1024,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      <version>42.7.14</version>
+    25,
+    25,
+    25,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9df56aec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f89b086a` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

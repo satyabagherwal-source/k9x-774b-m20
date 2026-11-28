@@ -4,24 +4,24 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "0bb27e65",
+  "source_version": "f89b086a",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-24T09:57:17.693Z",
+  "timestamp": "2026-11-28T18:45:26.288Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `0bb27e65`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-24T09:57:17.693Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `f89b086a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-28T18:45:26.288Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from MaterializeInc/materialize:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T09:57:16.878Z  
+> **Harvest Timestamp**: 2026-11-28T18:45:24.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6412 stars
+- **Stars / Engagement**: 6416 stars
 
 ---
 
@@ -1095,11 +1095,14 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41033** (2026-11-24): **chore(deps): update dependency vitest to v5.1.1**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [vitest](https://vitest.dev) ([source](https://redirect.github.com/vitest-dev/vitest/tree/HEAD/packages/vitest)) | [`5.1.0` → `5.1.1`](https://renovatebot.com/diffs/npm/vitest/5.1.0/5.1.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/vitest/5.1.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/vitest/5.1.0/5.1.1?slim=true) |  ---  ### Release Notes  <details> <summary>vitest-dev/vitest (vitest)</summary>  ### [`v5.1.1`](https://redirect.github.com/vitest-dev/vitest/releases/tag/v5.1.1)  [Compare Source](https://redirect.github.com/vitest-dev/vitest/compare/v5.1.0...v5.1.1)  #####    🚀 Features  - **cache**: Add fs module cache env variables  -  by [@&#8203;sheremet-va](https://redirect.github.com/sheremet-va) in [#&#8203;11859](https://redirect.github.com/vitest-dev/vitest/issues/11859) [<samp>(708c0)</samp>](https://redirect.github.com/vitest-dev/vitest/commit/708c05da0)  #####    🐞 Bug Fixes  - Rerun on file changes after a config restart  -  by [@&#8203;magurotuna](https://redirect.github.com/magurotuna) in [#&#8203;11772](https://redirect.github.com/vitest-dev/vitest/issues/11772) and [#&#8203;11829](https://redirect.github.com/vitest-dev/vitest/issues/11829) [<samp>(289ca)</samp>](https://redirect.github.com/vitest-dev/vitest/
+- **Issue #41115** (2026-11-27): **compute: Shrink grouped Top-K batches from 664 to 104 bytes**
+  *Symptoms*: **Grouped monotonic Top-K took 7.9% less time at two rows per group and 9.1% less at three** (196,608 rows, `LIMIT 2`, ten alternating pairs). Replica cache misses fell 42% at two rows per group.  Keep two updates inline per pending group and timestamp. This shrinks the batch from 664 to 104 bytes on x86-64. At 16 rows per group and `LIMIT 8`, query time fell 1.6%, while the isolated operator used 2.8% more cycles. 
 
-- **Issue #41023** (2026-11-23): **persist: Allow staging to lead on finalized rollups**
-  *Symptoms*: Turning on `persist_gc_remove_finalized_rollups` in staging, so the flag's served value differs between the two LaunchDarkly environments during the rollout.  Add it to KNOWN_CROSS_ENV_DIVERGENCES  See: PER-141-143 
+- **Issue #41113** (2026-11-27): **ci: Nightly fixes (2026-11-27)**
+  *Symptoms*: Based on https://buildkite.com/materialize/nightly/builds/18840  The annotation contained some terminal escape sequence noise, so cutting that down further.  The database-issues bug was closed since we already have it on Linear.  Test run: https://buildkite.com/materialize/nightly/builds/18854
+  **Post-Mortem & Fix Analysis**:
+  > ## QA LLM Review  ### 1. MEDIUM -- Log searches miss the targets of labeled links and images  `misc/python/materialize/buildkite_insights/buildkite_api/logs_api.py:53`  When a link has `content` or an image has `alt`, the downloader discards its URL before `buildkite-artifact-search --search-logs-instead-of-artifacts` sees it. A search for an exact artifact URL can now return zero matches for a job that emitted it.  <details> <summary>Details</summary>  For example, `test/parallel-benchmark/mzcompose.py:287` emits distinct plot URLs with the same label for a scenario and variant. The log search scans the downloaded text at `misc/python/materialize/buildkite_insights/artifact_search/artifact_search.py:248`. A cached copy from before this change still matches the URL, while refreshing the same job loses the match. Preserve the URL in the searchable text or apply label-only rendering in the annotation writer.  </details>  ### 2. MEDIUM -- Carriage-return cleanup can take quadratic time  `
+  > ^ Seems ok, merging.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1116,587 +1119,244 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f456618e` (2026-11-23)
-**Commit Message**: materialize-sdk: end streams and bound the batcher's memory (#40807)
+### Incident Patch 1: `f89b086a` (2026-11-28)
+**Commit Message**: persist: Buffer a full tick of pushes in the PubSub channels (#41100)
 
-Ends a stream with `finish`, which releases what remains once the server
-reports the end, including an `UP TO` stream that ends without a final
-progress row
-([SQL-528](https://linear.app/materializeinc/issue/SQL-528)). Adds two
-memory limits to the batcher: a soft one that releases complete
-timestamps early and the snapshot in chunks, and a hard one on the bytes
-of one timestamp, which fails the stream with `TimestampTooLarge`. Also
-adds the latest change per key of a batch, for targets that keep only
-the current state of each key. Part of
-[DEX-178](https://linear.app/materializeinc/issue/DEX-178).
+Raise the three Persist PubSub queue capacities from 25 to 1,024
+messages to handle bursts of diffs from `mz_catalog_server`.
+A reader that misses a diff can’t apply later diffs for that shard until
+it catches up from consensus.
 
-Tests: unit tests, batch vectors, and latest-by-key vectors.
+- In kind (writes, indexed reads, `SUBSCRIBE`), full queues dropped 240
+→ 0 diffs by minute 13. Subscription requests fell from 6,121 to 293
+over 19 minutes.
+- In 3 minutes, emulator `environmentd` applied 6.7% more pushed diffs.
+Waits needing a consensus poll fell from 2.40% to 0.016%.
 
-**File**: `misc/materialize-sdk/conformance/README.md` (modified, +11/-4)
+I didn't try other values than 25 and 1024. It just seems surprising
+that we were always above the queue capacity for so many messages? Is
+that expected?
+
+---------
+
+Co-authored-by: Claude Mythos 5.2 <[REDACTED_EMAIL]>
+
+**File**: `src/persist-client/src/rpc.rs` (modified, +18/-3)
 ```diff
-@@ -45,7 +45,14 @@ row: the decoded message, or `{"error": "protocol"}`.
+@@ -107,25 +107,40 @@ pub(crate) const PUBSUB_CONNECT_MAX_BACKOFF: Config<Duration> = Config::new(
+ );
  
- ### `batch.json`
+ /// Size of channel used to buffer send messages to PubSub service.
++///
++/// When the connection task falls more than this many messages behind, the oldest ones are dropped
++/// and the task sends every subscription again. A process pushes one diff per shard it appends to,
++/// and the appends of one tick finish within milliseconds of each other, so the channel has to
++/// hold such a burst.
++///
++/// NOTE: The channel is created in `GrpcPubSubClient::connect`. `clusterd` calls that at startup,
++/// before it has synced any configuration, so there only the default takes effect.
+ pub(crate) const PUBSUB_CLIENT_SENDER_CHANNEL_SIZE: Config<usize> = Config::new(
+     "persist_pubsub_client_sender_channel_size",
+-    25,
++    1024,
+     "Size of channel used to buffer send messages to PubSub service.",
+     ParameterScope::Environment,
+ );
  
--Input: `start`, optional `up_to`, and `steps`. Build a batcher, then push each
--step, a message. The output is `{"outputs": [...], "finished": bool}`, with
--one entry per step: the list of events it released, or `{"error": "protocol"}`.
--After an error the batcher fails every later step.
-+Input: `start`, optional `up_to`, `max_pending_bytes`, and
-+`max_timestamp_bytes`, and `steps`. Build a batcher, then run each step: a
-+message is pushed, and `"finish"` reports the end of the stream. The output is
-+`{"outputs": [...], "finished": bool}`, with one entry per step: the list of
-+events it released, or `{"error": kind}` with kind `protocol` or
-+`timestamp_too_large`. After an error the batcher fails every later step.
-+
-+### `latest_by_key.json`
-+
-+Input: `updates`, in timestamp order at timestamps of one or more. Release them
-+as one batch and return the latest change per key, as a list of updates.
+ /// Size of channel used to buffer received messages from PubSub service.
++///
++/// The server also sends to its own process through a channel of this size, and drops a diff when
++/// that channel is full. It has to hold the burst described at
++/// [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+ pub(crate) const PUBSUB_CLIENT_RECEIVER_CHANNEL_SIZE: Config<usize> = Config::new(
+     "persist_pubsub_client_receiver_channel_size",
+-    25,
++    1024,
+     "Size of channel used to buffer received messages from PubSub service.",
+     ParameterScope::Environment,
+ );
+ 
+ /// Size of channel used per connection to buffer broadcasted messages from PubSub server.
++///
++/// The server drops a diff for a connection whose channel is full. It has to hold the burst
++/// described at [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+ pub(crate) const PUBSUB_SERVER_CONNECTION_CHANNEL_SIZE: Config<usize> = Config::new(
+     "persist_pubsub_server_connection_channel_size",
+-    25,
++    1024,
+     "Size of channel used per connection to buffer broadcasted messages from PubSub server.",
+     ParameterScope::Environment,
+ );
 ```
 
-**File**: `misc/materialize-sdk/conformance/batch.json` (modified, +678/-1)
+**File**: `src/sql/system-parameters.json` (modified, +3/-3)
 ```diff
-@@ -265,12 +265,58 @@
-       }
-     },
+@@ -3345,7 +3345,7 @@
      {
--      "name": "nothing follows the end of the stream",
-+      "name": "more progress past UP TO, as several workers send, changes nothing",
-+      "input": {
-+        "start": {"kind": "snapshot"},
-+        "steps": [
-+          {"message": "progress", "frontier": "10"},
-+          {"message": "update", "timestamp": "10", "op": "diff", "row": ["a"], "diff": "1"},
-+          {"message": "update", "timestamp": "12", "op": "diff", "row": ["b"], "diff": "1"},
-+          {"message": "progress", "frontier": "25"},
-+          {"message": "progress", "frontier": "27"}
-+        ],
-+        "up_to": "15"
-+      },
-+      "expect": {
-+        "outputs": [
-+          [],
-+          [],
-+          [],
-+          [{"event": "batch", "lower": null, "upper": "15", "snapshot": true, "updates": [{"timestamp": "10", "op": "diff", "row": ["a"], "diff": "1"}, {"timestamp": "12", "op": "diff", "row": ["b"], "diff": "1"}]}],
-+          []
-+        ],
-+        "finished": true
-+      }
-+    },
-+    {
-+      "name": "no update follows the end of the stream at UP TO",
-       "input": {
-         "start": {"kind": "snapshot"},
-         "steps": [
-           {"message": "progress", "frontier": "10"},
-           {"message": "progress", "frontier": "15"},
-+          {"message": "progress", "frontier": "16"},
-+          {"message": "update", "timestamp": "12", "op": "diff", "row": ["a"], "diff": "1"}
-+        ],
-+        "up_to": "15"
-+      },
-+      "expect": {
-+        "outputs": [
-+          [],
-+          [{"event": "batch", "lower": null, "upper": "15", "snapshot": true, "updates": []}],
-+          [],
-+          {"error": "protocol"}
-+        ],
-+        "finished": true
-+      }
-+    },
-+    {
-+      "name": "progress past UP TO still cannot go back",
-+      "input": {
-+        "start": {"kind": "snapshot"},
-+        "steps": [
-+          {"message": "progress", "frontier": "10"},
-+          {"message": "progress", "frontier": "17"},
-           {"message": "progress", "frontier": "16"}
-         ],
-         "up_to": "15"
-@@ -295,6 +341,637 @@
-         "up_to": "15"
-       },
-       "expect": {"outputs": [[], {"error": "protocol"}], "finished": false}
-+    },
-+    {
-+      "name": "the end of a bounded stream releases up to UP TO without a final progress row (SQL-528)",
-+      "input": {
-+        "start": {"kind": "resume", "frontier": "10"},
-+        "steps": [
-+          {"message": "progress", "frontier": "9"},
-+          {"message": "update", "timestamp": "15", "op": "diff", "row": ["a"], "diff": "1"},
-+          {"message": "progress", "frontier": "16"},
-+          {"message": "update", "timestamp": "19", "op": "diff", "row": ["b"], "diff": "1"},
-+          "finish"
-+        ],
-+        "up_to": "20"
-+      },
-+      "expect": {
-+        "outputs": [
-+          [],
-+          [],
-+          [
-+            {
-+              "event": "batch",
-+              "lower": "10",
-+              "upper": "16",
-+              "snapshot": false,
-+              "updates": [{"timestamp": "15", "op": "diff", "row": ["a"], "diff": "1"}]
-+            }
-+          ],
-+          [],
-+          [
-+            {
-+              "event": "batch",
-+              "lower": "16",
-+              "upper": "20",
-+              "snapshot": false,
-+              "updates": [{"timestamp": "19", "op": "diff", "row": ["b"], "diff": "1"}]
-+            }
-+          ]
-+        ],
-+        "finished": true
-+      }
-+    },
-+    {
-+      "name": "the end of an unbounded stream releases every update",
-+      "input": {
-+        "start": {"kind": "snapshot"},
-+        "steps": [
-+          {"message": "progress", "frontier": "10"},
-+          {"message": "update", "timestamp": "10", "op": "diff", "row": ["a"], "diff": "1"},
-+          {"message": "update", "timestamp": "13", "op": "diff", "row": ["b"], "diff": "1"},
-+          "finish"
-+        ]
-+      },
-+      "expect": {
-+        "outputs": [
-+          [],
-+          [],
-+          [],
-+          [
-+            {
-+              "event": "batch",
-+              "lower": null,
-+              "upper": "14",
-+              "snapshot": true,
-+              "updates": [
-+                {"timestamp": "10", "op": "diff", "row": ["a"], "diff": "1"},
-+                {"timestamp": "13", "op": "diff", "row": ["b"], "diff": "1"}
-+              ]
-+            }
-+          ]
-+        ],
-+        "finished": true
-+      }
-+    },
-+    {
-+      "name": "the end of an unbounded stream closes the latest progress row's timestamp too",
-+      "input": {
-+        "start": {"kind": "resume", "frontier": "10"},
-+        "steps": [{"message": "progress", "frontier": "9"}, {"message": "progress", "frontier": "12"}, "finish"]
-+      },
-+      "expect": {
-+        "outputs": [
-+          [],
-+          [{"event": "batch", "lower": "10", "upper": "12", "snapshot": false, "updates": []}],
-+          [{"event": "batch", "lower": "12", "upper": "13", "snapshot": false, "updates": []}]
-+        ],
-+ 
+       "name": "persist_pubsub_client_receiver_channel_size",
+       "typeName": "unsigned integer",
+-      "default": "25",
++      "default": "1024",
+       "description": "Size of channel used to buffer received messages from PubSub service.",
+       "scope": "environment",
+       "userVisible": false,
+@@ -3354,7 +3354,7 @@
+     {
+       "name": "persist_pubsub_client_sender_channel_size",
+       "typeName": "unsigned integer",
+-      "default": "25",
++      "default": "1024",
+       "description": "Size of channel used to buffer send messages to PubSub service.",
+       "scope": "environment",
+       "userVisible": false,
+@@ -3417,7 +3417,7 @@
+     {
+       "name": "persist_pubsub_server_connection_channel_size",
+       "typeName": "unsigned integer",
+-      "default": "25",
++      "default": "1024",
+       "description": "Size of channel used per connection to buffer broadcasted messages from PubSub server.",
+       "scope": "environment",
+       "userVisible": false,
 ```
 
-**File**: `misc/materialize-sdk/conformance/latest_by_key.json` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+{
-+  "function": "latest_by_key",
-+  "cases": [
-+    {
-+      "name": "the latest change per key wins, ordered by key, with its timestamp",
-+      "input": {
-+        "updates": [
-+          {"timestamp": "1", "op": "upsert", "key": ["k2"], "value": ["x"]},
-+          {"timestamp": "1", "op": "upsert", "key": ["k1"], "value": ["a"]},
-+          {"timestamp": "2", "op": "upsert", "key": ["k1"], "value": ["b"]},
-+          {"timestamp": "3", "op": "delete", "key": ["k2"]}
-+        ]
-+      },
-+      "expect": [
-+        {"timestamp": "2", "op": "upsert", "key": ["k1"], "value": ["b"]},
-+        {"timestamp": "3", "op": "delete", "key": ["k2"]}
-+      ]
-+    },
-+    {
-+      "name": "a later change replaces a key violation",
-+      "input": {
-+        "updates": [
-+          {"timestamp": "1", "op": "key_violation", "key": ["k"]},
-+          {"timestamp": "2", "op": "upsert", "key": ["k"], "value": ["v"]}
-+        ]
-+      },
-+      "expect": [{"timestamp": "2", "op": "upsert", "key": ["k"], "value": ["v"]}]
-+    },
-+    {
-+      "name": "a key violation replaces an earlier change",
-+      "input": {
-+        "updates": [
-+          {"timestamp": "1", "op": "upsert", "key": ["k"], "value": ["v"]},
-+          {"timestamp": "2", "op": "key_violation", "key": ["k"]}
-+        ]
-+      },
-+      "expect": [{"timestamp": "2", "op": "key_violation", "key": ["k"]}]
-+    },
-+    {
-+      "name": "keys order as text, with NULL first",
-+      "input": {
-+        "updates": [
-+          {"timestamp": "1", "op": "upsert", "key": ["9"], "value": ["a"]},
-+          {"timestamp": "1", "op": "upsert", "key": ["10"], "value": ["b"]},
-+          {"timestamp": "1", "op": "upsert", "key": [null], "value": ["c"]}
-+        ]
-+      },
-+      "expect": [
-+        {"timestamp": "1", "op": "upsert", "key": [null], "value": ["c"]},
-+        {"timestamp": "1", "op": "upsert", "key": ["10"], "value": ["b"]},
-+        {"timestamp": "1", "op": "upsert", "key": ["9"], "value": ["a"]}
-+      ]
-+    },
-+    {
-+      "name": "diff updates have no key and pass through",
-+      "input": {
-+        "updates": [
-+          {"timestamp": "1", "op": "diff", "row": ["a"], "diff": "1"},
-+          {"timestamp": "2", "op": "diff", "row": ["a"], "diff": "1"}
-+        ]
-+      },
-+      "expect": [
-+        {"timestamp": "1", "op": "diff", "row": ["a"], "diff": "1"},
-+        {"timestamp": "2", "op": "diff", "row": ["a"], "diff": "1"}
-+      ]
-+    }
-+  ]
-+}
-```
+---
 
-**File**: `misc/materialize-sdk/core/src/batch.rs` (modified, +452/-32)
-```diff
-@@ -22,18 +22,21 @@
- //! order. It checks both, along with every other bound it relies on, and fails
- //! with a [`ProtocolError`] instead of releasing a frontier it cannot prove.
- //!
--//! The server sends all updates of a time range together, sorted by time and
--//! consolidated per timestamp (`ActiveSubscribe::process_response` in
--//! `src/adapter/src/active_compute_sink.rs`). The batcher releases updates when
--//! a progress row passes their timestamps, and passes them on as they arrive
--//! without consolidating.
--
-+//! A timestamp closes when a progress row passes it, or when an update at a
-+//! later timestamp arrives, because the server sends all updates of a time
-+//! range together, sorted by time and consolidated per timestamp
-+//! (`ActiveSubscribe::process_response` in
-+//! `src/adapter/src/active_compute_sink.rs`). The batcher releases at progress
-+//! rows, and at a later update only when its memory limit forces it to. It
-+//! passes updates on as they arrive and does not consolidate.
-+
-+use std::collections::BTreeMap;
- use std::mem;
- 
- use serde::{Deserialize, Serialize};
- 
--use crate::decode::{Message, Update};
--use crate::error::ProtocolError;
-+use crate::decode::{Change, Message, Row, Update};
-+use crate::error::{ProtocolError, TimestampTooLarge};
- use crate::frontier::Frontier;
- use crate::wire;
- 
-@@ -63,6 +66,16 @@ pub enum Start {
- #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
- #[serde(tag = "event", rename_all = "snake_case")]
- pub enum Event {
-+    /// Part of the initial snapshot, released early to bound memory. The
-+    /// snapshot completes with the next [`Batch`], which has
-+    /// [`Batch::is_snapshot`] set. A chunk carries no frontier, so nothing can
-+    /// be committed until that batch arrives, and a restart before it delivers
-+    /// the whole snapshot again. A target therefore writes chunks where the
-+    /// next snapshot can replace them.
-+    SnapshotChunk {
-+        /// The updates, all at the snapshot timestamp.
-+        updates: Vec<Update>,
-+    },
-     /// A closed batch.
-     Batch(Batch),
- }
-@@ -90,8 +103,9 @@ impl Batch {
-     }
- 
-     /// Whether this batch completes the initial snapshot. Such a batch holds
--    /// the snapshot updates, at the `AS OF`, and may also hold updates at later
--    /// timestamps.
-+    /// the snapshot updates, at the `AS OF`, after any
-+    /// [`Event::SnapshotChunk`] that preceded it, and may also hold updates at
-+    /// later timestamps.
-     pub fn is_snapshot(&self) -> bool {
-         self.snapshot
-     }
-@@ -111,13 +125,55 @@ impl Batch {
-     pub fn into_updates(self) -> Vec<Update> {
-         self.updates
-     }
-+
-+    /// The latest change to each key, for targets that keep only the current
-+    /// state of each key. Keys are ordered by their cells as text, with `NULL`
-+    /// first.
-+    ///
-+    /// Each change keeps its timestamp, and a [`Change::KeyViolation`] counts
-+    /// as a change like any other, so the target ends in the same state however
-+    /// the updates were split into batches. The diff envelope has no key, so its
-+    /// updates are returned unchanged.
-+    ///
-+    /// NOTE: after a violation, later changes to that key can be wrong: the
-+    /// upsert envelope reads each timestamp on its own, so a delete can arrive
-+    /// while other rows with the key remain.
-+    pub fn into_latest_by_key(self) -> Vec<Update> {
-+        let mut latest: BTreeMap<Row, Update> = BTreeMap::new();
-+        let mut unkeyed = Vec::new();
-+        for update in self.updates {
-+            match &update.change {
-+                Change::Upsert { key, .. }
-+                | Change::Delete { key }
-+                | Change::KeyViolation { key } => {
-+                    latest.insert(key.clone(), update);
-+                }
-+                Change::Diff { .. } => unkeyed.push(update),
-+            }
-+        }
-+        unkeyed.extend(latest.into_values());
-+        unkeyed
-+    }
-+}
-+
-+/// Why the batcher failed. After either error, every later call fails with it.
-+#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
-+pub enum BatchError {
-+    /// The server broke the subscribe protocol.
-+    #[error(transparent)]
-+    Protocol(#[from] ProtocolError),
-+    /// One timestamp exceeded [`Batcher::with_max_timestamp_bytes`].
-+    #[error(transparent)]
-+    TimestampTooLarge(#[from] TimestampTooLarge),
- }
- 
- /// Turns the messages of one cursor into [`Event`]s.
- #[derive(Clone, Debug)]
- pub struct Batcher {
-     start: Start,
-     up_to: Option<u64>,
-+    max_pending_bytes: Option<usize>,
-+    max_timestamp_bytes: Option<usize>,
-     /// The first progress row's frontier, which is the `AS OF`.
-     as_of: Option<u64>,
-     /// The latest progress row's frontier.
-@@ -127,11 +183,18 @@ pub struct Batcher {
-     released: Option<Frontier>,
-     /// Updates not yet released, in timestamp order.
-     pending: Vec<Update>,
-+    pending_bytes: usize,
-+    /// The bytes of the pending updates at `last_update`. A snapshot 
-```
+### Incident Patch 2: `8dba070f` (2026-11-28)
+**Commit Message**: ci-ledger: derive status from fields, clear claims, find recurrences (#41082)
 
-**File**: `misc/materialize-sdk/core/src/decode.rs` (modified, +25/-0)
-```diff
-@@ -128,6 +128,31 @@ pub struct Update {
-     pub change: Change,
- }
- 
-+/// The bytes [`Update::approx_bytes`] charges for an update and for a cell,
-+/// on top of the cells' text. They estimate a 64-bit build's allocations, and
-+/// stay fixed so a memory limit behaves the same on every platform, including
-+/// a 32-bit WebAssembly build.
-+const UPDATE_BYTES: usize = 64;
-+const CELL_BYTES: usize = 24;
-+
-+impl Update {
-+    /// An estimate of the memory the update holds, the unit of the batcher's
-+    /// memory limit.
-+    pub(crate) fn approx_bytes(&self) -> usize {
-+        let row_bytes = |row: &Row| -> usize {
-+            row.iter()
-+                .map(|cell| CELL_BYTES.saturating_add(cell.as_ref().map_or(0, String::len)))
-+                .fold(0, usize::saturating_add)
-+        };
-+        let cells = match &self.change {
-+            Change::Diff { row, .. } => row_bytes(row),
-+            Change::Upsert { key, value } => row_bytes(key).saturating_add(row_bytes(value)),
-+            Change::Delete { key } | Change::KeyViolation { key } => row_bytes(key),
-+        };
-+        UPDATE_BYTES.saturating_add(cells)
-+    }
-+}
-+
- /// A decoded row: an update, or a progress row.
- #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
- #[serde(tag = "message", rename_all = "snake_case")]
-```
+The dashboard derives an entry's status from its fields, so `update
+--status` reported success for transitions it discarded. Drop the option
+and document which fields set each status
+([QAR-315](https://linear.app/materializeinc/issue/QAR-315)).
 
-**File**: `misc/materialize-sdk/core/src/error.rs` (modified, +15/-0)
-```diff
-@@ -29,3 +29,18 @@ impl ProtocolError {
-         ProtocolError(message.into())
-     }
- }
-+
-+/// One timestamp held more update bytes than the limit set with
-+/// [`crate::Batcher::with_max_timestamp_bytes`]. The timestamp is the same on
-+/// every retry, so retrying cannot help.
-+#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
-+#[error(
-+    "the updates at timestamp {timestamp} exceed the limit of {limit} bytes. Raise the limit, \
-+     or subscribe to a smaller materialized view"
-+)]
-+pub struct TimestampTooLarge {
-+    /// The timestamp.
-+    pub timestamp: u64,
-+    /// The limit.
-+    pub limit: usize,
-+}
-```
+`list --status` filters by exact status, and a fixed entry that fails
+again stays fixed. Correct the help that pointed reviewers at the
+unreviewed queue, and show new_since_status in the summary so `list
+--status fixed` reveals fixes that did not hold
+([QAR-316](https://linear.app/materializeinc/issue/QAR-316)). The help
+defines the count as the dashboard computes it: failures in builds after
+the status was last set, and 0 while the entry is unreviewed or reviewed
+only by default as a known issue.
 
-**File**: `misc/materialize-sdk/core/src/lib.rs` (modified, +2/-2)
-```diff
-@@ -40,7 +40,7 @@ pub mod error;
- pub mod frontier;
- mod wire;
- 
--pub use batch::{Batch, Batcher, Event, Start};
-+pub use batch::{Batch, BatchError, Batcher, Event, Start};
- pub use decode::{Change, Datum, Decoder, Envelope, Message, Row, Update};
--pub use error::ProtocolError;
-+pub use error::{ProtocolError, TimestampTooLarge};
- pub use frontier::Frontier;
-```
+Giving the fix again restarts the count. Nothing else does, so a
+reviewed entry keeps counting from its review. The only other handle is
+sending a status, which on a claimed entry replaces who claimed it and
+on a known issue stores the default bug as a set one. An acknowledgement
+without those effects needs its own operation in the dashboard.
 
-**File**: `misc/materialize-sdk/core/tests/conformance.rs` (modified, +56/-8)
+Accept `--type ''` and se
+
+**File**: `misc/python/materialize/cli/ci_ledger.py` (modified, +20/-18)
 ```diff
-@@ -20,8 +20,9 @@
- use std::fs;
- use std::path::Path;
+@@ -48,6 +48,7 @@
+     "title",
+     "tests",
+     "failures",
++    "new_since_status",
+     "last_seen",
+     "updated_by",
+ )
+@@ -126,10 +127,9 @@ def summary(entry: dict[str, Any]) -> dict[str, Any]:
  
--use materialize_sdk_core::batch::{Batcher, Start};
--use materialize_sdk_core::decode::{Decoder, Envelope, Message, Row};
-+use materialize_sdk_core::Frontier;
-+use materialize_sdk_core::batch::{BatchError, Batcher, Event, Start};
-+use materialize_sdk_core::decode::{Decoder, Envelope, Message, Row, Update};
- use serde::Deserialize;
- use serde::de::DeserializeOwned;
- use serde_json::{Value, json};
-@@ -83,6 +84,7 @@ fn run(function: &str, input: Value) -> Value {
-     match function {
-         "decode" => decode(input),
-         "batch" => batch(input),
-+        "latest_by_key" => latest_by_key(input),
-         other => panic!("unknown function {other:?}"),
-     }
- }
-@@ -136,33 +138,79 @@ fn decode(value: Value) -> Value {
-     json!({ "messages": results })
- }
  
--/// Feeds messages to a batcher.
-+/// Feeds steps to a batcher. A step is a message, or `"finish"`.
- fn batch(value: Value) -> Value {
-     #[derive(Deserialize)]
-     #[serde(deny_unknown_fields)]
-     struct Input {
-         start: Start,
-         up_to: Option<String>,
-+        max_pending_bytes: Option<String>,
-+        max_timestamp_bytes: Option<String>,
-         steps: Vec<Value>,
-     }
-     let Input {
-         start,
-         up_to,
-+        max_pending_bytes,
-+        max_timestamp_bytes,
-         steps,
-     } = input(value);
-     let mut batcher = Batcher::new(start, up_to.as_deref().map(canonical));
-+    if let Some(limit) = max_pending_bytes {
-+        batcher = batcher.with_max_pending_bytes(canonical(&limit));
-+    }
-+    if let Some(limit) = max_timestamp_bytes {
-+        batcher = batcher.with_max_timestamp_bytes(canonical(&limit));
-+    }
-     let outputs: Vec<Value> = steps
-         .into_iter()
-         .map(|step| {
--            let message: Message = serde_json::from_value(step.clone()).unwrap();
--            // Reading the step back refuses unknown keys and other spellings.
--            assert_eq!(json!(message), step, "a step in the core's JSON form");
--            let result = batcher.push(message);
-+            let result = if step == "finish" {
-+                batcher.finish().map(|batch| batch.map(Event::Batch))
-+            } else {
-+                let message: Message = serde_json::from_value(step.clone()).unwrap();
-+                // Reading the step back refuses unknown keys and other spellings.
-+                assert_eq!(json!(message), step, "a step in the core's JSON form");
-+                batcher.push(message)
-+            };
-             match result {
-                 Ok(event) => json!(event.into_iter().collect::<Vec<_>>()),
--                Err(_) => error("protocol"),
-+                Err(BatchError::Protocol(_)) => error("protocol"),
-+                Err(BatchError::TimestampTooLarge(_)) => error("timestamp_too_large"),
-             }
-         })
-         .collect();
-     json!({ "outputs": outputs, "finished": batcher.is_finished() })
- }
-+
-+/// Releases `updates`, at timestamps of one or more and in order, as one batch
-+/// and keeps the latest change per key.
-+fn latest_by_key(value: Value) -> Value {
-+    #[derive(Deserialize)]
-+    #[serde(deny_unknown_fields)]
-+    struct Input {
-+        updates: Vec<Value>,
-+    }
-+    let Input { updates } = input(value);
-+    let updates: Vec<Update> = updates
-+        .into_iter()
-+        .map(|value| {
-+            let update: Update = serde_json::from_value(value.clone()).unwrap();
-+            assert_eq!(json!(update), value, "an update in the core's JSON form");
-+            update
-+        })
-+        .collect();
-+    let mut batcher = Batcher::new(
-+        Start::Resume {
-+            frontier: Frontier::new(1).unwrap(),
-+        },
-+        None,
-+    );
-+    batcher.push(Message::Progress { frontier: 0 }).unwrap();
-+    for update in updates {
-+        batcher.push(Message::Update(update)).unwrap();
-+    }
-+    let batch = batcher.finish().unwrap().unwrap();
-+    json!(batch.into_latest_by_key())
-+}
+ def update_changes(args: argparse.Namespace) -> dict[str, Any]:
+-    """The fields `update` sets: only those given. A fix implies `fixed`."""
++    """The fields `update` sets: only those given."""
+     changes: dict[str, Any] = {}
+     for field, value in (
+-        ("status", args.status),
+         ("failure_type", args.type),
+         ("cause", args.cause),
+         ("bug", args.bug),
+@@ -138,8 +138,9 @@ def update_changes(args: argparse.Namespace) -> dict[str, Any]:
+     ):
+         if value is not None:
+             changes[field] = value
+-    if args.fix and args.status is None:
+-        changes["status"] = "fixed"
++    if changes.get("failure_type") == "":
++        # The API takes null, not "", to clear the type.
++        changes["failure_type"] = None
+     return changes
+ 
+ 
+@@ -160,7 +161,9 @@ def main(argv: list[str] | None = None) -> int:
+     list_parser.add_argument(
+         "--status",
+         choices=("unreviewed", "claimed", "reviewed", "fixed"),
+-        help="unreviewed includes fixed entries that failed again",
++        help="exact status. new_since_status counts an entry's failures in "
++        "builds after its status was last set, and stays 0 while it is "
++        "unreviewed or reviewed only by default as a known issue",
+     )
+     list_parser.add_argument("--search", help="text in titles, errors, tests, causes")
+     list_parser.add_argument("--job", help="only what this Buildkite job failed with")
+@@ -179,25 +182,26 @@ def main(argv: list[str] | None = None) -> int:
+ 
+     update_parser = commands.add_parser(
+         "update",
+-        help="set the review of entries: status, type, cause, bug, fix",
++        help="set the review of entries: type, cause, bug, fix",
+         description="Set the review of entries. Fields not given stay as they "
+-        'are, "" clears one. A fixed entry that fails again in a later build of '
+-        "its release (or main) counts as unreviewed there.",
++        'are, "" clears one. The status follows the fields: fixed with a fix, '
++        "reviewed with a cause or bug, claimed with type claimed, unreviewed "
++        'otherwise. A known issue is the bug by default: "" does not clear it, '
++        "and it does not make a potential regression (the CI annotation linked "
++        "a closed issue) reviewed. A fixed entry that fails again stays fixed, "
++        "find these with a positive new_since_status in `list --status fixed`. "
++        "Giving the fix again restarts that count, for every entry sharing the "
++        "review.",
+     )
+     update_parser.add_argument(
+         "refs",
+         nargs="+",
+         metavar="ENTRY",
+         help="entry id, or Buildkite job id or URL for every entry the job failed with",
+     )
+-    update_parser.add_argument(
+-        "--status",
+-        choices=("unreviewed", "reviewed", "fixed"),
+-        help="fixed needs a fix, given now or before",
+-    )
+     update_parser.add_argument(
+         "--type",
+-        choices=("claimed", "deterministic", "flaky", "infrastructure"),
++        choices=("claimed", "deterministic", "flaky", "infrastructure", ""),
+         help="claimed: you are working on it, set before you start; "
+         "flaky: fails sometimes; infrastructure: A system outside of our immediate control failed (GitHub, npm, AWS, ...)",
+     )
+@@ -207,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
+     )
+     update_parser.add_argument(
+         "--fix",
+-        help="the PR that fixes it, e.g. its GitHub URL; implies --status fixed",
++        help="the PR that fixes it, e.g. its GitHub URL",
+     )
+     link = update_parser.add_mutually_exclusive_group()
+     link.add_argument(
+@@ -253,9 +257,7 @@ def main(argv: list[str] | None = None) -> int:
+         else:
+             changes = update_changes(args)
+             if not changes:
+-                parser.error(
+-                    "nothing to update: give --status, --type, --cause, --bug or --fix"
+-                )
++                parser.error("nothing to update: give --type, --cause, --bug or --fix")
+             ids = list(
+                 dict.fromkeys(i for ref in args.refs for i in ledger.resolve(ref))
+             )
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41033** (2026-11-24): chore(deps): update dependency vitest to v5.1.1 (@renovate[bot])
-- **PR #41023** (2026-11-23): persist: Allow staging to lead on finalized rollups (@mtabebe)
-- **PR #41020** (2026-11-23): avro: Remove dead derive-era decoder helpers (@def-)
-- **PR #41019** (2026-11-23): cloud-resources: Remove the unused cert-manager Issuer CRD module (@def-)
-- **PR #41015** (2026-11-23): skills: scope mz-commit checklist to pre-push, drop clippy (@alex-hunt-materialize)
-- **PR #41014** (2026-11-23): renovate: Fix digest lookups and WASM lockfile updates (@def-)
+- **PR #41115** (closed): compute: Shrink grouped Top-K batches from 664 to 104 bytes (@def-)
+- **PR #41113** (2026-11-27): ci: Nightly fixes (2026-11-27) (@def-)
+- **PR #41111** (2026-11-27): fix(deps): update dependency org.postgresql:postgresql to v42.7.15 (@renovate[bot])
+- **PR #41110** (2026-11-27): release: bump to version v26.54.0-dev.0 and create its doc file (@materialize-bot)
+- **PR #41109** (closed): service: Buffer CTP reads (@def-)
+- **PR #41108** (closed): environmentd: Don't read the listeners config one byte at a time (@def-)
 
 ---
 
@@ -1716,44 +1376,50 @@ Tests: unit tests, batch vectors, and latest-by-key vectors.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. materialize-sdk: end streams and bound the batcher's memory
+## X. persist: Buffer a full tick of pushes in the PubSub channels
 
 **RULE**:
-When implementing operations in `misc/materialize-sdk/conformance/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/persist-client/src/rpc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f456618e`: materialize-sdk: end streams and bound the batcher's memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f89b086a`: persist: Buffer a full tick of pushes in the PubSub channels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `misc/materialize-sdk/conformance/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/persist-client/src/rpc.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Input: `start`, optional `up_to`, `max_pending_bytes`, and
-`max_timestamp_bytes`, and `steps`. Build a batcher, then run each step: a
-message is pushed, and `"finish"` reports the end of the stream. The output is
-`{"outputs": [...], "finished": bool}`, with one entry per step: the list of
-events it released, or `{"error": kind}` with kind `protocol` or
-`timestamp_too_large`. After an error the batcher fails every later step.
-
-### `latest_by_key.json`
-
-Input: `updates`, in timestamp order at timestamps of one or more. Release them
-as one batch and return the latest change per key, as a list of updates.
+///
+/// When the connection task falls more than this many messages behind, the oldest ones are dropped
+/// and the task sends every subscription again. A process pushes one diff per shard it appends to,
+/// and the appends of one tick finish within milliseconds of each other, so the channel has to
+/// hold such a burst.
+///
+/// NOTE: The channel is created in `GrpcPubSubClient::connect`. `clusterd` calls that at startup,
+/// before it has synced any configuration, so there only the default takes effect.
+    1024,
+///
+/// The server also sends to its own process through a channel of this size, and drops a diff when
+/// that channel is full. It has to hold the burst described at
+/// [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+    1024,
+///
+/// The server drops a diff for a connection whose channel is full. It has to hold the burst
+/// described at [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+    1024,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Input: `start`, optional `up_to`, and `steps`. Build a batcher, then push each
-step, a message. The output is `{"outputs": [...], "finished": bool}`, with
-one entry per step: the list of events it released, or `{"error": "protocol"}`.
-After an error the batcher fails every later step.
+    25,
+    25,
+    25,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f456618e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f89b086a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

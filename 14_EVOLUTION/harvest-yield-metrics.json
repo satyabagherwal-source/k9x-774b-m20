@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T18:36:30.232Z",
-  "total_cycles_completed": 13370,
-  "total_learnings_persisted": 13370,
-  "total_rules_promoted": 12060,
+  "last_updated": "2026-11-28T18:45:26.048Z",
+  "total_cycles_completed": 13372,
+  "total_learnings_persisted": 13372,
+  "total_rules_promoted": 12061,
   "history": [
-    {
-      "timestamp": "2026-11-27T21:47:51.969Z",
-      "repository": "loft-sh/vcluster",
-      "learningId": "learn-github-loft-sh-vcluster",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-27T21:47:56.322Z",
-      "repository": "gluesql/gluesql",
-      "learningId": "learn-github-gluesql-gluesql",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-27T21:56:33.517Z",
       "repository": "pimalaya/himalaya",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-28T18:36:30.232Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T18:45:10.760Z",
+      "repository": "openai/clip-vit-large-patch14",
+      "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T18:45:26.048Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T18:36:36.182Z",
+  "last_updated": "2026-11-28T18:45:32.481Z",
   "total_records": 2922,
   "domains": {
     "A": {
@@ -38034,8 +38034,8 @@
       "title": "Technical Construction Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-materializeinc-materialize-technical-construction-intelligence-materializeinc-ma.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "e47a25766deddca24c995230520a3275728337a7e40ee22f8352963c17a8550b",
-      "created_at": "2026-11-24T09:57:17.868Z"
+      "content_hash": "500f1bb3f8a90ac95e6bcbd740ffb57742ad6cdefa865c492f193342967eaa75",
+      "created_at": "2026-11-28T18:45:26.497Z"
     },
     "domain_intelligence-technical-construction-intelligence-materializeinc-materialize-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-materializeinc-materialize-learnings-core-in",
@@ -38043,8 +38043,8 @@
       "title": "Technical Construction Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-materializeinc-materialize-learnings-technical-construction-intelligence-materia.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "2c0e3d043563e3a44d185476aa123f7750d2779c0017975a15495933368678af",
-      "created_at": "2026-11-21T03:28:57.723Z"
+      "content_hash": "3353fb0ef179b4e119417cf7f89d237d30d19d4958df1d8f108030bee59d4123",
+      "created_at": "2026-11-28T18:45:31.106Z"
     },
     "domain_intelligence-content-information-intelligence-shiguangschedule-shiguangschedule-core-invarian": {
       "record_id": "domain_intelligence-content-information-intelligence-shiguangschedule-shiguangschedule-core-invarian",
@@ -44466,8 +44466,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-large-patch14 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-research-knowledge-intelligence-openai-clip-vit.md",
       "repository": "openai/clip-vit-large-patch14",
-      "content_hash": "d7f1ae9cf462db414841eda41ba8263b368ac835b26642bd98fcf2662c6810b4",
-      "created_at": "2026-11-25T05:00:31.022Z"
+      "content_hash": "fa92c162fc8ecb5db1b3c5058ca36719214c097e09e3f482047de414212fa8d1",
+      "created_at": "2026-11-28T18:45:10.988Z"
     },
     "DOM-D-9DE8D876": {
       "record_id": "DOM-D-9DE8D876",
@@ -44517,8 +44517,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-large-patch14-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openai-clip-vit-large-patch14-learnings",
-      "content_hash": "3237e6d66fc15561dcaf6db9ad58600f326a40fee77b2eee796122aced78fcf6",
-      "created_at": "2026-11-25T05:01:26.573Z"
+      "content_hash": "714c2d81d10c3d298967475f52346e43c9526ff8004ea3c9bdd1a837adaaff70",
+      "created_at": "2026-11-28T18:45:30.059Z"
     },
     "DOM-D-AC435FD0": {
       "record_id": "DOM-D-AC435FD0",
@@ -46869,8 +46869,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c2a77932689022a03112bb60ff0d5c79ed2b2e0e6bb80f60201f892295360f4f",
-      "created_at": "2026-11-28T18:01:03.687Z"
+      "content_hash": "a9b61680c041bd2f7ed49b3d3e20339b7657e4b98a7be6d4abfd44cb52ae9b58",
+      "created_at": "2026-11-28T18:45:32.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

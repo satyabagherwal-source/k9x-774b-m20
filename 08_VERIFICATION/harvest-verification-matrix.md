@@ -14101,3 +14101,5 @@
 | `CYCLE-20261128-49RB` | `2026-11-28T18:36:16.103Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11130` | Yes (`b6412d59...`) |
 | `CYCLE-20261128-4CRF` | `2026-11-28T18:36:19.995Z` | `gauthierpiarrette/highball` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11131` | Yes (`844dcdf9...`) |
 | `CYCLE-20261128-4KNI` | `2026-11-28T18:36:30.222Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11132` | Yes (`67807c59...`) |
+| `CYCLE-20261128-FQAK` | `2026-11-28T18:45:10.748Z` | `openai/clip-vit-large-patch14` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md` | Yes (`a1ad12fe...`) |
+| `CYCLE-20261128-G239` | `2026-11-28T18:45:26.037Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11133` | Yes (`5b9f774d...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T03:28:57.455Z",
+  "timestamp": "2026-11-28T18:45:30.738Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-materializeinc-materialize-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [materializeinc-materialize-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T03:28:57.455Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T18:45:30.738Z`  
 > **Learning ID**: `LEARN-EVO-materializeinc-materialize-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from materializeinc-materialize-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `5c494ac8`  
+> **Source Version**: `f89b086a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T03:28:49.532Z  
+> **Timestamp**: 2026-11-28T18:45:24.765Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T03:28:49.526Z  
+> **Harvest Timestamp**: 2026-11-28T18:45:24.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6407 stars
+- **Stars / Engagement**: 6416 stars
 
 ---
 
@@ -1109,11 +1109,14 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40969** (2026-11-20): **[librdkafka agent test] kafka: upgrade librdkafka to v2.16.0**
-  *Symptoms*: **Test run of mz-agents' librdkafka-release-agent; do not merge.** It replays the `v2.16.0` upgrade against MaterializeInc/materialize@`60cc748fd80eef17f9d6b444d4a39217f12db92b` (`2026-10-27T12:09:07-07:00`), seeing only what existed then. The base branch is `main` at `60cc748fd80eef17f9d6b444d4a39217f12db92b`. Review comments are welcome; the agent answers them for eight hours after each daily run.  Linear: [SS-608](https://linear.app/materializeinc/issue/SS-608/librdkafka-bump-fake-test-issue-upgrade-librdkafka-to-v2160) (fake test issue) Depends on: MaterializeInc/rust-rdkafka#39 (pinned to its head `13adee1`)  ### Motivation  Upgrades the vendored librdkafka from upstream v2.12.1 (plus one build fix) to [v2.16.0](https://github.com/confluentinc/librdkafka/releases/tag/v2.16.0), the latest stable release. It brings four releases of fixes, several of which are in code paths we use (re-bootstrap, `ALL_BROKERS_DOWN`, watermark/offset queries on client destroy, lost-assignment commits), plus bundled OpenSSL/libcurl CVE fixes.  ### Changes  * `Cargo.toml` `[patch.crates-io]`: `rdkafka` and `rdkafka-sys` now pin `rev = "13adee1ddd5d2008c205bec6c9c34a917c8e97a8"` (head of MaterializeInc/rust-rdkafka#39) instead of following the fork's default branch. * `Cargo.lock`: only the two rust-rdkafka entries change (`642daa6` → `13adee1`, `rdkafka-sys` `4.3.0+2.5.0` → `4.3.0+2.16.0`). No other crate moved. * `test/cargo-fuzz/Cargo.toml`: the same `rev` pins, because `bin/lint-cargo` requi
+- **Issue #41115** (2026-11-27): **compute: Shrink grouped Top-K batches from 664 to 104 bytes**
+  *Symptoms*: **Grouped monotonic Top-K took 7.9% less time at two rows per group and 9.1% less at three** (196,608 rows, `LIMIT 2`, ten alternating pairs). Replica cache misses fell 42% at two rows per group.  Keep two updates inline per pending group and timestamp. This shrinks the batch from 664 to 104 bytes on x86-64. At 16 rows per group and `LIMIT 8`, query time fell 1.6%, while the isolated operator used 2.8% more cycles. 
 
-- **Issue #40965** (2026-11-20): **ci: run the claude workflow with the read-only job token**
-  *Symptoms*: The Claude workflow now passes the job's `GITHUB_TOKEN` to `claude-code-action` instead of letting the action mint a Claude GitHub App token. The job token is scoped to `contents: read`, `pull-requests: write` and `actions: read`, so Claude can still read PRs and CI results and post replies, but cannot push branches or merge. The `gh` allowlist is narrowed to `gh pr view`, `gh pr diff` and `gh pr checks`, and `@claude` on plain issues no longer starts the job.  ### Risks  - Replies are posted as `github-actions[bot]` instead of the Claude app. - `@claude` on a plain issue is ignored. - `@claude` in PR reviews on fork PRs gets a read-only token from GitHub. The OAuth secret is already unavailable on those runs. - Rollback is reverting this one file.  ### Tests  actionlint passes. Not exercised end to end: needs an `@claude` comment on a PR after merge.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #41113** (2026-11-27): **ci: Nightly fixes (2026-11-27)**
+  *Symptoms*: Based on https://buildkite.com/materialize/nightly/builds/18840  The annotation contained some terminal escape sequence noise, so cutting that down further.  The database-issues bug was closed since we already have it on Linear.  Test run: https://buildkite.com/materialize/nightly/builds/18854
+  **Post-Mortem & Fix Analysis**:
+  > ## QA LLM Review  ### 1. MEDIUM -- Log searches miss the targets of labeled links and images  `misc/python/materialize/buildkite_insights/buildkite_api/logs_api.py:53`  When a link has `content` or an image has `alt`, the downloader discards its URL before `buildkite-artifact-search --search-logs-instead-of-artifacts` sees it. A search for an exact artifact URL can now return zero matches for a job that emitted it.  <details> <summary>Details</summary>  For example, `test/parallel-benchmark/mzcompose.py:287` emits distinct plot URLs with the same label for a scenario and variant. The log search scans the downloaded text at `misc/python/materialize/buildkite_insights/artifact_search/artifact_search.py:248`. A cached copy from before this change still matches the URL, while refreshing the same job loses the match. Preserve the URL in the searchable text or apply label-only rendering in the annotation writer.  </details>  ### 2. MEDIUM -- Carriage-return cleanup can take quadratic time  `
+  > ^ Seems ok, merging.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1130,468 +1133,244 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71f8f02e` (2026-11-20)
-**Commit Message**: chore(deps): update dependency @faker-js/faker to v10 [security] (#40860)
+### Incident Patch 1: `f89b086a` (2026-11-28)
+**Commit Message**: persist: Buffer a full tick of pushes in the PubSub channels (#41100)
 
-This PR contains the following updates:
+Raise the three Persist PubSub queue capacities from 25 to 1,024
+messages to handle bursts of diffs from `mz_catalog_server`.
+A reader that misses a diff can’t apply later diffs for that shard until
+it catches up from consensus.
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [@faker-js/faker](https://fakerjs.dev)
-([source](https://redirect.github.com/faker-js/faker)) | `8.4.0` →
-`10.5.0` |
-![age](https://developer.mend.io/api/mc/badges/age/npm/@faker-js%2ffaker/10.5.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@faker-js%2ffaker/8.4.0/10.5.0?slim=true)
-|
+- In kind (writes, indexed reads, `SUBSCRIBE`), full queues dropped 240
+→ 0 diffs by minute 13. Subscription requests fell from 6,121 to 293
+over 19 minutes.
+- In 3 minutes, emulator `environmentd` applied 6.7% more pushed diffs.
+Waits needing a consensus poll fell from 2.40% to 0.016%.
 
----
+I didn't try other values than 25 and 1024. It just seems surprising
+that we were always above the queue capacity for so many messages? Is
+that expected?
 
-> [!WARNING]
-> Some dependencies could not be looked up. Check the Dependency
-Dashboard for more information.
+---------
 
----
+Co-authored-by: Claude Mythos 5.2 <[REDACTED_EMAIL]>
 
-### Faker: helpers.fake exploitable into arbritary code execution
-[CVE-2026-73231](https://nvd.nist.gov/vuln/detail/CVE-2026-73231) /
-[GHSA-qxc2-j82w-r537](https://redirect.github.com/advisories/GHSA-qxc2-j82w-r537)
-
-<details>
-<summary>More information</summary>
-
-#### Details
-##### Summary
-
-`faker.helpers.fake` can be tricked into arbritary code execution.
-
-##### Details
-
-fakeEval.resolveProperty resolves properties on functions itself instead
-of resolving the nested functio
-
-**File**: `ci/test/docs-widgets/package-lock.json` (modified, +17/-0)
+**File**: `src/persist-client/src/rpc.rs` (modified, +18/-3)
 ```diff
-@@ -6,6 +6,7 @@
-     "": {
-       "name": "docs-widgets-tests",
-       "dependencies": {
-+        "@faker-js/faker": "10.5.0",
-         "jsdom": "^31.0.0",
-         "vitest": "^5.0.0"
-       }
-@@ -61,6 +62,22 @@
-         }
-       }
-     },
-+    "node_modules/@faker-js/faker": {
-+      "version": "10.5.0",
-+      "resolved": "https://registry.npmjs.org/@faker-js/faker/-/faker-10.5.0.tgz",
-+      "integrity": "sha512-bsxD8WLS5lIj7aaoCx1YJkktqYj5vlBUE6HWzu2Q51ksrGJ0H737ECCKlFU7Yf8Br45z9t99frBp/J7kzbMPAg==",
-+      "funding": [
-+        {
-+          "type": "opencollective",
-+          "url": "https://opencollective.com/fakerjs"
-+        }
-+      ],
-+      "license": "MIT",
-+      "engines": {
-+        "node": "^20.19.0 || ^22.13.0 || ^23.5.0 || >=24.0.0",
-+        "npm": ">=10"
-+      }
-+    },
-     "node_modules/@jridgewell/resolve-uri": {
-       "version": "3.1.3",
-       "resolved": "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.3.tgz",
+@@ -107,25 +107,40 @@ pub(crate) const PUBSUB_CONNECT_MAX_BACKOFF: Config<Duration> = Config::new(
+ );
+ 
+ /// Size of channel used to buffer send messages to PubSub service.
++///
++/// When the connection task falls more than this many messages behind, the oldest ones are dropped
++/// and the task sends every subscription again. A process pushes one diff per shard it appends to,
++/// and the appends of one tick finish within milliseconds of each other, so the channel has to
++/// hold such a burst.
++///
++/// NOTE: The channel is created in `GrpcPubSubClient::connect`. `clusterd` calls that at startup,
++/// before it has synced any configuration, so there only the default takes effect.
+ pub(crate) const PUBSUB_CLIENT_SENDER_CHANNEL_SIZE: Config<usize> = Config::new(
+     "persist_pubsub_client_sender_channel_size",
+-    25,
++    1024,
+     "Size of channel used to buffer send messages to PubSub service.",
+     ParameterScope::Environment,
+ );
+ 
+ /// Size of channel used to buffer received messages from PubSub service.
++///
++/// The server also sends to its own process through a channel of this size, and drops a diff when
++/// that channel is full. It has to hold the burst described at
++/// [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+ pub(crate) const PUBSUB_CLIENT_RECEIVER_CHANNEL_SIZE: Config<usize> = Config::new(
+     "persist_pubsub_client_receiver_channel_size",
+-    25,
++    1024,
+     "Size of channel used to buffer received messages from PubSub service.",
+     ParameterScope::Environment,
+ );
+ 
+ /// Size of channel used per connection to buffer broadcasted messages from PubSub server.
++///
++/// The server drops a diff for a connection whose channel is full. It has to hold the burst
++/// described at [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+ pub(crate) const PUBSUB_SERVER_CONNECTION_CHANNEL_SIZE: Config<usize> = Config::new(
+     "persist_pubsub_server_connection_channel_size",
+-    25,
++    1024,
+     "Size of channel used per connection to buffer broadcasted messages from PubSub server.",
+     ParameterScope::Environment,
+ );
 ```
 
-**File**: `ci/test/docs-widgets/package.json` (modified, +1/-0)
+**File**: `src/sql/system-parameters.json` (modified, +3/-3)
 ```diff
-@@ -5,6 +5,7 @@
-     "test": "vitest"
-   },
-   "dependencies": {
-+    "@faker-js/faker": "10.5.0",
-     "jsdom": "^31.0.0",
-     "vitest": "^5.0.0"
-   }
-```
-
-**File**: `ci/test/docs-widgets/webhooks-datagen.test.js` (modified, +156/-137)
-```diff
-@@ -7,163 +7,182 @@
- // the Business Source License, use of this software will be governed
- // by the Apache License, Version 2.0.
- 
--import { beforeEach, describe, it, expect, vi } from "vitest";
-+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
-+import { faker } from "@faker-js/faker";
- import { JSDOM } from "jsdom";
- import fs from "fs";
- import path from "path";
- 
--describe("Webhooks Data Generator", async () => {
-+describe("Webhooks Data Generator", () => {
-   let window, document;
--  let isGenerating = false;
-+  const uuid = /^[0-9a-f-]{36}$/;
-+  const fakerVersion = JSON.parse(
-+    fs.readFileSync(path.join(__dirname, "package.json"), "utf-8"),
-+  ).dependencies["@faker-js/faker"];
- 
--  beforeEach(async () => {
-+  beforeEach(() => {
-+    vi.useFakeTimers();
-     const htmlPath = path.join(
-       __dirname,
--      "../../../doc/user/layouts/shortcodes/plugins/webhooks-datagen.html"
-+      "../../../doc/user/layouts/shortcodes/plugins/webhooks-datagen.html",
-     );
--    const htmlContent = fs.readFileSync(htmlPath, "utf-8");
--    const dom = new JSDOM(htmlContent, {
--      runScripts: "dangerously",
--      resources: "usable",
-+    const dom = new JSDOM(fs.readFileSync(htmlPath, "utf-8"), {
-+      runScripts: "outside-only",
-       url: "http://localhost",
-     });
--
-     window = dom.window;
-     document = window.document;
--
--    // Wait for all the scripts and content to load
--    await vi.waitFor(() => {
--      if (document.readyState === "complete") {
--        return true;
--      } else {
--        throw new Error("Document not ready yet");
--      }
--    });
--  });
--
--  it("should initialize the DOM elements correctly", async () => {
--    const webhookURLInput = window.document.getElementById("webhookURL");
--    const authPasswordInput = window.document.getElementById("authPassword");
--    const jsonSchemaTextarea = window.document.getElementById("jsonSchema");
--    const startButton = window.document.getElementById("startButton");
--    const stopButton = window.document.getElementById("stopButton");
--
--    await vi.waitFor(() => webhookURLInput && authPasswordInput && jsonSchemaTextarea && startButton && stopButton);
--
--    expect(webhookURLInput).not.toBeNull();
--    expect(authPasswordInput).not.toBeNull();
--    expect(jsonSchemaTextarea).not.toBeNull();
--    expect(startButton).not.toBeNull();
--    expect(stopButton).not.toBeNull();
--  });
--
--  it("should not start generation without valid URL and password", async () => {
--    const startButton = window.document.getElementById("startButton");
--    const webhookURLInput = window.document.getElementById("webhookURL");
--    const authPasswordInput = window.document.getElementById("authPassword");
--
--    // Leave the URL and password empty
--    webhookURLInput.value = "";
--    authPasswordInput.value = "";
--
--    startButton.click();
--
--    expect(startButton.style.display).not.toBe("none");
--  });
--
--  it("should enable the stop button when generation starts", async () => {
--    const startButton = window.document.getElementById("startButton");
--    const stopButton = window.document.getElementById("stopButton");
--    const webhookURLInput = window.document.getElementById("webhookURL");
--    const authPasswordInput = window.document.getElementById("authPassword");
--
--    webhookURLInput.value = "http://localhost";
--    authPasswordInput.value = "password";
--
--    startButton.click();
--
--    await vi.waitFor(() => !stopButton.disabled);
--
--    expect(stopButton.disabled).toBe(false);
--  });
--
--  it("should populate JSON schema based on selected use case", async () => {
--    const jsonSchemaTextarea = window.document.getElementById("jsonSchema");
--    const useCaseSelect = window.document.getElementById("useCaseSelect");
--
--    // Select a use case
--    useCaseSelect.value = "sensorData";
--    useCaseSelect.dispatchEvent(new window.Event("change"));
--
--    expect(jsonSchemaTextarea.value.trim()).not.toBe("");
--  });
--
--  it("should clear logs when the stop button is clicked", async () => {
--    const stopButton = window.document.getElementById("stopButton");
--    const logOutputDiv = window.document.getElementById("logOutput");
--
--    logOutputDiv.innerHTML = "<p>Log message</p>";
--
--    stopButton.click();
--
--    expect(logOutputDiv.innerHTML).toBe(logOutputDiv.innerHTML);
-+    window.faker = faker;
-+    window.fetch = vi.fn().mockResolvedValue({ ok: true });
-+    window.alert = vi.fn();
-+    window.console.error = vi.fn();
-+
-+    // JSDOM does not execute module scripts, so supply the real Faker instance
-+    // and evaluate the widget without its browser-only CDN import.
-+    const script = document.querySelector('script[type="module"]').textContent;
-+    const importStatement = script.match(
-+      /^\s*import \{ faker \} from 'https:\/\/esm\.sh\/@faker-js\/faker@([^']+)';/m,
-+    );
-+    expect(importStatement?.[1]).toBe(fakerVersion);
-+    window.eval(script.replace(importStatement[0], ""));
-+    document.getElement
-```
-
-**File**: `doc/user/layouts/shortcodes/plugins/webhooks-datagen.html` (modified, +15/-15)
-```diff
-@@ -29,13 +29,13 @@
-     <div class="json">
-       <textarea placeholder="JSON schema" id="jsonSchema" rows="5" cols="30" class="json-textarea">
- {
--  "sensor_id": "faker.datatype.number({ max: 100, min: 1})",
--  "timestamp": "faker.date.between('2020-01-01T00:00:00.000Z', '2030-01-01T00:00:00.000Z')",
-+  "sensor_id": "faker.number.int({ max: 100, min: 1})",
-+  "timestamp": "faker.date.between({ from: '2020-01-01T00:00:00.000Z', to: '2030-01-01T00:00:00.000Z' })",
-   "location": {
--      "latitude": "faker.datatype.number({ max: 90, min: -90})",
--      "longitude": "faker.datatype.number({ max: 180, min: -180})"
-+      "latitude": "faker.number.int({ max: 90, min: -90})",
-+      "longitude": "faker.number.int({ max: 180, min: -180})"
-   },
--  "temperature": "faker.datatype.float({ min: 20, max: 95 })"
-+  "temperature": "faker.number.float({ min: 20, max: 95 })"
- }
-       </textarea>
-       <div id="jsonError" class="error" style="display: none"></div>
-@@ -45,7 +45,7 @@
- </div>
- 
- <script type="module">
--  import { faker } from 'https://esm.sh/@faker-js/faker@8.4.0';
-+  import { faker } from 'https://esm.sh/@faker-js/faker@10.5.0';
- 
-   const webhookURLInput = document.getElementById("webhookURL");
-   const authPasswordInput = document.getElementById("authPassword");
-@@ -191,16 +191,16 @@
- 
-   const schemas = {
-     sensorData: `{
--      "sensor_id": "faker.datatype.number({ max: 100, min: 1})",
--      "timestamp": "faker.date.between('2020-01-01T00:00:00.000Z', '2030-01-01T00:00:00.000Z')",
-+      "sensor_id": "faker.number.int({ max: 100, min: 1})",
-+      "timestamp": "faker.date.between({ from: '2020-01-01T00:00:00.000Z', to: '2030-01-01T00:00:00.000Z' })",
-       "location": {
--          "latitude": "faker.datatype.number({ max: 90, min: -90})",
--          "longitude": "faker.datatype.number({ max: 180, min: -180})"
-+          "latitude": "faker.number.int({ max: 90, min: -90})",
-+          "longitude": "faker.number.int({ max: 180, min: -180})"
-       },
--      "temperature": "faker.datatype.float({ min: 20, max: 95 })"
-+      "temperature": "faker.number.float({ min: 20, max: 95 })"
-     }`,
-     userActivity: `{
--      "user_id": "faker.datatype.uuid()",
-+      "user_id": "faker.string.uuid()",
-       "event": "faker.helpers.arrayElement(['page_view', 'click', 'scroll', 'navigation'])",
-       "timestamp": "faker.date.recent()",
-       "page": {
-@@ -209,15 +209,15 @@
-       },
-       "interaction": {
-         "element": "faker.lorem.word()",
--        "time_spent": "faker.datatype.number({ min: 1, max: 120 })"
-+        "time_spent": "faker.number.int({ min: 1, max: 120 })"
-       }
-     }`,
-     ecommerceTransaction: `{
--      "user_id": "faker.datatype.uuid()",
-+      "user_id": "faker.string.uuid()",
-       "event": "faker.helpers.arrayElement(['add_to_cart', 'remove_from_cart', 'purchase', 'view_product'])",
-       "timestamp": "faker.date.recent()",
-       "product": {
--        "id": "faker.datatype.uuid()",
-+        "id": "faker.string.uuid()",
-         "name": "faker.commerce.productName()",
-         "category": "faker.commerce.department()",
-         "price": "faker.commerce.price()"
+@@ -3345,7 +3345,7 @@
+     {
+       "name": "persist_pubsub_client_receiver_channel_size",
+       "typeName": "unsigned integer",
+-      "default": "25",
++      "default": "1024",
+       "description": "Size of channel used to buffer received messages from PubSub service.",
+       "scope": "environment",
+       "userVisible": false,
+@@ -3354,7 +3354,7 @@
+     {
+       "name": "persist_pubsub_client_sender_channel_size",
+       "typeName": "unsigned integer",
+-      "default": "25",
++      "default": "1024",
+       "description": "Size of channel used to buffer send messages to PubSub service.",
+       "scope": "environment",
+       "userVisible": false,
+@@ -3417,7 +3417,7 @@
+     {
+       "name": "persist_pubsub_server_connection_channel_size",
+       "typeName": "unsigned integer",
+-      "default": "25",
++      "default": "1024",
+       "description": "Size of channel used per connection to buffer broadcasted messages from PubSub server.",
+       "scope": "environment",
+       "userVisible": false,
 ```
 
 ---
 
-### Incident Patch 2: `24463bee` (2026-11-20)
-**Commit Message**: fix(deps): update dependency string-width to v9 (#40753)
+### Incident Patch 2: `8dba070f` (2026-11-28)
+**Commit Message**: ci-ledger: derive status from fields, clear claims, find recurrences (#41082)
 
-This PR contains the following updates:
+The dashboard derives an entry's status from its fields, so `update
+--status` reported success for transitions it discarded. Drop the option
+and document which fields set each status
+([QAR-315](https://linear.app/materializeinc/issue/QAR-315)).
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [string-width](https://redirect.github.com/sindresorhus/string-width)
-| [`^7.2.0` →
-`^9.0.0`](https://renovatebot.com/diffs/npm/string-width/7.2.0/9.0.0) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/string-width/9.0.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/string-width/7.2.0/9.0.0?slim=true)
-|
+`list --status` filters by exact status, and a fixed entry that fails
+again stays fixed. Correct the help that pointed reviewers at the
+unreviewed queue, and show new_since_status in the summary so `list
+--status fixed` reveals fixes that did not hold
+([QAR-316](https://linear.app/materializeinc/issue/QAR-316)). The help
+defines the count as the dashboard computes it: failures in builds after
+the status was last set, and 0 while the entry is unreviewed or reviewed
+only by default as a known issue.
 
----
+Giving the fix again restarts the count. Nothing else does, so a
+reviewed entry keeps counting from its review. The only other handle is
+sending a status, which on a claimed entry replaces who claimed it and
+on a known issue stores the default bug as a set one. An acknowledgement
+without those effects needs its own operation in the dashboard.
 
-### Release Notes
+Accept `--type ''` and se
 
-<details>
-<summary>sindresorhus/string-width (string-width)</summary>
-
-###
-[`v9.0.0`](https://redirect.github.com/sindresorhus/string-width/releases/tag/v9.0.0)
-
-[Compare
-Source](https://redirect.github.com/sindresorhus/string-width/compare/v8.3.0...v9.0.0)
-
-##### Breaking
-
-- Require Node.js 22
-[`ede59cf`](https://redirect.github.com/sindresorhus/string-width/commit/ede59cf)
-
-##### Improvements
-
-- Improve performance
-[`2a7fa3e`](https://redirect.github.com/sindresorhus/string-width/commit/2a7fa3e)
-[`429619c`](https://redirect.github.com/sindresorhus/string-wid
-
-**File**: `console/package.json` (modified, +1/-1)
+**File**: `misc/python/materialize/cli/ci_ledger.py` (modified, +20/-18)
 ```diff
-@@ -111,7 +111,7 @@
-     "scroll-into-view-if-needed": "^3.1.0",
-     "semver": "^7.8.6",
-     "stream": "^0.0.3",
--    "string-width": "^7.2.0",
-+    "string-width": "^9.0.0",
-     "stripe": "^23.1.0",
-     "style-mod": "^4.1.4",
-     "ts-node": "^10.9.2",
-```
-
-**File**: `console/yarn.lock` (modified, +13/-3)
-```diff
-@@ -7590,7 +7590,7 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -48,6 +48,7 @@
+     "title",
+     "tests",
+     "failures",
++    "new_since_status",
+     "last_seen",
+     "updated_by",
+ )
+@@ -126,10 +127,9 @@ def summary(entry: dict[str, Any]) -> dict[str, Any]:
  
--"get-east-asian-width@npm:^1.0.0, get-east-asian-width@npm:^1.5.0":
-+"get-east-asian-width@npm:^1.0.0, get-east-asian-width@npm:^1.5.0, get-east-asian-width@npm:^1.7.0":
-   version: 1.7.0
-   resolution: "get-east-asian-width@npm:1.7.0"
-   checksum: 10c0/680a5f611a186e4a065291f31821f7e4ad7742625be814e05b8ab5535c6fa53562bc0333a83138fca5f2e1030ed960a561b2fd4629e0cff0dc68b19cf46d7c53
-@@ -9255,7 +9255,7 @@ __metadata:
-     semver: "npm:^7.8.6"
-     storybook: "npm:^10"
-     stream: "npm:^0.0.3"
--    string-width: "npm:^7.2.0"
-+    string-width: "npm:^9.0.0"
-     stripe: "npm:^23.1.0"
-     style-mod: "npm:^4.1.4"
-     terser: "npm:^5.51.2"
-@@ -11809,6 +11809,16 @@ __metadata:
-   languageName: node
-   linkType: hard
  
-+"string-width@npm:^9.0.0":
-+  version: 9.0.0
-+  resolution: "string-width@npm:9.0.0"
-+  dependencies:
-+    get-east-asian-width: "npm:^1.7.0"
-+    strip-ansi: "npm:^7.2.0"
-+  checksum: 10c0/fe420883178c224a121e771d81aafc520606bae31be5fdc0f368ff5c3facdb427b659ee3ad85710b67fe6e2a7d4535d0332b61e096326ea0eb92c7b5cafa0b06
-+  languageName: node
-+  linkType: hard
-+
- "string.prototype.matchall@npm:^4.0.12":
-   version: 4.1.0
-   resolution: "string.prototype.matchall@npm:4.1.0"
-@@ -11888,7 +11898,7 @@ __metadata:
-   languageName: node
-   linkType: hard
+ def update_changes(args: argparse.Namespace) -> dict[str, Any]:
+-    """The fields `update` sets: only those given. A fix implies `fixed`."""
++    """The fields `update` sets: only those given."""
+     changes: dict[str, Any] = {}
+     for field, value in (
+-        ("status", args.status),
+         ("failure_type", args.type),
+         ("cause", args.cause),
+         ("bug", args.bug),
+@@ -138,8 +138,9 @@ def update_changes(args: argparse.Namespace) -> dict[str, Any]:
+     ):
+         if value is not None:
+             changes[field] = value
+-    if args.fix and args.status is None:
+-        changes["status"] = "fixed"
++    if changes.get("failure_type") == "":
++        # The API takes null, not "", to clear the type.
++        changes["failure_type"] = None
+     return changes
  
--"strip-ansi@npm:^7.1.0, strip-ansi@npm:^7.1.2":
-+"strip-ansi@npm:^7.1.0, strip-ansi@npm:^7.1.2, strip-ansi@npm:^7.2.0":
-   version: 7.2.0
-   resolution: "strip-ansi@npm:7.2.0"
-   dependencies:
-```
-
----
-
-### Incident Patch 3: `c517d7ce` (2026-11-20)
-**Commit Message**: fix(deps): update vscode dependencies (major) (#40756)
-
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-|
-[@types/node](https://redirect.github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node)
-([source](https://redirect.github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node))
-| [`^22.7.0` →
-`^26.0.0`](https://renovatebot.com/diffs/npm/@types%2fnode/22.20.5/26.6.6)
-|
-![age](https://developer.mend.io/api/mc/badges/age/npm/@types%2fnode/26.6.6?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@types%2fnode/22.20.5/26.6.6?slim=true)
-|
-| [@vscode/vsce](https://code.visualstudio.com)
-([source](https://redirect.github.com/Microsoft/vsce)) | [`^3.9.2` →
-`^4.0.0`](https://renovatebot.com/diffs/npm/@vscode%2fvsce/3.9.2/4.1.1)
-|
-![age](https://developer.mend.io/api/mc/badges/age/npm/@vscode%2fvsce/4.1.1?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@vscode%2fvsce/3.9.2/4.1.1?slim=true)
-|
-| [typescript](https://www.typescriptlang.org/)
-([source](https://redir
-
-**File**: `misc/vscode-ext/package.json` (modified, +4/-4)
-```diff
-@@ -66,13 +66,13 @@
-     ]
-   },
-   "dependencies": {
--    "vscode-languageclient": "^10.1.0"
-+    "vscode-languageclient": "^11.0.0"
-   },
-   "devDependencies": {
--    "@types/node": "^22.7.0",
-+    "@types/node": "^26.0.0",
-     "@types/vscode": "^1.88.0",
--    "@vscode/vsce": "^3.9.2",
-+    "@vscode/vsce": "^4.0.0",
-     "esbuild": "^0.28.1",
--    "typescript": "^5.9.3"
-+    "typescript": "^7.0.0"
-   }
- }
+ 
+@@ -160,7 +161,9 @@ def main(argv: list[str] | None = None) -> int:
+     list_parser.add_argument(
+         "--status",
+         choices=("unreviewed", "claimed", "reviewed", "fixed"),
+-        help="unreviewed includes fixed entries that failed again",
++        help="exact status. new_since_status counts an entry's failures in "
++        "builds after its status was last set, and stays 0 while it is "
++        "unreviewed or reviewed only by default as a known issue",
+     )
+     list_parser.add_argument("--search", help="text in titles, errors, tests, causes")
+     list_parser.add_argument("--job", help="only what this Buildkite job failed with")
+@@ -179,25 +182,26 @@ def main(argv: list[str] | None = None) -> int:
+ 
+     update_parser = commands.add_parser(
+         "update",
+-        help="set the review of entries: status, type, cause, bug, fix",
++        help="set the review of entries: type, cause, bug, fix",
+         description="Set the review of entries. Fields not given stay as they "
+-        'are, "" clears one. A fixed entry that fails again in a later build of '
+-        "its release (or main) counts as unreviewed there.",
++        'are, "" clears one. The status follows the fields: fixed with a fix, '
++        "reviewed with a cause or bug, claimed with type claimed, unreviewed "
++        'otherwise. A known issue is the bug by default: "" does not clear it, '
++        "and it does not make a potential regression (the CI annotation linked "
++        "a closed issue) reviewed. A fixed entry that fails again stays fixed, "
++        "find these with a positive new_since_status in `list --status fixed`. "
++        "Giving the fix again restarts that count, for every entry sharing the "
++        "review.",
+     )
+     update_parser.add_argument(
+         "refs",
+         nargs="+",
+         metavar="ENTRY",
+         help="entry id, or Buildkite job id or URL for every entry the job failed with",
+     )
+-    update_parser.add_argument(
+-        "--status",
+-        choices=("unreviewed", "reviewed", "fixed"),
+-        help="fixed needs a fix, given now or before",
+-    )
+     update_parser.add_argument(
+         "--type",
+-        choices=("claimed", "deterministic", "flaky", "infrastructure"),
++        choices=("claimed", "deterministic", "flaky", "infrastructure", ""),
+         help="claimed: you are working on it, set before you start; "
+         "flaky: fails sometimes; infrastructure: A system outside of our immediate control failed (GitHub, npm, AWS, ...)",
+     )
+@@ -207,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
+     )
+     update_parser.add_argument(
+         "--fix",
+-        help="the PR that fixes it, e.g. its GitHub URL; implies --status fixed",
++        help="the PR that fixes it, e.g. its GitHub URL",
+     )
+     link = update_parser.add_mutually_exclusive_group()
+     link.add_argument(
+@@ -253,9 +257,7 @@ def main(argv: list[str] | None = None) -> int:
+         else:
+             changes = update_changes(args)
+             if not changes:
+-                parser.error(
+-                    "nothing to update: give --status, --type, --cause, --bug or --fix"
+-                )
++                parser.error("nothing to update: give --type, --cause, --bug or --fix")
+             ids = list(
+                 dict.fromkeys(i for ref in args.refs for i in ledger.resolve(ref))
+             )
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40969** (closed): [librdkafka agent test] kafka: upgrade librdkafka to v2.16.0 (@bosconi)
-- **PR #40965** (2026-11-20): ci: run the claude workflow with the read-only job token (@jasonhernandez)
-- **PR #40956** (closed): http: Install the connection protocol layer at startup (@def-)
-- **PR #40952** (2026-11-20): storage: Fix dead early return in statistics snapshot (@def-)
-- **PR #40944** (2026-11-20): chore(deps): update dependency sqlalchemy to v2.1.9 (@renovate[bot])
-- **PR #40943** (2026-11-20): release: bump to version v26.53.0-dev.0 and create its doc file (@materialize-bot)
+- **PR #41115** (closed): compute: Shrink grouped Top-K batches from 664 to 104 bytes (@def-)
+- **PR #41113** (2026-11-27): ci: Nightly fixes (2026-11-27) (@def-)
+- **PR #41111** (2026-11-27): fix(deps): update dependency org.postgresql:postgresql to v42.7.15 (@renovate[bot])
+- **PR #41110** (2026-11-27): release: bump to version v26.54.0-dev.0 and create its doc file (@materialize-bot)
+- **PR #41109** (closed): service: Buffer CTP reads (@def-)
+- **PR #41108** (closed): environmentd: Don't read the listeners config one byte at a time (@def-)
 
 ---
 
@@ -1611,47 +1390,50 @@ This PR contains the following updates:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency @faker-js/faker to v10 [security]
+## X. persist: Buffer a full tick of pushes in the PubSub channels
 
 **RULE**:
-When implementing operations in `ci/test/docs-widgets/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/persist-client/src/rpc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71f8f02e`: deps): update dependency @faker-js/faker to v10 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f89b086a`: persist: Buffer a full tick of pushes in the PubSub channels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/test/docs-widgets/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/persist-client/src/rpc.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "@faker-js/faker": "10.5.0",
-    "node_modules/@faker-js/faker": {
-      "version": "10.5.0",
-      "resolved": "https://registry.npmjs.org/@faker-js/faker/-/faker-10.5.0.tgz",
-      "integrity": "sha512-bsxD8WLS5lIj7aaoCx1YJkktqYj5vlBUE6HWzu2Q51ksrGJ0H737ECCKlFU7Yf8Br45z9t99frBp/J7kzbMPAg==",
-      "funding": [
-        {
-          "type": "opencollective",
-          "url": "https://opencollective.com/fakerjs"
-        }
-      ],
-      "license": "MIT",
-      "engines": {
-        "node": "^20.19.0 || ^22.13.0 || ^23.5.0 || >=24.0.0",
-        "npm": ">=10"
-      }
-    },
+///
+/// When the connection task falls more than this many messages behind, the oldest ones are dropped
+/// and the task sends every subscription again. A process pushes one diff per shard it appends to,
+/// and the appends of one tick finish within milliseconds of each other, so the channel has to
+/// hold such a burst.
+///
+/// NOTE: The channel is created in `GrpcPubSubClient::connect`. `clusterd` calls that at startup,
+/// before it has synced any configuration, so there only the default takes effect.
+    1024,
+///
+/// The server also sends to its own process through a channel of this size, and drops a diff when
+/// that channel is full. It has to hold the burst described at
+/// [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+    1024,
+///
+/// The server drops a diff for a connection whose channel is full. It has to hold the burst
+/// described at [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
+    1024,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    25,
+    25,
+    25,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71f8f02e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f89b086a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

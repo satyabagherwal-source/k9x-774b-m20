@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T18:36:35.969Z",
+  "last_updated": "2026-11-28T18:45:32.259Z",
   "directives": [
     {
       "id": "CD-001",
@@ -66257,11 +66257,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-UZKO",
+      "id": "CD-G6W0",
       "directive_title": "markdown: Fix image syntax for unpreviewable uploads rendering as text.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UZKO-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-G6W0-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-28",
@@ -77193,6 +77193,37 @@
       "source_repo": "gauthierpiarrette-highball",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EAAC54-empirical-invariant-guard-in-enginestore.md",
+      "staged_date": "2026-11-28"
+    },
+    {
+      "id": "CD-G2A8",
+      "directive_title": "Buffer a full tick of pushes in the PubSub channels",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "f89b086a",
+      "staged_file": "11_INBOX/candidate-directives/CD-G2A8-buffer-a-full-tick-of-pushes-in-the-pubsub-channels.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-G5TQ",
+      "directive_title": "persist: Buffer a full tick of pushes in the PubSub channels",
+      "source_repo": "materializeinc-materialize-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G5TQ-persist-buffer-a-full-tick-of-pushes-in-the-pubsub-channels.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9E716A",
+      "directive_title": "markdown: Fix image syntax for unpreviewable uploads rendering as text.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9E716A-markdown-fix-image-syntax-for-unpreviewa.md",
       "staged_date": "2026-11-28"
     }
   ]
