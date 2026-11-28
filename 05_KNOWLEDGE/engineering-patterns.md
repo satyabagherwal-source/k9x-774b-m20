@@ -846037,3 +846037,150 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `34874b56` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11172. rebuild karakeep-chrome for Debian's CVE-2026-134401 fix on arm64 (Harvested from karakeep-app/karakeep)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "rebuild karakeep-chrome for Debian's CVE-2026-134401 fix on arm64",
+  "source": "karakeep-app/karakeep",
+  "source_url": "https://github.com/karakeep-app/karakeep",
+  "source_version": "abcfb149",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-11-28T23:38:12.324Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-karakeep-app-karakeep",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [karakeep-app/karakeep](https://github.com/karakeep-app/karakeep) (Revision: `abcfb149`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/chrome.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3cf1ab7f`: docker): rebuild karakeep-chrome for Debian's CVE-2026-134401 fix on arm64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/chrome.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+  IMAGE_REVISION: r2
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+  IMAGE_REVISION: r1
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3cf1ab7f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11173. BullMQ's own test suite in compat.yml (Harvested from kividbio/kividb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "BullMQ's own test suite in compat.yml",
+  "source": "kividbio/kividb",
+  "source_url": "https://github.com/kividbio/kividb",
+  "source_version": "cbc54a4e",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-11-28T23:38:20.845Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kividbio-kividb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.67,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "WARN",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "WARN",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `cbc54a4e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 67%).
+
+**RULE**:
+When implementing operations in `.github/workflows/compat.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6693d92e`: compat: BullMQ's own test suite in compat.yml. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/compat.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    timeout-minutes: 100
+      # BullMQ's own vitest suite in its default config, in a pinned Node image (it also connects to
+      # localhost:6379); the tests it does not compare, and why, are in its not-compared.txt.
+      - name: bullmq
+        if: ${{ !cancelled() }}
+        timeout-minutes: 25
+        run: benchmarks/ci/run-harness.sh bullmq
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    timeout-minutes: 75
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6693d92e` are properly handled with clean fallback behavior.

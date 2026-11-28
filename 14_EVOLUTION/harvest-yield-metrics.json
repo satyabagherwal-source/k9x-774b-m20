@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T23:28:40.957Z",
-  "total_cycles_completed": 13447,
-  "total_learnings_persisted": 13447,
-  "total_rules_promoted": 12102,
+  "last_updated": "2026-11-28T23:38:21.475Z",
+  "total_cycles_completed": 13450,
+  "total_learnings_persisted": 13450,
+  "total_rules_promoted": 12104,
   "history": [
-    {
-      "timestamp": "2026-11-28T03:45:02.481Z",
-      "repository": "Open-Source-Legal/OpenContracts",
-      "learningId": "learn-github-open-source-legal-opencontracts",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T03:54:00.624Z",
-      "repository": "nodejs/undici",
-      "learningId": "learn-github-nodejs-undici",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T03:54:03.121Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T04:03:33.071Z",
       "repository": "axios/axios",
@@ -1403,6 +1382,27 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T23:38:05.688Z",
+      "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T23:38:12.959Z",
+      "repository": "karakeep-app/karakeep",
+      "learningId": "learn-github-karakeep-app-karakeep",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T23:38:21.475Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

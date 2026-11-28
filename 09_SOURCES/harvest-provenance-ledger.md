@@ -14216,3 +14216,6 @@ Every entry in this ledger must capture:
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `2fea63b1` | Multi-dimensional audit evidence | 2026-11-28T23:28:33.455Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9d4909a3` | Multi-dimensional audit evidence | 2026-11-28T23:28:40.910Z |
 | `learn-dom-h-63f13c7f` | `project://skyhook-io-radar` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md` | 2026-11-28T23:29:16.170Z |
+| `learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-28T23:38:05.682Z |
+| `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `abcfb149` | Multi-dimensional audit evidence | 2026-11-28T23:38:12.954Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `cbc54a4e` | Multi-dimensional audit evidence | 2026-11-28T23:38:21.469Z |

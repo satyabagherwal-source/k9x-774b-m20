@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-28T23:01:24.865Z",
+  "updated_at": "2026-11-28T23:38:26.934Z",
   "stats": {
-    "total_discovered": 11119,
-    "approved_pending_harvest": 10556,
+    "total_discovered": 11124,
+    "approved_pending_harvest": 10561,
     "harvested_count": 0,
     "rejected_count": 563,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10575,
-      "OFFICIAL_DOCUMENTATION": 301,
+      "COMMUNITY_AND_EXPERT": 10578,
+      "OFFICIAL_DOCUMENTATION": 302,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
-      "SECURITY_ADVISORIES": 59,
+      "SECURITY_ADVISORIES": 60,
       "LEGAL_AND_REGULATORY": 2,
       "RESEARCH_AND_ACADEMIA": 9
     }
@@ -240704,6 +240704,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
         "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-7114A88EEFE6": {
+      "id": "SRC-7114A88EEFE6",
+      "url": "https://github.com/karakeep-app/karakeep/tree/main/docs",
+      "title": "https://github.com/karakeep-app/karakeep/tree/main/docs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T23:38:25.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
+        "fileName": "karakeep-app-karakeep-learnings.md"
+      }
+    },
+    "SRC-B162426A086A": {
+      "id": "SRC-B162426A086A",
+      "url": "https://docs.karakeep.com/sitemap.xml",
+      "title": "https://docs.karakeep.com/sitemap.xml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T23:38:25.781Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
+        "fileName": "karakeep-app-karakeep-learnings.md"
+      }
+    },
+    "SRC-12BA0F3375CC": {
+      "id": "SRC-12BA0F3375CC",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134401",
+      "title": "Vulnerability Advisory CVE-2026-134401",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T23:38:25.864Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
+        "fileName": "karakeep-app-karakeep-learnings.md"
+      }
+    },
+    "SRC-31B28D26B808": {
+      "id": "SRC-31B28D26B808",
+      "url": "https://github.com/taskforcesh/bullmq.git",
+      "title": "https://github.com/taskforcesh/bullmq.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T23:38:26.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
+        "fileName": "kividbio-kividb-learnings.md"
+      }
+    },
+    "SRC-D88631314034": {
+      "id": "SRC-D88631314034",
+      "url": "https://registry.npmjs.org/yarn/-/yarn-$YARN_VERSION.tgz",
+      "title": "https://registry.npmjs.org/yarn/-/yarn-$YARN_VERSION.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T23:38:26.934Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
+        "fileName": "kividbio-kividb-learnings.md"
       }
     }
   }

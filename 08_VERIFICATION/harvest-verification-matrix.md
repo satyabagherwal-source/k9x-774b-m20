@@ -14183,3 +14183,6 @@
 | `CYCLE-20261128-K5NU` | `2026-11-28T23:28:33.450Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md` | Yes (`26c7e8cf...`) |
 | `CYCLE-20261128-KBEX` | `2026-11-28T23:28:40.905Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`084f1f6e...`) |
 | `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T23:29:16.170Z` | `skyhook-io-radar` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-63F13C7F` [Domain H] | Yes (`338b932f...`) |
+| `CYCLE-20261128-WF72` | `2026-11-28T23:38:05.678Z` | `AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md` | Yes (`c6c79cfc...`) |
+| `CYCLE-20261128-WKT1` | `2026-11-28T23:38:12.949Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11172` | Yes (`9239dade...`) |
+| `CYCLE-20261128-WRDK` | `2026-11-28T23:38:21.464Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11173` | Yes (`81fc1d48...`) |

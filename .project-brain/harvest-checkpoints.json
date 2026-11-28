@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T23:28:40.960Z",
+  "last_updated": "2026-11-28T23:38:21.478Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3876,14 +3876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karakeep-app-karakeep",
-      "content_hash": "c6c83deeb14955e65401ae4a3c9af5a249f101bcbdc35c75ad764abaa76b7f0d",
-      "verified_at": "2026-11-26T17:23:06.821Z",
+      "content_hash": "9239dadeac1c173460d7b5e50abe4d714c721920b427cd1a398df4edd045d81c",
+      "verified_at": "2026-11-28T23:38:12.962Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T17:23:06.821Z"
+      "last_updated": "2026-11-28T23:38:12.962Z"
     },
     "authzed/spicedb": {
       "repository": "authzed/spicedb",
@@ -19806,14 +19806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-      "content_hash": "09fd4c328cce3a6b4c493da31f3ac3df2830ae2f8b10c76aa4ef54cf5c23f0d3",
-      "verified_at": "2026-11-25T09:39:48.485Z",
+      "content_hash": "c6c79cfccd7f7fcb5abe9db2fdd8ddb604a69e8d3175f184a63e9b6e274d31f9",
+      "verified_at": "2026-11-28T23:38:05.691Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T09:39:48.485Z"
+      "last_updated": "2026-11-28T23:38:05.691Z"
     },
     "SulphurAI/Sulphur-3": {
       "repository": "SulphurAI/Sulphur-3",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "1bae154edbefa7eca27fb46ede7a687a48290f9dc3bdd7e41f96c2ae6ec5d6f8",
-      "verified_at": "2026-11-28T00:19:32.033Z",
+      "content_hash": "81fc1d4898f1d90bd00152804601d1434b79298a16d2f1d765c627acadcc912d",
+      "verified_at": "2026-11-28T23:38:21.477Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T00:19:32.033Z"
+      "last_updated": "2026-11-28T23:38:21.477Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

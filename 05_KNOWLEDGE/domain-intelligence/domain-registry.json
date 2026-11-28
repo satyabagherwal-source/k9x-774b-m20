@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T23:29:18.071Z",
+  "last_updated": "2026-11-28T23:38:27.450Z",
   "total_records": 2939,
   "domains": {
     "A": {
@@ -11058,8 +11058,8 @@
       "title": "Technical Construction Intelligence: karakeep-app/karakeep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-technical-construction-intelligence-karakeep-app-karakeep-.md",
       "repository": "karakeep-app/karakeep",
-      "content_hash": "f76cf6178fefb993b03990ae2c65e36eec76bdfb6f9e0c09a50d428f93f12db2",
-      "created_at": "2026-11-26T17:23:07.211Z"
+      "content_hash": "a73c31fed2bc060a111d33ac1a0c79aa2bb1492e3e1dc1e3f379ebde7666e825",
+      "created_at": "2026-11-28T23:38:13.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7",
@@ -11076,8 +11076,8 @@
       "title": "Technical Construction Intelligence: karakeep-app-karakeep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-learnings-technical-construction-intelligence-karakeep-app.md",
       "repository": "karakeep-app-karakeep-learnings",
-      "content_hash": "035391fa5392e5d710c1870649eb421715278ec0eb321f3e229f53ef577640a1",
-      "created_at": "2026-11-26T17:23:12.276Z"
+      "content_hash": "5db877a638e352fbb263dbf9f857228ac713d5b12d3935d05fb2439598dc0c09",
+      "created_at": "2026-11-28T23:38:26.360Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants",
@@ -38684,8 +38684,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-uncensored-gguf-research-knowledge-intelligence-ato.md",
       "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "content_hash": "09cf063213e915b600daccfda55d34d2ea48a8d9164a4a4a5427e005154399a8",
-      "created_at": "2026-11-21T17:28:05.905Z"
+      "content_hash": "46241711b80d1f6679c4d6d01cb901d9cec6cd410659a4c27bf482d35dd0100d",
+      "created_at": "2026-11-28T23:38:05.922Z"
     },
     "DOM-D-2BE66F2B": {
       "record_id": "DOM-D-2BE66F2B",
@@ -38735,8 +38735,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings",
-      "content_hash": "9da9c2d94a7d4cad36271af7ca31f2df896a7bf1647c4fb1880d51458fcc48f1",
-      "created_at": "2026-11-21T17:28:53.436Z"
+      "content_hash": "8fa0b21003250bacfd037499c9391b04b99a6f08b0ccd6cb0382e278f727abff",
+      "created_at": "2026-11-28T23:38:25.280Z"
     },
     "domain_intelligence-content-information-intelligence-kube-rs-kube-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kube-rs-kube-core-invariants",
@@ -46451,8 +46451,8 @@
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "repository": "kividbio/kividb",
-      "content_hash": "46b292b525cc9f77b70e264089c698f423c655b60d7eca05011a734b38a4367f",
-      "created_at": "2026-11-28T00:19:32.659Z"
+      "content_hash": "66ee966a88ab966dd860dc0cf4d83db8ce7b4024e33d6099ec0f96aa462cd27d",
+      "created_at": "2026-11-28T23:38:21.945Z"
     },
     "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants",
@@ -46478,8 +46478,8 @@
       "title": "Design Intelligence: kividbio-kividb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-learnings-design-intelligence-kividbio-kividb-learnings-core-inv.md",
       "repository": "kividbio-kividb-learnings",
-      "content_hash": "17f3b68356a2e71511f5b191b1ff70bf21889b766687511fadcc788f6f5b11b9",
-      "created_at": "2026-11-28T00:19:38.597Z"
+      "content_hash": "3a845bdff71c598808d8332e5391282d1980f1d5c87b5b35e228746aaa5259dd",
+      "created_at": "2026-11-28T23:38:27.450Z"
     },
     "DOM-H-D48F999D": {
       "record_id": "DOM-H-D48F999D",

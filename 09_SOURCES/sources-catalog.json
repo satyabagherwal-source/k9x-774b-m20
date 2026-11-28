@@ -2493,10 +2493,10 @@
     "repository": "karakeep-app/karakeep",
     "platform": "github",
     "sourceUrl": "https://github.com/karakeep-app/karakeep",
-    "sourceVersion": "44e963a3",
+    "sourceVersion": "abcfb149",
     "license": "AGPL-3.0",
-    "contentHash": "c6c83deeb14955e65401ae4a3c9af5a249f101bcbdc35c75ad764abaa76b7f0d",
-    "lastHarvestedAt": "2026-11-26T17:23:06.801Z",
+    "contentHash": "9239dadeac1c173460d7b5e50abe4d714c721920b427cd1a398df4edd045d81c",
+    "lastHarvestedAt": "2026-11-28T23:38:12.954Z",
     "learningId": "learn-github-karakeep-app-karakeep"
   },
   "authzed-spicedb": {
@@ -13145,8 +13145,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-inkling-2-mini-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "09fd4c328cce3a6b4c493da31f3ac3df2830ae2f8b10c76aa4ef54cf5c23f0d3",
-    "lastHarvestedAt": "2026-11-25T09:39:48.466Z",
+    "contentHash": "c6c79cfccd7f7fcb5abe9db2fdd8ddb604a69e8d3175f184a63e9b6e274d31f9",
+    "lastHarvestedAt": "2026-11-28T23:38:05.682Z",
     "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf"
   },
   "hf-sulphurai-sulphur-3": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "59b4cf65",
+    "sourceVersion": "cbc54a4e",
     "license": "AGPL-3.0",
-    "contentHash": "1bae154edbefa7eca27fb46ede7a687a48290f9dc3bdd7e41f96c2ae6ec5d6f8",
-    "lastHarvestedAt": "2026-11-28T00:19:32.022Z",
+    "contentHash": "81fc1d4898f1d90bd00152804601d1434b79298a16d2f1d765c627acadcc912d",
+    "lastHarvestedAt": "2026-11-28T23:38:21.469Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {
