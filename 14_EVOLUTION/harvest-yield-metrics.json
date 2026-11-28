@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T21:39:21.394Z",
-  "total_cycles_completed": 13412,
-  "total_learnings_persisted": 13412,
-  "total_rules_promoted": 12083,
+  "last_updated": "2026-11-28T21:50:04.514Z",
+  "total_cycles_completed": 13415,
+  "total_learnings_persisted": 13415,
+  "total_rules_promoted": 12085,
   "history": [
-    {
-      "timestamp": "2026-11-28T01:18:45.369Z",
-      "repository": "NVIDIA/cuda-rust",
-      "learningId": "learn-github-nvidia-cuda-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T01:18:53.081Z",
-      "repository": "kumahq/kuma",
-      "learningId": "learn-github-kumahq-kuma",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T01:26:43.756Z",
-      "repository": "apple/DepthPro2",
-      "learningId": "learn-huggingface-apple-depthpro2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T01:26:53.146Z",
       "repository": "skyhook-io/radar",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-28T21:39:21.394Z",
       "repository": "sqlpage/SQLPage",
       "learningId": "learn-github-sqlpage-sqlpage",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:49:50.163Z",
+      "repository": "unsloth/flint-GGUF",
+      "learningId": "learn-huggingface-unsloth-flint-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:49:57.377Z",
+      "repository": "storybookjs/storybook",
+      "learningId": "learn-github-storybookjs-storybook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:50:04.514Z",
+      "repository": "etcd-io/etcd",
+      "learningId": "learn-github-etcd-io-etcd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

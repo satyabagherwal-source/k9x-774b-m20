@@ -14176,3 +14176,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-z-image-turbo` | `https://huggingface.co/Comfy-Org/Z-Image-Turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-28T21:39:07.154Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `f04e8d7f` | Multi-dimensional audit evidence | 2026-11-28T21:39:09.094Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `b503e9ae` | Multi-dimensional audit evidence | 2026-11-28T21:39:21.387Z |
+| `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-28T21:49:50.156Z |
+| `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `01e7d8ee` | Multi-dimensional audit evidence | 2026-11-28T21:49:57.370Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `84a45138` | Multi-dimensional audit evidence | 2026-11-28T21:50:04.507Z |

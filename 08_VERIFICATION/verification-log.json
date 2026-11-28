@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-R106",
-    "timestamp": "2026-11-26T23:58:33.174Z",
-    "repository": "TenStrip/10Eros-Max",
-    "learningId": "learn-huggingface-tenstrip-10eros-max",
-    "contentHash": "1b5c4f8a4bcaa6648b94693849870a40f56b917171d6320f0a1b371882c55062",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-2855",
-    "timestamp": "2026-11-27T00:07:15.641Z",
-    "repository": "Qwen/Qwen3-VL-8B-Instruct",
-    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-    "contentHash": "d027008c1a033d1ae8c7083b59942c25c52eda8b794ce776c86fe2fbd7f0c32e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-2F5D",
-    "timestamp": "2026-11-27T00:07:24.721Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "b7b0cdcb96fbd33e620f78c60eb5e1f5515a6afb0bf73d1c96b6753e09db59a7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-2KNS",
     "timestamp": "2026-11-27T00:07:31.864Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7445,51 @@
     "repository": "sqlpage/SQLPage",
     "learningId": "learn-github-sqlpage-sqlpage",
     "contentHash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-177R",
+    "timestamp": "2026-11-28T21:49:50.151Z",
+    "repository": "unsloth/flint-GGUF",
+    "learningId": "learn-huggingface-unsloth-flint-gguf",
+    "contentHash": "cefacec86c85aaa6fe27d6a7f8d1997d91bc460e7a3a5e08db9aa9b7faa095a8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-1CS5",
+    "timestamp": "2026-11-28T21:49:57.365Z",
+    "repository": "storybookjs/storybook",
+    "learningId": "learn-github-storybookjs-storybook",
+    "contentHash": "d7c31dbdb7d287da086b61e5e345a4b8988a004fd0079586de2e59b6a7c64843",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-1IAD",
+    "timestamp": "2026-11-28T21:50:04.501Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "0ddcc6de3a1c081964f280fe5f19ac3300a2bd92fe1c21bcc82f0d6760d717d9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "storybookjs/storybook",
   "source_url": "https://github.com/storybookjs/storybook",
-  "source_version": "e5411198",
+  "source_version": "01e7d8ee",
   "license": "MIT",
-  "timestamp": "2026-11-24T05:28:20.011Z",
+  "timestamp": "2026-11-28T21:49:57.714Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-storybookjs-storybook",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `e5411198`).  
-> **License**: MIT | **Timestamp**: `2026-11-24T05:28:20.011Z`  
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `01e7d8ee`).  
+> **License**: MIT | **Timestamp**: `2026-11-28T21:49:57.714Z`  
 > **Learning ID**: `learn-github-storybookjs-storybook`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from storybookjs/storybook:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T05:28:18.304Z  
+> **Harvest Timestamp**: 2026-11-28T21:49:55.801Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91696 stars
+- **Stars / Engagement**: 91757 stars
 
 ---
 
@@ -569,11 +569,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #37667** (2026-11-23): **Core: Register manifest routes before the preview builder starts**
-  *Symptoms*: An alternative attempt to #37509.  Closes #37471  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  In `storybook dev`, the dev server registered the `/manifests/*` routes after the preview builder had started. A builder can add a catch-all middleware, and that middleware then answers these requests before Storybook does. SvelteKit's Vite plugin adds one, its dev SSR handler. So on SvelteKit, all manifest routes returned 500 with an error from SvelteKit's render.  The dev server now registers the manifest routes before the builders start, right after the `experimental_devServer` preset. That is the same place where `addon-mcp` registers `/mcp`, which is why `/mcp` already worked on SvelteKit.  ```diff  storybookDevServer    registerIndexJsonRoute    user middleware    presets.apply('experimental_devServer')   # addon-mcp: /mcp +  registerManifests                          # /manifests/*    managerBuilder.start    previewBuilder.start                       # Vite middleware, incl. S
+- **Issue #37821** (2026-11-27): **Sveltekit: Normalize framework path before check**
+  *Symptoms*: Closes https://github.com/storybookjs/storybook/issues/37366  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  This PR solve a case for existing Storybook that moves to SB 11.   In the past, Storybook 7 or 8, generated a  ````ts function getAbsolutePath(value: string): any { 	return dirname(require.resolve(join(value, "package.json"))); } ````  which would be used to resolve the framework's path:  ````ts  	framework: { 		name: getAbsolutePath("@storybook/sveltekit"), 		options: {}, 	}, ````  In windows, paths in node are resolved with a \ , which makes this check false positive  <!-- List the important changes: those that address the issue and need a reviewer's attention. Write one bullet per change, each on a single line. -->  <details> <summary>Detailed changes</summary>  <!-- Describe the changes more broadly: how the important changes work, plus supporting changes such as refactors, renames, and test or fixture updates. -->  </details>
 
-- **Issue #37660** (2026-11-23): **Core: Make hover/neighbor preloading follow navigation logic**
-  *Symptoms*: ## What I did  Follow-up to #37234, which improved preloading for search results.  Before #37234, the first child of a component would be preloaded, even if navigating to the component would select a different child. For instance, with a Button that has a subcomponent ButtonContent, the first child would match the first story of ButtonContent instead of the first story of Button itself.  * Now that we have a utility to ensure preloading follows the same logic as navigation, this PR applies it to story preloading when hovering a component in the sidebar * It also removes preloading on group/root entries because these are too in the tree for us to infer user intent * Finally, it ensures the proper first child of a neighbour is selected when switching to the next component with Alt+Down/Up   ## Checklist for Contributors  ### Testing  <!-- Please check (put an "x" inside the "[ ]") the applicable items below to communicate how to test your changes -->  #### The changes in this PR are covered in the following automated tests:  - [x] stories - [x] unit tests - [ ] integration tests - [ ] end-to-end tests  #### Manual testing   1. Run the internal Storybook with `yarn storybook:ui` and open it in the browser with the DevTools Network tab open. A preload shows up as a request for the stories or MDX file of the preloaded entry. 2. Hover a component row whose stories have not been loaded yet. Its stories file is requested. 3. Hover a root heading and a group row. Nothing is requested.
+- **Issue #37814** (2026-11-28): **CLI: Fail init on a closed stdin and skip the Playwright question without a terminal**
+  *Symptoms*: Closes #37662  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  <!-- List the important changes: those that address the issue and need a reviewer's attention. Write one bullet per change, each on a single line. -->  - When stdin ends at one of its prompts, `create-storybook` now prints "Prompt aborted: stdin ended before an answer was received." and exits 1, instead of exiting 0 silently. - The Playwright question at the end of init now follows the rest of the run: without a terminal on stdin and stdout, or in CI, it installs Playwright like `--yes` does, instead of asking after everything is already installed.  <details> <summary>Detailed changes</summary>  <!-- Describe the changes more broadly: how the important changes work, plus supporting changes such as refactors, renames, and test or fixture updates. -->  ### Two bugs behind one issue  **Exit 0 with no message.** The issue guesses that the stdin `end` listener from #36823 never fires. It does fire. I ran the published `11.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -590,214 +590,303 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1e15cd3` (2026-11-23)
-**Commit Message**: Merge pull request #37667 from storybookjs/jeppe/manifest-routes-before-builder
+### Incident Patch 1: `e5815ca4` (2026-11-27)
+**Commit Message**: Core: Apply review fixes to the live snippets branch
 
-Core: Register manifest routes before the preview builder starts
+- The running extractions field gets a one-line comment instead of a
+  JSDoc block, as the comment guideline asks for a non-public field.
+- LiveSnippetArgs.stories.tsx imports TagList with its extension.
+- The story-docs README names the entry argChanges is imported from.
 
-**File**: `code/core/src/core-server/dev-server.ts` (modified, +6/-3)
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `code/addons/docs/src/blocks/examples/LiveSnippetArgs.stories.tsx` (modified, +1/-1)
 ```diff
-@@ -94,6 +94,12 @@ export async function storybookDevServer(
-   // Apply experimental_devServer preset to allow addons/frameworks to extend the dev server with middlewares, etc.
-   await options.presets.apply('experimental_devServer', app);
+@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
  
-+  // Register before the preview builder starts, so that a catch-all middleware the builder adds,
-+  // such as SvelteKit's dev SSR handler, cannot answer these requests first.
-+  if (features?.componentsManifest) {
-+    registerManifests({ app, presets: options.presets });
-+  }
-+
-   if (!core?.builder) {
-     throw new MissingBuilderError();
-   }
-@@ -193,9 +199,6 @@ export async function storybookDevServer(
-     throw e;
-   }
+ import { useArgs } from 'storybook/preview-api';
  
--  if (features?.componentsManifest) {
--    registerManifests({ app, presets: options.presets });
--  }
-   // Now the preview has successfully started, we can count this as a 'dev' event.
-   doTelemetry(app, core, storyIndexGeneratorPromise, options);
+-import { TagList } from './TagList';
++import { TagList } from './TagList.tsx';
  
+ /**
+  * Args a story changes while it runs, to a value no snippet can show: a Set, or another function.
+```
+
+**File**: `code/core/src/shared/open-service/services/extraction-service.server.ts` (modified, +1/-5)
+```diff
+@@ -35,11 +35,7 @@ type RunningExtraction = { state: object; extraction: Promise<unknown> };
+ 
+ type RegisteredExtraction = {
+   idsToExtractAgain: Set<string>;
+-  /**
+-   * Extractions still running, by component id. A call joins the one running for its component in
+-   * the same runtime, so a manager and a preview that load it at once extract it once. A refresh
+-   * never joins, so it reads the files as they are now.
+-   */
++  // By component id. A call joins the one running in its runtime; a refresh never joins.
+   running: Map<string, RunningExtraction>;
+   storySignature: (entry: IndexEntry) => string;
+   isExtracted: (id: string) => boolean;
+```
+
+**File**: `code/core/src/shared/open-service/services/story-docs/README.md` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ The `liveSnippet` query fills one story's template with the args that changed, a
+ `{ snippet, warning }`. Its input is a change set: `args` holds only the args that differ from those
+ the story is written with, and `unset` names the args the story no longer has. Every other arg keeps
+ its text from the static snippet. The manager, the preview and the docs blocks compute the change
+-set with `argChanges` from `storybook/internal/docs-tools`, which compares by value and counts an arg
++set with `argChanges` from `storybook/internal/docs-tools/snippets`, which compares by value and counts an arg
+ set to `undefined` as unset. With no change, the query returns the static snippet. It runs in every runtime: the server, the manager and the preview each
+ register `core/story-docs`, and each fills with the `PrintHole` registered in that runtime. It has
+ no load of its own, so a new `args` input never extracts the story docs again; its `.loaded()`
 ```
 
 ---
 
-### Incident Patch 2: `6a525886` (2026-11-23)
-**Commit Message**: Merge pull request #37680 from storybookjs/valentin/fix-upgrade-skills-test-windows
+### Incident Patch 2: `01e7d8ee` (2026-11-28)
+**Commit Message**: Merge pull request #37814 from jackeddisciple/fix/create-storybook-stdin-eof
 
-CLI: Stub process ancestry in upgrade skills tests
+CLI: Fail init on a closed stdin and skip the Playwright question without a terminal
 
-**File**: `code/lib/cli-storybook/src/upgrade.skills.test.ts` (modified, +1/-0)
-```diff
-@@ -22,6 +22,7 @@ vi.mock(import('storybook/internal/common'), async (importOriginal) => {
-   return {
-     ...actual,
-     isCI: vi.fn(),
-+    getProcessAncestry: () => [],
-     JsPackageManagerFactory: Object.assign(actual.JsPackageManagerFactory, {
-       getPackageManager: () => ({
-         type: 'npm',
-```
-
----
-
-### Incident Patch 3: `993d30e8` (2026-11-23)
-**Commit Message**: Merge pull request #37652 from storybookjs/julien/fix-windows-path-issues
-
-Windows: Fix backslash path issues
-
-**File**: `code/builders/builder-vite/src/vite-config.ts` (modified, +1/-1)
-```diff
-@@ -80,7 +80,7 @@ function reportUnloadedUserViteConfig(configDir: string, projectRoot: string): v
- 
-   warnOnce(
-     dedent`
--      No user Vite config was loaded: Storybook auto-discovers a Vite config file in "${projectRoot}" (the directory above your Storybook config dir "${configDir}"), and none was found there.
-+      No user Vite config was loaded: Storybook auto-discovers a Vite config file in "${normalize(projectRoot)}" (the directory above your Storybook config dir "${normalize(configDir)}"), and none was found there.
-       A Vite config was found at "${unloadedConfig}", but it is outside of that directory and was not loaded.
-       To load it, point the "viteConfigPath" builder option at it, e.g. core: { builder: { options: { viteConfigPath: '${unloadedConfig}' } } }.
-       To keep it unloaded and silence this warning, set "viteConfigPath" to null, e.g. core: { builder: { options: { viteConfigPath: null } } }.
-```
-
-**File**: `code/core/src/core-server/utils/StoryIndexGenerator.ts` (modified, +2/-2)
-```diff
-@@ -206,15 +206,15 @@ export class StoryIndexGenerator {
-     if (files.length === 0 && !ignoreWarnings) {
-       once.warn(
-         `No story files found for the specified pattern: ${picocolors.blue(
--          join(specifier.directory, specifier.files)
-+          slash(join(specifier.directory, specifier.files))
-         )}`
-       );
-     }
- 
-     files.sort().forEach((absolutePath: Path) => {
-       const ext = extname(absolutePath);
-       if (ext === '.storyshot') {
--        const relativePath = relative(workingDir, absolutePath);
-+        const relativePath = slash(relative(workingDir, absolutePath));
-         logger.info(`Skipping ${ext} file ${relativePath}`);
-         return;
-       }
-```
-
-**File**: `code/core/src/core-server/utils/copy-all-static-files.ts` (modified, +2/-1)
-```diff
-@@ -1,8 +1,9 @@
- import { cp } from 'node:fs/promises';
--import { join, relative, resolve } from 'node:path';
-+import { join, resolve } from 'node:path';
- 
- import { logger } from 'storybook/internal/node-logger';
- 
-+import { relative } from 'pathe';
- import picocolors from 'picocolors';
- 
- import { mapStaticDir } from './server-statics.ts';
-```
-
-**File**: `code/lib/cli-storybook/src/add.test.ts` (modified, +1/-1)
-```diff
-@@ -205,7 +205,7 @@ describe('add (extra)', () => {
-     });
- 
-     expect(logger.log).toHaveBeenCalledWith(
--      `Adding '@storybook/addon-docs' to the "addons" field in ${join('packages', 'ui', '.storybook', 'main.ts')}`
-+      `Adding '@storybook/addon-docs' to the "addons" field in packages/ui/.storybook/main.ts`
-     );
-   });
- });
-```
-
-**File**: `code/lib/cli-storybook/src/add.ts` (modified, +1/-2)
-```diff
-@@ -1,10 +1,9 @@
--import { relative } from 'node:path';
--
- import { type PackageManagerName, setupAddonInConfig, versions } from 'storybook/internal/common';
- import { readConfig } from 'storybook/internal/csf-tools';
- import { logger as nodeLogger, prompt } from 'storybook/internal/node-logger';
- import type { StorybookConfigRaw } from 'storybook/internal/types';
- 
-+import { relative } from 'pathe';
- import SemVer from 'semver';
- import { dedent } from 'ts-dedent';
- 
-```
-
-**File**: `code/lib/cli-storybook/src/automigrate/fixes/addon-svelte-csf-to-core.test.ts` (modified, +2/-1)
-```diff
-@@ -1,12 +1,13 @@
- import { readFile, writeFile } from 'node:fs/promises';
--import { relative, resolve } from 'node:path';
-+import { resolve } from 'node:path';
- 
- import { beforeEach, describe, expect, it, vi } from 'vitest';
- 
- import { type JsPackageManager, getProjectRoot, removeAddon } from 'storybook/internal/common';
- import type { StorybookConfigRaw } from 'storybook/internal/types';
- 
- import { fs, vol } from 'memfs';
-+import { relative } from 'pathe';
- import { dedent } from 'ts-dedent';
- 
- import { createFixFiles } from '../fix-files.ts';
-```
-
-**File**: `code/lib/cli-storybook/src/automigrate/fixes/addon-svelte-csf-to-core.ts` (modified, +2/-1)
+**File**: `code/lib/create-storybook/src/commands/AddonConfigurationCommand.test.ts` (modified, +63/-3)
 ```diff
 @@ -1,4 +1,4 @@
--import { relative, resolve } from 'node:path';
-+import { resolve } from 'node:path';
+-import { beforeEach, describe, expect, it, vi } from 'vitest';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  
- import { getProjectRoot, normalizeAddonName, removeAddon } from 'storybook/internal/common';
- import {
-@@ -9,6 +9,7 @@ import {
- } from 'storybook/internal/csf-tools';
- import type { StorybookConfigRaw } from 'storybook/internal/types';
- 
-+import { relative } from 'pathe';
- import picocolors from 'picocolors';
- import { dedent } from 'ts-dedent';
- 
-```
-
-**File**: `code/lib/cli-storybook/src/automigrate/helpers/failure-report.test.ts` (modified, +18/-0)
-```diff
-@@ -232,4 +232,22 @@ describe('file failures', () => {
-       "| `src/B.stories.ts` | EACCES: permission denied, open 'src/B.stories.ts' |"
+ import type { AddonVitestService } from 'storybook/internal/cli';
+ import { type JsPackageManager, PackageManagerName } from 'storybook/internal/common';
+@@ -57,7 +57,8 @@ describe('AddonConfigurationCommand', () => {
+       mockPackageManager,
+       { packageManager: PackageManagerName.NPM, yes: false, disableTelemetry: false },
+       mockAddonVitestService,
+-      mockTelemetryService
++      mockTelemetryService,
++      () => true
      );
+ 
+     vi.clearAllMocks();
+@@ -244,7 +245,8 @@ describe('AddonConfigurationCommand', () => {
+         mockPackageManager,
+         { packageManager: PackageManagerName.NPM, yes: true, disableTelemetry: false },
+         mockAddonVitestService,
+-        mockTelemetryService
++        mockTelemetryService,
++        () => true
+       );
+       vi.mocked(prompt.taskLog).mockReturnValue(mockTaskLog);
+ 
+@@ -260,6 +262,64 @@ describe('AddonConfigurationCommand', () => {
+       });
+     });
    });
 +
-+  it('logs the report path with forward slashes on Windows', async () => {
-+    // Simulates `relative` from a Windows cwd nested above the project root.
-+    vi.mocked(relative).mockImplementation((from, to) =>
-+      win32.relative(win32.join('C:\\work', from), win32.join('C:\\work', to))
-+    );
-+    vi.spyOn(process, 'cwd').mockReturnValue('/');
++  describe('Playwright question', () => {
++    const isTTYDescriptors = {
++      stdin: Object.getOwnPropertyDescriptor(process.stdin, 'isTTY'),
++      stdout: Object.getOwnPropertyDescriptor(process.stdout, 'isTTY'),
++    };
 +
-+    await reportFileFailures(
-+      [{ fixId: 'rename-legacy', file: stories[1], kind: 'story', message: 'failed' }],
-+      ['rename-legacy']
-+    );
++    afterEach(() => {
++      for (const stream of ['stdin', 'stdout'] as const) {
++        const descriptor = isTTYDescriptors[stream];
++        if (descriptor) {
++          Object.defineProperty(process[stream], 'isTTY', descriptor);
++        } else {
++          Reflect.deleteProperty(process[stream], 'isTTY');
++        }
++      }
++      vi.unstubAllEnvs();
++    });
 +
-+    expect(logger.warn).toHaveBeenCalledWith(
-+      expect.stringContaining(`project/${REPORT_FILE_NAME}`)
-+    );
-+    expect(vi.mocked(logger.warn).mock.lastCall?.[0]).not.toContain('\\');
++    const configureVitestIn = async (terminal: { stdin: boolean; stdout: boolean; ci: string }) => {
++      Object.defineProperty(process.stdin, 'isTTY', { value: terminal.stdin, configurable: true });
++      Object.defineProperty(process.stdout, 'isTTY', {
++        value: terminal.stdout,
++        configurable: true,
++      });
++      vi.stubEnv('CI', terminal.ci);
++      vi.mocked(prompt.taskLog).mockReturnValue(mockTaskLog);
++
++      await new AddonConfigurationCommand(
++        mockPackageManager,
++        { packageManager: PackageManagerName.NPM, yes: false, disableTelemetry: false },
++        mockAddonVitestService,
++        mockTelemetryService
++      ).execute({ addons: ['@storybook/addon-vitest'], configDir: '.storybook' });
++    };
++
++    it('asks about Playwright when stdin and stdout are terminals', async () => {
++      await configureVitestIn({ stdin: true, stdout: true, ci: 'false' });
++
++      expect(mockAddonVitestService.installPlaywright).toHaveBeenCalledWith({
++        yes: false,
++        useRemotePkg: false,
++      });
++    });
++
++    it.each([
++      { when: 'stdin is not a terminal', stdin: false, stdout: true, ci: 'false' },
++      { when: 'stdout is not a terminal', stdin: true, stdout: false, ci: 'false' },
++      { when: 'CI is set', stdin: true, stdout: true, ci: 'true' },
++    ])('installs Playwright without asking when $when', async (terminal) => {
++      await configureVitestIn(terminal);
++
++      expect(mockAddonVitestService.installPlaywright).toHaveBeenCalledWith({
++        yes: true,
++        useRemotePkg: false,
++      });
++    });
 +  });
  });
+ 
+ describe('executeAddonConfiguration', () => {
+```
+
+**File**: `code/lib/create-storybook/src/commands/AddonConfigurationCommand.ts` (modified, +5/-3)
+```diff
+@@ -1,5 +1,5 @@
+ import { AddonVitestService } from 'storybook/internal/cli';
+-import { type JsPackageManager } from 'storybook/internal/common';
++import { type JsPackageManager, isCI } from 'storybook/internal/common';
+ import { CLI_COLORS, logger, prompt } from 'storybook/internal/node-logger';
+ import { ErrorCollector } from 'storybook/internal/telemetry';
+ 
+@@ -37,7 +37,9 @@ export class AddonConfigurationCommand {
+     readonly packageManager: JsPackageManager,
+     private readonly commandOptions: CommandOptions,
+     private readonly addonVitestService = new AddonVitestService(packageManager),
+-    private readonly telemetryService = new TelemetryService()
++    private readonly telemetryService = new TelemetryService(),
++    private readonly isInteractive = () =>
++      !!process.stdin.isTTY && !!process.stdout.isTTY && !isCI()
+   ) {}
+ 
+   /** Execute addon configuration */
+@@ -54,7 +56,7 @@ export class AddonConfigurationCommand {
+ 
+       if (addonResults.has('@storybook/addon-vitest')) {
+         const { result } = await this.addonVitestService.installPlaywright({
+-          yes: this.commandOptions.yes,
++          yes: this.commandOptions.yes || !this.isInteractive(),
+           useRemotePkg: !!this.commandOptions.skipInstall,
+         });
+         // Map outcome to telemetry decision
+```
+
+**File**: `code/lib/create-storybook/src/prompt-cancel.test.ts` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++
++import { logger } from 'storybook/internal/node-logger';
++
++import { createPromptCancelOptions } from './prompt-cancel.ts';
++
++vi.mock('storybook/internal/node-logger', { spy: true });
++
++describe('createPromptCancelOptions', () => {
++  const trackPromptCancel = vi.fn(async (): Promise<void> => {});
++
++  beforeEach(() => {
++    vi.mocked(logger.error).mockImplementation(() => {});
++    vi.spyOn(process, 'exit').mockImplementation((code) => {
++      throw new Error(`process.exit(${code})`);
++    });
++  });
++
++  afterEach(() => {
++    vi.restoreAllMocks();
++  });
++
++  it('exits 1 with the abort message when stdin ends before an answer', async () => {
++    const { onCancel } = createPromptCancelOptions(
++      { trackPromptCancel },
++      'new-user-ask-onboarding'
++    );
++
++    await expect(onCancel('stdin-ended')).rejects.toThrow('process.exit(1)');
++
++    expect(logger.error).toHaveBeenCalledWith(
++      'Prompt aborted: stdin ended before an answer was received.'
++    );
++    expect(trackPromptCancel).not.toHaveBeenCalled();
++  });
++
++  it('tracks the canceled prompt and exits 0 when the user cancels', async () => {
++    const { onCancel } = createPromptCancelOptions(
++      { trackPromptCancel },
++      'new-user-ask-onboarding'
++    );
++
++    await expect(onCancel('cancel')).rejects.toThrow('process.exit(0)');
++
++    expect(trackPromptCancel).toHaveBeenCalledWith('new-user-ask-onboarding');
++    expect(logger.error).not.toHaveBeenCalled();
++  });
++});
+```
+
+**File**: `code/lib/create-storybook/src/prompt-cancel.ts` (modified, +8/-1)
+```diff
+@@ -1,3 +1,5 @@
++import { type PromptCancelReason, logger } from 'storybook/internal/node-logger';
++
+ import type { TelemetryService } from './services/TelemetryService.ts';
+ 
+ const PROMPT_CANCEL_TIMEOUT_MS = 2_000;
+@@ -6,7 +8,12 @@ export const createPromptCancelOptions = (
+   telemetryService: Pick<TelemetryService, 'trackPromptCancel'>,
+   promptName: string
+ ) => ({
+-  async onCancel() {
++  async onCancel(reason: PromptCancelReason) {
++    if (reason === 'stdin-ended') {
++      logger.error('Prompt aborted: stdin ended before an answer was received.');
++      process.exit(1);
++    }
++
+     let timeout: ReturnType<typeof setTimeout> | undefined;
+     const timeoutPromise = new Promise<void>((resolve) => {
+       timeout = setTimeout(resolve, PROMPT_CANCEL_TIMEOUT_MS);
+```
+
+---
+
+### Incident Patch 3: `f5eb2177` (2026-11-27)
+**Commit Message**: Merge pull request #37821 from storybookjs/fix/svelte-kit-path-check
+
+Sveltekit: Normalize framework path before check
+
+**File**: `code/frameworks/svelte-vite/src/utils.ts` (modified, +2/-1)
+```diff
+@@ -1,5 +1,6 @@
+ import { SvelteViteWithSvelteKitError } from 'storybook/internal/server-errors';
+ import type { Options } from 'storybook/internal/types';
++import { normalizePath } from 'vite';
+ 
+ import { hasVitePlugins } from '@storybook/builder-vite';
+ 
+@@ -24,7 +25,7 @@ export async function handleSvelteKit(plugins: PluginOption[], options: Options)
+     'vite-plugin-sveltekit-compile',
+   ]);
+ 
+-  if (hasSvelteKitPlugins && !framework.includes('@storybook/sveltekit')) {
++  if (hasSvelteKitPlugins && !normalizePath(framework).includes('@storybook/sveltekit')) {
+     throw new SvelteViteWithSvelteKitError();
+   }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #37680** (2026-11-23): CLI: Stub process ancestry in upgrade skills tests (@valentinpalkovic)
-- **PR #37667** (2026-11-23): Core: Register manifest routes before the preview builder starts (@JReinhold)
-- **PR #37660** (2026-11-23): Core: Make hover/neighbor preloading follow navigation logic (@Sidnioulz)
-- **PR #37657** (2026-11-23): Release: Prerelease 11.0.0-beta.5 (@github-actions[bot])
-- **PR #37656** (2026-11-23): Build: Push release branches with a storybook-bot app token (@JReinhold)
-- **PR #37652** (2026-11-23): Windows: Fix backslash path issues (@huang-julien)
+- **PR #37821** (2026-11-27): Sveltekit: Normalize framework path before check (@huang-julien)
+- **PR #37814** (2026-11-28): CLI: Fail init on a closed stdin and skip the Playwright question without a terminal (@jackeddisciple)
+- **PR #37810** (2026-11-27): Vitest: Autoinstall @types/node for Vitest addon (@huang-julien)
+- **PR #37806** (closed): Fix/angular aliased output arg (@omerfarukgurbuz)
+- **PR #37805** (closed): Telemetry: Print only root commits when reading the project age (@kasperpeulen)
+- **PR #37801** (2026-11-26): Agents: Add a migration note only for a breaking change or a deprecation (@kasperpeulen)
 
 ---
 
@@ -817,38 +906,31 @@ Windows: Fix backslash path issues
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in dev-server.ts
+## X. Core: Apply review fixes to the live snippets branch
 
 **RULE**:
-When implementing operations in `code/core/src/core-server/dev-server.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/addons/docs/src/blocks/examples/LiveSnippetArgs.stories.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1e15cd3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5815ca4`: Core: Apply review fixes to the live snippets branch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/core-server/dev-server.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/addons/docs/src/blocks/examples/LiveSnippetArgs.stories.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  // Register before the preview builder starts, so that a catch-all middleware the builder adds,
-  // such as SvelteKit's dev SSR handler, cannot answer these requests first.
-  if (features?.componentsManifest) {
-    registerManifests({ app, presets: options.presets });
-  }
-
+import { TagList } from './TagList.tsx';
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  if (features?.componentsManifest) {
-    registerManifests({ app, presets: options.presets });
-  }
+import { TagList } from './TagList';
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1e15cd3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5815ca4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

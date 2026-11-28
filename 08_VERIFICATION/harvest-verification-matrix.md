@@ -14143,3 +14143,6 @@
 | `CYCLE-20261128-NF2L` | `2026-11-28T21:39:07.149Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md` | Yes (`8d64c876...`) |
 | `CYCLE-20261128-NGKH` | `2026-11-28T21:39:09.089Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11151` | Yes (`f22cde6c...`) |
 | `CYCLE-20261128-NQ1Z` | `2026-11-28T21:39:21.383Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11152` | Yes (`84804e5b...`) |
+| `CYCLE-20261128-177R` | `2026-11-28T21:49:50.151Z` | `unsloth/flint-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md` | Yes (`cefacec8...`) |
+| `CYCLE-20261128-1CS5` | `2026-11-28T21:49:57.365Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11153` | Yes (`d7c31dbd...`) |
+| `CYCLE-20261128-1IAD` | `2026-11-28T21:50:04.501Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11154` | Yes (`0ddcc6de...`) |

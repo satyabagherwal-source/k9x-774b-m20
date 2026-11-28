@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T21:39:28.730Z",
+  "last_updated": "2026-11-28T21:50:12.711Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-28T21:08:39.188Z",
@@ -683,7 +683,7 @@
       "staged_for_review": 1
     },
     "etcd-io-etcd-learnings.md": {
-      "processed_at": "2026-11-25T07:22:42.643Z",
+      "processed_at": "2026-11-28T21:50:10.840Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1563,7 +1563,7 @@
       "staged_for_review": 1
     },
     "hf-unsloth-flint-gguf-learnings.md": {
-      "processed_at": "2026-11-25T07:31:10.672Z",
+      "processed_at": "2026-11-28T21:50:08.489Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2033,7 +2033,7 @@
       "staged_for_review": 0
     },
     "storybookjs-storybook-learnings.md": {
-      "processed_at": "2026-11-26T15:38:43.323Z",
+      "processed_at": "2026-11-28T21:50:09.180Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4088,7 +4088,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5469,
+  "total_dossiers_evaluated": 5472,
   "total_canonical_promoted": 609,
-  "total_staged_for_review": 4167
+  "total_staged_for_review": 4169
 }

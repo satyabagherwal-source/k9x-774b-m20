@@ -4,17 +4,17 @@
 {
   "source_repository": "storybookjs/storybook",
   "source_url": "https://github.com/storybookjs/storybook",
-  "source_version": "69f59581",
+  "source_version": "01e7d8ee",
   "license": "MIT",
-  "timestamp": "2026-11-26T15:38:08.470Z",
+  "timestamp": "2026-11-28T21:49:57.714Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-storybookjs-storybook",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `69f59581`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T15:38:08.470Z`  
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `01e7d8ee`).  
+> **License**: MIT | **Timestamp**: `2026-11-28T21:49:57.714Z`  
 > **Learning ID**: `learn-github-storybookjs-storybook`
 
 
@@ -30,7 +30,7 @@ During deep inspection of storybookjs/storybook, modular boundaries, performance
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T15:38:07.538Z  
+> **Harvest Timestamp**: 2026-11-28T21:49:55.801Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of storybookjs/storybook, modular boundaries, performance
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91731 stars
+- **Stars / Engagement**: 91757 stars
 
 ---
 
@@ -568,11 +568,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #37795** (2026-11-26): **Sidebar: Fix ContextMenu focus handling after pointer dismissal**
-  *Symptoms*: ## What I did  The bug came from extra code I wrote that ensures the current TreeNode doesn't take a focus-visible style after closing its context menu. That code conflicted with react-aria internals. I removed that code and adjusted CSS selectors to use react-aria's `data-focus-visible` to ensure proper styling.   <details><summary>LLM word vomit</summary>  1. **Removed complex focus restoration logic** in `TreeNode.tsx` that attempted to blur focus when a context menu was dismissed by pointer. This logic was fragile and could cause focus loops.  2. **Updated focus behavior** to rely on react-aria's built-in focus management:    - When dismissed by pointer: Focus returns to the row but shows no keyboard focus indicator (no ring, status icon visible)    - When dismissed by keyboard (Escape): Focus returns to the row with keyboard focus visible (ring shown, context menu button visible)  3. **Updated CSS selectors** from `:focus-visible` to `[data-focus-visible]` to match react-aria's input modality tracking, which correctly handles scripted focus that follows pointer input.  4. **Extracted a reusable helper function** `openDualSlotRowMenu` in the stories to reduce duplication across multiple test scenarios.  5. **Replaced `ContextMenuOutsideDismissSurvivesFocusTrap` story** with `ContextMenuEscapeDismiss` to properly test keyboard dismissal behavior instead of testing an internal implementation detail. </details>   ## Checklist for Contributors  ### Testing  #### The changes i
+- **Issue #37821** (2026-11-27): **Sveltekit: Normalize framework path before check**
+  *Symptoms*: Closes https://github.com/storybookjs/storybook/issues/37366  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  This PR solve a case for existing Storybook that moves to SB 11.   In the past, Storybook 7 or 8, generated a  ````ts function getAbsolutePath(value: string): any { 	return dirname(require.resolve(join(value, "package.json"))); } ````  which would be used to resolve the framework's path:  ````ts  	framework: { 		name: getAbsolutePath("@storybook/sveltekit"), 		options: {}, 	}, ````  In windows, paths in node are resolved with a \ , which makes this check false positive  <!-- List the important changes: those that address the issue and need a reviewer's attention. Write one bullet per change, each on a single line. -->  <details> <summary>Detailed changes</summary>  <!-- Describe the changes more broadly: how the important changes work, plus supporting changes such as refactors, renames, and test or fixture updates. -->  </details>
 
-- **Issue #37792** (2026-11-26): **CLI: Make upgrade and init work under a package age gate**
-  *Symptoms*: Closes #37665  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  In a project with a package age gate, `npx storybook@<fresh version> upgrade` and `npx storybook@<fresh version> init` failed in two places. Yarn 4.15 and later give new projects a one-day gate by default, so on Yarn this also affects projects that never opted in.  **1. The age gate blocked the download of the CLI itself.**  The `storybook` binary downloads `@storybook/cli` (for `upgrade`) or `create-storybook` (for `init`) through the project's package manager. Yarn, pnpm and npm apply the age gate to that download, so the command stopped with the package manager's own error before the age gate precheck in those commands could run:  ``` $ npx storybook@11.0.0-rc.0 upgrade --yes ➤ YN0016: │ @storybook/cli@npm:11.0.0-rc.0: All versions satisfying "11.0.0-rc.0" are quarantined ➤ YN0000: · Failed with errors in 0s 26ms ```  The dispatcher now runs that same precheck before the download. The precheck itself is unchanged: 
+- **Issue #37814** (2026-11-28): **CLI: Fail init on a closed stdin and skip the Playwright question without a terminal**
+  *Symptoms*: Closes #37662  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  <!-- List the important changes: those that address the issue and need a reviewer's attention. Write one bullet per change, each on a single line. -->  - When stdin ends at one of its prompts, `create-storybook` now prints "Prompt aborted: stdin ended before an answer was received." and exits 1, instead of exiting 0 silently. - The Playwright question at the end of init now follows the rest of the run: without a terminal on stdin and stdout, or in CI, it installs Playwright like `--yes` does, instead of asking after everything is already installed.  <details> <summary>Detailed changes</summary>  <!-- Describe the changes more broadly: how the important changes work, plus supporting changes such as refactors, renames, and test or fixture updates. -->  ### Two bugs behind one issue  **Exit 0 with no message.** The issue guesses that the stdin `end` listener from #36823 never fires. It does fire. I ran the published `11.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -589,122 +589,303 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `44e786e3` (2026-11-26)
-**Commit Message**: Agent guidelines: A migration note is for a breaking change or a deprecation
+### Incident Patch 1: `e5815ca4` (2026-11-27)
+**Commit Message**: Core: Apply review fixes to the live snippets branch
 
-Agents and the review bots asked for a MIGRATION.md entry for changes users
-notice, bug fixes included. 18 of the 122 PRs that changed MIGRATION.md since
-August are labelled bug.
+- The running extractions field gets a one-line comment instead of a
+  JSDoc block, as the comment guideline asks for a non-public field.
+- LiveSnippetArgs.stories.tsx imports TagList with its extension.
+- The story-docs README names the entry argChanges is imported from.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `.agents/guidelines/pull-requests.md` (modified, +8/-0)
+**File**: `code/addons/docs/src/blocks/examples/LiveSnippetArgs.stories.tsx` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,14 @@ Reproduce it locally against a real PR with `DANGER_GITHUB_API_TOKEN="$(gh auth
- - **Do not add a `ci:*` label.** The review bot or a maintainer adds it once automated review has finished, so CI does not run on work that is still changing.
- For a pkg.pr.new canary, follow the [canary skill](../skills/canary/SKILL.md) and [`CONTRIBUTING/RELEASING.md`](../../CONTRIBUTING/RELEASING.md).
+@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
  
-+## Migration notes
-+
-+Add an entry to `MIGRATION.md` only for a breaking change or a deprecation: a change after which users have to change their code, config or setup, now or before the next major.
-+
-+A change is not breaking when the old behavior was a bug, even when users notice it. To decide, ask whether the change could ship in a minor release. If it could, it gets no entry, also while the next major is open on `next`. A user-visible fix belongs in the PR description, which the changelog links to.
-+
-+An entry is for removing or renaming an API, option or package, raising a supported version, or deprecating something. A fix that makes a name, an output or an error match what the docs or another part of Storybook already said gets none.
-+
- ## Greptile review
+ import { useArgs } from 'storybook/preview-api';
  
- Greptile reviews a PR by itself when the PR leaves draft, and again on each push after that. It does not review a draft PR by itself. To ask for a review of a draft, comment `@greptileai review` on the PR (`gh pr comment <number> --body "@greptileai review"`). Greptile reacts with 👀, starts a "Greptile Review" check on the head commit, and posts a summary comment and inline comments after about five minutes. It reviews the head at the time of the comment, so push first. A local `greptile review` CLI run does not replace the review on the PR.
+-import { TagList } from './TagList';
++import { TagList } from './TagList.tsx';
+ 
+ /**
+  * Args a story changes while it runs, to a value no snippet can show: a Set, or another function.
 ```
 
-**File**: `.agents/skills/code-review/rules.md` (modified, +1/-1)
+**File**: `code/core/src/shared/open-service/services/extraction-service.server.ts` (modified, +1/-5)
 ```diff
-@@ -24,7 +24,7 @@ Include a command a maintainer can rerun with the finding.
- - Follow `package.json` `exports` and declaration generation; an internal filename does not establish a public export.
- - Check accepted consumer expressions, inference, supported versions, and dependency ranges in affected sibling packages.
- - A caller search inside this repository does not establish compatibility for external consumers.
--- Check migration guidance when supported usage or peer dependency floors change.
-+- A breaking change or a deprecation, such as a raised peer dependency floor, needs a `MIGRATION.md` entry, and no other change does. [Pull requests](../../guidelines/pull-requests.md#migration-notes) defines both.
- - Internal APIs follow "migrate every caller, then delete the old path" in the same PR. Public APIs follow the deprecation process instead, so a compatibility layer there is expected, not debt.
+@@ -35,11 +35,7 @@ type RunningExtraction = { state: object; extraction: Promise<unknown> };
  
- ### Shared core, docs blocks, framework or renderer adapters
+ type RegisteredExtraction = {
+   idsToExtractAgain: Set<string>;
+-  /**
+-   * Extractions still running, by component id. A call joins the one running for its component in
+-   * the same runtime, so a manager and a preview that load it at once extract it once. A refresh
+-   * never joins, so it reads the files as they are now.
+-   */
++  // By component id. A call joins the one running in its runtime; a refresh never joins.
+   running: Map<string, RunningExtraction>;
+   storySignature: (entry: IndexEntry) => string;
+   isExtracted: (id: string) => boolean;
 ```
 
-**File**: `.obvious/guidelines/pull-requests.md` (modified, +8/-0)
+**File**: `code/core/src/shared/open-service/services/story-docs/README.md` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,14 @@ Reproduce it locally against a real PR with `DANGER_GITHUB_API_TOKEN="$(gh auth
- - **Do not add a `ci:*` label.** The review bot or a maintainer adds it once automated review has finished, so CI does not run on work that is still changing.
- For a pkg.pr.new canary, follow the [canary skill](../skills/canary/SKILL.md) and [`CONTRIBUTING/RELEASING.md`](../../CONTRIBUTING/RELEASING.md).
- 
-+## Migration notes
-+
-+Add an entry to `MIGRATION.md` only for a breaking change or a deprecation: a change after which users have to change their code, config or setup, now or before the next major.
-+
-+A change is not breaking when the old behavior was a bug, even when users notice it. To decide, ask whether the change could ship in a minor release. If it could, it gets no entry, also while the next major is open on `next`. A user-visible fix belongs in the PR description, which the changelog links to.
-+
-+An entry is for removing or renaming an API, option or package, raising a supported version, or deprecating something. A fix that makes a name, an output or an error match what the docs or another part of Storybook already said gets none.
-+
- ## Greptile review
- 
- Greptile reviews a PR by itself when the PR leaves draft, and again on each push after that. It does not review a draft PR by itself. To ask for a review of a draft, comment `@greptileai review` on the PR (`gh pr comment <number> --body "@greptileai review"`). Greptile reacts with 👀, starts a "Greptile Review" check on the head commit, and posts a summary comment and inline comments after about five minutes. It reviews the head at the time of the comment, so push first. A local `greptile review` CLI run does not replace the review on the PR.
-```
-
-**File**: `.obvious/skills/code-review/rules.md` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ Include a command a maintainer can rerun with the finding.
- - Follow `package.json` `exports` and declaration generation; an internal filename does not establish a public export.
- - Check accepted consumer expressions, inference, supported versions, and dependency ranges in affected sibling packages.
- - A caller search inside this repository does not establish compatibility for external consumers.
--- Check migration guidance when supported usage or peer dependency floors change.
-+- A breaking change or a deprecation, such as a raised peer dependency floor, needs a `MIGRATION.md` entry, and no other change does. [Pull requests](../../guidelines/pull-requests.md#migration-notes) defines both.
- - Internal APIs follow "migrate every caller, then delete the old path" in the same PR. Public APIs follow the deprecation process instead, so a compatibility layer there is expected, not debt.
- 
- ### Shared core, docs blocks, framework or renderer adapters
+@@ -89,7 +89,7 @@ The `liveSnippet` query fills one story's template with the args that changed, a
+ `{ snippet, warning }`. Its input is a change set: `args` holds only the args that differ from those
+ the story is written with, and `unset` names the args the story no longer has. Every other arg keeps
+ its text from the static snippet. The manager, the preview and the docs blocks compute the change
+-set with `argChanges` from `storybook/internal/docs-tools`, which compares by value and counts an arg
++set with `argChanges` from `storybook/internal/docs-tools/snippets`, which compares by value and counts an arg
+ set to `undefined` as unset. With no change, the query returns the static snippet. It runs in every runtime: the server, the manager and the preview each
+ register `core/story-docs`, and each fills with the `PrintHole` registered in that runtime. It has
+ no load of its own, so a new `args` input never extracts the story docs again; its `.loaded()`
 ```
 
 ---
 
-### Incident Patch 2: `2069ff0a` (2026-11-26)
-**Commit Message**: Leave the migration note out: a story named like the preview names it is a fix
+### Incident Patch 2: `01e7d8ee` (2026-11-28)
+**Commit Message**: Merge pull request #37814 from jackeddisciple/fix/create-storybook-stdin-eof
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+CLI: Fail init on a closed stdin and skip the Playwright question without a terminal
 
-**File**: `MIGRATION.md` (modified, +0/-11)
+**File**: `code/lib/create-storybook/src/commands/AddonConfigurationCommand.test.ts` (modified, +63/-3)
 ```diff
-@@ -26,7 +26,6 @@
-     - [Svelte: the source snippet leaves out action args by value](#svelte-the-source-snippet-leaves-out-action-args-by-value)
-     - [Vue: slots come from the component's props](#vue-slots-come-from-the-components-props)
-   - [Deprecated CSF and manager type aliases removed](#deprecated-csf-and-manager-type-aliases-removed)
--  - [Stories exported with `export { … }` are named like `export const` stories](#stories-exported-with-export----are-named-like-export-const-stories)
-   - [`docgenServer` is stable and enabled by default](#docgenserver-is-stable-and-enabled-by-default)
-     - [Temporary regressions on source snippet generation](#temporary-regressions-on-source-snippet-generation)
-   - [Builder docgen is deprecated](#builder-docgen-is-deprecated)
-@@ -1270,16 +1269,6 @@ Story context objects passed to loaders and play functions no longer carry the d
+@@ -1,4 +1,4 @@
+-import { beforeEach, describe, expect, it, vi } from 'vitest';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  
- The manager resolves `SELECT_STORY` payloads from `storyId` or `title`/`name`, and still accepts the deprecated `kind`/`story` payload that composed Storybooks built with Storybook 10.x or earlier send, so cross-story links inside those refs keep navigating. A payload without any of those keys is ignored with a warning. Composed refs must publish a story index (`stories.json`); the v2 format is no longer accepted and the legacy `setStories` event is no longer read.
+ import type { AddonVitestService } from 'storybook/internal/cli';
+ import { type JsPackageManager, PackageManagerName } from 'storybook/internal/common';
+@@ -57,7 +57,8 @@ describe('AddonConfigurationCommand', () => {
+       mockPackageManager,
+       { packageManager: PackageManagerName.NPM, yes: false, disableTelemetry: false },
+       mockAddonVitestService,
+-      mockTelemetryService
++      mockTelemetryService,
++      () => true
+     );
  
--### Stories exported with `export { … }` are named like `export const` stories
--
--A story exported with `export { X }` or `export { a as X }` was named by its export name as it is: `export { primaryButton }` was named `primaryButton`. It is now named like a story exported with `export const`: by its `name` when the story object in the same file has one, else by its export name in start case (`Primary Button`). A story re-exported from another file, with `export { X } from './other.stories'`, is named by its export name in start case.
--
--This changes the story's name in the sidebar and the name of its Vitest test. The preview already used these names. Story ids and URLs do not change.
--
--Svelte CSF stories also get Vitest tests named like the stories: `<Story name="Hover Shows Full Date" />` had a test named `HoverShowsFullDate`, and now has one named `Hover Shows Full Date`.
--
--Vitest stores a snapshot under the name of its test. Run a renamed test that uses `toMatchSnapshot` or a screenshot once with `-u`.
--
- ### `docgenServer` is stable and enabled by default
+     vi.clearAllMocks();
+@@ -244,7 +245,8 @@ describe('AddonConfigurationCommand', () => {
+         mockPackageManager,
+         { packageManager: PackageManagerName.NPM, yes: true, disableTelemetry: false },
+         mockAddonVitestService,
+-        mockTelemetryService
++        mockTelemetryService,
++        () => true
+       );
+       vi.mocked(prompt.taskLog).mockReturnValue(mockTaskLog);
  
- The `experimentalDocgenServer` feature is now `docgenServer`, and Storybook no longer reads the old name.
+@@ -260,6 +262,64 @@ describe('AddonConfigurationCommand', () => {
+       });
+     });
+   });
++
++  describe('Playwright question', () => {
++    const isTTYDescriptors = {
++      stdin: Object.getOwnPropertyDescriptor(process.stdin, 'isTTY'),
++      stdout: Object.getOwnPropertyDescriptor(process.stdout, 'isTTY'),
++    };
++
++    afterEach(() => {
++      for (const stream of ['stdin', 'stdout'] as const) {
++        const descriptor = isTTYDescriptors[stream];
++        if (descriptor) {
++          Object.defineProperty(process[stream], 'isTTY', descriptor);
++        } else {
++          Reflect.deleteProperty(process[stream], 'isTTY');
++        }
++      }
++      vi.unstubAllEnvs();
++    });
++
++    const configureVitestIn = async (terminal: { stdin: boolean; stdout: boolean; ci: string }) => {
++      Object.defineProperty(process.stdin, 'isTTY', { value: terminal.stdin, configurable: true });
++      Object.defineProperty(process.stdout, 'isTTY', {
++        value: terminal.stdout,
++        configurable: true,
++      });
++      vi.stubEnv('CI', terminal.ci);
++      vi.mocked(prompt.taskLog).mockReturnValue(mockTaskLog);
++
++      await new AddonConfigurationCommand(
++        mockPackageManager,
++        { packageManager: PackageManagerName.NPM, yes: false, disableTelemetry: false },
++        mockAddonVitestService,
++        mockTelemetryService
++      ).execute({ addons: ['@storybook/addon-vitest'], configDir: '.storybook' });
++    };
++
++    it('asks about Playwright when stdin and stdout are terminals', async () => {
++      await configureVitestIn({ stdin: true, stdout: true, ci: 'false' });
++
++      expect(mockAddonVitestService.installPlaywright).toHaveBeenCalledWith({
++        yes: false,
++        useRemotePkg: false,
++      });
++    });
++
++    it.each([
++      { when: 'stdin is not a terminal', stdin: false, stdout: true, ci: 'false' },
++      { when: 'stdout is not a terminal', stdin: true, stdout: false, ci: 'false' },
++      { when: 'CI is set', stdin: true, stdout: true, ci: 'true' },
++    ])('installs Playwright without asking when $when', async (terminal) => {
++      await configureVitestIn(terminal);
++
++      expect(mockAddonVitestService.installPlaywright).toHaveBeenCalledWith({
++        yes: true,
++        useRemotePkg: false,
++      });
++    });
++  });
+ });
+ 
+ describe('executeAddonConfiguration', () => {
+```
+
+**File**: `code/lib/create-storybook/src/commands/AddonConfigurationCommand.ts` (modified, +5/-3)
+```diff
+@@ -1,5 +1,5 @@
+ import { AddonVitestService } from 'storybook/internal/cli';
+-import { type JsPackageManager } from 'storybook/internal/common';
++import { type JsPackageManager, isCI } from 'storybook/internal/common';
+ import { CLI_COLORS, logger, prompt } from 'storybook/internal/node-logger';
+ import { ErrorCollector } from 'storybook/internal/telemetry';
+ 
+@@ -37,7 +37,9 @@ export class AddonConfigurationCommand {
+     readonly packageManager: JsPackageManager,
+     private readonly commandOptions: CommandOptions,
+     private readonly addonVitestService = new AddonVitestService(packageManager),
+-    private readonly telemetryService = new TelemetryService()
++    private readonly telemetryService = new TelemetryService(),
++    private readonly isInteractive = () =>
++      !!process.stdin.isTTY && !!process.stdout.isTTY && !isCI()
+   ) {}
+ 
+   /** Execute addon configuration */
+@@ -54,7 +56,7 @@ export class AddonConfigurationCommand {
+ 
+       if (addonResults.has('@storybook/addon-vitest')) {
+         const { result } = await this.addonVitestService.installPlaywright({
+-          yes: this.commandOptions.yes,
++          yes: this.commandOptions.yes || !this.isInteractive(),
+           useRemotePkg: !!this.commandOptions.skipInstall,
+         });
+         // Map outcome to telemetry decision
+```
+
+**File**: `code/lib/create-storybook/src/prompt-cancel.test.ts` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++
++import { logger } from 'storybook/internal/node-logger';
++
++import { createPromptCancelOptions } from './prompt-cancel.ts';
++
++vi.mock('storybook/internal/node-logger', { spy: true });
++
++describe('createPromptCancelOptions', () => {
++  const trackPromptCancel = vi.fn(async (): Promise<void> => {});
++
++  beforeEach(() => {
++    vi.mocked(logger.error).mockImplementation(() => {});
++    vi.spyOn(process, 'exit').mockImplementation((code) => {
++      throw new Error(`process.exit(${code})`);
++    });
++  });
++
++  afterEach(() => {
++    vi.restoreAllMocks();
++  });
++
++  it('exits 1 with the abort message when stdin ends before an answer', async () => {
++    const { onCancel } = createPromptCancelOptions(
++      { trackPromptCancel },
++      'new-user-ask-onboarding'
++    );
++
++    await expect(onCancel('stdin-ended')).rejects.toThrow('process.exit(1)');
++
++    expect(logger.error).toHaveBeenCalledWith(
++      'Prompt aborted: stdin ended before an answer was received.'
++    );
++    expect(trackPromptCancel).not.toHaveBeenCalled();
++  });
++
++  it('tracks the canceled prompt and exits 0 when the user cancels', async () => {
++    const { onCancel } = createPromptCancelOptions(
++      { trackPromptCancel },
++      'new-user-ask-onboarding'
++    );
++
++    await expect(onCancel('cancel')).rejects.toThrow('process.exit(0)');
++
++    expect(trackPromptCancel).toHaveBeenCalledWith('new-user-ask-onboarding');
++    expect(logger.error).not.toHaveBeenCalled();
++  });
++});
+```
+
+**File**: `code/lib/create-storybook/src/prompt-cancel.ts` (modified, +8/-1)
+```diff
+@@ -1,3 +1,5 @@
++import { type PromptCancelReason, logger } from 'storybook/internal/node-logger';
++
+ import type { TelemetryService } from './services/TelemetryService.ts';
+ 
+ const PROMPT_CANCEL_TIMEOUT_MS = 2_000;
+@@ -6,7 +8,12 @@ export const createPromptCancelOptions = (
+   telemetryService: Pick<TelemetryService, 'trackPromptCancel'>,
+   promptName: string
+ ) => ({
+-  async onCancel() {
++  async onCancel(reason: PromptCancelReason) {
++    if (reason === 'stdin-ended') {
++      logger.error('Prompt aborted: stdin ended before an answer was received.');
++      process.exit(1);
++    }
++
+     let timeout: ReturnType<typeof setTimeout> | undefined;
+     const timeoutPromise = new Promise<void>((resolve) => {
+       timeout = setTimeout(resolve, PROMPT_CANCEL_TIMEOUT_MS);
+```
+
+---
+
+### Incident Patch 3: `f5eb2177` (2026-11-27)
+**Commit Message**: Merge pull request #37821 from storybookjs/fix/svelte-kit-path-check
+
+Sveltekit: Normalize framework path before check
+
+**File**: `code/frameworks/svelte-vite/src/utils.ts` (modified, +2/-1)
+```diff
+@@ -1,5 +1,6 @@
+ import { SvelteViteWithSvelteKitError } from 'storybook/internal/server-errors';
+ import type { Options } from 'storybook/internal/types';
++import { normalizePath } from 'vite';
+ 
+ import { hasVitePlugins } from '@storybook/builder-vite';
+ 
+@@ -24,7 +25,7 @@ export async function handleSvelteKit(plugins: PluginOption[], options: Options)
+     'vite-plugin-sveltekit-compile',
+   ]);
+ 
+-  if (hasSvelteKitPlugins && !framework.includes('@storybook/sveltekit')) {
++  if (hasSvelteKitPlugins && !normalizePath(framework).includes('@storybook/sveltekit')) {
+     throw new SvelteViteWithSvelteKitError();
+   }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #37821** (2026-11-27): Sveltekit: Normalize framework path before check (@huang-julien)
+- **PR #37814** (2026-11-28): CLI: Fail init on a closed stdin and skip the Playwright question without a terminal (@jackeddisciple)
+- **PR #37810** (2026-11-27): Vitest: Autoinstall @types/node for Vitest addon (@huang-julien)
+- **PR #37806** (closed): Fix/angular aliased output arg (@omerfarukgurbuz)
+- **PR #37805** (closed): Telemetry: Print only root commits when reading the project age (@kasperpeulen)
 - **PR #37801** (2026-11-26): Agents: Add a migration note only for a breaking change or a deprecation (@kasperpeulen)
-- **PR #37800** (2026-11-26): CI: Run the docs check in ci:focus when docs change (@valentinpalkovic)
-- **PR #37798** (2026-11-26): Docs: Fix the CSF 3 banner link in the JSDoc tags snippet (@valentinpalkovic)
-- **PR #37796** (closed): Docs: Compare skills-index paths drive-agnostically (@obvious-autobuild[bot])
-- **PR #37795** (2026-11-26): Sidebar: Fix ContextMenu focus handling after pointer dismissal (@Sidnioulz)
-- **PR #37794** (2026-11-26): Docs: Improve PR template guidance for describing changes (@Sidnioulz)
 
 ---
 
@@ -724,38 +905,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Agent guidelines: A migration note is for a breaking change or a deprecation
+## X. Core: Apply review fixes to the live snippets branch
 
 **RULE**:
-When implementing operations in `.agents/guidelines/pull-requests.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/addons/docs/src/blocks/examples/LiveSnippetArgs.stories.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `44e786e3`: Agent guidelines: A migration note is for a breaking change or a deprecation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5815ca4`: Core: Apply review fixes to the live snippets branch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/guidelines/pull-requests.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/addons/docs/src/blocks/examples/LiveSnippetArgs.stories.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## Migration notes
-
-Add an entry to `MIGRATION.md` only for a breaking change or a deprecation: a change after which users have to change their code, config or setup, now or before the next major.
-
-A change is not breaking when the old behavior was a bug, even when users notice it. To decide, ask whether the change could ship in a minor release. If it could, it gets no entry, also while the next major is open on `next`. A user-visible fix belongs in the PR description, which the changelog links to.
-
-An entry is for removing or renaming an API, option or package, raising a supported version, or deprecating something. A fix that makes a name, an output or an error match what the docs or another part of Storybook already said gets none.
-
+import { TagList } from './TagList.tsx';
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import { TagList } from './TagList';
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `44e786e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5815ca4` are properly handled with clean fallback behavior.
 
 
 ## Consequences

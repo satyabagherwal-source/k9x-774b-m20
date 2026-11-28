@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T21:39:28.270Z",
+  "last_updated": "2026-11-28T21:50:12.185Z",
   "total_records": 2930,
   "domains": {
     "A": {
@@ -10035,8 +10035,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "07e0053f8ff1c076e522e2bbf253117058daaa3f431d2b3809b60ec7326aed75",
-      "created_at": "2026-11-24T05:28:20.240Z"
+      "content_hash": "d0891f4673ac07cddc16fae1919b50b4ddc225270671d04e695d78cee1ceb4aa",
+      "created_at": "2026-11-28T21:49:58.005Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -10095,8 +10095,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "57f085c3f26f49f2491aafa75265eeb477920f9a07645241fac9c36509ca7d3f",
-      "created_at": "2026-11-24T05:28:32.706Z"
+      "content_hash": "00774eebd484322ae1a0a8b74bb14581518c921edc1b55aca0704a44413ce8be",
+      "created_at": "2026-11-28T21:50:09.994Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -23564,8 +23564,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "c82a6312c7235d9c54f940358e708efcb5a4acdce22c99872e177445ef00c5bd",
-      "created_at": "2026-11-25T07:22:38.152Z"
+      "content_hash": "f9114b22792e18f9007a77d89cbdd1282274f9284106beed09db8bac5872e10b",
+      "created_at": "2026-11-28T21:50:05.144Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -23666,8 +23666,8 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-learnings-content-information-intelligence-etcd-io-etcd-learnings-c.md",
       "repository": "etcd-io-etcd-learnings",
-      "content_hash": "516199cefb059fdf18e4118d007f01598390db8ea47539d70d649153836422f8",
-      "created_at": "2026-11-25T07:22:44.551Z"
+      "content_hash": "d3045f6e20ae0199cd05b9d8bde19036763beab6a2db288a3aa2c27ede29d86a",
+      "created_at": "2026-11-28T21:50:12.185Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants",
@@ -29087,8 +29087,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/flint-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-flint-gguf-research-knowledge-intelligence-unsloth-flint-gguf-core-in.md",
       "repository": "unsloth/flint-GGUF",
-      "content_hash": "12069a95feb8a9614f4e8762f01b42cce594eff82150c57f6a907f06998aa6cb",
-      "created_at": "2026-11-25T07:30:59.211Z"
+      "content_hash": "a62922c9d184b928d2960d1fdc040cda05ba09a18e50973e4fefcc2eeb650142",
+      "created_at": "2026-11-28T21:49:50.484Z"
     },
     "domain_intelligence-architecture-intelligence-arxanas-git-branchless-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-arxanas-git-branchless-learnings-core-invariants",
@@ -29105,8 +29105,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-flint-gguf-learnings-research-knowledge-intelligence-hf-unsloth-flint.md",
       "repository": "hf-unsloth-flint-gguf-learnings",
-      "content_hash": "92f0a0427c9c886f244039b1e59f6069400e639d283501e4c00cd1393c2cdf1b",
-      "created_at": "2026-11-25T07:31:10.927Z"
+      "content_hash": "bb8009ab070a18f02e4d0d9af5085bba4957d5df66e92d08837e5110fe379850",
+      "created_at": "2026-11-28T21:50:08.862Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-m3-1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-m3-1-flash-core-invariants",
