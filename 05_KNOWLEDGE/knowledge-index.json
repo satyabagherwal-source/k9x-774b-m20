@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T19:13:29.355Z",
+  "last_updated": "2026-11-28T19:27:27.869Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "857b4d1cc5433da8e28c077846c5d5b5696369159591a516f72f59f1f9f34b3c",
+      "content_hash": "5fe59b3e1bb8f0f6df13e133f5fe6394b5afd7855c8d56f6785f5df306c8bffb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T18:01:05.367Z"
+      "persisted_at": "2026-11-28T19:27:27.676Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "51c7be7566fa4d039d41c4e94603d71c49490fac9c34f9028069bbc2318800d4",
+      "content_hash": "4f8abba1a5bf6fb9423b4120c4f601e88c9d9adfb1e9b3b16dca873c72f89e1b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T18:01:05.574Z"
+      "persisted_at": "2026-11-28T19:27:27.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fbd718b3d96310c8fc035f0bb45744e97f36ed44999e3f4fcb583086c24f7f6",
+      "content_hash": "92322def8185226ee83e5487a3fecdc4cdf830dabd22b8fea09852f7777d4111",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T19:13:29.355Z"
+      "persisted_at": "2026-11-28T19:27:26.422Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -280618,7 +280618,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "834298adf89d6d23f6624377c2bddb4ba93f9e6a4070f7bf49d90b915a47821d",
+      "content_hash": "e661cc5094b1a4281b3e083147f73b01a622468ac37697f791218c80b2db6b9d",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -280627,7 +280627,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T05:28:55.960Z",
+      "verified_at": "2026-11-28T19:27:12.949Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280644,9 +280644,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "b3047e4e650bd759f17fa63079b5646a87a00de797c63a00969dc8fbaec9abcb",
+      "content_hash": "8f40acd6caadf4b21aedcc084778d363549e23eeef4e3fdad39cf164b7c453b0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T05:28:56.365Z"
+      "persisted_at": "2026-11-28T19:27:13.472Z"
     },
     "rule-8980": {
       "learning_id": "rule-8980",
@@ -280694,9 +280694,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "23e5e7867eb5945aa44161415c9ea144a2c8dd1a102c8d5d00dfa8c7c875ce02",
+      "content_hash": "7b2e8ff1cf5bd53b3097dbbd05e8fb1287e95932419d045d85833672dc89df48",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T05:29:07.877Z"
+      "persisted_at": "2026-11-28T19:27:25.139Z"
     },
     "learn-huggingface-mistralai-timestral-209m": {
       "learning_id": "learn-huggingface-mistralai-timestral-209m",
@@ -302067,9 +302067,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c294fc1d3f927db36615218d060d9c0648cfa4bba48f19bd59fe6c1327d91e2d",
+      "content_hash": "a4e5f4369a382f852244912cd5c356f2fb27b0c7feadd2cc5caf6c5b62dd553c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T18:01:05.137Z"
+      "persisted_at": "2026-11-28T19:27:27.460Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -359419,13 +359419,13 @@
       "item_id": "candidate_directive-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-G4KL-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y2H4-markdown-fix-image-syntax-for-unpreviewable-uploads-rendering-as-text.md",
       "title": "markdown: Fix image syntax for unpreviewable uploads rendering as text.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4cd653fd428b738412a1286d059e7fd635427ff34b86c539597780e384e1afb6",
+      "content_hash": "aa5ee22da53d714f13ebec9f630fa7d8e70f265f6d11f9bf4721b8702d3ac7c6",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T19:13:28.874Z"
+      "persisted_at": "2026-11-28T19:27:25.964Z"
     },
     "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zulip-zulip-learnings-core-invariants",
@@ -359435,9 +359435,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e05a352ee43f97ef9e1af436f0d084c7f8f447aaab82897eacd1a0e9e1f352d",
+      "content_hash": "bd0602563559258fc7891e67ec457fa9563684355a4ddc24cef19fbc815a2212",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T19:13:29.123Z"
+      "persisted_at": "2026-11-28T19:27:26.198Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -363905,13 +363905,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-V0PM-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y3GB-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "620332a414af6ac1411165c07ced65bcf2ac7fd562e0fdc9ef89e5dd300b5214",
+      "content_hash": "e6c8550ff722e5245f2afe83a24f285441557c0febd55c7818e09ce8d3a87f3e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T18:01:04.859Z"
+      "persisted_at": "2026-11-28T19:27:27.228Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",

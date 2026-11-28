@@ -14139,3 +14139,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-28T18:58:24.045Z |
 | `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `04fd5031` | Multi-dimensional audit evidence | 2026-11-28T18:58:32.030Z |
 | `learn-huggingface-comfy-org-z_image_turbo` | `https://huggingface.co/Comfy-Org/z_image_turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-28T19:13:15.728Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-11-28T19:27:13.221Z |

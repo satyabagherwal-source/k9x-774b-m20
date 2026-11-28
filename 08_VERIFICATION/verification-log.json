@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-YBF3",
-    "timestamp": "2026-11-26T21:44:15.183Z",
-    "repository": "Aleph-Alpha/Kolibri-1",
-    "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
-    "contentHash": "12265e77d6e91a6fadf54bc72c3a83f13f28772faec4f4b0044828f557805151",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261126-95B7",
     "timestamp": "2026-11-26T21:52:40.483Z",
     "repository": "FermionResearch/Phonon-2",
@@ -7490,6 +7475,21 @@
     "repository": "Comfy-Org/Z-Image-Turbo",
     "learningId": "learn-huggingface-comfy-org-z_image_turbo",
     "contentHash": "755019594ec388f440d7df05756775851b244727eeada693ca50f401e6ca5899",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-XSN5",
+    "timestamp": "2026-11-28T19:27:13.217Z",
+    "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4",
+    "contentHash": "e661cc5094b1a4281b3e083147f73b01a622468ac37697f791218c80b2db6b9d",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

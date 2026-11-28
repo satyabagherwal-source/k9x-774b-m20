@@ -14106,3 +14106,4 @@
 | `CYCLE-20261128-WQEG` | `2026-11-28T18:58:24.040Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`4f8cacb6...`) |
 | `CYCLE-20261128-WWK9` | `2026-11-28T18:58:32.025Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11134` | Yes (`1d7bf296...`) |
 | `CYCLE-20261128-FUFG` | `2026-11-28T19:13:15.724Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md` | Yes (`75501959...`) |
+| `CYCLE-20261128-XSN5` | `2026-11-28T19:27:13.217Z` | `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md` | Yes (`e661cc50...`) |
