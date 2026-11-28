@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source**: github ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
-> **Source Version**: `b91c1ab9`  
+> **Source Version**: `170a9e75`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T16:40:36.057Z  
+> **Timestamp**: 2026-11-28T22:47:11.970Z  
 > **Learning ID**: `learn-github-react-hook-form-react-hook-form`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:40:36.049Z  
+> **Harvest Timestamp**: 2026-11-28T22:47:11.965Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -781,306 +781,644 @@ export default <T extends FieldValues, K extends ReadFormState>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72f5fbbe` (2026-11-26)
-**Commit Message**: 🐞 fix(Controller): fail required when a file input has no files (#14061)
+### Incident Patch 1: `d05c5066` (2026-11-28)
+**Commit Message**: 🐞 fix(reset): clear the native validation message with the errors (#14067)
 
-Since #13289, field.onChange stores target.files for a file input. When
-the selection is cleared the value is an empty FileList, which
-validateField did not count as empty, so `required` passed for a
-Controller file input while the same input with register failed it.
+* 🐞 fix(reset): clear the native validation message with the errors
 
-Count an empty FileList as empty, with the same FileList guard as
-cloneObject, formData and flatten.
+reset() and resetField() cleared formState.errors but left the message
+that validateField set with setCustomValidity. After a failed submit and
+a reset, the input stayed invalid, so the browser blocked every later
+submit before handleSubmit ran. Both now clear the custom validity of
+the fields whose errors they clear, on every input of a radio or
+checkbox group. keepErrors and keepError keep it.
 
-**File**: `src/__tests__/controller.test.tsx` (modified, +39/-0)
+iterateFieldsByAction passes the field's _f to its action, so the inputs
+of a group come from the field being visited. Looking them up again by
+name misses right after a field array change, when the name is still the
+old one.
+
+* 🧪 test(resetField): clear the messages of a registered parent and its nested fields
+
+Registers test, test.first and test.last, gives each input a native
+message, and checks that resetField('test') clears all three.
+
+**File**: `src/__tests__/useForm/reset.test.tsx` (modified, +104/-0)
 ```diff
-@@ -809,6 +809,45 @@ describe('Controller', () => {
-     expect(await screen.findByText('Input is invalid.')).toBeVisible();
+@@ -4287,4 +4287,108 @@ describe('reset', () => {
+       expect(input).toHaveFocus();
+     });
    });
- 
-+  it('show invalid input when a required file input has no files', async () => {
-+    const Component = () => {
-+      const { control } = useForm({
-+        mode: 'onChange',
-+      });
 +
-+      return (
-+        <Controller
-+          name="test"
-+          render={({ field: { name, onBlur, onChange, ref }, fieldState }) => (
-+            <>
-+              <input
-+                type="file"
-+                data-testid="file"
-+                name={name}
-+                onBlur={onBlur}
-+                onChange={onChange}
-+                ref={ref}
-+              />
-+              {fieldState.invalid && <p>Input is invalid.</p>}
-+            </>
-+          )}
-+          control={control}
-+          rules={{
-+            required: true,
-+          }}
-+        />
-+      );
-+    };
-+
-+    render(<Component />);
-+
-+    // jsdom gives the input an empty FileList, as a browser does when the
-+    // user clears the selection.
-+    fireEvent.change(screen.getByTestId('file'));
-+
-+    expect(await screen.findByText('Input is invalid.')).toBeVisible();
-+  });
-+
-   it('show input has been touched.', async () => {
-     const Component = () => {
-       const { control } = useForm();
-```
-
-**File**: `src/logic/validateField.ts` (modified, +4/-1)
-```diff
-@@ -87,7 +87,10 @@ export default async <T extends FieldValues>(
-       isUndefined(inputValue)) ||
-     (isHTMLElement(ref) && ref.value === '' && !_c) ||
-     inputValue === '' ||
--    (Array.isArray(inputValue) && !inputValue.length);
-+    (Array.isArray(inputValue) && !inputValue.length) ||
-+    (typeof FileList !== 'undefined' &&
-+      inputValue instanceof FileList &&
-+      !inputValue.length);
-   const appendErrorsCurry = appendErrors.bind(
-     null,
-     name,
-```
-
----
-
-### Incident Patch 2: `b91c1ab9` (2026-11-26)
-**Commit Message**: 🐞 fix(isValid): skip native validation when a resolver only checks validity (#14064)
-
-_setValid ran the resolver with shouldUseNativeValidation on, so
-resolvers such as zodResolver reported every invalid field to the
-browser while computing isValid: error bubbles showed on mount and on
-every change before submit. The built-in rules already pass
-shouldUseNativeValidation && !onlyCheckValid for the same check; the
-resolver path now does too.
-
-Co-authored-by: Bill <[REDACTED_EMAIL]>
-
-**File**: `src/__tests__/useForm/resolver.test.tsx` (modified, +46/-0)
-```diff
-@@ -283,6 +283,52 @@ describe('resolver', () => {
-     );
-   });
- 
-+  it('be called with shouldUseNativeValidation false when only checking isValid', async () => {
-+    const test = jest.fn();
-+    const resolver = (a: any, b: any, c: any) => {
-+      test(a, b, c);
-+      return {
-+        errors: {},
-+        values: {},
-+      };
-+    };
++  it('clear the native validation message of every input', async () => {
++    const onValid = jest.fn();
 +
 +    const App = () => {
-+      const {
-+        register,
-+        handleSubmit,
-+        formState: { isValid },
-+      } = useForm({
-+        resolver: async (data, context, options) =>
-+          resolver(data, context, options),
++      const { register, handleSubmit, reset } = useForm({
 +        shouldUseNativeValidation: true,
 +      });
 +
 +      return (
-+        <form onSubmit={handleSubmit(noop)}>
-+          <input {...register('test')} />
-+          <p>{isValid ? 'valid' : 'invalid'}</p>
-+          <button>Submit</button>
++        <form onSubmit={handleSubmit(onValid)}>
++          <input
++            type="radio"
++            value="a"
++            {...register('test', { required: 'required' })}
++          />
++          <input
++            type="radio"
++            value="b"
++            {...register('test', { required: 'required' })}
++          />
++          <button>submit</button>
++          <button type="button" onClick={() => reset()}>
++            reset
++          </button>
 +        </form>
 +      );
 +    };
 +
 +    render(<App />);
 +
-+    expect(await screen.findByText('valid')).toBeVisible();
-+    expect(test.mock.calls[0][2]).toEqual(
-+      expect.objectContaining({ shouldUseNativeValidation: false }),
-+    );
++    const radios = screen.getAllByRole<HTMLInputElement>('radio');
 +
-+    fireEvent.click(screen.getByRole('button'));
++    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
 +
-+    await waitFor(() =>
-+      expect(test.mock.calls.at(-1)?.[2]).toEqual(
-+        expect.objectContaining({ shouldUseNativeValidation: true }),
-+      ),
-+    );
++    await waitFor(() => expect(radios[1].validationMessage).toBe('required'));
++
++    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
++
++    radios.forEach((radio) => expect(radio.validationMessage).toBe(''));
++
++    fireEvent.click(radios[0]);
++    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
++
++    await waitFor(() => expect(onValid).toHaveBeenCalledTimes(1));
 +  });
 +
-   it('avoid the problem of race condition', async () => {
-     jest.useFakeTimers();
++  it('clear the native validation message when reset follows a field array remove', async () => {
++    const App = () => {
++      const { register, control, handleSubmit, reset } = useForm({
++        shouldUseNativeValidation: true,
++        defaultValues: {
++          test: [{ value: 'a' }, { value: '' }],
++        },
++      });
++      const { fields, remove } = useFieldArray({ control, name: 'test' });
++
++      return (
++        <form onSubmit={handleSubmit(() => {})}>
++          {fields.map((field, index) => (
++            <div key={field.id}>
++              <input
++                type="radio"
++                value="a"
++                {...register(`test.${index}.value`, { required: 'required' })}
++              />
++              <input
++                type="radio"
++                value="b"
++                {...register(`test.${index}.value`, { required: 'required' })}
++              />
++            </div>
++          ))}
++          <button>submit</button>
++          <button
++            type="button"
++            onClick={() => {
++              remove(0);
++              reset(undefined, { keepValues: true });
++            }}
++          >
++            reset
++          </button>
++        </form>
++      );
++    };
++
++    render(<App />);
++
++    const getRadios = () => screen.getAllByRole<HTMLInputElement>('radio');
++
++    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
++
++    await waitFor(() =>
++      expect(getRadios()[3].validationMessage).toBe('required'),
++    );
++
++    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
++
++    expect(getRadios().map((radio) => radio.validationMessage)).toEqual([
++      '',
++      '',
++    ]);
++  });
+ });
+```
+
+**File**: `src/__tests__/useForm/resetField.test.tsx` (modified, +85/-0)
+```diff
+@@ -5,6 +5,7 @@ import {
+   render,
+   renderHook,
+   screen,
++  waitFor,
+ } from '@testing-library/react';
+ 
+ import { useForm } from '../../useForm';
+@@ -773,4 +774,88 @@ describe('resetField', () => {
+       expect(result.current.formState.isDirty).toBe(false);
+     },
+   );
++
++  it('clear the native validation message', async () => {
++    const App = () => {
++      const { register, handleSubmit, resetField } = useForm({
++        shouldUseNativeValidation: true,
++        defaultValues: {
++          test: 'test',
++        },
++      });
++
++      return (
++        <form onSubmit={handleSubmit(() => {})}>
++          <input {...register('test', { required: 'required' })} />
++          <button>submit</button>
++          <button type="button" onClick={() => resetField('test')}>
++            reset
++          </button>
++        </form>
++      );
++    };
++
++    render(<App />);
++
++    const input = screen.getByRole<HTMLInputElement>('textbox');
++
++    fireEvent.change(input, { target: { value: '' } });
++    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
++
++    await waitFor(() => expect(input.validationMessage).toBe('required'));
++
++    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
++
++    expect(input.validationMessage).toBe('');
++  });
++  it('clear the native validation messages of a registered parent and its nested fields', async () => {
++    const App = () => {
++      const { register, trigger, resetField } = useForm({
++        shouldUseNativeValidation: true,
++      });
++
++      return (
++        <form>
++          <input {...register('test', { validate: () => 'parent' })} />
++          <input {...register('test.first', { required: 'first' })} />
++          <input {...register('test.last', { required: 'last' })} />
++          <button
++            type="button"
++            onClick={async () => {
++              await trigger('test.first');
++              await trigger('test.last');
++              await trigger('test');
++            }}
++          >
++            validate
++          </button>
++          <button type="button" onClick={() => resetField('test')}>
++            reset
++          </button>
++        </form>
++      );
++    };
++
++    render(<App />);
++
++    const inputs = screen.getAllByRole<HTMLInputElement>('textbox');
++
++    fireEvent.click(screen.getByRole('button', { name: 'validate' }));
++
++    await waitFor(() =>
++      expect(inputs.map((input) => input.validationMessage)).toEqual([
++        'parent',
++        'first',
++        'last',
++      ]),
++    );
++
++    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
++
++    expect(inputs.map((input) => input.validationMessage)).toEqual([
++      '',
++      '',
++      '',
++    ]);
++  });
+ });
+```
+
+**File**: `src/logic/createFormControl.ts` (modified, +17/-0)
+```diff
+@@ -2291,6 +2291,21 @@ export function createFormControl<
+       return result;
+     };
+ 
++  const clearCustomValidity = (
++    fields: FieldRefs,
++    names?: InternalFieldName[],
++  ) =>
++    _options.shouldUseNativeValidation &&
++    iterateFieldsByAction(
++      fields,
++      (ref, _, _f) =>
++        (_f.refs || [ref as HTMLInputElement]).forEach(
++          (ref) =>
++            isFunction(ref.setCustomValidity) && ref.setCustomValidity(''),
++        ),
++      names,
++    );
++
+   const resetField: UseFormResetField<TFieldValues> = (name, options = {}) => {
+     if (get(_fields, name)) {
+       _updateValidatingFields([name]);
+@@ -2316,6 +2331,7 @@ export function createFormControl<
+ 
+       if (!options.keepError) {
+         cancelDelayedErrorTree(name);
++        clearCustomValidity(_fields, [name]);
+         unset(_formState.errors, name);
+         _formState.errors = { ..._formState.errors };
+         _setValid();
+@@ -2468,6 +2484,7 @@ export function createFormControl<
+     _dirtyFieldsStale = false;
+ 
+     if (!keepStateOptions.keepErrors) {
++      clearCustomValidity(fieldRefs);
+       _formState.errors = {};
+     }
  
 ```
 
-**File**: `src/logic/createFormControl.ts` (modified, +6/-3)
+**File**: `src/logic/iterateFieldsByAction.ts` (modified, +3/-3)
 ```diff
-@@ -280,7 +280,7 @@ export function createFormControl<
-       const resetCallId = _resetCallId;
-       let isValid: boolean;
-       if (_options.resolver) {
--        isValid = isEmptyObject((await _runSchema()).errors);
-+        isValid = isEmptyObject((await _runSchema(undefined, true)).errors);
-         callId === _setValidCallId && _updateIsValidating();
-       } else {
-         isValid = await executeBuiltInValidation({
-@@ -778,7 +778,10 @@ export function createFormControl<
-     }
-   };
+@@ -4,7 +4,7 @@ import isObject from '../utils/isObject';
  
--  const _runSchema = async (name?: InternalFieldName[]) => {
-+  const _runSchema = async (
-+    name?: InternalFieldName[],
-+    onlyCheckValid?: boolean,
-+  ) => {
-     _updateIsValidating(name, true);
-     return await _options.resolver!(
-       _formValues,
-@@ -787,7 +790,7 @@ export function createFormControl<
-         name || _names.mount,
-         _fields,
-         _options.criteriaMode,
--        _options.shouldUseNativeValidation,
-+        _options.shouldUseNativeValidation && !onlyCheckValid,
-       ),
-     );
-   };
+ const iterateFieldsByAction = (
+   fields: FieldRefs,
+-  action: (ref: Ref, name: string) => 1 | undefined | void,
++  action: (ref: Ref, name: string, _f: Field['_f']) => 1 | undefined | void,
+   fieldsNames?: Set<InternalFieldName> | InternalFieldName[] | 0,
+ ) => {
+   for (const key of fieldsNames || Object.keys(fields)) {
+@@ -21,9 +21,9 @@ const iterateFieldsByAction = (
+ 
+       if (_f) {
+         const groupRef = _f.refs?.find((ref) => !ref.disabled);
+-        if (groupRef && action(groupRef, _f.name)) {
++        if (groupRef && action(groupRef, _f.name, _f)) {
+           return true;
+-        } else if (_f.ref && action(_f.ref, _f.name)) {
++        } else if (_f.ref && action(_f.ref, _f.name, _f)) {
+           return true;
+         } else {
+           if (iterateFieldsByAction(field as FieldRefs, action)) {
 ```
 
 ---
 
-### Incident Patch 3: `f7a6f91d` (2026-11-25)
-**Commit Message**: 📝 docs: fix broken demo gif in translated READMEs (#14056)
+### Incident Patch 2: `239aed82` (2026-11-26)
+**Commit Message**: 🐞 fix(useFieldArray): keep dirtyFields per row when the array has rules (#14065)
 
-Co-authored-by: Bill <[REDACTED_EMAIL]>
+* 🐞 fix(useFieldArray): keep dirtyFields per row when the array has rules
 
-**File**: `docs/README.de-DE.md` (modified, +1/-1)
+getDirtyFields treats any registered node with `_f` as a leaf, so a
+multiple select or checkbox group with an array value is marked dirty
+as a single boolean (#13584). A field array that has `rules` is
+registered too, so its root also carries `_f`, and the whole array was
+collapsed into `dirtyFields.items = true` whenever the dirty tree was
+rebuilt: after append, prepend, insert, swap, move, update or replace,
+or after a row was edited back to its default while another row stayed
+dirty.
+
+That made `getFieldState('items.1.value').isDirty` and a Controller's
+`fieldState.isDirty` read false for rows that had changed, but only on
+arrays with rules. The same array without rules reports
+`[undefined, { value: true }]`.
+
+Pass the field array names into getDirtyFields so a field array root is
+never taken for a leaf, and keep diffing its rows.
+
+* ♻️ simplify field array check in getDirtyFields
+
+---------
+
+Co-authored-by: sagarrsharmaa <[REDACTED_EMAIL]>
+
+**File**: `src/__tests__/logic/getDirtyFields.test.ts` (modified, +21/-0)
 ```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Einfache React Formular Eingabeprüfung">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React einstellbare Hook für Formulareingabeprüfung" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React einstellbare Hook für Formulareingabeprüfung" width="100%" />
-         </a>
-     </p>
- </div>
+@@ -461,6 +461,27 @@ describe('getDirtyFields', () => {
+     });
+   });
+ 
++  it('still diff a field array element-by-element when it is registered with rules', () => {
++    const fieldRefs = {
++      test: {
++        _f: { name: 'test', ref: { name: 'test' } },
++        0: { value: { _f: { name: 'test.0.value', ref: {} } } },
++      },
++    };
++
++    expect(
++      getDirtyFields(
++        { test: [{ value: 'a' }] },
++        { test: [{ value: 'a' }, { value: 'b' }] },
++        undefined,
++        fieldRefs,
++        new Set(['test']),
++      ),
++    ).toEqual({
++      test: [undefined, { value: true }],
++    });
++  });
++
+   it('diff nested arrays element-by-element', () => {
+     expect(
+       getDirtyFields(
 ```
 
-**File**: `docs/README.es-ES.md` (modified, +1/-1)
+**File**: `src/__tests__/useFieldArray/dirtyFields.test.tsx` (modified, +45/-0)
 ```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Validación de formularios de reacción simple">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React hook personalizado para la validacion de formularios" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React hook personalizado para la validacion de formularios" width="100%" />
-         </a>
-     </p>
- </div>
+@@ -65,6 +65,51 @@ describe('useFieldArray dirtyFields isolation', () => {
+     });
+   });
+ 
++  it('keep dirtyFields per row when the field array has rules', async () => {
++    let dirtyResult = {};
++    const Component = () => {
++      const {
++        register,
++        control,
++        formState: { dirtyFields },
++      } = useForm<{
++        items: { value: string }[];
++      }>({
++        defaultValues: {
++          items: [{ value: 'a' }],
++        },
++      });
++      const { fields, append } = useFieldArray({
++        control,
++        name: 'items',
++        rules: { required: true },
++      });
++
++      dirtyResult = dirtyFields;
++
++      return (
++        <form>
++          {fields.map((field, i) => (
++            <input key={field.id} {...register(`items.${i}.value` as const)} />
++          ))}
++          <button type="button" onClick={() => append({ value: 'new' })}>
++            append
++          </button>
++        </form>
++      );
++    };
++
++    render(<Component />);
++
++    fireEvent.click(screen.getByRole('button', { name: /append/ }));
++
++    await waitFor(() => {
++      expect(dirtyResult).toEqual({
++        items: [undefined, { value: true }],
++      });
++    });
++  });
++
+   it('mark both name and items dirty when both are modified', async () => {
+     let dirtyResult = {};
+     const Component = () => {
 ```
 
-**File**: `docs/README.fr-FR.md` (modified, +1/-1)
+**File**: `src/logic/createFormControl.ts` (modified, +33/-4)
 ```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
+@@ -353,6 +353,7 @@ export function createFormControl<
+       _formValues,
+       undefined,
+       _fields,
++      _names.array,
+     ) as typeof _formState.dirtyFields;
+   };
+ 
+@@ -674,7 +675,13 @@ export function createFormControl<
+           const dirtyValue =
+             !(field && field._f) &&
+             (isObject(defaultFieldValue) || Array.isArray(defaultFieldValue))
+-              ? getDirtyFields(defaultFieldValue, fieldValue, undefined, field)
++              ? getDirtyFields(
++                  defaultFieldValue,
++                  fieldValue,
++                  undefined,
++                  field,
++                  _names.array,
++                )
+               : true;
+ 
+           set(_formState.dirtyFields, name, dirtyValue);
+@@ -694,6 +701,7 @@ export function createFormControl<
+             _formValues,
+             undefined,
+             _fields,
++            _names.array,
+           );
+ 
+           if (!deepEqual(_formState.dirtyFields, nextDirtyFields)) {
+@@ -2330,6 +2338,7 @@ export function createFormControl<
+     const isEmptyResetValues = isEmptyObject(formValues);
+     const values = cloneUpdatedValues;
+     const fieldRefs = _fields;
++    const fieldArrayNames = _names.array;
+ 
+     Object.keys(delayErrorCallbacks).forEach(cancelDelayedError);
+ 
+@@ -2342,7 +2351,13 @@ export function createFormControl<
+         const fieldsToCheck = new Set([
+           ..._names.mount,
+           ...collectDirtyFieldNames(
+-            getDirtyFields(_defaultValues, _formValues, undefined, fieldRefs),
++            getDirtyFields(
++              _defaultValues,
++              _formValues,
++              undefined,
++              fieldRefs,
++              fieldArrayNames,
++            ),
+             _formState.dirtyFields,
+           ),
+         ]);
+@@ -2478,10 +2493,22 @@ export function createFormControl<
+         ? {}
+         : keepStateOptions.keepDirtyValues
+           ? keepStateOptions.keepDefaultValues && _formValues
+-            ? getDirtyFields(_defaultValues, _formValues, undefined, fieldRefs)
++            ? getDirtyFields(
++                _defaultValues,
++                _formValues,
++                undefined,
++                fieldRefs,
++                fieldArrayNames,
++              )
+             : _formState.dirtyFields
+           : keepStateOptions.keepDefaultValues && formValues
+-            ? getDirtyFields(_defaultValues, formValues, undefined, fieldRefs)
++            ? getDirtyFields(
++                _defaultValues,
++                formValues,
++                undefined,
++                fieldRefs,
++                fieldArrayNames,
++              )
+             : keepStateOptions.keepDirty
+               ? _formState.dirtyFields
+               : keepStateOptions.keepValues
+@@ -2490,6 +2517,7 @@ export function createFormControl<
+                     _formValues,
+                     undefined,
+                     fieldRefs,
++                    fieldArrayNames,
+                   )
+                 : {}) as typeof _formState.dirtyFields,
+       touchedFields: keepStateOptions.keepTouched
+@@ -2582,6 +2610,7 @@ export function createFormControl<
+         _formValues,
+         undefined,
+         _fields,
++        _names.array,
+       );
+       _formState.dirtyFields = newDirtyFields as typeof _formState.dirtyFields;
+       _formState.isDirty = !isEmptyObject(newDirtyFields);
 ```
 
-**File**: `docs/README.it-IT.md` (modified, +1/-1)
+**File**: `src/logic/getDirtyFields.ts` (modified, +23/-6)
 ```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
+@@ -1,4 +1,4 @@
+-import type { FieldRefs } from '../types';
++import type { Field, FieldRefs, InternalNameSet } from '../types';
+ import deepEqual from '../utils/deepEqual';
+ import isNullOrUndefined from '../utils/isNullOrUndefined';
+ import isObject from '../utils/isObject';
+@@ -10,8 +10,15 @@ function isTraversable<T>(value: T): boolean {
+   return Array.isArray(value) || (isObject(value) && !objectHasFunction(value));
+ }
+ 
+-function isRegisteredLeaf(fieldRef: unknown): boolean {
+-  return !!(fieldRef && '_f' in (fieldRef as object));
++function isRegisteredLeaf(
++  fieldRef: unknown,
++  fieldArrayNames?: InternalNameSet,
++): boolean {
++  return !!(
++    fieldRef &&
++    '_f' in (fieldRef as object) &&
++    !(fieldArrayNames && fieldArrayNames.has((fieldRef as Field)._f.name))
++  );
+ }
+ 
+ type DirtyFieldsTree = Record<string, unknown>;
+@@ -34,17 +41,23 @@ function markFieldsDirty<T>(
+   data: T,
+   fields: DirtyFieldsTree = {},
+   fieldRefs?: FieldRefs,
++  fieldArrayNames?: InternalNameSet,
+ ): DirtyFieldsTree {
+   for (const key in data) {
+     const value = data[key];
+     const fieldRef = fieldRefs && (fieldRefs[key] as FieldRefs | undefined);
+ 
+     if (
+       isTraversable(value) &&
+-      (!Array.isArray(value) || !isRegisteredLeaf(fieldRef))
++      (!Array.isArray(value) || !isRegisteredLeaf(fieldRef, fieldArrayNames))
+     ) {
+       fields[key] = Array.isArray(value) ? [] : {};
+-      markFieldsDirty(value, fields[key] as DirtyFieldsTree, fieldRef);
++      markFieldsDirty(
++        value,
++        fields[key] as DirtyFieldsTree,
++        fieldRef,
++        fieldArrayNames,
++      );
+ 
+       if (isEmptyDirtyContainer(fields[key])) {
+         clearDirtyField(fields, key);
+@@ -62,6 +75,7 @@ export default function getDirtyFields<T>(
+   formValues: T,
+   dirtyFieldsFromValues?: DirtyFieldsTree,
+   fieldRefs?: FieldRefs,
++  fieldArrayNames?: InternalNameSet,
+ ): DirtyFieldsTree {
+   if (!dirtyFieldsFromValues) {
+     dirtyFieldsFromValues = markFieldsDirty(
+@@ -70,6 +84,7 @@ export default function getDirtyFields<T>(
+         ? []
+         : {}) as DirtyFieldsTree,
+       fieldRefs,
++      fieldArrayNames,
+     );
+   }
+ 
+@@ -79,20 +94,22 @@ export default function getDirtyFields<T>(
+ 
+     if (
+       isTraversable(value) &&
+-      (!Array.isArray(value) || !isRegisteredLeaf(fieldRef))
++      (!Array.isArray(value) || !isRegisteredLeaf(fieldRef, fieldArrayNames))
+     ) {
+       if (isUndefined(formValues) || isPrimitive(dirtyFieldsFromValues[key])) {
+         dirtyFieldsFromValues[key] = markFieldsDirty(
+           value,
+           (Array.isArray(value) ? [] : {}) as DirtyFieldsTree,
+           fieldRef,
++          fieldArrayNames,
+         );
+       } else {
+         getDirtyFields(
+           value,
+           isNullOrUndefined(formValues) ? {} : formValues[key],
+           dirtyFieldsFromValues[key] as DirtyFieldsTree,
+           fieldRef,
++          fieldArrayNames,
+         );
+       }
+ 
 ```
 
-**File**: `docs/README.ja-JP.md` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
-```
+---
 
-**File**: `docs/README.ko-KR.md` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
-```
+### Incident Patch 3: `a027252c` (2026-11-28)
+**Commit Message**: 🦘 fix publish github action (#14070)
 
-**File**: `docs/README.pt-BR.md` (modified, +1/-1)
+**File**: `.github/workflows/publish.yml` (modified, +2/-0)
 ```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
-```
-
-**File**: `docs/README.ru-RU.md` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@
- <div align="center">
-     <p align="center">
-         <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
--            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-+            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/v6_example.gif" alt="React Hook Form video - React custom hook for form validation" width="100%" />
-         </a>
-     </p>
- </div>
+@@ -31,5 +31,7 @@ jobs:
+             TAG="${TAG%%.*}"
+           else
+             TAG=latest
++            LATEST=$(npm view react-hook-form dist-tags.latest)
++            [ "$(printf '%s\n%s\n' "$LATEST" "$VERSION" | sort -V | tail -1)" = "$VERSION" ] || TAG="latest-${VERSION%%.*}"
+           fi
+           pnpm publish --no-git-checks --tag "$TAG"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14064** (2026-11-26): 🐞 fix(isValid): skip native validation when a resolver only checks validity (@oyobbeb)
-- **PR #14063** (2026-11-26): ♻️ refactor(utils): share one isFileList check (@oyobbeb)
-- **PR #14062** (2026-11-26): fix(register): clear deps removed from register options at runtime (@dfedoryshchev)
-- **PR #14061** (2026-11-26): 🐞 fix(Controller): fail required when a file input has no files (@oyobbeb)
-- **PR #14060** (closed): 🧪 test: cover the FieldArray component (@candymask0712)
-- **PR #14058** (2026-11-25): 🧹 chore(jest): fix coverage config that reported 0% for every file (@candymask0712)
+- **PR #14070** (2026-11-28): fix publish github action (@bluebill1049)
+- **PR #14069** (2026-11-28): 🦘 update publish github action (@bluebill1049)
+- **PR #14068** (2026-11-28): 🐞 fix(setValue): set a registered object field as one value when its parent is set (@bluebill1049)
+- **PR #14067** (2026-11-28): 🐞 fix(reset): clear the native validation message with the errors (@oyobbeb)
+- **PR #14066** (closed): 🐞 fix(setValue): set a registered object field as one value when its parent is set (@mokshupadhyay)
+- **PR #14065** (2026-11-26): 🐞 fix(useFieldArray): keep dirtyFields per row when the array has rules (@bluebill1049)
 
 ---
 
@@ -1100,59 +1438,63 @@ Co-authored-by: Bill <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐞 fix(Controller): fail required when a file input has no files
+## X. 🐞 fix(reset): clear the native validation message with the errors
 
 **RULE**:
-When implementing operations in `src/__tests__/controller.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/__tests__/useForm/reset.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72f5fbbe`: 🐞 fix(Controller): fail required when a file input has no files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d05c5066`: 🐞 fix(reset): clear the native validation message with the errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/controller.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/useForm/reset.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  it('show invalid input when a required file input has no files', async () => {
-    const Component = () => {
-      const { control } = useForm({
-        mode: 'onChange',
+
+  it('clear the native validation message of every input', async () => {
+    const onValid = jest.fn();
+
+    const App = () => {
+      const { register, handleSubmit, reset } = useForm({
+        shouldUseNativeValidation: true,
       });
 
       return (
-        <Controller
-          name="test"
-          render={({ field: { name, onBlur, onChange, ref }, fieldState }) => (
-            <>
-              <input
-                type="file"
-                data-testid="file"
-                name={name}
-                onBlur={onBlur}
-                onChange={onChange}
-                ref={ref}
-              />
-              {fieldState.invalid && <p>Input is invalid.</p>}
-            </>
-          )}
-          control={control}
-          rules={{
-            required: true,
-          }}
-        />
+        <form onSubmit={handleSubmit(onValid)}>
+          <input
+            type="radio"
+            value="a"
+            {...register('test', { required: 'required' })}
+          />
+          <input
+            type="radio"
+            value="b"
+            {...register('test', { required: 'required' })}
+          />
+          <button>submit</button>
+          <button type="button" onClick={() => reset()}>
+            reset
+          </button>
+        </form>
       );
     };
 
-    render(<Component />);
+    render(<App />);
 
-    // jsdom gives the input an empty FileList, as a browser does when the
-    // user clears the selection.
-    fireEvent.change(screen.getByTestId('file'));
+    const radios = screen.getAllByRole<HTMLInputElement>('radio');
 
-    expect(await screen.findByText('Input is invalid.')).toBeVisible();
-  });
+    fireEvent.click(screen.getByRole('button', { name: 'submit' }));
 
+    await waitFor(() => expect(radios[1].validationMessage).toBe('required'));
+
+    fireEvent.click(screen.getByRole('button', { name: 'reset' }));
+
+    radios.forEach((radio) => expect(radio.validationMessage).toBe(''));
+
+    fireEvent.click(radios[0]);
+    fireEvent.click(screen.getByRole('button',
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1162,4 +1504,4 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72f5fbbe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d05c5066` are properly handled with clean fallback behavior.

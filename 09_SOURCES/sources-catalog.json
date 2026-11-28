@@ -2193,10 +2193,10 @@
     "repository": "react-hook-form/react-hook-form",
     "platform": "github",
     "sourceUrl": "https://github.com/react-hook-form/react-hook-form",
-    "sourceVersion": "b91c1ab9",
+    "sourceVersion": "170a9e75",
     "license": "MIT",
-    "contentHash": "3c6e5c55aa98c84f9394b847f5552ab7ea108dd2a6d34baecf05247ea729ea47",
-    "lastHarvestedAt": "2026-11-26T16:40:37.712Z",
+    "contentHash": "7543d33d0a748f3f8327a01a46ff8aa6b6c0c93333dfe3752f1f34f5f53e2ee1",
+    "lastHarvestedAt": "2026-11-28T22:47:13.162Z",
     "learningId": "learn-github-react-hook-form-react-hook-form"
   },
   "higress-group-higress": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b610bbf8",
+    "sourceVersion": "d7c70414",
     "license": "Apache-2.0",
-    "contentHash": "ccd46e9882c153a076af5332f2780d9d81d7b568c918f17ed12ba1eae0484f63",
-    "lastHarvestedAt": "2026-11-28T22:08:54.576Z",
+    "contentHash": "b2d56dadbde500899e962389bce7c31879716ff5c71e67282e7afb9a88804afb",
+    "lastHarvestedAt": "2026-11-28T22:47:22.931Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "98660b72",
+    "sourceVersion": "d84edf4a",
     "license": "MIT",
-    "contentHash": "5273ec8707dcb6842af72a7a707f7b5581c6359a2619b0979f00598d9306ccb7",
-    "lastHarvestedAt": "2026-11-26T18:58:47.780Z",
+    "contentHash": "c350ed64d4e87e35649e193c9c63d55b8c9e2b124c241ef1f57d0230030175ca",
+    "lastHarvestedAt": "2026-11-28T22:47:07.672Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "1a278de9",
+    "sourceVersion": "6eec1532",
     "license": "Apache-2.0",
-    "contentHash": "fcf6cc008bbb49bd6a114d1422a4e0ef7721d3dbbd903ea49a10d41a19c66feb",
-    "lastHarvestedAt": "2026-11-27T23:30:40.123Z",
+    "contentHash": "165d411edf6209ddffaf18f31281aa0b81ff39a3ee162c4872ff0d255c3e5c65",
+    "lastHarvestedAt": "2026-11-28T22:47:20.863Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -10675,8 +10675,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "62d59230b26f84a2c5fc9057280953a43e59fc9e584c58dddee4efa46dd0f617",
-    "lastHarvestedAt": "2026-11-25T08:43:55.634Z",
+    "contentHash": "2e90556a88f637d85177c763f0baa478f23575b06f7707cf04d0a664678e57dd",
+    "lastHarvestedAt": "2026-11-28T22:47:06.541Z",
     "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf"
   },
   "makecindy-cindy": {

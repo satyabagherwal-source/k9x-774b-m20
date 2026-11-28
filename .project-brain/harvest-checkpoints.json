@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T22:36:41.080Z",
+  "last_updated": "2026-11-28T22:47:22.939Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3426,14 +3426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-hook-form-react-hook-form",
-      "content_hash": "3c6e5c55aa98c84f9394b847f5552ab7ea108dd2a6d34baecf05247ea729ea47",
-      "verified_at": "2026-11-26T16:40:37.742Z",
+      "content_hash": "7543d33d0a748f3f8327a01a46ff8aa6b6c0c93333dfe3752f1f34f5f53e2ee1",
+      "verified_at": "2026-11-28T22:47:13.170Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:40:37.742Z"
+      "last_updated": "2026-11-28T22:47:13.170Z"
     },
     "higress-group/higress": {
       "repository": "higress-group/higress",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ccd46e9882c153a076af5332f2780d9d81d7b568c918f17ed12ba1eae0484f63",
-      "verified_at": "2026-11-28T22:08:54.584Z",
+      "content_hash": "b2d56dadbde500899e962389bce7c31879716ff5c71e67282e7afb9a88804afb",
+      "verified_at": "2026-11-28T22:47:22.939Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:08:54.584Z"
+      "last_updated": "2026-11-28T22:47:22.939Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -6111,14 +6111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "5273ec8707dcb6842af72a7a707f7b5581c6359a2619b0979f00598d9306ccb7",
-      "verified_at": "2026-11-26T18:58:47.799Z",
+      "content_hash": "c350ed64d4e87e35649e193c9c63d55b8c9e2b124c241ef1f57d0230030175ca",
+      "verified_at": "2026-11-28T22:47:07.680Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T18:58:47.799Z"
+      "last_updated": "2026-11-28T22:47:07.680Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "fcf6cc008bbb49bd6a114d1422a4e0ef7721d3dbbd903ea49a10d41a19c66feb",
-      "verified_at": "2026-11-27T23:30:40.131Z",
+      "content_hash": "165d411edf6209ddffaf18f31281aa0b81ff39a3ee162c4872ff0d255c3e5c65",
+      "verified_at": "2026-11-28T22:47:20.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T23:30:40.131Z"
+      "last_updated": "2026-11-28T22:47:20.871Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -16041,14 +16041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-      "content_hash": "62d59230b26f84a2c5fc9057280953a43e59fc9e584c58dddee4efa46dd0f617",
-      "verified_at": "2026-11-25T08:43:55.650Z",
+      "content_hash": "2e90556a88f637d85177c763f0baa478f23575b06f7707cf04d0a664678e57dd",
+      "verified_at": "2026-11-28T22:47:06.549Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T08:43:55.650Z"
+      "last_updated": "2026-11-28T22:47:06.549Z"
     },
     "makecindy/cindy": {
       "repository": "makecindy/cindy",

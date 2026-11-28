@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T22:38:12.081Z",
+  "last_updated": "2026-11-28T22:47:56.498Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27318,
+  "total_items": 27329,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115102,9 +115102,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-hook-form-react-hook-form-learnings",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d7f9a204d24c98d05fe7b42b4d0e704366f80fbe5c88be6f33f8a605e0a6c7b",
+      "content_hash": "e33bc01dde38b4e88bead144ba376c9d57410545df758ac5dc913c0b036b14bc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:41:30.314Z"
+      "persisted_at": "2026-11-28T22:47:56.498Z"
     },
     "RULE-2": {
       "learning_id": "RULE-2",
@@ -231716,8 +231716,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "72c5fcbb",
-      "content_hash": "93dffa366341e787b9b829918d04fe01e26da9a6eeb3ca2678b72689d9755880",
+      "source_version": "d7c70414",
+      "content_hash": "b2d56dadbde500899e962389bce7c31879716ff5c71e67282e7afb9a88804afb",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232090,6 +232090,11 @@
           "number": 11138,
           "title": "Add ARC unknown-color examples",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11167,
+          "title": "Draft NUC 167 Population Clearing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232097,7 +232102,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:28:16.593Z",
+      "verified_at": "2026-11-28T22:47:22.683Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232151,10 +232156,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b610bbf8",
-      "content_hash": "46964cc17de4a5f23708f5d383fa65b931c98f229f13d9e47b4666662c71bc21",
+      "source_version": "d7c70414",
+      "content_hash": "c5e3e4cc4892820a3a1d6673c30e91c66d18f3a6dc825c56489971919f358787",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:08:55.280Z"
+      "persisted_at": "2026-11-28T22:47:23.569Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233880,10 +233885,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "542bc935",
-      "content_hash": "de2def894daa683e2c8fd8b2026f3e75b86dd8c2ebee43fd9dac151132aef4a2",
+      "source_version": "d7c70414",
+      "content_hash": "5510fb817f7894ef40ec50961f25b47a57696a7a43a3fe5c59b98117330cab32",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T18:36:30.691Z"
+      "persisted_at": "2026-11-28T22:47:23.376Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -235662,8 +235667,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "1a278de9",
-      "content_hash": "fcf6cc008bbb49bd6a114d1422a4e0ef7721d3dbbd903ea49a10d41a19c66feb",
+      "source_version": "6eec1532",
+      "content_hash": "165d411edf6209ddffaf18f31281aa0b81ff39a3ee162c4872ff0d255c3e5c65",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -235746,6 +235751,11 @@
           "number": 10989,
           "title": "Create partition page builders on first use",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11166,
+          "title": "Track exchange deserializer memory separately",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235753,7 +235763,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T23:30:39.878Z",
+      "verified_at": "2026-11-28T22:47:20.622Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235795,10 +235805,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "1a278de9",
-      "content_hash": "cfda5fb62b5e7303a3ff925cd9cd027ee6f62c147a076acacf3643e206667a78",
+      "source_version": "6eec1532",
+      "content_hash": "a9c14ab5e0c7ebb8e2079e9705117789847ba561d0278e3c288d5c699d7de838",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T23:30:40.550Z"
+      "persisted_at": "2026-11-28T22:47:21.291Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -235807,10 +235817,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "1a278de9",
-      "content_hash": "ecb21d89afdf13fe26cd229ca25f04a4a0a7758694e1d8261308bf7394d36f25",
+      "source_version": "6eec1532",
+      "content_hash": "cec63042e595522993c7099f175a5545165571a1c34d251461564a1d6065fa17",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:30:40.744Z"
+      "persisted_at": "2026-11-28T22:47:21.480Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -277256,8 +277266,8 @@
       "slug": "react-hook-form-react-hook-form",
       "platform": "github",
       "source_url": "https://github.com/react-hook-form/react-hook-form",
-      "source_version": "b91c1ab9",
-      "content_hash": "3c6e5c55aa98c84f9394b847f5552ab7ea108dd2a6d34baecf05247ea729ea47",
+      "source_version": "170a9e75",
+      "content_hash": "7543d33d0a748f3f8327a01a46ff8aa6b6c0c93333dfe3752f1f34f5f53e2ee1",
       "dossier_path": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "promoted_rules": [
@@ -277290,6 +277300,11 @@
           "number": 10727,
           "title": "🐞 fix(Controller): fail required when a file input has no files",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11165,
+          "title": "🐞 fix(reset): clear the native validation message with the errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277297,7 +277312,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:40:37.368Z",
+      "verified_at": "2026-11-28T22:47:12.915Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284065,7 +284080,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
       "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
-      "content_hash": "62d59230b26f84a2c5fc9057280953a43e59fc9e584c58dddee4efa46dd0f617",
+      "content_hash": "2e90556a88f637d85177c763f0baa478f23575b06f7707cf04d0a664678e57dd",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
       "promoted_rules": [],
@@ -284074,7 +284089,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T08:43:55.379Z",
+      "verified_at": "2026-11-28T22:47:06.258Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284091,9 +284106,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF Core Invariants",
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
       "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
-      "content_hash": "d6008d7b44ee405d9fff8c3d2072d86b497d9b19d9e3fbc0db0b3b7e41c194e9",
+      "content_hash": "82bcf94faf0b41a3156ec8d9e260e612532055d89c1ccfcca7e19a4f90e9d3f7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T08:43:55.874Z"
+      "persisted_at": "2026-11-28T22:47:06.789Z"
     },
     "rule-9026": {
       "learning_id": "rule-9026",
@@ -284129,9 +284144,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "427f1ee7c2548986df48e324ec2978577e3156dcf87bc9b98e4ef38eb4701511",
+      "content_hash": "d45cfcc071ce01c0113a5c1d6f0eed20e17e6203bd547563ab9a9b777d6a1dc2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T08:44:15.382Z"
+      "persisted_at": "2026-11-28T22:47:28.202Z"
     },
     "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf": {
       "learning_id": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
@@ -292502,8 +292517,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "98660b72",
-      "content_hash": "5273ec8707dcb6842af72a7a707f7b5581c6359a2619b0979f00598d9306ccb7",
+      "source_version": "d84edf4a",
+      "content_hash": "c350ed64d4e87e35649e193c9c63d55b8c9e2b124c241ef1f57d0230030175ca",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -292521,6 +292536,11 @@
           "number": 10759,
           "title": "count c++ headers and modules as c++ (fixes #1855)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11164,
+          "title": "Update gix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292528,7 +292548,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T18:58:47.519Z",
+      "verified_at": "2026-11-28T22:47:07.420Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292544,10 +292564,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "98660b72",
-      "content_hash": "dc15dee44c0331c8e890f55aa3eeda4693ee107fddb76e9232ef40603a453a72",
+      "source_version": "d84edf4a",
+      "content_hash": "75f3a2d2753808ad805610cd9f82bacd06a840a82e861d2c99908fc0624e106f",
       "domain_letter": "F",
-      "persisted_at": "2026-11-26T18:58:48.207Z"
+      "persisted_at": "2026-11-28T22:47:08.123Z"
     },
     "rule-9158": {
       "learning_id": "rule-9158",
@@ -292583,9 +292603,9 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6f5410773724aa64d9e7eb5a3e84e8e632c6aebed541fbf46132e0c3ec32856",
+      "content_hash": "05842a724f066bd5b23c7fb31dff530c47e1028ed7360cdf3073c6a3504e30d2",
       "domain_letter": "F",
-      "persisted_at": "2026-11-26T18:59:06.975Z"
+      "persisted_at": "2026-11-28T22:47:27.584Z"
     },
     "rule-9159": {
       "learning_id": "rule-9159",
@@ -297012,10 +297032,10 @@
       "relative_path": "08_VERIFICATION/o2sh-onefetch-verification-protocol-empirical-defect-shield-for-o2sh-onefetch.md",
       "title": "Verification Protocol: Empirical Defect Shield for o2sh/onefetch",
       "repository": "o2sh/onefetch",
-      "source_version": "98660b72",
-      "content_hash": "18bba9f6476a2b83c5d26fd4625aea3afd731baf4729129e73d3aeb2b6647c6b",
+      "source_version": "d84edf4a",
+      "content_hash": "64e8ef53c025af223481c91179546a034a36bc97058fadc190c661751575c501",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T18:58:48.392Z"
+      "persisted_at": "2026-11-28T22:47:08.341Z"
     },
     "learn-github-rustcrypto-hashes": {
       "learning_id": "learn-github-rustcrypto-hashes",
@@ -297123,9 +297143,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for o2sh-onefetch-learnings",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "8227a59f1e1d022a5ba200dbc33a4805b0f5730d3f55d61133e01f1481137ffa",
+      "content_hash": "2839acd0116e13f9613a4b3f4c6fc2eaca89d3902402284421e222a397ee519a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T18:59:07.163Z"
+      "persisted_at": "2026-11-28T22:47:27.778Z"
     },
     "candidate_directive-sha2-refactor-riscv_zknh-backends": {
       "item_id": "candidate_directive-sha2-refactor-riscv_zknh-backends",
@@ -375740,6 +375760,146 @@
       "content_hash": "129be55657549e6210adf73036a132940da386bf331a7db3f404bedfd3b50d3e",
       "domain_letter": "B",
       "persisted_at": "2026-11-28T22:26:57.620Z"
+    },
+    "rule-11164": {
+      "learning_id": "rule-11164",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11164,
+      "title": "Update gix",
+      "source_url": "https://github.com/o2sh/onefetch",
+      "source_version": "d84edf4a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:47:07.420Z"
+    },
+    "candidate_directive-update-gix": {
+      "item_id": "candidate_directive-update-gix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2VT3-update-gix.md",
+      "title": "Update gix",
+      "repository": "o2sh/onefetch",
+      "source_version": "d84edf4a",
+      "content_hash": "50e85d8506d80dc5e89591df43bbd9e59e6c5aa8bbc884d4129b09e72f6dae94",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-28T22:47:07.912Z"
+    },
+    "rule-11165": {
+      "learning_id": "rule-11165",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11165,
+      "title": "🐞 fix(reset): clear the native validation message with the errors",
+      "source_url": "https://github.com/react-hook-form/react-hook-form",
+      "source_version": "170a9e75",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:47:12.915Z"
+    },
+    "candidate_directive-fix-reset-clear-the-native-validation-message-with-the-errors": {
+      "item_id": "candidate_directive-fix-reset-clear-the-native-validation-message-with-the-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3WY5-fix-reset-clear-the-native-validation-message-with-the-errors.md",
+      "title": "🐞 fix(reset): clear the native validation message with the errors",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e4f475aa20a0933eada7de5cc6fe665c87fd914d8e3f7301834436f5bd167d7b",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-28T22:47:56.046Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-core-invariant": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-react-hook-form-react-hook-form-quality-verification-intelligence-react-hook-for.md",
+      "title": "Quality & Verification Intelligence: react-hook-form/react-hook-form Core Invariants",
+      "repository": "react-hook-form/react-hook-form",
+      "source_version": "170a9e75",
+      "content_hash": "7d6763124d0136a4a502ee14672ee321b00eec68fa7f4ddc30f6ffac818f49db",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-28T22:47:13.603Z"
+    },
+    "rule-11166": {
+      "learning_id": "rule-11166",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11166,
+      "title": "Track exchange deserializer memory separately",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "6eec1532",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:47:20.622Z"
+    },
+    "candidate_directive-track-exchange-deserializer-memory-separately": {
+      "item_id": "candidate_directive-track-exchange-deserializer-memory-separately",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-35ZD-track-exchange-deserializer-memory-separately.md",
+      "title": "Track exchange deserializer memory separately",
+      "repository": "trinodb/trino",
+      "source_version": "6eec1532",
+      "content_hash": "68f5d169f48dc5aaf2604cfd22ca40fb0b9d6d7d60e487608a8a843f8007b29d",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T22:47:21.101Z"
+    },
+    "rule-11167": {
+      "learning_id": "rule-11167",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11167,
+      "title": "Draft NUC 167 Population Clearing",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "d7c70414",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T22:47:22.683Z"
+    },
+    "candidate_directive-draft-nuc-167-population-clearing": {
+      "item_id": "candidate_directive-draft-nuc-167-population-clearing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-37L1-draft-nuc-167-population-clearing.md",
+      "title": "Draft NUC 167 Population Clearing",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "d7c70414",
+      "content_hash": "3beb13a4c788238d47e1d10a733bf140f14ad4837f09bafbc50e3b91bfc9861a",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T22:47:23.177Z"
+    },
+    "candidate_directive-deps-update-gix": {
+      "item_id": "candidate_directive-deps-update-gix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3AU7-deps-update-gix.md",
+      "title": "deps): Update gix",
+      "repository": "o2sh-onefetch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c596adfec4f72b862c6d611ce0371f30b4d2aadca37a042e9e809a34b373d4ab",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-28T22:47:27.392Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-react-hook-form-react-hook-form-learnings-quality-verification-intelligence-reac.md",
+      "title": "Quality & Verification Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "499ff8f314059ebbaa01c8fcdf7dcb932bef8095f0ae8a4538a9de92ddfbe177",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-28T22:47:56.273Z"
     }
   },
   "ai-builder-brain": {

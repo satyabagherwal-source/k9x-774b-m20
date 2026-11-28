@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `b610bbf8`  
+> **Source Version**: `d7c70414`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T22:08:53.191Z  
+> **Timestamp**: 2026-11-28T22:47:21.718Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:08:53.185Z  
+> **Harvest Timestamp**: 2026-11-28T22:47:21.713Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1859,126 +1859,117 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b610bbf8` (2026-11-28)
-**Commit Message**: Draft NUC 166 Cloneable Runtime State
+### Incident Patch 1: `d7c70414` (2026-11-28)
+**Commit Message**: Draft NUC 167 Population Clearing
 
-Allocate one continuous Runtime features proposal for Rust's standard Clone
-implementation on Runtime. Preserve complete independently mutable execution
-state, histories, dependencies and diagnostics without new language syntax.
-Runtime applicability: new_feature. No outcome is recorded.
+Category: Runtime features, drawn uniformly at random (index 1 of the
+five eligible categories in NUC 1's registry, p = 1/5, no redraw, at
+17:16 on 28-Nov) for a continuous /nuc-proposal cycle. Runtime
+applicability: an existing comparable feature, a loop over the
+population with NUC 162's Name.remove, so the token comparison runs.
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Requested change: Name.clear() removes every instance in the declared
+class's own population, with every property it holds, in one call. Each
+instance leaves exactly as Name.remove(instance) removes it. Subclass
+instances stay, an empty population is unchanged, the call is undefined,
+and rollback restores everything. Only calls that raised
+TypeError("<Name>.clear is not a function") change. clear stays an
+ordinary name, and no syntax, keyword, token or error type is added.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8gHSDA6hN36KaTo41t
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -112,6 +112,7 @@ Created: 31-Jul-2026
- | [152](nuc-0152.md) | Falsy Value Assignment | Rejected: protected truthy-assignment parser rejection test fails |
+@@ -113,6 +113,7 @@ Created: 31-Jul-2026
  | [158](nuc-0158.md) | List Invocation of Function Values | Rejected: 33 existing historical-locator, case-seal and syntax/corpus-partition tests fail |
  | [162](nuc-0162.md) | Population Instance Removal | Accepted |
-+| [166](nuc-0166.md) | Cloneable Runtime State | Draft |
+ | [166](nuc-0166.md) | Cloneable Runtime State | Draft |
++| [167](nuc-0167.md) | Population Clearing | Draft |
  
  ### Utility enhancement
  
-@@ -385,6 +386,7 @@ Created: 31-Jul-2026
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
- | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+@@ -387,6 +388,7 @@ Created: 31-Jul-2026
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
  | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
-+| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Draft |
+ | [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Draft |
++| [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0166.md` (added, +94/-0)
+**File**: `docs/nuc-0167.md` (added, +75/-0)
 ```diff
-@@ -0,0 +1,94 @@
-+# NUC 166 -- Cloneable Runtime State
+@@ -0,0 +1,75 @@
++# NUC 167 -- Population Clearing
 +
 +```
-+NUC: 166
-+Title: Cloneable Runtime State
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
++NUC: 167
++Title: Population Clearing
++Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
 +Category: Runtime features
 +Created: 28-Nov-2026
++Requires: 162
 +```
 +
 +## Abstract
 +
-+- Add Rust's standard `Clone` trait to `Runtime`, allowing a library caller
-+  to copy a populated runtime and continue executing either copy independently.
-+- Preserve the complete runtime: state, dependency graph, histories,
-+  functions, class rules, transaction and propagation bookkeeping,
-+  assertion failures and executed-assertion count. Cloning neither executes
-+  a program nor clears diagnostics.
-+- Keep mutable execution state independent. Immutable function syntax may
-+  remain shared; existing object and graph identifiers retain their meaning
-+  inside each copy.
-+- Add no Nucleoid syntax, built-in, serialization format, alternate engine
-+  or behavior change to existing programs.
-+- This continuous cycle retains its one uniform Runtime features draw.
-+  Complete runtime cloning is a brand-new library capability
-+  (`new_feature`), so token comparison is skipped entirely; immutable
-+  accepted-source replay, integrity, compatibility and independent
-+  development evaluation remain mandatory.
++- Add `Name.clear()`, which removes every instance in the population of
++  the declared class `Name`, together with every property it holds, in one
++  call. Each instance leaves exactly as [NUC 162](nuc-0162.md)'s
++  `Name.remove(instance)` removes it.
++- The population is the one that `Name.length` counts and `x in Name`
++  reads: the class's own instances, so subclass instances stay. An empty
++  population is left as it is. The call returns undefined, and a failure of
++  the statement restores every removed instance and property through the
++  existing transaction records.
++- At the accepted revision `Name.clear()` raises
++  `TypeError("<Name>.clear is not a function")` for every declared class,
++  and only those calls change. `clear` stays an ordinary name: lists,
++  instances and their methods named `clear`, functions and variables named
++  `clear`, and undeclared receivers keep their accepted readings. No
++  syntax, keyword, token, grammar rule or error type is added.
++- This continuous Runtime features proposal compares with an existing
++  feature, the loop `for instance in Name:` with `Name.remove(instance)`,
++  so the token comparison runs: each new case is paired with that accepted
++  spelling.
 +
 +## Motivation
 +
-+- A library caller may need to explore independent continuations of an
-+  already populated declarative model without reconstructing it from source.
-+  Copying the complete runtime retains its live dependencies and history.
-+- The accepted public `State` and `Graph` types already implement `Clone`,
-+  but copying only those public fields into a new runtime cannot preserve
-+  private assertion counters, diagnostics and execution bookkeeping.
-+  `Runtime` itself does not implement `Clone`.
-+- Hypothetical `suppose` blocks explore and roll back one language-level
-+  transaction. They do not give a Rust caller two persistent, independently
-+  executable runtimes with copied diagnostics.
-+- The caller reviewed all existing NUC titles and searched their text for
-+  complete-runtime copying, cloning and forks. No existing NUC proposes
-+  this capability; no pending or rejected proposal is a dependency.
++- A world model often discards a whole class of objects at once: the
++  alarms an operator acknowledged, the orders of a closed day, the
++  readings of a finished run. NUC 162 removes one instance per call, so
++  clearing a population takes a loop over it at the accepted revision:
++  `for order in Order:` with `Order.remove(order)`.
++- With `class Order(total)` and two orders, that loop leaves
++  `Order.length` at 0, while `Order.clear()` raises
++  `TypeError("Order.clear is not a function")`.
++- Collections across languages name this operation `clear`: Python's
++  lists, sets and dictionaries, Java's and Kotlin's collections, C#'s
++  `List`, and JavaScript's `Set` and `Map`. A population already answers
++  the list queries that `Name.length`, `Name.map(...)` and
++  `Name.filter(...)` give.
++- NUC 162 records that removing a whole population one instance at a time
++  takes quadratic time in either accepted spelling.
 +
 +## Rationale
 +
-+To be completed by the fresh proposal agent against the pushed allocation.
++- Pending: the proposer completes this section.
 +
 +## Specification
 +
-+To be completed and traced to the normative library contract.
++- Pending: the proposer completes this section.
 +
 +## Errors
 +
-+To be completed without changing accepted execution errors or runtime limits.
-+
-+## Backwards Compatibility
-+
-+Preserve every accepted parser input, runtime result and existing test.
++- Pending: the proposer completes this section.
 +
 +## Reference Implementation
 +
-+Prefer deriving `Clone` from the already cloneable runtime fields; introduce
-+no redundant `fork` wrapper or unrelated infrastructure.
-+
-+## Evaluation
-+
-+Draft allocation only. No independent evaluation or outcome is recorded.
-+Usefulness scoring is unconfigured and unscored; strategy learning is
-+`not_configured`, with no attribution or fabricated reward.
-+
-+## Rejected Ideas
-+
-+To be completed within this one bounded feature.
-+
-+## Open Issues
-+
-+Preparation, the caller-owned Rust improvement pass and independent
-+evaluation remain pending.
-+
-+## References
-+
-+- [NUC 1](nuc-0001.md)
-+- [Normative specification](../nucleoid.spec.md)
++- Pending: the proposer completes this section.
 +
 +## Copyright
 +
@@ -1986,6 +1977,398 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 +
 +This document is licensed under the Apache License, Version 2.0. See
 +[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `48f8868b` (2026-11-28)
+**Commit Message**: NUC 164 Distances of Reasoning Selections
+
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes and every policy check passes. Category
+Reasoning enhancement, so the token non-regression gate ran and passed:
+7 cases use fewer tokens, 1,355 the same and none more (953 against
+1,415 for the seven new cases). Counterparts valid though not the most
+compact: the evaluator's shorter spellings (1,346 tokens) still lose to
+every case, and the gate rerun against them decides accepted. The
+independent evaluator's overall decision is Accepted, with two low and
+four informational findings.
+
+SELECTION |> distances is a final reasoning stage that returns one
+Number per selected step, in the order of SELECTION |> nodes: the
+step's distance, the shortest path by which the most recent why or
+affects reached it, the smallest k for which depth(k) keeps the step
+(NUC 82's distance). Unwalked steps are at 0, the filters and set
+stages keep their steps' distances, and union and xor keep each side's
+own. The source is evaluated with its distances only when the stage
+asks for them. The stage ends the pipeline as nodes, holds, edges and
+indegrees do, a binding na
+
+**File**: `README.md` (modified, +28/-0)
+```diff
+@@ -3171,6 +3171,34 @@ Car.map(car -> car.plate)
+   the car holds its plate and level. See the
+   [root contract](nucleoid.spec.md#population-instance-removal).
+ 
++## Distances of reasoning selections
++
++**Distances tell an alarm's direct causes from the readings behind them**
++
++```nuc
++temp = 31
++humidity = 70
++heat = temp > 30
++damp = humidity > 60
++alarm = heat && damp
++layers = alarm |> why |> distances
++assert(layers, [0, 1, 1, 2, 2])
++wind = 4
++alarm = heat && damp && wind < 10
++layers
++# return: [0,1,1,1,2,2]
++```
++
++- [NUC 164](docs/nuc-0164.md) adds the final reasoning stage `|> distances`,
++  which gives each step of a selection its distance: the number of
++  dependency edges between the step and where the walk that selected it
++  began. `alarm |> why |> distances` puts the alarm at 0, the heat and the
++  damp it reads directly at 1, and the readings behind them at 2.
++- The distances stay live the way the explanation does: once the alarm also
++  reads the wind, the wind joins the direct causes at 1, while the
++  temperature and the humidity stay two steps away. See the
++  [root contract](nucleoid.spec.md#distances-of-reasoning-selections).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep a help desk's ticket board aligned**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +30/-26)
+```diff
+@@ -875,29 +875,33 @@
+ {"id":"spec-0875","description":"Nucleoid removes departing cars with the properties class level rules derive","code":"class Car(plate, hours):\n    this.plate = plate\n    this.hours = hours\nrate = 3\n$Car.fee = $Car.hours * rate\n$Car.ticket = $Car.plate + \" \" + $Car.fee\nvan = Car(\"VAN-1\", 2)\nbus = Car(\"BUS-2\", 5)\nboard = Car.map(car -> car.ticket)\ntakings = Car.map(car -> car.fee).reduce((total, fee) -> total + fee, 0)\nreceipt = bus.ticket\nassert([board, takings, receipt], [[\"VAN-1 6\", \"BUS-2 15\"], 21, \"BUS-2 15\"])\nCar.remove(bus)\nassert([board, takings, receipt], [[\"VAN-1 6\"], 6, null])\nrate = 4\nassert([board, takings, receipt], [[\"VAN-1 8\"], 8, null])\nCar(\"CAB-3\", 1)\nassert([board, takings], [[\"VAN-1 8\", \"CAB-3 4\"], 12])\ntakings","return":"12"}
+ {"id":"spec-0876","description":"Nucleoid removes subclass instances with the properties their parent's rules derive","code":"class Vehicle(plate, axles):\n    this.plate = plate\n    this.axles = axles\n$Vehicle.toll = $Vehicle.axles * 2\nclass Truck extends Vehicle\nclass Van extends Vehicle\nrig = Truck(\"RIG-1\", 5)\nhauler = Truck(\"HAUL-2\", 3)\ncamper = Van(\"CAMP-3\", 2)\ntrucks = Truck.map(truck -> truck.plate)\ntolls = Truck.map(truck -> truck.toll)\nassert([trucks, tolls, Van.length], [[\"RIG-1\", \"HAUL-2\"], [10, 6], 1])\nTruck.remove(rig)\nassert([trucks, tolls, Van.length], [[\"HAUL-2\"], [6], 1])\nVan.remove(camper)\nassert([Truck.length, Van.length], [1, 0])\nTruck(\"RIG-4\", 6)\ntolls","return":"[6,12]"}
+ {"id":"spec-0877","description":"Nucleoid restores removed instances when the update that removes them fails","code":"class Task(name, hours, owner):\n    this.name = name\n    this.hours = hours\n    this.owner = owner\n$Task.cost = $Task.hours * 40\nplan = Task(\"plan\", 3, \"ana\")\nbuild = Task(\"build\", 8, \"bo\")\nreview = Task(\"review\", 2, \"ana\")\nbudget = Task.map(task -> task.cost).reduce((total, cost) -> total + cost, 0)\nmine = Task.filter(task -> task.owner == \"ana\").length\nfailure = \"\"\ntry:\n    Task.remove(build)\n    reveiw.hours = 10\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"reveiw is not defined\"))\nassert([Task.length, budget, mine, build.cost], [3, 520, 2, 320])\ntry:\n    Task.remove(plan)\n    Task.remove(review)\n    assert([Task.length, budget, mine], [1, 320, 0])\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert([Task.length, budget, mine, plan.owner], [3, 520, 2, \"ana\"])\nTask.remove(review)\n[Task.length, budget, mine]","return":"[2,440,1]"}
+-{"id":"spec-0878","description":"Nucleoid pads strings with Python's and Ruby's rjust and ljust","code":"orders = [\"7\", \"42\", \"305\"]\nnumbers = orders.map(order -> order.rjust(4, \"0\"))\nitem = \"tea\"\nwidth = 8\nrow = item.ljust(width, \".\") + \"|\"\nassert(numbers, [\"0007\", \"0042\", \"0305\"])\nassert(row, \"tea.....|\")\norders.push(\"1234\")\nitem = \"honey\"\nwidth = 7\nassert(numbers, [\"0007\", \"0042\", \"0305\", \"1234\"])\nassert(row, \"honey..|\")\nassert([\"ab\".rjust(7, \"xy\"), \"ab\".ljust(7, \"xy\"), \"5\".rjust(3), \"long\".ljust(2)], [\"xyxyxab\", \"abxyxyx\", \"  5\", \"long\"])\nrow","return":"\"honey..|\""}
+-{"id":"spec-0879","description":"Nucleoid pads strings with C#'s PadLeft and PadRight","code":"name = \"Zoë\"\ncode = \"7\"\ncell = name.PadRight(6, \"·\") + code.PadLeft(3, \"0\")\nassert(cell, \"Zoë···007\")\nname = \"Ana\"\ncode = \"12\"\nassert(cell, \"Ana···012\")\nassert([\"😀\".PadLeft(3), \"añejo\".PadRight(7, \"*\"), \"x\".PadLeft(4, \"😀é\")], [\"  😀\", \"añejo**\", \"😀é😀x\"])\nmark = String.fromCharCode(101, 769)\nassert([mark.PadLeft(3, \"-\"), mark.PadLeft(3, \"-\").length], [\"-\" + mark, 3])\ncell.length","return":"9"}
+-{"id":"spec-0880","description":"Nucleoid keeps padding aliases live in class level rules","code":"class Room(floor, number):\n    this.floor = floor\n    this.number = number\n$Room.label = String($Room.floor).rjust(2, \"0\") + \"-\" + String($Room.number).PadLeft(3, \"0\")\nsuite = Room(3, 7)\nhall = Room(12, 45)\nassert([suite.label, hall.label], [\"03-007\", \"12-045\"])\nsuite.number = 120\nhall.floor = 4\nassert([suite.label, hall.label], [\"03-120\", \"04-045\"])\nsigns = Room.map(room -> room.label.ljust(8, \".\"))\nRoom(1, 1)\nassert(signs, [\"03-120..\", \"04-045..\", \"01-001..\"])\nsigns.length","return":"3"}
+-{"id":"spec-0881","description":"Nucleoid rolls back failed updates through padding aliases","code":"width = 4\nfill = \"0\"\nticket = \"42\".rjust(width, fill)\nfailure = \"\"\ntry:\n    width = 1 / 0\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Padded string is too large\"))\nassert([width, ticket], [4, \"0042\"])\nids = []\ntags = ids.map(id -> id.PadRight(size, \"-\"))\ntry:\n    ids.push(\"a\")\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"size is not defined\"))\nassert([ids, tags], [[], []])\nsize = 3\nids.push(\"a\", \"bb\"
+```
+
+**File**: `dataset/nucleoid.synth.164.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-164-0001","description":"Distances rank the steps of an energy bill's explanation by how far each lies from the bill","code":"rate = 0.2\nusage = 300\nenergy = rate * usage\nfee = 5\nbill = energy + fee\nlayers = bill |> why |> distances\nassert(layers, [0, 1, 1, 2, 2])\n[bill |> why |> nodes, layers]","return":"[[\"bill\",\"energy\",\"fee\",\"rate\",\"usage\"],[0,1,1,2,2]]"}
++{"id":"synth-164-0002","description":"Distances say how far a change of an exchange rate travels through a price list","code":"rate = 1.1\nbase = 20\nlocal = base * rate\nvat = local * 0.2\nshelf = local + vat\nreach = rate |> affects |> distances\n[rate |> affects |> nodes, reach]","return":"[[\"local\",\"vat\",\"shelf\"],[1,2,2]]"}
++{"id":"synth-164-0003","description":"The distances of an explanation's stated facts say how deep each fact lies below the conclusion","code":"width = 4\nheight = 3\narea = width * height\npaint = area / 10\ncost = paint * 12 + area\nfacts = cost |> why |> stated |> distances\n[cost |> why |> stated |> nodes, facts]","return":"[[\"width\",\"height\"],[2,2]]"}
++{"id":"synth-164-0004","description":"A prefix why measures from its reference, a reference alone is at distance zero, and a literal source keeps its error","code":"a = 2\nb = a + 1\nc = b * a\ndeep = why c |> distances\nalone = c |> distances\nfailure = \"\"\ntry:\n    1 |> distances\ncatch error:\n    failure = error\n[deep, alone, failure]","return":"[[0,1,1],[0],\"TypeError: Cannot explain 1\"]"}
++{"id":"synth-164-0005","description":"Model distances are zero for every node because no walk produced the model's steps","code":"x = 1\ny = x + 1\nz = y + 1\neverything = model |> distances\n[model |> nodes, everything]","return":"[[\"x\",\"y\",\"z\"],[0,0,0]]"}
++{"id":"synth-164-0006","description":"A depth limit keeps exactly the steps whose distance lies within it","code":"seed = 1\nsprout = seed + 1\nstem = sprout * 2\nleaf = stem + sprout\nnear = leaf |> why |> depth(1) |> distances\nfull = leaf |> why |> distances\n[near, full]","return":"[[0,1,1],[0,1,1,2]]"}
++{"id":"synth-164-0007","description":"A union keeps the distances that each side's own walk measured","code":"rent = 900\npower = 60\nhome = rent + power\ncar = 300\nfuel = car / 3\nbudget = home + fuel\nboth = rent |> affects |> union(car |> affects) |> distances\n[rent |> affects |> union(car |> affects) |> nodes, both]","return":"[[\"home\",\"budget\",\"fuel\"],[1,2,1]]"}
++{"id":"synth-164-0008","description":"A class-level rule gives every sensor the distances of its own alert's explanation","code":"class Sensor(reading, limit):\n    this.reading = reading\n    this.limit = limit\n$Sensor.margin = $Sensor.reading - $Sensor.limit\n$Sensor.alert = $Sensor.margin > 0\n$Sensor.layers = $Sensor.alert |> why |> distances\ns1 = Sensor(50, 40)\ns2 = Sensor(10, 40)\n[s1.layers, s2.layers, s1.alert |> why |> nodes]","return":"[[0,1,2,2],[0,1,2,2],[\"s1.alert\",\"s1.margin\",\"s1.reading\",\"s1.limit\"]]"}
++{"id":"synth-164-0009","description":"A rule that reads an input directly brings it to distance one although a longer path also reaches it","code":"base = 2\nmarkup = base * 3\nprice = markup + 1\ntotal = price * 2\ndirect = total |> why |> distances\nassert(direct, [0, 1, 2, 3])\ntotal = price * 2 + base\n[total |> why |> nodes, direct]","return":"[[\"total\",\"price\",\"base\",\"markup\"],[0,1,1,2]]"}
++{"id":"synth-164-0010","description":"A method gives the distances of its own instance's explanation in place","code":"class Trip(km, speed):\n    this.km = km\n    this.speed = speed\n    def layers() => this.hours |> why |> distances\n$Trip.hours = $Trip.km / $Trip.speed\nleg = Trip(120, 60)\nleg.layers()","return":"[0,1,1]"}
++{"id":"synth-164-0011","description":"A failed update leaves the distances of an explanation as they were","code":"cost = 10\nmargin = 3\nprice = cost + margin\noffer = price * 2\nlayers = offer |> why |> distances\ntry:\n    offer = cost * 2\n    assert(layers, [0, 1])\n    throw \"CANCEL\"\ncatch error:\n    pass\nlayers","return":"[0,1,2,2]"}
++{"id":"synth-164-0012","description":"A supposed premise shows the distances of the explanation it would rewire without changing them","code":"speed = 50\ntime = 2\ndistance = speed * time\nfuel = distance / 10\nplan = suppose fuel = distance / 10 + speed:\n    fuel |> why |> distances\n[plan, fuel |> why |> distances]","return":"[[0,1,1,2],[0,1,2,2]]"}
+```
+
+**File**: `docs/README.md` (modified, +63/-0)
+```diff
+@@ -5391,6 +5391,9 @@ route.shift()
+ - `selection |> indegrees` lists each selected step's recorded input
+   count in its existing order, including inputs not selected themselves
+   ([NUC 145](nuc-0145.md)).
++- `selection |> distances` lists each selected step's distance from where
++  the walk that selected it began, the value that `depth(limit)` filters
++  by, in the selection's order ([NUC 164](nuc-0164.md)).
+ 
+ ```
+ a = 1
+@@ -5999,6 +6002,62 @@ assert(impact, [1, 2])
+ - The authoritative contract is
+   [input counts of reasoning selections](../nucleoid.spec.md#input-counts-of-reasoning-selections).
+ 
++### Distances of reasoning selections
++
++```
++base = 2
++rate = base * 3
++fee = rate + 1
++charge = fee * 2
++total = charge + base
++levels = total |> why |> distances
++assert(levels, [0, 1, 1, 2, 3])
++total = charge * 2
++assert(levels, [0, 1, 2, 3, 4])
++fee = 3
++assert(levels, [0, 1, 2])
++levels.length
++```
++
++- This is the complete `Nucleoid keeps reasoning distances live` program
++  in `tests/reference.md`, without its title and expected-return metadata;
++  it returns `3`.
++- [NUC 164](nuc-0164.md) adds the final stage `selection |> distances`. It
++  gives each step of the selection its distance, one non-negative integer
++  per step in the selection's order: the number of edges on the shortest
++  path by which the most recent `why` or `affects` reached it from that
++  stage's input. A step's distance is the smallest `limit` for which
++  `selection |> depth(limit)` keeps it, so the stage lists the values that
++  `depth` filters by.
++- Here the total reads the base directly, so the base starts at 1 although
++  it also lies four edges down the chain through the charge, the fee and
++  the rate. Once the total reads only the charge, the base moves to 4, and
++  once the fee is a stated fact, the rate and the base leave the
++  explanation.
++- `why` keeps its inputs at distance 0, and every `affects` step is at 1 or
++  more. A reference's own step and `model` are at 0. `stated`, `derived`,
++  `depth`, `diff`, `path`, `intersect`, `except`, `origins` and `outcomes`
++  keep the distances of the steps they keep, `union` and `xor` keep each
++  side's own, and a later walk measures from its own input. An empty
++  selection gives `[]`, and a selection that a `depth(null)` makes
++  undefined gives undefined.
++- The stage ends the pipeline, as `nodes`, `holds`, `edges` and
++  `indegrees` do: a stage after it, or an `intersect`, `except`, `union`,
++  `xor` or `path` argument that ends with it, has a list of numbers rather
++  than a selection and raises `TypeError("Cannot explain <source>")`.
++- Only `|>` followed by `distances` is the stage; `distances` stays an
++  ordinary name everywhere else, and there is no prefix form. A local or
++  parameter, variable, function or class named `distances` shadows the
++  stage, as bindings shadow the other stages: the pipeline then raises
++  `TypeError("distances is not an operation")` before selecting its
++  source.
++- The list stays live through every observation its selection made, so a
++  rewiring, a new or deleted node and a replaced class-level rule move
++  steps to other distances, and a declaration that holds it is a reasoning
++  observer. It renders as `selection|>distances`.
++- The authoritative contract is
++  [distances of reasoning selections](../nucleoid.spec.md#distances-of-reasoning-selections).
++
+ ### Live structure
+ 
+ - A reasoning assignment follows both values and graph structure.
+@@ -6630,6 +6689,10 @@ reference |> why |> indegrees         each explanation step's recorded input cou
+ reference |> affects |> indegrees     counts every input of each reached step, selected or not (NUC 145)
+ model |> indegrees                    the recorded input counts of the current model's steps (NUC 145)
+ selection |> indegrees                the list (selection).map(step -> step.from.length); ends the pipeline (NUC 145)
++reference |> why |> distances         each explanation step's distance from the reference, in its order (NUC 164)
++reference |> affects |> distances     how many edges a change of the reference travels to each step (NUC 164)
++model |> distances                    a 0 for every node of the current model (NUC 164)
++selection |> distances                the distances that depth(limit) filters by; ends the pipeline (NUC 164)
+ all name in collection: condition     true when the condition holds for every member (NUC 62)
+ every name in collection: condition   the same quantifier as all (NUC 98)
+ any name in collection: condition     true when the condition holds for some member (NUC 62)
+```
+
+**File**: `docs/examples.md` (modified, +27/-0)
+```diff
+@@ -4673,6 +4673,33 @@ Order("oat", 4, false)
+   created last. See [NUC 162](nuc-0162.md) and the
+   [root contract](../nucleoid.spec.md#population-instance-removal).
+ 
++## Distances of reasoning selections
++
++**Distances show how far a delay travels through a build schedule**
++
++```nuc
++delay = 2
++parts = 5 + delay
++assembly = parts + 3
++testing = 2
++ship = assembly + testing
++reach = delay |> affects |> distances
++assert(reach, [1, 2, 3])
++paint = assembly + 1
++ship = paint + testing
++reach
++# return: [1,2,3,4]
++```
++
++- `delay |> affects |> distances` gives every step the delay reaches the
++  number of edges it travels to get there: one to the parts, two to the
++  assembly and three to the shipping date. A change never reaches its own
++  step, so no distance is 0.
++- The distances follow the schedule: once painting sits between the
++  assembly and the shipping date, the paint is three edges away and the
++  shipping date four. See [NUC 164](nuc-0164.md) and the
++  [root contract](../nucleoid.spec.md#distances-of-reasoning-selections).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep every order's receipt line aligned**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -182,7 +182,7 @@ Created: 31-Jul-2026
+ | [145](nuc-0145.md) | Input Counts of Reasoning Selections | Accepted |
+ | [153](nuc-0153.md) | State Labels of Reasoning Selections | Rejected: three protected executable-document guards fail |
+ | [156](nuc-0156.md) | Output Counts of Reasoning Selections | Rejected: 76 existing corpus-count, historical-locator and syntax-partition tests fail |
+-| [164](nuc-0164.md) | Distances of Reasoning Selections | Draft |
++| [164](nuc-0164.md) | Distances of Reasoning Selections | Accepted |
+ 
+ ### Language compatibility
+ 
+@@ -384,7 +384,7 @@ Created: 31-Jul-2026
+ | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Standards Track | Utility enhancement | Accepted |
+ | [162](nuc-0162.md) | Population Instance Removal | Standards Track | Runtime features | Accepted |
+ | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
+-| [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
++| [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
+ | [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Draft |
+ 
+```
+
+**File**: `docs/nuc-0164.md` (modified, +723/-7)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 164
+ Title: Distances of Reasoning Selections
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Reasoning enhancement
+ Created: 28-Nov-2026
+@@ -33,8 +33,8 @@ Requires: 82, 112
+   `depth`. No prefix or call form, keyword, token kind, record field or
+   graph mutation is added.
+ - This continuous Reasoning enhancement requires the token comparison:
+-  each new case is paired with its accepted spelling, which reads the same
+-  distances through `depth` limits.
++  each of the seven new cases is paired with its accepted spelling, which
++  reads the same distances through `depth` limits, step by step.
+ 
+ ## Motivation
+ 
+@@ -52,25 +52,741 @@ Requires: 82, 112
+   which also needs to know how deep the explanation goes, while
+   `total |> why |> distances` raises
+   `TypeError("distances is not an operation")`.
++- The same holds for impact: how far a change of an input travels, and
++  which nodes it reaches directly, takes one `depth` selection per layer
++  of `affects`.
+ - `nodes`, `holds`, `edges` and `indegrees` project the steps' metadata.
+   The distance is the one ranking that every walk already computes and
+   that `depth` already filters by, and no stage projects it.
++- A callback cannot read the parameter of the callback around it, so the
++  accepted spelling cannot compare a step with a list of layers inside a
++  second callback, as `layers.find(layer -> s.node in layer)` would: each
++  layer is a separate `depth` pipeline, held in a variable or written out
++  in the step's comparison.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- Project the distance as a final stage, as `nodes`, `holds`, `edges` and
++  `indegrees` project a step's name, value, edges and input count. The
++  distance belongs to the step's place in the selection, not to the
++  selection's membership, so a stage that keeps a selection, as `depth`
++  does, cannot give it.
++- Use NUC 82's distance unchanged. The walks already compute it for
++  `depth`: `why` keeps its inputs at 0, `affects` starts at 1, distances are
++  shortest paths whatever order the walk lists the steps in, the filters,
++  `path`, `diff`, `intersect`, `except`, `origins` and `outcomes` keep the
++  distances of the steps they keep, `union` and `xor` keep each side's own,
++  and a reference alone and `model` are at 0. A second definition, such as
++  the position of a step in the walk's order or the length of the longest
++  path, would disagree with `depth`.
++- Evaluate the source with its distances only when the stage asks for
++  them, through the ranked evaluation that a `depth` stage already uses.
++  The ranked and the plain evaluation select the same steps in the same
++  order and make the same observations, because measuring the distances
++  reads the graph without recording a dependency, so `SELECTION |> distances`
++  and `SELECTION |> nodes` list the same steps. Programs without the stage
++  keep computing no distances, as NUC 82 requires.
++- Return one Number per step, aligned with `SELECTION |> nodes`, rather
++  than `[node, distance]` pairs. The names are one stage away, and a list
++  of numbers compares directly with the expected layers.
++- Keep the step records as they are. A `distance` field on every record
++  would change every accepted `why`, `affects` and `model` result, whose
++  records hold exactly `node`, `holds`, `rule`, `state` and `from`.
++- Keep `distances` an ordinary identifier, recognized only after `|>`, and
++  let bindings shadow it, as every other contextual stage is shadowed.
++  Functions named `distances`, such as one that takes a list of legs,
++  keep their meaning, so there is no call form `distances(c)`, and no
++  prefix form `distances c`, which would read two statements as one.
++- Name the stage in the plural, as `nodes`, `edges` and `indegrees` are,
++  because it gives a list. `depth` names the limit, and `distance` would
++  suggest one number.
++- Build the step records that the other final stages build, one per
++  selected step, so the anonymous objects that later statements create are
++  numbered as after `SELECTION |> nodes`.
++- The Rejected [NUC 101](nuc-0101.md) proposed `atDepth(DISTANCE)`, a
++  selection stage that keeps the steps at one exact distance, not a
++  projection of every step's distance; this NUC does not revise it. The
++  Rejected [NUC 153](nuc-0153.md) and [NUC 156](nuc-0156.md) project state
++  labels and output counts, and [NUC 11](nuc-0011.md)'s planned operations
++  do not give a step's distance either.
++- Append `Stage::Distances` after every existing public `Stage` variant, as
++  NUC 145 appended `Stage::Indegrees`; the implicit discriminants of the
++  existing variants keep their order. Expanding this public exhaustive enum
++  needs the human semantic-versioning review of downstream exhaustive
++  matches. No version, Cargo manifest or lockfile changes.
++- The header requires NUC 82, which defines the distances,
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +18/-2)
+```diff
+@@ -617,6 +617,7 @@ stage
+       | HOLDS
+       | EDGES
+       | INDEGREES
++      | DISTANCES
+       | ORIGINS
+       | OUTCOMES                                            /* Expr::Reason */
+       | DEPTH LPAREN expression RPAREN                       /* Expr::Depth */
+@@ -1090,6 +1091,7 @@ enumName
+       | HOLDS
+       | EDGES
+       | INDEGREES
++      | DISTANCES
+       | ORIGINS
+       | OUTCOMES
+       | MODEL
+@@ -1187,6 +1189,7 @@ NODES            ::= 'nodes'
+ HOLDS            ::= 'holds'
+ EDGES            ::= 'edges'
+ INDEGREES        ::= 'indegrees'
++DISTANCES        ::= 'distances'
+ ORIGINS          ::= 'origins'
+ OUTCOMES         ::= 'outcomes'
+ MODEL            ::= 'model'
+@@ -1268,8 +1271,8 @@ WORD_TOKEN
+       | ASSERT | SUPPOSE | LAMBDA | IS | ALL | EVERY | ANY | SUM | MAX | MIN
+       | MODE | WHY | AFFECTS | STATED | DERIVED | DIFF | DEPTH | PATH
+       | INTERSECT | EXCEPT | EXCEPTION | AS | UNION | XOR | NODES | HOLDS
+-      | EDGES | INDEGREES | ORIGINS | OUTCOMES | MODEL | FIRST | LAST | PREVIOUS | INIT
+-      | PYTHON_INIT
++      | EDGES | INDEGREES | DISTANCES | ORIGINS | OUTCOMES | MODEL | FIRST | LAST
++      | PREVIOUS | INIT | PYTHON_INIT
+ 
+ NEWLINE
+     ::= #xA
+@@ -1486,6 +1489,19 @@ REGEX_ESCAPE
+  *                             an ordinary Rust Identifier in the enumName
+  *                             grammar group, not a reserved word or new lexer
+  *                             token kind; no prefix or call alias is lowered.
++ * s |> distances           -> Expr::Reason with Stage::Distances, one Number
++ *                             per selected step, in selection order: the
++ *                             distance that depth(limit) filters by, from
++ *                             where the most recent why or affects began, and
++ *                             0 for steps that no walk produced. Only this
++ *                             stage evaluates its source with distances, as a
++ *                             depth stage does. It ends the pipeline as nodes,
++ *                             holds, edges and indegrees do, with the same
++ *                             source coercion and binding-shadow error
++ *                             precedence. DISTANCES is an ordinary Rust
++ *                             Identifier in the enumName grammar group, not a
++ *                             reserved word or new lexer token kind; no prefix
++ *                             or call alias is lowered.
+  * s |> origins             -> Expr::Reason with Stage::Origins, the steps of s
+  *                             that rest on no step of s, and
+  *                             s |> outcomes -> Stage::Outcomes, the steps that
 ```
 
 #### Recent Merged Pull Requests:
@@ -2014,13 +2397,13 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 166 Cloneable Runtime State
+## X. Draft NUC 167 Population Clearing
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b610bbf8`: Draft NUC 166 Cloneable Runtime State. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7c70414`: Draft NUC 167 Population Clearing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2028,8 +2411,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [166](nuc-0166.md) | Cloneable Runtime State | Draft |
-| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Draft |
+| [167](nuc-0167.md) | Population Clearing | Draft |
+| [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2039,4 +2422,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b610bbf8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7c70414` are properly handled with clean fallback behavior.

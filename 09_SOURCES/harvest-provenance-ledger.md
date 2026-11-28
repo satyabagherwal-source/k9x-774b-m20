@@ -14198,3 +14198,9 @@ Every entry in this ledger must capture:
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `901e3c77` | Multi-dimensional audit evidence | 2026-11-28T22:36:41.069Z |
 | `learn-dom-d-0f21444c` | `project://dkhamsing-open-source-ios-apps` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md` | 2026-11-28T22:37:21.605Z |
 | `learn-dom-d-f1c6103c` | `project://arangodb-arangodb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/arangodb-arangodb-learnings.md` | 2026-11-28T22:38:11.267Z |
+| `learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf` | `https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-11-28T22:47:06.541Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `d84edf4a` | Multi-dimensional audit evidence | 2026-11-28T22:47:07.672Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `170a9e75` | Multi-dimensional audit evidence | 2026-11-28T22:47:13.162Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `6eec1532` | Multi-dimensional audit evidence | 2026-11-28T22:47:20.863Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d7c70414` | Multi-dimensional audit evidence | 2026-11-28T22:47:22.931Z |
+| `learn-dom-h-ce212697` | `project://react-hook-form-react-hook-form` | `170a9e75` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-11-28T22:47:55.671Z |

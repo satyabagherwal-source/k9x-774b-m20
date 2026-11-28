@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T22:38:12.081Z",
-  "total_records": 2934,
+  "last_updated": "2026-11-28T22:47:56.273Z",
+  "total_records": 2937,
   "domains": {
     "A": {
       "total": 29,
@@ -1799,7 +1799,7 @@
       ]
     },
     "H": {
-      "total": 715,
+      "total": 716,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2515,7 +2515,8 @@
         "DOM-H-77E7EEF6",
         "domain_intelligence-technical-construction-intelligence-callstack-react-native-builder-bob-core-inva",
         "DOM-H-F654669C",
-        "domain_intelligence-technical-construction-intelligence-callstack-react-native-builder-bob-learnings"
+        "domain_intelligence-technical-construction-intelligence-callstack-react-native-builder-bob-learnings",
+        "DOM-H-CE212697"
       ]
     },
     "I": {
@@ -2764,7 +2765,7 @@
       ]
     },
     "K": {
-      "total": 192,
+      "total": 194,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -2957,7 +2958,9 @@
         "DOM-K-287B8757",
         "DOM-K-F963465A",
         "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-core-invariant",
+        "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core"
       ]
     },
     "L": {
@@ -16697,8 +16700,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "de2def894daa683e2c8fd8b2026f3e75b86dd8c2ebee43fd9dac151132aef4a2",
-      "created_at": "2026-11-28T18:36:30.691Z"
+      "content_hash": "5510fb817f7894ef40ec50961f25b47a57696a7a43a3fe5c59b98117330cab32",
+      "created_at": "2026-11-28T22:47:23.376Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -17192,8 +17195,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "cfda5fb62b5e7303a3ff925cd9cd027ee6f62c147a076acacf3643e206667a78",
-      "created_at": "2026-11-27T23:30:40.550Z"
+      "content_hash": "a9c14ab5e0c7ebb8e2079e9705117789847ba561d0278e3c288d5c699d7de838",
+      "created_at": "2026-11-28T22:47:21.291Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -29244,8 +29247,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-research-knowledge-intel.md",
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-      "content_hash": "d6008d7b44ee405d9fff8c3d2072d86b497d9b19d9e3fbc0db0b3b7e41c194e9",
-      "created_at": "2026-11-25T08:43:55.874Z"
+      "content_hash": "82bcf94faf0b41a3156ec8d9e260e612532055d89c1ccfcca7e19a4f90e9d3f7",
+      "created_at": "2026-11-28T22:47:06.789Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-abliterat": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-abliterat",
@@ -29253,8 +29256,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-learnings-research-knowl.md",
       "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
-      "content_hash": "427f1ee7c2548986df48e324ec2978577e3156dcf87bc9b98e4ef38eb4701511",
-      "created_at": "2026-11-25T08:44:15.382Z"
+      "content_hash": "d45cfcc071ce01c0113a5c1d6f0eed20e17e6203bd547563ab9a9b777d6a1dc2",
+      "created_at": "2026-11-28T22:47:28.202Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-co",
@@ -31118,8 +31121,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "dc15dee44c0331c8e890f55aa3eeda4693ee107fddb76e9232ef40603a453a72",
-      "created_at": "2026-11-26T18:58:48.207Z"
+      "content_hash": "75f3a2d2753808ad805610cd9f82bacd06a840a82e861d2c99908fc0624e106f",
+      "created_at": "2026-11-28T22:47:08.123Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -31169,8 +31172,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "e6f5410773724aa64d9e7eb5a3e84e8e632c6aebed541fbf46132e0c3ec32856",
-      "created_at": "2026-11-26T18:59:06.975Z"
+      "content_hash": "05842a724f066bd5b23c7fb31dff530c47e1028ed7360cdf3073c6a3504e30d2",
+      "created_at": "2026-11-28T22:47:27.584Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -49838,6 +49841,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-28T22:38:11.226Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-core-invariant": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-core-invariant",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: react-hook-form/react-hook-form Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-react-hook-form-react-hook-form-quality-verification-intelligence-react-hook-for.md",
+      "repository": "react-hook-form/react-hook-form",
+      "content_hash": "7d6763124d0136a4a502ee14672ee321b00eec68fa7f4ddc30f6ffac818f49db",
+      "created_at": "2026-11-28T22:47:13.603Z"
+    },
+    "DOM-H-CE212697": {
+      "record_id": "DOM-H-CE212697",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "🐞 fix(reset): clear the native validation message with the errors",
+      "content": "When implementing operations in `src/__tests__/useForm/reset.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1b8a377f200c2e8e88c12dba10498fa1824b5e42cfc9702ba2b376f1242bdea7",
+      "summary": "Prevents defects observed in production commit `d05c5066`: 🐞 fix(reset): clear the native validation message with the errors. Unvalidated e -> When implementing operations in `src/__tests__/useForm/reset.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state tran",
+      "provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "170a9e75",
+        "observed_at": "2026-11-28T22:47:11.970Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-hook-form-react-hook-form"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-28T22:47:55.638Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-react-hook-form-react-hook-form-learnings-quality-verification-intelligence-reac.md",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "content_hash": "499ff8f314059ebbaa01c8fcdf7dcb932bef8095f0ae8a4538a9de92ddfbe177",
+      "created_at": "2026-11-28T22:47:56.273Z"
     }
   }
 }

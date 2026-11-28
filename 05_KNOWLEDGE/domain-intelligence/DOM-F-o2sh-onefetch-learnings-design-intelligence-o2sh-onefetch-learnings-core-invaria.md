@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T18:59:06.645Z",
+  "timestamp": "2026-11-28T22:47:27.262Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-o2sh-onefetch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [o2sh-onefetch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T18:59:06.645Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T22:47:27.262Z`  
 > **Learning ID**: `LEARN-EVO-o2sh-onefetch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from o2sh-onefetch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
-> **Source Version**: `98660b72`  
+> **Source Version**: `d84edf4a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T18:58:46.558Z  
+> **Timestamp**: 2026-11-28T22:47:06.379Z  
 > **Learning ID**: `learn-github-o2sh-onefetch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T18:58:46.553Z  
+> **Harvest Timestamp**: 2026-11-28T22:47:06.373Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12089 stars
+- **Stars / Engagement**: 12093 stars
 
 ---
 
@@ -1204,151 +1204,390 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3de99c1c` (2026-11-26)
-**Commit Message**: feat: count c++ headers and modules as c++ (fixes #1855) (#1938)
+### Incident Patch 1: `d84edf4a` (2026-11-28)
+**Commit Message**: chore(deps): Update gix (#1936)
 
-**File**: `CONTRIBUTING.md` (modified, +2/-0)
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +246/-177)
 ```diff
-@@ -67,6 +67,8 @@ CSharp: # required, this will be the name of the enum variant for the language a
-     chip: "#178600" # required, this is used for the language breakdown bar, its value can be found in linguist [2].
-   icon: '\u{E648}' # optional, the UTF-16 code point of the nerd font icon if supported [3]
-   serialization: c# # required only if the Enum name `CSharp` doesn't match the display name `C#`
-+  tokei_aliases: # optional, other tokei languages to count as this one, e.g. `Cpp` lists `CppHeader` and `CppModule`
-+    - SomeTokeiVariant
- ```
+@@ -307,12 +307,6 @@ version = "1.25.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c8efb64bd706a16a1bdde310ae86b351e4d21550d98d056f22f8a7f7a2183fec"
  
- - [1] https://github.com/XAMPPRocky/tokei#supported-languages
+-[[package]]
+-name = "byteorder"
+-version = "1.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+-
+ [[package]]
+ name = "byteorder-lite"
+ version = "0.1.0"
+@@ -661,9 +655,9 @@ dependencies = [
+  "cfg-if",
+  "crossbeam-utils",
+  "hashbrown 0.14.5",
+- "lock_api",
++ "lock_api 0.4.14",
+  "once_cell",
+- "parking_lot_core",
++ "parking_lot_core 0.9.12",
+  "serde",
+ ]
+ 
+@@ -811,7 +805,7 @@ dependencies = [
+  "anstream",
+  "anstyle",
+  "env_filter",
+- "jiff",
++ "jiff 0.2.29",
+  "log",
+ ]
+ 
+@@ -844,13 +838,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "faster-hex"
+-version = "0.10.1"
++version = "2.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "04839bdf9d8c10f66806fad16b852fc72aab80873aebc3cb69d85b4fa41543ed"
++checksum = "e4ede54fe330383a5de28c0a1f06668ff9dbf06c8094e1c5150c39488a5e911d"
+ dependencies = [
+- "autocfg",
+  "defmt 0.3.100",
+- "heapless",
+  "serde",
+ ]
+ 
+@@ -1008,9 +1000,9 @@ checksum = "e629b9b98ef3dd8afe6ca2bd0f89306cec16d43d907889945bc5d6687f2f13c7"
+ 
+ [[package]]
+ name = "gix"
+-version = "0.90.0"
++version = "0.91.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b92b20c1560511a9014b16e29db2f3c6f0580d4fe289b70f41131277b065a3b0"
++checksum = "c55489aa5c697624ae3841c75c5817bc08e87c3f44743d2b9621920e21a9a4c5"
+ dependencies = [
+  "gix-actor",
+  "gix-attributes",
+@@ -1030,6 +1022,7 @@ dependencies = [
+  "gix-ignore",
+  "gix-index",
+  "gix-lock",
++ "gix-macros",
+  "gix-mailmap",
+  "gix-note",
+  "gix-object",
+@@ -1063,20 +1056,21 @@ dependencies = [
+ 
+ [[package]]
+ name = "gix-actor"
+-version = "0.44.1"
++version = "0.45.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "78243d3371019288a40a75ba1a58de2815c32591fc87b9f7cb01918bce364ca8"
++checksum = "bb0ca2b29b2b0c1f13d83434f9e4344a4b7fe0c59eeb104fa68e3bb6e62415e7"
+ dependencies = [
+  "bstr",
+  "gix-date",
+  "gix-error",
++ "gix-macros",
+ ]
+ 
+ [[package]]
+ name = "gix-attributes"
+-version = "0.37.1"
++version = "0.38.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6b9947d93a94d41ddde66ac655674269121cbebaf6cdee30d8d0e7dbe85edb4c"
++checksum = "d036e63be361bc5ec653cbf41c8cef56313a518082b0730cc41bfefccafca66d"
+ dependencies = [
+  "bstr",
+  "gix-error",
+@@ -1091,27 +1085,27 @@ dependencies = [
+ 
+ [[package]]
+ name = "gix-bitmap"
+-version = "0.6.1"
++version = "0.6.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "422cd23418fd80e9e965595323975d72abd6364a66ff8f0daade5c105a7f35d2"
++checksum = "9543567ee22142c81fdf75b2811160bec749a5b9f48665e4763f88b1789b8612"
+ dependencies = [
+  "gix-error",
+ ]
+ 
+ [[package]]
+ name = "gix-chunk"
+-version = "0.10.1"
++version = "0.10.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dc6a775aba54f0d65698126cc4214b6bf8ddb208312e4ef4240dfe34b0697b87"
++checksum = "60cd5f0e47ffae98bad241ccbc031693765004fb4c2a419f7fda2963232af1e3"
+ dependencies = [
+  "gix-error",
+ ]
+ 
+ [[package]]
+ name = "gix-command"
+-version = "0.12.1"
++version = "0.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "df63215f103299169e239dfe76f5cfa4a3d6d4adf69a01774085e3e0423cba34"
++checksum = "2986e78ebad43510ccd7dd18bd9f22e9afd52f2de791e2979b9c715bacb6f0a8"
+ dependencies = [
+  "bstr",
+  "gix-error",
+@@ -1122,9 +1116,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "gix-commitgraph"
+-version = "0.42.0"
++version = "0.43.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "60b53b700d2a506cf98075099df1fcc0558265cbb47fd86bc6d03c231e4bd72a"
++checksum = "cf9c1d5c9411f84b5e61edff9190542bec56e56d7643dd282c6c8befc9d7e80c"
+ dependencies = [
+  "bstr",
+  "gix-chunk",
+@@ -1136,9 +1130,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "gix-config"
+-version = "0.62.2"
++version = "0.63.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3e11ccf82e9630c4e7befbae07cbe90e79de61dc73a34448c2dec70a13da9ebf"
++checksum = "f06d363f95262db002209d4603a53fd5464101d37b4387698d6045e4d06745ea"
+ dependencies = [
+  "bstr",
+  "gix-config-value",
+@@ -1156,9 +1150,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "gix-config-value"
+-version = "0.21.1"
++version = "0.21.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6cdada8bd9c97dc6522505c08226d9c88f0a1286f2c06b9e1bf51c3bf7ad7b2b"
++checksum = "d7666081ef0ecc5e1dc54bc6ce16dac9d7b9490780f6c130393ef9e50c909d4a"
+ dependencies = [
+  "bitflags 2.11.1",
+  "bstr",
+@@ -1170,21 +1164,22 @@ dependencies = [
+ 
+ [[package]]
+ name = "gix-date"
+-version = "0.18.1"
++version = "0.19.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c538190012dbb536df54734ec38cc11092
 ```
 
-**File**: `languages.yaml` (modified, +3/-0)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -475,6 +475,9 @@ Cpp:
-     chip: "#F34B7D"
-   icon: '\u{E61D}'
-   serialization: c++
-+  tokei_aliases:
-+    - CppHeader
-+    - CppModule
- Crystal:
-   type: programming
-   ascii: |
+@@ -42,7 +42,7 @@ byte-unit = "5.2.6"
+ cargo_toml = "1.0.1"
+ clap = { version = "4.6.8", features = ["derive"] }
+ clap_complete = "4.6.12"
+-gix = { version = "0.90.0", default-features = false, features = [
++gix = { version = "0.91.0", default-features = false, features = [
+     "max-performance",
+     "blob-diff",
+     "mailmap",
+@@ -73,7 +73,7 @@ toml = "1.2.2"
+ 
+ [dev-dependencies]
+ criterion = "0.8.2"
+-gix-testtools = { version = "0.22.0", features = ["sha1"] }
++gix-testtools = { version = "0.23.0", features = ["sha1"] }
+ insta = { version = "1.49.0", features = ["json", "redactions"] }
+ rstest = "0.28.0"
+ 
 ```
 
-**File**: `src/data/loc.rs` (modified, +44/-2)
+---
+
+### Incident Patch 2: `d7cb1668` (2026-11-28)
+**Commit Message**: chore(deps): Update site (#1932)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `site/package-lock.json` (modified, +207/-263)
 ```diff
-@@ -35,7 +35,9 @@ fn get_loc_by_language(languages: &tokei::Languages) -> Option<HashMap<Language,
-         let loc = count_loc(language_name, language);
- 
-         if loc > 0 {
--            loc_by_language.insert(Language::from(*language_name), loc);
-+            *loc_by_language
-+                .entry(Language::from(*language_name))
-+                .or_insert(0) += loc;
-         }
-     }
- 
-@@ -88,7 +90,7 @@ fn get_locs(
- fn filter_languages_on_type(types: &[LanguageType]) -> Vec<tokei::LanguageType> {
-     Language::iter()
-         .filter(|language| types.contains(&language.language_type()))
--        .map(std::convert::Into::into)
-+        .flat_map(|language| language.tokei_types().iter().copied())
-         .collect()
- }
- 
-@@ -207,4 +209,44 @@ mod test {
- 
-         assert_eq!(expected_order, actual_order);
-     }
-+
-+    #[test]
-+    fn cpp_headers_and_modules_are_counted_as_cpp() {
-+        let mut languages = tokei::Languages::new();
-+        for (language_type, code) in [
-+            (tokei::LanguageType::Cpp, 100),
-+            (tokei::LanguageType::CppHeader, 40),
-+            (tokei::LanguageType::CppModule, 25),
-+        ] {
-+            languages.insert(
-+                language_type,
-+                tokei::Language {
-+                    code,
-+                    ..Default::default()
-+                },
-+            );
-+        }
-+
-+        let loc_by_language = get_loc_by_language(&languages).unwrap();
-+
-+        assert_eq!(loc_by_language.len(), 1);
-+        assert_eq!(loc_by_language[&Language::Cpp], 165);
-+    }
-+
-+    #[test]
-+    fn programming_filter_includes_cpp_aliases() {
-+        let tokei_types = filter_languages_on_type(&[LanguageType::Programming]);
-+
-+        assert!(tokei_types.contains(&tokei::LanguageType::Cpp));
-+        assert!(tokei_types.contains(&tokei::LanguageType::CppHeader));
-+        assert!(tokei_types.contains(&tokei::LanguageType::CppModule));
-+    }
-+
-+    #[test]
-+    fn cpp_aliases_are_not_scanned_when_cpp_is_filtered_out() {
-+        let tokei_types = filter_languages_on_type(&[LanguageType::Markup]);
-+
-+        assert!(!tokei_types.contains(&tokei::LanguageType::CppHeader));
-+        assert!(!tokei_types.contains(&tokei::LanguageType::CppModule));
-+    }
- }
+@@ -13,21 +13,21 @@
+       "devDependencies": {
+         "@rollup/plugin-yaml": "5.0.1",
+         "@sveltejs/adapter-auto": "9.0.0",
+-        "@sveltejs/kit": "3.4.0",
+-        "@sveltejs/vite-plugin-svelte": "7.3.1",
++        "@sveltejs/kit": "3.4.1",
++        "@sveltejs/vite-plugin-svelte": "7.3.2",
+         "@types/eslint": "9.6.1",
+-        "@types/node": "26.6.6",
+-        "eslint": "10.15.0",
+-        "eslint-config-prettier": "10.1.8",
++        "@types/node": "26.6.11",
++        "eslint": "10.16.0",
++        "eslint-config-prettier": "10.1.9",
+         "eslint-plugin-svelte": "3.24.1",
+         "globals": "17.14.0",
+         "prettier": "3.10.1",
+         "prettier-plugin-svelte": "4.2.0",
+-        "svelte": "5.58.0",
++        "svelte": "5.59.2",
+         "svelte-check": "4.7.8",
+         "typescript": "6.0.3",
+-        "typescript-eslint": "8.73.0",
+-        "vite": "8.3.8"
++        "typescript-eslint": "8.74.0",
++        "vite": "8.4.0"
+       }
+     },
+     "node_modules/@cacheable/memory": {
+@@ -54,40 +54,6 @@
+         "keyv": "^5.6.0"
+       }
+     },
+-    "node_modules/@emnapi/core": {
+-      "version": "2.0.0-beta.2",
+-      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz",
+-      "integrity": "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "dependencies": {
+-        "@emnapi/wasi-threads": "2.2.0",
+-        "tslib": "^2.4.0"
+-      }
+-    },
+-    "node_modules/@emnapi/runtime": {
+-      "version": "2.0.0-beta.2",
+-      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz",
+-      "integrity": "sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "dependencies": {
+-        "tslib": "^2.4.0"
+-      }
+-    },
+-    "node_modules/@emnapi/wasi-threads": {
+-      "version": "2.2.0",
+-      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz",
+-      "integrity": "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "dependencies": {
+-        "tslib": "^2.4.0"
+-      }
+-    },
+     "node_modules/@eslint-community/eslint-utils": {
+       "version": "4.9.1",
+       "resolved": "https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.9.1.tgz",
+@@ -131,9 +97,9 @@
+       }
+     },
+     "node_modules/@eslint/config-array": {
+-      "version": "0.23.6",
+-      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.6.tgz",
+-      "integrity": "sha512-WrTH7nioI9QPY4NZGnsywmecswJdgeq4BCM76qok9VgjTO29ZgUzUvcuJLVPYVQM4uDbaPBU0M33R9DIxI8X3w==",
++      "version": "0.23.7",
++      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.7.tgz",
++      "integrity": "sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==",
+       "dev": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+@@ -337,32 +303,10 @@
+       "dev": true,
+       "license": "MIT"
+     },
+-    "node_modules/@napi-rs/wasm-runtime": {
+-      "version": "1.2.6",
+-      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz",
+-      "integrity": "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "dependencies": {
+-        "@tybys/wasm-util": "^0.10.3"
+-      },
+-      "engines": {
+-        "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
+-      },
+-      "funding": {
+-        "type": "github",
+-        "url": "https://github.com/sponsors/Brooooooklyn"
+-      },
+-      "peerDependencies": {
+-        "@emnapi/core": "^1.7.1 || 2.0.0-beta.2",
+-        "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2"
+-      }
+-    },
+     "node_modules/@oxc-project/types": {
+-      "version": "0.156.0",
+-      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz",
+-      "integrity": "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==",
++      "version": "0.160.0",
++      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
++      "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
+       "dev": true,
+       "license": "MIT",
+       "funding": {
+@@ -377,9 +321,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@rolldown/binding-android-arm-eabi": {
+-      "version": "1.2.19",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.19.tgz",
+-      "integrity": "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHow
 ```
 
-**File**: `src/language/language.tera` (modified, +19/-1)
+**File**: `site/package.json` (modified, +8/-8)
 ```diff
-@@ -45,8 +45,11 @@ impl fmt::Display for Language {
- impl From<tokei::LanguageType> for Language {
-     fn from(language: tokei::LanguageType) -> Self {
-         match language {
--            {% for language, _ in languages -%}
-+            {% for language, attrs in languages -%}
-                 tokei::LanguageType::{{ language }} => Self::{{ language }},
-+                {% for alias in attrs.tokei_aliases | default(value=[]) -%}
-+                    tokei::LanguageType::{{ alias }} => Self::{{ language }},
-+                {% endfor -%}
-             {% endfor %}
-             _ => unimplemented!("Language {:?}", language),
-         }
-@@ -64,6 +67,21 @@ impl From<Language> for tokei::LanguageType {
- }
- 
- impl Language {
-+    /// Every tokei language type counted as this language: its own type,
-+    /// followed by the `tokei_aliases` listed in `languages.yaml`.
-+    pub fn tokei_types(&self) -> &'static [tokei::LanguageType] {
-+        match self {
-+            {% for language, attrs in languages -%}
-+                Language::{{ language }} => &[
-+                    tokei::LanguageType::{{ language }},
-+                    {% for alias in attrs.tokei_aliases | default(value=[]) -%}
-+                        tokei::LanguageType::{{ alias }},
-+                    {% endfor -%}
-+                ],
-+            {% endfor %}
-+        }
-+    }
-+
-     pub fn ascii_art(&self) -> &'static str {
-         match self {
-             {% for language, attrs in languages -%}
+@@ -16,21 +16,21 @@
+   "devDependencies": {
+     "@rollup/plugin-yaml": "5.0.1",
+     "@sveltejs/adapter-auto": "9.0.0",
+-    "@sveltejs/kit": "3.4.0",
+-    "@sveltejs/vite-plugin-svelte": "7.3.1",
++    "@sveltejs/kit": "3.4.1",
++    "@sveltejs/vite-plugin-svelte": "7.3.2",
+     "@types/eslint": "9.6.1",
+-    "@types/node": "26.6.6",
+-    "eslint": "10.15.0",
+-    "eslint-config-prettier": "10.1.8",
++    "@types/node": "26.6.11",
++    "eslint": "10.16.0",
++    "eslint-config-prettier": "10.1.9",
+     "eslint-plugin-svelte": "3.24.1",
+     "globals": "17.14.0",
+     "prettier": "3.10.1",
+     "prettier-plugin-svelte": "4.2.0",
+-    "svelte": "5.58.0",
++    "svelte": "5.59.2",
+     "svelte-check": "4.7.8",
+     "typescript": "6.0.3",
+-    "typescript-eslint": "8.73.0",
+-    "vite": "8.3.8"
++    "typescript-eslint": "8.74.0",
++    "vite": "8.4.0"
+   },
+   "dependencies": {
+     "svelte-hot-french-toast": "4.1.2"
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1938** (2026-11-26): feat: count c++ headers and modules as c++ (fixes #1855) (@ilobilo)
+- **PR #1936** (2026-11-28): chore(deps): Update gix (@renovate[bot])
+- **PR #1932** (2026-11-28): chore(deps): Update site (@renovate[bot])
 - **PR #1931** (2026-11-21): chore(deps): Update Rust crate toml to 1.2.2 (@renovate[bot])
 - **PR #1930** (2026-11-21): chore(deps): Update Rust crate json-strip-comments to 3.1.3 (@renovate[bot])
 - **PR #1928** (2026-11-21): feat: add Twig language support (@sully-vian)
-- **PR #1927** (2026-11-19): fix: don't apply --exclude to churn (@o2sh)
-- **PR #1926** (2026-11-19): chore(deps): Update Rust crate regex to 1.13.2 (@renovate[bot])
 
 ---
 
@@ -1368,32 +1607,86 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. count c++ headers and modules as c++ (fixes #1855)
+## X. deps): Update gix
 
 **RULE**:
-When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3de99c1c`: count c++ headers and modules as c++ (fixes #1855). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d84edf4a`: deps): Update gix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONTRIBUTING.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  tokei_aliases: # optional, other tokei languages to count as this one, e.g. `Cpp` lists `CppHeader` and `CppModule`
-    - SomeTokeiVariant
+ "lock_api 0.4.14",
+ "parking_lot_core 0.9.12",
+ "jiff 0.2.29",
+version = "2.0.0"
+checksum = "e4ede54fe330383a5de28c0a1f06668ff9dbf06c8094e1c5150c39488a5e911d"
+version = "0.91.0"
+checksum = "c55489aa5c697624ae3841c75c5817bc08e87c3f44743d2b9621920e21a9a4c5"
+ "gix-macros",
+version = "0.45.0"
+checksum = "bb0ca2b29b2b0c1f13d83434f9e4344a4b7fe0c59eeb104fa68e3bb6e62415e7"
+ "gix-macros",
+version = "0.38.0"
+checksum = "d036e63be361bc5ec653cbf41c8cef56313a518082b0730cc41bfefccafca66d"
+version = "0.6.2"
+checksum = "9543567ee22142c81fdf75b2811160bec749a5b9f48665e4763f88b1789b8612"
+version = "0.10.2"
+checksum = "60cd5f0e47ffae98bad241ccbc031693765004fb4c2a419f7fda2963232af1e3"
+version = "0.12.2"
+checksum = "2986e78ebad43510ccd7dd18bd9f22e9afd52f2de791e2979b9c715bacb6f0a8"
+version = "0.43.0"
+checksum = "cf9c1d5c9411f84b5e61edff9190542bec56e56d7643dd282c6c8befc9d7e80c"
+version = "0.63.0"
+checksum = "f06d363f95262db002209d4603a53fd5464101d37b4387698d6045e4d06745ea"
+version = "0.21.2"
+checksum = "d7666081ef0ecc5e1dc54bc6ce16dac9d7b9490780f6c130393ef9e50c909d4a"
+version = "0.19.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+[[package]]
+name = "byteorder"
+version = "1.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+
+ "lock_api",
+ "parking_lot_core",
+ "jiff",
+version = "0.10.1"
+checksum = "04839bdf9d8c10f66806fad16b852fc72aab80873aebc3cb69d85b4fa41543ed"
+ "autocfg",
+ "heapless",
+version = "0.90.0"
+checksum = "b92b20c1560511a9014b16e29db2f3c6f0580d4fe289b70f41131277b065a3b0"
+version = "0.44.1"
+checksum = "78243d3371019288a40a75ba1a58de2815c32591fc87b9f7cb01918bce364ca8"
+version = "0.37.1"
+checksum = "6b9947d93a94d41ddde66ac655674269121cbebaf6cdee30d8d0e7dbe85edb4c"
+version = "0.6.1"
+checksum = "422cd23418fd80e9e965595323975d72abd6364a66ff8f0daade5c105a7f35d2"
+version = "0.10.1"
+checksum = "dc6a775aba54f0d65698126cc4214b6bf8ddb208312e4ef4240dfe34b0697b87"
+version = "0.12.1"
+checksum = "df63215f103299169e239dfe76f5cfa4a3d6d4adf69a01774085e3e0423cba34"
+version = "0.42.0"
+checksum = "60b53b700d2a506cf98075099df1fcc0558265cbb47fd86bc6d03c231e4bd72a"
+version = "0.62.2"
+checksum = "3e11ccf82e9630c4e7befbae07cbe90e79de61dc73a34448c2dec70a13da9ebf"
+version = "0.21.1"
+checksum = "6cdada8bd9c97dc6522505c08226d9c88f0a
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3de99c1c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d84edf4a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

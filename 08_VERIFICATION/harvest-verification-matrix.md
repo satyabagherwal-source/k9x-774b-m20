@@ -14165,3 +14165,9 @@
 | `CYCLE-20261128-PG4O` | `2026-11-28T22:36:41.064Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md` | Yes (`7de6a10a...`) |
 | `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T22:37:21.605Z` | `dkhamsing-open-source-ios-apps` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0F21444C` [Domain D] | Yes (`854d14c2...`) |
 | `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T22:38:11.267Z` | `arangodb-arangodb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F1C6103C` [Domain D] | Yes (`64474608...`) |
+| `CYCLE-20261128-2UQW` | `2026-11-28T22:47:06.536Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | Yes (`2e90556a...`) |
+| `CYCLE-20261128-2VMC` | `2026-11-28T22:47:07.668Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11164` | Yes (`c350ed64...`) |
+| `CYCLE-20261128-2ZUU` | `2026-11-28T22:47:13.158Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11165` | Yes (`7543d33d...`) |
+| `CYCLE-20261128-35SR` | `2026-11-28T22:47:20.859Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11166` | Yes (`165d411e...`) |
+| `CYCLE-20261128-37E6` | `2026-11-28T22:47:22.926Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11167` | Yes (`b2d56dad...`) |
+| `CYCLE-2026-11-28-PROJ-EVOLVE` | `2026-11-28T22:47:55.671Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CE212697` [Domain H] | Yes (`1b8a377f...`) |

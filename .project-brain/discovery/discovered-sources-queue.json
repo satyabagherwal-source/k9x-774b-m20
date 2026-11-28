@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-28T22:38:11.580Z",
+  "updated_at": "2026-11-28T22:47:27.085Z",
   "stats": {
-    "total_discovered": 11115,
-    "approved_pending_harvest": 10552,
+    "total_discovered": 11118,
+    "approved_pending_harvest": 10555,
     "harvested_count": 0,
     "rejected_count": 563,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10571,
+      "COMMUNITY_AND_EXPERT": 10574,
       "OFFICIAL_DOCUMENTATION": 301,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -240616,6 +240616,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
         "fileName": "arangodb-arangodb-learnings.md"
+      }
+    },
+    "SRC-3C3F3510EDF9": {
+      "id": "SRC-3C3F3510EDF9",
+      "url": "https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.9.1.tgz",
+      "title": "https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.9.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:47:26.762Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-CB3CBE0D47BA": {
+      "id": "SRC-CB3CBE0D47BA",
+      "url": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.7.tgz",
+      "title": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:47:26.888Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-9D8E350C3C8D": {
+      "id": "SRC-9D8E350C3C8D",
+      "url": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
+      "title": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-28T22:47:27.085Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
       }
     }
   }

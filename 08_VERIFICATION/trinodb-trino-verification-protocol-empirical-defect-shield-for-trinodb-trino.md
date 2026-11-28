@@ -4,22 +4,22 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "1a278de9",
+  "source_version": "6eec1532",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T23:30:40.355Z",
+  "timestamp": "2026-11-28T22:47:21.100Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `1a278de9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T23:30:40.355Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `6eec1532`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T22:47:21.100Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trinodb/trino` (Commit: `1a278de9`)
+- **Target Repository**: `trinodb/trino` (Commit: `6eec1532`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:30:38.960Z  
+> **Harvest Timestamp**: 2026-11-28T22:47:19.654Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13551 stars
+- **Stars / Engagement**: 13552 stars
 
 ---
 
@@ -1865,278 +1865,183 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d1c3146` (2026-11-27)
-**Commit Message**: Create partition page builders on first use
+### Incident Patch 1: `56fae0f4` (2026-11-28)
+**Commit Message**: Track exchange deserializer memory separately
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/output/PagePartitioner.java` (modified, +40/-22)
+The deserializer reservation replaced the exchange client's buffered bytes.
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/ExchangeOperator.java` (modified, +5/-1)
 ```diff
-@@ -13,6 +13,7 @@
-  */
- package io.trino.operator.output;
+@@ -25,6 +25,7 @@
+ import io.trino.execution.TaskId;
+ import io.trino.execution.buffer.PageDeserializer;
+ import io.trino.execution.buffer.PagesSerdeFactory;
++import io.trino.memory.context.LocalMemoryContext;
+ import io.trino.metadata.Split;
+ import io.trino.spi.Page;
+ import io.trino.spi.catalog.CatalogName;
+@@ -152,6 +153,7 @@ public void noMoreOperators()
+     private final PagesSerdeFactory serdeFactory;
+     private final NoMoreSplitsTracker noMoreSplitsTracker;
+     private final int operatorInstanceId;
++    private final LocalMemoryContext deserializerMemoryContext;
  
-+import com.google.common.collect.ImmutableList;
- import com.google.common.primitives.Ints;
- import io.airlift.slice.Slice;
- import io.airlift.units.DataSize;
-@@ -46,9 +47,8 @@
- import static com.google.common.base.Verify.verify;
- import static io.trino.execution.buffer.PageSplitterUtil.splitAndSerializePage;
- import static io.trino.spi.block.PageBuilderStatus.DEFAULT_MAX_PAGE_SIZE_IN_BYTES;
--import static java.lang.Math.max;
-+import static java.lang.Math.clamp;
- import static java.lang.Math.min;
--import static java.lang.Math.toIntExact;
- import static java.util.Objects.requireNonNull;
+     private PageDeserializer deserializer;
+     private ListenableFuture<Void> isBlocked = NOT_BLOCKED;
+@@ -170,6 +172,7 @@ public ExchangeOperator(
+         this.serdeFactory = requireNonNull(serdeFactory, "serdeFactory is null");
+         this.noMoreSplitsTracker = requireNonNull(noMoreSplitsTracker, "noMoreSplitsTracker is null");
+         this.operatorInstanceId = operatorInstanceId;
++        this.deserializerMemoryContext = operatorContext.newLocalUserMemoryContext(ExchangeOperator.class.getSimpleName());
  
- public class PagePartitioner
-@@ -62,6 +62,10 @@ public class PagePartitioner
-     @Nullable
-     private final Block[] partitionConstantBlocks; // when null, no constants are present. Only non-null elements are constants
-     private final PageSerializer serializer;
-+    private final List<Type> sourceTypes;
-+    private final PositionsAppenderFactory positionsAppenderFactory;
-+    private final int maxPageSizeInBytes;
-+    // A partition has no page builder until it receives its first row.
-     private final PositionsAppenderPageBuilder[] positionsAppenders;
-     private final boolean replicatesAnyRow;
-     private final boolean partitionProcessRleAndDictionaryBlocks;
-@@ -89,7 +93,8 @@ public PagePartitioner(
-     {
-         this.partitionFunction = requireNonNull(partitionFunction, "partitionFunction is null");
-         this.partitionChannels = Ints.toArray(requireNonNull(partitionChannels, "partitionChannels is null"));
--        requireNonNull(positionsAppenderFactory, "positionsAppenderFactory is null");
-+        this.sourceTypes = ImmutableList.copyOf(requireNonNull(sourceTypes, "sourceTypes is null"));
-+        this.positionsAppenderFactory = requireNonNull(positionsAppenderFactory, "positionsAppenderFactory is null");
-         Block[] partitionConstantBlocks = partitionConstants.stream()
-                 .map(constant -> constant.map(NullableValue::asBlock).orElse(null))
-                 .toArray(Block[]::new);
-@@ -115,17 +120,22 @@ public PagePartitioner(
+         operatorContext.setInfoSupplier(exchangeDataSource::getInfo);
+     }
+@@ -257,7 +260,7 @@ public Page getOutput()
+         if (deserializer == null) {
+             Optional<Slice> effectiveKey = ExchangeEncryptionKey.keyFor(operatorContext.getSession(), exchangeDataSource);
+             deserializer = serdeFactory.createDeserializer(effectiveKey.map(Ciphers::deserializeAesEncryptionKey));
+-            operatorContext.localUserMemoryContext().setBytes(deserializer.getRetainedSizeInBytes());
++            deserializerMemoryContext.setBytes(deserializer.getRetainedSizeInBytes());
          }
  
-         int partitionCount = partitionFunction.partitionCount();
--        int pageSize = toIntExact(min(DEFAULT_MAX_PAGE_SIZE_IN_BYTES, maxMemory.toBytes() / partitionCount));
--        pageSize = max(1, pageSize);
--
-+        this.maxPageSizeInBytes = clamp(maxMemory.toBytes() / partitionCount, 1, DEFAULT_MAX_PAGE_SIZE_IN_BYTES);
-         this.positionsAppenders = new PositionsAppenderPageBuilder[partitionCount];
--        for (int i = 0; i < partitionCount; i++) {
--            positionsAppenders[i] = PositionsAppenderPageBuilder.withMaxPageSize(pageSize, requireNonNull(sourceTypes, "sourceTypes is null"), positionsAppenderFactory);
--        }
-         this.memoryContext = aggregatedMemoryContext.newLocalMemoryContext(PagePartitioner.class.getSimpleName());
-         updateMemoryUsage();
+         Page deserializedPage = deserializer.deserialize(page);
+@@ -271,6 +274,7 @@ public Page getOutput()
+     public void close()
+     {
+         updateExchangeDataSourceMetrics();
++        deserializerMemoryContext.close();
+         exchangeDataSource.close();
      }
  
-+    private PositionsAppenderPageBuilder getOrCreatePageBuilder(int partition)
-+    {
-+        PositionsAppenderPageBuilder pageBuilder = positionsAppenders[partition];
-+        if (pageBuilder == null) {
-+            pageBuilder = PositionsAppenderPageBuilder.withMaxPageSize(maxPageSizeInBytes, sourceTypes, positionsAppenderFactory);
-+            positionsAppenders[partition] = pageBuilder;
-+        }
-+        return pageBuilder;
-+    }
-+
-     public PartitionFunction getPartitionFunction()
-     {
-         return partitionFunction;
-@@ -146,7 +156,7 @@ public void partitionPage(Page page, OperatorContext operatorContext)
-             if (replicatesAnyRow && !hasAnyRowBeenReplicated) {
-                 hasAnyRowBeenReplicated = true;
-             }
--            positionsAppenders[0].appendToOutputPartition(page);
-+            getOrCreatePageBuilder(0).appendToOutputPartition(page);
-         }
-         else if (page.getPositionCount() < partitionFunction.partitionCount() * COLUMNAR_STRATEGY_COEFFICIENT) {
-             // Partition will have on average less than COLUMNAR_STRATEGY_COEFFICIENT rows.
-@@ -208,6 +218,9 @@ Metrics prepareForRelease(OperatorContext operatorContext)
-         long outputSizeInBytes = 0;
-         for (int partition = 0; partition < positionsAppenders.length; partition++) {
-             PositionsAppenderPageBuilder positionsAppender = positionsAppenders[partition];
-+            if (positionsAppender == null) {
-+                continue;
-+            }
-             Optional<Page> flushedPage = positionsAppender.flushOrFlattenBeforeRelease();
-             if (flushedPage.isPresent()) {
-                 Page page = flushedPage.get();
-@@ -238,9 +251,7 @@ public void partitionPageByRow(Page page)
-         int position;
-         // Handle "any row" replication outside of the inner loop processing
-         if (replicatesAnyRow && !hasAnyRowBeenReplicated) {
--            for (PositionsAppenderPageBuilder pageBuilder : positionsAppenders) {
--                pageBuilder.appendToOutputPartiti
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/operator/output/TestPagePartitioner.java` (modified, +37/-7)
+**File**: `core/trino-main/src/test/java/io/trino/operator/TestExchangeOperator.java` (modified, +29/-0)
 ```diff
-@@ -13,8 +13,8 @@
-  */
- package io.trino.operator.output;
+@@ -46,6 +46,7 @@
  
--import com.google.common.collect.ArrayListMultimap;
- import com.google.common.collect.ImmutableList;
-+import com.google.common.collect.LinkedListMultimap;
- import com.google.common.collect.Multimap;
- import com.google.common.util.concurrent.ListenableFuture;
- import io.airlift.slice.Slice;
-@@ -27,6 +27,7 @@
- import io.trino.execution.buffer.OutputBufferStatus;
- import io.trino.execution.buffer.OutputBuffers;
- import io.trino.execution.buffer.PageDeserializer;
-+import io.trino.execution.buffer.PageSerializer;
- import io.trino.execution.buffer.PagesSerdeFactory;
- import io.trino.execution.buffer.PipelinedOutputBuffers.OutputBufferId;
- import io.trino.memory.context.AggregatedMemoryContext;
-@@ -76,6 +77,8 @@
- import static io.trino.block.BlockAssertions.createStringsBlock;
- import static io.trino.execution.buffer.TestingPagesSerdes.createTestingPagesSerdeFactory;
- import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
-+import static io.trino.operator.output.TestPagePartitioner.PagePartitionerBuilder.POSITIONS_APPENDER_FACTORY;
-+import static io.trino.spi.block.PageBuilderStatus.DEFAULT_MAX_PAGE_SIZE_IN_BYTES;
- import static io.trino.spi.type.BigintType.BIGINT;
- import static io.trino.spi.type.BooleanType.BOOLEAN;
- import static io.trino.spi.type.CharType.createCharType;
-@@ -223,15 +226,17 @@ private void testOutputForMultipleSimplePages(PartitioningMode partitioningMode)
-         TestOutputBuffer outputBuffer = new TestOutputBuffer();
- 
-         PagePartitioner multiPartitionPartitioner = pagePartitioner(outputBuffer, BIGINT).build();
--        Page page1 = new Page(createLongSequenceBlock(0, POSITIONS_PER_PAGE));
--        Page page2 = new Page(createLongSequenceBlock(1, POSITIONS_PER_PAGE));
--        Page page3 = new Page(createLongSequenceBlock(2, POSITIONS_PER_PAGE));
-+        Page page1 = new Page(createLongsBlock(1, 2));
-+        Page page2 = new Page(createLongsBlock(4, 3));
-+        Page page3 = new Page(createLongsBlock(5, 6));
-         List<Object> expected = readLongs(Stream.of(page1, page2, page3), 0);
- 
-         processPages(multiPartitionPartitioner, partitioningMode, page1, page2, page3);
- 
--        List<Object> partitioned = readLongs(outputBuffer.getEnqueuedDeserialized(), 0);
--        assertEqualsIgnoreOrder(partitioned, expected); // order is different due to 2 partitions joined
-+        PageSerializer serializer = PAGES_SERDE_FACTORY.createSerializer(Optional.empty());
-+        assertThat(outputBuffer.getEnqueued()).containsExactly(
-+                serializer.serialize(new Page(createLongsBlock(2, 4, 6))),
-+                serializer.serialize(new Page(createLongsBlock(1, 3, 5))));
-         outputBuffer.clear();
- 
-         PagePartitioner singlePartitionPartitioner = pagePartitioner(outputBuffer, BIGINT)
-@@ -713,6 +718,31 @@ public void testOutputBytesWhenReused()
-         assertThat(output).hasSize(1);
+ import java.util.ArrayList;
+ import java.util.List;
++import java.util.Optional;
+ import java.util.concurrent.ExecutorService;
+ import java.util.concurrent.Executors;
+ import java.util.concurrent.ScheduledExecutorService;
+@@ -62,7 +63,9 @@
+ import static io.trino.operator.TestingTaskBuffer.PAGE;
+ import static io.trino.spi.type.VarcharType.VARCHAR;
+ import static io.trino.testing.TestingTaskContext.createTaskContext;
++import static io.trino.testing.assertions.Assert.assertEventually;
+ import static java.util.Collections.nCopies;
++import static java.util.Objects.requireNonNull;
+ import static java.util.concurrent.Executors.newScheduledThreadPool;
+ import static org.assertj.core.api.Assertions.assertThat;
+ import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
+@@ -265,6 +268,32 @@ public void testFinish()
+         waitForFinished(operator);
      }
  
 +    @Test
-+    public void testPageBuildersAllocatedOnlyForUsedPartitions()
++    public void testMemoryReservationIncludesBufferedPages()
++            throws Exception
 +    {
-+        AggregatedMemoryContext memoryContext = newSimpleAggregatedMemoryContext();
-+        TestOutputBuffer outputBuffer = new TestOutputBuffer();
-+        OperatorContext operatorContext = operatorContext();
-+        long serializerBytes = PAGES_SERDE_FACTORY.createSerializer(Optional.empty()).getRetainedSizeInBytes();
-+        PositionsAppenderPageBuilder expectedBuilder = PositionsAppenderPageBuilder.withMaxPageSize(DEFAULT_MAX_PAGE_SIZE_IN_BYTES, ImmutableList.of(BIGINT), POSITIONS_APPENDER_FACTORY);
-+        try (PagePartitioner partitioner = pagePartitioner(outputBuffer, BIGINT).withMemoryContext(memoryContext).build()) {
-+            assertThat(memoryContext.getBytes()).isEqualTo(serializerBytes);
++        taskBuffers.invalidateAll();
 +
-+            // Both the row-wise and the columnar page go entirely to partition 1.
-+            for (Page page : ImmutableList.of(new Page(createLongsBlock(1)), new Page(createLongsBlock(3, 5, 7, 9)))) {
-+                partitioner.partitionPage(page, operatorContext);
-+                expectedBuilder.appendToOutputPartition(page);
-+                assertThat(memoryContext.getBytes()).isEqualTo(serializerBytes + expectedBuilder.getRetainedSizeInBytes());
-+            }
-+            partitioner.prepareForRelease(operatorContext);
-+            assertThat(memoryContext.getBytes()).isEqualTo(serializerBytes + expectedBuilder.getRetainedSizeInBytes());
-+        }
-+        assertThat(memoryContext.getBytes()).isZero();
-+        assertThat(outputBuffer.getEnqueued(0)).isEmpty();
-+        assertThat(readLongs(outputBuffer.getEnqueuedDeserialized(1), 0)).containsExactly(1L, 3L, 5L, 7L, 9L);
++        SourceOperator operator = createExchangeOperator();
++
++        operator.addSplit(newRemoteSplit(TASK_1_ID));
++        operator.noMoreSplits();
++        taskBuffers.getUnchecked(TASK_1_ID).addPages(2, true);
++        assertEventually(() -> assertThat(getExchangeClientStatus(operator).getBufferedPages()).isEqualTo(2));
++
++        assertThat(operator.getOutput()).isNotNull();
++        assertThat(operator.getOperatorContext().getOperatorStats().getUserMemoryReservation().toBytes())
++                .isEqualTo(getExchangeClientStatus(operator).getBufferedBytes() + SERDE_FACTORY.createDeserializer(Optional.empty()).getRetainedSizeInBytes());
++
++        waitForPages(operator, 1);
++        waitForFinished(operator);
 +    }
 +
-     @Test
-     public void testMemoryReleased()
++    private static DirectExchangeClientStatus getExchangeClientStatus(Operator operator)
++    {
++        return (DirectExchangeClientStatus) requireNonNull(operator.getOperatorContext().getOperatorStats().getInfo(), "operator info is null");
++    }
++
+     private SourceOperator createExchangeOperator()
      {
-@@ -1012,7 +1042,7 @@ public DriverContext buildDriverContext()
-     public static class TestOutputBuffer
-             implements OutputBuffer
-     {
--        private final Multimap<Integer, Slice> enqueued = ArrayListMultimap.create();
-+        private
+         ExchangeOperatorFactory operatorFactory = new ExchangeOperatorFactory(
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/operator/output/TestPagePartitionerPool.java` (modified, +27/-21)
+---
+
+### Incident Patch 2: `6eec1532` (2026-11-27)
+**Commit Message**: Create the row field builder list on first use
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/RowBlockBuilder.java` (modified, +5/-2)
 ```diff
-@@ -89,51 +89,55 @@ public void testBuffersReusedAcrossSplits()
-             throws Exception
-     {
-         Page split = new Page(createLongsBlock(1));
--        // one split fit in the buffer but 2 do not
--        DataSize maxPagePartitioningBufferSize = DataSize.ofBytes(split.getSizeInBytes() + 1);
-+        // A page can fit one split, but not two.
-+        DataSize maxPageSize = DataSize.ofBytes(split.getSizeInBytes() + 1);
+@@ -46,7 +46,8 @@ public class RowBlockBuilder
+     @Nullable
+     private long[] valueIsValid;
+     private final BlockBuilder[] fieldBlockBuilders;
+-    private final List<BlockBuilder> fieldBlockBuildersList;
++    @Nullable
++    private List<BlockBuilder> fieldBlockBuildersList;
  
-         OutputBufferMock outputBuffer = new OutputBufferMock();
-         AggregatedMemoryContext memoryContext = newSimpleAggregatedMemoryContext();
--        PartitionedOutputOperatorFactory factory = createFactory(maxPagePartitioningBufferSize, outputBuffer, memoryContext);
-+        PartitionedOutputOperatorFactory factory = createFactory(maxPageSize, outputBuffer, memoryContext);
+     private boolean currentEntryOpened;
+     private boolean hasNullRow;
+@@ -67,7 +68,6 @@ private RowBlockBuilder(@Nullable BlockBuilderStatus blockBuilderStatus, BlockBu
+         this.positionCapacity = positionCapacity;
+         this.valueIsValid = valueIsValid;
+         this.fieldBlockBuilders = requireNonNull(fieldBlockBuilders, "fieldBlockBuilders is null");
+-        this.fieldBlockBuildersList = List.of(fieldBlockBuilders);
+     }
  
-         assertThat(memoryContext.getBytes()).isEqualTo(0);
-         // first split, too small for a flush
--        long initialRetainedBytesOneOperator = processSplitsConcurrently(factory, memoryContext, split);
-+        long unusedPartitionerBytes = processSplitsConcurrently(factory, memoryContext, split);
-         assertThat(outputBuffer.totalEnqueuedPageCount()).isEqualTo(0);
--        assertThat(memoryContext.getBytes()).isGreaterThanOrEqualTo(initialRetainedBytesOneOperator + split.getSizeInBytes());
-+        long bufferedPartitionerBytes = memoryContext.getBytes();
+     private static BlockBuilder[] createFieldBlockBuilders(List<Type> fieldTypes, BlockBuilderStatus blockBuilderStatus, int expectedEntries)
+@@ -116,6 +116,9 @@ public <E extends Throwable> void buildEntry(RowValueBuilder<E> builder)
+             throw new IllegalStateException("Expected current entry to be closed but was opened");
+         }
  
-         // second split makes the split partitioner buffer full so the split is flushed
-         processSplitsConcurrently(factory, memoryContext, split);
-         assertThat(outputBuffer.totalEnqueuedPageCount()).isEqualTo(1);
--        assertThat(memoryContext.getBytes()).isEqualTo(initialRetainedBytesOneOperator);
--
--        // two splits are processed at once so the use different buffers and do not flush for single split per buffer
--        long initialRetainedBytesTwoOperators = processSplitsConcurrently(factory, memoryContext, split, split);
-+        // The flushed partitioner retains its page builder for reuse.
-+        long flushedPartitionerBytes = memoryContext.getBytes();
-+        assertThat(flushedPartitionerBytes).isGreaterThan(unusedPartitionerBytes);
-+        assertThat(bufferedPartitionerBytes).isGreaterThanOrEqualTo(flushedPartitionerBytes + split.getSizeInBytes());
++        if (fieldBlockBuildersList == null) {
++            fieldBlockBuildersList = List.of(fieldBlockBuilders);
++        }
+         currentEntryOpened = true;
+         builder.build(fieldBlockBuildersList);
+         entryAdded(false);
+```
+
+**File**: `core/trino-spi/src/test/java/io/trino/spi/block/TestRowBlockBuilder.java` (modified, +17/-0)
+```diff
+@@ -146,6 +146,23 @@ void buildEntry()
+         assertThatThrownBy(multipleEntryBuilder::build).isInstanceOf(IllegalStateException.class);
+     }
+ 
++    @Test
++    void testBuildEntryReusesImmutableFieldList()
++    {
++        RowBlockBuilder blockBuilder = new RowBlockBuilder(List.of(BIGINT, BOOLEAN), null, 2);
++        List<List<BlockBuilder>> fieldLists = new ArrayList<>();
++        for (int i = 0; i < 2; i++) {
++            blockBuilder.buildEntry(fields -> {
++                fieldLists.add(fields);
++                fields.forEach(BlockBuilder::appendNull);
++            });
++        }
 +
-+        // One partitioner is reused and one is new. Neither flushes after a single split.
-+        long retainedBeforeInput = processSplitsConcurrently(factory, memoryContext, split, split);
-+        assertThat(retainedBeforeInput).isEqualTo(flushedPartitionerBytes + unusedPartitionerBytes);
-         assertThat(outputBuffer.totalEnqueuedPageCount()).isEqualTo(1);
--        assertThat(memoryContext.getBytes()).isGreaterThanOrEqualTo(initialRetainedBytesTwoOperators + 2 * split.getSizeInBytes());
-+        assertThat(memoryContext.getBytes()).isGreaterThanOrEqualTo(2 * (flushedPartitionerBytes + split.getSizeInBytes()));
- 
-         // another pair of splits should flush both buffers
-         processSplitsConcurrently(factory, memoryContext, split, split);
-         assertThat(outputBuffer.totalEnqueuedPageCount()).isEqualTo(3);
--        assertThat(memoryContext.getBytes()).isEqualTo(initialRetainedBytesTwoOperators);
-+        assertThat(memoryContext.getBytes()).isEqualTo(2 * flushedPartitionerBytes);
- 
-         // max free buffers is set to 2 so 2 buffers are going to be retained but 2 will be flushed and released
-         processSplitsConcurrently(factory, memoryContext, split, split, split, split);
-         assertThat(outputBuffer.totalEnqueuedPageCount()).isEqualTo(5);
--        assertThat(memoryContext.getBytes()).isGreaterThanOrEqualTo(initialRetainedBytesTwoOperators + 2 * split.getSizeInBytes());
-+        assertThat(memoryContext.getBytes()).isGreaterThanOrEqualTo(2 * (flushedPartitionerBytes + split.getSizeInBytes()));
- 
-         // another pair of splits should flush remaining buffers
-         processSplitsConcurrently(factory, memoryContext, split, split);
-         assertThat(outputBuffer.totalEnqueuedPageCount()).isEqualTo(7);
--        assertThat(memoryContext.getBytes()).isEqualTo(initialRetainedBytesTwoOperators);
-+        assertThat(memoryContext.getBytes()).isEqualTo(2 * flushedPartitionerBytes);
- 
-         // noMoreOperators forces buffers to be flushed even though they are not full
-         processSplitsConcurrently(factory, memoryContext, split);
--        assertThat(memoryContext.getBytes()).isGreaterThanOrEqualTo(initialRetainedBytesTwoOperators + split.getSizeInBytes());
-+        assertThat(memoryContext.getBytes()).isGreaterThanOrEqualTo(2 * flushedPartitionerBytes + split.getSizeInBytes());
-         try (Operator operator = factory.createOperator(driverContext())) {
-             factory.noMoreOperators();
-             assertThat(outputBuffer.totalEnqueuedPageCount()).isEqualTo(8);
--            assertThat(memoryContext.getBytes()).isEqualTo(initialRetainedBytesOneOperator);
-+            assertThat(memoryContext.getBytes()).isEqualTo(f
++        List<BlockBuilder> fields = fieldLists.getFirst();
++        assertThat(fieldLists.getLast()).isSameAs(fields);
++        assertThatThrownBy(() -> fields.set(0, fields.get(1))).isInstanceOf(UnsupportedOperationException.class);
++    }
++
+     private static BlockBuilder blockBuilder()
+     {
+         return new RowBlockBuilder(ImmutableList.of(BIGINT), null, 10);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #32450** (2026-11-28): Size exchange serde buffers to the page (@raunaqmorarka)
 - **PR #32444** (closed): Avoid per-field allocations in VARIANT to ROW cast (@wendigo)
+- **PR #32439** (2026-11-28): Create the row field builder list on first use (@p3tr0sz)
 - **PR #32436** (2026-11-27): Create partition page builders on first use (@p3tr0sz)
 - **PR #32434** (2026-11-27): Avoid persisting empty schema for empty MongoDB collection (@ebyhr)
 - **PR #32432** (2026-11-27): Bump com.nimbusds:oauth2-oidc-sdk from 11.38.2 to 11.39 (@dependabot[bot])
-- **PR #32421** (2026-11-27): Respect session time zone in Delta time travel (@chenjian2664)
-- **PR #32420** (closed): Add product tests for Hive tables on ViewFS mount links (@marcinsbd)
 
 ---
 
@@ -2156,63 +2061,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Create partition page builders on first use
+## X. Track exchange deserializer memory separately
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/operator/output/PagePartitioner.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/operator/ExchangeOperator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d1c3146`: Create partition page builders on first use. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `56fae0f4`: Track exchange deserializer memory separately. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/output/PagePartitioner.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/ExchangeOperator.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import com.google.common.collect.ImmutableList;
-import static java.lang.Math.clamp;
-    private final List<Type> sourceTypes;
-    private final PositionsAppenderFactory positionsAppenderFactory;
-    private final int maxPageSizeInBytes;
-    // A partition has no page builder until it receives its first row.
-        this.sourceTypes = ImmutableList.copyOf(requireNonNull(sourceTypes, "sourceTypes is null"));
-        this.positionsAppenderFactory = requireNonNull(positionsAppenderFactory, "positionsAppenderFactory is null");
-        this.maxPageSizeInBytes = clamp(maxMemory.toBytes() / partitionCount, 1, DEFAULT_MAX_PAGE_SIZE_IN_BYTES);
-    private PositionsAppenderPageBuilder getOrCreatePageBuilder(int partition)
-    {
-        PositionsAppenderPageBuilder pageBuilder = positionsAppenders[partition];
-        if (pageBuilder == null) {
-            pageBuilder = PositionsAppenderPageBuilder.withMaxPageSize(maxPageSizeInBytes, sourceTypes, positionsAppenderFactory);
-            positionsAppenders[partition] = pageBuilder;
-        }
-        return pageBuilder;
-    }
-
-            getOrCreatePageBuilder(0).appendToOutputPartition(page);
-            if (positionsAppender == null) {
-         
+import io.trino.memory.context.LocalMemoryContext;
+    private final LocalMemoryContext deserializerMemoryContext;
+        this.deserializerMemoryContext = operatorContext.newLocalUserMemoryContext(ExchangeOperator.class.getSimpleName());
+            deserializerMemoryContext.setBytes(deserializer.getRetainedSizeInBytes());
+        deserializerMemoryContext.close();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import static java.lang.Math.max;
-import static java.lang.Math.toIntExact;
-        requireNonNull(positionsAppenderFactory, "positionsAppenderFactory is null");
-        int pageSize = toIntExact(min(DEFAULT_MAX_PAGE_SIZE_IN_BYTES, maxMemory.toBytes() / partitionCount));
-        pageSize = max(1, pageSize);
-
-        for (int i = 0; i < partitionCount; i++) {
-            positionsAppenders[i] = PositionsAppenderPageBuilder.withMaxPageSize(pageSize, requireNonNull(sourceTypes, "sourceTypes is null"), positionsAppenderFactory);
-        }
-            positionsAppenders[0].appendToOutputPartition(page);
-            for (PositionsAppenderPageBuilder pageBuilder : positionsAppenders) {
-                pageBuilder.appendToOutputPartiti
+            operatorContext.localUserMemoryContext().setBytes(deserializer.getRetainedSizeInBytes());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d1c3146` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `56fae0f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
