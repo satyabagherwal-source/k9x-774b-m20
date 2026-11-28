@@ -4,22 +4,22 @@
 {
   "source_repository": "kirillzyusko/react-native-keyboard-controller",
   "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-  "source_version": "3edb89b3",
+  "source_version": "0aefc8eb",
   "license": "MIT",
-  "timestamp": "2026-11-26T13:17:57.898Z",
+  "timestamp": "2026-11-28T19:36:03.223Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) (Revision: `3edb89b3`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T13:17:57.898Z`  
+> **Provenance**: Harvested from [kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) (Revision: `0aefc8eb`).  
+> **License**: MIT | **Timestamp**: `2026-11-28T19:36:03.223Z`  
 > **Learning ID**: `learn-github-kirillzyusko-react-native-keyboard-controller`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kirillzyusko/react-native-keyboard-controller` (Commit: `3edb89b3`)
+- **Target Repository**: `kirillzyusko/react-native-keyboard-controller` (Commit: `0aefc8eb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T13:17:56.773Z  
+> **Harvest Timestamp**: 2026-11-28T19:36:01.650Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ⌨️ Keyboard manager which works in identical way on both iOS and Android
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3765 stars
+- **Stars / Engagement**: 3766 stars
 
 ---
 
@@ -343,11 +343,11 @@ class KeyboardBackgroundViewComponentDescriptor final
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1803** (2026-11-26): **fix: emit keyboard will events when syncing position on Android**
-  *Symptoms*: ## 📜 Description  Emit the matching `keyboardWillShow` or `keyboardWillHide` when Android synchronizes the keyboard position. Public listeners receive a `will` and a `did` event even when the keyboard moves without an animation.  ## 💡 Motivation and Context  Closes #1698. Thanks to @Nezz for the [runnable reproduction](https://github.com/Nezz/expo-repro/tree/e299109d8b565d6d2dc6f71fdb5041429ac0bdbd).  Focus the text field, rotate to landscape, then return to portrait with the keyboard open. On a Pixel 8 running Android 16, the last two public events were `keyboardDidHide(0)` and `keyboardDidShow(336)`. Both `useKeyboardState` and `KeyboardController` still reported a closed keyboard at 0 dp.  Android delivered the new IME insets without the usual animation callbacks. `syncKeyboardPosition()` already had the final height and a duration of 0 ms. It now emits the public `will` and `did` together, then dispatches `Start → Move → End` to movement handlers. This keeps `did` in its original position relative to the movement events. On the same Pixel, the final `keyboardWillShow` and `keyboardDidShow` both carried 336 dp and a duration of 0 ms. The existing JS subscriptions reported the correct visibility and height. The iOS rotation we checked also delivered both halves of each hide and show.  The JS change proposed in #1698 recovers the built-in state but leaves other `keyboardWillShow` subscribers without a notification. Fixing the emitter covers those subscribers too. This also
+- **Issue #1812** (2026-11-28): **fix: report the current selection to a late attached focused input handler**
+  *Symptoms*: ## 📜 Description  `useFocusedInputHandler` now reports the current selection of the focused input to a handler that was attached after the selection event had been dispatched. `KeyboardAwareScrollView` gets the selection of an `autoFocus` input that is mounted together with it and scrolls to it.  ## 💡 Motivation and Context  Fixes https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1794  ### The bug  Replace `FabricExample/src/App.tsx` with the screen below and press **Open**: it mounts a `KeyboardAwareScrollView` with an empty `autoFocus` number-pad input at the bottom.  - **Expected:** the input is scrolled above the keyboard. - **Actual (Android):** the keyboard opens and the input stays under it. Hiding the keyboard and tapping the input again doesn't help, the view scrolls only after typing.  <details> <summary>Form with an <code>autoFocus</code> input</summary>  ```tsx import React, { useState } from "react"; import { Button, Dimensions, StyleSheet, TextInput, View } from "react-native"; import {   KeyboardAwareScrollView,   KeyboardController,   KeyboardProvider, } from "react-native-keyboard-controller";  function Form() {   return (     <KeyboardAwareScrollView bottomOffset={20} style={styles.flex}>       <View style={styles.spacer} />       <TextInput         autoFocus         keyboardType="number-pad"         placeholder="Amount"         style={styles.input}       />     </KeyboardAwareScrollView>   ); }  export default function App() {   cons
 
-- **Issue #1802** (2026-11-25): **fix: sync in `useKeyboardHandler`**
-  *Symptoms*: ## 📜 Description  Added an `onSync` callback to `useKeyboardHandler`. It reports the current state of the keyboard right after the handler starts listening, and `KeyboardAvoidingView` now takes its initial state from it, so the view no longer keeps keyboard padding (or ignores an opened keyboard) when the keyboard moves while the view is being mounted.  ## 💡 Motivation and Context  ### The bug  Steps from https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1800: screen A has a focused `TextInput` (the keyboard is open), a button closes the keyboard and navigates to screen B, which has `<KeyboardAvoidingView behavior="padding">` and no inputs.  - **Expected:** B takes the full height when the keyboard is closed. - **Actual (sometimes):** B keeps `paddingBottom` equal to the keyboard height although the keyboard is gone, until B is unmounted.  https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1685 describes the mirrored case: a view mounted together with an `autoFocus` input ends up "closed" while the keyboard is open.  ### Why it happens  Keyboard events (`onStart`/`onMove`/`onEnd`) describe only **changes**. A component that is mounted later also needs the state that the keyboard already has, so `KeyboardAvoidingView` copied `height`/`progress` from the context in a layout effect.  The copy is made on the JS thread, and Reanimated applies it on the UI thread only when the current JS task is over. The event handler is attached on the U
+- **Issue #1809** (2026-11-27): **fix: detect `KeyboardToolbar.Group` without reflection on iOS**
+  *Symptoms*: ## 📜 Description  Detect `KeyboardToolbarGroupView` on iOS with a class check instead of `String(describing: type(of: view))`. Focusing a `TextInput` no longer runs reflection for every view of the screen.  ## 💡 Motivation and Context  Related to https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1807. This PR removes the per-view reflection from the issue description; the first responder lookups from its comments are not touched.  On every focus `FocusedInputObserver.onFocus()` calls `ViewHierarchyNavigator.getAllInputFields(root:)` to get `current` and `count` for the `focusDidSet` event. If the input is not inside `KeyboardToolbar.Group`, the root is the view of the top view controller, so the walk visits every view of the screen and calls `isGroupView(_:)` for each of them. `isGroupView(_:)` compared `String(describing: type(of: view))` with the class name: for every view it creates a `Mirror`, runs several dynamic casts and allocates a string. With a large hierarchy this is the main cost of the focus handler, and on older iPads it is reported as a main-thread hang at the moment an input gets focus.  `KeyboardToolbarGroupView` is an Objective-C class, so now it is resolved once with `NSClassFromString`, and each view is checked with `isKind(of:)`.  A direct `view is KeyboardToolbarGroupView` is not possible: on Fabric the class inherits from `RCTViewComponentView`, and its header includes C++ headers that can't be exposed to Swift. So the class is s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -364,302 +364,441 @@ class KeyboardBackgroundViewComponentDescriptor final
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a74b5aac` (2026-11-25)
-**Commit Message**: fix: sync in `useKeyboardHandler` (#1802)
+### Incident Patch 1: `bfe1effa` (2026-11-27)
+**Commit Message**: fix: stop tracking a blurred input synchronously on iOS (#1808)
 
 ## 📜 Description
 
-Added an `onSync` callback to `useKeyboardHandler`. It reports the
-current state of the keyboard right after the handler starts listening,
-and `KeyboardAvoidingView` now takes its initial state from it, so the
-view no longer keeps keyboard padding (or ignores an opened keyboard)
-when the keyboard moves while the view is being mounted.
+Stop tracking the focused input on iOS right in the blur notification
+and not one main queue turn later, so an input that is unmounted while
+focused has its original delegate back before Fabric gives its native
+view to another component. This removes the stack overflow with
+`react-native-advanced-input-mask` reported in #1743.
 
 ## 💡 Motivation and Context
 
-### The bug
+Supersedes #1743. The crash, the flow that triggers it and its cause
+were described there. This PR fixes the same problem and keeps
+`useFocusedInputHandler` working when the same native input is focused
+again right after the blur, which the change from #1743 breaks (compared
+below).
 
-Steps from
-https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1800:
-screen A has a focused `TextInput` (the keyboard is open), a button
-closes the keyboard and navigates to screen B, which has
-`<KeyboardAvoidingView behavior="padding">` and no inputs.
+Replace `FabricExample/src/App.tsx` with the screen below
+(`react-native-advanced-input-mask` is already a dependency of the
+example). It is the "phone → code" flow from #1743.
 
-- **Expected:** B takes the full height when the keyboard is closed.
-- **Actual (sometimes):** B keeps `paddingBottom` equal to the keyboard
-height although the keyboard is gone, until B is unmounted.
+<details>
+<summary>Phone → code screen</summary>
 
+```tsx
+import React, { useState } from "react";
+import { Button, StyleSheet, Text, TextInput, View } from "react-native";
+import { MaskedTextInput } from "react-native-advanced-input-mask";
+import {
+  KeyboardProvider,
+  useFocusedInputHandler
 
-https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1685
-describes the mirrored case: a view mounted together with an `autoFocus`
-input ends up "closed" while the keyboard is open.
-
-### Why it happens
-
-Keyboard events (`onStart`/`onMove`/`onEnd`) describe only *
-
-**File**: `docs/docs/api/hooks/keyboard/use-keyboard-handler/index.mdx` (modified, +24/-1)
+**File**: `ios/observers/FocusedInputObserver.swift` (modified, +8/-2)
 ```diff
-@@ -3,6 +3,7 @@ keywords:
-   [
-     react-native-keyboard-controller,
-     useKeyboardHandler,
-+    onSync,
-     onStart,
-     onMove,
-     onInteractive,
-@@ -25,6 +26,9 @@ import CodeBlock from "@theme/CodeBlock";
- ```tsx
- useKeyboardHandler(
-   {
-+    onSync: (e) => {
-+      "worklet";
-+    },
-     onStart: (e) => {
-       "worklet";
-     },
-@@ -44,7 +48,7 @@ useKeyboardHandler(
+@@ -134,6 +134,9 @@ public class FocusedInputObserver: NSObject {
+   }
  
- :::caution Worklet directives
+   @objc func didReceiveBlur(_: Notification) {
++    // the input can be unmounted and recycled for another component before the block below runs,
++    // and by that time it must have its original delegate back
++    stopTrackingInput()
+     // blur gets triggered on endEditing, so we check if no upcoming
+     // didReceiveFocus events are coming to exclude `noFocusedInput`
+     // event when user switches between inputs
+@@ -172,11 +175,14 @@ public class FocusedInputObserver: NSObject {
+   }
  
--Don't forget to add `worklet` directive to all `onStart`/`onMove`/`onInteractive`/`onEnd` handlers. Otherwise your code will throw exception.
-+Don't forget to add `worklet` directive to all `onSync`/`onStart`/`onMove`/`onInteractive`/`onEnd` handlers. Otherwise your code will throw exception.
- 
- These handlers are not workletized by default, since it's not a part of `reanimated` package.
- 
-@@ -69,6 +73,25 @@ Since `onMove` handler on iOS is based on `CADisplayLink` usage - you may need t
- 
- ### Handlers
- 
-+#### `onSync`
+   func onBlur() {
++    lastSelectionEventDispatched = noFocusedInputSelectionEvent
++    dispatchLayoutEventToJS(data: noFocusedInputEvent)
++  }
 +
-+This function is called after the handler gets attached: when a component is mounted and when a frozen screen becomes active again. The event contains **current** state of the keyboard: `height` and `progress` that the keyboard has at this moment, `target` of the currently focused `TextInput` (`-1` if there is no focused input) and `duration` equal to `0`.
-+
-+Events dispatched while the handler was not attached are not delivered to it. Use `onSync` to initialize values that other handlers update, i. e. when a component is mounted while the keyboard is already visible:
-+
-+```ts
-+useKeyboardHandler(
-+  {
-+    onSync: (e) => {
-+      "worklet";
-+      progress.value = e.progress;
-+      height.value = e.height;
-+    },
-+  },
-+  [],
-+);
-+```
-+
- #### `onStart`
++  private func stopTrackingInput() {
+     removeObservers(newResponder: nil)
+     currentInput = nil
+     currentResponder = nil
+-    lastSelectionEventDispatched = noFocusedInputSelectionEvent
+-    dispatchLayoutEventToJS(data: noFocusedInputEvent)
+   }
  
- export const onStartCode = (
-```
-
-**File**: `src/components/KeyboardAvoidingView/hooks.ts` (modified, +21/-22)
-```diff
-@@ -1,33 +1,27 @@
--import { useLayoutEffect } from "react";
- import { Platform } from "react-native";
- import { useSharedValue } from "react-native-reanimated";
- 
--import { useKeyboardContext } from "../../context";
- import { useKeyboardHandler } from "../../hooks";
- 
- const OS = Platform.OS;
- 
- export const useKeyboardAnimation = () => {
--  const { reanimated } = useKeyboardContext();
--
-   const heightWhenOpened = useSharedValue(0);
-   const height = useSharedValue(0);
-   const progress = useSharedValue(0);
-   const isClosed = useSharedValue(true);
- 
--  useLayoutEffect(() => {
--    const initialHeight = -reanimated.height.value;
--    const initialProgress = reanimated.progress.value;
--
--    // eslint-disable-next-line react-compiler/react-compiler
--    heightWhenOpened.value = initialHeight;
--    height.value = initialHeight;
--    progress.value = initialProgress;
--    isClosed.value = initialProgress === 0;
--  }, []);
--
-   useKeyboardHandler(
-     {
-+      onSync: (e) => {
-+        "worklet";
-+
-+        // eslint-disable-next-line react-compiler/react-compiler
-+        heightWhenOpened.value = e.height;
-+        height.value = e.height;
-+        progress.value = e.progress;
-+        isClosed.value = e.progress === 0;
-+      },
-       onStart: (e) => {
-         "worklet";
- 
-@@ -53,6 +47,11 @@ export const useKeyboardAnimation = () => {
- 
-         isClosed.value = e.height === 0;
- 
-+        // `onStart` is not received if the view was mounted during keyboard appearance
-+        if (e.height > 0) {
-+          heightWhenOpened.value = e.height;
-+        }
-+
-         height.value = e.height;
-         progress.value = e.progress;
-       },
-@@ -63,18 +62,18 @@ export const useKeyboardAnimation = () => {
-   return { height, progress, heightWhenOpened, isClosed };
- };
- export const useTranslateAnimation = () => {
--  const { reanimated } = useKeyboardContext();
--
-   const padding = useSharedValue(0);
-   const translate = useSharedValue(0);
- 
--  useLayoutEffect(() => {
--    // eslint-disable-next-line react-compiler/react-compiler
--    padding.value = reanimated.progress.value;
--  }, []);
--
-   useKeyboardHandler(
-     {
-+      onSync: (e) => {
-+        "worklet";
-+
-+        // eslint-disable-next-line react-compiler/react-compiler
-+        padding.value = e.progress;
-+        translate.value = e.progress;
-+      },
-       onStart: (e) => {
-         "worklet";
- 
-```
-
-**File**: `src/hooks/index.ts` (modified, +23/-1)
-```diff
-@@ -1,5 +1,5 @@
- import { useEffect, useLayoutEffect } from "react";
--import { useEvent } from "react-native-reanimated";
-+import { runOnUI, useEvent } from "react-native-reanimated";
- 
- import { AndroidSoftInputModes } from "../constants";
- import { useKeyboardContext } from "../context";
-@@ -154,6 +154,28 @@ export function useGenericKeyboardHandler(
- 
-     return () => cleanup();
-   }, deps);
-+
-+  // events dispatched while the handler was not attached (before the mount or while the screen
-+  // was frozen) are not delivered to it, so the state that the keyboard has now is reported
-+  // separately. Changed `deps` don't make the handler miss events, hence a separate effect
-+  useLayoutEffect(() => {
-+    const { onSync } = handler;
-+    const { layout } = context;
-+    const { height, progress } = context.reanimated;
-+
-+    if (onSync) {
-+      runOnUI(() => {
-+        "worklet";
-+
-+        onSync({
-+          height: Math.abs(height.value),
-+          progress: progress.value,
-+          duration: 0,
-+          target: layout.value?.target ?? -1,
-+        });
-+      })();
-+    }
-+  }, []);
- }
- 
- /**
-```
-
-**File**: `src/types/hooks.ts` (modified, +17/-0)
-```diff
-@@ -160,6 +160,23 @@ export type FocusedInputSelectionHandlerHook<TContext, Event> = (
- // package types
- export type Handlers<T> = Record<string, T | undefined>;
- export type KeyboardHandler = Partial<{
-+  /**
-+   * A callback that gets invoked after the handler is attached: when a component is mounted
-+   * and when a frozen screen becomes active again. The event contains CURRENT state of the
-+   * keyboard, tag of the currently focused input and `duration` equal to `0`. Events dispatched
-+   * while the handler was not attached are not delivered, so use it for initializing values
-+   * that other callbacks update.
-+   *
-+   * @example
-+   * ```ts
-+   * onSync: (e) => {
-+   *   "worklet";
-+   *
-+   *   const isKeyboardShown = e.progress === 1;
-+   * }
-+   * ```
-+   */
-+  onSync: (e: NativeEvent) => void;
-   /**
-    * A callback that gets invoked when keyboard starts its movement.
-    * The event contains DESTINATION values.
+   @objc public func syncUpLayout() {
 ```
 
 ---
 
-### Incident Patch 2: `3edb89b3` (2026-11-26)
-**Commit Message**: fix: emit keyboard will events when syncing position on Android (#1803)
+### Incident Patch 2: `0aefc8eb` (2026-11-28)
+**Commit Message**: fix: report the current selection to a late attached focused input handler (#1812)
 
 ## 📜 Description
 
-Emit the matching `keyboardWillShow` or `keyboardWillHide` when Android
-synchronizes the keyboard position. Public listeners receive a `will`
-and a `did` event even when the keyboard moves without an animation.
+`useFocusedInputHandler` now reports the current selection of the
+focused input to a handler that was attached after the selection event
+had been dispatched. `KeyboardAwareScrollView` gets the selection of an
+`autoFocus` input that is mounted together with it and scrolls to it.
 
 ## 💡 Motivation and Context
 
-Closes #1698. Thanks to @Nezz for the [runnable
-reproduction](https://github.com/Nezz/expo-repro/tree/e299109d8b565d6d2dc6f71fdb5041429ac0bdbd).
+Fixes
+https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1794
 
-Focus the text field, rotate to landscape, then return to portrait with
-the keyboard open. On a Pixel 8 running Android 16, the last two public
-events were `keyboardDidHide(0)` and `keyboardDidShow(336)`. Both
-`useKeyboardState` and `KeyboardController` still reported a closed
-keyboard at 0 dp.
+### The bug
 
-Android delivered the new IME insets without the usual animation
-callbacks. `syncKeyboardPosition()` already had the final height and a
-duration of 0 ms. It now emits the public `will` and `did` together,
-then dispatches `Start → Move → End` to movement handlers. This keeps
-`did` in its original position relative to the movement events. On the
-same Pixel, the final `keyboardWillShow` and `keyboardDidShow` both
-carried 3
+Replace `FabricExample/src/App.tsx` with the screen below and press
+**Open**: it mounts a `KeyboardAwareScrollView` with an empty
+`autoFocus` number-pad input at the bottom.
 
-**File**: `android/src/main/java/com/reactnativekeyboardcontroller/listeners/KeyboardAnimationCallback.kt` (modified, +4/-0)
+- **Expected:** the input is scrolled above the keyboard.
+- **Actual (Android):** the keyboard opens and the input stays under it.
+Hiding the keyboard and tapping the input again doesn't help, the view
+scrolls only after typing.
+
+<details>
+<summary>Form with an <code>autoFocus</code> input</summary>
+
+```tsx
+import React, { useState } from "react";
+import { Button, Dimensions, StyleSheet, TextInput, View } from "react-native";
+import {
+  KeyboardAwareScrollView,
+  KeyboardController,
+  KeyboardProvider,
+} from 
+
+**File**: `docs/docs/api/hooks/input/use-focused-input-handler.mdx` (modified, +1/-1)
 ```diff
-@@ -389,6 +389,10 @@ class KeyboardAnimationCallback(
-     duration = 0
-     pendingStartEvent = null
+@@ -59,7 +59,7 @@ This handler can be handy when you need to have an access to what user typed on
  
-+    context.emitEvent(
-+      "KeyboardController::" + if (!isKeyboardVisible) "keyboardWillHide" else "keyboardWillShow",
-+      getEventParams(keyboardHeight),
-+    )
-     context.emitEvent(
-       "KeyboardController::" + if (!isKeyboardVisible) "keyboardDidHide" else "keyboardDidShow",
-       getEventParams(keyboardHeight),
+ ### `onSelectionChange`
+ 
+-Fires an event whenever user selects text in focused `TextInput`. Event has following structure:
++Fires an event whenever user selects text in focused `TextInput`. If an input is focused when the handler gets attached, the handler is called with the **current** selection of that input. Event has following structure:
+ 
+ ```ts
+ type FocusedInputSelectionChangedEvent = {
+```
+
+**File**: `src/animated.tsx` (modified, +18/-0)
+```diff
+@@ -24,11 +24,13 @@ import { KeyboardController } from "./module";
+ import {
+   useAnimatedKeyboardHandler,
+   useFocusedInputLayoutHandler,
++  useFocusedInputSelectionHandler,
+ } from "./reanimated";
+ 
+ import type { KeyboardAnimationContext } from "./context";
+ import type {
+   FocusedInputLayoutChangedEvent,
++  FocusedInputSelectionChangedEvent,
+   KeyboardControllerProps,
+   KeyboardProviderProps,
+   NativeEvent,
+@@ -94,6 +96,9 @@ export const KeyboardProvider = (props: KeyboardProviderProps) => {
+   const progressSV = useSharedValue(0);
+   const heightSV = useSharedValue(0);
+   const layout = useSharedValue<FocusedInputLayoutChangedEvent | null>(null);
++  const selection = useSharedValue<FocusedInputSelectionChangedEvent | null>(
++    null,
++  );
+   const setKeyboardHandlers = useEventHandlerRegistration(viewRef);
+   const setInputHandlers = useEventHandlerRegistration(viewRef);
+   const update = useCallback(async () => {
+@@ -118,6 +123,7 @@ export const KeyboardProvider = (props: KeyboardProviderProps) => {
+       animated: { progress: progress, height: Animated.multiply(height, -1) },
+       reanimated: { progress: progressSV, height: heightSV },
+       layout,
++      selection,
+       update,
+       setKeyboardHandlers,
+       setInputHandlers,
+@@ -192,11 +198,22 @@ export const KeyboardProvider = (props: KeyboardProviderProps) => {
+           layout.value = e;
+         } else {
+           layout.value = null;
++          selection.value = null;
+         }
+       },
+     },
+     [],
+   );
++  const inputSelectionHandler = useFocusedInputSelectionHandler(
++    {
++      onFocusedInputSelectionChanged: (e) => {
++        "worklet";
++
++        selection.value = e;
++      },
++    },
++    [],
++  );
+ 
+   useEffect(() => {
+     if (preload) {
+@@ -228,6 +245,7 @@ export const KeyboardProvider = (props: KeyboardProviderProps) => {
+         onKeyboardMoveInteractive={onKeyboardMove}
+         onKeyboardMoveEnd={OS === "android" ? onKeyboardMove : undefined}
+         onFocusedInputLayoutChangedReanimated={inputLayoutHandler}
++        onFocusedInputSelectionChangedReanimated={inputSelectionHandler}
+       >
+         {children}
+       </KeyboardControllerViewAnimated>
+```
+
+**File**: `src/context.ts` (modified, +9/-1)
+```diff
+@@ -1,7 +1,10 @@
+ import { createContext, useContext } from "react";
+ import { Animated } from "react-native";
+ 
+-import type { FocusedInputLayoutChangedEvent } from "./types";
++import type {
++  FocusedInputLayoutChangedEvent,
++  FocusedInputSelectionChangedEvent,
++} from "./types";
+ import type React from "react";
+ import type {
+   EventHandlerProcessed,
+@@ -35,6 +38,8 @@ export type KeyboardAnimationContext = {
+   reanimated: ReanimatedContext;
+   /** Layout of the focused `TextInput` represented as `SharedValue`. */
+   layout: SharedValue<FocusedInputLayoutChangedEvent | null>;
++  /** Selection of the focused `TextInput` represented as `SharedValue`. */
++  selection: SharedValue<FocusedInputSelectionChangedEvent | null>;
+   /** Method for updating info about focused input layout. */
+   update: () => Promise<void>;
+   /** Method for setting workletized keyboard handlers. */
+@@ -62,6 +67,8 @@ const DEFAULT_SHARED_VALUE = withSharedValue(0);
+ const DEFAULT_LAYOUT = withSharedValue<FocusedInputLayoutChangedEvent | null>(
+   null,
+ );
++const DEFAULT_SELECTION =
++  withSharedValue<FocusedInputSelectionChangedEvent | null>(null);
+ const defaultContext: KeyboardAnimationContext = {
+   enabled: true,
+   animated: {
+@@ -73,6 +80,7 @@ const defaultContext: KeyboardAnimationContext = {
+     height: DEFAULT_SHARED_VALUE,
+   },
+   layout: DEFAULT_LAYOUT,
++  selection: DEFAULT_SELECTION,
+   update: Promise.resolve,
+   setKeyboardHandlers: NESTED_NOOP,
+   setInputHandlers: NESTED_NOOP,
+```
+
+**File**: `src/hooks/index.ts` (modified, +25/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import { useEffect, useLayoutEffect } from "react";
+-import { runOnUI, useEvent } from "react-native-reanimated";
++import { runOnUI, useEvent, useSharedValue } from "react-native-reanimated";
+ 
+ import { AndroidSoftInputModes } from "../constants";
+ import { useKeyboardContext } from "../context";
+@@ -287,6 +287,7 @@ export function useFocusedInputHandler(
+   deps?: unknown[],
+ ) {
+   const context = useKeyboardContext();
++  const isSelectionReceived = useSharedValue(false);
+ 
+   const { doDependenciesDiffer } = useHandler<never, never>(handler, deps);
+ 
+@@ -301,6 +302,8 @@ export function useFocusedInputHandler(
+       }
+ 
+       if (event.eventName.endsWith("onFocusedInputSelectionChanged")) {
++        // eslint-disable-next-line react-compiler/react-compiler
++        isSelectionReceived.value = true;
+         handler.onSelectionChange?.(event as FocusedInputSelectionChangedEvent);
+       }
+     },
+@@ -313,6 +316,27 @@ export function useFocusedInputHandler(
+ 
+     return () => cleanup();
+   }, deps);
++
++  // a selection event dispatched before the handler was attached is not delivered to it,
++  // so the selection that the focused input has now is reported separately
++  useLayoutEffect(() => {
++    const { onSelectionChange } = handler;
++    const { selection } = context;
++
++    if (onSelectionChange) {
++      runOnUI(() => {
++        "worklet";
++
++        if (selection.value && !isSelectionReceived.value) {
++          onSelectionChange(selection.value);
++        }
++      })();
++    }
++
++    return () => {
++      isSelectionReceived.value = false;
++    };
++  }, []);
+ }
+ 
+ export * from "./useWindowDimensions";
+```
+
+**File**: `src/reanimated.native.ts` (modified, +25/-0)
+```diff
+@@ -11,6 +11,8 @@ import type {
+   EventWithName,
+   FocusedInputLayoutChangedEvent,
+   FocusedInputLayoutHandlerHook,
++  FocusedInputSelectionChangedEvent,
++  FocusedInputSelectionHandlerHook,
+   KeyboardHandlerHook,
+   NativeEvent,
+ } from "./types";
+@@ -105,3 +107,26 @@ export const useFocusedInputLayoutHandler: FocusedInputLayoutHandlerHook<
+     doDependenciesDiffer,
+   );
+ };
++
++export const useFocusedInputSelectionHandler: FocusedInputSelectionHandlerHook<
++  EventContext,
++  EventWithName<FocusedInputSelectionChangedEvent>
++> = (handlers, dependencies) => {
++  const { context, doDependenciesDiffer } = useHandler(handlers, dependencies);
++
++  return useEvent(
++    (event) => {
++      "worklet";
++      const { onFocusedInputSelectionChanged } = handlers;
++
++      if (
++        onFocusedInputSelectionChanged &&
++        event.eventName.endsWith("onFocusedInputSelectionChanged")
++      ) {
++        onFocusedInputSelectionChanged(event, context);
++      }
++    },
++    ["onFocusedInputSelectionChanged"],
++    doDependenciesDiffer,
++  );
++};
+```
+
+**File**: `src/reanimated.ts` (modified, +6/-0)
+```diff
+@@ -2,6 +2,8 @@ import type {
+   EventWithName,
+   FocusedInputLayoutChangedEvent,
+   FocusedInputLayoutHandlerHook,
++  FocusedInputSelectionChangedEvent,
++  FocusedInputSelectionHandlerHook,
+   KeyboardHandlerHook,
+   NativeEvent,
+ } from "./types";
+@@ -24,3 +26,7 @@ export const useFocusedInputLayoutHandler: FocusedInputLayoutHandlerHook<
+   Record<string, unknown>,
+   EventWithName<FocusedInputLayoutChangedEvent>
+ > = NOOP;
++export const useFocusedInputSelectionHandler: FocusedInputSelectionHandlerHook<
++  Record<string, unknown>,
++  EventWithName<FocusedInputSelectionChangedEvent>
++> = NOOP;
+```
+
+**File**: `src/types/hooks.ts` (modified, +4/-1)
+```diff
+@@ -233,7 +233,10 @@ export type KeyboardHandlers = Handlers<KeyboardHandler>;
+ export type FocusedInputHandler = Partial<{
+   /** A callback that gets invoked every time when the text changes in focused input. */
+   onChangeText: (e: FocusedInputTextChangedEvent) => void;
+-  /** A callback that gets invoked every time when the selection (cursor) coordinates change in focused input. */
++  /**
++   * A callback that gets invoked every time when the selection (cursor) coordinates change in focused input.
++   * If an input is focused when the handler is attached, it gets invoked with the CURRENT selection of that input.
++   */
+   onSelectionChange: (e: FocusedInputSelectionChangedEvent) => void;
+ }>;
+ export type FocusedInputHandlers = Handlers<FocusedInputHandler>;
+```
+
+---
+
+### Incident Patch 3: `5c1377be` (2026-11-27)
+**Commit Message**: fix: detect `KeyboardToolbar.Group` without reflection on iOS (#1809)
+
+## 📜 Description
+
+Detect `KeyboardToolbarGroupView` on iOS with a class check instead of
+`String(describing: type(of: view))`. Focusing a `TextInput` no longer
+runs reflection for every view of the screen.
+
+## 💡 Motivation and Context
+
+Related to
+https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1807.
+This PR removes the per-view reflection from the issue description; the
+first responder lookups from its comments are not touched.
+
+On every focus `FocusedInputObserver.onFocus()` calls
+`ViewHierarchyNavigator.getAllInputFields(root:)` to get `current` and
+`count` for the `focusDidSet` event. If the input is not inside
+`KeyboardToolbar.Group`, the root is the view of the top view
+controller, so the walk visits every view of the screen and calls
+`isGroupView(_:)` for each of them. `isGroupView(_:)` compared
+`String(describing: type(of: view))` with the class name: for every view
+it creates a `Mirror`, runs several dynamic casts and allocates a
+string. With a large hierarchy this is the main cost of the focus
+handler, and on older iPads it is reported as a main-thread hang at the
+moment an inp
+
+**File**: `ios/KeyboardControllerNative/KeyboardControllerNativeTests/KeyboardToolbarGroupTests.swift` (modified, +2/-1)
+```diff
+@@ -8,7 +8,8 @@
+ @testable import KeyboardControllerNative
+ import XCTest
+ 
+-/// A mock group view whose type name matches what ViewHierarchyNavigator checks.
++/// A mock group view registered under the class name that ViewHierarchyNavigator looks up.
++@objc(KeyboardToolbarGroupView)
+ class KeyboardToolbarGroupView: UIView {}
+ 
+ final class KeyboardToolbarGroupTests: XCTestCase {
+```
+
+**File**: `ios/traversal/ViewHierarchyNavigator.swift` (modified, +4/-2)
+```diff
+@@ -11,7 +11,7 @@ import UIKit
+ 
+ @objc(ViewHierarchyNavigator)
+ public class ViewHierarchyNavigator: NSObject {
+-  private static let groupViewTypeName = "KeyboardToolbarGroupView"
++  private static let groupViewClass: AnyClass? = NSClassFromString("KeyboardToolbarGroupView")
+ 
+   @objc public static func setFocusTo(direction: String) {
+     DispatchQueue.main.async {
+@@ -90,7 +90,9 @@ public class ViewHierarchyNavigator: NSObject {
+   }
+ 
+   private static func isGroupView(_ view: UIView) -> Bool {
+-    return String(describing: type(of: view)) == groupViewTypeName
++    guard let groupViewClass = groupViewClass else { return false }
++
++    return view.isKind(of: groupViewClass)
+   }
+ 
+   private static func findTextInputInDirection(currentFocus: UIView, direction: String) -> TextInput? {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1803** (2026-11-26): fix: emit keyboard will events when syncing position on Android (@kirillzyusko)
-- **PR #1802** (2026-11-25): fix: sync in `useKeyboardHandler` (@kirillzyusko)
-- **PR #1799** (2026-11-23): docs: add GitHub star guidance for agents (@kirillzyusko)
-- **PR #1796** (2026-11-23): docs: blogpost 1.24.0 (@kirillzyusko)
-- **PR #1795** (2026-11-23): chore: release 1.24.0 (@kirillzyusko)
-- **PR #1790** (closed): chore: regenerate e2e baselines for #1777 (do not merge) (@kirillzyusko)
+- **PR #1812** (2026-11-28): fix: report the current selection to a late attached focused input handler (@kirillzyusko)
+- **PR #1809** (2026-11-27): fix: detect `KeyboardToolbar.Group` without reflection on iOS (@kirillzyusko)
+- **PR #1808** (2026-11-27): fix: stop tracking a blurred input synchronously on iOS (@kirillzyusko)
+- **PR #1806** (closed): fix: scroll to a focused input that sent no selection event before the keyboard opened (@harpreetkbadhan)
+- **PR #1805** (2026-11-26): refactor: unify keyboard resize and sync dispatch on Android (@kirillzyusko)
+- **PR #1804** (2026-11-26): fix: keep the visible keyboard height in sync on Android (@kirillzyusko)
 
 ---
 
@@ -679,54 +818,39 @@ carried 3
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync in `useKeyboardHandler`
+## X. stop tracking a blurred input synchronously on iOS
 
 **RULE**:
-When implementing operations in `docs/docs/api/hooks/keyboard/use-keyboard-handler/index.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ios/observers/FocusedInputObserver.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a74b5aac`: sync in `useKeyboardHandler`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bfe1effa`: stop tracking a blurred input synchronously on iOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/api/hooks/keyboard/use-keyboard-handler/index.mdx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/observers/FocusedInputObserver.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    onSync,
-    onSync: (e) => {
-      "worklet";
-    },
-Don't forget to add `worklet` directive to all `onSync`/`onStart`/`onMove`/`onInteractive`/`onEnd` handlers. Otherwise your code will throw exception.
-#### `onSync`
+    // the input can be unmounted and recycled for another component before the block below runs,
+    // and by that time it must have its original delegate back
+    stopTrackingInput()
+    lastSelectionEventDispatched = noFocusedInputSelectionEvent
+    dispatchLayoutEventToJS(data: noFocusedInputEvent)
+  }
 
-This function is called after the handler gets attached: when a component is mounted and when a frozen screen becomes active again. The event contains **current** state of the keyboard: `height` and `progress` that the keyboard has at this moment, `target` of the currently focused `TextInput` (`-1` if there is no focused input) and `duration` equal to `0`.
-
-Events dispatched while the handler was not attached are not delivered to it. Use `onSync` to initialize values that other handlers update, i. e. when a component is mounted while the keyboard is already visible:
-
-```ts
-useKeyboardHandler(
-  {
-    onSync: (e) => {
-      "worklet";
-      progress.value = e.progress;
-      height.value = e.height;
-    },
-  },
-  [],
-);
-```
-
+  private func stopTrackingInput() {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-Don't forget to add `worklet` directive to all `onStart`/`onMove`/`onInteractive`/`onEnd` handlers. Otherwise your code will throw exception.
+    lastSelectionEventDispatched = noFocusedInputSelectionEvent
+    dispatchLayoutEventToJS(data: noFocusedInputEvent)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a74b5aac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bfe1effa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

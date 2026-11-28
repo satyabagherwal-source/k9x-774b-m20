@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-95B7",
-    "timestamp": "2026-11-26T21:52:40.483Z",
-    "repository": "FermionResearch/Phonon-2",
-    "learningId": "learn-huggingface-fermionresearch-phonon-2",
-    "contentHash": "bf624b86d15c271111bb0620b18fe9cfd20bbb6c366d2f37e1be41845d059f6b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-96YO",
-    "timestamp": "2026-11-26T21:52:42.624Z",
-    "repository": "pimalaya/himalaya",
-    "learningId": "learn-github-pimalaya-himalaya",
-    "contentHash": "3484557a7fadf415f7c3f0d8ffdb0281602a2d9bb6169235f8b0716c33f61cf6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261126-9G9X",
     "timestamp": "2026-11-26T21:52:54.693Z",
     "repository": "lioensky/VCPToolBox",
@@ -7492,6 +7462,36 @@
     "contentHash": "e661cc5094b1a4281b3e083147f73b01a622468ac37697f791218c80b2db6b9d",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-91YB",
+    "timestamp": "2026-11-28T19:35:58.499Z",
+    "repository": "mistralai/Timestral-209M",
+    "learningId": "learn-huggingface-mistralai-timestral-209m",
+    "contentHash": "e2d3ce2a6fbcbe1fee627b0988cf6b1afe9c5e278e2f9c244adfee7f3b9fe601",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-95ED",
+    "timestamp": "2026-11-28T19:36:02.965Z",
+    "repository": "kirillzyusko/react-native-keyboard-controller",
+    "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
+    "contentHash": "cd0df8e71502a848baccbe433cff17bdc3839e364bf6f63d0ebd2d51206e120f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

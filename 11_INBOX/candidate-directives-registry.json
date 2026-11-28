@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T19:27:27.228Z",
+  "last_updated": "2026-11-28T19:36:09.613Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-JKYC",
+      "id": "CD-9AIY",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JKYC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9AIY-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-28",
@@ -77291,6 +77291,35 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F50E4B-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
+      "staged_date": "2026-11-28"
+    },
+    {
+      "id": "CD-99QF",
+      "directive_title": "stop tracking a blurred input synchronously on iOS",
+      "source_repo": "kirillzyusko-react-native-keyboard-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-99QF-stop-tracking-a-blurred-input-synchronously-on-ios.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-2F58FE",
+      "directive_title": "stop tracking a blurred input synchronously on iOS",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kirillzyusko-react-native-keyboard-controller",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2F58FE-stop-tracking-a-blurred-input-synchronou.md",
+      "staged_date": "2026-11-28"
+    },
+    {
+      "id": "CD-REV-7A0DDE",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7A0DDE-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-11-28"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T19:27:27.460Z",
+  "last_updated": "2026-11-28T19:36:09.841Z",
   "total_records": 2924,
   "domains": {
     "A": {
@@ -9657,8 +9657,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b882206965a738256d1343788be8cf26ce43951bbdac15e859c82a78a6181852",
-      "created_at": "2026-11-28T17:52:11.450Z"
+      "content_hash": "9e56c5d03a2b3e1e8b33541c6293c941d23719c0b7d61bbdf695c516f36ddb62",
+      "created_at": "2026-11-28T19:36:09.841Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -9780,8 +9780,8 @@
       "title": "Technical Construction Intelligence: kirillzyusko-react-native-keyboard-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kirillzyusko-react-native-keyboard-controller-learnings-technical-construction-i.md",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
-      "content_hash": "effed210430494f0d02749ed7f03de1fe3f5ef229dffe15bcc9cf21427c7e27f",
-      "created_at": "2026-11-26T13:18:12.449Z"
+      "content_hash": "d635a9477d79a668f8c2cc3d96ef8fe18dec30759de81f189bd3708d46eedf7c",
+      "created_at": "2026-11-28T19:36:08.802Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants",
@@ -28616,8 +28616,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Timestral-209M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-research-knowledge-intelligence-mistralai-timestral-.md",
       "repository": "mistralai/Timestral-209M",
-      "content_hash": "7bf62deb8db713704e4cde2706b196a6c7b7f6fc93b6f6b5417d9bc9721b3067",
-      "created_at": "2026-11-25T05:37:08.572Z"
+      "content_hash": "a33dde8d3288d12188fa5e77d9fae68250759cb043213e9b3f8aa3071b5bf0ca",
+      "created_at": "2026-11-28T19:35:58.745Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar",
@@ -28625,8 +28625,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-timestral-209m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-learnings-research-knowledge-intelligence-hf-mistral.md",
       "repository": "hf-mistralai-timestral-209m-learnings",
-      "content_hash": "9ca28c0cc0b8962dfb0072f4c52f091893709c80b8cd6dbbffbffc6b8c83db87",
-      "created_at": "2026-11-25T05:37:21.876Z"
+      "content_hash": "55b8941544df218677d7ab8162d55b2aea1a60f498bd98665821e2010260175a",
+      "created_at": "2026-11-28T19:36:07.802Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants",

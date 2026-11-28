@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T19:27:27.869Z",
+  "last_updated": "2026-11-28T19:36:10.057Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27238,
+  "total_items": 27240,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b882206965a738256d1343788be8cf26ce43951bbdac15e859c82a78a6181852",
+      "content_hash": "9e56c5d03a2b3e1e8b33541c6293c941d23719c0b7d61bbdf695c516f36ddb62",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:52:11.450Z"
+      "persisted_at": "2026-11-28T19:36:09.841Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b18a4fd6102e4aee49e27915174b941b27df185b4f6ea3bac82bcf49d8604838",
+      "content_hash": "dc1172a0eef1bacf3b7357fdd664affe7ea606978693d946f799a6cbd374fa3b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:52:11.666Z"
+      "persisted_at": "2026-11-28T19:36:10.057Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -113974,9 +113974,9 @@
       "title": "Technical Construction Intelligence: kirillzyusko-react-native-keyboard-controller-learnings Core Invariants",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "effed210430494f0d02749ed7f03de1fe3f5ef229dffe15bcc9cf21427c7e27f",
+      "content_hash": "d635a9477d79a668f8c2cc3d96ef8fe18dec30759de81f189bd3708d46eedf7c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T13:18:12.449Z"
+      "persisted_at": "2026-11-28T19:36:08.802Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kirillzyusko-react-native-keyb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kirillzyusko-react-native-keyb",
@@ -113986,9 +113986,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kirillzyusko-react-native-keyboard-controller-learnings",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "41ccc44fcb63bc7583f4893bb79efe061f69de7a6e919c45f610a9be94f4ea92",
+      "content_hash": "0a4e97818adbaa44f012ed636fb4ac90474e6d2c250ffc5313c684784bfbea64",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T13:18:12.718Z"
+      "persisted_at": "2026-11-28T19:36:09.041Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants",
@@ -275022,8 +275022,8 @@
       "slug": "kirillzyusko-react-native-keyboard-controller",
       "platform": "github",
       "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-      "source_version": "3edb89b3",
-      "content_hash": "09cdafbbe5629de4d448c2f6c6c7c74a06b4b6e1711e0717c3fc7082191ed0c4",
+      "source_version": "0aefc8eb",
+      "content_hash": "cd0df8e71502a848baccbe433cff17bdc3839e364bf6f63d0ebd2d51206e120f",
       "dossier_path": "07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
       "promoted_rules": [
@@ -275036,6 +275036,11 @@
           "number": 9728,
           "title": "check `KeyboardProvider` state on UI thread in `StatusBar.setTranslucent`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11135,
+          "title": "stop tracking a blurred input synchronously on iOS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275043,7 +275048,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T13:17:57.203Z",
+      "verified_at": "2026-11-28T19:36:02.698Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280707,7 +280712,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Timestral-209M",
       "source_version": "hf-mistralai-timestral-209m",
-      "content_hash": "90960d1588d9a31b40a212b421b544f409aadc6533fbffbf2447b63bce767f64",
+      "content_hash": "e2d3ce2a6fbcbe1fee627b0988cf6b1afe9c5e278e2f9c244adfee7f3b9fe601",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md",
       "promoted_rules": [],
@@ -280716,7 +280721,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T05:37:08.100Z",
+      "verified_at": "2026-11-28T19:35:58.202Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280733,9 +280738,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Timestral-209M Core Invariants",
       "repository": "mistralai/Timestral-209M",
       "source_version": "hf-mistralai-timestral-209m",
-      "content_hash": "7bf62deb8db713704e4cde2706b196a6c7b7f6fc93b6f6b5417d9bc9721b3067",
+      "content_hash": "a33dde8d3288d12188fa5e77d9fae68250759cb043213e9b3f8aa3071b5bf0ca",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T05:37:08.572Z"
+      "persisted_at": "2026-11-28T19:35:58.745Z"
     },
     "rule-8982": {
       "learning_id": "rule-8982",
@@ -280809,9 +280814,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-timestral-209m-learnings Core Invariants",
       "repository": "hf-mistralai-timestral-209m-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ca28c0cc0b8962dfb0072f4c52f091893709c80b8cd6dbbffbffc6b8c83db87",
+      "content_hash": "55b8941544df218677d7ab8162d55b2aea1a60f498bd98665821e2010260175a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T05:37:21.876Z"
+      "persisted_at": "2026-11-28T19:36:07.802Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-invertase-react-native-firebase-lea": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-invertase-react-native-firebase-lea",
@@ -362326,13 +362331,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JKYC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9AIY-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "371bbe4daf53a2dfb456a4c46828e7e659371bbf02f36b8c4c6549cb0cd514ac",
+      "content_hash": "b94d0ace9757622e9f25861f8a238f1798523e2850c35fd1347e68b3dcf4b1f2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:52:11.224Z"
+      "persisted_at": "2026-11-28T19:36:09.613Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -374584,6 +374589,32 @@
       "content_hash": "c6ffe59964f8a590222a601a6c1d871e951f228b30d26c66775e949ed4001c65",
       "domain_letter": "G",
       "persisted_at": "2026-11-28T18:58:37.971Z"
+    },
+    "rule-11135": {
+      "learning_id": "rule-11135",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11135,
+      "title": "stop tracking a blurred input synchronously on iOS",
+      "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+      "source_version": "0aefc8eb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T19:36:02.698Z"
+    },
+    "candidate_directive-stop-tracking-a-blurred-input-synchronously-on-ios": {
+      "item_id": "candidate_directive-stop-tracking-a-blurred-input-synchronously-on-ios",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-99QF-stop-tracking-a-blurred-input-synchronously-on-ios.md",
+      "title": "stop tracking a blurred input synchronously on iOS",
+      "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a89217bc88b986b0c23a573e46abef901ac5ca0b22ee3d2693208d8972003d3d",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-28T19:36:08.583Z"
     }
   },
   "ai-builder-brain": {
