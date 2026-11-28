@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T20:37:05.660Z",
+  "last_updated": "2026-11-28T20:46:55.434Z",
   "total_records": 2928,
   "domains": {
     "A": {
@@ -15233,8 +15233,8 @@
       "title": "Technical Construction Intelligence: lingyired/status-trio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingyired-status-trio-technical-construction-intelligence-lingyired-status-trio-.md",
       "repository": "lingyired/status-trio",
-      "content_hash": "134c3b47e547c7bc2552093c0af4a72cba8f9c2aa547bc1dee34de0309d0db39",
-      "created_at": "2026-11-26T14:22:13.917Z"
+      "content_hash": "5377ad74a5a34527d9c3000bbbc61c21bb54b44f46fc8390d3cd339291e9c192",
+      "created_at": "2026-11-28T20:46:50.197Z"
     },
     "domain_intelligence-design-intelligence-naiveai-naive-n0-5-flash-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-naiveai-naive-n0-5-flash-core-invariants",
@@ -15251,8 +15251,8 @@
       "title": "Technical Construction Intelligence: lingyired-status-trio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingyired-status-trio-learnings-technical-construction-intelligence-lingyired-st.md",
       "repository": "lingyired-status-trio-learnings",
-      "content_hash": "71237e129ded1161ab67fd0cc9b1cab93d9975583867454701f6397847dee9fd",
-      "created_at": "2026-11-26T14:22:26.618Z"
+      "content_hash": "32cd5e03a09311fb0b0940456a6f8eb25d1d7cdb116aa579c1fc3eeff512435f",
+      "created_at": "2026-11-28T20:46:54.125Z"
     },
     "DOM-H-87566B56": {
       "record_id": "DOM-H-87566B56",
@@ -18578,8 +18578,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "66a457b7826474fde81b10cd274688553c3437db63d4cef5546e3853f3e33e47",
-      "created_at": "2026-11-28T18:27:45.161Z"
+      "content_hash": "84fa561cee8a382ffaa5fad5588ba769f66f41375e902bbe5a93123a1e1187ca",
+      "created_at": "2026-11-28T20:46:55.434Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -28881,8 +28881,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaCyber-Nano-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-research-knowledge-intelligence-orcarouter-orca.md",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
-      "content_hash": "37c3d97dc2bbbe7a53ed864cd218e09f88d2d88c51c58d47fb34c90788c6253b",
-      "created_at": "2026-11-25T06:39:12.274Z"
+      "content_hash": "b4b80791cf48ffefd7940e88ca09e9b95b1ae14c9375312b3fdaf233fc4a0ee1",
+      "created_at": "2026-11-28T20:46:41.484Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-",
@@ -28890,8 +28890,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcacyber-nano-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-learnings-research-knowledge-intelligence-hf-or.md",
       "repository": "hf-orcarouter-orcacyber-nano-1.0-learnings",
-      "content_hash": "12d6e8abaff1333a1af4ac645769ef7e0e227dbc2b0294aee99c46d5584545a3",
-      "created_at": "2026-11-25T06:39:31.188Z"
+      "content_hash": "3382fe90c65e7e64d31f78b0fe4e9ed94cce20ae0a26207b021141110f08dc5f",
+      "created_at": "2026-11-28T20:46:53.474Z"
     },
     "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants",

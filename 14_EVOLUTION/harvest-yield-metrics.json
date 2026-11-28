@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T20:36:59.856Z",
-  "total_cycles_completed": 13397,
-  "total_learnings_persisted": 13397,
-  "total_rules_promoted": 12075,
+  "last_updated": "2026-11-28T20:46:49.763Z",
+  "total_cycles_completed": 13399,
+  "total_learnings_persisted": 13399,
+  "total_rules_promoted": 12076,
   "history": [
-    {
-      "timestamp": "2026-11-27T23:57:32.935Z",
-      "repository": "prof18/feed-flow",
-      "learningId": "learn-github-prof18-feed-flow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-27T23:57:41.920Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T00:09:43.212Z",
       "repository": "freenet/freenet-core",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-28T20:36:59.856Z",
       "repository": "slatedb/slatedb",
       "learningId": "learn-github-slatedb-slatedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T20:46:41.278Z",
+      "repository": "orcarouter/OrcaCyber-Nano-1.0",
+      "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T20:46:49.763Z",
+      "repository": "lingyired/status-trio",
+      "learningId": "learn-github-lingyired-status-trio",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

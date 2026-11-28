@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T14:22:26.270Z",
+  "timestamp": "2026-11-28T20:46:53.833Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lingyired-status-trio-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lingyired-status-trio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T14:22:26.270Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T20:46:53.833Z`  
 > **Learning ID**: `LEARN-EVO-lingyired-status-trio-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source**: github ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
-> **Source Version**: `3d68fcd8`  
+> **Source Version**: `c458b8af`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T14:22:12.256Z  
+> **Timestamp**: 2026-11-28T20:46:48.713Z  
 > **Learning ID**: `learn-github-lingyired-status-trio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T14:22:12.250Z  
+> **Harvest Timestamp**: 2026-11-28T20:46:48.709Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Status Trio — a native macOS app that combines Wi-Fi, battery, and volume into one compact, configurable status icon for the menu bar, the Dock, or both, inspired by the iPhone Duo combined status bar.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2153 stars
+- **Stars / Engagement**: 2180 stars
 
 ---
 
@@ -1464,1182 +1464,614 @@ final class BluetoothNearbyBatteryOptOutSynchronizer {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e387e5e` (2026-11-26)
-**Commit Message**: fix: 修复未发布功能的导入兼容、详情缓存与配色覆盖
+### Incident Patch 1: `16ab796c` (2026-11-28)
+**Commit Message**: Merge branch 'fix/wifi-local-ip-without-location'
 
-- 设置导入兼容旧的 hardwarePanelRefreshSeconds：按各分组下限与 8s 上限
-  播种六个分组；文档里显式给出的新键优先；越界值告警且不修改。
-- 详情页 clearDetailPayloads 同时清 stored 与 panelStored，避免关闭面板
-  停在详情页后重开时，panelSnapshot 把上一份 detail 当缓存继续展示。
-- 图标设计器语义色新增 connected：充电中/已连接电源可分别配色；旧配置
-  只有 powered 覆盖时仍回退 powered，观感不变。
-- 新增 schema 产物一致性测试，比对已提交的 skill references 与最新导出，
-  防止目录改动后忘记重新生成。
-
-验证：bash scripts/verify-local.sh quick（相关图标、详情、设置目录、schema
-测试全部通过；UI/真机/签名/发布未覆盖）。
-
-**File**: `Sources/StatusTrioCore/Monitoring/HardwareMetricsService.swift` (modified, +21/-8)
+**File**: `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift` (modified, +6/-1)
 ```diff
-@@ -265,16 +265,29 @@ final class HardwareMonitorObservable: ObservableObject {
- 
-     /// Drops every detail payload that does not belong to the page now on screen,
-     /// so switching pages cannot show another page's stale per-core/breakdown data.
-+    /// Both snapshots are cleared: the panel renders `panelStored`, so clearing
-+    /// only the live copy would leave a previous page's payload to be shown as
-+    /// cached data (it has no freshness expiry of its own) until the next merge.
-     func clearDetailPayloads(except kind: HardwareDetailKind?) {
--        var changed = false
--        if kind != .cpu, stored.cpuDetail != nil { stored.cpuDetail = nil; changed = true }
--        if kind != .gpu, stored.gpuDetail != nil { stored.gpuDetail = nil; changed = true }
--        if kind != .memory, stored.memoryDetail != nil { stored.memoryDetail = nil; changed = true }
--        if kind != .network, stored.networkDetail != nil { stored.networkDetail = nil; changed = true }
--        if kind != .disk, stored.diskDetail != nil { stored.diskDetail = nil; changed = true }
--        guard changed else { return }
-+        func clear(in snapshot: inout HardwareMetricsSnapshot) -> Bool {
-+            var didChange = false
-+            func drop<Value>(_ keyPath: WritableKeyPath<HardwareMetricsSnapshot, Value?>) {
-+                guard snapshot[keyPath: keyPath] != nil else { return }
-+                snapshot[keyPath: keyPath] = nil
-+                didChange = true
-+            }
-+            if kind != .cpu { drop(\.cpuDetail) }
-+            if kind != .gpu { drop(\.gpuDetail) }
-+            if kind != .memory { drop(\.memoryDetail) }
-+            if kind != .network { drop(\.networkDetail) }
-+            if kind != .disk { drop(\.diskDetail) }
-+            return didChange
-+        }
-+        let liveChanged = clear(in: &stored)
-+        let panelChanged = clear(in: &panelStored)
-+        guard liveChanged || panelChanged else { return }
-         objectWillChange.send()
--        snapshotSubject.send(stored)
-+        if liveChanged { snapshotSubject.send(stored) }
-     }
- }
- 
+@@ -523,7 +523,12 @@ enum PanelPresentationMapper {
+         let measurements: String?
+         let intent: PanelSummaryIntent
+         if permissionHidesName {
+-            title = wifiSubtitle(wifi, localization: localization)
++            // The local address comes from getifaddrs and needs no Location
++            // permission, so withholding the name must not hide it too (#404).
++            // It trails the connection state because the first line is the row
++            // label, and the second line stays the access invitation.
++            let connectionState = wifiSubtitle(wifi, localization: localization)
++            title = NetworkRowSubtitle.appending(localIPAddress, to: connectionState) ?? connectionState
+             subtitle = localization.string(.wifiSummaryNameAccessHint)
+             measurements = nil
+             intent = wifi.nameAccess == .denied || wifi.nameAccess == .restricted
 ```
 
-**File**: `Sources/StatusTrioCore/Presentation/Icon/Configuration/IconAppearanceConfiguration.swift` (modified, +4/-0)
+**File**: `Sources/StatusTrioCore/UI/NetworkRowSubtitle.swift` (modified, +16/-0)
 ```diff
-@@ -51,6 +51,10 @@ enum IconSemanticColorRole: String, Codable, CaseIterable, Hashable, Sendable {
-     case critical
-     case lowPower
-     case powered
-+    /// Connected to power without charging (#389). Separate from `powered` so a
-+    /// slot using semantic overrides can colour the two states differently,
-+    /// matching the battery-status palette.
-+    case connected
-     case bluetooth
- }
- 
-```
-
-**File**: `Sources/StatusTrioCore/Presentation/Icon/Resolution/IconPaletteResolver.swift` (modified, +10/-3)
-```diff
-@@ -16,8 +16,15 @@ enum IconPaletteResolver {
-                 alpha: color.alpha * IconColorRole.inactiveTrackOpacity
-             ))
-         case let .semanticOverrides(colors):
--            guard let semanticRole, let color = colors[semanticRole] else { return role }
--            return .custom(color.normalized())
-+            guard let semanticRole else { return role }
-+            if let color = colors[semanticRole] { return .custom(color.normalized()) }
-+            // #389: `connected` now has its own semantic role. An older override
-+            // that only coloured `powered` (before the split) keeps covering the
-+            // connected state, so an existing configuration never changes look.
-+            if semanticRole == .connected, let color = colors[.powered] {
-+                return .custom(color.normalized())
-+            }
-+            return role
+@@ -25,6 +25,22 @@ enum NetworkRowSubtitle {
          }
      }
  
-@@ -126,7 +133,7 @@ private extension IconColorRole {
-         case .critical: .critical
-         case .lowPower: .lowPower
-         case .powered: .powered
--        case .connected: .powered
-+        case .connected: .connected
-         case .bluetooth: .bluetooth
-         case .bluetoothIcon: .bluetooth
-         case .highPower: .powered
-```
-
-**File**: `Sources/StatusTrioCore/Settings/SettingsPreferenceCatalog.swift` (modified, +38/-0)
-```diff
-@@ -32,6 +32,10 @@ enum SettingsPreferenceCatalog {
-         var result: [String: Value] = [:]
-         var warnings: [String] = []
-         for key in values.keys.sorted() {
-+            if key == Self.legacyPanelRefreshKey {
-+                warnings.append(contentsOf: Self.migrateLegacyPanelRefresh(values[key], into: &result, existing: values))
-+                continue
-+            }
-             guard let preference = catalog[key] else {
-                 warnings.append("Unknown preference: \(key)")
-                 continue
-@@ -66,6 +70,40 @@ enum SettingsPreferenceCatalog {
-             + bluetoothPreferences + brightnessPreferences + panelPreferences
-     }
- 
-+    /// The single pre-#392 hardware refresh interval, retired in favour of the
-+    /// six per-group settings. An export made before the split still carries it;
-+    /// fold it into the group settings instead of reporting it as unknown.
-+    private static let legacyPanelRefreshKey = "hardwarePanelRefreshSeconds"
-+
-+    private static let refreshGroupStorageKeys: [(group: HardwareRefreshGroup, key: String)] = [
-+        (.cpuUsage, "hardwareCPUUsageRefreshSeconds"),
-+        (.gpuUsage, "hardwareGPUUsageRefreshSeconds"),
-+        (.memory, "hardwareMemoryRefreshSeconds"),
-+        (.network, "hardwareNetworkRefreshSeconds"),
-+        (.temperature, "hardwareTemperatureRefreshSeconds"),
-+        (.disk, "hardwareDiskRefreshSeconds"),
-+    ]
-+
-+    /// Seeds each group the document does not set explicitly, clamped to the
-+    /// group's own floor and the shared 8 s cap — the same rule the store applies
-+    /// when it seeds a legacy value on first launch. Explicit new keys win.
-+    private static func migrateLegacyPanelRefresh(
-+        _ value: Value?, into result: inout [String: Value], existing: [String: Value]
-+    ) -> [String] {
-+        guard let value, case let .number(seconds) = value, seconds.isFinite else {
-+            return ["Invalid preference; using default: \(legacyPanelRefreshKey)"]
-+        }
-+        let rounded = Int(seconds.rounded())
-+        guard (1...8).contains(rounded) else {
-+            return ["Invalid preference; using default: \(legacyPanelRefreshKey)"]
-+        }
-+        for entry in refreshGroupStorageKeys where existing[entry.key] == nil {
-+            let seeded = min(max(rounded, entry.group.defaultSeconds), 8)
-+            result[entry.key] = .number(Double(seeded))
-+        }
-+        return []
-+    }
-+
-     private static var brightnessPreferences: [Preference] {
-         [
-             boolean(
-```
-
-**File**: `Sources/StatusTrioCore/UI/Settings/IconDesigner/IconAppearanceColorConversion.swift` (modified, +3/-1)
-```diff
-@@ -35,7 +35,9 @@ enum IconAppearanceColorEditing {
-         case let .fixed(color):
-             color
-         case let .semanticOverrides(colors):
--            colors[role] ?? colors[.primary] ?? .white
-+            colors[role]
-+                ?? (role == .connected ? colors[.powered] : nil)
-+                ?? colors[.primary] ?? .white
-         }
-     }
- 
-```
-
-**File**: `Tests/StatusTrioCoreTests/HardwareDetailTests.swift` (modified, +26/-0)
-```diff
-@@ -317,6 +317,32 @@ final class HardwareDetailTests: XCTestCase {
-         XCTAssertTrue(observable.historyRowsForDetail.isEmpty)
-     }
- 
-+    /// The panel renders `panelSnapshot`, so clearing only the live copy would
-+    /// leave a previous page's detail payload to reappear as cached data.
-+    @MainActor
-+    func testClearDetailPayloadsAlsoClearsPanelSnapshot() {
-+        let observable = HardwareMonitorObservable(snapshot: .empty)
-+        var snapshot = HardwareMetricsSnapshot.empty
-+        snapshot.cpuDetail = CPUDetailReading(
-+            usage: 42,
-+            breakdown: CPUTimeBreakdown(user: 20, system: 5, idle: 75, nice: 0),
-+            perCoreUsage: [40, 44],
-+            topology: nil,
-+            groupUsage: nil,
-+            frequency: nil,
-+            sampledAt: start)
-+        snapshot.samples[.cpuUsage] = HardwareMetricSample(value: 42, unit: .percent,
-+                                                           sampledAt: start, source: .mach, availability: .measured)
-+        observable.update(snapshot, now: start)
-+        XCTAssertNotNil(observable.snapshot.cpuDetail)
-+        XCTAssertNotNil(observable.panelSnapshot.cpuDetail)
-+
-+        observable.clearDetailPayloads(except: nil)
-+
-+        XCTAssertNil(observable.snapshot.cpuDetail)
-+        XCTAssertNil(observable.panelSnapshot.cpuDetail)
-+    }
-+
-     // MARK: - Chart geometry
- 
-     private func geometryPoints(_ offsets: [TimeInterval], now: Date) -> [HardwareDetailHistoryPoint] {
-```
-
-**File**: `Tests/StatusTrioCoreTests/IconPaletteResolverTests.swift` (modified, +18/-0)
-```diff
-@@ -20,6 +20,24 @@ final class IconPaletteResolverTests: XCTestCase {
-         XCTAssertEqual(IconPaletteResolver.resolve(role: .lowPower, style: style), .lowPower)
-     }
- 
-+    func testConnectedAndPoweredCanCarryIndependentSemanticOverrides() {
-+        let connected = IconRGBA(red: 0.1, green: 0.2, blue: 0.9, alpha: 1)
-+        let powered = IconRGBA(red: 0.9, green: 0.6, blue: 0.1, alpha: 1)
-+        let style = SlotColorStyle.semanticOverrides([.connected: connected, .powered: powered])
-+
-+        XCTAssertEqual(IconPaletteResolver.resolve(role: .connected, style: style), .custom(connected))
-+        XCTAssertEqual(IconPaletteResolver.resolve(role: .powered, style: style), .custom(powered))
-+    }
-+
-+    func testConnectedSemanticOverrideFallsBackToPoweredForOlderConfigurations() {
-+        let powered = IconRGBA(red: 0.9, green: 0.6, blue: 0.1, alpha: 1)
-+        let style = SlotColorStyle.semanticOverrides([.powered: powered])
-+
-+        // Before #389 split connected from powered, an override that only set
-+        // `powered` also coloured the connected state; keep that look.
-+        XCTAssertEqual(IconPaletteResolver.resolve(role: .connected, style: style), .custom(powered))
-+    }
-+
-     func testOnlySlotBeingStyledChangesAndColorParticipatesInSceneIdentity() {
-         let red = IconRGBA(red: 1, green: 0, blue: 0, alpha: 1)
-         let blue = IconRGBA(red: 0, green: 0, blue: 1, alpha: 1)
-```
-
-**File**: `Tests/StatusTrioCoreTests/SettingsPreferenceCatalogTests.swift` (modified, +45/-0)
-```diff
-@@ -536,6 +536,51 @@ final class SettingsPreferenceCatalogTests: XCTestCase {
-         }
-     }
- 
-+    func testLegacyPanelRefreshImportsIntoPerGroupCadences() {
-+        withStore { target, _ in
-+            let prepared = SettingsPreferenceCatalog.prepare([
-+                "hardwarePanelRefreshSeconds": .number(5),
-+            ])
-+            XCTAssertTrue(prepared.warnings.isEmpty)
-+            // 5 s is above every group's floor, so each group adopts it.
-+            for key in [
-+                "hardwareCPUUsageRefreshSeconds", "hardwareGPUUsageRefreshSeconds",
-+                "hardwareMemoryRefreshSeconds", "hardwareNetworkRefreshSeconds",
-+                "hardwareTemperatureRefreshSeconds", "hardwareDiskRefreshSeconds",
-+            ] {
-+                XCTAssertEqual(prepared.values[key], .number(5), key)
-+            }
-+
-+            SettingsPreferenceCatalog.apply(prepared.values, to: target)
-+            XCTAssertEqual(target.hardwareCPUUsageRefreshSeconds, 5)
-+            XCTAssertEqual(target.hardwareGPUUsageRefreshSeconds, 5)
-+            XCTAssertEqual(target.hardwareMemoryRefreshSeconds, 5)
-+            XCTAssertEqual(target.hardwareNetworkRefreshSeconds, 5)
-+            XCTAssertEqual(target.hardwareTemperatureRefreshSeconds, 5)
-+            XCTAssertEqual(target.hardwareDiskRefreshSeconds, 5)
-+        }
-+    }
-+
-+    func testLegacyPanelRefreshRespectsExplicitNewKeysAndGroupFloors() {
-+        let prepared = SettingsPreferenceCatalog.prepare([
-+            "hardwarePanelRefreshSeconds": .number(1),
-+            "hardwareCPUUsageRefreshSeconds": .number(3),
-+        ])
-+        // Explicit new value wins over the legacy seed.
-+        XCTAssertEqual(prepared.values["hardwareCPUUsageRefreshSeconds"], .number(3))
-+        // A legacy 1 s cannot go below a group's floor (CPU 2 s, temperature 4 s).
-+        XCTAssertEqual(prepared.values["hardwareGPUUsageRefreshSeconds"], .number(2))
-+        XCTAssertEqual(prepared.values["hardwareTemperatureRefreshSeconds"], .number(4))
-+    }
-+
-+    func testLegacyPanelRefreshOutsideRangeWarnsAndDoesNotMutate() {
-+        let prepared = SettingsPreferenceCatalog.prepare([
-+            "hardwarePanelRefreshSeconds": .number(0),
-+        ])
-+        XCTAssertEqual(prepared.warnings.count, 1)
-+        XCTAssertNil(prepared.values["hardwareCPUUsageRefreshSeconds"])
-+    }
-+
-     private func withStore(_ body: (SettingsStore, UserDefaults) -> Void) {
-         let name = "SettingsPreferenceCatalogTests.\(UUID().uuidString)"
-         let defaults = UserDefaults(suiteName: name)!
-```
-
----
-
-### Incident Patch 2: `eac2229a` (2026-11-25)
-**Commit Message**: Merge remote-tracking branch 'origin/main' into fix-392-topapps-refresh-interval
-
-**File**: `Sources/StatusTrioCore/App/AppEnvironment.swift` (modified, +6/-4)
-```diff
-@@ -561,10 +561,12 @@ final class AppEnvironment {
-             refreshInterval: refreshInterval,
-             bluetoothDevices: BluetoothDeviceController(
-                 // The accessory power sources are the second battery source, read
--                // only for the devices the paired-device report carries no level
--                // for; accessory notifications are what make a level refresh
--                // between the safety-net polls.
--                accessoryBatteryReader: PmsetAccessoryBatteryWorker(),
-+                // only for a level the paired-device report cannot supply and for
-+                // the charging state the summary rows draw. IOKit is the cheap
-+                // path; `pmset` stays as the fallback when the private symbol or
-+                // its coverage is not there. Accessory notifications are what
-+                // make a refresh happen between the safety-net polls.
-+                accessoryBatteryReader: SystemAccessoryBatteryWorker(),
-                 connectionEvents: IOBluetoothConnectionEventMonitor(),
-                 accessoryBatteryEvents: AccessoryPowerNotifyEventMonitor(),
-                 // Constructing the adapter is inert; its CBCentralManager is
-```
-
-**File**: `Sources/StatusTrioCore/Models/BluetoothBatteryLevelFallback.swift` (modified, +51/-11)
-```diff
-@@ -50,13 +50,21 @@ enum BluetoothBatteryLevelFallback {
-     /// A report that could not be read is the other case this covers: with no
-     /// levels to compare against, the only way to show anything is to ask the
-     /// second source.
-+    ///
-+    /// `needsChargingState` adds the other reason to read: a surface that draws
-+    /// the bolt wants the accessory state for devices whose level the primary
-+    /// report already carries. It must be driven by an actual consumer (the
-+    /// panel/detail rows), never by the mere fact that a level exists, so a
-+    /// menu-bar-only demand does not start a second read.
-     static func isNeeded(
-         levels: [String: BluetoothBatteryLevel]?,
--        devices: [BluetoothDevice]
-+        devices: [BluetoothDevice],
-+        needsChargingState: Bool = false
-     ) -> Bool {
-         let connected = devices.filter(\.isConnected)
-         guard !connected.isEmpty else { return false }
-         guard let levels else { return true }
-+        if needsChargingState { return true }
-         return connected.contains {
-             levels[BluetoothBatteryReader.normalizedAddress($0.id)] == nil
-         }
-@@ -68,6 +76,12 @@ enum BluetoothBatteryLevelFallback {
-     ///
-     /// A disconnected device is never given a level here: it has no live session,
-     /// so an accessory source that still names it is stale, not a reading.
-+    ///
-+    /// The accessory source also owns the charging state the primary report never
-+    /// carries. For a device that already has a level, only the four charging
-+    /// fields are filled in, and only where they are still unknown: the level
-+    /// itself is never changed or removed, and a channel without a level is not
-+    /// given a state the row could not draw.
-     static func merged(
-         levels: [String: BluetoothBatteryLevel],
-         accessories: [BluetoothAccessoryBatteryLevel],
-@@ -77,10 +91,13 @@ enum BluetoothBatteryLevelFallback {
-         let attributed = attributedReadings(accessories: accessories, devices: devices)
-         for device in devices where device.isConnected {
-             let address = BluetoothBatteryReader.normalizedAddress(device.id)
--            guard !address.isEmpty, merged[address] == nil else { continue }
--            guard let readings = attributed[address] else { continue }
--            guard let level = channelLevel(for: device, readings: readings) else { continue }
--            merged[address] = level
-+            guard !address.isEmpty, let readings = attributed[address] else { continue }
-+            guard let accessoryLevel = channelLevel(for: device, readings: readings) else { continue }
-+            if let existing = merged[address] {
-+                merged[address] = existing.fillingCharging(from: accessoryLevel)
-+            } else {
-+                merged[address] = accessoryLevel
-+            }
-         }
-         return merged
-     }
-@@ -391,21 +408,44 @@ enum BluetoothBatteryLevelFallback {
-         var left: Int?
-         var right: Int?
-         var caseLevel: Int?
-+        var mainIsCharging: Bool?
-+        var leftIsCharging: Bool?
-+        var rightIsCharging: Bool?
-+        var caseIsCharging: Bool?
-         for accessory in readings {
-             switch accessory.part {
--            case .none: main = main ?? accessory.percentage
--            case .left: left = left ?? accessory.percentage
--            case .right: right = right ?? accessory.percentage
--            case .caseLevel: caseLevel = caseLevel ?? accessory.percentage
-+            case .none:
-+                main = main ?? accessory.percentage
-+                mainIsCharging = mainIsCharging ?? accessory.isCharging
-+            case .left:
-+                left = left ?? accessory.percentage
-+                leftIsCharging = leftIsCharging ?? accessory.isCharging
-+            case .right:
-+                right = right ?? accessory.percentage
-+                rightIsCharging = rightIsCharging ?? accessory.isCharging
-+            case .caseLevel:
-+                caseLevel = caseLevel ?? accessory.percentage
-+                caseIsCharging = caseIsCharging ?? accessory.isCharging
-             }
-         }
--        guard main != nil || left != nil || right != nil || caseLevel != nil else { return nil }
-+        // A charging-only reading is a valid result: it can add the bolt to a
-+        // level the primary report already carries, so only a reading with neither
-+        // a capacity nor a state is discarded.
-+        guard main != nil || left != nil || right != nil || caseLevel != nil
-+            || mainIsCharging != nil || leftIsCharging != nil
-+            || rightIsCharging != nil || caseIsCharging != nil else {
++    /// Trails an address behind text that already names the link state.
++    static func appending(_ suffix: String?, to text: String?) -> String? {
++        let text = nonEmpty(text)
++        let suffix = nonEmpty(suffix)
++        switch (text, suffix) {
++        case let (text?, suffix?):
++            return text + separator + suffix
++        case let (text?, nil):
++            return text
++        case let (nil, suffix?):
++            return suffix
++        case (nil, nil):
 +            return nil
 +        }
-         return BluetoothBatteryLevel(
-             deviceAddress: device.id,
-             main: main,
-             left: left,
-             right: right,
--            caseLevel: caseLevel
-+            caseLevel: caseLevel,
-+            mainIsCharging: 
++    }
++
+     private static func nonEmpty(_ value: String?) -> String? {
+         guard let value, !value.isEmpty else { return nil }
+         return value
 ```
 
-**File**: `Sources/StatusTrioCore/Monitoring/BluetoothAccessoryBatteryReader.swift` (modified, +205/-10)
+**File**: `Tests/StatusTrioCoreTests/LocalIPTests.swift` (modified, +11/-0)
 ```diff
-@@ -1,4 +1,6 @@
-+import Darwin
- import Foundation
-+import IOKit.ps
- 
- /// One accessory battery reading from the system's power-management accessory
- /// sources — the data macOS's own accessory battery UI is built from.
-@@ -22,7 +24,33 @@ struct BluetoothAccessoryBatteryLevel: Equatable, Sendable {
-     let vendorID: Int?
-     let productID: Int?
-     let part: BluetoothAccessoryPart?
--    let percentage: Int
-+    /// The charge left, or `nil` when the source reports a charging state for
-+    /// this part but no readable capacity. Such a reading is still useful: it can
-+    /// supply the charging flag for a level another source already carries, so a
-+    /// missing capacity must not throw the state away.
-+    let percentage: Int?
-+    /// The accessory's explicit charging state, or `nil` when the source does not
-+    /// report one. Only a real boolean counts: a missing field, a number, or a
-+    /// string is unknown, never `false`.
-+    let isCharging: Bool?
+@@ -91,6 +91,17 @@ final class NetworkRowSubtitleTests: XCTestCase {
+         XCTAssertNil(NetworkRowSubtitle.prepending(nil, to: nil))
+         XCTAssertNil(NetworkRowSubtitle.prepending("", to: ""))
+     }
 +
-+    init(
-+        identifier: String?,
-+        name: String,
-+        vendorID: Int?,
-+        productID: Int?,
-+        part: BluetoothAccessoryPart?,
-+        percentage: Int?,
-+        isCharging: Bool? = nil
-+    ) {
-+        self.identifier = identifier
-+        self.name = name
-+        self.vendorID = vendorID
-+        self.productID = productID
-+        self.part = part
-+        self.percentage = percentage
-+        self.isCharging = isCharging
++    func testTheAddressTrailsTheConnectionState() {
++        XCTAssertEqual(
++            NetworkRowSubtitle.appending("192.168.1.20", to: "Connected"),
++            "Connected · 192.168.1.20"
++        )
++        XCTAssertEqual(NetworkRowSubtitle.appending(nil, to: "Connected"), "Connected")
++        XCTAssertEqual(NetworkRowSubtitle.appending("", to: "Connected"), "Connected")
++        XCTAssertEqual(NetworkRowSubtitle.appending("192.168.1.20", to: nil), "192.168.1.20")
++        XCTAssertNil(NetworkRowSubtitle.appending(nil, to: nil))
 +    }
  }
  
- /// Which part of an accessory a power source describes.
-@@ -57,7 +85,15 @@ enum BluetoothAccessoryBatteryReader {
-     /// whole read: this source is a refinement, and one unreadable document must
-     /// not cost the readings that can be read.
-     static func parse(xml: String) -> [BluetoothAccessoryBatteryLevel] {
--        documents(in: xml).compactMap(level(from:))
-+        parse(documents: documents(in: xml))
-+    }
-+
-+    /// The one parser both sources feed. IOKit hands back the same property
-+    /// dictionaries the XML decodes to, so a second field-parsing implementation
-+    /// is not needed: the only difference between the sources is how the
-+    /// dictionaries are obtained.
-+    static func parse(documents: [[String: Any]]) -> [BluetoothAccessoryBatteryLevel] {
-+        documents.flatMap(levels(from:))
-     }
- 
-     static func documents(in xml: String) -> [[String: Any]] {
-@@ -72,24 +108,75 @@ enum BluetoothAccessoryBatteryReader {
-         }
-     }
- 
--    private static func level(from document: [String: Any]) -> BluetoothAccessoryBatteryLevel? {
-+    /// Every reading one power-source document yields.
-+    ///
-+    /// A document is either a whole accessory, or — when macOS nests its parts
-+    /// under `Combined Parts` — the parent of several part records. Each nested
-+    /// part is parsed as its own reading, inheriting the parent's identity only
-+    /// for the keys the part itself leaves out; capacity and charging state are
-+    /// never inherited, so a parent's charge cannot be handed to a bud.
-+    private static func levels(from document: [String: Any]) -> [BluetoothAccessoryBatteryLevel] {
-         // The Mac's own battery is a power source too, and it is not an
-         // accessory: its type is what keeps it out of this list.
--        guard document["Type"] as? String == "Accessory Source",
--              let percentage = percentage(of: document) else {
--            return nil
-+        guard document["Type"] as? String == "Accessory Source" else { return [] }
-+        if let combined = document["Combined Parts"] as? [[String: Any]] {
-+            return combined.compactMap { part in
-+                level(from: mergingIdentity(of: document, into: part))
-+            }
-         }
-+        return level(from: document).map { [$0] } ?? []
-+    }
-+
-+    /// A nested part, with the parent's identity filled in for any identity key
-+    /// the part omits. Capacity and charging state are deliberately excluded: the
-+    /// part owns those, and inheriting the parent's would misattribute them.
-+    private static func mergingIdentity(
-+        of parent: [String: Any],
-+        into part: [String: Any]
-+    ) -> [String: Any] {
-+        var merged = part
-+        if merged["Type"] == nil { merged["Type"] = parent["Type"] }
-+        for key in ["Accessory Identifier", "Group Identifier", "Name",
-+                    "Vendor ID", "Product ID", "Accessory Category"] {
-+            if merged[key] == nil, let value = parent[key] { merged[key] = value }
-+        }
-+        return merged
-+    }
-+
-+    private static func level(from document: [String: Any]) -> BluetoothAccessoryBatteryLevel? {
-+        guard document["Type"] as? String == "Accessory Source" else { return nil }
-+        let percentage = percentage(of: document)
-+        let isCharging = boolean(of: document["Is Charging"])
-+        // A reading is worth keeping when it carries a capacity or an explicit
-+        // charging state; a charging-only record still supplements a level another
-+        // s
+ @MainActor
 ```
 
-**File**: `Sources/StatusTrioCore/Monitoring/BluetoothBatteryReader.swift` (modified, +96/-15)
+**File**: `Tests/StatusTrioCoreTests/PanelPresentationMapperTests.swift` (modified, +48/-3)
 ```diff
-@@ -39,34 +39,93 @@ struct BluetoothBatteryLevel: Equatable, Sendable {
-     let right: Int?
-     let caseLevel: Int?
- 
-+    /// Each channel's explicit charging state, or `nil` when unknown. The primary
-+    /// report never supplies this; the accessory power sources add it after the
-+    /// level is published, and the four fields are merged independently so one
-+    /// bud's state is never inferred from another's.
-+    var mainIsCharging: Bool? = nil
-+    var leftIsCharging: Bool? = nil
-+    var rightIsCharging: Bool? = nil
-+    var caseIsCharging: Bool? = nil
-+
-     /// The level as the pieces a row draws, or `nil` when the report carries no
-     /// channel for this device at all.
-     ///
-     /// The charging case is a glyph rather than the word "Case"; the percentage
--    /// beside it stays text, because the word was the part with no room.
-+    /// beside it stays text, because the word was the part with no room. A channel
-+    /// that is charging draws a bolt between its label and its percentage. A
-+    /// channel with no level is not drawn at all, so a charging flag never becomes
-+    /// an empty bolt with no charge to point at.
-     var segments: [BluetoothBatterySegment]? {
--        var pieces: [BluetoothBatterySegment] = []
--        func append(_ piece: BluetoothBatterySegment) {
--            if !pieces.isEmpty {
--                pieces.append(.text(Self.separator))
--            }
--            pieces.append(piece)
--        }
--
-+        var channels: [[BluetoothBatterySegment]] = []
-         if let main {
--            append(.text("\(main)%"))
-+            channels.append(Self.channel(prefix: nil, value: main, isCharging: mainIsCharging))
-         }
-         if let left {
--            append(.text("L \(left)%"))
-+            channels.append(Self.channel(prefix: "L ", value: left, isCharging: leftIsCharging))
-         }
-         if let right {
--            append(.text("R \(right)%"))
-+            channels.append(Self.channel(prefix: "R ", value: right, isCharging: rightIsCharging))
-         }
-         if let caseLevel {
--            append(.symbol(name: Self.caseSymbolName, label: Self.caseTextLabel))
--            pieces.append(.text(" \(caseLevel)%"))
-+            channels.append(Self.caseChannel(value: caseLevel, isCharging: caseIsCharging))
-+        }
-+        guard !channels.isEmpty else { return nil }
-+        var pieces: [BluetoothBatterySegment] = []
-+        for (index, channel) in channels.enumerated() {
-+            if index > 0 { pieces.append(.text(Self.separator)) }
-+            pieces.append(contentsOf: channel)
-+        }
-+        return pieces
-+    }
-+
-+    /// Whether any channel that is actually drawn is charging. The drawn text
-+    /// hides its glyph from accessibility, so the row asks this to add the
-+    /// localized word a screen reader otherwise misses.
-+    var hasVisibleCharging: Bool {
-+        (main != nil && mainIsCharging == true)
-+            || (left != nil && leftIsCharging == true)
-+            || (right != nil && rightIsCharging == true)
-+            || (caseLevel != nil && caseIsCharging == true)
-+    }
-+
-+    /// One labelled channel's pieces: optional "L "/"R " prefix, a bolt when it is
-+    /// charging, then the percentage. The bolt's text label is empty on purpose —
-+    /// it is decoration, and the spelling a text surface needs is added once for
-+    /// the whole row by `hasVisibleCharging`, in the localized UI layer.
-+    private static func channel(
-+        prefix: String?,
-+        value: Int,
-+        isCharging: Bool?
-+    ) -> [BluetoothBatterySegment] {
-+        // Not charging (or unknown) keeps the original single text piece, so the
-+        // existing wording and its pinned segments do not change.
-+        guard isCharging == true else {
-+            return [.text("\(prefix ?? "")\(value)%")]
-+        }
-+        var pieces: [BluetoothBatterySegment] = []
-+        if let prefix { pieces.append(.text(prefix)) }
-+        pieces.append(.symbol(name: chargingSymbolName, label: ""))
-+        pieces.append(.text("\(value)%"))
-+        return pieces
-+    }
-+
-+    /// The charging-case channel: its glyph stands in for the word "Case", the
-+    /// bolt follows a space when charging, then the percentage — so the bolt sits
-+    /// right against the number exactly as it does for L/R, and the case glyph
-+    /// stays the label rather than being glued to the bolt.
-+    private static func caseChannel(value: Int, isCharging: Bool?) -> [BluetoothBatterySegment] {
-+        var pieces: [BluetoothBatterySegment] = [
-+            .symbol(name: caseSymbolName, label: caseTextLabel)
-+        ]
-+        guard isCharging == true else {
-+            pieces.append(.text(" \(value)%"))
-+            return pieces
-         }
--        return pieces.isEmpty ? nil : pieces
-+        pieces.append(.text(" "))
-+        pieces.append(.symbol(name: chargingSymbolName, label: ""))
-+        pieces.append(.text("\(value)%"))
-+        return pieces
-     }
- 
-     /// The s
-```
-
-**File**: `Sources/StatusTrioCore/Monitoring/BluetoothDeviceController.swift` (modified, +9/-1)
-```diff
-@@ -1299,7 +1299,15 @@ final class BluetoothDeviceController: ObservableObject {
-         levels: [String: BluetoothBatteryLevel]?
-     ) {
-         guard let accessoryBatteryReader else { return }
--        guard BluetoothBatteryLevelFallback.isNeeded(levels: levels, devices: devices) else {
-+        // The summary rows are the only surface that draws the charging bolt, so
-+        // they are the only thing that makes the accessory state worth reading
-+        // for a device whose level the primary report already carries. A menu-bar
-+        // icon that only needs levels must not start this second read.
-+        guard BluetoothBatteryLevelFallback.isNeeded(
-+            levels: levels,
-+            devices: devices,
-+            needsChargingState: hasBluetoothSummarySurface
-+        ) else {
-             return
-         }
-         accessoryBatteryReader.read { [weak self] accessories in
-```
-
-**File**: `Sources/StatusTrioCore/UI/BluetoothBatteryLevelText.swift` (modified, +21/-1)
-```diff
-@@ -22,9 +22,29 @@ enum BluetoothBatteryLevelText {
-                 // A symbol Apple drops in a later release must not take the
-                 // meaning with it: the label stands in for the glyph, the way
-                 // the row's other icon lookups fall back rather than draw blank.
--                guard symbolImage(name) != nil else {
-+                guard let image = symbolImage(name) else {
-                     return run + Text(verbatim: label)
-                 }
-+                // The charging mark is decoration, not a digit, and the battery
-+                // glyph is wider than tall: a fixed 11pt symbol image keeps its
-+                // own aspect (no square stretch) and its own size, because the
-+                // row's outer `.font(...)` cannot shrink a `Text(Image)` run.
-+                if name == BluetoothBatteryLevel.chargingSymbolName {
-+                    let small = image.withSymbolConfiguration(
-+                        NSImage.SymbolConfiguration(pointSize: 11, weight: .regular)
-+                    ) ?? image
-+                    if small.size.height > 0 {
-+                        small.size = NSSize(
-+                            width: 11 * (small.size.width / small.size.height),
-+                            height: 11
-+                        )
-+                    }
-+                    // A `Text(Image(...))` sits on the text baseline by its bottom
-+                    // edge; the battery is taller than a digit, so it reads high.
-+                    // A small negative baseline offset drops it to be vertically
-+                    // centred with the percentage beside it.
-+                    return run + Text(Image(nsImage: small)).baselineOffset(-2)
-+                }
-                 return run + Text(Image(systemName: name))
-             }
-         }
-```
-
-**File**: `Sources/StatusTrioCore/UI/BluetoothDeviceRow.swift` (modified, +10/-5)
-```diff
-@@ -316,13 +316,18 @@ struct BluetoothDeviceRow: View {
+@@ -441,7 +441,7 @@ final class PanelPresentationMapperTests: XCTestCase {
+                 localIPAddress: "192.168.1.20",
+                 localization: localization
              )
-         }
-         let state = stateAccessibilityValue
--        guard let level = BluetoothDevicePresentation.batteryLevelSegments(
--            for: device,
--            batteryLevels: batteryLevels
--        )?.plainText else {
-+        guard let level = BluetoothDevicePresentation.batteryLevel(for: device, batteryLevels: batteryLevels) else {
-             return state
-         }
--        return "\(state), \(level)"
-+        guard let text = level.segments?.plainText else { return state }
-+        // The bolt is drawn inside the text run but carries no word of its own, so
-+        // the charging state is announced here, localized, instead of leaving a
-+        // silent glyph. Non-charging and unknown levels read exactly as before.
-+        guard level.hasVisibleCharging else {
-+            return "\(state), \(text)"
-+        }
-+        let charging = localization.string(.settingsBatteryMarkerCharging)
-+        return "\(state), \(text), \(charging)"
+-            XCTAssertEqual(row.title, "Connected")
++            XCTAssertEqual(row.title, "Connected · 192.168.1.20")
+             XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
+             XCTAssertNil(row.measurements)
+             XCTAssertEqual(row.accessibilityValue, "")
+@@ -549,11 +549,56 @@ final class PanelPresentationMapperTests: XCTestCase {
+             localization: localization
+         )
+ 
+-        XCTAssertEqual(row.title, "Connected")
++        XCTAssertEqual(row.title, "Connected · 192.168.1.20")
+         XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
++        XCTAssertEqual(
++            row.accessibilityLabel,
++            "Connected · 192.168.1.20, Allow location to show Wi-Fi name"
++        )
+         XCTAssertEqual(row.intent, .requestWiFiNameAccess)
      }
  
-     /// What this row's status says, for the accessibility value that replaced the
-```
-
-**File**: `Tests/StatusTrioCoreTests/BluetoothAccessoryBatteryWorkerTests.swift` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+import XCTest
-+@testable import StatusTrioCore
-+
-+/// The app's accessory reader is IOKit-first with a `pmset` fallback. These pin
-+/// the selection rule: IOKit answers only when it actually reports an accessory;
-+/// a missing or empty result falls through to the fallback.
-+final class BluetoothAccessoryBatteryWorkerTests: XCTestCase {
-+    private final class CountingReader: BluetoothAccessoryBatteryReading, @unchecked Sendable {
-+        private let lock = NSLock()
-+        private let answer: [BluetoothAccessoryBatteryLevel]?
-+        private(set) var calls = 0
-+
-+        init(answer: [BluetoothAccessoryBatteryLevel]?) {
-+            self.answer = answer
-+        }
-+
-+        func read(completion: @escaping @Sendable ([BluetoothAccessoryBatteryLevel]?) -> Void) {
-+            lock.lock()
-+            calls += 1
-+            lock.unlock()
-+            completion(answer)
-+        }
-+
-+        var callCount: Int {
-+            lock.lock(); defer { lock.unlock() }
-+            return calls
-+        }
-+    }
-+
-+    private func reading(name: String, charging: Bool?) -> BluetoothAccessoryBatteryLevel {
-+        BluetoothAccessoryBatteryLevel(
-+            identifier: "ID", name: name, vendorID: nil, productID: nil,
-+            part: nil, percentage: 80, isCharging: charging
++    func testWiFiNamePermissionKeepsTheConnectionStateWhenNoAddressIsShown() {
++        let localization = makeLocalization(.english)
++        let row = PanelPresentationMapper.network(
++            wifi: WiFiStatus(
++                state: .connected,
++                rssi: -58,
++                nameAccess: .notDetermined,
++                band: .fiveGHz
++            ),
++            connection: .wifi,
++            wired: nil,
++            isConstrained: false,
++            isResolvingName: false,
++            localization: localization
 +        )
++
++        XCTAssertEqual(row.title, "Connected")
++        XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
 +    }
 +
-+    private func awaitAnswer(
-+        _ worker: SystemAccessoryBatteryWorker
-+    ) async -> [BluetoothAccessoryBatteryLevel]? {
-+        await withCheckedContinuation { continuation in
-+            worker.read { continuation.resume(returning: $0) }
-+        }
-+    }
-+
-+    func testUsesIOKitWhenItReportsAnAccessory() async {
-+        let fallback = CountingReader(answer: [reading(name: "Fallback", charging: false)])
-+        let worker = SystemAccessoryBatteryWorker(
-+            iokitProvider: {
-+                [BluetoothAccessoryBatteryLevel(
-+                    identifier: "ID", name: "IOKit", vendorID: nil, productID: nil,
-+                    part: nil, percentage: 80, isCharging: true
-+                )]
-+            },
-+            fallback: fallback
++    func testWiFiNamePermissionAppendsTheAddressBehindTheLocalizedState() {
++        let localization = makeLocalization(.simplifiedChinese)
++        let row = PanelPresentationMapper.network(
++            wifi: WiFiStatus(
++                state: .connected,
++                rssi: -58,
++                nameAccess: .denied,
++                band: .fiveGHz
++            ),
++            connection: .wifi,
++            wired: nil,
++            isConstrained: false,
++            isResolvingName: false,
++            localIPAddress: "192.168.1.23",
++            localization: localization
 +        )
-+        let result = await awaitAnswer(worker)
-+        XCTAssertEqual(result?.first?.name, "IOKit")
-+        XCTAssertEqual(fallback.callCount, 0)
++
++        XCTAssertEqual(row.title, "已连接 · 192.168.1.23")
++        XCTAssertEqual(row.intent, .locationSettings)
 +    }
 +
-+    func testFallsBackWhenIOKitIsUnavailableOrEmpty() async {
-+        let fallback = CountingReader(answer: [reading(name: "Fallback", charging: false)])
-+        let unavailable = SystemAccessoryBatteryWorker(iokitProvider: { nil }, fallback: fallback)
-+        let first = await awaitAnswer(unavailable)
-+        XCTAssertEqual(first?.first?.name, "Fallback")
-+
-+        let empty = SystemAccessoryBatteryWorker(iokitProvider: { [] }, fallback: fallback)
-+        let second = await awaitAnswer(empty)
-+        XCTAssertEqual(second?.first?.name, "Fallback")
-+        XCTAssertEqual(fallback.callCount, 2)
-+    }
-+}
+     func testWiFiLocationSettingsActionSwapsTheLinesAndKeepsTheConnectionState() {
+         let localization = makeLocalization(.english)
+         let row = PanelPresentationMapper.network(
+@@ -571,7 +616,7 @@ final class PanelPresentationMapperTests: XCTestCase {
+             localization: localization
+         )
+ 
+-        XCTAssertEqual(row.title, "Connected")
++        XCTAssertEqual(row.title, "Connected · 192.168.1.20")
+         XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
+         XCTAssertEqual(row.intent, .locationSettings)
+     }
 ```
 
 ---
 
-### Incident Patch 3: `26f4bdaf` (2026-11-25)
-**Commit Message**: fix(settings): 接入设置语义目录与 CoreSettingsProvider 的七项刷新设置 (#392)
+### Incident Patch 2: `811d5416` (2026-11-28)
+**Commit Message**: fix(panel): 未授权定位时仍显示内网 IP (#404)
 
-- SettingsSemanticCatalog 用 7 项按指标/高占用刷新替换旧 hardware.refresh.intervalSeconds
-- CoreSettingsProvider 读写新键
-- 重新生成 skill schema 产物；更新 settings-inventory
+定位权限只影响 Wi-Fi 名称；内网 IP 来自 getifaddrs，不应被一起隐藏。
+无权限分支把 IP 追加到连接状态标题后（已连接 · IP），副标题仍为授权提示，
+VoiceOver 通过标题标签读到 IP。附中英文与空地址测试。
 
-**File**: `.agents/skills/status-trio-settings/references/modules/hardware.md` (modified, +7/-1)
+**File**: `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift` (modified, +6/-1)
 ```diff
-@@ -10,7 +10,12 @@ Generated from `SettingsSemanticCatalog`. Do not edit by hand.
- | `hardware.metricColors` | 硬件指标颜色 | `map` | — | hardwareMonitorMetricColorsV1 |
- | `hardware.network.downloadCapMbps` | 下载速度上限（Mbps） | `number` | — | hardwareDownloadCapMbps |
- | `hardware.network.uploadCapMbps` | 上传速度上限（Mbps） | `number` | — | hardwareUploadCapMbps |
--| `hardware.refresh.intervalSeconds` | 刷新频率（秒） | `integer` | — | hardwarePanelRefreshSeconds |
-+| `hardware.refresh.cpuUsage` | CPU 占用刷新频率（秒） | `integer` | — | hardwareCPUUsageRefreshSeconds |
-+| `hardware.refresh.disk` | 磁盘刷新频率（秒） | `integer` | — | hardwareDiskRefreshSeconds |
-+| `hardware.refresh.gpuUsage` | GPU 占用刷新频率（秒） | `integer` | — | hardwareGPUUsageRefreshSeconds |
-+| `hardware.refresh.memory` | 内存刷新频率（秒） | `integer` | — | hardwareMemoryRefreshSeconds |
-+| `hardware.refresh.network` | 网络刷新频率（秒） | `integer` | — | hardwareNetworkRefreshSeconds |
-+| `hardware.refresh.temperature` | 温度刷新频率（秒） | `integer` | — | hardwareTemperatureRefreshSeconds |
- | `hardware.ring.memoryDisplayMode` | 内存环显示模式 | `enumeration` | — | memoryRingDisplayModeV1 |
- | `hardware.ring.ssdDisplayMode` | SSD 环显示模式 | `enumeration` | — | ssdRingDisplayModeV1 |
- | `hardware.rings.enabled` | 显示硬件圆环 | `boolean` | true | showsHardwareRings |
-@@ -20,3 +25,4 @@ Generated from `SettingsSemanticCatalog`. Do not edit by hand.
- | `hardware.summaryMetrics` | 启用的硬件摘要指标 | `set` | — | enabledHardwareSummaryMetricsV1 |
- | `hardware.temperature.enabled` | 温度监控 | `boolean` | true | hardwareTemperatureMonitoringEnabledV1 |
- | `hardware.topApps.enabled` | 显示占用最高的 App | `boolean` | true | showsHardwareTopApps |
-+| `hardware.topApps.refreshSeconds` | 高占用应用刷新频率（秒） | `integer` | — | hardwareTopAppsRefreshSeconds |
+@@ -523,7 +523,12 @@ enum PanelPresentationMapper {
+         let measurements: String?
+         let intent: PanelSummaryIntent
+         if permissionHidesName {
+-            title = wifiSubtitle(wifi, localization: localization)
++            // The local address comes from getifaddrs and needs no Location
++            // permission, so withholding the name must not hide it too (#404).
++            // It trails the connection state because the first line is the row
++            // label, and the second line stays the access invitation.
++            let connectionState = wifiSubtitle(wifi, localization: localization)
++            title = NetworkRowSubtitle.appending(localIPAddress, to: connectionState) ?? connectionState
+             subtitle = localization.string(.wifiSummaryNameAccessHint)
+             measurements = nil
+             intent = wifi.nameAccess == .denied || wifi.nameAccess == .restricted
 ```
 
-**File**: `.agents/skills/status-trio-settings/references/settings-schema.json` (modified, +192/-6)
+**File**: `Sources/StatusTrioCore/UI/NetworkRowSubtitle.swift` (modified, +16/-0)
 ```diff
-@@ -1657,8 +1657,8 @@
-         "uiAccessible" : true
-       },
-       "category" : "hardware",
--      "description" : "硬件监控面板的刷新间隔。",
--      "id" : "hardware.refresh.intervalSeconds",
-+      "description" : "面板上 CPU 占用指标多久刷新一次。",
-+      "id" : "hardware.refresh.cpuUsage",
-       "performanceImpact" : {
-         "activation" : "periodic",
-         "resources" : [
-@@ -1667,13 +1667,168 @@
-       },
-       "provider" : "core",
-       "range" : {
--        "max" : 60,
-+        "max" : 8,
-+        "min" : 2
-+      },
-+      "storageKey" : "hardwareCPUUsageRefreshSeconds",
-+      "title" : "CPU 占用刷新频率（秒）",
-+      "type" : "integer",
-+      "uiPath" : "设置 › 监控 › 面板更新频率",
-+      "unit" : "s"
-+    },
-+    {
-+      "accessPolicy" : {
-+        "containsSensitiveInfo" : false,
-+        "developmentProfile" : true,
-+        "externalRead" : true,
-+        "externalWrite" : false,
-+        "requiresConfirmation" : false,
-+        "systemSideEffect" : false,
-+        "transferable" : false,
-+        "uiAccessible" : true
-+      },
-+      "category" : "hardware",
-+      "description" : "面板上磁盘读写指标多久刷新一次。",
-+      "id" : "hardware.refresh.disk",
-+      "performanceImpact" : {
-+        "activation" : "periodic",
-+        "resources" : [
-+          "hardwareSampling"
-+        ]
-+      },
-+      "provider" : "core",
-+      "range" : {
-+        "max" : 8,
-+        "min" : 1
-+      },
-+      "storageKey" : "hardwareDiskRefreshSeconds",
-+      "title" : "磁盘刷新频率（秒）",
-+      "type" : "integer",
-+      "uiPath" : "设置 › 监控 › 面板更新频率",
-+      "unit" : "s"
-+    },
-+    {
-+      "accessPolicy" : {
-+        "containsSensitiveInfo" : false,
-+        "developmentProfile" : true,
-+        "externalRead" : true,
-+        "externalWrite" : false,
-+        "requiresConfirmation" : false,
-+        "systemSideEffect" : false,
-+        "transferable" : false,
-+        "uiAccessible" : true
-+      },
-+      "category" : "hardware",
-+      "description" : "面板上 GPU 占用指标多久刷新一次。",
-+      "id" : "hardware.refresh.gpuUsage",
-+      "performanceImpact" : {
-+        "activation" : "periodic",
-+        "resources" : [
-+          "hardwareSampling"
-+        ]
-+      },
-+      "provider" : "core",
-+      "range" : {
-+        "max" : 8,
-+        "min" : 2
-+      },
-+      "storageKey" : "hardwareGPUUsageRefreshSeconds",
-+      "title" : "GPU 占用刷新频率（秒）",
-+      "type" : "integer",
-+      "uiPath" : "设置 › 监控 › 面板更新频率",
-+      "unit" : "s"
-+    },
-+    {
-+      "accessPolicy" : {
-+        "containsSensitiveInfo" : false,
-+        "developmentProfile" : true,
-+        "externalRead" : true,
-+        "externalWrite" : false,
-+        "requiresConfirmation" : false,
-+        "systemSideEffect" : false,
-+        "transferable" : false,
-+        "uiAccessible" : true
-+      },
-+      "category" : "hardware",
-+      "description" : "面板上内存指标多久刷新一次。",
-+      "id" : "hardware.refresh.memory",
-+      "performanceImpact" : {
-+        "activation" : "periodic",
-+        "resources" : [
-+          "hardwareSampling"
-+        ]
-+      },
-+      "provider" : "core",
-+      "range" : {
-+        "max" : 8,
-+        "min" : 2
-+      },
-+      "storageKey" : "hardwareMemoryRefreshSeconds",
-+      "title" : "内存刷新频率（秒）",
-+      "type" : "integer",
-+      "uiPath" : "设置 › 监控 › 面板更新频率",
-+      "unit" : "s"
-+    },
-+    {
-+      "accessPolicy" : {
-+        "containsSensitiveInfo" : false,
-+        "developmentProfile" : true,
-+        "externalRead" : true,
-+        "externalWrite" : false,
-+        "requiresConfirmation" : false,
-+        "systemSideEffect" : false,
-+        "transferable" : false,
-+        "uiAccessible" : true
-+      },
-+      "category" : "hardware",
-+      "description" : "面板上网络速度指标多久刷新一次。",
-+      "id" : "hardware.refresh.network",
-+      "performanceImpact" : {
-+        "activation" : "periodic",
-+        "resources" : [
-+          "hardwareSampling"
-+        ]
-+      },
-+      "provider" : "core",
-+      "range" : {
-+        "max" : 8,
-         "min" : 1
-       },
--      "storageKey" : "hardwarePanelRefreshSeconds",
--      "title" : "刷新频率（秒）",
-+      "storageKey" : "hardwareNetworkRefreshSeconds",
-+      "title" : "网络刷新频率（秒）",
-       "type" : "integer",
--      "uiPath" : "设置 › 监控 › 刷新频率",
-+      "uiPath" : "设置 › 监控 › 面板更新频率",
-+      "unit" : "s"
-+    },
-+    {
-+      "accessPolicy" : {
-+        "containsSensitiveInfo" : false,
-+        "developmentProfile" : true,
-+        "externalRead" : true,
-+        "externalWrite" : false,
-+        "requiresConfirmation" : false,
-+        "systemSideEffect" : false,
-+        "transferable" : false,
-+        "uiAccessible" : true
-+      },
-+      "category" : "hardware",
-+      "description" : "面板上温度指标多久刷新一次。",
-+      "id" : "hardware.refresh.temperature",
-+      "performanceImpact" : {
-+        "activation" : "periodic",
-+        "resources" : [
-+          "hardwareSampling"
-+        ]
-+      },
-+      "provider" : "core",
-+      "range" : {
-+        "max" : 8,
-+        "min" : 4
-+      },
-+      "storageKey" : "hardwareTemp
+@@ -25,6 +25,22 @@ enum NetworkRowSubtitle {
+         }
+     }
+ 
++    /// Trails an address behind text that already names the link state.
++    static func appending(_ suffix: String?, to text: String?) -> String? {
++        let text = nonEmpty(text)
++        let suffix = nonEmpty(suffix)
++        switch (text, suffix) {
++        case let (text?, suffix?):
++            return text + separator + suffix
++        case let (text?, nil):
++            return text
++        case let (nil, suffix?):
++            return suffix
++        case (nil, nil):
++            return nil
++        }
++    }
++
+     private static func nonEmpty(_ value: String?) -> String? {
+         guard let value, !value.isEmpty else { return nil }
+         return value
 ```
 
-**File**: `Sources/StatusTrioCore/Settings/Core/CoreSettingsProvider.swift` (modified, +28/-4)
+**File**: `Tests/StatusTrioCoreTests/LocalIPTests.swift` (modified, +11/-0)
 ```diff
-@@ -62,8 +62,20 @@ final class CoreSettingsProvider: SettingsStateProvider {
-             return .bool(store.hardwareTemperatureMonitoringEnabled)
-         case "hardware.history.backgroundEnabled":
-             return .bool(store.hardwareBackgroundHistoryEnabled)
--        case "hardware.refresh.intervalSeconds":
--            return .number(Double(store.hardwarePanelRefreshSeconds))
-+        case "hardware.refresh.cpuUsage":
-+            return .number(Double(store.hardwareCPUUsageRefreshSeconds))
-+        case "hardware.refresh.gpuUsage":
-+            return .number(Double(store.hardwareGPUUsageRefreshSeconds))
-+        case "hardware.refresh.memory":
-+            return .number(Double(store.hardwareMemoryRefreshSeconds))
-+        case "hardware.refresh.network":
-+            return .number(Double(store.hardwareNetworkRefreshSeconds))
-+        case "hardware.refresh.temperature":
-+            return .number(Double(store.hardwareTemperatureRefreshSeconds))
-+        case "hardware.refresh.disk":
-+            return .number(Double(store.hardwareDiskRefreshSeconds))
-+        case "hardware.topApps.refreshSeconds":
-+            return .number(Double(store.hardwareTopAppsRefreshSeconds))
-         case "hardware.history.windowMinutes":
-             return .number(Double(store.hardwareHistoryWindowMinutes))
-         case "hardware.network.downloadCapMbps":
-@@ -219,8 +231,20 @@ final class CoreSettingsProvider: SettingsStateProvider {
-             if case .bool(let flag) = value { store.hardwareTemperatureMonitoringEnabled = flag }
-         case "hardware.history.backgroundEnabled":
-             if case .bool(let flag) = value { store.hardwareBackgroundHistoryEnabled = flag }
--        case "hardware.refresh.intervalSeconds":
--            if let number = Self.number(value) { store.hardwarePanelRefreshSeconds = Int(number) }
-+        case "hardware.refresh.cpuUsage":
-+            if let number = Self.number(value) { store.hardwareCPUUsageRefreshSeconds = Int(number) }
-+        case "hardware.refresh.gpuUsage":
-+            if let number = Self.number(value) { store.hardwareGPUUsageRefreshSeconds = Int(number) }
-+        case "hardware.refresh.memory":
-+            if let number = Self.number(value) { store.hardwareMemoryRefreshSeconds = Int(number) }
-+        case "hardware.refresh.network":
-+            if let number = Self.number(value) { store.hardwareNetworkRefreshSeconds = Int(number) }
-+        case "hardware.refresh.temperature":
-+            if let number = Self.number(value) { store.hardwareTemperatureRefreshSeconds = Int(number) }
-+        case "hardware.refresh.disk":
-+            if let number = Self.number(value) { store.hardwareDiskRefreshSeconds = Int(number) }
-+        case "hardware.topApps.refreshSeconds":
-+            if let number = Self.number(value) { store.hardwareTopAppsRefreshSeconds = Int(number) }
-         case "hardware.history.windowMinutes":
-             if let number = Self.number(value) { store.hardwareHistoryWindowMinutes = Int(number) }
-         case "hardware.network.downloadCapMbps":
+@@ -91,6 +91,17 @@ final class NetworkRowSubtitleTests: XCTestCase {
+         XCTAssertNil(NetworkRowSubtitle.prepending(nil, to: nil))
+         XCTAssertNil(NetworkRowSubtitle.prepending("", to: ""))
+     }
++
++    func testTheAddressTrailsTheConnectionState() {
++        XCTAssertEqual(
++            NetworkRowSubtitle.appending("192.168.1.20", to: "Connected"),
++            "Connected · 192.168.1.20"
++        )
++        XCTAssertEqual(NetworkRowSubtitle.appending(nil, to: "Connected"), "Connected")
++        XCTAssertEqual(NetworkRowSubtitle.appending("", to: "Connected"), "Connected")
++        XCTAssertEqual(NetworkRowSubtitle.appending("192.168.1.20", to: nil), "192.168.1.20")
++        XCTAssertNil(NetworkRowSubtitle.appending(nil, to: nil))
++    }
+ }
+ 
+ @MainActor
 ```
 
-**File**: `Sources/StatusTrioCore/Settings/Semantic/SettingsSemanticCatalog.swift` (modified, +58/-4)
+**File**: `Tests/StatusTrioCoreTests/PanelPresentationMapperTests.swift` (modified, +48/-3)
 ```diff
-@@ -353,11 +353,65 @@ enum SettingsSemanticCatalog {
-             d.accessPolicy = .profileSafe
-             d.provider = "core"
-         },
--        pref("hardware.refresh.intervalSeconds", "刷新频率（秒）", "hardware", .integer, "硬件监控面板的刷新间隔。") { d in
--            d.uiPath = "设置 › 监控 › 刷新频率"
--            d.range = SettingsNumericRange(min: 1, max: 60)
-+        pref("hardware.refresh.cpuUsage", "CPU 占用刷新频率（秒）", "hardware", .integer, "面板上 CPU 占用指标多久刷新一次。") { d in
-+            d.uiPath = "设置 › 监控 › 面板更新频率"
-+            d.range = SettingsNumericRange(min: 2, max: 8)
-             d.unit = "s"
--            d.storageKey = "hardwarePanelRefreshSeconds"
-+            d.storageKey = "hardwareCPUUsageRefreshSeconds"
-+            d.performanceImpact = SettingsPerformanceImpact(resources: ["hardwareSampling"], activation: .periodic)
-+            d.accessPolicy = .profileSafe
-+            d.provider = "core"
-+        },
-+        pref("hardware.refresh.gpuUsage", "GPU 占用刷新频率（秒）", "hardware", .integer, "面板上 GPU 占用指标多久刷新一次。") { d in
-+            d.uiPath = "设置 › 监控 › 面板更新频率"
-+            d.range = SettingsNumericRange(min: 2, max: 8)
-+            d.unit = "s"
-+            d.storageKey = "hardwareGPUUsageRefreshSeconds"
-+            d.performanceImpact = SettingsPerformanceImpact(resources: ["hardwareSampling"], activation: .periodic)
-+            d.accessPolicy = .profileSafe
-+            d.provider = "core"
-+        },
-+        pref("hardware.refresh.memory", "内存刷新频率（秒）", "hardware", .integer, "面板上内存指标多久刷新一次。") { d in
-+            d.uiPath = "设置 › 监控 › 面板更新频率"
-+            d.range = SettingsNumericRange(min: 2, max: 8)
-+            d.unit = "s"
-+            d.storageKey = "hardwareMemoryRefreshSeconds"
-+            d.performanceImpact = SettingsPerformanceImpact(resources: ["hardwareSampling"], activation: .periodic)
-+            d.accessPolicy = .profileSafe
-+            d.provider = "core"
-+        },
-+        pref("hardware.refresh.network", "网络刷新频率（秒）", "hardware", .integer, "面板上网络速度指标多久刷新一次。") { d in
-+            d.uiPath = "设置 › 监控 › 面板更新频率"
-+            d.range = SettingsNumericRange(min: 1, max: 8)
-+            d.unit = "s"
-+            d.storageKey = "hardwareNetworkRefreshSeconds"
-+            d.performanceImpact = SettingsPerformanceImpact(resources: ["hardwareSampling"], activation: .periodic)
-+            d.accessPolicy = .profileSafe
-+            d.provider = "core"
-+        },
-+        pref("hardware.refresh.temperature", "温度刷新频率（秒）", "hardware", .integer, "面板上温度指标多久刷新一次。") { d in
-+            d.uiPath = "设置 › 监控 › 面板更新频率"
-+            d.range = SettingsNumericRange(min: 4, max: 8)
-+            d.unit = "s"
-+            d.storageKey = "hardwareTemperatureRefreshSeconds"
-+            d.performanceImpact = SettingsPerformanceImpact(resources: ["hardwareSampling"], activation: .periodic)
-+            d.accessPolicy = .profileSafe
-+            d.provider = "core"
-+        },
-+        pref("hardware.refresh.disk", "磁盘刷新频率（秒）", "hardware", .integer, "面板上磁盘读写指标多久刷新一次。") { d in
-+            d.uiPath = "设置 › 监控 › 面板更新频率"
-+            d.range = SettingsNumericRange(min: 1, max: 8)
-+            d.unit = "s"
-+            d.storageKey = "hardwareDiskRefreshSeconds"
-+            d.performanceImpact = SettingsPerformanceImpact(resources: ["hardwareSampling"], activation: .periodic)
-+            d.accessPolicy = .profileSafe
-+            d.provider = "core"
-+        },
-+        pref("hardware.topApps.refreshSeconds", "高占用应用刷新频率（秒）", "hardware", .integer, "详情页底部高占用应用列表多久刷新一次；内存列表受自身 6 秒下限限制。") { d in
-+            d.uiPath = "设置 › 监控 › 高占用应用刷新频率"
-+            d.range = SettingsNumericRange(min: 1, max: 30)
-+            d.unit = "s"
-+            d.storageKey = "hardwareTopAppsRefreshSeconds"
-             d.performanceImpact = SettingsPerformanceImpact(resources: ["hardwareSampling"], activation: .periodic)
-             d.accessPolicy = .profileSafe
-             d.provider = "core"
+@@ -441,7 +441,7 @@ final class PanelPresentationMapperTests: XCTestCase {
+                 localIPAddress: "192.168.1.20",
+                 localization: localization
+             )
+-            XCTAssertEqual(row.title, "Connected")
++            XCTAssertEqual(row.title, "Connected · 192.168.1.20")
+             XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
+             XCTAssertNil(row.measurements)
+             XCTAssertEqual(row.accessibilityValue, "")
+@@ -549,11 +549,56 @@ final class PanelPresentationMapperTests: XCTestCase {
+             localization: localization
+         )
+ 
+-        XCTAssertEqual(row.title, "Connected")
++        XCTAssertEqual(row.title, "Connected · 192.168.1.20")
+         XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
++        XCTAssertEqual(
++            row.accessibilityLabel,
++            "Connected · 192.168.1.20, Allow location to show Wi-Fi name"
++        )
+         XCTAssertEqual(row.intent, .requestWiFiNameAccess)
+     }
+ 
++    func testWiFiNamePermissionKeepsTheConnectionStateWhenNoAddressIsShown() {
++        let localization = makeLocalization(.english)
++        let row = PanelPresentationMapper.network(
++            wifi: WiFiStatus(
++                state: .connected,
++                rssi: -58,
++                nameAccess: .notDetermined,
++                band: .fiveGHz
++            ),
++            connection: .wifi,
++            wired: nil,
++            isConstrained: false,
++            isResolvingName: false,
++            localization: localization
++        )
++
++        XCTAssertEqual(row.title, "Connected")
++        XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
++    }
++
++    func testWiFiNamePermissionAppendsTheAddressBehindTheLocalizedState() {
++        let localization = makeLocalization(.simplifiedChinese)
++        let row = PanelPresentationMapper.network(
++            wifi: WiFiStatus(
++                state: .connected,
++                rssi: -58,
++                nameAccess: .denied,
++                band: .fiveGHz
++            ),
++            connection: .wifi,
++            wired: nil,
++            isConstrained: false,
++            isResolvingName: false,
++            localIPAddress: "192.168.1.23",
++            localization: localization
++        )
++
++        XCTAssertEqual(row.title, "已连接 · 192.168.1.23")
++        XCTAssertEqual(row.intent, .locationSettings)
++    }
++
+     func testWiFiLocationSettingsActionSwapsTheLinesAndKeepsTheConnectionState() {
+         let localization = makeLocalization(.english)
+         let row = PanelPresentationMapper.network(
+@@ -571,7 +616,7 @@ final class PanelPresentationMapperTests: XCTestCase {
+             localization: localization
+         )
+ 
+-        XCTAssertEqual(row.title, "Connected")
++        XCTAssertEqual(row.title, "Connected · 192.168.1.20")
+         XCTAssertEqual(row.subtitle, "Allow location to show Wi-Fi name")
+         XCTAssertEqual(row.intent, .locationSettings)
+     }
 ```
 
-**File**: `docs/settings/settings-inventory.md` (modified, +7/-1)
+---
+
+### Incident Patch 3: `985be9c1` (2026-11-28)
+**Commit Message**: revert: 撤回误合并的菜单栏实例功能
+
+**File**: `.agents/skills/brainstorming/SKILL.md` (modified, +38/-60)
 ```diff
-@@ -181,7 +181,13 @@ This document is the authoritative inventory of every persisted / user-visible s
- | `hardwareHistoryWindowMinutes` | `Int` | `SettingsStore.defaultHardwareHistoryWindowMinutes` | `hardwareHistoryWindowMinutes` | SettingsStore.swift:1395 | `publicPreference` | ✅ |
- | `hardwareMonitorMetricColors` | `[HardwareMonitorMetric: IconRGBA]` | `[:]` | `hardwareMonitorMetricColorsV1` | SettingsStore.swift:1320 | `publicPreference` | ✅ |
- | `hardwareMonitorMetricOrder` | `[HardwareMonitorMetric]` | `init` | `hardwareMonitorMetricOrder` | SettingsStore.swift:1943 | `publicPreference` | — |
--| `hardwarePanelRefreshSeconds` | `Int` | `SettingsStore.defaultHardwarePanelRefreshSeconds` | `hardwarePanelRefreshSeconds` | SettingsStore.swift:1383 | `publicPreference` | ✅ |
-+| `hardwareCPUUsageRefreshSeconds` | `Int` | `HardwareRefreshGroup.cpuUsage.defaultSeconds` | `hardwareCPUUsageRefreshSeconds` | SettingsStore.swift:1414 | `publicPreference` | ✅ |
-+| `hardwareGPUUsageRefreshSeconds` | `Int` | `HardwareRefreshGroup.gpuUsage.defaultSeconds` | `hardwareGPUUsageRefreshSeconds` | SettingsStore.swift:1424 | `publicPreference` | ✅ |
-+| `hardwareMemoryRefreshSeconds` | `Int` | `HardwareRefreshGroup.memory.defaultSeconds` | `hardwareMemoryRefreshSeconds` | SettingsStore.swift:1434 | `publicPreference` | ✅ |
-+| `hardwareNetworkRefreshSeconds` | `Int` | `HardwareRefreshGroup.network.defaultSeconds` | `hardwareNetworkRefreshSeconds` | SettingsStore.swift:1444 | `publicPreference` | ✅ |
-+| `hardwareTemperatureRefreshSeconds` | `Int` | `HardwareRefreshGroup.temperature.defaultSeconds` | `hardwareTemperatureRefreshSeconds` | SettingsStore.swift:1454 | `publicPreference` | ✅ |
-+| `hardwareDiskRefreshSeconds` | `Int` | `HardwareRefreshGroup.disk.defaultSeconds` | `hardwareDiskRefreshSeconds` | SettingsStore.swift:1464 | `publicPreference` | ✅ |
-+| `hardwareTopAppsRefreshSeconds` | `Int` | `SettingsStore.defaultHardwareTopAppsRefreshSeconds` | `hardwareTopAppsRefreshSeconds` | SettingsStore.swift:1476 | `publicPreference` | ✅ |
- | `hardwareSSDIncludeExternalInPercent` | `Bool` | `false` | `hardwareSSDIncludeExternalInPercentV1` | SettingsStore.swift:1480 | `publicPreference` | ✅ |
- | `metricBottomIndicatorStyle` | `VolumeDisplayStyle` | `init` | `metricBottomIndicatorStyle` | SettingsStore.swift:1642 | `publicPreference` | ✅ |
- | `refreshIntervalSeconds` | `Double` | `init` | `statusRefreshIntervalSeconds` | SettingsStore.swift:1687 | `publicPreference` | — |
+@@ -31,10 +31,6 @@ Before you start implementing, you must, in order:
+ 3. Get their approval of that doc.
+ 4. Invoke the superpowers:writing-plans skill.
+ 
+-If nothing is open when you write your first message and there's one
+-sensible way, steps 1 to 3 happen in that message (see Your First
+-Message).
+-
+ Two things aren't implementing: a spike they said yes to (see Spike to
+ feel things out), and doing what they asked once they've opted out of
+ the questions.
+@@ -46,8 +42,7 @@ a handoff, files they pointed at, earlier conversation), dig in before your
+ first message. Read what they referred to and the code or material it
+ connects to, and keep reading until you can explain how the relevant
+ parts work today and what this change would touch. Never ask what the
+-project or their context already answers, or reopen what they've
+-already decided.
++project or their context already answers.
+ 
+ ## Your First Message
+ 
+@@ -63,17 +58,8 @@ Move the work forward, with one of these:
+   has to be built, like a constraint, a conflict, or a cheaper path, say
+   so plainly. How to build it comes later, once you understand what they
+   want (see Lay out the approaches). End with one line inviting
+-  corrections. Then, if they haven't told you why they want it, even if
+-  you can guess, ask about that: one open question in their own terms,
+-  with nothing to pick from. If they have told you, and their request
+-  and the project leave open something whose answer would change what
+-  gets built, ask about the one that would change it most; when its
+-  choices can be named, sketch each concretely, with what it trades off
+-  and which you'd pick. If nothing like that is open, there's one
+-  sensible way: end with the short design itself (the approach, a line on
+-  why the others don't fit, and the design in a few lines) and ask them
+-  to approve it. Their approval covers the approach and the design: write
+-  the short design doc as approved and go on to the plan.
++  corrections, then one question about what they want: the thing their
++  request leaves open whose answer would most change what gets built.
+   Specs are often incomplete, so confirm before you build on one.
+ - **They haven't:** one open question, in their own terms, about the
+   biggest thing their request leaves unsettled. Say why you're asking:
+@@ -86,9 +72,10 @@ How the message ends depends on whether their message asked for
+ brainstorming:
+ 
+ - **They asked for it** (by name, by invoking it, or by asking for a
+-  design discussion): end there. They want this conversation.
+-- **They didn't:** they may not want a conversation at all. End with a
+-  light, one-line offer to just get going instead, like
++  design discussion): end with your question. They want this
++  conversation.
++- **They didn't:** they may not want a conversation at all. After your
++  question, add a light, one-line offer to just get going instead, like
+   "Or if you'd rather I just dive in, say so." If they take you up on
+   it, this skill is done: state any significant how-it-gets-made choice
+   (platform, language, medium) in one plain line, then do what they
+@@ -98,33 +85,28 @@ That's the whole message.
+ 
+ ## The Conversation
+ 
+-Ask a question only when the answer would change what gets built and
+-neither the request nor the project answers it. Otherwise, state your
+-call and your reason as a proposal they can correct, and move the work
+-forward. Process steps are always your calls: writing things up, where
+-files go, looking further, how to show something. Do them and say so.
+-Ask one at a time. Use plain language, pitched just a little above where
+-your human partner is. Match their vocabulary; never use process jargon.
+-You never need to quote this skill to your human partner.
++Each message ends with one question: a single sentence with no list of
++example answers hanging off it. Use plain language, pitched just a little
++above where your human partner is. Match their vocabulary; never use
++process jargon. You never need to quote this skill to your human
++partner.
+ 
+ Be clear and concise. Lead with what matters. Avoid jargon. When you
+ report what you found, give them the most important findings and offer
+ the rest.
+ 
+-**Get them describing.** Until you know why they want it, ask open
+-questions, with no example answers attached. Their own words carry
+-intent that your options can't. Once you know why, when a decision has
+-choices you can name, sketch each concretely, with what it trades off
+-and which you'd pick. When they say "just guess" or "what do you think?",
+-propose something concrete.
++**Get them describing.** Open questions come first. Their own words carry
++intent that your options can't. Offer a short menu only when they're
++stuck. When they say "just guess" or "what do you think?", propose
++something concrete.
+ 
+ **How it gets made.** Every project rests on choices about medium, tools,
+ materials, and resources: the platform, programming language, and
+-libraries for an app; the
+```
+
+**File**: `.agents/skills/brainstorming/scripts/start-server.sh` (modified, +0/-7)
+```diff
+@@ -114,13 +114,6 @@ umask 077
+ SESSION_ID="$$-$(date +%s)"
+ 
+ if [[ -n "$PROJECT_DIR" ]]; then
+-  # Make the project dir absolute now: the script cds into its own directory
+-  # before starting the server, which would re-root a relative path there.
+-  # mkdir -p keeps the existing behavior of creating a missing project dir.
+-  if ! PROJECT_DIR="$(mkdir -p -- "$PROJECT_DIR" && CDPATH='' cd -- "$PROJECT_DIR" && pwd)"; then
+-    echo "{\"error\": \"Cannot create or enter --project-dir\"}"
+-    exit 1
+-  fi
+   SESSION_DIR="${PROJECT_DIR}/.superpowers/brainstorm/${SESSION_ID}"
+   # Persist the bound port and key per project so a restart reuses them and an
+   # already-open browser tab reconnects to the same URL with a valid cookie.
+```
+
+**File**: `.agents/skills/executing-plans/SKILL.md` (modified, +4/-6)
+```diff
+@@ -123,8 +123,7 @@ The workspace and ledger are shared with superpowers:subagent-driven-development
+ and the new one resumes from the same ledger.
+ 
+ - Each plan owns a workspace: at skill start, run
+-  `../subagent-driven-development/scripts/sdd-workspace PLAN_FILE` by its
+-  absolute path, from the working tree you're executing in — it
++  `../subagent-driven-development/scripts/sdd-workspace PLAN_FILE` — it
+   prints the plan's git-ignored directory
+   (`<repo-root>/.superpowers/sdd/<plan-basename>/`), home to every
+   artifact for THIS plan: ledger, briefs, review packages. Another plan's
+@@ -170,8 +169,7 @@ in the workspace and read its tail; read a brief, not the whole plan.
+ 
+ ### 1. Take the task
+ 
+-- Run this skill's `scripts/task-start PLAN_FILE N` by its absolute path,
+-  from the working tree you're executing in. It prints the brief
++- Run this skill's `scripts/task-start PLAN_FILE N`. It prints the brief
+   path and BASE (the commit the task's range is cut from) in one call.
+   Read the brief for every task, including ones you remember from setup:
+   what you remember is a summary, the brief has the exact values,
+@@ -224,7 +222,7 @@ the claim. If any item is missing, the task is not complete: finish it.
+ ### 4. Complete the task
+ 
+ Run this skill's `scripts/task-done PLAN_FILE N BASE -- <test command>`
+-by its absolute path, from the working tree you're executing in, with the test command the brief names for the whole task. It runs the
++with the test command the brief names for the whole task. It runs the
+ tests, keeps the full output in the workspace, prints the tail, and — only
+ if they pass — appends the completion line to the ledger:
+ 
+@@ -236,7 +234,7 @@ mark the todo complete and take the next task.
+ ## Final Review
+ 
+ Run `../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD`
+-by its absolute path, from the working tree you're executing in (MERGE_BASE = the commit the branch started from, e.g.
++(MERGE_BASE = the commit the branch started from, e.g.
+ `git merge-base main HEAD`) and review from the file it prints.
+ 
+ **With a subagent tool:** dispatch the reviewer on the most capable
+```
+
+**File**: `.agents/skills/executing-plans/scripts/task-done` (modified, +2/-5)
+```diff
+@@ -20,10 +20,7 @@ base=$3
+ shift 4
+ sdd="$(cd "$(dirname "$0")/../../subagent-driven-development/scripts" && pwd)"
+ 
+-# The repository the workspace and ledger belong to (see sdd-repo); BASE and
+-# HEAD are read there, not in the bare cwd.
+-repo=$("${BASH:-bash}" "$sdd/sdd-repo" --with-commit)
+-git -C "$repo" rev-parse --verify --quiet "$base" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
++git rev-parse --verify --quiet "$base" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
+ 
+ dir=$("$sdd/sdd-workspace" "$plan")
+ log="$dir/task-${n}-tests.log"
+@@ -50,6 +47,6 @@ fi
+ 
+ last=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1) || last="(no output)"
+ [ -f "$ledger" ] || printf '# SDD ledger — plan: %s\n' "$plan" > "$ledger"
+-line="Task $n: complete (commits $(git -C "$repo" rev-parse --short=7 "$base")..$(git -C "$repo" rev-parse --short=7 HEAD), tests: $cmd → $last)"
++line="Task $n: complete (commits $(git rev-parse --short=7 "$base")..$(git rev-parse --short=7 HEAD), tests: $cmd → $last)"
+ printf '%s\n' "$line" >> "$ledger"
+ echo "ledger: $line"
+```
+
+**File**: `.agents/skills/executing-plans/scripts/task-start` (modified, +1/-5)
+```diff
+@@ -20,13 +20,9 @@ plan=$1
+ n=$2
+ sdd="$(cd "$(dirname "$0")/../../subagent-driven-development/scripts" && pwd)"
+ 
+-# BASE comes from the same repository the brief is written into (sdd-repo
+-# also refuses one with no commit yet), not from the bare cwd.
+-repo=$("${BASH:-bash}" "$sdd/sdd-repo" --with-commit)
+ out=$("$sdd/task-brief" "$plan" "$n")
+ brief=$(printf '%s\n' "$out" | sed -n 's/^wrote \(.*\): [0-9][0-9]* lines$/\1/p')
+ [ -n "$brief" ] || { echo "task-brief did not report a path: $out" >&2; exit 1; }
+-base=$(git -C "$repo" rev-parse --verify HEAD)
+ 
+ echo "brief: $brief"
+-echo "base: $base"
++echo "base: $(git rev-parse HEAD)"
+```
+
+**File**: `.agents/skills/status-trio-settings/references/modules/menubar.md` (removed, +0/-7)
+```diff
+@@ -1,7 +0,0 @@
+-# Module: menubar
+-
+-Generated from `SettingsSemanticCatalog`. Do not edit by hand.
+-
+-| id | title | type | default | storage key |
+-|---|---|---|---|---|
+-| `menubar.instances` | 菜单栏实例 | `object` | — | menuBarInstances.v1 |
+```
+
+**File**: `.agents/skills/status-trio-settings/references/settings-schema.json` (modified, +0/-26)
+```diff
+@@ -3061,32 +3061,6 @@
+       "type" : "boolean",
+       "uiPath" : "设置 › 保持唤醒 › 盒盖不睡眠"
+     },
+-    {
+-      "accessPolicy" : {
+-        "containsSensitiveInfo" : false,
+-        "developmentProfile" : true,
+-        "externalRead" : true,
+-        "externalWrite" : false,
+-        "requiresConfirmation" : false,
+-        "systemSideEffect" : false,
+-        "transferable" : false,
+-        "uiAccessible" : true
+-      },
+-      "category" : "menubar",
+-      "description" : "用户自定义的菜单栏实例配置（菜单栏专用，独立于主图标，不影响 Dock）。",
+-      "id" : "menubar.instances",
+-      "keywords" : [
+-        "menu bar",
+-        "instance",
+-        "菜单栏",
+-        "实例"
+-      ],
+-      "provider" : "menubar",
+-      "storageKey" : "menuBarInstances.v1",
+-      "title" : "菜单栏实例",
+-      "type" : "object",
+-      "uiPath" : "设置 › 菜单栏实例"
+-    },
+     {
+       "accessPolicy" : {
+         "containsSensitiveInfo" : false,
+```
+
+**File**: `.agents/skills/subagent-driven-development/SKILL.md` (modified, +4/-7)
+```diff
+@@ -111,8 +111,7 @@ sequences — the single most expensive failure observed. Track progress in
+ a ledger file, not only in todos.
+ 
+ - Each plan owns a workspace: at skill start, run this skill's
+-  `bash scripts/sdd-workspace PLAN_FILE` by its absolute path, from the
+-  working tree you're executing in — it prints the plan's git-ignored
++  `bash scripts/sdd-workspace PLAN_FILE` — it prints the plan's git-ignored
+   directory (under `<repo-root>/.superpowers/sdd/`), home to
+   every artifact for THIS plan: ledger, briefs, reports, review packages.
+   Another plan's directory is never yours to read or write.
+@@ -201,8 +200,7 @@ Record BASE (`git rev-parse HEAD`) before dispatching — the review package
+ and fix-round diffs need it.
+ 
+ - **Task brief:** before dispatching an implementer, run this skill's
+-  `bash scripts/task-brief PLAN_FILE N` by its absolute path, from the
+-  working tree you're executing in — it extracts the task's full text to a
++  `bash scripts/task-brief PLAN_FILE N` — it extracts the task's full text to a
+   uniquely named file and prints the path. Compose the dispatch so the
+   brief stays the single source of
+   requirements. Your dispatch should contain: (1) one line on where this
+@@ -240,7 +238,7 @@ Template: [implementer-prompt.md](implementer-prompt.md)
+ 
+ Implementer subagents report one of four statuses. Handle each appropriately:
+ 
+-**DONE:** Generate the review package (`bash scripts/review-package PLAN_FILE BASE HEAD` by its absolute path, from the working tree you're executing in — it prints the unique file path it wrote; BASE is the commit you recorded before dispatching the implementer — never `HEAD~1`, which silently drops all but the last commit of a multi-commit task), then dispatch the task reviewer with the printed path.
++**DONE:** Generate the review package (`bash scripts/review-package PLAN_FILE BASE HEAD`, from this skill's directory — it prints the unique file path it wrote; BASE is the commit you recorded before dispatching the implementer — never `HEAD~1`, which silently drops all but the last commit of a multi-commit task), then dispatch the task reviewer with the printed path.
+ 
+ **Any other status** (DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED): read
+ [references/handling-reports.md](references/handling-reports.md) and follow
+@@ -259,8 +257,7 @@ required. Implementer self-review never replaces the task review; both are
+ needed.
+ 
+ - Hand the reviewer its diff as a file: run this skill's
+-  `bash scripts/review-package PLAN_FILE BASE HEAD` by its absolute path, from
+-  the working tree you're executing in, and pass the reviewer the file path
++  `bash scripts/review-package PLAN_FILE BASE HEAD` and pass the reviewer the file path
+   it prints (or, without bash: `git log --oneline`, `git diff --stat`,
+   and `git diff -U10` for the range, redirected to one uniquely named
+   file). The output never enters your own context, and the reviewer sees
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #399** (2026-11-26): fix(settings): 补齐 CoreSettingsProvider 映射并加固开发 Profile (@lingyired)
 - **PR #394** (2026-11-25): feat(settings): 设置语义基础设施（Settings Semantic Infrastructure） (@lingyired)
 - **PR #386** (2026-11-24): feat: add memory pressure to the bottom indicator / 底部指示器新增内存压力 (@kongyuna)
 - **PR #382** (2026-11-24): 精简设置文案并修复音频、强退和发布验证 (@lingyired)
 - **PR #373** (2026-11-22): fix(release): verify the public appcast through the GitHub API first (@lingyired)
 - **PR #372** (2026-11-22): docs(release): note M1 sensor temperature monitoring cost (@lingyired)
-- **PR #371** (2026-11-22): fix(settings): preserve bottom indicator preferences for 1.10.4 (@lingyired)
 
 ---
 
@@ -2659,58 +2091,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 修复未发布功能的导入兼容、详情缓存与配色覆盖
+## X. Merge branch 'fix/wifi-local-ip-without-location'
 
 **RULE**:
-When implementing operations in `Sources/StatusTrioCore/Monitoring/HardwareMetricsService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e387e5e`: 修复未发布功能的导入兼容、详情缓存与配色覆盖. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16ab796c`: Merge branch 'fix/wifi-local-ip-without-location'. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Monitoring/HardwareMetricsService.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Presentation/Panel/PanelPresentationMapper.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// Both snapshots are cleared: the panel renders `panelStored`, so clearing
-    /// only the live copy would leave a previous page's payload to be shown as
-    /// cached data (it has no freshness expiry of its own) until the next merge.
-        func clear(in snapshot: inout HardwareMetricsSnapshot) -> Bool {
-            var didChange = false
-            func drop<Value>(_ keyPath: WritableKeyPath<HardwareMetricsSnapshot, Value?>) {
-                guard snapshot[keyPath: keyPath] != nil else { return }
-                snapshot[keyPath: keyPath] = nil
-                didChange = true
-            }
-            if kind != .cpu { drop(\.cpuDetail) }
-            if kind != .gpu { drop(\.gpuDetail) }
-            if kind != .memory { drop(\.memoryDetail) }
-            if kind != .network { drop(\.networkDetail) }
-            if kind != .disk { drop(\.diskDetail) }
-            return didChange
-        }
-        let liveChanged = clear(in: &stored)
-        let panelChanged = clear(in: &panelStored)
-        guard liveChanged || panelChanged else { return }
-        if liveChanged { snapshotSubject.send(stored) }
+            // The local address comes from getifaddrs and needs no Location
+            // permission, so withholding the name must not hide it too (#404).
+            // It trails the connection state because the first line is the row
+            // label, and the second line stays the access invitation.
+            let connectionState = wifiSubtitle(wifi, localization: localization)
+            title = NetworkRowSubtitle.appending(localIPAddress, to: connectionState) ?? connectionState
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        var changed = false
-        if kind != .cpu, stored.cpuDetail != nil { stored.cpuDetail = nil; changed = true }
-        if kind != .gpu, stored.gpuDetail != nil { stored.gpuDetail = nil; changed = true }
-        if kind != .memory, stored.memoryDetail != nil { stored.memoryDetail = nil; changed = true }
-        if kind != .network, stored.networkDetail != nil { stored.networkDetail = nil; changed = true }
-        if kind != .disk, stored.diskDetail != nil { stored.diskDetail = nil; changed = true }
-        guard changed else { return }
-        snapshotSubject.send(stored)
+            title = wifiSubtitle(wifi, localization: localization)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e387e5e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16ab796c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

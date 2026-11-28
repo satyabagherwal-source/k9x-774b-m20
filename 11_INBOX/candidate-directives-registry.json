@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T20:37:05.407Z",
+  "last_updated": "2026-11-28T20:46:54.466Z",
   "directives": [
     {
       "id": "CD-001",
@@ -77569,6 +77569,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-28",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-S9GV",
+      "directive_title": "Merge branch 'fix/wifi-local-ip-without-location'",
+      "source_repo": "lingyired-status-trio-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S9GV-merge-branch-fix-wifi-local-ip-without-location.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-286335",
+      "directive_title": "Merge branch 'fix/wifi-local-ip-without-location'",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lingyired-status-trio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-286335-merge-branch-fix-wifi-local-ip-without-l.md",
+      "staged_date": "2026-11-28"
+    },
+    {
+      "id": "CD-REV-263410",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-263410-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-28"
     }
   ]
 }

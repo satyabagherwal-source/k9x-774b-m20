@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-28T20:37:03.213Z",
-    "lastVerified": "2026-11-28T20:37:03.213Z",
+    "lastChecked": "2026-11-28T20:46:53.115Z",
+    "lastVerified": "2026-11-28T20:46:53.115Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -368,8 +368,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T15:06:01.973Z",
-    "lastVerified": "2026-11-28T15:06:01.973Z",
+    "lastChecked": "2026-11-28T20:46:48.093Z",
+    "lastVerified": "2026-11-28T20:46:48.093Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -400,12 +400,12 @@
     "revisionIdentifier": "40d4f79e"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T20:05:44.470Z",
-    "lastVerified": "2026-11-28T20:05:44.470Z",
+    "lastChecked": "2026-11-28T20:46:53.104Z",
+    "lastVerified": "2026-11-28T20:46:53.104Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -414,7 +414,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "341e54b8"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -2519,9 +2520,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-11-27T22:54:38.359Z",
+    "lastChecked": "2026-11-28T20:46:45.518Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-11-27T22:54:38.359Z"
+    "lastVerified": "2026-11-28T20:46:45.518Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -2619,9 +2620,9 @@
   "tach-org-tach": {
     "name": "tach",
     "officialUrl": "https://github.com/tach-org/tach",
-    "lastChecked": "2026-11-27T17:10:27.490Z",
+    "lastChecked": "2026-11-28T20:46:38.098Z",
     "revisionIdentifier": "7c27c816",
-    "lastVerified": "2026-11-27T17:10:27.490Z"
+    "lastVerified": "2026-11-28T20:46:38.098Z"
   },
   "hf-akhilaaa3-jev-omni": {
     "name": "akhilaaa3/Jev-Omni",
@@ -5255,9 +5256,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-11-27T21:39:02.495Z",
+    "lastChecked": "2026-11-28T20:46:50.590Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-11-27T21:39:02.495Z"
+    "lastVerified": "2026-11-28T20:46:50.590Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -12970,14 +12971,14 @@
     "officialUrl": "https://github.com/lingyired/status-trio",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-11-26T14:22:12.250Z",
-    "lastVerified": "2026-11-26T14:22:12.250Z",
+    "lastChecked": "2026-11-28T20:46:48.709Z",
+    "lastVerified": "2026-11-28T20:46:48.709Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lingyired-status-trio",
-    "contentHash": "7aeebdff00ad8a28337942d8808a827fd114d649c9b09c57bd3fb5a21fcfa186",
+    "contentHash": "598993ba48cd5cd63b6c77871d4a2620c12e25801fbebf5983f5b0aa6f9f3e86",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13273,12 +13274,12 @@
     "officialUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T06:39:11.390Z",
-    "lastVerified": "2026-11-25T06:39:11.390Z",
+    "lastChecked": "2026-11-28T20:46:40.614Z",
+    "lastVerified": "2026-11-28T20:46:40.614Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-    "contentHash": "5c1bb7f0da79757ae33edc583baa930dec7ca2a9dd77c5d66b550b731bf0268e",
+    "contentHash": "20b45dc9ea2d509e97b593d0b36e25c45ce11faf4e7fa1191208132132336121",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

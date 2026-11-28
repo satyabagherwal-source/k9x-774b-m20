@@ -14128,3 +14128,5 @@
 | `CYCLE-20261128-FDPW` | `2026-11-28T20:36:52.916Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11143` | Yes (`0335706d...`) |
 | `CYCLE-20261128-FGAW` | `2026-11-28T20:36:56.264Z` | `kubeedge/kubeedge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11144` | Yes (`b190a77c...`) |
 | `CYCLE-20261128-FJ2G` | `2026-11-28T20:36:59.848Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11145` | Yes (`36c077eb...`) |
+| `CYCLE-20261128-RZP2` | `2026-11-28T20:46:41.270Z` | `orcarouter/OrcaCyber-Nano-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md` | Yes (`20b45dc9...`) |
+| `CYCLE-20261128-S68S` | `2026-11-28T20:46:49.756Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11146` | Yes (`598993ba...`) |

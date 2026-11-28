@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-2M6D",
-    "timestamp": "2026-11-26T23:11:34.597Z",
-    "repository": "sentence-transformers/all-mpnet-base-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-    "contentHash": "9a6f82ca70a6c978dd59cde9291fd55bad8cfd85b10e8940a9f4133f6d363700",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-2NJR",
-    "timestamp": "2026-11-26T23:11:36.375Z",
-    "repository": "EL4CTEO/fast-anything",
-    "learningId": "learn-github-el4cteo-fast-anything",
-    "contentHash": "61e82582957375dd13a5a476590ce96d71164bb38c59c719dad282c8b65ece46",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261126-2QWH",
     "timestamp": "2026-11-26T23:11:40.721Z",
     "repository": "BuilderIO/builder",
@@ -7490,6 +7460,36 @@
     "repository": "slatedb/slatedb",
     "learningId": "learn-github-slatedb-slatedb",
     "contentHash": "36c077ebe2eb2a8f8351a974d76e55dc5107465f3e02f605faa37bd766cb26fb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-RZP2",
+    "timestamp": "2026-11-28T20:46:41.270Z",
+    "repository": "orcarouter/OrcaCyber-Nano-1.0",
+    "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
+    "contentHash": "20b45dc9ea2d509e97b593d0b36e25c45ce11faf4e7fa1191208132132336121",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-S68S",
+    "timestamp": "2026-11-28T20:46:49.756Z",
+    "repository": "lingyired/status-trio",
+    "learningId": "learn-github-lingyired-status-trio",
+    "contentHash": "598993ba48cd5cd63b6c77871d4a2620c12e25801fbebf5983f5b0aa6f9f3e86",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

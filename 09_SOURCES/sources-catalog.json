@@ -10435,8 +10435,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
     "sourceVersion": "hf-orcarouter-orcacyber-nano-1.0",
     "license": "Open-Source",
-    "contentHash": "5c1bb7f0da79757ae33edc583baa930dec7ca2a9dd77c5d66b550b731bf0268e",
-    "lastHarvestedAt": "2026-11-25T06:39:12.050Z",
+    "contentHash": "20b45dc9ea2d509e97b593d0b36e25c45ce11faf4e7fa1191208132132336121",
+    "lastHarvestedAt": "2026-11-28T20:46:41.274Z",
     "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0"
   },
   "ryder-sun-meldwork": {
@@ -12513,10 +12513,10 @@
     "repository": "lingyired/status-trio",
     "platform": "github",
     "sourceUrl": "https://github.com/lingyired/status-trio",
-    "sourceVersion": "3d68fcd8",
+    "sourceVersion": "c458b8af",
     "license": "Apache-2.0",
-    "contentHash": "7aeebdff00ad8a28337942d8808a827fd114d649c9b09c57bd3fb5a21fcfa186",
-    "lastHarvestedAt": "2026-11-26T14:22:13.455Z",
+    "contentHash": "598993ba48cd5cd63b6c77871d4a2620c12e25801fbebf5983f5b0aa6f9f3e86",
+    "lastHarvestedAt": "2026-11-28T20:46:49.759Z",
     "learningId": "learn-github-lingyired-status-trio"
   },
   "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf": {

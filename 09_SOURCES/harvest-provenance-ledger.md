@@ -14161,3 +14161,5 @@ Every entry in this ledger must capture:
 | `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `36c69b8e` | Multi-dimensional audit evidence | 2026-11-28T20:36:52.920Z |
 | `learn-github-kubeedge-kubeedge` | `https://github.com/kubeedge/kubeedge` | `116fd32b` | Multi-dimensional audit evidence | 2026-11-28T20:36:56.268Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `871b7396` | Multi-dimensional audit evidence | 2026-11-28T20:36:59.851Z |
+| `learn-huggingface-orcarouter-orcacyber-nano-1-0` | `https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-11-28T20:46:41.274Z |
+| `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `c458b8af` | Multi-dimensional audit evidence | 2026-11-28T20:46:49.759Z |
