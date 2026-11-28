@@ -14109,3 +14109,5 @@
 | `CYCLE-20261128-XSN5` | `2026-11-28T19:27:13.217Z` | `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md` | Yes (`e661cc50...`) |
 | `CYCLE-20261128-91YB` | `2026-11-28T19:35:58.499Z` | `mistralai/Timestral-209M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md` | Yes (`e2d3ce2a...`) |
 | `CYCLE-20261128-95ED` | `2026-11-28T19:36:02.965Z` | `kirillzyusko/react-native-keyboard-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11135` | Yes (`cd0df8e7...`) |
+| `CYCLE-20261128-KNJL` | `2026-11-28T19:44:59.697Z` | `meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings.md` | Yes (`3b3e3352...`) |
+| `CYCLE-20261128-KW3R` | `2026-11-28T19:45:10.791Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11136` | Yes (`2925f9ac...`) |

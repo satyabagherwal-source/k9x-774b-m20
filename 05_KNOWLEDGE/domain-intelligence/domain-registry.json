@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T19:36:09.841Z",
+  "last_updated": "2026-11-28T19:45:16.161Z",
   "total_records": 2924,
   "domains": {
     "A": {
@@ -8811,8 +8811,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "edc686f7c695df4480b2e9b957eade69047059359e16f32a7adcd9f0be4bd6b1",
-      "created_at": "2026-11-28T06:04:25.061Z"
+      "content_hash": "cff7c71e49cc7f5c2957b778da57696365dcd450a11a2b5c170c5605b3692f83",
+      "created_at": "2026-11-28T19:45:11.227Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -12315,8 +12315,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "177a5c9dc4c7f3255a3a9a1c653ec781f3d9b6cda9404ff18620ea82927af5a7",
-      "created_at": "2026-11-28T18:58:39.309Z"
+      "content_hash": "571e1474b4832ab1c3913163dd0b18241eb01d2e8ff8a073ed029954db4c4c07",
+      "created_at": "2026-11-28T19:45:16.161Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -13838,8 +13838,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "16b6474b94622756645cd1e782540bc8dd645239026c93c05bc1f1b76f731ade",
-      "created_at": "2026-11-28T06:04:37.234Z"
+      "content_hash": "734c2ee1ec8038c5375a97a0635efef0f5544f5473939a7bed78e5e1d535fc25",
+      "created_at": "2026-11-28T19:45:15.248Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -28688,8 +28688,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-research-knowledge-intelligence-m.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-      "content_hash": "3ff2241743075270199dc72b1918218370782837b73952e6bf1589865952d6e9",
-      "created_at": "2026-11-25T05:45:24.587Z"
+      "content_hash": "7d6e952a796a5fb064eb1b102f142c57af3229d700d3b8a04755eb9fdb0bd2e4",
+      "created_at": "2026-11-28T19:44:59.929Z"
     },
     "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-core-invariants",
@@ -28706,8 +28706,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings-research-knowledge-inte.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings",
-      "content_hash": "2127b5bd71810cd054e97ab14c99593536091816f01419c6732d003f508d236c",
-      "created_at": "2026-11-25T05:45:39.255Z"
+      "content_hash": "1fbaf7054ebb06dc7686add4d152fb715205840ea3136dbdb25e6506adc30386",
+      "created_at": "2026-11-28T19:45:14.500Z"
     },
     "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-learnings-core-invar",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T06:04:36.922Z",
+  "timestamp": "2026-11-28T19:45:14.941Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T06:04:36.922Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T19:45:14.941Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `d486755f`  
+> **Source Version**: `14779136`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T06:04:23.476Z  
+> **Timestamp**: 2026-11-28T19:45:09.631Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T06:04:23.471Z  
+> **Harvest Timestamp**: 2026-11-28T19:45:09.626Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39758 stars
+- **Stars / Engagement**: 39801 stars
 
 ---
 
@@ -846,54 +846,79 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d486755f` (2026-11-28)
-**Commit Message**: envknob: make Setenv update RegisterInt knobs
+### Incident Patch 1: `14779136` (2026-11-04)
+**Commit Message**: net/tsdial: block traffic in userspace mode when exit-node is not offered
 
-Setenv refreshes the cached values behind RegisterString, RegisterBool,
-RegisterOptBool and RegisterDuration, but had no case for RegisterInt.
-An int knob kept its old value after Setenv, even though RegisterInt's
-doc says mutations happen via Setenv.
+In userspace mode when an exit node is selected but stops being offered,
+drop the traffic.
 
-Add the missing case and a test.
+Fixes tailscale/corp#50584
 
-Fixes #21530
+Signed-off-by: frozenprocess <[REDACTED_EMAIL]>
 
-Change-Id: I3213c68a22619c0dd334b00f6eaa1e260ee20827
-Signed-off-by: Jeremy Schoemaker <[REDACTED_EMAIL]>
+Change-Id: I22ccf4c1209cdb346c787851197c9b52967aab56
 
-**File**: `envknob/envknob.go` (modified, +3/-0)
+**File**: `net/tsdial/tsdial.go` (modified, +5/-0)
 ```diff
-@@ -109,6 +109,9 @@ func Setenv(envVar, val string) {
- 	if p := regDuration[envVar]; p != nil {
- 		setDurationLocked(p, envVar, val)
- 	}
-+	if p := regInt[envVar]; p != nil {
-+		setIntLocked(p, envVar, val)
-+	}
- }
+@@ -646,6 +646,11 @@ func (d *Dialer) dialOneUser(ctx context.Context, network string, ipp netip.Addr
  
- // SetenvForTest safely changes an environment variable in a test.
+ 	if routes := d.routes.Load(); routes != nil {
+ 		if isTailscaleRoute, _ := routes.Lookup(ipp.Addr()); isTailscaleRoute {
++			// This is a check to prevent userspace mode
++			// from dialing via the host's default route.
++			if d.UseNetstackForIP != nil {
++				return nil, fmt.Errorf("no tailnet peer for %v; refusing to dial it from the local network", ipp.Addr())
++			}
+ 			return d.getPeerDialer().DialContext(ctx, network, ipp.String())
+ 		}
+ 
 ```
 
-**File**: `envknob/envknob_test.go` (added, +18/-0)
+**File**: `net/tsdial/tsdial_test.go` (modified, +41/-0)
 ```diff
-@@ -0,0 +1,18 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
+@@ -232,3 +232,44 @@ func (c *closingPipeConn) Close() error {
+ 	}
+ 	return c.Conn.Close()
+ }
 +
-+package envknob
-+
-+import "testing"
-+
-+func TestSetenvRegisterInt(t *testing.T) {
-+	const envVar = "TS_ENVKNOB_TEST_REGISTER_INT"
-+	get := RegisterInt(envVar)
-+	if got := get(); got != 0 {
-+		t.Fatalf("initial value = %d; want 0", got)
++// This test verifies that in userspace-networking mode
++// a user dial to an address that matches a Tailscale route
++// but that no netstack peer claims it is refused.
++func TestUserDialTailscaleRouteWithoutPeer(t *testing.T) {
++	tests := []struct {
++		name           string
++		useNetstackFor func(netip.Addr) bool
++		wantErr        bool
++	}{
++		{"userspace_refused", func(netip.Addr) bool { return false }, true},
++		{"tun_uses_peer_dialer", nil, false},
 +	}
-+	SetenvForTest(t, envVar, "42")
-+	if got := get(); got != 42 {
-+		t.Errorf("value after Setenv = %d; want 42", got)
++	// A loopback listener stands in for a destination reachable from the
++	// host's network; the connect completes without an Accept.
++	for _, laddr := range []string{"127.0.0.1:0", "[::1]:0"} {
++		ln, err := net.Listen("tcp", laddr)
++		if err != nil {
++			t.Logf("skipping %v: %v", laddr, err)
++			continue
++		}
++		defer ln.Close()
++		for _, tt := range tests {
++			t.Run(tt.name+"/"+laddr, func(t *testing.T) {
++				d := &Dialer{UseNetstackForIP: tt.useNetstackFor}
++				rt := &bart.Table[bool]{}
++				rt.Insert(netip.MustParsePrefix("0.0.0.0/0"), true)
++				rt.Insert(netip.MustParsePrefix("::/0"), true)
++				d.routes.Store(rt)
++
++				c, err := d.UserDial(context.Background(), "tcp", ln.Addr().String())
++				if c != nil {
++					c.Close()
++				}
++				if gotErr := err != nil; gotErr != tt.wantErr {
++					t.Errorf("UserDial err = %v, wantErr %v", err, tt.wantErr)
++				}
++			})
++		}
 +	}
 +}
 ```
@@ -924,23 +949,25 @@ Signed-off-by: Jeremy Schoemaker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. envknob: make Setenv update RegisterInt knobs
+## X. net/tsdial: block traffic in userspace mode when exit-node is not offered
 
 **RULE**:
-When implementing operations in `envknob/envknob.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `net/tsdial/tsdial.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d486755f`: envknob: make Setenv update RegisterInt knobs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14779136`: net/tsdial: block traffic in userspace mode when exit-node is not offered. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `envknob/envknob.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/tsdial/tsdial.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if p := regInt[envVar]; p != nil {
-		setIntLocked(p, envVar, val)
-	}
+			// This is a check to prevent userspace mode
+			// from dialing via the host's default route.
+			if d.UseNetstackForIP != nil {
+				return nil, fmt.Errorf("no tailnet peer for %v; refusing to dial it from the local network", ipp.Addr())
+			}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -950,7 +977,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d486755f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14779136` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T19:36:02.978Z",
+  "last_updated": "2026-11-28T19:45:10.804Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "30913f79ab7dbd3d98d47f7c13044ea18f9d252af888d4c7169a82e11e0ffc42",
-      "verified_at": "2026-11-28T06:04:24.642Z",
+      "content_hash": "2925f9ac0f39e0f598aeb7a01747070d1c0ee9fdebdf6a35cd884d27ca30963f",
+      "verified_at": "2026-11-28T19:45:10.803Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T06:04:24.642Z"
+      "last_updated": "2026-11-28T19:45:10.803Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -12891,14 +12891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "content_hash": "6e3e5773feb5a0f26f07a10b7dc6f46fcda021dd2eb426fc537f4a54f9a2b53f",
-      "verified_at": "2026-11-25T05:45:24.363Z",
+      "content_hash": "3b3e335205937c923463ce47fbb6fa52f739e572cc81e1788d4405f5692df0f3",
+      "verified_at": "2026-11-28T19:44:59.709Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T05:45:24.363Z"
+      "last_updated": "2026-11-28T19:44:59.709Z"
     },
     "rickclephas/KMP-NativeCoroutines": {
       "repository": "rickclephas/KMP-NativeCoroutines",

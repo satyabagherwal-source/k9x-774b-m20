@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T19:36:09.613Z",
+  "last_updated": "2026-11-28T19:45:15.956Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-X1YM",
+      "id": "CD-L038",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-X1YM-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-L038-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-28",
@@ -77320,6 +77320,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7A0DDE-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-11-28"
+    },
+    {
+      "id": "CD-KZEB",
+      "directive_title": "net/tsdial: block traffic in userspace mode when exit-node is not offered",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KZEB-net-tsdial-block-traffic-in-userspace-mode-when-exit-node-is-not-offered.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-61D2F2",
+      "directive_title": "net/tsdial: block traffic in userspace mode when exit-node is not offered",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-61D2F2-net-tsdial-block-traffic-in-userspace-mo.md",
+      "staged_date": "2026-11-28"
+    },
+    {
+      "id": "CD-REV-3D72C7",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3D72C7-bump-version-number.md",
       "staged_date": "2026-11-28"
     }
   ]

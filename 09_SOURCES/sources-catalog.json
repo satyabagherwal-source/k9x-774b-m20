@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "d486755f",
+    "sourceVersion": "14779136",
     "license": "BSD-3-Clause",
-    "contentHash": "30913f79ab7dbd3d98d47f7c13044ea18f9d252af888d4c7169a82e11e0ffc42",
-    "lastHarvestedAt": "2026-11-28T06:04:24.634Z",
+    "contentHash": "2925f9ac0f39e0f598aeb7a01747070d1c0ee9fdebdf6a35cd884d27ca30963f",
+    "lastHarvestedAt": "2026-11-28T19:45:10.795Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -8565,8 +8565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "6e3e5773feb5a0f26f07a10b7dc6f46fcda021dd2eb426fc537f4a54f9a2b53f",
-    "lastHarvestedAt": "2026-11-25T05:45:24.348Z",
+    "contentHash": "3b3e335205937c923463ce47fbb6fa52f739e572cc81e1788d4405f5692df0f3",
+    "lastHarvestedAt": "2026-11-28T19:44:59.701Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4"
   },
   "rickclephas-kmp-nativecoroutines": {

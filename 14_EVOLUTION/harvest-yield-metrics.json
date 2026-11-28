@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T19:36:02.975Z",
-  "total_cycles_completed": 13378,
-  "total_learnings_persisted": 13378,
-  "total_rules_promoted": 12063,
+  "last_updated": "2026-11-28T19:45:10.800Z",
+  "total_cycles_completed": 13380,
+  "total_learnings_persisted": 13380,
+  "total_rules_promoted": 12064,
   "history": [
-    {
-      "timestamp": "2026-11-27T22:22:59.955Z",
-      "repository": "sqlpage/SQLPage",
-      "learningId": "learn-github-sqlpage-sqlpage",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-27T22:36:14.002Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-27T22:45:40.886Z",
       "repository": "kucherenko/jscpd",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-28T19:36:02.975Z",
       "repository": "kirillzyusko/react-native-keyboard-controller",
       "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T19:44:59.706Z",
+      "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+      "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T19:45:10.800Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
