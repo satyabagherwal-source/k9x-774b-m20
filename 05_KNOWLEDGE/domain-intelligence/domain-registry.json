@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T18:01:05.137Z",
+  "last_updated": "2026-11-28T18:27:45.161Z",
   "total_records": 2922,
   "domains": {
     "A": {
@@ -18572,8 +18572,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "893d535319cc462913ccb9c81be18586aef64bd8c66e99cda56d9c7d946084d5",
-      "created_at": "2026-11-28T17:43:22.231Z"
+      "content_hash": "66a457b7826474fde81b10cd274688553c3437db63d4cef5546e3853f3e33e47",
+      "created_at": "2026-11-28T18:27:45.161Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -19182,8 +19182,8 @@
       "title": "Search & Distribution Intelligence: sharkdp/fd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-search-distribution-intelligence-sharkdp-fd-core-invariants.md",
       "repository": "sharkdp/fd",
-      "content_hash": "a3b5a27934fe5df520d280433edbd45ff753a626342bf14fc79b21ab8cb6b54e",
-      "created_at": "2026-11-25T06:39:14.412Z"
+      "content_hash": "5b18af3fd8528f64cdd5f60a4a59b2aa591382ce30dad23918094371bb30260b",
+      "created_at": "2026-11-28T18:27:31.892Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-core-invariants",
@@ -19209,8 +19209,8 @@
       "title": "Search & Distribution Intelligence: sharkdp-fd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-learnings-search-distribution-intelligence-sharkdp-fd-learnings-core-.md",
       "repository": "sharkdp-fd-learnings",
-      "content_hash": "ebd638c839d161b3b5fc24ccb3d4a545f54b5237ab9850cad89c2c7f5fbaa983",
-      "created_at": "2026-11-25T06:39:30.646Z"
+      "content_hash": "9230f0195dadb9e36181e8070851ecbb5aeedc02f8400b17273c4a2ed8bbfbad",
+      "created_at": "2026-11-28T18:27:42.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg",
@@ -28446,8 +28446,8 @@
       "title": "Technical Construction Intelligence: meta/docusaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-technical-construction-intelligence-meta-docusaurus-core-inv.md",
       "repository": "meta/docusaurus",
-      "content_hash": "1c65e30d01a02a70c28bccaa9d234a851edc1abe3f044f8c218f7bdc24dc2dbe",
-      "created_at": "2026-11-21T07:42:01.278Z"
+      "content_hash": "8c9d65e926e07d93449bfb540ea92f95257985ce036de1e6ec16a1c6258ad9e8",
+      "created_at": "2026-11-28T18:27:34.782Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant",
@@ -28455,8 +28455,8 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-learnings-technical-construction-intelligence-facebook-docus.md",
       "repository": "facebook-docusaurus-learnings",
-      "content_hash": "a2133baf41791d74115fcd02d1938497937143852bb0ede3077372bca197a4f8",
-      "created_at": "2026-11-21T07:42:06.219Z"
+      "content_hash": "0589dde2955ccb703b9b1108680247d8a2eb86f6038c069fd3d48409f9e3e431",
+      "created_at": "2026-11-28T18:27:43.957Z"
     },
     "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants",

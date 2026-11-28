@@ -2143,10 +2143,10 @@
     "repository": "meta/docusaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/docusaurus",
-    "sourceVersion": "809ffffd",
+    "sourceVersion": "f42dfa23",
     "license": "MIT",
-    "contentHash": "328a400165e6a198bd65dbb5a9af49fd61533b777651354c477a7f831cd4361f",
-    "lastHarvestedAt": "2026-11-21T07:42:00.875Z",
+    "contentHash": "f08141720022f939d3820bb21f21d8836a76d0f2b771a86b6e772bd5fcf7c1c6",
+    "lastHarvestedAt": "2026-11-28T18:27:34.539Z",
     "learningId": "learn-github-meta-docusaurus"
   },
   "tabbyml-tabby": {
@@ -2543,10 +2543,10 @@
     "repository": "sharkdp/fd",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/fd",
-    "sourceVersion": "2e8648f1",
+    "sourceVersion": "c74413f5",
     "license": "Apache-2.0",
-    "contentHash": "39e8031962b630bb8ad244c6228a414d0383c550a117fef5bfb3c38b4945af3e",
-    "lastHarvestedAt": "2026-11-25T06:39:13.991Z",
+    "contentHash": "cbcf0a16e0e80b8db348d211ef1a49f2a82566b9d34aeb08be672a1284ea6710",
+    "lastHarvestedAt": "2026-11-28T18:27:31.468Z",
     "learningId": "learn-github-sharkdp-fd"
   },
   "maotoumao-musicfree": {

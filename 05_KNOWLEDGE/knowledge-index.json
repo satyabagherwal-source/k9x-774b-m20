@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T18:01:05.574Z",
+  "last_updated": "2026-11-28T18:27:45.161Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -221376,13 +221376,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UYHT-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T98P-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "sharkdp-bat-learnings",
+      "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d3d67ec00afbe3dd572efdd9438dd58575978b9b5a1da33245db3c35c825942",
+      "content_hash": "cf2860a348f8d5cdd6aa732695c8639722a83ea45609e9c5fbda34cc2c977349",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T18:01:01.986Z"
+      "persisted_at": "2026-11-28T18:27:42.223Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -240331,9 +240331,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "893d535319cc462913ccb9c81be18586aef64bd8c66e99cda56d9c7d946084d5",
+      "content_hash": "66a457b7826474fde81b10cd274688553c3437db63d4cef5546e3853f3e33e47",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:43:22.231Z"
+      "persisted_at": "2026-11-28T18:27:45.161Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -242861,8 +242861,8 @@
       "slug": "sharkdp-fd",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/fd",
-      "source_version": "2e8648f1",
-      "content_hash": "39e8031962b630bb8ad244c6228a414d0383c550a117fef5bfb3c38b4945af3e",
+      "source_version": "c74413f5",
+      "content_hash": "cbcf0a16e0e80b8db348d211ef1a49f2a82566b9d34aeb08be672a1284ea6710",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
       "promoted_rules": [
@@ -242882,7 +242882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T06:39:13.758Z",
+      "verified_at": "2026-11-28T18:27:31.255Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242896,14 +242896,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "c758b4dd",
+      "source_url": "https://github.com/sharkdp/fd",
+      "source_version": "c74413f5",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-28T18:00:50.308Z"
+      "verified_at": "2026-11-28T18:27:31.255Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -242912,10 +242912,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-search-distribution-intelligence-sharkdp-fd-core-invariants.md",
       "title": "Search & Distribution Intelligence: sharkdp/fd Core Invariants",
       "repository": "sharkdp/fd",
-      "source_version": "2e8648f1",
-      "content_hash": "a3b5a27934fe5df520d280433edbd45ff753a626342bf14fc79b21ab8cb6b54e",
+      "source_version": "c74413f5",
+      "content_hash": "5b18af3fd8528f64cdd5f60a4a59b2aa591382ce30dad23918094371bb30260b",
       "domain_letter": "J",
-      "persisted_at": "2026-11-25T06:39:14.412Z"
+      "persisted_at": "2026-11-28T18:27:31.892Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd",
@@ -242924,10 +242924,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-fd-verification-protocol-empirical-defect-shield-for-sharkdp-fd.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/fd",
       "repository": "sharkdp/fd",
-      "source_version": "2e8648f1",
-      "content_hash": "f130882c9547d38d94f650d6d1852a5764f21a118c915167bed1bacf0468f99d",
+      "source_version": "c74413f5",
+      "content_hash": "ea88f260bc69c3581c13f1787b4c0647869ce22961aaeccf6c602af3543b23b7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T06:39:14.586Z"
+      "persisted_at": "2026-11-28T18:27:32.072Z"
     },
     "learn-github-mikepenz-aboutlibraries": {
       "learning_id": "learn-github-mikepenz-aboutlibraries",
@@ -243063,9 +243063,9 @@
       "title": "Search & Distribution Intelligence: sharkdp-fd-learnings Core Invariants",
       "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebd638c839d161b3b5fc24ccb3d4a545f54b5237ab9850cad89c2c7f5fbaa983",
+      "content_hash": "9230f0195dadb9e36181e8070851ecbb5aeedc02f8400b17273c4a2ed8bbfbad",
       "domain_letter": "J",
-      "persisted_at": "2026-11-25T06:39:30.646Z"
+      "persisted_at": "2026-11-28T18:27:42.440Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd-learnings",
@@ -243075,9 +243075,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-fd-learnings",
       "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e80a9e5668f0b9212cc90a3120a6879cffd1a3eea762f0b806d2fcd673d12ec",
+      "content_hash": "d205028b1cf92c3d118dd5ca1548fbed63351fac2ebb84d34466a6022cde974a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T06:39:30.816Z"
+      "persisted_at": "2026-11-28T18:27:42.628Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg",
@@ -280021,8 +280021,8 @@
       "slug": "facebook-docusaurus",
       "platform": "github",
       "source_url": "https://github.com/facebook/docusaurus",
-      "source_version": "809ffffd",
-      "content_hash": "328a400165e6a198bd65dbb5a9af49fd61533b777651354c477a7f831cd4361f",
+      "source_version": "f42dfa23",
+      "content_hash": "f08141720022f939d3820bb21f21d8836a76d0f2b771a86b6e772bd5fcf7c1c6",
       "dossier_path": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "promoted_rules": [
@@ -280042,7 +280042,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-21T07:42:00.662Z",
+      "verified_at": "2026-11-28T18:27:34.322Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280084,10 +280084,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-technical-construction-intelligence-meta-docusaurus-core-inv.md",
       "title": "Technical Construction Intelligence: meta/docusaurus Core Invariants",
       "repository": "meta/docusaurus",
-      "source_version": "809ffffd",
-      "content_hash": "1c65e30d01a02a70c28bccaa9d234a851edc1abe3f044f8c218f7bdc24dc2dbe",
+      "source_version": "f42dfa23",
+      "content_hash": "8c9d65e926e07d93449bfb540ea92f95257985ce036de1e6ec16a1c6258ad9e8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-21T07:42:01.278Z"
+      "persisted_at": "2026-11-28T18:27:34.782Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meta-docusaurus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-docusaurus",
@@ -280121,9 +280121,9 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "repository": "facebook-docusaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2133baf41791d74115fcd02d1938497937143852bb0ede3077372bca197a4f8",
+      "content_hash": "0589dde2955ccb703b9b1108680247d8a2eb86f6038c069fd3d48409f9e3e431",
       "domain_letter": "H",
-      "persisted_at": "2026-11-21T07:42:06.219Z"
+      "persisted_at": "2026-11-28T18:27:43.957Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings",

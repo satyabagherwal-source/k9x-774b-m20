@@ -14095,3 +14095,5 @@
 | `CYCLE-20261128-WHWA` | `2026-11-28T17:34:14.170Z` | `tauri-apps/tauri` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11129` | Yes (`8fd637b6...`) |
 | `CYCLE-20261128-83WF` | `2026-11-28T17:43:15.903Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`70fc713b...`) |
 | `CYCLE-20261128-UPPV` | `2026-11-28T18:00:50.611Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`90762120...`) |
+| `CYCLE-20261128-T0Y1` | `2026-11-28T18:27:31.465Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`cbcf0a16...`) |
+| `CYCLE-20261128-T3BA` | `2026-11-28T18:27:34.534Z` | `meta/docusaurus` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md` | Yes (`f0814172...`) |

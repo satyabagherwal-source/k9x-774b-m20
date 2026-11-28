@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T18:00:50.625Z",
+  "last_updated": "2026-11-28T18:27:34.564Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3951,14 +3951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-fd",
-      "content_hash": "39e8031962b630bb8ad244c6228a414d0383c550a117fef5bfb3c38b4945af3e",
-      "verified_at": "2026-11-25T06:39:14.006Z",
+      "content_hash": "cbcf0a16e0e80b8db348d211ef1a49f2a82566b9d34aeb08be672a1284ea6710",
+      "verified_at": "2026-11-28T18:27:31.475Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T06:39:14.006Z"
+      "last_updated": "2026-11-28T18:27:31.475Z"
     },
     "maotoumao/MusicFree": {
       "repository": "maotoumao/MusicFree",
@@ -17466,14 +17466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-docusaurus",
-      "content_hash": "328a400165e6a198bd65dbb5a9af49fd61533b777651354c477a7f831cd4361f",
-      "verified_at": "2026-11-21T07:42:00.884Z",
+      "content_hash": "f08141720022f939d3820bb21f21d8836a76d0f2b771a86b6e772bd5fcf7c1c6",
+      "verified_at": "2026-11-28T18:27:34.563Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-21T07:42:00.884Z"
+      "last_updated": "2026-11-28T18:27:34.564Z"
     },
     "krishhgg/Insomnia": {
       "repository": "krishhgg/Insomnia",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T18:01:05.799Z",
+  "last_updated": "2026-11-28T18:27:45.371Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-28T18:01:02.774Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-11-28T17:43:20.979Z",
+      "processed_at": "2026-11-28T18:27:44.191Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -338,7 +338,7 @@
       "staged_for_review": 1
     },
     "sharkdp-fd-learnings.md": {
-      "processed_at": "2026-11-25T06:39:30.093Z",
+      "processed_at": "2026-11-28T18:27:41.870Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1403,9 +1403,9 @@
       "staged_for_review": 1
     },
     "facebook-docusaurus-learnings.md": {
-      "processed_at": "2026-11-21T07:42:04.919Z",
+      "processed_at": "2026-11-28T18:27:42.790Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "kong-kubernetes-ingress-controller-learnings.md": {
       "processed_at": "2026-11-27T20:20:43.932Z",
@@ -4088,7 +4088,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5412,
+  "total_dossiers_evaluated": 5415,
   "total_canonical_promoted": 609,
-  "total_staged_for_review": 4128
+  "total_staged_for_review": 4130
 }

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T18:00:50.621Z",
-  "total_cycles_completed": 13364,
-  "total_learnings_persisted": 13364,
-  "total_rules_promoted": 12056,
+  "last_updated": "2026-11-28T18:27:34.561Z",
+  "total_cycles_completed": 13366,
+  "total_learnings_persisted": 13366,
+  "total_rules_promoted": 12057,
   "history": [
-    {
-      "timestamp": "2026-11-27T21:11:27.095Z",
-      "repository": "goharbor/harbor",
-      "learningId": "learn-github-goharbor-harbor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-27T21:20:22.030Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-27T21:30:09.497Z",
       "repository": "nats-io/nats-server",
@@ -1403,6 +1389,20 @@
       "repository": "sharkdp/bat",
       "learningId": "learn-github-sharkdp-bat",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T18:27:31.473Z",
+      "repository": "sharkdp/fd",
+      "learningId": "learn-github-sharkdp-fd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T18:27:34.561Z",
+      "repository": "meta/docusaurus",
+      "learningId": "learn-github-meta-docusaurus",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

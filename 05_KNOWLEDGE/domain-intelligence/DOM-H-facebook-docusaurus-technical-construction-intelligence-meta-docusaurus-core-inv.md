@@ -4,24 +4,24 @@
 {
   "source_repository": "meta/docusaurus",
   "source_url": "https://github.com/facebook/docusaurus",
-  "source_version": "809ffffd",
+  "source_version": "f42dfa23",
   "license": "MIT",
-  "timestamp": "2026-11-21T07:42:01.104Z",
+  "timestamp": "2026-11-28T18:27:34.776Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-docusaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `809ffffd`).  
-> **License**: MIT | **Timestamp**: `2026-11-21T07:42:01.104Z`  
+> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `f42dfa23`).  
+> **License**: MIT | **Timestamp**: `2026-11-28T18:27:34.776Z`  
 > **Learning ID**: `learn-github-meta-docusaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meta/docusaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/docusaurus](https://github.com/facebook/docusaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T07:41:57.898Z  
+> **Harvest Timestamp**: 2026-11-28T18:27:34.042Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Easy to maintain open source documentation websites.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 66775 stars
+- **Stars / Engagement**: 66820 stars
 
 ---
 
@@ -1042,861 +1042,608 @@ export function formatNodePositionExtraMessage(node: Node): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b8ff2b6f` (2026-11-19)
-**Commit Message**: fix(create-docusaurus): fail instead of exiting with code 0 when stdin is closed during a prompt (#13011)
+### Incident Patch 1: `85dca001` (2026-11-26)
+**Commit Message**: fix(types): use a semver range for the @types/react dependency (#13119)
 
-* fix(create-docusaurus): fail instead of exiting with code 0 when stdin is closed during a prompt
+@docusaurus/types, @docusaurus/theme-common and @docusaurus/module-type-aliases
+pinned @types/react to exactly 19.3.0. Since @types/react 19.3.1 was released,
+new TypeScript sites install a second copy, and tsc fails on the SVG imports of
+the classic-typescript template: two copies of @types/react are never
+compatible (unique symbol declarations).
 
-When stdin is closed (like in CI), a prompt never settles and the event loop
-drains, so the CLI exited with code 0 without creating the site. Prompts now
-throw an error naming the CLI argument or option that answers them.
+Use the catalog range (^19.3.0) so that package managers dedupe it with the
+site's @types/react, and remove the Syncpack exception for the exact version.
 
-Cancelling the language prompt now also exits with code 1, like the other
-required prompts.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+**File**: `.syncpackrc.ts` (modified, +0/-11)
+```diff
+@@ -43,17 +43,6 @@ export default {
+       specifierTypes: ['alias'],
+     },
+ 
+-    {
+-      label: 'Ignore the exact @types/react version in type-alias packages',
+-      packages: [
+-        '@docusaurus/module-type-aliases',
+-        '@docusaurus/theme-common',
+-        '@docusaurus/types',
+-      ],
+-      dependencies: ['@types/react'],
+-      isIgnored: true,
+-    },
+-
+     {
+       label: 'Ignore broad ESLint peerDep range in ESLint plugin',
+       packages: ['@docusaurus/eslint-plugin'],
+```
 
-* Link the upstream prompts issue
+**File**: `packages/docusaurus-module-type-aliases/package.json` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+   "dependencies": {
+     "@docusaurus/types": "workspace:*",
+     "@types/history": "catalog:",
+-    "@types/react": "19.3.0",
++    "@types/react": "catalog:",
+     "@types/react-dom": "catalog:",
+     "@types/react-router-config": "catalog:",
+     "@types/react-router-dom": "catalog:",
+```
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+**File**: `packages/docusaurus-theme-common/package.json` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@
+     "@docusaurus/utils": "workspace:*",
+     "@docusaurus/utils-common": "workspace:*",
+     "@types/history": "catalog:",
+-    "@types/react": "19.3.0",
++    "@types/react": "catalog:",
+     "@types/react-router-config": "catalog:",
+     "clsx": "catalog:",
+     "parse-numeric-range": "catalog:",
+```
+
+**File**: `packages/docusaurus-types/package.json` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@
+     "@mdx-js/mdx": "catalog:",
+     "@types/history": "catalog:",
+     "@types/mdast": "catalog:",
+-    "@types/react": "19.3.0",
++    "@types/react": "catalog:",
+     "commander": "catalog:",
+     "joi": "catalog:",
+     "mdast-util-directive": "catalog:",
+```
+
+**File**: `pnpm-lock.yaml` (modified, +3/-3)
+```diff
+@@ -1560,7 +1560,7 @@ importers:
+         specifier: 'catalog:'
+         version: 4.7.11
+       '@types/react':
+-        specifier: 19.3.0
++        specifier: 'catalog:'
+         version: 19.3.0
+       '@types/react-dom':
+         specifier: 'catalog:'
+@@ -2407,7 +2407,7 @@ importers:
+         specifier: 'catalog:'
+         version: 4.7.11
+       '@types/react':
+-        specifier: 19.3.0
++        specifier: 'catalog:'
+         version: 19.3.0
+       '@types/react-router-config':
+         specifier: 'catalog:'
+@@ -2636,7 +2636,7 @@ importers:
+         specifier: 'catalog:'
+         version: 4.0.4
+       '@types/react':
+-        specifier: 19.3.0
++        specifier: 'catalog:'
+         version: 19.3.0
+       commander:
+         specifier: 'catalog:'
+```
+
+---
+
+### Incident Patch 2: `f42dfa23` (2026-11-27)
+**Commit Message**: break(search): upgrade Algolia DocSearch packages, require DocSearch 4.6+, drop v3 support (#11917)
+
+* do cleanup of v3 retrocompatibility code
+
+* remove unused translation key
+
+* fix DocSearchTranslations so that it becomes exhaustive
+
+* keep DocSearch v4 labels, remove remaining v3 workarounds
+
+- restore the "Powered by" and no-results labels still used by DocSearch 4.7
+- remove the v3 type workarounds in SearchBar and useAlgoliaAskAi
+- remove the unused placeholder key from the az/mk locales
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+* remove the website DocSearch version check and its unused deps
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `packages/create-docusaurus/src/__tests__/prompts.test.ts` (added, +86/-0)
+**File**: `packages/docusaurus-theme-search-algolia/src/client/useAlgoliaAskAi.ts` (modified, +3/-8)
 ```diff
-@@ -0,0 +1,86 @@
-+/**
-+ * Copyright (c) Facebook, Inc. and its affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ */
-+
-+import {describe, expect, it, vi} from 'vitest';
-+import {PassThrough} from 'node:stream';
-+import prompts from 'prompts';
-+import {askPreferredLanguage, prompt} from '../prompts';
-+
-+function createQuestion() {
-+  return {
-+    type: 'text',
-+    name: 'siteName',
-+    message: 'What should we name this site?',
-+    stdin: new PassThrough(),
-+    stdout: new PassThrough(),
-+  } as const;
-+}
-+
-+const answerHint = 'the [siteName] argument';
-+
-+describe('prompt', () => {
-+  it('returns the answers', async () => {
-+    prompts.inject(['my-site']);
-+    const onCancel = vi.fn();
-+
-+    await expect(
-+      prompt(createQuestion(), {onCancel, answerHint}),
-+    ).resolves.toEqual({siteName: 'my-site'});
-+    expect(onCancel).not.toHaveBeenCalled();
-+  });
-+
-+  it('calls onCancel when the prompt is cancelled', async () => {
-+    prompts.inject([new Error('cancelled')]);
-+    const onCancel = vi.fn();
-+
-+    await expect(
-+      prompt(createQuestion(), {onCancel, answerHint}),
-+    ).resolves.toEqual({});
-+    expect(onCancel).toHaveBeenCalledOnce();
-+  });
-+
-+  it('throws when stdin is closed before an answer', async () => {
-+    const question = createQuestion();
-+    const onCancel = vi.fn();
-+
-+    const answers = prompt(question, {onCancel, answerHint});
-+    question.stdin.end();
-+    process.emit('beforeExit', 0);
-+
-+    await expect(answers).rejects.toThrowErrorMatchingInlineSnapshot(
-+      `[Error: Can't answer the prompt "What should we name this site?": stdin is closed. Answer it with the [siteName] argument.]`,
-+    );
-+    expect(onCancel).not.toHaveBeenCalled();
-+  });
-+});
-+
-+describe('askPreferredLanguage', () => {
-+  it('returns the answer', async () => {
-+    prompts.inject(['typescript']);
-+
-+    await expect(askPreferredLanguage()).resolves.toBe('typescript');
-+  });
-+
-+  it('exits with code 1 when the prompt is cancelled', async () => {
-+    prompts.inject([new Error('cancelled')]);
-+    using exit = vi
-+      .spyOn(process, 'exit')
-+      .mockImplementation((() => {}) as () => never);
-+    using error = vi.spyOn(console, 'error').mockImplementation(() => {});
-+
-+    await askPreferredLanguage();
-+
-+    expect(exit).toHaveBeenCalledExactlyOnceWith(1);
-+    expect(error.mock.calls).toMatchInlineSnapshot(`
-+      [
-+        [
-+          "[ERROR] A language is required.",
-+        ],
-+      ]
-+    `);
-+  });
-+});
-```
-
-**File**: `packages/create-docusaurus/src/index.ts` (modified, +14/-8)
-```diff
-@@ -13,7 +13,7 @@ import path from 'node:path';
+@@ -6,7 +6,6 @@
+  */
  
- // TODO try to remove these third-party dependencies if possible
- import {logger} from '@docusaurus/logger';
--import prompts, {type Choice} from 'prompts';
-+import {type Choice} from 'prompts';
- import {fs, pathExists} from '@docusaurus/fs';
- import {
-   LockfileNames,
-@@ -35,7 +35,7 @@ import {
-   updatePkg,
-   printPackageManagerHelp,
- } from './utils.js';
--import {askPreferredLanguage} from './prompts.js';
-+import {askPreferredLanguage, prompt} from './prompts.js';
+ import {useCallback, useMemo, useState} from 'react';
+-import {version as docsearchVersion} from '@docsearch/react/version';
+ import translations from '@theme/SearchTranslations';
+ import {useAlgoliaContextualFacetFiltersIfEnabled} from './useAlgoliaContextualFacetFilters';
+ import {mergeFacetFilters} from './utils';
+@@ -18,7 +17,6 @@ import type {
+ import type {FacetFilters} from 'algoliasearch/lite';
  
- type LanguagesOptions = {
-   javascript?: boolean;
-@@ -90,7 +90,7 @@ async function askForPackageManagerChoice(): Promise<PackageManager> {
-   const choices = packageManagers.map((p) => ({title: p, value: p}));
-   return (
-     (
--      (await prompts(
-+      (await prompt(
-         {
-           type: 'select',
-           name: 'packageManager',
-@@ -101,6 +101,7 @@ async function askForPackageManagerChoice(): Promise<PackageManager> {
-           onCancel() {
-             logger.info`Falling back to name=${DefaultPackageManager}`;
-           },
-+          answerHint: 'the --package-manager option',
-         },
-       )) as {packageManager?: PackageManager}
-     ).packageManager ?? DefaultPackageManager
-@@ -222,7 +223,7 @@ async function askTemplateChoice({
-   return cliOptions.gitStrategy
-     ? 'Git repository'
-     : (
--        (await prompts(
-+        (await prompt(
-           {
-             type: 'select',
-             name: 'template',
-@@ -234,6 +235,7 @@ async function askTemplateChoice({
-               logger.error('A choice is required.');
-               process.exit(1);
-             },
-+            answerHint: 'the [template] argument',
-           },
-         )) as {template: Template | 'Git repository' | 'Local template'}
-       ).template;
-@@ -267,7 +269,7 @@ async function getSiteName(
-     }
-     return reqName;
-   }
--  const {siteName} = (await prompts(
-+  const {siteName} = (await prompt(
-     {
-       type: 'text',
-       name: 'siteName',
-@@ -280,6 +282,7 @@ async function getSiteName(
-         logger.error('A website name is required.');
-         process.exit(1);
-       },
-+      answerHint: 'the [siteName] argument',
-     },
-   )) as {siteName: string};
-   return siteName;
-@@ -365,7 +368,7 @@ async function askGitRepositorySource({
- }: {
-   cliOptions: CLIOptions;
- }): Promise<Source> {
--  const {gitRepoUrl} = (await prompts(
-+  const {gitRepoUrl} = (await prompt(
-     {
-       type: 'text',
-       name: 'gitRepoUrl',
-@@ -383,11 +386,12 @@ async function askGitRepositorySource({
-         logger.error('A git repo URL is required.');
-         process.exit(1);
-       },
-+      answerHint: 'the [template] argument',
-     },
-   )) as {gitRepoUrl: string};
-   let strategy = cliOptions.gitStrategy;
-   if (!strategy) {
--    ({strategy} = (await prompts(
-+    ({strategy} = (await prompt(
-       {
-         type: 'select',
-         name: 'strategy',
-@@ -409,6 +413,7 @@ async function askGitRepositorySource({
-         onCancel() {
-           logger.info`Falling back to name=${'deep'}`;
-         },
-+        answerHint: 'the --git-strategy option',
-       },
-     )) as {strategy?: GitCloneStrategy});
-   }
-@@ -420,7 +425,7 @@ async function askGitRepositorySource({
+ // The minimal props the hook needs from DocSearch v4 props
+-// TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
+ interface DocSearchV4PropsLite {
+   indexName: string;
+   apiKey: string;
+@@ -29,8 +27,6 @@ interface DocSearchV4PropsLite {
+   askAi?: AskAiConfig;
  }
  
- async function askLocalSource(): Promise<Source> {
--  const {templateDir} = (await prompts(
-+  const {templateDir} = (await prompt(
-     {
-       type: 'text',
-       name: 'templateDir',
-@@ -444,6 +449,7 @@ async function askLocalSource(): Promise<Source> {
-         logger.error('A file path is required.');
-         process.exit(1);
-       },
-+      answerHint: 'the [template] argument',
-     },
-   )) as {templateDir: string};
-   return {
+-const isV4 = docsearchVersion.startsWith('4.');
+-
+ type UseAskAiResult = {
+   canHandleAskAi: boolean;
+   isAskAiActive: boolean;
+@@ -81,10 +77,9 @@ export function useAlgoliaAskAi(props: DocSearchV4PropsLite): UseAskAiResult {
+ 
+   const canHandleAskAi = Boolean(askAi);
+ 
+-  const currentPlaceholder =
+-    isAskAiActive && isV4
+-      ? translations.modal?.searchBox?.placeholderTextAskAi
+-      : translations.modal?.searchBox?.placeholderText || props?.placeholder;
++  const currentPlaceholder = isAskAiActive
++    ? translations.modal?.searchBox?.placeholderTextAskAi
++    : translations.modal?.searchBox?.placeholderText || props?.placeholder;
+ 
+   const onAskAiToggle = useCallback((askAiToggle: boolean) => {
+     setIsAskAiActive(askAiToggle);
 ```
 
-**File**: `packages/create-docusaurus/src/prompts.ts` (modified, +50/-14)
+**File**: `packages/docusaurus-theme-search-algolia/src/docSearchVersion.ts` (removed, +0/-12)
 ```diff
-@@ -5,29 +5,64 @@
+@@ -1,12 +0,0 @@
+-/**
+- * Copyright (c) Facebook, Inc. and its affiliates.
+- *
+- * This source code is licensed under the MIT license found in the
+- * LICENSE file in the root directory of this source tree.
+- */
+-
+-import {version as docSearchVersion} from '@docsearch/react';
+-
+-// TODO Docusaurus v4: upgrade to DocSearch v4
+-//  drop v3 compat, remove this file?
+-export const docSearchV3: boolean = docSearchVersion.startsWith('3.');
+```
+
+**File**: `packages/docusaurus-theme-search-algolia/src/index.ts` (modified, +0/-21)
+```diff
+@@ -12,7 +12,6 @@ import {
+   createOpenSearchHeadTags,
+   shouldCreateOpenSearchFile,
+ } from './opensearch';
+-import {docSearchV3} from './docSearchVersion';
+ 
+ import type {LoadContext, Plugin} from '@docusaurus/types';
+ import type {ThemeConfig} from '@docusaurus/theme-search-algolia';
+@@ -66,26 +65,6 @@ export default function themeSearchAlgolia(context: LoadContext): Plugin<void> {
+       }
+       return {};
+     },
+-
+-    configureWebpack() {
+-      // TODO Docusaurus v4: remove after dropping DocSearch v3 support
+-      if (docSearchV3) {
+-        // These aliases ensure DocSearch v3 imports are compatible with
+-        // the newly added DocSearch v4 entry points
+-        // See https://github.com/algolia/docsearch/pull/2764
+-        const docSearchV3Entry = require.resolve('@docsearch/react');
+-        return {
+-          resolve: {
+-            alias: {
+-              '@docsearch/react/version': docSearchV3Entry,
+-              '@docsearch/react/useDocSearchKeyboardEvents': docSearchV3Entry,
+-              '@docsearch/react/useTheme': docSearchV3Entry,
+-            },
+-          },
+-        };
+-      }
+-      return undefined;
+-    },
+   };
+ }
+ 
+```
+
+**File**: `packages/docusaurus-theme-search-algolia/src/theme-search-algolia.d.ts` (modified, +1/-15)
+```diff
+@@ -5,11 +5,6 @@
   * LICENSE file in the root directory of this source tree.
   */
  
--import prompts from 'prompts';
-+import prompts, {type Answers, type PromptObject} from 'prompts';
- import {logger} from '@docusaurus/logger';
+-// TODO Docusaurus v4: remove after we drop support for DocSearch v3
+-declare module '@docsearch/react/button';
+-declare module '@docsearch/react/useDocSearchKeyboardEvents';
+-declare module '@docsearch/react/version';
+-
+ declare module '@docusaurus/theme-search-algolia' {
+   import type {DeepPartial, Overwrite, Optional} from 'utility-types';
  
-+/**
-+ * Same as `prompts()`, but throws when no answer can come, like when stdin is
-+ * closed in CI. Otherwise, the CLI exits with code 0 without creating the site.
-+ */
-+export async function prompt<T extends string>(
-+  question: PromptObject<T> & {message: string},
-+  {onCancel, answerHint}: {onCancel: () => void; answerHint: string},
-+): Promise<Answers<T>> {
-+  const noAnswer = Promise.withResolvers<never>();
-+  // The event loop drains when stdin is closed before the prompt is answered
-+  // See https://github.com/terkelg/prompts/issues/316
-+  const onBeforeExit = () =>
-+    noAnswer.reject(
-+      new Error(
-+        `Can't answer the prompt "${question.message}": stdin is closed. Answer it with ${answerHint}.`,
-+      ),
-+    );
-+
-+  process.once('beforeExit', onBeforeExit);
-+  try {
-+    return await Promise.race([
-+      prompts(question, {onCancel}),
-+      noAnswer.promise,
-+    ]);
-+  } finally {
-+    process.off('beforeExit', onBeforeExit);
-+  }
-+}
-+
- export async function askPreferredLanguage(): Promise<
-   'javascript' | 'typescript'
- > {
--  const {language} = await prompts({
--    type: 'select',
--    name: 'language',
--    message: 'Which language do you want to use?',
--    choices: [
--      {title: logger.bold('JavaScript'), value: 'javascript'},
--      {title: logger.bold('TypeScript'), value: 'typescript'},
--    ],
--  });
--  if (!language) {
--    process.exit(0);
--  }
-+  const {language} = await prompt(
-+    {
-+      type: 'select',
-+      name: 'language',
-+      message: 'Which language do you want to use?',
-+      choices: [
-+        {title: logger.bold('JavaScript'), value: 'javascript'},
-+        {title: logger.bold('TypeScript'), value: 'typescript'},
-+      ],
-+    },
-+    {
-+      onCancel() {
-+        logger.error('A language is required.');
-+        process.exit(1);
-+      },
-+      answerHint: 'the --javascript or --typescript option',
-+    },
-+  );
-   return language;
+@@ -95,15 +90,6 @@ declare module '@theme/SearchBar' {
+ declare module '@theme/SearchTranslations' {
+   import type {DocSearchTranslations} from '@docsearch/react';
+ 
+-  const translations: DocSearchTranslations & {
+-    placeholder: string;
+-    // TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
+-    modal?: {
+-      searchBox?: {
+-        placeholderText?: string;
+-        placeholderTextAskAi?: string;
+-      };
+-    };
+-  };
++  const translations: DocSearchTranslations;
+   export default translations;
+ }
+```
+
+**File**: `packages/docusaurus-theme-search-algolia/src/theme/SearchBar/index.tsx` (modified, +9/-23)
+```diff
+@@ -31,7 +31,6 @@ import type {
+   DocSearchTransformClient,
+   DocSearchHit,
+   DocSearchTranslations,
+-  UseDocSearchKeyboardEventsProps,
+ } from '@docsearch/react';
+ 
+ import type {AutocompleteState} from '@algolia/autocomplete-core';
+@@ -40,24 +39,15 @@ import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
+ 
+ type DocSearchProps = Omit<
+   DocSearchModalProps,
+-  'onClose' | 'initialScrollY'
++  'onClose' | 'initialScrollY' | 'indexName' | 'askAi' | 'translations'
+ > & {
++  indexName: string;
+   contextualSearch?: string;
+   externalUrlRegex?: string;
+   searchPagePath: boolean | string;
+-  askAi?: Exclude<
+-    (DocSearchModalProps & {askAi: unknown})['askAi'],
+-    string | undefined
+-  >;
+-};
+-
+-// extend DocSearchProps for v4 features
+-// TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
+-interface DocSearchV4Props extends Omit<DocSearchProps, 'askAi'> {
+-  indexName: string;
+   askAi?: ThemeConfigAlgolia['askAi'];
+   translations?: DocSearchTranslations;
+-}
++};
+ 
+ let DocSearchModal: typeof DocSearchModalType | null = null;
+ 
+@@ -189,9 +179,9 @@ function useSearchParameters({
+   };
  }
  
- export async function askForCustomGitCloneCommand(): Promise<string> {
--  const {command} = (await prompts(
-+  const {command} = (await prompt(
-     {
-       type: 'text',
-       name: 'command',
-@@ -38,6 +73,7 @@ export async function askForCustomGitCloneCommand(): Promise<string> {
-       onCancel() {
-         logger.info`Falling back to code=${'git clone'}`;
-       },
-+      answerHint: 'a --git-strategy option other than custom',
+-function DocSearch({externalUrlRegex, ...props}: DocSearchV4Props) {
++function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
+   const navigator = useNavigator({externalUrlRegex});
+-  const searchParameters = useSearchParameters({...props} as DocSearchProps);
++  const searchParameters = useSearchParameters(props);
+   const transformItems = useTransformItems(props);
+   const transformSearchClient = useTransformSearchClient();
+ 
+@@ -249,11 +239,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchV4Props) {
+     searchButtonRef,
+     isAskAiActive: isAskAiActive ?? false,
+     onAskAiToggle: onAskAiToggle ?? (() => {}),
+-  } satisfies UseDocSearchKeyboardEventsProps & {
+-    // TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
+-    isAskAiActive: boolean;
+-    onAskAiToggle: (askAiToggle: boolean) => void;
+-  } as UseDocSearchKeyboardEventsProps);
++  });
+ 
+   return (
+     <>
+@@ -309,11 +295,11 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchV4Props) {
+   );
+ }
+ 
+-export default function SearchBar(props: Partial<DocSearchV4Props>): ReactNode {
++export default function SearchBar(props: Partial<DocSearchProps>): ReactNode {
+   const {siteConfig} = useDocusaurusContext();
+ 
+-  const docSearchProps: DocSearchV4Props = {
+-    ...(siteConfig.themeConfig.algolia as DocSearchV4Props),
++  const docSearchProps: DocSearchProps = {
++    ...(siteConfig.themeConfig.algolia as DocSearchProps),
+     // Let props override theme config
+     // See https://github.com/meta/docusaurus/pull/11581
+     ...props,
+```
+
+**File**: `packages/docusaurus-theme-search-algolia/src/theme/SearchTranslations/index.ts` (modified, +9/-89)
+```diff
+@@ -7,64 +7,16 @@
+ 
+ import {translate} from '@docusaurus/Translate';
+ 
+-import type {DocSearchTranslations} from '@docsearch/react';
++import type {ButtonTranslations, ModalTranslations} from '@docsearch/react';
+ 
+-// TODO Docusaurus v4: require DocSearch v4
+-//  This needs to be cleaned after the upgrade
+-//  Docusaurus v3 was made compatible with both DocSearch v3 and v4
+-//  This implies that labels have been kept retro-compatible with v3
+-//  Once we upgrade, we should be able to rely on v4 types only
+-//  and remove v3 retro-compatibility labels that do not exist anymore in v4
+-const translations: DocSearchTranslations & {
+-  placeholder: string;
+-  modal: {
+-    searchBox: {
+-      placeholderText: string;
+-      placeholderTextAskAi: string;
+-      placeholderTextAskAiStreaming: string;
+-      enterKeyHintAskAi: string;
+-      searchInputLabel: string;
+-      backToKeywordSearchButtonText: string;
+-      backToKeywordSearchButtonAriaLabel: string;
+-      enterKeyHint: string;
+-      clearButtonTitle: string;
+-      clearButtonAriaLabel: string;
+-      closeButtonText: string;
+-      resetButtonTitle: string;
+-      resetButtonAriaLabel: string;
+-      cancelButtonText: string;
+-      cancelButtonAriaLabel: string;
+-      closeButtonAriaLabel: string;
+-    };
+-    startScreen: {
+-      recentConversationsTitle: string;
+-      removeRecentConversationButtonTitle: string;
+-    };
+-    resultsScreen: {
+-      askAiPlaceholder: string;
+-    };
+-    askAiScreen: {
+-      disclaimerText: string;
+-      relatedSourcesText: string;
+-      thinkingText: string;
+-      copyButtonText: string;
+-      copyButtonCopiedText: string;
+-      copyButtonTitle: string;
+-      likeButtonTitle: string;
+-      dislikeButtonTitle: string;
+-      thanksForFeedbackText: string;
+-      preToolCallText: string;
+-      duringToolCallText: string;
+-      afterToolCallText: string;
+-    };
+-    footer: {
+-      submitQuestionText: string;
+-      poweredByText: string;
+-      backToSearchText: string;
+-      searchByText: string;
+-    };
+-  };
+-} = {
++// We use our own type because the exported one is Partial<>
++// TS should ensure we have translated everything exhaustively
++type DocSearchTranslations = {
++  button: ButtonTranslations;
++  modal: ModalTranslations;
++};
++
++const translations: DocSearchTranslations = {
+   button: {
+     buttonText: translate({
+       id: 'theme.SearchBar.label',
+@@ -79,28 +31,6 @@ const translations: DocSearchTranslations & {
+   },
+   modal: {
+     searchBox: {
+-      resetButtonTitle: translate({
+-        id: 'theme.SearchModal.searchBox.resetButtonTitle',
+-        message: 'Clear the query',
+-        description: 'The label and ARIA label for search box reset button',
+-      }),
+-      resetButtonAriaLabel: translate({
+-        id: 'theme.SearchModal.searchBox.resetButtonTitle',
+-        message: 'Clear the query',
+-        description: 'The label and ARIA label for search box reset button',
+-      }),
+-      cancelButtonText: translate({
+-        id: 'theme.SearchModal.searchBox.cancelButtonText',
+-        message: 'Cancel',
+-        description: 'The label and ARIA label for search box cancel button',
+-      }),
+-      cancelButtonAriaLabel: translate({
+-        id: 'theme.SearchModal.searchBox.cancelButtonText',
+-        message: 'Cancel',
+-        description: 'The label and ARIA label for search box cancel button',
+-      }),
+-
+-      // v4
+       clearButtonTitle: translate({
+         id: 'theme.SearchModal.searchBox.resetButtonTitle',
+         message: 'Clear the query',
+@@ -333,11 +263,6 @@ const translations: DocSearchTranslations & {
+         message: 'Powered by',
+         description: "The 'Powered by' text for footer",
+       }),
+-      searchByText: translate({
+-        id: 'theme.SearchModal.footer.searchByText',
+-        message: 'Powered by',
+-        description: "The 'Powered by' text for footer",
+-      }),
+       backToSearchText: translate({
+         id: 'theme.SearchModal.footer.backToSearchText',
+         message: 'Back to search',
+@@ -367,11 +292,6 @@ const translations: DocSearchTranslations & {
+       }),
      },
-   )) as {command?: string};
-   return command ?? 'git clone';
+   },
+-  placeholder: translate({
+-    id: 'theme.SearchModal.placeholder',
+-    message: 'Search docs',
+-    description: 'The placeholder of the input of the DocSearch pop-up modal',
+-  }),
+ };
+ 
+ export default translations;
+```
+
+**File**: `packages/docusaurus-theme-search-algolia/src/validateThemeConfig.ts` (modified, +1/-14)
+```diff
+@@ -6,7 +6,6 @@
+  */
+ 
+ import {Joi} from '@docusaurus/utils-validation';
+-import {docSearchV3} from './docSearchVersion';
+ import type {ThemeConfigValidationContext} from '@docusaurus/types';
+ import type {
+   ThemeConfig,
+@@ -129,23 +128,11 @@ const Schema = Joi.object<ThemeConfig>({
+     .unknown(),
+ });
+ 
+-// TODO Docusaurus v4: remove this check when we drop DocSearch v3
+-function ensureAskAISupported(themeConfig: ThemeConfig) {
+-  // enforce DocsSearch v4 requirement when AskAI is configured
+-  if (themeConfig.algolia.askAi && docSearchV3) {
+-    throw new Error(
+-      'The askAi feature is only supported in DocSearch v4. ' +
+-        'Please upgrade to DocSearch v4 by installing "@docsearch/react": "^4.0.0" ' +
+-        'or remove the askAi configuration from your theme config.',
+-    );
+-  }
+-}
+-
+ export function validateThemeConfig({
+   validate,
+   themeConfig: themeConfigInput,
+ }: ThemeConfigValidationContext<ThemeConfig>): ThemeConfig {
+   const themeConfig = validate(Schema, themeConfigInput);
+-  ensureAskAISupported(themeConfig);
++
+   return themeConfig;
+ }
+```
+
+**File**: `packages/docusaurus-theme-translations/locales/ar/theme-search-algolia.json` (modified, +0/-1)
+```diff
+@@ -29,7 +29,6 @@
+   "theme.SearchModal.noResultsScreen.reportMissingResultsLinkText": "Let us know.",
+   "theme.SearchModal.noResultsScreen.reportMissingResultsText": "Believe this query should return results?",
+   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Try searching for",
+-  "theme.SearchModal.placeholder": "Search docs",
+   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Ask AI: ",
+   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Back to keyword search",
+   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Back to keyword search",
 ```
 
 ---
 
-### Incident Patch 2: `809ffffd` (2026-11-19)
-**Commit Message**: refactor(infima): convert the Infima sources to plain CSS, build them without dependencies (#13086)
+### Incident Patch 3: `36f73dde` (2026-11-27)
+**Commit Message**: break(infima): drop system-ui from the base font stack (#13148)
+
+* fix(infima): drop system-ui from the base font stack
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.oxfmtrc.json` (modified, +0/-1)
-```diff
-@@ -25,7 +25,6 @@
-     "!packages/docusaurus-*/lib/theme/",
- 
-     "packages/create-docusaurus/templates/*/docusaurus.config.js",
--    "packages/docusaurus-infima/styles",
-     "packages/eslint-plugin/lib/",
-     "packages/stylelint-copyright/lib/",
-     "__fixtures__",
-```
+* ci(argos): render sans-serif with DejaVu Sans
 
-**File**: `.stylelintrc.js` (modified, +16/-0)
-```diff
-@@ -33,4 +33,20 @@ module.exports = {
-     'comment-empty-line-before': null,
-     'value-keyword-case': ['lower', {camelCaseSvgKeywords: true}],
-   },
-+  overrides: [
-+    {
-+      files: ['packages/docusaurus-infima/styles/**/*.css'],
-+      // Fixing these would change the Infima output, or its cascade order
-+      rules: {
-+        'comment-whitespace-inside': null, // Breaks the /*rtl:raw: directive
-+        'declaration-block-no-redundant-longhand-properties': null,
-+        'declaration-property-value-keyword-no-deprecated': null,
-+        'media-feature-range-notation': null,
-+        'no-descending-specificity': null,
-+        'property-no-deprecated': null,
-+        'selector-not-notation': null,
-+        'value-keyword-case': null, // Font family names
-+      },
-+    },
-+  ],
- };
-```
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `packages/docusaurus-infima/README.md` (modified, +7/-1)
-```diff
-@@ -4,6 +4,12 @@ The Infima CSS framework, an internal package of `@docusaurus/theme-classic`.
- 
- Don't depend on it directly: it has no stability guarantee, except for the `--ifm-*` CSS variables and the documented class names. The Infima documentation moves to [docusaurus.io/infima](https://docusaurus.io/infima).
- 
-+## Sources
-+
-+The `styles` folder contains plain CSS. `scripts/build.mjs` only inlines the `@import` rules of `styles/infima.css` into `dist/infima.css`, and flips it with rtlcss into `dist/infima-rtl.css`. The site bundler does the rest: vendor prefixes and fallbacks for the site's target browsers, and minification.
-+
-+The rule order is the cascade order: moving a rule can change which one wins.
-+
- ## Origin
- 
--The `styles` sources come from the former upstream repository at commit [`87bc1dbf`](https://github.com/facebookincubator/infima/tree/87bc1dbfde5dfb2a70b5ff105b5f2f5ee130c2ab): they are the same as the published `infima@0.2.0-alpha.45` package. `scripts/build.mjs` inlines its [PostCSS preset](https://github.com/facebookincubator/infima/blob/87bc1dbfde5dfb2a70b5ff105b5f2f5ee130c2ab/packages/postcss-preset-infima/index.js).
-+The `styles` sources come from the former upstream repository at commit [`87bc1dbf`](https://github.com/facebookincubator/infima/tree/87bc1dbfde5dfb2a70b5ff105b5f2f5ee130c2ab), the same as the published `infima@0.2.0-alpha.45` package. They were converted from PostCSS to plain CSS: loops, mixins and nesting expanded, and `color-mod()` colors precomputed.
-```
+* Revert the Argos workflow change, #13149 is closed
 
-**File**: `packages/docusaurus-infima/package.json` (modified, +0/-11)
-```diff
-@@ -26,17 +26,6 @@
-   },
-   "license": "MIT",
-   "devDependencies": {
--    "postcss": "catalog:",
--    "postcss-color-mod-function": "catalog:dev",
--    "postcss-combine-duplicated-selectors": "catalog:dev",
--    "postcss-each": "catalog:dev",
--    "postcss-for": "catalog:dev",
--    "postcss-import": "catalog:dev",
--    "postcss-mixins": "catalog:dev",
--    "postcss-nested": "catalog:dev",
--    "postcss-nested-ancestors": "catalog:dev",
--    "postcss-preset-env-v7": "catalog:dev",
--    "postcss-sort-media-queries": "catalog:dev",
-     "rtlcss": "catalog:"
-   },
-   "engines": {
-```
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `packages/docusaurus-infima/scripts/build.mjs` (modified, +24/-60)
-```diff
-@@ -5,83 +5,47 @@
-  * LICENSE file in the root directory of this source tree.
-  */
- 
--// Inlines the upstream postcss-preset-infima and the gulp styles and rtl tasks
--// See https://github.com/facebookincubator/infima/blob/87bc1dbfde5dfb2a70b5ff105b5f2f5ee130c2ab/packages/postcss-preset-infima/index.js
--
- import fs from 'node:fs/promises';
- import path from 'node:path';
--import postcss from 'postcss';
--import postcssColorModFunction from 'postcss-color-mod-function';
--import postcssCombineDuplicatedSelectors from 'postcss-combine-duplicated-selectors';
--import postcssEach from 'postcss-each';
--import postcssFor from 'postcss-for';
--import postcssImport from 'postcss-import';
--import postcssMixins from 'postcss-mixins';
--import postcssNested from 'postcss-nested';
--import postcssNestedAncestors from 'postcss-nested-ancestors';
--import postcssPresetEnv from 'postcss-preset-env-v7';
--import postcssSortMediaQueries from 'postcss-sort-media-queries';
- import rtlcss from 'rtlcss';
- 
- const packageDir = path.dirname(import.meta.dirname);
--const entryFile = path.join(packageDir, 'styles/themes/default/default.pcss');
-+const entryFile = path.join(packageDir, 'styles/infima.css');
- const outputFile = path.join(packageDir, 'dist/infima.css');
- const rtlOutputFile = path.join(packageDir, 'dist/infima-rtl.css');
- 
-+// Matches the imports of the entry file, like @import url('common/base.css');
-+const ImportRegExp = /^@import url\('(?<importPath>.+)'\);$/gm;
-+
-+// Only bundles the sources: the site bundler adds the vendor prefixes and the
-+// fallbacks for its target browsers, and minifies
- async function main() {
--  const source = await fs.readFile(entryFile, 'utf8');
--  const css = await compileInfima(source, entryFile);
-+  const css = await inlineImports(entryFile);
-   await fs.mkdir(path.dirname(outputFile), {recursive: true});
-   await fs.writeFile(outputFile, css);
-   await fs.writeFile(rtlOutputFile, rtlcss.process(css));
- }
- 
--async function compileInfima(source, from) {
--  const result = await postcss(getPlugins()).process(source, {from});
--  return result.css;
-+async function inlineImports(file) {
-+  const css = await fs.readFile(file, 'utf8');
-+  const importedFiles = await readImportedFiles(file, css);
-+  return css.replace(ImportRegExp, (_match, importPath) =>
-+    importedFiles.get(importPath),
-+  );
- }
- 
--// The plugin order matters
--function getPlugins() {
--  return [
--    postcssImport,
--    // TODO postcss-each v1 doesn't seem to be compatible due to color-mod.
--    // Need to upgrade later
--    postcssEach,
--    postcssFor,
--    postcssMixins({mixins: {transition: transitionMixin}}),
--    postcssNestedAncestors,
--    postcssNested,
--    // color-mod has been removed from the spec, so it's not included in
--    // preset-env. Using a separate plugin instead. We probably would eventually
--    // get rid of color-mod
--    postcssColorModFunction({unresolved: 'ignore'}),
--    postcssPresetEnv({
--      stage: 1,
--      features: {
--        'custom-properties': false,
--      },
-+async function readImportedFiles(file, css) {
-+  const importPaths = Array.from(
-+    css.matchAll(ImportRegExp),
-+    (match) => match.groups.importPath,
-+  );
-+  const entries = await Promise.all(
-+    importPaths.map(async (importPath) => {
-+      const importedFile = path.resolve(path.dirname(file), importPath);
-+      return [importPath, await fs.readFile(importedFile, 'utf8')];
-     }),
--    postcssSortMediaQueries,
--    postcssCombineDuplicatedSelectors,
--  ];
--}
--
--// @mixin transition opacity visibility, var(--ifm-transition-fast), linear;
--function transitionMixin(
--  _mixin,
--  properties,
--  duration = 'var(--ifm-transition-fast)',
--  timing = 'var(--ifm-transition-timing-default)',
--) {
--  if (properties.includes(' ')) {
--    return {
--      'transition-property': properties.replace(/\s/g, ', '),
--      'transition-duration': duration,
--      'transition-timing-function': timing,
--    };
--  }
--  return {transition: [properties, duration, timing].join(' ')};
-+  );
-+  return new Map(entries);
- }
- 
- await main();
-```
+* docs(infima): explain each font of the base font stack
 
-**File**: `packages/docusaurus-infima/styles/common/dark-mode.css` (renamed, +18/-15)
-```diff
-@@ -23,32 +23,35 @@ html[data-theme='dark'] {
-   --ifm-background-color: #1b1b1d;
-   --ifm-background-surface-color: #242526;
- 
--  --ifm-hover-overlay: rgba(255, 255, 255, 0.05);
-+  --ifm-hover-overlay: rgb(255 255 255 / 5%);
- 
-   --ifm-color-content: #e3e3e3;
--  --ifm-color-content-secondary: rgba(255, 255, 255, 1);
-+  --ifm-color-content-secondary: rgb(255 255 255 / 100%);
- 
-   --ifm-breadcrumb-separator-filter: invert(64%) sepia(11%) saturate(0%)
-     hue-rotate(149deg) brightness(99%) contrast(95%);
- 
--  --ifm-code-background: rgba(255, 255, 255, 0.1);
-+  --ifm-code-background: rgb(255 255 255 / 10%);
- 
--  --ifm-scrollbar-track-background-color: #444444;
-+  --ifm-scrollbar-track-background-color: #444;
-   --ifm-scrollbar-thumb-background-color: #686868;
-   --ifm-scrollbar-thumb-hover-background-color: #7a7a7a;
- 
--  --ifm-table-stripe-background: rgba(255, 255, 255, 0.07);
-+  --ifm-table-stripe-background: rgb(255 255 255 / 7%);
- 
-   --ifm-toc-border-color: var(--ifm-color-emphasis-200);
- 
--  @each $color in (primary, secondary, success, info, warning, danger) {
--    --ifm-color-$(color)-contrast-background: color-mod(
--      var(--ifm-color-$(color)),
--      shade(var(--ifm-contrast-background-dark-value))
--    );
--    --ifm-color-$(color)-contrast-foreground: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-contrast-foreground-dark-value))
--    );
--  }
-+  /* Precomputed with the dark mode values of common/variables.css */
-+  --ifm-color-primary-contrast-background: rgb(16 36 69);
-+  --ifm-color-primary-contrast-foreground: rgb(235 242 252);
-+  --ifm-color-secondary-contrast-background: rgb(71 71 72);
-+  --ifm-color-secondary-contrast-foreground: rgb(253 253 254);
-+  --ifm-color-success-contrast-background: rgb(0 49 0);
-+  --ifm-color-success-contrast-foreground: rgb(230 246 230);
-+  --ifm-color-info-contrast-background: rgb(25 60 71);
-+  --ifm-color-info-contrast-foreground: rgb(238 249 253);
-+  --ifm-color-warning-contrast-background: rgb(77 56 0);
-+  --ifm-color-warning-contrast-foreground: rgb(255 248 230);
-+  --ifm-color-danger-contrast-background: rgb(75 17 19);
-+  --ifm-color-danger-contrast-foreground: rgb(255 235 236);
- }
-```
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `packages/docusaurus-infima/styles/common/variables.css` (renamed, +74/-45)
+* docs(infima): explain each font of the font stacks
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* refactor(infima): remove the unreachable fonts after sans-serif
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(infima): keep Arial, which renders Arabic and Hebrew in Chrome on macOS
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(infima): keep Arial, which renders Arabic and Hebrew in Chrome on macOS
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* refactor(infima): add BlinkMacSystemFont after -apple-system
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* refactor(infima): add Ubuntu Sans and Adwaita Sans, the UI fonts of Ubuntu and GNOME 48+
+
+Co-Authored-By:
+
+**File**: `packages/docusaurus-infima/styles/common/variables.css` (modified, +4/-3)
 ```diff
-@@ -35,39 +35,66 @@
-   --ifm-color-warning: #ffba00;
-   --ifm-color-danger: #fa383e;
- 
--  @each $color in (primary, secondary, success, info, warning, danger) {
--    --ifm-color-$(color)-dark: color-mod(
--      var(--ifm-color-$(color)) shade(var(--ifm-dark-value))
--    );
--    --ifm-color-$(color)-darker: color-mod(
--      var(--ifm-color-$(color)),
--      shade(var(--ifm-darker-value))
--    );
--    --ifm-color-$(color)-darkest: color-mod(
--      var(--ifm-color-$(color)),
--      shade(var(--ifm-darkest-value))
--    );
--    --ifm-color-$(color)-light: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-light-value))
--    );
--    --ifm-color-$(color)-lighter: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-lighter-value))
--    );
--    --ifm-color-$(color)-lightest: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-lightest-value))
--    );
--    --ifm-color-$(color)-contrast-background: color-mod(
--      var(--ifm-color-$(color)),
--      tint(var(--ifm-contrast-background-value))
--    );
--    --ifm-color-$(color)-contrast-foreground: color-mod(
--      var(--ifm-color-$(color)),
--      shade(var(--ifm-contrast-foreground-value))
--    );
--  }
-+  /*
-+  Shades and tints of the colors above, precomputed with the values above
-+  For example, --ifm-color-primary-dark is
-+  color-mix(in srgb, var(--ifm-color-primary), black var(--ifm-dark-value))
-+  and --ifm-color-primary-light is
-+  color-mix(in srgb, var(--ifm-color-primary), white var(--ifm-light-value))
-+  */
-+  --ifm-color-primary-dark: rgb(48 108 206);
-+  --ifm-color-primary-darker: rgb(45 102 195);
-+  --ifm-color-primary-darkest: rgb(37 84 160);
-+  --ifm-color-primary-light: rgb(83 140 233);
-+  --ifm-color-primary-lighter: rgb(114 161 237);
-+  --ifm-color-primary-lightest: rgb(154 188 242);
-+  --ifm-color-primary-contrast-background: rgb(235 242 252);
-+  --ifm-color-primary-contrast-foreground: rgb(16 36 69);
-+
-+  --ifm-color-secondary-dark: rgb(212 213 216);
-+  --ifm-color-secondary-darker: rgb(200 201 204);
-+  --ifm-color-secondary-darkest: rgb(164 166 168);
-+  --ifm-color-secondary-light: rgb(238 240 242);
-+  --ifm-color-secondary-lighter: rgb(241 242 245);
-+  --ifm-color-secondary-lightest: rgb(245 246 248);
-+  --ifm-color-secondary-contrast-background: rgb(253 253 254);
-+  --ifm-color-secondary-contrast-foreground: rgb(71 71 72);
-+
-+  --ifm-color-success-dark: rgb(0 148 0);
-+  --ifm-color-success-darker: rgb(0 139 0);
-+  --ifm-color-success-darkest: rgb(0 115 0);
-+  --ifm-color-success-light: rgb(38 178 38);
-+  --ifm-color-success-lighter: rgb(77 191 77);
-+  --ifm-color-success-lightest: rgb(128 210 128);
-+  --ifm-color-success-contrast-background: rgb(230 246 230);
-+  --ifm-color-success-contrast-foreground: rgb(0 49 0);
-+
-+  --ifm-color-info-dark: rgb(76 179 212);
-+  --ifm-color-info-darker: rgb(71 169 201);
-+  --ifm-color-info-darkest: rgb(59 139 165);
-+  --ifm-color-info-light: rgb(110 207 239);
-+  --ifm-color-info-lighter: rgb(135 216 242);
-+  --ifm-color-info-lightest: rgb(170 227 246);
-+  --ifm-color-info-contrast-background: rgb(238 249 253);
-+  --ifm-color-info-contrast-foreground: rgb(25 60 71);
-+
-+  --ifm-color-warning-dark: rgb(230 167 0);
-+  --ifm-color-warning-darker: rgb(217 158 0);
-+  --ifm-color-warning-darkest: rgb(179 130 0);
-+  --ifm-color-warning-light: rgb(255 196 38);
-+  --ifm-color-warning-lighter: rgb(255 207 77);
-+  --ifm-color-warning-lightest: rgb(255 221 128);
-+  --ifm-color-warning-contrast-background: rgb(255 248 230);
-+  --ifm-color-warning-contrast-foreground: rgb(77 56 0);
-+
-+  --ifm-color-danger-dark: rgb(225 50 56);
-+  --ifm-color-danger-darker: rgb(213 48 53);
-+  --ifm-color-danger-darkest: rgb(175 39 43);
-+  --ifm-color-danger-light: rgb(251 86 91);
-+  --ifm-color-danger-lighter: rgb(251 116 120);
-+  --ifm-color-danger-lightest: rgb(253 156 159);
-+  --ifm-color-danger-contrast-background: rgb(255 235 236);
-+  --ifm-color-danger-contrast-foreground: rgb(75 17 19);
- 
-   --ifm-color-white: #fff;
-   --ifm-color-black: #000;
-@@ -106,17 +133,21 @@
-   --ifm-global-border-width: 1px;
-   --ifm-global-radius: 0.4rem;
- 
--  --ifm-hover-overlay: rgba(0, 0, 0, 0.05);
-+  --ifm-hover-overlay: rgb(0 0 0 / 5%);
- 
-   /* Typography. */
+@@ -139,7 +139,8 @@
    --ifm-font-color-base: var(--ifm-color-content);
    --ifm-font-color-base-inverse: var(--ifm-color-content-inverse);
    --ifm-font-color-secondary: var(--ifm-color-content-secondary);
--  --ifm-font-family-base: system-ui, -apple-system, BlinkMacSystemFont,
--    'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji',
--    'Segoe UI Emoji', 'Segoe UI Symbol';
--  --ifm-font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas,
--    'Liberation Mono', 'Courier New', monospace;
-+  /* The fonts after system-ui were added by postcss-preset-env v7 */
-+  /* Removing them could change the per-glyph font fallback */
-+  --ifm-font-family-base:
-+    system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Cantarell,
-+    'Noto Sans', sans-serif, BlinkMacSy
-```
-
-**File**: `packages/docusaurus-infima/styles/components/alert.css` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+/**
-+ * Copyright (c) Facebook, Inc. and its affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ */
-+
-+:root {
-+  --ifm-alert-background-color: inherit; /* Set a default which will be overridden later. */
-+  --ifm-alert-border-color: inherit; /* Set a default which will be overridden later. */
-+  --ifm-alert-border-radius: var(--ifm-global-radius);
-+  --ifm-alert-border-width: 0px; /* For users that want to easily add a border */
-+  --ifm-alert-border-left-width: 5px;
-+  --ifm-alert-color: var(--ifm-font-color-base);
-+  --ifm-alert-padding-horizontal: var(--ifm-spacing-horizontal);
-+  --ifm-alert-padding-vertical: var(--ifm-spacing-vertical);
-+  --ifm-alert-shadow: var(--ifm-global-shadow-lw);
-+}
-+
-+.alert--primary {
-+  --ifm-alert-background-color: var(--ifm-color-primary-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(53 120 229 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-primary-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-primary-dark);
-+}
-+
-+.alert--secondary {
-+  --ifm-alert-background-color: var(--ifm-color-secondary-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(235 237 240 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-secondary-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-secondary-dark);
-+}
-+
-+.alert--success {
-+  --ifm-alert-background-color: var(--ifm-color-success-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(0 164 0 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-success-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-success-dark);
-+}
-+
-+.alert--info {
-+  --ifm-alert-background-color: var(--ifm-color-info-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(84 199 236 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-info-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-info-dark);
-+}
-+
-+.alert--warning {
-+  --ifm-alert-background-color: var(--ifm-color-warning-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(255 186 0 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-warning-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-warning-dark);
-+}
-+
-+.alert--danger {
-+  --ifm-alert-background-color: var(--ifm-color-danger-contrast-background);
-+  --ifm-alert-background-color-highlight: rgb(250 56 62 / 15%);
-+  --ifm-alert-foreground-color: var(--ifm-color-danger-contrast-foreground);
-+  --ifm-alert-border-color: var(--ifm-color-danger-dark);
-+}
-+
-+.alert {
-+  --ifm-code-background: var(--ifm-alert-background-color-highlight);
-+  --ifm-link-color: var(--ifm-alert-foreground-color);
-+  --ifm-link-hover-color: var(--ifm-alert-foreground-color);
-+  --ifm-link-decoration: underline;
-+  --ifm-tabs-color: var(--ifm-alert-foreground-color);
-+  --ifm-tabs-color-active: var(--ifm-alert-foreground-color);
-+  --ifm-tabs-color-active-border: var(--ifm-alert-border-color);
-+
-+  background-color: var(--ifm-alert-background-color);
-+  border: var(--ifm-alert-border-width) solid var(--ifm-alert-border-color);
-+  border-left-width: var(--ifm-alert-border-left-width);
-+  border-radius: var(--ifm-alert-border-radius);
-+  box-shadow: var(--ifm-alert-shadow);
-+  color: var(--ifm-alert-foreground-color);
-+  padding: var(--ifm-alert-padding-vertical) var(--ifm-alert-padding-horizontal);
-+}
-+
-+.alert__heading {
-+  align-items: center;
-+  display: flex;
-+  font: bold var(--ifm-h5-font-size) / var(--ifm-heading-line-height)
-+    var(--ifm-heading-font-family);
-+  margin-bottom: 0.5rem;
-+  text-transform: uppercase;
-+}
-+
-+.alert__icon {
-+  display: inline-flex;
-+  margin-right: 0.4em;
-+}
-+
-+.alert__icon svg {
-+  fill: var(--ifm-alert-foreground-color);
-+  stroke: var(--ifm-alert-foreground-color);
-+  stroke-width: 0;
-+}
-+
-+.alert .close {
-+  color: var(--ifm-alert-foreground-color);
-+  margin: calc(var(--ifm-alert-padding-vertical) * -1)
-+    calc(var(--ifm-alert-padding-horizontal) * -1) 0 0;
-+
-+  opacity: 0.75;
-+}
-+
-+.alert .close:hover,
-+.alert .close:focus {
-+  opacity: 1;
-+}
-+
-+.alert a {
-+  text-decoration-color: var(--ifm-alert-border-color);
-+}
-+
-+.alert a:hover {
-+  text-decoration-thickness: 2px;
-+}
-```
-
----
-
-### Incident Patch 3: `cb968366` (2026-11-19)
-**Commit Message**: fix(theme-classic): don't render an empty class attribute on MDX links (#13087)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/docusaurus-theme-classic/src/theme/MDXComponents/A/index.tsx` (modified, +4/-3)
-```diff
-@@ -15,7 +15,8 @@ export default function MDXA(props: Props): ReactNode {
-   // MDX Footnotes have ids such as <a id="user-content-fn-1-953011" ...>
-   const anchorTargetClassName = useAnchorTargetClassName(props.id);
- 
--  return (
--    <Link {...props} className={clsx(anchorTargetClassName, props.className)} />
--  );
-+  // Avoid rendering an empty class="" attribute
-+  const className = clsx(anchorTargetClassName, props.className) || undefined;
-+
-+  return <Link {...props} className={className} />;
- }
+-  /* system-ui: the font of the operating system UI */
++  /* No system-ui: Windows in Chinese, Japanese or Korean resolves it to a UI font that ignores lang */
++  /* Details: https://github.com/meta/docusaurus/pull/13148 */
+   /* -apple-system: Safari and Firefox on macOS and iOS */
+   /* BlinkMacSystemFont: Chrome and Edge on macOS, which ignore -apple-system */
+   /* 'Segoe UI': Windows */
+@@ -156,8 +157,8 @@
+   /* 'Segoe UI Symbol': Windows symbols */
+   /* 'Noto Color Emoji': Linux emojis */
+   --ifm-font-family-base:
+-    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Ubuntu Sans',
+-    Ubuntu, 'Adwaita Sans', Cantarell, 'Noto Sans', Roboto, Arial, sans-serif,
++    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Ubuntu Sans', Ubuntu,
++    'Adwaita Sans', Cantarell, 'Noto Sans', Roboto, Arial, sans-serif,
+     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+   /* ui-monospace: SF Mono in Safari */
+   /* SFMono-Regular: SF Mono, when installed */
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13087** (2026-11-19): fix(theme-classic): don't render an empty class attribute on MDX links (@slorber)
-- **PR #13086** (2026-11-19): refactor(infima): convert the Infima sources to plain CSS, build them without dependencies (@slorber)
-- **PR #13085** (2026-11-19): refactor(theme-classic): use the @docusaurus/infima package instead of the npm infima package (@slorber)
-- **PR #13084** (2026-11-19): docs(agents): write new code in TypeScript, add agent rules in a separate PR (@slorber)
-- **PR #13082** (2026-11-19): chore(infima): add the @docusaurus/infima package, compiled from the Infima sources (@slorber)
-- **PR #13081** (2026-11-19): docs(website): add hidden Infima docs, as an Argos baseline (@slorber)
+- **PR #13164** (closed): refactor(infima): add DejaVu Sans, the default font of Linux without a desktop font (@slorber)
+- **PR #13163** (closed): refactor(infima): add Ubuntu Sans and Adwaita Sans, the UI fonts of Ubuntu and GNOME 48+ (@slorber)
+- **PR #13162** (2026-11-27): refactor(infima): add BlinkMacSystemFont after -apple-system (@slorber)
+- **PR #13161** (2026-11-27): docs(agents): post visual diffs in PRs, as inline images (@slorber)
+- **PR #13159** (2026-11-27): refactor(infima): refactor the font stacks before dropping system-ui (@slorber)
+- **PR #13158** (closed): feat(infima): render symbols as color emojis on Linux with Noto Color Emoji (@slorber)
 
 ---
 
@@ -1910,79 +1657,6 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. create-docusaurus): fail instead of exiting with code 0 when stdin is closed dur
-
-**RULE**:
-When implementing operations in `packages/create-docusaurus/src/__tests__/prompts.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `b8ff2b6f`: create-docusaurus): fail instead of exiting with code 0 when stdin is closed during a prompt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/create-docusaurus/src/__tests__/prompts.test.ts`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-/**
- * Copyright (c) Facebook, Inc. and its affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-import {describe, expect, it, vi} from 'vitest';
-import {PassThrough} from 'node:stream';
-import prompts from 'prompts';
-import {askPreferredLanguage, prompt} from '../prompts';
-
-function createQuestion() {
-  return {
-    type: 'text',
-    name: 'siteName',
-    message: 'What should we name this site?',
-    stdin: new PassThrough(),
-    stdout: new PassThrough(),
-  } as const;
-}
-
-const answerHint = 'the [siteName] argument';
-
-describe('prompt', () => {
-  it('returns the answers', async () => {
-    prompts.inject(['my-site']);
-    const onCancel = vi.fn();
-
-    await expect(
-      prompt(createQuestion(), {onCancel, answerHint}),
-    ).resolves.toEqual({siteName: 'my-site'});
-    expect(onCancel).not.toHaveBeenCalled();
-  });
-
-  it('calls onCancel when the prompt is cancelled', async () => {
-    prompts.inject([new Error('cancelled')]);
-    const onCancel = vi.fn();
-
-    await expect(
-      prompt(createQuestion(), {onCancel, answerHint}),
-    ).resolves.toEqual({});
-    expect(onCancel).toHaveBe
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b8ff2b6f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

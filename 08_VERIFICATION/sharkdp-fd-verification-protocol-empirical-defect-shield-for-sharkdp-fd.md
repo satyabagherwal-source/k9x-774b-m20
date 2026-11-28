@@ -4,22 +4,22 @@
 {
   "source_repository": "sharkdp/fd",
   "source_url": "https://github.com/sharkdp/fd",
-  "source_version": "2e8648f1",
+  "source_version": "c74413f5",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-25T06:39:14.236Z",
+  "timestamp": "2026-11-28T18:27:31.718Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sharkdp-fd",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `2e8648f1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-25T06:39:14.236Z`  
+> **Provenance**: Harvested from [sharkdp/fd](https://github.com/sharkdp/fd) (Revision: `c74413f5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T18:27:31.718Z`  
 > **Learning ID**: `learn-github-sharkdp-fd`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sharkdp/fd` (Commit: `2e8648f1`)
+- **Target Repository**: `sharkdp/fd` (Commit: `c74413f5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-fd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/fd](https://github.com/sharkdp/fd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T06:39:13.194Z  
+> **Harvest Timestamp**: 2026-11-28T18:27:29.837Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A simple, fast and user-friendly alternative to 'find'
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 45190 stars
+- **Stars / Engagement**: 45263 stars
 
 ---
 
@@ -592,7 +592,7 @@ impl DirEntry {
     }
 }
 
-fn starts_with_dash(path: &Path) -> bool {
+pub(crate) fn starts_with_dash(path: &Path) -> bool {
     path.as_os_str().as_encoded_bytes().first() == Some(&b'-')
 }
 
@@ -1806,11 +1806,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2236** (2026-11-28): **[BUG] Exec placeholder without extension passes dash file names as options**
+  *Symptoms*: ### Checks  - [x] I have read the troubleshooting section and still think this is a bug.  ### Describe the bug you encountered:  fd adds a ./ prefix to paths that start with -, so commands run with --exec don't read them as options. The {.} placeholder (path without extension) removes that prefix again.  With a file named -rf.jpg:  ``` $ fd -e jpg -x printf '[%s]\n' {} {.} [./-rf.jpg] [-rf]  ``` Anyone who can create files in a searched directory can inject options into the command fd runs. In fd -e jpg -x convert {} {.}.png, the file -rf.jpg makes convert receive -rf.png as an option. Depending on the command and the chosen name, this makes the command fail or changes what it does.  remove_extension() in src/fmt/input.rs strips ./ without the leading dash check used in DirEntry::stripped_path().  ### Describe what you expected to happen:  {.} gives ./-rf, the same way {} gives ./-rf.jpg.  ### What version of `fd` are you using?  fd 10.5.2  ### Which operating system / distribution are you on?  ```shell arch ```
+
 - **Issue #2192** (2026-10-28): **[BUG] -u is not equivalent to -H -I when combined with --ignore or --no-hidden**
   *Symptoms*: ### Checks  - [x] I have read the troubleshooting section and still think this is a bug.  ### Describe the bug you encountered:  According to documents, `-u`/`--unrestricted` should be an alias for `--no-ignore --hidden`.  So `fd -u --ignore` should be identical to `fd -H -I --ignore`: `--ignore` turns the "no-ignore" off, while hidden files stay visible. Also `fd -u --no-hidden` should be identical to `fd --no-ignore`.  But actually: ```sh touch a.txt .hidden.txt ignored.txt echo ignored.txt > .ignore fd -u --ignore fd -u --no-hidden ```  Both 2 outputs are `a.txt`  ### Describe what you expected to happen:  There are 4 files. `.hidden.txt` and `.ignore` are hidden files. `ignored.txt` is the ignored file.  `fd -u --ignore` is expected to be the same as `fd -H -I --ignore` or `fd -H`:  ``` .hidden.txt  # visible hidden file .ignore # visible hidden file a.txt  ```  `fd -u --no-hidden` is expected to be the same as `fd -H -I --no-hidden` or `fd -I`:  ``` a.txt ignored.txt  # visible ignored file ```  ### What version of `fd` are you using?  fd 10.5.0  ### Which operating system / distribution are you on?  ```shell Darwin 27.0.0 arm64 ```
-
-- **Issue #2188** (2026-10-24): **[BUG] filetypes in the manual render poorly**
-  *Symptoms*: ### Checks  - [x] I have read the troubleshooting section and still think this is a bug.  ### Describe the bug you encountered:  <img width="367" height="435" alt="Image" src="https://github.com/user-attachments/assets/df606286-e6ae-4769-bfa9-93e90f7b6a70" />  ### Describe what you expected to happen:  There should be a space or a newline between the type and its explanation  ### What version of `fd` are you using?  10.5.0  ### Which operating system / distribution are you on?  ```shell Arch Linux ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1827,248 +1827,206 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6bcfa24` (2026-11-24)
-**Commit Message**: Merge pull request #2224 from DawnofGenX/fix/validate-threads-2078
+### Incident Patch 1: `c74413f5` (2026-11-28)
+**Commit Message**: Merge pull request #2243 from r00tkrnl/fix-dash-prefix-in-placeholders
 
-fix: validate --threads value to prevent channel-capacity overflow panic (#2078)
+fix: keep the ./ prefix in {} placeholders for names that start with -
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -5,6 +5,7 @@
+@@ -4,6 +4,7 @@
+ - Allow `--strip-cwd-prefix` with explicit search paths, see #2113 (@pederbe)
  
  ## Bugfixes
++- Keep the `./` prefix on `{.}` and the other placeholders that remove a part of the path when the file name starts with `-`, so a command run with `--exec` does not read the placeholder as an option, see #2236
  - Fix `--type executable`/`--type empty` incorrectly filtering out other explicitly-requested types. When combined with e.g. `--type symlink`, the `executable`/`empty` modifier was applied to *all* results, so non-executable / non-empty symlinks (and other types) were dropped even though `--type` values are meant to be combined as a union.
-+- Reject `--threads` values above 1024 instead of aborting with a capacity overflow or a failure to spawn threads, see #2078 (@DawnofGenX)
- 
- ## Changes
- - Delay-load `shell32.dll`, `combase.dll` and `advapi32.dll` in Windows MSVC builds, so most runs no longer load them (and the DLLs they pull in) at startup, see #2217 (@azchohfi)
+ - Reject `--threads` values above 1024 instead of aborting with a capacity overflow or a failure to spawn threads, see #2078 (@DawnofGenX)
+ - Escape U+2028 (line separator) and U+2029 (paragraph separator) when sanitizing paths for terminal output, so a filename can't forge terminal lines, see #2105 (@nikolauspschuetz)
 ```
 
-**File**: `doc/fd.1` (modified, +1/-1)
+**File**: `src/dir_entry.rs` (modified, +1/-1)
 ```diff
-@@ -321,7 +321,7 @@ Always output hyperlink escapes, regardless of color settings.
- .RE
- .TP
- .BI "\-j, \-\-threads " num
--Set number of threads to use for searching & executing (default: number of available CPU cores).
-+Set number of threads to use for searching & executing (default: number of available CPU cores, up to a maximum of 64). Values above 1024 are rejected.
- .TP
- .BI "\-S, \-\-size " size
- Limit results based on the size of files using the format
-```
-
-**File**: `src/cli.rs` (modified, +45/-2)
-```diff
-@@ -571,8 +571,9 @@ pub struct Opts {
-     pub ignore_contain: Vec<String>,
- 
-     /// Set number of threads to use for searching & executing (default: number
--    /// of available CPU cores, up to a maximum of 64)
--    #[arg(long, short = 'j', value_name = "num", hide_short_help = true, value_parser = str::parse::<NonZeroUsize>)]
-+    /// of available CPU cores, up to a maximum of 64). Values above 1024 are
-+    /// rejected.
-+    #[arg(long, short = 'j', value_name = "num", hide_short_help = true, value_parser = parse_threads)]
-     pub threads: Option<NonZeroUsize>,
- 
-     /// Milliseconds to buffer before streaming search results to console
-@@ -986,6 +987,28 @@ fn parse_millis(arg: &str) -> Result<Duration, std::num::ParseIntError> {
-     Ok(Duration::from_millis(arg.parse()?))
- }
- 
-+const MAX_THREADS: usize = 1024;
-+
-+/// Parse and validate the `--threads` value.
-+///
-+/// The value is used directly as the number of worker threads and, doubled, as
-+/// the capacity of the internal results channel, so an unbounded value makes
-+/// `fd` panic (`capacity overflow`, or a failed thread spawn) instead of
-+/// reporting a normal error, see #2078.
-+///
-+/// The maximum is deliberately loose: no current system has more than a couple
-+/// of hundred hardware threads, and 1024 worker threads already reserve about
-+/// 2 GiB of stack, so a larger value cannot be scheduled usefully anyway.
-+fn parse_threads(arg: &str) -> Result<NonZeroUsize, String> {
-+    let n: NonZeroUsize = arg
-+        .parse()
-+        .map_err(|e: std::num::ParseIntError| e.to_string())?;
-+    if n.get() > MAX_THREADS {
-+        return Err(format!("must not be greater than {MAX_THREADS}"));
-+    }
-+    Ok(n)
-+}
-+
- fn ensure_current_directory_exists(current_directory: &Path) -> anyhow::Result<()> {
-     if filesystem::is_existing_directory(current_directory) {
-         Ok(())
-@@ -995,3 +1018,23 @@ fn ensure_current_directory_exists(current_directory: &Path) -> anyhow::Result<(
-         ))
+@@ -111,7 +111,7 @@ impl DirEntry {
      }
  }
-+
-+#[test]
-+fn test_parse_threads() {
-+    assert_eq!(
-+        parse_threads(&MAX_THREADS.to_string()),
-+        NonZeroUsize::new(1024).ok_or("".to_string())
-+    );
-+    assert!(
-+        parse_threads(&format!("{}", MAX_THREADS + 1)).is_err(),
-+        "parse_threads didn't limit threads to MAX_THREADS"
-+    );
-+    assert!(
-+        parse_threads("0").is_err(),
-+        "0 threads should not be allowed"
-+    );
-+    assert!(
-+        parse_threads("-1").is_err(),
-+        "negative threads should not be allowed"
-+    );
-+}
+ 
+-fn starts_with_dash(path: &Path) -> bool {
++pub(crate) fn starts_with_dash(path: &Path) -> bool {
+     path.as_os_str().as_encoded_bytes().first() == Some(&b'-')
+ }
+ 
 ```
 
-**File**: `tests/tests.rs` (modified, +11/-0)
+**File**: `src/fmt/input.rs` (modified, +12/-1)
 ```diff
-@@ -3036,6 +3036,17 @@ fn test_number_parsing_errors() {
-     te.assert_failure(&["--threads=a"]);
-     te.assert_failure(&["-j", ""]);
-     te.assert_failure(&["--threads=0"]);
-+    te.assert_failure_with_error(
-+        &["--threads=1025"],
-+        "error: invalid value '1025' for '--threads <num>': must not be greater than 1024",
-+    );
-+    // Large but syntactically valid values used to overflow the results-channel
-+    // capacity (or exhaust the thread-spawn limit) and abort instead of
-+    // returning a normal usage error, see #2078.
-+    te.assert_failure_with_error(
-+        &["--threads=99999999"],
-+        "error: invalid value '99999999' for '--threads <num>': must not be greater than 1024",
-+    );
+@@ -1,6 +1,7 @@
+ use std::ffi::{OsStr, OsString};
+ use std::path::{Path, PathBuf};
  
-     te.assert_failure(&["--min-depth=a"]);
-     te.assert_failure(&["--mindepth=a"]);
++use crate::dir_entry::starts_with_dash;
+ use crate::filesystem::strip_current_dir;
+ 
+ /// Removes the parent component of the path
+@@ -14,8 +15,16 @@ pub fn remove_extension(path: &Path) -> OsString {
+     let stem = path.file_stem().unwrap_or(path.as_os_str());
+ 
+     let path = PathBuf::from(dirname).join(stem);
++    let stripped = strip_current_dir(&path);
+ 
+-    strip_current_dir(&path).to_owned().into_os_string()
++    // Keep the `./` prefix on a name that starts with `-`, so that a command run
++    // with `--exec` reads the placeholder as a path and not as an option, the way
++    // `{}` already does.
++    if starts_with_dash(stripped) {
++        path.into_os_string()
++    } else {
++        stripped.to_owned().into_os_string()
++    }
+ }
+ 
+ /// Removes the basename from the path.
+@@ -59,6 +68,8 @@ mod path_tests {
+         hidden:             remove_extension  for  ".foo"         =>  ".foo"
+         remove_ext_utf8:    remove_extension  for  "💖.txt"       =>  "💖"
+         remove_ext_empty:   remove_extension  for  ""             =>  ""
++        remove_ext_dash:    remove_extension  for  "./-rf.jpg"    =>  "./-rf"
++        remove_ext_dash_dir: remove_extension for  "dir/-rf.jpg"  =>  "dir/-rf"
+ 
+         basename_simple:  basename  for  "foo.txt"      =>  "foo.txt"
+         basename_dir:     basename  for  "dir/foo.txt"  =>  "foo.txt"
 ```
 
 ---
 
-### Incident Patch 2: `89d10fc0` (2026-11-13)
-**Commit Message**: fix: validate --threads value to prevent channel-capacity overflow panic (#2078)
+### Incident Patch 2: `e794378b` (2026-11-28)
+**Commit Message**: Merge pull request #2105 from nikolauspschuetz/fix-sanitize-line-separators
+
+Escape Unicode line/paragraph separators (U+2028, U+2029)
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -5,6 +5,7 @@
- 
+@@ -6,6 +6,7 @@
  ## Bugfixes
  - Fix `--type executable`/`--type empty` incorrectly filtering out other explicitly-requested types. When combined with e.g. `--type symlink`, the `executable`/`empty` modifier was applied to *all* results, so non-executable / non-empty symlinks (and other types) were dropped even though `--type` values are meant to be combined as a union.
-+- Reject `--threads` values above 1024 instead of aborting with a capacity overflow or a failure to spawn threads, see #2078 (@DawnofGenX)
+ - Reject `--threads` values above 1024 instead of aborting with a capacity overflow or a failure to spawn threads, see #2078 (@DawnofGenX)
++- Escape U+2028 (line separator) and U+2029 (paragraph separator) when sanitizing paths for terminal output, so a filename can't forge terminal lines, see #2105 (@nikolauspschuetz)
  
  ## Changes
  - Delay-load `shell32.dll`, `combase.dll` and `advapi32.dll` in Windows MSVC builds, so most runs no longer load them (and the DLLs they pull in) at startup, see #2217 (@azchohfi)
 ```
 
-**File**: `doc/fd.1` (modified, +1/-1)
+**File**: `src/sanitize.rs` (modified, +7/-0)
 ```diff
-@@ -321,7 +321,7 @@ Always output hyperlink escapes, regardless of color settings.
- .RE
- .TP
- .BI "\-j, \-\-threads " num
--Set number of threads to use for searching & executing (default: number of available CPU cores).
-+Set number of threads to use for searching & executing (default: number of available CPU cores, up to a maximum of 64). Values above 1024 are rejected.
- .TP
- .BI "\-S, \-\-size " size
- Limit results based on the size of files using the format
-```
-
-**File**: `src/cli.rs` (modified, +24/-2)
-```diff
-@@ -571,8 +571,9 @@ pub struct Opts {
-     pub ignore_contain: Vec<String>,
+@@ -14,6 +14,7 @@ fn needs_escape(c: char) -> bool {
+             '\u{00AD}'                  // soft hyphen (invisible)
+             | '\u{180E}'                // Mongolian vowel separator
+             | '\u{200B}'..='\u{200F}'   // zero-width + LRM/RLM
++            | '\u{2028}'..='\u{2029}'   // line + paragraph separators
+             | '\u{202A}'..='\u{202E}'   // bidi embedding/override
+             | '\u{2060}'..='\u{206F}'   // word joiner, invisibles, deprecated formats
+             | '\u{FEFF}'                // BOM / zero-width no-break space
+@@ -151,6 +152,12 @@ mod tests {
+         assert_eq!(sanitize_string("\u{FEFF}name"), "\\u{FEFF}name");
+     }
  
-     /// Set number of threads to use for searching & executing (default: number
--    /// of available CPU cores, up to a maximum of 64)
--    #[arg(long, short = 'j', value_name = "num", hide_short_help = true, value_parser = str::parse::<NonZeroUsize>)]
-+    /// of available CPU cores, up to a maximum of 64). Values above 1024 are
-+    /// rejected.
-+    #[arg(long, short = 'j', value_name = "num", hide_short_help = true, value_parser = parse_threads)]
-     pub threads: Option<NonZeroUsize>,
- 
-     /// Milliseconds to buffer before streaming search results to console
-@@ -986,6 +987,27 @@ fn parse_millis(arg: &str) -> Result<Duration, std::num::ParseIntError> {
-     Ok(Duration::from_millis(arg.parse()?))
- }
- 
-+/// Parse and validate the `--threads` value.
-+///
-+/// The value is used directly as the number of worker threads and, doubled, as
-+/// the capacity of the internal results channel, so an unbounded value makes
-+/// `fd` panic (`capacity overflow`, or a failed thread spawn) instead of
-+/// reporting a normal error, see #2078.
-+///
-+/// The maximum is deliberately loose: no current system has more than a couple
-+/// of hundred hardware threads, and 1024 worker threads already reserve about
-+/// 2 GiB of stack, so a larger value cannot be scheduled usefully anyway.
-+fn parse_threads(arg: &str) -> Result<NonZeroUsize, String> {
-+    let n: NonZeroUsize = arg
-+        .parse()
-+        .map_err(|e: std::num::ParseIntError| e.to_string())?;
-+    const MAX_THREADS: usize = 1024;
-+    if n.get() > MAX_THREADS {
-+        return Err(format!("must not be greater than {MAX_THREADS}"));
++    #[test]
++    fn strips_unicode_line_separators() {
++        assert_eq!(sanitize_string("A\u{2028}B"), "A\\u{2028}B");
++        assert_eq!(sanitize_string("A\u{2029}B"), "A\\u{2029}B");
 +    }
-+    Ok(n)
-+}
 +
- fn ensure_current_directory_exists(current_directory: &Path) -> anyhow::Result<()> {
-     if filesystem::is_existing_directory(current_directory) {
-         Ok(())
-```
-
-**File**: `tests/tests.rs` (modified, +11/-0)
-```diff
-@@ -3036,6 +3036,17 @@ fn test_number_parsing_errors() {
-     te.assert_failure(&["--threads=a"]);
-     te.assert_failure(&["-j", ""]);
-     te.assert_failure(&["--threads=0"]);
-+    te.assert_failure_with_error(
-+        &["--threads=1025"],
-+        "error: invalid value '1025' for '--threads <num>': must not be greater than 1024",
-+    );
-+    // Large but syntactically valid values used to overflow the results-channel
-+    // capacity (or exhaust the thread-spawn limit) and abort instead of
-+    // returning a normal usage error, see #2078.
-+    te.assert_failure_with_error(
-+        &["--threads=99999999"],
-+        "error: invalid value '99999999' for '--threads <num>': must not be greater than 1024",
-+    );
- 
-     te.assert_failure(&["--min-depth=a"]);
-     te.assert_failure(&["--mindepth=a"]);
+     #[test]
+     fn keeps_legitimate_unicode_features() {
+         // Variation selectors (U+FE0F, U+E0100..) modify preceding glyphs in CJK/emoji
 ```
 
 ---
 
-### Incident Patch 3: `70e44e7e` (2026-11-24)
-**Commit Message**: Fix typo in man page
+### Incident Patch 3: `44f7e22b` (2026-11-27)
+**Commit Message**: fix: keep the ./ prefix in `{.}` for names that start with `-`
 
-**File**: `doc/fd.1` (modified, +1/-1)
+fd adds a `./` prefix to a path that starts with `-` so an `--exec` command
+does not read it as an option. `remove_extension` stripped the prefix again,
+so `{.}` turned `./-rf.jpg` into `-rf` and let a file name inject an option
+into the command. It now keeps the prefix whenever the stripped name would
+start with `-`, the same check `DirEntry::stripped_path` already does.
+
+Closes #2236
+
+🤖 Generated with Codebuff
+Co-Authored-By: Codebuff <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -37,7 +37,7 @@ or ignore rules in .ignore or .fdignore files.
- .P
- By default
- .B fd
--will use "smart case" to match paterns. Meaning if the search will only be case sensitive if the supplied pattern contains at least one uppercase letter.
-+will use "smart case" to match patterns Meaning if the search will only be case sensitive if the supplied pattern contains at least one uppercase letter.
- This can be overridden with the '\-\-ignore\-case' or '\-\-case\-sensitive' options.
+@@ -4,6 +4,7 @@
+ - Allow `--strip-cwd-prefix` with explicit search paths, see #2113 (@pederbe)
  
- .P
+ ## Bugfixes
++- Keep the `./` prefix on `{.}` and the other placeholders that remove a part of the path when the file name starts with `-`, so a command run with `--exec` does not read the placeholder as an option, see #2236
+ - Fix `--type executable`/`--type empty` incorrectly filtering out other explicitly-requested types. When combined with e.g. `--type symlink`, the `executable`/`empty` modifier was applied to *all* results, so non-executable / non-empty symlinks (and other types) were dropped even though `--type` values are meant to be combined as a union.
+ - Reject `--threads` values above 1024 instead of aborting with a capacity overflow or a failure to spawn threads, see #2078 (@DawnofGenX)
+ 
+```
+
+**File**: `src/dir_entry.rs` (modified, +1/-1)
+```diff
+@@ -111,7 +111,7 @@ impl DirEntry {
+     }
+ }
+ 
+-fn starts_with_dash(path: &Path) -> bool {
++pub(crate) fn starts_with_dash(path: &Path) -> bool {
+     path.as_os_str().as_encoded_bytes().first() == Some(&b'-')
+ }
+ 
+```
+
+**File**: `src/fmt/input.rs` (modified, +12/-1)
+```diff
+@@ -1,6 +1,7 @@
+ use std::ffi::{OsStr, OsString};
+ use std::path::{Path, PathBuf};
+ 
++use crate::dir_entry::starts_with_dash;
+ use crate::filesystem::strip_current_dir;
+ 
+ /// Removes the parent component of the path
+@@ -14,8 +15,16 @@ pub fn remove_extension(path: &Path) -> OsString {
+     let stem = path.file_stem().unwrap_or(path.as_os_str());
+ 
+     let path = PathBuf::from(dirname).join(stem);
++    let stripped = strip_current_dir(&path);
+ 
+-    strip_current_dir(&path).to_owned().into_os_string()
++    // Keep the `./` prefix on a name that starts with `-`, so that a command run
++    // with `--exec` reads the placeholder as a path and not as an option, the way
++    // `{}` already does.
++    if starts_with_dash(stripped) {
++        path.into_os_string()
++    } else {
++        stripped.to_owned().into_os_string()
++    }
+ }
+ 
+ /// Removes the basename from the path.
+@@ -59,6 +68,8 @@ mod path_tests {
+         hidden:             remove_extension  for  ".foo"         =>  ".foo"
+         remove_ext_utf8:    remove_extension  for  "💖.txt"       =>  "💖"
+         remove_ext_empty:   remove_extension  for  ""             =>  ""
++        remove_ext_dash:    remove_extension  for  "./-rf.jpg"    =>  "./-rf"
++        remove_ext_dash_dir: remove_extension for  "dir/-rf.jpg"  =>  "dir/-rf"
+ 
+         basename_simple:  basename  for  "foo.txt"      =>  "foo.txt"
+         basename_dir:     basename  for  "dir/foo.txt"  =>  "foo.txt"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2243** (2026-11-28): fix: keep the ./ prefix in {} placeholders for names that start with - (@r00tkrnl)
+- **PR #2242** (closed): Keep the ./ prefix on {.} when the name starts with - (@dendyramdhan)
 - **PR #2241** (2026-11-25): Fix typo in man page (@Dani-Google)
 - **PR #2240** (2026-11-24): Update jiff to 1.0 (@tmccombs)
 - **PR #2224** (2026-11-24): fix: validate --threads value to prevent channel-capacity overflow panic (#2078) (@DawnofGenX)
 - **PR #2223** (2026-11-21): build(deps): bump softprops/action-gh-release from 3.0.3 to 3.0.4 (@dependabot[bot])
-- **PR #2222** (2026-11-09): Delay-load shell32, combase and advapi32 on Windows MSVC (@azchohfi)
-- **PR #2220** (closed): fix: use native path separator for explicit search paths on Windows (@Hrushikesh-ramilla)
 
 ---
 
@@ -2094,7 +2052,7 @@ fix: validate --threads value to prevent channel-capacity overflow panic (#2078)
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/fd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6bcfa24`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c74413f5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2102,7 +2060,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Reject `--threads` values above 1024 instead of aborting with a capacity overflow or a failure to spawn threads, see #2078 (@DawnofGenX)
+- Keep the `./` prefix on `{.}` and the other placeholders that remove a part of the path when the file name starts with `-`, so a command run with `--exec` does not read the placeholder as an option, see #2236
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2112,7 +2070,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6bcfa24` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c74413f5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

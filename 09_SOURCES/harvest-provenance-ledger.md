@@ -14128,3 +14128,5 @@ Every entry in this ledger must capture:
 | `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `9379ff12` | Multi-dimensional audit evidence | 2026-11-28T17:34:14.173Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1ff54cfa` | Multi-dimensional audit evidence | 2026-11-28T17:43:15.908Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `c758b4dd` | Multi-dimensional audit evidence | 2026-11-28T18:00:50.615Z |
+| `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `c74413f5` | Multi-dimensional audit evidence | 2026-11-28T18:27:31.468Z |
+| `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `f42dfa23` | Multi-dimensional audit evidence | 2026-11-28T18:27:34.539Z |
