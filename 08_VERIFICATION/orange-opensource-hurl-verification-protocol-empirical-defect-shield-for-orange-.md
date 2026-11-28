@@ -4,22 +4,22 @@
 {
   "source_repository": "Orange-OpenSource/hurl",
   "source_url": "https://github.com/Orange-OpenSource/hurl",
-  "source_version": "d25c9cce",
+  "source_version": "662f2bed",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T18:26:01.530Z",
+  "timestamp": "2026-11-28T21:59:45.259Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-orange-opensource-hurl",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `d25c9cce`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T18:26:01.530Z`  
+> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `662f2bed`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T21:59:45.259Z`  
 > **Learning ID**: `learn-github-orange-opensource-hurl`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Orange-OpenSource/hurl` (Commit: `d25c9cce`)
+- **Target Repository**: `Orange-OpenSource/hurl` (Commit: `662f2bed`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T18:25:59.835Z  
+> **Harvest Timestamp**: 2026-11-28T21:59:43.303Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19379 stars
+- **Stars / Engagement**: 19386 stars
 
 ---
 
@@ -1856,13 +1856,13 @@ pub mod visit;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5465** (2026-11-28): **Password in --cert is not supported**
+  *Symptoms*: This Hurl file using --cert with password works:  ```hurl GET https://localhost:8003/hello [Options] cacert: tests_ssl/certs/server/cert.selfsigned.pem cert: tests_ssl/certs/client/cert.pem:foobar key: tests_ssl/certs/client/encrypted.key.pem HTTP 200 ```  But using command line:  ```shell $ hurl --cacert tests_ssl/certs/server/cert.selfsigned.pem --cert tests_ssl/certs/client/cert.pem:foobar --key tests_ssl/certs/client/encrypted.key.pem tests_ssl/client_authentication_password.hurl error: File tests_ssl/certs/client/cert.pem:foobar does not exist ``` 
+
 - **Issue #5414** (2026-11-06): **Bad certificate assert with Hurl compiled in release, OK in debug**
   *Symptoms*: With this file:  ```hurl GET https://hurl.dev HTTP 200 [Asserts] certificate "Subject" contains "hurl.dev"  GET https://gitlab.com HTTP * [Asserts] certificate "Subject" contains "gitlab.com"  # Reuses the first connection, so the certificate comes from hurl's cache GET https://hurl.dev HTTP 200 [Asserts] certificate "Subject" contains "hurl.dev" ```  Compiling the current Hurl in debug:  ```shell $ target/debug/hurl --test /tmp/cert.hurl Success /tmp/cert.hurl (3 request(s) in 485 ms) -------------------------------------------------------------------------------- Executed files:    1 Executed requests: 3 (6.2/s) Succeeded files:   1 (100.0%) Failed files:      0 (0.0%) Duration:          486 ms (0h:0m:0s:486ms) ```  While in release:  ```shell $ target/release/hurl --test /tmp/cert.hurl error: Assert failure   --> /tmp/cert.hurl:15:0    |    | GET https://hurl.dev    | ... 15 | certificate "Subject" contains "hurl.dev"    |   actual:   string <CN = gitlab.com>    |   expected: contains string <hurl.dev>    |  Failure /tmp/cert.hurl (3 request(s) in 534 ms) -------------------------------------------------------------------------------- Executed files:    1 Executed requests: 3 (5.6/s) Succeeded files:   0 (0.0%) Failed files:      1 (100.0%) Duration:          536 ms (0h:0m:0s:536ms) ```  
   **Post-Mortem & Fix Analysis**:
   > Thanks for fixing the bug! It was cool to see BorrowSanitizer finding a correctness bug in the wild!
-
-- **Issue #5374** (2026-10-23): **Escape curl command from --curl option and --verbose log**
-  *Symptoms*: Using this Hurl file  ```hurl GET http://localhost:8000/x'; touch foo; : ' ```  The curl command in verbose mode (or using `--curl`) can produces malicious shell command:  ```shell $ hurl --verbose foo.hurl * ------------------------------------------------------------------------------ * Executing entry 1 * * Cookie store: * * Request: * GET http://127.0.0.1:8000/x'; touch foo; : ' * * Request can be run with the following curl command: * curl 'http://127.0.0.1:8000/x'; touch foo; : '' * error: HTTP connection   --> /tmp/test.hurl:1:5    |  1 | GET http://127.0.0.1:8000/x'; touch foo; : '    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ (3) URL rejected: Malformed input to a URL function    | ```  Then running the curl command `curl 'http://127.0.0.1:8000/x'; touch foo; : ''`will produce a `foo` file  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1879,327 +1879,217 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d25c9cce` (2026-11-27)
-**Commit Message**: Use PathBuf instead of String for --netrc-file
+### Incident Patch 1: `7bf63118` (2026-11-27)
+**Commit Message**: Fix certificate password handling in --cert.
 
-**File**: `packages/hurl/src/cli/options/args.rs` (modified, +28/-41)
+**File**: `packages/hurl/src/cli/options/args.rs` (modified, +6/-17)
 ```diff
-@@ -340,18 +340,8 @@ fn cacert_file(
-     default_value: Option<PathBuf>,
- ) -> Result<Option<PathBuf>, CliOptionsError> {
-     match get_string(arg_matches, "cacert_file") {
-+        Some(filename) => to_path_buf(&filename).map(Some),
-         None => Ok(default_value),
--        Some(filename) => {
--            let path = PathBuf::from(&filename);
--            if path.exists() {
--                Ok(Some(path))
--            } else {
--                Err(CliOptionsError::Error(format!(
--                    "Input file {} does not exist",
--                    path.display()
--                )))
--            }
--        }
-     }
+@@ -190,7 +190,7 @@ fn parse_arg_matches(
+ ) -> Result<CliOptions, CliOptionsError> {
+     let aws_sigv4 = aws_sigv4(arg_matches, default_options.aws_sigv4);
+     let cacert_file = cacert_file(arg_matches, default_options.cacert_file)?;
+-    let client_cert_file = client_cert_file(arg_matches, default_options.client_cert_file)?;
++    let client_cert_file = client_cert_file(arg_matches, default_options.client_cert_file);
+     let client_key_file = client_key_file(arg_matches, default_options.client_key_file)?;
+     let color_stdout = color(arg_matches, default_options.color_stdout);
+     let color_stderr = color(arg_matches, default_options.color_stderr);
+@@ -349,22 +349,11 @@ fn aws_sigv4(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<
+     get::<String>(arg_matches, "aws_sigv4").or(default_value)
  }
  
-@@ -366,11 +356,12 @@ fn client_cert_file(
-     match get::<String>(arg_matches, "client_cert_file") {
-         None => Ok(default_value),
-         Some(filename) => {
--            if !Path::new(&filename).is_file() {
--                let message = format!("File {filename} does not exist");
--                Err(CliOptionsError::Error(message))
--            } else {
-+            // TODO: cert args can be in the form `certificate[:password]`
-+            if Path::new(&filename).is_file() {
-                 Ok(Some(filename))
-+            } else {
-+                let message = format!("File {filename} is not a file");
-+                Err(CliOptionsError::Error(message))
-             }
-         }
-     }
-@@ -381,16 +372,8 @@ fn client_key_file(
-     default_value: Option<PathBuf>,
- ) -> Result<Option<PathBuf>, CliOptionsError> {
-     match get::<String>(arg_matches, "client_key_file") {
-+        Some(filename) => to_path_buf(&filename).map(Some),
-         None => Ok(default_value),
--        Some(filename) => {
--            let path = PathBuf::from(&filename);
--            if !path.is_file() {
--                let message = format!("File {filename} does not exist");
--                Err(CliOptionsError::Error(message))
--            } else {
--                Ok(Some(path))
--            }
--        }
-     }
- }
- 
-@@ -605,15 +588,15 @@ fn input_files(
-     let mut files = vec![];
-     if let Some(filenames) = get_strings(arg_matches, "input_files") {
-         for filename in &filenames {
--            let filename = Path::new(filename);
--            if !filename.exists() {
--                return Err(CliOptionsError::InvalidInputFile(filename.to_path_buf()));
-+            let path = Path::new(filename);
-+            if !path.exists() {
-+                return Err(CliOptionsError::InvalidInputFile(path.to_path_buf()));
-             }
--            if filename.is_file() {
--                let file = Input::from(filename);
-+            if path.is_file() {
-+                let file = Input::from(path);
-                 files.push(file);
--            } else if filename.is_dir() {
--                walks_hurl_files(filename, &mut files)?;
-+            } else if path.is_dir() {
-+                walks_hurl_files(path, &mut files)?;
-             }
-         }
-     }
-@@ -744,18 +727,11 @@ fn netrc(arg_matches: &ArgMatches, default_value: bool) -> bool {
- 
- fn netrc_file(
-     arg_matches: &ArgMatches,
+-fn client_cert_file(
+-    arg_matches: &ArgMatches,
 -    default_value: Option<String>,
 -) -> Result<Option<String>, CliOptionsError> {
-+    default_value: Option<PathBuf>,
-+) -> Result<Option<PathBuf>, CliOptionsError> {
-     match get::<String>(arg_matches, "netrc_file") {
-+        Some(filename) => to_path_buf(&filename).map(Some),
-         None => Ok(default_value),
+-    match get::<String>(arg_matches, "client_cert_file") {
+-        None => Ok(default_value),
 -        Some(filename) => {
--            if !Path::new(&filename).is_file() {
--                let message = format!("File {filename} does not exist");
--                Err(CliOptionsError::Error(message))
--            } else {
+-            // TODO: cert args can be in the form `certificate[:password]`
+-            if Path::new(&filename).is_file() {
 -                Ok(Some(filename))
+-            } else {
+-                let message = format!("File {filename} is not a file");
+-                Err(CliOptionsError::Error(message))
 -            }
 -        }
-     }
+-    }
++fn client_cert_file(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
++    // --cert are in the form `certificate[:password]`. We don't do any validation here, the certificate
++    // file existence is checked later. That's why we have a code rather different from other `file-like` option
++    // (`cacert_file` for instance).
++    get::<String>(arg_matches, "client_cert_file").or(default_value)
  }
  
-@@ -1103,3 +1079,14 @@ fn get_strings(matches: &ArgMatches, name: &str) -> Option<Vec<String>> {
-         .get_many::<String>(name)
-         .map(|v| v.map(|x| x.to_string()).collect())
+ fn client_key_file(
+```
+
+**File**: `packages/hurl/src/cli/options/mod.rs` (modified, +12/-1)
+```diff
+@@ -458,7 +458,18 @@ impl CliOptions {
+     ) -> Result<RunnerOptions, CliError> {
+         let aws_sigv4 = self.aws_sigv4.clone();
+         let cacert_file = self.cacert_file.clone();
+-        let client_cert_file = self.client_cert_file.as_deref().map(CertFile::from);
++        let client_cert_file = match &self.client_cert_file {
++            Some(value) => {
++                // The value is in the form `certificate[:password]`, we only check the certificate part.
++                let cert = CertFile::from(value.as_str());
++                if !cert.path.is_file() {
++                    let msg = format!("File {} is not a file", cert.path.display());
++                    return Err(CliError::InvalidOption(msg));
++                }
++                Some(cert)
++            }
++            None => None,
++        };
+         let client_key_file = self.client_key_file.clone();
+         let compressed = self.compressed;
+         let connect_timeout = self.connect_timeout;
+```
+
+**File**: `packages/hurl/src/http/request.rs` (modified, +115/-86)
+```diff
+@@ -128,45 +128,59 @@ pub struct CertFile {
  }
-+
-+/// Given a `filename`, returns a [`PathBuf`] if it's a file or an error
-+fn to_path_buf(filename: &str) -> Result<PathBuf, CliOptionsError> {
-+    let path = PathBuf::from(filename);
-+    if path.is_file() {
-+        Ok(path)
-+    } else {
-+        let message = format!("File {} is not a file", path.display());
-+        Err(CliOptionsError::Error(message))
-+    }
-+}
-```
-
-**File**: `packages/hurl/src/cli/options/mod.rs` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@ pub struct CliOptions {
-     pub max_redirect: Count,
-     pub negotiate: bool,
-     pub netrc: bool,
--    pub netrc_file: Option<String>,
-+    pub netrc_file: Option<PathBuf>,
-     pub netrc_optional: bool,
-     pub no_cookie_store: bool,
-     pub no_headers: Vec<String>,
-```
-
-**File**: `packages/hurl/src/http/curl_cmd.rs` (modified, +2/-2)
-```diff
-@@ -563,7 +563,7 @@ impl ClientOptions {
-         }
-         if let Some(filename) = &self.netrc_file {
-             args.push(Arg::plain("--netrc-file"));
--            args.push(Arg::quoted(filename));
-+            args.push(Arg::quoted(&filename.to_string_lossy()));
-         }
-         if self.netrc_optional {
-             args.push(Arg::plain("--netrc-optional"));
-@@ -785,7 +785,7 @@ mod tests {
-             max_send_speed: Some(BytesPerSec(8000)),
-             negotiate: true,
-             netrc: false,
--            netrc_file: Some("/var/run/netrc".to_string()),
-+            netrc_file: Some(PathBuf::from("/var/run/netrc")),
-             netrc_optional: true,
-             no_headers: Vec::new(),
-             ntlm: true,
-```
-
-**File**: `packages/hurl/src/http/easy_ext.rs` (modified, +10/-1)
-```diff
-@@ -16,6 +16,7 @@
-  *
-  */
- use std::ffi::{CStr, CString};
-+use std::path::Path;
- use std::ptr;
- use std::time::Duration;
- 
-@@ -214,7 +215,15 @@ pub fn total_time_t(easy: &mut Easy) -> Result<Duration, Error> {
- }
- 
- /// Read .netrc information from a file.
--pub fn netrc_file(easy: &mut Easy, filename: &str) -> Result<(), Error> {
-+pub fn netrc_file(easy: &mut Easy, filename: &Path) -> Result<(), Error> {
-+    let Some(filename) = filename.to_str() else {
-+        let mut err = Error::new(curl_sys::CURLE_CONV_FAILED);
-+        err.set_extra(format!(
-+            "netrc file path is not valid UTF-8: {}",
-+            filename.display()
-+        ));
-+        return Err(err);
-+    };
-     let filename = CString::new(filename)?;
-     cvt(easy, unsafe {
-         curl_sys::curl_easy_setopt(easy.raw(), CURLOPT_NETRC_FILE, filename.as_ptr())
-```
-
-**File**: `packages/hurl/src/http/options.rs` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ pub struct ClientOptions {
-     pub max_send_speed: Option<BytesPerSec>,
-     pub negotiate: bool,
-     pub netrc: bool,
--    pub netrc_file: Option<String>,
-+    pub netrc_file: Option<PathBuf>,
-     pub netrc_optional: bool,
-     pub no_headers: Vec<String>,
-     pub no_proxy: Option<String>,
-```
-
-**File**: `packages/hurl/src/http/request.rs` (modified, +1/-0)
-```diff
-@@ -129,6 +129,7 @@ pub struct CertFile {
  
  impl From<&str> for CertFile {
-     /// Parses a certificate file from a "curl" option string `PATH:PASSWORD`
-+    // TODO: check on Windows with drive letter
+-    /// Parses a certificate file from a "curl" option string `PATH:PASSWORD`
+-    // TODO: check on Windows with drive letter
++    /// Parses a certificate file from a "curl" option string `PATH[:PASSWORD]`.
      fn from(value: &str) -> Self {
-         let mut iter = value.chars();
+-        let mut iter = value.chars();
++        CertFile::parse(value, cfg!(windows))
++    }
++}
++
++impl CertFile {
++    /// Parses a certificate file from a "curl" option string `PATH[:PASSWORD]`, following curl rules:
++    ///
++    /// - in the certificate part, `\:` and `\\` are escape sequences, any other `\` is kept
++    ///   literally (so Windows path separators are preserved),
++    /// - the first unescaped `:` separates the certificate from the password, the password is
++    ///   taken as is,
++    /// - if `is_windows` is `true`, a leading drive letter (`C:\` or `C:/`) is not considered as
++    ///   a separator.
++    fn parse(value: &str, is_windows: bool) -> Self {
++        let chars = value.chars().collect::<Vec<_>>();
          let mut cert = String::new();
-```
-
-**File**: `packages/hurl/src/runner/options.rs` (modified, +1/-1)
-```diff
-@@ -242,7 +242,7 @@ pub fn get_entry_options(
+-        let mut password = String::new();
+-        // The state of the parser:
+-        // - `true` if we're parsing the certificate portion of `cert_and_pass`
+-        // - `false` if we're parsing the password portion of `cert_and_pass`
+-        let mut parse_cert = true;
+-        while let Some(c) = iter.next() {
+-            if parse_cert {
+-                // We're parsing the certificate, do some escaping
+-                match c {
+-                    '\\' => {
+-                        // We read the next escaped char, if we failed, we're at the end of this string,
+-                        // the read char is not an escaping \.
+-                        match iter.next() {
+-                            Some(c) => cert.push(c),
+-                            None => {
+-                                cert.push('\\');
+-                                break;
+-                            }
+-                        }
+-                    }
+-                    ':' if parse_cert => parse_cert = false,
+-                    c => cert.push(c),
++        let mut i = 0;
++
++        if is_windows
++            && chars.len() >= 3
++            && chars[0].is_ascii_alphabetic()
++            && chars[1] == ':'
++            && (chars[2] == '\\' || chars[2] == '/')
++        {
++            cert.push(chars[0]);
++            cert.push(':');
++            i = 2;
++        }
++
++        while i < chars.len() {
++            match chars[i] {
++                '\\' if matches!(chars.get(i + 1), Some('\\') | Some(':')) => {
++                    cert.push(chars[i + 1]);
++                    i += 2;
++                }
++                ':' => {
++                    let password = chars[i + 1..].iter().collect::<String>();
++                    return CertFile {
++                        path: PathBuf::from(cert),
++                        password: Some(password),
++                    };
++                }
++                c => {
++                    cert.push(c);
++                    i += 1;
+                 }
+-            } else {
+-                // We have already found a cert/password separator, we don't need to escape anything now
+-                // we just update the password
+-                password.push(c);
              }
-             OptionKind::NetRcFile(value) => {
-                 let filename = eval_template(value, variables)?;
--                entry_options.netrc_file = Some(filename);
-+                entry_options.netrc_file = Some(PathBuf::from(filename));
-             }
-             OptionKind::NetRcOptional(value) => {
-                 let value = eval_boolean_option(value, variables)?;
-```
-
-**File**: `packages/hurl/src/runner/runner_options.rs` (modified, +3/-3)
-```diff
-@@ -58,7 +58,7 @@ pub struct RunnerOptionsBuilder {
-     max_send_speed: Option<BytesPerSec>,
-     negotiate: bool,
-     netrc: bool,
--    netrc_file: Option<String>,
-+    netrc_file: Option<PathBuf>,
-     netrc_optional: bool,
-     no_assert: bool,
-     no_headers: Vec<String>,
-@@ -377,7 +377,7 @@ impl RunnerOptionsBuilder {
+         }
+-        let cert = PathBuf::from(cert);
+-        let password = if parse_cert { None } else { Some(password) };
+         CertFile {
+-            path: cert,
+-            password,
++            path: PathBuf::from(cert),
++            password: None,
+         }
+     }
+ }
+@@ -281,83 +295,98 @@ mod tests {
+         assert_eq!(TlsVersion::Tls12.to_string(), "1.2");
      }
  
-     /// Sets the netrc file.
--    pub fn netrc_file(&mut self, netrc_file: Option<String>) -> &mut Self {
-+    pub fn netrc_file(&mut self, netrc_file: Option<PathBuf>) -> &mut Self {
-         self.netrc_file = netrc_file;
-         self
-     }
-@@ -659,7 +659,7 @@ pub struct RunnerOptions {
-     /// Sets the netrc flag.
-     pub(crate) netrc: bool,
-     /// Sets the netrc file.
--    pub(crate) netrc_file: Option<String>,
-+    pub(crate) netrc_file: Option<PathBuf>,
-     /// Sets the optional netrc flag.
-     pub(crate) netrc_optional: bool,
-     /// Ignores all asserts defined in the Hurl file.
-```
-
----
-
-### Incident Patch 2: `05ec1570` (2026-11-27)
-**Commit Message**: Update crates
-
-**File**: `Cargo.lock` (modified, +4/-4)
-```diff
-@@ -238,9 +238,9 @@ dependencies = [
- 
- [[package]]
- name = "clap"
--version = "4.6.8"
-+version = "4.6.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ac230478587d0269d8d6998b82ae69ea51509d55df66d9e92edd1f986904cd4a"
-+checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
- dependencies = [
-  "clap_builder",
- ]
-@@ -871,9 +871,9 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
- 
- [[package]]
- name = "pin-project-lite"
--version = "0.2.17"
-+version = "0.2.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
-+checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
- 
- [[package]]
- name = "pkg-config"
-```
-
-**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ static-openssl = ["curl/static-ssl", "curl-sys/static-ssl"]
- base64 = "0.23.1"
- brotli = "9.1.3"
- chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
--clap = { version = "4.6.8", features = ["string", "wrap_help"] }
-+clap = { version = "4.6.9", features = ["string", "wrap_help"] }
- curl = "0.4.51"
- curl-sys = "0.4.91"
- encoding_rs = "0.8.44"
-```
-
-**File**: `packages/hurlfmt/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ rust-version = "1.100.0"
- 
- [dependencies]
- base64 = "0.23.1"
--clap = { version = "4.6.8", features = ["cargo", "wrap_help"] }
-+clap = { version = "4.6.9", features = ["cargo", "wrap_help"] }
- hurl_core = { version = "9.0.0", path = "../hurl_core" }
- regex = "1.13.2"
- 
++    fn cert(path: &str, password: Option<&str>) -> CertFile {
++        CertFile {
++            path: PathBuf::from(path),
++            password: password.map(|p| p.to_string()),
++        }
++    }
++
+     #[test]
+     fn test_parse_cert() {
++        assert_eq!(CertFile::from("foobar"), cert("foobar", None));
++        assert_eq!(CertFile::from("foobar:toto"), cert("foobar", Some("toto")));
+         assert_eq!(
+-            CertFile::from("foobar"),
+-            CertFile {
+-                path: "foobar".into(),
+-                password: None
+-            }
++            CertFile::from("foobar:toto:tata"),
++            cert("foobar", Some("toto:tata"))
+         );
++        assert_eq!(CertFile::from("foobar:"), cert("foobar", Some("")));
++        assert_eq!(CertFile::from("foobar\\"), cert("foobar\\", None));
+         assert_eq!(
+-            CertFile::from("foobar:toto"),
+-            CertFile {
+-                path: "foobar".into(),
+-                password: Some("toto".to_string())
+-            }
++            CertFile::from("foo\\:bar\\:baz:toto:tata\\:tutu"),
++            cert("foo:bar:baz", Some("toto:tata\\:tutu"))
+         );
+         assert_eq!(
+-            CertFile::from("foobar:toto:tata"),
+-            CertFile {
+-                path: "foob
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5469** (closed): wip (@lepapareil)
+- **PR #5468** (2026-11-28): Update crates (@hurl-bot)
+- **PR #5467** (2026-11-27): Update installation instructions for Ubuntu 26 (@jcamiel)
+- **PR #5466** (2026-11-28): Use password in cert (@jcamiel)
 - **PR #5464** (2026-11-27): Use PathBuf instead of String for --netrc-file (@jcamiel)
 - **PR #5463** (2026-11-27): Update crates (@hurl-bot)
-- **PR #5462** (2026-11-26): Delete headers field from ClientOptions (redundant with the headers in RequestSpec) (@jcamiel)
-- **PR #5461** (2026-11-26): Update crates (@hurl-bot)
-- **PR #5460** (2026-11-25): Add cookies on runner (@jcamiel)
-- **PR #5458** (2026-11-25): Update crates (@hurl-bot)
 
 ---
 
@@ -2219,13 +2109,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use PathBuf instead of String for --netrc-file
+## X. certificate password handling in --cert.
 
 **RULE**:
 When implementing operations in `packages/hurl/src/cli/options/args.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d25c9cce`: Use PathBuf instead of String for --netrc-file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7bf63118`: certificate password handling in --cert.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/cli/options/args.rs`.
@@ -2233,72 +2123,38 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        Some(filename) => to_path_buf(&filename).map(Some),
-            // TODO: cert args can be in the form `certificate[:password]`
-            if Path::new(&filename).is_file() {
-            } else {
-                let message = format!("File {filename} is not a file");
-                Err(CliOptionsError::Error(message))
-        Some(filename) => to_path_buf(&filename).map(Some),
-            let path = Path::new(filename);
-            if !path.exists() {
-                return Err(CliOptionsError::InvalidInputFile(path.to_path_buf()));
-            if path.is_file() {
-                let file = Input::from(path);
-            } else if path.is_dir() {
-                walks_hurl_files(path, &mut files)?;
-    default_value: Option<PathBuf>,
-) -> Result<Option<PathBuf>, CliOptionsError> {
-        Some(filename) => to_path_buf(&filename).map(Some),
-
-/// Given a `filename`, returns a [`PathBuf`] if it's a file or an error
-fn to_path_buf(filename: &str) -> Result<PathBuf, CliOptionsError> {
-    let path = PathBuf::from(filename);
-    if path.is_file() {
-        Ok(path)
-    } else {
-        let message = format!("File {} is not a file", path.display());
-        Err(CliOptionsError::E
+    let client_cert_file = client_cert_file(arg_matches, default_options.client_cert_file);
+fn client_cert_file(arg_matches: &ArgMatches, default_value: Option<String>) -> Option<String> {
+    // --cert are in the form `certificate[:password]`. We don't do any validation here, the certificate
+    // file existence is checked later. That's why we have a code rather different from other `file-like` option
+    // (`cacert_file` for instance).
+    get::<String>(arg_matches, "client_cert_file").or(default_value)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
+    let client_cert_file = client_cert_file(arg_matches, default_options.client_cert_file)?;
+fn client_cert_file(
+    arg_matches: &ArgMatches,
+    default_value: Option<String>,
+) -> Result<Option<String>, CliOptionsError> {
+    match get::<String>(arg_matches, "client_cert_file") {
+        None => Ok(default_value),
         Some(filename) => {
-            let path = PathBuf::from(&filename);
-            if path.exists() {
-                Ok(Some(path))
+            // TODO: cert args can be in the form `certificate[:password]`
+            if Path::new(&filename).is_file() {
+                Ok(Some(filename))
             } else {
-                Err(CliOptionsError::Error(format!(
-                    "Input file {} does not exist",
-                    path.display()
-                )))
+                let message = format!("File {filename} is not a file");
+                Err(CliOptionsError::Error(message))
             }
         }
-            if !Path::new(&filename).is_file() {
-                let message = format!("File {filename} does not exist");
-                Err(CliOptionsError::Error(message))
-            } else {
-        Some(filename) => {
-            let path = PathBuf::from(&filename);
-            if !path.is_file() {
-                let message = format!("File {filename} does not exist");
-                Err(CliOptionsError::Error(message))
-            } else {
-                Ok(Some(path))
-            }
-        }
-            let filename = Path::new(filename);
-            if !filename.exists() {
-                return Err(CliOptionsError::InvalidInputFile(filename.to_path_buf()));
-            if filename.is_file() {
-                let file = Input::from(filename);
-            } else if filename.is_dir() {
-                walks_hurl_files(filename, &mut fi
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d25c9cce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7bf63118` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -14179,3 +14179,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-28T21:49:50.156Z |
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `01e7d8ee` | Multi-dimensional audit evidence | 2026-11-28T21:49:57.370Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `84a45138` | Multi-dimensional audit evidence | 2026-11-28T21:50:04.507Z |
+| `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-11-28T21:59:42.827Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `662f2bed` | Multi-dimensional audit evidence | 2026-11-28T21:59:44.906Z |

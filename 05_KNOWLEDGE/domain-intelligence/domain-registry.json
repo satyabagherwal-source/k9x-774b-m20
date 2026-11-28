@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T21:50:12.185Z",
+  "last_updated": "2026-11-28T21:59:57.945Z",
   "total_records": 2930,
   "domains": {
     "A": {
@@ -29114,8 +29114,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-M3.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-research-knowledge-intelligence-minimaxai-minima.md",
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "content_hash": "4b2e8b1bd5b0b0f780048a32e8d9eb24875d1a2628f6e83af5790df5f0d1037f",
-      "created_at": "2026-11-25T07:39:18.604Z"
+      "content_hash": "1daa218ebf1c8c67919d755399be9d434d1dacae15b203bb935262116462152d",
+      "created_at": "2026-11-28T21:59:43.171Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i",
@@ -29123,8 +29123,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-m3.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-learnings-research-knowledge-intelligence-hf-min.md",
       "repository": "hf-minimaxai-minimax-m3.1-flash-learnings",
-      "content_hash": "f6b710ee7bff7f56feeacc035031c1bb1985d855fdd964770a539ce2c54c4696",
-      "created_at": "2026-11-25T07:39:37.686Z"
+      "content_hash": "712aab656269f34c7bcce50a232c6811ac60f85cd917110b940285b9a50c1152",
+      "created_at": "2026-11-28T21:59:56.594Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu",
@@ -30889,8 +30889,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "800eed73797c21f292be68e4674c55a145e9b7809838ed738edec73176d70bfd",
-      "created_at": "2026-11-27T18:26:01.765Z"
+      "content_hash": "0336bd49aa4e6071a9819aeb57880edd13faf171bd8063bc606c74c614330cd5",
+      "created_at": "2026-11-28T21:59:45.568Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -30907,8 +30907,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "98e7d2de94e67dc9a4a9e1fd721fb1a209357e1b8214ee34675990597a3d3056",
-      "created_at": "2026-11-27T18:26:20.005Z"
+      "content_hash": "0ec37c56141aad7afd677b3228364045d1b2795a78566ae7cb54601fec693f2a",
+      "created_at": "2026-11-28T21:59:55.688Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -46877,8 +46877,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "1cd0c4eccf4f909d74976e92e1caff9ce9a22fc80361a589e68b3e1ceb6ce451",
-      "created_at": "2026-11-28T21:08:39.908Z"
+      "content_hash": "3e6e28c74f9966a6a2a5e0d3510d033b37745a97258319380a06b0d6e6aa520b",
+      "created_at": "2026-11-28T21:59:57.945Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

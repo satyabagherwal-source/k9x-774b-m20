@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "d25c9cce",
+    "sourceVersion": "662f2bed",
     "license": "Apache-2.0",
-    "contentHash": "7549703d1403d7f02be7f224633490b7eb5f400e31609a92cfc200ddbe674430",
-    "lastHarvestedAt": "2026-11-27T18:26:01.261Z",
+    "contentHash": "eba6cf0d21a1b17852dcba038b30d43802e18ee026ca2a09f552765bd5cf2e71",
+    "lastHarvestedAt": "2026-11-28T21:59:44.906Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -10575,8 +10575,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
     "sourceVersion": "hf-minimaxai-minimax-m3.1-flash",
     "license": "Open-Source",
-    "contentHash": "f47ac8bc03d59dd588a17a249ec357864f1017f1178ed35686297e555614808e",
-    "lastHarvestedAt": "2026-11-25T07:39:18.339Z",
+    "contentHash": "33716010f82839849d1d09af406747b1b2b3cb7a942e28ec1ed7a785ddb3ddd3",
+    "lastHarvestedAt": "2026-11-28T21:59:42.827Z",
     "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash"
   },
   "nomadamas-cozyclay": {

@@ -14146,3 +14146,5 @@
 | `CYCLE-20261128-177R` | `2026-11-28T21:49:50.151Z` | `unsloth/flint-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md` | Yes (`cefacec8...`) |
 | `CYCLE-20261128-1CS5` | `2026-11-28T21:49:57.365Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11153` | Yes (`d7c31dbd...`) |
 | `CYCLE-20261128-1IAD` | `2026-11-28T21:50:04.501Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11154` | Yes (`0ddcc6de...`) |
+| `CYCLE-20261128-DWIU` | `2026-11-28T21:59:42.822Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`33716010...`) |
+| `CYCLE-20261128-DY4L` | `2026-11-28T21:59:44.901Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11155` | Yes (`eba6cf0d...`) |

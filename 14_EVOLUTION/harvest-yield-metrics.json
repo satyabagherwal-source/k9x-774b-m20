@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T21:50:04.514Z",
-  "total_cycles_completed": 13415,
-  "total_learnings_persisted": 13415,
-  "total_rules_promoted": 12085,
+  "last_updated": "2026-11-28T21:59:44.913Z",
+  "total_cycles_completed": 13417,
+  "total_learnings_persisted": 13417,
+  "total_rules_promoted": 12086,
   "history": [
-    {
-      "timestamp": "2026-11-28T01:26:53.146Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T01:35:21.752Z",
-      "repository": "Aleph-Alpha/Kolibri-1.1",
-      "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T01:35:28.690Z",
       "repository": "chrisbanes/skills",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-28T21:50:04.514Z",
       "repository": "etcd-io/etcd",
       "learningId": "learn-github-etcd-io-etcd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:59:42.834Z",
+      "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
+      "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-28T21:59:44.913Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T21:50:04.519Z",
+  "last_updated": "2026-11-28T21:59:44.918Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "7549703d1403d7f02be7f224633490b7eb5f400e31609a92cfc200ddbe674430",
-      "verified_at": "2026-11-27T18:26:01.270Z",
+      "content_hash": "eba6cf0d21a1b17852dcba038b30d43802e18ee026ca2a09f552765bd5cf2e71",
+      "verified_at": "2026-11-28T21:59:44.917Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T18:26:01.270Z"
+      "last_updated": "2026-11-28T21:59:44.917Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",
@@ -15891,14 +15891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-      "content_hash": "f47ac8bc03d59dd588a17a249ec357864f1017f1178ed35686297e555614808e",
-      "verified_at": "2026-11-25T07:39:18.357Z",
+      "content_hash": "33716010f82839849d1d09af406747b1b2b3cb7a942e28ec1ed7a785ddb3ddd3",
+      "verified_at": "2026-11-28T21:59:42.837Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T07:39:18.357Z"
+      "last_updated": "2026-11-28T21:59:42.837Z"
     },
     "NomaDamas/CozyClay": {
       "repository": "NomaDamas/CozyClay",
