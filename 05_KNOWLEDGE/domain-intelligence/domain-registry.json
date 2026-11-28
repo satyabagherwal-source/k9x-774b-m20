@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T21:28:22.974Z",
+  "last_updated": "2026-11-28T21:39:28.270Z",
   "total_records": 2930,
   "domains": {
     "A": {
@@ -28542,10 +28542,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "834c463b8f796aa9bb156740ea34a3a2528adf5d30f1528286642e4275634715",
-      "created_at": "2026-11-28T19:13:16.015Z"
+      "content_hash": "e1386644b0e20fcb052f4e4e5b8dce1d0c5a9e62e291bee40d47dbd8f00e87da",
+      "created_at": "2026-11-28T21:39:07.448Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari",
@@ -28553,8 +28553,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "d8409ac1150092a89d25e20dc7f5805c4f91b4061bb3e3bffe4ef81c76ab71f0",
-      "created_at": "2026-11-28T19:13:27.386Z"
+      "content_hash": "a5e156903e82e7daad6e14f1856bc5070e1587ea20b00c09768682d8edb923d2",
+      "created_at": "2026-11-28T21:39:26.835Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv",
@@ -30835,8 +30835,8 @@
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "43326f57f4d63da0942f61a57019dc87f9e199e282550755944932ca4d9856b9",
-      "created_at": "2026-11-27T18:08:17.968Z"
+      "content_hash": "8196baf0b1622b2f09b6a2a49a0dc2cd8df774d1e5d15134dc1e2a29307c07e5",
+      "created_at": "2026-11-28T21:39:09.678Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -30844,8 +30844,8 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-learnings-architecture-intelligence-1jehuang-jcode-learnings-core.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "fb231da17f40a393109010fcd776c717fb3358de3d3dad7c06b47c1269d22cc7",
-      "created_at": "2026-11-27T18:08:35.005Z"
+      "content_hash": "bc5b7552fb7b96eaa09e0f5978afbc0d1ec00406292a39bcfeb9e021a2b74210",
+      "created_at": "2026-11-28T21:39:25.834Z"
     },
     "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants",
@@ -30853,8 +30853,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "51a9fa1843e60dd2754ee0ac99db8b7039005770c90b7ddb007aa4f95e514eed",
-      "created_at": "2026-11-27T22:23:00.428Z"
+      "content_hash": "36c4470769bb7ea0d17bfd497b67ce361e216f5719e2814d89d87e0dabd243ed",
+      "created_at": "2026-11-28T21:39:21.927Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -30880,8 +30880,8 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-learnings-architecture-intelligence-sqlpage-sqlpage-learnings-co.md",
       "repository": "sqlpage-sqlpage-learnings",
-      "content_hash": "bf0df9a54f8382d75947fe604909e609bc749863a816ddddec9365a3adf201c1",
-      "created_at": "2026-11-27T22:23:04.301Z"
+      "content_hash": "e0e17a43cbd8a9eaf5f18d9e70bc57a52fccafd73d31141f4a88a941519493ec",
+      "created_at": "2026-11-28T21:39:28.270Z"
     },
     "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants",

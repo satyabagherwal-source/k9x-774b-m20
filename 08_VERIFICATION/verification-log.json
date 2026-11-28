@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261126-FB8F",
-    "timestamp": "2026-11-26T23:49:26.559Z",
-    "repository": "openai-community/gpt2",
-    "learningId": "learn-huggingface-openai-community-gpt2",
-    "contentHash": "91107f5c60fc048f6a1391ec784a6eef70e2364237139cbe3ce7ec04831b85d7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-FGZS",
-    "timestamp": "2026-11-26T23:49:34.024Z",
-    "repository": "margelo/react-native-mmkv",
-    "learningId": "learn-github-margelo-react-native-mmkv",
-    "contentHash": "456a9e5086217a8e7a6ab5715844be3fb9ddd2f2489ca3419192625374dabd88",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261126-FJ12",
-    "timestamp": "2026-11-26T23:49:36.662Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "ead616ec5e6315a3f90aa14f0c99afead4174204e5b7309f725735e4c311b35c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261126-R106",
     "timestamp": "2026-11-26T23:58:33.174Z",
     "repository": "TenStrip/10Eros-Max",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "93dffa366341e787b9b829918d04fe01e26da9a6eeb3ca2678b72689d9755880",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-NF2L",
+    "timestamp": "2026-11-28T21:39:07.149Z",
+    "repository": "Comfy-Org/Z-Image-Turbo",
+    "learningId": "learn-huggingface-comfy-org-z-image-turbo",
+    "contentHash": "8d64c87636ecca37e76ce7ac5e8847a75717804e9d96c127472bcba5d5dfc413",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-NGKH",
+    "timestamp": "2026-11-28T21:39:09.089Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "f22cde6ccd159dc811d482a3739ccb58e1f88d9f83ccd1b47d6232adf8c0aac4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261128-NQ1Z",
+    "timestamp": "2026-11-28T21:39:21.383Z",
+    "repository": "sqlpage/SQLPage",
+    "learningId": "learn-github-sqlpage-sqlpage",
+    "contentHash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

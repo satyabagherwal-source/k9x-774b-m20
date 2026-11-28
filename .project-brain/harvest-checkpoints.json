@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-28T21:28:16.896Z",
+  "last_updated": "2026-11-28T21:39:21.398Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "8d8833fca3f0333e83211de298ee084e096cd3b65aba39321b16d20f019dfdcf",
-      "verified_at": "2026-11-27T18:08:17.503Z",
+      "content_hash": "f22cde6ccd159dc811d482a3739ccb58e1f88d9f83ccd1b47d6232adf8c0aac4",
+      "verified_at": "2026-11-28T21:39:09.104Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T18:08:17.503Z"
+      "last_updated": "2026-11-28T21:39:09.104Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "dfa11d5d0c737626eb022279e8866369c9195519b648b63d6cce6c98034a3941",
-      "verified_at": "2026-11-27T22:22:59.958Z",
+      "content_hash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
+      "verified_at": "2026-11-28T21:39:21.397Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T22:22:59.958Z"
+      "last_updated": "2026-11-28T21:39:21.397Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
-      "content_hash": "755019594ec388f440d7df05756775851b244727eeada693ca50f401e6ca5899",
-      "verified_at": "2026-11-28T19:13:15.738Z",
+      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
+      "content_hash": "8d64c87636ecca37e76ce7ac5e8847a75717804e9d96c127472bcba5d5dfc413",
+      "verified_at": "2026-11-28T21:39:07.163Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T19:13:15.738Z"
+      "last_updated": "2026-11-28T21:39:07.163Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T18:08:34.628Z",
+  "timestamp": "2026-11-28T21:39:25.403Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T18:08:34.628Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-28T21:39:25.403Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 1jehuang-jcode-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `d31f9cd9`  
+> **Source Version**: `f04e8d7f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T18:08:16.180Z  
+> **Timestamp**: 2026-11-28T21:39:07.715Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T18:08:16.024Z  
+> **Harvest Timestamp**: 2026-11-28T21:39:07.709Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22093 stars
+- **Stars / Engagement**: 22129 stars
 
 ---
 
@@ -2068,359 +2068,634 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `410425e6` (2026-11-27)
-**Commit Message**: prompt(selfdev): instruct agents to build and live-reload by default after code changes
+### Incident Patch 1: `fda340a1` (2026-11-28)
+**Commit Message**: Avoid re-announcing overflow MCP tools after session restore
 
-**File**: `crates/jcode-base/src/prompt/selfdev_mode.txt` (modified, +1/-1)
+**File**: `crates/jcode-app-core/src/agent/turn_execution.rs` (modified, +17/-2)
 ```diff
-@@ -15,7 +15,7 @@ When the user asks you to review or integrate a PR or branch, you may inspect, t
- ## Workflow
- 
- When you make code changes to jcode:
--1. Prefer coordinated builds with `selfdev build`. To build and then reload onto the new binary in one step, use `selfdev build-reload` (it waits for the build to finish and only reloads if it succeeds). Both build actions require nonblank `release_notes` with concise highlights suitable for a public release. Keep private build reasons, reload context, and session details out of release notes. Before drafting notes, call `selfdev logs` and consider all changes bundled since the last published release, not just your own. Only write “No user-visible changes.” when the entire build has none.
-+1. **Build and live-reload by default after making code changes** so the running session actually runs your new code (don't leave code changes unbuilt on disk unless the user asks not to reload or the change is docs/tests-only). Use `selfdev build-reload` to build and reload onto the new binary in one step (it waits for the build to finish and only reloads if it succeeds), or `selfdev build` when you only want to build without reloading. Both build actions require nonblank `release_notes` with concise highlights suitable for a public release. Keep private build reasons, reload context, and session details out of release notes. Before drafting notes, call `selfdev logs` and consider all changes bundled since the last published release, not just your own. Only write “No user-visible changes.” when the entire build has none.
- 2. If you no longer need a queued or running build request, use `selfdev cancel-build`.
- 3. Use direct local builds only as a fallback when `selfdev build` is not appropriate. In that case, use `scripts/dev_cargo.sh build --profile selfdev -p jcode --bin jcode` when available; otherwise use `cargo build --profile selfdev -p jcode --bin jcode`, then `selfdev reload`.
- 4. If a remote build host is configured, you may use the repo's remote build path instead of local cargo builds.
-```
-
----
-
-### Incident Patch 2: `8cae3c56` (2026-11-27)
-**Commit Message**: tui(todo): proportionally compress per-stage header dots instead of showing counts
-
-**File**: `crates/jcode-tui/src/tui/ui_todo_stages.rs` (modified, +82/-35)
-```diff
-@@ -386,9 +386,10 @@ pub(crate) fn animate_lane_spinners(lines: &mut [Line<'static>]) {
- 
- /// Header pips labelled per phase: `phase 1 ●●●  phase 2 ●○  phase 3 ○○`.
- ///
--/// Narrower widths fall back to `1 ●●●  2 ●○`, then per-phase counts
--/// (`1 ✓  2 1/2`), then plain proportional pips. A list without stages
--/// produces the same pips as before.
-+/// Narrower widths fall back to `1 ●●●  2 ●○`, then proportionally compressed
-+/// per-phase pips that preserve each phase's status ratio, and finally plain
-+/// proportional pips if even one pip per phase cannot fit. A list without
-+/// stages produces the same pips as before.
- pub(crate) fn push_stage_pips(
-     spans: &mut Vec<Span<'static>>,
-     todos: &[&crate::todo::TodoItem],
-@@ -401,7 +402,7 @@ pub(crate) fn push_stage_pips(
-     let stages = ordered_layout(todos);
-     let current = current_stage(&stages, todos);
-     let label_style = |index: usize| phase_style(index, current);
--    let variant = |prefix: &str, counts: bool| -> Vec<Span<'static>> {
-+    let exact_variant = |prefix: &str| -> Vec<Span<'static>> {
-         let mut out = Vec::new();
-         for (index, stage) in stages.iter().enumerate() {
-             if index > 0 {
-@@ -414,45 +415,91 @@ pub(crate) fn push_stage_pips(
-             if !label.is_empty() {
-                 out.push(Span::styled(label, label_style(index)));
-             }
--            if counts {
--                if stage
--                    .item_indices()
--                    .any(|i| crate::todo::todo_requires_user_auth(todos[i]))
--                {
--                    out.push(status_pip_span("requires_user_auth"));
--                    continue;
--                }
--                let total = stage.len();
--                let done = stage.item_indices().filter(|&i| is_done(todos[i])).count();
--                if done == total {
--                    out.push(Span::styled("✓", Style::default().fg(rgb(100, 180, 100))));
--                } else {
--                    let color = if Some(index) == current {
--                        asap_color()
--                    } else {
--                        rgb(120, 120, 135)
--                    };
--                    out.push(Span::styled(
--                        format!("{done}/{total}"),
--                        Style::default().fg(color),
--                    ));
--                }
--            } else {
--                out.extend(stage.item_indices().map(|i| pip_span(todos[i])));
--            }
-+            out.extend(stage.item_indices().map(|i| pip_span(todos[i])));
-         }
-         out
-     };
--    for candidate in [
--        variant("phase ", false),
--        variant("", false),
--        variant("", true),
--    ] {
-+    for candidate in [exact_variant("phase "), exact_variant("")] {
-         if width_of(&candidate) <= max_width {
-             spans.extend(candidate);
+@@ -874,8 +874,8 @@ impl Agent {
+         if self.mcp_tools_mode == crate::config::McpToolsMode::Eager || self.native_deferred_mcp() {
              return;
          }
-     }
-+
-+    // Proportionally compress pips per stage so each stage keeps its status
-+    // ratio in dots instead of collapsing to done/total numbers.
-+    let labels: Vec<String> = stages
-+        .iter()
-+        .map(|stage| match stage.number {
-+            Some(n) => format!("{n} "),
-+            None => String::new(),
-+        })
-+        .collect();
-+    let fixed_width: usize = labels.iter().map(|l| l.width()).sum::<usize>()
-+        + stages.len().saturating_sub(1) * 2;
-+    let pip_budget = max_width.saturating_sub(fixed_width);
-+    let non_empty = stages.iter().filter(|s| !s.is_empty()).count();
-+    if non_empty > 0 && pip_budget >= non_empty {
-+        let total_items: usize = stages.iter().map(|s| s.len()).sum();
-+        let target = pip_budget.min(total_items);
-+        let mut alloc: Vec<usize> = stages
-+            .iter()
-+            .map(|stage| {
-+                if stage.is_empty() {
-+                    0
-+                } else {
-+                    (((stage.len() as f64 / total_items as f64) * target as f64).round() as usize)
-+                        .clamp(1, stage.len())
+-        self.seed_announced_mcp_tools_from_transcript();
+         let current = self.build_filtered_tool_definitions_raw().await;
++        self.seed_announced_mcp_tools_from_transcript(&current);
+         let fresh: Vec<ToolDefinition> = current
+             .into_iter()
+             .filter(|tool| {
+@@ -1021,10 +1021,11 @@ impl Agent {
+     /// loaded by a tool reference (`mcp connect` / `mcp search` results carry
+     /// their schemas) and tools named in earlier announcements (which matters
+     /// after a session restore, when the in-memory set starts empty).
+-    fn seed_announced_mcp_tools_from_transcript(&mut self) {
++    fn seed_announced_mcp_tools_from_transcript(&mut self, current: &[ToolDefinition]) {
+         let start = self
+             .announced_mcp_scan_index
+             .min(self.session.messages.len());
++        let mut saw_truncated_announcement = false;
+         for message in &self.session.messages[start..] {
+             for block in &message.content {
+                 match block {
+@@ -1041,13 +1042,27 @@ impl Agent {
+                                 .filter(|name| name.starts_with("mcp__"))
+                             {
+                                 self.announced_mcp_tools.insert(name.to_string());
++                            } else if line.starts_with("... and ") {
++                                saw_truncated_announcement = true;
+                             }
+                         }
+                     }
+                     _ => {}
+                 }
+             }
+         }
++        // A prior truncated announcement ("... and N more; use mcp action=search")
++        // already covered all overflow MCP tools present when it was emitted.
++        // On session restore/reload, mark all currently registered MCP tools as
++        // announced so we do not re-announce the overflow 64 tools at a time on
++        // every resume, while still announcing genuinely new servers added later.
++        if saw_truncated_announcement {
++            for tool in current {
++                if tool.name.starts_with("mcp__") {
++                    self.announced_mcp_tools.insert(tool.name.clone());
 +                }
-+            })
-+            .collect();
-+        let mut sum: usize = alloc.iter().sum();
-+        while sum > target {
-+            if let Some((idx, _)) = alloc
-+                .iter()
-+                .enumerate()
-+                .filter(|(_, a)| **a > 1)
-+                .max_by_key(|(_, a)| **a)
-+            {
-+                alloc[idx] -= 1;
-+                sum -= 1;
-+            } else {
-+                break;
 +            }
 +        }
-+        while sum < target {
-+            if let Some((idx, _)) = stages
-+                .iter()
-+                .enumerate()
-+                .filter(|(i, s)| alloc[*i] < s.len())
-+                .max_by_key(|(i, s)| s.len() - alloc[*i])
-+            {
-+                alloc[idx] += 1;
-+                sum += 1;
-+            } else {
-+                break;
-+            }
-+        }
-+        let mut out = Vec::new();
-+        for (index, stage) in stages.iter().enumerate() {
-+            if index > 0 
+         self.announced_mcp_scan_index = self.session.messages.len();
+     }
+ 
 ```
 
-**File**: `crates/jcode-tui/src/tui/ui_todo_stages_tests.rs` (modified, +33/-1)
+**File**: `crates/jcode-app-core/src/agent_tests/deferred_tools.rs` (modified, +60/-0)
 ```diff
-@@ -872,7 +872,39 @@ fn narrow_rows_fold_finished_titles_and_never_wrap() {
-         "{rows:?}"
+@@ -221,6 +221,66 @@ async fn late_mcp_tools_are_announced_once_in_the_transcript() {
      );
-     assert!(render(&grid_todos(), &[], 30)[0].contains("1 ●●○●●●  2 ○○○"));
--    assert!(render(&grid_todos(), &[], 18)[0].contains("1 4/6  2 0/3"));
-+    let narrow_header = &render(&grid_todos(), &[], 18)[0];
-+    assert!(narrow_header.contains("1 ") && narrow_header.contains("2 "), "{narrow_header}");
-+    assert!(!narrow_header.contains('/'), "should compress dots instead of showing counts: {narrow_header}");
-+    assert!(narrow_header.contains('●') && narrow_header.contains('○'), "{narrow_header}");
-+}
-+
-+#[test]
-+fn stage_pips_compress_proportionally_for_large_stages() {
-+    let mut todos = Vec::new();
-+    for i in 0..102 {
-+        let status = if i < 52 {
-+            "completed"
-+        } else if i < 57 {
-+            "in_progress"
-+        } else {
-+            "pending"
-+        };
-+        todos.push(todo(&format!("s1-{i}"), "work", status, Some(1)));
-+    }
-+    for i in 0..10 {
-+        let status = if i < 2 { "completed" } else { "pending" };
-+        todos.push(todo(&format!("s2-{i}"), "next", status, Some(2)));
-+    }
-+    todos.push(todo("s3-0", "final", "pending", Some(3)));
-+
-+    let rows = render(&todos, &[], 80);
-+    assert_fits(&rows, 80);
-+    let header = &rows[0];
-+    assert!(!header.contains('/'), "large stages should compress dots instead of showing counts: {header}");
-+    assert!(header.contains("1 ") && header.contains("2 ") && header.contains("3 "), "{header}");
-+    let total_dots = header.chars().filter(|&c| c == '●' || c == '○').count();
-+    assert!(total_dots >= 50, "should fill header with compressed dots, got {total_dots}: {header}");
-+    assert!(header.contains('●') && header.contains('○'), "{header}");
  }
  
- #[test]
++#[tokio::test]
++async fn truncated_late_mcp_announcement_does_not_repeat_after_restore() {
++    let _guard = crate::storage::lock_test_env();
++    let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
++    let registry = Registry::new(provider.clone()).await;
++    register_fake_deferred_mcp_surface(&registry).await;
++    for i in 0..70 {
++        registry
++            .register(
++                format!("mcp__bulk__tool_{i:02}"),
++                Arc::new(FakeMcpTool {
++                    name: format!("tool_{i:02}"),
++                }) as Arc<dyn crate::tool::Tool>,
++            )
++            .await;
++    }
++    let mut agent = Agent::new(provider, registry);
++    agent.mcp_tools_mode = crate::config::McpToolsMode::Auto;
++
++    agent.announce_late_mcp_tools().await;
++    let first: Vec<String> = transcript_texts(&agent)
++        .into_iter()
++        .filter(|t| t.contains("New MCP tools are available."))
++        .collect();
++    assert_eq!(first.len(), 1);
++    assert!(first[0].contains("... and 6 more; use mcp action=search to find them."));
++
++    // Simulate a session reload/restore where the in-memory tracking set starts empty.
++    agent.announced_mcp_tools.clear();
++    agent.announced_mcp_scan_index = 0;
++
++    agent.announce_late_mcp_tools().await;
++    let after_restore = transcript_texts(&agent)
++        .into_iter()
++        .filter(|t| t.contains("New MCP tools are available."))
++        .count();
++    assert_eq!(
++        after_restore, 1,
++        "overflow MCP tools must not be re-announced after session restore"
++    );
++
++    // A genuinely new MCP server connecting later in the resumed session is still announced.
++    agent
++        .registry
++        .register(
++            "mcp__brandnew__ping".to_string(),
++            Arc::new(FakeMcpTool {
++                name: "ping".to_string(),
++            }) as Arc<dyn crate::tool::Tool>,
++        )
++        .await;
++    agent.announce_late_mcp_tools().await;
++    let after_new: Vec<String> = transcript_texts(&agent)
++        .into_iter()
++        .filter(|t| t.contains("New MCP tools are available."))
++        .collect();
++    assert_eq!(after_new.len(), 2);
++    assert!(after_new[1].contains("mcp__brandnew__ping"));
++}
++
+ /// Tools already described by an `mcp connect`/`mcp_search` result (tool
+ /// references in the transcript) must not be announced again, and nothing
+ /// is announced on the native deferred path or in eager mode.
 ```
 
 ---
 
-### Incident Patch 3: `9dc1c853` (2026-11-27)
-**Commit Message**: Render delivery_state under intent in pinned todo card
+### Incident Patch 2: `8358e500` (2026-11-28)
+**Commit Message**: Require 5m timeout + user prompt (or todo update) to re-arm Escape-paused auto-poke
 
-**File**: `crates/jcode-tui/src/tui/ui_messages.rs` (modified, +18/-1)
+**File**: `crates/jcode-app-core/src/server/runtime_ssh_loops.rs` (modified, +21/-9)
 ```diff
-@@ -1260,7 +1260,7 @@ fn render_todos_message_with_cap(
-             .map(|line| super::truncate_line_with_ellipsis_to_width(line, width as usize))
-             .collect();
-     }
--    push_todo_plan_details(&mut lines, &plan, base_indent, inner_width, compact_details);
-+    push_todo_plan_details(&mut lines, &plan, &goals, base_indent, inner_width, compact_details);
-     if todos.is_empty() {
-         lines.push(todo_card_line(
-             vec![Span::styled(
-@@ -1762,6 +1762,7 @@ fn wrap_todo_detail(value: &str, width: usize) -> Vec<String> {
- fn push_todo_plan_details(
-     lines: &mut Vec<Line<'static>>,
-     plan: &crate::todo::TodoPlan,
-+    goals: &[crate::todo::TodoGoal],
-     base_indent: &str,
-     inner_width: usize,
-     compact_details: bool,
-@@ -1799,6 +1800,22 @@ fn push_todo_plan_details(
-             compact_details,
-         );
-     }
-+    if let Some(state) = goals.iter().filter_map(|goal| goal.delivery_state).min() {
-+        let state_color = match state {
-+            crate::todo::DeliveryState::ChangeMade => todo_meta_color(),
-+            crate::todo::DeliveryState::Integrated => todo_warning_color(),
-+            crate::todo::DeliveryState::WorkflowValidated
-+            | crate::todo::DeliveryState::OutcomeDelivered => todo_score_color(),
-+        };
-+        lines.push(todo_card_line(
-+            vec![
-+                Span::styled("Delivery ", Style::default().fg(todo_label_color())),
-+                Span::styled(state.as_str().to_string(), Style::default().fg(state_color)),
-+            ],
-+            base_indent,
-+            inner_width,
-+        ));
-+    }
+@@ -27,6 +27,7 @@ struct LoopState {
+     version: u32,
+     poke_enabled: bool,
+     rearm_on_user_turn: bool,
++    user_prompt_since_pause: bool,
+     paused_at_unix_secs: Option<u64>,
+     paused_todo_fingerprint: Option<String>,
+     workflow: Option<Workflow>,
+@@ -41,6 +42,7 @@ impl Default for LoopState {
+             version: 1,
+             poke_enabled: false,
+             rearm_on_user_turn: false,
++            user_prompt_since_pause: false,
+             paused_at_unix_secs: None,
+             paused_todo_fingerprint: None,
+             workflow: None,
+@@ -65,6 +67,7 @@ fn todo_fingerprint(session_id: &str) -> Option<String> {
+ 
+ fn rearm_state(state: &mut LoopState) {
+     state.rearm_on_user_turn = false;
++    state.user_prompt_since_pause = false;
+     state.paused_at_unix_secs = None;
+     state.paused_todo_fingerprint = None;
+     state.poke_enabled = true;
+@@ -121,8 +124,9 @@ pub(super) fn initialize_remote_session(session_id: &str, enabled: bool) -> Resu
+     Ok(())
  }
  
- fn push_todo_detail(
+-/// Re-arm daemon auto-poke when the user sends a new prompt after an Escape
+-/// interrupt paused it. Never overrides an explicit `/poke off`.
++/// Record that the user sent a prompt after an Escape interrupt paused
++/// auto-poke, and re-arm if the pause timeout has also elapsed (or todos
++/// changed). Never overrides an explicit `/poke off`.
+ pub(super) fn rearm_on_user_turn(session_id: &str) -> Result<bool> {
+     let _lock = state_lock().lock().unwrap_or_else(|p| p.into_inner());
+     let path = state_path(session_id)?;
+@@ -133,12 +137,17 @@ pub(super) fn rearm_on_user_turn(session_id: &str) -> Result<bool> {
+     if !state.rearm_on_user_turn {
+         return Ok(false);
+     }
+-    rearm_state(&mut state);
++    state.user_prompt_since_pause = true;
++    let current_todo_fp = todo_fingerprint(session_id);
++    let rearmed = maybe_rearm_paused_state(
++        session_id,
++        &mut state,
++        now_unix_secs(),
++        current_todo_fp.as_deref(),
++    )
++    .is_some();
+     crate::storage::write_json(&path, &state)?;
+-    crate::logging::info(&format!(
+-        "AUTO_POKE_DECISION owner=daemon session={session_id} action=rearm reason=user_turn_after_interrupt"
+-    ));
+-    Ok(true)
++    Ok(rearmed)
+ }
+ 
+ fn maybe_rearm_paused_state(
+@@ -156,8 +165,8 @@ fn maybe_rearm_paused_state(
+     let todos_changed = state.paused_todo_fingerprint.as_deref() != current_todo_fp;
+     let reason = if todos_changed {
+         "todos_updated_after_interrupt"
+-    } else if elapsed_ready {
+-        "pause_timeout_elapsed"
++    } else if elapsed_ready && state.user_prompt_since_pause {
++        "pause_timeout_and_user_turn"
+     } else {
+         return None;
+     };
+@@ -218,6 +227,7 @@ pub(super) fn control(
+     if command == "poke" && action == "on" {
+         return update_state(session_id, |state| {
+             state.rearm_on_user_turn = false;
++            state.user_prompt_since_pause = false;
+             state.paused_at_unix_secs = None;
+             state.paused_todo_fingerprint = None;
+             if !state.poke_enabled {
+@@ -237,6 +247,7 @@ pub(super) fn control(
+         return update_state(session_id, |state| {
+             if state.poke_enabled {
+                 state.rearm_on_user_turn = true;
++                state.user_prompt_since_pause = false;
+                 state.paused_at_unix_secs = Some(now_unix_secs());
+                 state.paused_todo_fingerprint = todo_fingerprint(session_id);
+             }
+@@ -259,6 +270,7 @@ pub(super) fn control(
+         if command == "poke" {
+             state.poke_enabled = false;
+             state.rearm_on_user_turn = false;
++            state.user_prompt_since_pause = false;
+             state.paused_at_unix_secs = None;
+             state.paused_todo_fingerprint = None;
+             if let Some(workflow) = state.workflow.as_mut() {
 ```
 
-**File**: `crates/jcode-tui/src/tui/ui_messages/tests.rs` (modified, +59/-5)
+**File**: `crates/jcode-app-core/src/server/runtime_ssh_loops_tests.rs` (modified, +46/-26)
 ```diff
-@@ -1569,7 +1569,7 @@ fn render_todos_message_shows_goal_scores_without_verbose_feedback() {
-         .join("\n");
+@@ -635,24 +635,61 @@ fn poke_pause_rearms_on_next_user_turn_while_explicit_off_stays_off() {
  
-     assert!(plain.contains("Closed feedback loop strong"), "{plain}");
--    assert!(!plain.contains("Delivery "), "{plain}");
-+    assert!(plain.contains("Delivery workflow_validated"), "{plain}");
-     assert!(!plain.contains("Relevance representative"), "{plain}");
-     assert!(!plain.contains("Coverage main_paths"), "{plain}");
-     // Only the plan-level assessment renders above the groups.
-@@ -1860,6 +1860,60 @@ fn render_todos_message_color_codes_every_intent_state() {
+     let session_id = "session_escape_rearm_test";
+     initialize_remote_session(session_id, true).unwrap();
++    todo::save_todos(session_id, &open_snapshot().todos).unwrap();
+     assert!(read_state(&state_path(session_id).unwrap()).unwrap().poke_enabled);
+ 
+-    // Escape pauses auto-poke for the cancelled turn but marks it to re-arm.
++    // Escape pauses auto-poke for the cancelled turn and records pause metadata.
+     let (paused, _) = control(session_id, "poke", &["pause".into()])
+         .unwrap()
+         .unwrap();
+     assert_eq!(paused["poke_enabled"], false);
+     let state = read_state(&state_path(session_id).unwrap()).unwrap();
++    let paused_at = state.paused_at_unix_secs.unwrap();
++    let initial_fp = state.paused_todo_fingerprint.clone();
+     assert!(!state.poke_enabled);
+     assert!(state.rearm_on_user_turn);
++    assert!(!state.user_prompt_since_pause);
+ 
+-    // Next user turn re-arms auto-poke.
+-    assert!(rearm_on_user_turn(session_id).unwrap());
+-    let state = read_state(&state_path(session_id).unwrap()).unwrap();
++    // Timeout alone without a user prompt does NOT re-arm.
++    let mut no_prompt_state = state.clone();
++    assert!(
++        maybe_rearm_paused_state(
++            session_id,
++            &mut no_prompt_state,
++            paused_at + INTERRUPT_PAUSE_REARM_SECS,
++            initial_fp.as_deref()
++        )
++        .is_none()
++    );
++    assert!(!no_prompt_state.poke_enabled);
++
++    // A user prompt alone before the 5-minute timeout does NOT re-arm yet,
++    // but marks user_prompt_since_pause = true.
++    assert!(!rearm_on_user_turn(session_id).unwrap());
++    let mut state = read_state(&state_path(session_id).unwrap()).unwrap();
++    assert!(!state.poke_enabled);
++    assert!(state.user_prompt_since_pause);
++
++    // Once 5 minutes have elapsed AND a user prompt has been sent, it re-arms.
++    assert!(
++        maybe_rearm_paused_state(session_id, &mut state, paused_at + 10, initial_fp.as_deref())
++            .is_none()
++    );
++    assert_eq!(
++        maybe_rearm_paused_state(
++            session_id,
++            &mut state,
++            paused_at + INTERRUPT_PAUSE_REARM_SECS,
++            initial_fp.as_deref()
++        ),
++        Some("pause_timeout_and_user_turn")
++    );
+     assert!(state.poke_enabled);
+     assert!(!state.rearm_on_user_turn);
++    assert!(!state.user_prompt_since_pause);
+ 
+-    // Explicit /poke off stays off across subsequent user turns.
++    // Explicit /poke off stays off even after user prompt and timeout.
++    control(session_id, "poke", &["on".into()]).unwrap().unwrap();
+     let (stopped, _) = control(session_id, "poke", &["off".into()])
+         .unwrap()
+         .unwrap();
+@@ -662,43 +699,26 @@ fn poke_pause_rearms_on_next_user_turn_while_explicit_off_stays_off() {
+     assert!(!state.poke_enabled);
+     assert!(!state.rearm_on_user_turn);
+ 
+-    // Pausing when already off does not arm re-enable on the next user turn.
++    // Pausing when already off does not arm re-enable.
+     control(session_id, "poke", &["pause".into()])
+         .unwrap()
+         .unwrap();
+     assert!(!rearm_on_user_turn(session_id).unwrap());
+     assert!(!read_state(&state_path(session_id).unwrap()).unwrap().poke_enabled);
+ 
+-    // Re-arm also triggers when todos change or after the pause timeout elapses.
++    // Todo update after Escape re-arms immediately regardless of timeout.
+     control(session_id, "poke", &["on".into()]).unwrap().unwrap();
+-    todo::save_todos(session_id, &open_snapshot().todos).unwrap();
+     control(session_id, "poke", &["pause".into()])
+         .unwrap()
+         .unwrap();
+     let mut state = read_state(&state_path(session_id).unwrap()).unwrap();
+-    let paused_at = state.paused_at_unix_secs.unwrap();
+-    let initial_fp = state.paused_todo_fingerprint.clone();
+-    assert!(
+-        maybe_rearm_paused_state(session_id, &mut state, paused_at + 10, initial_fp.as_deref())
+-            .is_none()
+-    );
+     assert_eq!(
+         maybe_rearm_paused_state(
+             session_id,
+             &mut state,
+-            paused_at + INTERRUPT_PAUSE_REARM_SECS,
+-            initial_fp.as_deref()
++            paused_at + 1,
++            Some("[{\"changed\":true}]")
+         ),
+-        Some("pause_timeout_elapsed")
+-    );
+-    assert!(state.poke_enabled);
+-
+-    control(session_id, "poke", &["pause".into()])
+-        .unwrap()
+-        .unwrap();
+-    let mut state = read_state(&state_path(session_id).unwrap()).unwrap();
+-    assert_eq!(
+-        maybe_rearm_paused_state(session_id, &mut state, paused_at + 1, Some("[{\"changed\":true}]")),
+         Some("todos_updated_after_interrupt")
+     );
+     assert!(state.poke_enabled);
+```
+
+---
+
+### Incident Patch 3: `f6d78509` (2026-11-28)
+**Commit Message**: Re-arm Escape-paused auto-poke on next user turn, todo update, or timeout
+
+**File**: `crates/jcode-app-core/src/server/runtime_ssh_loops.rs` (modified, +104/-0)
+```diff
+@@ -19,11 +19,16 @@ struct Workflow {
+     active: bool,
+ }
+ 
++const INTERRUPT_PAUSE_REARM_SECS: u64 = 5 * 60;
++
+ #[derive(Clone, Debug, Serialize, Deserialize)]
+ #[serde(default)]
+ struct LoopState {
+     version: u32,
+     poke_enabled: bool,
++    rearm_on_user_turn: bool,
++    paused_at_unix_secs: Option<u64>,
++    paused_todo_fingerprint: Option<String>,
+     workflow: Option<Workflow>,
+     policy: todo::followup::FollowUpPolicy,
+     turns: u64,
+@@ -35,6 +40,9 @@ impl Default for LoopState {
+         Self {
+             version: 1,
+             poke_enabled: false,
++            rearm_on_user_turn: false,
++            paused_at_unix_secs: None,
++            paused_todo_fingerprint: None,
+             workflow: None,
+             policy: todo::followup::FollowUpPolicy::new(false),
+             turns: 0,
+@@ -43,6 +51,27 @@ impl Default for LoopState {
      }
  }
  
-+#[test]
-+fn render_todos_message_shows_delivery_state_under_intent() {
-+    let msg = DisplayMessage::todos(
-+        serde_json::json!({
-+            "todos": [{
-+                "id": "1",
-+                "content": "Ship delivery state",
-+                "status": "in_progress",
-+                "priority": "high",
-+                "group": "ui"
-+            }],
-+            "plan": {
-+                "user_intention": "Show delivery state under intent",
-+                "understands_user_intent": "clear",
-+            },
-+            "goals": [
-+                {"group": "ui", "delivery_state": "outcome_delivered"},
-+                {"group": "tests", "delivery_state": "integrated"}
-+            ],
-+        })
-+        .to_string(),
-+    );
-+    let lines = render_todos_message(&msg, 80, crate::config::DiffDisplayMode::Off);
-+    let text_lines: Vec<String> = lines
-+        .iter()
-+        .map(|line| {
-+            line.spans
-+                .iter()
-+                .map(|span| span.content.as_ref())
-+                .collect::<String>()
-+        })
-+        .collect();
-+    let intent_idx = text_lines
-+        .iter()
-+        .position(|line| line.contains("Intent clear: Show delivery state under intent"))
-+        .expect("intent line should render");
-+    assert!(
-+        text_lines
-+            .get(intent_idx + 1)
-+            .is_some_and(|line| line.contains("Delivery integrated")),
-+        "delivery state should render immediately under intent (using lowest goal state): {text_lines:?}"
-+    );
-+    for narrow in [16u16, 20, 28] {
-+        let narrow_lines = render_todos_message(&msg, narrow, crate::config::DiffDisplayMode::Off);
-+        for line in &narrow_lines {
-+            assert!(
-+                line.width() <= narrow as usize,
-+                "row exceeded width {narrow}: {:?}",
-+                line
-+            );
-+        }
-+    }
++fn now_unix_secs() -> u64 {
++    std::time::SystemTime::now()
++        .duration_since(std::time::UNIX_EPOCH)
++        .map(|d| d.as_secs())
++        .unwrap_or(0)
 +}
 +
- #[test]
- fn render_todos_message_collapses_passing_quality_gates() {
-     let todos = vec![crate::todo::TodoItem {
-@@ -1902,7 +1956,7 @@ fn render_todos_message_collapses_passing_quality_gates() {
-         .join("\n");
- 
-     assert!(plain.contains("✓ All quality gates passing"), "{plain}");
--    assert!(!plain.contains("Delivery "), "{plain}");
-+    assert!(plain.contains("Delivery outcome_delivered"), "{plain}");
-     assert!(!plain.contains("Closed feedback loop closed"), "{plain}");
-     assert!(!plain.contains("Relevance acceptance_aligned"), "{plain}");
-     assert!(
-@@ -1956,7 +2010,7 @@ fn render_todos_message_wraps_goal_scores_at_narrow_widths() {
-         .join("\n");
- 
-     assert!(plain.contains("Closed feedback loop strong"), "{plain}");
--    assert!(!plain.contains("Delivery "), "{plain}");
-+    assert!(plain.contains("Delivery workflow_validated"), "{plain}");
-     assert!(
-         lines.iter().all(|line| line.width() <= 38),
-         "card exceeded its 38-column content budget: {plain}"
-@@ -2098,7 +2152,7 @@ fn render_todo_tool_result_uses_borderless_card_with_goal_scores() {
-     assert!(plain.contains("Closed feedback loop strong"), "{plain}");
-     assert!(plain.contains("Relevance missing"), "{plain}");
-     assert!(plain.contains("Coverage missing"), "{plain}");
--    assert!(!plain.contains("Delivery "), "{plain}");
-+    assert!(plain.contains("Delivery workflow_validated"), "{plain}");
-     assert!(plain.contains("● Render the todo result"), "{plain}");
-     assert!(!plain.contains("(high)"), "{plain}");
-     assert!(
-@@ -2601,7 +2655,7 @@ fn render_ownership_gated_todo_result_keeps_the_full_card() {
-     assert!(plain.contains("ship outcome  ●"), "{plain}");
-     assert!(plain.contains("Deliver the complete workflow"), "{plain}");
-     assert!(plain.contains("✓ All quality gates passing"), "{plain}");
--    assert!(!plain.contains("Delivery "), "{plain}");
-+    assert!(plain.contains("Delivery workflow_validated"), "{plain}");
-     assert!(!plain.contains("todo 1 items"), "{plain}");
++fn todo_fingerprint(session_id: &str) -> Option<String> {
++    let todos = todo::load_todos(session_id).ok()?;
++    serde_json::to_string(&todos).ok()
++}
++
++fn rearm_state(state: &mut LoopState) {
++    state.rearm_on_user_turn = false;
++    state.paused_at_unix_secs = None;
++    state.paused_todo_fingerprint = None;
++    state.poke_enabled = true;
++    state.policy = todo::followup::FollowUpPolicy::new(true);
++    state.last_notice = None;
++}
++
+ fn state_lock() -> &'static Mutex<()> {
+     static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
+     LOCK.get_or_init(|| Mutex::new(()))
+@@ -92,6 +121,53 @@ pub(super) fn initialize_remote_session(session_id: &str, enabled: bool) -> Resu
+     Ok(())
  }
  
++/// Re-arm daemon auto-poke when the user sends a new prompt after an Escape
++/// interrupt paused it. Never overrides an explicit `/poke off`.
++pub(super) fn rearm_on_user_turn(session_id: &str) -> Result<bool> {
++    let _lock = state_lock().lock().unwrap_or_else(|p| p.into_inner());
++    let path = state_path(session_id)?;
++    if !path.exists() {
++        return Ok(false);
++    }
++    let mut state = read_state(&path)?;
++    if !state.rearm_on_user_turn {
++        return Ok(false);
++    }
++    rearm_state(&mut state);
++    crate::storage::write_json(&path, &state)?;
++    crate::logging::info(&format!(
++        "AUTO_POKE_DECISION owner=daemon session={session_id} action=rearm reason=user_turn_after_interrupt"
++    ));
++    Ok(true)
++}
++
++fn maybe_rearm_paused_state(
++    session_id: &str,
++    state: &mut LoopState,
++    now_secs: u64,
++    current_todo_fp: Option<&str>,
++) -> Option<&'static str> {
++    if !state.rearm_on_user_turn {
++        return None;
++    }
++    let elapsed_ready = state
++        .paused_at_unix_secs
++        .is_some_and(|paused_at| now_secs.saturating_sub(paused_at) >= INTERRUPT_PAUSE_REARM_SECS);
++    let todos_changed = state.paused_todo_fingerprint.as_deref() != current_todo_fp;
++    let reason = if todos_changed {
++        "todos_updated_after_interrupt"
++    } else if elapsed_ready {
++        "pause_timeout_elapsed"
++    } else {
++        return None;
++    };
++    rearm_state(state);
++    crate::logging::info(&format!(
++        "AUTO_POKE_DECISION owner=daemon session={session_id} action=rearm reason={reason}"
++    ));
++    Some(reason)
++}
++
+ fn update_state<T>(
+     session_id: &str,
+     action: impl FnOnce(&mut LoopState) -> Result<T>,
+@@ -141,6 +217,9 @@ pub(super) fn control(
+     }
+     if command == "poke" && action == "on" {
+         return update_state(session_id, |state| {
++            state.rearm_on_user_turn = false;
++            state.paused_at_unix_secs = None;
++            state.paused_todo_fingerprint = None;
+             if !state.poke_enabled {
+                 state.poke_enabled = true;
+                 state.policy = todo::followup::FollowUpPolicy::new(true);
+@@ -154,12 +233,34 @@ pub(super) fn control(
+             Ok(Some((data, message)))
+         });
+     }
++    if command == "poke" && action == "pause" {
++        return update_state(session_id, |state| {
++            if state.poke_enabled {
++                state.rearm_on_user_turn = true;
++                state.paused_at_unix_secs = Some(now_unix_secs());
++                state.paused_todo_fingerprint = todo_fingerprint(session_id);
++            }
++            state.poke_enabled = false;
++            if let Some(workflow) = state.workflow.as_mut() {
++                workflow.active = false;
++            }
++            state.policy.disable();
++            let message = "Paused /poke until your next message. The current turn is not cancelled."
++                .to_string();
++            state.last_notice = Some(message.clone());
++            let data = status_data(session_id, state)?;
++            Ok(Some((data, message)))
++        });
++    }
+     if !matches!(action.as_str(), "off" | "stop") {
+         return Ok(None);
+     }
+     update_state(session_id, |state| {
+         if
+```
+
+**File**: `crates/jcode-app-core/src/server/runtime_ssh_loops_tests.rs` (modified, +78/-0)
+```diff
+@@ -625,3 +625,81 @@ async fn remote_loop_runtime_executes_turns_persists_controls_and_recovers_actua
+     assert_eq!(other_status["poke_enabled"], false);
+     assert!(!state_path(other).unwrap().exists(), "status is read-only");
+ }
++
++#[test]
++fn poke_pause_rearms_on_next_user_turn_while_explicit_off_stays_off() {
++    let _lock = crate::storage::lock_test_env();
++    let home = tempfile::tempdir().unwrap();
++    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
++    crate::env::set_var("JCODE_HOME", home.path());
++
++    let session_id = "session_escape_rearm_test";
++    initialize_remote_session(session_id, true).unwrap();
++    assert!(read_state(&state_path(session_id).unwrap()).unwrap().poke_enabled);
++
++    // Escape pauses auto-poke for the cancelled turn but marks it to re-arm.
++    let (paused, _) = control(session_id, "poke", &["pause".into()])
++        .unwrap()
++        .unwrap();
++    assert_eq!(paused["poke_enabled"], false);
++    let state = read_state(&state_path(session_id).unwrap()).unwrap();
++    assert!(!state.poke_enabled);
++    assert!(state.rearm_on_user_turn);
++
++    // Next user turn re-arms auto-poke.
++    assert!(rearm_on_user_turn(session_id).unwrap());
++    let state = read_state(&state_path(session_id).unwrap()).unwrap();
++    assert!(state.poke_enabled);
++    assert!(!state.rearm_on_user_turn);
++
++    // Explicit /poke off stays off across subsequent user turns.
++    let (stopped, _) = control(session_id, "poke", &["off".into()])
++        .unwrap()
++        .unwrap();
++    assert_eq!(stopped["poke_enabled"], false);
++    assert!(!rearm_on_user_turn(session_id).unwrap());
++    let state = read_state(&state_path(session_id).unwrap()).unwrap();
++    assert!(!state.poke_enabled);
++    assert!(!state.rearm_on_user_turn);
++
++    // Pausing when already off does not arm re-enable on the next user turn.
++    control(session_id, "poke", &["pause".into()])
++        .unwrap()
++        .unwrap();
++    assert!(!rearm_on_user_turn(session_id).unwrap());
++    assert!(!read_state(&state_path(session_id).unwrap()).unwrap().poke_enabled);
++
++    // Re-arm also triggers when todos change or after the pause timeout elapses.
++    control(session_id, "poke", &["on".into()]).unwrap().unwrap();
++    todo::save_todos(session_id, &open_snapshot().todos).unwrap();
++    control(session_id, "poke", &["pause".into()])
++        .unwrap()
++        .unwrap();
++    let mut state = read_state(&state_path(session_id).unwrap()).unwrap();
++    let paused_at = state.paused_at_unix_secs.unwrap();
++    let initial_fp = state.paused_todo_fingerprint.clone();
++    assert!(
++        maybe_rearm_paused_state(session_id, &mut state, paused_at + 10, initial_fp.as_deref())
++            .is_none()
++    );
++    assert_eq!(
++        maybe_rearm_paused_state(
++            session_id,
++            &mut state,
++            paused_at + INTERRUPT_PAUSE_REARM_SECS,
++            initial_fp.as_deref()
++        ),
++        Some("pause_timeout_elapsed")
++    );
++    assert!(state.poke_enabled);
++
++    control(session_id, "poke", &["pause".into()])
++        .unwrap()
++        .unwrap();
++    let mut state = read_state(&state_path(session_id).unwrap()).unwrap();
++    assert_eq!(
++        maybe_rearm_paused_state(session_id, &mut state, paused_at + 1, Some("[{\"changed\":true}]")),
++        Some("todos_updated_after_interrupt")
++    );
++    assert!(state.poke_enabled);
++}
+```
+
+**File**: `crates/jcode-app-core/src/server/turn_failover.rs` (modified, +3/-0)
+```diff
+@@ -189,6 +189,9 @@ pub(super) async fn process_reserved_message_with_server_failover(
+ ) -> anyhow::Result<()> {
+     let reminder = system_reminder.clone();
+     let mut guard = agent.lock().await;
++    if display_role.is_none() && !crate::todo::is_auto_poke_message(content) {
++        let _ = super::runtime_ssh_loops::rearm_on_user_turn(guard.session_id());
++    }
+     let result = super::client_lifecycle::process_reserved_message_with_role(
+         &mut guard,
+         lease,
+```
+
+**File**: `crates/jcode-tui/src/tui/app/remote/key_handling/key_events.rs` (modified, +5/-4)
+```diff
+@@ -809,13 +809,14 @@ pub(super) async fn handle_remote_key_internal(
+                         .queued_messages
+                         .iter()
+                         .any(|message| app_mod::commands::is_poke_message(message));
+-                // Esc without a redirect stops daemon-owned continuation too.
+-                // Send the control before cancellation reaches a turn boundary.
+-                remote.runtime_command("poke", vec!["off".into()]).await?;
++                // Esc without a redirect pauses daemon-owned continuation until
++                // the user sends a new prompt. Send the control before
++                // cancellation reaches a turn boundary.
++                remote.runtime_command("poke", vec!["pause".into()]).await?;
+                 remote.cancel_with_reason("keyboard_escape").await?;
+                 if disabled_auto_poke {
+                     app_mod::commands::disable_auto_poke(app);
+-                    app.set_status_notice("Interrupting... Auto-poke OFF");
++                    app.set_status_notice("Interrupting... Auto-poke paused");
+                 } else {
+                     app.set_status_notice("Interrupting...");
+                 }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2449,31 +2724,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prompt(selfdev): instruct agents to build and live-reload by default after code 
+## X. Avoid re-announcing overflow MCP tools after session restore
 
 **RULE**:
-When implementing operations in `crates/jcode-base/src/prompt/selfdev_mode.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-app-core/src/agent/turn_execution.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `410425e6`: prompt(selfdev): instruct agents to build and live-reload by default after code changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fda340a1`: Avoid re-announcing overflow MCP tools after session restore. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-base/src/prompt/selfdev_mode.txt`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/agent/turn_execution.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-1. **Build and live-reload by default after making code changes** so the running session actually runs your new code (don't leave code changes unbuilt on disk unless the user asks not to reload or the change is docs/tests-only). Use `selfdev build-reload` to build and reload onto the new binary in one step (it waits for the build to finish and only reloads if it succeeds), or `selfdev build` when you only want to build without reloading. Both build actions require nonblank `release_notes` with concise highlights suitable for a public release. Keep private build reasons, reload context, and session details out of release notes. Before drafting notes, call `selfdev logs` and consider all changes bundled since the last published release, not just your own. Only write “No user-visible changes.” when the entire build has none.
+        self.seed_announced_mcp_tools_from_transcript(&current);
+    fn seed_announced_mcp_tools_from_transcript(&mut self, current: &[ToolDefinition]) {
+        let mut saw_truncated_announcement = false;
+                            } else if line.starts_with("... and ") {
+                                saw_truncated_announcement = true;
+        // A prior truncated announcement ("... and N more; use mcp action=search")
+        // already covered all overflow MCP tools present when it was emitted.
+        // On session restore/reload, mark all currently registered MCP tools as
+        // announced so we do not re-announce the overflow 64 tools at a time on
+        // every resume, while still announcing genuinely new servers added later.
+        if saw_truncated_announcement {
+            for tool in current {
+                if tool.name.starts_with("mcp__") {
+                    self.announced_mcp_tools.insert(tool.name.clone());
+                }
+            }
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-1. Prefer coordinated builds with `selfdev build`. To build and then reload onto the new binary in one step, use `selfdev build-reload` (it waits for the build to finish and only reloads if it succeeds). Both build actions require nonblank `release_notes` with concise highlights suitable for a public release. Keep private build reasons, reload context, and session details out of release notes. Before drafting notes, call `selfdev logs` and consider all changes bundled since the last published release, not just your own. Only write “No user-visible changes.” when the entire build has none.
+        self.seed_announced_mcp_tools_from_transcript();
+    fn seed_announced_mcp_tools_from_transcript(&mut self) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `410425e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fda340a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -14140,3 +14140,6 @@
 | `CYCLE-20261128-94F4` | `2026-11-28T21:28:00.160Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | Yes (`3e985263...`) |
 | `CYCLE-20261128-95GP` | `2026-11-28T21:28:01.513Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md` | Yes (`83d223eb...`) |
 | `CYCLE-20261128-9HBO` | `2026-11-28T21:28:16.884Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`93dffa36...`) |
+| `CYCLE-20261128-NF2L` | `2026-11-28T21:39:07.149Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md` | Yes (`8d64c876...`) |
+| `CYCLE-20261128-NGKH` | `2026-11-28T21:39:09.089Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11151` | Yes (`f22cde6c...`) |
+| `CYCLE-20261128-NQ1Z` | `2026-11-28T21:39:21.383Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11152` | Yes (`84804e5b...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-28T21:28:23.209Z",
+  "last_updated": "2026-11-28T21:39:28.509Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27287,
+  "total_items": 27291,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247870,8 +247870,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "d31f9cd9",
-      "content_hash": "8d8833fca3f0333e83211de298ee084e096cd3b65aba39321b16d20f019dfdcf",
+      "source_version": "f04e8d7f",
+      "content_hash": "f22cde6ccd159dc811d482a3739ccb58e1f88d9f83ccd1b47d6232adf8c0aac4",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -247919,6 +247919,11 @@
           "number": 10942,
           "title": "prompt(selfdev): instruct agents to build and live-reload by default after code",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11151,
+          "title": "Avoid re-announcing overflow MCP tools after session restore",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247926,7 +247931,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T18:08:17.202Z",
+      "verified_at": "2026-11-28T21:39:08.783Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247980,10 +247985,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "d31f9cd9",
-      "content_hash": "7ccfbd8be5d072353aaa6aefdecde4eae34140fbcf588135dd6109f8bf33f8f3",
+      "source_version": "f04e8d7f",
+      "content_hash": "e4a2806ce372fff78e35f53aad6f73cb1e3b24defbaa8d3e4cfb6f44556142a7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:08:18.202Z"
+      "persisted_at": "2026-11-28T21:39:09.918Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -247992,10 +247997,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "d31f9cd9",
-      "content_hash": "3f3fc770c9a4504269ef11c2a91adb11c14323ac10c7a840d3dd8daee9f6da94",
+      "source_version": "f04e8d7f",
+      "content_hash": "eb9b8638809f783fbc94f7ad9859dbb4128e2f388b0153246f2d3fae9d6b522f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:08:18.398Z"
+      "persisted_at": "2026-11-28T21:39:10.138Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -248080,9 +248085,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "21f5564264428d2753920262ba8119e3a493de0fc32fc89420cc152f5348224b",
+      "content_hash": "bc0d598d5a0348dc718ae7efa2649166a7d93b3fa2b9dd788f8f9097f3016e2b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:08:35.219Z"
+      "persisted_at": "2026-11-28T21:39:26.069Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -248092,9 +248097,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "351923cbd09823b2cf70127c540a82b2aac312d005188e6bf9db267db6695b4b",
+      "content_hash": "19e48e0b390c32ba8ec10e0872589e97ed79c0460b899dbdf65cf1893761483e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:08:35.398Z"
+      "persisted_at": "2026-11-28T21:39:26.282Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -280605,13 +280610,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "834c463b8f796aa9bb156740ea34a3a2528adf5d30f1528286642e4275634715",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "content_hash": "e1386644b0e20fcb052f4e4e5b8dce1d0c5a9e62e291bee40d47dbd8f00e87da",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T19:13:16.015Z"
+      "persisted_at": "2026-11-28T21:39:07.448Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -280673,9 +280678,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8409ac1150092a89d25e20dc7f5805c4f91b4061bb3e3bffe4ef81c76ab71f0",
+      "content_hash": "a5e156903e82e7daad6e14f1856bc5070e1587ea20b00c09768682d8edb923d2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T19:13:27.386Z"
+      "persisted_at": "2026-11-28T21:39:26.835Z"
     },
     "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn": {
       "item_id": "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn",
@@ -283087,7 +283092,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
       "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "8af85aae58e070583b0128d64ad06d07ed85859efd6ab895a722a9c8ffc36c51",
+      "content_hash": "8d64c87636ecca37e76ce7ac5e8847a75717804e9d96c127472bcba5d5dfc413",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "promoted_rules": [],
@@ -283096,7 +283101,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T07:22:22.568Z",
+      "verified_at": "2026-11-28T21:39:06.811Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291499,10 +291504,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "d31f9cd9",
-      "content_hash": "43326f57f4d63da0942f61a57019dc87f9e199e282550755944932ca4d9856b9",
+      "source_version": "f04e8d7f",
+      "content_hash": "8196baf0b1622b2f09b6a2a49a0dc2cd8df774d1e5d15134dc1e2a29307c07e5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:08:17.968Z"
+      "persisted_at": "2026-11-28T21:39:09.678Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode",
@@ -291524,9 +291529,9 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb231da17f40a393109010fcd776c717fb3358de3d3dad7c06b47c1269d22cc7",
+      "content_hash": "bc5b7552fb7b96eaa09e0f5978afbc0d1ec00406292a39bcfeb9e021a2b74210",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:08:35.005Z"
+      "persisted_at": "2026-11-28T21:39:25.834Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings",
@@ -291548,8 +291553,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "b27b96a3",
-      "content_hash": "dfa11d5d0c737626eb022279e8866369c9195519b648b63d6cce6c98034a3941",
+      "source_version": "b503e9ae",
+      "content_hash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -291587,6 +291592,11 @@
           "number": 10976,
           "title": "Allow embeds in table cells",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11152,
+          "title": "Update CHANGELOG.md entry guidelines",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -291594,7 +291604,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T22:22:59.671Z",
+      "verified_at": "2026-11-28T21:39:21.050Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291636,10 +291646,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "repository": "sqlpage/SQLPage",
-      "source_version": "b27b96a3",
-      "content_hash": "51a9fa1843e60dd2754ee0ac99db8b7039005770c90b7ddb007aa4f95e514eed",
+      "source_version": "b503e9ae",
+      "content_hash": "36c4470769bb7ea0d17bfd497b67ce361e216f5719e2814d89d87e0dabd243ed",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T22:23:00.428Z"
+      "persisted_at": "2026-11-28T21:39:21.927Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage",
@@ -291648,10 +291658,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "b27b96a3",
-      "content_hash": "355dd230ab49ab5071c396c7b1879813208841081abefc48e4491da0115a6b83",
+      "source_version": "b503e9ae",
+      "content_hash": "880a90a2e70ccbac35dd9570d3a84044cc100d568aac1e6b5a19567bdc3348fa",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T22:23:00.634Z"
+      "persisted_at": "2026-11-28T21:39:22.167Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -291787,9 +291797,9 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf0df9a54f8382d75947fe604909e609bc749863a816ddddec9365a3adf201c1",
+      "content_hash": "e0e17a43cbd8a9eaf5f18d9e70bc57a52fccafd73d31141f4a88a941519493ec",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T22:23:04.301Z"
+      "persisted_at": "2026-11-28T21:39:28.270Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage-learnings",
@@ -291799,9 +291809,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage-sqlpage-learnings",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "28c6e36fe623f2cec2c95ca7efbfb120bf5bd925a8deda275b72408ddc328fb4",
+      "content_hash": "181bca938dd7d22335fba5dcedc833cdbde10c56acd55da5012c397ee3b8e1a6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T22:23:04.514Z"
+      "persisted_at": "2026-11-28T21:39:28.509Z"
     },
     "rule-9146": {
       "learning_id": "rule-9146",
@@ -375284,6 +375294,58 @@
       "content_hash": "0ec4e98bbc3a3b2c46d4f67ea37217fe7462a48d04a19cf2aa866d31ecee0df8",
       "domain_letter": "G",
       "persisted_at": "2026-11-28T21:28:20.884Z"
+    },
+    "rule-11151": {
+      "learning_id": "rule-11151",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11151,
+      "title": "Avoid re-announcing overflow MCP tools after session restore",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "f04e8d7f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T21:39:08.783Z"
+    },
+    "candidate_directive-avoid-re-announcing-overflow-mcp-tools-after-session-restore": {
+      "item_id": "candidate_directive-avoid-re-announcing-overflow-mcp-tools-after-session-restore",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NT9O-avoid-re-announcing-overflow-mcp-tools-after-session-restore.md",
+      "title": "Avoid re-announcing overflow MCP tools after session restore",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1310468a531a74ee1e2a4a31023937d7b2ab6b57f561726d95ead4d666949dcf",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T21:39:25.554Z"
+    },
+    "rule-11152": {
+      "learning_id": "rule-11152",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11152,
+      "title": "Update CHANGELOG.md entry guidelines",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "b503e9ae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-28T21:39:21.050Z"
+    },
+    "candidate_directive-update-changelog-md-entry-guidelines": {
+      "item_id": "candidate_directive-update-changelog-md-entry-guidelines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NV56-update-changelog-md-entry-guidelines.md",
+      "title": "Update CHANGELOG.md entry guidelines",
+      "repository": "sqlpage-sqlpage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c806af2111f5a4aba206941c3c2e156844d0ff2917d11ddb2c22b62808214a2d",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-28T21:39:27.979Z"
     }
   },
   "ai-builder-brain": {

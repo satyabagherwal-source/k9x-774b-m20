@@ -14173,3 +14173,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-28T21:28:00.164Z |
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `f3edeb9b` | Multi-dimensional audit evidence | 2026-11-28T21:28:01.517Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `72c5fcbb` | Multi-dimensional audit evidence | 2026-11-28T21:28:16.888Z |
+| `learn-huggingface-comfy-org-z-image-turbo` | `https://huggingface.co/Comfy-Org/Z-Image-Turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-28T21:39:07.154Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `f04e8d7f` | Multi-dimensional audit evidence | 2026-11-28T21:39:09.094Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `b503e9ae` | Multi-dimensional audit evidence | 2026-11-28T21:39:21.387Z |

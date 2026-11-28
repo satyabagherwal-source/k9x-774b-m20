@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "d31f9cd9",
+    "sourceVersion": "f04e8d7f",
     "license": "MIT",
-    "contentHash": "8d8833fca3f0333e83211de298ee084e096cd3b65aba39321b16d20f019dfdcf",
-    "lastHarvestedAt": "2026-11-27T18:08:17.495Z",
+    "contentHash": "f22cde6ccd159dc811d482a3739ccb58e1f88d9f83ccd1b47d6232adf8c0aac4",
+    "lastHarvestedAt": "2026-11-28T21:39:09.094Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "b27b96a3",
+    "sourceVersion": "b503e9ae",
     "license": "MIT",
-    "contentHash": "dfa11d5d0c737626eb022279e8866369c9195519b648b63d6cce6c98034a3941",
-    "lastHarvestedAt": "2026-11-27T22:22:59.950Z",
+    "contentHash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
+    "lastHarvestedAt": "2026-11-28T21:39:21.387Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {
@@ -10545,8 +10545,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
     "sourceVersion": "hf-comfy-org-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "8af85aae58e070583b0128d64ad06d07ed85859efd6ab895a722a9c8ffc36c51",
-    "lastHarvestedAt": "2026-11-25T07:22:22.856Z",
+    "contentHash": "8d64c87636ecca37e76ce7ac5e8847a75717804e9d96c127472bcba5d5dfc413",
+    "lastHarvestedAt": "2026-11-28T21:39:07.154Z",
     "learningId": "learn-huggingface-comfy-org-z-image-turbo"
   },
   "hf-unsloth-flint-gguf": {

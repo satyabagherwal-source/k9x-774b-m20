@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-28T20:59:46.235Z",
-    "lastVerified": "2026-11-28T20:59:46.235Z",
+    "lastChecked": "2026-11-28T21:39:18.587Z",
+    "lastVerified": "2026-11-28T21:39:18.587Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-28T21:28:20.332Z",
-    "lastVerified": "2026-11-28T21:28:20.332Z",
+    "lastChecked": "2026-11-28T21:39:25.025Z",
+    "lastVerified": "2026-11-28T21:39:25.025Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -250,9 +250,9 @@
   "justjavac-free-programming-books-zh_cn": {
     "name": "free-programming-books-zh_CN",
     "officialUrl": "https://github.com/justjavac/free-programming-books-zh_CN",
-    "lastChecked": "2026-11-26T15:22:02.770Z",
+    "lastChecked": "2026-11-28T21:39:08.721Z",
     "revisionIdentifier": "cc1108ac",
-    "lastVerified": "2026-11-26T15:22:02.770Z"
+    "lastVerified": "2026-11-28T21:39:08.721Z"
   },
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
@@ -854,9 +854,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-11-28T16:12:44.372Z",
+    "lastChecked": "2026-11-28T21:39:13.593Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-11-28T16:12:44.372Z"
+    "lastVerified": "2026-11-28T21:39:13.593Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2871,9 +2871,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-11-27T23:39:15.391Z",
+    "lastChecked": "2026-11-28T21:39:11.274Z",
     "revisionIdentifier": "b8d95290",
-    "lastVerified": "2026-11-27T23:39:15.391Z"
+    "lastVerified": "2026-11-28T21:39:11.274Z"
   },
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
@@ -2964,14 +2964,14 @@
     "officialUrl": "https://github.com/1jehuang/jcode",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T18:08:16.024Z",
-    "lastVerified": "2026-11-27T18:08:16.024Z",
+    "lastChecked": "2026-11-28T21:39:07.709Z",
+    "lastVerified": "2026-11-28T21:39:07.709Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "8d8833fca3f0333e83211de298ee084e096cd3b65aba39321b16d20f019dfdcf",
+    "contentHash": "f22cde6ccd159dc811d482a3739ccb58e1f88d9f83ccd1b47d6232adf8c0aac4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5590,14 +5590,14 @@
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T22:22:58.581Z",
-    "lastVerified": "2026-11-27T22:22:58.581Z",
+    "lastChecked": "2026-11-28T21:39:19.965Z",
+    "lastVerified": "2026-11-28T21:39:19.965Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "dfa11d5d0c737626eb022279e8866369c9195519b648b63d6cce6c98034a3941",
+    "contentHash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13361,12 +13361,12 @@
     "officialUrl": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T07:22:22.120Z",
-    "lastVerified": "2026-11-25T07:22:22.120Z",
+    "lastChecked": "2026-11-28T21:39:06.230Z",
+    "lastVerified": "2026-11-28T21:39:06.230Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-z-image-turbo",
-    "contentHash": "8af85aae58e070583b0128d64ad06d07ed85859efd6ab895a722a9c8ffc36c51",
+    "contentHash": "8d64c87636ecca37e76ce7ac5e8847a75717804e9d96c127472bcba5d5dfc413",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
