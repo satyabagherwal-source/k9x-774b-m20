@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T16:55:37.261Z",
+  "last_updated": "2026-11-29T17:09:43.844Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T10:04:29.763Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-11-29T16:37:53.036Z",
+      "processed_at": "2026-11-29T17:09:42.691Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1423,8 +1423,8 @@
       "staged_for_review": 0
     },
     "biomejs-biome-learnings.md": {
-      "processed_at": "2026-11-28T09:34:16.441Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-11-29T17:09:40.408Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "hf-comfy-org-z-image-turbo-learnings.md": {
@@ -2378,7 +2378,7 @@
       "staged_for_review": 1
     },
     "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md": {
-      "processed_at": "2026-11-26T04:39:21.137Z",
+      "processed_at": "2026-11-29T17:09:42.123Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4098,7 +4098,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5733,
+  "total_dossiers_evaluated": 5736,
   "total_canonical_promoted": 623,
-  "total_staged_for_review": 4340
+  "total_staged_for_review": 4343
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T16:55:36.705Z",
+  "last_updated": "2026-11-29T17:09:43.391Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -9700,8 +9700,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d3f3664bfa920260e57963a6ddeae8d0f314427352d6ac13327154e098ef0f7c",
-      "created_at": "2026-11-29T16:37:53.889Z"
+      "content_hash": "a1a28888ad449e6fec6f9ecd826ef3e23a72ef5c670119e3428600267f8283eb",
+      "created_at": "2026-11-29T17:09:43.391Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13995,8 +13995,8 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-research-knowledge-intelli.md",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "content_hash": "76f33fd31719a803fe2a406a76e9acfdd88c0ab096b7629cddd9b2024af81b79",
-      "created_at": "2026-11-26T04:39:07.978Z"
+      "content_hash": "bf7f9062497a03fbbd5c9c7062b4d7a311dc381bd567e5e1b6d41f205f7ceb48",
+      "created_at": "2026-11-29T17:09:29.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants",
@@ -14013,8 +14013,8 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-learnings-research-knowled.md",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
-      "content_hash": "af1f49122adcb35fa0d2e0cf9f9f1d24748ce954292c17163522343b8047ef4a",
-      "created_at": "2026-11-26T04:39:21.365Z"
+      "content_hash": "f7013c1811f45069bbc2042b5d9ebcaa2a850d705905c049345ab28857b54769",
+      "created_at": "2026-11-29T17:09:42.422Z"
     },
     "DOM-J-2672FCA2": {
       "record_id": "DOM-J-2672FCA2",
@@ -16982,8 +16982,8 @@
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "e47821695dce77844474a385e87cd85e8f3aa63fcd86ca1c205845012577d73c",
-      "created_at": "2026-11-27T09:34:28.974Z"
+      "content_hash": "77cc59ff49448d23cf6eef1cfdee3343e090f57276971f5b4542b512cbee9b8f",
+      "created_at": "2026-11-29T17:09:33.200Z"
     },
     "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants",
@@ -17042,8 +17042,8 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-learnings-architecture-intelligence-biomejs-biome-learnings-core-i.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "59da48fc7bf138052c5eabab430c0a9649068ddf6ab94dc68a9ff594de82c884",
-      "created_at": "2026-11-27T09:34:33.529Z"
+      "content_hash": "df3d30021ce2217c116f18b8fd9cebb938e71aaf48d00a61cb8bbd2e9717d1d2",
+      "created_at": "2026-11-29T17:09:41.623Z"
     },
     "DOM-L-817D65B4": {
       "record_id": "DOM-L-817D65B4",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T16:55:36.420Z",
+  "last_updated": "2026-11-29T17:09:43.103Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-BW2I",
+      "id": "CD-GTH5",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BW2I-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GTH5-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -80674,6 +80674,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-GLNL",
+      "directive_title": "handle escaped member names in noDuplicateObjectKeys",
+      "source_repo": "biomejs/biome",
+      "source_commit": "5e40dbb2",
+      "staged_file": "11_INBOX/candidate-directives/CD-GLNL-handle-escaped-member-names-in-noduplicateobjectkeys.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-GS40",
+      "directive_title": "biome_json_analyze): handle escaped member names in noDuplicateObjectKeys",
+      "source_repo": "biomejs-biome-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GS40-biome_json_analyze-handle-escaped-member-names-in-noduplicateobjectkeys.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6D40BD",
+      "directive_title": "Forensic Learning Record (Deep Inspection): chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6D40BD-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-A64B10",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A64B10-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-11-29"
     }
   ]
 }

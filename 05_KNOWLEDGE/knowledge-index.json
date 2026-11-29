@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T16:55:37.011Z",
+  "last_updated": "2026-11-29T17:09:43.633Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27572,
+  "total_items": 27575,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3f3664bfa920260e57963a6ddeae8d0f314427352d6ac13327154e098ef0f7c",
+      "content_hash": "a1a28888ad449e6fec6f9ecd826ef3e23a72ef5c670119e3428600267f8283eb",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T16:37:53.889Z"
+      "persisted_at": "2026-11-29T17:09:43.391Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b63a7b373409e08a20883654d5ae91deeeebf3641134b0ea6389bfa4913f96d3",
+      "content_hash": "1d3fc11c22ce5e32e9c9dc2d481657e3bc3bea365fab52b0e868611f54398438",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T16:37:54.207Z"
+      "persisted_at": "2026-11-29T17:09:43.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -225880,7 +225880,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "cd22b4bde151b2bda2c311d1593193db09cfc5288892514534151a6ca0545438",
+      "content_hash": "83b846db21178e4389671a4eab55e44d6fbdb4e44977df27071946662ca75943",
       "dossier_path": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "promoted_rules": [],
@@ -225889,7 +225889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T04:39:07.530Z",
+      "verified_at": "2026-11-29T17:09:28.525Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225906,9 +225906,9 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "76f33fd31719a803fe2a406a76e9acfdd88c0ab096b7629cddd9b2024af81b79",
+      "content_hash": "bf7f9062497a03fbbd5c9c7062b4d7a311dc381bd567e5e1b6d41f205f7ceb48",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T04:39:07.978Z"
+      "persisted_at": "2026-11-29T17:09:29.226Z"
     },
     "learn-huggingface-meta-llama-llama-2-7b-chat-hf": {
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
@@ -225957,9 +225957,9 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "af1f49122adcb35fa0d2e0cf9f9f1d24748ce954292c17163522343b8047ef4a",
+      "content_hash": "f7013c1811f45069bbc2042b5d9ebcaa2a850d705905c049345ab28857b54769",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T04:39:21.365Z"
+      "persisted_at": "2026-11-29T17:09:42.422Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-",
@@ -234853,8 +234853,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "71660779",
-      "content_hash": "5f85d2d7d9574853d685faed3425fbe341d088aa1872313a9dce70fa95b35ad5",
+      "source_version": "5e40dbb2",
+      "content_hash": "a16413fb1ded401616b8092ad7b3755ad3f744e43c93813ccb06c0b1b615a022",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -234932,6 +234932,11 @@
           "number": 11080,
           "title": "Delimited AST Chunk Partitioning with Non-Lossy Trivia Preservation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11256,
+          "title": "handle escaped member names in noDuplicateObjectKeys",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234939,7 +234944,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T09:30:49.882Z",
+      "verified_at": "2026-11-29T17:09:32.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234981,10 +234986,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "c199c75a",
-      "content_hash": "e47821695dce77844474a385e87cd85e8f3aa63fcd86ca1c205845012577d73c",
+      "source_version": "5e40dbb2",
+      "content_hash": "77cc59ff49448d23cf6eef1cfdee3343e090f57276971f5b4542b512cbee9b8f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T09:34:28.974Z"
+      "persisted_at": "2026-11-29T17:09:33.200Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome",
@@ -234993,10 +234998,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "c199c75a",
-      "content_hash": "8519daec163f481f5779d12fb4eb8e24a1b1fabceeab3848a9eec78963ad197e",
+      "source_version": "5e40dbb2",
+      "content_hash": "415c2dea912be47216ae96c3814565fc2c9a3153f7d33a6117c0ee5ecc4a866a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T09:34:29.241Z"
+      "persisted_at": "2026-11-29T17:09:33.434Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -235177,9 +235182,9 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "59da48fc7bf138052c5eabab430c0a9649068ddf6ab94dc68a9ff594de82c884",
+      "content_hash": "df3d30021ce2217c116f18b8fd9cebb938e71aaf48d00a61cb8bbd2e9717d1d2",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T09:34:33.529Z"
+      "persisted_at": "2026-11-29T17:09:41.623Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings",
@@ -235189,9 +235194,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "166ee27905ac8f4f9ed4cf19132c77043b1584c2de7c62f2d57be64ccac508e8",
+      "content_hash": "3f403878f704d16d29643c3b1dcaf0bf88b9aee3da0d8926d347a5494abed586",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:34:17.661Z"
+      "persisted_at": "2026-11-29T17:09:41.878Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -362917,13 +362922,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BW2I-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GTH5-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fdff61e2004f9094ec47bbffa7f640ecceb2b8391304035cab656cce06f4373",
+      "content_hash": "fed5a7216a29179dc8bb98e89666d583f359b659dc8ef5d7b53ce1873981277d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T16:37:53.578Z"
+      "persisted_at": "2026-11-29T17:09:43.103Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -379484,6 +379489,44 @@
       "content_hash": "f02b94ef238c9e976f7281a595216a7c12769f0774210c2100bfcfc01bc26842",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T16:55:36.420Z"
+    },
+    "rule-11256": {
+      "learning_id": "rule-11256",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11256,
+      "title": "handle escaped member names in noDuplicateObjectKeys",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "5e40dbb2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T17:09:32.298Z"
+    },
+    "candidate_directive-handle-escaped-member-names-in-noduplicateobjectkeys": {
+      "item_id": "candidate_directive-handle-escaped-member-names-in-noduplicateobjectkeys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GLNL-handle-escaped-member-names-in-noduplicateobjectkeys.md",
+      "title": "handle escaped member names in noDuplicateObjectKeys",
+      "repository": "biomejs/biome",
+      "source_version": "5e40dbb2",
+      "content_hash": "e639a74d9377ca95b5f2c5cf7f1229c6cb3011d71807c0c4a4d35e7307abcc7e",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T17:09:32.962Z"
+    },
+    "candidate_directive-biome_json_analyze-handle-escaped-member-names-in-noduplicateobjectkeys": {
+      "item_id": "candidate_directive-biome_json_analyze-handle-escaped-member-names-in-noduplicateobjectkeys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GS40-biome_json_analyze-handle-escaped-member-names-in-noduplicateobjectkeys.md",
+      "title": "biome_json_analyze): handle escaped member names in noDuplicateObjectKeys",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90304fbb54d13c9fa6beccf1ddb907014553a3a2f04cf8b11e04bd9ccd544927",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T17:09:41.329Z"
     }
   },
   "ai-builder-brain": {

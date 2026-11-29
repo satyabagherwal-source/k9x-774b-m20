@@ -14363,3 +14363,5 @@
 | `CYCLE-20261129-Y6MK` | `2026-11-29T16:55:13.676Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11130` | Yes (`341d6b08...`) |
 | `CYCLE-20261129-YCXR` | `2026-11-29T16:55:21.855Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`0878f4d8...`) |
 | `CYCLE-20261129-YIIR` | `2026-11-29T16:55:29.091Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11255` | Yes (`93152c6f...`) |
+| `CYCLE-20261129-GIIY` | `2026-11-29T17:09:28.906Z` | `chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md` | Yes (`83b846db...`) |
+| `CYCLE-20261129-GLFB` | `2026-11-29T17:09:32.663Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11256` | Yes (`a16413fb...`) |

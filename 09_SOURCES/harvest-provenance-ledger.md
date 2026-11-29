@@ -14396,3 +14396,5 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `54f552af` | Multi-dimensional audit evidence | 2026-11-29T16:55:13.681Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `d239f15d` | Multi-dimensional audit evidence | 2026-11-29T16:55:21.860Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `798b8928` | Multi-dimensional audit evidence | 2026-11-29T16:55:29.096Z |
+| `learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized` | `https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | `hf-chatrla` | Multi-dimensional audit evidence | 2026-11-29T17:09:28.911Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `5e40dbb2` | Multi-dimensional audit evidence | 2026-11-29T17:09:32.667Z |

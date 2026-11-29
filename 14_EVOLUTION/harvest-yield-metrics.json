@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T16:55:29.102Z",
-  "total_cycles_completed": 13614,
-  "total_learnings_persisted": 13614,
-  "total_rules_promoted": 12194,
+  "last_updated": "2026-11-29T17:09:32.673Z",
+  "total_cycles_completed": 13616,
+  "total_learnings_persisted": 13616,
+  "total_rules_promoted": 12195,
   "history": [
-    {
-      "timestamp": "2026-11-28T21:50:04.514Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T21:59:42.834Z",
-      "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T21:59:44.913Z",
       "repository": "Orange-OpenSource/hurl",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T16:55:29.102Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T17:09:28.917Z",
+      "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+      "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T17:09:32.673Z",
+      "repository": "biomejs/biome",
+      "learningId": "learn-github-biomejs-biome",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T16:55:32.861Z",
-    "lastVerified": "2026-11-29T16:55:32.861Z",
+    "lastChecked": "2026-11-29T17:09:40.222Z",
+    "lastVerified": "2026-11-29T17:09:40.223Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -288,9 +288,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T16:07:14.510Z",
+    "lastChecked": "2026-11-29T17:09:40.212Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T16:07:14.510Z"
+    "lastVerified": "2026-11-29T17:09:40.212Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1545,8 +1545,8 @@
     "officialUrl": "https://github.com/goharbor/harbor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T18:45:14.695Z",
-    "lastVerified": "2026-11-28T18:45:14.695Z",
+    "lastChecked": "2026-11-29T17:09:32.896Z",
+    "lastVerified": "2026-11-29T17:09:32.896Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goharbor-harbor",
@@ -1617,9 +1617,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-11-29T07:48:57.886Z",
+    "lastChecked": "2026-11-29T17:09:35.404Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-11-29T07:48:57.886Z"
+    "lastVerified": "2026-11-29T17:09:35.404Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4044,9 +4044,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-11-28T17:09:59.605Z",
+    "lastChecked": "2026-11-29T17:09:37.689Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-11-28T17:09:59.605Z"
+    "lastVerified": "2026-11-29T17:09:37.689Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -6692,9 +6692,9 @@
   "hungps-flutter_pokedex": {
     "name": "flutter_pokedex",
     "officialUrl": "https://github.com/hungps/flutter_pokedex",
-    "lastChecked": "2026-11-27T05:30:05.619Z",
+    "lastChecked": "2026-11-29T17:09:30.320Z",
     "revisionIdentifier": "7e2b6d49",
-    "lastVerified": "2026-11-27T05:30:05.619Z"
+    "lastVerified": "2026-11-29T17:09:30.320Z"
   },
   "someengineering-fixinventory": {
     "name": "fixinventory",
@@ -8800,14 +8800,14 @@
     "officialUrl": "https://github.com/biomejs/biome",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T09:28:28.329Z",
-    "lastVerified": "2026-11-28T09:28:28.329Z",
+    "lastChecked": "2026-11-29T17:09:31.262Z",
+    "lastVerified": "2026-11-29T17:09:31.262Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-biomejs-biome",
-    "contentHash": "5f85d2d7d9574853d685faed3425fbe341d088aa1872313a9dce70fa95b35ad5",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 4,
+    "contentHash": "a16413fb1ded401616b8092ad7b3755ad3f744e43c93813ccb06c0b1b615a022",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14888,12 +14888,12 @@
     "officialUrl": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T04:39:07.137Z",
-    "lastVerified": "2026-11-26T04:39:07.137Z",
+    "lastChecked": "2026-11-29T17:09:27.928Z",
+    "lastVerified": "2026-11-29T17:09:27.928Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-    "contentHash": "cd22b4bde151b2bda2c311d1593193db09cfc5288892514534151a6ca0545438",
+    "contentHash": "83b846db21178e4389671a4eab55e44d6fbdb4e44977df27071946662ca75943",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
