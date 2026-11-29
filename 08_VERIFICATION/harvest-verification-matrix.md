@@ -14199,3 +14199,5 @@
 | `CYCLE-20261129-2AEA` | `2026-11-29T00:10:39.010Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11178` | Yes (`5c33e0d5...`) |
 | `CYCLE-20261129-DHTJ` | `2026-11-29T00:19:21.847Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`c03ed55b...`) |
 | `CYCLE-20261129-DPYO` | `2026-11-29T00:19:32.400Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11179` | Yes (`e20a03fd...`) |
+| `CYCLE-20261129-OWN2` | `2026-11-29T00:28:14.270Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`82ca1143...`) |
+| `CYCLE-20261129-P1FY` | `2026-11-29T00:28:20.494Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11180` | Yes (`1b7ea5f1...`) |

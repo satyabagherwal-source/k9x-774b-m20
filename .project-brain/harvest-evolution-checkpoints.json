@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T00:19:38.429Z",
+  "last_updated": "2026-11-29T00:28:31.009Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T00:00:59.727Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-11-28T23:01:26.746Z",
+      "processed_at": "2026-11-29T00:28:29.954Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1678,7 +1678,7 @@
       "staged_for_review": 1
     },
     "hf-ccore-qwen3.5-4b-3d-coder-learnings.md": {
-      "processed_at": "2026-11-25T10:45:41.181Z",
+      "processed_at": "2026-11-29T00:28:26.173Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2173,7 +2173,7 @@
       "staged_for_review": 0
     },
     "pubkey-rxdb-learnings.md": {
-      "processed_at": "2026-11-26T18:05:57.366Z",
+      "processed_at": "2026-11-29T00:28:26.690Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4088,7 +4088,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5517,
+  "total_dossiers_evaluated": 5520,
   "total_canonical_promoted": 615,
-  "total_staged_for_review": 4195
+  "total_staged_for_review": 4197
 }

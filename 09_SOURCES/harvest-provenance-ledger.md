@@ -14232,3 +14232,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9d7521f7` | Multi-dimensional audit evidence | 2026-11-29T00:10:39.014Z |
 | `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-11-29T00:19:21.852Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `5cf7a980` | Multi-dimensional audit evidence | 2026-11-29T00:19:32.404Z |
+| `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-11-29T00:28:14.275Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `1ca6d32f` | Multi-dimensional audit evidence | 2026-11-29T00:28:20.499Z |

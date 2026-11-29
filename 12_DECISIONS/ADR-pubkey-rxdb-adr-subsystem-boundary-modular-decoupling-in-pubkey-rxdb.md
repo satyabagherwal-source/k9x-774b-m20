@@ -4,17 +4,17 @@
 {
   "source_repository": "pubkey/rxdb",
   "source_url": "https://github.com/pubkey/rxdb",
-  "source_version": "20180caa",
+  "source_version": "1ca6d32f",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T18:05:45.940Z",
+  "timestamp": "2026-11-29T00:28:20.749Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pubkey-rxdb",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `20180caa`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T18:05:45.940Z`  
+> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `1ca6d32f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T00:28:20.749Z`  
 > **Learning ID**: `learn-github-pubkey-rxdb`
 
 
@@ -30,7 +30,7 @@ During deep inspection of pubkey/rxdb, modular boundaries, performance character
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T18:05:44.311Z  
+> **Harvest Timestamp**: 2026-11-29T00:28:19.215Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of pubkey/rxdb, modular boundaries, performance character
 - **Description**: The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 23446 stars
+- **Stars / Engagement**: 23447 stars
 
 ---
 
@@ -929,11 +929,11 @@ export function getRxStorageIpcRenderer(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9865** (2026-11-26): **Update dependency bun to v1.4.5**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [bun](https://bun.com) ([source](https://redirect.github.com/oven-sh/bun)) | `1.4.4` → `1.4.5` | ![age](https://developer.mend.io/api/mc/badges/age/npm/bun/1.4.5?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/bun/1.4.4/1.4.5?slim=true) |  ---  ### Release Notes  <details> <summary>oven-sh/bun (bun)</summary>  ### [`v1.4.5`](https://redirect.github.com/oven-sh/bun/releases/tag/bun-v1.4.5): Bun v1.4.5  [Compare Source](https://redirect.github.com/oven-sh/bun/compare/bun-v1.4.4...bun-v1.4.5)  To install Bun v1.4.5  ```bash curl -fsSL https://bun.com/install | bash  # or you can use npm # npm install -g bun ```  Windows:  ```bash powershell -c "irm bun.com/install.ps1|iex" ```  To upgrade to Bun v1.4.5:  ```bash bun upgrade ```  ##### [Read Bun v1.4.5's release notes on Bun's blog](https://bun.com/blog/bun-v1.4.5)  ##### Thanks to 3 contributors!  - [@&#8203;dylan-conway](https://redirect.github.com/dylan-conway) - [@&#8203;Jarred-Sumner](https://redirect.github.com/Jarred-Sumner) - [@&#8203;robobun](https://redirect.github.com/robobun)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whe
+- **Issue #9871** (2026-11-28): **Update dependency @ionic/angular to v9.0.13**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@ionic/angular](https://ionicframework.com/) ([source](https://redirect.github.com/ionic-team/ionic-framework)) | [`9.0.12` → `9.0.13`](https://renovatebot.com/diffs/npm/@ionic%2fangular/9.0.12/9.0.13) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@ionic%2fangular/9.0.13?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@ionic%2fangular/9.0.12/9.0.13?slim=true) |  ---  ### Release Notes  <details> <summary>ionic-team/ionic-framework (@&#8203;ionic/angular)</summary>  ### [`v9.0.13`](https://redirect.github.com/ionic-team/ionic-framework/blob/HEAD/CHANGELOG.md#9013-2026-11-20)  [Compare Source](https://redirect.github.com/ionic-team/ionic-framework/compare/v9.0.12...v9.0.13)  ##### Bug Fixes  - **angular:** go back in browser history when popping to the previous view ([#&#8203;31752](https://redirect.github.com/ionic-team/ionic-framework/issues/31752)) ([fd0ac5e](https://redirect.github.com/ionic-team/ionic-framework/commit/fd0ac5e9f340766e19f093852e596d67cd9b567a)), closes [#&#8203;23448](https://redirect.github.com/ionic-team/ionic-framework/issues/23448) [#&#8203;17752](https://redirect.github.com/ionic-team/ionic-framework/issues/17752) [#&#8203;28307](https://redirect.github.com/ionic-team/ionic-framework/issues/28307) - **breadcru
 
-- **Issue #9860** (2026-11-25): **Docs: fix the RxServer examples that call startRxServer()**
-  *Symptoms*: ## This PR contains: - IMPROVED DOCS  ## Describe the problem you have without this PR Two RxServer code examples call `startRxServer()`, which does not exist. The function is `createRxServer()`, and it requires an `adapter`. Neither example compiles.  - **`rx-server.md`, "CORS":** calls `startRxServer()` without an `adapter`, and the comma after `cors: 'http://example.com'` is missing. - **`rx-server-scaling.md`, "Use an in-memory storage at the user facing level":**   - calls `startRxServer()` without an `adapter`   - has no import for it   - adds the collections to `myDatabase`, while the database variable is `myRxDatabase`  This PR uses `createRxServer()` with `RxServerAdapterExpress`, as in the "Starting a RxServer" example. It also adds the missing comma and the imports, and fixes the variable name.  ## Todos - [x] Documentation  ## Assisted by Claude Code  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_015P6w6gSU5X3tPquwWNPFbs
+- **Issue #9870** (2026-11-28): **Update babel monorepo to v8.1.3**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@babel/core](https://babel.dev/docs/en/next/babel-core) ([source](https://redirect.github.com/babel/babel/tree/HEAD/packages/babel-core)) | [`8.1.2` → `8.1.3`](https://renovatebot.com/diffs/npm/@babel%2fcore/8.1.2/8.1.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@babel%2fcore/8.1.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@babel%2fcore/8.1.2/8.1.3?slim=true) | | [@babel/plugin-transform-explicit-resource-management](https://babel.dev/docs/en/next/babel-plugin-transform-explicit-resource-management) ([source](https://redirect.github.com/babel/babel/tree/HEAD/packages/babel-plugin-transform-explicit-resource-management)) | [`8.0.5` → `8.1.3`](https://renovatebot.com/diffs/npm/@babel%2fplugin-transform-explicit-resource-management/8.0.5/8.1.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@babel%2fplugin-transform-explicit-resource-management/8.1.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@babel%2fplugin-transform-explicit-resource-management/8.0.5/8.1.3?slim=true) | | [@babel/plugin-transform-modules-commonjs](https://babel.dev/docs/en/next/babel-plugin-transform-modules-commonjs) ([source](https://redirect.github.com/babel/babel/tree/HEAD/packages/babel-plugin-transform-mo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -950,666 +950,72 @@ export function getRxStorageIpcRenderer(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4149efd` (2026-11-24)
-**Commit Message**: Docs: fix code examples that call the API with options that do not exist (#9835)
+### Incident Patch 1: `dd2b1983` (2026-11-27)
+**Commit Message**: Docs: fix the changeValidator examples of the RxServer (#9859)
 
-* FIX docs examples that call the API with options that do not exist
+The first example blocked updates instead of inserts. The readonly fields
+example threw instead of returning false, never returned true, and read
+assumedMasterState on inserts where it is undefined, so every write was
+rejected.
 
-- react-native-database.md: useLiveRxQuery() takes { collection, query }
-  and returns `results`. The example passed an RxQuery and read `result`,
-  which threw on the first render because useRxCollection() returns null
-  there. The Supabase example used `supabaseClient` instead of `client`
-  and had no `tableName`, so the replication never started.
-- quickstart.md: replicateGraphQL() needs `url: { http }` and a
-  `queryBuilder` for push and pull, the example failed with
-  "push.queryBuilder is not a function". `secret` is not an option of
-  replicateWebRTC() and was ignored. The GraphQL and CouchDB examples
-  had no `replicationIdentifier`.
-- replication-websocket.md: add the required `replicationIdentifier`.
-- rx-storage-remote.md: the message channel needs a close() function,
-  without it database.close() rejects.
-- replication-firestore.md: a QueryDocumentSnapshot has no update(),
-  use updateDoc(doc.ref, ...).
-- replicate-rx-collection.md: pullStream$ was used before its
-  declaration, connectSocket() was never called and event
 
-**File**: `docs-src/docs/articles/alternatives/aws-amplify-datastore-alternative.md` (modified, +3/-3)
+Claude-Session: https://claude.ai/code/session_015P6w6gSU5X3tPquwWNPFbs
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `docs-src/docs/rx-server.md` (modified, +10/-8)
 ```diff
-@@ -152,8 +152,8 @@ const replicationState = await replicateRxCollection({
- // Monitor everything
- replicationState.active$.subscribe(active => console.log('Syncing:', active));
- replicationState.error$.subscribe(err => console.error('Sync error:', err));
--replicationState.sent$.subscribe(docs => console.log('Pushed:', docs.length));
--replicationState.received$.subscribe(docs => console.log('Pulled:', docs.length));
-+replicationState.sent$.subscribe(doc => console.log('Pushed:', doc));
-+replicationState.received$.subscribe(doc => console.log('Pulled:', doc));
- ```
+@@ -248,15 +248,15 @@ The change validator is a JavaScript function that is used to restrict which doc
+ For example you could restrict clients to only change specific document fields or to not do any document writes at all.
+ It can also be used to validate change document data before storing it at the server.
  
- Nothing is hidden. If sync is failing, you see exactly why.
-@@ -228,6 +228,7 @@ import { replicateGraphQL } from 'rxdb/plugins/replication-graphql';
+-In this example we restrict clients from doing inserts and only allow updates. For that we check if the change contains an `assumedMasterState` property and return false to block the write.
++In this example we restrict clients from doing inserts and only allow updates. An insert has no `assumedMasterState` property, so we return `false` to block the write when it is missing.
  
- const replicationState = await replicateGraphQL({
-     collection: db.todos,
-+    replicationIdentifier: 'todos-appsync',
-     url: {
-         http:
-             'https://your-appsync-endpoint.appsync-api.us-east-1.amazonaws.com' +
-@@ -344,7 +345,6 @@ const todoSchema = {
-     },
-     crdt: { field: 'crdts' }
- };
--};
- ```
- 
- With CRDTs, two users editing the same todo while offline will have their changes merged field-by-field when they reconnect, rather than one edit overwriting the other.
-```
-
-**File**: `docs-src/docs/articles/tanstack-db/tanstack-db-graphql.md` (modified, +1/-0)
-```diff
-@@ -231,6 +231,7 @@ import { replicateGraphQL } from 'rxdb/plugins/replication-graphql';
- 
- const replicationState = replicateGraphQL({
-     collection: db.todos,
-+    replicationIdentifier: 'todos-graphql-example-com',
-     // urls to the GraphQL endpoints
-     url: {
-         http: 'https://example.com/graphql',
-```
-
-**File**: `docs-src/docs/fulltext-search.md` (modified, +1/-1)
-```diff
-@@ -85,7 +85,7 @@ const flexSearch = await addFulltextSearch({
-      * Amount of documents to index at once.
-      * See https://rxdb.info/rx-pipeline.html
-      */
--    batchSize: number;
-+    batchSize: 10,
-     /**
-      * (Optional)
-      * lazy: Initialize the in memory fulltext index at the first search query.
-```
-
-**File**: `docs-src/docs/quickstart.md` (modified, +7/-4)
-```diff
-@@ -343,14 +343,17 @@ replicateRxCollection({
- 
- #### GraphQL
- 
-+The `queryBuilder` functions create the GraphQL queries for your endpoint. The [GraphQL replication](./replication-graphql.md) page shows how to write them.
-+
  ```ts
- import { replicateGraphQL } from 'rxdb/plugins/replication-graphql';
  
- replicateGraphQL({
-     collection: myDatabase.todos,
--    url: 'https://example.com/graphql',
--    push: { batchSize: 50 },
--    pull: { batchSize: 50 }
-+    replicationIdentifier: 'my-graphql-replication',
-+    url: { http: 'https://example.com/graphql' },
-+    push: { queryBuilder: pushQueryBuilder, batchSize: 50 },
-+    pull: { queryBuilder: pullQueryBuilder, batchSize: 50 }
- });
- ```
- 
-@@ -368,7 +371,6 @@ replicateWebRTC({
-     collection: myDatabase.todos,
-     connectionHandlerCreator: getConnectionHandlerSimplePeer({}),
-     topic: '', // <- set any app-specific room id here.
--    secret: 'mysecret',
-     pull: {},
-     push: {}
- })
-@@ -383,6 +385,7 @@ import { replicateCouchDB } from 'rxdb/plugins/replication-couchdb';
- 
- replicateCouchDB({
-     collection: myDatabase.todos,
-+    replicationIdentifier: 'my-couchdb-replication',
-     url: 'http://example.com/todos/',
-     push: {},
-     pull: {}
-```
-
-**File**: `docs-src/docs/react-native-database.md` (modified, +20/-20)
-```diff
-@@ -120,28 +120,27 @@ export default function App() {
- ```
- 
- ### 2. Observe Data
--Use the `useRxQuery` hook (or `useLiveRxQuery` shortcut) to fetch data. The component will **automatically re-render** whenever the data in the database changes. You do not have to manage subscriptions or event listeners manually.
-+Use the `useLiveRxQuery` hook to fetch data. The component will **automatically re-render** whenever the data in the database changes. You do not have to manage subscriptions or event listeners manually.
- 
- ```tsx
--import { useRxCollection, useLiveRxQuery } from 'rxdb/plugins/react';
--
--function TaskList() {
--  const collection = useRxCollection('tasks');
--  
--  // This hook automatically updates 'tasks' whenever the query result changes
--  const { result: tasks } = useLiveRxQuery(
--    collection.find({
--        selector: {
--            done: { $eq: false }
--        },
--        sort: [{ createdAt: 'asc' }]
--    })
--  );
-+import type { MangoQuery } from 'rxdb';
-+import { useLiveRxQuery } from 'rxdb/plugins/react';
-+
-+const query: MangoQuery = {
-+  selector: {
-+    done: { $eq: false }
-+  },
-+  sort: [{ dueAt: 'asc' }]
-+};
-+
-+function TodoList() {
-+  // This hook automatically updates 'todos' whenever the query result changes
-+  const { results: todos } = useLiveRxQuery({ collection: 'todos', query });
- 
-   return (
-     <FlatList
--      data={tasks}
--      renderItem={({ item }) => <Text>{item.title}</Text>}
-+      data={todos}
-+      renderItem={({ item }) => <Text>{item.name}</Text>}
-       keyExtractor={item => item.id}
-     />
-   );
-@@ -165,7 +164,7 @@ const db = await createRxDatabase({
- });
- 
- // ... in your component
--const signals = collection.find().$$; // Returns a Signal<Doc[]>
-+const signals = db.todos.find().$$; // Returns a Signal<Doc[]>
- ```
- 
- Using signals allows you to update only the specific text node that changed, keeping your UI running at 60fps even with massive data flux.
-@@ -193,8 +192,9 @@ import { replicateSupabase } from 'rxdb/plugins/replication-supabase';
- 
- const replicationState = replicateSupabase({
-     replicationIdentifier: 'my-sync',
--    collection: db.tasks,
--    supabaseClient: supabase,
-+    collection: db.todos,
-+    client: supabase,
-+    tableName: 'todos',
-     pull: {},
-     push: {},
- });
-```
-
-**File**: `docs-src/docs/replicate-rx-collection.md` (modified, +13/-5)
-```diff
-@@ -57,6 +57,15 @@ import { replicateRxCollection } from 'rxdb/plugins/replication';
- import {
-     lastOfArray
- } from 'rxdb';
-+import type { RxReplicationPullStreamItem } from 'rxdb';
-+import { Subject } from 'rxjs';
-+
-+/**
-+ * The pull stream for realtime replication.
-+ * It is filled by the websocket below.
-+ */
-+const pullStream$ = new Subject<RxReplicationPullStreamItem<any, any>>();
-+
- const replicationState = await replicateRxCollection({
-     collection: myDatabase.todos,
-     /**
-@@ -247,20 +256,19 @@ const replicationState = await replicateRxCollection({
- 
- 
- /**
-- * Creating the pull stream for realtime replication.
-+ * Filling the pull stream for realtime replication.
-  * Here we use a websocket but any other way of
-  * sending data to the client can be used,
-  * like long polling or server-sent events.
-  */
--const pullStream$ = new Subject<RxReplicationPullStreamItem<any, any>>();
- let firstOpen = true;
- function connectSocket() {
-     const socket = new WebSocket('wss://example.com/api/sync/stream');
-     /**
-      * When the backend sends a new batch of documents+checkpoint,
-      * emit it into the stream$.
-      * 
--     * event.data must look like this
-+     * The parsed event.data must look like this
-      * {
-      *     documents: [
-      *        {
-@@ -275,7 +283,7 @@ function connectSocket() {
-      *     }
-      * }
-      */
--    socket.onmessage = event => pullStream$.next(event.data);
-+    socket.onmessage = event => pullStream$.next(JSON.parse(event.data));
-     /**
-      * Automatically reconnect the socket on close and error.
-      */
-@@ -297,7 +305,7 @@ function connectSocket() {
-         }
+ function myChangeValidator(authData, change) {
+     if(change.assumedMasterState) {
+-        return false;
+-    } else {
+         return true;
++    } else {
++        return false;
      }
  }
--
-+connectSocket();
- ```
  
- The two modes `Checkpoint iteration` and `Event observation` that are mentioned in the comments are explained on the [Sync Engine](./replication.md#the-sync-engine-on-the-transfer-level) page.
-```
-
-**File**: `docs-src/docs/replication-firestore.md` (modified, +4/-2)
-```diff
-@@ -119,11 +119,12 @@ import {
-     getDocs,
-     query,
-     where,
--    serverTimestamp
-+    serverTimestamp,
-+    updateDoc
- } from 'firebase/firestore';
- const allDocsResult = await getDocs(query(firestoreCollection));
- allDocsResult.forEach(doc => {
--    doc.update({
-+    updateDoc(doc.ref, {
-         _deleted: false,
-         serverTimestamp: serverTimestamp()
-     })
-@@ -139,6 +140,7 @@ You might need to replicate only a subset of your collection, either to or from
+@@ -328,15 +328,17 @@ When you have fields that should only be modified by the server, but not by the
  ```ts
- const replicationState = replicateFirestore(
-     {
-+        replicationIdentifier: `https://firestore.googleapis.com/${projectId}`,
-         collection: myRxCollection,
-         firestore: {
-             projectId,
-```
-
-**File**: `docs-src/docs/replication-graphql.md` (modified, +3/-0)
-```diff
-@@ -179,6 +179,7 @@ import { replicateGraphQL } from 'rxdb/plugins/replication-graphql';
- const replicationState = replicateGraphQL(
-     {
-         collection: myRxCollection,
-+        replicationIdentifier: 'my-graphql-replication',
-         // urls to the GraphQL endpoints
-         url: {
-             http: 'http://example.com/graphql'
-@@ -254,6 +255,7 @@ With the queryBuilder, you can then setup the push-replication.
- const replicationState = replicateGraphQL(
-     {
-         collection: myRxCollection,
-+        replicationIdentifier: 'my-graphql-replication',
-         // urls to the GraphQL endpoints
-         url: {
-             http: 'http://example.com/graphql'
-@@ -323,6 +325,7 @@ With the `pullStreamQueryBuilder` you can then start a realtime replication.
- const replicationState = replicateGraphQL(
-     {
-         collection: myRxCollection,
-+        replicationIdentifier: 'my-graphql-replication',
-         // urls to the GraphQL endpoints
-         url: {
-             http: 'http://example.com/graphql',
-```
-
----
-
-### Incident Patch 2: `b3fc33f4` (2026-11-25)
-**Commit Message**: FIX replication plugins close their change stream on pause() and open a new one on start() (#9842)
-
-* fix: replication plugins opened another change stream on start() after pause()
-
-start() is also the way to resume a replication after pause(). The Google
-Drive, Microsoft OneDrive, Appwrite, Firestore, MongoDB, NATS, and Supabase
-replication open their change stream inside of their start() wrapper on each
-call and never close the one of the earlier call. The cancel() wrapper that is
-set there only knows the newest stream. After pause() and start() each server
-change was handled once per start() call, and cancel() left the older streams
-open. For Google Drive and OneDrive the old SignalingState kept polling the
-signaling folder after cancel().
-
-The stream is now opened once per replication state and stays open while
-paused, the same as in the GraphQL replication (#9497). A start() on a
-canceled replication state no longer opens a stream before it rejects.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6hj7DdpavqfXGRMMKW
-
-* fix: leave the NATS replication out of the start() after pause() fix
-
-With the flag set before the awai
-
-**File**: `docs-src/docs/replication-couchdb.md` (modified, +5/-1)
-```diff
-@@ -107,7 +107,11 @@ Lets say for authentication you need to add a [bearer token](https://swagger.io/
  
- const myCustomFetch = (url, options) => {
- 
--    // flat clone the given options to not mutate the input
-+    /**
-+     * Flat clone the given options to not mutate the input.
-+     * Keep the 'signal' of the options. RxDB uses it to abort
-+     * the long polling request on pause() and cancel().
-+     */
-     const optionsWithAuth = Object.assign({}, options);
-     // ensure the headers property exists
-     if(!optionsWithAuth.headers) {
-```
-
-**File**: `docs-src/docs/replication-google-drive.md` (modified, +2/-0)
-```diff
-@@ -88,6 +88,8 @@ To achieve real-time updates, this plugin uses **WebRTC** to signal changes betw
- 2.  Other devices detect these files, read the WebRTC connection data, and establish a direct P2P connection with each other.
- 3.  When a device makes a write, it sends a "RESYNC" signal via WebRTC to all connected peers to notify them about the change.
- 
-+The signaling and the WebRTC connections are closed on [`pause()`](./rx-replication-state.md#pause) and on `cancel()`. When `start()` is called after a pause, the device announces itself again and builds new connections to the other devices.
-+
- ### Polyfill for Node.js
- 
- WebRTC is native in browsers but requires a polyfill in Node.js. Use `createSimplePeerWrtc()` to wrap the polyfill for compatibility with `simple-peer`:
-```
-
-**File**: `docs-src/docs/replication-graphql.md` (modified, +1/-1)
-```diff
-@@ -319,7 +319,7 @@ const pullStreamQueryBuilder = (headers) => {
- };
+ const myChangeValidator = function(authData, change){
+-    if(
+-        change.newDocumentState.priority !==
+-        change.assumedMasterState.priority
+-    ){
+-        throw new Error('priority is readonly');
++    if(!change.assumedMasterState) {
++        // inserts have no assumedMasterState
++        return true;
+     }
++    return change.newDocumentState.priority ===
++        change.assumedMasterState.priority;
+ }
  ```
  
--With the `pullStreamQueryBuilder` you can then start a realtime replication.
-+With the `pullStreamQueryBuilder` you can then start a realtime replication. The websocket subscription of the pull stream is closed when you call [`pause()`](./rx-replication-state.md#pause) or `cancel()`, and `start()` after a pause opens a new one.
- 
- ```js
- const replicationState = replicateGraphQL(
-```
-
-**File**: `docs-src/docs/replication-http.md` (modified, +39/-0)
-```diff
-@@ -334,6 +334,45 @@ const replicationState = await replicateRxCollection({
- });
- ```
- 
-+### Close the pullStream$ connection on pause
++The `changeValidator` has to return `true` to allow the write and `false` to block it. A write that is blocked is answered with `403 Forbidden`.
 +
-+A [paused](./rx-replication-state.md#pause) replication does not need the events of the `pull.stream$`. But the replication does not know the connection that is behind your observable, so the `EventSource` stays open when you call `pause()` or `cancel()`. Close the connection at the place where you pause or cancel the replication, and open a new one before you call `start()` again.
-+
-+```ts
-+// > client.ts
-+function openEventSource() {
-+    const eventSource = new EventSource(
-+        'http://localhost/pullStream',
-+        { withCredentials: true }
-+    );
-+    eventSource.onmessage = event => {
-+        const eventData = JSON.parse(event.data);
-+        myPullStream$.next({
-+            documents: eventData.documents,
-+            checkpoint: eventData.checkpoint
-+        });
-+    };
-+    eventSource.onopen = () => myPullStream$.next('RESYNC');
-+    eventSource.onerror = () => myPullStream$.next('RESYNC');
-+    return eventSource;
-+}
-+let eventSource = openEventSource();
-+
-+// pause: close the connection, then pause the replication
-+eventSource.close();
-+await replicationState.pause();
-+
-+// resume: open a new connection, then start the replication again
-+eventSource = openEventSource();
-+await replicationState.start();
-+
-+// cancel: close the connection, it is no longer needed
-+eventSource.close();
-+await replicationState.cancel();
-+```
-+
-+When a replication is started after a pause, it runs one resync cycle by itself, which fetches the changes that happened on the server during the pause with the [checkpoint iteration](./replication.md#checkpoint-iteration). But the new connection is not open at that moment. A write that happens on the server after the pull of that resync cycle and before the connection is open is in neither of them, and the next event of the stream moves the checkpoint past it. Therefore the example emits the `RESYNC` flag in `onopen`, each time a connection is open, also after an automatic reconnect.
-+
- </Steps>
+ ## $regex queries not allowed
  
- 
-```
-
-**File**: `docs-src/docs/replication-microsoft-onedrive.md` (modified, +2/-0)
-```diff
-@@ -85,6 +85,8 @@ To achieve real-time updates, this plugin uses **WebRTC** to signal changes betw
- 2.  Other devices detect these files, read the WebRTC connection data, and establish a direct P2P connection with each other.
- 3.  When a device makes a write, it sends a "RESYNC" signal via WebRTC to all connected peers to notify them about the change.
- 
-+The signaling and the WebRTC connections are closed on [`pause()`](./rx-replication-state.md#pause) and on `cancel()`. When `start()` is called after a pause, the device announces itself again and builds new connections to the other devices.
-+
- ### Polyfill for Node.js
- 
- WebRTC is native in browsers but requires a polyfill in Node.js. Use `createSimplePeerWrtc()` to wrap the polyfill for compatibility with `simple-peer`:
-```
-
-**File**: `docs-src/docs/rx-replication-state.md` (modified, +4/-0)
-```diff
-@@ -205,6 +205,10 @@ await myRxReplicationState.pause();
- await myRxReplicationState.start(); // restart
- ```
- 
-+Changes that happen on the server during the pause are not lost. The resync cycle that `start()` runs after a pause fetches them with the [checkpoint iteration](./replication.md#checkpoint-iteration).
-+
-+With `replicateRxCollection()` RxDB does not know which connection is behind your `pull.stream$`, so it cannot close it. You have to [close and open the connection of your own pull stream](./replication-http.md#close-the-pullstream-connection-on-pause) next to your `pause()` and `start()` calls.
-+
- 
- ## remove()
- 
-```
-
-**File**: `orga/before-next-major.md` (modified, +3/-3)
-```diff
-@@ -574,13 +574,13 @@ An implementation with tests is in the closed pull request [#9576](https://githu
- 
- ## CouchDB replication: long polling when `live` is not set
- 
--The CouchDB replication does not start the long polling of the changes feed when the `live` option is not set, although `live` defaults to `true`. Also `pause()` does not stop the long polling, and `start()` after `pause()` starts additional parallel long polling requests.
-+The CouchDB replication does not start the long polling of the changes feed when the `live` option is not set, although `live` defaults to `true`.
- 
- Todo:
--- Run the long polling when `live` is omitted, stop it on `pause()`, and run one loop per replication state.
-+- Run the long polling when `live` is omitted.
- - Breaking: replications that omit `live` start to send `_changes?feed=longpoll` requests.
- 
--An implementation with tests is in the closed pull request [#9542](https://github.com/pubkey/rxdb/pull/9542).
-+An implementation with tests is in the closed pull request [#9542](https://github.com/pubkey/rxdb/pull/9542). Its other part, to stop the long polling on `pause()` and to run one loop per replication state, is done in [#9842](https://github.com/pubkey/rxdb/pull/9842).
- 
- ## Replication: retry with `retryTime: 0` and a growing default retry time
- 
-```
-
-**File**: `orga/changelog/fix-replication-plugins-start-after-pause-duplicate-stream.json` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX the GraphQL, CouchDB, Google Drive, Microsoft OneDrive, Appwrite, Firestore, MongoDB, NATS, and Supabase replication now close their change stream on `pause()` and open a new one on `start()`. Before, the stream stayed open while the replication was paused. In all of them except GraphQL and Supabase, each `start()` after `pause()` also opened one more stream or long polling loop next to the open one. In the Supabase replication `start()` after `pause()` rejected",
-+    "links": [
-+        {
-+            "url": "https://github.com/pubkey/rxdb/pull/9842",
-+            "linkText": "#9842"
-+        }
-+    ],
-+    "priority": 5
-+}
-```
-
----
-
-### Incident Patch 3: `d8ab5eb2` (2026-11-25)
-**Commit Message**: FIX documents with a primary key like "constructor" or "__proto__" broke the replication and the schema migration (#9849)
-
-* fix: replicate and migrate documents whose primary key is the name of an Object.prototype member
-
-The replication protocol kept its per-document data in plain objects that
-are keyed by the document id. For an id like `constructor`, `toString`,
-`hasOwnProperty` or `valueOf`, a read of an id that was not written
-returned the inherited member of Object.prototype, so the upstream and
-downstream used a function as assumed master state and threw
-`Cannot read properties of undefined (reading 'isResolvedConflict')`.
-For the id `__proto__` the assignment set the prototype of the map and
-added no entry, so the document was skipped without an error.
-
-Because the schema migration runs on the replication protocol, it failed
-with DM4 for these ids and dropped a document with the id `__proto__`.
-
-These maps are now created without a prototype, so that they only
-contain the document ids that were written to them. The same is done in
-the push of the Firestore, Google Drive and Microsoft OneDrive
-replication, which used the same kind of map.
-
-Co-Authored-By: Claude Fable 5.2 <
-
-**File**: `orga/changelog/fix-document-id-object-prototype-names.json` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX documents whose primary key is the name of an `Object.prototype` member (`constructor`, `toString`, `hasOwnProperty`, `valueOf`, `__proto__`) are now replicated and migrated like any other document. Before, the replication never pushed or pulled such a document and emitted `TypeError: Cannot read properties of undefined (reading 'isResolvedConflict')` on `error$`, a schema migration failed with `DM4`, and a document with the primary key `__proto__` was skipped by the replication and lost in a schema migration without an error. The push of the Firestore, Google Drive, and Microsoft OneDrive replication had the same problem",
-+    "links": [
-+        {
-+            "url": "https://github.com/pubkey/rxdb/pull/9849",
-+            "linkText": "#9849"
-+        }
-+    ],
-+    "priority": 6
-+}
-```
-
-**File**: `src/plugins/replication-firestore/index.ts` (modified, +2/-2)
-```diff
-@@ -232,7 +232,7 @@ export function replicateFirestore<RxDocType>(
-                     rows = await asyncFilter(rows, (row) => pushFilter(row.newDocumentState));
-                 }
- 
--                const writeRowsById: ById<RxReplicationWriteToMasterRow<RxDocType>> = {};
-+                const writeRowsById: ById<RxReplicationWriteToMasterRow<RxDocType>> = Object.create(null);
-                 const docIds: string[] = rows.map(row => {
-                     const docId = (row.newDocumentState as any)[primaryPath];
-                     writeRowsById[docId] = row;
-@@ -278,7 +278,7 @@ export function replicateFirestore<RxDocType>(
- 
-                     const docsInDbResult = await getContentByIds<RxDocType>(docIds, getQuery);
- 
--                    const docsInDbById: ById<RxDocType> = {};
-+                    const docsInDbById: ById<RxDocType> = Object.create(null);
-                     docsInDbResult.forEach(row => {
-                         const docDataInDb = stripServerTimestampField(serverTimestampField, row.data());
-                         const docId = row.id;
-```
-
-**File**: `src/plugins/replication-google-drive/document-handling.ts` (modified, +1/-1)
-```diff
-@@ -119,7 +119,7 @@ export async function updateDocumentFiles<DocType>(
-     concurrency = 5
- ) {
-     const queue = docs.slice(0);
--    const results: Record<string, { id: string }> = {};
-+    const results: Record<string, { id: string }> = Object.create(null);
- 
-     async function worker() {
-         while (queue.length) {
-```
-
-**File**: `src/plugins/replication-google-drive/upstream.ts` (modified, +1/-1)
-```diff
-@@ -217,7 +217,7 @@ export async function processWalFile<RxDocType>(
-         init,
-         docIds as string[]
-     );
--    const fileMetaByDocId: Record<string, { fileId: string; etag: string }> = {};
-+    const fileMetaByDocId: Record<string, { fileId: string; etag: string }> = Object.create(null);
- 
-     /**
-      * The Google Drive v3 list API no longer supports "etag" as a field selector,
-```
-
-**File**: `src/plugins/replication-microsoft-onedrive/document-handling.ts` (modified, +1/-1)
-```diff
-@@ -132,7 +132,7 @@ export async function updateDocumentFiles<DocType>(
- ) {
-     const baseUrl = getDriveBaseUrl(oneDriveState);
-     const queue = docs.slice(0);
--    const results: Record<string, { id: string }> = {};
-+    const results: Record<string, { id: string }> = Object.create(null);
- 
-     async function worker() {
-         let doc = queue.shift();
-```
-
-**File**: `src/plugins/replication-microsoft-onedrive/upstream.ts` (modified, +1/-1)
-```diff
-@@ -220,7 +220,7 @@ export async function processWalFile<RxDocType>(
-         init,
-         docIds as string[]
-     );
--    const fileIdByDocId: Record<string, string> = {};
-+    const fileIdByDocId: Record<string, string> = Object.create(null);
- 
-     docFiles.files.forEach(file => {
-         const docId = docIdFromFileName(file.name) as any;
-```
-
-**File**: `src/replication-protocol/downstream.ts` (modified, +4/-4)
-```diff
-@@ -275,7 +275,7 @@ export async function startReplicationDownstream<RxDocType, CheckpointType = any
-         checkpoint?: CheckpointType;
-         docs: ById<WithDeleted<RxDocType>>;
-     } = {
--        docs: {}
-+        docs: Object.create(null)
-     };
- 
-     function persistFromMaster(
-@@ -300,7 +300,7 @@ export async function startReplicationDownstream<RxDocType, CheckpointType = any
-          */
-         persistenceQueue = persistenceQueue.then(() => {
-             const downDocsById: ById<WithDeletedAndAttachments<RxDocType>> = nonPersistedFromMaster.docs;
--            nonPersistedFromMaster.docs = {};
-+            nonPersistedFromMaster.docs = Object.create(null);
-             const useCheckpoint = nonPersistedFromMaster.checkpoint;
-             const docIds = Object.keys(downDocsById);
- 
-@@ -312,8 +312,8 @@ export async function startReplicationDownstream<RxDocType, CheckpointType = any
-             }
- 
-             const writeRowsToFork: BulkWriteRow<RxDocType>[] = [];
--            const writeRowsToForkById: ById<BulkWriteRow<RxDocType>> = {};
--            const writeRowsToMeta: BulkWriteRowById<RxStorageReplicationMeta<RxDocType, CheckpointType>> = {};
-+            const writeRowsToForkById: ById<BulkWriteRow<RxDocType>> = Object.create(null);
-+            const writeRowsToMeta: BulkWriteRowById<RxStorageReplicationMeta<RxDocType, CheckpointType>> = Object.create(null);
-             const useMetaWriteRows: BulkWriteRow<RxStorageReplicationMeta<RxDocType, CheckpointType>>[] = [];
- 
-             return Promise.all([
-```
-
-**File**: `src/replication-protocol/index.ts` (modified, +1/-1)
-```diff
-@@ -260,7 +260,7 @@ export function rxStorageInstanceToReplicationHandler<RxDocType, MasterCheckpoin
-         async masterWrite(
-             rows
-         ) {
--            const rowById: ById<RxReplicationWriteToMasterRow<RxDocType>> = {};
-+            const rowById: ById<RxReplicationWriteToMasterRow<RxDocType>> = Object.create(null);
-             rows.forEach(row => {
-                 const docId: string = (row.newDocumentState as any)[primaryPath];
-                 rowById[docId] = row;
+ `$regex` queries are not allowed to run at the server to prevent [ReDos Attacks](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9865** (2026-11-26): Update dependency bun to v1.4.5 (@renovate[bot])
-- **PR #9860** (2026-11-25): Docs: fix the RxServer examples that call startRxServer() (@pubkey)
-- **PR #9857** (2026-11-25): docs: add learning curve rules for writing docs pages to CLAUDE.md and AGENTS.md (@pubkey)
-- **PR #9856** (2026-11-25): FIX dev-mode stored a document although its primary key was rejected with DOC20 to DOC23 (@pubkey)
-- **PR #9855** (2026-11-26): Update dependency js-base64 to v3.9.7 (@renovate[bot])
-- **PR #9854** (closed): docs: add CLA DB foundation architecture, upstream, roadmap, and cont… (@AngelCLA)
+- **PR #9871** (2026-11-28): Update dependency @ionic/angular to v9.0.13 (@renovate[bot])
+- **PR #9870** (2026-11-28): Update babel monorepo to v8.1.3 (@renovate[bot])
+- **PR #9869** (2026-11-27): Docs: REST /patch route of the RxServer (@pubkey)
+- **PR #9868** (2026-11-28): Update dependency mongodb to v7.9.1 (@renovate[bot])
+- **PR #9867** (2026-11-28): Update dependency ionicons to v8.1.1 (@renovate[bot])
+- **PR #9866** (2026-11-27): Update dependency electron to v44.11.5 (@renovate[bot])
 
 ---
 
@@ -1629,35 +1035,47 @@ Co-Authored-By: Claude Fable 5.2 <
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Docs: fix code examples that call the API with options that do not exist
+## X. Docs: fix the changeValidator examples of the RxServer
 
 **RULE**:
-When implementing operations in `docs-src/docs/articles/alternatives/aws-amplify-datastore-alternative.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs-src/docs/rx-server.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4149efd`: Docs: fix code examples that call the API with options that do not exist. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dd2b1983`: Docs: fix the changeValidator examples of the RxServer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs-src/docs/articles/alternatives/aws-amplify-datastore-alternative.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs-src/docs/rx-server.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-replicationState.sent$.subscribe(doc => console.log('Pushed:', doc));
-replicationState.received$.subscribe(doc => console.log('Pulled:', doc));
-    replicationIdentifier: 'todos-appsync',
+In this example we restrict clients from doing inserts and only allow updates. An insert has no `assumedMasterState` property, so we return `false` to block the write when it is missing.
+    } else {
+        return false;
+    if(!change.assumedMasterState) {
+        // inserts have no assumedMasterState
+        return true;
+    return change.newDocumentState.priority ===
+        change.assumedMasterState.priority;
+The `changeValidator` has to return `true` to allow the write and `false` to block it. A write that is blocked is answered with `403 Forbidden`.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-replicationState.sent$.subscribe(docs => console.log('Pushed:', docs.length));
-replicationState.received$.subscribe(docs => console.log('Pulled:', docs.length));
-};
+In this example we restrict clients from doing inserts and only allow updates. For that we check if the change contains an `assumedMasterState` property and return false to block the write.
+        return false;
+    } else {
+    if(
+        change.newDocumentState.priority !==
+        change.assumedMasterState.priority
+    ){
+        throw new Error('priority is readonly');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4149efd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dd2b1983` are properly handled with clean fallback behavior.
 
 
 ## Consequences

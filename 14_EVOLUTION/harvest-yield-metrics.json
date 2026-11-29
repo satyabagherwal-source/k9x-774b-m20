@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T00:19:32.410Z",
-  "total_cycles_completed": 13462,
-  "total_learnings_persisted": 13462,
-  "total_rules_promoted": 12111,
+  "last_updated": "2026-11-29T00:28:20.505Z",
+  "total_cycles_completed": 13464,
+  "total_learnings_persisted": 13464,
+  "total_rules_promoted": 12112,
   "history": [
-    {
-      "timestamp": "2026-11-28T04:48:17.860Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T04:57:34.008Z",
-      "repository": "thinkingmachines/Inkling-2-Mini",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T04:57:41.287Z",
       "repository": "0xCUB3/wBlock",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T00:19:32.410Z",
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T00:28:14.281Z",
+      "repository": "ccore/Qwen3.5-4B-3D-Coder",
+      "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T00:28:20.505Z",
+      "repository": "pubkey/rxdb",
+      "learningId": "learn-github-pubkey-rxdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T00:19:38.038Z",
+  "last_updated": "2026-11-29T00:28:30.613Z",
   "total_records": 2940,
   "domains": {
     "A": {
@@ -11530,8 +11530,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "a86a4ad0a678854da99079948bd73429f9795b95cc38dc9540832799292e9d81",
-      "created_at": "2026-11-26T18:05:46.165Z"
+      "content_hash": "f7635efabd246a8175cd535348e4dc896d28957a65fd2b946e6449a4af94a01d",
+      "created_at": "2026-11-29T00:28:20.970Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -11641,8 +11641,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "c4a39bebf134d913d6f6fbff49195f7c7b1b95700a6fc314df899c3e65ea84b0",
-      "created_at": "2026-11-26T18:06:00.029Z"
+      "content_hash": "5f59435a522b302ab9a531aa44f381e3aeffda4a50b4a61a32646b268fcedd52",
+      "created_at": "2026-11-29T00:28:29.338Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -15731,8 +15731,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "5ae2d3ea8e23ba47cf82b2b02f0a7c758bb6f00a3bf046370bf8e7da6b012ff9",
-      "created_at": "2026-11-28T23:01:27.648Z"
+      "content_hash": "68045c159fd6c1a366ed9452d34c0326165fa75d882ac9df7dd9eb9d3d8c70c9",
+      "created_at": "2026-11-29T00:28:30.613Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -29527,8 +29527,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4b-3d.md",
       "repository": "ccore/Qwen3.5-4B-3D-Coder",
-      "content_hash": "e1af285e530772bd8157b9f573565d74466b05fa4e95fc80ee650bbe885fde98",
-      "created_at": "2026-11-25T10:45:29.024Z"
+      "content_hash": "c6635bde291d510b7f1f4871e60199a37569dc655b203325f7664474a078004c",
+      "created_at": "2026-11-29T00:28:14.519Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva",
@@ -29536,8 +29536,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-learnings-research-knowledge-intelligence-hf-ccore-.md",
       "repository": "hf-ccore-qwen3.5-4b-3d-coder-learnings",
-      "content_hash": "7420fc1599d200a3ed9a7c7219b132ffb7eac62dc8b3082cde652ce5429973cf",
-      "created_at": "2026-11-25T10:45:41.412Z"
+      "content_hash": "38729638366a31599de7df35cd65a17d050ab5714dd4b6e26ddcad6e556d538c",
+      "created_at": "2026-11-29T00:28:26.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants",

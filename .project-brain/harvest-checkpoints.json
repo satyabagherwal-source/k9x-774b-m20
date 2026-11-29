@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T00:19:32.413Z",
+  "last_updated": "2026-11-29T00:28:20.508Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4326,14 +4326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pubkey-rxdb",
-      "content_hash": "be42e996f7d243edecaef16bc240d4357653186b2d50350fa84d7b83e809846b",
-      "verified_at": "2026-11-26T18:05:45.679Z",
+      "content_hash": "1b7ea5f103deb52455208a11ade56792928d539eb6700873169213be3445e3f3",
+      "verified_at": "2026-11-29T00:28:20.507Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T18:05:45.679Z"
+      "last_updated": "2026-11-29T00:28:20.507Z"
     },
     "karmada-io/karmada": {
       "repository": "karmada-io/karmada",
@@ -16971,14 +16971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-      "content_hash": "365a1731df476133cc3a7041482654c792d4e90960410abf611cefa27f8f61b9",
-      "verified_at": "2026-11-25T10:45:28.818Z",
+      "content_hash": "82ca1143e6879a793d08b3a2ec6472a14a35d44e9821558103c5531dcfff665d",
+      "verified_at": "2026-11-29T00:28:14.283Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T10:45:28.818Z"
+      "last_updated": "2026-11-29T00:28:14.283Z"
     },
     "AgileRL/AgileRL": {
       "repository": "AgileRL/AgileRL",

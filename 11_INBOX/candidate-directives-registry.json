@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T00:19:37.825Z",
+  "last_updated": "2026-11-29T00:28:30.395Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,14 +54516,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-LAXT",
+      "id": "CD-P92Z",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-LAXT-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-P92Z-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-28",
+      "date_staged": "2026-11-29",
       "domain_letter": "H"
     },
     {
@@ -78383,6 +78383,37 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1C39BC-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-P1N0",
+      "directive_title": "fix the changeValidator examples of the RxServer",
+      "source_repo": "pubkey/rxdb",
+      "source_commit": "1ca6d32f",
+      "staged_file": "11_INBOX/candidate-directives/CD-P1N0-fix-the-changevalidator-examples-of-the-rxserver.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-P83C",
+      "directive_title": "Docs: fix the changeValidator examples of the RxServer",
+      "source_repo": "pubkey-rxdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P83C-docs-fix-the-changevalidator-examples-of-the-rxserver.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-8B24D7",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8B24D7-bump-version-number.md",
       "staged_date": "2026-11-29"
     }
   ]

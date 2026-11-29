@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T00:19:38.247Z",
+  "last_updated": "2026-11-29T00:28:30.823Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27360,
+  "total_items": 27363,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216825,8 +216825,8 @@
       "slug": "pubkey-rxdb",
       "platform": "github",
       "source_url": "https://github.com/pubkey/rxdb",
-      "source_version": "20180caa",
-      "content_hash": "be42e996f7d243edecaef16bc240d4357653186b2d50350fa84d7b83e809846b",
+      "source_version": "1ca6d32f",
+      "content_hash": "1b7ea5f103deb52455208a11ade56792928d539eb6700873169213be3445e3f3",
       "dossier_path": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "promoted_rules": [
@@ -216859,6 +216859,11 @@
           "number": 10746,
           "title": "fix code examples that call the API with options that do not exist",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11180,
+          "title": "fix the changeValidator examples of the RxServer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216866,7 +216871,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T18:05:45.311Z",
+      "verified_at": "2026-11-29T00:28:20.234Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216908,10 +216913,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "repository": "pubkey/rxdb",
-      "source_version": "20180caa",
-      "content_hash": "a86a4ad0a678854da99079948bd73429f9795b95cc38dc9540832799292e9d81",
+      "source_version": "1ca6d32f",
+      "content_hash": "f7635efabd246a8175cd535348e4dc896d28957a65fd2b946e6449a4af94a01d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T18:05:46.165Z"
+      "persisted_at": "2026-11-29T00:28:20.970Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb",
@@ -216920,10 +216925,10 @@
       "relative_path": "12_DECISIONS/ADR-pubkey-rxdb-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "20180caa",
-      "content_hash": "42007365596c2d11efa0fd079656aa04bce7a1e408f4daa90c5d0dfd1a79209f",
+      "source_version": "1ca6d32f",
+      "content_hash": "60b55c1d3859710917ae8ee92cbe257340aa83274d96576c201d2b970d4e3fa5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T18:05:46.393Z"
+      "persisted_at": "2026-11-29T00:28:21.169Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb",
@@ -216932,10 +216937,10 @@
       "relative_path": "08_VERIFICATION/pubkey-rxdb-verification-protocol-empirical-defect-shield-for-pubkey-rxdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "20180caa",
-      "content_hash": "df652e627e0ecc876be132dea5572b34fd9690051e71cb762b5fc2c8732b3219",
+      "source_version": "1ca6d32f",
+      "content_hash": "b17ed33b46e6ebf51a8cbaa65d18b877617377af3162e12e0f96d39c2bf05f34",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T18:05:46.630Z"
+      "persisted_at": "2026-11-29T00:28:21.354Z"
     },
     "learn-github-k3s-io-k3s": {
       "learning_id": "learn-github-k3s-io-k3s",
@@ -217082,9 +217087,9 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4a39bebf134d913d6f6fbff49195f7c7b1b95700a6fc314df899c3e65ea84b0",
+      "content_hash": "5f59435a522b302ab9a531aa44f381e3aeffda4a50b4a61a32646b268fcedd52",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T18:06:00.029Z"
+      "persisted_at": "2026-11-29T00:28:29.338Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings",
@@ -217094,9 +217099,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b69128aaa2caa673d763384531d7eaf20b4574754db67830ea9a9725e7185b4",
+      "content_hash": "bad48b8406581ed7223ea39f392205cad7a420c7bf23c8e12664753a0536d014",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T18:06:00.287Z"
+      "persisted_at": "2026-11-29T00:28:29.545Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings",
@@ -217106,9 +217111,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ac65ead61cbc24699cd00ca1b52de24a4aa6d99c6840fd0351c25dd1defeb7f",
+      "content_hash": "4eeb397246e67f38f2c064ac382985f4d2be1ddd1760c0095006ebc4b7563cae",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T18:06:00.481Z"
+      "persisted_at": "2026-11-29T00:28:29.730Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -230671,9 +230676,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ae2d3ea8e23ba47cf82b2b02f0a7c758bb6f00a3bf046370bf8e7da6b012ff9",
+      "content_hash": "68045c159fd6c1a366ed9452d34c0326165fa75d882ac9df7dd9eb9d3d8c70c9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T23:01:27.648Z"
+      "persisted_at": "2026-11-29T00:28:30.613Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230683,9 +230688,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d7d3e5e82448d70789c2b9a3638c54434d04ab17b34499855047d607571cbe2",
+      "content_hash": "e5079ffda4b4eace8875823981cbc51592546d60c3edb8e39e23b0c9395f5ad4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:01:27.923Z"
+      "persisted_at": "2026-11-29T00:28:30.823Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -285279,7 +285284,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-3d-coder",
-      "content_hash": "365a1731df476133cc3a7041482654c792d4e90960410abf611cefa27f8f61b9",
+      "content_hash": "82ca1143e6879a793d08b3a2ec6472a14a35d44e9821558103c5531dcfff665d",
       "dossier_path": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md",
       "promoted_rules": [],
@@ -285288,7 +285293,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T10:45:28.578Z",
+      "verified_at": "2026-11-29T00:28:13.985Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285305,9 +285310,9 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-3D-Coder Core Invariants",
       "repository": "ccore/Qwen3.5-4B-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-3d-coder",
-      "content_hash": "e1af285e530772bd8157b9f573565d74466b05fa4e95fc80ee650bbe885fde98",
+      "content_hash": "c6635bde291d510b7f1f4871e60199a37569dc655b203325f7664474a078004c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T10:45:29.024Z"
+      "persisted_at": "2026-11-29T00:28:14.519Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva",
@@ -285317,9 +285322,9 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-3d-coder-learnings Core Invariants",
       "repository": "hf-ccore-qwen3.5-4b-3d-coder-learnings",
       "source_version": "HEAD",
-      "content_hash": "7420fc1599d200a3ed9a7c7219b132ffb7eac62dc8b3082cde652ce5429973cf",
+      "content_hash": "38729638366a31599de7df35cd65a17d050ab5714dd4b6e26ddcad6e556d538c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T10:45:41.412Z"
+      "persisted_at": "2026-11-29T00:28:26.440Z"
     },
     "learn-huggingface-liquidai-lfm3-1-7b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b",
@@ -351618,13 +351623,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LAXT-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P92Z-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8da80a5b4cd59f2c321d79536f0a601b832ec226bf9fa55ed046ee0eeaed4414",
+      "content_hash": "94f1c523c70c3e2e831a0da3d69452c699c2e28e3eefe08606801080ed50879a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T23:01:27.329Z"
+      "persisted_at": "2026-11-29T00:28:30.395Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -376356,6 +376361,44 @@
       "content_hash": "e1c0f883fd6e7c7d2400e9826b3ef5613d20a3f3f28ecf754d3f8cbab0a2bc25",
       "domain_letter": "D",
       "persisted_at": "2026-11-29T00:19:36.861Z"
+    },
+    "rule-11180": {
+      "learning_id": "rule-11180",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11180,
+      "title": "fix the changeValidator examples of the RxServer",
+      "source_url": "https://github.com/pubkey/rxdb",
+      "source_version": "1ca6d32f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T00:28:20.234Z"
+    },
+    "candidate_directive-fix-the-changevalidator-examples-of-the-rxserver": {
+      "item_id": "candidate_directive-fix-the-changevalidator-examples-of-the-rxserver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P1N0-fix-the-changevalidator-examples-of-the-rxserver.md",
+      "title": "fix the changeValidator examples of the RxServer",
+      "repository": "pubkey/rxdb",
+      "source_version": "1ca6d32f",
+      "content_hash": "02e2503e80e3f0bc32c871744b1255678abad93c054159ba3e8b6da71a9fb146",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T00:28:20.749Z"
+    },
+    "candidate_directive-docs-fix-the-changevalidator-examples-of-the-rxserver": {
+      "item_id": "candidate_directive-docs-fix-the-changevalidator-examples-of-the-rxserver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P83C-docs-fix-the-changevalidator-examples-of-the-rxserver.md",
+      "title": "Docs: fix the changeValidator examples of the RxServer",
+      "repository": "pubkey-rxdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b0b63952c72f3c6dce6cc6a06365ab491f11156eb1ad7311af8bdbb37f14f5df",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T00:28:29.113Z"
     }
   },
   "ai-builder-brain": {
