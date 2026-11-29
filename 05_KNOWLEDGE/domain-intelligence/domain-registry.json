@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T21:07:47.918Z",
+  "last_updated": "2026-11-29T21:16:45.097Z",
   "total_records": 2969,
   "domains": {
     "A": {
@@ -10335,8 +10335,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "65e78a8886cf2935cf9b52a3dd24798c50f16dc06c2407d63ce245dee9c12694",
-      "created_at": "2026-11-29T16:07:15.879Z"
+      "content_hash": "338799a718a80b459a66fd0f6ec56b61ee48bd1cdd597a30d8e57ddc6b0e7bc6",
+      "created_at": "2026-11-29T21:16:39.886Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10413,8 +10413,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "4ccd21274d59ad5bd7250f0549b46ea856d895db8ed81d5b05fff93497031803",
-      "created_at": "2026-11-29T07:09:12.741Z"
+      "content_hash": "5aba1708d4c27a9f5d2fe3b7a816518c05a9c859436a3b5e93211682b16df5e6",
+      "created_at": "2026-11-29T21:16:45.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -30973,8 +30973,8 @@
       "title": "Architecture Intelligence: arkivanov/Decompose Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arkivanov-decompose-architecture-intelligence-arkivanov-decompose-core-invariant.md",
       "repository": "arkivanov/Decompose",
-      "content_hash": "5f422fba752ba7791684467ee8586be81562e3cdaf526d95f8c9cb4b2d323b4b",
-      "created_at": "2026-11-27T09:32:52.005Z"
+      "content_hash": "b1119f43c73256fc95096a059a68b86b460539841418452d6b752ae48e98c445",
+      "created_at": "2026-11-29T21:16:33.966Z"
     },
     "domain_intelligence-technical-construction-intelligence-asciinema-asciinema-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-asciinema-asciinema-learnings-core-invariant",
@@ -31033,8 +31033,8 @@
       "title": "Architecture Intelligence: arkivanov-decompose-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arkivanov-decompose-learnings-architecture-intelligence-arkivanov-decompose-lear.md",
       "repository": "arkivanov-decompose-learnings",
-      "content_hash": "e4d73173dfe543b25936983e4f3154bd9d89473ea36c8c4b6cf721abfb47a276",
-      "created_at": "2026-11-27T09:35:11.729Z"
+      "content_hash": "204c2037185b215e7c08d03eadaaf4265b5eb6c976ecc9ef472075093e651858",
+      "created_at": "2026-11-29T21:16:44.146Z"
     },
     "DOM-H-75FCE7B9": {
       "record_id": "DOM-H-75FCE7B9",
@@ -31093,8 +31093,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-research-knowledge-intelligence-tencent-hy4-flash-core-inva.md",
       "repository": "tencent/Hy4-flash",
-      "content_hash": "2abc342adf11d762266df2573857ad3fd47e15547a2a700a3628b6dcaffd3378",
-      "created_at": "2026-11-26T08:22:15.159Z"
+      "content_hash": "3e1caaae135cb2e0be98acb0d7ef79d0602fe48f8f4809ec37af0a81251998e7",
+      "created_at": "2026-11-29T21:16:28.024Z"
     },
     "DOM-D-C631C795": {
       "record_id": "DOM-D-C631C795",
@@ -31144,8 +31144,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-learnings-research-knowledge-intelligence-hf-tencent-hy4-fl.md",
       "repository": "hf-tencent-hy4-flash-learnings",
-      "content_hash": "8833c4c91f56dd9e3a4fe7e822c38ca9ea1536471dfc15ecf34bc90fa502848a",
-      "created_at": "2026-11-26T08:26:41.347Z"
+      "content_hash": "525a35198424b668c99dc9f1b69c4931d7bdb8b1abb1ae3b038428e59e42f791",
+      "created_at": "2026-11-29T21:16:43.281Z"
     },
     "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants",

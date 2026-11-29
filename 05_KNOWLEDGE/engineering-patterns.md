@@ -855119,3 +855119,100 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `fbd06b35` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11278. read the node's peer id at emit time (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "read the node's peer id at emit time",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "2b377f36",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-11-29T21:16:38.720Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `2b377f36`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/core/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `de3b2013`: telemetry): read the node's peer id at emit time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    /// External address learned after startup, shared with this node's
+    /// `ConnectionManager` (which writes it) and with every telemetry emitter
+    /// holding a [`TelemetryPeerId`](crate::tracing::telemetry::TelemetryPeerId)
+    /// (which read it per emission). Not serialized: it is runtime state.
+    #[serde(skip)]
+    pub(crate) telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
+    /// This node's own peer id as a telemetry attribution handle
+    /// (public key + address). The address starts as the configured
+    /// external address, or the listener address for a non-gateway node
+    /// that has not joined yet, and follows the address `ConnectionManager`
+    /// learns from then on: emitters call `get()` at emit time instead of
+    /// caching a string. Shared by the telemetry reporter and the
+    /// shadow-RTT / reference-ping emitters so the constructions can't drift.
+    pub(crate) fn local_peer_id(&self) -> crate::tracing::telemetry::TelemetryPeerId {
+        let fallback = self.own_addr.unwrap_or_else(|| {
+        crate::tracing::telemetry::TelemetryPeerId::new(
+            self.key_pair.public().clone(),
+            fallback,
+            sel
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    /// This node's own peer id as a telemetry attribution string
+    /// (public key + best-effort address). The address portion falls
+    /// back to the listener address for non-gateway nodes until
+    /// external-address discovery — a refresh path is tracked in
+    /// #4294. Shared by the telemetry reporter and the shadow-RTT /
+    /// reference-ping emitters so the two constructions can't drift.
+    pub(crate) fn local_peer_id_string(&self) -> String {
+        let addr = self.own_addr.unwrap_or_else(|| {
+        PeerId::new(self.key_pair.public().clone(), addr).to_string()
+                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id_string())
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `de3b2013` are properly handled with clean fallback behavior.

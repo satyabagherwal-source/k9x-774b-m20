@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T21:07:34.650Z",
+  "last_updated": "2026-11-29T21:16:39.393Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "4555324ba3b7234f76728c64c056ab1e60221fc882995fc2e0d6d02d381f60fd",
-      "verified_at": "2026-11-29T16:07:15.396Z",
+      "content_hash": "5b693ff4c8adf29b0b30f93f22719a78e5d04d27d60e1d6585a69d44b2994fd9",
+      "verified_at": "2026-11-29T21:16:39.392Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T16:07:15.396Z"
+      "last_updated": "2026-11-29T21:16:39.392Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -11061,14 +11061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arkivanov-decompose",
-      "content_hash": "0eff7d989b0009bbafb23f659407cf5cbff581bfc4396ea3d36472ce0d73c227",
-      "verified_at": "2026-11-27T09:32:51.428Z",
+      "content_hash": "1ee35b23e2f8d7786db01b41645fe903ea6cf8f310416299daf6ba5a3068605c",
+      "verified_at": "2026-11-29T21:16:33.491Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T09:32:51.428Z"
+      "last_updated": "2026-11-29T21:16:33.491Z"
     },
     "langchain4j/langchain4j": {
       "repository": "langchain4j/langchain4j",
@@ -19371,14 +19371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy4-flash",
-      "content_hash": "4eef8ac1cd302be31cb22c0a1bbfae6dec4b0a38e49161ac57bfb4e812dc9a63",
-      "verified_at": "2026-11-26T08:22:14.923Z",
+      "content_hash": "b51fa00e91144fefa1babedd1370bd97b692c7caff13a11543bd753a5168e1ba",
+      "verified_at": "2026-11-29T21:16:27.779Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T08:22:14.923Z"
+      "last_updated": "2026-11-29T21:16:27.779Z"
     },
     "eclipse-theia/theia": {
       "repository": "eclipse-theia/theia",

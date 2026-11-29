@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T21:07:34.646Z",
-  "total_cycles_completed": 13661,
-  "total_learnings_persisted": 13661,
-  "total_rules_promoted": 12216,
+  "last_updated": "2026-11-29T21:16:39.389Z",
+  "total_cycles_completed": 13664,
+  "total_learnings_persisted": 13664,
+  "total_rules_promoted": 12218,
   "history": [
-    {
-      "timestamp": "2026-11-29T00:19:32.410Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T00:28:14.281Z",
-      "repository": "ccore/Qwen3.5-4B-3D-Coder",
-      "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T00:28:20.505Z",
-      "repository": "pubkey/rxdb",
-      "learningId": "learn-github-pubkey-rxdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T00:38:05.471Z",
       "repository": "LiquidAI/LFM3-1.7B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-29T21:07:34.646Z",
       "repository": "lapce/lapce",
       "learningId": "learn-github-lapce-lapce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T21:16:27.777Z",
+      "repository": "tencent/Hy4-flash",
+      "learningId": "learn-huggingface-tencent-hy4-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T21:16:33.488Z",
+      "repository": "arkivanov/Decompose",
+      "learningId": "learn-github-arkivanov-decompose",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T21:16:39.389Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

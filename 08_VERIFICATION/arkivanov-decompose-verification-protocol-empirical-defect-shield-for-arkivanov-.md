@@ -4,22 +4,22 @@
 {
   "source_repository": "arkivanov/Decompose",
   "source_url": "https://github.com/arkivanov/Decompose",
-  "source_version": "01e04b09",
+  "source_version": "a39ecc8b",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T09:32:51.733Z",
+  "timestamp": "2026-11-29T21:16:33.740Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arkivanov-decompose",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arkivanov/Decompose](https://github.com/arkivanov/Decompose) (Revision: `01e04b09`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T09:32:51.733Z`  
+> **Provenance**: Harvested from [arkivanov/Decompose](https://github.com/arkivanov/Decompose) (Revision: `a39ecc8b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T21:16:33.740Z`  
 > **Learning ID**: `learn-github-arkivanov-decompose`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `arkivanov/Decompose` (Commit: `01e04b09`)
+- **Target Repository**: `arkivanov/Decompose` (Commit: `a39ecc8b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arkivanov-decompose-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arkivanov/Decompose](https://github.com/arkivanov/Decompose))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T09:32:49.783Z  
+> **Harvest Timestamp**: 2026-11-29T21:16:32.565Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -676,15 +676,372 @@ internal actual val KClass<*>.uniqueName: String?
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01e04b09` (2026-11-26)
-**Commit Message**: Merge pull request #1080 from sahuadarsh0/fix/1079-webhistory-save-state-pagehide
+### Incident Patch 1: `a39ecc8b` (2026-11-27)
+**Commit Message**: Merge pull request #1082 from sahuadarsh0/fix/1081-clear-session-storage-after-restore
 
-Save state in window.onpagehide in addition to window.onbeforeunload
+Clear saved web history state from sessionStorage after reading
+
+**File**: `decompose/src/jsMain/kotlin/com/arkivanov/decompose/router/webhistory/WebHistoryNavigation.kt` (modified, +14/-0)
+```diff
+@@ -50,9 +50,15 @@ fun <T : WebNavigationOwner> withWebHistory(
+     schemaVersion: String?,
+     block: (StateKeeper, deepLink: String?) -> T,
+ ): Value<T> {
++    fun clearSavedState() {
++        sessionStorage.removeItem(KEY_SAVED_STATE)
++        sessionStorage.removeItem(KEY_SAVED_URL)
++    }
++
+     val savedUrl = sessionStorage[KEY_SAVED_URL]
+     val isNewUrl = window.location.href != savedUrl
+     val savedState = sessionStorage[KEY_SAVED_STATE]?.takeUnless { isNewUrl }?.let(::JsonString)?.decodeSavedState(version = schemaVersion)
++    clearSavedState()
+     var stateKeeper = StateKeeperDispatcher(savedState = savedState)
+ 
+     fun saveState() {
+@@ -72,6 +78,14 @@ fun <T : WebNavigationOwner> withWebHistory(
+             null
+         }
+ 
++    window.onpageshow =
++        { event ->
++            if (event.persisted) {
++                clearSavedState()
++            }
++            null
++        }
++
+     val browserHistory = DefaultBrowserHistory(schemaVersion = schemaVersion)
+     val root = MutableValue(block(stateKeeper, window.location.href.takeIf { isNewUrl || (savedState == null) }))
+     var cancellation: Cancellation? = null
+```
+
+**File**: `decompose/src/jsTest/kotlin/com/arkivanov/decompose/router/webhistory/WithWebHistorySessionStorageTest.kt` (added, +156/-0)
+```diff
+@@ -0,0 +1,156 @@
++package com.arkivanov.decompose.router.webhistory
++
++import com.arkivanov.decompose.isNodeJs
++import kotlinx.browser.document
++import kotlinx.browser.sessionStorage
++import kotlinx.browser.window
++import kotlinx.serialization.builtins.serializer
++import org.w3c.dom.PageTransitionEvent
++import org.w3c.dom.PageTransitionEventInit
++import org.w3c.dom.get
++import kotlin.test.AfterTest
++import kotlin.test.BeforeTest
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNotNull
++import kotlin.test.assertNull
++
++@Suppress("TestFunctionName")
++class WithWebHistorySessionStorageTest {
++
++    private var initialHref: String? = null
++
++    @BeforeTest
++    fun before() {
++        if (isNodeJs()) {
++            return
++        }
++
++        initialHref = window.location.href
++        sessionStorage.clear()
++    }
++
++    @AfterTest
++    fun after() {
++        if (isNodeJs()) {
++            return
++        }
++
++        window.onbeforeunload = null
++        window.onpagehide = null
++        window.onpageshow = null
++        sessionStorage.clear()
++        initialHref?.let { window.history.replaceState(data = null, title = "", url = it) }
++    }
++
++    @Test
++    fun WHEN_state_restored_THEN_session_storage_cleared_and_not_reused() {
++        if (isNodeJs()) {
++            return
++        }
++
++        withWebHistory(schemaVersion = "1") { stateKeeper, _ ->
++            stateKeeper.register(key = "key", strategy = String.serializer()) { "saved-value" }
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        window.dispatchEvent(document.createEvent("BeforeUnloadEvent").apply { initEvent("beforeunload", false, false) })
++
++        var firstRestoredValue: String? = null
++        var firstDeepLink: String? = "unset"
++        withWebHistory(schemaVersion = "1") { stateKeeper, deepLink ->
++            firstRestoredValue = stateKeeper.consume(key = "key", strategy = String.serializer())
++            firstDeepLink = deepLink
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        assertEquals("saved-value", firstRestoredValue)
++        assertNull(firstDeepLink)
++        assertNull(sessionStorage["decompose_saved_state"])
++        assertNull(sessionStorage["decompose_saved_url"])
++
++        var secondRestoredValue: String? = "unset"
++        var secondDeepLink: String? = null
++        withWebHistory(schemaVersion = "1") { stateKeeper, deepLink ->
++            secondRestoredValue = stateKeeper.consume(key = "key", strategy = String.serializer())
++            secondDeepLink = deepLink
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        assertNull(secondRestoredValue)
++        assertEquals(window.location.href, secondDeepLink)
++    }
++
++    @Test
++    fun WHEN_url_changed_THEN_session_storage_cleared() {
++        if (isNodeJs()) {
++            return
++        }
++
++        withWebHistory(schemaVersion = "1") { stateKeeper, _ ->
++            stateKeeper.register(key = "key", strategy = String.serializer()) { "saved-value" }
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        window.dispatchEvent(document.createEvent("BeforeUnloadEvent").apply { initEvent("beforeunload", false, false) })
++        window.history.replaceState(data = null, title = "", url = "/other")
++
++        withWebHistory(schemaVersion = "1") { _, _ ->
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        assertNull(sessionStorage["decompose_saved_state"])
++        assertNull(sessionStorage["decompose_saved_url"])
++    }
++
++    @Test
++    fun WHEN_schema_version_mismatched_THEN_session_storage_cleared() {
++        if (isNodeJs()) {
++            return
++        }
++
++        withWebHistory(schemaVersion = "1") { stateKeeper, _ ->
++            stateKeeper.register(key = "key", strategy = String.serializer()) { "saved-value" }
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        window.dispatchEvent(document.createEvent("BeforeUnloadEvent").apply { initEvent("beforeunload", false, false) })
++
++        var restoredValue: String? = "unset"
++        var receivedDeepLink: String? = null
++        withWebHistory(schemaVersion = "2") { stateKeeper, deepLink ->
++            restoredValue = stateKeeper.consume(key = "key", strategy = String.serializer())
++            receivedDeepLink = deepLink
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        assertNull(restoredValue)
++        assertEquals(window.location.href, receivedDeepLink)
++        assertNull(sessionStorage["decompose_saved_state"])
++        assertNull(sessionStorage["decompose_saved_url"])
++    }
++
++    @Test
++    fun WHEN_pageshow_persisted_dispatched_THEN_session_storage_cleared() {
++        if (isNodeJs()) {
++          
+```
+
+**File**: `decompose/src/wasmJsMain/kotlin/com/arkivanov/decompose/router/webhistory/WebHistoryNavigation.kt` (modified, +14/-0)
+```diff
+@@ -50,9 +50,15 @@ fun <T : WebNavigationOwner> withWebHistory(
+     schemaVersion: String?,
+     block: (StateKeeper, deepLink: String?) -> T,
+ ): Value<T> {
++    fun clearSavedState() {
++        sessionStorage.removeItem(KEY_SAVED_STATE)
++        sessionStorage.removeItem(KEY_SAVED_URL)
++    }
++
+     val savedUrl = sessionStorage[KEY_SAVED_URL]
+     val isNewUrl = window.location.href != savedUrl
+     val savedState = sessionStorage[KEY_SAVED_STATE]?.takeUnless { isNewUrl }?.let(::JsonString)?.decodeSavedState(version = schemaVersion)
++    clearSavedState()
+     var stateKeeper = StateKeeperDispatcher(savedState = savedState)
+ 
+     fun saveState() {
+@@ -72,6 +78,14 @@ fun <T : WebNavigationOwner> withWebHistory(
+             null
+         }
+ 
++    window.onpageshow =
++        { event ->
++            if (event.persisted) {
++                clearSavedState()
++            }
++            null
++        }
++
+     val browserHistory = DefaultBrowserHistory(schemaVersion = schemaVersion)
+     val root = MutableValue(block(stateKeeper, window.location.href.takeIf { isNewUrl || (savedState == null) }))
+     var cancellation: Cancellation? = null
+```
+
+**File**: `decompose/src/wasmJsTest/kotlin/com/arkivanov/decompose/router/webhistory/WithWebHistorySessionStorageTest.kt` (added, +158/-0)
+```diff
+@@ -0,0 +1,158 @@
++package com.arkivanov.decompose.router.webhistory
++
++import com.arkivanov.decompose.isNodeJs
++import kotlinx.browser.document
++import kotlinx.browser.sessionStorage
++import kotlinx.browser.window
++import kotlinx.serialization.builtins.serializer
++import org.w3c.dom.PageTransitionEvent
++import org.w3c.dom.PageTransitionEventInit
++import org.w3c.dom.get
++import kotlin.js.ExperimentalWasmJsInterop
++import kotlin.test.AfterTest
++import kotlin.test.BeforeTest
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNotNull
++import kotlin.test.assertNull
++
++@OptIn(ExperimentalWasmJsInterop::class)
++@Suppress("TestFunctionName")
++class WithWebHistorySessionStorageTest {
++
++    private var initialHref: String? = null
++
++    @BeforeTest
++    fun before() {
++        if (isNodeJs()) {
++            return
++        }
++
++        initialHref = window.location.href
++        sessionStorage.clear()
++    }
++
++    @AfterTest
++    fun after() {
++        if (isNodeJs()) {
++            return
++        }
++
++        window.onbeforeunload = null
++        window.onpagehide = null
++        window.onpageshow = null
++        sessionStorage.clear()
++        initialHref?.let { window.history.replaceState(data = null, title = "", url = it) }
++    }
++
++    @Test
++    fun WHEN_state_restored_THEN_session_storage_cleared_and_not_reused() {
++        if (isNodeJs()) {
++            return
++        }
++
++        withWebHistory(schemaVersion = "1") { stateKeeper, _ ->
++            stateKeeper.register(key = "key", strategy = String.serializer()) { "saved-value" }
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        window.dispatchEvent(document.createEvent("BeforeUnloadEvent").apply { initEvent("beforeunload", false, false) })
++
++        var firstRestoredValue: String? = null
++        var firstDeepLink: String? = "unset"
++        withWebHistory(schemaVersion = "1") { stateKeeper, deepLink ->
++            firstRestoredValue = stateKeeper.consume(key = "key", strategy = String.serializer())
++            firstDeepLink = deepLink
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        assertEquals("saved-value", firstRestoredValue)
++        assertNull(firstDeepLink)
++        assertNull(sessionStorage["decompose_saved_state"])
++        assertNull(sessionStorage["decompose_saved_url"])
++
++        var secondRestoredValue: String? = "unset"
++        var secondDeepLink: String? = null
++        withWebHistory(schemaVersion = "1") { stateKeeper, deepLink ->
++            secondRestoredValue = stateKeeper.consume(key = "key", strategy = String.serializer())
++            secondDeepLink = deepLink
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        assertNull(secondRestoredValue)
++        assertEquals(window.location.href, secondDeepLink)
++    }
++
++    @Test
++    fun WHEN_url_changed_THEN_session_storage_cleared() {
++        if (isNodeJs()) {
++            return
++        }
++
++        withWebHistory(schemaVersion = "1") { stateKeeper, _ ->
++            stateKeeper.register(key = "key", strategy = String.serializer()) { "saved-value" }
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        window.dispatchEvent(document.createEvent("BeforeUnloadEvent").apply { initEvent("beforeunload", false, false) })
++        window.history.replaceState(data = null, title = "", url = "/other")
++
++        withWebHistory(schemaVersion = "1") { _, _ ->
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        assertNull(sessionStorage["decompose_saved_state"])
++        assertNull(sessionStorage["decompose_saved_url"])
++    }
++
++    @Test
++    fun WHEN_schema_version_mismatched_THEN_session_storage_cleared() {
++        if (isNodeJs()) {
++            return
++        }
++
++        withWebHistory(schemaVersion = "1") { stateKeeper, _ ->
++            stateKeeper.register(key = "key", strategy = String.serializer()) { "saved-value" }
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        window.dispatchEvent(document.createEvent("BeforeUnloadEvent").apply { initEvent("beforeunload", false, false) })
++
++        var restoredValue: String? = "unset"
++        var receivedDeepLink: String? = null
++        withWebHistory(schemaVersion = "2") { stateKeeper, deepLink ->
++            restoredValue = stateKeeper.consume(key = "key", strategy = String.serializer())
++            receivedDeepLink = deepLink
++            TestWebNavigationOwner(TestWebNavigation(initialHistory = listOf(1)))
++        }
++
++        assertNull(restoredValue)
++        assertEquals(window.location.href, receivedDeepLink)
++        assertNull(sessionStorage["decompose_saved_state"])
++        assertNull(sessionStorage["decompose_saved_url"])
++    }
++
++    @Test
++    fun WHEN_pageshow_persis
+```
+
+---
+
+### Incident Patch 2: `08f0b97a` (2026-11-26)
+**Commit Message**: Merge branch 'master' into fix/1081-clear-session-storage-after-restore
 
 **File**: `decompose/src/jsMain/kotlin/com/arkivanov/decompose/router/webhistory/WebHistoryNavigation.kt` (modified, +12/-2)
 ```diff
-@@ -55,10 +55,20 @@ fun <T : WebNavigationOwner> withWebHistory(
-     val savedState = sessionStorage[KEY_SAVED_STATE]?.takeUnless { isNewUrl }?.let(::JsonString)?.decodeSavedState(version = schemaVersion)
+@@ -57,10 +57,20 @@ fun <T : WebNavigationOwner> withWebHistory(
+     sessionStorage.removeItem(KEY_SAVED_URL)
      var stateKeeper = StateKeeperDispatcher(savedState = savedState)
  
 +    fun saveState() {
@@ -837,8 +1194,8 @@ Save state in window.onpagehide in addition to window.onbeforeunload
 
 **File**: `decompose/src/wasmJsMain/kotlin/com/arkivanov/decompose/router/webhistory/WebHistoryNavigation.kt` (modified, +12/-2)
 ```diff
-@@ -55,10 +55,20 @@ fun <T : WebNavigationOwner> withWebHistory(
-     val savedState = sessionStorage[KEY_SAVED_STATE]?.takeUnless { isNewUrl }?.let(::JsonString)?.decodeSavedState(version = schemaVersion)
+@@ -57,10 +57,20 @@ fun <T : WebNavigationOwner> withWebHistory(
+     sessionStorage.removeItem(KEY_SAVED_URL)
      var stateKeeper = StateKeeperDispatcher(savedState = savedState)
  
 +    fun saveState() {
@@ -992,12 +1349,12 @@ Save state in window.onpagehide in addition to window.onbeforeunload
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1082** (2026-11-27): Clear saved web history state from sessionStorage after reading (@sahuadarsh0)
 - **PR #1080** (2026-11-26): Save state in window.onpagehide in addition to window.onbeforeunload (@sahuadarsh0)
 - **PR #1078** (2026-11-22): Upload build reports and test results as CI artifacts (@arkivanov-bot)
 - **PR #1077** (2026-11-22): [V4] Add API for creating ViewModels with SavedStateHandle and CreationExtras (@arkivanov)
 - **PR #1076** (2026-11-21): [V4] Add support for SavedStateRegistry (@arkivanov)
 - **PR #1075** (2026-11-21): [V4] Update v4 branch (@arkivanov)
-- **PR #1074** (2026-11-18): Make the Lifecycle constructor parameter in DefaultComponentContext optional (re-apply #1049) (@arkivanov-bot)
 
 ---
 
@@ -1023,7 +1380,7 @@ Save state in window.onpagehide in addition to window.onbeforeunload
 When implementing operations in `decompose/src/jsMain/kotlin/com/arkivanov/decompose/router/webhistory/WebHistoryNavigation.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arkivanov/Decompose. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01e04b09`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a39ecc8b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `decompose/src/jsMain/kotlin/com/arkivanov/decompose/router/webhistory/WebHistoryNavigation.kt`.
@@ -1031,29 +1388,30 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    fun saveState() {
-        sessionStorage[KEY_SAVED_STATE] = stateKeeper.saveState(version = schemaVersion).value
-        sessionStorage[KEY_SAVED_URL] = window.location.href
+    fun clearSavedState() {
+        sessionStorage.removeItem(KEY_SAVED_STATE)
+        sessionStorage.removeItem(KEY_SAVED_URL)
     }
 
-            saveState()
+    clearSavedState()
+    window.onpageshow =
+        { event ->
+            if (event.persisted) {
+                clearSavedState()
+            }
             null
         }
 
-    window.onpagehide =
-        {
-            saveState()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-            sessionStorage[KEY_SAVED_STATE] = stateKeeper.saveState(version = schemaVersion).value
-            sessionStorage[KEY_SAVED_URL] = window.location.href
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01e04b09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a39ecc8b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

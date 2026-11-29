@@ -14411,3 +14411,6 @@
 | `CYCLE-20261129-M0SK` | `2026-11-29T20:57:42.788Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11276` | Yes (`d82c0463...`) |
 | `CYCLE-20261129-YO7W` | `2026-11-29T21:07:33.020Z` | `apple/FastFrames-L` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md` | Yes (`7a88c942...`) |
 | `CYCLE-20261129-YPGP` | `2026-11-29T21:07:34.633Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11277` | Yes (`1089d349...`) |
+| `CYCLE-20261129-A4TX` | `2026-11-29T21:16:27.765Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`b51fa00e...`) |
+| `CYCLE-20261129-A98M` | `2026-11-29T21:16:33.478Z` | `arkivanov/Decompose` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10864` | Yes (`1ee35b23...`) |
+| `CYCLE-20261129-ADSI` | `2026-11-29T21:16:39.378Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11278` | Yes (`5b693ff4...`) |

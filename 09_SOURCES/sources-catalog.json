@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "230d1ff1",
+    "sourceVersion": "2b377f36",
     "license": "NOASSERTION",
-    "contentHash": "4555324ba3b7234f76728c64c056ab1e60221fc882995fc2e0d6d02d381f60fd",
-    "lastHarvestedAt": "2026-11-29T16:07:15.388Z",
+    "contentHash": "5b693ff4c8adf29b0b30f93f22719a78e5d04d27d60e1d6585a69d44b2994fd9",
+    "lastHarvestedAt": "2026-11-29T21:16:39.384Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7343,10 +7343,10 @@
     "repository": "arkivanov/Decompose",
     "platform": "github",
     "sourceUrl": "https://github.com/arkivanov/Decompose",
-    "sourceVersion": "01e04b09",
+    "sourceVersion": "a39ecc8b",
     "license": "Apache-2.0",
-    "contentHash": "0eff7d989b0009bbafb23f659407cf5cbff581bfc4396ea3d36472ce0d73c227",
-    "lastHarvestedAt": "2026-11-27T09:32:51.410Z",
+    "contentHash": "1ee35b23e2f8d7786db01b41645fe903ea6cf8f310416299daf6ba5a3068605c",
+    "lastHarvestedAt": "2026-11-29T21:16:33.483Z",
     "learningId": "learn-github-arkivanov-decompose"
   },
   "langchain4j-langchain4j": {
@@ -12855,8 +12855,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4-flash",
     "sourceVersion": "hf-tencent-hy4-flash",
     "license": "Open-Source",
-    "contentHash": "4eef8ac1cd302be31cb22c0a1bbfae6dec4b0a38e49161ac57bfb4e812dc9a63",
-    "lastHarvestedAt": "2026-11-26T08:22:14.916Z",
+    "contentHash": "b51fa00e91144fefa1babedd1370bd97b692c7caff13a11543bd753a5168e1ba",
+    "lastHarvestedAt": "2026-11-29T21:16:27.770Z",
     "learningId": "learn-huggingface-tencent-hy4-flash"
   },
   "eclipse-theia-theia": {

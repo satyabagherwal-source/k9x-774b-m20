@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `230d1ff1`  
+> **Source Version**: `2b377f36`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T16:07:14.089Z  
+> **Timestamp**: 2026-11-29T21:16:38.073Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T16:07:14.083Z  
+> **Harvest Timestamp**: 2026-11-29T21:16:38.067Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1738,16 +1738,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6454** (2026-11-29): **build: sync main to 0.2.168 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.168** (freenet 0.2.168, fdev 0.3.330).  release.yml ships the soaked commit plus a version bump on `release/v0.2.168`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a release-sync PR. It bumps `freenet` to 0.2.168 and `fdev` to 0.3.330, and updates the binstall `pkg-url` entries to match. It also refreshes the lockfiles.  - **Commit and title format:** `build: sync main to 0.2.168 after release` uses a valid conventional-commit prefix and is under 72 characters. - **Nested lockfile:** The `apps/freenet-ping/Cargo.lock` changes add `rayon`, move `wasmparser` from 0.258.3 to 0.254.2, and drop `wat`. These match the manifests on main: `crates/core/Cargo.toml` has `rayon` behind `wasmtime-backend`, and the workspace `Cargo.toml` pins `wasmparser = "0.254"`. The lockfile was stale and has been regenerated, so this isn't unrelated scope creep. - **Tests:** The PR changes no code and isn't a `fix:` PR, so there are no regression or edge-case test requirements. - **PR description:** The PR body wasn't in the inputs, s
+- **Issue #6458** (2026-11-29): **perf(ring,broadcast): lower non-gateway max_connections to 64 and coalesce rapid broadcasts**
+  *Symptoms*: ## Summary  Phase 2 bandwidth reduction PR 2: tightens regular peer connection degree to the small-world regime and coalesces rapid bursts of same-contract state-change broadcasts.  ### 1. Small-world connection cap (`200 -> 64`) for regular peers - Lower `Ring::DEFAULT_MAX_CONNECTIONS` from `200` to `64` while adding `Ring::DEFAULT_GATEWAY_MAX_CONNECTIONS = 200` so gateways retain full bootstrap and routing diversity. - Add a `config.toml` / `config.json` migration in `ConfigArgs::build_with_gateway_sources`:   - Non-gateway peers whose saved config holds the pre-`0.2.169` default (`200`) automatically migrate to `64` (unless overridden via CLI/env or incompatible with a higher `min-number-of-connections`).   - Gateways keep `200` by default (including minimal configs omitting `max-number-of-connections`), while an explicit persisted `max-number-of-connections = 64` on a gateway is preserved across bare restarts.   - Default `max_connections` clamps up to `min_connections` in both `ConfigArgs` and `ConnectionManager::new` so `min_connections > max_connections` never inverts. - Keep `quic_shadow_memory_ceiling()` sized to `DEFAULT_GATEWAY_MAX_CONNECTIONS`, make `ConnectionLimit::log(is_gateway)` role-aware, and update CLI `--help` text and unit tests.  ### 2. Leading-edge per-contract `BroadcastCoalescer` - Add `BroadcastCoalescer` in `crates/core/src/node/network_bridge/p2p_protoc/broadcast_coalescer.rs`, driven synchronously by `P2pConnManager`'s event loop via `zombie_swee
 
-- **Issue #6447** (2026-11-29): **fix(core): thread explicit originator_loopback provenance and validate ObservedAddress**
-  *Symptoms*: ## Summary  - Thread explicit `originator_loopback = source_addr.is_none()` provenance from `handle_pure_network_message_v1` (`crates/core/src/node.rs`) into GET, PUT (standard, streaming, probe, and probe-reconcile), SUBSCRIBE, `finalize_host_subscribe`, and `handle_unsubscribe_inbound` instead of inferring loopback by comparing `upstream_addr == get_own_addr()`. - Harden `ConnectionManager::apply_observed_address` (`crates/core/src/ring/connection_manager.rs`) to canonicalize IPv4-mapped IPv6 addresses, ignore invalid/non-unicast addresses (port 0, unspecified, multicast, broadcast), and ignore addresses matching connected peers, pending peer locations/reservations, transient connections, open transports, or configured remote gateways (excluding our own gateway pubkey). - Replace the `debug_assert!` in `ConnectionManager::add_connection` with a clean refusal in all builds (returning `false` and clearing any pending reservation), and adjust the CONNECT completion `debug_assert!` in `crates/core/src/operations/connect/op_ctx_task.rs` so an ignored `ObservedAddress` on a fresh joiner does not panic debug builds. - Update `.claude/rules/operations.md` and add behavioral and structural regression tests across `node.rs`, `connection_manager.rs`, `get/op_ctx_task.rs`, `put/op_ctx_task.rs`, `subscribe/op_ctx_task.rs`, and `subscribe/tests.rs`.  ## Verification  - `cargo fmt --all -- --check` - `cargo test --locked -p freenet --lib -- ring::connection_manager:: operations::get:: ope
-  **Post-Mortem & Fix Analysis**:
-  > ## Multi-Perspective Review Summary  - **Reviewed HEAD SHA:** `5de84056f0bd9251c0b8127b0679fc2ce6c6d6cb` - **Risk tier:** `Full` (routing/protocol dispatch, relay admission, connection management) - **Blind lenses run:**   - Round 1: 3 independent blind `research` reviewers (Security, Protocol/Compatibility, Testing/Lint/Rules) + `codex review --uncommitted` (clean)   - Round 2 (post-fix): independent Final Blind Verifier (`research`, verdict: **APPROVE**, 2 comment-only NITs fixed before commit) + fresh `codex review --uncommitted` (clean)  ### Findings Caught and Addressed  **Blocking findings (all fixed before Round 2):** 1. **Protocol/Compatibility:** `connect/op_ctx_task.rs:843` `debug_assert!` could panic on a fresh joiner if a received `ObservedAddress` was ignored. Updated condition to include `|| applied_observed_address` so transport-regression detection stays intact without panicking when an address is rejected. 2. **Security:** IPv4-mapped IPv6 addresses (`::ffff:x.x.x.x:po
-  > <!-- claude-rule-review --> I read the full diff and the rule files. I also checked the base tree for stale docs and for the `HashSet` import. The review is below.  ### Rule Review: Minor items only; no blocking violations  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 9  #### Warnings None.  - **Regression tests:** this is a `fix:` PR and it adds many specific ones. They cover remote `Some(own_addr)` against loopback `None` at the dispatch seam. They also cover the GET, PUT, streaming PUT, probe, probe-reconcile, subscribe, unsubscribe and `finalize_host_subscribe` entry points with `upstream_addr == own_addr` and `originator_loopback = false`. There are further tests for `apply_observed_address` and for `add_connection` refusing `own_addr`. - **Edge cases:** the error paths (admission refusal, relay-lane overload shedding, IPv4-mapped IPv6, invalid addresses, unset `own_addr`) are covered. - **Docs:** `.claude/rules/operatio
+- **Issue #6457** (2026-11-29): **fix(telemetry): read the node's peer id at emit time**
+  *Symptoms*: ## Problem  A non-gateway node does not know its external address at startup, so its telemetry peer id (`NodeConfig::local_peer_id_string()`) falls back to the listener address (`0.0.0.0:<port>` / `[::]:<port>`). That string was computed once at startup and handed by value to the `TelemetryReporter` and to the long-running standalone emitters (shadow RTT/demand, reference ping, iface tx, payload/outbound mix, join_versions). It was never refreshed after the node joined.  So every one of those events from a leaf node carried the listener address for the life of the process. `Location::from_address` of an unspecified IP hashes only the port, so the location shown next to it is meaningless. In a census of collector logs on 2026-11-27, all 824 non-gateway peers seen in both forms appeared under two different ids and locations, which made cross-referencing a peer's events by peer id unreliable and briefly looked like a location mismatch during a PUT investigation.  ## Approach  - New per-node `TelemetryPeerId` handle (`tracing/telemetry.rs`) that builds the id at emit time from a shared address cell, falling back to the listener address until one is known. `PeerId` Display format is unchanged, so the collector and dashboard parse it as before. - `ConnectionManager` writes the cell at every write of `own_addr` (`try_set_own_addr`, `set_own_addr`, `apply_observed_address`, and the two test helpers), under the existing `own_addr` lock. The cell lock is a leaf: nothing takes `own_addr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1764,1498 +1759,734 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66b3c004` (2026-11-29)
-**Commit Message**: fix(core): thread explicit originator_loopback provenance and validate ObservedAddress (#6447)
+### Incident Patch 1: `de3b2013` (2026-11-29)
+**Commit Message**: fix(telemetry): read the node's peer id at emit time (#6457)
 
-**File**: `.claude/rules/operations.md` (modified, +11/-7)
+**File**: `crates/core/src/node.rs` (modified, +22/-10)
 ```diff
-@@ -164,10 +164,12 @@ for every inbound wire message. Pattern per op:
-    CONNECT forwards
-    all four non-`Request` variants (multi-reply fan-in).
- 2. **Relay dispatch.** Spawn the matching `start_relay_*` driver.
--   Originator-loopback (`source_addr=None`) is mapped to
--   `upstream_addr=own_addr` for GET/PUT/SUBSCRIBE so the same driver
--   handles both relay hops and originator loopback. UPDATE has no
--   loopback (fire-and-forget end-to-end).
-+   Originator-loopback (`originator_loopback = source_addr.is_none()`) is
-+   passed explicitly to the GET/PUT/SUBSCRIBE relay drivers alongside
-+   `upstream_addr = source_addr.or_else(|| get_own_addr())` so the same
-+   driver handles both relay hops and originator loopback without inferring
-+   loopback from `upstream_addr == own_addr`. UPDATE has no loopback
-+   (fire-and-forget end-to-end).
- 3. **No fallthrough.** Every wire variant either bypasses to a waiter,
-    dispatches a driver, or hits a dedicated free-function handler (e.g.
-    `handle_unsubscribe_inbound`, `ForwardingAck` no-op). Anything else
-@@ -199,9 +201,11 @@ Rules for choosing the class at a send site:
-                  - drive_client_update → update_contract(.., ClientLocal)
-                  - hosted_export.rs ExportUserSecrets
-                  - a client's own PUT reaches the relay driver via
--                   originator-loopback (upstream_addr == own_addr); compute it
--                   with put_store_priority() — DO NOT hardcode NetworkRelay on
--                   the relay PUT store path.
-+                   originator-loopback (explicit `originator_loopback =
-+                   source_addr.is_none()` from dispatch); compute it with
-+                   `put_store_priority(originator_loopback)`: DO NOT
-+                   hardcode NetworkRelay on the relay PUT store path or
-+                   infer loopback from `upstream_addr == own_addr`.
+@@ -373,6 +373,12 @@ pub struct NodeConfig {
+     pub network_listener_port: u16,
+     /// Our own external socket address, if known (set for gateways, learned for peers).
+     pub(crate) own_addr: Option<SocketAddr>,
++    /// External address learned after startup, shared with this node's
++    /// `ConnectionManager` (which writes it) and with every telemetry emitter
++    /// holding a [`TelemetryPeerId`](crate::tracing::telemetry::TelemetryPeerId)
++    /// (which read it per emission). Not serialized: it is runtime state.
++    #[serde(skip)]
++    pub(crate) telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
+     pub(crate) config: Arc<Config>,
+     /// At least one gateway is required for joining the network.
+     /// Not necessary if this is an initial node.
+@@ -674,17 +680,22 @@ impl NodeConfig {
+         })
+     }
  
-   NetworkRelay → serving a remote peer's relayed op (the default). All
-                  drive_relay_* drivers, ResyncResponse apply, broadcast-path
+-    /// This node's own peer id as a telemetry attribution string
+-    /// (public key + best-effort address). The address portion falls
+-    /// back to the listener address for non-gateway nodes until
+-    /// external-address discovery — a refresh path is tracked in
+-    /// #4294. Shared by the telemetry reporter and the shadow-RTT /
+-    /// reference-ping emitters so the two constructions can't drift.
+-    pub(crate) fn local_peer_id_string(&self) -> String {
+-        let addr = self.own_addr.unwrap_or_else(|| {
++    /// This node's own peer id as a telemetry attribution handle
++    /// (public key + address). The address starts as the configured
++    /// external address, or the listener address for a non-gateway node
++    /// that has not joined yet, and follows the address `ConnectionManager`
++    /// learns from then on: emitters call `get()` at emit time instead of
++    /// caching a string. Shared by the telemetry reporter and the
++    /// shadow-RTT / reference-ping emitters so the constructions can't drift.
++    pub(crate) fn local_peer_id(&self) -> crate::tracing::telemetry::TelemetryPeerId {
++        let fallback = self.own_addr.unwrap_or_else(|| {
+             std::net::SocketAddr::new(self.network_listener_ip, self.network_listener_port)
+         });
+-        PeerId::new(self.key_pair.public().clone(), addr).to_string()
++        crate::tracing::telemetry::TelemetryPeerId::new(
++            self.key_pair.public().clone(),
++            fallback,
++            self.telemetry_learned_addr.clone(),
++        )
+     }
+ 
+     pub async fn new(config: Config) -> anyhow::Result<NodeConfig> {
+@@ -953,6 +964,7 @@ impl NodeConfig {
+             key_pair: config.transport_keypair().clone(),
+             gateways,
+             own_addr: config.peer_id.clone().map(|p| p.socket_addr()),
++            telemetry_learned_addr: Default::default(),
+             network_listener_ip: config.network_api.address,
+             network_listener_port: config.network_api.port,
+             location,
+@@ -1173,7 +1185,7 @@ impl NodeConfig {
+             // empty peer_id and cannot be correlated to a sender in
+             // the collector (#4345 observability gap).
+             if let Some(telemetry) =
+-                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id_string())
++                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id())
+             {
+                 registers.push(Box::new(telemetry));
+             }
 ```
 
-**File**: `crates/core/src/node.rs` (modified, +198/-9)
+**File**: `crates/core/src/node/network_bridge/broadcast_payload_mix.rs` (modified, +2/-2)
 ```diff
-@@ -1273,6 +1273,11 @@ impl InitPeerNode {
-             .then(|| self.peer_key_location.socket_addr())
-             .flatten()
-     }
-+
-+    /// The gateway's key and advertised location.
-+    pub(crate) fn peer_key_location(&self) -> &PeerKeyLocation {
-+        &self.peer_key_location
-+    }
- }
- 
- async fn report_result(
-@@ -1712,9 +1717,11 @@ where
-             //
-             // Originator loopback: `start_client_put`'s
-             // `send_and_await(target=None)` arrives with
--            // `source_addr=None`. Map to `upstream_addr=own_addr`
--            // so the same driver handles both relay hops and
--            // originator loopback.
-+            // `source_addr=None`. Pass `originator_loopback` explicitly
-+            // alongside `upstream_addr = source_addr.or_else(|| own_addr)`
-+            // so the same driver handles both relay hops and originator
-+            // loopback without inferring loopback from `upstream_addr == own_addr`.
-+            let originator_loopback = source_addr.is_none();
-             let effective_upstream =
-                 source_addr.or_else(|| op_manager.ring.connection_manager.get_own_addr());
-             if let Some(upstream_addr) = effective_upstream {
-@@ -1738,6 +1745,7 @@ where
-                             *htl,
-                             skip_list.clone(),
-                             upstream_addr,
-+                            originator_loopback,
-                         )
-                         .await
-                         {
-@@ -1769,6 +1777,7 @@ where
-                             skip_list.clone(),
-                             *subscribe,
-                             upstream_addr,
-+                            originator_loopback,
-                         )
-                         .await
-                         {
-@@ -1795,6 +1804,7 @@ where
-                             *htl,
-                             skip_list.clone(),
-                             upstream_addr,
-+                            originator_loopback,
-                         )
-                         .await
-                         {
-@@ -1857,6 +1867,7 @@ where
-                             *htl,
-                             skip_list.clone(),
-                             upstream_addr,
-+                            originator_loopback,
-                         )
-                         .await
-                         {
-@@ -1920,9 +1931,9 @@ where
-             }
- 
-             // Relay GET dispatch. Originator loopback
--            // (`source_addr=None`) is mapped to
--            // `upstream_addr=own_addr` so the same `start_relay_get`
--            // driver handles both relay hops and loopback.
-+            // (`source_addr=None`) is passed explicitly rather than
-+            // inferred from `upstream_addr == own_addr`.
-+            let originator_loopback = source_addr.is_none();
-             let effective_upstream =
-                 source_addr.or_else(|| op_manager.ring.connection_manager.get_own_addr());
-             if let Some(upstream_addr) = effective_upstream {
-@@ -1943,6 +1954,7 @@ where
-                             *instance_id,
-                             *htl,
-                             upstream_addr,
-+                            originator_loopback,
-                             visited.clone(),
-                             *fetch_contract,
-                             *subscribe,
-@@ -2580,9 +2592,9 @@ where
-             }
- 
-             // Relay SUBSCRIBE dispatch. Originator loopback
--            // (`source_addr=None`) is mapped to
--            // `upstream_addr=own_addr` so the same
--            // `start_relay_subscribe` driver handles both.
-+            // (`source_addr=None`) is passed explicitly rather than
-+            // inferred from `upstream_addr == own_addr`.
-+            let originator_loopback = source_addr.is_none();
-             let effective_upstream =
-                 source_addr.or_else(|| op_manager.ring.connection_manager.get_own_addr());
-             if let Some(upstream_addr) = effective_upstream {
-@@ -2618,6 +2630,7 @@ where
-                             visited.clone(),
-                             *is_renewal,
-                             upstream_addr,
-+                            originator_loopback,
-                         )
-                         .await
-                         {
-@@ -11614,6 +11627,182 @@ mod tests {
-                  would break the client-driver terminal-reply fast path."
+@@ -1701,7 +1701,7 @@ fn rollup_window_secs(elapsed: Duration) -> u64 {
+ /// a decision, and nothing on the hot path ever reads them at all.
+ pub(crate) fn spawn_payload_mix_aggregator(
+     mix: std::sync::Arc<PayloadMix>,
+-    local_peer_id: String,
++    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
+     monitor: &BackgroundTaskMonitor,
+ ) {
+     let handle = tokio::spawn(async move {
+@@ -1717,7 +1717,7 @@ pub(crate) fn spawn_payload_mix_aggregator(
+             let now = tokio::time::Instant::now();
+             let elapsed = now.saturating_duration_since(last_rollup);
+             last_rollup = now;
+-            emit_payload_mix_rollup(&mix, &local_peer_id, rollup_window_secs(elapsed));
++            emit_payload_mix_rollup(&mix, &local_peer_id.get(), rollup_window_secs(elapsed));
+         }
+     });
+     monitor.register("broadcast_payload_mix_aggregator", handle);
+```
+
+**File**: `crates/core/src/node/network_bridge/outbound_message_mix.rs` (modified, +2/-2)
+```diff
+@@ -1523,7 +1523,7 @@ fn emit_outbound_mix_rollup(mix: &OutboundMix, local_peer_id: &str, window_secs:
+ /// Observation only — nothing reads these counters to make a decision.
+ pub(crate) fn spawn_outbound_mix_aggregator(
+     mix: std::sync::Arc<OutboundMix>,
+-    local_peer_id: String,
++    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
+     monitor: &BackgroundTaskMonitor,
+ ) {
+     let handle = tokio::spawn(async move {
+@@ -1536,7 +1536,7 @@ pub(crate) fn spawn_outbound_mix_aggregator(
+             let now = tokio::time::Instant::now();
+             let elapsed = now.saturating_duration_since(last_rollup);
+             last_rollup = now;
+-            emit_outbound_mix_rollup(&mix, &local_peer_id, rollup_window_secs(elapsed));
++            emit_outbound_mix_rollup(&mix, &local_peer_id.get(), rollup_window_secs(elapsed));
+         }
+     });
+     monitor.register("outbound_message_mix_aggregator", handle);
+```
+
+**File**: `crates/core/src/node/p2p_impl.rs` (modified, +17/-14)
+```diff
+@@ -966,14 +966,12 @@ impl NodeP2P {
+         // match the *format* used by other OTLP events (set elsewhere
+         // from `KnownPeerKeyLocation::Display`).
+         //
+-        // Caveat: for non-gateway nodes the external `own_addr` is
+-        // not known at build time, so we fall back to the listener
+-        // address (typically `0.0.0.0:<port>`). Other OTLP events
+-        // emitted later read the up-to-date `Ring::own_location()`,
+-        // so cross-correlation with the rest of the event stream by
+-        // peer_id alone works for gateways but is best-effort for
+-        // leaf nodes until they learn their external address. Phase
+-        // 1.5 accepts this; a refresh path is tracked in #4294.
++        // A non-gateway node does not know its external `own_addr` at
++        // build time, so the id starts with the listener address
++        // (typically `0.0.0.0:<port>`). The emitters hold a
++        // `TelemetryPeerId` handle and read it per emission, so once
++        // `ConnectionManager` learns the external address the id
++        // follows it.
+         //
+         // Gate on telemetry being enabled AND reference-ping being
+         // explicitly opted in: when telemetry is off
+@@ -1003,7 +1001,12 @@ impl NodeP2P {
+         let iface_tx_enabled = config.config.telemetry.enabled
+             && !config.config.telemetry.is_test_environment
+             && config.config.telemetry.iface_tx_enabled;
+-        let local_peer_id = config.local_peer_id_string();
++        // A handle, not a string: a non-gateway node learns its external
++        // address only after joining, and the long-running emitters below read
++        // the current id on every emission. The one-shot startup events
++        // (`auto_update_state`, `quic_breaker_start`) take a snapshot, which is
++        // the id the node had when they fired.
++        let local_peer_id = config.local_peer_id();
+         // Cloned up front: `local_peer_id` is moved into the iface-tx spawn
+         // below, but the payload-mix aggregator is spawned later (it needs
+         // `op_manager`, which does not exist yet).
+@@ -1084,7 +1087,7 @@ impl NodeP2P {
+         if let Some(state) = super::network_status::auto_update_state() {
+             crate::tracing::telemetry::send_standalone_event_with_peer_id(
+                 "auto_update_state",
+-                &config.local_peer_id_string(),
++                &config.local_peer_id().get(),
+                 state,
              );
          }
-+
-+        /// Dispatch-seam regression test: `handle_pure_network_message_v1` must
-+        /// derive `originator_loopback` from `source_addr.is_none()`, so remote
-+        /// GET/PUT/SUBSCRIBE requests whose `source_addr == Some(own_addr)`
-+        /// still hit `relay_driver_admission`, while `source_addr == None`
-+        /// bypasses it.
-+        #[tokio::test(flavor = "current_thread", start_paused = true)]
-+        async fn dispatch_does_not_treat_remote_some_own_addr_as_originator_loopback() {
-+         
+@@ -1093,7 +1096,7 @@ impl NodeP2P {
+         // neighbours. Only with telemetry on, since it exists to be uploaded.
+         crate::transport::join_versions::spawn_join_versions_reporter_if_enabled(
+             &config.config.telemetry,
+-            config.local_peer_id_string(),
++            config.local_peer_id(),
+             op_manager.ring.connection_manager.clone(),
+             &background_task_monitor,
+         );
+@@ -1117,7 +1120,7 @@ impl NodeP2P {
+         if let Some(report) = crate::transport::quic::breaker::take_start_report() {
+             crate::tracing::telemetry::send_standalone_event_with_peer_id(
+                 "quic_breaker_start",
+-                &config.local_peer_id_string(),
++                &config.local_peer_id().get(),
+                 report.to_json(),
+             );
+         }
+@@ -1256,7 +1259,7 @@ mod tests {
+         );
+         assert!(
+             squeezed.contains(
+-                "send_standalone_event_with_peer_id(\"auto_update_state\",&config.local_peer_id_string(),state,)"
++                "send_standalone_event_with_peer_id(\"auto_update_state\",&config.local_peer_id().get(),state,)"
+             ),
+             "build must send it as the `auto_update_state` event with that state"
+         );
+@@ -1295,7 +1298,7 @@ mod tests {
+                 .as_str(),
+         );
+         let sent = at(
+-            "send_standalone_event_with_peer_id(\"quic_breaker_start\",&config.local_peer_id_string(),report.to_json(),)",
++            "send_standalone_event_with_peer_id(\"quic_breaker_start\",&config.local_peer_id().get(),report.to_json(),)",
+         );
+         assert!(breaker_ran < taken && taken < sent);
+     }
 ```
 
-**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +2/-1)
+**File**: `crates/core/src/ring/connection_manager.rs` (modified, +43/-0)
 ```diff
-@@ -842,6 +842,7 @@ async fn drive_client_connect(
-                     // (e.g. transport prematurely fills the joiner's address).
-                     debug_assert!(
-                         !started_without_address
-+                            || applied_observed_address
-                             || op_manager.ring.connection_manager.get_own_addr().is_some(),
-                         "BUG: Connect completed but joiner never received ObservedAddress. \
-                          This indicates the transport layer may have prematurely filled in \
-@@ -1204,7 +1205,7 @@ async fn drive_client_connect(
-                     ObservedAddrOutcome::Ignored => tracing::info!(
-                         tx = %tx,
-                         observed_address = %address,
--                        "connect driver: ignoring private ObservedAddress, a public own_addr is known"
-+                        "connect driver: ignoring ObservedAddress (invalid, private overwrite, or remote peer/gateway address)"
-                     ),
+@@ -518,6 +518,10 @@ pub(crate) struct ConnectionManager {
+     own_location: Arc<AtomicU64>,
+     /// Our own socket address, set once we know it (e.g., from gateway observation).
+     own_addr: Arc<Mutex<Option<SocketAddr>>>,
++    /// Mirror of `own_addr` that telemetry emitters read at emit time (see
++    /// `TelemetryPeerId`). Written under the `own_addr` lock at every write of
++    /// `own_addr`. Per node, shared with that node's `NodeConfig`.
++    telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
+     /// Whether `own_location` was set from an observed address, as opposed to
+     /// configuration (#6378).
+     location_from_observation: Arc<std::sync::atomic::AtomicBool>,
+@@ -794,6 +798,8 @@ impl ConnectionManager {
+         // Set after init (rather than threading through init's many call sites):
+         // None for all the test-helper constructions, Some(floor) only when a
+         // sim opted into the migration cascade.
++        cm.telemetry_learned_addr = config.telemetry_learned_addr.clone();
++        *cm.telemetry_learned_addr.write() = config.own_addr;
+         cm.subscribe_hint_floor_override = config.subscribe_hint_floor_override;
+         cm.summary_first_put_floor_override = config.summary_first_put_floor_override;
+         cm.hash_first_summaries_floor_override = config.hash_first_summaries_floor_override;
+@@ -858,6 +864,7 @@ impl ConnectionManager {
+             topology_manager,
+             own_location: own_location.into(),
+             own_addr: Arc::new(Mutex::new(own_addr)),
++            telemetry_learned_addr: Arc::new(parking_lot::RwLock::new(own_addr)),
+             location_from_observation: Arc::new(std::sync::atomic::AtomicBool::new(false)),
+             is_gateway,
+             // Default off; `new(config)` overrides from config after init.
+@@ -2473,6 +2480,7 @@ impl ConnectionManager {
+         let mut own_addr = self.own_addr.lock();
+         if own_addr.is_none() {
+             *own_addr = Some(addr);
++            *self.telemetry_learned_addr.write() = Some(addr);
+             crate::node::network_status::set_external_address(addr);
+             tracing::info!(
+                 addr = %addr,
+@@ -2515,6 +2523,7 @@ impl ConnectionManager {
+             let mut own_addr = self.own_addr.lock();
+             let old = *own_addr;
+             *own_addr = Some(addr);
++            *self.telemetry_learned_addr.write() = Some(addr);
+             crate::node::network_status::set_external_address(addr);
+             old
+         };
+@@ -2606,6 +2615,7 @@ impl ConnectionManager {
+         // Same atomicity discipline as `set_own_addr`: hold the lock across
+         // the mirror write.
+         *own_addr = Some(addr);
++        *self.telemetry_learned_addr.write() = Some(addr);
+         crate::node::network_status::set_external_address(addr);
+         let before = self.get_stored_location();
+         let new_location = Location::from_address(&addr);
+@@ -2658,12 +2668,14 @@ impl ConnectionManager {
+     #[cfg(test)]
+     pub(crate) fn set_own_addr_local_for_test(&self, addr: SocketAddr) {
+         *self.own_addr.lock() = Some(addr);
++        *self.telemetry_learned_addr.write() = Some(addr);
+     }
+ 
+     /// Forgets this node's address, as for a fresh joiner (test-only).
+     #[cfg(test)]
+     pub(crate) fn clear_own_addr_for_test(&self) {
+         *self.own_addr.lock() = None;
++        *self.telemetry_learned_addr.write() = None;
+     }
+ 
+     pub fn prune_alive_connection(&self, addr: SocketAddr) -> Option<Location> {
+@@ -6755,6 +6767,37 @@ mod tests {
+         }
+     }
+ 
++    /// Every production write of `own_addr` must also update the telemetry
++    /// address cell, or telemetry from that node keeps the old (listener)
++    /// address in its peer id. Covers all three writers: `try_set_own_addr`
++    /// (first learn), `set_own_addr` (explicit change) and
++    /// `apply_observed_address` (the path a peer normally learns its address
++    /// on). Dropping the cell write from any one of them fails this test.
++    #[test]
++    fn every_own_addr_write_updates_the_telemetry_cell() {
++        let first: SocketAddr = "203.0.113.7:41000".parse().unwrap();
++        let changed: SocketAddr = "198.51.100.9:42000".parse().unwrap();
++        let observed: SocketAddr = "192.0.2.33:43000".parse().unwrap();
++
++        let cm = make_connection_manager(None, 1, 10, false);
++        assert_eq!(*cm.telemetry_learned_addr.read(), None);
++        {
++            let _global = crate::node::network_status::TEST_GLOBAL_STATE_LOCK
++                .lock()
++                .unwrap_or_else(|p| p.into_inner());
++            cm.try_set_own_addr(first);
++            assert_eq!(*cm.telemetry_learned_addr.read(), Some(first));
++            // GLOBAL-ADDR-WRITE-OK: holds TEST_GLOBAL_STATE_LOCK (#4918).
++            cm.set_own_addr(changed);
++            assert_eq!(*cm.telemetry_learned_addr.read(), Some(changed));
++        }
++        assert!(matches!(
++            observe(&cm, observed),
++  
+```
+
+**File**: `crates/core/src/tracing/telemetry.rs` (modified, +174/-24)
+```diff
+@@ -44,6 +44,77 @@ use crate::transport::TRANSPORT_METRICS;
+ 
+ use super::{EventKind, NetEventLog, NetEventRegister, NetLogMessage};
+ 
++/// Shared cell holding the external address this node has learned, written by
++/// `ConnectionManager` whenever its own address is set or changed and read by
++/// every [`TelemetryPeerId`] derived from the same `NodeConfig`. Per node, never
++/// a process global: simulations run many nodes in one process.
++pub(crate) type TelemetryAddrCell = Arc<parking_lot::RwLock<Option<std::net::SocketAddr>>>;
++
++/// This node's own peer id as a telemetry attribution string
++/// (`{public key}@{address}`), read at EMIT time.
++///
++/// A non-gateway node does not know its external address at startup, so the
++/// address falls back to the listener address (`0.0.0.0:<port>`) until the
++/// node joins and learns it. A string computed once at startup would tag every
++/// event from such a node with the listener address forever, and
++/// `Location::from_address` of an unspecified IP hashes only the port, so the
++/// location derived from it is meaningless. Cloning is cheap and all clones see
++/// the same updates.
++///
++/// One-shot startup events (`auto_update_state`, `quic_breaker_start`) fire
++/// before the node can have joined, so they carry the listener-address id; that
++/// is the id the node had when they happened.
++#[derive(Clone, Debug)]
++pub struct TelemetryPeerId(PeerIdSource);
++
++#[derive(Clone, Debug)]
++enum PeerIdSource {
++    Live {
++        key: crate::transport::TransportPublicKey,
++        fallback_addr: std::net::SocketAddr,
++        learned_addr: TelemetryAddrCell,
++    },
++    #[cfg(test)]
++    Fixed(Arc<str>),
++}
++
++impl TelemetryPeerId {
++    pub(crate) fn new(
++        key: crate::transport::TransportPublicKey,
++        fallback_addr: std::net::SocketAddr,
++        learned_addr: TelemetryAddrCell,
++    ) -> Self {
++        Self(PeerIdSource::Live {
++            key,
++            fallback_addr,
++            learned_addr,
++        })
++    }
++
++    /// A handle that always returns `id`.
++    #[cfg(test)]
++    pub(crate) fn fixed(id: &str) -> Self {
++        Self(PeerIdSource::Fixed(Arc::from(id)))
++    }
++
++    /// The current id. Same `Display` format as `PeerId`, which the collector
++    /// and dashboard parse.
++    pub fn get(&self) -> String {
++        match &self.0 {
++            PeerIdSource::Live {
++                key,
++                fallback_addr,
++                learned_addr,
++            } => {
++                let addr = (*learned_addr.read()).unwrap_or(*fallback_addr);
++                crate::node::PeerId::new(key.clone(), addr).to_string()
++            }
++            #[cfg(test)]
++            PeerIdSource::Fixed(id) => id.to_string(),
++        }
++    }
++}
++
+ /// Global telemetry sender for standalone event emission from contexts
+ /// that don't have access to a `NetEventRegister` (e.g., background tasks
+ /// like subscription renewal and interest sweep).
+@@ -814,11 +885,10 @@ pub struct TelemetryReporter {
+     /// without a `NetLogMessage` carrying one (timeouts, transfer
+     /// events, transport snapshots). Without it those events carry an
+     /// empty `peer_id` and cannot be attributed to a sender in the
+-    /// collector (#4345 observability gap). The address portion is
+-    /// best-effort for non-gateway nodes (listener fallback until
+-    /// external-address discovery — same caveat as the shadow-RTT
+-    /// events, see `p2p_impl.rs` and #4294).
+-    local_peer_id: String,
++    /// collector (#4345 observability gap). Read at emit time, so the
++    /// address portion follows the node's external address once it is
++    /// learned (listener fallback only until then).
++    local_peer_id: TelemetryPeerId,
+ }
+ 
+ #[allow(dead_code)]
+@@ -1008,7 +1078,7 @@ impl TelemetryReporter {
+     /// or in a test build/harness (`cfg(test)` / running under a cargo
+     /// `deps/` harness — see `running_under_cargo_test` and
+     /// `telemetry_suppression_reason`).
+-    pub fn new(config: &TelemetryConfig, local_peer_id: String) -> Option<Self> {
++    pub fn new(config: &TelemetryConfig, local_peer_id: TelemetryPeerId) -> Option<Self> {
+         // The suppression decision lives in the pure `telemetry_suppression_reason`
+         // so it can be unit-tested for both a production release binary (must NOT
+         // suppress) and every test/sim path (must suppress). See that function for
+@@ -1180,7 +1250,7 @@ impl NetEventRegister for TelemetryReporter {
+         let sender = self.sender.clone();
+         let metrics = self.metrics.clone();
+         let op_type = op_type.to_string();
+-        let local_peer_id = self.local_peer_id.clone();
++        let local_peer_id = self.local_peer_id.get();
+         async move {
+             let event = TelemetryEvent {
+                 timestamp: current_timestamp_ms(),
+@@ -1217,7 +1287,7 @@ struct TelemetryWorker {
+     /// Receiver for per-transfer telemetry events from transport layer
+     transfer_event_receiver: mps
+```
+
+**File**: `crates/core/src/transport/join_versions.rs` (modified, +4/-4)
+```diff
+@@ -396,7 +396,7 @@ fn take_join_versions(
+ /// environment: the event exists to be uploaded, and nothing else reads it.
+ pub(crate) fn spawn_join_versions_reporter_if_enabled(
+     telemetry: &crate::config::TelemetryConfig,
+-    local_peer_id: String,
++    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
+     connection_manager: ConnectionManager,
+     monitor: &BackgroundTaskMonitor,
+ ) -> bool {
+@@ -408,7 +408,7 @@ pub(crate) fn spawn_join_versions_reporter_if_enabled(
+ }
+ 
+ fn spawn_join_versions_reporter(
+-    local_peer_id: String,
++    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
+     connection_manager: ConnectionManager,
+     monitor: &BackgroundTaskMonitor,
+ ) {
+@@ -427,7 +427,7 @@ fn spawn_join_versions_reporter(
+             );
+             crate::tracing::telemetry::send_standalone_event_with_peer_id(
+                 "join_versions",
+-                &local_peer_id,
++                &local_peer_id.get(),
+                 event,
+             );
+         }
+@@ -459,7 +459,7 @@ mod tests {
+             let monitor = BackgroundTaskMonitor::new();
+             let spawned = spawn_join_versions_reporter_if_enabled(
+                 &telemetry,
+-                "peer".to_string(),
++                crate::tracing::telemetry::TelemetryPeerId::fixed("peer"),
+                 ConnectionManager::test_default(),
+                 &monitor,
+             );
+```
+
+**File**: `crates/core/src/transport/reference_ping.rs` (modified, +12/-4)
+```diff
+@@ -84,7 +84,7 @@ const QUERY_NAME: &str = "freenet.org";
+ /// error, response timeout, malformed response) are absorbed: the
+ /// sample is skipped and the next tick proceeds.
+ pub(crate) fn spawn_reference_ping(
+-    local_peer_id: String,
++    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
+     target: SocketAddr,
+     monitor: &crate::node::background_task_monitor::BackgroundTaskMonitor,
+ ) {
+@@ -124,7 +124,11 @@ pub(crate) fn spawn_reference_ping(
+     monitor.register("reference_ping", handle);
+ }
+ 
+-async fn run_probe_loop(local_peer_id: String, target: SocketAddr, socket: DefaultSocket) {
++async fn run_probe_loop(
++    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
++    target: SocketAddr,
++    socket: DefaultSocket,
++) {
+     let stats = RollingRttStats::new(RealTime::new());
+     let mut ticker = tokio::time::interval(PROBE_INTERVAL);
+     ticker.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+@@ -154,7 +158,7 @@ async fn run_probe_loop(local_peer_id: String, target: SocketAddr, socket: Defau
+         // SHADOW_ROLLUP_WINDOW_SECS to keep central telemetry volume down.
+         window.record(sample_for_outcome(&outcome, &stats));
+         if window.is_full() {
+-            emit_reference_ping_rollup(&local_peer_id, target, &window);
++            emit_reference_ping_rollup(&local_peer_id.get(), target, &window);
+             window = RefPingWindow::default();
+         }
+     }
+@@ -711,7 +715,11 @@ mod tests {
+         let silent_addr = silent.local_addr().unwrap();
+ 
+         let monitor = BackgroundTaskMonitor::new();
+-        spawn_reference_ping("test-peer".to_string(), silent_addr, &monitor);
++        spawn_reference_ping(
++            crate::tracing::telemetry::TelemetryPeerId::fixed("test-peer"),
++            silent_addr,
++            &monitor,
++        );
+ 
+         // Advance past several probe + timeout cycles. Each probe is
+         // PROBE_INTERVAL(1s) + RESPONSE_TIMEOUT(1s) = 2s; advance 5s
+```
+
+---
+
+### Incident Patch 2: `dac55f90` (2026-11-29)
+**Commit Message**: perf(transport): add version-gated zstd wire compression for NetMessage and QUIC streams (#6455)
+
+**File**: `.claude/rules/transport.md` (modified, +3/-3)
+```diff
+@@ -530,9 +530,9 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC-native
+ The upgrade driver builds a `QuicPath` and sends control frames on it. Data goes on it by "QUIC send route" below.
+ 
+ **Frame header** (one message per uni stream: 18-byte header, metadata, payload, end)
+-- `FrameHeader::decode` refuses, never panics: unknown version or kind; `total_len` 0 or > `MAX_STREAM_TOTAL_BYTES` (Short, Stream); Control 0 or > `MAX_CONTROL_BYTES` (4 KiB); fewer than 18 bytes.
+-- Also refused: `metadata_len` > `MAX_METADATA_BYTES` (1120; larger metadata is left out, as on UDP); metadata or nonzero `stream_id` on Short/Control; a Stream id not caller-named.
+-- The sender builds headers through the same checks. A new kind or field needs a new version, sent only to a peer that said it reads it.
++- `FrameHeader::decode` refuses, never panics: unknown version or kind; `total_len` 0 or > `MAX_STREAM_TOTAL_BYTES` (Short, Stream, StreamZstd; StreamZstd also requires `total_len > 8`); Control 0 or > `MAX_CONTROL_BYTES` (4 KiB); fewer than 18 bytes.
++- Also refused: `metadata_len` > `MAX_METADATA_BYTES` (1120; larger metadata is left out, as on UDP); metadata or nonzero `stream_id` on Short/Control; a Stream/StreamZstd id not caller-named.
++- The sender builds headers through the same checks. New header fields need a new version; a new kind (`StreamZstd`, kind 3) is refused as `UnknownKind` by older peers and must be version-gated (`WIRE_ZSTD_MIN_VERSION`).
+ 
+ **Sending** (`send_short_bounded` / `send_stream_bounded` / `send_stream_chunks_bounded` / `send_control_bounded`)
+ - Sent is NOT delivered: a refusal or a drop for a full channel can read as success at the sender.
+```
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -2202,6 +2202,7 @@ dependencies = [
+  "xz2",
+  "zeroize",
+  "zip",
++ "zstd",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -72,6 +72,7 @@ notify = "8"
+ tar = "0.4"
+ tempfile = "3"
+ xz2 = "0.1"
++zstd = "0.13"
+ 
+ # Serialization
+ flatbuffers = "25.9"
+```
+
+**File**: `crates/core/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -115,6 +115,7 @@ rayon = { workspace = true, optional = true }
+ # PUT time must run regardless of which WASM execution backend is compiled in.
+ wasmparser = { workspace = true }
+ xz2 = { workspace = true }
++zstd = { workspace = true }
+ # `blocking` named explicitly (not just inherited via feature unification from
+ # opentelemetry-http) because tracing::otel constructs reqwest::blocking::Client.
+ reqwest = { workspace = true, features = ["blocking"] }
+```
+
+**File**: `crates/core/src/contract/executor.rs` (modified, +27/-0)
+```diff
+@@ -3490,6 +3490,33 @@ mod tests {
+                 "QUIC loss gate: bytes a round trip must acknowledge or lose before its \
+                  loss share is sampled (quic::recycle::loss_gate), a threshold, not memory",
+             ),
++            (
++                "WIRE_ZSTD_MIN_BYTES",
++                "minimum payload length before attempting zstd wire compression \
++                 (transport::wire_compression), a threshold, not memory",
++            ),
++            (
++                "WIRE_ZSTD_MIN_SAVINGS_BYTES",
++                "minimum byte savings required to emit a zstd wire frame \
++                 (transport::wire_compression), a threshold, not memory",
++            ),
++            (
++                "STREAM_DECOMPRESS_SCRATCH_BYTES",
++                "64 KiB per-stream scratch buffer inside ZstdStreamDecompressor while an \
++                 active StreamZstd is reading (transport::wire_compression), bounded by \
++                 MAX_UNI_STREAMS and accounted under per-stream receive overhead",
++            ),
++            (
++                "STREAM_ZSTD_LEN_PREFIX_BYTES",
++                "8-byte big-endian uncompressed length prefix on QUIC StreamZstd frames \
++                 (transport::wire_compression), a wire header size, not memory",
++            ),
++            (
++                "MAX_ZSTD_PENDING_BYTES",
++                "per-stream cap on out-of-order compressed chunks inside \
++                 ZstdStreamDecompressor (transport::wire_compression), charged directly to \
++                 InboundStreamBudget alongside the stream's uncompressed length",
++            ),
+         ];
+ 
+         // WHAT THE SUM ACTUALLY CONSUMED, not what its source text mentions.
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +44/-1)
+```diff
+@@ -3894,6 +3894,31 @@ async fn handle_peer_channel_message(
+                     record_at(conn.remote_addr(), NativeWireEvent::NativeFieldsDropped);
                  }
              }
-```
-
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +227/-120)
-```diff
-@@ -3381,6 +3381,7 @@ pub(crate) async fn start_relay_get<CB>(
-     instance_id: ContractInstanceId,
-     htl: usize,
-     upstream_addr: SocketAddr,
-+    originator_loopback: bool,
-     visited: VisitedPeers,
-     fetch_contract: bool,
-     subscribe: bool,
-@@ -3416,12 +3417,9 @@ where
- 
-     // Routing/hosting attribution (Group C): count this as a genuine relayed
-     // GET (past the dedup gate — a deduped duplicate is not a relay). Exclude
--    // the originator-loopback case: node.rs maps a client-originated GET
--    // (`source_addr=None`) to `upstream_addr=own_addr` and drives it through
--    // this same entry, so counting it would inflate `relayed_gets_total` with
--    // the node's OWN originations rather than genuine downstream forwards.
--    let originator_loopback =
--        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
-+    // the originator-loopback case (`originator_loopback == true` from
-+    // `source_addr.is_none()` in `node.rs`), so counting it would not inflate
-+    // `relayed_gets_total` with the node's own originations.
-     if !originator_loopback {
-         crate::node::network_status::record_relayed_get();
-     }
-@@ -3452,6 +3450,7 @@ where
-                     incoming_tx,
-                     instance_id,
-                     upstream_addr,
-+                    false,
-                     hop_count,
-                 )
-                 .await;
-@@ -3481,6 +3480,7 @@ where
-         instance_id,
-         htl,
-         upstream_addr,
-+        originator_loopback,
-         visited,
-         fetch_contract,
-         subscribe,
-@@ -3518,6 +3518,7 @@ async fn run_relay_get<CB>(
-     instance_id: ContractInstanceId,
-     htl: usize,
-     upstream_addr: SocketAddr,
-+    originator_loopback: bool,
-     visited: VisitedPeers,
-     fetch_contract: bool,
-     subscribe: bool,
-@@ -3538,6 +3539,7 @@ async fn run_relay_get<CB>(
-         instance_id,
-         htl,
-         upstream_addr,
-+        originator_loopback,
-         visited,
-         fetch_contract,
-         subscribe,
-@@ -3562,15 +3564,15 @@ async fn run_relay_get<CB>(
-     // removes the entry immediately so `test_pending_op_results_bounded`
-     // stays under its leak ceiling.
-     //
--    // Originator-loopback exception: when this driver runs on the
--    // originator's own node (`upstream_addr == own_addr`), the
-+    // Originator-loopback exception: when this driver runs for a locally
-+    // originated request (`originator_loopback == true`), the
-     // `pending_op_results` callback for `incoming_tx` is the
--    // originator's `send_and_await` waiter — NOT one this driver
-+    // originator's `send_and_await` waiter, not one this driver
-     // installed. Releasing it here would emit `TransactionCompleted`
-     // and remove the originator's callback BEFORE the loopback
-     // `GetMsg::Response` arrives at the bypass, racing the
-     // originator's wait. The originator's own driver completion
--    // path (via `ClientGetCompletionGuard` →
-+    // path (via `ClientGetCompletionGuard` ->
-     // `release_pending_op_slot`) cleans up the slot.
-     //
-     // Yield first so any in-flight `send_fire_and_forget` has time to
-@@ -3580,8 +3582,6 @@ async fn run_relay_get<CB>(
-     // the TransactionCompleted arrives before the insert and the
-     // cleanup is a no-op (per the caveat in `OpCtx::send_fire_and_forget`
-     // docs).
--    let own_addr = op_manager.ring.connection_manager.get_own_addr();
--    let originator_loopback = Some(upstream_addr) == own_addr;
-     tokio::task::yield_now().await;
-     if !originator_loopback {
-         op_manager.release_pending_op_slot(incoming_tx).await;
-@@ -3603,6 +3603,7 @@ async fn drive_relay_get<CB>(
-     instance_id: ContractInstanceId,
-     htl: usize,
-     upstream_addr: SocketAddr,
-+    originator_loopback: bool,
-     visited: VisitedPeers,
-     fetch_contract: bool,
-     subscribe: bool,
-@@ -3617,6 +3618,7 @@ where
-         instance_id,
-         htl,
-         upstream_addr,
-+        originator_loopback,
-         visited,
-         fetch_contract,
-         subscribe,
-@@ -3640,6 +3642,7 @@ where
-                 incoming_tx,
-                 instance_id,
-                 upstream_addr,
-+                originator_loopback,
-                 hop_count,
-             )
-             .await;
-@@ -4001,6 +4004,7 @@ async fn relay_send_not_found(
-     tx: Transaction,
-     instance_id: ContractInstanceId,
-     upstream_addr: SocketAddr,
-+    originator_loopback: bool,
-     hop_count: usize,
- ) {
-     let msg = NetMessage::from(GetMsg::Response {
-@@ -4010,16 +4014,15 @@ async fn relay_send_not_found(
-         hop_count,
-     });
-     let mut ctx = op_manager.op_ctx(tx);
--    // Originator-loopback: when this driver runs on the originator's
--    // own node (`upstream_addr == own_addr`), routing the wire-bound
-+    // Originator-loopback: when this driver runs for a locally originated
-+    // request (`originator_loopback == true`), routing the wire-bound
-     // `send_
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +540/-211)
-```diff
-@@ -2028,6 +2028,7 @@ pub(crate) async fn start_relay_put<CB>(
-     htl: usize,
-     skip_list: HashSet<SocketAddr>,
-     upstream_addr: SocketAddr,
-+    originator_loopback: bool,
- ) -> Result<(), OpError>
- where
-     CB: NetworkBridge + Clone + Send + 'static,
-@@ -2049,12 +2050,9 @@ where
- 
-     // Routing/hosting attribution (Group C): count this as a genuine relayed
-     // PUT (past the dedup gate — a deduped duplicate is not a relay). Exclude
--    // the originator-loopback case: node.rs maps a client-originated PUT
--    // (`source_addr=None`) to `upstream_addr=own_addr` and drives it here, so
--    // counting it would inflate `relayed_puts_total` with the node's OWN
--    // originations rather than genuine downstream forwards.
--    let originator_loopback =
--        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
-+    // the originator-loopback case (`originator_loopback == true` from
-+    // `source_addr.is_none()` in `node.rs`), so counting it would not inflate
-+    // `relayed_puts_total` with the node's own originations.
-     if !originator_loopback {
-         crate::node::network_status::record_relayed_put();
-     }
-@@ -2080,6 +2078,7 @@ where
-                     incoming_tx,
-                     crate::operations::relay_admission::PUT_RELAY_OVERLOADED_CAUSE.to_string(),
-                     upstream_addr,
-+                    false,
-                 )
-                 .await
-                 {
-@@ -2133,6 +2132,7 @@ where
-         htl,
-         skip_list,
-         upstream_addr,
-+        originator_loopback,
-     ));
-     Ok(())
- }
-@@ -2183,6 +2183,7 @@ async fn run_relay_put<CB>(
-     htl: usize,
-     skip_list: HashSet<SocketAddr>,
-     upstream_addr: SocketAddr,
-+    originator_loopback: bool,
- ) where
-     CB: NetworkBridge + Clone + Send + 'static,
- {
-@@ -2198,6 +2199,7 @@ async fn run_relay_put<CB>(
-         htl,
-         skip_list,
-         upstream_addr,
-+        originator_loopback,
-     )
-     .await;
- 
-@@ -2230,8 +2232,6 @@ async fn run_relay_put<CB>(
-     // operation reply" for the M1/M2 race rationale (`send_client_result`
-     // + `completed()` is forbidden here; we deliver via send_local_loopback
-     // → bypass instead).
--    let own_addr = op_manager.ring.connection_manager.get_own_addr();
--    let originator_loopback = Some(upstream_addr) == own_addr;
-     if originator_loopback {
-         if let Err(err) = drive_result {
-             // Terminal for the node's own client, including a refused store
-@@ -2287,8 +2287,14 @@ async fn run_relay_put<CB>(
-         // invariant for any node along the chain that happens to be
-         // the originator.
-         let cause = relay_put_error_cause(&err);
--        if let Err(send_err) =
--            relay_put_send_error(&op_manager, incoming_tx, cause.clone(), upstream_addr).await
-+        if let Err(send_err) = relay_put_send_error(
-+            &op_manager,
-+            incoming_tx,
-+            cause.clone(),
-+            upstream_addr,
-+            false,
-+        )
-+        .await
-         {
-             tracing::warn!(
-                 tx = %incoming_tx,
-@@ -2306,16 +2312,15 @@ async fn run_relay_put<CB>(
-     // sender in the slot that only the 60s sweep would reclaim without
-     // this explicit release.
-     //
--    // Originator-loopback exception: when this driver runs on the
--    // originator's own node
--    // (`upstream_addr == own_addr`), the `pending_op_results` callback
--    // for `incoming_tx` is the *originator's* `send_and_await` waiter,
--    // NOT one this driver installed. Releasing it here would emit
--    // `TransactionCompleted` and remove the originator's callback
--    // BEFORE the loopback `PutMsg::Response` arrives at the bypass —
--    // racing the originator's wait. The originator's own driver
--    // completion path (via `send_client_result` →
--    // `release_pending_op_slot`) cleans up the slot.
-+    // Originator-loopback exception: when this driver runs for a locally
-+    // originated request (`originator_loopback == true`), the
-+    // `pending_op_results` callback for `incoming_tx` is the *originator's*
-+    // `send_and_await` waiter, NOT one this driver installed. Releasing it
-+    // here would emit `TransactionCompleted` and remove the originator's
-+    // callback BEFORE the loopback `PutMsg::Response` arrives at the bypass,
-+    // racing the originator's wait. The originator's own driver completion
-+    // path (via `send_client_result` -> `release_pending_op_slot`) cleans up
-+    // the slot.
-     tokio::task::yield_now().await;
-     if !originator_loopback {
-         op_manager.release_pending_op_slot(incoming_tx).await;
-@@ -2603,6 +2608,7 @@ async fn drive_relay_put<CB>(
-     htl: usize,
-     skip_list: HashSet<SocketAddr>,
-     upstream_addr: SocketAddr,
-+    originator_loopback: bool,
- ) -> Result<(), OpError>
- where
-     CB: NetworkBridge + Clone + Send + 'static,
-@@ -2628,13 +2634,10 @@ where
-     // legitimate hosting (a routed PUT is demand), evictabl
-```
-
-**File**: `crates/core/src/operations/subscribe.rs` (modified, +5/-6)
-```diff
-@@ -916,6 +916,7 @@ pub(crate) async fn register_downstream_subscriber(
- ///
- /// The `requester_addr` / `source_addr` / `tx` / `warn_suffix` params are
- /// forwarded verbatim to [`register_downstream_subscriber`].
-+#[allow(clippy::too_many_arguments)]
- pub(super) async fn finalize_host_subscribe(
-     op_manager: &OpManager,
-     key: ContractKey,
-@@ -929,6 +930,7 @@ pub(super) async fn finalize_host_subscribe(
-     // `Subscribed` upstream — a chain hole that drops updates). `None` = ordinary
-     // greedy fetch (used by the local-hit path, where state is already present).
-     directed_holder: Option<PeerKeyLocation>,
-+    originator_loopback: bool,
-     tx: &Transaction,
-     warn_suffix: &str,
- ) {
-@@ -944,8 +946,6 @@ pub(super) async fn finalize_host_subscribe(
- 
-     // Fetch BEFORE register (D-ORDER). `directed_holder` routes the fetch through
-     // the responding peer when known, else greedy toward the key.
--    let originator_loopback =
--        Some(requester_addr) == op_manager.ring.connection_manager.get_own_addr();
-     let have_body = match fetch_contract_if_missing(
-         op_manager,
-         *key.id(),
-@@ -1079,10 +1079,9 @@ pub(crate) async fn handle_unsubscribe_inbound(
-         "received unsubscribe notification"
-     );
- 
--    let originator_loopback =
--        source_addr.is_none() || source_addr == op_manager.ring.connection_manager.get_own_addr();
-+    let originator_loopback = source_addr.is_none();
-     let _driver_permit = match source_addr {
--        Some(addr) if !originator_loopback => {
-+        Some(addr) => {
-             match op_manager
-                 .relay_driver_admission
-                 .try_admit_logged(addr, "unsubscribe")
-@@ -1091,7 +1090,7 @@ pub(crate) async fn handle_unsubscribe_inbound(
-                 Err(_refusal) => return,
-             }
-         }
--        Some(_) | None => None,
-+        None => None,
-     };
- 
-     let sender_peer = source_addr.and_then(|addr| {
-```
-
-**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +275/-41)
-```diff
-@@ -1584,6 +1584,7 @@ pub static RELAY_SUBSCRIBE_DRIVER_CALL_COUNT: std::sync::atomic::AtomicUsize =
- /// - Cross-peer retries are NOT attempted at the relay — the relay
- ///   breadth/retry loop was the memory-explosion amplifier (see
- ///   `project_1454_phase5_memory.md`). Originator owns retry.
-+#[allow(clippy::too_many_arguments)]
- pub(crate) async fn start_relay_subscribe(
-     op_manager: Arc<OpManager>,
-     incoming_tx: Transaction,
-@@ -1592,6 +1593,7 @@ pub(crate) async fn start_relay_subscribe(
-     visited: VisitedPeers,
-     is_renewal: bool,
-     upstream_addr: std::net::SocketAddr,
-+    originator_loopback: bool,
- ) -> Result<(), OpError> {
-     #[cfg(any(test, feature = "testing"))]
-     RELAY_SUBSCRIBE_DRIVER_CALL_COUNT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-@@ -1641,9 +1643,6 @@ pub(crate) async fn start_relay_subscribe(
- 
-     let dedup_guard = RelaySubscribeDedupGuard::new(&op_manager, incoming_tx);
- 
--    let originator_loopback =
--        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
--
-     // Bound the relay drivers one source may have in flight, and the node's
-     // total. Held for the driver's lifetime via `RelaySubscribeInflightGuard`.
-     // Originator loopback is exempt. Taken after the dedup gate so a duplicate
-@@ -1700,9 +1699,9 @@ pub(crate) async fn start_relay_subscribe(
-     // Routing/hosting attribution (Group C): count this as a genuine relayed
-     // SUBSCRIBE (past the dedup and admission gates). Recorded AFTER the
-     // inflight guard so the guard sits immediately before attribution (the
--    // #3932 leak-safety invariant). Exclude the originator-loopback case:
--    // node.rs maps a client-originated SUBSCRIBE (`source_addr=None`) to
--    // `upstream_addr=own_addr` and drives it here, so counting it would inflate
-+    // #3932 leak-safety invariant). Exclude the originator-loopback case
-+    // (`originator_loopback == true`, passed explicitly from
-+    // `source_addr.is_none()` in `node.rs`), so counting it would not inflate
-     // `relayed_subscribes_total` with own subscribes.
-     if !originator_loopback {
-         crate::node::network_status::record_relayed_subscribe();
-@@ -1727,6 +1726,7 @@ pub(crate) async fn start_relay_subscribe(
-         visited,
-         is_renewal,
-         upstream_addr,
-+        originator_loopback,
-     ));
-     Ok(())
- }
-@@ -1797,10 +1797,9 @@ async fn run_relay_subscribe(
-     visited: VisitedPeers,
-     is_renewal: bool,
-     upstream_addr: std::net::SocketAddr,
-+    originator_loopback: bool,
- ) {
-     let _guard = guard;
--    let originator_loopback =
--        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
- 
-     if let Err(err) = drive_relay_subscribe(
-         &op_manager,
-@@ -1810,6 +1809,7 @@ async fn run_relay_subscribe(
-         visited,
-         is_renewal,
-         upstream_addr,
-+        originator_loopback,
-     )
-     .await
-     {
-@@ -1889,6 +1889,7 @@ async fn run_relay_subscribe(
- // those peers HOST rather than relay). Slated for removal/rename by piece D (chain
- // peers become real hosts). Do not name new code "relay".
- // See .claude/rules/hosting-invariants.md terminology + epic #4642.
-+#[allow(clippy::too_many_arguments)]
- async fn drive_relay_subscribe(
-     op_manager: &Arc<OpManager>,
-     incoming_tx: Transaction,
-@@ -1897,6 +1898,7 @@ async fn drive_relay_subscribe(
-     visited: VisitedPeers,
-     is_renewal: bool,
-     upstream_addr: std::net::SocketAddr,
-+    originator_loopback: bool,
- ) -> Result<(), OpError> {
-     // The sender writes `htl`, so bound it by this node's own limit before
-     // anything reads it, as the GET relay does (ANT-2026-QLQ8OSNJ). The visited
-@@ -1913,9 +1915,6 @@ async fn drive_relay_subscribe(
-         "SUBSCRIBE relay: processing Request"
-     );
- 
--    let originator_loopback =
--        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
--
-     // ── Step 1: Local-hit fast path (with brief wait-for-in-flight-PUT) ──
-     match super::wait_for_contract_with_timeout_for_relay(
-         op_manager,
-@@ -1964,6 +1963,7 @@ async fn drive_relay_subscribe(
-                 // Local hit: state is already present, so the fetch is a no-op — no
-                 // directed holder needed.
-                 None,
-+                originator_loopback,
-                 &incoming_tx,
-                 " (driver relay local hit)",
-             )
-@@ -2055,11 +2055,12 @@ async fn drive_relay_subscribe(
-         );
-         // No-candidates exhaustion: hop_count = max_htl - htl (this relay's depth).
-         let hop_count = op_manager.ring.max_hops_to_live.saturating_sub(htl);
--        // Nothing beyond us has it. If the requester holds it, become its host
--        // instead of answering NotFound (§5d(b), #5846).
--        if let Some(key) =
--            recover_from_stranded_requester(op_manager, incoming_tx, instance_id, upstream_addr)
--                .await
-+        // Nothing beyond us has it.
-```
-
-**File**: `crates/core/src/operations/subscribe/tests.rs` (modified, +5/-0)
-```diff
-@@ -670,4 +670,9 @@ fn finalize_host_subscribe_fetches_before_register() {
-         "finalize_host_subscribe must flush deferred broadcasts on a newly-viable upstream \
-          (#4359), mirroring finalize_originator_subscribe (review Fix D)"
-     );
-+    assert!(
-+        body.contains("originator_loopback: bool") && !body.contains("get_own_addr()"),
-+        "finalize_host_subscribe must take explicit originator_loopback rather than \
-+         inferring loopback via get_own_addr()"
-+    );
- }
-```
-
----
-
-### Incident Patch 2: `230d1ff1` (2026-11-29)
-**Commit Message**: build: sync main to 0.2.168 after release (#6454)
-
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -1899,7 +1899,7 @@ dependencies = [
- 
- [[package]]
- name = "fdev"
--version = "0.3.329"
-+version = "0.3.330"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2078,7 +2078,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.167"
-+version = "0.2.168"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-```
-
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +3/-16)
-```diff
-@@ -1715,7 +1715,7 @@ dependencies = [
- 
- [[package]]
- name = "freenet"
--version = "0.2.167"
-+version = "0.2.168"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-@@ -1773,6 +1773,7 @@ dependencies = [
-  "rand 0.10.1",
-  "rand 0.9.3",
-  "rand_core 0.10.1",
-+ "rayon",
-  "redb",
-  "reqwest",
-  "ring",
-@@ -1804,7 +1805,7 @@ dependencies = [
-  "tray-icon",
-  "turmoil",
-  "ulid",
-- "wasmparser 0.258.3",
-+ "wasmparser 0.254.2",
-  "wasmtime",
-  "winapi",
-  "winreg",
-@@ -6602,19 +6603,6 @@ dependencies = [
-  "serde",
- ]
- 
--[[package]]
--name = "wasmparser"
--version = "0.258.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fe9269dd817e0e7021bf534ccd9761bc2d64778b6708e41228b8439d75eaa0b1"
--dependencies = [
-- "bitflags 2.11.0",
-- "hashbrown 0.17.0",
-- "indexmap 2.14.0",
-- "semver",
-- "serde",
--]
--
- [[package]]
- name = "wasmparser"
- version = "0.259.0"
-@@ -6684,7 +6672,6 @@ dependencies = [
-  "wasmtime-internal-jit-icache-coherence",
-  "wasmtime-internal-unwinder",
-  "wasmtime-internal-versioned-export-macros",
-- "wat",
-  "windows-sys 0.61.2",
- ]
- 
-```
-
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "0.2.167"
-+version = "0.2.168"
- edition = "2024"
- rust-version = "1.85"
- publish = true
-```
-
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.329"
-+version = "0.3.330"
- edition = "2024"
- rust-version = "1.85"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.167/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v0.2.168/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
- 
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.167/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v0.2.168/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
- 
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
- 
- # internal
--freenet = { path = "../core", version = "0.2.167", features = ["testing"] }
-+freenet = { path = "../core", version = "0.2.168", features = ["testing"] }
- freenet-stdlib = { workspace = true }
- 
- [dev-dependencies]
-```
-
----
-
-### Incident Patch 3: `d5e3d2ef` (2026-11-29)
-**Commit Message**: fix(operations): enforce relay admission on probe and subscribe (#6445)
-
-**File**: `.claude/rules/operations.md` (modified, +31/-22)
-```diff
-@@ -256,28 +256,37 @@ picks the lane: a node-originated burst tagged `NetworkRelay` competes with
- peers' requests for relay-lane room.
- 
- Relay drivers bound the relay lane per peer. `start_relay_get`,
--`start_relay_put`, `start_relay_put_streaming` and the four relay UPDATE
--starters take a `relay_admission::RelayDriverPermit` (256 per source, an
--IPv4 address or IPv6 /64; 4096 per node) after their dedup gate and hold it
--until the driver exits; the node's own operations (originator loopback) are
--not counted. A refusal is answered upstream at once: GET `NotFound`, PUT
--`PutMsg::Error` with `PUT_RELAY_OVERLOADED_CAUSE` (the originator's
--`classify_reply` treats it as "try the next peer", not terminal), and a
--refused UPDATE broadcast of a held contract gets the same throttled
--`ResyncRequest` repair as a rate-limited one. Relay drivers wait for the
--handler through `OpManager::notify_contract_handler_relay`
--(`RELAY_HANDLER_TIMEOUT` = `OPERATION_TTL`), not the 300 s default. A relay
--GET whose local query is refused for overload answers `NotFound` and does
--NOT forward (`check_local_with_interest_gate` returns `HandlerOverloaded`);
--the node's own GET queries on the client lane instead. A relay PUT whose
--permit or local store is refused for overload is NOT forwarded: the relay
--answers `PUT_RELAY_OVERLOADED_CAUSE`. A first hop's answer reaches the
--originator's client driver directly (the loopback relay forwards without
--waiting), which classifies it `Overloaded` and retries; `PutRetryDriver`
--hands every first hop that answered it, whose connection dropped before a
--reply, or whose attempt timed out while the router blamed it, to the loopback
--relay as first-pick exclusions (`first_hop_exclusions`, via
--`AttemptHopRegistry`, as GET does): local to that one pick, never in the
-+`start_relay_put`, `start_relay_put_streaming`, `start_relay_probe`,
-+`start_relay_probe_reconcile`, `start_relay_subscribe`,
-+`handle_unsubscribe_inbound`, and the four relay UPDATE starters take a
-+`relay_admission::RelayDriverPermit` (256 per source, an IPv4 address or IPv6
-+/64; 4096 per node) after their dedup gate (where applicable) and hold it until
-+the driver exits; the node's own operations (originator loopback) are not
-+counted. `start_relay_put_streaming` takes the relay driver permit before the
-+unclaimed-stream permit so a driver-capped source cannot evict an honest peer's
-+unclaimed stream. A refusal is answered upstream at once: GET and SUBSCRIBE
-+`NotFound`, PUT `PutMsg::Error` with `PUT_RELAY_OVERLOADED_CAUSE` (the
-+originator's `classify_reply` treats it as "try the next peer", not terminal),
-+PUT probe `ProbeResponse { holder_found: false }` (originator falls back to
-+full-state PUT), fire-and-forget `ProbeReconcile` and `Unsubscribe` are
-+dropped, and a refused UPDATE broadcast of a held contract gets the same
-+throttled `ResyncRequest` repair as a rate-limited one. Relay drivers wait for
-+the handler through `OpManager::notify_contract_handler_relay`
-+(`RELAY_HANDLER_TIMEOUT` = `OPERATION_TTL`), not the 300 s default (including
-+`update_contract` when called at `Priority::NetworkRelay`). A relay GET or
-+SUBSCRIBE whose local query is refused for overload (or times out on the relay
-+lane) answers `NotFound` and does NOT forward
-+(`check_local_with_interest_gate` / `wait_for_contract_with_timeout_for_relay`
-+returns `HandlerOverloaded`); the node's own GET and SUBSCRIBE query on the
-+client lane instead. A relay PUT whose permit or local store is refused for
-+overload is NOT forwarded: the relay answers `PUT_RELAY_OVERLOADED_CAUSE`. A
-+first hop's answer reaches the originator's client driver directly (the
-+loopback relay forwards without waiting), which classifies it `Overloaded` and
-+retries; `PutRetryDriver` hands every first hop that answered it, whose
-+connection dropped before a reply, or whose attempt timed out while the router
-+blamed it, to the loopback relay as first-pick exclusions
-+(`first_hop_exclusions`, via `AttemptHopRegistry`, as GET does): local to that
-+one pick, never in the
- forwarded `skip_list`, and ignored when they would exclude every candidate, so
- the loopback picks a different first hop when one exists and never ends up with
- an empty pick. A dropped connection counts as an undelivered attempt (the hop
-```
-
-**File**: `crates/core/src/operations/op_ctx.rs` (modified, +78/-5)
-```diff
-@@ -160,10 +160,11 @@ impl OpCtx {
-             "OpCtx::send_fire_and_forget: msg.id must match ctx.tx"
-         );
- 
--        let (response_sender, _response_receiver) = mpsc::channel::<WaiterReply>(1);
--        // _response_receiver is dropped here. The sender stored in
--        // pending_op_results becomes is_closed() == true, reclaimable by
--        // the 60s sweep or an explicit release_pending_op_slot call.
-+        let (response_sender, response_receiver) = mpsc::channel::<WaiterReply>(1);
-+        // Drop the receiver BEFORE enqueuing so `install_pending_op_callback`
-+        // always observes `callback.is_closed() == true` and skips inserting a
-+        // stale slot into `pending_op_results`.
-+        drop(response_receiver);
- 
-         self.op_execution_sender
-             .send((response_sender, msg, Some(target_addr)))
-@@ -189,7 +190,8 @@ impl OpCtx {
-             "OpCtx::send_local_loopback: msg.id must match ctx.tx"
-         );
- 
--        let (response_sender, _response_receiver) = mpsc::channel::<WaiterReply>(1);
-+        let (response_sender, response_receiver) = mpsc::channel::<WaiterReply>(1);
-+        drop(response_receiver);
- 
-         self.op_execution_sender
-             .send((response_sender, msg, None))
-@@ -3370,4 +3372,75 @@ mod tests {
-              paths; a wall-clock reading is wrong under VirtualTime"
-         );
-     }
-+
-+    /// Regression guard: `send_fire_and_forget` and `send_local_loopback` MUST
-+    /// drop `response_receiver` BEFORE awaiting `op_execution_sender.send()`,
-+    /// so `install_pending_op_callback` always observes `is_closed() == true`
-+    /// on arrival and never inserts a stale slot into `pending_op_results`.
-+    #[tokio::test]
-+    async fn fire_and_forget_drops_receiver_before_send_completes() {
-+        use std::net::{IpAddr, Ipv4Addr, SocketAddr};
-+
-+        // Structural pin: `drop(response_receiver)` must occur BEFORE
-+        // `self.op_execution_sender.send(` in both fire-and-forget methods
-+        // (reverting the explicit drop fails this guard immediately, whereas
-+        // checking only after `.await` completes would pass even with a named
-+        // binding dropped at scope exit).
-+        let src = include_str!("op_ctx.rs");
-+        let cutoff = src.find("\n#[cfg(test)]").expect("test cutoff");
-+        let prod = &src[..cutoff];
-+        for (sig, next_anchor) in [
-+            (
-+                "pub async fn send_fire_and_forget(",
-+                "\n    /// Fire-and-forget loopback:",
-+            ),
-+            (
-+                "pub async fn send_local_loopback(",
-+                "\n    /// Dispatch `msg` to `target_addr` and return the reply receiver",
-+            ),
-+        ] {
-+            let start = prod.find(sig).unwrap_or_else(|| panic!("missing {sig}"));
-+            let end = prod[start..]
-+                .find(next_anchor)
-+                .unwrap_or_else(|| panic!("missing anchor after {sig}"))
-+                + start;
-+            let body = &prod[start..end];
-+            let drop_pos = body
-+                .find("drop(response_receiver);")
-+                .unwrap_or_else(|| panic!("{sig} must drop(response_receiver) before send"));
-+            let send_pos = body
-+                .find("self.op_execution_sender")
-+                .unwrap_or_else(|| panic!("{sig} missing op_execution_sender send"));
-+            assert!(
-+                drop_pos < send_pos,
-+                "{sig} must drop(response_receiver) strictly before enqueueing on op_execution_sender"
-+            );
-+        }
-+
-+        // Behavioral check: both methods deliver a closed callback sender with the expected target.
-+        let (op_tx, mut op_rx) = mpsc::channel(2);
-+        let tx = Transaction::new::<ConnectMsg>();
-+        let target = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(10, 0, 0, 2)), 9001);
-+        let mut ctx = OpCtx::new(tx, op_tx);
-+
-+        ctx.send_fire_and_forget(target, dummy_reply_with_tx(tx))
-+            .await
-+            .unwrap();
-+        let (delivered_sender, _, delivered_target) = op_rx.recv().await.unwrap();
-+        assert_eq!(delivered_target, Some(target));
-+        assert!(
-+            delivered_sender.is_closed(),
-+            "send_fire_and_forget must deliver an already-closed callback sender"
-+        );
-+
-+        ctx.send_local_loopback(dummy_reply_with_tx(tx))
-+            .await
-+            .unwrap();
-+        let (loopback_sender, _, loopback_target) = op_rx.recv().await.unwrap();
-+        assert_eq!(loopback_target, None);
-+        assert!(
-+            loopback_sender.is_closed(),
-+            "send_local_loopback must deliver an already-closed callback sender"
-+        );
-+    }
- }
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +768/-63)
-```diff
-@@ -4258,11 +4258,47 @@ where
-         return Ok(());
-     }
- 
-+    let dedup_guard = RelayPutDedupGuard::new(&op_manager, incoming_tx);
-+
-+    // Take the relay driver permit BEFORE the unclaimed-stream permit so a
-+    // source already at its driver cap cannot evict an honest peer's unclaimed
-+    // streaming PUT before being refused. Neither permit is held across any
-+    // refusal `.await`.
-+    let driver_permit = if originator_loopback {
-+        None
-+    } else {
-+        match op_manager
-+            .relay_driver_admission
-+            .try_admit_logged(upstream_addr, "put_streaming")
-+        {
-+            Ok(permit) => Some(permit),
-+            Err(_refusal) => {
-+                if let Err(err) = relay_put_send_error(
-+                    &op_manager,
-+                    incoming_tx,
-+                    crate::operations::relay_admission::PUT_RELAY_OVERLOADED_CAUSE.to_string(),
-+                    upstream_addr,
-+                )
-+                .await
++            let serialized = match serialized {
++                Ok(bytes)
++                    if crate::transport::wire_compression::version_supports_wire_zstd(
++                        conn.remote_version(),
++                    ) =>
 +                {
-+                    tracing::debug!(
-+                        tx = %incoming_tx,
-+                        %upstream_addr,
-+                        error = %err,
-+                        "PUT streaming relay: could not report the refusal upstream"
-+                    );
++                    match crate::transport::wire_compression::maybe_compress_net_message_async(
++                        bytes,
++                    )
++                    .await
++                    {
++                        Ok(wire) => Ok(wire),
++                        Err(err) => {
++                            if let Some(contract) = broadcast_contract {
++                                propagation.record(
++                                    &contract,
++                                    crate::operations::update::propagation_stats::PropagationEvent::WireSendFailed,
++                                );
++                            }
++                            return Err(TransportError::Other(anyhow::Error::from(err)));
++                        }
++                    }
 +                }
-+                return Ok(());
-+            }
-+        }
-+    };
-+
-     // Bound how many drivers wait for a stream that has not arrived yet, per
-     // source and node-wide (ANT-2026-16KQ0AS7). The permit covers only the
-     // unclaimed phase; the driver releases it when its claim ends. This node's
--    // own streaming PUT is not counted. Taken after the dedup gate, so a
--    // duplicate neither takes a slot nor evicts anyone.
-+    // own streaming PUT is not counted. Taken after the dedup and driver-cap
-+    // gates, so a duplicate or over-cap peer neither takes a slot nor evicts
-+    // anyone.
-     let admission_permit = if originator_loopback {
-         None
-     } else {
-@@ -4272,7 +4308,7 @@ where
-         {
-             Ok(permit) => Some(permit),
-             Err(refusal) => {
--                op_manager.active_relay_put_txs.remove(&incoming_tx);
-+                drop(driver_permit);
-                 let refused = op_manager.relay_put_stream_admission.refused_total();
-                 // Release-visible, but logarithmic in the refusal count so a
-                 // sustained flood does not become a log flood.
-@@ -4322,51 +4358,6 @@ where
-         }
-     };
- 
--    // Routing/hosting attribution (Group C): count this as a genuine relayed
--    // PUT, mirroring `start_relay_put`. A direct `PutMsg::RequestStreaming`
--    // (or a `PutMsg::Request` that upgrades to streaming on forward) dispatches
--    // here, so without this the largest PUT relays were undercounted. Exclude
--    // the originator-loopback case (own streaming PUT mapped to
--    // `upstream_addr=own_addr`), consistent with the non-streaming path.
--    // The relay driver permit (ANT-2026-K0YQ8CG4): the same per-source and
--    // node-wide bound the non-streaming relay takes, held until the driver
--    // exits. A refusal answers `PUT_RELAY_OVERLOADED_CAUSE` at once. The
--    // reply reaches the originator's client driver directly (its loopback
--    // relay forwards without waiting), which classifies it `Overloaded` and
--    // would retry on another first hop; a streaming originator has no further
--    // attempts (`MAX_PEER_ADVANCEMENTS_STREAMING` = 0), so its PUT ends now,
--    // as `exhausted_attempt_is_local_success` decides (the #5458 local
--    // success when its own store committed), rather than after a timeout.
--    let driver_permit = if originator_loopback {
--        None
--    } else {
--        match op_manager
--            .relay_driver_admission
--            .try_admit_logged(upstream_addr, "put_streaming")
--        {
--            Ok(permit) => Some(permit),
--            Err(_refusal) => {
--                op_manager.active_relay_put_txs.remove(&incoming_tx);
--                if let Err(err) = relay_put_send_error(
--                    &op_manager,
--                    incoming_tx,
--                    crate::operations::relay_admission::PUT_RELAY_OVERLOADED_CAUSE.to_string(),
--                    upstream_addr,
--                )
--                .await
--                {
--                    tracing::debug!(
--                        tx = %incoming_tx,
--                        %upstream_addr,
--                        error = %err,
--                        "PUT streaming relay: could not report the refusal upstream"
--                    );
--                }
--                return Ok(());
--            }
--        }
--    };
--
-     if !originator_loopback {
-         crate::node::network_status::record_relayed_put();
-     }
-@@ -4384,6 +4375,7 @@ where
- 
-     RELAY_PUT_STREAMING_INFLIGHT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-     RELAY_PUT_STREAMING_SPAWNED_TOTAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-+    dedup_gu
++                other => other,
++            };
+             let sent =
+                 send_serialized_message(conn, serialized, broadcast_contract, propagation).await;
+             match sent {
+@@ -4272,7 +4297,24 @@ async fn peer_connection_listener(
+             },
+             msg = conn.recv() => {
+                 match msg {
+-                    Ok(msg) => match native_wire.decode(|| decode_msg(&msg)) {
++                    Ok(msg) => {
++                        let decoded = match crate::transport::wire_compression::maybe_decompress_net_message_async(
++                            msg,
++                            crate::transport::peer_connection::streaming::MAX_STREAM_TOTAL_BYTES as usize,
++                        )
++                        .await
++                        {
++                            Ok(plain) => native_wire.decode(|| decode_msg(&plain)),
++                            Err(err) => {
++                                tracing::warn!(
++                                    from = %remote_addr,
++                                    error = %err,
++                                    "[CONN_LIFECYCLE] Wire zstd NetMessage decompression failed"
++                                );
++                                Err(ConnectionError::Serialization(None))
++                            }
++                        };
++                        match decoded {
+                         Ok(net_message) => {
+                             let tx = *net_message.id();
+                             tracing::debug!(
+@@ -4343,6 +4385,7 @@ async fn peer_connection_listener(
+                             .await;
+                             return;
+                         }
++                    }
+                     },
+                     Err(error) if !error.closes_connection() => {
+                         // Transient send failure from internal sends (ACKs, etc.) that
 ```
 
-**File**: `crates/core/src/operations/relay_admission.rs` (modified, +18/-13)
+**File**: `crates/core/src/transport.rs` (modified, +1/-0)
 ```diff
-@@ -1,10 +1,11 @@
- //! Bound on relay drivers in flight, per source and node-wide
- //! (ANT-2026-K0YQ8CG4).
- //!
--//! Each inbound relay GET, PUT (streaming or not) and UPDATE from a peer
--//! starts a driver task, and each driver sends one event to the contract
-+//! Each inbound relay GET, PUT (streaming or not, plus summary-first probe and
-+//! probe-reconcile), SUBSCRIBE, UNSUBSCRIBE, and UPDATE from a peer starts a
-+//! driver task (or inbound handler), and each can submit work to the contract
- //! handler's bounded relay lane (`contract::handler::RELAY_CHANNEL_CAPACITY`)
--//! and waits for the answer. A permit is taken when the driver starts and held
-+//! and wait for the answer. A permit is taken when the driver starts and held
- //! for the driver's lifetime, so the drivers serving one source, and the
- //! node's total, are bounded.
- //!
-@@ -16,13 +17,15 @@
- //! - **Node-wide**, at most [`NODE_WIDE_CAP`].
- //!
- //! Over either cap the request is refused and answered upstream at once, one
--//! reply per request: GET with `NotFound` (the requester moves on to its next
--//! peer), PUT with `PutMsg::Error` carrying [`PUT_RELAY_OVERLOADED_CAUSE`],
--//! on which the originator's PUT driver retries on a different first hop. A
--//! refused UPDATE
--//! broadcast is repaired the way a rate-limited one is (`node.rs`). The node's
--//! own client operations, which reach the same drivers by originator
--//! loopback, are not counted.
-+//! reply per request: GET and SUBSCRIBE with `NotFound` (the requester moves on
-+//! to its next peer), PUT with `PutMsg::Error` carrying
-+//! [`PUT_RELAY_OVERLOADED_CAUSE`] (on which the originator's PUT driver retries
-+//! on a different first hop), and PUT probe with `holder_found = false` (so the
-+//! originator falls back to a full-state PUT). Fire-and-forget probe-reconcile
-+//! and unsubscribe requests are dropped (anti-entropy and lease expiry heal).
-+//! A refused UPDATE broadcast is repaired the
-+//! way a rate-limited one is (`node.rs`). The node's own client operations,
-+//! which reach the same drivers by originator loopback, are not counted.
+@@ -257,6 +257,7 @@ pub(crate) type DefaultSocket = UdpSocket;
+ mod sent_packet_tracker;
+ mod symmetric_message;
+ pub(crate) mod token_bucket;
++pub(crate) mod wire_compression;
  
- use std::collections::HashMap;
- use std::net::SocketAddr;
-@@ -31,15 +34,17 @@ use std::sync::atomic::{AtomicU64, Ordering};
- 
- use super::put::stream_admission::Source;
- 
--/// Relay GET and PUT drivers one source may have in flight at once.
-+/// Relay drivers one source may have in flight at once across GET, PUT
-+/// (including streaming, summary-first probe, and probe-reconcile), SUBSCRIBE,
-+/// UNSUBSCRIBE, and UPDATE.
- ///
- /// A quarter of the relay lane, so at least four sources share it before any
- /// of them is refused there. An honest gateway relays its joiners' requests
- /// under its own address, so this is set well above what one peer's own
- /// traffic needs.
- pub(crate) const PER_SOURCE_CAP: usize = 256;
- 
--/// Relay GET and PUT drivers this node holds across all sources.
-+/// Relay drivers this node holds across all sources.
- pub(crate) const NODE_WIDE_CAP: usize = 4096;
- 
- // One source cannot fill the contract handler's relay lane on its own.
-@@ -57,7 +62,7 @@ static REFUSED_TOTAL: AtomicU64 = AtomicU64::new(0);
- 
- /// Relay GETs answered `NotFound` because this node could not take them
- /// (permit refused, or the contract handler refused the local query), as
--/// opposed to a real miss. For telemetry.
-+/// opposed to a real miss. Exported as `relay_get_overload_not_found_total`.
- static OVERLOAD_NOT_FOUND_TOTAL: AtomicU64 = AtomicU64::new(0);
- 
- pub(crate) fn record_overload_not_found() {
+ // Re-export LEDBAT stats for telemetry
+ pub use ledbat::LedbatStats;
 ```
 
-**File**: `crates/core/src/operations/subscribe.rs` (modified, +126/-31)
+**File**: `crates/core/src/transport/peer_connection.rs` (modified, +11/-1)
 ```diff
-@@ -10,7 +10,7 @@
- //!
- //! The wire-format types, the originator-shared helpers
- //! (`InitialRequest`, `prepare_initial_request`,
--//! `complete_local_subscription`, `wait_for_contract_with_timeout`),
-+//! `complete_local_subscription`, `wait_for_contract_with_timeout_for_relay`),
- //! the inbound `Unsubscribe` handler, and
- //! `register_downstream_subscriber` survive here because the
- //! drivers consume them.
-@@ -63,41 +63,91 @@ pub(super) const RETRY_BASE_DELAY: Duration = Duration::from_millis(50);
- /// Used when a subscription arrives before the contract has been propagated via PUT.
- pub(super) const CONTRACT_WAIT_TIMEOUT_MS: u64 = 2_000;
- 
--/// Wait for a contract to become available, using channel-based notification.
-+/// Outcome of a local contract presence check in relay subscribe paths.
-+pub(super) enum LocalContractWait {
-+    /// Contract state is stored locally.
-+    Found(ContractKey),
-+    /// Contract is not present locally.
-+    Missing,
-+    /// The contract handler refused or timed out on the query (`ContractQueueFull`
-+    /// or `NoEvHandlerResponse` on the relay lane).
-+    HandlerOverloaded,
-+}
-+
-+pub(super) async fn has_contract_for_relay(
-+    op_manager: &OpManager,
-+    instance_id: ContractInstanceId,
-+    originator_loopback: bool,
-+) -> Result<LocalContractWait, OpError> {
-+    let query = crate::contract::ContractHandlerEvent::GetQuery {
-+        instance_id,
-+        return_contract_code: false,
-+    };
-+    let result = if originator_loopback {
-+        op_manager
-+            .notify_contract_handler_prioritized(query, crate::contract::Priority::ClientLocal)
-+            .await
-+    } else {
-+        op_manager.notify_contract_handler_relay(query).await
-+    };
-+    let event = match result {
-+        Ok(event) => event,
-+        Err(crate::contract::ContractError::NoEvHandlerResponse) if !originator_loopback => {
-+            return Ok(LocalContractWait::HandlerOverloaded);
-+        }
-+        Err(err) => return Err(OpError::from(err)),
-+    };
-+    if let crate::contract::ContractHandlerEvent::GetResponse { key, response } = event {
-+        match response {
-+            Ok(crate::contract::StoreResponse { state: Some(_), .. }) => {
-+                if let Some(key) = key {
-+                    return Ok(LocalContractWait::Found(key));
-+                }
-+            }
-+            Err(ref err) if err.is_contract_queue_full() => {
-+                return Ok(LocalContractWait::HandlerOverloaded);
-+            }
-+            Ok(_) | Err(_) => {}
-+        }
-+    }
-+    Ok(LocalContractWait::Missing)
-+}
-+
-+/// Wait for a contract to become available locally, using relay-aware handler
-+/// queries.
- ///
--/// This handles the race condition where a subscription arrives before the contract
--/// has been propagated via PUT. The flow is:
--/// 1. Fast path: check if contract already exists
--/// 2. Register notification waiter
--/// 3. Check again (handles race between step 1 and 2)
--/// 4. Wait for notification or timeout
--/// 5. Final verification of actual state
--pub(super) async fn wait_for_contract_with_timeout(
-+/// Queries the contract handler on `Priority::ClientLocal` for originator
-+/// loopback and via [`OpManager::notify_contract_handler_relay`] for remote
-+/// peers, short-circuiting immediately without sleeping when the relay lane
-+/// refuses or times out on the query.
-+pub(super) async fn wait_for_contract_with_timeout_for_relay(
-     op_manager: &OpManager,
-     instance_id: ContractInstanceId,
-     timeout_ms: u64,
--) -> Result<Option<ContractKey>, OpError> {
--    // Fast path - contract already exists
--    if let Some(key) = super::has_contract(op_manager, instance_id).await? {
--        return Ok(Some(key));
-+    originator_loopback: bool,
-+) -> Result<LocalContractWait, OpError> {
-+    match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
-+        LocalContractWait::Missing => {}
-+        other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
-+            return Ok(other);
-+        }
-     }
- 
--    // Register waiter BEFORE second check to avoid race condition
-     let notifier = op_manager.wait_for_contract(instance_id);
- 
--    // Check again - contract may have arrived between first check and registration
--    if let Some(key) = super::has_contract(op_manager, instance_id).await? {
--        return Ok(Some(key));
-+    match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
-+        LocalContractWait::Missing => {}
-+        other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
-+            return Ok(other);
-+        }
-     }
- 
--    // Wait for notification or timeout (we don't care which triggers first)
-     crate::deterministic_select! {
-         _ = notifier => {},
-         _ = sleep(Duration::from_millis(timeout_ms)) => {},
-     }
- 
--    // Always verify actual state - don't trust notification alone
--    super::has_contract(op_manager, instance_id)
-```
-
-**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +945/-69)
-```diff
-@@ -1639,27 +1639,71 @@ pub(crate) async fn start_relay_subscribe(
-         return Ok(());
-     }
- 
--    // Construct the guard IMMEDIATELY after `insert` so a panic in any
-+    let dedup_guard = RelaySubscribeDedupGuard::new(&op_manager, incoming_tx);
-+
-+    let originator_loopback =
-+        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
-+
-+    // Bound the relay drivers one source may have in flight, and the node's
-+    // total. Held for the driver's lifetime via `RelaySubscribeInflightGuard`.
-+    // Originator loopback is exempt. Taken after the dedup gate so a duplicate
-+    // takes no slot. `dedup_guard` keeps `incoming_tx` in
-+    // `active_relay_subscribe_txs` across the refusal send and cleans it up on
-+    // return or panic.
-+    let driver_permit = if originator_loopback {
-+        None
-+    } else {
-+        match op_manager
-+            .relay_driver_admission
-+            .try_admit_logged(upstream_addr, "subscribe")
-+        {
-+            Ok(permit) => Some(permit),
-+            Err(_refusal) => {
-+                let max_htl = op_manager.ring.max_hops_to_live;
-+                let hop_count = max_htl.saturating_sub(htl.min(max_htl));
-+                if let Err(err) = relay_subscribe_send_response(
-+                    &op_manager,
-+                    incoming_tx,
-+                    instance_id,
-+                    SubscribeMsgResult::NotFound,
-+                    upstream_addr,
-+                    hop_count,
-+                )
-+                .await
-+                {
-+                    tracing::debug!(
-+                        tx = %incoming_tx,
-+                        %upstream_addr,
-+                        error = %err,
-+                        "SUBSCRIBE relay: admission-refusal NotFound send failed"
-+                    );
-+                }
-+                return Ok(());
-+            }
-+        }
-+    };
-+
-+    // Construct the guard IMMEDIATELY after admission so a panic in any
-     // intervening work (fmt-allocating logs, future OOM) cannot leak
--    // the dedup-set entry. The guard's Drop clears the entry; without
--    // the guard, there is no TTL and no recovery path. (Review M3,
-+    // the dedup-set entry or admission permit. The guard's Drop clears both;
-+    // without the guard, there is no TTL and no recovery path. (Review M3,
-     // skeptical #3932.)
-     RELAY_SUBSCRIBE_INFLIGHT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-     RELAY_SUBSCRIBE_SPAWNED_TOTAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-+    dedup_guard.disarm();
-     let guard = RelaySubscribeInflightGuard {
-         op_manager: op_manager.clone(),
-         incoming_tx,
-+        _driver_permit: driver_permit,
-     };
- 
-     // Routing/hosting attribution (Group C): count this as a genuine relayed
--    // SUBSCRIBE (past the dedup gate — a deduped duplicate is not a relay).
--    // Recorded AFTER the inflight guard so the guard sits immediately after the
--    // dedup insert (the #3932 leak-safety invariant). Exclude the
--    // originator-loopback case: node.rs maps a client-originated SUBSCRIBE
--    // (`source_addr=None`) to `upstream_addr=own_addr` and drives it here, so
--    // counting it would inflate `relayed_subscribes_total` with own subscribes.
--    let originator_loopback =
--        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
-+    // SUBSCRIBE (past the dedup and admission gates). Recorded AFTER the
-+    // inflight guard so the guard sits immediately before attribution (the
-+    // #3932 leak-safety invariant). Exclude the originator-loopback case:
-+    // node.rs maps a client-originated SUBSCRIBE (`source_addr=None`) to
-+    // `upstream_addr=own_addr` and drives it here, so counting it would inflate
-+    // `relayed_subscribes_total` with own subscribes.
-     if !originator_loopback {
-         crate::node::network_status::record_relayed_subscribe();
-     }
-@@ -1687,12 +1731,50 @@ pub(crate) async fn start_relay_subscribe(
-     Ok(())
- }
- 
-+/// Pre-spawn RAII guard for `active_relay_subscribe_txs`.
-+///
-+/// Constructed immediately after `active_relay_subscribe_txs.insert(incoming_tx)`
-+/// and disarmed when ownership transfers into `RelaySubscribeInflightGuard`.
-+/// Holds the dedup entry across refusal cleanup `.await`s and removes it on
-+/// early return, cancellation, or panic.
-+struct RelaySubscribeDedupGuard<'a> {
-+    op_manager: &'a OpManager,
-+    incoming_tx: Transaction,
-+    armed: bool,
-+}
-+
-+impl<'a> RelaySubscribeDedupGuard<'a> {
-+    fn new(op_manager: &'a OpManager, incoming_tx: Transaction) -> Self {
-+        Self {
-+            op_manager,
-+            incoming_tx,
-+            armed: true,
-+        }
-+    }
-+
-+    fn disarm(mut self) {
-+        self.armed = false;
-+    }
-+}
-+
-+impl Drop for RelaySubscribeDedupGuard<'_> {
-+    fn drop(&mut self) {
-+        if self.armed {
-+            self.op_manager
-+                .active_relay_subscribe_txs
-+                .remove(&self.incoming
-```
-
-**File**: `crates/core/src/operations/update.rs` (modified, +121/-66)
-```diff
-@@ -780,6 +780,24 @@ pub(crate) fn log_broadcast_to_streaming_failure(
-     !err.is_contract_exec_rejection() && !err.is_contract_queue_full()
- }
- 
-+/// Route `Priority::NetworkRelay` events through `notify_contract_handler_relay`
-+/// (`RELAY_HANDLER_TIMEOUT` = `OPERATION_TTL`, with `sim_overload` support) so a
-+/// stalled contract handler cannot pin relay driver permits for the 300 s
-+/// default timeout; other priorities use `notify_contract_handler_prioritized`.
-+async fn notify_contract_handler_for_priority(
-+    op_manager: &OpManager,
-+    event: ContractHandlerEvent,
-+    priority: crate::contract::Priority,
-+) -> Result<ContractHandlerEvent, crate::contract::ContractError> {
-+    if priority == crate::contract::Priority::NetworkRelay {
-+        op_manager.notify_contract_handler_relay(event).await
-+    } else {
-+        op_manager
-+            .notify_contract_handler_prioritized(event, priority)
-+            .await
-+    }
-+}
-+
- /// Fetch the contract's REAL `summarize_state` output for `key`, falling back
- /// to an EMPTY summary when the summarize is unavailable (missing state,
- /// saturated executor queue, WASM failure).
-@@ -812,12 +830,12 @@ async fn contract_summary_or_empty(
-     key: ContractKey,
-     priority: crate::contract::Priority,
- ) -> StateSummary<'static> {
--    match op_manager
--        .notify_contract_handler_prioritized(
--            ContractHandlerEvent::GetSummaryQuery { key },
--            priority,
--        )
--        .await
-+    match notify_contract_handler_for_priority(
-+        op_manager,
-+        ContractHandlerEvent::GetSummaryQuery { key },
-+        priority,
-+    )
-+    .await
-     {
-         Ok(ContractHandlerEvent::GetSummaryResponse {
-             summary: Ok(summary),
-@@ -893,15 +911,15 @@ pub(crate) async fn update_contract(
-         covered,
-     );
- 
--    let previous_state = match op_manager
--        .notify_contract_handler_prioritized(
--            ContractHandlerEvent::GetQuery {
--                instance_id: *key.id(),
--                return_contract_code: false,
--            },
--            priority,
--        )
--        .await
-+    let previous_state = match notify_contract_handler_for_priority(
-+        op_manager,
-+        ContractHandlerEvent::GetQuery {
-+            instance_id: *key.id(),
-+            return_contract_code: false,
-+        },
-+        priority,
-+    )
-+    .await
-     {
-         Ok(ContractHandlerEvent::GetResponse {
-             response: Ok(StoreResponse { state, .. }),
-@@ -917,16 +935,16 @@ pub(crate) async fn update_contract(
-         }
-     };
- 
--    match op_manager
--        .notify_contract_handler_prioritized(
--            ContractHandlerEvent::UpdateQuery {
--                key,
--                data: update_data.clone(),
--                related_contracts,
--            },
--            priority,
--        )
--        .await
-+    match notify_contract_handler_for_priority(
-+        op_manager,
-+        ContractHandlerEvent::UpdateQuery {
-+            key,
-+            data: update_data.clone(),
-+            related_contracts,
-+        },
-+        priority,
-+    )
-+    .await
-     {
-         Ok(ContractHandlerEvent::UpdateResponse {
-             new_value: Ok(new_val),
-@@ -1018,47 +1036,47 @@ pub(crate) async fn update_contract(
-                     // Try to fetch current state from store (same priority as
-                     // the rest of this update — keep the ClientLocal lane for a
-                     // client UPDATE that CRDT-merges to no change; #4534).
--                    let fetched_state = op_manager
--                        .notify_contract_handler_prioritized(
--                            ContractHandlerEvent::GetQuery {
--                                instance_id: *key.id(),
--                                return_contract_code: false,
--                            },
--                            priority,
--                        )
--                        .await
--                        .ok()
--                        .and_then(|event| match event {
--                            ContractHandlerEvent::GetResponse {
--                                response: Ok(StoreResponse { state, .. }),
--                                ..
--                            } => state,
--                            ContractHandlerEvent::DelegateRequest { .. }
--                            | ContractHandlerEvent::DelegateResponse(_)
--                            | ContractHandlerEvent::ExportUserSecrets { .. }
--                            | ContractHandlerEvent::ExportUserSecretsResponse(_)
--                            | ContractHandlerEvent::ImportSecrets { .. }
--                            | ContractHandlerEvent::ImportSecretsResponse(_)
--                            | ContractHandlerEvent::PutQuery { .. }
--                            | ContractHandlerEvent::PutResponse { .. }
--                            | ContractHandlerEvent::GetQuery { .. }
--                            | ContractHandlerEvent::GetResponse { .. }
--               
+@@ -1132,7 +1132,14 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+     fn take_quic_short(&mut self, short: super::quic::path::InboundShort) -> Vec<u8> {
+         let bytes = self.dispatch.take_short(short, &self.inbound_budget);
+         self.note_quic_delivery(|| {
+-            let decoded = bincode::deserialize::<crate::message::NetMessage>(&bytes).is_ok();
++            let decoded = crate::transport::wire_compression::maybe_decompress_net_message(
++                &bytes,
++                streaming::MAX_STREAM_TOTAL_BYTES as usize,
++            )
++            .ok()
++            .is_some_and(|plain| {
++                bincode::deserialize::<crate::message::NetMessage>(&plain).is_ok()
++            });
+             format!(
+                 "received a short on the path, {} B, {}",
+                 bytes.len(),
+@@ -3773,6 +3780,8 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+         progress: Option<std::sync::Arc<dyn super::StreamProgressObserver>>,
+     ) {
+         let udp = self.udp_stream_sender();
++        let allow_zstd =
++            crate::transport::wire_compression::version_supports_wire_zstd(self.remote_version());
+         let task = match self.quic_data_route() {
+             Some(route) => GlobalExecutor::spawn(
+                 quic_send::send_stream_on_path(
+@@ -3783,6 +3792,7 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+                     completion_tx,
+                     progress,
+                     udp,
++                    allow_zstd,
+                 )
+                 .instrument(span!(tracing::Level::DEBUG, "outbound_stream")),
+             ),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6458** (2026-11-29): perf(ring,broadcast): lower non-gateway max_connections to 64 and coalesce rapid broadcasts (@sanity)
+- **PR #6457** (2026-11-29): fix(telemetry): read the node's peer id at emit time (@sanity)
+- **PR #6455** (2026-11-29): perf(transport): add version-gated zstd wire compression for NetMessage and QUIC streams (@sanity)
 - **PR #6454** (2026-11-29): build: sync main to 0.2.168 after release (@sanity)
 - **PR #6447** (2026-11-29): fix(core): thread explicit originator_loopback provenance and validate ObservedAddress (@sanity)
 - **PR #6446** (2026-11-29): chore(release): ship anti-entropy digest and hash-before-stream in 0.2.168 (@sanity)
-- **PR #6445** (2026-11-29): fix(operations): enforce relay admission on probe and subscribe (@sanity)
-- **PR #6444** (2026-11-29): fix(release): retry GitHub /releases/latest propagation lag in gateway-update and release-agent (@sanity)
-- **PR #6443** (2026-11-29): perf(anti-entropy): activate futile-repair quarantine with backoff (#5153) (@sanity)
 
 ---
 
@@ -3275,44 +2506,55 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): thread explicit originator_loopback provenance and validate ObservedAddre
+## X. telemetry): read the node's peer id at emit time
 
 **RULE**:
-When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66b3c004`: core): thread explicit originator_loopback provenance and validate ObservedAddress. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de3b2013`: telemetry): read the node's peer id at emit time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-   Originator-loopback (`originator_loopback = source_addr.is_none()`) is
-   passed explicitly to the GET/PUT/SUBSCRIBE relay drivers alongside
-   `upstream_addr = source_addr.or_else(|| get_own_addr())` so the same
-   driver handles both relay hops and originator loopback without inferring
-   loopback from `upstream_addr == own_addr`. UPDATE has no loopback
-   (fire-and-forget end-to-end).
-                   originator-loopback (explicit `originator_loopback =
-                   source_addr.is_none()` from dispatch); compute it with
-                   `put_store_priority(originator_loopback)`: DO NOT
-                   hardcode NetworkRelay on the relay PUT store path or
-                   infer loopback from `upstream_addr == own_addr`.
+    /// External address learned after startup, shared with this node's
+    /// `ConnectionManager` (which writes it) and with every telemetry emitter
+    /// holding a [`TelemetryPeerId`](crate::tracing::telemetry::TelemetryPeerId)
+    /// (which read it per emission). Not serialized: it is runtime state.
+    #[serde(skip)]
+    pub(crate) telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
+    /// This node's own peer id as a telemetry attribution handle
+    /// (public key + address). The address starts as the configured
+    /// external address, or the listener address for a non-gateway node
+    /// that has not joined yet, and follows the address `ConnectionManager`
+    /// learns from then on: emitters call `get()` at emit time instead of
+    /// caching a string. Shared by the telemetry reporter and the
+    /// shadow-RTT / reference-ping emitters so the constructions can't drift.
+    pub(crate) fn local_peer_id(&self) -> crate::tracing::telemetry::TelemetryPeerId {
+        let fallback = self.own_addr.unwrap_or_else(|| {
+        crate::tracing::telemetry::TelemetryPeerId::new(
+            self.key_pair.public().clone(),
+            fallback,
+            sel
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-   Originator-loopback (`source_addr=None`) is mapped to
-   `upstream_addr=own_addr` for GET/PUT/SUBSCRIBE so the same driver
-   handles both relay hops and originator loopback. UPDATE has no
-   loopback (fire-and-forget end-to-end).
-                   originator-loopback (upstream_addr == own_addr); compute it
-                   with put_store_priority() — DO NOT hardcode NetworkRelay on
-                   the relay PUT store path.
+    /// This node's own peer id as a telemetry attribution string
+    /// (public key + best-effort address). The address portion falls
+    /// back to the listener address for non-gateway nodes until
+    /// external-address discovery — a refresh path is tracked in
+    /// #4294. Shared by the telemetry reporter and the shadow-RTT /
+    /// reference-ping emitters so the two constructions can't drift.
+    pub(crate) fn local_peer_id_string(&self) -> String {
+        let addr = self.own_addr.unwrap_or_else(|| {
+        PeerId::new(self.key_pair.public().clone(), addr).to_string()
+                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id_string())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66b3c004` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de3b2013` are properly handled with clean fallback behavior.

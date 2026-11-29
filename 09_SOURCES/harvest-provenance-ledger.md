@@ -14444,3 +14444,6 @@ Every entry in this ledger must capture:
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `ea30b309` | Multi-dimensional audit evidence | 2026-11-29T20:57:42.793Z |
 | `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-11-29T21:07:33.026Z |
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `fbd06b35` | Multi-dimensional audit evidence | 2026-11-29T21:07:34.639Z |
+| `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-11-29T21:16:27.770Z |
+| `learn-github-arkivanov-decompose` | `https://github.com/arkivanov/Decompose` | `a39ecc8b` | Multi-dimensional audit evidence | 2026-11-29T21:16:33.483Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `2b377f36` | Multi-dimensional audit evidence | 2026-11-29T21:16:39.384Z |
