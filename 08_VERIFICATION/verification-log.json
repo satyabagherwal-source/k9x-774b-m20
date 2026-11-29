@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-8R6T",
-    "timestamp": "2026-11-27T05:48:15.653Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "085e0684a2e0962c7f93f2016a596ab72a9d9c1a30e7052af862cba6658ec9e3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-KPNE",
-    "timestamp": "2026-11-27T05:57:33.530Z",
-    "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-    "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-    "contentHash": "67064cae352c35df3953b877a4fc8f6fd450ce8d3128dce5aa004ab9d74e7dda",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-VKZK",
-    "timestamp": "2026-11-27T06:06:00.704Z",
-    "repository": "facebook/sam3",
-    "learningId": "learn-huggingface-facebook-sam3",
-    "contentHash": "1d7d1c266379c89a95754fcfcd58e8f9aa4868a9d8335f8eac5fd1e478aa02ea",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-VRUH",
-    "timestamp": "2026-11-27T06:06:09.593Z",
-    "repository": "litmuschaos/litmus",
-    "learningId": "learn-github-litmuschaos-litmus",
-    "contentHash": "0120c6fd87062857e97592d0fa2e8fe47f9820f45278794272aa94ddff018fe7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-6KLX",
     "timestamp": "2026-11-27T06:14:33.429Z",
     "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -7490,6 +7430,66 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "c974687cf7ae146a5c141bc41e51a88d36e1f9375feb6c3014518698588fa5ab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-N3VC",
+    "timestamp": "2026-11-29T03:14:48.024Z",
+    "repository": "speridlabs/idol",
+    "learningId": "learn-huggingface-speridlabs-idol",
+    "contentHash": "8479e3eaa2e0510c574ff731f6e15a7d9c39c1b814f234101bf92f2fc22f838f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-N4PW",
+    "timestamp": "2026-11-29T03:14:49.124Z",
+    "repository": "embassy-rs/embassy",
+    "learningId": "learn-github-embassy-rs-embassy",
+    "contentHash": "5ad044eaf76cf46959a36c6ff7df9793d4d4e42796424d52ff6d5cac8eaaa891",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-N9GD",
+    "timestamp": "2026-11-29T03:14:55.261Z",
+    "repository": "software-mansion/react-native-reanimated",
+    "learningId": "learn-github-software-mansion-react-native-reanimated",
+    "contentHash": "2156caf74841a291fe2709e5ad563d2cb81181edc61fdedffe443f64e9d03e16",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-NEVD",
+    "timestamp": "2026-11-29T03:15:02.281Z",
+    "repository": "Open-Source-Legal/OpenContracts",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "1f3a8eff60125701054d45ab19e2de4f060c03ba936bc4a85c371d47292396e5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

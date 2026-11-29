@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source**: github ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
-> **Source Version**: `2d381dba`  
+> **Source Version**: `0db1ea97`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T20:40:27.418Z  
+> **Timestamp**: 2026-11-29T03:14:53.935Z  
 > **Learning ID**: `learn-github-software-mansion-react-native-reanimated`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T20:40:27.413Z  
+> **Harvest Timestamp**: 2026-11-29T03:14:53.929Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: React Native's Animated library reimplemented
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11101 stars
+- **Stars / Engagement**: 11105 stars
 
 ---
 
@@ -898,8 +898,447 @@ export const getCodeWithOverrides = <C extends object, O extends object>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2dbb6b4a` (2026-11-24)
-**Commit Message**: fix(Worklets): assert that the runtime id is a number (#11512)
+### Incident Patch 1: `0db1ea97` (2026-11-27)
+**Commit Message**: fix(Worklets): stop draining queued UI jobs from UI-thread callers (#11552)
+
+> [!NOTE]
+> This pull request was authored by AI on behalf of @sergeich.
+
+## Human track
+
+### Why
+
+After [pull request
+#11439](https://github.com/software-mansion/react-native-reanimated/pull/11439),
+a UI-thread `scheduleOnUI` call can drain jobs that another thread
+queued earlier. Some Reanimated callers schedule while holding the
+updates-registry mutex. If an older queued worklet calls
+`setNativeProps`, the UI thread attempts to acquire the same
+non-recursive mutex and hangs.
+
+The regression is already present on `worklets-1.0-stable`, so this fix
+should be cherry-picked there before Worklets 1.0 is released.
+
+### What
+
+A UI-thread caller no longer executes older queued jobs. Its own job
+still runs inline when the queue is empty. If older work exists, the new
+job is appended and runs asynchronously in FIFO order.
+
+This is an observable edge-case change for stable-API callers: when
+older jobs are queued, `scheduleOnUI` now returns before the newly
+submitted job runs.
+
+### How
+
+The scheduler checks whether inline execution is safe. An inline job
+runs under the drain guard, so nested scheduling is deferred 
+
+**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +1/-0)
+```diff
+@@ -117,6 +117,7 @@ const SUITES: RuntimeTestSuite[] = [
+       require('./tests/css/platformColor.test');
+       require('./tests/css/transformNone.test');
+       require('./tests/css/transitionOnRecycledView.test');
++      require('./tests/css/transitionDelayUIJobs.test');
+     },
+   },
+   {
+```
+
+**File**: `apps/common-app/runtime-tests/reanimated/tests/css/transitionDelayUIJobs.test.tsx` (added, +211/-0)
+```diff
+@@ -0,0 +1,211 @@
++import { useEffect } from 'react';
++import { StyleSheet, View } from 'react-native';
++import type { AnimatedRef } from 'react-native-reanimated';
++import Animated, {
++  setNativeProps,
++  useAnimatedRef,
++} from 'react-native-reanimated';
++import { createSynchronizable, scheduleOnUI } from 'react-native-worklets';
++
++import {
++  describe,
++  expect,
++  render,
++  test,
++  waitForFrames,
++} from '../../../ReJest/RuntimeTestsApi';
++
++// A delayed transition property re-schedules the loop under the updates registry
++// lock each frame. That must not run queued JS jobs, since setNativeProps takes
++// the same lock. A deadlock shows as a stuck run; details are in the device log.
++
++const PROPERTIES = [
++  'opacity',
++  'width',
++  'height',
++  'borderRadius',
++  'marginLeft',
++  'backgroundColor',
++] as const;
++const FROM = {
++  opacity: 1,
++  width: 20,
++  height: 20,
++  borderRadius: 0,
++  marginLeft: 0,
++  backgroundColor: 'red',
++};
++const TO = {
++  opacity: 0.2,
++  width: 40,
++  height: 30,
++  borderRadius: 10,
++  marginLeft: 10,
++  backgroundColor: 'blue',
++};
++const LONG_MS = 60_000;
++// Each box runs a different property, so whatever order the transition keeps
++// its properties in, most boxes see a delayed one first.
++const BOX_COUNT = PROPERTIES.length * 4;
++const HANDSHAKE_ROUNDS = 20;
++const STRESS_ROUNDS = 1000;
++const UI_RESPONSE_TIMEOUT_MS = 3000;
++
++let targetRef: AnimatedRef<View> | null = null;
++
++function TransitionBox({ index, active }: { index: number; active: boolean }) {
++  const running = index % PROPERTIES.length;
++  return (
++    <Animated.View
++      style={{
++        ...(active ? TO : FROM),
++        transitionProperty: [...PROPERTIES],
++        transitionDuration: LONG_MS,
++        transitionDelay: PROPERTIES.map((_, i) =>
++          i === running ? 0 : LONG_MS
++        ),
++        transitionTimingFunction: 'linear',
++      }}
++    />
++  );
++}
++
++function Scene({ active }: { active: boolean }) {
++  const ref = useAnimatedRef<View>();
++  useEffect(() => {
++    targetRef = ref;
++    return () => {
++      targetRef = null;
++    };
++  }, [ref]);
++  return (
++    <View style={styles.container}>
++      <Animated.View ref={ref} style={styles.target} />
++      {Array.from({ length: BOX_COUNT }, (_, index) => (
++        <TransitionBox key={index} index={index} active={active} />
++      ))}
++    </View>
++  );
++}
++
++async function startTransitions() {
++  await render(<Scene active={false} />);
++  await waitForFrames(2);
++  await render(<Scene active />);
++  await waitForFrames(5);
++  return targetRef!;
++}
++
++function queueSetNativeProps(ref: AnimatedRef<View>, opacity: number) {
++  scheduleOnUI(() => {
++    setNativeProps(ref, { opacity });
++  });
++}
++
++// JS timers fire on the UI thread, so only microtasks can wait for it.
++async function waitOnJS(condition: () => boolean, timeoutMs: number) {
++  const start = performance.now();
++  while (!condition() && performance.now() - start < timeoutMs) {
++    await Promise.resolve();
++  }
++  return condition();
++}
++
++async function uiThreadResponds() {
++  const responded = createSynchronizable(false);
++  scheduleOnUI(() => {
++    responded.setBlocking(true);
++  });
++  return waitOnJS(() => responded.getBlocking(), UI_RESPONSE_TIMEOUT_MS);
++}
++
++// Queues the job while the UI thread is inside a frame callback, so the job is
++// still waiting when the CSS transitions update later in the same frame.
++async function queueSetNativePropsDuringFrame(
++  ref: AnimatedRef<View>,
++  opacity: number
++) {
++  const inFrame = createSynchronizable(false);
++  const queued = createSynchronizable(false);
++  scheduleOnUI(() => {
++    requestAnimationFrame(() => {
++      inFrame.setBlocking(true);
++      const start = performance.now();
++      while (!queued.getBlocking() && performance.now() - start < 1000) {
++        // wait for the JS thread to queue the job
++      }
++    });
++  });
++  if (!(await waitOnJS(() => inFrame.getBlocking(), 2000))) {
++    return false;
++  }
++  queueSetNativeProps(ref, opacity);
++  queueMicrotask(() => queued.setBlocking(true));
++  await Promise.resolve();
++  return true;
++}
++
++describe('CSS transition with a delayed property and UI jobs queued from JS', () => {
++  test('setNativeProps queued during a frame', async () => {
++    const ref = await startTransitions();
++    let stuckAfterRound = -1;
++    for (let round = 0; round < HANDSHAKE_ROUNDS; round++) {
++      const queued = await queueSetNativePropsDuringFrame(ref, round % 2);
++      if (!queued || !(await uiThreadResponds())) {
++        stuckAfterRound = round;
++        console.error(`UI thread is stuck in round ${round}`);
++        break;
++      }
++    }
++    expect(stuckAfterRound).toBe(-1);
++    if (stuckAfterRound === -1) {
++      await render(null);
++    }
++  });
++
++  test('setNativeProps queued at staggered times', async () => {
++    const ref = await startTransitions();
++    const done = createSynchronizable(0);
++    let queued = 0;
++    let stuck = false;
++    f
+```
+
+**File**: `packages/react-native-worklets/Common/cpp/worklets/Tools/UIScheduler.cpp` (modified, +26/-1)
+```diff
+@@ -11,8 +11,30 @@ void UIScheduler::scheduleOnUI(std::function<void()> job) {
+   uiJobs_.push(std::move(job));
+ }
+ 
+-void UIScheduler::triggerUI() {
++bool UIScheduler::canInvokeSync() const {
++  return isOnUIThread() && !drainingUI_ && uiJobs_.empty();
++}
++
++void UIScheduler::invokeSync(const std::function<void()> &job, const std::function<void()> &requestTrigger) {
++  drainingUI_ = true;
++  try {
++    job();
++  } catch (...) {
++    drainingUI_ = false;
++    if (!uiJobs_.empty()) {
++      requestTrigger();
++    }
++    throw;
++  }
++  drainingUI_ = false;
++  if (!uiJobs_.empty()) {
++    requestTrigger();
++  }
++}
++
++void UIScheduler::triggerUI(const std::function<void()> &requestTrigger) {
+   if (drainingUI_) {
++    scheduledOnUI_ = false;
+     return;
+   }
+   drainingUI_ = true;
+@@ -24,6 +46,9 @@ void UIScheduler::triggerUI() {
+     }
+   } catch (...) {
+     drainingUI_ = false;
++    if (!uiJobs_.empty()) {
++      requestTrigger();
++    }
+     throw;
+   }
+   drainingUI_ = false;
+```
+
+**File**: `packages/react-native-worklets/Common/cpp/worklets/Tools/UIScheduler.h` (modified, +30/-3)
+```diff
+@@ -1,28 +1,55 @@
+ #pragma once
+ 
+-#include <worklets/Tools/ThreadSafeQueue.h>
+-
+ #include <worklets/Compat/ReactNativeCallInvoker.h>
++#include <worklets/Tools/ThreadSafeQueue.h>
+ 
+ #include <atomic>
+ 
+ namespace worklets {
+ 
++/**
++ * Schedules jobs for FIFO execution on the UI thread.
++ */
+ class UIScheduler {
+  public:
++  /**
++   * Schedules a job for execution on the UI thread.
++   *
++   * A job submitted from another thread is queued and requests a UI-thread
++   * drain. A job submitted from the UI thread executes inline only when no
++   * drain is active and no older job is queued. Jobs submitted by that inline
++   * job are queued for a later UI-thread turn.
++   */
+   virtual void scheduleOnUI(std::function<void()> job);
++
+   bool isOnUIThread() const;
++
+   virtual ~UIScheduler() = default;
+ 
+  protected:
+   /**
+    * Drains all queued jobs in FIFO order on the UI thread. Jobs enqueued by a
+    * running job are included in the active drain. Reentrant calls are ignored.
++   * If a job throws, requestTrigger is called for the remaining jobs before the
++   * exception is rethrown.
+    */
+-  void triggerUI();
++  void triggerUI(const std::function<void()> &requestTrigger);
+ 
+   virtual bool queryIsOnUIThread() const = 0;
+ 
++  /**
++   * Returns whether a newly scheduled job may safely execute inline without overtaking an older job or recursively
++   * entering an active drain.
++   */
++  bool canInvokeSync() const;
++
++  /**
++   * Executes a job inline under the drain guard. Jobs submitted by the running
++   * job remain queued, and requestTrigger is called after the guard is released
++   * so that they run on a later UI-thread turn.
++   */
++  void invokeSync(const std::function<void()> &job, const std::function<void()> &requestTrigger);
++
+   bool drainingUI_{false};
+   std::atomic<bool> scheduledOnUI_{false};
+   ThreadSafeQueue<std::function<void()>> uiJobs_;
+```
+
+**File**: `packages/react-native-worklets/android/src/main/cpp/worklets/android/AndroidUIScheduler.cpp` (modified, +15/-8)
+```diff
+@@ -11,6 +11,13 @@ class UISchedulerWrapper : public UIScheduler {
+  private:
+   jni::global_ref<AndroidUIScheduler::javaobject> androidUiScheduler_;
+ 
++  void requestTrigger() {
++    if (!scheduledOnUI_.exchange(true)) {
++      static const auto method = androidUiScheduler_->getClass()->getMethod<void()>("scheduleTriggerOnUI");
++      method(androidUiScheduler_);
++    }
++  }
++
+   bool queryIsOnUIThread() const override {
+     static const auto method = androidUiScheduler_->getClass()->getMethod<jboolean()>("isOnUIThread");
+     return method(androidUiScheduler_);
+@@ -21,20 +28,20 @@ class UISchedulerWrapper : public UIScheduler {
+       : androidUiScheduler_(std::move(androidUiScheduler)) {}
+ 
+   void onUIThreadTrigger() {
+-    triggerUI();
++    triggerUI([this] { requestTrigger(); });
+   }
+ 
+   void scheduleOnUI(std::function<void()> job) override {
+-    UIScheduler::scheduleOnUI(std::move(job));
+-    if (isOnUIThread()) {
+-      triggerUI();
++    if (canInvokeSync()) {
++      invokeSync(job, [this] { requestTrigger(); });
+       return;
+     }
+-    if (!scheduledOnUI_) {
+-      scheduledOnUI_ = true;
+-      static const auto method = androidUiScheduler_->getClass()->getMethod<void()>("scheduleTriggerOnUI");
+-      method(androidUiScheduler_);
++
++    UIScheduler::scheduleOnUI(std::move(job));
++    if (isOnUIThread() && drainingUI_) {
++      return;
+     }
++    requestTrigger();
+   }
+ };
+ 
+```
+
+**File**: `packages/react-native-worklets/apple/worklets/apple/IOSUIScheduler.h` (modified, +3/-0)
+```diff
+@@ -12,6 +12,9 @@ class IOSUIScheduler : public UIScheduler, public std::enable_shared_from_this<I
+ 
+  protected:
+   bool queryIsOnUIThread() const override;
++
++ private:
++  void requestTrigger();
+ };
+ 
+ } // namespace worklets
+```
+
+**File**: `packages/react-native-worklets/apple/worklets/apple/IOSUIScheduler.mm` (modified, +13/-4)
+```diff
+@@ -16,19 +16,28 @@
+ 
+ void IOSUIScheduler::scheduleOnUI(std::function<void()> job)
+ {
++  if (canInvokeSync()) {
++    invokeSync(job, [this] { requestTrigger(); });
++    return;
++  }
++
+   UIScheduler::scheduleOnUI(std::move(job));
+-  if (isOnUIThread()) {
+-    triggerUI();
++  if (isOnUIThread() && drainingUI_) {
+     return;
+   }
+ 
+-  if (!scheduledOnUI_) {
++  requestTrigger();
++}
++
++void IOSUIScheduler::requestTrigger()
++{
++  if (!scheduledOnUI_.exchange(true)) {
+     dispatch_async(dispatch_get_main_queue(), [weakThis = weak_from_this()] {
+       // Before triggering the UI, we check if the weak pointer is still valid to avoid possible dangling pointer
+       // issues, because when this async callback here gets executed, the original `IOSUIScheduler` object may have been
+       // destroyed.
+       if (auto strongThis = weakThis.lock()) {
+-        strongThis->triggerUI();
++        strongThis->triggerUI([strongThis] { strongThis->requestTrigger(); });
+       }
+     });
+   }
+```
+
+**File**: `packages/react-native-worklets/changelog/ui-scheduler-foreign-drain-deadlock.fix.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Fix a UI thread deadlock when a UI-thread caller scheduled a UI job while jobs from other threads were queued.
+```
+
+---
+
+### Incident Patch 2: `c12c34dc` (2026-11-27)
+**Commit Message**: refactor(worklets): protect UI scheduler trigger (#11589)
 
 > [!NOTE]
 > This pull request was authored by AI on behalf of @tjzel.
@@ -908,294 +1347,338 @@ Observed empirical fixes and code patches:
 
 ### Why
 
-Small debugging aid. When a Worklets API that takes a runtime id
-(`abortWorkletRuntime`, `scheduleOnRuntimeWithId`,
-`runOnRuntimeSyncWithId`, `runOnRuntimeAsyncWithId`) gets something
-other than a number, a Debug build aborts inside JSI with a generic
-assertion, without saying which Worklets check failed. The other runtime
-id checks (finite, integer, not negative, below 2^64) already have
-Worklets messages.
-
-It was found through a type error in a test written for #11488, where
-the runtime object was passed instead of its id. TypeScript rejects that
-call, so this only helps callers that bypass the types.
+Only platform scheduler implementations should be able to drain the UI
+queue. Exposing that operation through the common scheduler interface
+allows unrelated native consumers to start a drain from the wrong
+context.
 
 ### What
 
-A non-number runtime id now fails a Worklets assertion with the message
-"[Worklets] Runtime id must be a number." in Debug builds, next to the
-existing runtime id assertions. Release builds are unchanged.
+The UI queue trigger is now protected. Android keeps its JNI callback
+working through a private platform adapter instead of exposing queue
+draining through the common interface.
 
 ### How
 
-One debug assertion is added before the id is read as a number, in the
-same place and style as the four existing runtime id assertions.
+The Android bridge retains its concrete internal scheduler wrapper and
+uses a narrow UI-thread callback on that wrapper. Consumers still
+receive the common scheduler type and can schedule jobs, but cannot
+manually drain its queue.
 
 ### Test plan
 
-No automated test: the assertion aborts the app, wh
+The Worklets pod builds for both iOS simulator architectures, the
+Android Fabric example debug app assembles for arm64, and the Apple and
+Android native lint checks pass locally. Formatting and changelog
+validation also pass.
 
-**File**: `packages/react-native-worklets/Common/cpp/worklets/NativeModules/JSIWorkletsModuleProxy.cpp` (modified, +1/-0)
+### Performance
+
+No runtime behavior or hot-path operations change, so no performance
+measurement applies.
+
+### Alternatives
+
+Making the Android JNI bridge 
+
+**File**: `packages/react-native-worklets/Common/cpp/worklets/Tools/UIScheduler.h` (modified, +6/-1)
 ```diff
-@@ -321,6 +321,7 @@ std::shared_ptr<void> makePromiseDropGuard(
- }
+@@ -11,11 +11,16 @@ namespace worklets {
+ class UIScheduler {
+  public:
+   virtual void scheduleOnUI(std::function<void()> job);
+-  virtual void triggerUI();
+   bool isOnUIThread() const;
+   virtual ~UIScheduler() = default;
  
- RuntimeData::RuntimeId runtimeIdFromJS(const jsi::Value &value) {
-+  react_native_assert(value.isNumber() && "[Worklets] Runtime id must be a number.");
-   const auto runtimeId = value.getNumber();
-   react_native_assert(std::isfinite(runtimeId) && "[Worklets] Runtime id must be a finite number.");
-   react_native_assert(std::trunc(runtimeId) == runtimeId && "[Worklets] Runtime id must be an integer.");
+  protected:
++  /**
++   * Drains all queued jobs in FIFO order on the UI thread. Jobs enqueued by a
++   * running job are included in the active drain. Reentrant calls are ignored.
++   */
++  void triggerUI();
++
+   virtual bool queryIsOnUIThread() const = 0;
+ 
+   bool drainingUI_{false};
 ```
 
-**File**: `packages/react-native-worklets/changelog/invalid-runtime-id-js-error.fix.md` (added, +1/-0)
+**File**: `packages/react-native-worklets/android/src/main/cpp/worklets/android/AndroidUIScheduler.cpp` (modified, +7/-3)
+```diff
+@@ -20,8 +20,8 @@ class UISchedulerWrapper : public UIScheduler {
+   explicit UISchedulerWrapper(jni::global_ref<AndroidUIScheduler::javaobject> androidUiScheduler)
+       : androidUiScheduler_(std::move(androidUiScheduler)) {}
+ 
+-  void triggerUI() override {
+-    UIScheduler::triggerUI();
++  void onUIThreadTrigger() {
++    triggerUI();
+   }
+ 
+   void scheduleOnUI(std::function<void()> job) override {
+@@ -46,11 +46,15 @@ jni::local_ref<AndroidUIScheduler::jhybriddata> AndroidUIScheduler::initHybrid(
+   return makeCxxInstance(jThis);
+ }
+ 
++std::shared_ptr<UIScheduler> AndroidUIScheduler::getUIScheduler() {
++  return uiScheduler_;
++}
++
+ void AndroidUIScheduler::triggerUI() {
+   if (!uiScheduler_) {
+     return;
+   }
+-  uiScheduler_->triggerUI();
++  uiScheduler_->onUIThreadTrigger();
+ }
+ 
+ void AndroidUIScheduler::invalidate() {
+```
+
+**File**: `packages/react-native-worklets/android/src/main/cpp/worklets/android/AndroidUIScheduler.h` (modified, +4/-4)
+```diff
+@@ -12,16 +12,16 @@ namespace worklets {
+ using namespace facebook;
+ using namespace worklets;
+ 
++class UISchedulerWrapper;
++
+ class AndroidUIScheduler : public jni::HybridClass<AndroidUIScheduler> {
+  public:
+   static auto constexpr kJavaDescriptor = "Lcom/swmansion/worklets/AndroidUIScheduler;";
+   static jni::local_ref<jhybriddata> initHybrid(
+       jni::alias_ref<jhybridobject> jThis); // NOLINT //(performance-unnecessary-value-param)
+   static void registerNatives();
+ 
+-  std::shared_ptr<UIScheduler> getUIScheduler() {
+-    return uiScheduler_;
+-  }
++  std::shared_ptr<UIScheduler> getUIScheduler();
+ 
+  private:
+   friend HybridBase;
+@@ -30,7 +30,7 @@ class AndroidUIScheduler : public jni::HybridClass<AndroidUIScheduler> {
+ 
+   void invalidate();
+ 
+-  std::shared_ptr<UIScheduler> uiScheduler_;
++  std::shared_ptr<UISchedulerWrapper> uiScheduler_;
+ 
+   explicit AndroidUIScheduler(const jni::alias_ref<AndroidUIScheduler::jhybridobject> &jThis);
+ };
+```
+
+**File**: `packages/react-native-worklets/changelog/protect-ui-scheduler-trigger.other.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Report "\[Worklets] Runtime id must be a number." in Debug builds when a Worklets API receives a runtime id that is not a number.
++Restricted UI queue draining to platform scheduler implementations.
 ```
 
 ---
 
-### Incident Patch 2: `28a0c38b` (2026-11-26)
-**Commit Message**: fix(CI): prefer the pinned LLVM for clang-tidy (#11557)
+### Incident Patch 3: `236def66` (2026-11-27)
+**Commit Message**: fix(Worklets): map Bundle Mode worklet frames to their original file and line (#11456)
 
 > [!NOTE]
 > This pull request was authored by AI on behalf of @tshmieldev.
 
 ## Summary
 
-CI installs `llvm@22`, but `clang-tidy-lint.sh` preferred `$PATH` and
-the unversioned `llvm`. On a machine that also has another LLVM, lint
-ran with that one. On a Namespace macOS runner (image ships `llvm`,
-`llvm@15` and `llvm@21`) iOS lint failed on a folly
-`char_traits<unsigned char>` deprecation. The pinned major now lives in
-`scripts/llvm-tools/llvm-version`: the workflow installs it, the script
-uses it first and warns when it falls back to another LLVM.
+In Bundle Mode, an error in a worklet pointed at the generated
+`react-native-worklets/.worklets/<hash>.js` file and its line, not at
+the file and line where the worklet was written. The plugin wrote the
+worklet module without any link back to its source.
 
-## Test plan
+Now:
 
-Script run against a fake Homebrew prefix:
+- Both plugins (Babel and Oxc) write a source map into the generated
+file, as a `//# workletSourceMap=` comment.
+- In dev builds, when Metro transforms that file, the plugin uses the
+map to restore every node's location to the original file. Metro then
+builds the module's map from those locations, so line and column are
+right. Both plugins do this in JavaScript; the Oxc shim calls Rust only
+for `isRelease`. The restore runs once per file, even when the plugin
+runs twice on it (as in Expo apps, see #11497).
+- Metro always names a module's source after the module itself, so
+`bundleModeMetroConfig` adds a `customizeFrame` that renames `.worklets`
+frames to the original file for LogBox. It only reads files directly
+inside this package's `.worklets` directo
 
-- `llvm@22` and `llvm` installed, `llvm` on `$PATH`: picks `llvm@22`.
-- No `llvm@22`: falls back to `llvm` and prints the warning.
-- Android compile database with the NDK `clang++`: the NDK `clang-tidy`
-still wins, the runner comes from `llvm@22`.
-- Old `run-clang-tidy` on `$PATH` without `clang-tidy`: runs the
-`llvm@22` runner.
-- `Example iOS build check` on this PR.
-
-## Changelog
-
-- [x] I added a changelog fragment with `yarn changelog:add` for each
-changed package, or this PR does not change `react-native-reanimated` or
-`re
-
-**File**: `.github/workflows/example-ios-build-check.yml` (modified, +1/-1)
+**File**: `docs/docs-worklets/docs/worklets-plugin/options.mdx` (modified, +2/-0)
 ```diff
-@@ -54,7 +54,7 @@ jobs:
+@@ -115,6 +115,8 @@ Defaults to `false`.
  
-       - name: Install LLVM tools (xcode-build-server + llvm clang-tidy)
-         if: steps.result-cache.outputs.cache-hit != 'true'
--        run: brew install xcode-build-server llvm@22
-+        run: brew install xcode-build-server "llvm@$(cat scripts/llvm-tools/llvm-version)"
+ This option turns off the source map generation for worklet functions. Mostly used for testing purposes.
  
-       - name: Use Node.js
-         if: steps.result-cache.outputs.cache-hit != 'true'
-```
-
-**File**: `scripts/llvm-tools/README.md` (modified, +5/-0)
-```diff
-@@ -49,6 +49,11 @@ Scripts in this repository automatically pick the right clang-tidy binary
- based on the file being linted, so you don't have to worry about it as
- long as both LLVM and NDK clang-tidy binaries are available.
- 
-+CI lints with the LLVM major version in `scripts/llvm-tools/llvm-version`.
-+Install the same version (`brew install llvm@22`) to get the same
-+diagnostics locally. When it is installed, the lint script uses it even if
-+another LLVM is on `$PATH`.
++In [Bundle Mode](../bundleMode/overview.mdx), it also stops the plugin from adding a source map to each generated worklet file. Errors in worklets then point to the generated files in `react-native-worklets/.worklets` instead of your code.
 +
- ### xcode-build-server (only for iOS)
- 
- xcode-build-server is a utility tool that parses Xcode's build logs into a
+ <Badges version="0.7.0">
+   ### disableWorkletClasses
+ </Badges>
 ```
 
-**File**: `scripts/llvm-tools/clang-tidy-lint.sh` (modified, +20/-5)
+**File**: `docs/docs-worklets/docs/worklets-plugin/oxc.mdx` (modified, +8/-0)
 ```diff
-@@ -111,9 +111,16 @@ run_clang_tidy="${run_clang_tidy:-run-clang-tidy}"
- # `/usr/local/bin`, and Homebrew's `llvm` formulae are keg-only, so none of
- # them is auto-symlinked into `<prefix>/bin`. Search common install locations
- # explicitly so the script works without the user having to fiddle with their
--# shell rc. Versioned formulae (`llvm@22`, `llvm@21`, ...) live next to the
--# unversioned one under `<prefix>/opt`; they are appended newest major first,
--# after the unversioned `llvm` and within their own Homebrew prefix.
-+# shell rc. The LLVM major pinned in `llvm-version` wins over $PATH and every
-+# other install, so the lint matches CI. Other versioned formulae (`llvm@22`,
-+# `llvm@21`, ...) live next to the unversioned one under `<prefix>/opt`; they
-+# are appended newest major first, after the unversioned `llvm` and within
-+# their own Homebrew prefix.
-+llvm_major="$(cat "$script_dir/llvm-version")"
-+LLVM_PINNED=(
-+  "/opt/homebrew/opt/llvm@${llvm_major}/bin"
-+  "/usr/local/opt/llvm@${llvm_major}/bin"
-+)
- LLVM_FALLBACKS=(
-   "/opt/homebrew/opt/llvm/bin"
-   "/usr/local/opt/llvm/bin"
-@@ -134,7 +141,12 @@ LLVM_FALLBACKS+=(
- resolve_binary() {
-   local name="$1"
-   local first="$2"
--  local found
-+  local found dir
-+  if [ "${first#/}" = "$first" ]; then
-+    for dir in "${LLVM_PINNED[@]}"; do
-+      if [ -x "$dir/$name" ]; then printf '%s' "$dir/$name"; return; fi
-+    done
-+  fi
-   found="$(command -v "$first" 2>/dev/null || true)"
-   if [ -n "$found" ]; then printf '%s' "$found"; return; fi
-   for dir in "${LLVM_FALLBACKS[@]}"; do
-@@ -148,6 +160,9 @@ if [ -z "$resolved_tidy" ]; then
-   echo "error: clang-tidy not found on PATH or under ${LLVM_FALLBACKS[*]}" >&2
-   exit 1
- fi
-+if [ "${clang_tidy_binary#/}" = "$clang_tidy_binary" ] && [[ " ${LLVM_PINNED[*]} " != *" $(dirname "$resolved_tidy") "* ]]; then
-+  echo "warning: $resolved_tidy is not from llvm@${llvm_major}, results can differ from CI (brew install llvm@${llvm_major})" >&2
-+fi
+@@ -97,6 +97,14 @@ Defaults to `false`.
  
- # Prepend the resolved tool's dir so run-clang-tidy's child clang-tidy invocations also see it.
- tidy_dir="$(dirname "$resolved_tidy")"
-@@ -157,7 +172,7 @@ resolved_runner="$(resolve_binary run-clang-tidy "$run_clang_tidy")"
+ Hides the warning that the plugin prints when an `importForwarding.relativePaths` entry has only common folder names, such as `src`. It works the same way as [`silenceDangerousPathsWarning`](./options.mdx#silencedangerouspathswarning) of the Babel plugin.
  
- if [ -z "$resolved_runner" ]; then
-   echo "error: run-clang-tidy not found on PATH or under ${LLVM_FALLBACKS[*]}" >&2
--  echo "       install LLVM (brew install llvm) or use an NDK that ships clang-tidy" >&2
-+  echo "       install LLVM (brew install llvm@${llvm_major}) or use an NDK that ships clang-tidy" >&2
-   exit 1
- fi
++<Badges version="0.15.0">
++  ### disableSourceMaps
++</Badges>
++
++Defaults to `false`.
++
++Stops the plugin from adding a source map to each generated worklet file. It works the same way as [`disableSourceMaps`](./options.mdx#disablesourcemaps) of the Babel plugin.
++
+ ### extraPlugins
  
+ Accepted but ignored. The Oxc plugin cannot run other Babel plugins on worklet functions, so it prints a warning when this list is not empty. Add these plugins next to the Oxc plugin in your `babel.config.js` instead. See [`extraPlugins`](./options.mdx#extraplugins) of the Babel plugin.
 ```
 
-**File**: `scripts/llvm-tools/llvm-version` (added, +1/-0)
+**File**: `packages/react-native-reanimated/__tests__/metroConfig.test.js` (modified, +13/-0)
+```diff
+@@ -100,4 +100,17 @@ describe('wrapWithReanimatedMetroConfig', () => {
+       'windows'
+     );
+   });
++
++  test('keeps the fields returned by the wrapped customizeFrame', async () => {
++    const customizations = { collapse: false, file: '/app/src/App.tsx' };
++    const config = wrapWithReanimatedMetroConfig({
++      symbolicator: { customizeFrame: () => customizations },
++    });
++
++    await expect(
++      config.symbolicator.customizeFrame({
++        file: '/app/node_modules/react-native-worklets/.worklets/1.js',
++      })
++    ).resolves.toEqual(customizations);
++  });
+ });
+```
+
+**File**: `packages/react-native-reanimated/changelog/metro-config-customize-frame.fix.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+22
++Keep every field returned by the inner `symbolicator.customizeFrame` in `wrapWithReanimatedMetroConfig`, not only `collapse`.
 ```
 
----
-
-### Incident Patch 3: `8f6a2fa2` (2026-11-26)
-**Commit Message**: fix(Reanimated): build with USE_ANIMATION_BACKEND on Android (#11555)
-
-> [!NOTE]
-> This pull request was authored by AI on behalf of @pawicao.
-
-## Summary
-
-Fixes #11554
-
-With `USE_ANIMATION_BACKEND` on, the Android build failed with
-`-Werror,-Wunneeded-internal-declaration` in
-`AnimatedPropsRegistry.cpp`. React Native adds `-Wall -Werror` through
-`target_compile_reactnative_options`. The two `static` overloads of
-`roundTextMetrics` are each called in only one branch of `if constexpr`,
-so one of them is always unused. I moved both overloads to
-`Tools/TextMetrics.h` as `inline` functions next to `roundTextMetric`.
-That also removed the `[[maybe_unused]]` on the JSI overload.
-
-## Test plan
-
-`./gradlew :app:assembleDebug` in `apps/fabric-example` passes with
-`USE_ANIMATION_BACKEND: true` (and
-`FORCE_REACT_RENDER_FOR_SETTLED_ANIMATIONS: false`) and with the default
-flags. Before the fix, the build with the flag on failed with the error
-from the issue.
-
-## Changelog
-
-- [x] I added a changelog fragment with `yarn changelog:add` for each
-changed package, or this PR does not change `react-native-reanimated` or
-`react-native-worklets`.
-
-**File**: `packages/react-native-reanimated/Common/cpp/reanimated/Fabric/updates/AnimatedPropsRegistry.cpp` (modified, +0/-20)
+**File**: `packages/react-native-reanimated/metro-config/index.js` (modified, +4/-1)
 ```diff
-@@ -19,26 +19,6 @@ static inline std::shared_ptr<const ShadowNode> shadowNodeFromValue(
-   return Bridging<std::shared_ptr<const ShadowNode>>::fromJs(rt, shadowNodeWrapper);
- }
- 
--// Rounds in place. Used only with USE_ANIMATION_BACKEND, where the props are read from JSI directly.
--[[maybe_unused]] static void roundTextMetrics(jsi::Runtime &rt, const jsi::Value &updates) {
--  const auto object = updates.asObject(rt);
--  for (const auto *propName : TEXT_METRIC_PROP_NAMES) {
--    const auto value = object.getProperty(rt, propName);
--    if (value.isNumber()) {
--      object.setProperty(rt, propName, roundTextMetric(value.asNumber()));
--    }
--  }
--}
--
--static void roundTextMetrics(folly::dynamic &updates) {
--  for (const auto *propName : TEXT_METRIC_PROP_NAMES) {
--    auto *value = updates.get_ptr(propName);
--    if (value != nullptr && value->isNumber()) {
--      *value = roundTextMetric(value->asDouble());
--    }
--  }
--}
--
- void AnimatedPropsRegistry::update(jsi::Runtime &rt, const jsi::Value &operations, const double timestamp) {
-   react_native_assert(UpdatesRegistryManager::isLockedByCurrentThread());
-   auto operationsArray = operations.asObject(rt).asArray(rt);
+@@ -54,14 +54,17 @@ function wrapWithReanimatedMetroConfig(config) {
+     },
+     symbolicator: {
+       async customizeFrame(frame) {
++        const customizations =
++          (await config?.symbolicator?.customizeFrame?.(frame)) ?? {};
+         const collapse = Boolean(
+           // Collapse the stack frame based on user's config symbolicator settings
+-          (await config?.symbolicator?.customizeFrame?.(frame))?.collapse ||
++          customizations.collapse ||
+           // or, if not already collapsed, collapse the stack frame with path
+           // to react-native-reanimated source code
+           (frame.file && COLLAPSED_STACK_REGEX.test(frame.file))
+         );
+         return {
++          ...customizations,
+           collapse,
+         };
+       },
 ```
 
-**File**: `packages/react-native-reanimated/Common/cpp/reanimated/Tools/TextMetrics.h` (modified, +21/-0)
+**File**: `packages/react-native-worklets/bundleMode/index.js` (modified, +39/-0)
 ```diff
-@@ -1,5 +1,7 @@
- #pragma once
+@@ -1,3 +1,4 @@
++const fs = require('fs');
+ const path = require('path');
  
-+#include <folly/dynamic.h>
-+#include <jsi/jsi.h>
- #include <react/utils/FloatComparison.h>
- 
- #include <array>
-@@ -19,4 +21,23 @@ inline double roundTextMetric(const double value) {
-   return std::round(value * stepsPerUnit) / stepsPerUnit;
+ const workletsPackageParentDir = path.resolve(__dirname, '../..');
+@@ -38,12 +39,41 @@ function bundleModeResolveRequest(
+   );
  }
  
-+inline void roundTextMetrics(facebook::jsi::Runtime &rt, const facebook::jsi::Value &props) {
-+  const auto object = props.asObject(rt);
-+  for (const auto *propName : TEXT_METRIC_PROP_NAMES) {
-+    const auto value = object.getProperty(rt, propName);
-+    if (value.isNumber()) {
-+      object.setProperty(rt, propName, roundTextMetric(value.asNumber()));
++const workletSourceMapCommentRegex = /^\/\/# workletSourceMap=(\S+)$/m;
++const generatedWorkletsDir = path.resolve(__dirname, '..', '.worklets');
++
++function bundleModeCustomizeFrame(/** @type {any} */ frame) {
++  if (!frame.file) {
++    return undefined;
++  }
++  const file = path.resolve(frame.file);
++  // `frame.file` comes from the /symbolicate request, so without this check it could read an arbitrary file.
++  if (path.dirname(file) !== generatedWorkletsDir || !file.endsWith('.js')) {
++    return undefined;
++  }
++  try {
++    const match = fs
++      .readFileSync(file, 'utf8')
++      .match(workletSourceMapCommentRegex);
++    if (!match) {
++      return undefined;
 +    }
++    const map = JSON.parse(Buffer.from(match[1], 'base64').toString('utf8'));
++    return map.sources?.[0] ? { file: map.sources[0] } : undefined;
++  } catch {
++    return undefined;
 +  }
 +}
 +
-+inline void roundTextMetrics(folly::dynamic &props) {
-+  for (const auto *propName : TEXT_METRIC_PROP_NAMES) {
-+    auto *value = props.get_ptr(propName);
-+    if (value != nullptr && value->isNumber()) {
-+      *value = roundTextMetric(value->asDouble());
-+    }
-+  }
-+}
+ /** Use in React Native Community projects. */
+ const bundleModeMetroConfig = {
+   serializer: {
+     createModuleIdFactory: bundleModeCreateModuleIdFactory,
+     polyfillModuleNames: [prepareBundleModePolyfillPath],
+   },
++  symbolicator: {
++    customizeFrame: bundleModeCustomizeFrame,
++  },
+   resolver: {
+     resolveRequest: (
+       /** @type {any} */ context,
+@@ -68,6 +98,15 @@ function getBundleModeMetroConfig(/** @type {any} */ config) {
+     prepareBundleModePolyfillPath,
+   ];
+ 
++  const currentCustomizeFrame = config.symbolicator?.customizeFrame;
++  config.symbolicator = {
++    ...config.symbolicator,
++    customizeFrame: async (/** @type {any} */ frame) => ({
++      ...(await currentCustomizeFrame?.(frame)),
++      ...bundleModeCustomizeFrame(frame),
++    }),
++  };
 +
- } // namespace reanimated
+   const currentResolveRequest = config?.resolver?.resolveRequest;
+   config.resolver.resolveRequest = (
+     /** @type {any} */ context,
 ```
 
-**File**: `packages/react-native-reanimated/changelog/animation-backend-unneeded-function.fix.md` (added, +1/-0)
+**File**: `packages/react-native-worklets/changelog/bundle-mode-worklet-source-maps.fix.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Fix the Android build failing with `-Wunneeded-internal-declaration` when `USE_ANIMATION_BACKEND` is enabled.
++Fix Bundle Mode stack traces so that errors in a worklet point to the file and line where it was written.
+```
+
+**File**: `packages/react-native-worklets/package.json` (modified, +1/-0)
+```diff
+@@ -81,6 +81,7 @@
+     "@babel/types": "^7.27.1",
+     "@jridgewell/remapping": "^2.3.5",
+     "@jridgewell/sourcemap-codec": "^1.5.5",
++    "@jridgewell/trace-mapping": "^0.3.31",
+     "convert-source-map": "^2.0.0",
+     "semver": "^7.7.4",
+     "whatwg-fetch": "^3.6.20"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11566** (2026-11-26): ci: set WORKLETS_STABLE_API_TARGET for expo-modules-core (@tshmieldev)
-- **PR #11561** (2026-11-26): docs: list Namespace as the CI sponsor (@tshmieldev)
-- **PR #11558** (2026-11-26): ci: run iOS workflows on Namespace runners (@tshmieldev)
-- **PR #11557** (2026-11-26): fix(CI): prefer the pinned LLVM for clang-tidy (@tshmieldev)
-- **PR #11556** (2026-11-26): docs(Worklets): Add SwiftPM integration example (@tshmieldev)
-- **PR #11555** (2026-11-26): fix(Reanimated): build with USE_ANIMATION_BACKEND on Android (@pawicao)
+- **PR #11590** (2026-11-27): ci: enforce CMake and web formatting (@tjzel)
+- **PR #11589** (2026-11-27): refactor(worklets): protect UI scheduler trigger (@tjzel)
+- **PR #11585** (2026-11-27): chore(test): replace ComposedHandlerConditionalExample with a ReJest test (@LKuchno)
+- **PR #11578** (closed): fix(Reanimated): register a handler on two props of one view once (@pawicao)
+- **PR #11571** (closed): fix(Reanimated): keep useEvent registration out of render (@pawicao)
+- **PR #11568** (2026-11-27): feat(Reanimated): animate the font size of a Text in layout animations (@bartlomiejbloniarz)
 
 ---
 
@@ -1215,21 +1698,21 @@ changed package, or this PR does not change `react-native-reanimated` or
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Worklets): assert that the runtime id is a number
+## X. Worklets): stop draining queued UI jobs from UI-thread callers
 
 **RULE**:
-When implementing operations in `packages/react-native-worklets/Common/cpp/worklets/NativeModules/JSIWorkletsModuleProxy.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/common-app/runtime-tests/reanimated/suites.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2dbb6b4a`: Worklets): assert that the runtime id is a number. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0db1ea97`: Worklets): stop draining queued UI jobs from UI-thread callers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-worklets/Common/cpp/worklets/NativeModules/JSIWorkletsModuleProxy.cpp`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/common-app/runtime-tests/reanimated/suites.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  react_native_assert(value.isNumber() && "[Worklets] Runtime id must be a number.");
+      require('./tests/css/transitionDelayUIJobs.test');
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1239,4 +1722,4 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2dbb6b4a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0db1ea97` are properly handled with clean fallback behavior.

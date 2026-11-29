@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T03:05:55.208Z",
+  "last_updated": "2026-11-29T03:15:02.295Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "5b42b4b815fa1111aab6f55f3fd4d41ea73f2e688e05a5f43f33995495bb8aa9",
-      "verified_at": "2026-11-28T03:45:02.483Z",
+      "content_hash": "1f3a8eff60125701054d45ab19e2de4f060c03ba936bc4a85c371d47292396e5",
+      "verified_at": "2026-11-29T03:15:02.294Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T03:45:02.483Z"
+      "last_updated": "2026-11-29T03:15:02.294Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -5826,14 +5826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-reanimated",
-      "content_hash": "cf7b697b2455de311de303b1b858cf52fc57d178f6e7d3df1f3d1d4580ff8e84",
-      "verified_at": "2026-11-26T20:40:28.598Z",
+      "content_hash": "2156caf74841a291fe2709e5ad563d2cb81181edc61fdedffe443f64e9d03e16",
+      "verified_at": "2026-11-29T03:14:55.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T20:40:28.598Z"
+      "last_updated": "2026-11-29T03:14:55.275Z"
     },
     "liftbridge-io/liftbridge": {
       "repository": "liftbridge-io/liftbridge",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "2b9fac2769e83cf80cc0bc04812a4f70741ef9777fdef53c5b607161a8fff75f",
-      "verified_at": "2026-11-27T23:39:12.416Z",
+      "content_hash": "5ad044eaf76cf46959a36c6ff7df9793d4d4e42796424d52ff6d5cac8eaaa891",
+      "verified_at": "2026-11-29T03:14:49.178Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T23:39:12.416Z"
+      "last_updated": "2026-11-29T03:14:49.178Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",
@@ -17451,14 +17451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-speridlabs-idol",
-      "content_hash": "5c91282ba4d41abdc1d4b7eec99d114e5b222e085f53dafd7e99fd4dac84c01d",
-      "verified_at": "2026-11-25T13:31:38.693Z",
+      "content_hash": "8479e3eaa2e0510c574ff731f6e15a7d9c39c1b814f234101bf92f2fc22f838f",
+      "verified_at": "2026-11-29T03:14:48.038Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T13:31:38.693Z"
+      "last_updated": "2026-11-29T03:14:48.038Z"
     },
     "meta/docusaurus": {
       "repository": "meta/docusaurus",

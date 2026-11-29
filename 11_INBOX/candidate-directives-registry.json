@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T03:06:01.809Z",
+  "last_updated": "2026-11-29T03:15:08.297Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,14 +3678,14 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-1KWG",
+      "id": "CD-NI2U",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "rqlite-rqlite-learnings",
+      "source_repo": "embassy-rs-embassy-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1KWG-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-NI2U-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-28",
+      "date_staged": "2026-11-29",
       "domain_letter": "D"
     },
     {
@@ -78902,6 +78902,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2E9024-soft-deactivation-fix-interrupted-catch-.md",
       "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-N4QK",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "embassy-rs/embassy",
+      "source_commit": "1d3183d5",
+      "date_staged": "2026-11-29",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **NEGATIVE CONSTRAINT** anti-pattern",
+      "learning_id": "learn-github-embassy-rs-embassy",
+      "candidateDomain": "D",
+      "candidateDomainName": "Research & Knowledge Intelligence",
+      "secondaryDomains": [
+        "K"
+      ],
+      "classificationConfidence": 0.1,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-N9OR",
+      "directive_title": "stop draining queued UI jobs from UI-thread callers",
+      "source_repo": "software-mansion/react-native-reanimated",
+      "source_commit": "0db1ea97",
+      "staged_file": "11_INBOX/candidate-directives/CD-N9OR-stop-draining-queued-ui-jobs-from-ui-thread-callers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NF3J",
+      "directive_title": "bump traefik in /compose/production/traefik",
+      "source_repo": "Open-Source-Legal/OpenContracts",
+      "source_commit": "69b2c17c",
+      "staged_file": "11_INBOX/candidate-directives/CD-NF3J-bump-traefik-in-compose-production-traefik.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-A3CADC",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "embassy-rs-embassy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A3CADC-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-NJIH",
+      "directive_title": "Worklets): stop draining queued UI jobs from UI-thread callers",
+      "source_repo": "software-mansion-react-native-reanimated-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NJIH-worklets-stop-draining-queued-ui-jobs-from-ui-thread-callers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
     }
   ]
 }

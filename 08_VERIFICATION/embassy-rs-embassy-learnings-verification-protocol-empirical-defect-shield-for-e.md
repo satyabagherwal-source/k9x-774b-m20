@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T23:39:23.287Z",
+  "timestamp": "2026-11-29T03:15:06.300Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-embassy-rs-embassy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [embassy-rs-embassy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T23:39:23.287Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T03:15:06.300Z`  
 > **Learning ID**: `LEARN-EVO-embassy-rs-embassy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source**: github ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
-> **Source Version**: `aaa905b1`  
+> **Source Version**: `1d3183d5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T23:39:11.139Z  
+> **Timestamp**: 2026-11-29T03:14:48.422Z  
 > **Learning ID**: `learn-github-embassy-rs-embassy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:39:11.135Z  
+> **Harvest Timestamp**: 2026-11-29T03:14:48.416Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10159 stars
+- **Stars / Engagement**: 10161 stars
 
 ---
 
@@ -1460,11 +1460,11 @@ unsafe fn bounce_chunks_inout(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7659** (2026-11-27): **stm32/low-power: derive Stop capabilities from METADATA.power and unify WBA**
-  *Symptoms*: ### Summary - **\`embassy-stm32/build.rs\`**: Declare and enable \`power_stop0\`..\`power_stop3\` cfgs from \`METADATA.power.modes\` (\`PowerModeKind::Stop0..Stop3\`), matching the existing \`METADATA.adc_calibration\` cfg pattern. Also emit the 9-char line cfg (\`stm32wba5\`, \`stm32wba6\`, \`stm32wba2\`) in \`get_chip_cfgs\`. - **\`embassy-stm32/src/low_power.rs\`**:   - Replace the \`feature = "stm32wba65ri"\` special cases in \`Into<Lpms> for StopMode\` and \`configure_pwr()\` with \`power_stop*\` metadata cfgs:     - All \`stm32wba6*\` (62/63/64/65 per RM0515 §11.7.8) and \`stm32wba2*\` (RM0521), alongside L4/L5/U0/U3/U5/WB/WL, map \`StopMode::Standby | StopMode::Stop2 => Lpms::Stop2\`.     - All \`stm32wba5*\` (RM0493 Table 88/89, which lack Stop 2) clamp \`StopMode::Standby | StopMode::Stop2 => Lpms::Stop1\` instead of falling back to \`Lpms::Stop0\`.   - Clamp \`stop_mode\` in \`configure_pwr()\` under \`#[cfg(not(power_stop2))]\` so trace logs match the entered hardware mode while keeping \`rcc::get_stop_mode()\` compatible with existing callers and tests.   - Guard WBA \`es.stop2f()\` reading under \`#[cfg(all(stm32wba, power_stop2))]\` since \`PWR_SR[3]\` is reserved on WBA5x (RM0493 §11.10.12).
+- **Issue #7680** (2026-11-29): **stm32/bxcan: don't lock the state again in the TX interrupt**
+  *Symptoms*: The bxcan TX interrupt handler locks the state and then calls `TxMode::on_interrupt`, which locked the same state again. That's harmless with today's reentrant `CriticalSectionRawMutex`, but it panics with the non-reentrant one in #7634 (the f429/f446 `can` HIL tests hit it). The handler already holds the lock, so `on_interrupt` now just matches on `self`. 
 
-- **Issue #7657** (2026-11-27): **stm32-wpan, stm32: integrate WBA 2.4 GHz radio deep-sleep and Stop hooks**
-  *Symptoms*: Part of the iterative STM32 low-power roadmap in #7213 (PR 5).  ## Summary  - **STM32WBA radio sleep hooks (`embassy-stm32/src/rcc/wba.rs`, `embassy-stm32/src/low_power.rs`):**   - Enable `lsi2on` and wait on `lsi2rdy` in `rcc::wba::init()` when LSI is configured as the 2.4 GHz radio sleep timer source (`Radiostsel::Lsi`, per RM0515 §12.4.13).   - Add `#[doc(hidden)]` `RadioSleepHooks` and `set_radio_sleep_hooks()` in `embassy_stm32::rcc` (using `bool` / `Option<bool>` so non-`low-power` WBA builds compile unchanged without exposing `StopMode`).   - Wire `radio_max_stop_mode()`, `radio_before_stop(cs, deep_stop)`, `radio_before_wfi(cs)`, and `radio_after_wfi(cs, stop)` under `#[cfg(stm32wba)]` in `low_power.rs` (`deep_stop` accounts for `stm32wba65ri` Stop 1/2 vs WBA5x Stop 1). - **WBA Link Layer platform low-power integration (`embassy-stm32-wpan`):**   - Add `low-power = ["embassy-stm32/low-power"]` feature and `MaybeWakeGuard::const_no_stop()` (`StopMode::Stop1`) in `embassy-stm32/src/rcc/mod.rs` for `RADIO_EVT_GUARD` and `RCO_CLBR_GUARD` across active radio events and RCO calibration.   - Expose `ll_sys_dp_slp::{ll_sys_dp_slp_get_state, ll_sys_dp_slp_enter, ll_sys_dp_slp_exit}` as `pub(crate)` and widen `LL_INTERNAL_TMR_US_TO_STEPS` conversion math to `u64` (clamped to `u32::MAX`) to avoid overflow on long sleep intervals.   - Implement `wba_check_stop()`, `wba_before_stop()` (with `CLOCK_RESTORE_MARGIN_US = 500`), `wba_before_wfi()` (`NotifyWFIEnter`), and `wba_after_wfi
+- **Issue #7677** (2026-11-28): **usb: clean up the unreleased changelog**
+  *Symptoms*: A bunch of unreleased embassy-usb entries were tagged Breaking for changes to code that 0.6.0 never shipped, and several entries described the same feature in separate lines. I checked each Breaking entry against `embassy-usb-v0.6.0`.  - The `superspeed` feature goes into the SuperSpeed entry. SuperSpeed support is new, so gating it isn't breaking. - The UAC `IsoEndpointIn` entry is gone. The classes return plain `D::EndpointIn` now, so embassy-usb doesn't require that bound anywhere. - `AudioSource::new()`, `endpoint_in_interval`/`endpoint_out_interval`, `endpoint_in`/`endpoint_out` (private in 0.6.0), the CDC-ECM constructor and the Vendor/MSC/Printer/USBTMC/BTH/GUD/CCID `Config` changes are all on new code, so they lose the Breaking tag or are folded into their "Add" entries. - The host `EndpointDescriptor` change moves into the `embassy-usb-host` deprecation entry as a migration note. The host module is new in this crate. - `MidiClass::new()` taking a config struct is breaking (0.6.0 had positional args), so it's tagged now. - USBTMC and MTP had no "Add" entry, so I added them. - Merged entries about the same thing: the alloc_endpoint signature changes, the `CdcAcmClass`/`CdcNcmClass`/`CmsisDapV2Class` `Config` changes, the UAC speaker changes, the MIDI changes, HostClass and the matchers, `interface_handler`, the HID report presets, CCID, MSC with `block-device-driver`, the CDC-ACM additions and the host cleanup fixes. I dropped the typo-fix line. - The section is groupe
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1481,210 +1481,100 @@ unsafe fn bounce_chunks_inout(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f7c0d0d5` (2026-11-26)
-**Commit Message**: tests/stm32: give saes a 60s teleprobe timeout
+### Incident Patch 1: `9ad7cddc` (2026-11-28)
+**Commit Message**: Merge pull request #7677 from bugadani/usb-changelog-cleanup
 
-The saes suite runs for ~5s on the WBA board but had no
-teleprobe_meta::timeout, so it ran with the server's 10s default
-(which includes flashing) and failed the deadline intermittently
-under CI load.
+usb: clean up the unreleased changelog
 
-Also pin the teleprobe client to 20f3184 so CI recovers from proxy
-errors without retry storms.
-
-**File**: `.github/ci/build.sh` (modified, +1/-0)
+**File**: `embassy-usb/CHANGELOG.md` (modified, +82/-81)
 ```diff
-@@ -31,6 +31,7 @@ hashtime save /ci/cache/filetime.json
- # when bumping these you must increment the version, otherwise the new version will not be installed
+@@ -8,96 +8,97 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ <!-- next-header -->
+ ## Unreleased - ReleaseDate
  
- cargo install --git https://github.com/embassy-rs/cargo-embassy-devtool --locked --rev f8a8cce4092ef2566fbae04f088daa70c9e1fe93
-+cargo install --git https://github.com/embassy-rs/teleprobe --locked --rev 20f318435b7f7091e276a271f410ca166ba4ea74 teleprobe
+-- **Breaking:** USB 3.x device support (SuperSpeed/SuperSpeedPlus descriptors, `SET_SEL`, `SET_ISOCH_DELAY` and the U1/U2/LTM requests) now requires the `superspeed` feature. It is off by default, so full- and high-speed builds no longer carry the USB 3.x code (about 900 bytes on a Cortex-M0+ CDC-ACM firmware, more on larger builds). Setting `Config::max_speed` to `Super` or `SuperSpeedPlus` without the feature panics in `Builder::new` with an explicit message.
+-- `UsbDevice` now enables and disables the endpoints of a configuration from a `u32` mask instead of a `heapless::Vec` held across `.await`, shrinking its future by ~176 bytes of static RAM.
+-
+-- **Breaking:** `HID`: `Config` has a new `interface_name` field. When set, the interface gets a string descriptor with this name, like the vendor class. `None` keeps the previous descriptors.
+-- **Breaking:** `UAC`: isochronous IN endpoints now require `D::EndpointIn: IsoEndpointIn`.
+-- **Breaking:** `UAC`: Endpoints are now returned directly without wrapper structs.
+-- **Breaking:** `CDC-ACM`: `line_coding()` on `CdcAcmClass`, `Sender`, `Receiver`, `BufferedReceiver` and `ControlChanged` returns `Option<LineCoding>`. It is `None` until the host sends `SET_LINE_CODING`, and again after a bus reset.
++### General
  
- ./ci.sh
- 
-```
-
-**File**: `tests/stm32/src/bin/saes.rs` (modified, +3/-0)
-```diff
-@@ -27,6 +27,9 @@ use embassy_stm32::saes::{AesCbc, AesEcb, Cipher, CipherSized, Direction, IVSize
- use embassy_stm32::saes::{AesCcm, AesCtr, AesGcm, CipherAuthenticated};
- use embassy_stm32::{bind_interrupts, peripherals, rng, saes};
- 
-+// The known-answer suites take a while to run.
-+teleprobe_meta::timeout!(60);
-+
- bind_interrupts!(struct Irqs {
-     SAES => saes::InterruptHandler<peripherals::SAES>;
-     RNG => rng::InterruptHandler<peripherals::RNG>;
+-- Fixed: a control request without a data stage, such as `SET_ADDRESS`, no longer calls the driver's `control_data_out()`. Drivers wait there for a packet the host never sends, so enumeration did not complete.
+-- Device: `UsbDevice` handles a control request when the driver's `Bus::poll()` returns `Event::Setup`, instead of selecting between `Bus::poll()` and `ControlPipe::setup()`.
+-- Device: standard Chapter 9 requests follow USB 2.0. Remote wakeup is refused unless the configuration supports it, `GET_STATUS` reports `Config::self_powered`, interface requests stall until the device is configured, device and configuration descriptors reject a non-zero index, `SET_ADDRESS(0)` returns an addressed device to the default state, and `SET_CONFIGURATION` / `SET_INTERFACE` clear endpoint halt
+-- Fixed: the hub descriptor bitmaps have a bit per port plus the reserved bit 0, so a hub with 8, 16 or 24 ports was rejected as an invalid descriptor.
+-- Fixed: the UAC host reads the sampling frequency from the Clock Source behind the output terminal's clock, following Clock Selectors, and addresses the request to the AudioControl interface instead of interface 0. Before, a device with a Clock Selector failed in `UacHandler::output()`.
+-- Fixed: the UAC host descriptor parser no longer rejects a whole device for a streaming interface with an unknown format type, or for more clocks, terminals or units than its tables hold. It leaves those out and logs a warning.
+-- Fixed: the UAC host `get_curr_entity*` and `get_range_entity*` put the channel number in the high byte of `wValue` and the control selector in the low byte, the wrong way around. Requests for a channel other than 0, such as the volume or mute of one channel, did not reach the right control.
+-- Fixed: `SET_CONFIGURATION` returns every interface to alternate setting 0 and calls `Handler::set_alternate_setting()` for the ones that changed. Before, an interface kept the alternate setting the host had selected until the next bus reset, so a class could keep streaming after the host re-selected the configuration.
+-- Fixed: a string descriptor longer than 126 UTF-16 code units no longer gets a wrapped `bLength`. It is cut at 254 bytes, or at the size of the control buffer if that is smaller, without splitting a surrogate pair. Before, a string that did not fit the control buffer panicked.
+-- Fixed: `MidiClass::write_ump_bytes()` ends a transfer that exactly fills its last packet with a zero-length packet, as `write_ump()` already did. Before, the host kept waiting for more data.
+-- `MIDI`: `MidiClass::new()` and `new_with_names()` panic if `MidiClassConfig::max_packet_size` is not valid for `Config::max_speed` (8, 16, 32 or 64 at full speed, 512 at high speed). Before, the class accepted any value, so a high-speed device with the default of 64 sent a bulk endpoint descriptor that USB 2.0 forbids.
+-- Add CDC-ECM class (device and host) for Ethernet-over-USB networking
+-- `VCP`: add CH34x and FTDI host drivers
+-- Add USB Printer class (device and host) supporting IEEE 1284 device IDs and bidirectional raw print streams
+-- Vendor: add generic vendor-specific bulk class (`class-vendor`) with WinUSB and WebUSB support
+-- Add per-class Cargo features (`class-<name>`) and independent `device`/`host` role features. The default features are `device`, `host`, and `class-all`, preserving the previous full-class build
++- **Breaking:** Add per-class Cargo features (`class-<name>`) and independent `device`/`host` role features. The default features are `device`, `host`, and 
 ```
 
 ---
 
-### Incident Patch 2: `0af0deaa` (2026-11-26)
-**Commit Message**: Merge pull request #7649 from leftger/fix/stm32-data-lp-compat
+### Incident Patch 2: `725425da` (2026-11-29)
+**Commit Message**: Merge pull request #7680 from bugadani/bxcan-tx-irq-single-lock
 
-stm32: update metapac
+stm32/bxcan: don't lock the state again in the TX interrupt
 
-**File**: `.github/ci/build.sh` (modified, +1/-0)
+**File**: `embassy-stm32/src/can/bxcan/mod.rs` (modified, +11/-15)
 ```diff
-@@ -31,6 +31,7 @@ hashtime save /ci/cache/filetime.json
- # when bumping these you must increment the version, otherwise the new version will not be installed
- 
- cargo install --git https://github.com/embassy-rs/cargo-embassy-devtool --locked --rev f8a8cce4092ef2566fbae04f088daa70c9e1fe93
-+cargo install --git https://github.com/embassy-rs/teleprobe --locked --rev 20f318435b7f7091e276a271f410ca166ba4ea74 teleprobe
- 
- ./ci.sh
- 
-```
-
-**File**: `embassy-stm32/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -263,11 +263,11 @@ aligned = "0.4.3"
- heapless = "0.9.3"
- 
- # stm32-metapac = { version = "21" }
--stm32-metapac = { git = "https://github.com/embassy-rs/stm32-data-generated", tag = "stm32-data-c4bec50293a31ad80084f76cce851caf5f16e38d" }
-+stm32-metapac = { git = "https://github.com/embassy-rs/stm32-data-generated", tag = "stm32-data-73b9a681d80d4a7d66e8b6040c05ec9b94503b72" }
- 
- [build-dependencies]
- # stm32-metapac = { version = "21", default-features = false, features = ["metadata"]}
--stm32-metapac = { git = "https://github.com/embassy-rs/stm32-data-generated", tag = "stm32-data-c4bec50293a31ad80084f76cce851caf5f16e38d", default-features = false, features = ["metadata"] }
-+stm32-metapac = { git = "https://github.com/embassy-rs/stm32-data-generated", tag = "stm32-data-73b9a681d80d4a7d66e8b6040c05ec9b94503b72", default-features = false, features = ["metadata"] }
- 
- proc-macro2 = "1.0.107"
- quote = "1.0.47"
-```
-
-**File**: `embassy-stm32/build.rs` (modified, +68/-14)
-```diff
-@@ -10,9 +10,72 @@ use quote::{format_ident, quote};
- use stm32_metapac::metadata::ir::BitOffset;
- use stm32_metapac::metadata::{
-     ALL_CHIPS, ALL_PERIPHERAL_VERSIONS, METADATA, MemoryRegion, MemoryRegionKind, Peripheral, PeripheralRccKernelClock,
--    PeripheralRccMux, PeripheralRccRegister, PeripheralRegisters, StopMode, TempCalibration,
-+    PeripheralRccMux, PeripheralRccRegister, PeripheralRegisters, TempCalibration,
- };
- 
-+fn single_digit(s: &str, prefix: &str) -> bool {
-+    s.strip_prefix(prefix)
-+        .is_some_and(|rest| rest.len() == 1 && rest.as_bytes()[0].is_ascii_digit())
-+}
-+
-+/// Preserve legacy `crate::rcc::StopMode` assignments on `main` until the
-+/// capability-driven low-power engine (`#7647` / `#7213`) lands.
-+fn legacy_stop_mode(chip_name: &str, peri_name: &str) -> Ident {
-+    let variant = if peri_name == "RTC" {
-+        "Standby"
-+    } else if chip_name.starts_with("stm32wb55") {
-+        match peri_name {
-+            "LPTIM1" | "LPUART1" | "I2C3" => "Standby",
-+            "USART1" | "I2C1" => "Stop2",
-+            _ if peri_name.starts_with("LP") => "Stop2",
-+            _ => "Stop1",
-+        }
-+    } else if chip_name.starts_with("stm32wle5") {
-+        match peri_name {
-+            "LPUART1" | "I2C3" | "LPTIM1" => "Standby",
-+            "I2C1" | "I2C2" | "SUBGHZSPI" | "ADC1" => "Stop2",
-+            _ if peri_name.starts_with("LP") => "Stop2",
-+            _ => "Stop1",
-+        }
-+    } else if chip_name.starts_with("stm32wl55") {
-+        match peri_name {
-+            "LPUART1" | "I2C3" | "LPTIM1" | "IPCC" => "Standby",
-+            "I2C1" | "I2C2" | "SUBGHZSPI" | "ADC1" | "HSEM" => "Stop2",
-+            _ if peri_name.starts_with("LP") => "Stop2",
-+            _ => "Stop1",
-+        }
-+    } else if chip_name.starts_with("stm32wba") {
-+        if matches!(peri_name, "LPUART1" | "LPTIM1" | "I2C3" | "SPI3") {
-+            "Standby"
-+        } else if peri_name == "ADC4"
-+            || single_digit(peri_name, "USART")
-+            || single_digit(peri_name, "I2C")
-+            || single_digit(peri_name, "SPI")
-+            || single_digit(peri_name, "COMP")
-+            || peri_name.starts_with("LP")
-+        {
-+            "Stop2"
-+        } else {
-+            "Stop1"
-+        }
-+    } else if chip_name.starts_with("stm32u3") || chip_name.starts_with("stm32u5") {
-+        if peri_name.starts_with("LPDMA") {
-+            "Standby"
-+        } else if peri_name.starts_with("GPDMA") || peri_name.starts_with("LP") {
-+            "Stop2"
-+        } else {
-+            "Stop1"
-+        }
-+    } else if chip_name.starts_with("stm32u0") && single_digit(peri_name, "LPTIM") {
-+        "Standby"
-+    } else if peri_name.starts_with("LP") {
-+        "Stop2"
-+    } else {
-+        "Stop1"
-+    };
-+    format_ident!("{variant}")
-+}
-+
- #[path = "./build_common.rs"]
- mod common;
- 
-@@ -1132,11 +1195,8 @@ fn main() {
- 
-             // A refcount leak can result if the same field is shared by peripherals with different stop modes
-             // This condition should be checked in stm32-data
--            let stop_mode = match rcc.stop_mode {
--                StopMode::Standby => quote! { crate::rcc::StopMode::Standby },
--                StopMode::Stop2 => quote! { crate::rcc::StopMode::Stop2 },
--                StopMode::Stop1 => quote! { crate::rcc::StopMode::Stop1 },
--            };
-+            let stop_mode = legacy_stop_mode(&chip_name, p.name);
-+            let stop_mode = quote! { crate::rcc::StopMode::#stop_mode };
- 
-             g.extend(quote! {
-                 impl crate::rcc::SealedRccPeripheral for peripherals::#pname {
-@@ -3117,14 +3177,8 @@ fn main() {
-         let stop_mode = dma_peri
-             .rcc
-             .as_ref()
--            .map(|rcc| rcc.stop_mode.clone())
--            .unwrap_or_default();
+@@ -1097,25 +1097,21 @@ impl TxMode {
+         tsr.tme(Mailbox::Mailbox0.index()) || tsr.tme(Mailbox::Mailbox1.index()) || tsr.tme(Mailbox::Mailbox2.index())
+     }
+     pub fn on_interrupt<T: Instance>(&self) {
+-        T::info().state.lock(|state| {
+-            let tx_mode = &state.borrow().tx_mode;
 -
--        let stop_mode = match stop_mode {
--            StopMode::Standby => quote! { Standby },
--            StopMode::Stop2 => quote! { Stop2 },
--            StopMode::Stop1 => quote! { Stop1 },
--        };
-+            .map(|_| legacy_stop_mode(&chip_name, dma_peri.name))
-+            .unwrap_or_else(|| format_ident!("Stop1"));
+-            match tx_mode {
+-                TxMode::NonBuffered(waker) => waker.wake(),
+-                TxMode::Buffered(buf) => {
+-                    while self.buffer_free::<T>() {
+-                        match buf.tx_receiver.try_receive() {
+-                            Ok(frame) => {
+-                                _ = Registers(T::regs()).transmit(&frame);
+-                            }
+-                            Err(_) => {
+-                                break;
+-                            }
++        match self {
++            TxMode::NonBuffered(waker) => waker.wake(),
++            TxMode::Buffered(buf) => {
++                while self.buffer_free::<T>() {
++                    match buf.tx_receiver.try_receive() {
++                        Ok(frame) => {
++                            _ = Registers(T::regs()).transmit(&frame);
++                        }
++                        Err(_) => {
++                            break;
+                         }
+                     }
+                 }
+             }
+-        });
++        }
+     }
  
-         let name = format_ident!("{}", ch.name);
- 
-```
-
-**File**: `tests/stm32/src/bin/saes.rs` (modified, +3/-0)
-```diff
-@@ -27,6 +27,9 @@ use embassy_stm32::saes::{AesCbc, AesEcb, Cipher, CipherSized, Direction, IVSize
- use embassy_stm32::saes::{AesCcm, AesCtr, AesGcm, CipherAuthenticated};
- use embassy_stm32::{bind_interrupts, peripherals, rng, saes};
- 
-+// The known-answer suites take a while to run.
-+teleprobe_meta::timeout!(60);
-+
- bind_interrupts!(struct Irqs {
-     SAES => saes::InterruptHandler<peripherals::SAES>;
-     RNG => rng::InterruptHandler<peripherals::RNG>;
+     fn register(&self, arg: &core::task::Waker) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7659** (2026-11-27): stm32/low-power: derive Stop capabilities from METADATA.power and unify WBA (@leftger)
-- **PR #7657** (2026-11-27): stm32-wpan, stm32: integrate WBA 2.4 GHz radio deep-sleep and Stop hooks (@leftger)
-- **PR #7656** (2026-11-27): stm32/usb: add OTG PCGCCTL clock gating, suspend Stop1 release, and VBUS ExtiInput (@leftger)
-- **PR #7655** (2026-11-27): stm32: add SimplePwm::stop/resume and RingBuffered* MaybeWakeGuard lifecycle (@leftger)
-- **PR #7652** (2026-11-26): Usb: refactor device test utils (@cryptographix)
-- **PR #7651** (2026-11-27): stm32/i2s: derive the I2S clock from the extension block metadata (F3 SYSCLK) (@xoviat)
+- **PR #7680** (2026-11-29): stm32/bxcan: don't lock the state again in the TX interrupt (@bugadani)
+- **PR #7677** (2026-11-28): usb: clean up the unreleased changelog (@bugadani)
+- **PR #7676** (2026-11-28): cyw43: make the network queue lengths configurable (@virzak)
+- **PR #7673** (2026-11-28): cyw43: add support for the BCM43430 over SDIO (@virzak)
+- **PR #7672** (2026-11-28): usb: make USB 3.x support opt-in (@leftger)
+- **PR #7668** (2026-11-29): stm32/low-power: default Config::min_stop_pause to 0 (@leftger)
 
 ---
 
@@ -1704,31 +1594,38 @@ stm32: update metapac
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tests/stm32: give saes a 60s teleprobe timeout
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `.github/ci/build.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-usb/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f7c0d0d5`: tests/stm32: give saes a 60s teleprobe timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ad7cddc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ci/build.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-usb/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-cargo install --git https://github.com/embassy-rs/teleprobe --locked --rev 20f318435b7f7091e276a271f410ca166ba4ea74 teleprobe
+### General
+- **Breaking:** Add per-class Cargo features (`class-<name>`) and independent `device`/`host` role features. The default features are `device`, `host`, and 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- **Breaking:** USB 3.x device support (SuperSpeed/SuperSpeedPlus descriptors, `SET_SEL`, `SET_ISOCH_DELAY` and the U1/U2/LTM requests) now requires the `superspeed` feature. It is off by default, so full- and high-speed builds no longer carry the USB 3.x code (about 900 bytes on a Cortex-M0+ CDC-ACM firmware, more on larger builds). Setting `Config::max_speed` to `Super` or `SuperSpeedPlus` without the feature panics in `Builder::new` with an explicit message.
+- `UsbDevice` now enables and disables the endpoints of a configuration from a `u32` mask instead of a `heapless::Vec` held across `.await`, shrinking its future by ~176 bytes of static RAM.
+
+- **Breaking:** `HID`: `Config` has a new `interface_name` field. When set, the interface gets a string descriptor with this name, like the vendor class. `None` keeps the previous descriptors.
+- **Breaking:** `UAC`: isochronous IN endpoints now require `D::EndpointIn: IsoEndpointIn`.
+- **Breaking:** `UAC`: Endpoints are now returned directly without wrapper structs.
+- **Breaking:** `CDC-ACM`: `line_coding()` on `CdcAcmClass`, `Sender`, `Receiver`, `BufferedReceiver` and `ControlChanged` returns `Option<LineCoding>`. It is `None` until t
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f7c0d0d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ad7cddc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

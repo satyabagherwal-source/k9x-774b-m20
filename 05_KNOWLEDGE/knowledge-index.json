@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T03:06:02.404Z",
+  "last_updated": "2026-11-29T03:15:08.834Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27410,
+  "total_items": 27415,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113178,13 +113178,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-source-legal-opencontract",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/open-source-legal-opencontracts-learnings-verification-protocol-empirical-defect.md",
-      "title": "Verification Protocol: Empirical Defect Shield for open-source-legal-opencontracts-learnings",
-      "repository": "open-source-legal-opencontracts-learnings",
-      "source_version": "HEAD",
-      "content_hash": "6c57da8bc58b9545742c32c51a17394885abd65fe6cc91e3fe2042b44e572b09",
+      "relative_path": "08_VERIFICATION/open-source-legal-opencontracts-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Open-Source-Legal/OpenContracts",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "source_version": "69b2c17c",
+      "content_hash": "9567c20b1ed27e35a9d5d0b0181a9c6c82f812289900f37d0ca1746404028b84",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T03:45:07.582Z"
+      "persisted_at": "2026-11-29T03:15:03.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning",
@@ -213190,8 +213190,8 @@
       "slug": "embassy-rs-embassy",
       "platform": "github",
       "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "aaa905b1",
-      "content_hash": "2b9fac2769e83cf80cc0bc04812a4f70741ef9777fdef53c5b607161a8fff75f",
+      "source_version": "1d3183d5",
+      "content_hash": "5ad044eaf76cf46959a36c6ff7df9793d4d4e42796424d52ff6d5cac8eaaa891",
       "dossier_path": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "promoted_rules": [
@@ -213266,7 +213266,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T23:39:12.137Z",
+      "verified_at": "2026-11-29T03:14:48.797Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213308,10 +213308,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "repository": "embassy-rs/embassy",
-      "source_version": "aaa905b1",
-      "content_hash": "8e46774d20bbba7345b0a7c71511c992e25ab490cd67583a43bf1852d5d2edec",
+      "source_version": "1d3183d5",
+      "content_hash": "446501bc2a47a857ace9d61452e9b281f4c48b110cc7ad758f4ecbce71078833",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T23:39:12.865Z"
+      "persisted_at": "2026-11-29T03:14:49.777Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy",
@@ -213320,10 +213320,10 @@
       "relative_path": "08_VERIFICATION/embassy-rs-embassy-verification-protocol-empirical-defect-shield-for-embassy-rs-.md",
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs/embassy",
       "repository": "embassy-rs/embassy",
-      "source_version": "aaa905b1",
-      "content_hash": "540227999d6d8418e05ec64231f4b0ff0b3c1e2fc3b3b7a022569a8f32a4fa69",
+      "source_version": "1d3183d5",
+      "content_hash": "4e3766b27f890aaa199eff9a4c2d3e4cf7a82fbba59c49a89c0206f3d3a26f68",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:39:13.076Z"
+      "persisted_at": "2026-11-29T03:14:50.019Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
@@ -213958,9 +213958,9 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "423bb066aff0806df99d674c5bc5747f531ac8e07fd47e8f4c6eb656ae291e06",
+      "content_hash": "262115ff28649f4eea6e7fc5a0b0de2063fc93e78687815fa6f695368e10c4ec",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T23:39:23.660Z"
+      "persisted_at": "2026-11-29T03:15:06.710Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings",
@@ -213970,9 +213970,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs-embassy-learnings",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cbdf172bdc3448b46de02eacb137e466c36ab83f4e90b1d65aea64178d252a2",
+      "content_hash": "385016e6e90f737f17584599746040dc2ad5358c62b5bbfa5fdee2756b62e947",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:39:23.868Z"
+      "persisted_at": "2026-11-29T03:15:07.008Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l",
@@ -221411,13 +221411,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1KWG-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NI2U-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "rqlite-rqlite-learnings",
+      "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "751aaabedb169d0d32fe8e5655856ee1b68085ebd60fc1a0bf77d338fbe54fc3",
+      "content_hash": "883eaf2f68a6ef12440bc94bd4a0a4a1d2f2ee3d8e52025528c3df2597df6101",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:18:07.510Z"
+      "persisted_at": "2026-11-29T03:15:06.439Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -222536,8 +222536,8 @@
       "slug": "software-mansion-react-native-reanimated",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-reanimated",
-      "source_version": "2d381dba",
-      "content_hash": "cf7b697b2455de311de303b1b858cf52fc57d178f6e7d3df1f3d1d4580ff8e84",
+      "source_version": "0db1ea97",
+      "content_hash": "2156caf74841a291fe2709e5ad563d2cb81181edc61fdedffe443f64e9d03e16",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "promoted_rules": [
@@ -222570,6 +222570,11 @@
           "number": 10773,
           "title": "assert that the runtime id is a number",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11196,
+          "title": "stop draining queued UI jobs from UI-thread callers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222577,7 +222582,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T20:40:28.343Z",
+      "verified_at": "2026-11-29T03:14:54.977Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222628,13 +222633,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
-      "repository": "software-mansion-react-native-screens-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
+      "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "29913609d0a8fe06c65b7123b6dbdf7b91c659dc6da0a437be806afedc27a442",
+      "content_hash": "106ba44fbce355d5dc574ca36a7efec68d6c5ddf08a69cdd53cc2acc72260fbd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:25:38.111Z"
+      "persisted_at": "2026-11-29T03:15:08.834Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -278673,7 +278678,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "5c91282ba4d41abdc1d4b7eec99d114e5b222e085f53dafd7e99fd4dac84c01d",
+      "content_hash": "8479e3eaa2e0510c574ff731f6e15a7d9c39c1b814f234101bf92f2fc22f838f",
       "dossier_path": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "promoted_rules": [],
@@ -278682,7 +278687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T13:31:38.405Z",
+      "verified_at": "2026-11-29T03:14:47.676Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278699,9 +278704,9 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "repository": "speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "8b2083eda3d90dee37612997810c2ad010d0941c7748a175668035b566a32a05",
+      "content_hash": "c316b08a4ff526eb57e8c47abc724c2145efc377fdabda302a371237decc8f33",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T13:31:38.923Z"
+      "persisted_at": "2026-11-29T03:14:48.319Z"
     },
     "rule-8952": {
       "learning_id": "rule-8952",
@@ -278813,9 +278818,9 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "repository": "hf-speridlabs-idol-learnings",
       "source_version": "HEAD",
-      "content_hash": "68b2465fa68ca7152f1170a0bd76e11abe02dff79704d0bf8e51c74cb59945d9",
+      "content_hash": "341bb349f003665a85e11c0d59c4a749b5d4540e9861e5f544c0e731c09f61a8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T13:31:50.682Z"
+      "persisted_at": "2026-11-29T03:15:07.546Z"
     },
     "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil": {
       "item_id": "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil",
@@ -281694,10 +281699,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "repository": "software-mansion/react-native-reanimated",
-      "source_version": "2d381dba",
-      "content_hash": "08f24b8111012f8ee2ac0e8154b40441e22eb101d74de88b8a3360450ae50fd0",
+      "source_version": "0db1ea97",
+      "content_hash": "d8de71b64c48a2a4ef974af057773e9ed9134b3aa08c00e3c02c4cf6e797a782",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T20:40:29.005Z"
+      "persisted_at": "2026-11-29T03:14:55.863Z"
     },
     "rule-8990": {
       "learning_id": "rule-8990",
@@ -281781,9 +281786,9 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "affefd01f5ffc2defc0d118bc0d9484c67d1baf73dda1465e5d0cae7e1b89fec",
+      "content_hash": "0ad483442c1e318a20b5dd50ed36deffebb4698947b27ff99f760e84905aae42",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T20:41:11.127Z"
+      "persisted_at": "2026-11-29T03:15:08.583Z"
     },
     "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd": {
       "learning_id": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
@@ -311668,8 +311673,8 @@
       "slug": "open-source-legal-opencontracts",
       "platform": "github",
       "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-      "source_version": "17261594",
-      "content_hash": "5b42b4b815fa1111aab6f55f3fd4d41ea73f2e688e05a5f43f33995495bb8aa9",
+      "source_version": "69b2c17c",
+      "content_hash": "1f3a8eff60125701054d45ab19e2de4f060c03ba936bc4a85c371d47292396e5",
       "dossier_path": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "promoted_rules": [
@@ -311682,6 +311687,11 @@
           "number": 9822,
           "title": "PyTorch 2.13 / torchvision 0.28 in the accelerated images (clears 18 t",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11197,
+          "title": "bump traefik in /compose/production/traefik",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -311689,7 +311699,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T03:45:02.154Z",
+      "verified_at": "2026-11-29T03:15:01.941Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311731,10 +311741,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "17261594",
-      "content_hash": "d14fa0586118d4bed35537059a206ae2763d0e51fdab74b79a7cadea72bf68fe",
+      "source_version": "69b2c17c",
+      "content_hash": "8ee3cbaf29b59741954b5005c47623561ed920a155d84dcf33606aa62937b3a7",
       "domain_letter": "J",
-      "persisted_at": "2026-11-28T03:45:02.909Z"
+      "persisted_at": "2026-11-29T03:15:02.862Z"
     },
     "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1": {
       "item_id": "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1",
@@ -377084,6 +377094,70 @@
       "content_hash": "705db1d820ed0511ba689f2f76f02c90b8e41c1acc86c1ae4ea0918b44cf50d5",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T03:06:00.283Z"
+    },
+    "rule-11196": {
+      "learning_id": "rule-11196",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11196,
+      "title": "stop draining queued UI jobs from UI-thread callers",
+      "source_url": "https://github.com/software-mansion/react-native-reanimated",
+      "source_version": "0db1ea97",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T03:14:54.977Z"
+    },
+    "candidate_directive-stop-draining-queued-ui-jobs-from-ui-thread-callers": {
+      "item_id": "candidate_directive-stop-draining-queued-ui-jobs-from-ui-thread-callers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N9OR-stop-draining-queued-ui-jobs-from-ui-thread-callers.md",
+      "title": "stop draining queued UI jobs from UI-thread callers",
+      "repository": "software-mansion/react-native-reanimated",
+      "source_version": "0db1ea97",
+      "content_hash": "658d1809668d16fd20d79c8ea4d70d6dc4fcf8e05923f00a7f0aeba0beb270af",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T03:14:55.564Z"
+    },
+    "rule-11197": {
+      "learning_id": "rule-11197",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11197,
+      "title": "bump traefik in /compose/production/traefik",
+      "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "source_version": "69b2c17c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T03:15:01.941Z"
+    },
+    "candidate_directive-bump-traefik-in-compose-production-traefik": {
+      "item_id": "candidate_directive-bump-traefik-in-compose-production-traefik",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NF3J-bump-traefik-in-compose-production-traefik.md",
+      "title": "bump traefik in /compose/production/traefik",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "source_version": "69b2c17c",
+      "content_hash": "3fe73b59d340f3ff64c187e22eaafd0936e4a7e115b7023cbda99e39ade3bdee",
+      "domain_letter": "J",
+      "persisted_at": "2026-11-29T03:15:02.576Z"
+    },
+    "candidate_directive-worklets-stop-draining-queued-ui-jobs-from-ui-thread-callers": {
+      "item_id": "candidate_directive-worklets-stop-draining-queued-ui-jobs-from-ui-thread-callers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NJIH-worklets-stop-draining-queued-ui-jobs-from-ui-thread-callers.md",
+      "title": "Worklets): stop draining queued UI jobs from UI-thread callers",
+      "repository": "software-mansion-react-native-reanimated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cfce1e53ea0520279768308c645d23ab1d121e20d5955f6b337f67047cc964f1",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T03:15:08.297Z"
     }
   },
   "ai-builder-brain": {

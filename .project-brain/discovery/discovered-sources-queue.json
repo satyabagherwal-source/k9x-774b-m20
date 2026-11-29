@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T02:40:55.064Z",
+  "updated_at": "2026-11-29T03:15:07.980Z",
   "stats": {
-    "total_discovered": 11181,
-    "approved_pending_harvest": 10610,
+    "total_discovered": 11182,
+    "approved_pending_harvest": 10611,
     "harvested_count": 0,
     "rejected_count": 571,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10633,
+      "COMMUNITY_AND_EXPERT": 10634,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -242014,6 +242014,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
         "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-0F71B367CA23": {
+      "id": "SRC-0F71B367CA23",
+      "url": "https://github.com/software-mansion/react-native-reanimated/pull/11439",
+      "title": "https://github.com/software-mansion/react-native-reanimated/pull/11439",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T03:15:07.980Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
+        "fileName": "software-mansion-react-native-reanimated-learnings.md"
       }
     }
   }

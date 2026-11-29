@@ -14266,3 +14266,7 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `2bb94fdf` | Multi-dimensional audit evidence | 2026-11-29T02:50:56.935Z |
 | `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T03:05:38.531Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `a8da01c8` | Multi-dimensional audit evidence | 2026-11-29T03:05:55.195Z |
+| `learn-huggingface-speridlabs-idol` | `https://huggingface.co/speridlabs/idol` | `hf-speridl` | Multi-dimensional audit evidence | 2026-11-29T03:14:48.028Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `1d3183d5` | Multi-dimensional audit evidence | 2026-11-29T03:14:49.128Z |
+| `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `0db1ea97` | Multi-dimensional audit evidence | 2026-11-29T03:14:55.265Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `69b2c17c` | Multi-dimensional audit evidence | 2026-11-29T03:15:02.285Z |
