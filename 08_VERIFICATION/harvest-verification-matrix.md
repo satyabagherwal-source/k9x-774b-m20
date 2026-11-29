@@ -14189,3 +14189,8 @@
 | `CYCLE-20261128-919A` | `2026-11-28T23:47:54.142Z` | `XHToken/Spark-X2.6-4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md` | Yes (`86ae1699...`) |
 | `CYCLE-20261128-93GA` | `2026-11-28T23:47:56.986Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11174` | Yes (`46558590...`) |
 | `CYCLE-20261128-9DA4` | `2026-11-28T23:48:09.724Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11175` | Yes (`046768a3...`) |
+| `CYCLE-20261129-PEWY` | `2026-11-29T00:00:38.338Z` | `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md` | Yes (`ba08ebb2...`) |
+| `CYCLE-20261129-PM2I` | `2026-11-29T00:00:47.610Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11176` | Yes (`d99bc79b...`) |
+| `CYCLE-20261129-PMIP` | `2026-11-29T00:00:48.193Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md` | Yes (`a012ac7f...`) |
+| `CYCLE-20261129-PRZX` | `2026-11-29T00:00:55.293Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11177` | Yes (`eceb8f6e...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T00:01:32.987Z` | `peerdb-io-peerdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F10F1A65` [Domain D] | Yes (`d71c27c0...`) |

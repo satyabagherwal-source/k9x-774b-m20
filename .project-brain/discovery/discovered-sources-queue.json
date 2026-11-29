@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-28T23:48:14.152Z",
+  "updated_at": "2026-11-29T00:01:00.024Z",
   "stats": {
-    "total_discovered": 11127,
-    "approved_pending_harvest": 10564,
+    "total_discovered": 11128,
+    "approved_pending_harvest": 10565,
     "harvested_count": 0,
     "rejected_count": 563,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 10581,
-      "OFFICIAL_DOCUMENTATION": 302,
+      "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 60,
@@ -240880,6 +240880,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
         "fileName": "nasiko-labs-nasiko-learnings.md"
+      }
+    },
+    "SRC-3F9357B3F18E": {
+      "id": "SRC-3F9357B3F18E",
+      "url": "https://zulip.readthedocs.io/en/latest/subsystems/sending-messages.html",
+      "title": "https://zulip.readthedocs.io/en/latest/subsystems/sending-messages.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T00:01:00.024Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
       }
     }
   }

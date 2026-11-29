@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-28T23:48:17.206Z",
-  "total_records": 2939,
+  "last_updated": "2026-11-29T00:01:33.458Z",
+  "total_records": 2940,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1070,
+      "total": 1071,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1150,7 +1150,8 @@
         "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants",
         "DOM-D-0F21444C",
-        "DOM-D-F1C6103C"
+        "DOM-D-F1C6103C",
+        "DOM-D-F10F1A65"
       ]
     },
     "E": {
@@ -17926,8 +17927,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "245893a7882b9214655f3b6e3340e45fb9b44f3edd9d61b7e30cf6b9f881fff4",
-      "created_at": "2026-11-28T00:38:27.368Z"
+      "content_hash": "44c430231bd83dfe19463f27ff5e4d206fa09980bddba57c3e2f377527488be4",
+      "created_at": "2026-11-29T00:00:55.852Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -27917,8 +27918,8 @@
       "title": "Human & Need Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-human-need-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "ac5e7c89fe96cb94253a471db4646d6196d36f3cfb0c8c192bf2c10af214c3c0",
-      "created_at": "2026-11-17T10:51:32.319Z"
+      "content_hash": "73f1c6d82060435dc98063ac570858b80f01a58d2d0dedd3786cc063652efa96",
+      "created_at": "2026-11-29T00:00:48.226Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-learnings-core-invariants",
@@ -27926,8 +27927,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d36b301b06d7c55a0b6fc76013e52378907a36c5923f8ac3adf7935154a1fdb6",
-      "created_at": "2026-11-18T08:41:55.479Z"
+      "content_hash": "1294ffff27c1e827f129749bf3029af0822aec00f30f763c379c712f3e5e0730",
+      "created_at": "2026-11-29T00:01:00.648Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -29463,8 +29464,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-research-knowledge-intelligence-nvidi.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "content_hash": "4be4f1c2ad43fdbbf8d0da06164e44f543df9235379f18eef48d0cd10c005bd0",
-      "created_at": "2026-11-25T10:07:19.517Z"
+      "content_hash": "bb14421af51cb08e8771e378d329b01feb6f0b94bb591ff4f2e74239a24cab5e",
+      "created_at": "2026-11-29T00:00:38.626Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn",
@@ -29472,8 +29473,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learnings-research-knowledge-intellig.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
-      "content_hash": "f9bdc035c9aef5943b1b6430915ac963f9cec51f54c92cdfaa83687a8178ce3e",
-      "created_at": "2026-11-25T10:07:40.012Z"
+      "content_hash": "c9e8580596978f87f546c8c92159d4ced1134a69520ae057e4947424161cf82a",
+      "created_at": "2026-11-29T00:00:59.390Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar",
@@ -30477,8 +30478,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "2af6288d6919a0b84e1d8022850293972f9cf87444a6ae15404770efdb7b899f",
-      "created_at": "2026-11-28T01:54:57.861Z"
+      "content_hash": "1ce85137603a76b3f6cb92b39bef6265cf4c94274beef7d1ef047814e646279c",
+      "created_at": "2026-11-29T00:00:48.518Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -30486,8 +30487,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "e129385ccc4e331bbd0f33b1371f9b09f2dddc392ced1d1869793bffb8e95df1",
-      "created_at": "2026-11-28T01:55:08.331Z"
+      "content_hash": "9982fd0a94a2b467c89dd754e23ab3237bad16aae44cb4b8f0a1aa40384a4000",
+      "created_at": "2026-11-29T00:01:33.458Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -49979,6 +49980,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-28T23:29:16.124Z"
+    },
+    "DOM-D-F10F1A65": {
+      "record_id": "DOM-D-F10F1A65",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): PeerDB-io/peerdb",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  \n> **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  \n> **Source Version**: `4e3dc3ed`  \n> **License**: AGPL-3.0  \n> **Synthesized By**: zero-clone-structural-synthe",
+      "content_hash": "d71c27c053f11d8f3a91b9e4a1ff8ed6edbae9476e222d51a8b88db9f3b3d785",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  \n> **Source**: github ([https://github.com/PeerDB-io -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  \n> **Source**: github ([https://github.com/PeerDB-io",
+      "provenance": {
+        "source_uri": "project://peerdb-io-peerdb/peerdb-io-peerdb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T00:01:01.089Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (peerdb-io-peerdb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of peerdb-io-peerdb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T00:01:32.935Z"
     }
   }
 }

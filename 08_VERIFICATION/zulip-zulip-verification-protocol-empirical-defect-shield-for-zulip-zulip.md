@@ -4,22 +4,22 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "55eba7b1",
+  "source_version": "2d436719",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T17:39:22.326Z",
+  "timestamp": "2026-11-29T00:00:47.944Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `55eba7b1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T17:39:22.326Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `2d436719`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T00:00:47.944Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zulip/zulip` (Commit: `55eba7b1`)
+- **Target Repository**: `zulip/zulip` (Commit: `2d436719`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T17:39:20.824Z  
+> **Harvest Timestamp**: 2026-11-29T00:00:46.144Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26312 stars
+- **Stars / Engagement**: 26325 stars
 
 ---
 
@@ -1245,585 +1245,232 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3a4ad369` (2026-10-15)
-**Commit Message**: markdown: Fix image syntax for unpreviewable uploads rendering as text.
+### Incident Patch 1: `f00d1929` (2026-11-27)
+**Commit Message**: soft_deactivation: Fix interrupted catch-ups losing their progress.
 
-Since ccabbc376c, the web app inserts `![name](url)` for uploaded
-images, but the server only renders that syntax for uploads it can
-preview as an image or audio player. Anything else, such as an image
-too large to thumbnail, showed the literal Markdown, where the older
-`[name](url)` syntax gave a working link.
+Since 1b859382e0, a returning long-term-idle user's catch-up runs
+in a single transaction. If it takes longer than the request
+timeout, the request is killed and the whole catch-up is rolled
+back, so the next page load starts over and fails the same way.
 
-Fix this by rendering such uploads as `[name](url)` would, but with
-the alt text as plain text. That text is all an image placeholder
-keeps, so the thumbnail worker can build the same link if
-thumbnailing fails later. An uploaded video in image syntax also gets
-a video preview, as with `[name](url)`. Image syntax for URLs other
-than uploads is unchanged.
+Fix this by committing each batch on its own, as before that
+commit. Concurrent catch-ups of the same user, including the
+nightly one, each compute which messages are missing, but take
+turns saving batches under the user's row lock. Each skips
+messages another has saved in the meantime, and stops once the
+user has been reactivated. Before starting, reactivation re-reads
+the flag and progress, so that a stale copy of the user doesn't
+look again for messages that another caller has already saved.
 
-Fixes part of #40229.
+No caller runs the catch-up inside a transaction, which would roll
+the batches back together, and durable=True now enforces that.
+This adds a query per saved batch, for the lock, and one per
+reactivation, for the re-read.
 
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+Tested manually with two threads reactivating the same user at
+once, which took turns saving batches with none saved twice, and
+by killing a catch-up p
 
-**File**: `api_docs/message-formatting.md` (modified, +19/-1)
+**File**: `zerver/lib/soft_deactivation.py` (modified, +38/-16)
 ```diff
-@@ -218,7 +218,13 @@ Zulip will generate an image element with the following format:
- ```
+@@ -1,14 +1,14 @@
+ # Documented in https://zulip.readthedocs.io/en/latest/subsystems/sending-messages.html#soft-deactivation
+ import logging
++from bisect import bisect_right
+ from collections import defaultdict
+ from collections.abc import Sequence
+ from typing import Any, TypedDict
  
- Note that the Markdown image syntax is only supported/permitted for
--uploaded images, not third-party image URLs.
-+uploaded images, not third-party image URLs. If the server can't
-+preview an uploaded file as an image (e.g., because the image is too
-+large to thumbnail), it instead renders a link to the file, as
-+`[example image](/user_uploads/path/to/example.png)` would, with the
-+alt text as plain text. (An uploaded file with a supported audio
-+`Content-Type` renders as an [audio player](#audio-players), not a
-+link.)
+ import sentry_sdk
+ from django.conf import settings
+ from django.db import transaction
+-from django.db.models import Exists, F, Max, OuterRef, QuerySet
+-from django.db.models.functions import Greatest
++from django.db.models import Exists, Max, OuterRef, QuerySet
+ from django.utils.timezone import now as timezone_now
  
- As with link-derived image previews, clients can recognize if an image
- was thumbnailed by its `src` attribute starting with
-@@ -384,6 +390,10 @@ previews:
+ from zerver.lib.logging_util import log_to_file
+@@ -239,16 +239,33 @@ def add_missing_messages(user_profile: UserProfile) -> None:
+         user_profile, stream_messages, all_stream_subscription_logs
+     )
  
- ### Changes to image formatting
- 
-+**Before Zulip 14.0 (feature level ZF-7e1ae3)**, Markdown image
-+syntax that now renders as [a link to the uploaded file](#images) was
-+left as literal Markdown text.
-+
- **In Zulip 12.0** (feature level 467), limited the Markdown
- image syntax to only support uploaded images, not linking to
- third-party image URLs.
-@@ -438,6 +448,14 @@ surrounding `a` tag remains available.
- </div>
- ```
- 
-+Markdown image syntax for an uploaded video (e.g.,
-+`![example video](/user_uploads/path/to/video.mp4)`) [renders as a
-+link](#images) to the video, so Zulip may generate this preview for
-+it as well.
-+
-+**Changes**: Before Zulip 14.0 (feature level ZF-7e1ae3), Markdown
-+image syntax for an uploaded video was left as literal Markdown text.
-+
- ## Audio Players
- 
- When the Markdown media syntax is used with an uploaded file with an
-```
-
-**File**: `api_docs/unmerged.d/ZF-7e1ae3.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+* [Message formatting](/api/message-formatting#images): Markdown image
-+  syntax for an uploaded file that the server can't preview as an
-+  image or audio player now renders as a link to the file, rather
-+  than as literal Markdown text.
-```
-
-**File**: `zerver/lib/markdown/__init__.py` (modified, +12/-6)
-```diff
-@@ -2158,7 +2158,13 @@ def zulip_specific_image_changes(self, img: Element) -> Element | None:
-         # before rendering; Else, its header didn't parse as
-         # a valid image type which libvips handles.
-         if not db_data or path_id not in db_data.user_upload_previews.image_metadata:
--            return None
-+            link = Element("a")
-+            link.set("href", src)
-+            if (title := img.get("title")) is not None:
-+                link.set("title", title)
-+            alt = img.get("alt", "")
-+            link.text = markdown.util.AtomicString(alt if alt.strip() else src)
-+            return link
-         else:
-             assert path_id in db_data.user_upload_previews.image_metadata
-             metadata = db_data.user_upload_previews.image_metadata[path_id]
-@@ -2192,11 +2198,11 @@ def handleMatch(  # type: ignore[override] # https://github.com/python/mypy/issu
-     ) -> tuple[Element | str | None, int | None, int | None]:
-         ret = super().handleMatch(m, data)
-         if ret[0] is not None:
--            img, match_start, index = ret
--            assert isinstance(img, Element)
--            img = self.zulip_specific_image_changes(img)
--            if img is not None:
--                return img, match_start, index
-+            el, match_start, index = ret
-+            assert isinstance(el, Element)
-+            el = self.zulip_specific_image_changes(el)
-+            if el is not None:
-+                return el, match_start, index
-         return None, None, None
- 
- 
-```
-
-**File**: `zerver/tests/test_markdown.py` (modified, +21/-2)
-```diff
-@@ -1231,7 +1231,7 @@ def test_inline_audio_preview(self) -> None:
-         with self.assertLogs(level="WARNING"):
-             message_id = self.send_message_content(f"![Audio link](/user_uploads/{path_id})")
- 
--        expected = f"<p>![Audio link]({url})</p>"
-+        expected = f'<p><a href="{url}">Audio link</a></p>'
-         self.assert_message_content_is(message_id, expected)
- 
-         # Test audio files are not previewed when the content type
-@@ -1245,9 +1245,28 @@ def test_inline_audio_preview(self) -> None:
-         )[0]
-         path_id = re.sub(r"/user_uploads/", "", url)
-         message_id = self.send_message_content(f"![Audio link](/user_uploads/{path_id})")
--        expected = f"<p>![Audio link]({url})</p>"
-+        expected = f'<p><a href="{url}">Audio link</a></p>'
-         self.assert_message_content_is(message_id, expected)
- 
-+    def test_inline_image_syntax_for_video(self) -> None:
-+        """A video upload has no ImageAttachment row, so `![...](...)`
-+        renders like `[...](...)`, including the video preview."""
-+        url = upload_message_attachment(
-+            "clip.mp4",
-+            "video/mp4",
-+            b"",
-+            self.example_user("othello"),
-+        )[0]
-+        expected = (
-+            f'<p><a href="{url}">clip.mp4</a></p>\n'
-+            '<div class="message_inline_image message_inline_video">'
-+            f'<a href="{url}" title="clip.mp4"><video preload="metadata" src="{url}"></video></a>'
-+            "</div>"
-+        )
-+        for content in [f"![clip.mp4]({url})", f"[clip.mp4]({url})"]:
-+            message_id = self.send_message_content(content)
-+            self.assert_message_content_is(message_id, expected)
-+
-     @override_settings(INLINE_IMAGE_PREVIEW=False)
-     def test_image_preview_enabled(self) -> None:
-         ret = image_preview_enabled()
-```
-
-**File**: `zerver/tests/test_markdown_thumbnail.py` (modified, +29/-0)
-```diff
-@@ -171,6 +171,35 @@ def test_inline_image_thumbnail_after_send(self) -> None:
-         )
-         self.assert_message_content_is(message_id, expected)
- 
-+    def test_inline_image_not_thumbnailable(self) -> None:
-+        """An image the server can't decode has no ImageAttachment
-+        row, so `![...](...)` renders as a link to it, with the alt
-+        text as plain text."""
-+        path_id = self.upload_image("corrupt.png")
-+        self.assertFalse(ImageAttachment.objects.filter(path_id=path_id).exists())
-+
-+        message_id = self.send_message_content(f"![corrupt.png](/user_uploads/{path_id})")
-+        self.assert_message_content_is(
-+            message_id, f'<p><a href="/user_uploads/{path_id}">corrupt.png</a></p>'
-+        )
-+        message = Message.objects.get(id=message_id)
-+        self.assertTrue(message.has_link)
-+        self.assertFalse(message.has_image)
-+        self.assertTrue(message.has_attachment)
-+
-+        message_id = self.send_message_content(f'![ ](/user_uploads/{path_id} "Title")')
-+        self.assert_message_content_is(
-+            message_id,
-+            f'<p><a href="/user_uploads/{path_id}" title="Title">/user_uploads/{path_id}</a></p>',
-+        )
-+
-+        message_id = self.send_message_content(
-+            f"![**a** [b](https://example.com) `c`](/user_uploads/{path_id})"
-+        )
-+        self.assert_message_content_is(
-+            message_id, f'<p><a href="/user_uploads/{path_id}">**a** b c</a></p>'
-+        )
-+
-     def test_thumbnail_escaping(self) -> None:
-         self.login("othello")
-         with self.captureOnCommitCallbacks(execute=True):
-```
-
----
-
-### Incident Patch 2: `5748b941` (2026-11-23)
-**Commit Message**: add_subscribers_pill: Fix pills added while an Add is in progress.
-
-When you click Add, Zulip first waits for the subscribers of any
-channel pills. The pill input stayed editable during that wait. A
-pill added then was either dropped without an error, or added even
-though you never clicked Add for it.
-
-Fix this by locking the input and the Add button from the click
-until the request finishes, as the create forms already do. Locking
-the input takes away its focus, so we give it back afterwards.
-
-Fixes #40260.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `web/src/add_group_members_pill.ts` (modified, +20/-0)
-```diff
-@@ -190,13 +190,15 @@ export function set_up_handlers({
-     pill_selector,
-     button_selector,
-     spinner_selector,
-+    disabled_class,
-     action,
- }: {
-     get_pill_widget: () => CombinedPillContainer;
-     $parent_container: JQuery;
-     pill_selector: string;
-     button_selector: string;
-     spinner_selector: string;
-+    disabled_class: string;
-     action: ({
-         pill_user_ids,
-         pill_group_ids,
-@@ -214,10 +216,19 @@ export function set_up_handlers({
-     function callback(): void {
-         const pill_widget = get_pill_widget();
-         const $loading_spinner = $parent_container.find(spinner_selector);
-+        const $add_button = $parent_container.find(button_selector);
-+        const $add_button_container = $add_button.closest(".add-button-container");
-         void (async () => {
-             loading.make_indicator($loading_spinner, {
-                 height: 28, // 2em at 14px / 1em
-             });
-+            // Lock the input and the Add button until the request finishes.
-+            add_subscribers_pill.set_pill_input_disabled(
-+                $add_button_container,
-+                disabled_class,
-+                true,
-+            );
-+            $add_button.prop("disabled", true);
-             const result = await get_pill_user_ids(pill_widget);
-             // If we're no longer in the same view after fetching
-             // subscriber data, don't update the UI. We don't need
-@@ -228,6 +239,15 @@ export function set_up_handlers({
-                 return;
-             }
-             loading.destroy_indicator($loading_spinner);
-+            // If action sends a request, it locks the input and the Add
-+            // button again. The browser does not repaint in between, so
-+            // the user never sees them unlocked.
-+            add_subscribers_pill.set_pill_input_disabled(
-+                $add_button_container,
-+                disabled_class,
-+                false,
-+            );
-+            $add_button.prop("disabled", pill_widget.items().length === 0);
-             if (result.status === "failed") {
-                 return;
-             }
-```
-
-**File**: `web/src/add_subscribers_pill.ts` (modified, +34/-0)
-```diff
-@@ -273,19 +273,43 @@ export async function get_pill_user_ids(
-     };
- }
- 
-+export function set_pill_input_disabled(
-+    $add_button_container: JQuery,
-+    disabled_class: string,
-+    disabled: boolean,
-+): void {
-+    const $input = $add_button_container.find(".input");
-+    if (disabled) {
-+        $add_button_container.data("input_had_focus", $input.is(":focus"));
-+    }
-+    $add_button_container.toggleClass(disabled_class, disabled);
-+    $input.prop("contenteditable", !disabled);
-+    // Locking the input takes its focus away, so give the focus back
-+    // unless the user has moved on to something else.
-+    if (
-+        !disabled &&
-+        $add_button_container.data("input_had_focus") === true &&
-+        document.activeElement === document.body
-+    ) {
-+        $input.trigger("focus");
-+    }
-+}
-+
- export function set_up_handlers({
-     get_pill_widget,
-     $parent_container,
-     pill_selector,
-     button_selector,
-     spinner_selector,
-+    disabled_class,
-     action,
- }: {
-     get_pill_widget: () => CombinedPillContainer;
-     $parent_container: JQuery;
-     pill_selector: string;
-     button_selector: string;
-     spinner_selector: string;
-+    disabled_class: string;
-     action: ({pill_user_ids}: {pill_user_ids: number[]}) => void;
- }): void {
-     /*
-@@ -318,10 +342,15 @@ export function set_up_handlers({
-     function callback(): void {
-         const pill_widget = get_pill_widget();
-         const $loading_spinner = $parent_container.find(spinner_selector);
-+        const $add_button = $parent_container.find(button_selector);
-+        const $add_button_container = $add_button.closest(".add-button-container");
-         void (async () => {
-             loading.make_indicator($loading_spinner, {
-                 height: 28, // 2em at 14px / 1em
-             });
-+            // Lock the input and the Add button until the request finishes.
-+            set_pill_input_disabled($add_button_container, disabled_class, true);
-+            $add_button.prop("disabled", true);
-             const result = await get_pill_user_ids(pill_widget);
-             // If we're no longer in the same view after fetching
-             // subscriber data, don't update the UI. We don't need
-@@ -332,6 +361,11 @@ export function set_up_handlers({
-                 return;
-             }
-             loading.destroy_indicator($loading_spinner);
-+            // If action sends a request, it locks the input and the Add
-+            // button again. The browser does not repaint in between, so
-+            // the user never sees them unlocked.
-+            set_pill_input_disabled($add_button_container, disabled_class, false);
-+            $add_button.prop("disabled", pill_widget.items().length === 0);
-             if (result.status === "failed") {
-                 return;
-             }
-```
-
-**File**: `web/src/stream_edit_subscribers.ts` (modified, +17/-3)
-```diff
-@@ -308,11 +308,20 @@ function subscribe_new_users({pill_user_ids}: {pill_user_ids: number[]}): void {
-     const $pill_widget_button_wrapper = $(".add_subscriber_button_wrapper");
-     const $add_subscriber_button = $pill_widget_button_wrapper.find(".add-subscriber-button");
-     $add_subscriber_button.prop("disabled", true);
--    $(".add_subscribers_container").addClass("add_subscribers_disabled");
-+    const $add_subscribers_container = $(".edit_subscribers_for_stream .add_subscribers_container");
-+    add_subscribers_pill.set_pill_input_disabled(
-+        $add_subscribers_container,
-+        "add_subscribers_disabled",
-+        true,
-+    );
-     buttons.show_button_loading_indicator($add_subscriber_button);
- 
-     function invite_success(raw_data: unknown): void {
--        $(".add_subscribers_container").removeClass("add_subscribers_disabled");
-+        add_subscribers_pill.set_pill_input_disabled(
-+            $add_subscribers_container,
-+            "add_subscribers_disabled",
-+            false,
-+        );
-         const data = add_user_ids_api_response_schema.parse(raw_data);
-         pill_widget.clear();
-         const subscribed_users = Object.keys(data.subscribed).map((user_id) =>
-@@ -344,7 +353,11 @@ function subscribe_new_users({pill_user_ids}: {pill_user_ids: number[]}): void {
- 
-     function invite_failure(xhr: JQuery.jqXHR): void {
-         buttons.hide_button_loading_indicator($add_subscriber_button);
--        $(".add_subscribers_container").removeClass("add_subscribers_disabled");
-+        add_subscribers_pill.set_pill_input_disabled(
-+            $add_subscribers_container,
-+            "add_subscribers_disabled",
-+            false,
-+        );
- 
-         let error_message = "Failed to subscribe user!";
-         const parsed = z
-@@ -564,6 +577,7 @@ export function initialize(): void {
-         pill_selector: ".edit_subscribers_for_stream .pill-container",
-         button_selector: ".edit_subscribers_for_stream .add-subscriber-button",
-         spinner_selector: ".edit_subscribers_for_stream .add-subscriber-loading-spinner",
-+        disabled_class: "add_subscribers_disabled",
-         action: subscribe_new_users,
-     });
- 
-```
-
-**File**: `web/src/user_group_edit_members.ts` (modified, +18/-3)
-```diff
-@@ -9,6 +9,7 @@ import render_user_group_members_table from "../templates/user_group_settings/us
- import render_user_group_subgroup_entry from "../templates/user_group_settings/user_group_subgroup_entry.hbs";
- 
- import * as add_group_members_pill from "./add_group_members_pill.ts";
-+import * as add_subscribers_pill from "./add_subscribers_pill.ts";
- import * as blueslip from "./blueslip.ts";
- import * as buttons from "./buttons.ts";
- import * as channel from "./channel.ts";
-@@ -458,10 +459,19 @@ function add_new_members({
-     const $pill_widget_button_wrapper = $(".add_member_button_wrapper");
-     const $add_member_button = $pill_widget_button_wrapper.find(".add-member-button");
-     $add_member_button.prop("disabled", true);
--    $(".add_members_container").addClass("add_members_disabled");
-+    const $add_members_container = $(".edit_members_for_user_group .add_members_container");
-+    add_subscribers_pill.set_pill_input_disabled(
-+        $add_members_container,
-+        "add_members_disabled",
-+        true,
-+    );
-     buttons.show_button_loading_indicator($add_member_button);
-     function invite_success(): void {
--        $(".add_members_container").removeClass("add_members_disabled");
-+        add_subscribers_pill.set_pill_input_disabled(
-+            $add_members_container,
-+            "add_members_disabled",
-+            false,
-+        );
-         const $check_icon = $pill_widget_button_wrapper.find(".check");
- 
-         $check_icon.removeClass("hidden-below");
-@@ -487,7 +497,11 @@ function add_new_members({
-     }
- 
-     function invite_failure(xhr?: JQuery.jqXHR): void {
--        $(".add_members_container").removeClass("add_members_disabled");
-+        add_subscribers_pill.set_pill_input_disabled(
-+            $add_members_container,
-+            "add_members_disabled",
-+            false,
-+        );
-         buttons.hide_button_loading_indicator($add_member_button);
- 
-         let error_message = "Failed to add user!";
-@@ -619,6 +633,7 @@ export function initialize(): void {
-         pill_selector: ".edit_members_for_user_group .pill-container",
-         button_selector: ".edit_members_for_user_group .add-member-button",
-         spinner_selector: ".edit_members_for_user_group .add-group-member-loading-spinner",
-+        disabled_class: "add_members_disabled",
-         action: add_new_members,
-     });
- 
-```
-
----
-
-### Incident Patch 3: `05effcfc` (2026-10-15)
-**Commit Message**: thumbnail: Fix `![...](...)` images vanishing when thumbnailing fails.
-
-If an uploaded image passed the header check but thumbnailing it
-later failed, the worker deleted the `![name](url)` image from the
-message, leaving no reference to the file. `[name](url)` messages
-kept their link in that case.
-
-Replace the image with the link that re-rendering the message
-produces.
-
-Fixes part of #31007.
-Fixes #40229.
-
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-
-**File**: `api_docs/message-formatting.md` (modified, +5/-3)
-```diff
-@@ -291,8 +291,9 @@ via an `update_message` event, with the `rendering_only: true` flag
- adjusted `rendered_content`. A client should process those events by
- just using the updated rendering. If thumbnailing failed, the same
- type of event will edit the message's rendered form to remove the
--image preview element, so no special client-side logic should be
--required to process such errors.
-+image preview element (or, for Markdown image syntax, to replace the
-+image with a link to the uploaded file), so no special client-side
-+logic should be required to process such errors.
- 
- Note that in the uncommon situation that the thumbnailing system is
- backlogged, an individual message containing multiple image previews
-@@ -392,7 +393,8 @@ previews:
- 
- **Before Zulip 14.0 (feature level ZF-7e1ae3)**, Markdown image
- syntax that now renders as [a link to the uploaded file](#images) was
--left as literal Markdown text.
-+left as literal Markdown text. If thumbnailing an image in Markdown
-+image syntax failed after the message was sent, the image was removed.
- 
- **In Zulip 12.0** (feature level 467), limited the Markdown
- image syntax to only support uploaded images, not linking to
-```
-
-**File**: `api_docs/unmerged.d/ZF-7e1ae3.md` (modified, +3/-1)
-```diff
-@@ -1,4 +1,6 @@
- * [Message formatting](/api/message-formatting#images): Markdown image
-   syntax for an uploaded file that the server can't preview as an
-   image or audio player now renders as a link to the file, rather
--  than as literal Markdown text.
-+  than as literal Markdown text. If thumbnailing an image in Markdown
-+  image syntax fails after the message is sent, the image is now
-+  replaced with that link, rather than removed.
-```
-
-**File**: `zerver/lib/thumbnail.py` (modified, +12/-4)
-```diff
-@@ -599,13 +599,21 @@ def process_inline_images_to_thumbnails(
- 
-     if to_delete and path_id in to_delete:
-         # This was not a valid thumbnail target, for some reason.
--        # Trim out the whole "message_inline_image" div, or the "image"
--        # element, since it's not going be renderable by clients
--        # either.
-+        # Trim out the whole "message_inline_image" div, since it's
-+        # not going to be renderable by clients either. Replace a
-+        # `![...](...)` image with the link that re-rendering produces
-+        # once the ImageAttachment row is deleted.
-         if inline_image_div is not None:
-             inline_image_div.decompose()
-         else:
--            placeholder_image_tag.decompose()
-+            src = placeholder_image_tag["data-original-src"]
-+            alt = placeholder_image_tag.get("alt", "")
-+            assert isinstance(src, str) and isinstance(alt, str)
-+            link = Tag(name="a", attrs={"href": src})
-+            if (title := placeholder_image_tag.get("title")) is not None:
-+                link["title"] = title
-+            link.string = alt if alt.strip() else src
-+            placeholder_image_tag.replace_with(link)
- 
-         return True, None
- 
-```
-
-**File**: `zerver/tests/test_markdown_thumbnail.py` (modified, +18/-2)
-```diff
-@@ -383,9 +383,16 @@ def test_thumbnail_bad_inline_image(self) -> None:
-         """Test what happens if the file looks fine, but resizing later fails"""
-         path_id = self.upload_image("img.png")
-         message_id = self.send_message_content(f"Testing ![image](/user_uploads/{path_id})")
-+        blank_alt_text_message_id = self.send_message_content(
-+            f'![ ](/user_uploads/{path_id} "Title")'
-+        )
-+        formatted_alt_text_message_id = self.send_message_content(
-+            f"![`a` & **b**](/user_uploads/{path_id})"
-+        )
-         self.assert_length(ImageAttachment.objects.get(path_id=path_id).thumbnail_metadata, 0)
- 
--        # If the image is found to be bad, we remove all trace of the preview
-+        # If the image is found to be bad, we replace it with the same
-+        # link that re-rendering the message would produce.
-         with (
-             patch.object(
-                 pyvips.Image, "thumbnail_buffer", side_effect=pyvips.Error("some bad error")
-@@ -397,7 +404,16 @@ def test_thumbnail_bad_inline_image(self) -> None:
-         self.assert_length(thumbnail_logs.output, 1)
-         self.assertIn("some bad error", thumbnail_logs.output[0])
-         self.assertFalse(ImageAttachment.objects.filter(path_id=path_id).exists())
--        self.assert_message_content_is(message_id, "<p>Testing </p>")
-+        self.assert_message_content_is(
-+            message_id, f'<p>Testing <a href="/user_uploads/{path_id}">image</a></p>'
-+        )
-+        for message in Message.objects.filter(
-+            id__in=[message_id, blank_alt_text_message_id, formatted_alt_text_message_id]
-+        ):
-+            self.assertEqual(
-+                message.rendered_content,
-+                render_message_markdown(message, message.content).rendered_content,
+-    # Doing a bulk create for all the UserMessage objects stored for creation.
++    # Each batch is committed on its own, so that a catch-up which is
++    # interrupted partway through keeps the batches it has saved.
+     while len(message_ids_to_insert) > 0:
+-        message_ids, message_ids_to_insert = (
+-            message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
+-            message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
+-        )
+-        bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
+-        UserProfile.objects.filter(id=user_profile.id).update(
+-            last_active_message_id=Greatest(F("last_active_message_id"), message_ids[-1])
+-        )
++        with transaction.atomic(durable=True):
++            # Concurrent catch-ups of the same user take turns saving
++            # batches, each skipping what the others have saved.
++            locked_user = (
++                UserProfile.objects.select_for_update(no_key=True)
++                .only("id", "long_term_idle", "last_active_message_id")
++                .get(id=user_profile.id)
++            )
++            if not locked_user.long_term_idle:
++                return
++            assert locked_user.last_active_message_id is not None
++            message_ids_to_insert = message_ids_to_insert[
++                bisect_right(message_ids_to_insert, locked_user.last_active_message_id) :
++            ]
++            if len(message_ids_to_insert) == 0:
++                return
++            message_ids, message_ids_to_insert = (
++                message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
++                message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
++            )
++            bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
++            UserProfile.objects.filter(id=user_profile.id).update(
++                last_active_message_id=message_ids[-1]
 +            )
  
-     def test_thumbnail_multiple_messages(self) -> None:
-         sender_user_profile = self.example_user("othello")
+ 
+ def do_soft_deactivate_user(user_profile: UserProfile) -> None:
+@@ -322,20 +339,25 @@ def reactivate_user_if_soft_deactivated(user_profile: UserProfile) -> UserProfil
+     if not user_profile.long_term_idle:
+         return None
+ 
+-    with transaction.atomic(savepoint=False):
+-        # Lock the row and re-read the flag so concurrent reactivations of the
+-        # same user run the expensive backfill at most once.
++    # Our copy may be stale: since it was loaded, another caller may
++    # have reactivated this user, or saved part of the catch-up.
++    user_profile.refresh_from_db(fields=["long_term_idle", "last_active_message_id"])
++    if user_profile.long_term_idle:
++        add_missing_messages(user_profile)
++
++    with transaction.atomic(durable=True):
++        # Lock the row and re-read the flag, so that the reactivation
++        # is recorded only once even if several run concurrently.
+         locked_user = (
+             UserProfile.objects.select_for_update(no_key=True)
+             .only("id", "long_term_idle")
+             .get(id=user_profile.id)
+         )
+         if not locked_user.long_term_idle:
+-            # Another caller reactivated this user while we waited; sync our copy.
++            # Another caller has reactivated this user; sync our copy.
+             user_profile.long_term_idle = False
+             return None
+ 
+-        add_missing_messages(user_profile)
+         user_profile.long_term_idle = False
+         user_profile.save(update_fields=["long_term_idle"])
+         RealmAuditLog.objects.create(
+```
+
+**File**: `zerver/tests/test_soft_deactivation.py` (modified, +205/-8)
+```diff
+@@ -1,18 +1,24 @@
++from collections import defaultdict
++from collections.abc import Callable, Iterator
+ from collections.abc import Set as AbstractSet
++from contextlib import contextmanager
+ from unittest import mock
+ 
++from django.db import OperationalError
+ from django.test import override_settings
+ from django.utils.timezone import now as timezone_now
+ 
+ from zerver.actions.alert_words import do_add_alert_words
+ from zerver.lib.mention import stream_wildcards
+ from zerver.lib.soft_deactivation import (
++    MissingMessageDict,
+     add_missing_messages,
+     do_auto_soft_deactivate_users,
+     do_catch_up_soft_deactivated_users,
+     do_soft_activate_users,
+     do_soft_deactivate_user,
+     do_soft_deactivate_users,
++    filter_by_subscription_history,
+     get_soft_deactivated_users_for_catch_up,
+     get_users_for_soft_deactivation,
+     queue_soft_reactivation,
+@@ -21,6 +27,7 @@
+ from zerver.lib.stream_subscription import get_subscriptions_for_send_message
+ from zerver.lib.test_classes import ZulipTestCase
+ from zerver.lib.test_helpers import get_subscription, get_user_messages, make_client
++from zerver.lib.user_message import bulk_insert_all_ums
+ from zerver.models import (
+     AlertWord,
+     Client,
+@@ -362,7 +369,7 @@ def last_realm_audit_log_entry(event_type: int) -> RealmAuditLog:
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         idle_user_msg_count = len(idle_user_msg_list)
+         self.assertNotEqual(idle_user_msg_list[-1].content, message)
+-        with self.assert_database_query_count(8):
++        with self.assert_database_query_count(10):
+             reactivate_user_if_soft_deactivated(long_term_idle_user)
+         self.assertFalse(long_term_idle_user.long_term_idle)
+         self.assertEqual(
+@@ -377,7 +384,7 @@ def last_realm_audit_log_entry(event_type: int) -> RealmAuditLog:
+ 
+     def test_reactivate_user_skips_backfill_if_already_reactivated(self) -> None:
+         # A stale in-memory long_term_idle must not trigger a second backfill:
+-        # the lock re-read sees the flag already cleared and bails out.
++        # re-reading the flag finds it already cleared.
+         user = self.example_user("hamlet")
+         self.subscribe(user, "Denmark")
+         self.send_stream_message(user, "Denmark")
+@@ -457,7 +464,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         idle_user_msg_count = len(idle_user_msg_list)
+         self.assertNotEqual(idle_user_msg_list[-1], sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term_idle_user)
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         self.assert_length(idle_user_msg_list, idle_user_msg_count + 1)
+@@ -473,7 +480,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         idle_user_msg_count = len(idle_user_msg_list)
+         self.assertNotEqual(idle_user_msg_list[-1], sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term_idle_user)
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         self.assert_length(idle_user_msg_list, idle_user_msg_count + 1)
+@@ -497,7 +504,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_count = len(idle_user_msg_list)
+         for sent_message in sent_message_list:
+             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term_idle_user)
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         self.assert_length(idle_user_msg_list, idle_user_msg_count + 2)
+@@ -528,7 +535,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_count = len(idle_user_msg_list)
+         for sent_message in sent_message_list:
+             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term_idle_user)
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         self.assert_length(idle_user_msg_list, idle_user_msg_count + 2)
+@@ -588,7 +595,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_count = len(idle_user_msg_list)
+         for sent_message in sent_message_list:
+             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40825** (2026-11-27): soft_deactivation: Fix interrupted catch-ups losing their progress. (@amanagr)
+- **PR #40824** (closed): gitlab: Handle emoji awards on commits without AssertionError. (@shubham5080)
 - **PR #40815** (2026-11-26): message_send: Skip querying reactions and submessages of new messages. (@amanagr)
 - **PR #40811** (closed): [ai] search: Apply name-length tiebreaker to person suggestions while typing. (@Parasjain1234)
+- **PR #40810** (closed): jotform: Escape brackets in uploaded file link text. (@shubham5080)
 - **PR #40800** (closed): [ai] teams import: Preserve messages sent by applications. (@sdivyanshu90)
-- **PR #40798** (closed): [ai] profile fields: Preserve calendar dates in the date picker. (@sdivyanshu90)
-- **PR #40793** (2026-11-25): [ai] people: Fix "Added user late" errors during page load and reconnect. (@evykassirer)
-- **PR #40789** (2026-11-24): [ai] message_events_util: Don't log an error for transient failures. (@evykassirer)
 
 ---
 
@@ -1843,49 +1490,70 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. markdown: Fix image syntax for unpreviewable uploads rendering as text.
+## X. soft_deactivation: Fix interrupted catch-ups losing their progress.
 
 **RULE**:
-When implementing operations in `api_docs/message-formatting.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zerver/lib/soft_deactivation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3a4ad369`: markdown: Fix image syntax for unpreviewable uploads rendering as text.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f00d1929`: soft_deactivation: Fix interrupted catch-ups losing their progress.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `api_docs/message-formatting.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/soft_deactivation.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-uploaded images, not third-party image URLs. If the server can't
-preview an uploaded file as an image (e.g., because the image is too
-large to thumbnail), it instead renders a link to the file, as
-`[example image](/user_uploads/path/to/example.png)` would, with the
-alt text as plain text. (An uploaded file with a supported audio
-`Content-Type` renders as an [audio player](#audio-players), not a
-link.)
-**Before Zulip 14.0 (feature level ZF-7e1ae3)**, Markdown image
-syntax that now renders as [a link to the uploaded file](#images) was
-left as literal Markdown text.
-
-Markdown image syntax for an uploaded video (e.g.,
-`![example video](/user_uploads/path/to/video.mp4)`) [renders as a
-link](#images) to the video, so Zulip may generate this preview for
-it as well.
-
-**Changes**: Before Zulip 14.0 (feature level ZF-7e1ae3), Markdown
-image syntax for an uploaded video was left as literal Markdown text.
-
+from bisect import bisect_right
+from django.db.models import Exists, Max, OuterRef, QuerySet
+    # Each batch is committed on its own, so that a catch-up which is
+    # interrupted partway through keeps the batches it has saved.
+        with transaction.atomic(durable=True):
+            # Concurrent catch-ups of the same user take turns saving
+            # batches, each skipping what the others have saved.
+            locked_user = (
+                UserProfile.objects.select_for_update(no_key=True)
+                .only("id", "long_term_idle", "last_active_message_id")
+                .get(id=user_profile.id)
+            )
+            if not locked_user.long_term_idle:
+                return
+            assert locked_user.last_active_message_id is not None
+            message_ids_to_insert = message_ids_to_insert[
+                bisect_right(message_ids_to_insert, locked_user.last_active_message_id) :
+            ]
+            if len(message_ids_to_insert) == 0:
+                return
+            message_ids, message_ids_to_insert = (
+                message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
+                message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
+            )
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-uploaded images, not third-party image URLs.
+from django.db.models import Exists, F, Max, OuterRef, QuerySet
+from django.db.models.functions import Greatest
+    # Doing a bulk create for all the UserMessage objects stored for creation.
+        message_ids, message_ids_to_insert = (
+            message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
+            message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
+        )
+        bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
+        UserProfile.objects.filter(id=user_profile.id).update(
+            last_active_message_id=Greatest(F("last_active_message_id"), message_ids[-1])
+        )
+    with transaction.atomic(savepoint=False):
+        # Lock the row and re-read the flag so concurrent reactivations of the
+        # same user run the expensive backfill at most once.
+            # Another caller reactivated this user while we waited; sync our copy.
+        add_missing_messages(user_profile)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3a4ad369` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f00d1929` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

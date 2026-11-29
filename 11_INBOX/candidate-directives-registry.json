@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-28T23:48:16.933Z",
+  "last_updated": "2026-11-29T00:01:00.338Z",
   "directives": [
     {
       "id": "CD-001",
@@ -78291,6 +78291,39 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-80E0BE--39406-ysql-fix-schema-version-mismatch-.md",
       "staged_date": "2026-11-28"
+    },
+    {
+      "id": "CD-PMBS",
+      "directive_title": "Fix interrupted catch-ups losing their progress.",
+      "source_repo": "zulip/zulip",
+      "source_commit": "2d436719",
+      "staged_file": "11_INBOX/candidate-directives/CD-PMBS-fix-interrupted-catch-ups-losing-their-progress.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-PS7Z",
+      "directive_title": "show SST levels in verbose analyze output",
+      "source_repo": "GreptimeTeam/greptimedb",
+      "source_commit": "c7752a3c",
+      "staged_file": "11_INBOX/candidate-directives/CD-PS7Z-show-sst-levels-in-verbose-analyze-output.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PVW2",
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "source_repo": "zulip-zulip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PVW2-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "A"
     }
   ]
 }

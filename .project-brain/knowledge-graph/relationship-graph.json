@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-28T23:29:16.166Z",
+  "updated_at": "2026-11-29T00:01:32.984Z",
   "statistics": {
-    "total_nodes": 614,
+    "total_nodes": 615,
     "total_edges": 242,
     "domain_distribution": {
-      "D": 362,
+      "D": 363,
       "M": 1,
       "H": 125,
       "J": 23,
@@ -13696,6 +13696,28 @@
       ],
       "created_at": "2026-11-28T23:29:16.166Z",
       "updated_at": "2026-11-28T23:29:16.166Z"
+    },
+    "DOM-D-F10F1A65": {
+      "id": "DOM-D-F10F1A65",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): PeerDB-io/peerdb",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  \n> **Source**: github ([https://github.com/PeerDB-io -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  \n> **Source**: github ([https://github.com/PeerDB-io",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://peerdb-io-peerdb/peerdb-io-peerdb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T00:01:01.089Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (peerdb-io-peerdb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-11-29T00:01:32.984Z",
+      "updated_at": "2026-11-29T00:01:32.984Z"
     }
   },
   "edges": [

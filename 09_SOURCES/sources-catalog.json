@@ -2613,10 +2613,10 @@
     "repository": "zulip/zulip",
     "platform": "github",
     "sourceUrl": "https://github.com/zulip/zulip",
-    "sourceVersion": "55eba7b1",
+    "sourceVersion": "2d436719",
     "license": "Apache-2.0",
-    "contentHash": "093e61c2f1b09ebdb123134179bab2c3152fa7e47f37047774a39905f8b83c2c",
-    "lastHarvestedAt": "2026-11-26T17:39:22.072Z",
+    "contentHash": "d99bc79bd1498e06c5b6338d8ddf4c1f6e89b2cafc853a48ffd18caceaf6b19b",
+    "lastHarvestedAt": "2026-11-29T00:00:47.616Z",
     "learningId": "learn-github-zulip-zulip"
   },
   "goodrain-rainbond": {
@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "4e3fd8c9",
+    "sourceVersion": "4e3dc3ed",
     "license": "AGPL-3.0",
-    "contentHash": "185ffc08f8a0887ab082734baedb72e8133d54b45b6fda81a0b8a851e69e19de",
-    "lastHarvestedAt": "2026-11-28T01:54:57.211Z",
+    "contentHash": "a012ac7f9304c7886647155edf652a33269e7d5e5a5292c5ba685b24c0fc2b3c",
+    "lastHarvestedAt": "2026-11-29T00:00:48.197Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "9aebf3a8",
+    "sourceVersion": "c7752a3c",
     "license": "Apache-2.0",
-    "contentHash": "10eebabd35488983a2ef1fc72d5fb1074798238702d141ce4d588352f66428a9",
-    "lastHarvestedAt": "2026-11-28T00:38:26.801Z",
+    "contentHash": "eceb8f6e1e90377ac141456041d6645a673b0ed630eb972e59012f7437fe5636",
+    "lastHarvestedAt": "2026-11-29T00:00:55.297Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -10825,8 +10825,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
     "license": "Open-Source",
-    "contentHash": "45564fae9b5e1c5676fe7a9f39437e81a81e9b7e513d85f732c229a7123c0607",
-    "lastHarvestedAt": "2026-11-25T10:07:19.278Z",
+    "contentHash": "ba08ebb2f1515a102c81521d8247d26d5e433a62724de1a8fa09a0a1eb4821a1",
+    "lastHarvestedAt": "2026-11-29T00:00:38.342Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb"
   },
   "gaurav-gosain-tuios": {

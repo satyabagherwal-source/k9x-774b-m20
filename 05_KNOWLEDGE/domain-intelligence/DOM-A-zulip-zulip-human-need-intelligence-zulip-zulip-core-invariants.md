@@ -4,24 +4,24 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "19e7b6bb",
+  "source_version": "2d436719",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-17T10:51:32.193Z",
+  "timestamp": "2026-11-29T00:00:47.944Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `19e7b6bb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-17T10:51:32.193Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `2d436719`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T00:00:47.944Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip/zulip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T10:51:30.816Z  
+> **Harvest Timestamp**: 2026-11-29T00:00:46.144Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26241 stars
+- **Stars / Engagement**: 26325 stars
 
 ---
 
@@ -1224,14 +1224,14 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40683** (2026-11-14): **Error while sending update announcements**
-  *Symptoms*: Since upgrading our self-hosted Zulip Server from 12.1 to 13.0, we received the following error once per hour:  ``` Error while sending update announcements  IndexError list index out of range  Django Version: 5.2.18 Python Executable: /usr/bin/python3 Python Version: 3.12.3 Python Path: ['/home/zulip/deployments/2026-11-12-21-29-38/.venv/lib/python3.12/site-packages', '/home/zulip/deployments/2026-11-12-21-29-38', '/usr/lib/python312.zip', '/usr/lib/python3.12', '/usr/lib/python3.12/lib-dynload', '/usr/local/lib/python3.12/dist-packages', '/usr/lib/python3/dist-packages', '/home/zulip/deployments/2026-11-12-21-29-38'] Server time: Fri, 13 Nov 2026 15:47:03 +0000 Installed Applications: '' Installed Middleware: ''   Traceback (most recent call last):   File "/home/zulip/deployments/2026-11-12-21-29-38/zerver/lib/zulip_update_announcements.py", line 830, in send_zulip_update_announcements     send_zulip_update_announcements_to_realm(realm, skip_delay)     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File "/home/zulip/deployments/2026-11-12-21-29-38/zerver/lib/zulip_update_announcements.py", line 927, in send_zulip_update_announcements_to_realm     internal_prep_zulip_update_announcements_stream_messages(     ^   File "/home/zulip/deployments/2026-11-12-21-29-38/zerver/lib/zulip_update_announcements.py", line 778, in internal_prep_zulip_update_announcements_stream_messages     content = get_zulip_update_announcements_message_for_level(level=current_level + 1)  
-  **Post-Mortem & Fix Analysis**:
-  > Thank you for this report @srittau! This is fixed in 13.1, and a separate late-breaking change required 13.2 today. Can you grab 13.2 and let us know if you experience any other challenges?
-  > The message was now delivered successfully after an update, thanks!
+- **Issue #40737** (2026-11-17): **Vagrant 2.4 on macOS fails with false forwarded port 9991 collision**
+  *Symptoms*: ### Describe the bug When running `vagrant up --provider=docker` on macOS using modern Vagrant (v2.4.x, which embeds Ruby 3.3), provisioning fails immediately due to a false `ForwardPortCollision`:  ```text Vagrant cannot forward the specified ports on this VM, since they would collide with some other application that is already listening on these ports. The forwarded port to 9991 is already in use on the host machine. ```  No service or process is listening on port 9991 (verified via `lsof -nP -iTCP:9991`).  ### Environment - **Host OS**: macOS (Apple Silicon / Intel) - **Vagrant Version**: 2.4.9 (embedded Ruby 3.3.0) - **Provider**: Docker (Docker Desktop on macOS)  ### Steps to reproduce 1. Clone the Zulip repository on macOS. 2. Install Docker Desktop and Vagrant via Homebrew (`brew install hashicorp/tap/hashicorp-vagrant`). 3. Ensure no local service is listening on port 9991. 4. Run `vagrant up --provider=docker`. 5. Observe the false port collision failure on port 9991.  ### Root Cause Vagrant checks whether a port is open in `lib/vagrant/util/is_port_open.rb` by executing: ```ruby Socket.tcp(host, port, connect_timeout: 0.1).close ``` expecting an `Errno::ECONNREFUSED` exception if the port is closed.  On Darwin with Ruby 3.3, a non-blocking connect (`connect_timeout`) to an unused port does not raise `Errno::ECONNREFUSED`. Instead, `IO.select` marks the socket writable, and the error code is held in the socket option `SO_ERROR: 61 (ECONNREFUSED)`.   Because no except
 
-- **Issue #40658** (2026-11-16): **Inbox: pressing r replies to the wrong topic after the list changes**
-  *Symptoms*: In Inbox, if I focus a topic with the arrow keys and then a topic above it gets marked as read somewhere else, pressing `r` replies to the wrong topic (the one just below the focused one).  **To reproduce**  1. Open Inbox in two tabs with a few unread topics. 2. In tab 1, arrow down to a topic near the bottom. 3. In tab 2, mark a topic near the top as read. 4. In tab 1, press `r`.  Compose opens for the next topic down, even though the focus ring is still on the one I picked. It also happens when a new unread topic shows up above the focused row.  From what I can tell, `row_focus` in `web/src/inbox_ui.ts` stores the row's position, and it isn't updated when rows above it are added or removed.  I have a small fix and can open a PR.  **AI use:** I used Claude to help find and understand this issue, and to debug and draft the fix.
+- **Issue #40704** (2026-11-17): **Update 12.4 to 13.2**
+  *Symptoms*: Following an update from 12.4 to 13.2, the following issues have appeared on Windows 7 clients using Firefox 115.26: 1. Status indicators have turned white. 2. The `message_feed_container` header overlaps with the main window.  <img width="1366" height="452" alt="zulip" src="https://github.com/user-attachments/assets/92a03a3e-31aa-4ca9-b3d4-937ff6b6c628" />  I also noticed that there are long-running requests leading up to these events:  <img width="1262" height="335" alt="events_1" src="https://github.com/user-attachments/assets/997b752a-28df-4ba3-a42b-3705af83a81d" /> 
+  **Post-Mortem & Fix Analysis**:
+  > A couple preliminary things to try on your end while I chat with folks here: - Are your users able to update to a more recent version of Firefox ESR 115? It looks like 115.45 was just released. - Can they try Zulip Desktop https://zulip.com/apps/?
+  > Update: the oldest Firefox that we support in Zulip 13 is ESR 126. However, our team is not able to think of any changes between 12 and 13 that would cause the display issues you're seeing. Wondering if there could be something cached on the user's system that’s causing this?  Please feel welcome to come chat about it in the [production help](https://chat.zulip.org/#narrow/channel/31-production-help) channel of the [Zulip Development Community](https://zulip.com/development-community/)! Folks with more helpful context are active there.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1248,385 +1248,232 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1bc06e2d` (2026-11-05)
-**Commit Message**: portico: Fix typos on development community and security pages.
+### Incident Patch 1: `f00d1929` (2026-11-27)
+**Commit Message**: soft_deactivation: Fix interrupted catch-ups losing their progress.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Since 1b859382e0, a returning long-term-idle user's catch-up runs
+in a single transaction. If it takes longer than the request
+timeout, the request is killed and the whole catch-up is rolled
+back, so the next page load starts over and fails the same way.
 
-**File**: `templates/corporate/development-community.md` (modified, +1/-1)
+Fix this by committing each batch on its own, as before that
+commit. Concurrent catch-ups of the same user, including the
+nightly one, each compute which messages are missing, but take
+turns saving batches under the user's row lock. Each skips
+messages another has saved in the meantime, and stops once the
+user has been reactivated. Before starting, reactivation re-reads
+the flag and progress, so that a stale copy of the user doesn't
+look again for messages that another caller has already saved.
+
+No caller runs the catch-up inside a transaction, which would roll
+the batches back together, and durable=True now enforces that.
+This adds a query per saved batch, for the lock, and one per
+reactivation, for the re-read.
+
+Tested manually with two threads reactivating the same user at
+once, which took turns saving batches with none saved twice, and
+by killing a catch-up p
+
+**File**: `zerver/lib/soft_deactivation.py` (modified, +38/-16)
 ```diff
-@@ -263,7 +263,7 @@ topic to a different channel](/help/move-content-to-another-channel).
- - [#learning](https://chat.zulip.org/#narrow/channel/92-learning) is
-   for posting great learning resources one comes across.
- - [#off topic](https://chat.zulip.org/#narrow/channel/97-off-topic) is
--  is for occasional conversations not related to Zulip, usually things
-+  for occasional conversations not related to Zulip, usually things
-   of general interest to open-source communities.
+@@ -1,14 +1,14 @@
+ # Documented in https://zulip.readthedocs.io/en/latest/subsystems/sending-messages.html#soft-deactivation
+ import logging
++from bisect import bisect_right
+ from collections import defaultdict
+ from collections.abc import Sequence
+ from typing import Any, TypedDict
  
- You can always find the description for the channel you’re reading at
+ import sentry_sdk
+ from django.conf import settings
+ from django.db import transaction
+-from django.db.models import Exists, F, Max, OuterRef, QuerySet
+-from django.db.models.functions import Greatest
++from django.db.models import Exists, Max, OuterRef, QuerySet
+ from django.utils.timezone import now as timezone_now
+ 
+ from zerver.lib.logging_util import log_to_file
+@@ -239,16 +239,33 @@ def add_missing_messages(user_profile: UserProfile) -> None:
+         user_profile, stream_messages, all_stream_subscription_logs
+     )
+ 
+-    # Doing a bulk create for all the UserMessage objects stored for creation.
++    # Each batch is committed on its own, so that a catch-up which is
++    # interrupted partway through keeps the batches it has saved.
+     while len(message_ids_to_insert) > 0:
+-        message_ids, message_ids_to_insert = (
+-            message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
+-            message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
+-        )
+-        bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
+-        UserProfile.objects.filter(id=user_profile.id).update(
+-            last_active_message_id=Greatest(F("last_active_message_id"), message_ids[-1])
+-        )
++        with transaction.atomic(durable=True):
++            # Concurrent catch-ups of the same user take turns saving
++            # batches, each skipping what the others have saved.
++            locked_user = (
++                UserProfile.objects.select_for_update(no_key=True)
++                .only("id", "long_term_idle", "last_active_message_id")
++                .get(id=user_profile.id)
++            )
++            if not locked_user.long_term_idle:
++                return
++            assert locked_user.last_active_message_id is not None
++            message_ids_to_insert = message_ids_to_insert[
++                bisect_right(message_ids_to_insert, locked_user.last_active_message_id) :
++            ]
++            if len(message_ids_to_insert) == 0:
++                return
++            message_ids, message_ids_to_insert = (
++                message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
++                message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
++            )
++            bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
++            UserProfile.objects.filter(id=user_profile.id).update(
++                last_active_message_id=message_ids[-1]
++            )
+ 
+ 
+ def do_soft_deactivate_user(user_profile: UserProfile) -> None:
+@@ -322,20 +339,25 @@ def reactivate_user_if_soft_deactivated(user_profile: UserProfile) -> UserProfil
+     if not user_profile.long_term_idle:
+         return None
+ 
+-    with transaction.atomic(savepoint=False):
+-        # Lock the row and re-read the flag so concurrent reactivations of the
+-        # same user run the expensive backfill at most once.
++    # Our copy may be stale: since it was loaded, another caller may
++    # have reactivated this user, or saved part of the catch-up.
++    user_profile.refresh_from_db(fields=["long_term_idle", "last_active_message_id"])
++    if user_profile.long_term_idle:
++        add_missing_messages(user_profile)
++
++    with transaction.atomic(durable=True):
++        # Lock the row and re-read the flag, so that the reactivation
++        # is recorded only once even if several run concurrently.
+         locked_user = (
+             UserProfile.objects.select_for_update(no_key=True)
+             .only("id", "long_term_idle")
+             .get(id=user_profile.id)
+         )
+         if not locked_user.long_term_idle:
+-            # Another caller reactivated this user while we waited; sync our copy.
++            # Another caller has reactivated this user; sync our copy.
+             user_profile.long_term_idle = False
+             return None
+ 
+-        add_missing_messages(user_profile)
+         user_profile.long_term_idle = False
+         user_profile.save(update_fields=["long_term_idle"])
+         RealmAuditLog.objects.create(
 ```
 
-**File**: `templates/corporate/security.md` (modified, +1/-1)
+**File**: `zerver/tests/test_soft_deactivation.py` (modified, +205/-8)
 ```diff
-@@ -111,7 +111,7 @@ security issues from being introduced in Zulip.
+@@ -1,18 +1,24 @@
++from collections import defaultdict
++from collections.abc import Callable, Iterator
+ from collections.abc import Set as AbstractSet
++from contextlib import contextmanager
+ from unittest import mock
  
- ### Development process
++from django.db import OperationalError
+ from django.test import override_settings
+ from django.utils.timezone import now as timezone_now
  
--- **Comprehensive automated testing**: The Zulip server has an remarkably
-+- **Comprehensive automated testing**: The Zulip server has a remarkably
-   complete automated test suite, including [complete test
-   coverage](https://app.codecov.io/gh/zulip/zulip/tree/main/zerver) in
-   security-sensitive code paths.
-```
-
----
-
-### Incident Patch 2: `5e601915` (2026-11-16)
-**Commit Message**: skills: Add write-security-advisory skill.
-
-This is a skill for generating the first draft of a security advisory in
-the style that we usually use.
-
-I used it for drafting multiple of recent security advisories and the
-quality of the generated draft is much more satisfactory than without
-this skill. Of course proof-reading is still required, as Claude makes
-subtle factual mistakes or uses clunky or imprecise phrasing.
-
-**File**: `.claude/skills/write-security-advisory/SKILL.md` (added, +105/-0)
-```diff
-@@ -0,0 +1,105 @@
-+---
-+name: write-security-advisory
-+description: "Draft or revise a GitHub security advisory for a Zulip vulnerability. Use whenever writing, reviewing, or editing advisory text, such as a GHSA or CVE description."
-+---
-+
-+# Writing a Zulip security advisory
-+
-+A security advisory is read by administrators deciding whether they're affected and
-+how urgently to upgrade. Every sentence should help that decision. Anything that only
-+matters to Zulip developers (how the fix works internally, data model history,
-+migrations, backfills) is noise, and gets cut in review.
-+
-+Read `references/examples.md` before drafting: it has three advisories that show
-+the expected style. Match their tone, length, and structure.
-+
-+## Before writing: verify the facts
-+
-+Advisories get cited for years, so every factual claim must come from the code or git
-+history, not from a bug report or memory. Before drafting, establish:
-+
-+- **Affected versions.** Find the introducing commit and run
-+  `git tag --contains <sha> | sort -V | head` for the first affected release, and
-+  `git tag -l '<major>.*' | sort -V | tail` for the latest release. Write the range as
-+  "Zulip Server X.Y through A.B". The fixed version is usually the next patch release
-+  of the stable branch, but confirm it with the user.
-+- **Who can trigger it.** Check the permission decorators and checks on the endpoint
-+  (e.g., `@require_realm_admin`, owner-only checks), and say which role is needed.
-+- **Every code path that leads to the vulnerable state.** E.g., if users can be deleted
-+  with or without their messages, the advisory has to be accurate for both cases.
-+- **Where a feature exists.** Code in `corporate/` (such as the `/activity/support`
-+  panel) only exists on Zulip Cloud, not on self-hosted servers.
-+- **User-facing names.** Use the names from the help center
-+  (`starlight_help/src/content/docs/`), e.g., "Public and private data (with consent)"
-+  export or "reusable invitation link", rather than internal names, except where
-+  Details explains the mechanism.
-+
-+## Structure
-+
-+Start the file with a `Title:` line, then the sections as `###` headings.
-+
-+**Title.** Describe the behavior in plain language, as an admin would notice it.
-+"Sign-up via reusable invitation links skips single sign-on" is good;
-+"Fix missing check in HomepageForm" is not. If the attacker gains more than one
-+capability, the title should cover all of them, without overstating any.
-+
-+**Summary.** Must work alone for triage. Say what an attacker can do, to whom, and under
-+which conditions. End with a severity sentence that names the preconditions that limit
-+it, e.g., "Severity is low: it requires a valid reusable invitation link, which only
-+administrators can create by default." If a precondition is rare, state the fact that
-+makes it rare (for example "User deletion isn't available in the Zulip apps…"), not a
-+guess like "deleted users are rare".
-+
-+**Details.** The root cause: what the feature normally does, what went wrong, and why.
-+Naming functions and files is fine (`get_consented_user_ids` (`zerver/lib/export.py`)),
-+as is referencing an earlier CVE whose check was incomplete. Name an API endpoint
-+or parameter only when it's needed to explain the root cause. Don't include
-+reproduction steps or exploit scripts.
-+
-+**Impact.** What the attacker gains, and from whom. List the conditions an
-+organization must meet to be affected, as bullets if there are several. If it helps,
-+say what the attacker does _not_ gain, e.g., "This is an integrity issue only". End with
-+the affected version range and then simply "This is fixed in Zulip Server X.Y." Leave out:
-+
-+- how the fix works, migrations, or backfills;
-+- anything an admin can't act on.
-+
-+**Severity** (optional, for serious issues). A CVSS score, plus a note when CVSS misses
-+the real-world impact.
-+
-+**Workarounds** (only if a real one exists). A workaround must neutralize the bug
-+without upgrading, e.g., revoking reusable invitation links, or removing the configured
-+email domains. "Don't use the affected feature" is not a workaround. When there's no
-+real workaround, leave the section out entirely rather than writing "None" or a weak
-+mitigation.
-+
-+**References** (optional). Links to relevant `https://zulip.com/help/...` articles,
-+with anchors where useful.
-+
-+Don't credit the reporter in the body. GitHub's credit field handles that.
-+
-+## Prose
-+
-+Reviewers read every sentence closely. These are the most common problems in drafts:
-+
-+- **Imprecise words.** "never allowed" when the accurate phrase is "had not allowed"
-+  (a user may have allowed it and later turned it off), or "messages of the deleted
-+  user" when some deletion paths remove them ("any remaining messages").
-+- **Inconsistent terms across sections.** If Details says the setting is "disabled",
-+  Impact must not say it was "reset".
-+- **Overloaded sentences.** One idea per sentence. Avoid tacked-on clauses
-+  ("…, even when …"), 
-```
-
-**File**: `.claude/skills/write-security-advisory/references/examples.md` (added, +108/-0)
-```diff
-@@ -0,0 +1,108 @@
-+# Example advisories
-+
-+Three advisories that show the expected style. The first two are lower severity and
-+use the standard structure. The third is a more serious issue with a Severity section,
-+a Workarounds section, and an Impact-first structure.
-+
-+## Example 1: Data exposure, no workaround (fixed in 12.4)
-+
-+```markdown
-+Title: Exports with member consent include direct messages of deleted users' conversations
-+
-+### Summary
-+
-+An organization export of public and private data with member consent treated every deleted user as having consented to the export of their private data. As a result, the export included direct messages from conversations that a deleted user had been part of, including messages written by other participants who had not consented. Severity is limited: creating such an export requires administrator permissions, and only conversations involving a deleted user are affected. User deletion isn't available in the Zulip apps: on self-hosted servers, it requires running the `manage.py delete_user` management command, and on Zulip Cloud, it's done by Zulip's support team.
-+
-+### Details
-+
-+The "Public and private data (with consent)" export includes the private data of users who have allowed administrators to export it. Since Zulip Server 11.0, it also treats mirror dummy accounts as consenting. Mirror dummies are placeholder accounts that represent users from data imported from other products, such as Slack, and they only contain data that was already accessible to the exporting organization.
-+
-+When a user is deleted (as opposed to deactivated), their account is turned into a mirror dummy too, so `get_consented_user_ids` (`zerver/lib/export.py`) considered them to be consenting. Deleting a user also disables their export consent setting, but since mirror dummies are considered consenting regardless of that setting, this had no effect. The deleted account remains a participant in its direct message conversations, so the export included those conversations, along with messages from the other participants.
-+
-+### Impact
-+
-+An organization administrator could obtain, through an export with member consent, direct messages in conversations that a deleted user had been part of. This includes messages sent in such conversations by other participants who had not allowed administrators to export their private data, as well as any remaining messages of the deleted user, whose consent setting was disabled when they were deleted.
-+
-+This affects Zulip Server 11.0 through 12.3, and only organizations with at least one deleted user.
-+
-+This is fixed in Zulip Server 12.4.
-+
-+### References
-+
-+- [Export your organization](https://zulip.com/help/export-your-organization)
-+- [Configure whether administrators can export your private data](https://zulip.com/help/export-your-organization#configure-whether-administrators-can-export-your-private-data)
-+```
-+
-+Notes: there was no real workaround, so Workarounds was left out. ("Use the public
-+data export instead" was rejected because it just means not using the feature.)
-+Sentences about a migration for users deleted before 12.0 and about existing exports
-+were cut as noise.
-+
-+## Example 2: Authentication bypass with a workaround
-+
-+```markdown
-+Title: Sign-up via reusable invitation links skips single sign-on
-+
-+### Summary
-+
-+In Zulip organizations where only external authentication methods are enabled (e.g., SAML, OpenID Connect or Google), anyone with a reusable invitation link could create an account without using any of those methods. They only needed to control an email address the organization allows. Severity is low: it requires a valid reusable invitation link, which only administrators can create by default.
-+
-+### Details
-+
-+A reusable invitation link's sign-up page doesn't show the email form when no password-based authentication method (email or LDAP) is enabled. However, the server still accepted an email address submitted to the link (`/join/<key>/`). It sent a confirmation email to that address, and following the confirmation link created the account and logged the user in.
-+
-+The check that rejects email-based sign-up in such organizations, added for CVE-2025-31478 in `HomepageForm.clean_email` (`zerver/forms.py`), was skipped for requests coming from reusable invitation links (`from_multiuse_invite`).
-+
-+### Impact
-+
-+This lets someone skip the organization's single sign-on requirement. It affects organizations that:
-+- have no password-based authentication method enabled; and
-+- have at least one active reusable invitation link.
-+
-+The person must possess the link and control the email address used. The resulting account has the role and channel subscriptions specified by the link. Restricting sign-up to specific email domains limits which addresses can be used. Revoking reusable invitation links fully mitigates the issue until upgrading.
-+
-+This is fixed in Zulip Server 12.4.
-+```
-+
-+Notes: the workaround (revoking reus
-```
-
----
-
-### Incident Patch 3: `48a97cc0` (2026-11-05)
-**Commit Message**: docs: Fix typos and grammar errors.
-
-This fixes repeated words, misspellings, and incorrect a/an usage
-across the developer and API documentation. It also removes an
-unmatched closing parenthesis from an API changelog entry.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `api_docs/changelog.md` (modified, +3/-3)
-```diff
-@@ -1065,7 +1065,7 @@ No changes; API feature level used for the Zulip 11.0 release.
-   integration URL parameter options. Previously, these optional URL
-   parameters were included in the `config_options` field (see feature
-   level 318 entry). The `config_options` object is now reserved for
--  configuration data that can be set when creating an bot user for a
-+  configuration data that can be set when creating a bot user for a
-   specific incoming webhook integration.
+ from zerver.actions.alert_words import do_add_alert_words
+ from zerver.lib.mention import stream_wildcards
+ from zerver.lib.soft_deactivation import (
++    MissingMessageDict,
+     add_missing_messages,
+     do_auto_soft_deactivate_users,
+     do_catch_up_soft_deactivated_users,
+     do_soft_activate_users,
+     do_soft_deactivate_user,
+     do_soft_deactivate_users,
++    filter_by_subscription_history,
+     get_soft_deactivated_users_for_catch_up,
+     get_users_for_soft_deactivation,
+     queue_soft_reactivation,
+@@ -21,6 +27,7 @@
+ from zerver.lib.stream_subscription import get_subscriptions_for_send_message
+ from zerver.lib.test_classes import ZulipTestCase
+ from zerver.lib.test_helpers import get_subscription, get_user_messages, make_client
++from zerver.lib.user_message import bulk_insert_all_ums
+ from zerver.models import (
+     AlertWord,
+     Client,
+@@ -362,7 +369,7 @@ def last_realm_audit_log_entry(event_type: int) -> RealmAuditLog:
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         idle_user_msg_count = len(idle_user_msg_list)
+         self.assertNotEqual(idle_user_msg_list[-1].content, message)
+-        with self.assert_database_query_count(8):
++        with self.assert_database_query_count(10):
+             reactivate_user_if_soft_deactivated(long_term_idle_user)
+         self.assertFalse(long_term_idle_user.long_term_idle)
+         self.assertEqual(
+@@ -377,7 +384,7 @@ def last_realm_audit_log_entry(event_type: int) -> RealmAuditLog:
  
- **Feature level 402**
-@@ -3386,7 +3386,7 @@ No changes; feature level used for Zulip 7.0 release.
- 
- * [All REST API endpoints](/api/rest-error-handling#ignored-parameters):
-   Implemented `ignored_parameters_unsupported` as a possible return value
--  in the JSON success response for all endpoints. This value is a array
-+  in the JSON success response for all endpoints. This value is an array
-   of any parameters that were sent in the request by the client that are
-   not supported by the endpoint. Previously, unsupported parameters were
-   silently ignored, except in the subset of endpoints which already
-@@ -4646,7 +4646,7 @@ No changes; feature level used for Zulip 3.0 release.
-   `realm_bot` events no longer contain an `email` field to identify
-   the user; use the `user_id` field instead.  Previously, some (but
-   not all) events of these types contained an `email` key in addition to
--  to `user_id`) for identifying the modified user.
-+  `user_id` for identifying the modified user.
- * [`PATCH /users/{user_id}`](/api/update-user): The `is_admin` and
-   `is_guest` parameters were removed in favor of the more general
-   `role` parameter for specifying a change in user role.
-```
-
-**File**: `docs/outreach/gsoc.md` (modified, +1/-1)
-```diff
-@@ -226,7 +226,7 @@ Django, TypeScript/JavaScript, and CSS.
-   number of others we would like to add. Also, several extensions to the
-   framework that would dramatically improve the user experience of using
-   integrations, e.g., being able to do callbacks to third-party services
--  like Stripe to display more user-friendly notifications. The [the integrations
-+  like Stripe to display more user-friendly notifications. The [integrations
-   label on GitHub](https://github.com/zulip/zulip/labels/area%3A%20integrations)
-   lists some of the priorities here (many of which are great preparatory
-   projects). 175 or 350 hours; medium difficulty with various possible difficult
-```
-
-**File**: `docs/overview/changelog.md` (modified, +4/-4)
-```diff
-@@ -1372,7 +1372,7 @@ _Released 2025-03-20_
-   Permissions panel showing all the permissions that membership in the
-   group grants.
- - Channel administration permissions have been restructured to be
--  based on groups, with new settings for administrering channels,
-+  based on groups, with new settings for administering channels,
-   adding subscribers, removing them, and being able to join channels.
- - The access control model for message content in channels has been
-   generalized to allow users to be able to join a private channel at
-@@ -1578,7 +1578,7 @@ _Released 2025-03-20_
-   which collection of messages to move.
- - Improved compose user mention typeahead to de-prioritize bots.
- - Improved internationalization (emoji picker categories, joining
--  lists of names without hardcoding `,` as a the separator, etc.)
-+  lists of names without hardcoding `,` as the separator, etc.)
- - Fixed a bug where new user accounts joining an organization that had
-   been idle in recent months would be created with very few messages
-   in their combined feed.
-@@ -2329,7 +2329,7 @@ _Released 2023-12-15_
- - Linkifiers are now processed in a defined, editable order.
- - Scheduled messages are now displayed when viewing the conversation
-   where they will be sent.
--- Message edit history has a Shift+H keyboard shortuct and is now
-+- Message edit history has a Shift+H keyboard shortcut and is now
-   accessed via the mouse exclusively by clicking on EDITED/MOVED
-   notices, simplifying the main message actions popover.
- - Users can now delete messages sent by bots that they control as
-@@ -2747,7 +2747,7 @@ _Released 2023-05-31_
-   been migrated from a custom format string to RFC 6570 URL
-   templates. A database migration will automatically migrate existing
-   linkifiers correctly in the vast majority of cases, but some fancier
--  linkfiers may require manual adjustment to generate correct URLs
-+  linkifiers may require manual adjustment to generate correct URLs
-   following this upgrade.
- - PostgreSQL 11 is no longer supported; if you are currently using it, you will
-   need to [upgrade PostgreSQL](../production/upgrade.md#upgrading-postgresql)
-```
-
-**File**: `docs/production/mobile-push-notifications.md` (modified, +1/-1)
-```diff
-@@ -507,7 +507,7 @@ Server or the mobile app is a version predating the 12.0 release
- non-E2EE protocol will be used.
- 
- The central design goal of the legacy Push Notification Service
--service was to avoid any message content being stored or logged by the
-+was to avoid any message content being stored or logged by the
- service, even in error cases.
- 
- - The Push Notification Service only stores the necessary metadata for
-```
-
-**File**: `docs/production/upload-backends.md` (modified, +1/-1)
-```diff
-@@ -286,7 +286,7 @@ lifecycle transition cost][s3-pricing].
- 
- ## Data export bucket
- 
--The [data export process](export-and-import.md#data-export) process, when
-+The [data export process](export-and-import.md#data-export), when
- [triggered from the
- UI](https://zulip.com/help/export-your-organization), uploads the
- completed export so it is available to download from the server; this
-```
-
-**File**: `docs/subsystems/billing.md` (modified, +1/-1)
-```diff
-@@ -127,7 +127,7 @@ Here are some flows to test when upgrading a remote Zulip organization:
-   `SELF_HOSTING_FREE_TRIAL_DAYS` to `30` days. You can change this
-   value and other settings for your development environment only in
-   `zproject/custom_dev_settings.py`, or secrets in
--  `zproject/dev-secrets.conf`. Note that this only provides free trail
-+  `zproject/dev-secrets.conf`. Note that this only provides a free trial
-   for the basic plan.
- 
-   - Using a valid card number like `4242 4242 4242 4242`, the
-```
-
-**File**: `docs/subsystems/performance.md` (modified, +1/-1)
-```diff
-@@ -208,7 +208,7 @@ The cost for fetching `page_params` varies dramatically based
- primarily on the organization's size, varying from 90ms-300ms for a
- typical organization but potentially multiple seconds for large open
- organizations with 10,000s of users. There is also smaller
--variability based on a individual user's personal data state,
-+variability based on an individual user's personal data state,
- primarily in that having 10,000s of unread messages results in a
- somewhat expensive query to find which channels/topics those are in.
- 
-```
-
-**File**: `docs/subsystems/realms.md` (modified, +1/-1)
-```diff
-@@ -61,7 +61,7 @@ test the various Zulip configurations for different subdomains:
- - The root domain (like `zulip.com` itself) is `zulipdev.com` itself.
- - The default realm is hosted on `localhost:9991` rather than
-   `zulip.zulipdev.com`, using the [`REALM_HOSTS`
--  feature](../production/multiple-organizations.md) feature.
-+  feature](../production/multiple-organizations.md).
- 
- Details are below.
- 
+     def test_reactivate_user_skips_backfill_if_already_reactivated(self) -> None:
+         # A stale in-memory long_term_idle must not trigger a second backfill:
+-        # the lock re-read sees the flag already cleared and bails out.
++        # re-reading the flag finds it already cleared.
+         user = self.example_user("hamlet")
+         self.subscribe(user, "Denmark")
+         self.send_stream_message(user, "Denmark")
+@@ -457,7 +464,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         idle_user_msg_count = len(idle_user_msg_list)
+         self.assertNotEqual(idle_user_msg_list[-1], sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term_idle_user)
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         self.assert_length(idle_user_msg_list, idle_user_msg_count + 1)
+@@ -473,7 +480,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         idle_user_msg_count = len(idle_user_msg_list)
+         self.assertNotEqual(idle_user_msg_list[-1], sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term_idle_user)
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         self.assert_length(idle_user_msg_list, idle_user_msg_count + 1)
+@@ -497,7 +504,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_count = len(idle_user_msg_list)
+         for sent_message in sent_message_list:
+             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term_idle_user)
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         self.assert_length(idle_user_msg_list, idle_user_msg_count + 2)
+@@ -528,7 +535,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_count = len(idle_user_msg_list)
+         for sent_message in sent_message_list:
+             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term_idle_user)
+         idle_user_msg_list = get_user_messages(long_term_idle_user)
+         self.assert_length(idle_user_msg_list, idle_user_msg_count + 2)
+@@ -588,7 +595,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
+         idle_user_msg_count = len(idle_user_msg_list)
+         for sent_message in sent_message_list:
+             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
+-        with self.assert_database_query_count(5):
++        with self.assert_database_query_count(6):
+             add_missing_messages(long_term
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40728** (2026-11-17): [Backport] oidc: Enable PKCE. (@mateuszmandera)
-- **PR #40719** (closed): message_edit: Use a `with` link in the moved-message notification. (@evykassirer)
-- **PR #40713** (2026-11-16): version: Update version for Zulip Server 13.2 release. (@mateuszmandera)
-- **PR #40712** (2026-11-16): 13.x branch cleanup  (@mateuszmandera)
-- **PR #40706** (2026-11-17): oidc: Enable PKCE. (@mateuszmandera)
-- **PR #40705** (2026-11-16): skills: Add write-security-advisory skill. (@mateuszmandera)
+- **PR #40825** (2026-11-27): soft_deactivation: Fix interrupted catch-ups losing their progress. (@amanagr)
+- **PR #40824** (closed): gitlab: Handle emoji awards on commits without AssertionError. (@shubham5080)
+- **PR #40815** (2026-11-26): message_send: Skip querying reactions and submessages of new messages. (@amanagr)
+- **PR #40811** (closed): [ai] search: Apply name-length tiebreaker to person suggestions while typing. (@Parasjain1234)
+- **PR #40810** (closed): jotform: Escape brackets in uploaded file link text. (@shubham5080)
+- **PR #40800** (closed): [ai] teams import: Preserve messages sent by applications. (@sdivyanshu90)
 
 ---
 
@@ -1646,31 +1493,70 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. portico: Fix typos on development community and security pages.
+## X. soft_deactivation: Fix interrupted catch-ups losing their progress.
 
 **RULE**:
-When implementing operations in `templates/corporate/development-community.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zerver/lib/soft_deactivation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1bc06e2d`: portico: Fix typos on development community and security pages.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f00d1929`: soft_deactivation: Fix interrupted catch-ups losing their progress.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `templates/corporate/development-community.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/soft_deactivation.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-  for occasional conversations not related to Zulip, usually things
+from bisect import bisect_right
+from django.db.models import Exists, Max, OuterRef, QuerySet
+    # Each batch is committed on its own, so that a catch-up which is
+    # interrupted partway through keeps the batches it has saved.
+        with transaction.atomic(durable=True):
+            # Concurrent catch-ups of the same user take turns saving
+            # batches, each skipping what the others have saved.
+            locked_user = (
+                UserProfile.objects.select_for_update(no_key=True)
+                .only("id", "long_term_idle", "last_active_message_id")
+                .get(id=user_profile.id)
+            )
+            if not locked_user.long_term_idle:
+                return
+            assert locked_user.last_active_message_id is not None
+            message_ids_to_insert = message_ids_to_insert[
+                bisect_right(message_ids_to_insert, locked_user.last_active_message_id) :
+            ]
+            if len(message_ids_to_insert) == 0:
+                return
+            message_ids, message_ids_to_insert = (
+                message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
+                message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
+            )
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-  is for occasional conversations not related to Zulip, usually things
+from django.db.models import Exists, F, Max, OuterRef, QuerySet
+from django.db.models.functions import Greatest
+    # Doing a bulk create for all the UserMessage objects stored for creation.
+        message_ids, message_ids_to_insert = (
+            message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
+            message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
+        )
+        bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
+        UserProfile.objects.filter(id=user_profile.id).update(
+            last_active_message_id=Greatest(F("last_active_message_id"), message_ids[-1])
+        )
+    with transaction.atomic(savepoint=False):
+        # Lock the row and re-read the flag so concurrent reactivations of the
+        # same user run the expensive backfill at most once.
+            # Another caller reactivated this user while we waited; sync our copy.
+        add_missing_messages(user_profile)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1bc06e2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f00d1929` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

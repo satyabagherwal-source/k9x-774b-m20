@@ -14222,3 +14222,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xhtoken-spark-x2-6-4b-gguf` | `https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-11-28T23:47:54.147Z |
 | `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `b831ab1c` | Multi-dimensional audit evidence | 2026-11-28T23:47:56.991Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `a951c290` | Multi-dimensional audit evidence | 2026-11-28T23:48:09.729Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-11-29T00:00:38.342Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `2d436719` | Multi-dimensional audit evidence | 2026-11-29T00:00:47.616Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `4e3dc3ed` | Multi-dimensional audit evidence | 2026-11-29T00:00:48.197Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `c7752a3c` | Multi-dimensional audit evidence | 2026-11-29T00:00:55.297Z |
+| `learn-dom-d-f10f1a65` | `project://peerdb-io-peerdb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md` | 2026-11-29T00:01:32.987Z |
