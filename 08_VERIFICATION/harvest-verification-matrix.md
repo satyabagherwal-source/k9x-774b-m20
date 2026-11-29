@@ -14315,3 +14315,6 @@
 | `CYCLE-20261129-9WEO` | `2026-11-29T10:04:26.064Z` | `Viggle/Viggle-Remake` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md` | Yes (`54c99a8a...`) |
 | `CYCLE-20261129-70CE` | `2026-11-29T10:30:10.814Z` | `audio-cpp/audio.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md` | Yes (`12890782...`) |
 | `CYCLE-20261129-7257` | `2026-11-29T10:30:13.147Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11233` | Yes (`16c47668...`) |
+| `CYCLE-20261129-Y9SV` | `2026-11-29T10:51:22.783Z` | `jhspetersson/fselect` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md` | Yes (`b26e7122...`) |
+| `CYCLE-20261129-YK46` | `2026-11-29T10:51:36.150Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11234` | Yes (`3a09b6ad...`) |
+| `CYCLE-20261129-4OA7` | `2026-11-29T10:56:21.487Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`2d0c09c4...`) |

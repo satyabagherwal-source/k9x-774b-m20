@@ -14348,3 +14348,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-11-29T10:04:26.069Z |
 | `learn-huggingface-audio-cpp-audio-cpp-gguf` | `https://huggingface.co/audio-cpp/audio.cpp-gguf` | `hf-audio-c` | Multi-dimensional audit evidence | 2026-11-29T10:30:10.819Z |
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `734e8c32` | Multi-dimensional audit evidence | 2026-11-29T10:30:13.151Z |
+| `learn-github-jhspetersson-fselect` | `https://github.com/jhspetersson/fselect` | `b6241e09` | Multi-dimensional audit evidence | 2026-11-29T10:51:22.788Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `18408295` | Multi-dimensional audit evidence | 2026-11-29T10:51:36.155Z |
+| `learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf` | `https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-11-29T10:56:21.492Z |

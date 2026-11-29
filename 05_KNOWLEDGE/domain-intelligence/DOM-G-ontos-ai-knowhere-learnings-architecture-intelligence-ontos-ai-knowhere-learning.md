@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T20:31:58.236Z",
+  "timestamp": "2026-11-29T10:56:30.160Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ontos-ai-knowhere-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ontos-ai-knowhere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T20:31:58.236Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T10:56:30.160Z`  
 > **Learning ID**: `LEARN-EVO-ontos-ai-knowhere-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ontos-ai-knowhere-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `0cc7bd5b`  
+> **Source Version**: `18408295`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T20:31:52.420Z  
+> **Timestamp**: 2026-11-29T10:51:34.608Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T20:31:52.415Z  
+> **Harvest Timestamp**: 2026-11-29T10:51:34.601Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4131 stars
+- **Stars / Engagement**: 4168 stars
 
 ---
 
@@ -1030,229 +1030,626 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b128da2` (2026-11-26)
-**Commit Message**: fix: keep maintenance dispatch on the gevent hub and delay turnover
+### Incident Patch 1: `5aadf07b` (2026-11-28)
+**Commit Message**: Merge pull request #592 from Ontos-AI/fix/wangbinqi/isolate-markdown-heading-filtering
 
-Staging showed two problems with the commit-time dispatch:
+Keep Markdown heading filtering from blocking Worker heartbeats
 
-- On the gevent worker, sending from a native background thread used the
-  shared Redis client and Celery producer pool from the wrong hub
-  ("Cannot switch to a different thread"), so dispatches failed. Send
-  inline under gevent; the API keeps its background pool.
-- Requesting turnover right after an index opened closed that index while
-  its first bulk write was running ("Lexical bulk did not acknowledge every
-  unit"). Delay the turnover task by five minutes, past the indexing
-  deadline.
-
-Dispatch warnings now include the error message.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/shared-python/shared/services/retrieval/lexical/maintenance_signals.py` (modified, +22/-9)
+**File**: `apps/worker/app/services/document_parser/formats/markdown/parser.py` (modified, +16/-18)
 ```diff
-@@ -24,6 +24,7 @@
- from dataclasses import dataclass
- from typing import Final
+@@ -4,6 +4,8 @@
+ import re
+ import shutil
  
-+from gevent.monkey import is_module_patched
- from loguru import logger
- from sqlalchemy import event
- from sqlalchemy.orm import Session, attributes
-@@ -45,6 +46,10 @@
- _FIRST_ATTEMPT_DELAY_SECONDS: Final[float] = 5
- # Index opens can be frequent; one turnover check per window is enough below the hard limit.
- _TURNOVER_REQUEST_WINDOW_SECONDS: Final[int] = 300
-+# Turnover may close the least-recently-used index. Running it right after an open can
-+# close the index that is still receiving its first bulk write, so it waits past the
-+# indexing deadline instead.
-+_TURNOVER_DELAY_SECONDS: Final[float] = 300
- _PENDING_WORK_KEY: Final[str] = "lexical_maintenance_pending_work"
- # Sends are short; a full pool drops work to the sweep instead of queueing in memory.
- _DISPATCH_WORKERS: Final[int] = 4
-@@ -137,8 +142,8 @@ def dispatch(cls, taskName: str, identity: str, *, countdown: float = _FIRST_ATT
-                  hop: int = 0) -> bool:
-         """Queue one maintenance task send; ``hop`` counts reschedules so a task cannot loop forever.
++import pandas as pd
++
+ from app.services.document_parser.support.identifiers import gen_str_codes, get_str_time
+ from app.services.document_parser.formats.markdown.deferred_summary import (
+     MarkdownDeferredSummaryInput,
+@@ -78,7 +80,9 @@ def is_skip(line):
+     return f"{prev_text} {next_text}".strip()
  
--        The send runs on a background thread, because publishing to an unreachable
--        broker blocks for many seconds. False means the work waits for the sweep.
-+        Outside gevent the send runs on a background thread, because publishing to an
-+        unreachable broker blocks for many seconds. False means the work waits for the sweep.
-         """
-         arguments: list[object] = [identity] if hop == 0 else [identity, hop]
  
-@@ -147,18 +152,25 @@ def send() -> None:
-                 from shared.core.celery_app import get_celery_app
-                 get_celery_app().send_task(taskName, args=arguments, countdown=countdown, retry=False)
-             except Exception as error:
--                logger.warning("Lexical maintenance dispatch deferred to the hourly sweep: task={} identity={} error_type={}",
--                    taskName, identity, type(error).__name__)
-+                logger.warning("Lexical maintenance dispatch deferred to the hourly sweep: task={} identity={} error_type={} error={}",
-+                    taskName, identity, type(error).__name__, str(error)[:200])
+-def heading_md_relocate(md_lines, heading_preds):
++def heading_md_relocate(
++    md_lines: list[str], heading_preds: pd.DataFrame
++) -> list[str]:
+     """Relocate markdown headings based on predicted levels (sxjg simplified logic)
  
-         return cls._submit(send, description=taskName)
+     When ``_apply_merge_signals`` has merged continuation rows (level='<')
+@@ -87,26 +91,20 @@ def heading_md_relocate(md_lines, heading_preds):
+     For positive-level headings, we use the DataFrame's ``heading`` to ensure the merged text is emitted.
+     """
  
-     @classmethod
-     def requestTurnover(cls) -> bool:
--        """Ask for one idle-index turnover after an index opens, without blocking admission."""
-+        """Ask for one delayed idle-index turnover after an index opens, without blocking admission."""
-         return cls._submit(cls._sendTurnoverRequest, description=TURNOVER_TASK)
+-    def remove_hash(txt):
+-        return re.sub(r"^\s*(#+)\s*", "", txt)
++    predictions_by_line: dict[int, tuple[int, object]] = {}
++    for line_id, level, heading in heading_preds[["id", "level", "heading"]].itertuples(
++        index=False, name=None
++    ):
++        predictions_by_line.setdefault(line_id, (level, heading))
  
-     @classmethod
-     def _submit(cls, operation: Callable[[], None], *, description: str) -> bool:
-+        if is_module_patched("threading"):
-+            # Under gevent, Celery's producer pool and the shared Redis client belong to
-+            # the hub that created them; a native background thread cannot use them
-+            # ("Cannot switch to a different thread"). Sending inline only blocks the
-+            # current greenlet.
-+            operation()
-+            return True
-         try:
-             if cls._dispatchPool is None:
-                 cls._dispatchPool = BackgroundWorkPool(name="lexical-maintenance-dispatch",
-@@ -167,8 +179,8 @@ def _submit(cls, operation: Callable[[], None], *, description: str) -> bool:
-                 return True
-             logger.warning("Lexical maintenance dispatch pool is saturated; the hourly sweep owns it: task={}", description)
-         except Exception as error:
--            logger.warning("Lexical maintenance dispatch deferred to the hourly sweep: task={} error_type={}",
--                description, type(error).__name__)
-+            logger.warning("Lexical maintenance dispatch deferred to the hourly sweep: task={} error_type={} error={}",
-+                description, type(error).__name__, str(error)[:200])
-         return False
+     for lid, line_txt in enumerate(md_lines):
+-        pred_level_df = heading_preds[heading_preds["id"] == lid]
+-
+-        if pred_level_df.empty:  # if the line does not enter predicting
+-            line_txt = remove_hash(line_txt)
++        prediction: tuple[int, object] | None = predictions_by_line.get(lid)
++        if prediction is None or prediction[0] < 0:
++            line_txt = re.sub(r"^\s*(#+)\s*", "", line_txt)
+         else:
+-            pred_level = pred_level_df["level"].iloc[0]
+-            if pred_level < 0:
+-                line_txt = remove_hash(line_txt)
+-            else:
+-                # Use the DataFrame heading text which may have been updated
+-                # by _apply_merge_signals (continuation rows appended).
+-                heading_text = str(pred_level_df["heading"].iloc[0]).strip()
+-                if not heading_text:
+-                    # Fallback: strip original line's '#' prefix
+-                    heading_text = line_txt.lstrip("#").lstrip()
+-                line_txt = f"{'#' * int(pred_level)} {heading_text}"
++            level, heading = prediction
++            heading_text: str = str(heading).strip() or line_txt.lstrip("#").lstrip()
++            line_txt = f"{'#' * int(level)} {heading_text}"
+         # update lines
+         md_lines[lid] = line_txt.strip()
  
-     @staticmethod
-@@ -179,6 +191,7 @@ def _sendTurnoverRequest() -> None:
-                 if not acquired:
-                     return
-                 from shared.core.celery_app import get_celery_app
--                get_celery_app().send_task(TURNOVER_TASK, retry=False)
-+                get_celery_app().send_task(TURNOVER_TASK, countdown=_TURNOVER_DELAY_SECONDS, retry=False)
-         except Exception as error:
--            logger.warning("Lexical turnover request deferred to the hourly sweep: error_type={}", type(error).__name__)
-+            logger.warning("Lexical turnover request deferred to the hourly sweep: error_type={} error={}",
-+                type(error).__name__, str(error)[:200])
 ```
 
-**File**: `packages/shared-python/shared/tests/test_lazy_lexical_maintenance.py` (modified, +21/-3)
+**File**: `apps/worker/app/services/document_parser/structure/heading_candidates.py` (modified, +25/-11)
 ```diff
-@@ -57,13 +57,14 @@ def windowLock(name: str, period_seconds: int, buffer_seconds: int = 0) -> Itera
-         held.add(name)
-         yield acquired
- 
--    sent: list[str] = []
-+    sent: list[tuple[str, object]] = []
-     monkeypatch.setattr(maintenance_signals, "periodic_task_lock", windowLock)
--    monkeypatch.setattr(celery_app, "send_task", lambda name, **options: sent.append(name))
-+    monkeypatch.setattr(celery_app, "send_task", lambda name, **options: sent.append((name, options.get("countdown"))))
-     monkeypatch.setattr(LexicalMaintenanceSignals, "_dispatchPool", _InlinePool())
-     assert LexicalMaintenanceSignals.requestTurnover()
-     assert LexicalMaintenanceSignals.requestTurnover()
--    assert sent == [TURNOVER_TASK]
-+    # Delayed past the indexing deadline so it cannot close an index mid-write.
-+    assert sent == [(TURNOVER_TASK, 300)]
+@@ -252,6 +252,12 @@ def postprocess_headings(df: pd.DataFrame, task: str, max_depth: int = -1) -> pd
+     return df
  
  
- def test_turnover_request_never_raises_into_index_admission(monkeypatch: pytest.MonkeyPatch) -> None:
-@@ -85,3 +86,20 @@ def test_saturated_dispatch_leaves_work_for_the_sweep(monkeypatch: pytest.Monkey
-     monkeypatch.setattr(LexicalMaintenanceSignals, "_dispatchPool",
-         SimpleNamespace(trySubmit=lambda operation: False, close=lambda: None))
-     assert not LexicalMaintenanceSignals.dispatch("task", "identity")
++def estimate_heading_rule_levels(predictions: pd.DataFrame) -> pd.DataFrame:
++    predictions = _judge_negative_headings(predictions)
++    predictions["level"] = predictions["level"].replace(-2, 1)
++    return predictions
 +
 +
-+def test_gevent_dispatch_sends_inline_without_a_native_thread(monkeypatch: pytest.MonkeyPatch) -> None:
-+    from shared.core.celery_app import celery_app
-+    from shared.services.retrieval.lexical import maintenance_signals
-+    from shared.services.retrieval.lexical.maintenance_signals import LexicalMaintenanceSignals
+ def _is_non_heading_markdown_line(line: str) -> bool:
+     return (
+         ("<!--" in line and "-->" in line)
+@@ -330,19 +336,27 @@ def _is_bold_docx_paragraph(paragraph: Any):
+ 
+ 
+ def _judge_negative_headings(df: pd.DataFrame) -> pd.DataFrame:
+-    for index, row in df.iterrows():
+-        neg_code = remove_by_conditions(row["heading"], include_punc=True)
+-        if any(value > 0 for value in neg_code):
+-            current_code = str(df.loc[index, "reason"])
++    demote: list[bool] = []
++    reasons: list[str] = []
++    for heading, reason in df[["heading", "reason"]].itertuples(index=False, name=None):
++        neg_code: list[int] = remove_by_conditions(heading, include_punc=True)
++        should_demote: bool = any(neg_code)
++        demote.append(should_demote)
++        if not should_demote:
++            continue
+ 
+-            neg_match = re.search(r"(.*NEG\s*)\[[^\]]*\](.*)", current_code)
+-            if neg_match:
+-                updated_code = f"{neg_match.group(1)}{neg_code}{neg_match.group(2)}"
+-            else:
+-                updated_code = f"{current_code} NEG {neg_code}"
++        current_code: str = str(reason)
++        neg_match: re.Match[str] | None = re.search(r"(.*NEG\s*)\[[^\]]*\](.*)", current_code)
++        updated_code: str = (
++            f"{neg_match.group(1)}{neg_code}{neg_match.group(2)}"
++            if neg_match
++            else f"{current_code} NEG {neg_code}"
++        )
++        reasons.append(updated_code)
+ 
+-            df.loc[index, "level"] = -1
+-            df.loc[index, "reason"] = updated_code
++    if reasons:
++        df.loc[demote, "level"] = -1
++        df.loc[demote, "reason"] = reasons
+     return df
+ 
+ 
+```
+
+**File**: `apps/worker/app/services/document_parser/structure/layout_parser.py` (modified, +41/-38)
+```diff
+@@ -4,8 +4,8 @@
+ import gevent
+ import pandas as pd
+ from app.services.document_parser.structure.heading_candidates import (
++    estimate_heading_rule_levels,
+     filter_document_headings,
+-    filter_markdown_headings,
+     postprocess_headings,
+ )
+ from app.services.document_parser.structure.heading_llm_executor import (
+@@ -20,6 +20,9 @@
+ from app.services.document_parser.structure.heading_tree import (
+     tree_to_dataframe as heading_tree_to_dataframe,
+ )
++from app.services.document_parser.structure.markdown_heading_preparation import (
++    prepare_markdown_headings,
++)
+ from app.services.document_parser.support.stage_profiler import stage_timer
+ from app.services.document_parser.tables.table_text_parser import df2md
+ from gevent.pool import Pool as GeventPool
+@@ -341,6 +344,9 @@ def _apply_merge_signals(df: pd.DataFrame) -> pd.DataFrame:
+     Rows that carry ``"<"`` but have no preceding valid heading (e.g. the very
+     first row) are simply demoted to -1 without merging.
+     """
++    if not df["level"].eq("<").any():
++        return df
 +
-+    def refuseNativeThread(operation: object) -> bool:
-+        raise AssertionError("gevent workers must not send from a native thread")
+     merge_count = 0
+     last_valid_idx: int | None = None  # positional index of last positive-level row
+ 
+@@ -447,44 +453,44 @@ def pred_titles(
+         f"Start to predict title hierarchy: doc_type={doc_type}, smart_parse={smart_parse}, candidate titles={len(infos)}"
+     )
+ 
+-    if doc_type == "md":
+-        raw_preds = filter_markdown_headings(infos)
+-    elif doc_type == "docx":
+-        raw_preds = filter_document_headings(infos, enable_regex=enable_regx)
+-    else:
+-        raw_preds = pd.DataFrame(columns=["id", "heading", "level", "reason"])
+-
+     # ── Exclude pre-TOC lines from heading prediction ──
+     # When TOC is detected, lines/blocks before the first TOC area are typically
+     # cover/metadata (company name, version, classification marks), not real
+     # headings.  Remove them before LLM judging to avoid misjudgment, then
+     # splice back with level=-1 after all processing is done.
+-    pre_toc_rows = None
+-    first_toc_start = None
++    pre_toc_rows: pd.DataFrame | None = None
+     if doc_type == "md":
+         first_toc_start = _resolve_first_toc_boundary(toc_hierarchies=toc_hierarchies)
++        with stage_timer("heading.prepare_markdown_candidates", line_count=len(infos)):
++            raw_preds, pre_toc_rows = prepare_markdown_headings(infos, first_toc_start)
++        if pre_toc_rows is not None:
++            logger.info(
++                f"📌 Excluded {len(pre_toc_rows)} pre-TOC lines "
++                f"(id < {first_toc_start}) from heading prediction"
++            )
+     elif doc_type == "docx":
++        raw_preds = filter_document_headings(infos, enable_regex=enable_regx)
+         first_toc_start = _resolve_first_toc_boundary(
+             toc_hierarchies=toc_hierarchies,
+             first_toc_ele_num=first_toc_ele_num,
+         )
+-
+-    if first_toc_start is not None and first_toc_start > 0:
+-        pre_toc_mask = raw_preds["id"] < first_toc_start
+-        if pre_toc_mask.any():
+-            pre_toc_rows = raw_preds[pre_toc_mask].copy()
+-            pre_toc_rows["level"] = -1
+-            raw_preds = raw_preds[~pre_toc_mask].reset_index(drop=True)
+-            if doc_type == "docx":
++        if first_toc_start is not None and first_toc_start > 0:
++            pre_toc_mask: pd.Series = raw_preds["id"] < first_toc_start
++            if pre_toc_mask.any():
++                pre_toc_rows = raw_preds[pre_toc_mask].copy()
++                pre_toc_rows["level"] = -1
++                raw_preds = raw_preds[~pre_toc_mask].reset_index(drop=True)
+                 logger.info(
+                     f"📌 Excluded {len(pre_toc_rows)} pre-TOC blocks "
+                     f"(id < {first_toc_start}) from heading prediction"
+                 )
+-            else:
+-                logger.info(
+-                    f"📌 Excluded {len(pre_toc_rows)} pre-TOC lines "
+-                    f"(id < {first_toc_start}) from heading prediction"
+-                )
++    else:
++        raw_preds = pd.DataFrame(columns=["id", "heading", "level", "reason"])
 +
-+    sent: list[tuple[str, object]] = []
-+    monkeypatch.setattr(maintenance_signals, "is_module_patched", lambda name: True)
-+    monkeypatch.setattr(LexicalMaintenanceSignals, "_dispatchPool",
-+        SimpleNamespace(trySubmit=refuseNativeThread, close=lambda: None))
-+    monkeypatch.setattr(celery_app, "send_task", lambda name, **options: sent.append((name, options.get("args"))))
-+    assert LexicalMaintenanceSignals.dispatch("task", "identity", hop=1)
-+    assert sent == [("task", ["identity", 1])]
++    def apply_heading_rules(predictions: pd.DataFrame) -> pd.DataFrame:
++        if doc_type == "md":
++            return predictions
++        return est_hierarchies_naive(predictions)
+ 
+     # 2. Zone-based prediction for native Markdown/DOCX coordinates only.
+     if _supports_multi_toc_zones(
+@@ -523,16 +529,14 @@ def _process_single_zone(zone_idx, zone_start, zone_end, zone_toc):
+             )
+ 
+             # Independent naive + LLM prediction for this zone
+-            zone_heading = est_hierarchies_naive(
+-                zone_preds, smart_parse, output_dir=output_dir
+-            )
+             zone_heading = est_hierarchies_llm(
+-                zone_heading,
++                apply_heading_rules(zone_preds),
+                 prompt_limt,
+                 toc_hierarchies=[zone_toc],  # Single TOC for this zone
+                 model_name=model_name,
+                 output_dir=output_dir,
+     
+```
+
+**File**: `apps/worker/app/services/document_parser/structure/markdown_heading_preparation.py` (added, +98/-0)
+```diff
+@@ -0,0 +1,98 @@
++"""Run Markdown heading rules without blocking the Worker greenlets."""
++
++from __future__ import annotations
++
++import os
++import pickle
++import sys
++from contextlib import suppress
++from typing import TYPE_CHECKING, cast
++
++from gevent import subprocess
++from gevent.lock import BoundedSemaphore
++
++from shared.core.config import settings
++from shared.core.exceptions.domain_exceptions import (
++    TimeoutException,
++    WorkerHandlingException,
++)
++
++if TYPE_CHECKING:
++    import pandas as pd
++
++
++_HEADING_PROCESS_SLOT: BoundedSemaphore = BoundedSemaphore(1)
++
++
++def prepare_markdown_headings(
++    lines: list[str], first_toc_start: int | None
++) -> tuple[pd.DataFrame, pd.DataFrame | None]:
++    """Return rule-filtered candidates and the original rows before the TOC."""
++    timeout_seconds: int = settings.TASK_TIME_LIMIT_SECONDS
++    environment: dict[str, str] = os.environ.copy()
++    # Local callers can register the Worker package through sys.path.
++    environment["PYTHONPATH"] = os.pathsep.join(sys.path)
++    with _HEADING_PROCESS_SLOT:
++        payload: bytes = pickle.dumps(
++            (lines, first_toc_start), protocol=pickle.HIGHEST_PROTOCOL
++        )
++        with subprocess.Popen(
++            [sys.executable, "-m", __name__],
++            stdin=subprocess.PIPE,
++            stdout=subprocess.PIPE,
++            env=environment,
++        ) as process:
++            try:
++                output, _ = process.communicate(payload, timeout=timeout_seconds)
++            except BaseException as error:
++                if process.poll() is None:
++                    # The child can exit between poll() and kill().
++                    with suppress(ProcessLookupError):
++                        process.kill()
++                # Let gevent's pipe readers finish before Popen closes the streams.
++                process.communicate()
++                if isinstance(error, subprocess.TimeoutExpired):
++                    raise TimeoutException(
++                        internal_message=f"Markdown heading preparation exceeded {timeout_seconds}s",
++                        retry_after=settings.DOCUMENT_INGESTION_TASK_RETRY_COUNTDOWN,
++                    ) from error
++                raise
++            if process.returncode != 0:
++                raise WorkerHandlingException(
++                    internal_message=f"Markdown heading preparation exited with code {process.returncode}"
++                )
++        result: tuple[pd.DataFrame, pd.DataFrame | None] = pickle.loads(output)
++    return result
++
++
++def _run_child() -> None:
++    from app.core.runtime_limits import apply_native_thread_caps
++
++    apply_native_thread_caps()
++
++    from app.services.document_parser.structure.heading_candidates import (
++        estimate_heading_rule_levels,
++        filter_markdown_headings,
++    )
++
++    lines, first_toc_start = pickle.load(sys.stdin.buffer)
++    predictions: pd.DataFrame = filter_markdown_headings(lines)
++    pre_toc_rows: pd.DataFrame | None = None
++    if first_toc_start is not None and first_toc_start > 0:
++        pre_toc_mask: pd.Series = predictions["id"] < first_toc_start
++        if pre_toc_mask.any():
++            pre_toc_rows = cast("pd.DataFrame", predictions[pre_toc_mask].copy())
++            pre_toc_rows["level"] = -1
++            predictions = cast(
++                "pd.DataFrame", predictions[~pre_toc_mask].reset_index(drop=True)
++            )
++
++    result: tuple[pd.DataFrame, pd.DataFrame | None] = (
++        estimate_heading_rule_levels(predictions),
++        pre_toc_rows,
++    )
++    pickle.dump(result, sys.stdout.buffer, protocol=pickle.HIGHEST_PROTOCOL)
++
++
++if __name__ == "__main__":
++    _run_child()
+```
+
+**File**: `apps/worker/tests/unit/test_markdown_heading_isolation.py` (added, +115/-0)
+```diff
+@@ -0,0 +1,115 @@
++from __future__ import annotations
++
++import sys
++from pathlib import Path
++from types import SimpleNamespace
++
++import gevent
++import pandas as pd
++import pytest
++
++from app.services.document_parser.structure import layout_parser, markdown_heading_preparation
++from app.services.document_parser.structure.heading_candidates import filter_markdown_headings
++from app.services.document_parser.structure.heading_hierarchy import (
++    HeadingHierarchyInput,
++    predict_heading_hierarchy,
++)
++from shared.core.exceptions.domain_exceptions import TimeoutException
++
++
++def test_markdown_heading_prediction_yields_to_the_worker_loop(
++    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
++) -> None:
++    monkeypatch.chdir(tmp_path)
++    monkeypatch.delenv("PYTHONPATH", raising=False)
++    heartbeat: gevent.Greenlet = gevent.spawn(lambda: None)
++    try:
++        predictions: pd.DataFrame = predict_heading_hierarchy(
++            HeadingHierarchyInput(infos=["# Heading", "Body text"], doc_type="md")
++        )
++
++        assert heartbeat.ready()
++        assert predictions["level"].tolist() == [1, -1]
++    finally:
++        heartbeat.kill()
++
++
++def test_markdown_heading_prediction_keeps_pre_toc_reasons() -> None:
++    lines: list[str] = ["# Cover.", "Front matter", "# Heading", "# A sentence."]
++    initial_predictions: pd.DataFrame = filter_markdown_headings(lines)
++
++    predictions: pd.DataFrame = predict_heading_hierarchy(
++        HeadingHierarchyInput(
++            infos=lines,
++            doc_type="md",
++            toc_hierarchies=[{"toc_range": [2, 2]}],
++        )
++    )
++
++    assert predictions["id"].tolist() == [0, 1, 2, 3]
++    assert predictions["level"].tolist() == [-1, -1, 1, -1]
++    assert (
++        predictions["reason"].iloc[:2].tolist()
++        == initial_predictions["reason"].iloc[:2].tolist()
++    )
++    assert predictions["reason"].iloc[3] != initial_predictions["reason"].iloc[3]
++
++
++def test_markdown_heading_model_error_reuses_prepared_rules(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    def fail_model(*args: object, **kwargs: object) -> list[dict[str, int]]:
++        raise RuntimeError("Model unavailable")
++
++    def reject_repeated_rules(*args: object, **kwargs: object) -> pd.DataFrame:
++        pytest.fail("Markdown heading rules already ran in the subprocess")
++
++    monkeypatch.setattr(layout_parser, "hiearchy_llm", fail_model)
++    monkeypatch.setattr(layout_parser, "est_hierarchies_naive", reject_repeated_rules)
++
++    predictions: pd.DataFrame = predict_heading_hierarchy(
++        HeadingHierarchyInput(
++            infos=["# Heading", "# A sentence."], doc_type="md", smart_parse=True
++        )
++    )
++
++    assert predictions["level"].tolist() == [1, -1]
++
++
++def test_markdown_heading_relocation_uses_first_prediction_for_each_line() -> None:
++    from app.services.document_parser.formats.markdown.parser import heading_md_relocate
++
++    lines: list[str] = ["# First", "# Keep the original text", "# Body", " "]
++    predictions: pd.DataFrame = pd.DataFrame(
++        [(0, 2, "First continued"), (0, 3, "Duplicate"), (1, 1, "")],
++        columns=["id", "level", "heading"],
++    )
++
++    assert heading_md_relocate(lines, predictions) == [
++        "## First continued",
++        "# Keep the original text",
++        "Body",
++    ]
++
++
++def test_markdown_heading_timeout_reaps_the_child(monkeypatch: pytest.MonkeyPatch) -> None:
++    subprocess = markdown_heading_preparation.subprocess
++    start_process = subprocess.Popen
++    children: list[subprocess.Popen] = []
++
++    def start_sleeping_child(command: list[str], **kwargs: object) -> subprocess.Popen:
++        process = start_process([sys.executable, "-c", "import time; time.sleep(60)"], **kwargs)
++        children.append(process)
++        return process
++
++    monkeypatch.setattr(subprocess, "Popen", start_sleeping_child)
++    monkeypatch.setattr(
++        markdown_heading_preparation,
++        "settings",
++        SimpleNamespace(TASK_TIME_LIMIT_SECONDS=0.1, DOCUMENT_INGESTION_TASK_RETRY_COUNTDOWN=120),
++    )
++
++    with pytest.raises(TimeoutException):
++        markdown_heading_preparation.prepare_markdown_headings(["# Heading"], None)
++
++    assert len(children) == 1 and children[0].poll() is not None
 ```
 
 ---
 
-### Incident Patch 2: `4c8175ef` (2026-11-26)
-**Commit Message**: Potential fix for pull request finding 'CodeQL / Empty except'
+### Incident Patch 2: `59686cbb` (2026-11-29)
+**Commit Message**: Merge pull request #595 from Ontos-AI/fix/wangbinqi/preserve-toc-rehome-anchor
 
-Co-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>
+Preserve anchors when TOC rehome paths collide
 
-**File**: `packages/shared-python/shared/core/statement_deadline.py` (modified, +2/-2)
+**File**: `apps/worker/app/services/document_agent/structure/toc_rehome.py` (modified, +13/-1)
 ```diff
-@@ -102,8 +102,8 @@ def _report(cls, connection: Any, elapsedSeconds: float, *, isCancel: bool) -> N
-         backendPid: int | None = None
-         try:
-             backendPid = connection.info.backend_pid
--        except Exception:
--            pass
-+        except Exception as error:
-+            logger.debug("Unable to read PostgreSQL backend PID: {}", error)
-         logger.warning(
-             "Worker database statement {}: elapsed_s={:.1f} warning_s={} timeout_s={} backend_pid={} statement={}",
-             "cancelled at its deadline" if isCancel else "is slow",
+@@ -323,14 +323,26 @@ def _apply_plans(
+                 f"{_LOG_PREFIX} dest parent missing path={dest_parent!r}"
+             )
+ 
++        new_path: tuple[str, ...] = (*dest_parent, source_path[-1])
++        # A reused path makes both leaves share one match during range resolution.
++        if new_path != source_path and (
++            new_path in overrides or node_at_path(working, new_path) is not None
++        ):
++            logger.info(
++                "{} skip occupied destination page={} segment={}",
++                _LOG_PREFIX,
++                plan.physical_page,
++                plan.segment_index,
++            )
++            continue
++
+         working, detached = _detach_node(working, source_path)
+         if detached is None:
+             raise ValueError(
+                 f"{_LOG_PREFIX} detach miss source_path={source_path!r}"
+             )
+         target_level = len(dest_parent) + 1
+         detached = rebase_levels(detached, target_level - detached.level)
+-        new_path = (*dest_parent, detached.title)
+         working = _insert_under_parent(
+             nodes=working,
+             parent_path=dest_parent,
+```
+
+**File**: `apps/worker/tests/contract/test_toc_rehome_contract.py` (modified, +39/-0)
+```diff
+@@ -76,6 +76,45 @@ def test_no_prev_leaf_by_page_is_noop_for_that_backjump() -> None:
+     assert result.events == []
+ 
+ 
++def test_rehome_keeps_the_page_anchor_when_destination_path_is_occupied() -> None:
++    nodes: list[TitleNode] = [
++        TitleNode(
++            title="First section",
++            level=1,
++            children=[
++                TitleNode(title="Overview", level=2, printed_page=6),
++                TitleNode(title="Details", level=2, printed_page=7),
++            ],
++        ),
++        TitleNode(
++            title="Second section",
++            level=1,
++            children=[TitleNode(title="Overview", level=2, printed_page=14)],
++        ),
++    ]
++    anchor_path: tuple[str, ...] = ("First section", "Overview")
++    source_path: tuple[str, ...] = ("Second section", "Overview")
++    overrides: dict[tuple[str, ...], TitleMatch] = _overrides(
++        {anchor_path: 9, ("First section", "Details"): 10, source_path: 9}
++    )
++
++    rehomed = rehome_forest(nodes, overrides)
++    ranges = resolve_hierarchy_page_ranges(
++        rehomed.nodes,
++        page_count=125,
++        match_overrides=rehomed.match_overrides,
++    )
++
++    assert [item.path_titles for item in ranges] == [
++        anchor_path,
++        ("First section", "Details"),
++        source_path,
++    ]
++    assert ranges[0].start_page <= 9 <= ranges[0].end_page
++    assert ranges[0].match == overrides[anchor_path]
++    assert rehomed.match_overrides[source_path] == overrides[source_path]
++
++
+ def test_equal_page_backjump_inserts_after_front_same_page_leaves() -> None:
+     """Rehome @116 with one or more front @116 leaves → after that same-page group."""
+     nodes = [
 ```
 
 ---
 
-### Incident Patch 3: `aab5b96e` (2026-11-26)
-**Commit Message**: fix: let StatementDeadline.uninstall remove its wait callback
+### Incident Patch 3: `dc246d13` (2026-11-29)
+**Commit Message**: Merge pull request #594 from Ontos-AI/fix/wangbinqi/production-indexing-input-limit
 
-Each access to cls.wait creates a new bound method, so the identity check never
-matched and the callback stayed installed. In CI the deadline test's 0.5 s bound
-then cancelled slower statements in later tests. Compare by equality and assert
-that uninstall restores blocking mode.
+Raise production indexing input limit to 1,048,576 characters
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/api/tests/contract/test_statement_deadline_contract.py` (modified, +15/-0)
+**File**: `deploy/ecs/render_task_definitions.py` (modified, +5/-3)
 ```diff
-@@ -116,3 +116,18 @@ def run(label: str, sql: str) -> None:
-         gevent.spawn(run, "fast", "select pg_sleep(0.1)")])
-     assert outcomes == {"slow": "cancelled", "fast": "finished"}
-     assert time.monotonic() - started < 2
-+
-+
-+def test_uninstall_restores_blocking_mode_for_later_code(greenDatabase: tuple[Connect, str, list[str]]) -> None:
-+    from psycopg2.extensions import get_wait_callback
-+
-+    connect, _, messages = greenDatabase
-+    StatementDeadline.install(warningSeconds=0.1, timeoutSeconds=0.2)
-+    StatementDeadline.uninstall()
-+    assert get_wait_callback() is None
-+    connection = connect()
-+    cursor = connection.cursor()
-+    cursor.execute("select 7 from pg_sleep(0.4)")
-+    assert cursor.fetchone() == (7,)
-+    connection.close()
-+    assert messages == []
+@@ -231,8 +231,8 @@ def render_template(template_path: Path, output_path: Path, variables: dict[str,
+     configure_staging_opensearch(rendered, variables)
+     configure_production_opensearch(rendered, variables)
+     qstash_base_url: str = variables.get("QSTASH_BASE_URL", "")
+-    is_staging: bool = variables.get("DEPLOYMENT_ENVIRONMENT") == "staging"
+-    if qstash_base_url or is_staging:
++    deployment_environment: str = variables.get("DEPLOYMENT_ENVIRONMENT", "")
++    if qstash_base_url or deployment_environment in ("staging", "prod"):
+         if not isinstance(rendered, dict):
+             raise ValueError("Task definition must be an object")
+         containers: object = rendered.get("containerDefinitions")
+@@ -246,8 +246,10 @@ def render_template(template_path: Path, output_path: Path, variables: dict[str,
+                 raise ValueError("Task container must contain environment entries")
+             if qstash_base_url:
+                 environment.append({"name": "QSTASH_BASE_URL", "value": qstash_base_url})
+-            if is_staging and container.get("name") == "api":
++            if deployment_environment == "staging" and container.get("name") == "api":
+                 environment.append({"name": "DB_POOL_RECYCLE", "value": "-1"})
++            if deployment_environment == "prod":
++                environment.append({"name": "KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS", "value": "1048576"})
+     validate_rendered_definition(rendered)
+     output_path.parent.mkdir(parents=True, exist_ok=True)
+     output_path.write_text(json.dumps(rendered, indent=2) + "\n", encoding="utf-8")
 ```
 
-**File**: `packages/shared-python/shared/core/statement_deadline.py` (modified, +2/-1)
+**File**: `deploy/ecs/test_render_task_definitions.py` (modified, +3/-0)
 ```diff
-@@ -54,7 +54,8 @@ def install(cls, *, warningSeconds: float, timeoutSeconds: float) -> None:
-     @classmethod
-     def uninstall(cls) -> None:
-         """Remove the wait callback and statement listeners (blocking psycopg2 again)."""
--        if extensions.get_wait_callback() is cls.wait:
-+        # Each ``cls.wait`` access is a new bound method, so compare by equality.
-+        if extensions.get_wait_callback() == cls.wait:
-             extensions.set_wait_callback(None)
-         if event.contains(Engine, "before_cursor_execute", cls._recordStatement):
-             event.remove(Engine, "before_cursor_execute", cls._recordStatement)
+@@ -272,6 +272,7 @@ def test_staging_templates_preserve_expected_staging_configuration(
+ 
+     for name, value in expected_environment.items():
+         assert environment_values[name] == value
++    assert "KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS" not in environment_values
+ 
+ 
+ def test_staging_worker_preserves_evidence_selected_capacity(tmp_path: Path) -> None:
+@@ -377,6 +378,7 @@ def test_production_cli_renders_the_backend_read_by_the_release(
+         environment = {item["name"]: item["value"] for item in container["environment"]}
+         secrets = {item["name"]: item["valueFrom"] for item in container["secrets"]}
+         assert environment["KNOWHERE_LEXICAL_BACKEND"] == backend
++        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "1048576"
+         assert environment["KNOWHERE_OPENSEARCH_URL"] == PRODUCTION_OPENSEARCH["PROD_OPENSEARCH_URL"]
+         assert environment["KNOWHERE_OPENSEARCH_INDEX_PREFIX"] == "knowhere-prod-lexical-v1"
+         assert (environment["KNOWHERE_OPENSEARCH_OPEN_INDEX_LIMIT"], environment["KNOWHERE_OPENSEARCH_IDLE_HIGH_WATERMARK"],
+@@ -399,6 +401,7 @@ def test_production_cli_without_opensearch_keeps_the_postgresql_default(
+         environment = {item["name"]: item["value"] for item in container["environment"]}
+         secrets = {item["name"]: item["valueFrom"] for item in container["secrets"]}
+         assert "KNOWHERE_LEXICAL_BACKEND" not in environment
++        assert environment["KNOWHERE_INDEXING_MAXIMUM_UNIT_CHARACTERS"] == "1048576"
+         assert "KNOWHERE_PROD_NATIVE_TLS" not in secrets
+ 
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #587** (2026-11-26): feat: bound each worker database statement on the client (@suguanYang)
-- **PR #586** (2026-11-26): fix: resolve uncertain lexical indexes automatically (@suguanYang)
-- **PR #584** (2026-11-26): Dispatch lexical maintenance on commit so the database can idle (@suguanYang)
-- **PR #582** (2026-11-23): Reject NUL characters in corpus scope section paths (@suguanYang)
-- **PR #581** (2026-11-23): Rank documents by usage and freshness that decay over time (@EricNGOntos)
-- **PR #580** (2026-11-23): Fix production errors in billing, API keys, and retrieval (@suguanYang)
+- **PR #596** (2026-11-29): Make Knowhere production S3 placement configurable (@suguanYang)
+- **PR #595** (2026-11-29): Preserve anchors when TOC rehome paths collide (@suguanYang)
+- **PR #594** (2026-11-29): Raise production indexing input limit to 1,048,576 characters (@suguanYang)
+- **PR #593** (2026-11-28): Project heading tree levels in linear time (@suguanYang)
+- **PR #592** (2026-11-28): Keep Markdown heading filtering from blocking Worker heartbeats (@suguanYang)
+- **PR #591** (2026-11-27): Prepare database TLS and API timeouts for Neon (@suguanYang)
 
 ---
 
@@ -1272,56 +1669,63 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep maintenance dispatch on the gevent hub and delay turnover
+## X. Empirical Invariant Guard in parser.py
 
 **RULE**:
-When implementing operations in `packages/shared-python/shared/services/retrieval/lexical/maintenance_signals.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/worker/app/services/document_parser/formats/markdown/parser.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b128da2`: keep maintenance dispatch on the gevent hub and delay turnover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5aadf07b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/shared-python/shared/services/retrieval/lexical/maintenance_signals.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_parser/formats/markdown/parser.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from gevent.monkey import is_module_patched
-# Turnover may close the least-recently-used index. Running it right after an open can
-# close the index that is still receiving its first bulk write, so it waits past the
-# indexing deadline instead.
-_TURNOVER_DELAY_SECONDS: Final[float] = 300
-        Outside gevent the send runs on a background thread, because publishing to an
-        unreachable broker blocks for many seconds. False means the work waits for the sweep.
-                logger.warning("Lexical maintenance dispatch deferred to the hourly sweep: task={} identity={} error_type={} error={}",
-                    taskName, identity, type(error).__name__, str(error)[:200])
-        """Ask for one delayed idle-index turnover after an index opens, without blocking admission."""
-        if is_module_patched("threading"):
-            # Under gevent, Celery's producer pool and the shared Redis client belong to
-            # the hub that created them; a native background thread cannot use them
-            # ("Cannot switch to a different thread"). Sending inline only blocks the
-            # current greenlet.
-            operation()
-            return True
-            logger.warning("L
+import pandas as pd
+
+def heading_md_relocate(
+    md_lines: list[str], heading_preds: pd.DataFrame
+) -> list[str]:
+    predictions_by_line: dict[int, tuple[int, object]] = {}
+    for line_id, level, heading in heading_preds[["id", "level", "heading"]].itertuples(
+        index=False, name=None
+    ):
+        predictions_by_line.setdefault(line_id, (level, heading))
+        prediction: tuple[int, object] | None = predictions_by_line.get(lid)
+        if prediction is None or prediction[0] < 0:
+            line_txt = re.sub(r"^\s*(#+)\s*", "", line_txt)
+            level, heading = prediction
+            heading_text: str = str(heading).strip() or line_txt.lstrip("#").lstrip()
+            line_txt = f"{'#' * int(level)} {heading_text}"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        The send runs on a background thread, because publishing to an unreachable
-        broker blocks for many seconds. False means the work waits for the sweep.
-                logger.warning("Lexical maintenance dispatch deferred to the hourly sweep: task={} identity={} error_type={}",
-                    taskName, identity, type(error).__name__)
-        """Ask for one idle-index turnover after an index opens, without blocking admission."""
-            logger.warning("Lexical maintenance dispatch deferred to the hourly sweep: task={} error_type={}",
-                description, type(error).__name__)
-                get_celery_app().send_task(TURNOVER_TASK, retry=False)
-            logger.warning("Lexical turnover request deferred to the hourly sweep: error_type={}", type(error).__name__)
+def heading_md_relocate(md_lines, heading_preds):
+    def remove_hash(txt):
+        return re.sub(r"^\s*(#+)\s*", "", txt)
+        pred_level_df = heading_preds[heading_preds["id"] == lid]
+
+        if pred_level_df.empty:  # if the line does not enter predicting
+            line_txt = remove_hash(line_txt)
+            pred_level = pred_level_df["level"].iloc[0]
+            if pred_level < 0:
+                line_txt = remove_hash(line_txt)
+            else:
+                # Use the DataFrame heading text which may have been updated
+                # by _apply_merge_signals (continuation rows appended).
+                heading_text = str(pred_level_df["heading"].iloc[0]).strip()
+                if not heading_text:
+                    # Fallback: strip original line's '#' prefix
+                    heading_text = line_txt.lstrip("#").lstrip()
+                line_txt = f"{'#' * int(pred_level)} {heading_text}"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b128da2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5aadf07b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

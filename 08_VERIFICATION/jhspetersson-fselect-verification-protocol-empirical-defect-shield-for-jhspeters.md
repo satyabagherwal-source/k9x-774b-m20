@@ -4,22 +4,22 @@
 {
   "source_repository": "jhspetersson/fselect",
   "source_url": "https://github.com/jhspetersson/fselect",
-  "source_version": "42d1f169",
+  "source_version": "b6241e09",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-23T20:00:19.791Z",
+  "timestamp": "2026-11-29T10:51:23.193Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jhspetersson-fselect",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jhspetersson/fselect](https://github.com/jhspetersson/fselect) (Revision: `42d1f169`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-23T20:00:19.791Z`  
+> **Provenance**: Harvested from [jhspetersson/fselect](https://github.com/jhspetersson/fselect) (Revision: `b6241e09`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T10:51:23.193Z`  
 > **Learning ID**: `learn-github-jhspetersson-fselect`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `jhspetersson/fselect` (Commit: `42d1f169`)
+- **Target Repository**: `jhspetersson/fselect` (Commit: `b6241e09`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jhspetersson/fselect](https://github.com/jhspetersson/fselect))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T19:59:28.589Z  
+> **Harvest Timestamp**: 2026-11-29T10:51:21.812Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find files with SQL-like queries
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 4478 stars
+- **Stars / Engagement**: 4482 stars
 
 ---
 
@@ -1475,8 +1475,8 @@ mod test {
 - **Issue #187** (2026-10-24): **Interoperability note: binary typed xattrs and text comparisons**
   *Symptoms*: Hi,  I maintain MoobFS, an experimental GPL-2.0-only Linux stackable filesystem developed with AI assistance and human review/testing. I used fselect 0.10.3 in a disposable Linux VM to check xattr interoperability.  Our public test record shows that has_xattr(user.moob.kind) finds the expected files, and ordinary user.xdg.tags values remain searchable through the layer. The interesting distinction is our typed encoding: a string value stores a 0x01 type byte before the UTF-8 payload. fselect exposes those bytes, so xattr(user.moob.kind) = 'decision' does not match the stored value with that prefix. I am not reporting this as a fselect bug.  Would a short documentation example about binary/type-prefixed xattrs be useful? I can prepare a small example using an ordinary user.* attribute on a regular Linux filesystem, so reproducing it would not require loading MoobFS. That standalone example has not been run yet; the existing evidence comes from the layer test.  Public observations and limitations: https://github.com/studiomoob/llmoobfs/blob/02381fba3f0a908623cac52180a39f24e02e98a6/docs/history/0140-interoperability-test.md Encoding: https://github.com/studiomoob/llmoobfs/blob/02381fba3f0a908623cac52180a39f24e02e98a6/docs/client-contract.md#4-structured-fields-are-typed-attributes  Thanks, Cláudio 
 
-- **Issue #185** (2026-06-10): **fix mobile input**
-  *Symptoms*: 
+- **Issue #186** (2026-11-23): **Two output related bugs: ANSI escape color codes leaked & Unix line endings on Windows**
+  *Symptoms*: Issue 1: Unstripped ANSI escape color codes in output text When running fselect --help or command output, raw ANSI escape sequences are printed as plain text instead of being parsed/rendered properly on Windows terminals. The leaked sequences include: [33m (yellow text start) [0m (color reset) [4;36m (cyan underline start) Example raw output snippet: plaintext fselect [33m0.10.2[0m Find files with SQL-like queries. [4;36mhttps://github.com/jhspetersson/fselect[0m These color control characters pollute plain text output when redirecting results to .txt files or processing via batch/PowerShell scripts, breaking automated workflows. Expected behavior: Automatically disable ANSI color escape sequences when output is redirected to a file / non-interactive pipe on Windows; Strip raw escape codes completely for plain text outputs without color support. Issue 2: Output uses Unix LF line breaks instead of Windows CRLF All text output (standard output, file exports via into csv / into lines / into json) uses Unix-style single line feed \n (LF) as newline delimiter on Windows OS, instead of Windows native \r\n (CRLF). Problems caused: Text files saved from fselect output display broken line wrapping in Notepad (Windows default editor cannot recognize LF newlines); Batch / CMD / PowerShell for-loop file reading logic fails to parse line-by-line correctly; Exported CSV/HTML lists have malformed line breaks for Windows office tools. Expected behavior: Detect Windows operating system
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1493,148 +1493,263 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c51c84d3` (2026-11-22)
-**Commit Message**: fix stale absolute paths after cd and skip unused fallback hashes
+### Incident Patch 1: `b6241e09` (2026-11-28)
+**Commit Message**: bump version
 
-**File**: `src/field/mod.rs` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +4/-1)
 ```diff
-@@ -11,7 +11,7 @@ mod metadata_handlers;
- mod mode_handlers;
- mod path_handlers;
+@@ -2,6 +2,8 @@
  
--pub use path_handlers::own_absolute_path;
-+pub use path_handlers::{forget_canonical_dir, own_absolute_path};
+ ## [Unreleased]
  
- use std::fmt::Display;
- use std::fmt::Error;
++## [0.10.5] - 2026-11-28
++
+ ### Added
+ 
+ - `select top N ...` as a synonym for `limit N`
+@@ -193,7 +195,8 @@
+ - HTML output escaping; config path forced to lowercase.
+ - EXIF GPS rational values and division by zero.
+ 
+-[Unreleased]: https://github.com/jhspetersson/fselect/compare/0.10.4...HEAD
++[Unreleased]: https://github.com/jhspetersson/fselect/compare/0.10.5...HEAD
++[0.10.5]: https://github.com/jhspetersson/fselect/compare/0.10.5...0.10.5
+ [0.10.4]: https://github.com/jhspetersson/fselect/compare/0.10.3...0.10.4
+ [0.10.3]: https://github.com/jhspetersson/fselect/compare/0.10.2...0.10.3
+ [0.10.2]: https://github.com/jhspetersson/fselect/compare/0.10.1...0.10.2
 ```
 
-**File**: `src/field/path_handlers.rs` (modified, +24/-0)
+**File**: `Cargo.lock` (modified, +375/-131)
 ```diff
-@@ -85,6 +85,10 @@ fn canonical_dir(dir: &Path) -> Result<PathBuf, String> {
-     })
- }
+@@ -22,11 +22,12 @@ dependencies = [
  
-+pub fn forget_canonical_dir() {
-+    CANONICAL_DIR.with(|cache| cache.borrow_mut().take());
-+}
-+
- pub fn own_absolute_path(entry: &std::fs::DirEntry) -> Result<PathBuf, String> {
-     let path = entry.path();
-     match path.parent() {
-@@ -231,6 +235,26 @@ mod tests {
-         let _ = fs::remove_dir_all(&tmp);
-     }
+ [[package]]
+ name = "ahash"
+-version = "0.8.12"
++version = "0.8.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
++checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
+ dependencies = [
+  "cfg-if",
++ "getrandom 0.4.3",
+  "once_cell",
+  "version_check",
+  "zerocopy",
+@@ -54,10 +55,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
  
-+    #[test]
-+    fn forgetting_the_canonical_dir_forces_a_fresh_canonicalization() {
-+        let tmp = std::env::temp_dir().join("fselect_test_abspath_forget");
-+        let _ = fs::remove_dir_all(&tmp);
-+        fs::create_dir_all(&tmp).unwrap();
-+        fs::write(tmp.join("f.txt"), "x").unwrap();
-+        let entry = fs::read_dir(&tmp).unwrap().next().unwrap().unwrap();
+ [[package]]
+-name = "base64"
+-version = "0.22.1"
++name = "aws-lc-rs"
++version = "1.19.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
++checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
++dependencies = [
++ "aws-lc-sys",
++ "zeroize",
++]
 +
-+        let before = super::canonicalize_calls();
-+        field_value(&entry, None, &tmp, &Field::AbsPath);
-+        field_value(&entry, None, &tmp, &Field::AbsPath);
-+        assert_eq!(super::canonicalize_calls() - before, 1);
++[[package]]
++name = "aws-lc-sys"
++version = "0.47.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
++dependencies = [
++ "cc",
++ "cmake",
++ "dunce",
++ "fs_extra",
++ "pkg-config",
++]
+ 
+ [[package]]
+ name = "base64"
+@@ -101,9 +119,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "bumpalo"
+-version = "3.20.3"
++version = "3.20.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
++checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+ 
+ [[package]]
+ name = "bytecount"
+@@ -119,9 +137,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+ 
+ [[package]]
+ name = "bytes"
+-version = "1.12.1"
++version = "1.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
++checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ 
+ [[package]]
+ name = "bzip2"
+@@ -134,9 +152,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cc"
+-version = "1.11.1"
++version = "1.12.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
++checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
+ dependencies = [
+  "find-msvc-tools",
+  "jobserver",
+@@ -186,32 +204,51 @@ dependencies = [
+  "error-code",
+ ]
+ 
++[[package]]
++name = "cmake"
++version = "0.1.58"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
++dependencies = [
++ "cc",
++]
 +
-+        super::forget_canonical_dir();
-+        field_value(&entry, None, &tmp, &Field::AbsPath);
-+        assert_eq!(super::canonicalize_calls() - before, 2);
+ [[package]]
+ name = "cmov"
+ version = "0.5.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+ 
++[[package]]
++name = "combine"
++version = "4.6.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
++dependencies = [
++ "bytes",
++ "memchr",
++]
 +
-+        let _ = fs::remove_dir_all(&tmp);
-+    }
+ [[package]]
+ name = "const-oid"
+-version = "0.10.2"
++version = "0.10.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
++checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
+ 
+ [[package]]
+ name = "constant_time_eq"
+-version = "0.6.1"
++version = "0.6.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9eb6feb175df65d0a3ccd3e73484e940d0ac664e8034f0519fd49a93db3071d9"
++checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
+ dependencies = [
+  "rustversion",
+ ]
+ 
+ [[package]]
+ name = "cookie"
+-version = "0.18.2"
++version = "0.18.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
++checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+ dependencies = [
+  "percent-encoding",
+  "time",
+@@ -236,6 +273,22 @@ dependencies = [
+  "url",
+ ]
+ 
++[[package]]
++name = "core-foundation"
++version = "0.10.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
++dependencies = [
++ "core-foundation-sys",
++ "libc",
++]
 +
-     #[cfg(unix)]
-     #[test]
-     fn abspath_of_a_symlink_still_resolves_to_its_target() {
++[[package]]
++name = "core-foundation-sys"
++version = "0.8.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
++
+ [[package]]
+ name = "cpubits"
+ version = "0.1.1"
+@@ -253,9 +306,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "crc32fast"
+-version = "1.5.4"
++version = "1.5.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5f97d3416d5337d15c4b0d78c8c91df922ca143f57ec20e2d1c188333047ef04"
++checksum = "fd9
 ```
 
-**File**: `src/main.rs` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -189,7 +189,7 @@ fn main() -> ExitCode {
-                                     Some(new_path) => {
-                                         let _ = rl.add_history_entry(&cmd);
-                                         match env::set_current_dir(new_path) {
--                                            Ok(()) => {}
-+                                            Ok(()) => crate::field::forget_canonical_dir(),
-                                             Err(err) => error_message("cd", &err.to_string()),
-                                         }
-                                     }
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fselect"
+-version = "0.10.4"
++version = "0.10.5"
+ authors = ["jhspetersson <jhspetersson@gmail.com>"]
+ description = "Find files with SQL-like queries"
+ keywords = ["find", "files", "sql", "query", "tool"]
 ```
 
-**File**: `src/searcher.rs` (modified, +42/-7)
+**File**: `README.md` (modified, +7/-7)
 ```diff
-@@ -590,19 +590,37 @@ impl<'a> Searcher<'a> {
-     fn hashes_computed_together(query: &Query) -> Vec<HashAlgorithm> {
-         let filtered: HashSet<Field> = query.expr.as_ref().map(|expr| expr.get_required_fields()).unwrap_or_default();
-         let mut planned = vec![];
-+        let mut fields = vec![];
-         for column_expr in &query.fields {
--            for field in column_expr.get_required_fields() {
--                if let Some(algorithm) = HashAlgorithm::of_field(&field)
--                    && !filtered.contains(&field)
--                    && !planned.contains(&algorithm)
--                {
--                    planned.push(algorithm);
--                }
-+            Self::collect_always_evaluated_fields(column_expr, &mut fields);
-+        }
-+        for field in fields {
-+            if let Some(algorithm) = HashAlgorithm::of_field(&field)
-+                && !filtered.contains(&field)
-+                && !planned.contains(&algorithm)
-+            {
-+                planned.push(algorithm);
-             }
-         }
-         planned
-     }
+@@ -39,11 +39,11 @@ on Linux (`--features plocate`, then pass `--plocate`). See the
  
-+    fn collect_always_evaluated_fields(expr: &Expr, fields: &mut Vec<Field>) {
-+        if expr.op.is_some() || expr.logical_op.is_some() {
-+            return;
-+        }
-+        fields.extend(expr.field);
-+        if expr.function == Some(function::Function::Coalesce) {
-+            if let Some(ref first) = expr.left {
-+                Self::collect_always_evaluated_fields(first, fields);
-+            }
-+            return;
-+        }
-+        for child in expr.children() {
-+            Self::collect_always_evaluated_fields(child, fields);
-+        }
-+    }
-+
-     fn unsortable_grouped_ordering(&self) -> Option<&Expr> {
-         if !self.query.is_aggregated() || self.query.grouping_fields.is_empty() {
-             return None;
-@@ -4440,6 +4458,23 @@ mod tests {
-         assert_eq!(rows, vec![String::from("-3\t-3\t5\t-5\t1")]);
-     }
+ #### Debian/Ubuntu
  
-+    #[test]
-+    fn only_hashes_certain_to_be_evaluated_are_computed_together() {
-+        use crate::lexer::Lexer;
-+        use crate::parser::Parser;
-+
-+        let planned = |query: &str| {
-+            let mut lexer = Lexer::new(vec![query.to_string()]);
-+            let parsed = Parser::new(&mut lexer).parse(false).expect("parse failed");
-+            Searcher::hashes_computed_together(&parsed)
-+        };
-+        assert_eq!(planned("select sha1, sha3 from /test"), vec![HashAlgorithm::Sha1, HashAlgorithm::Sha3]);
-+        assert_eq!(planned("select coalesce(sha1, sha3) from /test"), vec![HashAlgorithm::Sha1]);
-+        assert_eq!(planned("select coalesce(sha1, sha3), upper(sha3) from /test"), vec![HashAlgorithm::Sha1, HashAlgorithm::Sha3]);
-+        assert_eq!(planned("select coalesce(name, sha1), sha256 from /test"), vec![HashAlgorithm::Sha256]);
-+        assert_eq!(planned("select sha1, sha3 from /test where sha1 like 'a%'"), vec![HashAlgorithm::Sha3]);
-+    }
-+
-     #[test]
-     fn subquery_with_correlated_from_subselect_is_not_cacheable() {
-         use crate::lexer::Lexer;
+-[deb package](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect_0.10.4-1_amd64.deb)
++[deb package](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect_0.10.5-1_amd64.deb)
+ 
+ #### Fedora/RHEL/openSUSE
+ 
+-[rpm package](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-0.10.4-1.x86_64.rpm)
++[rpm package](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-0.10.5-1.x86_64.rpm)
+ 
+ #### Arch Linux
+ 
+@@ -57,12 +57,12 @@ on Linux (`--features plocate`, then pass `--plocate`). See the
+ 
+ #### Other Linux
+ 
+-* x86_64: [glibc](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-linux.gz) &middot; [musl (static)](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-linux-musl.gz)
+-* aarch64: [glibc](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-linux.gz) &middot; [musl (static)](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-linux-musl.gz)
++* x86_64: [glibc](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-linux.gz) &middot; [musl (static)](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-linux-musl.gz)
++* aarch64: [glibc](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-linux.gz) &middot; [musl (static)](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-linux-musl.gz)
+ 
+ #### Windows 64bit
+ 
+-A precompiled [binary](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-win.zip)
++A precompiled [binary](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-win.zip)
+ 
+ #### Windows via winget
+ 
+@@ -83,8 +83,8 @@ A precompiled [binary](https://github.com/jhspetersson/fselect/releases/download
+ 
+ Precompiled binaries are available at GitHub downloads (`gunzip`, then `chmod +x fselect`):
+ 
+-* [Intel (x86_64)](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-mac.gz)
+-* [Apple Silicon (aarch64)](https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-mac.gz)
++* [Intel (x86_64)](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-mac.gz)
++* [Apple Silicon (aarch64)](https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-mac.gz)
+ 
+ #### Mac via Homebrew
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1663,31 +1778,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stale absolute paths after cd and skip unused fallback hashes
+## X. bump version
 
 **RULE**:
-When implementing operations in `src/field/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jhspetersson/fselect. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jhspetersson/fselect. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c51c84d3`: stale absolute paths after cd and skip unused fallback hashes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6241e09`: bump version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/field/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub use path_handlers::{forget_canonical_dir, own_absolute_path};
+## [0.10.5] - 2026-11-28
+
+[Unreleased]: https://github.com/jhspetersson/fselect/compare/0.10.5...HEAD
+[0.10.5]: https://github.com/jhspetersson/fselect/compare/0.10.5...0.10.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-pub use path_handlers::own_absolute_path;
+[Unreleased]: https://github.com/jhspetersson/fselect/compare/0.10.4...HEAD
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c51c84d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6241e09` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T10:30:13.157Z",
-  "total_cycles_completed": 13570,
-  "total_learnings_persisted": 13570,
-  "total_rules_promoted": 12170,
+  "last_updated": "2026-11-29T10:56:21.499Z",
+  "total_cycles_completed": 13573,
+  "total_learnings_persisted": 13573,
+  "total_rules_promoted": 12171,
   "history": [
-    {
-      "timestamp": "2026-11-28T18:45:10.760Z",
-      "repository": "openai/clip-vit-large-patch14",
-      "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T18:45:26.048Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T18:58:24.052Z",
-      "repository": "Comfy-Org/MOSS-Image",
-      "learningId": "learn-huggingface-comfy-org-moss-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T18:58:32.037Z",
       "repository": "makecindy/cindy",
@@ -1403,6 +1382,27 @@
       "repository": "restatedev/restate",
       "learningId": "learn-github-restatedev-restate",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T10:51:22.851Z",
+      "repository": "jhspetersson/fselect",
+      "learningId": "learn-github-jhspetersson-fselect",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T10:51:36.161Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T10:56:21.499Z",
+      "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
+      "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

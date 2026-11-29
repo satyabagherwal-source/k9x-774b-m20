@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T10:30:22.663Z",
+  "updated_at": "2026-11-29T10:56:28.040Z",
   "stats": {
-    "total_discovered": 11219,
-    "approved_pending_harvest": 10646,
+    "total_discovered": 11245,
+    "approved_pending_harvest": 10672,
     "harvested_count": 0,
     "rejected_count": 573,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10670,
+      "COMMUNITY_AND_EXPERT": 10696,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
@@ -242836,6 +242836,578 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
         "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-05B3E02BAFC0": {
+      "id": "SRC-05B3E02BAFC0",
+      "url": "https://github.com/jhspetersson/fselect%1B[0m",
+      "title": "https://github.com/jhspetersson/fselect%1B[0m",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:25.136Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-3F192141D390": {
+      "id": "SRC-3F192141D390",
+      "url": "https://github.com/jhspetersson/fselect/compare/0.10.4...HEAD",
+      "title": "https://github.com/jhspetersson/fselect/compare/0.10.4...HEAD",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:25.253Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-2E5A404C9E3F": {
+      "id": "SRC-2E5A404C9E3F",
+      "url": "https://github.com/jhspetersson/fselect/compare/0.10.5...HEAD",
+      "title": "https://github.com/jhspetersson/fselect/compare/0.10.5...HEAD",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:25.365Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-1AAEB8147CE5": {
+      "id": "SRC-1AAEB8147CE5",
+      "url": "https://github.com/jhspetersson/fselect/compare/0.10.5...0.10.5",
+      "title": "https://github.com/jhspetersson/fselect/compare/0.10.5...0.10.5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:25.480Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-97EE8D6C0ABA": {
+      "id": "SRC-97EE8D6C0ABA",
+      "url": "https://github.com/jhspetersson/fselect/compare/0.10.3...0.10.4",
+      "title": "https://github.com/jhspetersson/fselect/compare/0.10.3...0.10.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:25.617Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-5BF5E34B18C3": {
+      "id": "SRC-5BF5E34B18C3",
+      "url": "https://github.com/jhspetersson/fselect/compare/0.10.2...0.10.3",
+      "title": "https://github.com/jhspetersson/fselect/compare/0.10.2...0.10.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:25.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-A97CF1D0B2CD": {
+      "id": "SRC-A97CF1D0B2CD",
+      "url": "https://github.com/jhspetersson/fselect/compare/0.10.1...0.10.2",
+      "title": "https://github.com/jhspetersson/fselect/compare/0.10.1...0.10.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:25.842Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-13FD6055B420": {
+      "id": "SRC-13FD6055B420",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect_0.10.4-1_amd64.deb",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect_0.10.4-1_amd64.deb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:26.021Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-5FB62DB4549C": {
+      "id": "SRC-5FB62DB4549C",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect_0.10.5-1_amd64.deb",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect_0.10.5-1_amd64.deb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:26.129Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-9D20737A0677": {
+      "id": "SRC-9D20737A0677",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-0.10.4-1.x86_64.rpm",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-0.10.4-1.x86_64.rpm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:26.244Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-D6DA1AC13820": {
+      "id": "SRC-D6DA1AC13820",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-0.10.5-1.x86_64.rpm",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-0.10.5-1.x86_64.rpm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:26.354Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-DFF7E92F58C3": {
+      "id": "SRC-DFF7E92F58C3",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-linux.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-linux.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:26.465Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-30F3204A9B4A": {
+      "id": "SRC-30F3204A9B4A",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-linux-musl.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-linux-musl.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:26.584Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-DAFA8E805137": {
+      "id": "SRC-DAFA8E805137",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-linux.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-linux.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:26.694Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-AC973AEA61BA": {
+      "id": "SRC-AC973AEA61BA",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-linux-musl.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-linux-musl.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:26.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-029DE5C7BF5E": {
+      "id": "SRC-029DE5C7BF5E",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-linux.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-linux.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:26.915Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-AD5ECDBDF06C": {
+      "id": "SRC-AD5ECDBDF06C",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-linux-musl.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-linux-musl.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:27.031Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-4522B7C27D4B": {
+      "id": "SRC-4522B7C27D4B",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-linux.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-linux.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:27.141Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-7630DEC68418": {
+      "id": "SRC-7630DEC68418",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-linux-musl.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-linux-musl.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:27.252Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-48477FF010C4": {
+      "id": "SRC-48477FF010C4",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-win.zip",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-win.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:27.364Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-691F58EC56AB": {
+      "id": "SRC-691F58EC56AB",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-win.zip",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-win.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:27.481Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-E71C377161AD": {
+      "id": "SRC-E71C377161AD",
+      "url": "https://github.com/jhspetersson/fselect/releases/download",
+      "title": "https://github.com/jhspetersson/fselect/releases/download",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:27.591Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-FDBEFB2C90ED": {
+      "id": "SRC-FDBEFB2C90ED",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-mac.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-x86_64-mac.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:27.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-53421968E2BE": {
+      "id": "SRC-53421968E2BE",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-mac.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.4/fselect-aarch64-mac.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:27.813Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-68F725E2967C": {
+      "id": "SRC-68F725E2967C",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-mac.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-x86_64-mac.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:27.929Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
+      }
+    },
+    "SRC-8F415AA43FC9": {
+      "id": "SRC-8F415AA43FC9",
+      "url": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-mac.gz",
+      "title": "https://github.com/jhspetersson/fselect/releases/download/0.10.5/fselect-aarch64-mac.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T10:56:28.040Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md",
+        "fileName": "jhspetersson-fselect-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T10:30:24.699Z",
+  "last_updated": "2026-11-29T10:56:30.609Z",
   "total_records": 2958,
   "domains": {
     "A": {
@@ -12472,8 +12472,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "dee65096ec5f981d5e6b3aef93c192e6d1585fe37c34b8923256a4aaba75648c",
-      "created_at": "2026-11-26T20:31:54.266Z"
+      "content_hash": "5d6f9c4804c98519d61403e67a4826c78358fc66b43b4c76878983d100d1ad15",
+      "created_at": "2026-11-29T10:51:36.790Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -12538,8 +12538,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "f21266941552d954164067f169af5e9d27a7606cb9c54082228f6da51f40e776",
-      "created_at": "2026-11-26T20:31:58.612Z"
+      "content_hash": "5cd4521140691e4d8a438367b200bd09dab9c17919305dd902a4c934ad928f98",
+      "created_at": "2026-11-29T10:56:30.609Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -37573,8 +37573,8 @@
       "title": "Quality & Verification Intelligence: jhspetersson/fselect Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jhspetersson-fselect-quality-verification-intelligence-jhspetersson-fselect-core.md",
       "repository": "jhspetersson/fselect",
-      "content_hash": "2a74520c81636924a87ca60eb249e98ef5d802407aa0dd49b49ed5f299185d86",
-      "created_at": "2026-11-23T20:00:19.951Z"
+      "content_hash": "d4001447fdf27d6526324a8cf8198aeb2208a12767798fbec711d228aa373a34",
+      "created_at": "2026-11-29T10:51:23.484Z"
     },
     "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-learnings-core-invariants",
@@ -37582,8 +37582,8 @@
       "title": "Quality & Verification Intelligence: jhspetersson-fselect-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jhspetersson-fselect-learnings-quality-verification-intelligence-jhspetersson-fs.md",
       "repository": "jhspetersson-fselect-learnings",
-      "content_hash": "5b04bd8a87f3dac089a54e5bbda0d55bfa3f556ebbc26cbd5d368d8d4b6ecff3",
-      "created_at": "2026-11-23T20:00:23.344Z"
+      "content_hash": "9f325807061bc4c6a0c8bedf8512e0955fd05748d0a8d35a47640b48d9f83b2c",
+      "created_at": "2026-11-29T10:56:28.718Z"
     },
     "domain_intelligence-quality-verification-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-solidjs-solid-core-invariants",
@@ -39897,8 +39897,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-research-k.md",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-      "content_hash": "ca3c5f5353d5c8c0b1cee0b5d172f706d29e4fbdc94694a1c08ddc7a5400c5aa",
-      "created_at": "2026-11-26T02:01:08.795Z"
+      "content_hash": "af9c2ca7e21b2449a0d00423f0bdefeafdd989ec96a19f7423ab2d6f4e30903a",
+      "created_at": "2026-11-29T10:56:21.832Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen",
@@ -39906,8 +39906,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-learnings-.md",
       "repository": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings",
-      "content_hash": "1d2acbcd9ff67af3caa9135329d2f09dc29208b03dd3e0ade352986359823625",
-      "created_at": "2026-11-26T02:01:21.692Z"
+      "content_hash": "345c3f5916e384de7a0754f34b48c725e8501f23a813ed6f6f1c33e12986a6ff",
+      "created_at": "2026-11-29T10:56:29.629Z"
     },
     "DOM-H-1273A85F": {
       "record_id": "DOM-H-1273A85F",

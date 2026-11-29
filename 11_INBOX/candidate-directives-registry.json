@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T10:30:24.491Z",
+  "last_updated": "2026-11-29T10:56:30.324Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3557,15 +3557,15 @@
       "learning_id": "learn-github-kuddev-pebrel"
     },
     {
-      "id": "CD-ICSE",
+      "id": "CD-4TNC",
       "directive_title": "bump version",
-      "source_type": "automated_harvester_candidate",
-      "source_repo": "o2sh/onefetch",
-      "source_commit": "8d71e7f5",
-      "date_staged": "2026-10-31",
-      "status": "STAGED_FOR_VERIFICATION",
-      "reason": "Missing mandatory **NEGATIVE CONSTRAINT** anti-pattern",
-      "learning_id": "learn-github-o2sh-onefetch"
+      "source_repo": "jhspetersson-fselect-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4TNC-bump-version.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "K"
     },
     {
       "id": "CD-QPAM",
@@ -80043,6 +80043,62 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-44A555-bump-version-number.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-Y9TN",
+      "directive_title": "bump version",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "jhspetersson/fselect",
+      "source_commit": "b6241e09",
+      "date_staged": "2026-11-29",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **NEGATIVE CONSTRAINT** anti-pattern",
+      "learning_id": "learn-github-jhspetersson-fselect",
+      "candidateDomain": "UNASSIGNED",
+      "candidateDomainName": null,
+      "secondaryDomains": [],
+      "classificationConfidence": 0,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-4V3I",
+      "directive_title": "Empirical Invariant Guard in parser.py",
+      "source_repo": "ontos-ai-knowhere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4V3I-empirical-invariant-guard-in-parser-py.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-4B2710",
+      "directive_title": "bump version",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jhspetersson-fselect",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4B2710-bump-version.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-A962C2",
+      "directive_title": "Forensic Learning Record (Deep Inspection): mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A962C2-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-16A6FD",
+      "directive_title": "Empirical Invariant Guard in parser.py",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ontos-ai-knowhere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-16A6FD-empirical-invariant-guard-in-parser-py.md",
       "staged_date": "2026-11-29"
     }
   ]
