@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T21:49:29.042Z",
+  "last_updated": "2026-11-29T21:59:50.247Z",
   "directives": [
     {
       "id": "CD-001",
@@ -81536,6 +81536,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
       "domain_letter": "F"
+    },
+    {
+      "id": "CD-TVWP",
+      "directive_title": "Let Codex apply a confirmed Diagnose fix",
+      "source_repo": "skyhook-io-radar-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TVWP-let-codex-apply-a-confirmed-diagnose-fix.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TWWX",
+      "directive_title": "MySQL DATETIME result column metadata in Proxy",
+      "source_repo": "apache-shardingsphere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TWWX-mysql-datetime-result-column-metadata-in-proxy.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-F190A6",
+      "directive_title": "Let Codex apply a confirmed Diagnose fix",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "skyhook-io-radar",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F190A6-let-codex-apply-a-confirmed-diagnose-fix.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-02236A",
+      "directive_title": "MySQL DATETIME result column metadata in Proxy",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-shardingsphere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-02236A-mysql-datetime-result-column-metadata-in.md",
+      "staged_date": "2026-11-29"
     }
   ]
 }

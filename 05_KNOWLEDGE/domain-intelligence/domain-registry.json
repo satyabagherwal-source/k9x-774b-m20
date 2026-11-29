@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T21:49:29.251Z",
+  "last_updated": "2026-11-29T21:59:50.557Z",
   "total_records": 2974,
   "domains": {
     "A": {
@@ -15897,8 +15897,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "4de54fe85e12fcb2c974a95bc929154d414ede1b1cf672c68595d6e56ee65123",
-      "created_at": "2026-11-28T23:28:33.710Z"
+      "content_hash": "0c67b21eb5985c5c226feb0de380aa0ad568247746ec5672432c2451eee2f498",
+      "created_at": "2026-11-29T21:59:38.756Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16008,8 +16008,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "771a547dff0f5a9eaafc840fb42602805e7dcd5436dbd3faf4baffd1c574b7e0",
-      "created_at": "2026-11-28T23:29:16.714Z"
+      "content_hash": "fd1374692e2c1728cedb9eaf7b833d8306a61c84b2605f9700b7e28344b784a1",
+      "created_at": "2026-11-29T21:59:49.255Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -23737,8 +23737,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "84d728014d75c94210f5363874740107cc304b86ddeee3d78abbe7ce0fa50b9d",
-      "created_at": "2026-11-28T22:08:54.223Z"
+      "content_hash": "afc5ab7bb992ddc7f1bb5147462fe69ffac1365b8f5d914093dc5ba648958dd7",
+      "created_at": "2026-11-29T21:59:44.059Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -23764,8 +23764,8 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-learnings-research-knowledge-intelligence-apache-shardings.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "0129b7ebe3d8aa99c9812b9e121fb86f7f27f985664b03a9c014be439714ab44",
-      "created_at": "2026-11-24T13:48:12.536Z"
+      "content_hash": "4ced07935ad7da4627bafe5cdf92b32fa4b9087a96618c2071c53535421da5d7",
+      "created_at": "2026-11-29T21:59:50.557Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants",
@@ -29687,8 +29687,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-research-knowledge-intelligence-edge0-audio8-asr-in.md",
       "repository": "Edge0/Audio8-ASR-Infinite",
-      "content_hash": "e28d9dbafc765275133a65b55f213fdb5a34ccb02eb03f08ec54597923afb8d0",
-      "created_at": "2026-11-26T09:12:18.574Z"
+      "content_hash": "467f71bae78a037e257ebdc742d0333dacce5eb7712c2aaf94493e2ce4ebbddf",
+      "created_at": "2026-11-29T21:59:27.986Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva",
@@ -29696,8 +29696,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-learnings-research-knowledge-intelligence-hf-edge0-.md",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
-      "content_hash": "e13c8800dde081510b25d662e9c68cd4f8218885401b3a4565d47bd883224d25",
-      "created_at": "2026-11-26T09:13:06.501Z"
+      "content_hash": "4b0a5b888b46ba57636266c0d0935f80056db66619484cddd99c6ce66a5eb097",
+      "created_at": "2026-11-29T21:59:47.808Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear",

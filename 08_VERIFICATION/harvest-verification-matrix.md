@@ -14423,3 +14423,6 @@
 | `CYCLE-20261129-FQ1R` | `2026-11-29T21:48:48.159Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11282` | Yes (`cd1be538...`) |
 | `CYCLE-20261129-FVOG` | `2026-11-29T21:48:55.456Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11283` | Yes (`c19821ee...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T21:49:25.943Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-22F4E7F8` [Domain K] | Yes (`09046aaa...`) |
+| `CYCLE-20261129-TFH8` | `2026-11-29T21:59:27.644Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`34af788b...`) |
+| `CYCLE-20261129-TNIM` | `2026-11-29T21:59:38.062Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11284` | Yes (`91d16bc3...`) |
+| `CYCLE-20261129-TRN3` | `2026-11-29T21:59:43.407Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11285` | Yes (`e034d49f...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T22:55:27.884Z",
+  "timestamp": "2026-11-29T21:59:50.082Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-shardingsphere-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-shardingsphere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T22:55:27.884Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T21:59:50.082Z`  
 > **Learning ID**: `LEARN-EVO-apache-shardingsphere-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `0d76e38a`  
+> **Source Version**: `ed912d80`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T22:54:48.032Z  
+> **Timestamp**: 2026-11-29T21:59:41.857Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:54:48.026Z  
+> **Harvest Timestamp**: 2026-11-29T21:59:41.850Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20841 stars
+- **Stars / Engagement**: 20843 stars
 
 ---
 
@@ -1459,11 +1459,11 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40557** (2026-11-27): **Support index DDL parsing across SQL dialects**
-  *Symptoms*: Changes proposed in this pull request:  - Decode Unicode-escaped index, table, and column names in openGauss `CREATE INDEX` statements while preserving quoting and source positions. - Restore parser and binder coverage for index DDL. Use PostgreSQL's ordinal statistics syntax, openGauss's schema-qualified `SET TABLESPACE` syntax, and the documented `box(location, location)` GiST expression. [PostgreSQL ALTER INDEX](https://www.postgresql.org/docs/18/sql-alterindex.html) · [PostgreSQL CREATE INDEX](https://www.postgresql.org/docs/18/sql-createindex.html) · [openGauss ALTER INDEX](https://docs.opengauss.org/en/docs/latest/sql_reference/alter_index.html) - Require named `ALTER INDEX` and `DROP INDEX` fixtures to assert that the expected index segments are present.  ---  Before submitting this PR, I confirm that:  - [x] My code follows the [code of conduct](https://shardingsphere.apache.org/community/en/involved/conduct/code/) of this project. - [ ] I have reviewed my changes. - [x] I have (or in comment I request) added corresponding labels for the pull request. - [ ] I have passed the required local checks: `./mvnw clean install -B -T1C -Pcheck`. - [ ] I have updated the relevant documentation, if applicable. - [x] I have added or updated unit tests for my changes, if applicable. - [x] I have updated the Release Notes of the current development version, if applicable. For more details, see [Update Release Note](https://shardingsphere.apache.org/community/en/involved/contribute/
+- **Issue #40566** (2026-11-28): **Add SingleChannelConsumerImporterTest**
+  *Symptoms*: 
 
-- **Issue #40556** (2026-11-27): **Refactor Oracle parameter marker handling**
-  *Symptoms*: Changes proposed in this pull request:  - Preserve Oracle bind parameter markers in analytic function arguments, window frame bounds, `TRIM` operands, and `MODEL` rule expressions. - Cover the parsed parameter metadata in the existing Oracle regression fixtures.  ---  Before submitting this PR, I confirm that:  - [x] My code follows the [code of conduct](https://shardingsphere.apache.org/community/en/involved/conduct/code/) of this project. - [ ] I have reviewed my changes. - [x] I have (or in comment I request) added corresponding labels for the pull request. - [ ] I have passed the required local checks: `./mvnw clean install -B -T1C -Pcheck`. - [x] I have updated the relevant documentation, if applicable. - [x] I have added or updated unit tests for my changes, if applicable. - [x] I have updated the Release Notes of the current development version, if applicable. For more details, see [Update Release Note](https://shardingsphere.apache.org/community/en/involved/contribute/contributor/). - [x] I have disclosed the tool and affected files or scope for any material AI assistance, as required by the [AI-assisted contribution policy].  Local verification passed for 2,069 Oracle parser IT cases, 33 Oracle binder IT cases, and scoped Spotless and Checkstyle checks.  Codex assisted with the Oracle parser and regression fixture changes.  [AI-assisted contribution policy]: https://github.com/apache/shardingsphere/blob/master/AI_POLICY.md 
+- **Issue #40565** (2026-11-28): **Cover PipelineContextManager lifecycle**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1480,476 +1480,306 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d76e38a` (2026-11-27)
-**Commit Message**: Support index DDL parsing across SQL dialects (#40557)
+### Incident Patch 1: `ed912d80` (2026-11-29)
+**Commit Message**: Fix MySQL DATETIME result column metadata in Proxy (#40546)
 
-**File**: `RELEASE-NOTES.md` (modified, +1/-0)
-```diff
-@@ -179,6 +179,7 @@
- 1. SQL Parser: Support Oracle `ORDER BY` after `FOR UPDATE` and `HAVING` without `GROUP BY` - [#39877](https://github.com/apache/shardingsphere/pull/39877)
- 1. SQL Parser: Support Oracle parenthesized `WITH` queries and qualified PL/SQL collection types - [#39914](https://github.com/apache/shardingsphere/pull/39914)
- 1. SQL Parser: Support Oracle `DROP UNUSED COLUMNS` syntax - [#39917](https://github.com/apache/shardingsphere/pull/39917)
-+1. SQL Parser: Support Unicode-escaped index names, table names, and direct column references in openGauss `CREATE INDEX` statements - [#40557](https://github.com/apache/shardingsphere/pull/40557)
- 1. SQL Binder: Support select order by index bind metadata - [#38386](https://github.com/apache/shardingsphere/pull/38386)
- 1. SQL Binder: Support SQL bind when with temp table name is same with physical table - [#38411](https://github.com/apache/shardingsphere/pull/38411)
- 1. SQL Binder: Support PostgreSQL whole-row projection binding - [#39276](https://github.com/apache/shardingsphere/pull/39276)
-```
+* Fix MySQL DATETIME result column metadata in Proxy
 
-**File**: `parser/sql/engine/dialect/opengauss/src/main/java/org/apache/shardingsphere/sql/parser/engine/opengauss/visitor/statement/OpenGaussStatementVisitor.java` (modified, +51/-0)
+* Keep DATETIME classification in dialect options
+
+* Fix MySQL DATETIME metadata for federation projections
+
+* Rename MySQL storage flag to isMySQLStorage
+
+* Fix MySQL DATETIME result metadata in Proxy
+
+* Reuse dialect DATETIME detection for MySQL result metadata
+
+* Fix native MySQL DATETIME metadata in Proxy
+
+* Fix MySQL DATETIME metadata probing without executing queries
+
+* Skip optional MySQL DATETIME metadata probes for parameterized prepare
+
+* Keep Proxy result metadata tied to its JDBC source
+
+* Refactor query header attributes and MySQL column types
+
+* Remove optional native metadata probing from local MySQL PREPARE
+
+* Trim DATETIME metadata changes and restore resolver regression coverage
+
+* Restore unexpanded wildcard resolver metadata regression coverage
+
+* Restore callback test metadata fixtures
+
+**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java` (modified, +5/-4)
 ```diff
-@@ -26,6 +26,7 @@
- import org.antlr.v4.runtime.tree.TerminalNode;
- import org.apache.shardingsphere.database.connector.core.metadata.database.enums.NullsOrderType;
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
-+import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.sql.parser.api.ASTNode;
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParser.AExprContext;
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParser.AexprConstContext;
-@@ -125,6 +126,7 @@
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParser.WindowSpecificationContext;
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParser.WithClauseContext;
- import org.apache.shardingsphere.sql.parser.autogen.OpenGaussStatementParserBaseVisitor;
-+import org.apache.shardingsphere.sql.parser.engine.exception.SQLParsingException;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.AggregationType;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.CombineType;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.JoinType;
-@@ -221,6 +223,7 @@
- import java.util.List;
- import java.util.Locale;
- import java.util.Optional;
-+import java.util.regex.Matcher;
- import java.util.regex.Pattern;
- import java.util.stream.Collectors;
- 
-@@ -231,8 +234,14 @@
- @Getter(AccessLevel.PROTECTED)
- public abstract class OpenGaussStatementVisitor extends OpenGaussStatementParserBaseVisitor<ASTNode> {
-     
-+    private static final String INVALID_UNICODE_ESCAPE_CHARACTERS = "0123456789ABCDEFabcdef+'\" \t\n\r\f";
-+    
-     private static final Pattern WHITESPACE_PATTERN = Pattern.compile("\\s+");
-     
-+    private static final Pattern UNICODE_ESCAPE_PATTERN = Pattern.compile("[0-9A-Fa-f]{4}|\\+[0-9A-Fa-f]{6}");
-+    
-+    private static final Pattern UNPAIRED_SURROGATE_PATTERN = Pattern.compile("[\\uD800-\\uDFFF]");
-+    
-     private final DatabaseType databaseType;
-     
-     private final Collection<ParameterMarkerSegment> parameterMarkerSegments = new LinkedList<>();
-@@ -251,10 +260,52 @@ public final ASTNode visitNumberLiterals(final NumberLiteralsContext ctx) {
-     
-     @Override
-     public final ASTNode visitIdentifier(final IdentifierContext ctx) {
-+        if (null != ctx.UNICODE_ESCAPE()) {
-+            return visitUnicodeIdentifier(ctx);
+@@ -305,11 +305,12 @@ private List<QueryHeader> createQueryHeaders(final SQLStatementContext sqlStatem
+         List<QueryHeader> result = new ArrayList<>(columnCount);
+         QueryHeaderBuilderEngine queryHeaderBuilderEngine = new QueryHeaderBuilderEngine(database.getProtocolType());
+         ShardingSphereResultSetMetaData resultSetMetaData = new ShardingSphereResultSetMetaData(queryResultSample.getMetaData().getResultSetMetaData(), database, sqlStatementContext);
+-        Optional<ResultSet> resultSetSample = cachedResultSets.stream().findFirst();
+         for (int columnIndex = 1; columnIndex <= columnCount; columnIndex++) {
+-            result.add(resultSetSample.isPresent()
+-                    ? queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, resultSetSample.get(), database, columnIndex)
+-                    : queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
++            result.add(queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
 +        }
-         UnreservedWordContext unreservedWord = ctx.unreservedWord();
-         return null == unreservedWord ? new IdentifierValue(ctx.getText()) : visit(unreservedWord);
-     }
-     
-+    private IdentifierValue visitUnicodeIdentifier(final IdentifierContext ctx) {
-+        String quoted = ctx.IDENTIFIER_().getText();
-+        ShardingSpherePreconditions.checkState('"' == quoted.charAt(0), () -> new SQLParsingException("Unicode identifiers must be quoted"));
-+        ShardingSpherePreconditions.checkState(ctx.UNICODE_ESCAPE().getSymbol().getStopIndex() + 1 == ctx.IDENTIFIER_().getSymbol().getStartIndex(),
-+                () -> new SQLParsingException("Unicode escape prefix must immediately precede the quoted identifier"));
-+        char escape = null == ctx.uescape() ? '\\' : getUnicodeEscapeCharacter(ctx.uescape().STRING_().getText());
-+        return IdentifierValue.fromDecodedQuotedName(decodeUnicodeIdentifier(quoted.substring(1, quoted.length() - 1), escape));
-+    }
-+    
-+    private char getUnicodeEscapeCharacter(final String literal) {
-+        ShardingSpherePreconditions.checkState(3 == literal.length(), () -> new SQLParsingException("UESCAPE requires a single character"));
-+        char result = literal.charAt(1);
-+        ShardingSpherePreconditions.checkState(INVALID_UNICODE_ESCAPE_CHARACTERS.indexOf(result) < 0, () -> new SQLParsingException("Invalid Unicode escape character"));
-+        return result;
-+    }
-+    
-+    private String decodeUnicodeIdentifier(final String value, final char escape) {
-+        StringBuilder result = new StringBuilder(value.length());
-+        Matcher matcher = UNICODE_ESCAPE_PATTERN.matcher(value);
-+        int index = 0;
-+        while (index < value.length()) {
-+            char each = value.charAt(index++);
-+            if (escape != each) {
-+                result.append(each);
-+            } else if (index < value.length() && escape == value.charAt(index)) {
-+                result.append(each);
-+                index++;
-+            } else {
-+                ShardingSpherePreconditions.checkState(matcher.region(index, value.length()).lookingAt(), () -> new SQLParsingException("Invalid Unicode escape in identifier"));
-+                int codePoint = Integer.parseInt(matcher.group(), 16);
-+                ShardingSpherePreconditions.checkState(0 != codePoint && Character.isValidCodePoint(codePoint), () -> new SQLParsingException("Invalid Unicode code point in identifier"));
-+                result.appendCodePoint(codePoint);
-+                index = matcher.end();
-```
-
-**File**: `parser/sql/engine/dialect/opengauss/src/main/java/org/apache/shardingsphere/sql/parser/engine/opengauss/visitor/statement/type/OpenGaussDDLStatementVisitor.java` (modified, +1/-1)
-```diff
-@@ -571,7 +571,7 @@ public ASTNode visitIndexParams(final IndexParamsContext ctx) {
-         CollectionValue<ColumnSegment> result = new CollectionValue<>();
-         for (IndexElemContext each : ctx.indexElem()) {
-             if (null != each.colId()) {
--                result.getValue().add(new ColumnSegment(each.colId().start.getStartIndex(), each.colId().stop.getStopIndex(), new IdentifierValue(each.colId().getText())));
-+                result.getValue().add(new ColumnSegment(each.colId().start.getStartIndex(), each.colId().stop.getStopIndex(), (IdentifierValue) visit(each.colId().identifier())));
-             }
-             if (null != each.functionExprWindowless()) {
-                 FunctionSegment functionSegment = (FunctionSegment) visit(each.functionExprWindowless());
-```
-
-**File**: `test/it/binder/src/test/resources/cases/ddl/create-index.xml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@
-                 </table-bound>
-             </simple-table>
-         </table>
--        <index name="idx_name" start-index="13" stop-index="20" />
-+        <index name="idx_user_bt" start-index="13" stop-index="23" />
-         <column start-index="56" stop-index="62" name="user_id">
-             <column-bound>
-                 <original-database name="foo_db_1" />
-```
-
-**File**: `test/it/binder/src/test/resources/sqls/ddl/create-index.xml` (modified, +1/-3)
-```diff
-@@ -17,7 +17,5 @@
-   -->
- 
- <sql-cases>
--    <!-- TODO should assert index for all databases (only Oracle can support parse index right now)
--    <sql-case id="create_index_with_schema" value="CREATE INDEX idx_user_id ON public.t_order USING btree (user_id ASC NULLS LAST) TABLESPACE pg_default" db-types="PostgreSQL,openGauss" />
--    -->
-+    <sql-case id="create_index_with_schema" value="CREATE INDEX idx_user_bt ON public.t_order USING btree (user_id ASC NULLS LAST) TABLESPACE pg_default" db-types="PostgreSQL,openGauss" />
- </sql-cases>
-```
-
-**File**: `test/it/parser/src/main/java/org/apache/shardingsphere/test/it/sql/parser/internal/asserts/statement/ddl/standard/type/AlterIndexStatementAssert.java` (modified, +7/-2)
-```diff
-@@ -19,6 +19,7 @@
- 
- import lombok.AccessLevel;
- import lombok.NoArgsConstructor;
-+import org.apache.shardingsphere.sql.parser.statement.core.segment.ddl.index.IndexSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.generic.table.SimpleTableSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.type.ddl.index.AlterIndexStatement;
- import org.apache.shardingsphere.test.it.sql.parser.internal.asserts.SQLCaseAssertContext;
-@@ -60,8 +61,12 @@ private static void assertTable(final SQLCaseAssertContext assertContext, final
-     }
-     
-     private static void assertIndex(final SQLCaseAssertContext assertContext, final AlterIndexStatement actual, final AlterIndexStatementTestCase expected) {
--        if (actual.getIndex().isPresent()) {
--            IndexAssert.assertIs(assertContext, actual.getIndex().get(), expected.getIndex());
-+        Optional<IndexSegment> actualIndexSegment = actual.getIndex();
-+        if (null == expected.getIndex()) {
-+            assertFalse(actualIndexSegment.isPresent(), assertContext.getText("Actual index segment should not exist."));
-+        } else {
-+            assertTrue(actualIndexSegment.isPresent(), assertContext.getText("Actual index segment should exist."));
-+            IndexAssert.assertIs(assertContext, actualIndexSegment.get(), expected.getIndex());
++        Optional<ResultSet> jdbcResultSet = queryResultSample.getJDBCResultSet();
++        if (jdbcResultSet.isPresent()) {
++            queryHeaderBuilderEngine.appendProtocolAttributes(result, jdbcResultSet.get());
          }
+         return result;
+     }
+```
+
+**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallback.java` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ public ExecuteResult executeSQL(final String sql, final Statement statement, fin
+     protected abstract boolean execute(String sql, Statement statement, boolean isReturnGeneratedKeys) throws SQLException;
+     
+     private QueryResult createQueryResult(final ResultSet resultSet, final ConnectionMode connectionMode, final DatabaseType storageType) throws SQLException {
+-        return ConnectionMode.MEMORY_STRICTLY == connectionMode ? new JDBCStreamQueryResult(resultSet, storageType) : new JDBCMemoryQueryResult(resultSet, storageType);
++        return ConnectionMode.MEMORY_STRICTLY == connectionMode ? new JDBCStreamQueryResult(resultSet, storageType, true) : new JDBCMemoryQueryResult(resultSet, storageType, true);
+     }
+     
+     private long getGeneratedKey(final Statement statement) throws SQLException {
+```
+
+**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/response/header/query/QueryHeaderBuilder.java` (modified, +4/-3)
+```diff
+@@ -24,6 +24,7 @@
+ 
+ import java.sql.ResultSet;
+ import java.sql.SQLException;
++import java.util.Collection;
+ 
+ /**
+  * Query header builder.
+@@ -45,12 +46,12 @@ public interface QueryHeaderBuilder extends DatabaseTypedSPI {
+     QueryHeader build(ShardingSphereResultSetMetaData resultSetMetaData, ShardingSphereDatabase database, String columnName, String columnLabel, int columnIndex) throws SQLException;
+     
+     /**
+-     * Append protocol attributes to a query header built by this builder before it is published.
++     * Append protocol attributes to query headers.
+      *
+-     * @param queryHeader query header
++     * @param queryHeaders query headers
+      * @param resultSet JDBC result set
+      * @throws SQLException SQL exception
+      */
+-    default void appendProtocolAttributes(final QueryHeader queryHeader, final ResultSet resultSet) throws SQLException {
++    default void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
      }
  }
 ```
 
-**File**: `test/it/parser/src/main/java/org/apache/shardingsphere/test/it/sql/parser/internal/asserts/statement/ddl/standard/type/DropIndexStatementAssert.java` (modified, +1/-0)
+**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/response/header/query/QueryHeaderBuilderEngine.java` (modified, +14/-1)
 ```diff
-@@ -66,6 +66,7 @@ private static void assertTables(final SQLCaseAssertContext assertContext, final
+@@ -30,6 +30,8 @@
+ 
+ import java.sql.ResultSet;
+ import java.sql.SQLException;
++import java.util.Collection;
++import java.util.Collections;
+ 
+ /**
+  * Query header builder engine.
+@@ -92,7 +94,7 @@ public QueryHeader build(final SQLStatementContext sqlStatementContext, final Sh
+         QueryHeader result = null == projection
+                 ? queryHeaderBuilder.build(resultSetMetaData, database, resultSetMetaData.getColumnName(columnIndex), resultSetMetaData.getColumnLabel(columnIndex), columnIndex)
+                 : queryHeaderBuilder.build(resultSetMetaData, database, projection.getColumnName(), projection.getColumnLabel(), columnIndex);
+-        queryHeaderBuilder.appendProtocolAttributes(result, resultSet);
++        queryHeaderBuilder.appendProtocolAttributes(Collections.singleton(result), resultSet);
+         return result;
      }
      
-     private static void assertIndex(final SQLCaseAssertContext assertContext, final DropIndexStatement actual, final DropIndexStatementTestCase expected) {
-+        assertThat(assertContext.getText("Index segment count assertion error: "), actual.getIndexes().size(), is(expected.getIndexes().size()));
-         int count = 0;
-         for (IndexSegment each : actual.getIndexes()) {
-             IndexAssert.assertIs(assertContext, each, expected.getIndexes().get(count));
+@@ -107,4 +109,15 @@ private Projection findProjection(final SQLStatementContext sqlStatementContext,
+         ShardingSpherePreconditions.checkState(columnIndex <= mapping.getColumnCount(), () -> new ColumnIndexOutOfRangeException(columnIndex));
+         return mapping.findProjection(columnIndex);
+     }
++    
++    /**
++     * Append protocol attributes to query headers.
++     *
++     * @param queryHeaders query headers
++     * @param resultSet JDBC result set
++     * @throws SQLException SQL exception
++     */
++    public void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
++        queryHeaderBuilder.appendProtocolAttributes(queryHeaders, resultSet);
++    }
+ }
 ```
 
-**File**: `test/it/parser/src/main/resources/case/ddl/alter-index.xml` (modified, +20/-3)
+**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnectorTest.java` (modified, +11/-4)
 ```diff
-@@ -67,14 +67,17 @@
-     </alter-index>
+@@ -545,13 +545,17 @@ void assertExecuteWithQueryResult() throws SQLException {
+         QueryResult queryResult = mock(QueryResult.class);
+         QueryResultMetaData queryResultMetaData = mock(QueryResultMetaData.class);
+         ResultSetMetaData resultSetMetaData = mock(ResultSetMetaData.class);
+-        when(queryResultMetaData.getColumnCount()).thenReturn(1);
++        when(queryResultMetaData.getColumnCount()).thenReturn(2);
+         when(queryResultMetaData.getResultSetMetaData()).thenReturn(resultSetMetaData);
+         when(resultSetMetaData.getColumnName(1)).thenReturn("order_id");
+         when(resultSetMetaData.getColumnLabel(1)).thenReturn("order_id");
++        when(resultSetMetaData.getColumnName(2)).thenReturn("foo_text");
++        when(resultSetMetaData.getColumnLabel(2)).thenReturn("foo_text");
+         when(queryResult.getMetaData()).thenReturn(queryResultMetaData);
+-        when(proxySQLExecutor.execute(executionContext)).thenReturn(Collections.singletonList(queryResult));
+-        engine.add(resultSet);
++        when(queryResult.getJDBCResultSet()).thenReturn(Optional.of(resultSet));
++        when(proxySQLExecutor.execute(executionContext)).thenReturn(Arrays.asList(queryResult, mock(QueryResult.class)));
++        ResultSet otherResultSet = mock(ResultSet.class);
++        setField(engine, "cachedResultSets", Arrays.asList(otherResultSet, resultSet));
+         MergedResult mergedResult = mock(MergedResult.class);
+         when(mergedResult.next()).thenReturn(true);
+         when(mergedResult.getValue(1, Object.class)).thenReturn(1);
+@@ -560,7 +564,9 @@ void assertExecuteWithQueryResult() throws SQLException {
+         when(dialectDatabaseMetaData.getTransactionOption()).thenReturn(dialectTransactionOption);
+         QueryHeaderBuilder queryHeaderBuilder = mock(QueryHeaderBuilder.class);
+         QueryHeader queryHeader = new QueryHeader("", "", "order_id", "order_id", Types.INTEGER, "int4", 4, 0, true, false, false, false);
++        QueryHeader textQueryHeader = new QueryHeader("", "", "foo_text", "foo_text", Types.VARCHAR, "varchar", 32, 0, false, false, false, false);
+         when(queryHeaderBuilder.build(any(ShardingSphereResultSetMetaData.class), any(), eq("order_id"), eq("order_id"), eq(1))).thenReturn(queryHeader);
++        when(queryHeaderBuilder.build(any(ShardingSphereResultSetMetaData.class), any(), eq("foo_text"), eq("foo_text"), eq(2))).thenReturn(textQueryHeader);
+         try (
+                 MockedConstruction<KernelProcessor> mockedKernelProcessor = mockConstruction(KernelProcessor.class,
+                         (mock, context) -> when(mock.generateExecutionContext(any(QueryContext.class), any(RuleMetaData.class), any(ConfigurationProperties.class))).thenReturn(executionContext));
+@@ -579,7 +585,8 @@ void assertExecuteWithQueryResult() throws SQLException {
+             assertTrue(engine.next());
+             assertNotNull(engine.getRowData());
+             verify(queryHeaderBuilder).build(any(ShardingSphereResultSetMetaData.class), any(), eq("order_id"), eq("order_id"), eq(1));
+-            verify(queryHeaderBuilder).appendProtocolAttributes(queryHeader, resultSet);
++            verify(queryHeaderBuilder).build(any(ShardingSphereResultSetMetaData.class), any(), eq("foo_text"), eq("foo_text"), eq(2));
++            verify(queryHeaderBuilder).appendProtocolAttributes(Arrays.asList(queryHeader, textQueryHeader), resultSet);
+         }
+     }
      
-     <alter-index sql-case-id="alter_index_rebuild">
-+        <index name="order_index" start-index="12" stop-index="22" />
-         <table name="t_order" start-index="27" stop-index="33" />
-     </alter-index>
-     
-     <alter-index sql-case-id="alter_index_with_quota_bracket">
-+        <index name="order_index" start-delimiter="[" end-delimiter="]" start-index="12" stop-index="24" />
-         <table name="t_order" start-delimiter="[" end-delimiter="]" start-index="29" stop-index="37" />
-     </alter-index>
- 
-     <alter-index sql-case-id="alter_index_with_reorganize">
-+        <index name="order_index" start-index="12" stop-index="22" />
-         <table name="t_order" start-index="27" stop-index="33" />
-     </alter-index>
- 
-@@ -142,9 +145,23 @@
-         <index name="prod_idx" start-index="12" stop-index="19" />
-     </alter-index>
-     
--    <alter-index sql-case-id="alter_index_alter_column" />
--    <alter-index sql-case-id="alter_index_with_schema" />
--    <alter-index sql-case-id="alter_index_set_tablespace" />
-+    <alter-index sql-case-id="alter_index_alter_column">
-+        <index name="t_order_idx" start-index="12" stop-index="22" />
-+    </alter-index>
-+    <alter-index sql-case-id="alter_index_with_schema">
-+        <index name="t_order_idx" start-index="12" stop-index="29">
-+            <owner name="public" start-index="12" stop-index="17" />
-+        </index>
-+    </alter-index>
-+    <alter-index sql-case-id="alter_index_set_tablespace">
-+        <index name="distributors" start-index="12" stop-index="23" />
-+    </alter-index>
-+
-+    <alter-index sql-case-id="alter_index_set_tablespace_with_schema">
-+        <index name="t_order_idx" start-index="12" stop-index="29">
-+            <owner name="public" start-index="12" stop-index="17" />
-+        </index>
-+    </alter-index>
- 
-     <alter-index sql-case-id="alter_index_rebuild_basic">
-         <index name="idx_product_id" start-index="12" stop-index="25" />
 ```
 
----
-
-### Incident Patch 2: `0e01f329` (2026-11-27)
-**Commit Message**: Refactor Oracle parameter marker handling (#40556)
-
-* Refactor Oracle parameter marker handling
-
-* Fix Oracle bind marker ownership and grouping
-
-**File**: `parser/sql/engine/dialect/oracle/src/main/java/org/apache/shardingsphere/sql/parser/engine/oracle/visitor/statement/OracleStatementVisitor.java` (modified, +59/-7)
+**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallbackTest.java` (modified, +8/-4)
 ```diff
-@@ -24,6 +24,7 @@
- import org.antlr.v4.runtime.misc.Interval;
- import org.antlr.v4.runtime.tree.ParseTree;
- import org.antlr.v4.runtime.tree.TerminalNode;
-+import org.antlr.v4.runtime.tree.Trees;
- import org.apache.shardingsphere.database.connector.core.metadata.database.enums.NullsOrderType;
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
- import org.apache.shardingsphere.sql.parser.api.ASTNode;
-@@ -219,7 +220,7 @@ public abstract class OracleStatementVisitor extends OracleStatementBaseVisitor<
+@@ -23,6 +23,7 @@
+ import org.apache.shardingsphere.infra.config.props.ConfigurationPropertyKey;
+ import org.apache.shardingsphere.infra.executor.sql.execute.engine.ConnectionMode;
+ import org.apache.shardingsphere.infra.executor.sql.execute.result.ExecuteResult;
++import org.apache.shardingsphere.infra.executor.sql.execute.result.query.QueryResult;
+ import org.apache.shardingsphere.infra.executor.sql.execute.result.query.impl.driver.jdbc.type.memory.JDBCMemoryQueryResult;
+ import org.apache.shardingsphere.infra.executor.sql.execute.result.query.impl.driver.jdbc.type.stream.JDBCStreamQueryResult;
+ import org.apache.shardingsphere.infra.executor.sql.execute.result.update.UpdateResult;
+@@ -62,6 +63,7 @@
+ import static org.hamcrest.MatcherAssert.assertThat;
+ import static org.hamcrest.Matchers.is;
+ import static org.hamcrest.Matchers.isA;
++import static org.hamcrest.Matchers.sameInstance;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.ArgumentMatchers.any;
+@@ -117,10 +119,12 @@ void assertExecuteSQLCoversQueryModesAndFetchMetaDataToggle() throws ReflectiveO
+         when(memoryResultSet.getMetaData()).thenReturn(memoryMetaData);
+         when(memoryMetaData.getColumnCount()).thenReturn(0);
+         ProxyJDBCExecutorCallback callback = mockCallback(true, true, true, true);
+-        ExecuteResult streamResult = callback.executeSQL("foo_sql", streamStatement, ConnectionMode.MEMORY_STRICTLY, databaseType);
+-        ExecuteResult memoryResult = callback.executeSQL("bar_sql", memoryStatement, ConnectionMode.CONNECTION_STRICTLY, databaseType);
+-        assertThat(streamResult, isA(JDBCStreamQueryResult.class));
+-        assertThat(memoryResult, isA(JDBCMemoryQueryResult.class));
++        QueryResult actualStreamResult = (QueryResult) callback.executeSQL("foo_sql", streamStatement, ConnectionMode.MEMORY_STRICTLY, databaseType);
++        QueryResult actualMemoryResult = (QueryResult) callback.executeSQL("bar_sql", memoryStatement, ConnectionMode.CONNECTION_STRICTLY, databaseType);
++        assertThat(actualStreamResult, isA(JDBCStreamQueryResult.class));
++        assertThat(actualMemoryResult, isA(JDBCMemoryQueryResult.class));
++        assertThat(actualStreamResult.getJDBCResultSet().get(), sameInstance(streamResultSet));
++        assertThat(actualMemoryResult.getJDBCResultSet().get(), sameInstance(memoryResultSet));
+         verify(databaseProxyConnector).add(streamStatement);
+         verify(databaseProxyConnector).add(streamResultSet);
+         verify(databaseProxyConnector).add(memoryStatement);
+```
+
+**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/response/header/query/QueryHeaderBuilderEngineTest.java` (modified, +1/-1)
+```diff
+@@ -104,7 +104,7 @@ void assertBuildWithJDBCResultSet() throws SQLException {
+             spiLoader.when(() -> DatabaseTypedSPILoader.getService(QueryHeaderBuilder.class, databaseType)).thenReturn(queryHeaderBuilder);
+             QueryHeader actualQueryHeader = new QueryHeaderBuilderEngine(databaseType).build(sqlStatementContext, resultSetMetaData, resultSet, database, 1);
+             assertThat(actualQueryHeader, is(expectedQueryHeader));
+-            verify(queryHeaderBuilder).appendProtocolAttributes(expectedQueryHeader, resultSet);
++            verify(queryHeaderBuilder).appendProtocolAttributes(Collections.singleton(expectedQueryHeader), resultSet);
+         }
+     }
      
-     private final Collection<ParameterMarkerSegment> globalParameterMarkerSegments = new LinkedList<>();
+```
+
+**File**: `proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilder.java` (modified, +29/-0)
+```diff
+@@ -17,24 +17,33 @@
+ 
+ package org.apache.shardingsphere.proxy.backend.mysql.response.header.query;
+ 
++import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
++import org.apache.shardingsphere.database.connector.core.type.DatabaseTypeFactory;
++import org.apache.shardingsphere.database.protocol.mysql.constant.MySQLBinaryColumnType;
+ import org.apache.shardingsphere.driver.jdbc.core.resultset.ShardingSphereResultSetMetaData;
+ import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.metadata.database.ShardingSphereDatabase;
+ import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereColumn;
+ import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereSchema;
++import org.apache.shardingsphere.proxy.backend.context.ProxyContext;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeaderBuilder;
++import org.apache.shardingsphere.sqlfederation.rule.SQLFederationRule;
+ 
++import java.sql.ResultSet;
+ import java.sql.ResultSetMetaData;
+ import java.sql.SQLException;
+ import java.sql.Types;
++import java.util.Collection;
+ import java.util.Optional;
+ 
+ /**
+  * Query header builder for MySQL.
+  */
+ public final class MySQLQueryHeaderBuilder implements QueryHeaderBuilder {
      
--    private final Collection<ParameterMarkerSegment> statementParameterMarkerSegments = new LinkedList<>();
-+    private Collection<ParameterMarkerSegment> statementParameterMarkerSegments = new LinkedList<>();
++    public static final String COLUMN_TYPE = "columnType";
++    
+     @Override
+     @HighFrequencyInvocation
+     public QueryHeader build(final ShardingSphereResultSetMetaData resultSetMetaData, final ShardingSphereDatabase database, final String columnName, final String columnLabel,
+@@ -74,6 +83,26 @@ private int getDecimals(final int decimals, final int columnType, final int colu
+         return result >= 1 && result <= 6 ? result : decimals;
+     }
      
-     private final List<SQLStatementSegment> sqlStatementsInPlsql = new ArrayList<>();
-     
-@@ -265,6 +266,9 @@ private int countParameterMarkers(final String sql) {
-             if (advanceInAlternativeQuotedText(sql, state)) {
-                 continue;
-             }
-+            if (advanceInQuotedIdentifier(sql, state)) {
++    @Override
++    @HighFrequencyInvocation
++    public void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
++        if (ProxyContext.getInstance().getContextManager().getMetaDataContexts().getMetaData().getGlobalRuleMetaData().getSingleRule(SQLFederationRule.class).isSqlFederationEnabled()) {
++            return;
++        }
++        DatabaseType storageType = null;
++        for (QueryHeader each : queryHeaders) {
++            if (Types.TIMESTAMP != each.getColumnType() || !"DATETIME".equalsIgnoreCase(each.getColumnTypeName())) {
 +                continue;
 +            }
-             if (advanceInOrToggleStringLiteral(sql, state)) {
-                 continue;
-             }
-@@ -354,6 +358,22 @@ private char getAlternativeQuoteCloseDelimiter(final char quoteDelimiter) {
-         }
-     }
-     
-+    private boolean advanceInQuotedIdentifier(final String sql, final ParameterMarkerScanState state) {
-+        if (state.inStringLiteral || '"' != sql.charAt(state.index)) {
-+            return false;
-+        }
-+        while (++state.index < sql.length()) {
-+            char ch = sql.charAt(state.index);
-+            if ('\\' == ch) {
-+                state.index++;
-+            } else if ('"' == ch) {
-+                state.index++;
-+                break;
++            if (null == storageType) {
++                storageType = DatabaseTypeFactory.get(resultSet.getStatement().getConnection().getMetaData());
++            }
++            if ("MySQL".equals(storageType.getType())) {
++                each.getProtocolAttributes().put(COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
 +            }
 +        }
-+        return true;
 +    }
 +    
-     private boolean advanceInOrToggleStringLiteral(final String sql, final ParameterMarkerScanState state) {
-         if (sql.charAt(state.index) != '\'') {
-             return false;
-@@ -893,6 +913,21 @@ public ASTNode visitPseudorecord(final PseudorecordContext ctx) {
-         return result;
-     }
-     
-+    /**
-+     * Register parameter markers from a parse subtree.
-+     *
-+     * @param context parse subtree
-+     * @return registered marker expressions
-+     */
-+    protected final Collection<ParameterMarkerExpressionSegment> registerParameterMarkers(final ParseTree context) {
-+        Collection<ParseTree> markerNodes = Trees.findAllRuleNodes(context, OracleStatementParser.RULE_parameterMarker);
-+        Collection<ParameterMarkerExpressionSegment> result = new ArrayList<>(markerNodes.size());
-+        for (ParseTree each : markerNodes) {
-+            result.add(createParameterMarkerExpressionSegment((ParameterMarkerContext) each));
-+        }
-+        return result;
-+    }
-+    
-     protected ParameterMarkerExpressionSegment createParameterMarkerExpressionSegment(final ParameterMarkerContext ctx) {
-         return createParameterMarkerExpressionSegment((ParameterMarkerValue) visit(ctx), ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex());
-     }
-@@ -1028,11 +1063,7 @@ public ASTNode visitAnalyticFunction(final AnalyticFunctionContext ctx) {
-     }
-     
-     private Collection<ExpressionSegment> getAnalyticFunctionParameters(final AnalyticFunctionContext ctx) {
--        Collection<ExpressionSegment> result = new LinkedList<>();
--        List<ExprContext> exprContexts = ctx.expr();
--        if (!exprContexts.isEmpty()) {
--            result.add((ExpressionSegment) visit(exprContexts.get(0)));
--        }
-+        Collection<ExpressionSegment> result = getExpressions(ctx.expr());
-         if (null != ctx.leadLagInfo()) {
-             for (ExprContext each : ctx.leadLagInfo().expr()) {
-                 result.add((ExpressionSegment) visit(each));
-@@ -1150,7 +1181,7 @@ protected Collection<ExpressionSegment> getPartitionListSegments(final QueryPart
-     
      @Override
-     public ASTNode visitWindowingClause(final WindowingClauseContext ctx) {
--        return new CommonExpressionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), getOriginalText(ctx), Collections.emptyList());
-+        return new CommonExpressionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), getOriginalText(ctx), getExpressions(ctx.expr()));
-     }
-     
-     @Override
-@@ -1555,6 +1586,9 @@ public ASTNode visitFirstOrLastValueFunction(final FirstOrLastValueFunctionConte
-     @Override
-     public ASTNode visitTrimFunction(final TrimFunctionContext ctx) {
-         FunctionSegment result = new FunctionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), ctx.TRIM().getText(), getOriginalText(ctx));
-+        if (null != ctx.trimOperands()) {
-+            result.getParameters().addAll(registerParameterMarkers(ctx.trim
-```
-
-**File**: `parser/sql/engine/dialect/oracle/src/main/java/org/apache/shardingsphere/sql/parser/engine/oracle/visitor/statement/type/OracleDMLStatementVisitor.java` (modified, +5/-1)
-```diff
-@@ -78,6 +78,7 @@
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.ModelClauseContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.ModelColumnClausesContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.ModelColumnContext;
-+import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.ModelExprContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.MultiColumnForLoopContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.MultiTableElementContext;
- import org.apache.shardingsphere.sql.parser.autogen.OracleStatementParser.MultiTableInsertIntoClauseContext;
-@@ -932,6 +933,9 @@ public ASTNode visitModelClause(final ModelClauseContext ctx) {
-                 result.getCellAssignmentSelects().add(extractSelectSubqueryValueFromMultiColumnForLoop(each.multiColumnForLoop()));
-             }
-         }
-+        for (ModelExprContext each : ctx.mainModel().modelRulesClause().modelExpr()) {
-+            registerParameterMarkers(each);
-+        }
-         return result;
-     }
-     
-@@ -1646,7 +1650,7 @@ private Collection<OrderByItemSegment> generateOrderByItemSegmentsFromExpression
-     
-     @Override
-     public ASTNode visitSubquery(final SubqueryContext ctx) {
--        return visit(ctx.selectSubquery());
-+        return visitScalarSubquery(ctx.selectSubquery());
-     }
-     
-     @Override
-```
-
-**File**: `test/it/parser/src/main/resources/case/dml/select.xml` (modified, +51/-2)
-```diff
-@@ -8097,7 +8097,7 @@
-         </order-by>
-     </select>
-     
--    <select sql-case-id="select_oracle_model_cv_parameter">
-+    <select sql-case-id="select_oracle_model_cv_parameter" parameters="2" parameter-marker-count="1">
-         <from>
-             <simple-table name="t_product" start-index="40" stop-index="48" />
-         </from>
-@@ -8115,7 +8115,7 @@
-         </order-by>
-     </select>
-     
--    <select sql-case-id="select_oracle_model_partition_cv_parameter">
-+    <select sql-case-id="select_oracle_model_partition_cv_parameter" parameters="1" parameter-marker-count="1">
-         <from>
-             <simple-table name="t_product" start-index="52" stop-index="60" />
-         </from>
-@@ -8136,6 +8136,55 @@
-         </order-by>
-     </select>
- 
-+    <select sql-case-id="select_oracle_analytic_window_and_trim_parameters" parameters="2, 1, 1, x" parameter-marker-count="4">
-+        <projections start-index="7" stop-index="123">
-+            <expression-projection text="NTH_VALUE(&quot;pri?ce&quot;, ?) OVER (ORDER BY product_id ROWS BETWEEN ? PRECEDING AND ? FOLLOWING)" start-index="7" stop-index="96">
-+                <expr>
-+                    <function function-name="NTH_VALUE" text="NTH_VALUE(&quot;pri?ce&quot;, ?) OVER (ORDER BY product_id ROWS BETWEEN ? PRECEDING AND ? FOLLOWING)" start-index="7" stop-index="96">
-+                        <parameter>
-+                            <column name="pri?ce" start-delimiter="&quot;" end-delimiter="&quot;" start-index="17" stop-index="24" />
-+                        </parameter>
-+                        <parameter>
-+                            <parameter-marker-expression parameter-index="0" start-index="27" stop-index="27" />
-+                        </parameter>
-+                        <window-item start-index="30" stop-index="96">
-+                            <order-by start-index="36" stop-index="54">
-+                                <column-item name="product_id" order-direction="ASC" start-index="45" stop-index="54" />
-+                            </order-by>
-+                            <frame>
-+                                <common-expression text="ROWS BETWEEN ? PRECEDING AND ? FOLLOWING" start-index="56" stop-index="95">
-+                                    <children>
-+                                        <expression>
-+                                            <parameter-marker-expression parameter-index="1" start-index="69" stop-index="69" />
-+                                        </expression>
-+                                        <expression>
-+                                            <parameter-marker-expression parameter-index="2" start-index="85" stop-index="85" />
-+                                        </expression>
-+                                    </children>
-+                                </common-expression>
-+                            </frame>
-+                        </window-item>
-+                    </function>
-+                </expr>
-+            </expression-projection>
-+            <expression-projection text="TRIM(? FROM product_name)" start-index="99" stop-index="123">
-+                <expr>
-+                    <function function-name="TRIM" text="TRIM(? FROM product_name)" start-index="99" stop-index="123">
-+                        <parameter>
-+                            <parameter-marker-expression parameter-index="3" start-index="104" stop-index="104" />
-+                        </parameter>
-+                        <parameter>
-+                            <column name="product_name" start-index="111" stop-index="122" />
-+                        </parameter>
-+                    </function>
-+                </expr>
-+            </expression-projection>
-+        </projections>
-+        <from>
-+            <simple-table name="t_product" start-index="130" stop-index="138" />
-+        </from>
-+    </select>
-+
-     <select sql-case-id="select_with_trim_function_multi">
-         <projections start-index="7" stop-index="203" literal-start-index="7" literal-stop-index="203">
-             <expression-projection text="TRIM('  derby ')" start-index="7" stop-index="22" literal-start-index="7" literal-stop-index="22">
-```
-
-**File**: `test/it/parser/src/main/resources/sql/supported/dml/select.xml` (modified, +1/-0)
-```diff
-@@ -286,6 +286,7 @@
-     <sql-case id="select_with_order_by_index_oracle" value="SELECT * FROM t_order ORDER BY 1 NULLS LAST" db-types="Oracle" />
-     <sql-case id="select_is_nan_oracle" value="SELECT to_binary_float('NaN') FROM dual WHERE to_binary_float('NaN') IS NAN" db-types="Oracle" />
-     <sql-case id="select_group_by_rollup_oracle_with_rollup" value="SELECT department_id, COUNT(*) FROM employees GROUP BY ROLLUP(department_id)" db-types="Oracle" />
-+    <sql-case id="select_oracle_analytic_window_and_trim_parameters" value="SELECT NTH_VALUE(&quot;pri?ce&quot;, ?) OVER (ORDER BY product_id ROWS BETWEEN ? PRECEDING AND ? FOLLOWING), TRIM(? FROM product_name) FROM t_product" db-types="Oracle" case-types="PLACEHOLDER" />
-     <sql-case id="select_with_trim_function_multi" value="select TRIM('  derby '), TRIM(BOTH ' ' FROM '  derby '), TRIM(TRAILING ' ' FROM '  derby '), TRIM(cast (null as char(1)) FROM '  derby '), TRIM(' ' FROM cast(null as varchar(30))), TRIM('y' FROM ' derby') FROM employees" db-types="Oracle" />
-     <sql-case id="select_with_trim_function_simple" value="SELECT TRIM( '.,! ' FROM '     #     test    .') AS Result" db-types="SQLServer" />
-     <sql-case id="select_oracle_quantified_some_subquery" value="SELECT user_id FROM t_user WHERE user_id = SOME (SELECT user_id FROM t_order)" db-types="Oracle" />
+     public String getDatabaseType() {
+         return "MySQL";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40557** (2026-11-27): Support index DDL parsing across SQL dialects (@strongduanmu)
-- **PR #40556** (2026-11-27): Refactor Oracle parameter marker handling (@strongduanmu)
-- **PR #40553** (2026-11-26): Allow requested recommended skill availability warnings (@terrymanu)
-- **PR #40551** (2026-11-24): Clarify standard capability reuse before adding mechanisms (@terrymanu)
-- **PR #40545** (2026-11-24): Fix prepared statement parameter index validation (@terrymanu)
-- **PR #40543** (2026-11-23): Use AST and dialect options for PostgreSQL SQL handling (@strongduanmu)
+- **PR #40566** (2026-11-28): Add SingleChannelConsumerImporterTest (@terrymanu)
+- **PR #40565** (2026-11-28): Cover PipelineContextManager lifecycle (@terrymanu)
+- **PR #40564** (2026-11-28): Code format for ShardingSpherePipelineDataSourceCreatorTest (@terrymanu)
+- **PR #40563** (2026-11-28): Add @HighFrequencyInvocation on OpenTelemetryJDBCExecutorCallbackAdvice (@terrymanu)
+- **PR #40562** (2026-11-28): Exclude SQL parsing from high-frequency coding standards (@terrymanu)
+- **PR #40561** (2026-11-28): Add Short pagination tests with helper after first caller (@terrymanu)
 
 ---
 
@@ -1969,31 +1799,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Support index DDL parsing across SQL dialects
+## X. MySQL DATETIME result column metadata in Proxy
 
 **RULE**:
-When implementing operations in `RELEASE-NOTES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d76e38a`: Support index DDL parsing across SQL dialects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed912d80`: MySQL DATETIME result column metadata in Proxy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `RELEASE-NOTES.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-1. SQL Parser: Support Unicode-escaped index names, table names, and direct column references in openGauss `CREATE INDEX` statements - [#40557](https://github.com/apache/shardingsphere/pull/40557)
+            result.add(queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
+        }
+        Optional<ResultSet> jdbcResultSet = queryResultSample.getJDBCResultSet();
+        if (jdbcResultSet.isPresent()) {
+            queryHeaderBuilderEngine.appendProtocolAttributes(result, jdbcResultSet.get());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        Optional<ResultSet> resultSetSample = cachedResultSets.stream().findFirst();
+            result.add(resultSetSample.isPresent()
+                    ? queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, resultSetSample.get(), database, columnIndex)
+                    : queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d76e38a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed912d80` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-TZRS",
-    "timestamp": "2026-11-27T21:56:33.496Z",
-    "repository": "pimalaya/himalaya",
-    "learningId": "learn-github-pimalaya-himalaya",
-    "contentHash": "e68c8f57a9ef420dc6ccdfdb858fe09a3fa99199e84f1e41bab505bdca0f2eef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-U5P5",
-    "timestamp": "2026-11-27T21:56:41.177Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "dd1525c22313869a16d2bd995174cdd34695348dc130dc5d86e63b97134f9518",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-50UH",
-    "timestamp": "2026-11-27T22:05:08.105Z",
-    "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
-    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
-    "contentHash": "e4bb187e8d7c0da5efe292a22e24a2cdc922f488aeaa16e0bf8905fc74313186",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-57XF",
     "timestamp": "2026-11-27T22:05:17.283Z",
     "repository": "moby/buildkit",
@@ -7490,6 +7445,51 @@
     "repository": "NativeScript/NativeScript",
     "learningId": "learn-github-nativescript-nativescript",
     "contentHash": "c19821ee359225aaac988556a1374a80f4cb17f7bce3f3a8d2624268bf6ece78",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-TFH8",
+    "timestamp": "2026-11-29T21:59:27.644Z",
+    "repository": "Edge0/Audio8-ASR-Infinite",
+    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+    "contentHash": "34af788bbcc8617b4c4acf0b86bb5365154cbf030f85ddb9ef3b3480250d6c80",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-TNIM",
+    "timestamp": "2026-11-29T21:59:38.062Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "91d16bc3ee2714427e1d0a11857ce9f8b111576a621296175ff354debbff66b7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-TRN3",
+    "timestamp": "2026-11-29T21:59:43.407Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "e034d49f1eabf0641f2a68f2d7f8f7d8244584941b8d119bb1be1d769661be40",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T23:29:16.547Z",
+  "timestamp": "2026-11-29T21:59:48.771Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T23:29:16.547Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T21:59:48.771Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io-radar-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `2fea63b1`  
+> **Source Version**: `2222d966`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:28:32.789Z  
+> **Timestamp**: 2026-11-29T21:59:36.477Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:28:32.784Z  
+> **Harvest Timestamp**: 2026-11-29T21:59:36.465Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4251 stars
+- **Stars / Engagement**: 4275 stars
 
 ---
 
@@ -2633,202 +2633,136 @@ func indexShortNames(resources []k8score.APIResource) map[shortNameKey]bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42fe5e31` (2026-11-28)
-**Commit Message**: Expose the observed Kubernetes UID and version on request in get_resource (#2940)
+### Incident Patch 1: `d1842f4d` (2026-11-29)
+**Commit Message**: Let Codex apply a confirmed Diagnose fix (#3001)
 
-A client that saves a Kubernetes read can now tell whether the named
-object has been replaced or has changed since the read. Request
-`get_resource` with `include=identity`. The result includes
-`identity.uid` and `identity.resourceVersion` as opaque strings when the
-observed object has both.
+## Problem
 
-The pair comes from the object used for that same authorized read. The
-ordinary minified resource and Secret redaction stay intact, including
-when the caller requests other extras. Callers comparing a stored
-observation can require the pair before presenting a write.
+With Codex as the Diagnose agent, a confirmed **Apply** never reached
+the cluster. Codex called Radar's write tool (for example
+`patch_resource`), and Codex's own CLI rejected the call before sending
+it: "MCP tool call requires approval, but approval policy is never". The
+turn ended with an unknown outcome, and the verification turn then found
+nothing had changed. Read-only investigations and follow-ups were
+unaffected.
 
-Tests exercise a Deployment, an unstructured custom resource, a Secret,
-an unavailable version and a permission-denied read through the normal
-MCP handler. The tool catalog documents the option.
+`codex exec` never prompts for approval, so it refuses every MCP tool
+marked destructive, and all of Radar's write tools are. Fixes RAD-1103.
 
-**File**: `docs/mcp.md` (modified, +1/-1)
+## Change
+
+On a confirmed Apply turn only, Radar passes `-c
+mcp_servers.radar.tools.<tool>.approval_mode="approve"` for each tool in
+`investigation.WriteTools`. That is the same list Claude Code is allowed
+on Apply turns.
+
+- Approval is per tool, by name. Older Codex versions read only per-tool
+approval, and a write tool kept out of `WriteTools` stays unapproved
+even if the Apply mount serves it.
+- Read turns are unchanged: no approval setting is passed. Explanation,
+manual verification and the automatic post-apply verification all run as
+read turns.
+- Every exist
+
+**File**: `internal/ai/agent_codex.go` (modified, +11/-1)
 ```diff
-@@ -1230,7 +1230,7 @@ For `get_cost` and `get_rightsizing`, see [Cost and rightsizing evidence limits]
- | `top_resources` | Live metrics ranked like `kubectl top | sort`, joined with K8s context (status, restarts, owner, requests/limits). Use for CPU/memory/OOM/load symptoms. | `kind` (optional: `pods` default, `workloads`, `nodes`), `namespace` (optional), `sort` (optional: `cpu` default, `memory`), `limit` (optional, default 20, max 100) |
- | `list_resources` | List resources of a kind with minified summaries + per-row `summaryContext` (managedBy / health / issueCount). Returns `{summary, next?, coverage, items}`: a sentence saying what the rows cover and what Radar did not read, what you can do to complete it when you can, then the same as data ([lists](#lists)). | `kind` (required), `group` (optional), `namespace` (optional), `context` (optional: default / `none`) |
- | `search` | Find resources by content/term match (config keys, env refs, images, label values, CRD fields, webhook configs, status messages). Tokens AND'd; secret values and CA bundles never indexed. Supports `kind:`/`ns:`/`label:`/`image:` modifiers (a Kind, its plural, or a kubectl short name such as `netpol`, `ing`, `sa`, `quota`, from API discovery, so a CRD's own short names such as `vpa` work too) and CEL `filter`. Searches workloads, Pods, Services, Ingresses, IngressClasses, NetworkPolicies, ConfigMaps, Secrets (names only), PVCs, PVs, StorageClasses, HPAs, PDBs, ResourceQuotas, LimitRanges, ServiceAccounts, Roles, RoleBindings, ClusterRoles, ClusterRoleBindings, Nodes, Namespaces, Events (with `kind:Event`) and watched CRDs; a `kind:` term also searches a large CRD Radar watches only on demand. Endpoints, EndpointSlices and Leases are not searched; use `list_resources`. An IP address, `ip:port` or `[v6]:port` (a client address from a log) matches that whole address only (`10.0.1.2` never matches `10.0.1.23`): a hit with site `ip:<role>` holds it (`podIP`, `hostNetworkPod`, `clusterIP`, `externalIP`, `loadBalancerIP` from status, `node<AddressType>` such as `nodeInternalIP`; `exitedPodIP` is a finished pod's old IP, which a running pod may have been given since, and ranks below a running holder); other sites, such as a Pod's `status.hostIP` or a ConfigMap URL, only mention it. A query of one IP alone whose untruncated hits include no running holder adds `ipHint`: Pod IPs are reused, a deleted pod's IP no longer resolves, and the address may be outside the cluster. Trivy Operator reports match by CVE ID with package and installed/fixed versions, SBOM component, failed check ID and scanned image (`image:`); a secret finding's matched text is never indexed or reachable. Free tokens can land on different findings of one report, so use the CEL `report` binding (`report.vulnerabilities.exists(v, …)`) to match a single finding. A report is scan-time evidence: `summaryContext.managedBy` names the workload and `summaryContext.scanned` the scanned object (`missing` means Radar can't find it). By default Trivy Operator deletes an old ReplicaSet's reports after a rollout; with `vulnerabilityScannerScanOnlyCurrentRevisions: false` they stay, and `scanned.replicas: 0` usually marks one (a Deployment scaled to zero also reads 0). Trivy reports are returned only where the caller may list that report kind. Every result carries `coverage` (`status`, `narrowedBy`, `gaps`), and a partial result, an empty narrowed one, or one with hits that Radar's namespace collection or pin limited adds `coverageHint`; see [Search coverage](#search-coverage-and-cel-object-filters). | `query` (required), `filter` (optional CEL), `limit` (optional) |
--| `get_resource` | Inspect one known resource: minified spec, status, and metadata, plus default-on `resourceContext` with relationships and available resource-specific summaries. Operational issues and static audit posture remain distinct; audit findings are mostly latent risk, though some (expired certificates, dangling references) can be live failures. See [integration documentation](integrations.md) for controller-specific context and limits. Optional supplemental data adds events, metrics, recent changes, rollback revisions, detailed issue context, or a Node drain estimate. `include=drain-plan` reuses the read-only REST drain estimator with the caller’s credentials and the removal drawer’s explicit options; it returns up to 100 current pods, full summary counts, `drainPlanTotalPods` and `drainPlanPodsTruncated`. It evaluates Eviction API/PDB eligibility, not controller-specific policy or eviction history. `include=issues` returns up to three `relatedIssues`, with `relatedIssuesTotal` and `relatedIssuesTruncated`; this is independent of `context=none`. `staleEnv` lists env vars that running containers read from a Secret or ConfigMap key and that started before that key's last data write, so they likely still hold the earlier value until restart: on a Secret or ConfigMap it names the consuming Pods, on a Pod or workloa
+@@ -17,7 +17,8 @@ import (
+ 
+ // codexAgent drives the Codex CLI (`codex exec`). Codex has no per-MCP-tool
+ // allowlist and its shell can't be disabled, so containment differs from Claude:
+-//   - cluster access is gated by the read-only MCP MOUNT (radar-side), not flags;
++//   - cluster access is gated by the MCP MOUNT (radar-side), not flags: the
++//     read-only mount on investigation turns, /mcp-apply on confirmed apply turns;
+ //   - --sandbox read-only blocks the model's shell from network + filesystem
+ //     writes (verified: no loopback, no kubectl), though it can still READ local
+ //     files into context — disclosed to the user;
+@@ -53,6 +54,15 @@ func (a *codexAgent) command(ctx context.Context, s turnSpec) (*exec.Cmd, func()
+ 	// the agent also gets the user's own MCP servers (possibly write/network/cloud
+ 	// capable) + local file reads: a deliberate trusted mode, not a contained one.
+ 	base := []string{"--json", "--skip-git-repo-check", "-c", mcpCfg}
++	if s.apply {
++		// codex exec never prompts, so it refuses every MCP tool marked destructive
++		// (all of Radar's write tools) unless that tool is approved here. Approve the
++		// same write tools Claude is allowed, by name: older Codex reads only per-tool
++		// approval, and a write tool kept out of WriteTools stays unapproved.
++		for _, t := range investigation.WriteTools {
++			base = append(base, "-c", fmt.Sprintf("mcp_servers.radar.tools.%s.approval_mode=%q", t, "approve"))
++		}
++	}
+ 	// Emit reasoning summaries so the UI can show the model's thinking between tool
+ 	// calls (off by default — without this the stream is only tool calls + the final
+ 	// message). The Codex parser maps these `reasoning` items to thinking events.
 ```
 
-**File**: `internal/mcp/resource_identity_test.go` (added, +96/-0)
+**File**: `internal/ai/agent_codex_test.go` (modified, +47/-0)
 ```diff
-@@ -0,0 +1,96 @@
-+package mcp
+@@ -4,6 +4,7 @@ import (
+ 	"context"
+ 	"encoding/json"
+ 	"io"
++	"slices"
+ 	"strings"
+ 	"testing"
+ 
+@@ -263,3 +264,49 @@ func TestCodexPromptGoesOverStdin(t *testing.T) {
+ 		}
+ 	}
+ }
 +
-+import (
-+	"encoding/json"
-+	"strings"
-+	"testing"
-+
-+	"github.com/skyhook-io/radar/internal/k8s"
-+	appsv1 "k8s.io/api/apps/v1"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	dynamicfake "k8s.io/client-go/dynamic/fake"
-+	"k8s.io/client-go/kubernetes/fake"
-+)
-+
-+func TestGetResourceObservedIdentity(t *testing.T) {
-+	const secretValue = "private-example-secret"
-+	m := metav1.ObjectMeta{Name: "web", Namespace: "alpha", UID: "web-deployment", ResourceVersion: "v-42", Generation: 12}
-+	replicas := int32(2)
-+	deployment := &appsv1.Deployment{ObjectMeta: m, Spec: appsv1.DeploymentSpec{Replicas: &replicas, Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"app": "web"}}}}
-+	secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "settings", Namespace: "alpha", UID: "web-secret", ResourceVersion: "v-41"}, Data: map[string][]byte{"token": []byte(secretValue)}}
-+	missing := &corev1.Pod{ObjectMeta: metav1.ObjectMeta{Name: "unversioned", Namespace: "alpha", UID: "pod-without-version"}}
-+	if err := k8s.InitTestResourceCache(fake.NewSimpleClientset(fixtureNamespaces(deployment, secret, missing)...)); err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(k8s.ResetTestState)
-+
-+	const group = "example.test"
-+	gvr := schema.GroupVersionResource{Group: group, Version: "v1", Resource: "widgets"}
-+	widget := &unstructured.Unstructured{Object: map[string]any{"apiVersion": group + "/v1", "kind": "Widget", "metadata": map[string]any{"name": "web", "namespace": "alpha", "uid": "web-widget", "resourceVersion": "opaque-A"}}}
-+	dynamic := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(), map[schema.GroupVersionResource]string{gvr: "WidgetList"}, widget)
-+	if err := k8s.InitTestDynamicResourceCache(dynamic, []k8s.APIResource{{Name: "widgets", Kind: "Widget", Group: group, Version: "v1", Namespaced: true, Verbs: []string{"get", "list", "watch"}}}); err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(k8s.ResetTestDynamicState)
-+	if _, err := k8s.GetResourceCache().ListDynamicWithGroup(t.Context(), "Widget", "alpha", group); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	for _, tc := range []struct{ kind, group, name, include, context, uid, rv string }{
-+		{"Deployment", "apps", "web", "identity", "none", "web-deployment", "v-42"},
-+		{"Deployment", "apps", "web", "", "none", "", ""},
-+		{"Widget", group, "web", "identity", "basic", "web-widget", "opaque-A"},
-+		{"Secret", "", "settings", "issues, identity", "none", "web-secret", "v-41"},
-+		{"Pod", "", "unversioned", "identity", "none", "", ""},
++// codex exec never asks for approval, so it refuses MCP tools marked
++// destructive unless each is approved up front. Only an apply turn may approve
++// them, and only the write tools Diagnose applies with.
++func TestCodexApprovesWriteToolsOnlyOnApplyTurns(t *testing.T) {
++	a := &codexAgent{bin: "codex"}
++	for _, tc := range []struct {
++		name  string
++		spec  turnSpec
++		apply bool
++	}{
++		{"apply", turnSpec{mcpURL: "http://localhost:1/mcp-apply", apply: true}, true},
++		{"fresh read", turnSpec{mcpURL: "http://localhost:1/mcp-investigation?scope=x"}, false},
++		{"resumed read", turnSpec{mcpURL: "http://localhost:1/mcp-investigation?scope=x", sessionID: "s1"}, false},
 +	} {
-+		result, _, err := handleGetResource(t.Context(), nil, getResourceInput{Kind: tc.kind, Group: tc.group, Namespace: "alpha", Name: tc.name, Include: tc.include, Context: tc.context})
-+		if err != nil {
-+			t.Fatalf("%s: %v", tc.kind, err)
-+		}
-+		body := extractText(t, result)
-+		var row struct {
-+			Identity *struct {
-+				UID, ResourceVersion string
-+				Generation           *int64
-+			}
-+			IncludeError  string
-+			IdentityError string
-+		}
-+		if err := json.Unmarshal([]byte(body), &row); err != nil {
-+			t.Fatal(err)
-+		}
-+		if row.IncludeError != "" || strings.Contains(body, secretValue) || strings.Contains(body, "cHJpdmF0ZS1leGFtcGxlLXNlY3JldA==") {
-+			t.Fatalf("%s returned unexpected content: %s", tc.kind, body)
-+		}
-+		if (row.IdentityError != "") != (tc.name == "unversioned") {
-+			t.Fatalf("expected an explanation only for the unversioned observation: %s", body)
-+		}
-+		if row.Identity != nil {
-+			if tc.kind == "Deployment" {
-+				if row.Identity.Generation == nil || *row.Identity.Generation != 12 {
-+					t.Fatalf("wrong observed generation: %s", body)
++		for _, profile := range []ExecutionProfile{ExecutionProfileSafeguarded, ExecutionProfileFullLocal} {
++			t.Run(tc.name+"/"+string(profile), func(t *testing.T) {
++				spec := tc.spec
++				spec.prompt, spec.profile = "go", profile
++				cmd, cleanup, err := a.command(context.Background(), spec)
++				if err != nil {
++					t.Fatal(err)
 +				}
-+			} else if row.Identity.Generation != nil {
-+				t.Fatalf("zero generation must be omitted: %s", body)
-+			}
++				defer cleanup()
++				var approved []string
++				for i := 0; i+1 < len(cmd.Args); i++ {
++					if cmd.Args[i] == "-c" && strings.Contains(cmd.Args[i+1], "approval_mode") {
++						approved = append(approved, cmd.Args[i+1])
++					}
++				}
++				var want []string
++				if tc.apply {
++					for _, tool := range investigation.WriteTools {
++						want = append(want, `mcp_servers.radar.tools.`+tool+`.approval_mode="approve"`)
++					}
++				}
++				if !slices.Equal(approved, want) {
++					t.Fatalf("approvals = %q, want %q", approved, want)
++				}
++				if tc.apply && !slices.Contains(approved, `mcp_servers.radar.tools.patch_resource.approval_mode="approve"`) {
++					t.Fatalf("apply turn must approve patch_resource: %q", approved)
++				}
++			})
 +		}
-+		if tc.uid == "" {
-+			if row.Identity != nil || strings.Contains(body, `"resourceVersion"`) {
-+				t.Fatalf("unexpected identity: %s", body)
-+			}
-+		} else if row.Identity == nil || row.Identity.UID != tc.uid || row.Identity.ResourceVersion != tc.rv {
-+			t.Fatalf("%s wrong identity: %s", tc.kind, body)
-+		}
-+	}
-+
-+	ctx := withRestrictedUser(t, "limited-reader", []string{"alpha"})
-+	seedSecretGetCanI(t, "limited-reader", nil, []string{"alpha"})
-+	response, _, err := handleGetResource(ctx, nil, getResourceInput{Kind: "Secret", Namespace: "alpha", Name: "settings", Include: "identity", Context: "none"})
-+	if response != nil || err == nil || !strings.HasPrefix(err.Error(), "user_forbidden:") {
-+		t.Fatalf("denied identity read returned %+v, %v", response, err)
 +	}
 +}
 ```
 
-**File**: `internal/mcp/tools.go` (modified, +14/-3)
-```diff
-@@ -794,7 +794,7 @@ type getResourceInput struct {
- 	Group        string `json:"group,omitempty" jsonschema:"API group when the kind is ambiguous (e.g. cluster.x-k8s.io for CAPI Cluster vs CNPG Cluster)"`
- 	Namespace    string `json:"namespace,omitempty" jsonschema:"namespace for namespaced kinds. Leave empty for cluster-scoped kinds (Node, ClusterRole, ClusterRoleBinding, IngressClass, PriorityClass, StorageClass, etc.)."`
- 	Name         string `json:"name" jsonschema:"resource name"`
--	Include      string `json:"include,omitempty" jsonschema:"optional extras, comma-separated: events, metrics, changes, revisions, issues, drain-plan. revisions lists rollback targets for Deployment/StatefulSet/DaemonSet/Rollout (Rollouts mark isStable, the revision an abort reverts to); fetch it before manage_workload rollback. issues adds up to 3 relatedIssues; pod/template differences in them are context, not proof of admission mutation. drain-plan (Node only) is a read-only estimate for a drain with force, DaemonSets ignored and emptyDir data deleted (see its options), not eviction history; a default manage_node drain doesn't force, so unmanaged pods it lists as evicted would stay behind and leave that drain incomplete. Separate from context. For logs use get_pod_logs / get_workload_logs or diagnose."`
-+	Include      string `json:"include,omitempty" jsonschema:"comma-separated: events, metrics, changes, revisions, issues, drain-plan, identity (observed uid + resourceVersion). Before manage_workload rollback, get revisions for Deployment/StatefulSet/DaemonSet/Rollout; isStable is the Rollout abort target. issues adds up to 3 relatedIssues; pod/template differences in them are context, not proof of admission mutation. drain-plan (Node only) is a read-only estimate for a drain with force, DaemonSets ignored and emptyDir data deleted (see its options), not eviction history; a default manage_node drain doesn't force, so unmanaged pods it lists as evicted would stay behind and leave that drain incomplete. Independent of context. Logs: get_pod_logs, get_workload_logs or diagnose."`
- 	Relationship string `json:"relationship,omitempty" jsonschema:"a field a partial-preview warning named, e.g. dependents: returns up to 200 of it"`
- 	Context      string `json:"context,omitempty" jsonschema:"resourceContext tier: 'basic' (default; attaches relationships and available resource-specific summaries) or 'none' (bare minified resource, wrapped as {resource, ...} when warnings note Pod/template divergence or staleEnv lists env holding a pre-write Secret/ConfigMap value). For full diagnostic tier with logs + events bundled, use the diagnose tool for supported kinds."`
- }
-@@ -1399,6 +1399,17 @@ func readMCPResource(ctx context.Context, input getResourceInput, tier resourcec
- 		if err != nil {
- 			return nil, nil, fmt.Errorf("failed to read resource metadata: %w", err)
- 		}
-+		if includes["identity"] {
-+			if objectMeta.GetUID() == "" || objectMeta.GetResourceVersion() == "" {
-+				result["identityError"] = "This observation has no complete UID and resourceVersion pair. It cannot guard a change."
-+			} else {
-+				identity := map[string]any{"uid": string(objectMeta.GetUID()), "resourceVersion": objectMeta.GetResourceVersion()}
-+				if generation := objectMeta.GetGeneration(); generation > 0 {
-+					identity["generation"] = generation
-+				}
-+				result["identity"] = identity
-+			}
-+		}
- 		attachResourceExtras(ctx, cache, result, includes, canonicalKind, canonicalGroup, namespace, name, objectMeta.GetUID(), types.UID(objectMeta.GetAnnotations()[corev1.MirrorPodAnnotationKey]))
- 		// The drain plan, metrics and revisions resolve the cluster client when
- 		// they run, so a switch during them would pair this cluster's resource
-@@ -1637,14 +1648,14 @@ func attachResourceExtras(ctx context.Context, cache *k8s.ResourceCache, result
- 	var unknown []string
- 	for tok := range includes {
- 		switch tok {
--		case "events", "metrics", "logs", "changes", "revisions", "issues", "drain-plan":
-+		case "events", "metrics", "logs", "changes", "revisions", "issues", "drain-plan", "identity":
- 		default:
- 			unknown = append(unknown, tok)
- 		}
- 	}
- 	if len(unknown) > 0 {
- 		sort.Strings(unknown)
--		result["includeError"] = fmt.Sprintf("unknown include value(s): %s (valid: events, metrics, changes, revisions, issues, drain-plan)", strings.Join(unknown, ", "))
-+		result["includeError"] = fmt.Sprintf("unknown include value(s): %s (valid: events, metrics, changes, revisions, issues, drain-plan, identity)", strings.Join(unknown, ", "))
- 	}
- 
- }
-```
-
-**File**: `web/src/components/home/mcpToolCatalog.ts` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@ export const MCP_TOOL_CATALOG: MCPToolInfo[] = [
-       { arg: 'name', required: true, desc: 'resource name' },
-       { arg: 'namespace', desc: 'omit for cluster-scoped kinds (Node, ClusterRole, IngressClass, etc.)' },
-       { arg: 'group', desc: 'API group when the kind is ambiguous (e.g. serving.knative.dev for Knative Service vs core Service)' },
--      { arg: 'include', desc: 'events, metrics, changes, issues, drain-plan (Node pod/PDB estimate), revisions (rollback targets for Deployment/StatefulSet/DaemonSet/Rollout)' },
-+      { arg: 'include', desc: 'identity (observed UID and resourceVersion), events, metrics, changes, issues, drain-plan (Node pod/PDB estimate), revisions (rollback targets for Deployment/StatefulSet/DaemonSet/Rollout)' },
-       { arg: 'context', desc: 'resourceContext tier: basic (default) or none' },
-       { arg: 'relationship', desc: 'one relationship field a partial-preview warning named (e.g. dependents), returned with up to 200 entries' },
-     ],
-```
-
 #### Recent Merged Pull Requests:
-- **PR #2979** (2026-11-28): Read internal/server's cluster state from the connection the request started on (@nadaverell)
-- **PR #2978** (2026-11-28): Read shared request packages from the request's connection (@nadaverell)
-- **PR #2977** (2026-11-28): Read each request's authorization from the connection it started on (@nadaverell)
-- **PR #2975** (2026-11-28): Don't load images from AI answers (@hisco)
-- **PR #2972** (2026-11-27): Align Velero permissions with one Cloud Owner switch (@nadaverell)
-- **PR #2961** (2026-11-28): Stop reporting CoreDNS rewrite and template rules as issues (@hisco)
+- **PR #3004** (2026-11-29): Show a closed terminal calmly with a Close action (@nadaverell)
+- **PR #3002** (2026-11-29): Give the live update stream's cluster work to the connection it runs on (@nadaverell)
+- **PR #3001** (2026-11-29): Let Codex apply a confirmed Diagnose fix (@nadaverell)
+- **PR #2995** (2026-11-29): Tie Diagnose runs and the agent's MCP calls to the connection they started on (@nadaverell)
+- **PR #2994** (2026-11-29): Show the context switch warning as a proper dialog over the whole window (@nadaverell)
+- **PR #2993** (2026-11-29): Count only live sessions in the context switch warning (@nadaverell)
 
 ---
 
@@ -2842,6 +2776,47 @@ MCP handler. The tool catalog documents the option.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Let Codex apply a confirmed Diagnose fix
+
+**RULE**:
+When implementing operations in `internal/ai/agent_codex.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d1842f4d`: Let Codex apply a confirmed Diagnose fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/ai/agent_codex.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+//   - cluster access is gated by the MCP MOUNT (radar-side), not flags: the
+//     read-only mount on investigation turns, /mcp-apply on confirmed apply turns;
+	if s.apply {
+		// codex exec never prompts, so it refuses every MCP tool marked destructive
+		// (all of Radar's write tools) unless that tool is approved here. Approve the
+		// same write tools Claude is allowed, by name: older Codex reads only per-tool
+		// approval, and a write tool kept out of WriteTools stays unapproved.
+		for _, t := range investigation.WriteTools {
+			base = append(base, "-c", fmt.Sprintf("mcp_servers.radar.tools.%s.approval_mode=%q", t, "approve"))
+		}
+	}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+//   - cluster access is gated by the read-only MCP MOUNT (radar-side), not flags;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d1842f4d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

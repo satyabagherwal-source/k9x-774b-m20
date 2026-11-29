@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "d25013e5",
+  "source_version": "ed912d80",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T22:08:53.984Z",
+  "timestamp": "2026-11-29T21:59:43.764Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `d25013e5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T22:08:53.984Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `ed912d80`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T21:59:43.764Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/shardingsphere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:08:52.316Z  
+> **Harvest Timestamp**: 2026-11-29T21:59:41.850Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20841 stars
+- **Stars / Engagement**: 20843 stars
 
 ---
 
@@ -1469,649 +1469,297 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7c6ffc2` (2026-11-28)
-**Commit Message**: Fix OpenTelemetry JDBC executor callback losing spans on overlapping invocations (#40097)
+### Incident Patch 1: `ed912d80` (2026-11-29)
+**Commit Message**: Fix MySQL DATETIME result column metadata in Proxy (#40546)
 
-* Fix OpenTelemetry JDBC executor callback losing spans on overlapping invocations
+* Fix MySQL DATETIME result column metadata in Proxy
 
-The advice stored the started span in the single attachment slot of the
-target JDBCExecutorCallback. That instance is shared across concurrent and
-nested executions, so an overlapping invocation overwrote the slot: the
-first invocation ended the second invocation's span, its own span was
-never ended, and the error outcome of the second invocation was recorded
-on an already-ended span.
+* Keep DATETIME classification in dialect options
 
-Track active spans in a per-thread stack instead: each invocation pushes
-its span in beforeMethod and the completion hooks pop the matching span,
-which is correct both for nested invocations on one thread and for
-overlapping invocations on several threads sharing one callback.
+* Fix MySQL DATETIME metadata for federation projections
 
-Fixes #39765
+* Rename MySQL storage flag to isMySQLStorage
 
-* End spans only in afterMethod to keep nested invocations isolated
+* Fix MySQL DATETIME result metadata in Proxy
 
-The agent executor calls onThrowing before the finally block calls
-afterMethod, so ending the span in both hooks made a failing nested
-invocation pop twice: its own span and the still-running outer span.
+* Reuse dialect DATETIME detection for MySQL result metadata
 
-Wrap the started span in a PendingSpan holding the throwable recorded
+* Fix native MySQL DATETIME metadata in Proxy
 
-**File**: `agent/plugins/tracing/type/opentelemetry/pom.xml` (modified, +6/-0)
+* Fix MySQL DATETIME metadata probing without executing queries
+
+* Skip optional MySQL DATETIME metadata probes for parameterized prepare
+
+* Keep Proxy result metadata tied to its JDBC source
+
+* Refactor query header attributes and MySQL column types
+
+* Remove optional native metadata probing from local MySQL PREPARE
+
+* Trim DATETIME metadata changes and restore resolver regression coverage
+
+* Restore unexpanded wildcard resolver metadata regression coverage
+
+* Restore callback test metadata fixtures
+
+**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java` (modified, +5/-4)
 ```diff
-@@ -71,6 +71,12 @@
-             <version>${project.version}</version>
-             <scope>test</scope>
-         </dependency>
-+        <dependency>
-+            <groupId>org.apache.shardingsphere</groupId>
-+            <artifactId>shardingsphere-agent-core</artifactId>
-+            <version>${project.version}</version>
-+            <scope>test</scope>
-+        </dependency>
-         
-         <dependency>
-             <groupId>io.opentelemetry</groupId>
-```
-
-**File**: `agent/plugins/tracing/type/opentelemetry/src/main/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/OpenTelemetryTracingPluginLifecycleService.java` (modified, +6/-0)
-```diff
-@@ -21,6 +21,7 @@
- import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk;
- import org.apache.shardingsphere.agent.api.PluginConfiguration;
- import org.apache.shardingsphere.agent.plugin.core.context.PluginContext;
-+import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.advice.OpenTelemetryJDBCExecutorCallbackAdvice;
- import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.constant.OpenTelemetryConstants;
- import org.apache.shardingsphere.agent.spi.PluginLifecycleService;
- 
-@@ -46,4 +47,9 @@ private void setSystemProperty(final String key, final String value) {
-     public String getType() {
-         return "OpenTelemetry";
-     }
-+    
-+    @Override
-+    public void close() {
-+        OpenTelemetryJDBCExecutorCallbackAdvice.endAllPendingSpans();
-+    }
- }
-```
-
-**File**: `agent/plugins/tracing/type/opentelemetry/src/main/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/advice/OpenTelemetryJDBCExecutorCallbackAdvice.java` (modified, +90/-8)
-```diff
-@@ -23,23 +23,60 @@
- import io.opentelemetry.api.trace.StatusCode;
- import io.opentelemetry.api.trace.Tracer;
- import io.opentelemetry.context.Context;
-+import lombok.Getter;
-+import lombok.RequiredArgsConstructor;
-+import lombok.Setter;
- import org.apache.shardingsphere.agent.api.advice.TargetAdviceMethod;
- import org.apache.shardingsphere.agent.api.advice.TargetAdviceObject;
- import org.apache.shardingsphere.agent.plugin.tracing.core.advice.TracingJDBCExecutorCallbackAdvice;
- import org.apache.shardingsphere.agent.plugin.tracing.core.constant.AttributeConstants;
- import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.constant.OpenTelemetryConstants;
- import org.apache.shardingsphere.database.connector.core.jdbcurl.parser.ConnectionProperties;
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
-+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutionUnit;
- 
-+import java.util.Map;
-+import java.util.Map.Entry;
-+import java.util.concurrent.ConcurrentHashMap;
-+
- /**
-  * OpenTelemetry JDBC executor callback advice executor.
-  */
- public final class OpenTelemetryJDBCExecutorCallbackAdvice extends TracingJDBCExecutorCallbackAdvice<Span> {
-     
-+    /**
-+     * Spans that have been started but not completed yet, keyed by the execution unit of their own invocation.
-+     */
-+    private static final Map<JDBCExecutionUnit, PendingSpan> PENDING_SPANS = new ConcurrentHashMap<>();
-+    
-+    /**
-+     * Number of spans that the current thread has started but not completed yet.
-+     */
-+    private static final ThreadLocal<Integer> PENDING_SPAN_COUNT = new ThreadLocal<>();
-+    
-+    /**
-+     * Keeps the completion hooks of a pending invocation runnable while the plugin is disabled.
-+     *
-+     * @return true when the plugin is enabled or the current thread owns a pending span
-+     */
-+    @Override
-+    @HighFrequencyInvocation
-+    public boolean isPluginEnabled() {
-+        return super.isPluginEnabled() || getPendingSpanCount() > 0;
-+    }
-+    
-+    private static int getPendingSpanCount() {
-+        Integer result = PENDING_SPAN_COUNT.get();
-+        return null == result ? 0 : result;
-+    }
-+    
-     @Override
-     protected void recordExecuteInfo(final Span parentSpan, final TargetAdviceObject target, final JDBCExecutionUnit executionUnit, final boolean isTrunkThread,
-                                      final ConnectionProperties connectionProps, final DatabaseType databaseType) {
-+        if (!super.isPluginEnabled()) {
-+            return;
+@@ -305,11 +305,12 @@ private List<QueryHeader> createQueryHeaders(final SQLStatementContext sqlStatem
+         List<QueryHeader> result = new ArrayList<>(columnCount);
+         QueryHeaderBuilderEngine queryHeaderBuilderEngine = new QueryHeaderBuilderEngine(database.getProtocolType());
+         ShardingSphereResultSetMetaData resultSetMetaData = new ShardingSphereResultSetMetaData(queryResultSample.getMetaData().getResultSetMetaData(), database, sqlStatementContext);
+-        Optional<ResultSet> resultSetSample = cachedResultSets.stream().findFirst();
+         for (int columnIndex = 1; columnIndex <= columnCount; columnIndex++) {
+-            result.add(resultSetSample.isPresent()
+-                    ? queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, resultSetSample.get(), database, columnIndex)
+-                    : queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
++            result.add(queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
 +        }
-         Tracer tracer = GlobalOpenTelemetry.getTracer(OpenTelemetryConstants.TRACER_NAME);
-         SpanBuilder spanBuilder = tracer.spanBuilder(OPERATION_NAME);
-         if (null != parentSpan) {
-@@ -53,24 +90,69 @@ protected void recordExecuteInfo(final Span parentSpan, final TargetAdviceObject
-                 .setAttribute(AttributeConstants.DB_STATEMENT, executionUnit.getExecutionUnit().getSqlUnit().getSql())
-                 .setAttribute(AttributeConstants.DB_BIND_VARIABLES, executionUnit.getExecutionUnit().getSqlUnit().getParameters().toString())
-                 .setAttribute(AttributeConstants.SPAN_KIND, AttributeConstants.SPAN_KIND_CLIENT);
--        target.setAttachment(spanBuilder.startSpan());
-+        PENDING_SPANS.put(executionUnit, new PendingSpan(spanBuilder.startSpan()));
-+        PENDING_SPAN_COUNT.set(getPendingSpanCount() + 1);
-     }
-     
-     @Override
-     public void afterMethod(final TargetAdviceObject target, final TargetAdviceMethod method, final Object[] args, final Object result, final String pluginType) {
--        Span span = (Span) target.getAttachment();
--        if (null != span) {
-+        PendingSpan pending = PENDING_SPANS.remove((JDBCExecutionUnit) args[0]);
-+        if (null != pending) {
-+            decreasePendingSpanCount();
-+            endSpan(pending);
-+        }
-+    }
-+    
-+    private static void decreasePendingSpanCount() {
-+        int count = getPendingSpanCount() - 1;
-+        if (count > 0) {
-+            PENDING_SPAN_COUNT.set(count);
-+        } else {
-+            PENDING_SPAN_COUNT.remove();
-+        }
-+    }
-+    
-+    private static void endSpan(final PendingSpan pending) {
-+        Span span = pending.getSpan();
-+        if (null != pending.getThrowable()) {
-+            span.setStatus(StatusCode.ERROR).recordException(pending.getThrowable());
-+        } else {
-             span.setStatus(StatusCode.OK);
--            span.end();
++        Optional<ResultSet> jdbcResultSet = queryResultSample.getJDBCResultSet();
++        if (jdbcResultSet.isPresent()) {
++            queryHeaderBuilderEngine.appendProtocolAttributes(result, jdbcResultSet.get());
          }
-+        span.end();
+         return result;
      }
-     
-     @Override
-     public void onThrowing(final TargetAdviceObject target, final TargetAdviceMethod method, final Object[] args, final Throwable throwable, final String pluginType) {
--        Span span = (Span) target.getAttachment();
--        if (null != span) {
--            span.setStatus(StatusCode.ERROR).recordException(throwable);
--            span.end();
-+        Pendi
 ```
 
-**File**: `agent/plugins/tracing/type/opentelemetry/src/test/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/advice/OpenTelemetryJDBCExecutorCallbackAdviceTest.java` (modified, +212/-10)
+**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallback.java` (modified, +1/-1)
 ```diff
-@@ -30,34 +30,50 @@
- import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
- import lombok.SneakyThrows;
- import org.apache.shardingsphere.agent.api.advice.TargetAdviceObject;
-+import org.apache.shardingsphere.agent.core.advisor.executor.type.InstanceMethodAdviceExecutor;
-+import org.apache.shardingsphere.agent.plugin.core.context.PluginContext;
-+import org.apache.shardingsphere.agent.plugin.core.context.ShardingSphereDataSourceContext;
-+import org.apache.shardingsphere.agent.plugin.core.holder.ShardingSphereDataSourceContextHolder;
- import org.apache.shardingsphere.agent.plugin.tracing.core.RootSpanContext;
- import org.apache.shardingsphere.agent.plugin.tracing.core.constant.AttributeConstants;
-+import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.OpenTelemetryTracingPluginLifecycleService;
- import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.constant.OpenTelemetryConstants;
- import org.apache.shardingsphere.agent.plugin.tracing.opentelemetry.fixture.JDBCExecutorCallbackFixture;
- import org.apache.shardingsphere.database.connector.core.jdbcurl.parser.ConnectionProperties;
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
-+import org.apache.shardingsphere.infra.config.props.ConfigurationPropertyKey;
- import org.apache.shardingsphere.infra.executor.sql.context.ExecutionUnit;
- import org.apache.shardingsphere.infra.executor.sql.context.SQLUnit;
- import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutionUnit;
- import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutorCallback;
- import org.apache.shardingsphere.infra.metadata.database.resource.ResourceMetaData;
- import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
-+import org.apache.shardingsphere.mode.manager.ContextManager;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.type.dml.SelectStatement;
- import org.junit.jupiter.api.AfterEach;
- import org.junit.jupiter.api.BeforeEach;
- import org.junit.jupiter.api.Test;
- import org.mockito.internal.configuration.plugins.Plugins;
+@@ -78,7 +78,7 @@ public ExecuteResult executeSQL(final String sql, final Statement statement, fin
+     protected abstract boolean execute(String sql, Statement statement, boolean isReturnGeneratedKeys) throws SQLException;
+     
+     private QueryResult createQueryResult(final ResultSet resultSet, final ConnectionMode connectionMode, final DatabaseType storageType) throws SQLException {
+-        return ConnectionMode.MEMORY_STRICTLY == connectionMode ? new JDBCStreamQueryResult(resultSet, storageType) : new JDBCMemoryQueryResult(resultSet, storageType);
++        return ConnectionMode.MEMORY_STRICTLY == connectionMode ? new JDBCStreamQueryResult(resultSet, storageType, true) : new JDBCMemoryQueryResult(resultSet, storageType, true);
+     }
+     
+     private long getGeneratedKey(final Statement statement) throws SQLException {
+```
+
+**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/response/header/query/QueryHeaderBuilder.java` (modified, +4/-3)
+```diff
+@@ -24,6 +24,7 @@
  
- import java.io.IOException;
-+import java.lang.reflect.Method;
- import java.sql.Connection;
- import java.sql.DatabaseMetaData;
+ import java.sql.ResultSet;
  import java.sql.SQLException;
- import java.sql.Statement;
 +import java.util.Collection;
- import java.util.Collections;
--import java.util.List;
-+import java.util.Map;
-+import java.util.concurrent.CountDownLatch;
-+import java.util.concurrent.TimeUnit;
-+import java.util.concurrent.atomic.AtomicReference;
- 
- import static org.hamcrest.MatcherAssert.assertThat;
- import static org.hamcrest.Matchers.is;
-+import static org.junit.jupiter.api.Assertions.assertFalse;
-+import static org.junit.jupiter.api.Assertions.assertNull;
-+import static org.junit.jupiter.api.Assertions.assertThrows;
-+import static org.junit.jupiter.api.Assertions.assertTrue;
- import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.when;
-@@ -80,8 +96,12 @@ class OpenTelemetryJDBCExecutorCallbackAdviceTest {
-     
-     private JDBCExecutionUnit executionUnit;
-     
-+    private boolean originalEnhancedForProxy;
-+    
-     @BeforeEach
-     void setup() {
-+        originalEnhancedForProxy = PluginContext.getInstance().isEnhancedForProxy();
-+        PluginContext.getInstance().setEnhancedForProxy(false);
-         SdkTracerProvider tracerProvider = SdkTracerProvider.builder().addSpanProcessor(SimpleSpanProcessor.create(testExporter)).build();
-         OpenTelemetrySdk.builder().setTracerProvider(tracerProvider).buildAndRegisterGlobal().getTracer(OpenTelemetryConstants.TRACER_NAME);
-         parentSpan = GlobalOpenTelemetry.getTracer(OpenTelemetryConstants.TRACER_NAME).spanBuilder("parent").startSpan();
-@@ -110,19 +130,22 @@ private void prepare() {
-     
-     @AfterEach
-     void clean() {
-+        OpenTelemetryJDBCExecutorCallbackAdvice.endAllPendingSpans();
-         GlobalOpenTelemetry.resetForTest();
-         parentSpan.end();
-         testExporter.reset();
-+        ShardingSphereDataSourceContextHolder.getShardingSphereDataSourceContexts().clear();
-+        PluginContext.getInstance().setEnhancedForProxy(originalEnhancedForProxy);
-     }
-     
-     @Test
-     void assertMethod() {
-         OpenTelemetryJDBCExecutorCallbackAdvice advice = new OpenTelemetryJDBCExecutorCallbackAdvice();
-         advice.beforeMethod(targetObject, null, new Object[]{executionUnit, false}, "OpenTelemetry");
-         advice.afterMethod(targetObject, null, new Object[]{executionUnit, false}, null, "OpenTelemetry");
--        List<SpanData> spanItems = testExporter.getFinishedSpanItems();
--        assertCommonData(spanItems, parentSpan.getSpanContext().getSpanId());
--        assertThat(spanItems.iterator().next().getStatus().getStatusCode(), is(StatusCode.OK));
-+        Collection<SpanData> actualSpanItems = testExporter.getFinishedSpanItems();
-+        assertCommonData(actualSpanItems, paren
-```
-
----
-
-### Incident Patch 2: `cc5decf6` (2026-11-28)
-**Commit Message**: Fix DistSQL SET DIST VARIABLE for boolean properties with 1/0 (#25389) (#40544)
-
-Boolean properties previously fell back to Boolean.valueOf(value), so values
-such as 1 or 0 were silently converted to false instead of being honored or
-rejected. Parse them explicitly as TRUE/FALSE/1/0 case-insensitively and reject
-any other value with InvalidVariableValueException. Non-boolean properties are
-untouched.
-
-Add unit tests for the enabled/disabled numeric values and for invalid values,
-and document the accepted boolean literals in EN/CN user manual.
-
-**File**: `docs/document/content/user-manual/distsql/syntax/ral/set-dist-variable.cn.md` (modified, +2/-0)
-```diff
-@@ -34,6 +34,8 @@ variableValue ::=
- 
- - `agent_plugins_enabled` 用于设置 `agent` 插件的启用状态，默认值为 `TRUE`
- 
-+- 布尔类型属性支持 `TRUE`、`FALSE`、`1`、`0`（大小写不敏感），其他取值将被拒绝
-+
- ### 示例
- 
- - 设置 ShardingSphere 属性配置
-```
-
-**File**: `docs/document/content/user-manual/distsql/syntax/ral/set-dist-variable.en.md` (modified, +2/-0)
-```diff
-@@ -35,6 +35,8 @@ variableValue ::=
- 
- - `agent_plugins_enabled` is used to set the `agent` plugin status. Its default value is `TRUE`.
- 
-+- Boolean properties accept `TRUE`, `FALSE`, `1` and `0` in any case; any other value is rejected.
-+
- ### Example
- 
- - Set a ShardingSphere property
-```
-
-**File**: `infra/distsql-handler/src/main/java/org/apache/shardingsphere/distsql/handler/executor/variable/SetDistVariableExecutor.java` (modified, +15/-0)
-```diff
-@@ -68,6 +68,9 @@ private void handleConfigurationProperty(final ContextManager contextManager, fi
-     }
-     
-     private Object getValue(final TypedPropertyKey propertyKey, final String value) {
-+        if (isBooleanType(propertyKey.getType())) {
-+            return parseBooleanValue(value);
-+        }
-         try {
-             Object propertyValue = new TypedPropertyValue(propertyKey, value).getValue();
-             checkProxyMetaDataCollectorCron(propertyKey, value);
-@@ -80,6 +83,18 @@ private Object getValue(final TypedPropertyKey propertyKey, final String value)
-         }
-     }
-     
-+    private boolean isBooleanType(final Class<?> propertyType) {
-+        return boolean.class == propertyType || Boolean.class == propertyType;
-+    }
-+    
-+    private boolean parseBooleanValue(final String value) {
-+        if ("1".equals(value) || "true".equalsIgnoreCase(value)) {
-+            return true;
-+        }
-+        ShardingSpherePreconditions.checkState("0".equals(value) || "false".equalsIgnoreCase(value), () -> new InvalidVariableValueException(value));
-+        return false;
-+    }
-+    
-     private void checkProxyMetaDataCollectorCron(final TypedPropertyKey propertyKey, final String value) {
-         if (TemporaryConfigurationPropertyKey.PROXY_META_DATA_COLLECTOR_CRON == propertyKey) {
-             ShardingSpherePreconditions.checkState(!Strings.isNullOrEmpty(value) && CronExpression.isValidExpression(value), () -> new InvalidVariableValueException(value));
-```
-
-**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/handler/distsql/ral/updatable/variable/SetDistVariableExecutorTest.java` (modified, +11/-2)
-```diff
-@@ -50,6 +50,7 @@
- import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
- import static org.junit.jupiter.api.Assertions.assertFalse;
- import static org.junit.jupiter.api.Assertions.assertThrows;
-+import static org.junit.jupiter.api.Assertions.assertTrue;
- import static org.mockito.Mockito.mock;
- 
- class SetDistVariableExecutorTest {
-@@ -77,7 +78,13 @@ private static Stream<Arguments> assertExecuteUpdateSuccessArguments() {
-                                 .getProperty("proxy-frontend-database-protocol-type"), is("FIXTURE"))),
-                 Arguments.of("valid cron property", new SetDistVariableStatement("proxy_meta_data_collector_cron", "0 0/5 * * * ?"),
-                         (Consumer<ContextManager>) contextManager -> assertThat(contextManager.getMetaDataContexts().getMetaData().getTemporaryProps().getProps()
--                                .getProperty("proxy-meta-data-collector-cron"), is("0 0/5 * * * ?"))));
-+                                .getProperty("proxy-meta-data-collector-cron"), is("0 0/5 * * * ?"))),
-+                Arguments.of("boolean property with numeric enabled value", new SetDistVariableStatement("sql_show", "1"),
-+                        (Consumer<ContextManager>) contextManager -> assertTrue(
-+                                (Boolean) contextManager.getMetaDataContexts().getMetaData().getProps().getValue(ConfigurationPropertyKey.SQL_SHOW))),
-+                Arguments.of("boolean property with numeric disabled value", new SetDistVariableStatement("agent_plugins_enabled", "0"),
-+                        (Consumer<ContextManager>) contextManager -> assertFalse(
-+                                (Boolean) contextManager.getMetaDataContexts().getMetaData().getProps().getValue(ConfigurationPropertyKey.AGENT_PLUGINS_ENABLED))));
-     }
-     
-     @ParameterizedTest(name = "{0}")
-@@ -100,6 +107,8 @@ private static Stream<Arguments> assertExecuteUpdateFailureArguments() {
-                 Arguments.of("unsupported variable", new SetDistVariableStatement("unknown", "1"), UnsupportedVariableException.class),
-                 Arguments.of("invalid numeric value", new SetDistVariableStatement("proxy_frontend_flush_threshold", "invalid"), InvalidVariableValueException.class),
-                 Arguments.of("invalid cron expression", new SetDistVariableStatement("proxy_meta_data_collector_cron", "invalid"), InvalidVariableValueException.class),
--                Arguments.of("empty cron expression", new SetDistVariableStatement("proxy_meta_data_collector_cron", ""), InvalidVariableValueException.class));
-+                Arguments.of("empty cron expression", new SetDistVariableStatement("proxy_meta_data_collector_cron", ""), InvalidVariableValueException.class),
-+                Arguments.of("invalid boolean value", new SetDistVariableStatement("sql_show", "invalid"), InvalidVariableValueException.class),
-+                Arguments.of("unsupported boolean value", new SetDistVariableStatement("sql_show", "2"), InvalidVariableValueException.class));
-     }
- }
-```
-
----
-
-### Incident Patch 3: `7cd1c610` (2026-11-28)
-**Commit Message**: Fix Firebird Proxy rejecting op_connect and op_attach split across socket reads (#40502)
-
-* Fix Firebird Proxy rejecting op_connect and op_attach split across socket reads
-
-* Allow pending Firebird packets to resume with fragments shorter than the header
-
-**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/codec/FirebirdPacketCodecEngine.java` (modified, +2/-2)
-```diff
-@@ -61,7 +61,7 @@ public final class FirebirdPacketCodecEngine implements DatabasePacketCodecEngin
-     
-     @Override
-     public boolean isValidHeader(final int readableBytes) {
--        return readableBytes >= MESSAGE_TYPE_LENGTH;
-+        return !pendingMessages.isEmpty() || readableBytes >= MESSAGE_TYPE_LENGTH;
-     }
-     
-     @Override
-@@ -126,7 +126,7 @@ private ByteBuf mergePendingMessages(final ChannelHandlerContext context, final
-     private void processPackets(final ChannelHandlerContext context, final ByteBuf buffer, final List<Object> out) {
-         Charset charset = context.channel().attr(CommonConstants.CHARSET_ATTRIBUTE_KEY).get();
-         while (buffer.isReadable()) {
--            if (!isValidHeader(buffer.readableBytes())) {
-+            if (buffer.readableBytes() < MESSAGE_TYPE_LENGTH) {
-                 pendingMessages.add(buffer.readRetainedSlice(buffer.readableBytes()));
-                 return;
-             }
-```
-
-**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/packet/command/FirebirdCommandPacketFactory.java` (modified, +6/-0)
-```diff
-@@ -47,6 +47,8 @@
- import org.apache.shardingsphere.database.protocol.firebird.packet.command.query.transaction.FirebirdCommitTransactionPacket;
- import org.apache.shardingsphere.database.protocol.firebird.packet.command.query.transaction.FirebirdRollbackTransactionPacket;
- import org.apache.shardingsphere.database.protocol.firebird.packet.command.query.transaction.FirebirdStartTransactionPacket;
-+import org.apache.shardingsphere.database.protocol.firebird.packet.handshake.FirebirdAttachPacket;
-+import org.apache.shardingsphere.database.protocol.firebird.packet.handshake.FirebirdConnectPacket;
- import org.apache.shardingsphere.database.protocol.firebird.payload.FirebirdPacketPayload;
  
  /**
-@@ -136,6 +138,10 @@ public static FirebirdCommandPacket newInstance(final FirebirdCommandPacketType
+  * Query header builder.
+@@ -45,12 +46,12 @@ public interface QueryHeaderBuilder extends DatabaseTypedSPI {
+     QueryHeader build(ShardingSphereResultSetMetaData resultSetMetaData, ShardingSphereDatabase database, String columnName, String columnLabel, int columnIndex) throws SQLException;
+     
+     /**
+-     * Append protocol attributes to a query header built by this builder before it is published.
++     * Append protocol attributes to query headers.
+      *
+-     * @param queryHeader query header
++     * @param queryHeaders query headers
+      * @param resultSet JDBC result set
+      * @throws SQLException SQL exception
       */
-     public static int getExpectedLength(final FirebirdCommandPacketType commandPacketType, final FirebirdPacketPayload payload, final FirebirdProtocolVersion protocolVersion, final int connectionId) {
-         switch (commandPacketType) {
-+            case CONNECT:
-+                return FirebirdConnectPacket.getLength(payload);
-+            case ATTACH:
-+                return FirebirdAttachPacket.getLength(payload);
-             case INFO_DATABASE:
-             case INFO_SQL:
-             case INFO_BLOB:
-```
-
-**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdAttachPacket.java` (modified, +12/-0)
-```diff
-@@ -60,4 +60,16 @@ public String getEncPassword() {
-     @Override
-     protected void write(final FirebirdPacketPayload payload) {
+-    default void appendProtocolAttributes(final QueryHeader queryHeader, final ResultSet resultSet) throws SQLException {
++    default void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
      }
-+    
-+    /**
-+     * Get length of packet.
-+     *
-+     * @param payload Firebird packet payload
-+     * @return length of packet
-+     */
-+    public static int getLength(final FirebirdPacketPayload payload) {
-+        int length = 8;
-+        length += payload.getBufferLength(length);
-+        return length + payload.getBufferLength(length);
-+    }
  }
 ```
 
-**File**: `database/protocol/dialect/firebird/src/main/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdConnectPacket.java` (modified, +17/-0)
+**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/response/header/query/QueryHeaderBuilderEngine.java` (modified, +14/-1)
 ```diff
-@@ -41,6 +41,8 @@
- @Getter
- public final class FirebirdConnectPacket extends FirebirdPacket {
-     
-+    private static final int PROTOCOL_LENGTH = 20;
-+    
-     private final FirebirdCommandPacketType opCode;
-     
-     private final int connectVersion;
-@@ -118,4 +120,19 @@ public FirebirdAuthenticationMethod getPlugin() {
-     @Override
-     protected void write(final FirebirdPacketPayload payload) {
-     }
-+    
-+    /**
-+     * Get length of packet.
-+     *
-+     * @param payload Firebird packet payload
-+     * @return length of packet
-+     */
-+    public static int getLength(final FirebirdPacketPayload payload) {
-+        int length = 16;
-+        length += payload.getBufferLength(length);
-+        int protocolsCount = payload.getByteBuf().getInt(length);
-+        length += 4;
-+        length += payload.getBufferLength(length);
-+        return length + protocolsCount * PROTOCOL_LENGTH;
-+    }
- }
-```
-
-**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/codec/FirebirdPacketCodecEngineTest.java` (modified, +65/-0)
-```diff
-@@ -26,7 +26,9 @@
- import lombok.SneakyThrows;
- import org.apache.shardingsphere.database.protocol.codec.PacketCodec;
- import org.apache.shardingsphere.database.protocol.constant.CommonConstants;
-+import org.apache.shardingsphere.database.protocol.firebird.constant.FirebirdArchType;
- import org.apache.shardingsphere.database.protocol.firebird.constant.FirebirdConstant;
-+import org.apache.shardingsphere.database.protocol.firebird.constant.buffer.type.FirebirdDatabaseParameterBufferType;
- import org.apache.shardingsphere.database.protocol.firebird.constant.protocol.FirebirdProtocolVersion;
- import org.apache.shardingsphere.database.protocol.firebird.packet.command.FirebirdCommandPacketFactory;
- import org.apache.shardingsphere.database.protocol.firebird.packet.command.FirebirdCommandPacketType;
-@@ -110,6 +112,12 @@ void assertIsValidHeader(final String name, final int readableBytes, final boole
-         assertThat(codecEngine.isValidHeader(readableBytes), is(expectedValid));
-     }
-     
-+    @Test
-+    void assertIsValidHeaderWithPendingMessages() {
-+        getPendingMessages().add(Unpooled.wrappedBuffer(new byte[]{1, 2}));
-+        assertTrue(codecEngine.isValidHeader(1));
-+    }
-+    
-     @ParameterizedTest(name = "{0}")
-     @MethodSource("fixedLengthCommandCases")
-     void assertDecodeFixedLengthCommand(final String name, final FirebirdCommandPacketType commandType, final int packetLength, final int packetCount) {
-@@ -211,6 +219,22 @@ void assertDecodeWithExpectedLengthException() {
-         assertThat(getPendingMessages().size(), is(1));
-     }
-     
-+    @Test
-+    void assertDecodeConnectSplitAcrossReads() {
-+        ByteBuf connect = createConnectPacket();
-+        int expectedLength = connect.readableBytes();
-+        List<Object> firstOut = new LinkedList<>();
-+        codecEngine.decode(context, connect.readRetainedSlice(16), firstOut);
-+        assertTrue(firstOut.isEmpty());
-+        assertThat(getPendingPacketType(), is(FirebirdCommandPacketType.CONNECT));
-+        List<Object> secondOut = new LinkedList<>();
-+        codecEngine.decode(context, connect.readRetainedSlice(connect.readableBytes()), secondOut);
-+        assertThat(secondOut.size(), is(1));
-+        assertThat(((ByteBuf) secondOut.get(0)).readableBytes(), is(expectedLength));
-+        assertNull(getPendingPacketType());
-+        assertTrue(getPendingMessages().isEmpty());
-+    }
-+    
-     @Test
-     void assertDecodeWithProcessPacketsExceptionAndNoPendingMessages() {
-         when(context.channel().attr(CommonConstants.CHARSET_ATTRIBUTE_KEY).get()).thenThrow(IllegalStateException.class);
-@@ -290,6 +314,22 @@ void assertDecodeValidPacketFollowedByInvalidDiscardsValidPacket() {
-         encodedError.release();
-     }
-     
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("shortLastFragmentCases")
-+    void assertDecodeHandshakeWithShortLastFragmentThroughPacketCodec(final String name, final ByteBuf packet, final int lastFragmentLength) {
-+        EmbeddedChannel channel = new EmbeddedChannel(new PacketCodec(new FirebirdPacketCodecEngine()));
-+        channel.attr(FirebirdConstant.CURRENT_CONNECTION).set(BATCH_CONNECTION_ID);
-+        int expectedLength = packet.readableBytes();
-+        channel.writeInbound(packet.readRetainedSlice(expectedLength - lastFragmentLength));
-+        assertNull(channel.readInbound());
-+        channel.writeInbound(packet.readRetainedSlice(lastFragmentLength));
-+        ByteBuf actual = channel.readInbound();
-+        assertThat(actual.readableBytes(), is(expectedLength));
-+        assertThat(actual.getInt(0), is(packet.getInt(0)));
-+        assertNull(channel.readInbound());
-+        actual.release();
-+    }
-+    
-     @Test
-     void assertCreatePacketPayload() {
-         ByteBuf byteBuf = mock(ByteBuf.class);
-@@ -597,6 +637,23 @@ private ByteBuf createCommandPacket(final FirebirdCommandPacketType commandType,
+@@ -30,6 +30,8 @@
+ 
+ import java.sql.ResultSet;
+ import java.sql.SQLException;
++import java.util.Collection;
++import java.util.Collections;
+ 
+ /**
+  * Query header builder engine.
+@@ -92,7 +94,7 @@ public QueryHeader build(final SQLStatementContext sqlStatementContext, final Sh
+         QueryHeader result = null == projection
+                 ? queryHeaderBuilder.build(resultSetMetaData, database, resultSetMetaData.getColumnName(columnIndex), resultSetMetaData.getColumnLabel(columnIndex), columnIndex)
+                 : queryHeaderBuilder.build(resultSetMetaData, database, projection.getColumnName(), projection.getColumnLabel(), columnIndex);
+-        queryHeaderBuilder.appendProtocolAttributes(result, resultSet);
++        queryHeaderBuilder.appendProtocolAttributes(Collections.singleton(result), resultSet);
          return result;
      }
      
-+    private static ByteBuf createConnectPacket() {
-+        ByteBuf result = Unpooled.buffer();
-+        result.writeInt(FirebirdCommandPacketType.CONNECT.getValue()).writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(3).writeInt(FirebirdArchType.ARCH_GENERIC.getCode());
-+        result.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
-+        result.writeInt(1).writeInt(0);
-+        result.writeInt(FirebirdProtocolVersion.PROTOCOL_VERSION13.getCode()).writeInt(FirebirdArchType.ARCH_GENERIC.getCode()).writeInt(0).writeInt(5).writeInt(2);
-+        return result;
-+    }
+@@ -107,4 +109,15 @@ private Projection findProjection(final SQLStatementContext sqlStatementContext,
+         ShardingSpherePreconditions.checkState(columnIndex <= mapping.getColumnCount(), () -> new ColumnIndexOutOfRangeException(columnIndex));
+         return mapping.findProjection(columnIndex);
+     }
 +    
-+    private static ByteBuf createAttachPacket() {
-+        ByteBuf result = Unpooled.buffer();
-+        result.writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(0);
-+        result.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
-+        result.writeInt(5).writeByte(1).writeByte(FirebirdDatabaseParameterBufferType.LC_CTYPE.getCode()).writeByte(2).writeBytes("ok".getBytes(StandardCharset
++    /**
++     * Append protocol attributes to query headers.
++     *
++     * @param queryHeaders query headers
++     * @param resultSet JDBC result set
++     * @throws SQLException SQL exception
++     */
++    public void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
++        queryHeaderBuilder.appendProtocolAttributes(queryHeaders, resultSet);
++    }
+ }
 ```
 
-**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/packet/command/FirebirdCommandPacketFactoryTest.java` (modified, +2/-0)
+**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnectorTest.java` (modified, +11/-4)
 ```diff
-@@ -115,6 +115,8 @@ private static Stream<Arguments> newInstanceArguments() {
+@@ -545,13 +545,17 @@ void assertExecuteWithQueryResult() throws SQLException {
+         QueryResult queryResult = mock(QueryResult.class);
+         QueryResultMetaData queryResultMetaData = mock(QueryResultMetaData.class);
+         ResultSetMetaData resultSetMetaData = mock(ResultSetMetaData.class);
+-        when(queryResultMetaData.getColumnCount()).thenReturn(1);
++        when(queryResultMetaData.getColumnCount()).thenReturn(2);
+         when(queryResultMetaData.getResultSetMetaData()).thenReturn(resultSetMetaData);
+         when(resultSetMetaData.getColumnName(1)).thenReturn("order_id");
+         when(resultSetMetaData.getColumnLabel(1)).thenReturn("order_id");
++        when(resultSetMetaData.getColumnName(2)).thenReturn("foo_text");
++        when(resultSetMetaData.getColumnLabel(2)).thenReturn("foo_text");
+         when(queryResult.getMetaData()).thenReturn(queryResultMetaData);
+-        when(proxySQLExecutor.execute(executionContext)).thenReturn(Collections.singletonList(queryResult));
+-        engine.add(resultSet);
++        when(queryResult.getJDBCResultSet()).thenReturn(Optional.of(resultSet));
++        when(proxySQLExecutor.execute(executionContext)).thenReturn(Arrays.asList(queryResult, mock(QueryResult.class)));
++        ResultSet otherResultSet = mock(ResultSet.class);
++        setField(engine, "cachedResultSets", Arrays.asList(otherResultSet, resultSet));
+         MergedResult mergedResult = mock(MergedResult.class);
+         when(mergedResult.next()).thenReturn(true);
+         when(mergedResult.getValue(1, Object.class)).thenReturn(1);
+@@ -560,7 +564,9 @@ void assertExecuteWithQueryResult() throws SQLException {
+         when(dialectDatabaseMetaData.getTransactionOption()).thenReturn(dialectTransactionOption);
+         QueryHeaderBuilder queryHeaderBuilder = mock(QueryHeaderBuilder.class);
+         QueryHeader queryHeader = new QueryHeader("", "", "order_id", "order_id", Types.INTEGER, "int4", 4, 0, true, false, false, false);
++        QueryHeader textQueryHeader = new QueryHeader("", "", "foo_text", "foo_text", Types.VARCHAR, "varchar", 32, 0, false, false, false, false);
+         when(queryHeaderBuilder.build(any(ShardingSphereResultSetMetaData.class), any(), eq("order_id"), eq("order_id"), eq(1))).thenReturn(queryHeader);
++        when(queryHeaderBuilder.build(any(ShardingSphereResultSetMetaData.class), any(), eq("foo_text"), eq("foo_text"), eq(2))).thenReturn(textQueryHeader);
+         try (
+                 MockedConstruction<KernelProcessor> mockedKernelProcessor = mockConstruction(KernelProcessor.class,
+                         (mock, context) -> when(mock.generateExecutionContext(any(QueryContext.class), any(RuleMetaData.class), any(ConfigurationProperties.class))).thenReturn(executionContext));
+@@ -579,7 +585,8 @@ void assertExecuteWithQueryResult() throws SQLException {
+             assertTrue(engine.next());
+             assertNotNull(engine.getRowData());
+             verify(queryHeaderBuilder).build(any(ShardingSphereResultSetMetaData.class), any(), eq("order_id"), eq("order_id"), eq(1));
+-            verify(queryHeaderBuilder).appendProtocolAttributes(queryHeader, resultSet);
++            verify(queryHeaderBuilder).build(any(ShardingSphereResultSetMetaData.class), any(), eq("foo_text"), eq("foo_text"), eq(2));
++            verify(queryHeaderBuilder).appendProtocolAttributes(Arrays.asList(queryHeader, textQueryHeader), resultSet);
+         }
+     }
      
-     private static Stream<Arguments> expectedLengthArguments() {
-         return Stream.of(
-+                Arguments.of("connect", FirebirdCommandPacketType.CONNECT, 20),
-+                Arguments.of("attach", FirebirdCommandPacketType.ATTACH, 8),
-                 Arguments.of("info_database", FirebirdCommandPacketType.INFO_DATABASE, 16),
-                 Arguments.of("info_blob", FirebirdCommandPacketType.INFO_BLOB, 16),
-                 Arguments.of("info_sql", FirebirdCommandPacketType.INFO_SQL, 16),
 ```
 
-**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdAttachPacketTest.java` (modified, +11/-0)
+**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallbackTest.java` (modified, +8/-4)
 ```diff
-@@ -18,7 +18,9 @@
- package org.apache.shardingsphere.database.protocol.firebird.packet.handshake;
+@@ -23,6 +23,7 @@
+ import org.apache.shardingsphere.infra.config.props.ConfigurationPropertyKey;
+ import org.apache.shardingsphere.infra.executor.sql.execute.engine.ConnectionMode;
+ import org.apache.shardingsphere.infra.executor.sql.execute.result.ExecuteResult;
++import org.apache.shardingsphere.infra.executor.sql.execute.result.query.QueryResult;
+ import org.apache.shardingsphere.infra.executor.sql.execute.result.query.impl.driver.jdbc.type.memory.JDBCMemoryQueryResult;
+ import org.apache.shardingsphere.infra.executor.sql.execute.result.query.impl.driver.jdbc.type.stream.JDBCStreamQueryResult;
+ import org.apache.shardingsphere.infra.executor.sql.execute.result.update.UpdateResult;
+@@ -62,6 +63,7 @@
+ import static org.hamcrest.MatcherAssert.assertThat;
+ import static org.hamcrest.Matchers.is;
+ import static org.hamcrest.Matchers.isA;
++import static org.hamcrest.Matchers.sameInstance;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.ArgumentMatchers.any;
+@@ -117,10 +119,12 @@ void assertExecuteSQLCoversQueryModesAndFetchMetaDataToggle() throws ReflectiveO
+         when(memoryResultSet.getMetaData()).thenReturn(memoryMetaData);
+         when(memoryMetaData.getColumnCount()).thenReturn(0);
+         ProxyJDBCExecutorCallback callback = mockCallback(true, true, true, true);
+-        ExecuteResult streamResult = callback.executeSQL("foo_sql", streamStatement, ConnectionMode.MEMORY_STRICTLY, databaseType);
+-        ExecuteResult memoryResult = callback.executeSQL("bar_sql", memoryStatement, ConnectionMode.CONNECTION_STRICTLY, databaseType);
+-        assertThat(streamResult, isA(JDBCStreamQueryResult.class));
+-        assertThat(memoryResult, isA(JDBCMemoryQueryResult.class));
++        QueryResult actualStreamResult = (QueryResult) callback.executeSQL("foo_sql", streamStatement, ConnectionMode.MEMORY_STRICTLY, databaseType);
++        QueryResult actualMemoryResult = (QueryResult) callback.executeSQL("bar_sql", memoryStatement, ConnectionMode.CONNECTION_STRICTLY, databaseType);
++        assertThat(actualStreamResult, isA(JDBCStreamQueryResult.class));
++        assertThat(actualMemoryResult, isA(JDBCMemoryQueryResult.class));
++        assertThat(actualStreamResult.getJDBCResultSet().get(), sameInstance(streamResultSet));
++        assertThat(actualMemoryResult.getJDBCResultSet().get(), sameInstance(memoryResultSet));
+         verify(databaseProxyConnector).add(streamStatement);
+         verify(databaseProxyConnector).add(streamResultSet);
+         verify(databaseProxyConnector).add(memoryStatement);
+```
+
+**File**: `proxy/backend/core/src/test/java/org/apache/shardingsphere/proxy/backend/response/header/query/QueryHeaderBuilderEngineTest.java` (modified, +1/-1)
+```diff
+@@ -104,7 +104,7 @@ void assertBuildWithJDBCResultSet() throws SQLException {
+             spiLoader.when(() -> DatabaseTypedSPILoader.getService(QueryHeaderBuilder.class, databaseType)).thenReturn(queryHeaderBuilder);
+             QueryHeader actualQueryHeader = new QueryHeaderBuilderEngine(databaseType).build(sqlStatementContext, resultSetMetaData, resultSet, database, 1);
+             assertThat(actualQueryHeader, is(expectedQueryHeader));
+-            verify(queryHeaderBuilder).appendProtocolAttributes(expectedQueryHeader, resultSet);
++            verify(queryHeaderBuilder).appendProtocolAttributes(Collections.singleton(expectedQueryHeader), resultSet);
+         }
+     }
+     
+```
+
+**File**: `proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/response/header/query/MySQLQueryHeaderBuilder.java` (modified, +29/-0)
+```diff
+@@ -17,24 +17,33 @@
  
- import io.netty.buffer.ByteBuf;
-+import io.netty.buffer.Unpooled;
- import org.apache.shardingsphere.database.protocol.firebird.constant.buffer.type.FirebirdDatabaseParameterBufferType;
-+import org.apache.shardingsphere.database.protocol.firebird.packet.command.FirebirdCommandPacketType;
- import org.apache.shardingsphere.database.protocol.firebird.payload.FirebirdPacketPayload;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.extension.ExtendWith;
-@@ -72,6 +74,15 @@ void assertWrite() {
-         assertDoesNotThrow(() -> createPacket().write(payload));
+ package org.apache.shardingsphere.proxy.backend.mysql.response.header.query;
+ 
++import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
++import org.apache.shardingsphere.database.connector.core.type.DatabaseTypeFactory;
++import org.apache.shardingsphere.database.protocol.mysql.constant.MySQLBinaryColumnType;
+ import org.apache.shardingsphere.driver.jdbc.core.resultset.ShardingSphereResultSetMetaData;
+ import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.metadata.database.ShardingSphereDatabase;
+ import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereColumn;
+ import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereSchema;
++import org.apache.shardingsphere.proxy.backend.context.ProxyContext;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
+ import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeaderBuilder;
++import org.apache.shardingsphere.sqlfederation.rule.SQLFederationRule;
+ 
++import java.sql.ResultSet;
+ import java.sql.ResultSetMetaData;
+ import java.sql.SQLException;
+ import java.sql.Types;
++import java.util.Collection;
+ import java.util.Optional;
+ 
+ /**
+  * Query header builder for MySQL.
+  */
+ public final class MySQLQueryHeaderBuilder implements QueryHeaderBuilder {
+     
++    public static final String COLUMN_TYPE = "columnType";
++    
+     @Override
+     @HighFrequencyInvocation
+     public QueryHeader build(final ShardingSphereResultSetMetaData resultSetMetaData, final ShardingSphereDatabase database, final String columnName, final String columnLabel,
+@@ -74,6 +83,26 @@ private int getDecimals(final int decimals, final int columnType, final int colu
+         return result >= 1 && result <= 6 ? result : decimals;
      }
      
-+    @Test
-+    void assertGetLength() {
-+        ByteBuf packet = Unpooled.buffer();
-+        packet.writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(0);
-+        packet.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
-+        packet.writeInt(5).writeByte(1).writeByte(FirebirdDatabaseParameterBufferType.LC_CTYPE.getCode()).writeByte(2).writeBytes("ok".getBytes(StandardCharsets.US_ASCII)).writeZero(3);
-+        assertThat(FirebirdAttachPacket.getLength(new FirebirdPacketPayload(packet, StandardCharsets.UTF_8)), is(packet.readableBytes()));
++    @Override
++    @HighFrequencyInvocation
++    public void appendProtocolAttributes(final Collection<QueryHeader> queryHeaders, final ResultSet resultSet) throws SQLException {
++        if (ProxyContext.getInstance().getContextManager().getMetaDataContexts().getMetaData().getGlobalRuleMetaData().getSingleRule(SQLFederationRule.class).isSqlFederationEnabled()) {
++            return;
++        }
++        DatabaseType storageType = null;
++        for (QueryHeader each : queryHeaders) {
++            if (Types.TIMESTAMP != each.getColumnType() || !"DATETIME".equalsIgnoreCase(each.getColumnTypeName())) {
++                continue;
++            }
++            if (null == storageType) {
++                storageType = DatabaseTypeFactory.get(resultSet.getStatement().getConnection().getMetaData());
++            }
++            if ("MySQL".equals(storageType.getType())) {
++                each.getProtocolAttributes().put(COLUMN_TYPE, MySQLBinaryColumnType.DATETIME);
++            }
++        }
 +    }
 +    
-     private FirebirdAttachPacket createPacket() {
-         when(payload.readInt4()).thenReturn(100);
-         when(payload.readString()).thenReturn("db");
-```
-
-**File**: `database/protocol/dialect/firebird/src/test/java/org/apache/shardingsphere/database/protocol/firebird/packet/handshake/FirebirdConnectPacketTest.java` (modified, +12/-0)
-```diff
-@@ -110,6 +110,18 @@ void assertWrite() {
-         assertDoesNotThrow(() -> createPacketWithoutSpecificData().write(payload));
-     }
-     
-+    @Test
-+    void assertGetLength() {
-+        ByteBuf packet = Unpooled.buffer();
-+        packet.writeInt(FirebirdCommandPacketType.CONNECT.getValue()).writeInt(FirebirdCommandPacketType.ATTACH.getValue()).writeInt(3).writeInt(FirebirdArchType.ARCH_GENERIC.getCode());
-+        packet.writeInt(6).writeBytes("foo_db".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
-+        packet.writeInt(2);
-+        packet.writeInt(10).writeByte(FirebirdUserDataType.CNCT_LOGIN.getCode()).writeByte(8).writeBytes("foo_user".getBytes(StandardCharsets.US_ASCII)).writeZero(2);
-+        packet.writeInt(FirebirdProtocolVersion.PROTOCOL_VERSION13.getCode()).writeInt(FirebirdArchType.ARCH_GENERIC.getCode()).writeInt(0).writeInt(5).writeInt(2);
-+        packet.writeInt(FirebirdProtocolVersion.PROTOCOL_VERSION10.getCode()).writeInt(FirebirdArchType.ARCH_GENERIC.getCode()).writeInt(0).writeInt(5).writeInt(1);
-+        assertThat(FirebirdConnectPacket.getLength(new FirebirdPacketPayload(packet, StandardCharsets.UTF_8)), is(packet.readableBytes()));
-+    }
-+    
-     private FirebirdConnectPacket createPacketWithSpecificData() {
-         when(payload.readInt4()).thenReturn(1, FirebirdArchType.ARCH_GENERIC.getCode(), 1);
-         when(payload.readString()).thenReturn("db");
+     @Override
+     public String getDatabaseType() {
+         return "MySQL";
 ```
 
 #### Recent Merged Pull Requests:
@@ -2140,36 +1788,38 @@ and document the accepted boolean literals in EN/CN user manual.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. OpenTelemetry JDBC executor callback losing spans on overlapping invocations
+## X. MySQL DATETIME result column metadata in Proxy
 
 **RULE**:
-When implementing operations in `agent/plugins/tracing/type/opentelemetry/pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7c6ffc2`: OpenTelemetry JDBC executor callback losing spans on overlapping invocations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed912d80`: MySQL DATETIME result column metadata in Proxy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/plugins/tracing/type/opentelemetry/pom.xml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        <dependency>
-            <groupId>org.apache.shardingsphere</groupId>
-            <artifactId>shardingsphere-agent-core</artifactId>
-            <version>${project.version}</version>
-            <scope>test</scope>
-        </dependency>
+            result.add(queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
+        }
+        Optional<ResultSet> jdbcResultSet = queryResultSample.getJDBCResultSet();
+        if (jdbcResultSet.isPresent()) {
+            queryHeaderBuilderEngine.appendProtocolAttributes(result, jdbcResultSet.get());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        Optional<ResultSet> resultSetSample = cachedResultSets.stream().findFirst();
+            result.add(resultSetSample.isPresent()
+                    ? queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, resultSetSample.get(), database, columnIndex)
+                    : queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7c6ffc2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed912d80` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

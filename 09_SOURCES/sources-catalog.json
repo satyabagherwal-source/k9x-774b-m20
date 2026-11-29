@@ -125,8 +125,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
     "sourceVersion": "hf-edge0-audio8-asr-infinite",
     "license": "Open-Source",
-    "contentHash": "4a97637284b4c00fffc1a7be418e872ccc2ac02ec523bff8b18e829bf9e60f19",
-    "lastHarvestedAt": "2026-11-26T09:12:18.291Z",
+    "contentHash": "34af788bbcc8617b4c4acf0b86bb5365154cbf030f85ddb9ef3b3480250d6c80",
+    "lastHarvestedAt": "2026-11-29T21:59:27.649Z",
     "learningId": "learn-huggingface-edge0-audio8-asr-infinite"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "2fea63b1",
+    "sourceVersion": "2222d966",
     "license": "Apache-2.0",
-    "contentHash": "26c7e8cfa4ed90587eec5322ea84669acec4585792c566f19ef2b08b94833396",
-    "lastHarvestedAt": "2026-11-28T23:28:33.455Z",
+    "contentHash": "91d16bc3ee2714427e1d0a11857ce9f8b111576a621296175ff354debbff66b7",
+    "lastHarvestedAt": "2026-11-29T21:59:38.067Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "d25013e5",
+    "sourceVersion": "ed912d80",
     "license": "Apache-2.0",
-    "contentHash": "6a26a631eedc0479a30e791bb9a658487302e9b5e8ec60b5778183b77812780a",
-    "lastHarvestedAt": "2026-11-28T22:08:53.706Z",
+    "contentHash": "e034d49f1eabf0641f2a68f2d7f8f7d8244584941b8d119bb1be1d769661be40",
+    "lastHarvestedAt": "2026-11-29T21:59:43.412Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {

@@ -14456,3 +14456,6 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `2fd4ba5d` | Multi-dimensional audit evidence | 2026-11-29T21:48:48.164Z |
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `5911fbe4` | Multi-dimensional audit evidence | 2026-11-29T21:48:55.461Z |
 | `learn-dom-k-22f4e7f8` | `project://max-sixty-worktrunk` | `2fd4ba5d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-11-29T21:49:25.943Z |
+| `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-11-29T21:59:27.649Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `2222d966` | Multi-dimensional audit evidence | 2026-11-29T21:59:38.067Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ed912d80` | Multi-dimensional audit evidence | 2026-11-29T21:59:43.412Z |

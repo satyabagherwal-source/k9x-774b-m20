@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T21:49:28.736Z",
+  "updated_at": "2026-11-29T21:59:48.515Z",
   "stats": {
-    "total_discovered": 11429,
+    "total_discovered": 11431,
     "approved_pending_harvest": 10838,
     "harvested_count": 0,
-    "rejected_count": 591,
+    "rejected_count": 593,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10878,
+      "COMMUNITY_AND_EXPERT": 10880,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -247330,6 +247330,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
         "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-374B76530568": {
+      "id": "SRC-374B76530568",
+      "url": "http://localhost:1/mcp-apply",
+      "title": "http://localhost:1/mcp-apply",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T21:59:48.406Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-F55E08DFC46B": {
+      "id": "SRC-F55E08DFC46B",
+      "url": "http://localhost:1/mcp-investigation?scope=x",
+      "title": "http://localhost:1/mcp-investigation?scope=x",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T21:59:48.515Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
       }
     }
   }

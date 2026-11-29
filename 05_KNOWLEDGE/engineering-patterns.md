@@ -855638,3 +855638,160 @@ interface IConfigPlatform {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `adbe4434` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11284. Let Codex apply a confirmed Diagnose fix (Harvested from skyhook-io/radar)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Let Codex apply a confirmed Diagnose fix",
+  "source": "skyhook-io/radar",
+  "source_url": "https://github.com/skyhook-io/radar",
+  "source_version": "2222d966",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T21:59:37.291Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-skyhook-io-radar",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `2222d966`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `internal/ai/agent_codex.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d1842f4d`: Let Codex apply a confirmed Diagnose fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/ai/agent_codex.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+//   - cluster access is gated by the MCP MOUNT (radar-side), not flags: the
+//     read-only mount on investigation turns, /mcp-apply on confirmed apply turns;
+	if s.apply {
+		// codex exec never prompts, so it refuses every MCP tool marked destructive
+		// (all of Radar's write tools) unless that tool is approved here. Approve the
+		// same write tools Claude is allowed, by name: older Codex reads only per-tool
+		// approval, and a write tool kept out of WriteTools stays unapproved.
+		for _, t := range investigation.WriteTools {
+			base = append(base, "-c", fmt.Sprintf("mcp_servers.radar.tools.%s.approval_mode=%q", t, "approve"))
+		}
+	}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+//   - cluster access is gated by the read-only MCP MOUNT (radar-side), not flags;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d1842f4d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11285. MySQL DATETIME result column metadata in Proxy (Harvested from apache/shardingsphere)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "MySQL DATETIME result column metadata in Proxy",
+  "source": "apache/shardingsphere",
+  "source_url": "https://github.com/apache/shardingsphere",
+  "source_version": "ed912d80",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T21:59:42.636Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-shardingsphere",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `ed912d80`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ed912d80`: MySQL DATETIME result column metadata in Proxy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+            result.add(queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
+        }
+        Optional<ResultSet> jdbcResultSet = queryResultSample.getJDBCResultSet();
+        if (jdbcResultSet.isPresent()) {
+            queryHeaderBuilderEngine.appendProtocolAttributes(result, jdbcResultSet.get());
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+        Optional<ResultSet> resultSetSample = cachedResultSets.stream().findFirst();
+            result.add(resultSetSample.isPresent()
+                    ? queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, resultSetSample.get(), database, columnIndex)
+                    : queryHeaderBuilderEngine.build(sqlStatementContext, resultSetMetaData, database, columnIndex));
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ed912d80` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T21:48:55.469Z",
+  "last_updated": "2026-11-29T21:59:43.423Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -52,14 +52,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-edge0-audio8-asr-infinite",
-      "content_hash": "4a97637284b4c00fffc1a7be418e872ccc2ac02ec523bff8b18e829bf9e60f19",
-      "verified_at": "2026-11-26T09:12:18.309Z",
+      "content_hash": "34af788bbcc8617b4c4acf0b86bb5365154cbf030f85ddb9ef3b3480250d6c80",
+      "verified_at": "2026-11-29T21:59:27.660Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T09:12:18.309Z"
+      "last_updated": "2026-11-29T21:59:27.660Z"
     },
     "abenzerps/Qwen-Image-2.1-Uncensored-GGUF": {
       "repository": "abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "26c7e8cfa4ed90587eec5322ea84669acec4585792c566f19ef2b08b94833396",
-      "verified_at": "2026-11-28T23:28:33.464Z",
+      "content_hash": "91d16bc3ee2714427e1d0a11857ce9f8b111576a621296175ff354debbff66b7",
+      "verified_at": "2026-11-29T21:59:38.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T23:28:33.464Z"
+      "last_updated": "2026-11-29T21:59:38.077Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "6a26a631eedc0479a30e791bb9a658487302e9b5e8ec60b5778183b77812780a",
-      "verified_at": "2026-11-28T22:08:53.715Z",
+      "content_hash": "e034d49f1eabf0641f2a68f2d7f8f7d8244584941b8d119bb1be1d769661be40",
+      "verified_at": "2026-11-29T21:59:43.422Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:08:53.715Z"
+      "last_updated": "2026-11-29T21:59:43.422Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
