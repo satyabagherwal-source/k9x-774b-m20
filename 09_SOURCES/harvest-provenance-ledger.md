@@ -14304,3 +14304,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-11-29T05:46:17.205Z |
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `583b95cc` | Multi-dimensional audit evidence | 2026-11-29T05:46:18.649Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-11-29T05:54:21.900Z |
+| `learn-huggingface-nvidia-nemotron-labs-image-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-11-29T06:03:04.084Z |

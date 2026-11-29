@@ -13475,8 +13475,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
     "sourceVersion": "hf-nvidia-nemotron-labs-image-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "d036346a3432bf1bd386537cf0ed3d98440a55f3b9721a75d750583e59975166",
-    "lastHarvestedAt": "2026-11-25T23:01:43.678Z",
+    "contentHash": "76050d0de000e23350d3783b5c0a8245b647bd848c10b5ec44e15376c574a13c",
+    "lastHarvestedAt": "2026-11-29T06:03:04.084Z",
     "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b"
   },
   "hf-krafton-raon-1-mini": {

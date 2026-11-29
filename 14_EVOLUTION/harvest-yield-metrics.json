@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:54:21.906Z",
-  "total_cycles_completed": 13534,
-  "total_learnings_persisted": 13534,
+  "last_updated": "2026-11-29T06:03:04.090Z",
+  "total_cycles_completed": 13535,
+  "total_learnings_persisted": 13535,
   "total_rules_promoted": 12146,
   "history": [
-    {
-      "timestamp": "2026-11-28T14:29:24.840Z",
-      "repository": "dubzzz/fast-check",
-      "learningId": "learn-github-dubzzz-fast-check",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T14:29:27.214Z",
       "repository": "rafsoh/dimeApp",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-11-29T05:54:21.906Z",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
       "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:03:04.090Z",
+      "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
+      "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

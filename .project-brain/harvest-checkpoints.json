@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T05:54:21.910Z",
+  "last_updated": "2026-11-29T06:03:04.093Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20331,14 +20331,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "d036346a3432bf1bd386537cf0ed3d98440a55f3b9721a75d750583e59975166",
-      "verified_at": "2026-11-25T23:01:43.691Z",
+      "content_hash": "76050d0de000e23350d3783b5c0a8245b647bd848c10b5ec44e15376c574a13c",
+      "verified_at": "2026-11-29T06:03:04.093Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T23:01:43.691Z"
+      "last_updated": "2026-11-29T06:03:04.093Z"
     },
     "KRAFTON/Raon-1-mini": {
       "repository": "KRAFTON/Raon-1-mini",

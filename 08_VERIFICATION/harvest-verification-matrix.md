@@ -14271,3 +14271,4 @@
 | `CYCLE-20261129-1X4G` | `2026-11-29T05:46:17.200Z` | `divagr1925/Qwen3.5-4B-Qwenputer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md` | Yes (`f74dca81...`) |
 | `CYCLE-20261129-1Y8K` | `2026-11-29T05:46:18.644Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11210` | Yes (`c8f4c1ee...`) |
 | `CYCLE-20261129-CB48` | `2026-11-29T05:54:21.896Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md` | Yes (`75ff925f...`) |
+| `CYCLE-20261129-NI1B` | `2026-11-29T06:03:04.079Z` | `nvidia/Nemotron-Labs-Image-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md` | Yes (`76050d0d...`) |

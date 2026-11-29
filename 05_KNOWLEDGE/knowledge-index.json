@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T05:54:35.954Z",
+  "last_updated": "2026-11-29T06:03:19.049Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a96be0d12a2c63ddafcd5fa7ca463fbdfcb923ff014c6a01b21483238452d03",
+      "content_hash": "1a1d87bc15840e45234374e7538a706ea4e36a3241bb51cf4898b419827d3315",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T04:02:20.532Z"
+      "persisted_at": "2026-11-29T06:03:17.472Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a0f4d5099245c83e1741efb28b8a8306e8e47320564e14884d54df34fe975c8",
+      "content_hash": "11232cdf5d21c41586379073cadaabd367c86a2b9f655067c6f53d86c751150c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:02:20.783Z"
+      "persisted_at": "2026-11-29T06:03:17.652Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -240491,9 +240491,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea3cdcfcd62a88818dabbce7d5f9b68bec45ad6b7f85dac17d23205f752bfc37",
+      "content_hash": "df4bbc1c91610d1251227d59c1dd59b5857945a15143ae580da7514da1357665",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T03:52:39.191Z"
+      "persisted_at": "2026-11-29T06:03:19.049Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -302407,9 +302407,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3e160c3665e7a53fd34751e272dcf89a369efda86d622465ce95fb8c0e29e26",
+      "content_hash": "a5f2a8250e3a717dab9578673cc2caaa4e590a060bf0cd7f9064b8fce755f48c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T04:02:20.256Z"
+      "persisted_at": "2026-11-29T06:03:17.266Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -352481,7 +352481,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
       "source_version": "hf-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "d036346a3432bf1bd386537cf0ed3d98440a55f3b9721a75d750583e59975166",
+      "content_hash": "76050d0de000e23350d3783b5c0a8245b647bd848c10b5ec44e15376c574a13c",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md",
       "promoted_rules": [],
@@ -352490,7 +352490,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T23:01:43.129Z",
+      "verified_at": "2026-11-29T06:03:03.798Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352507,9 +352507,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-Labs-Image-30B-A3B Core Invariants",
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
       "source_version": "hf-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "65558aa9aa80a69f5e7eb490ad72c158185b93e3210845767e1b1b60f5ba8266",
+      "content_hash": "ab60521ca4f64a9e3ccbf2e2f75802194650aa506b8551459ba51d9846abaf3e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:01:43.882Z"
+      "persisted_at": "2026-11-29T06:03:04.324Z"
     },
     "learn-huggingface-krafton-raon-1-mini": {
       "learning_id": "learn-huggingface-krafton-raon-1-mini",
@@ -352636,9 +352636,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-labs-image-30b-a3b-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-labs-image-30b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "aace02367ca917943b4aaf757a78015fc126a7d051ca4e2b593c090571861ea9",
+      "content_hash": "1a99ea1602fda8b356ea3e8495c8df8f033e6966e75c371eddf427a4283bf319",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:02:31.831Z"
+      "persisted_at": "2026-11-29T06:03:16.233Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-learnings-core-invariants",
@@ -364280,13 +364280,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C8FQ-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NS1I-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f5c0dde98f803f8e122c905fb01d0269c0d01d775235e7a4a76e4922a427b24",
+      "content_hash": "6c20835d720b82f05a3c3bf8ff4f88d0ba6ecd2efa0cb363dfb7666a2557987c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T04:02:19.959Z"
+      "persisted_at": "2026-11-29T06:03:17.047Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
