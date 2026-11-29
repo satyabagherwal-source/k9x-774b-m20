@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T18:55:40.459Z",
-    "lastVerified": "2026-11-29T18:55:40.459Z",
+    "lastChecked": "2026-11-29T19:06:56.034Z",
+    "lastVerified": "2026-11-29T19:06:56.034Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -172,9 +172,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-11-29T11:47:07.019Z",
+    "lastChecked": "2026-11-29T19:06:50.932Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-11-29T11:47:07.019Z"
+    "lastVerified": "2026-11-29T19:06:50.932Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -199,8 +199,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T18:30:20.979Z",
-    "lastVerified": "2026-11-29T18:30:20.979Z",
+    "lastChecked": "2026-11-29T19:06:56.021Z",
+    "lastVerified": "2026-11-29T19:06:56.021Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2527,9 +2527,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-11-28T20:46:45.518Z",
+    "lastChecked": "2026-11-29T19:06:48.481Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-11-28T20:46:45.518Z"
+    "lastVerified": "2026-11-29T19:06:48.481Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -4760,8 +4760,8 @@
     "officialUrl": "https://github.com/malisper/pgrust",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T19:27:22.168Z",
-    "lastVerified": "2026-11-28T19:27:22.168Z",
+    "lastChecked": "2026-11-29T19:06:53.448Z",
+    "lastVerified": "2026-11-29T19:06:53.448Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-malisper-pgrust",
@@ -7426,9 +7426,9 @@
   "tangshimin-mujing": {
     "name": "MuJing",
     "officialUrl": "https://github.com/tangshimin/MuJing",
-    "lastChecked": "2026-11-27T07:12:22.771Z",
+    "lastChecked": "2026-11-29T19:06:46.162Z",
     "revisionIdentifier": "9ca8c14e",
-    "lastVerified": "2026-11-27T07:12:22.771Z"
+    "lastVerified": "2026-11-29T19:06:46.162Z"
   },
   "envoyproxy-envoy": {
     "name": "envoyproxy/envoy",
@@ -9297,8 +9297,8 @@
     "officialUrl": "https://github.com/nguyenphutrong/quotio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T13:55:36.379Z",
-    "lastVerified": "2026-11-28T13:55:36.379Z",
+    "lastChecked": "2026-11-29T19:06:40.971Z",
+    "lastVerified": "2026-11-29T19:06:40.971Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nguyenphutrong-quotio",
@@ -15077,12 +15077,12 @@
     "officialUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T06:26:50.827Z",
-    "lastVerified": "2026-11-26T06:26:50.827Z",
+    "lastChecked": "2026-11-29T19:06:43.744Z",
+    "lastVerified": "2026-11-29T19:06:43.744Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-    "contentHash": "e3adb7fc1d39e3b7b249ef5dbd45befadafa6d465090fc06251eff02560499cb",
+    "contentHash": "53a028bcc3e968dfdc7ef812bf432bf5bbfd2dbf76155354955f16b7f26e1552",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

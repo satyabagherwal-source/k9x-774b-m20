@@ -12705,8 +12705,8 @@
     "sourceUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
     "sourceVersion": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "e3adb7fc1d39e3b7b249ef5dbd45befadafa6d465090fc06251eff02560499cb",
-    "lastHarvestedAt": "2026-11-26T06:26:51.607Z",
+    "contentHash": "53a028bcc3e968dfdc7ef812bf432bf5bbfd2dbf76155354955f16b7f26e1552",
+    "lastHarvestedAt": "2026-11-29T19:06:44.693Z",
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf"
   },
   "hf-n4ze3m-tiny-voca": {

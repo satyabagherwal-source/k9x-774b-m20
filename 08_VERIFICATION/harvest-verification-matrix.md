@@ -14386,3 +14386,4 @@
 | `CYCLE-20261129-YKOQ` | `2026-11-29T18:47:30.363Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11266` | Yes (`ba260ea1...`) |
 | `CYCLE-20261129-8TPD` | `2026-11-29T18:55:28.609Z` | `IFM/PAN2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ifm-pan2-learnings.md` | Yes (`3da01d66...`) |
 | `CYCLE-20261129-8ZKS` | `2026-11-29T18:55:36.220Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11267` | Yes (`e4f8a1d1...`) |
+| `CYCLE-20261129-NBDB` | `2026-11-29T19:06:44.687Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`53a028bc...`) |

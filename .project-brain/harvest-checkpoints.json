@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T18:55:36.230Z",
+  "last_updated": "2026-11-29T19:06:44.705Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19146,14 +19146,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "e3adb7fc1d39e3b7b249ef5dbd45befadafa6d465090fc06251eff02560499cb",
-      "verified_at": "2026-11-26T06:26:51.623Z",
+      "content_hash": "53a028bcc3e968dfdc7ef812bf432bf5bbfd2dbf76155354955f16b7f26e1552",
+      "verified_at": "2026-11-29T19:06:44.704Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T06:26:51.623Z"
+      "last_updated": "2026-11-29T19:06:44.704Z"
     },
     "n4ze3m/tiny-voca": {
       "repository": "n4ze3m/tiny-voca",

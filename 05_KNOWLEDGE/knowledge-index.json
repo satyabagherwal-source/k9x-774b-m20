@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T18:55:42.692Z",
+  "last_updated": "2026-11-29T19:06:59.616Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -219927,9 +219927,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "84cac575469f95a45663b4ce543e91d66465c6724cf9d88fffd6bb80bab4af24",
+      "content_hash": "b656a67f378baf69dfb57a975de03d2937e38f50aba1276ffd49473cbfb88336",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T18:21:25.671Z"
+      "persisted_at": "2026-11-29T19:06:59.315Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -219939,9 +219939,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c89dbec65515caf17d2821d6f659beac42f8ca5216ebc4a86d8c95d551e075e",
+      "content_hash": "cab44dd90e1f104fc6145858b50b78e50024a024a12285b3990d0c05169b8b2b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:21:26.015Z"
+      "persisted_at": "2026-11-29T19:06:59.616Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -230816,9 +230816,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e73084f7551ea51070cf1169e60257c2537325562f985ded41f59045847eb16d",
+      "content_hash": "42501412285db890e08319df61772df013ee0efea47e42bf0a1033b0a8be9934",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T18:55:42.516Z"
+      "persisted_at": "2026-11-29T19:06:57.912Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230828,9 +230828,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7c7780ba7aa4f7470a5e16b31faeb50dadf728ef0e5f489ceb5b340b3cf47d6",
+      "content_hash": "87b0cf82bf6526ef948983b2f4b4f6fb7c38b9bebea751d5e4339f149aa57fca",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:55:42.692Z"
+      "persisted_at": "2026-11-29T19:06:58.197Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -264612,7 +264612,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "e3adb7fc1d39e3b7b249ef5dbd45befadafa6d465090fc06251eff02560499cb",
+      "content_hash": "53a028bcc3e968dfdc7ef812bf432bf5bbfd2dbf76155354955f16b7f26e1552",
       "dossier_path": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "promoted_rules": [],
@@ -264621,7 +264621,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T06:26:51.295Z",
+      "verified_at": "2026-11-29T19:06:44.334Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264638,9 +264638,9 @@
       "title": "Research & Knowledge Intelligence: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF Core Invariants",
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "690266666e8ef0571ae80ece0a7c6381544d070cea1c577a7e52ba8d5c6b0d71",
+      "content_hash": "6552142e3f2c3c0636d1bdf24c475b4c703fd72a450d8aaa747788421f102503",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T06:26:51.875Z"
+      "persisted_at": "2026-11-29T19:06:45.029Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr",
@@ -264650,9 +264650,9 @@
       "title": "Research & Knowledge Intelligence: hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings Core Invariants",
       "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "3152dfb5fd0fdad302e48cc3ab30c5e4a48bc16987a96b3f8f13561d4b6f09b3",
+      "content_hash": "e5da3d9cc314932400a227b7296ca02700c8b90deea18ac357dc66ea7a56eda8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T06:27:06.156Z"
+      "persisted_at": "2026-11-29T19:06:56.639Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants",
@@ -352049,13 +352049,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-949H-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NMFH-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1d954dbe8b1395365671f0cdce5aaa8d82967ba17674886f708a7204286bc72",
+      "content_hash": "6ce4ce81f568bb6b6f16ac7fdbe662efc955ce478841638811bfa18b21408f55",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T18:55:42.294Z"
+      "persisted_at": "2026-11-29T19:06:59.022Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

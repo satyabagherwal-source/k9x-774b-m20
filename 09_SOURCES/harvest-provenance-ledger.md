@@ -14419,3 +14419,4 @@ Every entry in this ledger must capture:
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `08a35a08` | Multi-dimensional audit evidence | 2026-11-29T18:47:30.367Z |
 | `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-11-29T18:55:28.612Z |
 | `learn-github-onejs-one` | `https://github.com/onejs/one` | `5fdd2055` | Multi-dimensional audit evidence | 2026-11-29T18:55:36.224Z |
+| `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-11-29T19:06:44.693Z |

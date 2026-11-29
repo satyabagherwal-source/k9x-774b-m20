@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T18:55:36.228Z",
-  "total_cycles_completed": 13637,
-  "total_learnings_persisted": 13637,
+  "last_updated": "2026-11-29T19:06:44.700Z",
+  "total_cycles_completed": 13638,
+  "total_learnings_persisted": 13638,
   "total_rules_promoted": 12206,
   "history": [
-    {
-      "timestamp": "2026-11-28T23:01:12.913Z",
-      "repository": "inclusionAI/LingSante-3.1-air-VL",
-      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T23:01:15.639Z",
       "repository": "GitoxideLabs/gitoxide",
@@ -1403,6 +1396,13 @@
       "repository": "onejs/one",
       "learningId": "learn-github-onejs-one",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T19:06:44.700Z",
+      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
