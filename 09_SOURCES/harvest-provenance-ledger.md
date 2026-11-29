@@ -14247,3 +14247,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-omni-2b` | `https://huggingface.co/LiquidAI/LFM3-Omni-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T01:24:29.023Z |
 | `learn-github-pimalaya-himalaya` | `https://github.com/pimalaya/himalaya` | `4a408ddc` | Multi-dimensional audit evidence | 2026-11-29T01:24:31.094Z |
 | `learn-huggingface-thinkingmachines-tml-d24-varloop-research` | `https://huggingface.co/thinkingmachines/TML-d24-varloop-research` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-11-29T01:34:22.280Z |
+| `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T01:44:06.250Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `771ca5a4` | Multi-dimensional audit evidence | 2026-11-29T01:44:21.245Z |

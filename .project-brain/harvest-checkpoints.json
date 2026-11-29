@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T01:34:22.290Z",
+  "last_updated": "2026-11-29T01:44:21.256Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "b51af69772ffc5e33e062ce373dab1dc372bfe73d11fc2500d85f4faaaa640de",
-      "verified_at": "2026-11-28T02:22:34.828Z",
+      "content_hash": "b433e4a61a8a0ca56eea35fc950de054047f3c7dd4420eed9819e612a3909ee4",
+      "verified_at": "2026-11-29T01:44:21.255Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T02:22:34.828Z"
+      "last_updated": "2026-11-29T01:44:21.255Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -17226,14 +17226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-vl-2b",
-      "content_hash": "e74378776e8b4db3a07115390c287c2011213003dc1e00ebd7333cd32c783101",
-      "verified_at": "2026-11-25T11:59:44.042Z",
+      "content_hash": "eaeb35609325b6203b153c0f7545181d930a1c7fe093ce9f71c7faea98a61849",
+      "verified_at": "2026-11-29T01:44:06.261Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T11:59:44.042Z"
+      "last_updated": "2026-11-29T01:44:06.261Z"
     },
     "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF": {
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-ZSCI",
-    "timestamp": "2026-11-27T04:45:18.018Z",
-    "repository": "RadixArk/DaisyRose-27B",
-    "learningId": "learn-huggingface-radixark-daisyrose-27b",
-    "contentHash": "a440c86ee656d3327b205d49815d76e2caf76b9e543f37627f3176dc250b9915",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-00M4",
-    "timestamp": "2026-11-27T04:45:28.732Z",
-    "repository": "kubeedge/kubeedge",
-    "learningId": "learn-github-kubeedge-kubeedge",
-    "contentHash": "863ed10fae8817ea6cf9baabd336de7d2a4b573c18d0a9d0096a60f666b04121",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-ATU9",
     "timestamp": "2026-11-27T04:53:53.169Z",
     "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -7492,6 +7462,36 @@
     "contentHash": "4f20b472bda795336b20855202962091e8890b252f9eb9032bf91f95850d1ad0",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-EGYT",
+    "timestamp": "2026-11-29T01:44:06.245Z",
+    "repository": "LiquidAI/LFM3-VL-2B",
+    "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
+    "contentHash": "eaeb35609325b6203b153c0f7545181d930a1c7fe093ce9f71c7faea98a61849",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-ESJC",
+    "timestamp": "2026-11-29T01:44:21.240Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "b433e4a61a8a0ca56eea35fc950de054047f3c7dd4420eed9819e612a3909ee4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "8de5482d",
+    "sourceVersion": "771ca5a4",
     "license": "Apache-2.0",
-    "contentHash": "b51af69772ffc5e33e062ce373dab1dc372bfe73d11fc2500d85f4faaaa640de",
-    "lastHarvestedAt": "2026-11-28T02:22:34.820Z",
+    "contentHash": "b433e4a61a8a0ca56eea35fc950de054047f3c7dd4420eed9819e612a3909ee4",
+    "lastHarvestedAt": "2026-11-29T01:44:21.245Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -11455,8 +11455,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
     "sourceVersion": "hf-liquidai-lfm3-vl-2b",
     "license": "Open-Source",
-    "contentHash": "e74378776e8b4db3a07115390c287c2011213003dc1e00ebd7333cd32c783101",
-    "lastHarvestedAt": "2026-11-25T11:59:44.028Z",
+    "contentHash": "eaeb35609325b6203b153c0f7545181d930a1c7fe093ce9f71c7faea98a61849",
+    "lastHarvestedAt": "2026-11-29T01:44:06.250Z",
     "learningId": "learn-huggingface-liquidai-lfm3-vl-2b"
   },
   "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf": {

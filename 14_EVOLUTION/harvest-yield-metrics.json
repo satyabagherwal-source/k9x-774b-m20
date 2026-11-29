@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T01:34:22.286Z",
-  "total_cycles_completed": 13477,
-  "total_learnings_persisted": 13477,
-  "total_rules_promoted": 12118,
+  "last_updated": "2026-11-29T01:44:21.252Z",
+  "total_cycles_completed": 13479,
+  "total_learnings_persisted": 13479,
+  "total_rules_promoted": 12119,
   "history": [
-    {
-      "timestamp": "2026-11-28T06:13:21.302Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T06:22:08.878Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T06:30:56.928Z",
       "repository": "chroma-core/chroma",
@@ -1403,6 +1389,20 @@
       "repository": "thinkingmachines/TML-d24-varloop-research",
       "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T01:44:06.258Z",
+      "repository": "LiquidAI/LFM3-VL-2B",
+      "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T01:44:21.252Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

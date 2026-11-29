@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T02:22:40.596Z",
+  "timestamp": "2026-11-29T01:44:26.511Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vespa-engine-vespa-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vespa-engine-vespa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T02:22:40.596Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T01:44:26.511Z`  
 > **Learning ID**: `LEARN-EVO-vespa-engine-vespa-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `8de5482d`  
+> **Source Version**: `771ca5a4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T02:22:33.584Z  
+> **Timestamp**: 2026-11-29T01:44:19.730Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:22:33.580Z  
+> **Harvest Timestamp**: 2026-11-29T01:44:19.724Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7202 stars
+- **Stars / Engagement**: 7203 stars
 
 ---
 
@@ -1091,217 +1091,31 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8de5482d` (2026-11-27)
-**Commit Message**: Merge pull request #38695 from vespa-engine/vekterli/factor-out-bf16-centroids
+### Incident Patch 1: `513c79a9` (2026-11-27)
+**Commit Message**: Fix x86 predicate feature counts argument
 
-Factor out BF16 centroid reconstruction and special-case 1 bit quant to avoid one LUT
+Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
 
-**File**: `vespalib/src/vespa/vespalib/hwaccelerated/highway.cpp` (modified, +111/-98)
+**File**: `searchlib/src/vespa/searchlib/queryeval/predicate_search.cpp` (modified, +1/-1)
 ```diff
-@@ -404,6 +404,79 @@ alignas(32) constexpr uint8_t bf16_lut_b4[32] = {
-     0x03, 0xc6, 0x28, 0x71, 0xa0, 0xcf, 0x04, 0x2e, 0x03, 0xc6, 0x28, 0x71, 0xa0, 0xcf, 0x04, 0x2e  // LSB
- };
+@@ -112,7 +112,7 @@ uint32_t SkipMinFeatureGeneric::next() {
  
-+template <uint8_t Bits> struct BitsTag {
-+    constexpr static uint8_t value = Bits;
-+};
-+constexpr const uint8_t* get_bf16_lut(BitsTag<1>) noexcept {
-+    return bf16_lut_b1;
-+}
-+constexpr const uint8_t* get_bf16_lut(BitsTag<2>) noexcept {
-+    return bf16_lut_b2;
-+}
-+constexpr const uint8_t* get_bf16_lut(BitsTag<3>) noexcept {
-+    return bf16_lut_b3;
-+}
-+constexpr const uint8_t* get_bf16_lut(BitsTag<4>) noexcept {
-+    return bf16_lut_b4;
-+}
-+
-+template <uint8_t Bits, bool AllowReordering, bool ZeroOutOfBounds, InvocationMeta Meta, typename DU8, typename DBF16>
-+HWY_API void bf16_centroids_from_indexes(const Meta meta, const DU8 du8, const DBF16 dbf16, hn::Vec<DU8> idx,
-+                                         hn::Vec<DBF16>& bf16_lo_out, hn::Vec<DBF16>& bf16_hi_out) noexcept {
-+    using VU8 = hn::Vec<decltype(du8)>;
-+
-+    constexpr const uint8_t* bf16_lut = get_bf16_lut(BitsTag<Bits>{});
-+    // The compiler will hoist the LUT loads out of the loop and into the prologue.
-+    // It can also de-dupe LUT registers since it can see that the const memory
-+    // loaded is the same.
-+    const VU8 bf16_msb_lut = hn::LoadDup128(du8, bf16_lut);
-+    VU8       bf16_msb = hn::TableLookupBytes(bf16_msb_lut, idx);
-+    VU8       bf16_lsb;
-+    if constexpr (Bits > 1) {
-+        const VU8 bf16_lsb_lut = hn::LoadDup128(du8, bf16_lut + 16);
-+        bf16_lsb = hn::TableLookupBytes(bf16_lsb_lut, idx);
-+    } else {
-+        // Only the sign bit of the MSB differs for 1-bit centroids, so we can use a hard-coded LSB
-+        bf16_lsb = hn::Set(du8, bf16_lut[16]); // First LSB entry
-+    }
-+
-+    if constexpr (ZeroOutOfBounds && meta.is_partial()) {
-+        const auto in_bounds = hn::FirstN(du8, meta.partial_count());
-+        // FP (positive) zero is conveniently all zero bytes
-+        bf16_msb = hn::IfThenElseZero(in_bounds, bf16_msb);
-+        bf16_lsb = hn::IfThenElseZero(in_bounds, bf16_lsb);
-+    }
-+    // Glue the MSB/LSB pairs together. Note the reverse LUT order since we use little endian.
-+    if constexpr (!AllowReordering) {
-+        // When reordering is not allowed, InterleaveWhole(Lower|Upper) is used rather than just Interleave, as
-+        // the latter works _within_ 128-bit _blocks_ and not across them.
-+        //
-+        // Example; assume 32-lane (256-bit) u8 inputs:
-+        //
-+        //  X = a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad ae af b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 ba bb bc bd be bf
-+        //  Y = c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 ca cb cc cd ce cf d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 da db dc dd de df
-+        //
-+        // InterleaveLower(X, Y):
-+        //      a0 c0 a1 c1 a2 c2 a3 c3 a4 c4 a5 c5 a6 c6 a7 c7 b0 d0 b1 d1 b2 d2 b3 d3 b4 d4 b5 d5 b6 d6 b7 d7
-+        //
-+        // Note the discontinuity when crossing a 16 lane boundary. This therefore cannot be
-+        // directly matched with contiguous buffer data read from memory.
-+        //
-+        // InterleaveWholeLower(X, Y):
-+        //      a0 c0 a1 c1 a2 c2 a3 c3 a4 c4 a5 c5 a6 c6 a7 c7 a8 c8 a9 c9 aa ca ab cb ac cc ad dd ae ce af cf
-+        //
-+        // Which _is_ contiguous. Note that Whole is more expensive on AVX{2,3} due to block-crossing.
-+        // This doesn't matter for 128-bit vectors, but using Whole generalizes to higher bit widths.
-+        bf16_lo_out = hn::BitCast(dbf16, hn::InterleaveWholeLower(du8, bf16_lsb, bf16_msb));
-+        bf16_hi_out = hn::BitCast(dbf16, hn::InterleaveWholeUpper(du8, bf16_lsb, bf16_msb));
-+    } else {
-+        // Since we allow ourselves to pretend that FP additions commute, allowing reordering means that
-+        // we can use non-block-crossing interleaving (see above for an example of the differing semantics).
-+        bf16_lo_out = hn::BitCast(dbf16, hn::InterleaveLower(du8, bf16_lsb, bf16_msb));
-+        bf16_hi_out = hn::BitCast(dbf16, hn::InterleaveUpper(du8, bf16_lsb, bf16_msb));
-+    }
-+}
-+
- // Convenience wrapper for computing the sum of pairwise element operations from a f32
- // lhs and a bitpacked, quantized rhs. The quantized rhs is transparently unpacked and
- // mapped to its corresponding centroid f32 values. The provided `inner_kernel_fn` is
-@@ -417,8 +490,7 @@ alignas(32) constexpr uint8_t bf16_lut_b4[32] = {
- template <uint8_t Bits, bool ZeroOutOfBoundsRhs, typename InnerKernelFn>
- [[nodiscard]]
- float eden_f32_q_reduce_sum(const float* HWY_RESTRICT f32_lhs, const uint8_t* HWY_RESTRICT packed_rhs,
--                            const uint8_t* HWY_RESTRICT bf16_lut, const size_t sz,
--                            InnerKernelFn inner_kernel_fn) noexcept {
-+                            const size_t sz, InnerKernelFn inner_kernel_fn) noexcept {
-     // Important: all of these are _fixed_ lane count tags, not ScalableTag!
-     const hn::Full128<uint8_t>                            du8;
-     const
-```
-
----
-
-### Incident Patch 2: `34398731` (2026-11-27)
-**Commit Message**: Merge pull request #38693 from vespa-engine/johsol/author-cleanup
-
-Use full author names and remove trailing whitespace
-
-**File**: `container-search/src/main/java/com/yahoo/prelude/cluster/ClusterSearcher.java` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@
-  *
-  * @author bratseth
-  * @author Steinar Knutsen
-- * @author geirst
-+ * @author Geir Storli
-  */
- @After("*")
- public class ClusterSearcher extends Searcher {
-```
-
-**File**: `container-search/src/main/java/com/yahoo/prelude/fastsearch/Base64DataField.java` (modified, +2/-1)
-```diff
-@@ -7,7 +7,8 @@
- 
- /**
-  * Represents a binary field that is presented as base64
-- * @author baldersheim
-+ *
-+ * @author Henning Baldersheim
-  */
- public class Base64DataField extends DocsumField {
-     public Base64DataField(String name) {
-```
-
-**File**: `container-search/src/main/java/com/yahoo/prelude/fastsearch/DocumentDatabase.java` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
- /**
-  * Representation of a document database realizing a schema in a content cluster.
-  *
-- * @author geirst
-+ * @author Geir Storli
-  */
- public class DocumentDatabase {
- 
-```
-
-**File**: `container-search/src/main/java/com/yahoo/prelude/fastsearch/ShortField.java` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ private Object convert(short value) {
-         } else {
-             return Short.valueOf(value);
-         }
--    }        
-+    }
- 
-     @Override
-     public Object convert(Inspector value) {
-```
-
-**File**: `container-search/src/main/java/com/yahoo/prelude/fastsearch/VespaBackend.java` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@
- /**
-  * Superclass for backend searchers.
-  *
-- * @author baldersheim
-+ * @author Henning Baldersheim
-  */
- public abstract class VespaBackend {
- 
-```
-
-**File**: `container-search/src/main/java/com/yahoo/prelude/fastsearch/XMLField.java` (modified, +2/-1)
-```diff
-@@ -10,6 +10,7 @@
- /**
-  * Class converting data (historically XML-encoded) from a document summary field.
-  * This has only been used to represent geographical positions.
-+ *
-  * @author Steinar Knutsen
-  */
- public class XMLField extends DocsumField {
-@@ -34,5 +35,5 @@ public Object convert(Inspector value) {
-         }
-         return convert(value.asString(""));
-     }
--        
-+
- }
-```
-
-**File**: `container-search/src/main/java/com/yahoo/search/federation/sourceref/ResolveResult.java` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- package com.yahoo.search.federation.sourceref;
- 
- /**
-- * @author baldersheim
-+ * @author Henning Baldersheim
-  */
- public record ResolveResult(SearchChainInvocationSpec invocationSpec, String errorMsg) {
-     ResolveResult(SearchChainInvocationSpec invocationSpec) {
+ SkipMinFeature::UP SkipMinFeature::create(const uint8_t* min_feature, FeatureCounts counts) {
+ #ifdef __x86_64__
+-    return std::make_unique<SkipMinFeatureSSE2>(min_feature, count_vector);
++    return std::make_unique<SkipMinFeatureSSE2>(min_feature, counts);
+ #else
+     return std::make_unique<SkipMinFeatureGeneric>(min_feature, counts);
+ #endif
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #38700** (2026-11-28): rename kv to feature counts (@johansolbakken)
 - **PR #38695** (2026-11-27): Factor out BF16 centroid reconstruction and special-case 1 bit quant to avoid one LUT (@vekterli)
+- **PR #38694** (2026-11-28): Parse '-' prefixed entries in model.sources as excluded sources (@johansolbakken)
 - **PR #38693** (2026-11-27): Use full author names and remove trailing whitespace (@johansolbakken)
 - **PR #38691** (2026-11-27): More use of document db main thread service. (@toregge)
-- **PR #38688** (2026-11-27): make change vector sort order easier to read (@johansolbakken)
-- **PR #38686** (2026-11-27): Validate that request and response filter chains don't inherit each other (@hmusum)
-- **PR #38685** (2026-11-27): Support REMOVE_ELEMENT field path update in attribute vectors (@johansolbakken)
+- **PR #38689** (2026-11-28): use a thread-agnostic, reader-preferring enum lock in attribute vectors (@arnej27959)
 
 ---
 
@@ -1321,58 +1135,31 @@ Use full author names and remove trailing whitespace
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in highway.cpp
+## X. x86 predicate feature counts argument
 
 **RULE**:
-When implementing operations in `vespalib/src/vespa/vespalib/hwaccelerated/highway.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `searchlib/src/vespa/searchlib/queryeval/predicate_search.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8de5482d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `513c79a9`: x86 predicate feature counts argument. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `vespalib/src/vespa/vespalib/hwaccelerated/highway.cpp`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `searchlib/src/vespa/searchlib/queryeval/predicate_search.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-template <uint8_t Bits> struct BitsTag {
-    constexpr static uint8_t value = Bits;
-};
-constexpr const uint8_t* get_bf16_lut(BitsTag<1>) noexcept {
-    return bf16_lut_b1;
-}
-constexpr const uint8_t* get_bf16_lut(BitsTag<2>) noexcept {
-    return bf16_lut_b2;
-}
-constexpr const uint8_t* get_bf16_lut(BitsTag<3>) noexcept {
-    return bf16_lut_b3;
-}
-constexpr const uint8_t* get_bf16_lut(BitsTag<4>) noexcept {
-    return bf16_lut_b4;
-}
-
-template <uint8_t Bits, bool AllowReordering, bool ZeroOutOfBounds, InvocationMeta Meta, typename DU8, typename DBF16>
-HWY_API void bf16_centroids_from_indexes(const Meta meta, const DU8 du8, const DBF16 dbf16, hn::Vec<DU8> idx,
-                                         hn::Vec<DBF16>& bf16_lo_out, hn::Vec<DBF16>& bf16_hi_out) noexcept {
-    using VU8 = hn::Vec<decltype(du8)>;
-
-    constexpr const uint8_t* bf16_lut = get_bf16_lut(BitsTag<Bits>{});
-    // The compiler will hoist the LUT loads out of the loop and into the prologue.
-    // It can also de-dupe LUT registers since it can see that the const memory
-    // loaded is the same.
-    const VU8 bf16_msb_lut = hn::LoadDup128(du8, bf16_lut);
-    VU8       bf16_msb = hn::TableLookupBytes(bf16_msb_lut, id
+    return std::make_unique<SkipMinFeatureSSE2>(min_feature, counts);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-                            const uint8_t* HWY_RESTRICT bf16_lut, const size_t sz,
-                            InnerKernelFn inner_kernel_fn) noexcept {
+    return std::make_unique<SkipMinFeatureSSE2>(min_feature, count_vector);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8de5482d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `513c79a9` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

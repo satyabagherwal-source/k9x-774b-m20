@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T01:34:36.465Z",
+  "last_updated": "2026-11-29T01:44:29.271Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-11-29T01:24:42.350Z",
+      "processed_at": "2026-11-29T01:44:27.784Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -933,7 +933,7 @@
       "staged_for_review": 1
     },
     "vespa-engine-vespa-learnings.md": {
-      "processed_at": "2026-11-28T02:22:40.353Z",
+      "processed_at": "2026-11-29T01:44:26.149Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2983,7 +2983,7 @@
       "staged_for_review": 1
     },
     "hf-liquidai-lfm3-vl-2b-learnings.md": {
-      "processed_at": "2026-11-25T12:00:28.752Z",
+      "processed_at": "2026-11-29T01:44:25.458Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4093,7 +4093,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 5541,
+  "total_dossiers_evaluated": 5544,
   "total_canonical_promoted": 615,
-  "total_staged_for_review": 4211
+  "total_staged_for_review": 4213
 }
