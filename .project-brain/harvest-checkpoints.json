@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T17:42:39.736Z",
+  "last_updated": "2026-11-29T17:56:46.822Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18891,14 +18891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-      "content_hash": "cb8b3ba3ebc7342ac1da7e9827c33ada4c6655c79ceab551803214b19e7a42d1",
-      "verified_at": "2026-11-26T05:18:14.257Z",
+      "content_hash": "1dff9696242b0b50262c57323e9173294e2050e464e992defb3d34731bcd46f1",
+      "verified_at": "2026-11-29T17:56:46.821Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T05:18:14.257Z"
+      "last_updated": "2026-11-29T17:56:46.821Z"
     },
     "deepseek-ai/DeepSeek-V3.2": {
       "repository": "deepseek-ai/DeepSeek-V3.2",

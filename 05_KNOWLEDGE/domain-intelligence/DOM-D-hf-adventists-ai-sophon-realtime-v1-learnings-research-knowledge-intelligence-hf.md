@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-22T09:11:08.086Z",
+  "timestamp": "2026-11-29T17:56:58.708Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-adventists-ai-sophon-realtime-v1-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-adventists-ai-sophon-realtime-v1-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-22T09:11:08.086Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T17:56:58.708Z`  
 > **Learning ID**: `LEARN-EVO-hf-adventists-ai-sophon-realtime-v1-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-adventist`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T09:11:04.368Z  
+> **Timestamp**: 2026-11-29T17:56:46.037Z  
 > **Learning ID**: `learn-huggingface-adventists-ai-sophon-realtime-v1`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/adventists-ai/Sophon-Realtime-v1](https://huggingface.co/adventists-ai/Sophon-Realtime-v1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T09:04:26.471Z  
+> **Harvest Timestamp**: 2026-11-29T17:56:45.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `adventists-ai/Sophon-Realtime-v1`
-- **Description**: any-to-any
-- **Primary Language / Ecosystem**: Model
+- **Description**: audio-to-audio
+- **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 255 likes
+- **Stars / Engagement**: 84 downloads | 265 likes
 
 ---
 

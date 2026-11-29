@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T17:42:49.075Z",
-    "lastVerified": "2026-11-29T17:42:49.075Z",
+    "lastChecked": "2026-11-29T17:56:58.284Z",
+    "lastVerified": "2026-11-29T17:56:58.284Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T17:09:40.212Z",
+    "lastChecked": "2026-11-29T17:56:58.269Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T17:09:40.212Z"
+    "lastVerified": "2026-11-29T17:56:58.269Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1874,8 +1874,8 @@
     "officialUrl": "https://github.com/loft-sh/vcluster",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T19:36:00.013Z",
-    "lastVerified": "2026-11-28T19:36:00.013Z",
+    "lastChecked": "2026-11-29T17:56:50.774Z",
+    "lastVerified": "2026-11-29T17:56:50.774Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-loft-sh-vcluster",
@@ -1999,8 +1999,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-29T08:49:22.832Z",
-    "lastVerified": "2026-11-29T08:49:22.832Z",
+    "lastChecked": "2026-11-29T17:56:53.332Z",
+    "lastVerified": "2026-11-29T17:56:53.332Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -4303,8 +4303,8 @@
     "officialUrl": "https://github.com/pixeltable/pixeltable",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-11-28T17:52:07.200Z",
-    "lastVerified": "2026-11-28T17:52:07.200Z",
+    "lastChecked": "2026-11-29T17:56:55.786Z",
+    "lastVerified": "2026-11-29T17:56:55.786Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pixeltable-pixeltable",
@@ -6938,9 +6938,9 @@
   "lysine-dev-okio": {
     "name": "okio",
     "officialUrl": "https://github.com/lysine-dev/okio",
-    "lastChecked": "2026-11-27T06:06:02.511Z",
+    "lastChecked": "2026-11-29T17:56:48.425Z",
     "revisionIdentifier": "f0e3f479",
-    "lastVerified": "2026-11-27T06:06:02.511Z"
+    "lastVerified": "2026-11-29T17:56:48.425Z"
   },
   "rook-rook": {
     "name": "rook",
@@ -8982,12 +8982,12 @@
     "lastVerified": "2026-11-27T13:13:50.340Z"
   },
   "tokio-rs-tokio": {
-    "name": "tokio-rs/tokio",
+    "name": "tokio",
     "officialUrl": "https://github.com/tokio-rs/tokio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T10:50:01.229Z",
-    "lastVerified": "2026-11-28T10:50:01.229Z",
+    "lastChecked": "2026-11-29T17:56:43.291Z",
+    "lastVerified": "2026-11-29T17:56:43.291Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tokio-rs-tokio",
@@ -8996,7 +8996,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0dfdc6ac"
   },
   "hf-liquidai-lfm2.5-24b-a2b-gguf": {
     "name": "LiquidAI/LFM2.5-24B-A2B-GGUF",
@@ -14958,13 +14959,13 @@
     "officialUrl": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T05:17:03.225Z",
-    "lastVerified": "2026-11-26T05:17:03.225Z",
+    "lastChecked": "2026-11-29T17:56:45.885Z",
+    "lastVerified": "2026-11-29T17:56:45.885Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-    "contentHash": "cb8b3ba3ebc7342ac1da7e9827c33ada4c6655c79ceab551803214b19e7a42d1",
-    "promotedRulesCount": 2,
+    "contentHash": "1dff9696242b0b50262c57323e9173294e2050e464e992defb3d34731bcd46f1",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

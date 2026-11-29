@@ -14404,3 +14404,4 @@ Every entry in this ledger must capture:
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `fff0e178` | Multi-dimensional audit evidence | 2026-11-29T17:33:38.185Z |
 | `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-11-29T17:42:37.596Z |
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `d67aa96e` | Multi-dimensional audit evidence | 2026-11-29T17:42:39.727Z |
+| `learn-huggingface-adventists-ai-sophon-realtime-v1` | `https://huggingface.co/adventists-ai/Sophon-Realtime-v1` | `hf-adventi` | Multi-dimensional audit evidence | 2026-11-29T17:56:46.811Z |

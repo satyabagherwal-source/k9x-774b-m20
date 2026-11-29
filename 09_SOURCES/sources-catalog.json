@@ -12555,8 +12555,8 @@
     "sourceUrl": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
     "sourceVersion": "hf-adventists-ai-sophon-realtime-v1",
     "license": "Open-Source",
-    "contentHash": "cb8b3ba3ebc7342ac1da7e9827c33ada4c6655c79ceab551803214b19e7a42d1",
-    "lastHarvestedAt": "2026-11-26T05:18:14.240Z",
+    "contentHash": "1dff9696242b0b50262c57323e9173294e2050e464e992defb3d34731bcd46f1",
+    "lastHarvestedAt": "2026-11-29T17:56:46.811Z",
     "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1"
   },
   "hf-deepseek-ai-deepseek-v3.2": {

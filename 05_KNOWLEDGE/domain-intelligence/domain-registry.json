@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T17:42:51.500Z",
+  "last_updated": "2026-11-29T17:57:01.464Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -9700,8 +9700,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0120ff3d4127e9215a4d20c9dc04945aac26b0b01a4b238be165fddb050c9cb5",
-      "created_at": "2026-11-29T17:42:51.500Z"
+      "content_hash": "fbce25219d116d775895c45fbdb5412d5b2d2b2a4760b295ae27eb1d79edf722",
+      "created_at": "2026-11-29T17:56:59.939Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -15776,8 +15776,8 @@
       "title": "Research & Knowledge Intelligence: adventists-ai/Sophon-Realtime-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-research-knowledge-intelligence-adventists-a.md",
       "repository": "adventists-ai/Sophon-Realtime-v1",
-      "content_hash": "db55694535c9b37200149c2ac6d276b04d910b48192234a06a7269332a86beb7",
-      "created_at": "2026-11-22T09:11:05.121Z"
+      "content_hash": "d891480aa340c7d7ab4886ccc08fa70cc2eb93b296c1905799f40d8b091e2fb8",
+      "created_at": "2026-11-29T17:56:47.144Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv",
@@ -15854,8 +15854,8 @@
       "title": "Research & Knowledge Intelligence: hf-adventists-ai-sophon-realtime-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-adventists-ai-sophon-realtime-v1-learnings",
-      "content_hash": "a654c4aa3c370190cfc40dad20fe2c92171f02a78a53551f1e5228bbdb44ddc7",
-      "created_at": "2026-11-22T09:11:08.194Z"
+      "content_hash": "c6bd608b269cdfe8c5ffb1d82f36ab4161a02b1ffd5f5e4f72913efd9e77c05e",
+      "created_at": "2026-11-29T17:56:58.856Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning",
@@ -27954,8 +27954,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3226f654030525f7870d5c89d72a7c80edc7782ff74f2495106e8383a5fc93c0",
-      "created_at": "2026-11-29T17:23:44.683Z"
+      "content_hash": "39aaea0cc492d976f3b8537fdc067c7bb7fea85db680af03bc8156fe40e69c9e",
+      "created_at": "2026-11-29T17:57:01.464Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",

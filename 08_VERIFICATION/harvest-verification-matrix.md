@@ -14371,3 +14371,4 @@
 | `CYCLE-20261129-BKSK` | `2026-11-29T17:33:38.180Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11258` | Yes (`edf06663...`) |
 | `CYCLE-20261129-N508` | `2026-11-29T17:42:37.592Z` | `laion/clap-htsat-fused` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md` | Yes (`069f2398...`) |
 | `CYCLE-20261129-N6NF` | `2026-11-29T17:42:39.723Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11259` | Yes (`cfdd3952...`) |
+| `CYCLE-20261129-5C9I` | `2026-11-29T17:56:46.806Z` | `adventists-ai/Sophon-Realtime-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md` | Yes (`1dff9696...`) |
