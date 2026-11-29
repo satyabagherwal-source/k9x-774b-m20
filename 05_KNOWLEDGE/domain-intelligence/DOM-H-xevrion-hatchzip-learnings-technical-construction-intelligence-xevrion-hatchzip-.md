@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-19T13:08:08.270Z",
+  "timestamp": "2026-11-29T14:37:30.690Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-xevrion-hatchzip-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xevrion-hatchzip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-19T13:08:08.270Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T14:37:30.690Z`  
 > **Learning ID**: `LEARN-EVO-xevrion-hatchzip-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xevrion-hatchzip-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `b1d4a640`  
+> **Source Version**: `4426cb51`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-19T13:07:58.544Z  
+> **Timestamp**: 2026-11-29T14:37:11.276Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T13:02:57.975Z  
+> **Harvest Timestamp**: 2026-11-29T14:37:11.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3001 stars
+- **Stars / Engagement**: 3246 stars
 
 ---
 
@@ -64,6 +64,180 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `crates/core/src/archive/fixtures/zst/generate.py`
+```
+#!/usr/bin/env python3
+"""Rebuilds the zstd fixtures with the real zstd 1.5.7 and pzstd 1.5.7.
+
+Run from this folder with both CLIs on PATH. The payloads are deterministic,
+so the properties in README.md stay true; byte-identical output is not
+promised across zstd builds.
+"""
+
+import io
+import random
+import struct
+import subprocess
+import tarfile
+
+SMALL = 128 * 1024
+BIG = 4 * 1024 * 1024
+
+
+def noise(length: int, seed: int) -> bytes:
+    rnd = random.Random(seed)
+    return bytes(rnd.getrandbits(8) for _ in range(length))
+
+
+def text(length: int) -> bytes:
+    words = (
+        "hatch every byte of the archive back into files while the disk stays nearly "
+        "full and a crash at any moment loses nothing 42 1337 zran"
+    ).split()
+    out = []
+    n = 0
+    x = 0x2545F4914F6CDD1D
+    while n < length:
+        x ^= (x << 13) & 0xFFFFFFFFFFFFFFFF
+        x ^= x >> 7
+        x ^= (x << 17) & 0xFFFFFFFFFFFFFFFF
+        w = words[x % len(words)]
+        out.append(w.encode())
+        out.append(b"\n" if x & 0x700 == 0 else b" ")
+        n += len(w) + 1
+    return b"".join(out)[:length]
+
+
+def tar(name: str, files: dict[str, bytes], empty_dir: bool) -> None:
+    with tarfile.open(name, "w", format=tarfile.GNU_FORMAT) as t:
+        for path, data in files.items():
+            ti = tarfile.TarInfo(path)
+            ti.size = len(data)
+            ti.mode = 0o644
+            ti.mtime = 1700000000
+            ti.uid = ti.gid = 0
+            ti.uname = ti.gname = ""
+            t.addfile(ti, io.BytesIO(data))
+        if empty_dir:
+            ti = tarfile.TarInfo("game/empty")
+            ti.type = tarfile.DIRTYPE
+            ti.mode = 0o755
+            ti.mtime = 1700000000
+            ti.uid = ti.gid = 0
+            ti.uname = ti.gname = ""
+            t.addfile(ti)
+
+
+def zstd(args: list[str]) -> None:
+    subprocess.run(["zstd", "-q", *args], check=True)
+
+
+def read(name: str) -> bytes:
+    with open(name, "rb") as f:
+        return f.read()
+
+
+def write(name: str, data: bytes) -> None:
+    with open(name, "wb") as f:
+        f.write(data)
+
+
+def main() -> None:
+    small = {
+        "game/README.txt": b"HatchZip zstd fixture\n" * 20,
+        "game/data/random.bin": noise(SMALL, 1234),
+        "game/data/text.txt": text(SMALL),
+    }
+    big = {
+        "game/README.txt": b"zstd fixture\n" * 100,
+        # Compressible, so the fixture stays small; the file sizes still make
+        # pzstd write more than one frame.
+        "game/random.bin": (b"compressible pzstd frame\n" * (BIG // 24 + 1))[:BIG],
+        "game/text.txt": text(BIG),
+    }
+    tar("payload.tar", small, True)
+    tar("big.tar", big, False)
+
+    zstd(["-3", "-f", "-o", "zst-one.tar.zst", "payload.tar"])
+    zstd(["-3", "--no-check", "-f", "-o", "zst-nocheck-one.tar.zst", "payload.tar"])
+
+    # Streaming input keeps zstd from shrinking the window to the content
+    # size, so these two declare a window the format must refuse.
+    for log, out in [(27, "zst-long27.tar.zst"), (31, "zst-long31.tar.zst")]:
+        with open("payload.tar", "rb") as src:
+            with open(out, "wb") as dst:
+                subprocess.run(
+                    ["zstd", "-q", "-3", f"--zstd=wlog={log}", "-c"],
+                    stdin=src,
+                    stdout=dst,
+                    check=True,
+                )
+
+    # Two frames, the split inside a file's data.
+    tar_bytes = read("payload.tar")
+    half = len(tar_bytes) // 2 - (len(tar_bytes) // 2) % 512
+    write("half1", tar_bytes[:half])
+    write("half2", tar_bytes[half:])
+    zstd(["-3", "-f", "-o", "half1.zst", "half1"])
+    zstd(["-3", "-f", "-o", "half2.zst", "half2"])
+    write("zst-two.tar.zst", read("half1.zst") + read("half2.zst"))
+
+    zstd(["-3", "--no-check", "-f", "-o", "half1n.zst", "half1"])
+    zstd(["-3", "--no-check", "-f", "-o", "half2n.zst", "half2"])
+    write(
+        "zst-nocheck-two.tar.zst", read("half1n.zst") + read("half2n.zst")
+    )
+
+    # pzstd's 12-byte skippable frame: magic, size 4, "pzst".
+    skip = struct.pack("<II", 0x184D2A50, 4) + b"pzst"
+    write("zst-skip.tar.zst", read("half1.zst") + skip + read("half2.zst"))
+
+    # A trailing skippable frame shaped like the seekable format's table.
+    table = struct.pack("<I", 2) + struct.pack("<II", 0, 0) * 2
+    write(
+        "zst-seekable.tar.zst",
+        read("zst-two.tar.zst") + struct.pack("<II", 0x184D2A5E, len(table)) + table,
+    )
+
+    # A trained dictionary, which the format refuses.
+    subprocess.run(["mkdir", "-p", "train"], check=True)
+    subprocess.run(
+        f"split -b 4096 -d -a 3 payload.tar train/s", shell=True, check=True
+    )
+    zstd(["--train", *sorted(__import__("glob").glob("train/s*")), "-o", "dict"])
+    zstd(["-3", "-D", "dict", "-f", "-o", "zst-dict.tar.zst", "payload.tar"])
+
+    good = read("zst-one.tar.zst")
+    bad = bytearray(good)
+    bad[len(bad) // 2] ^= 0xFF
+    write("zst-bad-check.tar.zst", bad)
+    write("zst-truncated.tar.zst", good[:-8])
+    bad_magic = bytearray(good)
+    bad_magic[0] ^= 0xFF
+    write("zst-bad-magic.tar.zst", bad_magic)
+
+    write("notar.txt", b"this is not a tar archive, just one file\n")
+    zstd(["-3", "-f", "-o", "zst-notar.tar.zst", "notar.txt"])
+
+    # Several real frames with a skippable frame before every one, as pzstd
+    # writes them; the second frame holds only the tar's end blocks.
+    subprocess.run(
+        ["pzstd", "-q", "-p", "4", "-f", "-o", "zst-pzstd.tar.zst", "big.tar"],
+        check=True,
+    )
+
+    for name in ["payload.tar", "big.tar", "half1", "half2", "notar.txt"]:
+        __import__("os").remove(name)
+    for name in ["half1.zst", "half2.zst", "half1n.zst", "half2n.zst"]:
+        __import__("os").remove(name)
+    subprocess.run(["rm", "-rf", "train", "dict"], check=True)
+
+
+if __name__ == "__main__":
+    main()
+
+```
 
 ### Core Architecture Module: `crates/core/src/archive/mod.rs`
 ```
@@ -80,6 +254,7 @@ mod tar;
 mod tarbz2;
 pub mod targz;
 pub mod tarxz;
+pub mod tarzst;
 mod xz;
 mod zip;
 
@@ -144,6 +319,7 @@ pub struct Item {
     pub mtime: Option<SystemTime>,
 }
 
+#[derive(Clone)]
 pub struct Unit {
     /// Where the unit's bytes begin. Once it is committed the archive is
     /// truncated to this offset.
@@ -210,6 +386,9 @@ impl std::error::Error for Unsupported {}
 
 /// The format name of RAR archives in the journal.
 pub const RAR: &str = "rar";
+
+/// The format name of native split ZIPs (`.z01`, ..., `.zip`) in the journal.
+pub const SPLIT_ZIP: &str = zip::SPLIT;
 
 /// Whether this build extracts RAR archives. Builds without UnRAR refuse
 /// them before anything is touched.
@@ -344,6 +523,7 @@ pub fn open(
     };
     match name.as_str() {
         "zip" => zip::open(storage, tail, password),
+        zip::SPLIT => zip::open_split(storage, tail, password),
         "7z" => sevenz::open(storage, tail, password),
         "tar" => tar::open(storage, tail),
         #[cfg(feature = "rar")]
@@ -353,21 +533,13 @@ pub fn open(
         targz::NAME => targz::open(storage, point),
         tarbz2::NAME => tarbz2::open(storage, point),
         tarxz::NAME => tarxz::open(storage, point),
+        tarzst::NAME => tarzst::open(storage, point),
         other => bail!("unknown archive format '{other}' in the journal"),
     }
 }
 
 /// What turns the first `keep` bytes of a half-extracted archive back into an
-/// archive any tool opens.
-pub struct NewIndex {
-    /// Written at `keep`.
-    pub append: Vec<u8>,
-    /// Written over bytes below `keep`: the 7z start header, which has to
-    /// point at the new header.
-    pub patches: Vec<(u64, Vec<u8>)>,
-}
-
-/// Lists the entries of a [`SolidStream
+/// archive any tool
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/rar.rs`
@@ -1196,6 +1368,15 @@ pub fn open(
         Error::BadSignature(_) | Error::UnsupportedVersion { .. } => {
             anyhow!("not a readable 7z archive: {e}")
         }
+        // sevenz-rust2 0.24.2 refuses a block with no packed stream while
+        // reading the header; 0.24.1 let it through to our own checks. Both
+        // are the same damage, so they read the same.
+        Error::Other(m)
+            if m == "Block has no packed streams"
+                || m == "no packed streams, can't read encoded header" =>
+        {
+            inconsistent()
+        }
         // An encrypted header that won't parse is almost always the wrong
         // password; damage can't be told apart from it.
         _ if !password.is_empty() => anyhow::Error::new(WrongPassword),
@@ -1415,25 +1596,14 @@ fn check_layout(archive: &Archive, reader: &mut Reader, data_end: u64) -> Result
         bail!(
             "the header of this 7z archive lies among its packed data instead of after it, so \
              extracting in place would destroy it before the extraction completes. Nothing was \
-             modified"
-        );
-    }
-    Ok(())
-}
-
-/// How many packed streams a block reads. sevenz-rust2 keeps the count to
-/// itself, but every coder it decodes has one input and one output except
-/// BCJ2, which has four inputs. All outputs but the last feed another coder.
-fn packed_streams(block: &Block) -> usize {
-    const BCJ2: &[u8] = &[0x03, 0x03, 0x01, 0x1B];
-    let inputs: usize = block
-        .c
+             mo
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/storage.rs`
 ```
-//! The archive's bytes, whether one file or a split set (`.001`, `.002`, ...),
-//! and the only code allowed to shrink them.
+//! The archive's bytes, whether one file or a split set (`.001`, `.002`, ...,
+//! RAR volumes, or a native split ZIP's `.z01`, ..., `.zip`), and the only
+//! code allowed to shrink them.
 
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read, Seek, SeekFrom};
@@ -1719,8 +1889,7 @@ impl Storage {
         Ok(true)
     }
 
-    /// Like [`set_len`](Self::set_len), but also cuts volumes that grew past
-    /// their original length. Only for un
+    /// Like [`set_len`](Self::set_len), but also cuts vol
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/tar.rs`
@@ -2089,6 +2258,7 @@ impl Walker {
                             CodecKind::Gzip => "a gzip member of",
                             CodecKind::Xz => "an xz block of",
                             CodecKind::Bzip2 => "a bzip2 block of",
+                            CodecKind::Zstd => "a zstd frame of",
                         }
                     );
                 }
@@ -2264,10 +2434,7 @@ impl Feed for Bzip2 {
     fn fill(&mut self, buf: &mut [u8]) -> Result<usize> {
         self.read(buf)
     }
-    fn restartable(&self) -> bool {
-        self.restart_point().is_some()
-    }
-   
+    fn restartable
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/targz.rs`
@@ -2347,7 +2514,9 @@ pub struct StreamPoint {
     #[serde(default, with = "hex")]
     pub window: Vec<u8>,
     /// Xz: which block of the stream the point is at, where its header
-    /// begins. The blocks before it never need decoding again.
+    /// begins. Zstd: how many frames preceded the point, so a resumed run
+    /// still knows the stream had more than one. The pieces before it never
+    /// need decoding again.
     #[serde(default, skip_serializing_if = "is_zero_u64")]
     pub block: u64,
     /// Bzip2: the stream's level digit and the combined CRC of its blocks
@@ -2371,6 +2540,7 @@ pub enum CodecKind {
     Gzip,
     Xz,
     Bzip2,
+    Zstd,
 }
 
 impl CodecKind {
@@ -2536,299 +2706,7 @@ impl Feed for Gzip {
     }
 }
 
-/// The tar parser a compressed stream feeds: it hands out the archive's
-/// events and says where decoding can restart. The walk depe
-```
-
-### Core Architecture Module: `crates/core/src/archive/tarxz.rs`
-```
-//! A `.xz`-compressed tar holds its whole tar in one stream, and like gzip
-//! a stream is decodable only from the front. Unlike gzip, that stream is a
-//! sequence of blocks that share nothing: every block decodes entirely from
-//! its own bytes. So the walk reads one block at a time, and a point
-//! between two blocks is a resume point that needs nothing from the output
-//! before it. The engine frees the blocks behind the decoder by punching
-//! them away at those points (see `Run::stream_solid` in the engine).
-//!
-//! [`crate::archive::xz`] parses the container: every block's header, where
-//! its data and check lie, and the filters it declares. The walk builds the
-//! filter chain each header names over a source bounded to the block's own
-//! compressed bytes, verifies every block's check as it completes, and
-//! refuses a block that does not decode before a file claims more of it. A
-//! resumed run starts at its resume point's block: the blocks before it
-//! were freed, and the container is parsed again without revalidating the
-//! headers those freed blocks write on, which no longer exist.
-//!
-//! A stream has to hold more than one block for any of that to matter: a
-//! single-threaded run of xz (`xz -T1`, or writing on one core) puts the
-//! whole archive in one block. Nothing can be freed while one block is
-//! being decoded, so such an archive is refused for in-place extraction,
-//! with `--keep-archive` still working: it decodes as usual, and the
-//! archive is left whole anyway. The tar parser itself is the one both
-//! compressed tars share, see `targz`.
-
-use std::io::{self, Cursor, Read, Seek, SeekFrom};
-use std::sync::Arc;
-
-use anyhow::{Context, Result, anyhow, bail};
-use lzma_rust2::Lzma2Reader;
-use lzma_rust2::filter::{bcj::BcjReader, delta::DeltaReader};
-
-use super::storage::Storage;
-use super::targz::{self, CodecKind, Event, Feed, Profile, StreamPoint, TarAt, TarStream};
-use super::xz::{Block, Check, Filter, Xz};
-use super::{
-    Format, Item, Kind, Opened, Sink, SolidStream, SolidWalker, Unit, Unsupported, Worker,
-};
-use crate::journal::Resume;
-
-pub const NAME: &str = "tar.xz";
-
-/// Decoded output is handed out in pieces of at most this much, as targz
-/// does.
-const BUF: usize = targz::BUF;
-
-/// The largest LZMA2 dictionary a block may name. It is allocated whole,
-/// and xz's presets top out at 256 MiB, so this only refuses archives
-/// built to exhaust the extractor's memory.
-const MAX_DICT: u32 = 1 << 30;
-
-const CRC64_POLY: u64 = 0xC96C_5795_D787_0F42;
-
-const fn make_crc64_table() -> [u64; 256] {
-    let mut table = [0; 256];
-    let mut i = 0;
-    while i < 256 {
-        let mut crc = i as u64;
-        let mut j = 0;
-        while j < 8 {
-            crc = if crc & 1 != 0 {
-                (crc >> 1) ^ CRC64_POLY
-            } else {
-                crc >> 1
-            };
-            j += 1;
-        }
-        table[i] = crc;
-        i += 1;
-    }
-    table
-}
-
-const CRC64_TABLE: [u64; 256] = make_crc64_table();
-
-/// CRC-64/XZ, what most xz archives check their blocks with. lzma-rust2
-/// keeps its own private.
-#[derive(Clone, Copy)]
-struct Crc64 {
-    state: u64,
-}
-
-impl Crc64 {
-    fn new() -> Self {
-        Self { state: u64::MAX }
-    }
-
-    fn update(&mut self, data: &[u8]) {
-        for &byte in data {
-            let index = ((self.state ^ u64::from(byte)) & 0xFF) as usize;
-            self.state = (self.state >> 8) ^ CRC64_TABLE[index];
-        }
-    }
-
-    fn finalize(self) -> u64 {
-        self.state ^ u64::MAX
-    }
-}
-
-/// The check a block runs against, as bytes little-endian, which is how
-/// the container stores them (spec 2.1.1.2).
-enum Running {
-    Crc32(crc32fast::Hasher),
-    Crc64(Crc64),
-    None,
-}
-
-impl Running {
-    fn new(check: Check) -> Self {
-        match check {
-            Check::Crc32 => Running::Crc32(crc32fast::Hasher::new()),
-            Check::Crc64 => Running::Crc64(Crc64::new()),
-            Check::None | Check::Sha256 | Check::Other { .. } => Running::None,
-        }
-    }
-
-    fn update(&mut self, data: &[u8]) {
-        match self {
-            Running::Crc32(h) => h.update(data),
-            Running::Crc64(h) => h.update(data),
-            Running::None => {}
-        }
-    }
-
-    fn finish(self) -> Vec<u8> {
-        match self {
-            Running::Crc32(h) => h.finalize().to_le_bytes().to_vec(),
-            Running::Crc64(h) => h.finalize().to_le_bytes().to_vec(),
-            Running::None => Vec::new(),
-        }
-    }
-}
-
-/// What refuses a multi-stream, unchecked or otherwise unsupported xz
-/// archive before anything is touched, except a single-block stream and a
-/// stream whose blocks carry no check: both decode fine, and are refused
-/// only for in-place extraction (see [`TarXz`]'s `Format` impl).
-fn policy(xz: &Xz) -> Result<()> {
-    let [stream] = xz.streams.as_slice() else {
-        bail!(
-            "the archive holds {} xz streams one after another, which is not supported. \
-             Extract them as separate archives",
-            xz.streams.len()
-        );
-    };
-    match stream.check {
-        Check::None | Check::Crc32 | Check::Crc64 => {}
-        Check::Sha256 => bail!(
-            "the archive checks every xz block with SHA-256, which is not supported. \
-             xz's default --check=crc64, or --check=crc32, works"
-        ),
-        Check::Other { .. } => bail!(
-            "the archive checks its xz blocks with a check of an unknown kind, which \
-             is not supported"
-        ),
-    }
-    for b in &stream.blocks {
-        for f in &b.filters {
-            match *f {
-                Filter::Unknown { id } => {
-                    bail!(
-                        "a block of the archive uses the xz filter {id:#x}, which is not \
-                         supported"
-                    );
-                }
-                Filter::Lzma2 { dict_size } if dict_size > MAX_DICT => bail!(
-                    "a block of the archive names an LZMA2 dictionary beyond 1 GiB, \
-                     which is not supported"
-                ),
-                _ => {}
-            }
-        }
-    }
-    Ok(())
-}
-
-/// The container with what the format refuses about it, and a resumed
-/// run's walk.
-pub struct Solid {
-    storage: Arc<Storage>,
-    xz: Xz,
-    /// The point the scan began at: a resumed run's, whose earlier blocks
-    /// were freed, or `None`.
-    from: Option<Resume>,
-    profile: Profile,
-}
-
-impl Solid {
-    fn new(storage: Arc<Storage>, from: Option<&Resume>) -> Result<Self> {
-        let from_byte = from.map_or(0, |r| r.bit / 8);
-        let xz = {
-            let mut reader = storage.reader(None);
-            Xz::parse_resumed(&mut reader, storage.original_len(), from_byte)
-                .context("reading the xz stream's structure")?
-        };
-        // A resume reads the same container, so it meets the same refusals;
-        // a journal that names a check or filter this build cannot verify
-        // fails here rather than halfway into a block.
-        policy(&xz).map_err(|e| anyhow::Error::new(super::Unsupported(e)))?;
-        Ok(Self {
-            storage,
-            xz,
-            from: from.cloned(),
-            profile: Profile::default(),
-        })
-    }
-
-    /// Walks the whole of what `from` leaves, or the whole archive.
-    pub fn walk(&self, from: Option<&Resume>) -> Result<Walker> {
-        Walker::new(self, from)
-    }
-}
-
-/// Whether the xz stream opens with a tar header, reading only as far as the
-/// first one. Used to tell a nested `.tar.xz` from a compressed file that is
-/// not an archive, before either is offered.
-pub(crate) fn holds_tar(storage: &Arc<Storage>) -> bool {
-    let Ok(solid) = Solid::new(storage.clone(), None) else {
-        return false;
-    };
-    let Ok(mut walk) = solid.walk(None) else {
-        return false;
-    };
-    matches!(
-        walk.next(usize::MAX),
-        Ok(crate::archive::targz::Event::Entry { .. })
-    )
-}
-
-/// Walks the archive from `from`, or from its start, listing what is left
-/// and measuring it. Damage anywhere is found here, before anything is
-/// touched.
-pub fn open(storage: &Arc<Storage>, from: Option<&Resume>) -> Result<Opened> {
-    let name = storage
-        .primary()
-        .file_name()
-        .unwrap_or_default()
-        .to_string_lossy()
-        .into_owned();
-    storage.expect_reads(storage.original_len() - from.map_or(0, |r| r.bit / 8));
-    let read = (|| -> Result<(Solid, Vec<Item>, Profile)> {
-        let solid = Solid::new(storage.clone(), from)?;
-        let (items, profile) = super::scan(&solid, from)?;
-        Ok((solid, items, profile))
-    })();
-    // Unsupported is not damage: the archive is valid, this build just does
-    // not extract it. A parse error that says so (an oversized index) keeps
-    // the same class; everything else that stops the read is damage.
-    let (mut solid, items, profile) = read
-        .map_err(|e| {
-            if e.is::<Unsupported>()
-                || e.downcast_ref::<std::io::Error>()
-                    .is_some_and(|io| io.kind() == io::ErrorKind::Unsupported)
-            {
-                e
-            } else {
-                anyhow::Error::new(super::Damaged(e))
-            }
-        })
-        .with_context(|| format!("checking {name} (nothing was changed)"))?;
-    solid.profile = profile;
-    Ok(Opened {
-        name: NAME,
-        format: Box::new(TarXz { solid }),
-        // Even with no entries left there is one unit, so that a resume point
-        // past the last entry still belongs to something.
-        units: vec![Unit {
-            start: 0,
-            key: 0,
-            items,
-            encrypted: false,
-        }],
-        // Nothing is saved: the stream is never truncated from the end.
-        tail_start: storage.original_len(),
-    })
-}
-
-struct TarXz {
-    solid: Solid,
-}
-
-impl Format for TarXz {
-    fn worker(&self, _threads: u32) -> Result<Box<dyn Worker + '_>> {
-        Ok(Box::new(TarXzWorker { solid: &self.solid }))
-    }
-
-    fn solid(&self) -> Option
+/// The
 ```
 
 
@@ -2837,16 +2715,17 @@ impl Format for TarXz {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #79** (2026-11-12): **Hatchzip erroneously reports full disk during extraction, then resumes with no changes made to file system**
-  *Symptoms*: ### Description  I tried to extract a ~800MB zip file of ~1000 PNG images that was a little bigger than half the remaining space on a hard drive . Hatchzip stopped extracting around halfway through and reported insufficient disk space.  Hatchzip reported exactly 0B remaining, with 500MB reserved.  With no other file transfers happening on disk, immediately after stoppage, the drive had 1.4GB of space left , verified by several different means. I then restarted Hatchzip with the same command without deleting or moving any files, and it immediately resumed and completed the extraction, reporting the correct 1.4GB of space at start.  ### HatchZip version  hatchzip 0.1.9  ### Operating system and version  Windows 10 19045  ### Filesystem of the disk the archive is on  NTFS  ### Archive format  zip  ### Approximate archive size and file count  840.6 MB, 967 files  ### The exact command  hatchzip extract .\2026-10-14.zip --keep-free 500MB  ### Full output  ```text ❯ hatchzip extract .\2026-10-14.zip --keep-free 500MB 2026-10-14.zip  840.6 MB zip, 840.5 MB uncompressed in 967 entries   available                    1.4 GB   standard extraction needs    842.5 MB   required                     2.9 MB (+500.0 MB reserved)   available after              1.4 GB   note: there is also enough space to keep the archive (--keep-archive)  Extract to D:\Downloads\2026-10-14 and remove 2026-10-14.zip during extraction? [y/N] y error: not enough disk space to continue: '482.png' requires 872.4 KB 
+- **Issue #154** (2026-11-25): **Restart upon finishing**
+  *Symptoms*: ### Description  Well, when it reached the end of the process, my file which has 110gb, it restarted to the beginning. Idk why it happened, it still had plenty of space  ### HatchZip version  hactchzip 0.1.0  ### Operating system and version  Window 11  ### Filesystem of the disk the archive is on  Other (say which in additional context)  ### Archive format  zip  ### Approximate archive size and file count  110  ### The exact command  Just press extract  ### Full output  ```text Idk where ```  ### Was the run interrupted or resumed?  No, it ran in one go  ### Additional context  _No response_
   **Post-Mortem & Fix Analysis**:
-  > I'll work on this.  What I found so far, with a synthetic ZIP of 800 stored 1 MiB entries (838,936,022 bytes total):  - I set `--keep-free` so the run would have only about 100 MB of headroom, which is the normal way to say "consume the archive as you go" (that is why the error below shows 54.8 GB reserved). - Batch 1 extracts 99 entries and truncates the archive from 838,936,022 to 735,079,115 bytes, so about 99 MB is actually freed. - Batch 2 then fails with:  ``` error: not enough disk space to continue: 'f0700.bin' requires 1.0 MB and 462.8 KB is available (54.8 GB reserved). ```  - Running the same command again a moment later resumes and finishes with no change to the filesystem.  The truncation itself succeeds. I logged `set_len` and it returned the new length, but the free-space reading right after it still shows the pre-truncation value. I polled it for 20 seconds while the process was alive and it never updated, and a separate process reading the same volume saw the same stal
-  > Thanks @Voxtopass for the clear report, and @spaxe-dev for tracking it down. A stale free-space reading after our own truncation fits everything here, including it correcting itself once the process exits.  My preference, in this order:  1. **First find out why the reading stays stale.** Twenty seconds, ending at process exit, sounds like something we hold open rather than lazy accounting: a second handle on the archive, a mapping, or the tail file. If closing or flushing something after `set_len` makes NTFS report the freed clusters, that's the real fix. 2. **If not, credit what we freed, measured on the file.** Credit what `allocated_bytes` on the archive says went away since the batch began (`GetCompressedFileSizeW` reflects it right away), not `old_len - new_len`, and only up to the shortfall, as you said. Measuring the file instead of trusting the arithmetic covers sparse and compressed archives too. 3. **Catch disk-full during a batch either way,** and turn it into the usual "pro
+  > Thanks for the report. `0.1.0` is from October 22; `0.1.10` is current (https://github.com/xevrion/hatchzip/releases/latest) and includes fixes for Windows free-space accounting after truncation and for the window flashing on 100 GB+ archives, so the first step is to retry with `0.1.10`.  To tell a display reset from a real restart, could you clarify:  - Did the progress bar go back to 0% while the archive kept shrinking, or did the app window close and reopen the archive? - Did Windows itself restart, or only HatchZip? - Were the extracted files still there when it started again, and is the archive still on disk? - How many entries does the ZIP have, and what made it (7-Zip, Explorer, another tool)?  If it happens on `0.1.10`, run `hatchzip-gui.exe` from PowerShell (`.\hatchzip-gui.exe`), reproduce the run, and paste what it prints. That output is the only log the app writes.
+  > Thanks @MudaSanzo for the report, and @011010 for the questions. One correction: the Windows free-space fix (#100) and the window-flashing fix (#125) landed after 0.1.10, so they ship in the next release, 0.1.11. 0.1.10 is still worth trying first.  One more thing that would explain what you saw: was "Check every file before deleting anything" turned on (in the menu in 0.1.0)? With it on, HatchZip first reads the whole archive to check it, and the bar reaches the end. Then it starts the real extraction and the bar goes back to 0%. That looks like a restart, but it's two passes, and nothing was lost.  So the answers to 011010's questions would help most: did the bar go back to 0% while the app stayed open, and were files appearing in the destination folder before that?
 
-- **Issue #78** (2026-11-09): **Can't extract 7z with error "would be written outside the destination folder"**
-  *Symptoms*: ### Description  I don't understand how this is a problem at all. It's not like filenames are novel problems, we should simply handle it like 7z or whatever other thing does.  ### HatchZip version  0.1.9  ### Operating system and version  arch  ### Filesystem of the disk the archive is on  ext4  ### Archive format  7z by 7zip  ### Approximate archive size and file count  188G  ### The exact command  hatchzip --extract-to file.7z x  ### Full output  ```text 'user/.wine/dosdevices/c:' would be written outside the destination folder; extraction refused ```  ### Was the run interrupted or resumed?  No, it ran in one go  ### Additional context  _No response_
+- **Issue #123** (2026-11-20): **Screen Flashing**
+  *Symptoms*: ### Description  Screen flashes while extracting and running a test mad trippy valve pls fix  ### HatchZip version  hatchzip 0.1.10  ### Operating system and version  WIN 11 25H2  ### Filesystem of the disk the archive is on  NTFS  ### Archive format  .zip  ### Approximate archive size and file count  140 gigs  ### The exact command  wgat  ### Full output  ```text -- ```  ### Was the run interrupted or resumed?  No, it ran in one go  ### Additional context  _No response_
   **Post-Mortem & Fix Analysis**:
-  > Thanks for the report, you're right that this shouldn't be refused. A Wine prefix has `dosdevices/c:`, and HatchZip treated any `:` as a drive letter. #81 from @jayhemnani9910 fixes it, and it'll be in the next release.
+  > Thanks for reporting this. Did you start the test from Explorer's right-click menu, the HatchZip app, or a terminal? What flashed: the HatchZip window, a terminal window, or the whole display? Did it happen once at startup or repeatedly while the test was running?  If you've already seen it with a smaller ZIP, knowing that would help narrow it down too. HatchZip's Test archive action leaves the archive unchanged. 
+  > Can add additional information, since the same bug is happening to me.  > Happened while using the Portable version (v 0.1.10)  > Win 11 26H2  > Entire display of the GUI was flashing throughout the entire extraction process > tested with a few 50GB / 100 GB / 150GB+ archives, all of them had the same flashing (entire GUI).  The hypothesis that its happening specifically through the extraction process is due to the fact of going into any top header menu (File / Settings / Help) suspends the extraction process and the flashing at the same time.  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2863,688 +2742,837 @@ impl Format for TarXz {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `745c1b32` (2026-11-10)
-**Commit Message**: ci: skip the builds and tests for pull requests that only change the site or docs (#93)
+### Incident Patch 1: `4426cb51` (2026-11-29)
+**Commit Message**: ci(release): sign and notarize the macOS builds (#167)
 
-**File**: `.github/workflows/ci.yml` (modified, +37/-1)
+* ci(release): sign and notarize the macOS builds with a Developer ID
+
+* docs(packaging): describe macOS signing and notarization and how to set it up
+
+* ci(release): notarize the macOS files in parallel and wait longer
+
+* feat(packaging): lay out the macOS dmg window
+
+* feat(packaging): draw the dmg arrow by hand and fill the window to the bottom
+
+**File**: `.github/workflows/release.yml` (modified, +185/-2)
 ```diff
-@@ -27,8 +27,42 @@ concurrency:
-   cancel-in-progress: true
+@@ -337,10 +337,24 @@ jobs:
  
- jobs:
-+  # Whether a pull request touches anything the builds and tests read. One
-+  # that only changes the website or the docs skips them, and `ci result`
-+  # still passes, since it counts skipped jobs as fine. Pushes and manual
-+  # runs always build.
-+  changes:
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 5
-+    outputs:
-+      code: ${{ steps.diff.outputs.code }}
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+          fetch-depth: 0
-+      - id: diff
-+        env:
-+          EVENT: ${{ github.event_name }}
-+          BASE: ${{ github.event.pull_request.base.sha }}
-+          HEAD: ${{ github.event.pull_request.head.sha }}
+   # Both Mac architectures from one Apple Silicon runner. Only the native one
+   # can be smoke tested; the Intel build is checked to be the right kind of file.
++  #
++  # With signing set up (see "macOS: signing and notarization" in
++  # packaging/README.md), the programs, the app and the dmgs are signed with
++  # the Developer ID certificate under the hardened runtime, and the dmgs and
++  # the CLI are notarized; the dmgs get the ticket stapled. Without it, the
++  # signing steps are skipped and the app is signed ad hoc, as before.
+   macos:
+     name: macos
+     runs-on: macos-15
+-    timeout-minutes: 30
++    # Room for four notarization requests, which usually take minutes.
++    timeout-minutes: 240
++    env:
++      # Tags are signed only when the variable SIGN_MACOS is true, dry runs
++      # only when SIGN_DRY_RUNS is, and either only when every secret is set.
++      MACOS_SIGNING: ${{ ((startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true') || (!startsWith(github.ref, 'refs/tags/') && vars.SIGN_DRY_RUNS == 'true')) && secrets.MACOS_CERT_P12 != '' && secrets.MACOS_CERT_PASSWORD != '' && secrets.APPLE_API_KEY_P8 != '' && secrets.APPLE_API_KEY_ID != '' && secrets.APPLE_API_ISSUER_ID != '' && vars.APPLE_TEAM_ID != '' }}
++      # A tag with SIGN_MACOS on must not quietly ship unsigned because a
++      # secret is missing.
++      MACOS_SIGNING_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true' }}
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+@@ -352,6 +366,63 @@ jobs:
+           cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar --target x86_64-apple-darwin
+           file target/x86_64-apple-darwin/release/hatchzip | grep -q x86_64
+           file target/x86_64-apple-darwin/release/hatchzip-gui | grep -q x86_64
++      - name: signing
 +        run: |
-+          if [ "$EVENT" != pull_request ]; then
-+            echo "code=true" >> "$GITHUB_OUTPUT"
-+            exit 0
-+          fi
-+          changed=$(git diff --name-only "$BASE...$HEAD")
-+          printf '%s\n' "$changed"
-+          if printf '%s\n' "$changed" | grep -qvE '^(site/|docs/)|\.md$'; then
-+            echo "code=true" >> "$GITHUB_OUTPUT"
++          if [ "$MACOS_SIGNING" = true ]; then
++            echo "signing with the Developer ID certificate and notarizing"
++          elif [ "$MACOS_SIGNING_REQUIRED" = true ]; then
++            echo "::error::SIGN_MACOS is true, but a macOS signing secret or APPLE_TEAM_ID is missing"
++            exit 1
 +          else
-+            echo "code=false" >> "$GITHUB_OUTPUT"
++            echo "signing ad hoc, Developer ID signing is not set up for this run"
 +          fi
 +
-   check:
-     name: fmt, clippy
-+    needs: changes
-+    if: needs.changes.outputs.code == 'true'
-     runs-on: ubuntu-24.04
-     timeout-minutes: 20
-     steps:
-@@ -99,6 +133,8 @@ jobs:
-   # feature changes the tree. Reads Cargo.lock only, nothing is compiled.
-   deny:
-     name: cargo deny (${{ matrix.name }})
-+    needs: changes
-+    if: needs.changes.outputs.code == 'true'
-     runs-on: ubuntu-24.04
-     timeout-minutes: 15
-     strategy:
-@@ -124,7 +160,7 @@ jobs:
-   result:
-     name: ci result
-     if: always()
--    needs: [check, test, deny]
-+    needs: [changes, check, test, deny]
-     runs-on: ubuntu-24.04
-     timeout-minutes: 5
-     steps:
++      # A keychain of its own, with a random password nobody sees, alone in
++      # the search list so codesign finds the certificate. Deleted at the end.
++      - name: import the Developer ID certificate
++        if: env.MACOS_SIGNING == 'true'
++        env:
++          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
++          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
++          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
++        run: |
++          keychain="$RUNNER_TEMP/hatchzip-signing.keychain-db"
++          p12="$RUNNER_TEMP/hatchzip-signing.p12"
++          password=$(openssl rand -hex 32)
++          echo "::add-mask::$password"
++          (umask 077 && printf '%s' "$MACOS_CERT_P12" | base64 --decode > "$p12")
++          security create-keychain -p "$password" "$keychain"
++          echo "MACOS_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
++          security set-keychain-settings -lut 21600 "$keychain"
++          security unlock-keychain -p "$password" "$keychain"
++          security import "$p12" -k "$keychain" -f pkcs12 -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign
++          rm -f "$p12"
++          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
++          security list-keychains -d user -s "$keychain"
++          security default-keychain -d user -s "$keychain"
++          # The identity by its SHA-1, so two certificates with one name
++          # can't be mixed up, and only one of this team's.
++          found=$(security find-identity -v -p codesigning "$keychain" | grep -F '"Developer ID Application: ' | grep -F "($APPLE_TEAM_ID)\"" || true)
++          if [ "$(printf '%s\n' "$found" | grep -c .)" != 1 ]; then
++            echo "::error::expected one Developer ID Application identity of team $APPLE_TEAM_ID in MACOS_CERT_P12"
++            security find-identity -v -p codesigning "$keychain"
++            exit 1
++          fi
++          echo "signing as $(printf '%s' "$found" | sed 's/^[^"]*//')"
++          echo "MACOS_SIGN_IDENTITY=$(printf '%s' "$found" | awk '{print $2}')" >> "$GITHUB_ENV"
++      # Before the tests and the packaging, so both run the signed programs
++      # and the tarballs and their checksums hold them. build-dmg.sh signs
++      # its copies inside the app again, as part of the bundle.
++      - name: sign the programs
++        if: env.MACOS_SIGNING == 'true'
++        run: |
++          for arch in aarch64 x86_64; do
++            for bin in hatchzip hatchzip-gui; do
++              codesign --force --timestamp --options runtime --sign "$MACOS_SIGN_IDENTITY" "target/$arch-apple-darwin/release/$bin"
++       
 ```
 
-**File**: `.github/workflows/codeql.yml` (modified, +6/-0)
+**File**: `packaging/README.md` (modified, +122/-2)
 ```diff
-@@ -12,7 +12,13 @@ on:
-     paths-ignore:
-       - 'docs/**'
-       - '**/*.md'
-+  # It isn't a required check, so a pull request that only changes the
-+  # website or the docs can skip it.
-   pull_request:
-+    paths-ignore:
-+      - 'site/**'
-+      - 'docs/**'
-+      - '**/*.md'
-   # Weekly, so new queries run against code that hasn't changed.
-   schedule:
-     - cron: '41 5 * * 3'
-```
-
----
-
-### Incident Patch 2: `6097269a` (2026-11-13)
-**Commit Message**: feat(gui): translate the disk-space plan (#106)
-
-**File**: `crates/gui/src/main_window.rs` (modified, +10/-4)
-```diff
-@@ -228,6 +228,12 @@ pub fn build(
-                     view.message = ui.invoke_verifying_message()
-                 }
-                 crate::Phase::Paused => view.message = ui.invoke_paused_message(),
-+                // The pane showed the plan from before the run; a stop for
-+                // space needs the amount the run found, and the pane too.
-+                crate::Phase::NoSpace => {
-+                    view.message = ui.invoke_task_no_space(task.plan.short.clone());
-+                    ui.set_plan(task.plan.clone());
-+                }
-                 crate::Phase::Done if !view.is_test && !task.is_restoring() => {
-                     view.message = if task.keeps_archive() {
-                         ui.invoke_extracted_kept()
-@@ -595,7 +601,7 @@ impl App {
-             ui.set_plan(PlanView {
-                 ready: true,
-                 fits: true,
--                verdict: ui.invoke_no_entries(),
-+                refusal: ui.invoke_no_entries(),
-                 ..Default::default()
-             });
-             return;
-@@ -617,14 +623,14 @@ impl App {
-                     // Such as a solid RAR: it can only be extracted kept.
-                     Some(why) => PlanView {
-                         fits: false,
--                        verdict: why.into(),
-+                        refusal: why.into(),
-                         ..plan_view(&plan)
-                     },
-                     None => plan_view(&plan),
-                 },
-                 Err(e) => PlanView {
-                     ready: true,
--                    verdict: sentence(&format!("{e:#}")).into(),
-+                    refusal: sentence(&format!("{e:#}")).into(),
-                     ..Default::default()
-                 },
-             };
-@@ -633,7 +639,7 @@ impl App {
-                     let ui = app.ui();
-                     let mut view = view;
-                     if let Some(why) = keep_hint {
--                        view.verdict = sentence(&ui.invoke_keep_archive_hint(why.into())).into();
-+                        view.refusal = ui.invoke_keep_archive_hint(text::capitalise(&why).into());
-                     }
-                     ui.set_plan(view);
-                 }
-```
-
-**File**: `crates/gui/src/task.rs` (modified, +6/-6)
-```diff
-@@ -216,7 +216,8 @@ impl Task {
-             Update::NoSpace(plan) => {
-                 self.plan = plan_view(&plan);
-                 v.phase = Phase::NoSpace;
--                v.message = self.plan.verdict.clone();
-+                // The verdict is shown from the plan itself, where it can be
-+                // translated; nothing left for the message.
-                 v.can_retry = true;
-                 // The reserve is the only thing in the way: offer the largest
-                 // one that still fits, in round numbers a person would type.
-@@ -603,11 +604,10 @@ mod tests {
-         t.apply(Update::NoSpace(plan));
-         assert_eq!(t.view.phase, Phase::NoSpace);
-         assert!(t.view.can_retry);
--        assert_eq!(
--            t.view.message,
--            "Insufficient disk space. 6.0 GB more is required."
--        );
--        assert!(t.plan.note.contains("solid block"));
-+        // The plan carries the verdict now, and the window shows it from there.
-+        assert_eq!(t.view.message, "");
-+        assert_eq!(t.plan.short, "6.0 GB");
-+        assert!(t.plan.note_solid);
-         assert!(!t.running());
-     }
+@@ -10,7 +10,7 @@ runs, so any step can be repeated by hand.
+ | `HatchZip-x64-setup.exe` | App, CLI (`hatchzip.exe` and `hz.exe`) | [Inno Setup 6](https://jrsoftware.org/isinfo.php) | Windows |
+ | `HatchZip-x64.msi` | The same as the setup | [WiX Toolset 5](https://wixtoolset.org) | Windows |
+ | `HatchZip-x64-portable.zip` | The setup's files, nothing to install; the app adds the right-click menu from Settings | `7z` | Windows |
+-| `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign` | macOS |
++| `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign`, [dmgbuild](https://dmgbuild.readthedocs.io) | macOS |
+ | `hatchzip_amd64.deb`, `hatchzip-x86_64.rpm` | App, CLI, `hz` link, man pages, completions, menu entry, icons | [nfpm](https://nfpm.goreleaser.com) | Ubuntu 22.04 |
+ | `HatchZip-x86_64.AppImage` | App | [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy), [appimagetool](https://github.com/AppImage/appimagetool) | Ubuntu 22.04 |
  
+@@ -254,7 +254,9 @@ rather than a service the workflow calls afterwards.
+ 
+ ```sh
+ cargo build --release --locked --bin hatchzip-gui --target aarch64-apple-darwin
+-sh packaging/macos/build-dmg.sh aarch64 \
++python3 -m venv .venv
++.venv/bin/pip install --no-deps --require-hashes -r packaging/macos/requirements-dmg.txt
++DMGBUILD=.venv/bin/dmgbuild sh packaging/macos/build-dmg.sh aarch64 \
+     target/aarch64-apple-darwin/release/hatchzip-gui dist/hatchzip-aarch64-macos
+ sh packaging/macos/test-dmg.sh dist/HatchZip-aarch64.dmg
+ ```
+@@ -264,6 +266,15 @@ architecture. `macos/Info.plist` declares zip, 7z and tar as documents
+ HatchZip can open, so it shows up in Finder's "Open With" without replacing
+ Archive Utility as the default.
+ 
++The dmg opens as a fixed window with the app on the left, Applications on
++the right and an arrow between them. [dmgbuild](https://dmgbuild.readthedocs.io)
++writes that layout into the dmg's `.DS_Store` itself, without Finder or a
++logged in session; `macos/dmg-settings.py` holds its settings. The window's
++size and the icons' places are in `macos/dmg-background/layout.json`, which
++`macos/dmg-background/make.py` also draws the background from; the 1x, 2x
++and combined TIFF images it writes are committed, so the build doesn't need
++Pillow.
++
+ The app is signed ad hoc, not with a Developer ID, and not notarized, so
+ macOS asks before the first launch:
+ 
+@@ -282,6 +293,115 @@ sudo ln -sf /Applications/HatchZip.app/Contents/MacOS/hatchzip /usr/local/bin/hz
+ sudo ln -sf /Applications/HatchZip.app/Contents/Resources/man/man1/hatchzip.1 /usr/local/share/man/man1/hatchzip.1
+ ```
+ 
++## macOS: signing and notarization
++
++The release workflow can sign the macOS downloads with a Developer ID
++Application certificate and have Apple notarize them:
++
++1. `hatchzip` and `hatchzip-gui` of both architectures are signed right
++   after the build, with a secure timestamp and the hardened runtime
++   (`codesign --timestamp --options runtime`), so the smoke tests, the
++   tarballs and their checksums all use the signed programs.
++2. `build-dmg.sh` signs the two programs inside `HatchZip.app`, then the
++   bundle, inside out and without `--deep`, then builds the dmg and signs
++   it too. The app needs no entitlements: it draws with OpenGL or the
++   software renderer, has no JIT, loads no unsigned libraries and sends no
++   Apple Events.
++3. Each dmg is notarized (`xcrun notarytool submit --wait`) and the ticket
++   is stapled to it. The ticket covers the app and the CLI inside, and the
++   dmg is the outermost container, so the app itself is not stapled
++   separately; once copied out of the dmg, Gatekeeper finds its ticket
++   online.
++4. The CLI in each tarball is notarized as a zip of the binary, since
++   notarization doesn't take a tar.gz. A bare binary can't hold a stapled
++   ticket, so Gatekeeper looks it up online.
++5. The job checks the result: a Developer ID signature with the hardened
++   runtime on the CLI, `stapler validate` and `spctl` on the dmg, and
++   `codesign --verify --deep --strict` and `spctl` on the app inside it.
++   Notarization that ends in any status but Accepted fails the job, with
++   Apple's log printed.
++
++Stapling changes the dmg, so its checksum is taken afterwards, and the
++publish job's build provenance covers the final files.
++
++Signing runs only when every secret below is set. Builds of a tag are
++signed only when the repository variable `SIGN_MACOS` is `true`; with it on
++and a secret missing, the job fails instead of publishing an unsigned app.
++Dry runs are signed when `SIGN_DRY_RUNS` is `true`, the same variable the
++Windows job reads. Otherwise the app is signed ad hoc and nothing is
++notarized, as before.
++
++| Kind | Name | Value |
++|---|---|---|
++| Secret | `MACOS_CERT_P12` | The Developer ID Application certificate and its private key, as a base64 `.p12` |
++| Secret | `MACOS_CERT_PASSWORD` |
 ```
 
-**File**: `crates/gui/src/text.rs` (modified, +50/-66)
+**File**: `packaging/macos/build-dmg.sh` (modified, +32/-10)
 ```diff
-@@ -85,47 +85,6 @@ pub fn gb_text(bytes: u64) -> String {
- }
+@@ -1,7 +1,8 @@
+ #!/bin/sh
+ # Builds dist/HatchZip-<arch>.dmg: HatchZip.app next to a link to
+-# /Applications, to drag it onto. Runs on a Mac (hdiutil, codesign), from
+-# the repository root:
++# /Applications, to drag it onto, in a window laid out for that. Runs on a
++# Mac (hdiutil, codesign, and dmgbuild from requirements-dmg.txt, or the
++# one DMGBUILD names), from the repository root:
+ #
+ #   sh packaging/macos/build-dmg.sh aarch64 \
+ #       target/aarch64-apple-darwin/release/hatchzip-gui \
+@@ -11,9 +12,13 @@
+ # man page go inside the app too, so the one download has everything; the
+ # app's README section in packaging/README.md shows how to put them on PATH.
+ #
+-# Not signed with a Developer ID or notarized yet. The app is signed ad hoc,
+-# which Apple Silicon requires to run anything at all; Gatekeeper still asks
+-# the user to confirm the first launch.
++# By default the app is signed ad hoc, which Apple Silicon requires to run
++# anything at all; Gatekeeper still asks the user to confirm the first
++# launch. With MACOS_SIGN_IDENTITY set to a Developer ID Application
++# identity in the keychain search list (its name or SHA-1), the programs and
++# the bundle are signed with it under the hardened runtime, and so is the
++# dmg. Notarizing the dmg is left to the caller; see "macOS: signing and
++# notarization" in packaging/README.md.
+ set -eu
  
- pub fn plan_view(plan: &SpacePlan) -> PlanView {
--    let verdict = if plan.fits {
--        "Sufficient disk space".to_string()
--    } else {
--        let short = plan.needed + plan.keep_free - plan.free;
--        format!(
--            "Insufficient disk space. {} more is required.",
--            human(short)
--        )
--    };
--    let mut notes = Vec::new();
--    // Whichever way was not chosen, when it would change the answer or
--    // offers more. Only a fresh archive can still choose.
--    if plan.either && plan.keep_archive && !plan.fits && plan.in_place_fits() {
--        notes.push(format!(
--            "Removing the archive during extraction requires only {}.",
--            human(plan.in_place_needs)
--        ));
--    }
--    if plan.either && !plan.keep_archive && plan.fits && plan.normal_fits() {
--        notes.push("There is also enough space to keep the archive.".to_string());
--    }
--    if !plan.fits && plan.solid_block_bound {
--        notes.push(
--            "Most of the required space is one solid block, which can only be released after \
--             it is fully extracted."
--                .to_string(),
--        );
--    }
--    if !plan.reclaims && !plan.keep_archive {
--        notes.push(
--            "The destination is on another drive, so removing the archive does not free space there."
--                .to_string(),
--        );
--    }
--    if plan.archive_kept_whole {
--        notes.push(
--            "This drive cannot release space inside a file, so the compressed archive remains \
--             whole until extraction completes."
--                .to_string(),
--        );
--    }
-     let used = plan.needed + plan.keep_free;
-     PlanView {
-         ready: true,
-@@ -151,8 +110,25 @@ pub fn plan_view(plan: &SpacePlan) -> PlanView {
-         },
-         left: human(plan.free_after).into(),
-         fits: plan.fits,
--        verdict: verdict.into(),
--        note: notes.join(" ").into(),
-+        short: if plan.fits {
-+            String::new()
-+        } else {
-+            human(plan.needed + plan.keep_free - plan.free)
-+        }
-+        .into(),
-+        refusal: "".into(),
-+        // Whichever way was not chosen, when it would change the answer or
-+        // offers more. Only a fresh archive can still choose.
-+        note_in_place: if plan.either && plan.keep_archive && !plan.fits && plan.in_place_fits() {
-+            human(plan.in_place_needs)
-+        } else {
-+            String::new()
-+        }
-+        .into(),
-+        note_keep: plan.either && !plan.keep_archive && plan.fits && plan.normal_fits(),
-+        note_solid: !plan.fits && plan.solid_block_bound,
-+        note_other_drive: !plan.reclaims && !plan.keep_archive,
-+        note_kept_whole: plan.archive_kept_whole,
-         meter: if plan.free == 0 {
-             1.0
-         } else {
-@@ -161,6 +137,16 @@ pub fn plan_view(plan: &SpacePlan) -> PlanView {
-     }
- }
+ arch="$1"
+@@ -42,11 +47,28 @@ sed "s/@VERSION@/$version/g" packaging/macos/Info.plist > "$app/Contents/Info.pl
+ printf 'APPL????' > "$app/Contents/PkgInfo"
+ plutil -lint "$app/Contents/Info.plist"
  
-+/// The first letter in upper case and nothing else touched. `sentence`
-+/// also adds a final stop, which is wrong for text that already ends in one.
-+pub fn capitalise(text: &str) -> String {
-+    let mut chars = text.chars();
-+    match chars.next() {
-+        Some(first) => first.to_uppercase().chain(chars).collect(),
-+        None => String::new(),
-+    }
+-# Inside out: the helper first, then the bundle, whose signature covers it.
+-codesign --force --sign - "$app/Contents/MacOS/hatchzip"
+-codesign --force --sign - "$app"
++# Inside out: the programs first, then the bundle, whose signature covers
++# them. No --deep: it signs nested code with the bundle's options, which is
++# not what each piece needs. No entitlements either: the app draws with
++# OpenGL and has no JIT, unsigned libraries or Apple Events to send, so the
++# hardened runtime's defaults fit it.
++identity="${MACOS_SIGN_IDENTITY:-}"
++if [ -n "$identity" ]; then
++    for bin in hatchzip hatchzip-gui; do
++        codesign --force --timestamp --options runtime --sign "$identity" "$app/Contents/MacOS/$bin"
++    done
++    codesign --force --timestamp --options runtime --sign "$identity" "$app"
++else
++    codesign --force --sign - "$app/Contents/MacOS/hatchzip"
++    codesign --force --sign - "$app"
++fi
+ codesign --verify --strict --verbose=2 "$app"
+ 
+-ln -s /Applications "$stage/Applications"
++# dmgbuild adds the Applications link, the background and the volume icon,
++# and writes the window layout itself; dmg-settings.py has the details.
+ mkdir -p dist
+-hdiutil create -volname HatchZip -srcfolder "$stage" -fs HFS+ -format UDZO -ov "dist/HatchZip-$arch.dmg"
++"${DMGBUILD:-dmgbuild}" -s packaging/macos/dmg-settings.py -D app="$app" HatchZip "dist/HatchZip-$arch.dmg"
++if [ -n "$identity" ]; then
++    codesign --force --timestamp --sign "$identity" "dist/HatchZip-$arch.dmg"
++    codesign --verify --strict --verbose=2 "dist/HatchZip-$arch.dmg"
++fi
+```
+
+**File**: `packaging/macos/dmg-background/layout.json` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++{
++  "width": 660,
++  "height": 400,
++  "image_height": 784,
++  "icon_size": 128,
++  "text_size": 13,
++  "icon_y": 190,
++  "hidden_y": 656,
++  "app_x": 170,
++  "applications_x": 490
++}
+```
+
+**File**: `packaging/macos/dmg-background/make.py` (added, +173/-0)
+```diff
+@@ -0,0 +1,173 @@
++"""Draws the background of the dmg window, at 1x and 2x.
++
++The images are committed, so the release build doesn't need Pillow. Run
++this again only to change them, on a Mac (for tiffutil), with Inter 4.1
++Regular, which is under the SIL Open Font License
++(https://github.com/rsms/inter/releases/tag/v4.1):
++
++    uv run -q --no-project --python 3.12 --with pillow \
++        python packaging/macos/dmg-background/make.py path/to/Inter-Regular.ttf
++
++The window's size and the icons' places come from layout.json, which
++packaging/macos/dmg-settings.py reads too, so the arrow stays between the
++icons. Change them there and run this again.
++"""
++
++import json
++import math
++import pathlib
++import random
++import subprocess
++import sys
++
++from PIL import Image, ImageDraw, ImageFont
++
++OUT = pathlib.Path(__file__).resolve().parent
++LAYOUT = json.loads((OUT / "layout.json").read_text())
++WIDTH, HEIGHT = LAYOUT["width"], LAYOUT["height"]
++IMAGE_HEIGHT = LAYOUT["image_height"]
++ICON_Y = LAYOUT["icon_y"]
++APP_X, APPLICATIONS_X = LAYOUT["app_x"], LAYOUT["applications_x"]
++ICON_SIZE = LAYOUT["icon_size"]
++
++TOP = (0xF5, 0xF5, 0xF7)
++BOTTOM = (0xEC, 0xEC, 0xEE)
++ARROW = (0xF0, 0xB4, 0x00)
++TEXT = (0x6E, 0x6E, 0x6E)
++MESSAGE = "Drag HatchZip to Applications to install"
++
++# Drawn this many times larger than the output and scaled down, which
++# antialiases the arrow and the text alike.
++SUPERSAMPLE = 4
++
++
++def wobble(seed: int):
++    """A smooth, small, repeatable unevenness over t in [0, 1]: a few slow
++    sine waves with phases from a fixed seed, so every run draws the same."""
++    rng = random.Random(seed)
++    waves = [(f, rng.uniform(0, 2 * math.pi), a) for f, a in ((1.3, 0.6), (2.9, 0.3), (5.1, 0.12))]
++    return lambda t: sum(a * math.sin(2 * math.pi * f * t + p) for f, p, a in waves)
++
++
++def bezier(p0, p1, p2, p3, t):
++    u = 1 - t
++    return tuple(u**3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t**3 * d for a, b, c, d in zip(p0, p1, p2, p3))
++
++
++def smoothstep(e0, e1, x):
++    x = min(max((x - e0) / (e1 - e0), 0.0), 1.0)
++    return x * x * (3 - 2 * x)
++
++
++def background(scale: int, font_path: str) -> Image.Image:
++    k = scale * SUPERSAMPLE
++    w, h = WIDTH * k, IMAGE_HEIGHT * k
++
++    # A faint vertical gradient over the window, one row at a time, then
++    # its last colour down to the bottom of the image.
++    image = Image.new("RGB", (w, h), BOTTOM)
++    draw = ImageDraw.Draw(image)
++    for y in range(HEIGHT * k):
++        t = y / (HEIGHT * k - 1)
++        draw.line(
++            [(0, y), (w, y)],
++            fill=tuple(round(a + (b - a) * t) for a, b in zip(TOP, BOTTOM)),
++        )
++
++    def marker(points, widths):
++        # A marker stroke: a disc stamped every fraction of a pixel along
++        # the path, so the width can change smoothly along it.
++        for (x, y), width in zip(points, widths):
++            r = width * k / 2
++            draw.ellipse([x * k - r, y * k - r, x * k + r, y * k + r], fill=ARROW)
++
++    def path(p0, p1, p2, p3, length, seed, sway):
++        # Samples close enough at this scale that the discs overlap well.
++        n = max(int(length * k * 2), 2)
++        noise = wobble(seed)
++        points = []
++        for i in range(n + 1):
++            t = i / n
++            x, y = bezier(p0, p1, p2, p3, t)
++            # The unevenness of a hand, across the stroke, gone at the ends.
++            dx, dy = bezier(p0, p1, p2, p3, min(t + 1e-3, 1))
++            ux, uy = bezier(p0, p1, p2, p3, max(t - 1e-3, 0))
++            nx, ny = uy - dy, dx - ux
++            norm = math.hypot(nx, ny) or 1
++            off = sway * noise(t) * math.sin(math.pi * t)
++            points.append((x + off * nx / norm, y + off * ny / norm))
++        return points
++
++    # A designer's sketch of an arrow: one soft arc from the app towards
++    # Applications, rising a little in the middle, in a marker stroke that
++    # thickens from a thin tail, with a head of two quick strokes that
++    # don't quite meet. Centred between the icons and on their centres.
++    middle = (APP_X + APPLICATIONS_X) / 2
++    half = (APPLICATIONS_X - APP_X - ICON_SIZE) / 2 * 0.58
++    rise = 12
++    start = (middle - half, ICON_Y + rise * 0.4)
++    tip = (middle + half, ICON_Y + rise * 0.15)
++    c1 = (middle - half * 0.45, ICON_Y - rise * 1.1)
++    c2 = (middle + half * 0.4, ICON_Y - rise * 1.0)
++    length = 2 * half * 1.05
++
++    shaft = path(start, c1, c2, tip, length, seed=11, sway=0.7)
++    thickness = wobble(23)
++    n = len(shaft) - 1
++
++    def shaft_width(t):
++        # Thin at the tail, full through the middle, easing off towards
++        # the tip so the head's strokes don't pool there.
++        body = 3.8 + 1.4 * smoothstep(0.0, 0.5, t) + 0.5 * thickness(t)
++        return body * (0.4 + 0.6 * smoothstep(0.0, 0.2, t)) * (1 - 0.3 * smoothstep(0.8, 1.0, t))
++
++    # The shaft stops just short of where the head meets.
++    stop = int(n * 0.975)
++    marker(shaft[:stop], [shaft_width(i / n) for
+```
+
+**File**: `packaging/macos/dmg-settings.py` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++# dmgbuild settings for HatchZip-<arch>.dmg, read by build-dmg.sh:
++#
++#   dmgbuild -s packaging/macos/dmg-settings.py -D app=path/to/HatchZip.app \
++#       HatchZip dist/HatchZip-aarch64.dmg
++#
++# dmgbuild writes the window's .DS_Store itself, so this needs no Finder,
++# AppleScript or logged in session. The window's size and the icons' places
++# come from dmg-background/layout.json, which dmg-background/make.py draws
++# the background from. Paths are from the repository root, where
++# build-dmg.sh runs.
++#
++# dmgbuild runs this file with `defines` set to the -D values.
++# ruff: noqa: F821
++
++import json
++import subprocess
++
++with open("packaging/macos/dmg-background/layout.json") as f:
++    layout = json.load(f)
++
++app = defines["app"]
++
++format = "UDZO"
++filesystem = "HFS+"
++
++files = [app]
++symlinks = {"Applications": "/Applications"}
++hide_extensions = ["HatchZip.app"]
++
++# The volume's icon in Finder and on the desktop.
++icon = "assets/icon/hatchzip.icns"
++# The 1x and 2x images in one TIFF.
++background = "packaging/macos/dmg-background/background.tiff"
++
++# Finder counts the title bar in the window's height, so this is the
++# layout's height plus the 28 point title bar of macOS 11 to 15; macOS 26's
++# is 32 points, and leaves 396 to see. The image is taller than either, and
++# than the window scrolled down to the hidden files, so it always reaches
++# the bottom edge; Finder doesn't scroll to show the rest of a background.
++window_rect = ((200, 120), (layout["width"], layout["height"] + 28))
++default_view = "icon-view"
++show_toolbar = False
++show_status_bar = False
++show_tab_view = False
++show_pathbar = False
++show_sidebar = False
++include_list_view_settings = False
++
++arrange_by = None
++label_pos = "bottom"
++icon_size = layout["icon_size"]
++text_size = layout["text_size"]
++
++# Icon centres. The background and volume icon files are hidden, and also
++# kept below the window, for those who have Finder show hidden files; they
++# see a scrollbar, but nothing over the layout. Below and in line with the
++# visible icons, since Finder scrolls the window sideways to fit an icon
++# past its right edge.
++hidden = [".background.tiff", ".VolumeIcon.icns"]
++icon_locations = {
++    "HatchZip.app": (layout["app_x"], layout["icon_y"]),
++    "Applications": (layout["applications_x"], layout["icon_y"]),
++    hidden[0]: (layout["app_x"], layout["hidden_y"]),
++    hidden[1]: (layout["applications_x"], layout["hidden_y"]),
 +}
 +
- /// Speed over the last few seconds, so one slow batch flush doesn't make
- /// the estimate jump around.
- pub struct Rate {
-@@ -239,6 +225,16 @@ mod tests {
-         assert_eq!(duration(Duration::from_secs(3600 + 60)), "1 hour 1 minute");
-     }
- 
-+    #[test]
-+    fn capitalise_leaves_the_stop_alone() {
-+        assert_eq!(
-+            capitalise("this archive is solid: x"),
-+            "This archive is solid: x"
-+        );
-+        assert_eq!(capitalise(""), "");
-+        assert_eq!(capitalise("Élan"), "Élan");
-+    }
 +
-     #[test]
-     fn keep_free_takes_gigabytes() {
-         assert_eq!(parse_gb("2"), Some(2_000_000_000));
-@@ -315,35 +311,26 @@ mod tests {
-         let tight = plan(6_000_000_000, 3_000_000_000, 2_000_000_000);
-         let v = plan_view(&kept(tight));
-         assert!(!v.fits && v.keep_archive);
--        assert_eq!(
--            v.verdict,
--            "Insufficient disk space. 2.0 GB more is required."
--        );
-+        assert_eq!(v.short, "2.0 GB");
-         assert_eq!(v.needed, "6.0 GB");
-         assert_eq!(v.normal, "6.0 GB");
-         assert_eq!(v.in_place, "3.0 GB");
--        assert_eq!(
--            v.note,
--            "Removing the archive during extraction requires only 3.0 GB."
--        );
-+        assert_eq!(v.note_in_place, "3.0 GB");
-         // In place fits and says nothing about keeping, which doesn't.
-         let v = plan_view(&plan(6_000_000_000, 3_000_000_000, 2_000_000_000));
-         assert!(v.fits && !v.keep_archive);
--        assert_eq!(v.note, "");
-+        assert!(v.note_in_place.is_empty() && !v.note_keep);
- 
-         let roomy = plan(20_000_000_000, 3_000_000_000, 2_000
++def create_hook(mount_point, options):
++    # Dot names hide them from Finder, chflags from everything else that
++    # lists a folder the way Finder does.
++    subprocess.run(["chflags", "hidden"] + [f"{mount_point}/{name}" for name in hidden], check=True)
 ```
 
-**File**: `crates/gui/tests/translations.rs` (modified, +5/-5)
+**File**: `packaging/macos/requirements-dmg.txt` (added, +10/-0)
 ```diff
-@@ -217,15 +217,15 @@ fn bundled_hindi_and_english_fallback() {
-     assert!(
-         window
-             .get_plan()
--            .verdict
-+            .refusal
-             .contains("\"एक्सट्रैक्शन के दौरान आर्काइव हटाएँ\""),
-         "{}",
--        window.get_plan().verdict
-+        window.get_plan().refusal
-     );
-     assert!(
--        window.get_plan().verdict.ends_with('।'),
-+        window.get_plan().refusal.ends_with('।'),
-         "{}",
--        window.get_plan().verdict
-+        window.get_plan().refusal
-     );
-     window.hide().unwrap();
-     if let Some(dir) = std::env::var_os("HATCHZIP_TRANSLATION_SHOTS") {
-@@ -313,7 +313,7 @@ fn bundled_hindi_and_english_fallback() {
-     );
-     assert_eq!(
-         ui.invoke_keep_archive_hint("Reason".into()),
--        "Reason. Turn off \"Remove the archive during extraction\" to extract it and keep the archive"
-+        "Reason. Turn off \"Remove the archive during extraction\" to extract it and keep the archive."
-     );
-     assert_eq!(ui.invoke_replace_remaining(0, "0".into()), "");
-     assert_eq!(ui.invoke_entry_count("35".into(), 35), "35 entries");
+@@ -0,0 +1,10 @@
++# dmgbuild, which build-dmg.sh lays the dmg out with, and its dependencies,
++# pinned with their hashes:
++#
++#   python3 -m venv .venv && .venv/bin/pip install --require-hashes -r packaging/macos/requirements-dmg.txt
++dmgbuild==1.6.7 \
++    --hash=sha256:37ee5771c377beb3203d9164aae8046ffed8531c06edf9227f5788b3c599b1bf
++ds-store==1.3.3 \
++    --hash=sha256:b92a371efbf1b4ccce2a04d1ed13fceacc4736c81ba09cf5aefb74c088160a35
++mac-alias==2.2.3 \
++    --hash=sha256:7362b521d2132ef92f606a37abfed5fcd849ceb2f28b6f9743e014b02af92f0d
 ```
 
-**File**: `crates/gui/tests/ui.rs` (modified, +20/-18)
+**File**: `packaging/macos/test-dmg.sh` (modified, +18/-1)
 ```diff
-@@ -126,7 +126,7 @@ fn main_window_flow(scheme: ColorScheme, tag: &str) {
-         let ui = w.unwrap();
-         ui.get_screen() == Screen::Opened && ui.get_plan().ready
-     });
--    assert!(ui.get_plan().fits, "{:?}", ui.get_plan().verdict);
-+    assert!(ui.get_plan().fits, "{:?}", ui.get_plan().refusal);
-     assert!(
-         ui.get_summary().contains("35 entries"),
-         "{}",
-@@ -293,11 +293,8 @@ fn main_window_flow(scheme: ColorScheme, tag: &str) {
-     ui.invoke_keep_free_edited("100000".into());
-     let w = ui.as_weak();
-     wait_until("the plan to say no", move || !w.unwrap().get_plan().fits);
--    assert!(
--        ui.get_plan()
--            .verdict
--            .starts_with("Insufficient disk space. ")
--    );
-+    assert!(!ui.get_plan().fits);
-+    assert!(!ui.get_plan().short.is_empty());
-     shot(ui.window(), &format!("{tag}-3-no-fit"));
+@@ -1,7 +1,8 @@
+ #!/bin/sh
+ # Opens a dmg the way a user does, copies the app out of it, and checks the
+ # copy: signature, Info.plist, icon, and that both programs start. Only the
+-# dmg for this Mac's own architecture can be run.
++# dmg for this Mac's own architecture can be run. Checks the dmg's layout
++# too.
+ #
+ #   sh packaging/macos/test-dmg.sh dist/HatchZip-aarch64.dmg
+ set -eu
+@@ -18,10 +19,26 @@ trap cleanup EXIT
+ hdiutil verify "$dmg"
+ hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mnt" -quiet
+ [ -L "$mnt/Applications" ] || { echo "no Applications link in the dmg" >&2; exit 1; }
++# The window dmg-settings.py lays out: only the app and the link to see,
++# the background and volume icon there but hidden, the app's extension
++# hidden, and the volume named HatchZip.
++[ "$(ls "$mnt" | tr '\n' ' ')" = "Applications HatchZip.app " ] || { echo "unexpected files in the dmg: $(ls "$mnt")" >&2; exit 1; }
++for f in .DS_Store .background.tiff .VolumeIcon.icns; do
++    [ -s "$mnt/$f" ] || { echo "no $f in the dmg" >&2; exit 1; }
++done
++for f in .background.tiff .VolumeIcon.icns; do
++    ls -lO "$mnt/$f" | grep -q ' hidden ' || { echo "$f isn't hidden in the dmg" >&2; exit 1; }
++done
++[ "$(GetFileInfo -aE "$mnt/HatchZip.app")" = 1 ] || { echo "HatchZip.app shows its extension in the dmg" >&2; exit 1; }
++[ "$(diskutil info "$mnt" | sed -n 's/^ *Volume Name: *//p')" = HatchZip ] || { echo "the dmg's volume isn't named HatchZip" >&2; exit 1; }
+ # ditto keeps the bundle exactly as it is, signature included.
+ ditto "$mnt/HatchZip.app" "$dest/HatchZip.app"
+ app="$dest/HatchZip.app"
  
-     ui.invoke_keep_free_edited("not a number".into());
-@@ -510,9 +507,9 @@ fn keep_flow(scheme: ColorScheme, tag: &str) {
-         w.unwrap().get_plan().keep_archive
-     });
-     let plan = ui.get_plan();
--    assert!(plan.fits, "{}", plan.verdict);
-+    assert!(plan.fits, "{}", plan.refusal);
-     assert_eq!(plan.needed, plan.normal, "keeping needs every file");
--    assert_eq!(plan.verdict, "Sufficient disk space");
-+    assert!(plan.short.is_empty());
-     shot(ui.window(), &format!("{tag}-17-keep-opened"));
-     wait_until("the choice to be saved", move || {
-         Settings::load_from(&settings_file).keep_archive
-@@ -952,16 +949,14 @@ fn task_window_states(scheme: ColorScheme, tag: &str) {
-         free: "21.3 GB".into(),
-         needed: "30.4 GB".into(),
-         keep: "2.0 GB".into(),
--        note: "Most of this is one solid block, which can only be freed once all of it is out. \
--               Archives packed with smaller blocks need far less."
--            .into(),
-+        short: "11.1 GB".into(),
-+        note_solid: true,
-         ..Default::default()
-     });
-     ui.set_task(TaskView {
-         phase: Phase::NoSpace,
-         heading: "Insufficient disk space".into(),
-         can_retry: true,
--        message: "Insufficient disk space. 11.1 GB more is required.".into(),
-         ..base
-     });
-     shot(ui.window(), &format!("{tag}-10-task-no-space"));
-@@ -1171,8 +1166,7 @@ fn minimum_layout_flow(scheme: ColorScheme, tag: &str) {
-         normal: "8 GB".into(),
-         keep: "2 GB".into(),
-         after: "38 GB".into(),
--        verdict: "Sufficient disk space".into(),
--        note: "There is also enough space to keep the archive.".into(),
-+        note_keep: true,
-         ..Default::default()
-     };
-     ui.set_plan(plan.clone());
-@@ -1189,7 +1183,7 @@ fn minimum_layout_flow(scheme: ColorScheme, tag: &str) {
-             fits: false,
-             free: "1 GB".into(),
-             after: "0 B".into(),
--            verdict: blocked.into(),
-+            refusal: blocked.into(),
-             ..plan.clone()
-         });
-         assert_eq!(
-@@ -1231,14 +1225,22 @@ fn minimum_layout_flow(scheme: ColorScheme, tag: &str) {
-         shot(ui.window(), &format!("{tag}-{size}-opened"));
- 
-         // A longer plan must stay scrollable without displacing the actions.
--        let long_note = "A longer disk-space explanation. ".repeat(20);
-+        // The last note is the one to look for: only the visible part of a
-+        // scroll view is laid out, and after scrolling to the bottom the
-+        // notes above it can be out of view on some platforms.
-+        let last_note = "This drive cannot release space inside a file, so the compressed \
-+                         archive remains whole until extraction completes.";
-         ui.set_plan(PlanView {
--            note: long_note.as_str().into(),
-+            note_in_place: "500 MB".into(),
-+            note_keep: true,
-+            note_solid: true,
-+            note_other_drive: true,
-+            note_kept_whole: true,
-             ..plan.clone()
-         });
-         inside_window(&ui, "Extract");
-         scroll_plan(&ui, &pane, -10000.0);
--        let note = ElementHandle::find_by_accessible_label(&ui, &long_note)
-+        let note = ElementHandle::find_by_accessible_label(&ui, last_note)
-             .next()
-             .unwrap();
-         shot(ui.window(), &format!("{tag}-{size}-long-plan"));
-```
-
-**File**: `crates/gui/tests/ui_space.rs` (modified, +4/-13)
-```diff
-@@ -130,18 +130,9 @@ fn keeping_does_not_fit_but_removing_does() {
-         assert!(!ui.get_remove_archive(), "the saved choice is applied");
-         let plan = ui.get_plan();
-         assert!(plan.keep_archive && !plan.fits);
--        assert!(
--            plan.verdict.starts_with("Insufficient disk space. "),
--            "{}",
--            plan.verdict
--        );
--        assert_eq!(
--            plan.note,
--            format!(
--                "Removing the archive during extraction requires only {}.",
--                human(in_place)
--            )
--        );
-+        assert!(!plan.fits);
-+        assert!(!plan.short.is_empty());
-+        assert_eq!(plan.note_in_place, human(in_place));
-         shot(ui.window(), &format!("{tag}-22-keep-no-fit"));
- 
-         ui.set_remove_archive(true);
-@@ -151,7 +142,7 @@ fn keeping_does_not_fit_but_removing_does() {
-             let plan = w.unwrap().get_plan();
-             !plan.keep_archive && plan.fits
-         });
--        assert_eq!(ui.get_plan().verdict, "Sufficient disk space");
-+        assert!(ui.get_plan().fits);
-         shot(ui.window(), &format!("{tag}-23-remove-fits"));
- 
-         ui.invoke_extract();
-```
-
-**File**: `crates/gui/translations/es/LC_MESSAGES/hatchzip-gui.po` (modified, +26/-2)
-```diff
-@@ -374,8 +374,29 @@ msgstr "Carpeta"
- msgid "Link"
- msgstr "Enlace"
- 
--msgid "{}. Turn off \"Remove the archive during extraction\" to extract it and keep the archive"
--msgstr "{}. Desactiva \"Eliminar el archivo durante la extracción\" para extraerlo y conservar el archivo"
-+msgid "{}. Turn off \"Remove the archive during extraction\" to extract it and keep the archive."
-+msgstr "{}. Desactiva \"Eliminar el archivo durante la extracción\" para extraerlo y conservar el archivo."
-+
-+msgid "Sufficient disk space"
-+msgstr "Espacio en disco suficiente"
-+
-+msgid "Insufficient disk space. {} more is required."
-+msgstr "Espacio en disco insuficiente. Faltan {}."
-+
-+msgid "Removing the archive during extraction requires only {}."
-+msgstr "Eliminar el archivo durante la extracción solo necesita {}."
-+
-+msgid "There is also enough space to keep the archive."
-+msgstr "También hay espacio suficiente para conservar el archivo."
-+
-+msgid "Most of the required space is one solid block, which can only be released after it is fully extracted."
-+msgstr "La mayor parte del espacio necesario es un bloque sólido, que solo se puede liberar cuando se ha extraído por completo."
-+
-+msgid "The destination is on another drive, so removing the archive does not free space there."
-+msgstr "El destino está en otra unidad, así que eliminar el archivo no libera espacio allí."
-+
-+msgid "This drive cannot release space inside a file, so the compressed archive remains whole until extraction completes."
-+msgstr "Esta unidad no puede liberar espacio dentro de un archivo, así que el archivo comprimido permanece entero hasta que termina la extracción."
- 
- msgid "Extract with {} reserved"
- msgstr "Extraer con {} reservados"
-@@ -388,3 +409,6 @@ msgstr "La reserva es lo único que lo impide: se necesitan {} y hay {} disponib
- 
- msgid "The reserve is all that stands in the way: {} is needed and {} is available, so it can run without one, with {} left once it finishes."
- msgstr "La reserva es lo único que lo impide: se necesitan {} y hay {} disponibles, así que puede ejecutarse sin reserva y quedarían {} al terminar."
-+
-+msgid "Available: {}. Required: {}, plus {} reserved."
-+msgstr "Disponible: {}. Necesario: {}, más {} reservados."
-```
-
-**File**: `crates/gui/translations/hi/LC_MESSAGES/hatchzip-gui.po` (modified, +25/-1)
-```diff
-@@ -374,7 +374,7 @@ msgstr "फ़ोल्डर"
- msgid "Link"
- msgstr "लिंक"
- 
--msgid "{}. Turn off \"Remove the archive during extraction\" to extract it and keep the archive"
-+msgid "{}. Turn off \"Remove the archive during extraction\" to extract it and keep the archive."
- msgstr "{}। आर्काइव को रखते हुए एक्सट्रैक्ट करने के लिए \"एक्सट्रैक्शन के दौरान आर्काइव हटाएँ\" बंद करें।"
- 
- msgid "Extract with {} reserved"
-@@ -388,3 +388,27 @@ msgstr "रास्ते में केवल आरक्षित जग
- 
- msgid "The reserve is all that stands in the way: {} is needed and {} is available, so it can run without one, with {} left once it finishes."
- msgstr "रास्ते में केवल आरक्षित जगह है: {} चाहिए और {} उपलब्ध है, इसलिए इसे बिना आरक्षित जगह के चलाया जा सकता है, और पूरा होने पर {} बचेगा।"
-+
-+msgid "Sufficient disk space"
-+msgstr "पर्याप्त डिस्क जगह"
-+
-+msgid "Insufficient disk space. {} more is required."
-+msgstr "डिस्क में पर्याप्त जगह नहीं है। {} और चाहिए।"
-+
-+msgid "Removing the archive during extraction requires only {}."
-+msgstr "एक्सट्रैक्शन के दौरान आर्काइव हटाने पर केवल {} चाहिए।"
-+
-+msgid "There is also enough space to keep the archive."
-+msgstr "आर्काइव रखने के लिए भी पर्याप्त जगह है।"
-+
-+msgid "Most of the required space is one solid block, which can only be released after it is fully extracted."
-+msgstr "ज़रूरी जगह का ज़्यादातर हिस्सा एक ठोस ब्लॉक है, जो पूरी तरह एक्सट्रैक्ट होने के बाद ही खाली हो सकता है।"
-+
-+msgid "The destination is on another drive, so removing the archive does not free space there."
-+msgstr "गंतव्य दूसरी ड्राइव पर है, इसलिए आर्काइव हटाने से वहाँ जगह खाली नहीं होगी।"
-+
-+msgid "This drive cannot release space inside a file, so the compressed archive remains whole until extraction completes."
-+msgstr "यह ड्राइव किसी फ़ाइल के अंदर जगह खाली नहीं कर सकती, इसलिए एक्सट्रैक्शन पूरा होने तक संपीड़ित आर्काइव पूरा रहता है।"
-+
-+msgid "Available: {}. Required: {}, plus {} reserved."
-+msgstr "उपलब्ध: {}। ज़रूरी: {}, और {} आरक्षित।"
++# The hidden extension is a flag in the bundle's Finder info, outside the
++# signature, which strict verification refuses as detritus. Gatekeeper
++# doesn't mind it, so the strict check runs on everything else.
++xattr -d com.apple.FinderInfo "$app"
+ codesign --verify --strict --verbose=2 "$app"
+ plutil -lint "$app/Contents/Info.plist"
+ [ "$(defaults read "$app/Contents/Info" CFBundleExecutable)" = hatchzip-gui ]
 ```
 
 ---
 
-### Incident Patch 3: `2a5c3b89` (2026-11-12)
-**Commit Message**: fix(site): allow Umami's new gateway in the CSP (#112)
+### Incident Patch 2: `5ff70c31` (2026-11-29)
+**Commit Message**: feat(gui): add Russian translation (#166)
 
-**File**: `site/404.html` (modified, +1/-1)
+* feat(gui): add Russian translation catalog
+
+Add full Russian (ru) gettext catalog for hatchzip-gui with 3-form Russian Plural-Forms rules.
+
+* feat(gui): register Russian locale in locale.rs
+
+Add "ru" to LANGUAGES and ("ru", "Русский") to NAMES, and cover ru-RU in locale unit tests.
+
+* test(gui): update language list test for Russian
+
+Include "Русский" in the expected Settings > Language list and update the zh_CN selection index from 5 to 6.
+
+* docs(gui): list Russian in translations README
+
+Add the Russian (ru) entry to the table of bundled GUI translations.
+
+* test(gui): render the Russian and Turkish screenshots too
+
+---------
+
+Co-authored-by: Yash Bavadiya <[REDACTED_EMAIL]>
+
+**File**: `crates/gui/examples/screenshots.rs` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@
- <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
--<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
- <meta name="referrer" content="no-referrer">
- <meta name="color-scheme" content="light dark">
- <meta name="robots" content="noindex">
+@@ -38,7 +38,7 @@ use i_slint_backend_testing::ElementHandle;
+ use slint::{ComponentHandle, LogicalSize, Timer};
+ 
+ /// The bundled languages, by the codes the Settings window saves.
+-const LANGUAGES: [&str; 4] = ["en", "es", "hi", "zh_CN"];
++const LANGUAGES: [&str; 6] = ["en", "es", "hi", "ru", "tr", "zh_CN"];
+ 
+ /// The `min-width` and `min-height` in `ui/main-window.slint` and
+ /// `ui/settings-window.slint`.
 ```
 
-**File**: `site/7zip-not-enough-space.html` (modified, +1/-1)
+**File**: `crates/gui/src/locale.rs` (modified, +3/-1)
 ```diff
-@@ -3,7 +3,7 @@
- <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
--<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
- <meta name="referrer" content="no-referrer">
- <meta name="color-scheme" content="light dark">
- <title>7-Zip not enough space on disk: causes and fixes</title>
+@@ -7,7 +7,7 @@
+ 
+ /// The folders under `translations/`. `every_translation_folder_is_listed`
+ /// below checks that they match.
+-pub const LANGUAGES: &[&str] = &["es", "hi", "tr", "zh_CN"];
++pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "tr", "zh_CN"];
+ 
+ /// Settings > Language lists these, each in its own language and script so
+ /// a reader finds theirs whatever the app is showing. `en` is the source
+@@ -16,6 +16,7 @@ pub const NAMES: &[(&str, &str)] = &[
+     ("en", "English"),
+     ("es", "Español"),
+     ("hi", "हिन्दी"),
++    ("ru", "Русский"),
+     ("tr", "Türkçe"),
+     ("zh_CN", "简体中文"),
+ ];
+@@ -222,6 +223,7 @@ mod tests {
+         assert_eq!(first(&["en-US", "zh-CN"]), "");
+         assert_eq!(first(&["hi-IN"]), "hi");
+         assert_eq!(first(&["es-MX"]), "es");
++        assert_eq!(first(&["ru-RU"]), "ru");
+         assert_eq!(first(&["tr-TR"]), "tr");
+         assert_eq!(first(&["fr-FR"]), "");
+         assert_eq!(first(&[]), "");
 ```
 
-**File**: `site/_headers` (modified, +1/-1)
+**File**: `crates/gui/tests/language.rs` (modified, +3/-2)
 ```diff
-@@ -1,7 +1,7 @@
- # Response headers for Cloudflare Pages and Netlify. GitHub Pages ignores this
- # file; there the CSP and referrer meta tags in the HTML still apply.
- /*
--  Content-Security-Policy: default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
-+  Content-Security-Policy: default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
-   X-Content-Type-Options: nosniff
-   X-Frame-Options: DENY
-   Referrer-Policy: no-referrer
+@@ -89,6 +89,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+             "English",
+             "Español",
+             "हिन्दी",
++            "Русский",
+             "Türkçe",
+             "简体中文"
+         ]
+@@ -98,7 +99,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+     assert!(ui.get_formats().contains("Supported formats"));
+     assert!(ui.get_summary().contains("1 entry"), "{}", ui.get_summary());
+ 
+-    choose(&settings, 5);
++    choose(&settings, 6);
+     assert!(
+         ui.get_formats().contains("支持的格式"),
+         "{}",
+@@ -115,7 +116,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+         "{}",
+         ui.get_shell_menu_label()
+     );
+-    assert_eq!(settings.get_language_index(), 5);
++    assert_eq!(settings.get_language_index(), 6);
+     // The first entry is worded again; the names stay in their own scripts
+     // whatever is showing.
+     assert_eq!(
 ```
 
-**File**: `site/code-signing.html` (modified, +1/-1)
+**File**: `crates/gui/translations/README.md` (modified, +1/-0)
 ```diff
-@@ -3,7 +3,7 @@
- <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
--<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
- <meta name="referrer" content="no-referrer">
- <meta name="color-scheme" content="light dark">
- <title>HatchZip code signing policy</title>
+@@ -6,6 +6,7 @@ The desktop app is translated with Slint's `@tr()` and gettext catalogs. Each la
+ |---|---|
+ | Español | `es` |
+ | हिन्दी (Hindi) | `hi` |
++| Русский (Russian) | `ru` |
+ | Türkçe (Turkish) | `tr` |
+ | 简体中文 (Simplified Chinese) | `zh_CN` |
+ 
 ```
 
-**File**: `site/index.html` (modified, +1/-1)
+**File**: `crates/gui/translations/ru/LC_MESSAGES/hatchzip-gui.po` (added, +623/-0)
 ```diff
-@@ -3,7 +3,7 @@
- <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
--<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
- <meta name="referrer" content="no-referrer">
- <meta name="color-scheme" content="light dark">
- <title>HatchZip: extract archives without double the disk space</title>
-```
-
-**File**: `site/not-enough-space-to-extract.html` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
--<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
- <meta name="referrer" content="no-referrer">
- <meta name="color-scheme" content="light dark">
- <title>Not enough disk space to extract a ZIP, RAR or 7z</title>
-```
-
-**File**: `site/sponsor.html` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
--<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
- <meta name="referrer" content="no-referrer">
- <meta name="color-scheme" content="light dark">
- <title>Sponsor HatchZip</title>
-```
-
-**File**: `site/verify.html` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
--<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com https://cloud.umami.is; connect-src https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
- <meta name="referrer" content="no-referrer">
- <meta name="color-scheme" content="light dark">
- <title>Is HatchZip safe? Verify your download</title>
+@@ -0,0 +1,623 @@
++msgid ""
++msgstr ""
++"Content-Type: text/plain; charset=UTF-8\n"
++"Language: ru\n"
++"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
++
++msgid "Name"
++msgstr "Имя"
++
++msgid "Size"
++msgstr "Размер"
++
++msgid "File"
++msgstr "Файл"
++
++msgid "Open…"
++msgstr "Открыть…"
++
++msgid "Quit"
++msgstr "Выход"
++
++msgid "Settings"
++msgstr "Настройки"
++
++msgid "Verify archive before extracting"
++msgstr "Проверять архив перед извлечением"
++
++msgid "Remove the archive during extraction"
++msgstr "Удалять архив в процессе извлечения"
++
++msgid "Close the progress window when extraction completes"
++msgstr "Закрывать окно прогресса после завершения извлечения"
++
++msgid "Language"
++msgstr "Язык"
++
++msgid "Use the system language"
++msgstr "Использовать язык системы"
++
++msgid "Help"
++msgstr "Справка"
++
++msgid "Check for updates"
++msgstr "Проверить обновления"
++
++msgid "About HatchZip"
++msgstr "О программе HatchZip"
++
++msgid "Version {}"
++msgstr "Версия {}"
++
++msgid "Extracts large archives in place. The archive is removed progressively during extraction, so only the space for the extracted files is required."
++msgstr "Извлекает крупные архивы на месте. Архив постепенно удаляется в процессе извлечения, поэтому требуется место только для извлечённых файлов."
++
++msgid "Licensed under MIT or Apache-2.0"
++msgstr "Лицензия MIT или Apache-2.0"
++
++msgid "Drop the archive to open it"
++msgstr "Отпустите архив, чтобы открыть его"
++
++msgid "No archive open"
++msgstr "Архив не открыт"
++
++msgid "The archive is removed progressively during extraction, so only the space for the extracted files is required."
++msgstr "Архив постепенно удаляется в процессе извлечения, поэтому требуется место только для извлечённых файлов."
++
++msgid "Open archive…"
++msgstr "Открыть архив…"
++
++msgid "Open another archive…"
++msgstr "Открыть другой архив…"
++
++msgid "All entries have been extracted."
++msgstr "Все элементы извлечены."
++
++msgid "This archive is empty."
++msgstr "Этот архив пуст."
++
++msgid "Extract to"
++msgstr "Извлечь в"
++
++msgid "Browse…"
++msgstr "Обзор…"
++
++msgid "Reserved space"
++msgstr "Резерв места"
++
++msgid "GB. Enter a number, such as 2 or 0.5."
++msgstr "GB. Введите число, например 2 или 0.5."
++
++msgid "The archive is removed progressively during extraction. An interrupted extraction can be resumed."
++msgstr "Архив постепенно удаляется в процессе извлечения. Прерванное извлечение можно продолжить."
++
++msgid "The archive is kept unchanged, so space is required for all extracted files. An interrupted extraction can be resumed."
++msgstr "Архив остаётся без изменений, поэтому требуется место для всех извлечённых файлов. Прерванное извлечение можно продолжить."
++
++msgid "Test"
++msgstr "Проверить"
++
++msgid "Restore archive"
++msgstr "Восстановить архив"
++
++msgid "Extract"
++msgstr "Извлечь"
++
++msgid "Resume extraction"
++msgstr "Продолжить извлечение"
++
++msgid "Finish"
++msgstr "Завершить"
++
++msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, and split archives."
++msgstr "Или перетащите архив в это окно. Поддерживаемые форматы: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst и многотомные архивы."
++
++msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR, and split archives."
++msgstr "Или перетащите архив в это окно. Поддерживаемые форматы: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR и многотомные архивы."
++
++msgid "Opening {}…"
++msgstr "Открытие {}…"
++
++msgid "Unable to open {}"
++msgstr "Не удалось открыть {}"
++
++msgid "This archive is partially extracted to {}."
++msgstr "Этот архив частично извлечён в {}."
++
++msgid " The archive is kept."
++msgstr " Архив сохраняется."
++
++msgid "All entries have been extracted to {}. Select Finish to remove the remaining temporary files."
++msgstr "Все элементы извлечены в {}. Нажмите «Завершить», чтобы удалить оставшиеся временные файлы."
++
++msgid "Show in the Explorer context menu"
++msgstr "Показывать в контекстном меню Проводника"
++
++msgid "Show in the file manager's context menu"
++msgstr "Показывать в контекстном меню файлового менеджера"
++
++msgid "Show in the Finder context menu"
++msgstr "Показывать в контекстном меню Finder"
++
++msgid "Open archive"
++msgstr "Открыть архив"
++
++msgid "Archives"
++msgstr "Архивы"
++
++msgid "All files"
++msgstr "Все файлы"
++
++msgid "Select destination folder"
++msgstr "Выбрать папку назначения"
++
++msgid "Context menu entries added."
++msgstr "Пункты контекстного меню добавлены."
++
++msgid "Context menu entries removed."
++msgstr "Пункты контекстного меню удалены."
++
++msgid "No entries remaining"
++msgstr "Оставшихся элементов нет"
++
++msgid "Reading archive… {}%"
++msgstr "Чтение архива… {}%"
++
++msgid "{} archive"
++msgstr "Архив {}"
++
++msgid "{} entry"
++msgid_plural "{} entries"
++msgstr[0] "{} элемент"
++msgstr[1] "{} элемента"
++msgstr[2] "{} элементов"
++
++msgid "{} in {} remaining"
++msgstr "Ост
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #120** (closed): test(cli): pin the nested zip fixture's timestamp (@011010)
-- **PR #119** (2026-11-16): docs: show the Trendshift badges in the README (@xevrion)
-- **PR #114** (2026-11-16): docs(packaging): publish the Chocolatey package from any system (@xevrion)
-- **PR #112** (2026-11-12): fix(site): allow Umami's new gateway in the CSP (@xevrion)
-- **PR #111** (2026-11-12): fix(site): stop saying tar.xz is not supported (@xevrion)
-- **PR #109** (2026-11-13): feat(cli): extract the archives found inside with --nested (@011010)
+- **PR #167** (2026-11-29): ci(release): sign and notarize the macOS builds (@xevrion)
+- **PR #166** (2026-11-29): feat(gui): add Russian translation (@D0n-A)
+- **PR #164** (2026-11-28): chore: 0.1.11 manifests and checksums (@xevrion)
+- **PR #163** (2026-11-28): chore: release 0.1.11 (@xevrion)
+- **PR #162** (2026-11-27): feat(site): add a light and dark theme toggle (@IamShreshth)
+- **PR #159** (2026-11-27): feat: offer split ZIP sets found inside an extraction (@xevrion)
 
 ---
 
@@ -3564,64 +3592,45 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: skip the builds and tests for pull requests that only change the site or doc
+## X. ci(release): sign and notarize the macOS builds
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `745c1b32`: ci: skip the builds and tests for pull requests that only change the site or docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4426cb51`: ci(release): sign and notarize the macOS builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  # Whether a pull request touches anything the builds and tests read. One
-  # that only changes the website or the docs skips them, and `ci result`
-  # still passes, since it counts skipped jobs as fine. Pushes and manual
-  # runs always build.
-  changes:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      code: ${{ steps.diff.outputs.code }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - id: diff
-        env:
-          EVENT: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          if [ "$EVENT" != pull_request ]; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          changed=$(git diff --name-only "$BASE...$HEAD")
-          printf '%s\n' "$changed"
-          if printf '%s\n' "$changed" | grep -qvE '^(site/|docs/)|\.md$'; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "code=false" >> "$GITHUB_OUTPUT"
-          fi
-
-    needs: changes
-    if: needs.chang
+  #
+  # With signing set up (see "macOS: signing and notarization" in
+  # packaging/README.md), the programs, the app and the dmgs are signed with
+  # the Developer ID certificate under the hardened runtime, and the dmgs and
+  # the CLI are notarized; the dmgs get the ticket stapled. Without it, the
+  # signing steps are skipped and the app is signed ad hoc, as before.
+    # Room for four notarization requests, which usually take minutes.
+    timeout-minutes: 240
+    env:
+      # Tags are signed only when the variable SIGN_MACOS is true, dry runs
+      # only when SIGN_DRY_RUNS is, and either only when every secret is set.
+      MACOS_SIGNING: ${{ ((startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true') || (!startsWith(github.ref, 'refs/tags/') && vars.SIGN_DRY_RUNS == 'true')) && secrets.MACOS_CERT_P12 != '' && secrets.MACOS_CERT_PASSWORD != '' && secrets.APPLE_API_KEY_P8 != '' && secrets.APPLE_API_KEY_ID != '' && secrets.APPLE_API_ISSUER_ID != '' && vars.APPLE_TEAM_ID != '' }}
+      # A tag with SIGN_MACOS on must not quietly ship unsigned because a
+      # secret is missing.
+      MACOS_SIGNING_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    needs: [check, test, deny]
+    timeout-minutes: 30
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `745c1b32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4426cb51` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

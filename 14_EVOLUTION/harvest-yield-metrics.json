@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T14:06:56.009Z",
-  "total_cycles_completed": 13586,
-  "total_learnings_persisted": 13586,
-  "total_rules_promoted": 12176,
+  "last_updated": "2026-11-29T14:37:25.628Z",
+  "total_cycles_completed": 13589,
+  "total_learnings_persisted": 13589,
+  "total_rules_promoted": 12178,
   "history": [
-    {
-      "timestamp": "2026-11-28T20:14:25.774Z",
-      "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T20:14:28.204Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T20:14:32.246Z",
-      "repository": "ShiftHackZ/SDAI-KMP",
-      "learningId": "learn-github-shifthackz-sdai-kmp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T20:28:00.816Z",
       "repository": "lodestones/Kromoss",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-29T14:06:56.009Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T14:37:08.533Z",
+      "repository": "LoyalAI/Underdog-Woof",
+      "learningId": "learn-huggingface-conwayresearch-underdog-woof",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T14:37:12.895Z",
+      "repository": "xevrion/hatchzip",
+      "learningId": "learn-github-xevrion-hatchzip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T14:37:25.628Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

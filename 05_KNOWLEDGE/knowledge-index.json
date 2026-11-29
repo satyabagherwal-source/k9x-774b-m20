@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T14:07:02.205Z",
+  "last_updated": "2026-11-29T14:38:09.265Z",
   "total_verified_learnings": 9156,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27527,
+  "total_items": 27532,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223119,8 +223119,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "1ee3f4cb",
-      "content_hash": "ba6875d2d9123bd29ac884092c11efeb1ed1e76700e2d5756a000c9571b5043a",
+      "source_version": "234e8119",
+      "content_hash": "37fd2be98a16ed220b6ea1877094275506635c04dfc15acd8495128a52af64b4",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -223188,6 +223188,11 @@
           "number": 11112,
           "title": "expose structured error result to AI model view",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11241,
+          "title": "槽位租约化并发加固 + 探针防重入锁修复",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223195,7 +223200,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T14:46:51.506Z",
+      "verified_at": "2026-11-29T14:37:25.268Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223237,10 +223242,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "1ee3f4cb",
-      "content_hash": "961c197486c4b29a89e6f84965d9ead08b27c7132067a0e448a05e3e66ec1461",
+      "source_version": "234e8119",
+      "content_hash": "46a75276a6e51dd0b778a90f984f0695ac6c7a232a9b1db4e59a23a5de8eaf4c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T14:46:52.462Z"
+      "persisted_at": "2026-11-29T14:37:26.299Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -223249,10 +223254,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "1ee3f4cb",
-      "content_hash": "c3f8851a0cd37279d7aa4eb6984c63d4d5237af824694a89004cafe5afce47eb",
+      "source_version": "234e8119",
+      "content_hash": "7eca52545e0e5e96556212884effaa17cc788058185e852d6031e676d685d83d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:46:52.744Z"
+      "persisted_at": "2026-11-29T14:37:26.575Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -252844,9 +252849,9 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "c33c29804cd1ae318663a9b8e35b0ba5f3b70099b056a3930d6067f8f3a87414",
+      "content_hash": "1edf97d67a2b10d71d470c8f42b25ad78ef3c675d08a8aebe7a661e8e4caf44d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T14:47:36.023Z"
+      "persisted_at": "2026-11-29T14:38:08.960Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings",
@@ -252856,9 +252861,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "3283b1a7aa2e8fd74b452a79d67613d44e0ff6e8b529524323cdb5c7c5083969",
+      "content_hash": "9b906b8111a7181c4cfcefde352b45e4aa4f46d20909c14dd1d5fca8c4d30493",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:47:36.332Z"
+      "persisted_at": "2026-11-29T14:38:09.265Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -255949,13 +255954,13 @@
     "learn-huggingface-conwayresearch-underdog-woof": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-woof",
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
-      "source": "ConwayResearch/Underdog-Woof",
-      "repository": "ConwayResearch/Underdog-Woof",
+      "source": "LoyalAI/Underdog-Woof",
+      "repository": "LoyalAI/Underdog-Woof",
       "slug": "hf-conwayresearch-underdog-woof",
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConwayResearch/Underdog-Woof",
       "source_version": "hf-conwayresearch-underdog-woof",
-      "content_hash": "8a353cdb9a5dd52b2743d8977275a1e1d23e06faca50d6b7ac3a42771be69801",
+      "content_hash": "e26654309709366e6a170094e96492c6d566a9c64197e092a272aa886e1d691f",
       "dossier_path": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md",
       "promoted_rules": [],
@@ -255964,7 +255969,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T03:12:57.726Z",
+      "verified_at": "2026-11-29T14:37:08.172Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256101,9 +256106,9 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
       "repository": "hf-conwayresearch-underdog-woof-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b85adc3d1454ab483f46203dff68943ec1c057bddaf7108471637f754efb5f8",
+      "content_hash": "3516ec7d0c24215a7749005172e07040bdd9ae8ccfa90fbb29c7aa2127107853",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T03:13:18.255Z"
+      "persisted_at": "2026-11-29T14:38:07.859Z"
     },
     "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants",
@@ -286443,13 +286448,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LTWJ-.md",
-      "title": "修复设置误报操作占用并显示实际运行的操作",
-      "repository": "yyjeqhc/webcodex",
-      "source_version": "f5411166",
-      "content_hash": "70e5f514120a57ceaa852920d9f404f6268bc6bde9bdf20db57f55b5c555ddca",
+      "relative_path": "11_INBOX/candidate-directives/CD-0Z81-.md",
+      "title": "槽位租约化并发加固 + 探针防重入锁修复",
+      "repository": "lioensky/VCPToolBox",
+      "source_version": "234e8119",
+      "content_hash": "2ca40957b455cae47a325a1e6ff56a10497dd7b3ac4ff561bce852e4b313ff67",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T15:05:58.439Z"
+      "persisted_at": "2026-11-29T14:37:25.976Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -302845,8 +302850,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "520423b4",
-      "content_hash": "a3c5c053c6ad886a1a41bac365ba0c409444b3e140ccecbec2783bff1e91680b",
+      "source_version": "4426cb51",
+      "content_hash": "a6f5e0edc2bcd252f8c6950c2d9f76035e3042793e659e9ee8d77c86870b0ed9",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -302889,6 +302894,11 @@
           "number": 11056,
           "title": "default to software renderer on Windows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11240,
+          "title": "ci(release): sign and notarize the macOS builds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -302896,7 +302906,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T07:03:37.647Z",
+      "verified_at": "2026-11-29T14:37:12.557Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302938,10 +302948,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-technical-construction-intelligence-xevrion-hatchzip-core-invar.md",
       "title": "Technical Construction Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "b1d4a640",
-      "content_hash": "edbb8effd73375ec442e1e471dbeb030064aa61d1c7727ea261040b3a9af31ce",
+      "source_version": "4426cb51",
+      "content_hash": "6a47f96676e3b44a2c2423570f383fb2b84287dbe6b7289e845edb3c8491cd1e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T13:07:59.873Z"
+      "persisted_at": "2026-11-29T14:37:13.521Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip",
@@ -302950,10 +302960,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "520423b4",
-      "content_hash": "d3a2414a9feb263d142818cd14d61a84d0dbc0562c7ff9485517c2b6907ca2b0",
+      "source_version": "4426cb51",
+      "content_hash": "10f1d592860aefb248df7910bc29bc4503024c366aeee1a8be941c34f7945399",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:03:38.901Z"
+      "persisted_at": "2026-11-29T14:37:13.799Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -303001,9 +303011,9 @@
       "title": "Technical Construction Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f9e86a8a82adc8ddd3c25110ccfbb56717cf305003c42a2a04c7450a1bcd9ae",
+      "content_hash": "4b771199fb9ade90694d4a2a78edaba8cb42467bbe6ea46dd7bdf6158626d5d9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T13:08:08.534Z"
+      "persisted_at": "2026-11-29T14:37:31.163Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip-learnings",
@@ -303013,9 +303023,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a3f9652af1be3e41a3fdff85487158fd821a06009d9f4e7a161f8ac0a584fe7",
+      "content_hash": "20b9437a996fa3aa0c532b203c750f56b0d36503f75ec0efe75c6ab56f8adc3f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:03:48.622Z"
+      "persisted_at": "2026-11-29T14:37:31.437Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -378818,6 +378828,70 @@
       "content_hash": "6fbb5fa5a2470fc6e649986eb774c1f9812c75b8815c33bc4e24a921eb84b197",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T14:07:00.782Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-woof-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-woof-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-research-knowledge-intelligence-loyalai-underdog.md",
+      "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Woof Core Invariants",
+      "repository": "LoyalAI/Underdog-Woof",
+      "source_version": "hf-conwayresearch-underdog-woof",
+      "content_hash": "caab504b15770741cad7a4b6d1615dce9d346d24375cfcf1b27fcdf5559a8858",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-29T14:37:08.856Z"
+    },
+    "rule-11240": {
+      "learning_id": "rule-11240",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11240,
+      "title": "ci(release): sign and notarize the macOS builds",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "4426cb51",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T14:37:12.557Z"
+    },
+    "candidate_directive-ci-release-sign-and-notarize-the-macos-builds": {
+      "item_id": "candidate_directive-ci-release-sign-and-notarize-the-macos-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-12ZR-ci-release-sign-and-notarize-the-macos-builds.md",
+      "title": "ci(release): sign and notarize the macOS builds",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "414391c5b40e8d67a54b533fd7a6f97cd5e87530e9addb773a67f8a77b512e2a",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T14:37:30.863Z"
+    },
+    "rule-11241": {
+      "learning_id": "rule-11241",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11241,
+      "title": "槽位租约化并发加固 + 探针防重入锁修复",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "234e8119",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T14:37:25.268Z"
+    },
+    "candidate_directive-ssh": {
+      "item_id": "candidate_directive-ssh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1W5O-ssh.md",
+      "title": "ssh): 槽位租约化并发加固 + 探针防重入锁修复",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5bf5d0d6c6b03c6e086995baef958e084f7da1eaf4135b79da78227f25f7c26",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T14:38:08.664Z"
     }
   },
   "ai-builder-brain": {

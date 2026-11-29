@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T14:47:35.544Z",
+  "timestamp": "2026-11-29T14:38:08.488Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lioensky-vcptoolbox-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lioensky-vcptoolbox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T14:47:35.544Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T14:38:08.488Z`  
 > **Learning ID**: `LEARN-EVO-lioensky-vcptoolbox-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `1ee3f4cb`  
+> **Source Version**: `234e8119`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T14:46:50.295Z  
+> **Timestamp**: 2026-11-29T14:37:24.058Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T14:46:50.288Z  
+> **Harvest Timestamp**: 2026-11-29T14:37:24.051Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2459 stars
+- **Stars / Engagement**: 2462 stars
 
 ---
 
@@ -1810,11 +1810,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #676** (2026-11-28): **fix(ssh): 槽位租约化并发加固 + 探针防重入锁修复**
+  *Symptoms*: ## SSHManager 并发槽位租约化 - 槽位计数改为原子租约 Set 派生，消灭 activeConnections 手工加减漂移与 TOCTOU 超卖 - 跳板机前置解析 + 环路检测，避免跳板机/目标机互抢槽位自死锁 - executeSSH 监听底层 close 快速失败，不再傻等 30s timeout - disconnectAll 拒绝全部排队等待者并销毁所有活跃 client，杜绝 Promise 悬挂  ## 修复 7 个并发/边界缺陷 - _evictOldestConnection 同毫秒漏淘汰（oldestTime 由 Date.now() 改 Infinity，比较改 <=） - conn.on('close') 未归还跳板机 activeTunnels，导致跳板机被永久判忙无法回收 - conn.on('error') 未校验 client 身份，旧连接迟到报错会覆写新连接状态 - 非池化脏连接超时仅 end()，网络黑洞下租约永久占用（改 destroy() + 立即 releaseSlot） - _tryEvictForPendingWaiters 改为复用 LRU 淘汰，不再按 Map 插入顺序误踢热连接 - 跳板机等待槽位/主机锁期间新增 pendingTunnels 判忙保护；重试前校验 isConnected 防死引用 - releaseConnectionSlot 跳过已 settled 条目，settle 拒收时回收租约，避免泄漏与漏唤醒   ## LinuxShellExecutor 探针防重入 - inFlightTaskProbes 由 Set 改 Map<runId, Symbol>，finally 做 owner 校验，旧探针不得误删新锁 - _stopTaskProbeLoop 不再强删在途标记（原实现会撬开正在飞的探针锁，stop+reschedule 即破防） - AbortSignal 全链路透传；脱钩包装脚本通道超时自愈（disconnectOnCommandTimeout: true）  ## 其他 - Plugin/LinuxShellExecutor/ssh/SSHManager.js 618 行独立实现改为转发垫片，消除双实现屎山 （LinuxLogMonitor 顶层 require 该路径，不可删除，故保留垫片）  ## 测试与验证 新增 tests/sshManagerQueueRobustness.test.js：UT-01~UT-11 + IT-09/IT-10 共 13 用例 - Windows 单元 13/13 - eggs-1 (Debian 13) 单元 13/13 - eggs-1 真机 sshd E2E 25/25 - eggs-1 压测 50 主机 50/50，peakActive=10，超卖 0，LEAK-FREE - eggs-1 8 任务并发探针 90s：重叠事件 0，activeConnections 峰值 8/10，超卖 0 - 反向验证：摘除跳板机隧道释放修复后 UT-10 立即红灯，证明用例可捕获该缺陷
+
 - **Issue #675** (2026-11-28): **fix(ssh): 槽位租约化并发加固 + 探针防重入锁修复**
   *Symptoms*: ## SSHManager 并发槽位租约化 - 槽位计数改为原子租约 Set 派生，消灭 activeConnections 手工加减漂移与 TOCTOU 超卖 - 跳板机前置解析 + 环路检测，避免跳板机/目标机互抢槽位自死锁 - executeSSH 监听底层 close 快速失败，不再傻等 30s timeout - disconnectAll 拒绝全部排队等待者并销毁所有活跃 client，杜绝 Promise 悬挂  ## 修复 7 个并发/边界缺陷 - _evictOldestConnection 同毫秒漏淘汰（oldestTime 由 Date.now() 改 Infinity，比较改 <=） - conn.on('close') 未归还跳板机 activeTunnels，导致跳板机被永久判忙无法回收 - conn.on('error') 未校验 client 身份，旧连接迟到报错会覆写新连接状态 - 非池化脏连接超时仅 end()，网络黑洞下租约永久占用（改 destroy() + 立即 releaseSlot） - _tryEvictForPendingWaiters 改为复用 LRU 淘汰，不再按 Map 插入顺序误踢热连接 - 跳板机等待槽位/主机锁期间新增 pendingTunnels 判忙保护；重试前校验 isConnected 防死引用 - releaseConnectionSlot 跳过已 settled 条目，settle 拒收时回收租约，避免泄漏与漏唤醒 - 默认 maxConcurrentConnections 兜底值 5 -> 10，与 hosts.json 对齐  ## LinuxShellExecutor 探针防重入 - inFlightTaskProbes 由 Set 改 Map<runId, Symbol>，finally 做 owner 校验，旧探针不得误删新锁 - _stopTaskProbeLoop 不再强删在途标记（原实现会撬开正在飞的探针锁，stop+reschedule 即破防） - AbortSignal 全链路透传；脱钩包装脚本通道超时自愈（disconnectOnCommandTimeout: true）  ## 其他 - Plugin/LinuxShellExecutor/ssh/SSHManager.js 618 行独立实现改为转发垫片，消除双实现屎山 （LinuxLogMonitor 顶层 require 该路径，不可删除，故保留垫片）  ## 测试与验证 新增 tests/sshManagerQueueRobustness.test.js：UT-01~UT-11 + IT-09/IT-10 共 13 用例 - eggs-1 (Debian 13) 单元 13/13 - eggs-1 真机 sshd E2E 25/25 - eggs-1 压测 50 主机 50/50，peakActive=10，超卖 0，LEAK-FREE - eggs-1 8 任务并发探针 90s：重叠事件 0，activeConnections 峰值 8/10，超卖 0 - 反向验证：摘除跳板机隧道释放修复后 UT-10 立即红灯，证明用例可捕获该缺陷
-
-- **Issue #674** (2026-11-28): **fix(plugins): 统一补齐 5 个内置插件的 USE_PUBLIC_URL 斜杠规整化与回退逻辑并完善跨平台单测**
-  *Symptoms*: ## 背景与问题 #662 为 16 个内置插件补齐了 `USE_PUBLIC_URL` 与 `VarHttpsUrl` 规范，但早先已引入 `USE_PUBLIC_URL` 的 5 个内置媒体插件仍存在多处 URL 拼接不一致与边界缺陷： 1. **`NanoBananaGen2` 未读取 `VarHttpsUrl`**：开启 `USE_PUBLIC_URL=true` 时仍使用 `VarHttpUrl` 拼接，公网 HTTPS 反代地址未生效，且未兼容 `USE_PUBLIC_URL=1`。 2. **`ZImageTurboGen` 空值裸拼与双斜杠**：未对 `VarHttpsUrl` / `VarHttpUrl` 剥离末尾 `/`（根 `config.env.example` 默认 `VarHttpsUrl=https://your-domain.com/` 带末尾斜杠时会拼出 `//pw=`）；且当 `USE_PUBLIC_URL=true` 而 `VarHttpsUrl` 未填时直接输出 `undefined/pw=...`，未回退无端口 `VarHttpUrl`。 3. **`AgnesGen` / `AgnesVideoGen` / `GPTImageGen` 缺少末尾斜杠规整化与统一布尔解析**：未执行 `.trim().replace(/\/+$/, '')`，`AgnesVideoGen` 未兼容 `'1'` 与大小写空白裁剪，`AgnesGen` / `ZImageTurboGen` 在 `USE_PUBLIC_URL=true` 下仍强依赖本地 `SERVER_PORT`。 4. **`tests/pluginPublicUrl.test.js` 跨平台与插件启用态假设偏差**：硬编码读取 `.json.block`（用户启用插件重命名为 `plugin-manifest.json` 后测试直接 `ENOENT`）以及硬编码调用 `python3`（Windows 环境常为 `python`）。  ## 修改内容 - **统一 5 个插件的 `USE_PUBLIC_URL` 规整化契约**（`AgnesGen`、`AgnesVideoGen`、`ZImageTurboGen`、`GPTImageGen`、`NanoBananaGen2`）：   - 统一识别 `['true', '1']`（含 `trim().toLowerCase()`）；   - `USE_PUBLIC_URL=true` 时优先取 `VarHttpsUrl`，为空时平滑回退无端口 `VarHttpUrl`；   - 公网与局域网基地址统一剥除末尾斜杠，消除 `//pw=` 双斜杠；   - 默认 `USE_PUBLIC_URL=false` 行为 100% 保持不变。 - **升级 `tests/pluginPublicUrl.test.js`**：   - 静态契约扫描扩展至全部 **21 个内置插件**，新增对裸 `{VAR_HTTPS_URL}/pw=` 未剥斜杠写法的拦截断言；   - 动态兼容 `plugin-manifest.json` 与 `plugin-manifest.json.block`，跨平台探测 `python3` / `python`；   - 新增 `GPTImageGen` 与 `NanoBananaGen2` 子进程端到端回归用例，覆盖末尾多斜杠剥离与空 `VarHttpsUrl` 无端口回退。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1831,694 +1831,953 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `68523d75` (2026-11-27)
-**Commit Message**: fix(toolExecutor): expose structured error result to AI model view
+### Incident Patch 1: `e606b631` (2026-11-28)
+**Commit Message**: fix(ssh): 槽位租约化并发加固 + 探针防重入锁修复
 
-Align ToolExecutor._createErrorResult with Plugin.js error reporting contract:
-1. When a plugin reports a business failure with { status: 'error', result },
-   the structured result payload was previously captured into 'raw' but hidden
-   from the AI model view (contentForAI).
-2. Support standard rich/content array parts in error results directly, or format
-   structured objects as formatted text blocks.
-3. Preserve approval feedback notes (__vcpApprovalFeedback) when attaching structured
-   error content for AI.
+## SSHManager 并发槽位租约化
+- 槽位计数改为原子租约 Set 派生，消灭 activeConnections 手工加减漂移与 TOCTOU 超卖
+- 跳板机前置解析 + 环路检测，避免跳板机/目标机互抢槽位自死锁
+- executeSSH 监听底层 close 快速失败，不再傻等 30s timeout
+- disconnectAll 拒绝全部排队等待者并销毁所有活跃 client，杜绝 Promise 悬挂
 
-**File**: `modules/vcpLoop/toolExecutor.js` (modified, +18/-0)
+## 修复 7 个并发/边界缺陷
+- _evictOldestConnection 同毫秒漏淘汰（oldestTime 由 Date.now() 改 Infinity，比较改 <=）
+- conn.on('close') 未归还跳板机 activeTunnels，导致跳板机被永久判忙无法回收
+- conn.on('error') 未校验 client 身份，旧连接迟到报错会覆写新连接状态
+- 非池化脏连接超时仅 end()，网络黑洞下租约永久占用（改 destroy() + 立即 releaseSlot）
+- _tryEvictForPendingWaiters 改为复用 LRU 淘汰，不再按 Map 插入顺序误踢热连接
+- 跳板机等待槽位/主机锁期间新增 pendingTunnels 判忙保护；重试前校验 isConnected 防死引用
+- releaseConnectionSlot 跳过已 settled 条目，settle 拒收时回收租约，避免泄漏与漏唤醒
+- 默认 maxConcurrentConnections 兜底值 5 -> 10，与 hosts.json 对齐
+
+## LinuxShellExecutor 探针防重入
+- inFlightTaskProbes 由 Set 改 Map<runId, Symbol>，finally 做 owner 校验，旧探针不得误删新锁
+- _stopTaskProbeLoop 不再强删在途标记（原实现会撬开正在飞的探针锁，stop+reschedule 即破防）
+- AbortSignal 全链路透传；脱钩包装脚本通道超时自愈（disconnectOnCommandTimeout: true）
+
+## 其他
+- Plugin/LinuxShellExecutor/ssh/SSHManager.js 618 行独立实现改为转发垫片，消除双实现屎山
+  （LinuxLogMonitor 顶层 require 该路径，不可删除，故保留垫片）
+
+## 测试与验证
+新增 tests/sshManagerQueueRobustness.test.js：UT-01~UT-11 + IT-09/IT-10 共 13 用例
+- Windo
+
+**File**: `Plugin/LinuxShellExecutor/LinuxShellExecutor.js` (modified, +55/-14)
 ```diff
-@@ -596,10 +596,28 @@ class ToolExecutor {
-       }
+@@ -1380,6 +1380,9 @@ class LinuxShellExecutor {
+         this.presetExecutor = new PresetExecutor();
+         // 后台任务静默探针定时器
+         this.taskProbeTimers = new Map();
++        // 在途探针集合：runId -> 探针令牌(Symbol)。
++        // 用 Map 而非 Set 是为了做 owner 校验：旧探针的 finally 不得误删新探针的锁。
++        this.inFlightTaskProbes = new Map();
+         
+         this.securityLevels = {
+             basic: ['blacklist'],
+@@ -1954,7 +1957,10 @@ class LinuxShellExecutor {
+                 timeout: syncWaitMs + 10000,
+                 signal: options.signal,
+                 bypassExecutionQueue: true,
+-                disconnectOnCommandTimeout: false,
++                // 正常长命令到 syncWaitMs 时 wrapper 会主动输出 __VCP_TIMEOUT__ 正常退出，
++                // 只有 SSH TCP 通道彻底僵死才会撞上 SSH_COMMAND_TIMEOUT；此时目标机 nohup
++                // 进程已脱钩，断开僵死通道既不杀后台任务，又能让后续请求立刻自愈重连。
++                disconnectOnCommandTimeout: true,
+                 usePool: options.usePool,
+                 terminalId: options.terminalId
+             });
+@@ -2141,6 +2147,7 @@ class LinuxShellExecutor {
+         try {
+             raw = await this._runRaw(task.hostId, probeCommand, {
+                 timeout: 15000,
++                signal: options.signal,
+                 bypassExecutionQueue: true,
+                 disconnectOnCommandTimeout: false
+             });
+@@ -2190,11 +2197,15 @@ class LinuxShellExecutor {
+         };
      }
  
-+    let contentForAI;
-+    const errorResult = parsedPayload?.result;
-+    if (errorResult && typeof errorResult === 'object') {
-+      const richContent = Array.isArray(errorResult) ? errorResult : (errorResult.data?.content || errorResult.content);
-+      if (Array.isArray(richContent) && richContent.length > 0) {
-+        contentForAI = richContent;
-+      } else {
-+        contentForAI = [{ type: 'text', text: JSON.stringify(errorResult, null, 2) }];
-+      }
-+      const feedbackNote = typeof parsedPayload?.__vcpApprovalFeedback === 'string'
-+        ? parsedPayload.__vcpApprovalFeedback.trim()
-+        : '';
-+      if (feedbackNote && !contentForAI.some(part => part?.type === 'text' && typeof part.text === 'string' && part.text.includes(feedbackNote))) {
-+        contentForAI = [{ type: 'text', text: `【用户审核留言：已允许工具 "${toolName}" 调用】\n${feedbackNote}` }, ...contentForAI];
-+      }
-+    }
-+
-     return {
-       success: false,
-       error: message,
-       content: [{ type: 'text', text: `[错误] ${displayText}` }],
-+      ...(contentForAI ? { contentForAI } : {}),
-       ...(parsedPayload ? { raw: parsedPayload } : {})
-     };
-   }
+-    _scheduleTaskProbeLoop(task) {
++    _scheduleTaskProbeLoop(task, options = {}) {
+         if (!task || !task.runId) return;
+         if (!this.taskProbeTimers) this.taskProbeTimers = new Map();
++        if (!this.inFlightTaskProbes) this.inFlightTaskProbes = new Set();
+         if (this.taskProbeTimers.has(task.runId)) return;
+ 
++        const intervalMs = Number(options.intervalMs) > 0
++            ? Number(options.intervalMs)
++            : TASK_PROBE_INTERVAL_MS;
+         const scheduledAt = Date.now();
+         const timer = setInterval(() => {
+             const current = taskStore.getTask(task.runId);
+@@ -2206,10 +2217,25 @@ class LinuxShellExecutor {
+                 this._stopTaskProbeLoop(task.runId);
+                 return;
+             }
+-            this._probeTask(current, { silent: true }).catch((error) => {
+-                logDebug(`[LinuxShellExecutor] 后台任务探针失败 ${task.runId}: ${error.message}`);
+-            });
+-        }, TASK_PROBE_INTERVAL_MS);
++            // 防重入：远端阻塞时单次探针可能比间隔更慢，禁止叠加并发探针抢 SSH 槽位
++            if (this.inFlightTaskProbes.has(task.runId)) {
++                logDebug(`[LinuxShellExecutor] 探针仍在途，跳过本轮: ${task.runId}`);
++                return;
++            }
++            // 令牌用于 owner 校验：只有持有当前令牌的探针才能在 finally 里解锁，
++            // 避免被 stop 后重新 schedule 前遗留的旧探针误删新探针的锁。
++            const probeToken = Symbol(task.runId);
++            this.inFlightTaskProbes.set(task.runId, probeToken);
++            this._probeTask(current, { silent: true })
++                .catch((error) => {
++                    logDebug(`[LinuxShellExecutor] 后台任务探针失败 ${task.runId}: ${error.message}`);
++                })
++                .finally(() => {
++                    if (this.inFlightTaskProbes.get(task.runId) === probeToken) {
++                        this.inFlightTaskProbes.delete(task.runId);
++                    }
++                });
++        }, intervalMs);
+ 
+         if (typeof timer.unref === 'function') {
+             timer.unref();
+@@ -2218,6 +2244,9 @@ class LinuxShellExecutor {
+     }
+ 
+     _stopTaskProbeLoop(runId) {
++        // 刻意不碰 inFlightTaskProbes：锁的生命周期归属于探针自身（由 .finally() owner 校验回收）。
++        // 若在此强删，正在飞的探针锁会被撬开，随后重新 schedule 会放行新探针，
++        // 导致同一 runId 两条探针并行抢 SSH 槽位。
+         if (!this.taskProbeTimers) return;
+         const timer = this.taskProbeTimers.get(runId);
+         if (timer) {
+@@ -2227,6 +2256,11 @@ class LinuxShellExecutor {
+     }
+ 
+     _stopAllTaskProbes() {
++        // shutdown 场景进程即将退出，强清在途标记是合理的；
++        // 由于 finally 带令牌比对，即便旧探针晚到也不会误删后续新锁。
++        if (this.inFlightTaskProbes) {
++            this.inFlightTaskProbes.clear();
++        }
+         if (!this.taskProbeTimers) return;
+         for (const timer of this.taskProbeTimers.values()) {
+             clearInterval(timer);
+@@ -2859,7 +2893,7 @@ async function handleExecuteCommand(executor, args = {}, options = {}) {
+     });
+ }
+ 
+-async function handleQueryTask(executor, args = {}) {
++async function handleQueryTask(executor, args = {}, options = {}) {
+     const requestedId = args.taskId || args.runId;
+     const task = taskStore.getTask(requestedId);
+     if (!task) {
+@@ -2880,7 +2914,10 @@ async function handleQueryTask(executor, args = {}) {
+ 
+     if (needsProbe) {
+         try {
+-            const probe = await executor._probeTask(task, { tailBytes: 1024 * 1024 });
++            const probe = await executor._probeTask(task, {
++                tailBytes: 1024 * 1024,
++                signal: options.signal
++            });
+             current = probe.task || task;
+             log = probe.log || log;
+         } catch (error) {
+@@ -2
 ```
 
-**File**: `tests/toolExecutorErrorResult.test.js` (added, +91/-0)
+**File**: `Plugin/LinuxShellExecutor/ssh/SSHManager.js` (modified, +20/-614)
 ```diff
-@@ -0,0 +1,91 @@
+@@ -1,618 +1,24 @@
+ /**
+- * SSHManager - SSH 连接管理器
+- * 
+- * 功能：
+- * - 多主机 SSH 连接管理
+- * - 支持密钥和密码认证
+- * - 连接池和会话复用
+- * - 跳板机（Jump Host）支持
+- * - 自动重连和心跳保活
+- * - 连接数量限制和重试机制
++ * SSHManager 兼容垫片（Deprecated Shim）
+  *
+- * @version 1.1.0
++ * 历史背景：本文件曾是一份独立的 v1.1.0 精简实现（618 行），
++ * 与 modules/SSHManager/SSHManager.js 长期并存，形成双实现屎山：
++ *   - 旧版：activeConnections 手工计数、无原子槽位租约、无执行队列、
++ *           无虚拟终端、无流式会话、无连接池持久化
++ *   - 新版：原子租约 + 跳板机环路检测 + 底层断连自愈 + 完整 disconnectAll
++ *
++ * 该旧实现存在 (6/5) 超卖、槽位泄漏、跳板机自死锁等并发缺陷，
++ * 已于 2026-11-28 完成租约化改造，统一收敛到 modules/SSHManager/SSHManager.js。
++ *
++ * 保留本文件的原因：以下调用方仍按旧路径 require，删除会导致加载期崩溃：
++ *   - Plugin/LinuxLogMonitor/core/MonitorManager.js:35（顶层 require）
++ *   - Plugin/LinuxLogMonitor/core/MonitorManager.js:330（降级分支 new SSHManager）
++ *   - modules/SSHManager/index.js:147（loadSSHManagerClass 的 fallback 路径）
++ *
++ * 因此本文件退化为纯转发垫片，不再持有任何实现。
++ * 新增代码请直接 require('../../../modules/SSHManager/SSHManager')。
++ *
++ * @deprecated 使用 modules/SSHManager/SSHManager.js
+  */
+ 
+-const { Client } = require('ssh2');
+-const fs = require('fs').promises;
+-const path = require('path');
+-const os = require('os');
+-const util = require('util');
+-const { createSanitizedUserCommandEnv } = require('../../../modules/sensitiveEnv');
+-
+-let loggerModule = null;
+-
+-function isServerLoggerActive() {
+-    try {
+-        loggerModule = loggerModule || require('../../../modules/logger');
+-        return Boolean(
+-            loggerModule.originalConsoleError &&
+-            console.error !== loggerModule.originalConsoleError
+-        );
+-    } catch (_) {
+-        return false;
+-    }
+-}
+-
+-function logInfo(...args) {
+-    if (isServerLoggerActive()) {
+-        console.info(...args);
+-        return;
+-    }
+-    process.stderr.write(`${util.format(...args)}\n`);
+-}
+-
+-class SSHManager {
+-    constructor(hostsConfig) {
+-        this.hosts = hostsConfig.hosts || {};
+-        this.defaultHost = hostsConfig.defaultHost || 'local';
+-        this.globalSettings = hostsConfig.globalSettings || {};
+-        
+-        // 连接池
+-        this.connectionPool = new Map();
+-        
+-        // 连接状态
+-        this.connectionStatus = new Map();
+-        
+-        // 调试日志收集器（用于返回给调用者）
+-        this.debugLogs = [];
+-        
+-        // 连接限制配置
+-        this.maxConcurrentConnections = this.globalSettings.maxConcurrentConnections || 5;
+-        this.connectionPoolSize = this.globalSettings.connectionPoolSize || 10;
+-        this.activeConnections = 0;
+-        
+-        // 重试配置
+-        this.retryAttempts = this.globalSettings.retryAttempts || 3;
+-        this.retryDelay = this.globalSettings.retryDelay || 1000;
+-        
+-        // 连接等待队列
+-        this.connectionQueue = [];
+-    }
+-    
+-    /**
+-     * 添加调试日志（同时输出到 stderr 和收集到数组）
+-     */
+-    _log(message) {
+-        const timestamp = new Date().toISOString();
+-        const logEntry = `[${timestamp}] ${message}`;
+-        logInfo(logEntry);  // stdio 插件模式仍写 stderr，避免污染 stdout 响应
+-        this.debugLogs.push(logEntry);  // 收集到数组
+-    }
+-    
+-    /**
+-     * 获取并清空调试日志
+-     */
+-    getAndClearDebugLogs() {
+-        const logs = [...this.debugLogs];
+-        this.debugLogs = [];
+-        return logs;
+-    }
+-    
+-    /**
+-     * 获取主机配置
+-     */
+-    getHostConfig(hostId) {
+-        const config = this.hosts[hostId];
+-        if (!config) {
+-            throw new Error(`主机 "${hostId}" 不存在`);
+-        }
+-        if (!config.enabled) {
+-            throw new Error(`主机 "${hostId}" 未启用`);
+-        }
+-        return config;
+-    }
+-    
+-    /**
+-     * 列出所有可用主机
+-     */
+-    listHosts() {
+-        const result = [];
+-        for (const [id, config] of Object.entries(this.hosts)) {
+-            result.push({
+-                id,
+-                name: config.name,
+-                description: config.description,
+-                type: config.type,
+-                enabled: config.enabled,
+-                host: config.host || 'localhost',
+-                securityLevel: config.securityLevel,
+-                tags: config.tags || []
+-            });
+-        }
+-        return result;
+-    }
+-    
+-    /**
+-     * 解析私钥路径（支持 ~ 展开和相对路径）
+-     */
+-    async resolveKeyPath(keyPath) {
+-        if (!keyPath) return null;
+-        
+-        let resolvedPath = keyPath;
+-        
+-        // 展开 ~ 为用户主目录
+-        if (keyPath.startsWith('~')) {
+-            resolvedPath = path.join(os.homedir(), keyPath.slice(1));
+-        }
+-        // 相对路径：相对于插件目录
+-        else if (keyPath.startsWith('./') || keyPath.startsWith('../') || !path.isAbsolute(keyPath)) {
+-            resolvedPath = path.join(__dirname, '..', keyPath);
+-        }
+-        
+-        // 规范化路径
+-        resolvedPath = path.normalize(resolvedPath);
+-        
+-        this._log(`解析私钥路径: ${keyPath} -> ${resolvedPath}`);
+-        
+-        try {
+-            const keyContent = await fs.readFile(resolvedPath, 'utf8');
+-            this._log(`私钥文件读取成功，长度: ${keyContent.length} 字符`);
+-            return keyContent;
+-        } catch (error) {
+-            
+```
+
+**File**: `modules/SSHManager/SSHManager.js` (modified, +517/-179)
+```diff
+@@ -129,10 +129,14 @@ class SSHManager {
+         // 调试日志收集器（用于返回给调用者）
+         this.debugLogs = this.debugLogs || [];
+         
+-        // 连接限制配置
+-        this.maxConcurrentConnections = this.globalSettings.maxConcurrentConnections || 5;
+-        this.activeConnections = 0;
+-        
++        // 连接限制配置：槽位改为原子租约 Set，activeConnections 由 getter 派生，杜绝计数漂移
++        // 兜底默认值与 hosts.json 对齐为 10；若服务端 hosts.json 缺 globalSettings，
++        // 退回 5 会让线上并发上限静默腰斩。
++        this.maxConcurrentConnections = this.globalSettings.maxConcurrentConnections || 10;
++        this.slotWaitTimeout = this.globalSettings.slotWaitTimeout || 30000;
++        this._activeSlotLeases = new Set();
++        this._activeClients = new Set();
++
+         // 重试配置
+         this.retryAttempts = this.globalSettings.retryAttempts || 3;
+         this.retryDelay = this.globalSettings.retryDelay || 1000;
+@@ -158,6 +162,15 @@ class SSHManager {
+             this._warmupConnections();
+         }
+     }
++
++    // 活跃连接数由租约集合派生，永远与真实持有的租约强一致，不会漂移
++    get activeConnections() {
++        return this._activeSlotLeases.size;
++    }
++
++    _createClient() {
++        return new Client();
++    }
+     
+     /**
+      * 添加调试日志（主进程按 info 分层，stdio 插件子进程仍写 stderr 以保护 stdout 响应）
+@@ -413,8 +426,15 @@ class SSHManager {
+     _startIdleCleanupTimer() {
+         if (this._idleCleanupTimer) return;
+         this._idleCleanupTimer = setInterval(() => {
+-            this._cleanupIdleConnections();
++            try {
++                this._cleanupIdleConnections();
++            } catch (error) {
++                this._warn(`空闲连接回收异常: ${error.message}`);
++            }
+         }, this.idleCheckInterval);
++        if (typeof this._idleCleanupTimer.unref === 'function') {
++            this._idleCleanupTimer.unref();
++        }
+         this._log(`空闲连接回收定时器已启动 (间隔: ${this.idleCheckInterval}ms, 超时: ${this.idleTimeout}ms)`);
+     }
+ 
+@@ -424,8 +444,13 @@ class SSHManager {
+     _startHealthCheckTimer() {
+         if (this._healthCheckTimer) return;
+         this._healthCheckTimer = setInterval(() => {
+-            this._performHealthCheck();
++            this._performHealthCheck().catch((error) => {
++                this._warn(`健康检查异常: ${error.message}`);
++            });
+         }, this.healthCheckInterval);
++        if (typeof this._healthCheckTimer.unref === 'function') {
++            this._healthCheckTimer.unref();
++        }
+         this._log(`健康检查定时器已启动 (间隔: ${this.healthCheckInterval}ms)`);
+     }
+ 
+@@ -464,16 +489,45 @@ class SSHManager {
+             (connection.activeOperations || 0) - 1
+         );
+         this._touchConnection(connection);
++        // 空闲自动唤醒：如果已有请求在排队等槽位，且当前无法直接腾出槽位，
++        // 主动尝试淘汰一条空闲连接，避免干等到 idleTimeout (默认 5 分钟)
++        if (
++            !this._isConnectionBusy(connection)
++            && this.connectionQueue.length > 0
++            && !this.canCreateConnection()
++        ) {
++            this._tryEvictForPendingWaiters();
++        }
+     }
+ 
+     _isConnectionBusy(connection) {
+         if (!connection) return false;
+         return (
+             (connection.activeOperations || 0) > 0 ||
+-            (connection.activeStreamSessions || 0) > 0
++            (connection.activeStreamSessions || 0) > 0 ||
++            // activeTunnels：已建立的隧道；pendingTunnels：已预留但隧道尚未建好。
++            // 后者覆盖「拿到跳板机连接 → 等待目标槽位/主机锁」这段空窗，
++            // 否则其他并发主机触发淘汰时会把正在被依赖的跳板机踢掉。
++            (connection.activeTunnels || 0) > 0 ||
++            (connection.pendingTunnels || 0) > 0
+         );
+     }
+ 
++    /**
++     * 为排队中的槽位等待者尝试淘汰一条最旧的空闲连接（跳过等待者声明的 excludeHostIds）。
++     */
++    _tryEvictForPendingWaiters() {
++        const nextWaiter = this.connectionQueue[0];
++        const excludeHostIds = (nextWaiter && nextWaiter.excludeHostIds) || [];
++        // 复用 LRU 淘汰逻辑：按 lastUsedAt 最旧优先。
++        // 原先直接取 Map 首条（插入顺序），可能把刚用过的热连接先踢掉。
++        const evicted = this._evictOldestConnection({ excludeHostIds });
++        if (evicted) {
++            this._log('空闲淘汰为排队请求腾出槽位');
++        }
++        return evicted;
++    }
++
+     /**
+      * 回收超过 idleTimeout 未使用的空闲连接
+      */
+@@ -491,7 +545,9 @@ class SSHManager {
+         }
+         for (const hostId of toRemove) {
+             this._log(`空闲连接回收: ${hostId} (超过 ${this.idleTimeout}ms 未使用)`);
+-            this.disconnect(hostId);
++            this.disconnect(hostId).catch((error) => {
++                this._warn(`空闲连接回收失败: ${hostId} - ${error.message}`);
++            });
+         }
+         // 连接池状态不再持久化到文件，仅在内存中维护
+     }
+@@ -518,14 +574,14 @@ class SSHManager {
+                     };
+                     const timeout = setTimeout(() => {
+                         this._warn(`健康检查超时: ${hostId}`);
+-                        this.disconnect(hostId);
++                        this.disconnect(hostId).catch(() => {});
+                         settle();
+                     }, 5000);
+                     try {
+                         connection.client.exec('echo keepalive', (err, stream) => {
+                             if (err) {
+          
+```
+
+**File**: `tests/sshManagerQueueRobustness.test.js` (added, +750/-0)
+```diff
+@@ -0,0 +1,750 @@
 +'use strict';
++
++/**
++ * SSHManager 并发槽位租约化 · 鲁棒性测试套件
++ *
++ * 目标：零外部 VPS 依赖、100% 确定性复现并验证以下不变量
++ *   1. 永不超卖：任意时刻 activeConnections <= maxConcurrentConnections
++ *   2. 零槽位泄漏：结束后 activeConnections === 0 && connectionPool.size === 0 && connectionQueue.length === 0
++ *   3. 无孤儿连接：池化模式下同一 hostId 最多 1 条活跃底层 Client
++ *   4. 队列不死锁：超时/断连/抛错后，同主机后续排队命令毫秒级恢复
++ *
++ * 运行：node --test tests/sshManagerQueueRobustness.test.js
++ */
 +
 +const test = require('node:test');
 +const assert = require('node:assert/strict');
-+const ToolExecutor = require('../modules/vcpLoop/toolExecutor');
++const { EventEmitter } = require('node:events');
++const SSHManager = require('../modules/SSHManager/SSHManager');
 +
-+function makeExecutor() {
-+  const stub = Object.create(ToolExecutor.prototype);
-+  stub.webSocketServer = { broadcast: () => {} };
-+  stub.debugMode = false;
-+  return stub;
-+}
++const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 +
-+test('toolExecutor._createErrorResult: plain string errors retain content and omit contentForAI', () => {
-+  const executor = makeExecutor();
-+  const res = executor._createErrorResult('DemoTool', 'Network request timeout');
-+  assert.equal(res.success, false);
-+  assert.equal(res.error, 'Network request timeout');
-+  assert.deepEqual(res.content, [{ type: 'text', text: '[错误] Network request timeout' }]);
-+  assert.equal(res.contentForAI, undefined);
-+  assert.equal(res.raw, undefined);
-+});
-+
-+test('toolExecutor._createErrorResult: approval rejection retains readable content and omits contentForAI when result is absent', () => {
-+  const executor = makeExecutor();
-+  const payload = JSON.stringify({
-+    plugin_error: 'Execution rejected by admin.',
-+    user_feedback: 'Unsafe command',
-+    error_type: 'approval_rejected'
-+  });
-+  const res = executor._createErrorResult('DemoTool', '执行错误: ' + payload);
-+  assert.equal(res.success, false);
-+  assert.match(res.content[0].text, /Execution rejected by admin/);
-+  assert.match(res.content[0].text, /用户反馈: Unsafe command/);
-+  assert.equal(res.contentForAI, undefined);
-+  assert.equal(res.raw.error_type, 'approval_rejected');
-+});
-+
-+test('toolExecutor._createErrorResult: structured error result object is exposed to contentForAI', () => {
-+  const executor = makeExecutor();
-+  const businessErrorResult = {
-+    exitCode: 7,
-+    stderr: 'command not found',
-+    retryable: false,
-+    diagnostics: { host: 'node-1' }
-+  };
-+  const payload = JSON.stringify({
-+    plugin_error: 'Process terminated with non-zero exit code.',
-+    result: businessErrorResult
-+  });
-+  const res = executor._createErrorResult('DemoTool', '执行错误: ' + payload);
-+  assert.equal(res.success, false);
-+  assert.match(res.content[0].text, /Process terminated with non-zero exit code/);
-+  assert.ok(Array.isArray(res.contentForAI));
-+  assert.equal(res.contentForAI.length, 1);
-+  assert.equal(res.contentForAI[0].type, 'text');
-+  const parsedForAI = JSON.parse(res.contentForAI[0].text);
-+  assert.deepEqual(parsedForAI, businessErrorResult);
-+  assert.deepEqual(res.raw.result, businessErrorResult);
-+});
-+
-+test('toolExecutor._createErrorResult: standard content array in result is passed verbatim to contentForAI', () => {
-+  const executor = makeExecutor();
-+  const errorParts = [
-+    { type: 'text', text: '[header]\n{"tool": "Run", "status": "error", "exitCode": 1}' },
-+    { type: 'text', text: '[output]\nSyntaxError: Unexpected token' }
-+  ];
-+  const payload = JSON.stringify({
-+    plugin_error: 'Task execution failed.',
-+    result: { content: errorParts }
-+  });
-+  const res = executor._createErrorResult('DemoTool', '执行错误: ' + payload);
-+  assert.equal(res.success, false);
-+  assert.deepEqual(res.contentForAI, errorParts);
-+});
-+
-+test('toolExecutor._createErrorResult: approval feedback note is preserved when structured result exists', () => {
-+  const executor = makeExecutor();
-+  const businessErrorResult = { status: 'failed', code: 'PERMISSION_DENIED' };
-+  const payload = JSON.stringify({
-+    plugin_error: 'Operation not permitted.',
-+    __vcpApprovalFeedback: '请检查只读目录',
-+    result: businessErrorResult
-+  });
-+  const res = executor._createErrorResult('DemoTool', '执行错误: ' + payload);
-+  assert.equal(res.success, false);
-+  assert.match(res.content[0].text, /请检查只读目录/);
-+  assert.ok(res.contentForAI.length >= 2);
-+  assert.match(res.contentForAI[0].text, /请检查只读目录/);
-+  assert.deepEqual(JSON.parse(res.contentForAI[1].text), businessErrorResult);
-+});
-\ No newline at end of file
-```
-
----
-
-### Incident Patch 2: `d333a636` (2026-11-28)
-**Commit Message**: fix(plugins): add USE_PUBLIC_URL support to 16 built-in plugins
-
-Add USE_PUBLIC_URL (default: false) and VarHttpsUrl support to all 16 built-in plugins that previously hardcoded ${VAR_HTTP_URL}:${SERVER_PORT}/pw=..., matching the existing convention in ZImageTurboGen, AgnesGen, AgnesVideoGen, and GPTImageGen (#647).
-
-- Default behavior (USE_PUBLIC_URL=false / unset) remains 100% backward compatible, preserving VarHttpUrl:PORT.
-- When USE_PUBLIC_URL=true (or 1), returns VarHttpsUrl (falling back to VarHttpUrl) without appending :PORT and strips trailing slashes to avoid //pw= URLs.
-- Covers BilibiliFetch, UrlFetch, DailyNote, DMXDoubaoGen, DoubaoGen, FluxGen, GeminiImageGen (.js/.mjs), MagiAgent, MediaRenderer, QwenImageGen, TarotDivination, ToolCallRecordQuery, VCPForum, ComfyUIGen, FileListGenerator, and ZImageGen2.
-- Declares USE_PUBLIC_URL in each plugin manifest configSchema, existing config.env.example templates, and root config.env.example (default false).
-- Adds regression tests in tests/pluginPublicUrl.test.js.
-
-**File**: `Plugin/BilibiliFetch/BilibiliFetch.py` (modified, +10/-3)
-```diff
-@@ -776,14 +776,20 @@ def sanitize_filename(name: str, max_length: int = 80) -> str:
- def get_accessible_url(local_path: str) -> str:
-     """Constructs an accessible URL for the image server."""
-     var_http_url = get_config_priority('VarHttpUrl', ['VAR_HTTP_URL', 'VarHttpUrl'], 'http://localhost')
-+    var_https_url = get_config_priority('VarHttpsUrl', ['VAR_HTTPS_URL', 'VarHttpsUrl'], '')
-+    use_public_url = str(get_config_priority('USE_PUBLIC_URL', ['USE_PUBLIC_URL'], 'false')).strip().lower() in ('true', '1')
-     server_port = get_config_priority('PORT', ['SERVER_PORT', 'PORT'], '6005')
-     image_key = get_config_priority('Image_Key', ['IMAGESERVER_IMAGE_KEY', 'Image_Key'])
-     project_base_path = get_config_priority('PROJECT_BASE_PATH', ['PROJECT_BASE_PATH'])
-     if not project_base_path:
-         script_dir = os.path.dirname(os.path.abspath(__file__))
-         project_base_path = os.path.abspath(os.path.join(script_dir, '..', '..'))
--    
--    if all([var_http_url, server_port, image_key, project_base_path]):
-+
-+    public_base = str(var_https_url or var_http_url or '').strip().rstrip('/')
-+    base_url = str(var_http_url or '').strip().rstrip('/')
-+    has_base_config = bool(public_base) if use_public_url else bool(base_url and server_port)
-+
-+    if has_base_config and image_key and project_base_path:
-         # Calculate relative path from PROJECT_BASE_PATH/image/
-         try:
-             norm_local = os.path.abspath(os.path.normpath(local_path))
-@@ -797,8 +803,9 @@ def get_accessible_url(local_path: str) -> str:
-             # URL 路径必须按 UTF-8 百分号编码；仅保留目录分隔符。
-             encoded_rel_path = urllib.parse.quote(rel_path, safe='/')
-             encoded_image_key = urllib.parse.quote(str(image_key), safe='')
--            base_url = str(var_http_url).rstrip('/')
- 
-+            if use_public_url:
-+                return f"{public_base}/pw={encoded_image_key}/images/{encoded_rel_path}"
-             return f"{base_url}:{server_port}/pw={encoded_image_key}/images/{encoded_rel_path}"
-         except Exception as e:
-             logging.error(f"Error calculating relative path for URL: {e}")
-```
-
-**File**: `Plugin/BilibiliFetch/plugin-manifest.json` (modified, +2/-1)
-```diff
-@@ -15,7 +15,8 @@
-     "timeout": 60000
-   },
-   "configSchema": {
--    "BILIBILI_COOKIE": "string"
-+    "BILIBILI_COOKIE": "string",
-+    "USE_PUBLIC_URL": "string(可选)，是否使用公网地址返回图片/文件URL，true 使用 VarHttpsUrl（不带端口，适用于反代），false 使用 VarHttpUrl:端口（局域网），默认 false"
-   },
-   "capabilities": {
-     "invocationCommands": [
-```
-
-**File**: `Plugin/ComfyUIGen/ComfyUIGen.js` (modified, +15/-4)
-```diff
-@@ -60,6 +60,10 @@ async function loadConfiguration() {
-     config.SERVER_PORT = process.env.SERVER_PORT;
-     config.IMAGESERVER_IMAGE_KEY = process.env.IMAGESERVER_IMAGE_KEY;
-     config.VAR_HTTP_URL = process.env.VarHttpUrl;
-+    config.VAR_HTTPS_URL = process.env.VarHttpsUrl || '';
-+    config.USE_PUBLIC_URL = ['true', '1'].includes(
-+        String(process.env.USE_PUBLIC_URL ?? config.userSettings?.usePublicUrl ?? 'false').trim().toLowerCase()
-+    );
-     
-     return config;
- }
-@@ -608,7 +612,10 @@ async function saveImagesToLocal(images, config) {
-         
-         // 构建访问URL
-         const relativeServerPathForUrl = path.join('comfyuigen', generatedFileName).replace(/\\/g, '/');
--        const accessibleImageUrl = `${config.VAR_HTTP_URL}:${config.SERVER_PORT}/pw=${config.IMAGESERVER_IMAGE_KEY}/images/${relativeServerPathForUrl}`;
-+        const serverBaseUrl = config.USE_PUBLIC_URL
-+            ? String(config.VAR_HTTPS_URL || config.VAR_HTTP_URL || '').trim().replace(/\/+$/, '')
-+            : `${String(config.VAR_HTTP_URL || '').trim().replace(/\/+$/, '')}:${config.SERVER_PORT}`;
-+        const accessibleImageUrl = `${serverBaseUrl}/pw=${config.IMAGESERVER_IMAGE_KEY}/images/${relativeServerPathForUrl}`;
-         
-         savedImages.push({
-             filename: generatedFileName,
-@@ -644,11 +651,15 @@ async function generateImageAndSave(args) {
-     if (!config.PROJECT_BASE_PATH) {
-         throw new Error("ComfyUI Plugin Error: PROJECT_BASE_PATH environment variable is required.");
-     }
--    if (!config.SERVER_PORT || !config.IMAGESERVER_IMAGE_KEY || !config.VAR_HTTP_URL) {
-+    const hasServerBase = config.USE_PUBLIC_URL
-+        ? Boolean(String(config.VAR_HTTPS_URL || config.VAR_HTTP_URL || '').trim())
-+        : Boolean(config.SERVER_PORT && config.VAR_HTTP_URL);
-+    if (!config.IMAGESERVER_IMAGE_KEY || !hasServerBase) {
-         const missing = [];
--        if (!config.SERVER_PORT) missing.push('SERVER_PORT');
-+        if (!config.USE_PUBLIC_URL && !config.SERVER_PORT) missing.push('SERVER_PORT');
-         if (!config.IMAGESERVER_IMAGE_KEY) missing.push('IMAGESERVER_IMAGE_KEY');
--        if (!config.VAR_HTTP_URL) missing.push('VAR_HTTP_URL');
-+        if (config.USE_PUBLIC_URL && !String(config.VAR_HTTPS_URL || config.VAR_HTTP_URL || '').trim()) missing.push('VarHttpsUrl/VarHttpUrl');
-+        if (!config.USE_PUBLIC_URL && !config.VAR_HTTP_URL) missing.push('VAR_HTTP_URL');
-         throw new Error(`ComfyUI Plugin Error: Missing environment variables: ${missing.join(', ')}. Available env vars: ${Object.keys(process.env).filter(k => k.includes('HTTP') || k.includes('PORT') || k.includes('IMAGE')).join(', ')}`);
-     }
- 
-```
-
-**File**: `Plugin/ComfyUIGen/config.env.example` (modified, +4/-1)
-```diff
-@@ -32,4 +32,7 @@
- # - 工作流模板选择
- # - 生成参数（尺寸、采样器等）
- # - 负面提示词设置
--# ==========================================
-\ No newline at end of file
-+# ==========================================
-+
-+# 可选 - 是否使用公网地址返回图片/文件 URL（true=VarHttpsUrl 不带端口，false=VarHttpUrl:端口，默认 false）
-+USE_PUBLIC_URL=false
-```
-
-**File**: `Plugin/ComfyUIGen/plugin-manifest.json.block` (modified, +5/-0)
-```diff
-@@ -34,6 +34,11 @@
-       "type": "number",
-       "description": "ComfyUI 处于活跃排队或生图推进时的最大兜底等待分钟数（默认30分钟，长视频工作流可调至60-120，设为0则只要进程活跃永不超时）",
-       "default": 30
-+    },
-+    "USE_PUBLIC_URL": {
-+      "type": "string",
-+      "description": "（可选）是否使用公网地址返回图片/文件 URL：true=使用 VarHttpsUrl（不带端口，适用于反代），false=使用 VarHttpUrl:端口（局域网），默认 false",
-+      "default": "false"
-     }
-   },
-   "capabilities": {
-```
-
-**File**: `Plugin/DMXDoubaoGen/DoubaoGen.js` (modified, +23/-8)
-```diff
-@@ -14,7 +14,16 @@ const PROJECT_BASE_PATH = process.env.PROJECT_BASE_PATH;
- const SERVER_PORT = process.env.SERVER_PORT;
- const IMAGESERVER_IMAGE_KEY = process.env.IMAGESERVER_IMAGE_KEY; // Key for our own image server
- const VAR_HTTP_URL = process.env.VarHttpUrl; // Read VarHttpUrl from env
--const VAR_HTTPS_URL = process.env.VarHttpsUrl; // Read VarHttps Url from env
-+const VAR_HTTPS_URL = process.env.VarHttpsUrl || ''; // Read VarHttpsUrl from env
-+const USE_PUBLIC_URL = ['true', '1'].includes(String(process.env.USE_PUBLIC_URL || 'false').trim().toLowerCase());
-+
-+function buildServerBaseUrl() {
-+    if (USE_PUBLIC_URL) {
-+        return String(VAR_HTTPS_URL || VAR_HTTP_URL || '').trim().replace(/\/+$/, '');
++/**
++ * 可控 Fake SSH2 Client：
++ * 精确模拟慢握手、握手失败、晚到 ready、命令执行、底层断连、跳板机 forwardOut。
++ */
++class FakeSSHClient extends EventEmitter {
++    constructor(behavior = {}) {
++        super();
++        this.behavior = behavior;
++        this.ended = false;
++        this.destroyed = false;
++        this.connectCalls = 0;
++        this.execCalls = [];
++        this.forwardCalls = 0;
++        this._connectConfig = null;
 +    }
-+    const localBase = String(VAR_HTTP_URL || '').trim().replace(/\/+$/, '');
-+    return localBase && SERVER_PORT ? `${localBase}:${SERVER_PORT}` : '';
-+}
- 
- // API specific configurations for DMXAPI
- const DMX_API_CONFIG = {
-@@ -312,14 +321,20 @@ async function generateImageAndSave(args) {
-     if (!PROJECT_BASE_PATH) {
-         throw new Error("DoubaoGen Plugin Error: PROJECT_BASE_PATH environment variable is required for saving images.");
-     }
--    if (!SERVER_PORT) {
--        throw new Error("DoubaoGen Plugin Error: SERVER_PORT environment variable is required for constructing image URL.");
--    }
-     if (!IMAGESERVER_IMAGE_KEY) {
-         throw new Error("DoubaoGen Plugin Error: IMAGESERVER_IMAGE_KEY environment variable is required for constructing image URL.");
-     }
--    if (!VAR_HTTP_URL) {
--        throw new Error("DoubaoGen Plugin Error: VarHttpUrl environment variable is required for constructing image URL.");
-+    if (USE_PUBLIC_URL) {
-+        if (!String(VAR_HTTPS_URL || VAR_HTTP_URL || '').trim()) {
-+            throw new Error("DoubaoGen Plugin Error: VarHttpsUrl or VarHttpUrl environment variable is required when USE_PUBLIC_URL=true.");
++
++    connect(cfg) {
++        this.connectCalls++;
++        this._connectConfig = cfg;
++        const {
++            handshakeDelayMs = 15,
++            failHandshakeError = null,
++            neverReady = false,
++            lateReadyAfterMs = null,
++            onConnect = null
++        } = this.behavior;
++
++        if (onConnect) {
++            onConnect(this, cfg);
 +        }
-+    } else {
-+        if (!SERVER_PORT) {
-+            throw new Error("DoubaoGen Plugin Error: SERVER_PORT environment variable is required for constructing image URL.");
++
++        if (failHandshakeError) {
++            setTimeout(() => {
++                this.emit('error', new Error(failHandshakeError));
++                this.emit('close');
++            }, handshakeDelayMs);
++            return;
 +        }
-+        if (!VAR_HTTP_URL) {
-+            throw new Error("DoubaoGen Plugin Error: VarHttpUrl environment variable is required for constructing image URL.");
++
++        if (neverReady) {
++            if (lateReadyAfterMs !== null) {
++                setTimeout(() => {
++                    this.emit('ready');
++                }, lateReadyAfterMs);
++            }
++            return;
 +        }
-     }
- 
-     args = normalizeDoubaoArgs(args);
-@@ -493,8 +508,8 @@ async function generateImageAndSave(args) {
-     // console.error(`[DoubaoGen Plugin] Image saved to: ${localImageServerPath}`);
- 
-     const relativeServerPathForUrl = path.join('doubaogen', generatedFileName).replace(/\\\\/g, '/');
--    const accessibleImageUrl = `${VAR_HTTP_URL}:${SERVER_PORT}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativeServerPathForUrl}`;
--    // const accessibleImageUrl = `${VAR_HTTPS_URL}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativeServerPathForUrl}`;
-+    const serverBaseUrl = buildServerBaseUrl();
-+    const accessibleImageUrl = `${serverBaseUrl}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativeServerPathForUrl}`;
- 
-     const altText = args.prompt ? args.prompt.substring(0, 80) + (args.prompt.length > 80 ? "..." : "") : (generatedFileName || "生成的图片");
-     const imageHtml = `<img src="${accessibleImageUrl}" alt="${altText}" width="300">`;
-```
-
-**File**: `Plugin/DMXDoubaoGen/config.env.example` (modified, +4/-1)
-```diff
-@@ -1,3 +1,6 @@
- # .env
- 
--VOLCENGINE_API_KEY=your dmx key
-\ No newline at end of file
-+VOLCENGINE_API_KEY=your dmx key
 +
-+# 可选 - 是否使用公网地址返回图片/文件 URL（true=VarHttpsUrl 不带端口，false=VarHttpUrl:端口，默认 false）
-+USE_PUBLIC_URL=false
-```
-
-**File**: `Plugin/DMXDoubaoGen/plugin-manifest.json` (modified, +2/-1)
-```diff
-@@ -14,7 +14,8 @@
-     "protocol": "stdio"
-   },
-   "configSchema": {
--    "VOLCENGINE_API_KEY": "string"
-+    "VOLCENGINE_API_KEY": "string",
-+    "USE_PUBLIC_URL": "string(可选)，是否使用公网地址返回图片/文件URL，true 使用 VarHttpsUrl（不带端口，适用于反代），false 使用 VarHttpUrl:端口（局域网），默认 false"
-   },
-   "capabilities": {
-     "invocationCommands": [
-```
-
----
-
-### Incident Patch 3: `1ee3f4cb` (2026-11-28)
-**Commit Message**: Merge pull request #674 from infinite-vector/fix/legacy-plugins-public-url-normalization
-
-fix(plugins): 统一补齐 5 个内置插件的 USE_PUBLIC_URL 斜杠规整化与回退逻辑并完善跨平台单测
-
-**File**: `Plugin/AgnesGen/AgnesGen.mjs` (modified, +13/-7)
-```diff
-@@ -12,8 +12,16 @@ const PROJECT_BASE_PATH = process.env.PROJECT_BASE_PATH;
- const SERVER_PORT = process.env.SERVER_PORT;
- const IMAGESERVER_IMAGE_KEY = process.env.IMAGESERVER_IMAGE_KEY;
- const VAR_HTTP_URL = process.env.VarHttpUrl;
--const VAR_HTTPS_URL = process.env.VarHttpsUrl;
--const USE_PUBLIC_URL = process.env.USE_PUBLIC_URL === 'true' || process.env.USE_PUBLIC_URL === '1';
-+const VAR_HTTPS_URL = process.env.VarHttpsUrl || '';
-+const USE_PUBLIC_URL = ['true', '1'].includes(String(process.env.USE_PUBLIC_URL || 'false').trim().toLowerCase());
-+
-+function buildServerBaseUrl() {
-+    if (USE_PUBLIC_URL) {
-+        return String(VAR_HTTPS_URL || VAR_HTTP_URL || '').trim().replace(/\/+$/, '');
++        setTimeout(() => {
++            if (!this.destroyed && !this.ended) {
++                this.emit('ready');
++            }
++        }, handshakeDelayMs);
 +    }
-+    const localBase = String(VAR_HTTP_URL || '').trim().replace(/\/+$/, '');
-+    return localBase && SERVER_PORT ? `${localBase}:${SERVER_PORT}` : '';
-+}
- const HTTP_PROXY = process.env.HTTP_PROXY || process.env.http_proxy || process.env.HTTPS_PROXY || process.env.https_proxy;
- 
- const API_ENDPOINT = process.env.AGNES_API_ENDPOINT || 'https://apihub.agnes-ai.com/v1/images/generations';
-@@ -287,9 +295,7 @@ async function imageResultToBuffer(imageData) {
- 
- function buildAccessibleImageUrl(fileName) {
-     const relativePathForUrl = path.join('agnesgen', fileName).replace(/\\/g, '/');
--    return USE_PUBLIC_URL && VAR_HTTPS_URL
--        ? `${VAR_HTTPS_URL}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`
--        : `${VAR_HTTP_URL}:${SERVER_PORT}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`;
-+    return `${buildServerBaseUrl()}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`;
- }
- 
- // --- Core Request ---
-@@ -300,8 +306,8 @@ async function processApiRequest(rawArgs) {
-     if (!API_KEY) {
-         throw new Error("AgnesGen Plugin Error: AGNES_API_KEY environment variable is required.");
-     }
--    if (!PROJECT_BASE_PATH || !SERVER_PORT || !IMAGESERVER_IMAGE_KEY || !VAR_HTTP_URL) {
--        throw new Error("AgnesGen Plugin Error: Missing one or more required environment variables (PROJECT_BASE_PATH, SERVER_PORT, IMAGESERVER_IMAGE_KEY, VarHttpUrl).");
-+    if (!PROJECT_BASE_PATH || !IMAGESERVER_IMAGE_KEY || !buildServerBaseUrl()) {
-+        throw new Error("AgnesGen Plugin Error: Missing one or more required environment variables (PROJECT_BASE_PATH, SERVER_PORT, IMAGESERVER_IMAGE_KEY, VarHttpUrl/VarHttpsUrl).");
-     }
-     if (!isValidArgs(args)) {
-         throw new Error(`AgnesGen Plugin Error: Invalid arguments provided: ${JSON.stringify(rawArgs)}.`);
-```
-
-**File**: `Plugin/AgnesVideoGen/AgnesVideoGen.mjs` (modified, +5/-4)
-```diff
-@@ -50,7 +50,7 @@ const IMAGESERVER_FILE_KEY = process.env.IMAGESERVER_FILE_KEY || '';
- const VAR_HTTP_URL         = process.env.VarHttpUrl           || 'http://localhost';
- const VAR_HTTPS_URL        = process.env.VarHttpsUrl          || '';
- // 决定返回的链接用"对外地址"还是"内网地址"，统一在主 config.env 里设置。
--const USE_PUBLIC_URL = process.env.USE_PUBLIC_URL === 'true';
-+const USE_PUBLIC_URL = ['true', '1'].includes(String(process.env.USE_PUBLIC_URL || 'false').trim().toLowerCase());
- 
- // ============================================================
- // 工具函数
-@@ -71,9 +71,10 @@ function outputAndExit(result) {
-  * @param {string} relPath 形如 "agnesvideogen/xxx.mp4"
-  */
- function buildFilesUrl(relPath) {
--    return (USE_PUBLIC_URL && VAR_HTTPS_URL)
--        ? `${VAR_HTTPS_URL}/pw=${IMAGESERVER_FILE_KEY}/files/${relPath}`
--        : `${VAR_HTTP_URL}:${SERVER_PORT}/pw=${IMAGESERVER_FILE_KEY}/files/${relPath}`;
-+    const base = USE_PUBLIC_URL
-+        ? String(VAR_HTTPS_URL || VAR_HTTP_URL || '').trim().replace(/\/+$/, '')
-+        : `${String(VAR_HTTP_URL || '').trim().replace(/\/+$/, '')}:${SERVER_PORT}`;
-+    return `${base}/pw=${IMAGESERVER_FILE_KEY}/files/${relPath}`;
- }
- 
- /**
-```
-
-**File**: `Plugin/GPTImageGen/GPTImageGen.js` (modified, +11/-5)
-```diff
-@@ -61,8 +61,16 @@ const SERVER_PORT = process.env.SERVER_PORT || '5000';
- const IMAGESERVER_IMAGE_KEY = process.env.IMAGESERVER_IMAGE_KEY || '';
- const VAR_HTTP_URL = process.env.VarHttpUrl || 'http://localhost';
- // 与 ZImageTurboGen / AgnesGen 一致：USE_PUBLIC_URL=true 时返回 VarHttpsUrl 公网地址（不带端口）
--const USE_PUBLIC_URL = process.env.USE_PUBLIC_URL === 'true' || process.env.USE_PUBLIC_URL === '1';
--const VAR_HTTPS_URL = process.env.VarHttpsUrl || VAR_HTTP_URL;
-+const USE_PUBLIC_URL = ['true', '1'].includes(String(process.env.USE_PUBLIC_URL || 'false').trim().toLowerCase());
-+const VAR_HTTPS_URL = process.env.VarHttpsUrl || '';
 +
-+function buildServerBaseUrl() {
-+    if (USE_PUBLIC_URL) {
-+        return String(VAR_HTTPS_URL || VAR_HTTP_URL || '').trim().replace(/\/+$/, '');
-+    }
-+    const localBase = String(VAR_HTTP_URL || '').trim().replace(/\/+$/, '');
-+    return SERVER_PORT ? `${localBase}:${SERVER_PORT}` : localBase;
-+}
- 
- // ============================================================
- // 工具函数
-@@ -1124,9 +1132,7 @@ function saveImageToLocal(imageBuffer, index = 0, contentType = '') {
-     // 构建可访问的 HTTP URL
-     const relativeServerPath = `gptimagegen/${fileName}`;
-     const serverPath = `image/gptimagegen/${fileName}`;
--    const accessibleUrl = USE_PUBLIC_URL
--        ? `${VAR_HTTPS_URL}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativeServerPath}`
--        : `${VAR_HTTP_URL}:${SERVER_PORT}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativeServerPath}`;
-+    const accessibleUrl = `${buildServerBaseUrl()}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativeServerPath}`;
- 
-     return {
-         localPath,
-```
-
-**File**: `Plugin/NanoBananaGen2/NanoBananaGen.mjs` (modified, +5/-3)
-```diff
-@@ -21,6 +21,7 @@ const {
-     SERVER_PORT,
-     IMAGESERVER_IMAGE_KEY,
-     VAR_HTTP_URL,
-+    VAR_HTTPS_URL,
-     USE_PUBLIC_URL
- } = (() => {
-     // ─── 渠道解析 ───
-@@ -67,7 +68,7 @@ const {
-     const distServers = (process.env.DIST_IMAGE_SERVERS || '').split(',').map(s => s.trim()).filter(Boolean);
- 
-     // ─── 解析 USE_PUBLIC_URL 环境变量 ───
--    const usePublicUrl = (process.env.USE_PUBLIC_URL || 'false').toLowerCase() === 'true';
-+    const usePublicUrl = ['true', '1'].includes(String(process.env.USE_PUBLIC_URL || 'false').trim().toLowerCase());
- 
-     return {
-         CHANNELS: channels,
-@@ -78,6 +79,7 @@ const {
-         SERVER_PORT: process.env.SERVER_PORT,
-         IMAGESERVER_IMAGE_KEY: process.env.IMAGESERVER_IMAGE_KEY || process.env.Image_Key || process.env.IMAGE_KEY || process.env.ImageServerKey || '',
-         VAR_HTTP_URL: process.env.VarHttpUrl,
-+        VAR_HTTPS_URL: process.env.VarHttpsUrl || '',
-         USE_PUBLIC_URL: usePublicUrl
-     };
- })();
-@@ -344,8 +346,8 @@ async function processApiResponseAndSaveImage(message, originalArgs, showBase64)
-     // ─── 动态决定输出的 URL 格式 ───
-     let accessibleImageUrl;
-     const base = USE_PUBLIC_URL
--        ? String(VAR_HTTP_URL).replace(/\/+$/, '')
--        : `${String(VAR_HTTP_URL).replace(/\/+$/, '')}:${SERVER_PORT}`;
-+        ? String(VAR_HTTPS_URL || VAR_HTTP_URL || '').trim().replace(/\/+$/, '')
-+        : `${String(VAR_HTTP_URL || '').trim().replace(/\/+$/, '')}:${SERVER_PORT}`;
-     accessibleImageUrl = `${base}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`;
- 
-     const modelResponseText = cleanTextContent || "图片已成功处理！";
-```
-
-**File**: `Plugin/ZImageTurboGen/ZImageTurboGen.mjs` (modified, +14/-10)
-```diff
-@@ -11,8 +11,16 @@ const PROJECT_BASE_PATH = process.env.PROJECT_BASE_PATH;
- const SERVER_PORT = process.env.SERVER_PORT;
- const IMAGESERVER_IMAGE_KEY = process.env.IMAGESERVER_IMAGE_KEY;
- const VAR_HTTP_URL = process.env.VarHttpUrl;
--const VAR_HTTPS_URL = process.env.VarHttpsUrl;
--const USE_PUBLIC_URL = process.env.USE_PUBLIC_URL === 'true' || process.env.USE_PUBLIC_URL === '1';
-+const VAR_HTTPS_URL = process.env.VarHttpsUrl || '';
-+const USE_PUBLIC_URL = ['true', '1'].includes(String(process.env.USE_PUBLIC_URL || 'false').trim().toLowerCase());
-+
-+function buildServerBaseUrl() {
-+    if (USE_PUBLIC_URL) {
-+        return String(VAR_HTTPS_URL || VAR_HTTP_URL || '').trim().replace(/\/+$/, '');
-+    }
-+    const localBase = String(VAR_HTTP_URL || '').trim().replace(/\/+$/, '');
-+    return localBase && SERVER_PORT ? `${localBase}:${SERVER_PORT}` : '';
-+}
- const HTTP_PROXY = process.env.HTTP_PROXY || process.env.http_proxy || process.env.HTTPS_PROXY || process.env.https_proxy;
- 
- const API_ENDPOINT = 'https://ai.gitee.com/v1/images/generations';
-@@ -135,8 +143,8 @@ async function processApiRequest(rawArgs) {
- 
-     const args = normalizeArgs(rawArgs);
- 
--    if (!PROJECT_BASE_PATH || !SERVER_PORT || !IMAGESERVER_IMAGE_KEY || !VAR_HTTP_URL) {
--        throw new Error("Plugin Error: Missing one or more required environment variables (PROJECT_BASE_PATH, SERVER_PORT, etc).");
-+    if (!PROJECT_BASE_PATH || !IMAGESERVER_IMAGE_KEY || !buildServerBaseUrl()) {
-+        throw new Error("Plugin Error: Missing one or more required environment variables (PROJECT_BASE_PATH, SERVER_PORT, IMAGESERVER_IMAGE_KEY, VarHttpUrl/VarHttpsUrl).");
-     }
-     if (!isValidArgs(args)) {
-         throw new Error(`Plugin Error: Invalid arguments provided: ${JSON.stringify(rawArgs)}.`);
-@@ -299,9 +307,7 @@ async function processApiRequest(rawArgs) {
-     await fs.writeFile(localImagePath, imageBuffer);
- 
-     const relativePathForUrl = path.join('zimageturbogen', generatedFileName).replace(/\\/g, '/');
--    const accessibleImageUrl = USE_PUBLIC_URL
--        ? `${VAR_HTTPS_URL}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`
--        : `${VAR_HTTP_URL}:${SERVER_PORT}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`;
-+    const accessibleImageUrl = `${buildServerBaseUrl()}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`;
- 
-     const content = [
-         {
-@@ -525,9 +531,7 @@ async function processEditRequest(args, showBase64) {
-     await fs.writeFile(localImagePath, imageBuffer);
- 
-     const relativePathForUrl = path.join('zimageturbogen', generatedFileName).replace(/\\/g, '/');
--    const accessibleImageUrl = USE_PUBLIC_URL
--        ? `${VAR_HTTPS_URL}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`
--        : `${VAR_HTTP_URL}:${SERVER_PORT}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`;
-+    const accessibleImageUrl = `${buildServerBaseUrl()}/pw=${IMAGESERVER_IMAGE_KEY}/images/${relativePathForUrl}`;
- 
-     const content = [
-         {
-```
-
-**File**: `tests/pluginPublicUrl.test.js` (modified, +143/-9)
-```diff
-@@ -1,9 +1,10 @@
- const test = require('node:test');
- const assert = require('node:assert/strict');
- const fs = require('node:fs');
-+const http = require('node:http');
- const path = require('node:path');
- const os = require('node:os');
--const { execFileSync } = require('node:child_process');
-+const { execFileSync, spawn } = require('node:child_process');
- 
- const REPO_ROOT = path.resolve(__dirname, '..');
- 
-@@ -24,19 +25,63 @@ const TARGET_PLUGINS = [
-     { name: 'ComfyUIGen', files: ['ComfyUIGen.js'], manifest: 'plugin-manifest.json.block' },
-     { name: 'FileListGenerator', files: ['file-list-generator.js'], manifest: 'plugin-manifest.json.block' },
-     { name: 'ZImageGen2', files: ['ZImageGen.mjs'], manifest: 'plugin-manifest.json.block' },
-+    { name: 'AgnesGen', files: ['AgnesGen.mjs'], manifest: 'plugin-manifest.json' },
-+    { name: 'AgnesVideoGen', files: ['AgnesVideoGen.mjs'], manifest: 'plugin-manifest.json' },
-+    { name: 'ZImageTurboGen', files: ['ZImageTurboGen.mjs'], manifest: 'plugin-manifest.json' },
-+    { name: 'GPTImageGen', files: ['GPTImageGen.js'], manifest: 'plugin-manifest.json' },
-+    { name: 'NanoBananaGen2', files: ['NanoBananaGen.mjs'], manifest: 'plugin-manifest.json' },
- ];
- 
--test('all 16 built-in plugins declare USE_PUBLIC_URL in manifest and avoid unconditional :PORT/pw= hardcoding', () => {
-+function resolveManifestPath(pluginDir, preferred) {
-+    for (const candidate of [preferred, 'plugin-manifest.json', 'plugin-manifest.json.block']) {
-+        if (!candidate) continue;
-+        const full = path.join(pluginDir, candidate);
-+        if (fs.existsSync(full)) return full;
-+    }
-+    throw new Error(`No plugin manifest found in ${pluginDir}`);
-+}
-+
-+function resolvePythonBin() {
-+    const candidates = process.platform === 'win32' ? ['python', 'python3'] : ['python3', 'python'];
-+    for (const cmd of candidates) {
-+        try {
-+            execFileSync(cmd, ['--version'], { stdio: 'ignore' });
-+            return cmd;
-+        } catch (_) {
-+            // try next
++    exec(command, cb) {
++        this.execCalls.push(command);
++        const handler = this.behavior.onExec;
++        if (handler) {
++            return handler(this, command, cb);
 +        }
-+    }
-+    return null;
-+}
 +
-+function runStdioPlugin(scriptPath, args, env) {
-+    return new Promise((resolve, reject) => {
-+        const child = spawn(process.execPath, [scriptPath], { env: { ...process.env, ...env } });
-+        let stdout = '';
-+        let stderr = '';
-+        child.stdout.setEncoding('utf8').on('data', chunk => { stdout += chunk; });
-+        child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
-+        child.on('error', reject);
-+        child.on('close', code => {
-+            if (code !== 0) return reject(new Error(stderr || stdout || `Exited with ${code}`));
-+            try { resolve(JSON.parse(stdout)); } catch (err) { reject(err); }
++        const stream = new EventEmitter();
++        stream.stderr = new EventEmitter();
++        stream.close = () => {
++            stream.emit('close', 0, null);
++        };
++        stream.destroy = () => {
++            stream.emit('close', 1, null);
++        };
++        stream.signal = () => {};
++
++        const delayMs = this.behavior.execDelayMs ?? 10;
++        cb(null, stream);
++        setTimeout(() => {
++            stream.emit('data', Buffer.from(`ok:${command}`));
++            stream.emit('close', 0, null);
++        }, delayMs);
++    }
++
++    forwardOut(srcIP, srcPort, dstIP, dstPort, cb) {
++        this.forwardCalls++;
++        const tunnelStream = new EventEmitter();
++        tunnelStream.destroy = () => tunnelStream.emit('close');
++        setTimeout(() => cb(null, tunnelStream), 5);
++    }
++
++    end() {
++        if (this.ended || this.destroyed) return;
++        this.ended = true;
++        setImmediate(() => {
++            this.emit('end');
++            this.emit('close');
 +        });
-+        child.stdin.end(JSON.stringify(args));
-+    });
++    }
++
++    destroy() {
++        if (this.destroyed) return;
++        this.destroyed = true;
++        this.ended = true;
++        setImmediate(() => {
++            this.emit('close');
++        });
++    }
 +}
 +
-+test('all 21 built-in plugins declare USE_PUBLIC_URL in manifest and normalize base URLs without raw :PORT/pw= or VAR_HTTPS_URL/pw=', () => {
-     const hardcodedPortPwPattern = /:\$\{[^}]*(?:PORT|port)[^}]*\}\/pw=|:\{server_port\}\/pw=/;
-+    const rawHttpsSlashPattern = /\$\{\s*VAR_HTTPS_URL\s*\}\/(?:pw=|images\/|files\/)/;
++/**
++ * 构造隔离的 SSHManager 实例：
++ * - 禁掉真实磁盘 hosts.json 热覆盖，防止读到生产主机配置
++ * - 禁掉 host_status.json 落盘，防止污染生产状态文件
++ */
++function createIsolatedManager({ hosts, globalSettings = {}, clientFactory }) {
++    const manager = new SSHManager({
++        defaultHost: 'local',
++        hosts,
++        globalSettings: {
++            usePool: true,
++            idleTimeout: 60_000,
++            idleCheckInterval: 60_000,
++            healthCheckInterval: 60_000,
++            retryAttempts: 3,
++            retryDelay: 20,
++            slotWaitTimeout: 500,
++            ...globalSettings
++        }
++    });
++
++    // 阻止测试期间读取/写入生产磁盘配置
++    manager._syncHostsFromDisk = () => manager.hosts;
++    manager._enqueueStatusCacheWrite = async () => {};
++
++    const createdClients = [];
++    manager._createClient = () => {
++        const client = clientFactory
++            ? clientFactory(createdClients.length)
++            : new FakeSSHClient();
++        createdClients.push(client);
++        return client;
++    };
++
++    return { manager, createdClients };
++}
++
++function makeSSHHost(name, extra = {}) {
++    return {
++        name,
++        type: 'ssh',
++        enabled: true,
++        host: `10.0.0.${Math.floor(Math.random() * 200) + 10}`,
++        port: 22,
++        username: 'root',
++        authMethod: 'password',
++        password: 'test',
++        timeout: 1000,
++        ...extra
++    };
++}
++
++/** 不变量：永
+```
+
+---
+
+### Incident Patch 2: `234e8119` (2026-11-29)
+**Commit Message**: fix1
+
+**File**: `Plugin/RAGDiaryPlugin/RAGDiaryPlugin.js` (modified, +7/-5)
+```diff
+@@ -2734,7 +2734,7 @@ class RAGDiaryPlugin {
  
-     for (const plugin of TARGET_PLUGINS) {
-         const pluginDir = path.join(REPO_ROOT, 'Plugin', plugin.name);
--        const manifestPath = path.join(pluginDir, plugin.manifest);
-+        const manifestPath = resolveManifestPath(pluginDir, plugin.manifest);
-         const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8').replace(/^\uFEFF/, ''));
- 
-         assert.ok(
-             manifest.configSchema && Object.prototype.hasOwnProperty.call(manifest.configSchema, 'USE_PUBLIC_URL'),
--            `${plugin.name}/${plugin.manifest} must declare USE_PUBLIC_URL in configSchema`
-+            `${plugin.name}/${path.basename(manifestPath)} must declare USE_PUBLIC_URL in configSchema`
-         );
- 
-         for (const relFile of plugin.files) {
-@@ -49,6 +94,11 @@ test('all 16 built-in plugins declare USE_PUBLIC_URL in manifest and avoid uncon
-                 content.includes('VarHttpsUrl'),
-                 `${plugin.name}/${relFile} must support VarHttpsUrl`
-             );
-+            assert.doesNotMatch(
-+                content,
-+                rawHttpsSlashPattern,
-+                `${plugin.name}/${relFile} must strip trailing slashes on VAR_HTTPS_URL before appending /pw=`
-+            );
- 
-             // Allow BilibiliFetch.py's else-branch fallback (`return f"{base_url}:{server_port}/pw=..."`)
-             // which is explicitly guarded by `if use_public_url:`.
-@@ -107,19 +157,16 @@ test('ToolCallRecordQuery formatter respects USE_PUBLIC_URL=false (default) and
-             ]
+     /**
+      * 刷新一个RAG区块
+-     * @param {object} metadata - 从HTML注释中解析出的元数据 {dbName, modifiers, k}
++     * @param {object} metadata - 从HTML注释中解析出的元数据 {dbName, modifiers, k}，k 为最终召回配额
+      * @param {object} contextData - 包含最新上下文的对象 { lastAiMessage, toolResultsText }
+      * @param {string} originalUserQuery - 从 chatCompletionHandler 回溯找到的真实用户查询
+      * @returns {Promise<string>} 返回完整的、带有新元数据的新区块文本
+@@ -2805,16 +2805,18 @@ class RAGDiaryPlugin {
+             : (metadata.virtualIndex && typeof metadata.dbName === 'string'
+                 ? metadata.dbName.split('|').map(name => name.trim()).filter(Boolean)
+                 : metadata.dbName);
++        const storedK = Number(metadata.k);
++        const refreshK = Number.isSafeInteger(storedK) && storedK > 0 ? storedK : 5;
+         const refreshedContent = await this._processRAGPlaceholder({
+             dbName: refreshDbScope,
+             modifiers: metadata.modifiers,
+-            // 联合区块（含旧元数据）的 k 已是最终配额，刷新不能再次缩放。
+-            kMultiplierApplied: metadata.kMultiplierApplied === true || metadata.virtualIndex === true,
++            // 区块保存的是最终 K，旧版单本区块即使没有标记也不能再次缩放。
++            kMultiplierApplied: true,
+             queryVector: queryVector, // ✅ 使用加权后的向量
+             userContent: combinedSanitizedContext, // ✅ 使用组合后的上下文进行内容处理
+             aiContent: null,
+             combinedQueryForDisplay: combinedSanitizedContext, // ✅ 使用组合后的上下文进行显示
+-            dynamicK: metadata.k || 5,
++            dynamicK: refreshK,
+             timeRanges: this.timeParser.parse(combinedSanitizedContext), // ✅ 基于组合后的上下文重新解析时间
          });
  
--        // 1. Default (USE_PUBLIC_URL unset / false): local URL with port
-         delete process.env.USE_PUBLIC_URL;
-         const localReport = formatQueryReport(makePayload(), {}, { migrateMultimodal: true });
-         assert.match(localReport.markdown, /http:\/\/localhost:6005\/pw=demo-key\/images
+@@ -2974,7 +2976,7 @@ class RAGDiaryPlugin {
+             dbName: dbScopeKey,
+             diaryNames: isVirtualIndex ? diaryNames : undefined,
+             virtualIndex: isVirtualIndex || undefined,
+-            kMultiplierApplied: kMultiplierApplied || undefined,
++            kMultiplierApplied: true, // 元数据中的 k 始终是已应用倍率的最终配额
+             modifiers: modifiers,
+             k: finalK,
+             engine: useRiverMemo ? 'RiverMemo V5' : '双曲 ANN',
+```
+
+**File**: `tests/ragAggregateKMultiplier.test.js` (modified, +38/-0)
+```diff
+@@ -57,6 +57,44 @@ test('aggregate refresh keeps the resolved K with new and legacy metadata', asyn
+     }
+ });
+ 
++test('single diary refresh keeps the resolved K across successive tool rounds', async () => {
++    const rag = createFixture();
++    const modifiers = ':2';
++    const metadata = readMetadata(await rag._processRAGPlaceholder({
++        dbName: 'A',
++        modifiers,
++        dynamicK: 5,
++        queryVector: [1, 0],
++        userContent: 'fixture'
++    }));
++    assert.equal(metadata.k, 10, 'initial retrieval still applies the multiplier');
++    assert.equal(metadata.kMultiplierApplied, true);
++    const { kMultiplierApplied, ...legacyMetadata } = metadata;
++
++    for (const initialBlock of [metadata, legacyMetadata]) {
++        let block = initialBlock;
++        for (let round = 1; round <= 3; round++) {
++            const refreshed = await rag.refreshRagBlock(
++                block, { toolResultsText: JSON.stringify({ round }) }, 'fixture'
++            );
++            block = readMetadata(refreshed);
++            assert.equal(block.k, 10, `round ${round}: K must not compound`);
++            assert.equal(block.modifiers, modifiers);
++            assert.equal(block.kMultiplierApplied, kMultiplierApplied);
++        }
++    }
++});
++
++test('refresh falls back to the default final K when the stored quota is invalid', async () => {
++    const rag = createFixture();
++    for (const k of [undefined, 0, -1, 1.5, 'invalid', Infinity]) {
++        const refreshed = await rag.refreshRagBlock(
++            { dbName: 'A', modifiers: ':2', k }, { toolResultsText: '{}' }, 'fixture'
++        );
++        assert.equal(readMetadata(refreshed).k, 5);
++    }
++});
++
+ test('resolved aggregate K does not share a cache key with unscaled base K', () => {
+     const rag = createFixture();
+     const params = { dbName: 'A|B', dynamicK: 6, modifiers: '::Expand:0.6' };
+```
+
+---
+
+### Incident Patch 3: `93a77ce3` (2026-11-29)
+**Commit Message**: fix4
+
+**File**: `server.js` (modified, +21/-66)
+```diff
+@@ -722,40 +722,15 @@ const serverKey = process.env.Key;
+ 
+ const cachedEmojiLists = new Map();
+ 
+-// Authentication middleware for Admin Panel and Admin API
+-const adminAuth = (req, res, next) => {
+-    // This middleware protects both the Admin Panel static files and its API endpoints.
+-    const isAdminPath = req.path.startsWith('/admin_api') || req.path.startsWith('/AdminPanel');
+-
+-    if (isAdminPath) {
+-        // ========== 新增：允许登录页面和相关资源无需认证 ==========
+-        const publicPaths = [
+-            '/AdminPanel/login.html',
+-            '/AdminPanel/VCPLogo2.png',
+-            '/AdminPanel/favicon.ico',
+-            '/AdminPanel/style.css',
+-            '/AdminPanel/woff.css',
+-            '/AdminPanel/font.woff2'
+-        ];
+-
+-        // 验证登录的端点也需要特殊处理（允许无凭据时返回401而不是重定向）
+-        const isVerifyEndpoint = req.path === '/admin_api/verify-login';
+-
+-        // ========== 新增：只读仪表板接口白名单（不计入登录失败次数）==========
+-        const readOnlyDashboardPaths = [
+-            '/admin_api/system-monitor',
+-            '/admin_api/newapi-monitor',
+-            '/admin_api/server-log',
+-            '/admin_api/user-auth-code',
+-            '/admin_api/weather'
+-        ];
+-        const isReadOnlyPath = readOnlyDashboardPaths.some(path => req.path.startsWith(path));
+-        // ========== 新增结束 ==========
+-
+-        if (publicPaths.includes(req.path)) {
+-            return next(); // 直接放行登录页面相关资源
+-        }
+-        // ========== 新增结束 ==========
++// The mount chooses the security domain; request spelling never chooses the credential.
++const publicPanelAssets = new Set(['/login.html', '/VCPLogo2.png', '/favicon.ico', '/style.css', '/woff.css', '/font.woff2']);
++const dashboardPaths = ['/system-monitor', '/newapi-monitor', '/server-log', '/user-auth-code', '/weather'];
++function adminAuth(domain) {
++    const isApi = domain === 'api';
++    return (req, res, next) => {
++        if (!isApi && (req.method === 'GET' || req.method === 'HEAD') && publicPanelAssets.has(req.path)) return next();
++        const pathname = req.path.toLowerCase();
++        const isReadOnlyPath = isApi && dashboardPaths.some(p => pathname === p || pathname.startsWith(p + '/'));
+ 
+         let clientIp = req.ip;
+         if (clientIp && clientIp.substr(0, 7) === "::ffff:") {
+@@ -766,7 +741,7 @@ const adminAuth = (req, res, next) => {
+         if (!ADMIN_USERNAME || !ADMIN_PASSWORD) {
+             console.error('[AdminAuth] AdminUsername or AdminPassword not set in config.env. Admin panel is disabled.');
+             // 对API和页面请求返回不同的错误格式
+-            if (req.path.startsWith('/admin_api') || (req.headers.accept && req.headers.accept.includes('application/json'))) {
++            if (isApi || (req.headers.accept && req.headers.accept.includes('application/json'))) {
+                 res.status(503).json({
+                     error: 'Service Unavailable: Admin credentials not configured.',
+                     message: 'Please set AdminUsername and AdminPassword in the config.env file to enable the admin panel.'
+@@ -870,41 +845,27 @@ const adminAuth = (req, res, next) => {
+ 
+             // ========== 修改：根据请求类型决定响应方式 ==========
+             // API 请求或验证端点：返回 401 JSON
+-            if (isVerifyEndpoint || req.path.startsWith('/admin_api') ||
+-                (req.headers.accept && req.headers.accept.includes('application/json'))) {
++            if (isApi || (req.headers.accept && req.headers.accept.includes('application/json'))) {
+                 // 不设置 WWW-Authenticate 头，避免触发浏览器弹窗
+                 return res.status(401).json({ error: 'Unauthorized' });
+             }
+-            // AdminPanel 页面请求：重定向到登录页面
+-            else if (req.path.startsWith('/AdminPanel')) {
+-                return res.redirect('/AdminPanel/login.html');
+-            }
+-            // 其他情况
+-            else {
+-                res.setHeader('WWW-Authenticate', 'Basic realm="Admin Panel"');
+-                return res.status(401).send('<h1>401 Unauthorized</h1><p>Authentication required to access the Admin Panel.</p>');
+-            }
+-            // ========== 修改结束 ==========
++            return res.redirect('/AdminPanel/login.html');
+         }
+ 
+         // 4. 认证成功
+         if (clientIp) {
+             loginAttempts.delete(clientIp); // 成功后清除尝试记录
+         }
+         return next();
+-    }
+-
+-    // 非管理面板路径，继续
+-    return next();
+-};
+-// Apply admin authentication to all /AdminPanel and /admin_api routes.
+-// This MUST come before serving static files to protect the panel itself.
+-app.use(adminAuth);
++    };
++}
++const adminRoot = express.Router();
++app.use('/admin_api', adminAuth('api'), adminRoot, (_req, res) => res.sendStatus(404));
+ 
+ // 🌟 AdminPanel 独立进程解耦：主进程不再直接提供 AdminPanel 页面
+ // 访问主端口的 /AdminPanel 会被重定向到 PORT+1 的独立后台进程
+ const ADMIN_PORT = parseInt(port) + 1;
+-app.use('/AdminPanel', (req, res) => {
++app.use('/AdminPanel', adminAuth('panel'), (req, res) => {
+     // 构建重定向 URL
+```
+
+**File**: `tests/adminNamespaceAuth.test.js` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++'use strict';
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const vm = require('node:vm');
++const express = require('express');
++const basicAuth = require('basic-auth');
++const source = fs.readFileSync(require.resolve('../server.js'), 'utf8');
++const panel = fs.readFileSync(require.resolve('../adminServer.js'), 'utf8');
++function section(text, first, after) {
++    const a = text.indexOf(first), b = text.indexOf(after, a);
++    assert.ok(a >= 0 && b > a, `missing production section: ${first}`);
++    return text.slice(a, b);
++}
++const good = 'Basic ' + Buffer.from('test:admin').toString('base64');
++for (const main of [true, false]) test(`${main ? 'main' : 'panel'} admin namespace requires admin credentials`, async t => {
++    const app = express(), adminPanelRoutes = express.Router(), forumApiRoutes = express.Router();
++    const ctx = vm.createContext({ app, express, basicAuth, Buffer, console, port: 5555,
++        adminPanelRoutes, forumApiRoutes, getServerLifecycleStatus: () => 'test', lastShutdownExitCode: null,
++        ADMIN_USERNAME: 'test', ADMIN_PASSWORD: 'admin', serverKey: 'client', loginAttempts: new Map(),
++        tempBlocks: new Map(), noCredentialAccess: new Map(), LOGIN_ATTEMPT_WINDOW: 60000,
++        MAX_LOGIN_ATTEMPTS: 100, MAX_NO_CREDENTIAL_REQUESTS: 100, NO_CREDENTIAL_WINDOW: 60000 });
++    let hits = 0;
++    const probe = (_req, res) => { hits++; res.sendStatus(204); };
++    if (main) {
++        vm.runInContext(section(source, 'const publicPanelAssets', '// Image server logic'), ctx);
++        vm.runInContext(section(source, '// General API authentication', '// Model allowlists'), ctx);
++        vm.runInContext(section(source, "adminRoot.get('/server/lifecycle'", '// 新增：紧急停止路由'), ctx);
++        vm.runInContext(section(source, 'adminRoot.use(adminPanelRoutes)', "console.log('服务类插件初始化完成"), ctx);
++        app.get('/ordinary', probe);
++    } else {
++        vm.runInContext(section(panel, 'const adminAuth =', '// 静态文件'), ctx);
++        app.use('/admin_api', adminPanelRoutes);
++    }
++    adminPanelRoutes.all('/probe', probe);
++    forumApiRoutes.get('/probe', probe);
++    const server = app.listen(0, '127.0.0.1');
++    await require('node:events').once(server, 'listening');
++    t.after(() => new Promise(resolve => server.close(resolve)));
++    const status = async (path, auth, method = 'GET', accept = 'application/json') => {
++        const r = await fetch(`http://127.0.0.1:${server.address().port}${path}`, { method, redirect: 'manual', headers: { Accept: accept, ...(auth && { Authorization: auth }) } });
++        await r.arrayBuffer(); return r.status;
++    };
++    for (const prefix of ['/admin_api', '/Admin_Api']) {
++        for (const auth of [undefined, 'Bearer client']) for (const method of ['GET','POST']) {
++            assert.equal(await status(prefix + '/probe', auth, method), 401);
++        }
++    }
++    assert.equal(hits, 0);
++    assert.equal(await status('/Admin_Api/probe', good), 204);
++    if (main) {
++        assert.equal(await status('/admin_api/forum/probe', good), 204);
++        assert.equal(await status('/admin_api/server/lifecycle', good), 200);
++        assert.equal(await status('/admin_api/missing', good), 404);
++        assert.equal(await status('/ordinary', 'Bearer client'), 204);
++        assert.equal(await status('/ordinary', good), 401);
++        assert.equal(await status('/AdminPanel/login.html', undefined, 'GET', 'text/html'), 302);
++        assert.equal(await status('/admin_api/login.html', undefined), 401);
++    }
++    ctx.ADMIN_PASSWORD = '';
++    assert.equal(await status('/Admin_Api/probe', good), 503);
++});
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #676** (2026-11-28): fix(ssh): 槽位租约化并发加固 + 探针防重入锁修复 (@awei807-wei)
 - **PR #675** (closed): fix(ssh): 槽位租约化并发加固 + 探针防重入锁修复 (@awei807-wei)
 - **PR #674** (2026-11-28): fix(plugins): 统一补齐 5 个内置插件的 USE_PUBLIC_URL 斜杠规整化与回退逻辑并完善跨平台单测 (@infinite-vector)
 - **PR #669** (2026-11-28): docs: add Turkish README translation (README_tr.md) (@Burakceliks)
 - **PR #668** (2026-11-28): docs(TVStxt): 优化 VchatRendering 主题自适应指引，兼容浅色白天模式并避免暗底混用主题文字变量 (@InSciTech)
 - **PR #667** (2026-11-28): fix(knowledge-base): 标签一致性修复支持重试并复用向量 (@miaotouy)
-- **PR #666** (2026-11-28): feat(BilibiliFetch): 分段获取弹幕并按时间采样 (@miaotouy)
 
 ---
 
@@ -2538,48 +2797,60 @@ fix(plugins): 统一补齐 5 个内置插件的 USE_PUBLIC_URL 斜杠规整化�
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. toolExecutor): expose structured error result to AI model view
+## X. ssh): 槽位租约化并发加固 + 探针防重入锁修复
 
 **RULE**:
-When implementing operations in `modules/vcpLoop/toolExecutor.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/LinuxShellExecutor/LinuxShellExecutor.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `68523d75`: toolExecutor): expose structured error result to AI model view. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e606b631`: ssh): 槽位租约化并发加固 + 探针防重入锁修复. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/vcpLoop/toolExecutor.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/LinuxShellExecutor/LinuxShellExecutor.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    let contentForAI;
-    const errorResult = parsedPayload?.result;
-    if (errorResult && typeof errorResult === 'object') {
-      const richContent = Array.isArray(errorResult) ? errorResult : (errorResult.data?.content || errorResult.content);
-      if (Array.isArray(richContent) && richContent.length > 0) {
-        contentForAI = richContent;
-      } else {
-        contentForAI = [{ type: 'text', text: JSON.stringify(errorResult, null, 2) }];
-      }
-      const feedbackNote = typeof parsedPayload?.__vcpApprovalFeedback === 'string'
-        ? parsedPayload.__vcpApprovalFeedback.trim()
-        : '';
-      if (feedbackNote && !contentForAI.some(part => part?.type === 'text' && typeof part.text === 'string' && part.text.includes(feedbackNote))) {
-        contentForAI = [{ type: 'text', text: `【用户审核留言：已允许工具 "${toolName}" 调用】\n${feedbackNote}` }, ...contentForAI];
-      }
-    }
-
-      ...(contentForAI ? { contentForAI } : {}),
+        // 在途探针集合：runId -> 探针令牌(Symbol)。
+        // 用 Map 而非 Set 是为了做 owner 校验：旧探针的 finally 不得误删新探针的锁。
+        this.inFlightTaskProbes = new Map();
+                // 正常长命令到 syncWaitMs 时 wrapper 会主动输出 __VCP_TIMEOUT__ 正常退出，
+                // 只有 SSH TCP 通道彻底僵死才会撞上 SSH_COMMAND_TIMEOUT；此时目标机 nohup
+                // 进程已脱钩，断开僵死通道既不杀后台任务，又能让后续请求立刻自愈重连。
+                disconnectOnCommandTimeout: true,
+                signal: options.signal,
+    _scheduleTaskProbeLoop(task, options = {}) {
+        if (!this.inFlightTaskProbes) this.inFlightTaskProbes = new Set();
+        const intervalMs = Number(options.intervalMs) > 0
+            ? Number(options.intervalMs)
+            : TASK_PROBE_INTERVAL_MS;
+            // 防重入：远端阻塞时单次探针可能比间隔更慢，禁止叠加并发探针抢 SSH 槽位
+            if (this.inFlightTaskProbes.has(task.runId)) {
+                logDebug(`[LinuxShellExecutor] 探针仍在途，跳过本轮: ${task.runId}`);
+                return;
+            }
+            // 令牌用于 owner 校验：只有持有当前令牌的探针才能在 finally 里解锁，
+            // 避免被 stop 后重新 schedule 前遗留的旧探针误删新探针的锁。
+            const probeToken = Symbol(task.runId);
+            this.inFlightTaskProbes.set(task.runId, probeToken);
+            this._probeTask(current, { silent: 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                disconnectOnCommandTimeout: false,
+    _scheduleTaskProbeLoop(task) {
+            this._probeTask(current, { silent: true }).catch((error) => {
+                logDebug(`[LinuxShellExecutor] 后台任务探针失败 ${task.runId}: ${error.message}`);
+            });
+        }, TASK_PROBE_INTERVAL_MS);
+async function handleQueryTask(executor, args = {}) {
+            const probe = await executor._probeTask(task, { tailBytes: 1024 * 1024 });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `68523d75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e606b631` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

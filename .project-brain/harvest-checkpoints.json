@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T14:06:56.012Z",
+  "last_updated": "2026-11-29T14:37:25.632Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "ba6875d2d9123bd29ac884092c11efeb1ed1e76700e2d5756a000c9571b5043a",
-      "verified_at": "2026-11-28T14:46:51.845Z",
+      "content_hash": "37fd2be98a16ed220b6ea1877094275506635c04dfc15acd8495128a52af64b4",
+      "verified_at": "2026-11-29T14:37:25.631Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T14:46:51.845Z"
+      "last_updated": "2026-11-29T14:37:25.631Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "a3c5c053c6ad886a1a41bac365ba0c409444b3e140ccecbec2783bff1e91680b",
-      "verified_at": "2026-11-28T07:03:38.007Z",
+      "content_hash": "a6f5e0edc2bcd252f8c6950c2d9f76035e3042793e659e9ee8d77c86870b0ed9",
+      "verified_at": "2026-11-29T14:37:12.898Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T07:03:38.007Z"
+      "last_updated": "2026-11-29T14:37:12.898Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",
@@ -20639,6 +20639,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-11-28T13:18:17.174Z"
+    },
+    "LoyalAI/Underdog-Woof": {
+      "repository": "LoyalAI/Underdog-Woof",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-conwayresearch-underdog-woof",
+      "content_hash": "e26654309709366e6a170094e96492c6d566a9c64197e092a272aa886e1d691f",
+      "verified_at": "2026-11-29T14:37:08.537Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-11-29T14:37:08.537Z"
     }
   },
   "repos": {

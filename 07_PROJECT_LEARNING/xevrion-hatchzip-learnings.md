@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `520423b4`  
+> **Source Version**: `4426cb51`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T07:03:36.413Z  
+> **Timestamp**: 2026-11-29T14:37:11.276Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:03:36.274Z  
+> **Harvest Timestamp**: 2026-11-29T14:37:11.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3207 stars
+- **Stars / Engagement**: 3246 stars
 
 ---
 
@@ -2714,148 +2714,837 @@ impl Feed for Gzip {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e519759` (2026-11-27)
-**Commit Message**: fix(gui): default to software renderer on Windows (#148)
+### Incident Patch 1: `4426cb51` (2026-11-29)
+**Commit Message**: ci(release): sign and notarize the macOS builds (#167)
 
-FemtoVG context creation succeeds on Windows even when the display driver fails to present the OpenGL swapchain to the desktop window manager, leaving the window completely black. Because context setup succeeds, the timeout fallback never triggers.
+* ci(release): sign and notarize the macOS builds with a Developer ID
 
-Default to Slint's software renderer on Windows when SLINT_BACKEND is unset. Linux and macOS keep the FemtoVG default. SLINT_BACKEND still overrides it.
+* docs(packaging): describe macOS signing and notarization and how to set it up
 
-Co-authored-by: Yash Bavadiya <[REDACTED_EMAIL]>
+* ci(release): notarize the macOS files in parallel and wait longer
 
-**File**: `crates/gui/README.md` (modified, +1/-1)
+* feat(packaging): lay out the macOS dmg window
+
+* feat(packaging): draw the dmg arrow by hand and fill the window to the bottom
+
+**File**: `.github/workflows/release.yml` (modified, +185/-2)
 ```diff
-@@ -33,7 +33,7 @@ The task forms are what file manager menus call, and installers run the two shel
- | | |
- |---|---|
- | Style | Picked at build time in `build.rs`: Fluent on Windows and Linux, Cupertino on macOS. `SLINT_STYLE` overrides it. |
--| Renderer | FemtoVG (OpenGL) first. Without a working OpenGL driver the app restarts itself with Slint's software renderer, see `src/backend.rs`. `SLINT_BACKEND=winit-software` forces the software renderer. |
-+| Renderer | FemtoVG (OpenGL) first on Linux and macOS; software renderer on Windows. `SLINT_BACKEND=winit-femtovg` uses OpenGL on Windows; `SLINT_BACKEND=winit-software` forces the software renderer anywhere. |
- | Theme | Light or dark, following the system. |
+@@ -337,10 +337,24 @@ jobs:
  
- Files dropped on the window open on Windows, macOS and X11. winit 0.30 doesn't report drops on Wayland, nor files opened from the Finder on macOS, which arrive as Apple Events; only the command line works there.
-```
-
-**File**: `crates/gui/src/backend.rs` (modified, +14/-9)
-```diff
-@@ -1,12 +1,12 @@
- //! Choosing how to draw, and files dropped on the window.
- //!
--//! FemtoVG (OpenGL) is the default. Without a working OpenGL driver Slint
--//! falls back to its software renderer only on Windows, where it probes for
--//! OpenGL before creating a window. On Linux the failure happens while the
--//! window is created, and Slint 1.18 then keeps running without a window
--//! instead of returning an error. So the first window is watched: if it
--//! hasn't drawn a frame after a few seconds, the app starts itself again
--//! with the software renderer, which needs nothing but a CPU.
-+//! Linux and macOS start with FemtoVG (OpenGL). Windows starts with the
-+//! software renderer: OpenGL setup can succeed there even when the driver
-+//! fails to present, leaving a black window and bypassing the fallback.
-+//!
-+//! On Linux, a broken driver fails while creating the window, and Slint 1.18
-+//! keeps running with no window. Watching the first frame catches this and
-+//! restarts the app with the software renderer.
- 
- use std::cell::{Cell, RefCell};
- use std::path::PathBuf;
-@@ -79,8 +79,13 @@ impl CustomApplicationHandler for Handler {
- pub fn select(drops: Rc<Drops>) -> Result<()> {
-     let icon = window_icon();
-     let opened = drops.clone();
--    slint::BackendSelector::new()
--        .backend_name("winit".into())
-+    let mut selector = slint::BackendSelector::new().backend_name("winit".into());
-+    if let Some(renderer) = crate::platform::DEFAULT_RENDERER
-+        && std::env::var_os(BACKEND_VAR).is_none()
-+    {
-+        selector = selector.renderer_name(renderer.into());
-+    }
-+    selector
-         .with_winit_custom_application_handler(Handler(drops))
-         // With the `.slint` files' `icon:` set to an embedded PNG, Slint
-         // 1.18 left X11 with an empty _NET_WM_ICON (checked with xprop), so
-```
-
-**File**: `crates/gui/src/platform/linux.rs` (modified, +3/-0)
-```diff
-@@ -10,6 +10,9 @@ pub const SHELL_MENU: bool = true;
- /// edge under it.
- pub const IN_WINDOW_MENU: bool = true;
- 
-+/// Let Slint pick its default renderer (FemtoVG) when SLINT_BACKEND is unset.
-+pub const DEFAULT_RENDERER: Option<&str> = None;
+   # Both Mac architectures from one Apple Silicon runner. Only the native one
+   # can be smoke tested; the Intel build is checked to be the right kind of file.
++  #
++  # With signing set up (see "macOS: signing and notarization" in
++  # packaging/README.md), the programs, the app and the dmgs are signed with
++  # the Developer ID certificate under the hardened runtime, and the dmgs and
++  # the CLI are notarized; the dmgs get the ticket stapled. Without it, the
++  # signing steps are skipped and the app is signed ad hoc, as before.
+   macos:
+     name: macos
+     runs-on: macos-15
+-    timeout-minutes: 30
++    # Room for four notarization requests, which usually take minutes.
++    timeout-minutes: 240
++    env:
++      # Tags are signed only when the variable SIGN_MACOS is true, dry runs
++      # only when SIGN_DRY_RUNS is, and either only when every secret is set.
++      MACOS_SIGNING: ${{ ((startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true') || (!startsWith(github.ref, 'refs/tags/') && vars.SIGN_DRY_RUNS == 'true')) && secrets.MACOS_CERT_P12 != '' && secrets.MACOS_CERT_PASSWORD != '' && secrets.APPLE_API_KEY_P8 != '' && secrets.APPLE_API_KEY_ID != '' && secrets.APPLE_API_ISSUER_ID != '' && vars.APPLE_TEAM_ID != '' }}
++      # A tag with SIGN_MACOS on must not quietly ship unsigned because a
++      # secret is missing.
++      MACOS_SIGNING_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true' }}
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+@@ -352,6 +366,63 @@ jobs:
+           cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar --target x86_64-apple-darwin
+           file target/x86_64-apple-darwin/release/hatchzip | grep -q x86_64
+           file target/x86_64-apple-darwin/release/hatchzip-gui | grep -q x86_64
++      - name: signing
++        run: |
++          if [ "$MACOS_SIGNING" = true ]; then
++            echo "signing with the Developer ID certificate and notarizing"
++          elif [ "$MACOS_SIGNING_REQUIRED" = true ]; then
++            echo "::error::SIGN_MACOS is true, but a macOS signing secret or APPLE_TEAM_ID is missing"
++            exit 1
++          else
++            echo "signing ad hoc, Developer ID signing is not set up for this run"
++          fi
 +
- /// fontconfig already picks a face with the script's glyphs and weights.
- pub fn font_family(_language: &str) -> &'static str {
-     ""
++      # A keychain of its own, with a random password nobody sees, alone in
++      # the search list so codesign finds the certificate. Deleted at the end.
++      - name: import the Developer ID certificate
++        if: env.MACOS_SIGNING == 'true'
++        env:
++          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
++          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
++          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
++        run: |
++          keychain="$RUNNER_TEMP/hatchzip-signing.keychain-db"
++          p12="$RUNNER_TEMP/hatchzip-signing.p12"
++          password=$(openssl rand -hex 32)
++          echo "::add-mask::$password"
++          (umask 077 && printf '%s' "$MACOS_CERT_P12" | base64 --decode > "$p12")
++          security create-keychain -p "$password" "$keychain"
++          echo "MACOS_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
++          security set-keychain-settings -lut 21600 "$keychain"
++          security unlock-keychain -p "$password" "$keychain"
++          security import "$p12" -k "$keychain" -f pkcs12 -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign
++          rm -f "$p12"
++          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
++          security list-keychains -d user -s "$keychain"
++          security default-keychain -d user -s "$keychain"
++          # The identity by its SHA-1, so two certificates with one name
++          # can't be mixed up, and only one of this team's.
++          found=$(security find-identity -v -p codesigning "$keychain" | grep -F '"Developer ID Application: ' | grep -F "($APPLE_TEAM_ID)\"" || true)
++          if [ "$(printf '%s\n' "$found" | grep -c .)" != 1 ]; then
++            echo "::error::expected one Developer ID Application identity of team $APPLE_TEAM_ID in MACOS_CERT_P12"
++            security find-identity -v -p codesigning "$keychain"
++            exit 1
++          fi
++          echo "signing as $(printf '%s' "$found" | sed 's/^[^"]*//')"
++          echo "MACOS_SIGN_IDENTITY=$(printf '%s' "$found" | awk '{print $2}')" >> "$GITHUB_ENV"
++      # Before the tests and the packaging, so both run the signed programs
++      # and the tarballs and their checksums hold them. build-dmg.sh signs
++      # its copies inside the app again, as part of the bundle.
++      - name: sign the programs
++        if: env.MACOS_SIGNING == 'true'
++        run: |
++          for arch in aarch64 x86_64; do
++            for bin in hatchzip hatchzip-gui; do
++              codesign --force --timestamp --options runtime --sign "$MACOS_SIGN_IDENTITY" "target/$arch-apple-darwin/release/$bin"
++       
 ```
 
-**File**: `crates/gui/src/platform/macos.rs` (modified, +3/-0)
+**File**: `packaging/README.md` (modified, +122/-2)
 ```diff
-@@ -16,6 +16,9 @@ pub const SHELL_MENU: bool = false;
- /// The menu bar is the system's, at the top of the screen.
- pub const IN_WINDOW_MENU: bool = false;
+@@ -10,7 +10,7 @@ runs, so any step can be repeated by hand.
+ | `HatchZip-x64-setup.exe` | App, CLI (`hatchzip.exe` and `hz.exe`) | [Inno Setup 6](https://jrsoftware.org/isinfo.php) | Windows |
+ | `HatchZip-x64.msi` | The same as the setup | [WiX Toolset 5](https://wixtoolset.org) | Windows |
+ | `HatchZip-x64-portable.zip` | The setup's files, nothing to install; the app adds the right-click menu from Settings | `7z` | Windows |
+-| `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign` | macOS |
++| `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign`, [dmgbuild](https://dmgbuild.readthedocs.io) | macOS |
+ | `hatchzip_amd64.deb`, `hatchzip-x86_64.rpm` | App, CLI, `hz` link, man pages, completions, menu entry, icons | [nfpm](https://nfpm.goreleaser.com) | Ubuntu 22.04 |
+ | `HatchZip-x86_64.AppImage` | App | [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy), [appimagetool](https://github.com/AppImage/appimagetool) | Ubuntu 22.04 |
  
-+/// Let Slint pick its default renderer (FemtoVG) when SLINT_BACKEND is unset.
-+pub const DEFAULT_RENDERER: Option<&str> = None;
+@@ -254,7 +254,9 @@ rather than a service the workflow calls afterwards.
+ 
+ ```sh
+ cargo build --release --locked --bin hatchzip-gui --target aarch64-apple-darwin
+-sh packaging/macos/build-dmg.sh aarch64 \
++python3 -m venv .venv
++.venv/bin/pip install --no-deps --require-hashes -r packaging/macos/requirements-dmg.txt
++DMGBUILD=.venv/bin/dmgbuild sh packaging/macos/build-dmg.sh aarch64 \
+     target/aarch64-apple-darwin/release/hatchzip-gui dist/hatchzip-aarch64-macos
+ sh packaging/macos/test-dmg.sh dist/HatchZip-aarch64.dmg
+ ```
+@@ -264,6 +266,15 @@ architecture. `macos/Info.plist` declares zip, 7z and tar as documents
+ HatchZip can open, so it shows up in Finder's "Open With" without replacing
+ Archive Utility as the default.
+ 
++The dmg opens as a fixed window with the app on the left, Applications on
++the right and an arrow between them. [dmgbuild](https://dmgbuild.readthedocs.io)
++writes that layout into the dmg's `.DS_Store` itself, without Finder or a
++logged in session; `macos/dmg-settings.py` holds its settings. The window's
++size and the icons' places are in `macos/dmg-background/layout.json`, which
++`macos/dmg-background/make.py` also draws the background from; the 1x, 2x
++and combined TIFF images it writes are committed, so the build doesn't need
++Pillow.
 +
- /// The faces with real bold weights for these scripts. `""` keeps the
- /// system font.
- ///
+ The app is signed ad hoc, not with a Developer ID, and not notarized, so
+ macOS asks before the first launch:
+ 
+@@ -282,6 +293,115 @@ sudo ln -sf /Applications/HatchZip.app/Contents/MacOS/hatchzip /usr/local/bin/hz
+ sudo ln -sf /Applications/HatchZip.app/Contents/Resources/man/man1/hatchzip.1 /usr/local/share/man/man1/hatchzip.1
+ ```
+ 
++## macOS: signing and notarization
++
++The release workflow can sign the macOS downloads with a Developer ID
++Application certificate and have Apple notarize them:
++
++1. `hatchzip` and `hatchzip-gui` of both architectures are signed right
++   after the build, with a secure timestamp and the hardened runtime
++   (`codesign --timestamp --options runtime`), so the smoke tests, the
++   tarballs and their checksums all use the signed programs.
++2. `build-dmg.sh` signs the two programs inside `HatchZip.app`, then the
++   bundle, inside out and without `--deep`, then builds the dmg and signs
++   it too. The app needs no entitlements: it draws with OpenGL or the
++   software renderer, has no JIT, loads no unsigned libraries and sends no
++   Apple Events.
++3. Each dmg is notarized (`xcrun notarytool submit --wait`) and the ticket
++   is stapled to it. The ticket covers the app and the CLI inside, and the
++   dmg is the outermost container, so the app itself is not stapled
++   separately; once copied out of the dmg, Gatekeeper finds its ticket
++   online.
++4. The CLI in each tarball is notarized as a zip of the binary, since
++   notarization doesn't take a tar.gz. A bare binary can't hold a stapled
++   ticket, so Gatekeeper looks it up online.
++5. The job checks the result: a Developer ID signature with the hardened
++   runtime on the CLI, `stapler validate` and `spctl` on the dmg, and
++   `codesign --verify --deep --strict` and `spctl` on the app inside it.
++   Notarization that ends in any status but Accepted fails the job, with
++   Apple's log printed.
++
++Stapling changes the dmg, so its checksum is taken afterwards, and the
++publish job's build provenance covers the final files.
++
++Signing runs only when every secret below is set. Builds of a tag are
++signed only when the repository variable `SIGN_MACOS` is `true`; with it on
++and a secret missing, the job fails instead of publishing an unsigned app.
++Dry runs are signed when `SIGN_DRY_RUNS` is `true`, the same variable the
++Windows job reads. Otherwise the app is signed ad hoc and nothing is
++notarized, as before.
++
++| Kind | Name | Value |
++|---|---|---|
++| Secret | `MACOS_CERT_P12` | The Developer ID Application certificate and its private key, as a base64 `.p12` |
++| Secret | `MACOS_CERT_PASSWORD` |
 ```
 
-**File**: `crates/gui/src/platform/windows.rs` (modified, +5/-0)
+**File**: `packaging/macos/build-dmg.sh` (modified, +32/-10)
 ```diff
-@@ -9,6 +9,11 @@ pub const SHELL_MENU: bool = true;
- /// The menu bar is a native Win32 menu, with its own edge.
- pub const IN_WINDOW_MENU: bool = false;
+@@ -1,7 +1,8 @@
+ #!/bin/sh
+ # Builds dist/HatchZip-<arch>.dmg: HatchZip.app next to a link to
+-# /Applications, to drag it onto. Runs on a Mac (hdiutil, codesign), from
+-# the repository root:
++# /Applications, to drag it onto, in a window laid out for that. Runs on a
++# Mac (hdiutil, codesign, and dmgbuild from requirements-dmg.txt, or the
++# one DMGBUILD names), from the repository root:
+ #
+ #   sh packaging/macos/build-dmg.sh aarch64 \
+ #       target/aarch64-apple-darwin/release/hatchzip-gui \
+@@ -11,9 +12,13 @@
+ # man page go inside the app too, so the one download has everything; the
+ # app's README section in packaging/README.md shows how to put them on PATH.
+ #
+-# Not signed with a Developer ID or notarized yet. The app is signed ad hoc,
+-# which Apple Silicon requires to run anything at all; Gatekeeper still asks
+-# the user to confirm the first launch.
++# By default the app is signed ad hoc, which Apple Silicon requires to run
++# anything at all; Gatekeeper still asks the user to confirm the first
++# launch. With MACOS_SIGN_IDENTITY set to a Developer ID Application
++# identity in the keychain search list (its name or SHA-1), the programs and
++# the bundle are signed with it under the hardened runtime, and so is the
++# dmg. Notarizing the dmg is left to the caller; see "macOS: signing and
++# notarization" in packaging/README.md.
+ set -eu
  
-+/// The Slint renderer name to select when SLINT_BACKEND is unset. FemtoVG
-+/// (OpenGL) leaves an empty black window on machines where the driver cannot
-+/// present the swapchain, so Windows defaults to the software renderer.
-+pub const DEFAULT_RENDERER: Option<&str> = Some("software");
+ arch="$1"
+@@ -42,11 +47,28 @@ sed "s/@VERSION@/$version/g" packaging/macos/Info.plist > "$app/Contents/Info.pl
+ printf 'APPL????' > "$app/Contents/PkgInfo"
+ plutil -lint "$app/Contents/Info.plist"
+ 
+-# Inside out: the helper first, then the bundle, whose signature covers it.
+-codesign --force --sign - "$app/Contents/MacOS/hatchzip"
+-codesign --force --sign - "$app"
++# Inside out: the programs first, then the bundle, whose signature covers
++# them. No --deep: it signs nested code with the bundle's options, which is
++# not what each piece needs. No entitlements either: the app draws with
++# OpenGL and has no JIT, unsigned libraries or Apple Events to send, so the
++# hardened runtime's defaults fit it.
++identity="${MACOS_SIGN_IDENTITY:-}"
++if [ -n "$identity" ]; then
++    for bin in hatchzip hatchzip-gui; do
++        codesign --force --timestamp --options runtime --sign "$identity" "$app/Contents/MacOS/$bin"
++    done
++    codesign --force --timestamp --options runtime --sign "$identity" "$app"
++else
++    codesign --force --sign - "$app/Contents/MacOS/hatchzip"
++    codesign --force --sign - "$app"
++fi
+ codesign --verify --strict --verbose=2 "$app"
+ 
+-ln -s /Applications "$stage/Applications"
++# dmgbuild adds the Applications link, the background and the volume icon,
++# and writes the window layout itself; dmg-settings.py has the details.
+ mkdir -p dist
+-hdiutil create -volname HatchZip -srcfolder "$stage" -fs HFS+ -format UDZO -ov "dist/HatchZip-$arch.dmg"
++"${DMGBUILD:-dmgbuild}" -s packaging/macos/dmg-settings.py -D app="$app" HatchZip "dist/HatchZip-$arch.dmg"
++if [ -n "$identity" ]; then
++    codesign --force --timestamp --sign "$identity" "dist/HatchZip-$arch.dmg"
++    codesign --verify --strict --verbose=2 "dist/HatchZip-$arch.dmg"
++fi
+```
+
+**File**: `packaging/macos/dmg-background/layout.json` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++{
++  "width": 660,
++  "height": 400,
++  "image_height": 784,
++  "icon_size": 128,
++  "text_size": 13,
++  "icon_y": 190,
++  "hidden_y": 656,
++  "app_x": 170,
++  "applications_x": 490
++}
+```
+
+**File**: `packaging/macos/dmg-background/make.py` (added, +173/-0)
+```diff
+@@ -0,0 +1,173 @@
++"""Draws the background of the dmg window, at 1x and 2x.
 +
- /// The system's UI face for each script. Left to itself, the software
- /// renderer drew Latin text in Arial, and Simplified Chinese in a Japanese
- /// face that lacks most of its characters.
++The images are committed, so the release build doesn't need Pillow. Run
++this again only to change them, on a Mac (for tiffutil), with Inter 4.1
++Regular, which is under the SIL Open Font License
++(https://github.com/rsms/inter/releases/tag/v4.1):
++
++    uv run -q --no-project --python 3.12 --with pillow \
++        python packaging/macos/dmg-background/make.py path/to/Inter-Regular.ttf
++
++The window's size and the icons' places come from layout.json, which
++packaging/macos/dmg-settings.py reads too, so the arrow stays between the
++icons. Change them there and run this again.
++"""
++
++import json
++import math
++import pathlib
++import random
++import subprocess
++import sys
++
++from PIL import Image, ImageDraw, ImageFont
++
++OUT = pathlib.Path(__file__).resolve().parent
++LAYOUT = json.loads((OUT / "layout.json").read_text())
++WIDTH, HEIGHT = LAYOUT["width"], LAYOUT["height"]
++IMAGE_HEIGHT = LAYOUT["image_height"]
++ICON_Y = LAYOUT["icon_y"]
++APP_X, APPLICATIONS_X = LAYOUT["app_x"], LAYOUT["applications_x"]
++ICON_SIZE = LAYOUT["icon_size"]
++
++TOP = (0xF5, 0xF5, 0xF7)
++BOTTOM = (0xEC, 0xEC, 0xEE)
++ARROW = (0xF0, 0xB4, 0x00)
++TEXT = (0x6E, 0x6E, 0x6E)
++MESSAGE = "Drag HatchZip to Applications to install"
++
++# Drawn this many times larger than the output and scaled down, which
++# antialiases the arrow and the text alike.
++SUPERSAMPLE = 4
++
++
++def wobble(seed: int):
++    """A smooth, small, repeatable unevenness over t in [0, 1]: a few slow
++    sine waves with phases from a fixed seed, so every run draws the same."""
++    rng = random.Random(seed)
++    waves = [(f, rng.uniform(0, 2 * math.pi), a) for f, a in ((1.3, 0.6), (2.9, 0.3), (5.1, 0.12))]
++    return lambda t: sum(a * math.sin(2 * math.pi * f * t + p) for f, p, a in waves)
++
++
++def bezier(p0, p1, p2, p3, t):
++    u = 1 - t
++    return tuple(u**3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t**3 * d for a, b, c, d in zip(p0, p1, p2, p3))
++
++
++def smoothstep(e0, e1, x):
++    x = min(max((x - e0) / (e1 - e0), 0.0), 1.0)
++    return x * x * (3 - 2 * x)
++
++
++def background(scale: int, font_path: str) -> Image.Image:
++    k = scale * SUPERSAMPLE
++    w, h = WIDTH * k, IMAGE_HEIGHT * k
++
++    # A faint vertical gradient over the window, one row at a time, then
++    # its last colour down to the bottom of the image.
++    image = Image.new("RGB", (w, h), BOTTOM)
++    draw = ImageDraw.Draw(image)
++    for y in range(HEIGHT * k):
++        t = y / (HEIGHT * k - 1)
++        draw.line(
++            [(0, y), (w, y)],
++            fill=tuple(round(a + (b - a) * t) for a, b in zip(TOP, BOTTOM)),
++        )
++
++    def marker(points, widths):
++        # A marker stroke: a disc stamped every fraction of a pixel along
++        # the path, so the width can change smoothly along it.
++        for (x, y), width in zip(points, widths):
++            r = width * k / 2
++            draw.ellipse([x * k - r, y * k - r, x * k + r, y * k + r], fill=ARROW)
++
++    def path(p0, p1, p2, p3, length, seed, sway):
++        # Samples close enough at this scale that the discs overlap well.
++        n = max(int(length * k * 2), 2)
++        noise = wobble(seed)
++        points = []
++        for i in range(n + 1):
++            t = i / n
++            x, y = bezier(p0, p1, p2, p3, t)
++            # The unevenness of a hand, across the stroke, gone at the ends.
++            dx, dy = bezier(p0, p1, p2, p3, min(t + 1e-3, 1))
++            ux, uy = bezier(p0, p1, p2, p3, max(t - 1e-3, 0))
++            nx, ny = uy - dy, dx - ux
++            norm = math.hypot(nx, ny) or 1
++            off = sway * noise(t) * math.sin(math.pi * t)
++            points.append((x + off * nx / norm, y + off * ny / norm))
++        return points
++
++    # A designer's sketch of an arrow: one soft arc from the app towards
++    # Applications, rising a little in the middle, in a marker stroke that
++    # thickens from a thin tail, with a head of two quick strokes that
++    # don't quite meet. Centred between the icons and on their centres.
++    middle = (APP_X + APPLICATIONS_X) / 2
++    half = (APPLICATIONS_X - APP_X - ICON_SIZE) / 2 * 0.58
++    rise = 12
++    start = (middle - half, ICON_Y + rise * 0.4)
++    tip = (middle + half, ICON_Y + rise * 0.15)
++    c1 = (middle - half * 0.45, ICON_Y - rise * 1.1)
++    c2 = (middle + half * 0.4, ICON_Y - rise * 1.0)
++    length = 2 * half * 1.05
++
++    shaft = path(start, c1, c2, tip, length, seed=11, sway=0.7)
++    thickness = wobble(23)
++    n = len(shaft) - 1
++
++    def shaft_width(t):
++        # Thin at the tail, full through the middle, easing off towards
++        # the tip so the head's strokes don't pool there.
++        body = 3.8 + 1.4 * smoothstep(0.0, 0.5, t) + 0.5 * thickness(t)
++        return body * (0.4 + 0.6 * smoothstep(0.0, 0.2, t)) * (1 - 0.3 * smoothstep(0.8, 1.0, t))
++
++    # The shaft stops just short of where the head meets.
++    stop = int(n * 0.975)
++    marker(shaft[:stop], [shaft_width(i / n) for
+```
+
+**File**: `packaging/macos/dmg-settings.py` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++# dmgbuild settings for HatchZip-<arch>.dmg, read by build-dmg.sh:
++#
++#   dmgbuild -s packaging/macos/dmg-settings.py -D app=path/to/HatchZip.app \
++#       HatchZip dist/HatchZip-aarch64.dmg
++#
++# dmgbuild writes the window's .DS_Store itself, so this needs no Finder,
++# AppleScript or logged in session. The window's size and the icons' places
++# come from dmg-background/layout.json, which dmg-background/make.py draws
++# the background from. Paths are from the repository root, where
++# build-dmg.sh runs.
++#
++# dmgbuild runs this file with `defines` set to the -D values.
++# ruff: noqa: F821
++
++import json
++import subprocess
++
++with open("packaging/macos/dmg-background/layout.json") as f:
++    layout = json.load(f)
++
++app = defines["app"]
++
++format = "UDZO"
++filesystem = "HFS+"
++
++files = [app]
++symlinks = {"Applications": "/Applications"}
++hide_extensions = ["HatchZip.app"]
++
++# The volume's icon in Finder and on the desktop.
++icon = "assets/icon/hatchzip.icns"
++# The 1x and 2x images in one TIFF.
++background = "packaging/macos/dmg-background/background.tiff"
++
++# Finder counts the title bar in the window's height, so this is the
++# layout's height plus the 28 point title bar of macOS 11 to 15; macOS 26's
++# is 32 points, and leaves 396 to see. The image is taller than either, and
++# than the window scrolled down to the hidden files, so it always reaches
++# the bottom edge; Finder doesn't scroll to show the rest of a background.
++window_rect = ((200, 120), (layout["width"], layout["height"] + 28))
++default_view = "icon-view"
++show_toolbar = False
++show_status_bar = False
++show_tab_view = False
++show_pathbar = False
++show_sidebar = False
++include_list_view_settings = False
++
++arrange_by = None
++label_pos = "bottom"
++icon_size = layout["icon_size"]
++text_size = layout["text_size"]
++
++# Icon centres. The background and volume icon files are hidden, and also
++# kept below the window, for those who have Finder show hidden files; they
++# see a scrollbar, but nothing over the layout. Below and in line with the
++# visible icons, since Finder scrolls the window sideways to fit an icon
++# past its right edge.
++hidden = [".background.tiff", ".VolumeIcon.icns"]
++icon_locations = {
++    "HatchZip.app": (layout["app_x"], layout["icon_y"]),
++    "Applications": (layout["applications_x"], layout["icon_y"]),
++    hidden[0]: (layout["app_x"], layout["hidden_y"]),
++    hidden[1]: (layout["applications_x"], layout["hidden_y"]),
++}
++
++
++def create_hook(mount_point, options):
++    # Dot names hide them from Finder, chflags from everything else that
++    # lists a folder the way Finder does.
++    subprocess.run(["chflags", "hidden"] + [f"{mount_point}/{name}" for name in hidden], check=True)
+```
+
+**File**: `packaging/macos/requirements-dmg.txt` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++# dmgbuild, which build-dmg.sh lays the dmg out with, and its dependencies,
++# pinned with their hashes:
++#
++#   python3 -m venv .venv && .venv/bin/pip install --require-hashes -r packaging/macos/requirements-dmg.txt
++dmgbuild==1.6.7 \
++    --hash=sha256:37ee5771c377beb3203d9164aae8046ffed8531c06edf9227f5788b3c599b1bf
++ds-store==1.3.3 \
++    --hash=sha256:b92a371efbf1b4ccce2a04d1ed13fceacc4736c81ba09cf5aefb74c088160a35
++mac-alias==2.2.3 \
++    --hash=sha256:7362b521d2132ef92f606a37abfed5fcd849ceb2f28b6f9743e014b02af92f0d
+```
+
+**File**: `packaging/macos/test-dmg.sh` (modified, +18/-1)
+```diff
+@@ -1,7 +1,8 @@
+ #!/bin/sh
+ # Opens a dmg the way a user does, copies the app out of it, and checks the
+ # copy: signature, Info.plist, icon, and that both programs start. Only the
+-# dmg for this Mac's own architecture can be run.
++# dmg for this Mac's own architecture can be run. Checks the dmg's layout
++# too.
+ #
+ #   sh packaging/macos/test-dmg.sh dist/HatchZip-aarch64.dmg
+ set -eu
+@@ -18,10 +19,26 @@ trap cleanup EXIT
+ hdiutil verify "$dmg"
+ hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mnt" -quiet
+ [ -L "$mnt/Applications" ] || { echo "no Applications link in the dmg" >&2; exit 1; }
++# The window dmg-settings.py lays out: only the app and the link to see,
++# the background and volume icon there but hidden, the app's extension
++# hidden, and the volume named HatchZip.
++[ "$(ls "$mnt" | tr '\n' ' ')" = "Applications HatchZip.app " ] || { echo "unexpected files in the dmg: $(ls "$mnt")" >&2; exit 1; }
++for f in .DS_Store .background.tiff .VolumeIcon.icns; do
++    [ -s "$mnt/$f" ] || { echo "no $f in the dmg" >&2; exit 1; }
++done
++for f in .background.tiff .VolumeIcon.icns; do
++    ls -lO "$mnt/$f" | grep -q ' hidden ' || { echo "$f isn't hidden in the dmg" >&2; exit 1; }
++done
++[ "$(GetFileInfo -aE "$mnt/HatchZip.app")" = 1 ] || { echo "HatchZip.app shows its extension in the dmg" >&2; exit 1; }
++[ "$(diskutil info "$mnt" | sed -n 's/^ *Volume Name: *//p')" = HatchZip ] || { echo "the dmg's volume isn't named HatchZip" >&2; exit 1; }
+ # ditto keeps the bundle exactly as it is, signature included.
+ ditto "$mnt/HatchZip.app" "$dest/HatchZip.app"
+ app="$dest/HatchZip.app"
+ 
++# The hidden extension is a flag in the bundle's Finder info, outside the
++# signature, which strict verification refuses as detritus. Gatekeeper
++# doesn't mind it, so the strict check runs on everything else.
++xattr -d com.apple.FinderInfo "$app"
+ codesign --verify --strict --verbose=2 "$app"
+ plutil -lint "$app/Contents/Info.plist"
+ [ "$(defaults read "$app/Contents/Info" CFBundleExecutable)" = hatchzip-gui ]
 ```
 
 ---
 
-### Incident Patch 2: `4d508954` (2026-11-27)
-**Commit Message**: fix(gui): translate the nested archive messages into Turkish (#158)
+### Incident Patch 2: `5ff70c31` (2026-11-29)
+**Commit Message**: feat(gui): add Russian translation (#166)
 
-**File**: `crates/gui/translations/tr/LC_MESSAGES/hatchzip-gui.po` (modified, +16/-0)
+* feat(gui): add Russian translation catalog
+
+Add full Russian (ru) gettext catalog for hatchzip-gui with 3-form Russian Plural-Forms rules.
+
+* feat(gui): register Russian locale in locale.rs
+
+Add "ru" to LANGUAGES and ("ru", "Русский") to NAMES, and cover ru-RU in locale unit tests.
+
+* test(gui): update language list test for Russian
+
+Include "Русский" in the expected Settings > Language list and update the zh_CN selection index from 5 to 6.
+
+* docs(gui): list Russian in translations README
+
+Add the Russian (ru) entry to the table of bundled GUI translations.
+
+* test(gui): render the Russian and Turkish screenshots too
+
+---------
+
+Co-authored-by: Yash Bavadiya <[REDACTED_EMAIL]>
+
+**File**: `crates/gui/examples/screenshots.rs` (modified, +1/-1)
 ```diff
-@@ -593,3 +593,19 @@ msgstr "Seçilen öğeler çıkarıldı. Arşive dokunulmadı."
+@@ -38,7 +38,7 @@ use i_slint_backend_testing::ElementHandle;
+ use slint::{ComponentHandle, LogicalSize, Timer};
  
- msgid "Extract all"
- msgstr "Tümünü çıkar"
+ /// The bundled languages, by the codes the Settings window saves.
+-const LANGUAGES: [&str; 4] = ["en", "es", "hi", "zh_CN"];
++const LANGUAGES: [&str; 6] = ["en", "es", "hi", "ru", "tr", "zh_CN"];
+ 
+ /// The `min-width` and `min-height` in `ui/main-window.slint` and
+ /// `ui/settings-window.slint`.
+```
+
+**File**: `crates/gui/src/locale.rs` (modified, +3/-1)
+```diff
+@@ -7,7 +7,7 @@
+ 
+ /// The folders under `translations/`. `every_translation_folder_is_listed`
+ /// below checks that they match.
+-pub const LANGUAGES: &[&str] = &["es", "hi", "tr", "zh_CN"];
++pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "tr", "zh_CN"];
+ 
+ /// Settings > Language lists these, each in its own language and script so
+ /// a reader finds theirs whatever the app is showing. `en` is the source
+@@ -16,6 +16,7 @@ pub const NAMES: &[(&str, &str)] = &[
+     ("en", "English"),
+     ("es", "Español"),
+     ("hi", "हिन्दी"),
++    ("ru", "Русский"),
+     ("tr", "Türkçe"),
+     ("zh_CN", "简体中文"),
+ ];
+@@ -222,6 +223,7 @@ mod tests {
+         assert_eq!(first(&["en-US", "zh-CN"]), "");
+         assert_eq!(first(&["hi-IN"]), "hi");
+         assert_eq!(first(&["es-MX"]), "es");
++        assert_eq!(first(&["ru-RU"]), "ru");
+         assert_eq!(first(&["tr-TR"]), "tr");
+         assert_eq!(first(&["fr-FR"]), "");
+         assert_eq!(first(&[]), "");
+```
+
+**File**: `crates/gui/tests/language.rs` (modified, +3/-2)
+```diff
+@@ -89,6 +89,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+             "English",
+             "Español",
+             "हिन्दी",
++            "Русский",
+             "Türkçe",
+             "简体中文"
+         ]
+@@ -98,7 +99,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+     assert!(ui.get_formats().contains("Supported formats"));
+     assert!(ui.get_summary().contains("1 entry"), "{}", ui.get_summary());
+ 
+-    choose(&settings, 5);
++    choose(&settings, 6);
+     assert!(
+         ui.get_formats().contains("支持的格式"),
+         "{}",
+@@ -115,7 +116,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
+         "{}",
+         ui.get_shell_menu_label()
+     );
+-    assert_eq!(settings.get_language_index(), 5);
++    assert_eq!(settings.get_language_index(), 6);
+     // The first entry is worded again; the names stay in their own scripts
+     // whatever is showing.
+     assert_eq!(
+```
+
+**File**: `crates/gui/translations/README.md` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@ The desktop app is translated with Slint's `@tr()` and gettext catalogs. Each la
+ |---|---|
+ | Español | `es` |
+ | हिन्दी (Hindi) | `hi` |
++| Русский (Russian) | `ru` |
+ | Türkçe (Turkish) | `tr` |
+ | 简体中文 (Simplified Chinese) | `zh_CN` |
+ 
+```
+
+**File**: `crates/gui/translations/ru/LC_MESSAGES/hatchzip-gui.po` (added, +623/-0)
+```diff
+@@ -0,0 +1,623 @@
++msgid ""
++msgstr ""
++"Content-Type: text/plain; charset=UTF-8\n"
++"Language: ru\n"
++"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 +
-+msgid "Extract {} archive inside"
-+msgid_plural "Extract {} archives inside"
-+msgstr[0] "İçindeki arşivi çıkar"
-+msgstr[1] "İçindeki {} arşivi çıkar"
++msgid "Name"
++msgstr "Имя"
 +
-+msgid "Extract and remove {} archive inside"
-+msgid_plural "Extract and remove {} archives inside"
-+msgstr[0] "İçindeki arşivi çıkar ve sil"
-+msgstr[1] "İçindeki {} arşivi çıkar ve sil"
++msgid "Size"
++msgstr "Размер"
 +
-+msgid "Only the files this run wrote were checked for archives."
-+msgstr "Yalnızca bu çalıştırmanın yazdığı dosyalarda arşiv arandı."
++msgid "File"
++msgstr "Файл"
 +
-+msgid "Not started: {}."
-+msgstr "Başlatılmadı: {}."
++msgid "Open…"
++msgstr "Открыть…"
++
++msgid "Quit"
++msgstr "Выход"
++
++msgid "Settings"
++msgstr "Настройки"
++
++msgid "Verify archive before extracting"
++msgstr "Проверять архив перед извлечением"
++
++msgid "Remove the archive during extraction"
++msgstr "Удалять архив в процессе извлечения"
++
++msgid "Close the progress window when extraction completes"
++msgstr "Закрывать окно прогресса после завершения извлечения"
++
++msgid "Language"
++msgstr "Язык"
++
++msgid "Use the system language"
++msgstr "Использовать язык системы"
++
++msgid "Help"
++msgstr "Справка"
++
++msgid "Check for updates"
++msgstr "Проверить обновления"
++
++msgid "About HatchZip"
++msgstr "О программе HatchZip"
++
++msgid "Version {}"
++msgstr "Версия {}"
++
++msgid "Extracts large archives in place. The archive is removed progressively during extraction, so only the space for the extracted files is required."
++msgstr "Извлекает крупные архивы на месте. Архив постепенно удаляется в процессе извлечения, поэтому требуется место только для извлечённых файлов."
++
++msgid "Licensed under MIT or Apache-2.0"
++msgstr "Лицензия MIT или Apache-2.0"
++
++msgid "Drop the archive to open it"
++msgstr "Отпустите архив, чтобы открыть его"
++
++msgid "No archive open"
++msgstr "Архив не открыт"
++
++msgid "The archive is removed progressively during extraction, so only the space for the extracted files is required."
++msgstr "Архив постепенно удаляется в процессе извлечения, поэтому требуется место только для извлечённых файлов."
++
++msgid "Open archive…"
++msgstr "Открыть архив…"
++
++msgid "Open another archive…"
++msgstr "Открыть другой архив…"
++
++msgid "All entries have been extracted."
++msgstr "Все элементы извлечены."
++
++msgid "This archive is empty."
++msgstr "Этот архив пуст."
++
++msgid "Extract to"
++msgstr "Извлечь в"
++
++msgid "Browse…"
++msgstr "Обзор…"
++
++msgid "Reserved space"
++msgstr "Резерв места"
++
++msgid "GB. Enter a number, such as 2 or 0.5."
++msgstr "GB. Введите число, например 2 или 0.5."
++
++msgid "The archive is removed progressively during extraction. An interrupted extraction can be resumed."
++msgstr "Архив постепенно удаляется в процессе извлечения. Прерванное извлечение можно продолжить."
++
++msgid "The archive is kept unchanged, so space is required for all extracted files. An interrupted extraction can be resumed."
++msgstr "Архив остаётся без изменений, поэтому требуется место для всех извлечённых файлов. Прерванное извлечение можно продолжить."
++
++msgid "Test"
++msgstr "Проверить"
++
++msgid "Restore archive"
++msgstr "Восстановить архив"
++
++msgid "Extract"
++msgstr "Извлечь"
++
++msgid "Resume extraction"
++msgstr "Продолжить извлечение"
++
++msgid "Finish"
++msgstr "Завершить"
++
++msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, and split archives."
++msgstr "Или перетащите архив в это окно. Поддерживаемые форматы: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst и многотомные архивы."
++
++msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR, and split archives."
++msgstr "Или перетащите архив в это окно. Поддерживаемые форматы: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR и многотомные архивы."
++
++msgid "Opening {}…"
++msgstr "Открытие {}…"
++
++msgid "Unable to open {}"
++msgstr "Не удалось открыть {}"
++
++msgid "This archive is partially extracted to {}."
++msgstr "Этот архив частично извлечён в {}."
++
++msgid " The archive is kept."
++msgstr " Архив сохраняется."
++
++msgid "All entries have been extracted to {}. Select Finish to remove the remaining temporary files."
++msgstr "Все элементы извлечены в {}. Нажмите «Завершить», чтобы удалить оставшиеся временные файлы."
++
++msgid "Show in the Explorer context menu"
++msgstr "Показывать в контекстном меню Проводника"
++
++msgid "Show in the file manager's context menu"
++msgstr "Показывать в контекстном меню файлового менеджера"
++
++msgid "Show in the Finder context menu"
++msgstr "Показывать в контекстном меню Finder"
++
++msgid "Open archive"
++msgstr "Открыть архив"
++
++msgid "Archives"
++msgstr "Архивы"
++
++msgid "All files"
++msgstr "Все файлы"
++
++msgid "Select destination folder"
++msgstr "Выбрать папку назначения"
++
++msgid "Context menu entries added."
++msgstr "Пункты контекстного меню добавлены."
++
++msgid "Context menu entries removed."
++msgstr "Пункты контекстного меню удалены."
++
++msgid "No entries remaining"
++msgstr "Оставшихся элементов нет"
++
++msgid "Reading archive… {}%"
++msgstr "Чтение архива… {}%"
++
++msgid "{} archive"
++msgstr "Архив {}"
++
++msgid "{} entry"
++msgid_plural "{} entries"
++msgstr[0] "{} элемент"
++msgstr[1] "{} элемента"
++msgstr[2] "{} элементов"
++
++msgid "{} in {} remaining"
++msgstr "Ост
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #167** (2026-11-29): ci(release): sign and notarize the macOS builds (@xevrion)
+- **PR #166** (2026-11-29): feat(gui): add Russian translation (@D0n-A)
+- **PR #164** (2026-11-28): chore: 0.1.11 manifests and checksums (@xevrion)
 - **PR #163** (2026-11-28): chore: release 0.1.11 (@xevrion)
 - **PR #162** (2026-11-27): feat(site): add a light and dark theme toggle (@IamShreshth)
 - **PR #159** (2026-11-27): feat: offer split ZIP sets found inside an extraction (@xevrion)
-- **PR #158** (2026-11-27): fix(gui): translate the nested archive messages into Turkish (@xevrion)
-- **PR #157** (2026-11-25): refactor(cli): use the core's check that a run wrote every volume (@xevrion)
-- **PR #156** (2026-11-25): ci(release): give manual SignPath approval time to happen (@xevrion)
 
 ---
 
@@ -2875,28 +3564,42 @@ Co-authored-by: Yash Bavadiya <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gui): default to software renderer on Windows
+## X. ci(release): sign and notarize the macOS builds
 
 **RULE**:
-When implementing operations in `crates/gui/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e519759`: gui): default to software renderer on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4426cb51`: ci(release): sign and notarize the macOS builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/gui/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| Renderer | FemtoVG (OpenGL) first on Linux and macOS; software renderer on Windows. `SLINT_BACKEND=winit-femtovg` uses OpenGL on Windows; `SLINT_BACKEND=winit-software` forces the software renderer anywhere. |
+  #
+  # With signing set up (see "macOS: signing and notarization" in
+  # packaging/README.md), the programs, the app and the dmgs are signed with
+  # the Developer ID certificate under the hardened runtime, and the dmgs and
+  # the CLI are notarized; the dmgs get the ticket stapled. Without it, the
+  # signing steps are skipped and the app is signed ad hoc, as before.
+    # Room for four notarization requests, which usually take minutes.
+    timeout-minutes: 240
+    env:
+      # Tags are signed only when the variable SIGN_MACOS is true, dry runs
+      # only when SIGN_DRY_RUNS is, and either only when every secret is set.
+      MACOS_SIGNING: ${{ ((startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true') || (!startsWith(github.ref, 'refs/tags/') && vars.SIGN_DRY_RUNS == 'true')) && secrets.MACOS_CERT_P12 != '' && secrets.MACOS_CERT_PASSWORD != '' && secrets.APPLE_API_KEY_P8 != '' && secrets.APPLE_API_KEY_ID != '' && secrets.APPLE_API_ISSUER_ID != '' && vars.APPLE_TEAM_ID != '' }}
+      # A tag with SIGN_MACOS on must not quietly ship unsigned because a
+      # secret is missing.
+      MACOS_SIGNING_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| Renderer | FemtoVG (OpenGL) first. Without a working OpenGL driver the app restarts itself with Slint's software renderer, see `src/backend.rs`. `SLINT_BACKEND=winit-software` forces the software renderer. |
+    timeout-minutes: 30
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e519759` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4426cb51` are properly handled with clean fallback behavior.

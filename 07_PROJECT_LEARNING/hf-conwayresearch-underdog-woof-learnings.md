@@ -3,7 +3,7 @@
 > **Source Version**: `hf-conwayres`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T03:12:57.442Z  
+> **Timestamp**: 2026-11-29T14:37:07.741Z  
 > **Learning ID**: `learn-huggingface-conwayresearch-underdog-woof`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -12,22 +12,22 @@
 
 ---
 
-# Forensic Learning Record (Deep Inspection): ConwayResearch/Underdog-Woof
+# Forensic Learning Record (Deep Inspection): LoyalAI/Underdog-Woof
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ConwayResearch/Underdog-Woof](https://huggingface.co/ConwayResearch/Underdog-Woof))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T03:12:57.339Z  
+> **Harvest Timestamp**: 2026-11-29T14:37:07.576Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
-- **Repository / Resource**: `ConwayResearch/Underdog-Woof`
+- **Repository / Resource**: `LoyalAI/Underdog-Woof`
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4 downloads | 270 likes
+- **Stars / Engagement**: 4 downloads | 276 likes
 
 ---
 

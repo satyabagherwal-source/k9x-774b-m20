@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-0CHF",
-    "timestamp": "2026-11-27T12:41:37.587Z",
-    "repository": "meshtastic/Meshtastic-Android",
-    "learningId": "learn-github-meshtastic-meshtastic-android",
-    "contentHash": "84d38badf78d2edacc64b449db5dcdccfd71a380799d61d82f740d5373bb0e39",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-0E1W",
-    "timestamp": "2026-11-27T12:41:39.620Z",
-    "repository": "infracost/infracost",
-    "learningId": "learn-github-infracost-infracost",
-    "contentHash": "fda9e1a3677f028bfffe246c1239bef289d9f892acbcae3b850a113b218e839f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-0HWQ",
-    "timestamp": "2026-11-27T12:41:44.618Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "09a9da363227380a8f38396290267bc38e4445fb0b433886e8a1908ab8f768db",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-N00J",
     "timestamp": "2026-11-27T12:59:14.515Z",
     "repository": "rtk-ai/rtk",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "78840e5ddb774f4c0419db1c71631cb9f03149945eb8098de62454f8e9b251e7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-0LRD",
+    "timestamp": "2026-11-29T14:37:08.521Z",
+    "repository": "LoyalAI/Underdog-Woof",
+    "learningId": "learn-huggingface-conwayresearch-underdog-woof",
+    "contentHash": "e26654309709366e6a170094e96492c6d566a9c64197e092a272aa886e1d691f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-0P4J",
+    "timestamp": "2026-11-29T14:37:12.883Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "a6f5e0edc2bcd252f8c6950c2d9f76035e3042793e659e9ee8d77c86870b0ed9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-0YY8",
+    "timestamp": "2026-11-29T14:37:25.616Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "37fd2be98a16ed220b6ea1877094275506635c04dfc15acd8495128a52af64b4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "1ee3f4cb",
+    "sourceVersion": "234e8119",
     "license": "NOASSERTION",
-    "contentHash": "ba6875d2d9123bd29ac884092c11efeb1ed1e76700e2d5756a000c9571b5043a",
-    "lastHarvestedAt": "2026-11-28T14:46:51.835Z",
+    "contentHash": "37fd2be98a16ed220b6ea1877094275506635c04dfc15acd8495128a52af64b4",
+    "lastHarvestedAt": "2026-11-29T14:37:25.621Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -12340,13 +12340,13 @@
     "learningId": "learn-huggingface-cactus-compute-mirage"
   },
   "hf-conwayresearch-underdog-woof": {
-    "repository": "ConwayResearch/Underdog-Woof",
+    "repository": "LoyalAI/Underdog-Woof",
     "platform": "huggingface",
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Woof",
     "sourceVersion": "hf-conwayresearch-underdog-woof",
     "license": "Open-Source",
-    "contentHash": "8a353cdb9a5dd52b2743d8977275a1e1d23e06faca50d6b7ac3a42771be69801",
-    "lastHarvestedAt": "2026-11-26T03:12:57.968Z",
+    "contentHash": "e26654309709366e6a170094e96492c6d566a9c64197e092a272aa886e1d691f",
+    "lastHarvestedAt": "2026-11-29T14:37:08.526Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-woof"
   },
   "caviraoss-longmemory": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "520423b4",
+    "sourceVersion": "4426cb51",
     "license": "Apache-2.0",
-    "contentHash": "a3c5c053c6ad886a1a41bac365ba0c409444b3e140ccecbec2783bff1e91680b",
-    "lastHarvestedAt": "2026-11-28T07:03:37.996Z",
+    "contentHash": "a6f5e0edc2bcd252f8c6950c2d9f76035e3042793e659e9ee8d77c86870b0ed9",
+    "lastHarvestedAt": "2026-11-29T14:37:12.888Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

@@ -14332,3 +14332,7 @@
 | `CYCLE-20261129-95JA` | `2026-11-29T13:47:48.166Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11238` | Yes (`361d330e...`) |
 | `CYCLE-20261129-XDSK` | `2026-11-29T14:06:38.612Z` | `mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md` | Yes (`59fd2971...`) |
 | `CYCLE-20261129-XR7I` | `2026-11-29T14:06:55.998Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11239` | Yes (`78840e5d...`) |
+| `CYCLE-20261129-0LRD` | `2026-11-29T14:37:08.521Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | Yes (`e2665430...`) |
+| `CYCLE-20261129-0P4J` | `2026-11-29T14:37:12.883Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11240` | Yes (`a6f5e0ed...`) |
+| `CYCLE-20261129-0YY8` | `2026-11-29T14:37:25.616Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11241` | Yes (`37fd2be9...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T14:38:07.479Z` | `hf-conwayresearch-underdog-woof` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-54846C0D` [Domain D] | Yes (`d6992004...`) |

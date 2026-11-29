@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T14:07:02.015Z",
-  "total_records": 2961,
+  "last_updated": "2026-11-29T14:38:08.960Z",
+  "total_records": 2963,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1072,
+      "total": 1074,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1152,7 +1152,9 @@
         "DOM-D-0F21444C",
         "DOM-D-F1C6103C",
         "DOM-D-F10F1A65",
-        "DOM-D-1D25D05E"
+        "DOM-D-1D25D05E",
+        "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-woof-core-invariants",
+        "DOM-D-54846C0D"
       ]
     },
     "E": {
@@ -13219,8 +13221,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "961c197486c4b29a89e6f84965d9ead08b27c7132067a0e448a05e3e66ec1461",
-      "created_at": "2026-11-28T14:46:52.462Z"
+      "content_hash": "46a75276a6e51dd0b778a90f984f0695ac6c7a232a9b1db4e59a23a5de8eaf4c",
+      "created_at": "2026-11-29T14:37:26.299Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -22339,8 +22341,8 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-learnings-technical-construction-intelligence-lioensky-vcpto.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "c33c29804cd1ae318663a9b8e35b0ba5f3b70099b056a3930d6067f8f3a87414",
-      "created_at": "2026-11-28T14:47:36.023Z"
+      "content_hash": "1edf97d67a2b10d71d470c8f42b25ad78ef3c675d08a8aebe7a661e8e4caf44d",
+      "created_at": "2026-11-29T14:38:08.960Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i",
@@ -23356,8 +23358,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-learnings-research-knowledge-intelligence-hf-con.md",
       "repository": "hf-conwayresearch-underdog-woof-learnings",
-      "content_hash": "6b85adc3d1454ab483f46203dff68943ec1c057bddaf7108471637f754efb5f8",
-      "created_at": "2026-11-26T03:13:18.255Z"
+      "content_hash": "3516ec7d0c24215a7749005172e07040bdd9ae8ccfa90fbb29c7aa2127107853",
+      "created_at": "2026-11-29T14:38:07.859Z"
     },
     "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants",
@@ -34196,8 +34198,8 @@
       "title": "Technical Construction Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-technical-construction-intelligence-xevrion-hatchzip-core-invar.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "edbb8effd73375ec442e1e471dbeb030064aa61d1c7727ea261040b3a9af31ce",
-      "created_at": "2026-11-19T13:07:59.873Z"
+      "content_hash": "6a47f96676e3b44a2c2423570f383fb2b84287dbe6b7289e845edb3c8491cd1e",
+      "created_at": "2026-11-29T14:37:13.521Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -34205,8 +34207,8 @@
       "title": "Technical Construction Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-learnings-technical-construction-intelligence-xevrion-hatchzip-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "4f9e86a8a82adc8ddd3c25110ccfbb56717cf305003c42a2a04c7450a1bcd9ae",
-      "created_at": "2026-11-19T13:08:08.534Z"
+      "content_hash": "4b771199fb9ade90694d4a2a78edaba8cb42467bbe6ea46dd7bdf6158626d5d9",
+      "created_at": "2026-11-29T14:37:31.163Z"
     },
     "domain_intelligence-human-need-intelligence-bahdotsh-wrkflw-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-bahdotsh-wrkflw-core-invariants",
@@ -50481,6 +50483,57 @@
       "repository": "pingcap-autoflow-learnings",
       "content_hash": "4cc265ff07e6cece4c90b8fe7a744b5a3a79844a5760c235d187c705bb4301f0",
       "created_at": "2026-11-29T13:05:17.088Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-woof-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-woof-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Woof Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-research-knowledge-intelligence-loyalai-underdog.md",
+      "repository": "LoyalAI/Underdog-Woof",
+      "content_hash": "caab504b15770741cad7a4b6d1615dce9d346d24375cfcf1b27fcdf5559a8858",
+      "created_at": "2026-11-29T14:37:08.856Z"
+    },
+    "DOM-D-54846C0D": {
+      "record_id": "DOM-D-54846C0D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): LoyalAI/Underdog-Woof",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ConwayResearch/Underdog-Woof](https://huggingface.co/ConwayResearch/Underdog-Woof))  \n> **Source Version**: `hf-conwayres`  \n> **License**: Open-",
+      "content_hash": "d69920045e1324c810b5984e18c9cba8576e7496b30166d8efaef8f5efee5acb",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md`  \n> **Source**: huggingface ([https://",
+      "provenance": {
+        "source_uri": "project://hf-conwayresearch-underdog-woof/hf-conwayresearch-underdog-woof-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T14:37:31.692Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-conwayresearch-underdog-woof)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-conwayresearch-underdog-woof"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T14:38:07.436Z"
     }
   }
 }

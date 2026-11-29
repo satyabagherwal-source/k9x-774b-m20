@@ -14365,3 +14365,7 @@ Every entry in this ledger must capture:
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `95751de9` | Multi-dimensional audit evidence | 2026-11-29T13:47:48.171Z |
 | `learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf` | `https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-11-29T14:06:38.617Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `342e4bec` | Multi-dimensional audit evidence | 2026-11-29T14:06:56.003Z |
+| `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-11-29T14:37:08.526Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `4426cb51` | Multi-dimensional audit evidence | 2026-11-29T14:37:12.888Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `234e8119` | Multi-dimensional audit evidence | 2026-11-29T14:37:25.621Z |
+| `learn-dom-d-54846c0d` | `project://hf-conwayresearch-underdog-woof` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | 2026-11-29T14:38:07.479Z |

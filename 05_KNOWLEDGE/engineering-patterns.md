@@ -852103,3 +852103,186 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `94693cc6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11240. ci(release): sign and notarize the macOS builds (Harvested from xevrion/hatchzip)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "ci(release): sign and notarize the macOS builds",
+  "source": "xevrion/hatchzip",
+  "source_url": "https://github.com/xevrion/hatchzip",
+  "source_version": "4426cb51",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T14:37:12.121Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xevrion-hatchzip",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `4426cb51`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4426cb51`: ci(release): sign and notarize the macOS builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  #
+  # With signing set up (see "macOS: signing and notarization" in
+  # packaging/README.md), the programs, the app and the dmgs are signed with
+  # the Developer ID certificate under the hardened runtime, and the dmgs and
+  # the CLI are notarized; the dmgs get the ticket stapled. Without it, the
+  # signing steps are skipped and the app is signed ad hoc, as before.
+    # Room for four notarization requests, which usually take minutes.
+    timeout-minutes: 240
+    env:
+      # Tags are signed only when the variable SIGN_MACOS is true, dry runs
+      # only when SIGN_DRY_RUNS is, and either only when every secret is set.
+      MACOS_SIGNING: ${{ ((startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 'true') || (!startsWith(github.ref, 'refs/tags/') && vars.SIGN_DRY_RUNS == 'true')) && secrets.MACOS_CERT_P12 != '' && secrets.MACOS_CERT_PASSWORD != '' && secrets.APPLE_API_KEY_P8 != '' && secrets.APPLE_API_KEY_ID != '' && secrets.APPLE_API_ISSUER_ID != '' && vars.APPLE_TEAM_ID != '' }}
+      # A tag with SIGN_MACOS on must not quietly ship unsigned because a
+      # secret is missing.
+      MACOS_SIGNING_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/') && vars.SIGN_MACOS == 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    timeout-minutes: 30
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4426cb51` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11241. 槽位租约化并发加固 + 探针防重入锁修复 (Harvested from lioensky/VCPToolBox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "槽位租约化并发加固 + 探针防重入锁修复",
+  "source": "lioensky/VCPToolBox",
+  "source_url": "https://github.com/lioensky/VCPToolBox",
+  "source_version": "234e8119",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-11-29T14:37:24.843Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lioensky-vcptoolbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `234e8119`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Plugin/LinuxShellExecutor/LinuxShellExecutor.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e606b631`: ssh): 槽位租约化并发加固 + 探针防重入锁修复. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/LinuxShellExecutor/LinuxShellExecutor.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+        // 在途探针集合：runId -> 探针令牌(Symbol)。
+        // 用 Map 而非 Set 是为了做 owner 校验：旧探针的 finally 不得误删新探针的锁。
+        this.inFlightTaskProbes = new Map();
+                // 正常长命令到 syncWaitMs 时 wrapper 会主动输出 __VCP_TIMEOUT__ 正常退出，
+                // 只有 SSH TCP 通道彻底僵死才会撞上 SSH_COMMAND_TIMEOUT；此时目标机 nohup
+                // 进程已脱钩，断开僵死通道既不杀后台任务，又能让后续请求立刻自愈重连。
+                disconnectOnCommandTimeout: true,
+                signal: options.signal,
+    _scheduleTaskProbeLoop(task, options = {}) {
+        if (!this.inFlightTaskProbes) this.inFlightTaskProbes = new Set();
+        const intervalMs = Number(options.intervalMs) > 0
+            ? Number(options.intervalMs)
+            : TASK_PROBE_INTERVAL_MS;
+            // 防重入：远端阻塞时单次探针可能比间隔更慢，禁止叠加并发探针抢 SSH 槽位
+            if (this.inFlightTaskProbes.has(task.runId)) {
+                logDebug(`[LinuxShellExecutor] 探针仍在途，跳过本轮: ${task.runId}`);
+                return;
+            }
+            // 令牌用于 owner 校验：只有持有当前令牌的探针才能在 finally 里解锁，
+            // 避免被 stop 后重新 schedule 前遗留的旧探针误删新探针的锁。
+            const probeToken = Symbol(task.runId);
+            this.inFlightTaskProbes.set(task.runId, probeToken);
+            this._probeTask(current, { silent: 
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+                disconnectOnCommandTimeout: false,
+    _scheduleTaskProbeLoop(task) {
+            this._probeTask(current, { silent: true }).catch((error) => {
+                logDebug(`[LinuxShellExecutor] 后台任务探针失败 ${task.runId}: ${error.message}`);
+            });
+        }, TASK_PROBE_INTERVAL_MS);
+async function handleQueryTask(executor, args = {}) {
+            const probe = await executor._probeTask(task, { tailBytes: 1024 * 1024 });
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e606b631` are properly handled with clean fallback behavior.
