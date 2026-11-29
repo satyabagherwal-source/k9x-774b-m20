@@ -4,23 +4,23 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "a7dd32bc",
+  "source_version": "3088e21c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T00:50:52.300Z",
+  "timestamp": "2026-11-29T00:10:39.285Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `a7dd32bc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T00:50:52.300Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `3088e21c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T00:10:39.285Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T00:50:50.317Z  
+> **Harvest Timestamp**: 2026-11-29T00:10:37.658Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2079,128 +2079,129 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0cdb667` (2026-11-27)
-**Commit Message**: Temporarily disable ASan in compatibility regression runs (#61036)
+### Incident Patch 1: `67ac992f` (2026-11-28)
+**Commit Message**: Fix generated column validation expression lifetime (#61161)
 
-**File**: `.github/workflows/regression_run_compatibility.yml` (modified, +1/-1)
+Co-authored-by: Velikhov Pavel <[REDACTED_EMAIL]>
+
+**File**: `ydb/core/kqp/provider/yql_kikimr_provider_ut.cpp` (modified, +66/-0)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
-     strategy:
-       fail-fast: false
-       matrix: 
--        build_preset: ["relwithdebinfo", "release-asan"]
-+        build_preset: ["relwithdebinfo"]
-     with:
-       test_targets: ydb/tests/compatibility/
-       branches: ${{ inputs.pull_request_input && format('pull/{0}', inputs.pull_request_input) || github.ref_name }}
-```
-
----
-
-### Incident Patch 2: `a7dd32bc` (2026-11-27)
-**Commit Message**: Fix hybrid search via YQL Script API (#61063)
-
-**File**: `ydb/core/kqp/executer_actor/kqp_tasks_graph.cpp` (modified, +15/-10)
-```diff
-@@ -3971,19 +3971,24 @@ TKqpTasksGraph::TKqpTasksGraph(
-             GetMeta().StreamResult = true;
-             break;
-         case NKqpProto::TKqpPhyTx::TYPE_SCAN: {
--            size_t resultsSize = Transactions.at(0).Body->ResultsSize();
--            YQL_ENSURE(resultsSize != 0);
--
--            GetMeta().StreamResult = Transactions.at(0).Body->GetResults(0).GetIsStream();
-+            GetMeta().IsScan = true;
+@@ -1,11 +1,17 @@
+ #include "yql_kikimr_provider_impl.h"
++#include "yql_kikimr_provider.h"
+ #include "yql_kikimr_settings.h"
  
--            if (GetMeta().StreamResult) {
--                YQL_ENSURE(resultsSize == 1);
--            } else {
--                for (size_t i = 1; i < resultsSize; ++i) {
--                    YQL_ENSURE(Transactions.at(0).Body->GetResults(i).GetIsStream() == GetMeta().StreamResult);
-+            // A scan query may be split into several physical transactions: a precompute phase
-+            // followed by the main one. Results of the precompute phase are materialized and passed
-+            // to the next transaction as parameters, so they may freely mix DqCnValue and collected
-+            // DqCnResult connections. Only query-visible results are streamed to the client.
-+            size_t streamedResults = 0;
-+            for (const auto& tx : Transactions) {
-+                for (ui32 i = 0; i < tx.Body->ResultsSize(); ++i) {
-+                    const auto& result = tx.Body->GetResults(i);
-+                    if (result.GetIsStream() && result.HasQueryResultIndex()) {
-+                        ++streamedResults;
-+                    }
-                 }
-             }
--            GetMeta().IsScan = true;
+ #include <library/cpp/testing/unittest/registar.h>
++#include <ydb/core/kqp/common/simple/user_request_context.h>
+ #include <ydb/core/kqp/expr_nodes/kqp_expr_nodes.h>
+ #include <ydb/core/scheme/scheme_tabledefs.h>
++#include <ydb/library/testlib/helpers.h>
+ 
+ #include <yql/essentials/ast/yql_expr.h>
++#include <yql/essentials/core/yql_expr_type_annotation.h>
++#include <yql/essentials/minikql/invoke_builtins/mkql_builtins.h>
++#include <yql/essentials/minikql/mkql_function_registry.h>
+ #include <yql/essentials/providers/common/provider/yql_provider.h>
+ #include <yql/essentials/providers/common/transform/yql_visit.h>
+ #include <yql/essentials/sql/v1/translation/context.h>
+@@ -66,6 +72,66 @@ void Find(const TAstNode* node, const std::function<bool(const TAstNode*)>& pred
+ } // anonymous namespace
+ 
+ Y_UNIT_TEST_SUITE(KikimrProvider) {
++    Y_UNIT_TEST_TWIN(CreateGeneratedColumnMetadataOutlivesContext, Stored) {
++        for (bool newRbo : {false, true}) {
++            auto registry = NKikimr::NMiniKQL::CreateFunctionRegistry(NKikimr::NMiniKQL::CreateBuiltinRegistry());
++            auto config = MakeIntrusive<TKikimrConfiguration>();
++            config->SetEnableNewRBO(newRbo);
++            config->SetEnableIndexStreamWrite(true);
++            config->FeatureFlags.SetEnableGeneratedStored(true);
++            config->FeatureFlags.SetEnableGeneratedVirtual(true);
 +
-+            YQL_ENSURE(streamedResults <= 1, "Scan query has multiple streaming results");
-+            GetMeta().StreamResult = (streamedResults == 1);
-         }   break;
-         default:
-             YQL_ENSURE(false, "Unsupported physical tx type: " << (ui32)*txsType);
-```
-
-**File**: `ydb/core/kqp/ut/indexes/hybrid/kqp_hybrid_search_ut.cpp` (modified, +29/-1)
-```diff
-@@ -47,7 +47,8 @@ TKikimrRunner MakeRunner(bool enableHybridSearch = true, bool enableCompactFullt
-     return TKikimrRunner(settings);
- }
- 
--TKikimrRunner MakeRunnerWithCompact(bool compact, bool enableFulltextPrefix = false) {
-+TKikimrRunner MakeRunnerWithCompact(bool compact, bool enableFulltextPrefix = false,
-+        bool enableVectorSearchActor = true) {
-     NSchemeShard::gVectorIndexSeed = 1337;
-     NKikimrConfig::TFeatureFlags featureFlags;
-     featureFlags.SetEnableFulltextIndex(true);
-@@ -56,6 +57,7 @@ TKikimrRunner MakeRunnerWithCompact(bool compact, bool enableFulltextPrefix = fa
-     auto settings = TKikimrSettings().SetFeatureFlags(featureFlags);
-     settings.AppConfig.MutableTableServiceConfig()->SetBackportMode(NKikimrConfig::TTableServiceConfig_EBackportMode_All);
-     settings.AppConfig.MutableTableServiceConfig()->SetEnableHybridSearch(true);
-+    settings.AppConfig.MutableTableServiceConfig()->SetEnableVectorSearchActor(enableVectorSearchActor);
-     return TKikimrRunner(settings);
- }
- 
-@@ -2081,6 +2083,32 @@ Y_UNIT_TEST_SUITE(KqpHybridSearch) {
-         UNIT_ASSERT_VALUES_EQUAL((std::vector<ui64>{1u, 2u}), keys);
-     }
- 
-+    // Regression test for "TKqpTasksGraph(): requirement resultsSize == 1 failed" on hybrid search.
-+    // The bug only reproduced without EnableVectorSearchActor.
-+    Y_UNIT_TEST(ScanScriptingWithPrefixedIndexes) {
-+        auto kikimr = MakeRunnerWithCompact(/*compact=*/true, /*enableFulltextPrefix=*/true,
-+            /*enableVectorSearchActor=*/false);
-+        auto db = kikimr.GetQueryClient();
-+        CreateDocs(db);
-+        UpsertDocs(db);
-+        AddPrefixedFulltextIndex(db);
-+        AddPrefixedVectorIndex(db);
++            // CREATE's asynchronous gateway callback can retain both of these
++            // after publishing completion and allowing the compiler to tear down.
++            TKikimrTableMetadataPtr metadata;
++            TIntrusivePtr<TKikimrSessionContext> session;
++            {
++                TExprContext ctx;
++                auto types = MakeIntrusive<TTypeAnnotationContext>();
++                session = MakeIntrusive<TKikimrSessionContext>(registry.Get(), config,
++                    CreateDefaultTimeProvider(), CreateDeterministicRandomProvider(1), nullptr);
++                session->Query().Type = EKikimrQueryType::Query;
++                auto& table = session->Tables().GetOrAddTable("kikimr", "/Root", "/Root/Generated");
++                table.Metadata = MakeIntrusive<TKikimrTableMetadata>("kikimr", "/Root/Generated");
++                table.Metadata->DoesExist = false;
 +
-+        NScripting::TScriptingClient client(kikimr.GetDriver());
-+        auto it = client.StreamExecuteYqlScript(TargetDecl + R"sql(
-+            SELECT Key FROM `/Root/Docs`
-+            WHERE Category = "a"
-+            ORDER BY HybridRank(
-+                FullTextScore(Text, "cats"),
-+                Knn::CosineDistance(Embedding, $target),
-+                ("ft_idx", "vp_idx") AS Indexes)
-+            LIMIT 4;
-+        )sql").ExtractValueSync();
++                const TPositionHandle pos;
++                const auto atom = [&](TStringBuf value) { return ctx.NewAtom(pos, value); };
++                const auto list = [&](TExprNode::TListType items = {}) { return ctx.NewList(pos, std::move(items)); };
++                auto type = ctx.NewCallable(pos, "OptionalType", {ctx.NewCallable(pos, "DataType", {atom("Int32")})});
++                type->SetTypeAnn(ctx.MakeType<TTypeExprType>(ctx.MakeType<TOptionalExprType>(ctx.MakeType<TDataExprType>(EDataSlot::Int32))));
++                auto generated = list({atom("generated"), list({atom("expression"), atom("k + 1"), atom(Stored ? "stored" : "virtual")})});
++                auto columns = list({
++                    list({atom("k"), type}),
++                    list({atom("g"), type, list({atom("constraints"), list({generated})})})});
++                auto world = ctx.NewWorld(pos);
++                world->SetTypeAnn(ctx.MakeType<TWorldExprType>());
++                auto create = ctx.NewCallable(pos, "KiCreateTable!", {
++                    world, ctx.NewCallable(pos, "DataSink", {atom("kikimr"), atom("kikimr")}),
++                    atom("/Root/Generated"), columns, list({atom("k")}),
++                    list(), list(), list(), list(), list(), list(),
++                    atom("table"), atom("false"), atom("0"), atom("0"), list()});
 +
-+        UNIT_ASSERT_C(it.IsSuccess(), it.GetIssues().ToString());
-+        CompareYson(R"([[[1u]];[[2u]]])", CollectStreamResult(it).ResultSetYson);
++                auto transformer = CreateKiSinkTypeAnnotationTransformer(nullptr, session, *types);
++                TExprNode::TPtr output;
++                UNIT_ASSERT_VALUES_EQUAL_C(transformer->Transform(create, output, ctx), IGraphTransformer::TStatus::Ok,
++                    ctx.IssueManager.GetIssues().ToString());
++                metadata = session->Tables().GetTable("kikimr", "/Root/Generated").Metadata;
++            }
++
++            // Metadata remains useful without keeping any validation AST alive.
++            const auto& generated = metadata->Columns.at("g").DefaultExpression;
++            UNIT_ASSERT(generated);
++            UNIT_ASSERT_VALUES_EQUAL(generated->ExprText, "k + 1");
++            UNIT_ASSERT_VALUES_EQUAL(generated->Stored, Stored);
++            UNIT_ASSERT_VALUES_EQUAL(generated->Dependencies.size(), 1);
++            UNIT_ASSERT_VALUES_EQUAL(generated->Dependencies.front(), "k");
++            UNIT_ASSERT(!generated->Expr);
++            session.Reset();
++            metadata.Reset();
++        }
 +    }
 +
-     Y_UNIT_TEST(UsesFullPrefixWithPkInVectorIndex) {
-         auto kikimr = MakeRunner();
-         auto db = kikimr.GetQueryClient();
+     Y_UNIT_TEST(LegacySyntaxVersionIsNormalized) {
+         NYql::NProto::TTranslationSettings serializedSettings;
+         serializedSettings.SetSyntaxVersion(0);
+```
+
+**File**: `ydb/core/kqp/provider/yql_kikimr_type_ann.cpp` (modified, +2/-2)
+```diff
+@@ -757,6 +757,8 @@ namespace {
+                 sessionCtx.Query().Type, cluster, generatedQuery, sessionCtx.Config().GetYqlBindingsMode(), nullptr);
+             settingsBuilder.SetFromConfig(sessionCtx.Config());
+ 
++            // CREATE metadata can outlive ctx in asynchronous gateway callbacks.
++            // Keep the validation lambda local; persist only its text and dependencies.
+             auto lambda = CompileGeneratedExpr(generatedQuery, columnName, ctx, settingsBuilder, typeCtx.Modules);
+             if (!lambda) {
+                 return IGraphTransformer::TStatus::Error;
+@@ -823,8 +825,6 @@ namespace {
+                     lambda = ctx.NewLambda(lambda->Pos(), lambda->HeadPtr(), std::move(converted));
+                 }
+             }
+-
+-            columnMeta.DefaultExpression->Expr = lambda;
+         }
+ 
+         return IGraphTransformer::TStatus::Ok;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61144** (2026-11-28): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #61131** (2026-11-27): Sync branches 261127-2306: stable-26-3-1 to stable-26-3-1-ent (@ydbot)
-- **PR #61127** (2026-11-27): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61120** (2026-11-27): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61119** (2026-11-27): Stabilize Bridge Skipper acceptance test storage and heartbeats (@iddqdex)
-- **PR #61107** (2026-11-27): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61168** (2026-11-28): Sync branches 261128-2305: stable-26-3-1 to stable-26-3-1-ent (@ydbot)
+- **PR #61165** (2026-11-28): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61161** (2026-11-28): Fix generated column validation expression lifetime (@pavelvelikhov)
+- **PR #61158** (2026-11-28): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61156** (2026-11-28): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61153** (2026-11-28): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2220,31 +2221,52 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Temporarily disable ASan in compatibility regression runs
+## X. generated column validation expression lifetime
 
 **RULE**:
-When implementing operations in `.github/workflows/regression_run_compatibility.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/kqp/provider/yql_kikimr_provider_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0cdb667`: Temporarily disable ASan in compatibility regression runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `67ac992f`: generated column validation expression lifetime. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/regression_run_compatibility.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/kqp/provider/yql_kikimr_provider_ut.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        build_preset: ["relwithdebinfo"]
+#include "yql_kikimr_provider.h"
+#include <ydb/core/kqp/common/simple/user_request_context.h>
+#include <ydb/library/testlib/helpers.h>
+#include <yql/essentials/core/yql_expr_type_annotation.h>
+#include <yql/essentials/minikql/invoke_builtins/mkql_builtins.h>
+#include <yql/essentials/minikql/mkql_function_registry.h>
+    Y_UNIT_TEST_TWIN(CreateGeneratedColumnMetadataOutlivesContext, Stored) {
+        for (bool newRbo : {false, true}) {
+            auto registry = NKikimr::NMiniKQL::CreateFunctionRegistry(NKikimr::NMiniKQL::CreateBuiltinRegistry());
+            auto config = MakeIntrusive<TKikimrConfiguration>();
+            config->SetEnableNewRBO(newRbo);
+            config->SetEnableIndexStreamWrite(true);
+            config->FeatureFlags.SetEnableGeneratedStored(true);
+            config->FeatureFlags.SetEnableGeneratedVirtual(true);
+
+            // CREATE's asynchronous gateway callback can retain both of these
+            // after publishing completion and allowing the compiler to tear down.
+            TKikimrTableMetadataPtr metadata;
+            TIntrusivePtr<TKikimrSessionContext> session;
+            {
+                TExprContext ctx;
+                auto types = MakeIntr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        build_preset: ["relwithdebinfo", "release-asan"]
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0cdb667` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `67ac992f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

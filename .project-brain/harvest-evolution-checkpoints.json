@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T00:01:33.722Z",
+  "last_updated": "2026-11-29T00:10:45.488Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T00:00:59.727Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-11-28T23:29:16.979Z",
+      "processed_at": "2026-11-29T00:10:44.177Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -843,7 +843,7 @@
       "staged_for_review": 0
     },
     "ydb-platform-ydb-learnings.md": {
-      "processed_at": "2026-11-28T00:50:56.558Z",
+      "processed_at": "2026-11-29T00:10:43.221Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1663,7 +1663,7 @@
       "staged_for_review": 0
     },
     "hf-fastvideo-fasth3-omni-comfy-learnings.md": {
-      "processed_at": "2026-11-25T10:26:15.756Z",
+      "processed_at": "2026-11-29T00:10:42.678Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4088,7 +4088,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5511,
+  "total_dossiers_evaluated": 5514,
   "total_canonical_promoted": 615,
-  "total_staged_for_review": 4191
+  "total_staged_for_review": 4193
 }

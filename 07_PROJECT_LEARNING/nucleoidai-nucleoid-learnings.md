@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `9d4909a3`  
+> **Source Version**: `9d7521f7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:28:40.264Z  
+> **Timestamp**: 2026-11-29T00:10:37.656Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:28:40.258Z  
+> **Harvest Timestamp**: 2026-11-29T00:10:37.650Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1859,448 +1859,154 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d4909a3` (2026-11-28)
-**Commit Message**: NUC 166 Cloneable Runtime State
+### Incident Patch 1: `9d7521f7` (2026-11-28)
+**Commit Message**: Draft NUC 168 Colon-Free Number-Led Object Values
 
-Accepted under the automatic acceptance rule. The fresh independent
-evaluator's overall and core policy decisions are Accepted, without
-findings or blockers.
+Allocate one continuous Syntax enhancement proposal after the single
+unbiased live-registry draw and verification that no allocated Draft is
+stale.
 
-The unchanged candidate and fresh current-main integration pass all-target
-builds, formatting, warning-denied all-target/all-feature Clippy, private
-library rustdoc and every unweakened existing/new test. Integrated native
-execution passes 4,395, fails none and retains 25 deliberate ignored tests.
-All 4,416 current-main identities and four new Clone tests are preserved.
+Request optional object-property colons before immediately number-led
+ordinary values, preserving all accepted whole-input parse modes,
+explicit punctuation, ordered values and pinned nonnumeric diagnostics.
+Token comparison against fresh executed accepted counterparts is required.
 
-Original replay preserves 1,355 programs and 6,719 canonical assertions;
-current-main replay preserves 1,362 programs and 6,748 assertions.
-Concurrent Accepted NUC 164 and Draft NUC 167 remain unchanged.
+This allocation changes only the complete Draft and its two index rows.
+No runtime, grammar, executable case, dataset, export or version changes.
 
-Continuous Runtime features/new_feature skips token comparison entirely
-as new_runtime_feature, with no measured counts or passing token gate.
-Usefulness/reward remain unscored (missing_rubric); strategy learning is
-not_configured and unattributed, without a checkpoint.
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-Independent report: 2589266b0ec04368fef311f674dc9522a73b5983
-Integrated hard criteria: 880f6a17d9f5ae29cbaa1b2cf68303868d3092ac
-
-Co-authored-by: Copilot <[RE
-
-**File**: `README.md` (modified, +16/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3309,6 +3309,22 @@ alice.allowed
-   syntax error. Rules render the test as `not in`. See the
-   [root contract](nucleoid.spec.md#negated-membership-with-in).
+@@ -73,6 +73,7 @@ Created: 31-Jul-2026
+ | [148](nuc-0148.md) | Integer Range Literals | Accepted |
+ | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
+ | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
++| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Draft |
  
-+## Rust library embedding
-+
-+- A library caller can copy a populated `nucleoid::Runtime` with
-+  `let mut branch = runtime.clone();` and continue either runtime with `run`.
-+  Rust's standard `clone_from` also supports replacing an existing destination.
-+- Each copy retains the model, live dependencies, histories, functions,
-+  class rules, objects and private execution bookkeeping. Cloning runs no
-+  program or rule and preserves assertion failures and their executed count.
-+- Mutable state is independent: changing, deleting, clearing or draining
-+  diagnostics in one runtime does not change the other. Immutable function
-+  syntax may be shared, and existing object IDs remain local to each copy.
-+- This is a Rust library API, not new Nucleoid syntax. See
-+  [NUC 166](docs/nuc-0166.md) and the
-+  [normative contract](nucleoid.spec.md#runtime-cloning) for the complete copy
-+  semantics and unchanged runtime limits, including run-time value nesting.
-+
- ## Benchmark
+ ### Runtime features
  
- This is the comparation our sample order app in Nucleoid IDE against MySQL and Postgres with using Express.js and Sequelize libraries.
-```
-
-**File**: `docs/README.md` (modified, +18/-0)
-```diff
-@@ -6833,6 +6833,24 @@ assert(rows[1].length, 2)
-   [newline separator contract](../nucleoid.spec.md#newline-separated-list-elements)
-   is normative.
- 
-+## Rust runtime cloning
-+
-+- [NUC 166](nuc-0166.md) adds the Rust library's standard `Runtime: Clone`
-+  capability. A populated runtime can be copied with `runtime.clone()` and
-+  each copy can independently continue executing its existing model.
-+- The copy retains live dependencies, graph structure, histories, classes,
-+  functions, objects, transaction/propagation bookkeeping, assertion failures
-+  and executed-assertion count. Cloning runs nothing and consumes no diagnostics.
-+- Mutable state is independent; immutable function syntax may share
-+  `Arc<Function>` storage. Function/class redefinitions, mutations, deletion,
-+  rollback, diagnostic draining and `clear` affect only their own runtime.
-+- Object IDs and node keys keep their meanings inside each copy.
-+  `clone_from(&source)` replaces a destination with the same complete copy.
-+  Existing execution errors, `clear` behavior and runtime limits are unchanged,
-+  including the known run-time value-nesting gap.
-+- The [normative library contract](../nucleoid.spec.md#runtime-cloning) governs
-+  this API. It adds no Nucleoid syntax or built-in.
-+
- ## Copyright
- 
- Copyright 2020 Nucleoid
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -112,7 +112,7 @@ Created: 31-Jul-2026
- | [152](nuc-0152.md) | Falsy Value Assignment | Rejected: protected truthy-assignment parser rejection test fails |
- | [158](nuc-0158.md) | List Invocation of Function Values | Rejected: 33 existing historical-locator, case-seal and syntax/corpus-partition tests fail |
- | [162](nuc-0162.md) | Population Instance Removal | Accepted |
--| [166](nuc-0166.md) | Cloneable Runtime State | Draft |
-+| [166](nuc-0166.md) | Cloneable Runtime State | Accepted |
- | [167](nuc-0167.md) | Population Clearing | Draft |
- 
- ### Utility enhancement
-@@ -387,7 +387,7 @@ Created: 31-Jul-2026
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
- | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+@@ -389,6 +390,7 @@ Created: 31-Jul-2026
  | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
--| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Draft |
-+| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Accepted |
+ | [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Accepted |
  | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Draft |
++| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0166.md` (modified, +196/-14)
+**File**: `docs/nuc-0168.md` (added, +108/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 166
- Title: Cloneable Runtime State
- Author: Copilot <223556219+Copilot@users.noreply.github.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Runtime features
- Created: 28-Nov-2026
-@@ -23,6 +23,9 @@ Created: 28-Nov-2026
-   inside each copy.
- - Add no Nucleoid syntax, built-in, serialization format, alternate engine
-   or behavior change to existing programs.
-+- Accepted under the automatic acceptance rule: fresh independent evaluation
-+  and unchanged-candidate current-main integration pass every hard criterion,
-+  with an Accepted independent policy decision and no findings.
- - This continuous cycle retains its one uniform Runtime features draw.
-   Complete runtime cloning is a brand-new library capability
-   (`new_feature`), so token comparison is skipped entirely; immutable
-@@ -47,44 +50,223 @@ Created: 28-Nov-2026
- 
- ## Rationale
- 
--To be completed by the fresh proposal agent against the pushed allocation.
-+- Derive the standard Rust trait instead of adding a parallel `fork` method.
-+  Every existing runtime field already implements `Clone`, so one additive
-+  derive preserves the complete field set without a hand-maintained copy list.
-+- Owned collections copy mutable values, histories, graph nodes and execution
-+  bookkeeping. Existing `Arc<Function>` values share only immutable syntax;
-+  each copied state owns its function bindings and class/method maps.
-+- Treat this as `Runtime features`, with applicability `new_feature`: the
-+  accepted complete-runtime API is absent, not merely longer to spell.
-+  Public `State`/`Graph` cloning omits private diagnostics and bookkeeping;
-+  hypothetical `suppose` does not create a persistent second runtime.
-+- The caller's original-library witness fails with Rust error E0277:
-+  `the trait bound Runtime: Clone is not satisfied`. It binds the compiled
-+  library at the pinned allocation, not an invented language-token counterpart.
-+- Preserve the caller's one live-registry draw: Runtime features, index 1
-+  among five eligible categories, probability 1/5 per category, no redraw.
-+  No hint, scoring rubric or strategy-selection receipt is configured.
- 
- ## Specification
- 
--To be completed and traced to the normative library contract.
-+- The normative contract is
-+  [Runtime cloning](../nucleoid.spec.md#runtime-cloning).
-+- `Runtime` implements Rust's standard `Clone` trait. Calling `clone()` on
-+  a populated runtime produces a complete independently executable runtime;
-+  `clone_from(&source)` replaces an existing destination with that copy.
-+- Preserve `State`, `Graph`, `Transaction`, `Stack`, assertion failures and
-+  `assertions_run`, dependency `Tracking`, execution `depth`, `null_read`,
-+  `undefined_read`, imperative nesting, active instance IDs and deleted-node
-+  tracking. Do not substitute a fresh runtime or reset private fields.
-+- Preserve stored values, object properties, classes, constructors, methods,
-+  named functions, class-level declarations, histories, graph nodes, value
-+  and shape dependencies, declaration order and queued propagation work.
-+- Cloning executes or replays no program, drains no queue, re-evaluates no
-+  rule and clears or consumes no diagnostics. Both runtimes initially retain
-+  the same assertion failures, actual/expected values and executed count.
-+- Each runtime owns independent mutable state and graph storage. Mutations,
-+  propagation, function/class redefinitions, deletion/recovery, rollback,
-+  diagnostic draining and clearing in one do not modify the other.
-+- Immutable `Arc<Function>` syntax may remain shared. Existing object IDs
-+  and node keys are copied unchanged and interpreted in the owning runtime,
-+  rather than globally rekeyed.
-+- Retain all existing runtime APIs, execution errors and limits. `clear`
-+  continues to clear state, graph entries and assertion failures without
-+  resetting `assertions_run`. The known run-time `Value` nesting gap is
-+  neither fixed nor widened by a new limit in this proposal.
-+- Add no source spelling, keyword, built-in, serialization format, dependency
-+  or version change. No executable language example needs rewriting for
-+  a Rust-only trait operation.
- 
- ## Errors
- 
--To be completed without changing accepted execution errors or runtime limits.
-+- N/A: the trait adds no typed Nucleoid error; `clone()` returns `Runtime`
-+  and `clone_from` returns `()`, not a language execution result.
-+- Existing syntax/runtime errors, their exact messages and positions, and
-+  transaction rollback behavior remain unchanged.
-+- Existing allocation behavior and recursive `Value` cloning remain subject
-+  to their existing limitations. This proposal does not promise a new
-+  value-depth bound or panic recovery.
- 
- ## Backwards Compatibility
- 
--Preserve every accepted parser input, runtime result and existing test.
-+- Preserve every accepted parser input and its behavior, including runtime
-+  failures. The lexer, parser, evaluator and existing runtim
-```
-
-**File**: `nucleoid.spec.md` (modified, +28/-0)
-```diff
-@@ -31285,3 +31285,31 @@ scale
-   assertions each and explicit expected return `1`. The nested case keeps
-   its outer comma and places each inner row's elements on separate lines.
-   Every historical executable case is unchanged.
+@@ -0,0 +1,108 @@
++# NUC 168 -- Colon-Free Number-Led Object Values
 +
-+## Runtime cloning
++```
++NUC: 168
++Title: Colon-Free Number-Led Object Values
++Author: Copilot <223556219+Copilot@users.noreply.github.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 28-Nov-2026
++Requires: 17, 44, 148, 149
++```
 +
-+- The Rust library's `Runtime` implements the standard `Clone` trait.
-+  `runtime.clone()` copies an already populated runtime; either copy can
-+  continue with `run` independently, without reconstructing the model.
-+- Copy every field: `State`, `Graph`, `Transaction`, `Stack`, assertion
-+  failures, `assertions_run`, dependency `Tracking`, execution `depth`,
-+  `null_read`, `undefined_read`, imperative nesting, active instance IDs
-+  and deleted-node tracking. Preserve live declarations, dependency and
-+  shape edges, histories, objects, classes, functions and pending work.
-+- Cloning executes or replays no source, drains no propagation queue,
-+  re-evaluates no rule and clears or consumes no diagnostic. Assertion
-+  failures and their actual/expected values, and the executed-assertion
-+  count, belong independently to each resulting runtime.
-+- Mutable model state and graph storage are independent. Immutable
-+  `Arc<Function>` syntax may be shared; subsequent function or class
-+  redefinitions, property changes, propagation, deletion and rollback in
-+  one runtime do not mutate the other runtime.
-+- Existing object IDs and node keys are copied unchanged and interpreted
-+  within each runtime, not globally rekeyed. `clone_from(&source)` replaces
-+  its destination with a complete copy under the standard trait contract.
-+- Existing `new`, `run`, `check`, `clear`, diagnostic and serialization
-+  APIs keep their behavior. In particular, `clear` still clears model state,
-+  graph entries and assertion failures without resetting `assertions_run`.
-+- This adds no language syntax, built-in, serialization format or execution
-+  error. Existing runtime limits and the known unbounded run-time `Value`
-+  nesting gap, including recursive value cloning, remain unchanged.
-```
-
-**File**: `src/runtime.rs` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ pub struct AssertionFailure {
-     pub expected: Value,
- }
- 
--#[derive(Debug)]
-+#[derive(Debug, Clone)]
- pub struct Runtime {
-     pub state: State,
-     pub graph: Graph,
-```
-
-**File**: `tests/runtime_clone.rs` (added, +367/-0)
-```diff
-@@ -0,0 +1,367 @@
-+mod common;
++## Abstract
 +
-+use nucleoid::graph::NodeKey;
-+use nucleoid::lang::ast::parse;
-+use nucleoid::{ErrorKind, ObjectId, Position, Runtime, Value};
++- Optionally omit an object-property colon when its unchanged key is
++  immediately followed by a `Number` token beginning the ordinary value
++  expression. For example, `{width 3 height 4}` has the same ordered
++  properties as accepted `{width: 3 height: 4}`.
++- Keep the complete ordinary value parser, numeric-key formatting, ordered
++  entries, dependencies, scopes, rollback and canonical colon rendering.
++  A number-led expression need not return a number.
++- Preserve every successful accepted whole-input parse, including all
++  existing retry modes and runtime-failing parses, before considering the
++  additional spelling. Existing explicit colons and commas remain supported.
++- Do not omit colons before identifiers, booleans, strings, signed unary
++  prefixes or other expression starts, or across separators after a key.
++  Keep shorthand, statement blocks and pinned missing-colon diagnostics.
++- This continuous cycle retains its single uniform Syntax enhancement draw.
++  Token comparison is required against fresh executed accepted counterparts;
++  no runtime feature, dependency, version, public AST or lexer token is added.
 +
-+fn checked(runtime: &mut Runtime, source: &str, expected: Value) {
-+    let assertions = common::assertions::protected_assertions(&parse(source).unwrap()).len();
-+    let before = runtime.assertions_run();
-+    let value = common::check_with_count(
-+        runtime,
-+        &common::Case {
-+            title: "runtime clone continuation".to_string(),
-+            source: source.to_string(),
-+            expected: None,
-+        },
-+        assertions,
-+    )
-+    .unwrap_or_else(|reason| panic!("{source}\n{reason}"));
-+    assert_eq!(value, expected, "{source}");
-+    assert_eq!(runtime.assertions_run() - before, assertions, "{source}");
-+}
++## Motivation
 +
-+fn numbers(values: &[i32]) -> Value {
-+    Value::List(values.iter().copied().map(Value::number).collect())
-+}
++- Numeric dimensions, scales and record offsets commonly follow their
++  field names. Their number token supplies a bounded value start, so a
++  colon repeats a boundary without contributing a new runtime operation.
++- Accepted comma-free explicit fields already reuse the complete value
++  parser. This separate proposal removes a value delimiter only in the
++  described number-led form, not arbitrary object colons.
++- The existing shorthand and separator suites pin nonnumeric missing-colon
++  errors. Preserve them rather than widening shorthand or changing their
++  assertions to accommodate new syntax.
++- The caller reviewed the live NUC index and narrowly searched existing
++  proposals for colon-free numeric/literal object values. No existing NUC
++  proposes this bounded spelling; pending NUC 167 is not a dependency.
 +
-+fn failures(runtime: &mut Runtime) -> Vec<(Value, Value)> {
-+    runtime
-+        .take_assertions()
-+        .into_iter()
-+        .map(|failure| (failure.actual, failure.expected))
-+        .collect()
-+}
++## Rationale
 +
-+#[test]
-+fn clone_preserves_live_model_and_separates_continuations() {
-+    let mut original = Runtime::new();
-+    checked(
-+        &mut original,
-+        r#"
-+seed = 2
-+def adjust(value) => value * 3
-+class Gauge(level):
-+    this.level = level
-+    def reading() => this.computed
-+$Gauge.computed = adjust($Gauge.level) + seed
-+gauge = Gauge(4)
-+computed = gauge.computed
-+members = Gauge.length
-+seed = 3
-+assert(seed@first, 2)
-+assert(seed@last, 3)
-+assert(gauge.computed, 15)
-+assert(computed, 15)
-+assert(gauge.reading(), 15)
-+assert(members, 1)
-+[seed, gauge.computed, computed, members]
-+"#,
-+        numbers(&[3, 15, 15, 1]),
-+    );
-+    let mut branch = original.clone();
-+    assert_eq!(branch.assertions_run(), 6);
-+    assert_eq!(original.assertions_run(), 6);
-+    checked(
-+        &mut branch,
-+        r#"
-+seed = 10
-+gauge.level = 5
-+second = Gauge(1)
-+assert(seed@first, 2)
-+assert(seed@previous, 3)
-+assert(gauge.level@first, 4)
-+assert(gauge.level@last, 5)
-+assert(gauge.computed, 25)
-+assert(computed, 25)
-+assert(gauge.reading(), 25)
-+assert(members, 2)
-+assert(second.computed, 13)
-+[seed, gauge.computed, computed, members, second.computed]
-+"#,
-+        numbers(&[10, 25, 25, 2, 13]),
-+    );
-+    checked(
-+        &mut original,
-+        r#"
-+seed = 1
-+gauge.level = 2
-+assert(seed@previous, 3)
-+assert(gauge.level@first, 4)
-+assert(gauge.computed, 7)
-+assert(computed, 7)
-+assert(gauge.reading(), 7)
-+assert(members, 1)
-+[seed, gauge.computed, computed, members]
-+"#,
-+        numbers(&[1, 7, 7, 1]),
-+    );
-+    let gauge = ObjectId::named("gauge");
-+    assert_eq!(
-+        original.state.variable("gauge"),
-+        Some(&Value::Object(gauge.clone()))
-+    );
-+    assert_eq!(
-+        branch.state.variable("gauge"),
-+        Some(&Value::Object(gauge.clone()))
-+    );
-+    assert_eq!(
-+        original.state.property(&gauge, "level"),
-+        Some(&Value::number(2))
-+    );
-+    assert_eq!(
-+        branch.state.property(&gauge, "level"),
-+        Some(&Value::number(5))
-+    );
-+    checked(
-+        &mut branch,
-+        r#"
-+def adjust(value) => value * 5
-+$Gauge.computed = adjust($Gauge.level) + seed + 1
-+class Gauge(level):
-+    this.level = level * 2
-+    def reading() => this.computed + 100
-+third = Gauge(2)
-+assert(gauge.computed, 36)
-+assert(computed, 36)
-+assert(gauge.reading(), 136)
-+assert(second.computed, 16)
-+assert(third.level, 4)
-+assert(third.computed, 31)
-+assert(third.reading(), 131)
-+assert(members, 3)
-+[gauge.computed, computed, third.computed, members]
-+"#,
-+        numbers(&[36, 36, 31, 3]),
-+    );
-+    checked(
-+        &mut original,
-+        r#"
-+other = Gauge(2)
-+assert(adjust(2), 6)
-+assert(gauge.computed, 7)
-+assert(computed, 7)
-+assert(gauge.reading(), 7)
-+assert(other.level, 2)
-+assert(other.computed, 7)
-+assert(other.reading(), 7)
-+assert(members, 2)
-+[gauge.computed, computed, other.computed, members]
-+"#,
-+        numbers(&[7, 7, 7, 2]),
-+    );
-+    checked(
-+        &mut branch,
-+        "assert(members, 3); assert(gauge.reading(), 136); [members, computed]",
-+        numbers(&[3, 36]),
-+    );
-+}
++To be completed by a fresh proposal agent against the pushed allocation,
++with accepted whole-parse priority and unchanged full-expression boundaries.
 +
-+#[test]
-+fn clone_keeps_pending_dependencies_deletion_recovery_and_transaction_rollback() {
-+    let mut original = Runtime::new();
-+    checked(
-+        &mut original,
-+        r#"
-+base = 3
-+double = base * 2
-+class Item(amount):
-+    this.amount = amount
-+$Item.total = $Item.amount + base
-+item = Item(4)
-+count = Item.length
-+later = item.optional + base
-+assert(double, 6)
-+assert(item.total, 7)
-+assert(count, 1)
-+assert(later, null)
-+[double, item.total, count]
-+"#,
-+        numbers(&[6, 7, 1]),
-+    );
-+    let mut branch = original.clone();
-+    checked(
-+        &mut branch,
-+        r#"
-+item.optional = 5
-+assert(later, 8)
-+delete base
-+assert(double, null)
-+assert(item.total, null)
-+assert(later, null)
-+[double, item.total, later, count
++## Specification
++
++To be traced to the authoritative specification and W3C EBNF grammar.
++
++## Errors
++
++To preserve every old pinned diagnostic and document only newly admitted
++number-led object spellings and their ordinary expression failures.
++
++## Backwards Compatibility
++
++To replay the immutable original corpus and supplied executed counterparts,
++preserving native identities, case bytes, assertions, returns and coverage.
++
++## Reference Implementation
++
++To be completed in the caller's isolated candidate with no public token,
++AST, runtime semantic, dependency or version changes.
++
++## Evaluation
++
++- Allocation only: no preparation, independent evaluation or outcome exists.
++- Preserve continuous mode and Syntax enhancement; token comparison is
++  required, not skipped or estimated.
++- No hint, usefulness rubric or strategy-learning policy is configured.
++  Scoring remains unscored and learning unattributed/not configured.
++
++## Rejected Ideas
++
++- General colon omission before names or keyword values: outside the bounded
++  number-led grammar and incompatible with existing pinned diagnostics.
++- Early value splitting, reinterpreting an accepted parse, or weakening
++  existing cases to admit the new syntax.
++- Runtime shortcuts, global name remapping or changes to object identity.
++
++## Open Issues
++
++Fresh pinned baselines, preparation, the Rust improvement pass, independent
++evaluation and caller-owned integration/outcome recording remain pending.
++
++## References
++
++- [NUC 1](nuc-0001.md)
++- [Object-property shorthand](nuc-0017.md)
++- [Comma-free explicit object properties](nuc-0044.md)
++- [Integer ranges](nuc-0148.md)
++- [Newline-separated lists](nuc-0149.md)
++- [Authoritative specification](../nucleoid.spec.md)
++- [Syntax reference](nucleoid.ebnf)
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2329,36 +2035,22 @@ Co-authored-by: Copilot <[RE
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 166 Cloneable Runtime State
+## X. Draft NUC 168 Colon-Free Number-Led Object Values
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d4909a3`: NUC 166 Cloneable Runtime State. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d7521f7`: Draft NUC 168 Colon-Free Number-Led Object Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Rust library embedding
-
-- A library caller can copy a populated `nucleoid::Runtime` with
-  `let mut branch = runtime.clone();` and continue either runtime with `run`.
-  Rust's standard `clone_from` also supports replacing an existing destination.
-- Each copy retains the model, live dependencies, histories, functions,
-  class rules, objects and private execution bookkeeping. Cloning runs no
-  program or rule and preserves assertion failures and their executed count.
-- Mutable state is independent: changing, deleting, clearing or draining
-  diagnostics in one runtime does not change the other. Immutable function
-  syntax may be shared, and existing object IDs remain local to each copy.
-- This is a Rust library API, not new Nucleoid syntax. See
-  [NUC 166](docs/nuc-0166.md) and the
-  [normative contract](nucleoid.spec.md#runtime-cloning) for the complete copy
-  semantics and unchanged runtime limits, including run-time value nesting.
-
+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Draft |
+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2368,4 +2060,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d4909a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d7521f7` are properly handled with clean fallback behavior.

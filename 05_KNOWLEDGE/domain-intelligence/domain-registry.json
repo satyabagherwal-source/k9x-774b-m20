@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T00:01:33.458Z",
+  "last_updated": "2026-11-29T00:10:45.073Z",
   "total_records": 2940,
   "domains": {
     "A": {
@@ -16019,8 +16019,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "84ea0d3eeb7fa12782bb0223d4d324d006d6544ae8c44a1e1c12328005f1d741",
-      "created_at": "2026-11-28T22:08:55.058Z"
+      "content_hash": "7b42d329d8bc6e31d698cc2b090c1154903438a8b308c5048ecc79a3b0867992",
+      "created_at": "2026-11-29T00:10:39.535Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16469,8 +16469,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "0b13b9f15635b0dbe3f17873be78116fd5a29ad19a718304b3a7d0bd3b6cfe07",
-      "created_at": "2026-11-28T21:28:22.974Z"
+      "content_hash": "ecec77cd4b72fad766ddc5debe1ee45d72754b34e3c3a700fde2a9203be53f97",
+      "created_at": "2026-11-29T00:10:45.073Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -18032,8 +18032,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "c577670170a828a1337d4dcc8e8b8e2e92974d9f473a598f52c50dcd43465f32",
-      "created_at": "2026-11-28T00:50:52.578Z"
+      "content_hash": "04bad44a5837f51369403d0ea3d3465c135277324b6771c30fdc76fc780f780f",
+      "created_at": "2026-11-29T00:10:39.511Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -24093,8 +24093,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "69683401dcd4afd47dbb56ec23eab08238a250b25ef5bca4c24e0f60718adcfb",
-      "created_at": "2026-11-28T00:50:57.195Z"
+      "content_hash": "a927d297387db4a799cb783cf9c9a98a69f15a8e5d4619e3c6f1003469b63590",
+      "created_at": "2026-11-29T00:10:43.722Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -29491,8 +29491,8 @@
       "title": "Research & Knowledge Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-research-knowledge-intelligence-fastvideo-fasth3-.md",
       "repository": "FastVideo/FastH3-Omni-Comfy",
-      "content_hash": "0ec3f6a1605234372b371aa0be2cc03f09753602e2f98aff6d5405e3ad07c8b4",
-      "created_at": "2026-11-25T10:21:21.019Z"
+      "content_hash": "e215a6b8ed25bfab06d52894c92f05ed03e74b1457198512808e9942c0eb93c5",
+      "created_at": "2026-11-29T00:10:22.566Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in",
@@ -29500,8 +29500,8 @@
       "title": "Research & Knowledge Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-learnings-research-knowledge-intelligence-hf-fast.md",
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
-      "content_hash": "cde1e97ff704fc11d8e5cfdce3fe3bfce650d2846480496c48d8c2a26d8c533d",
-      "created_at": "2026-11-25T10:26:16.101Z"
+      "content_hash": "742f211c19a5b608601d0b08d732f23128b310b9c490baebe1a66f83b1cd4f3e",
+      "created_at": "2026-11-29T00:10:42.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants",

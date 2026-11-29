@@ -14194,3 +14194,6 @@
 | `CYCLE-20261129-PMIP` | `2026-11-29T00:00:48.193Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md` | Yes (`a012ac7f...`) |
 | `CYCLE-20261129-PRZX` | `2026-11-29T00:00:55.293Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11177` | Yes (`eceb8f6e...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T00:01:32.987Z` | `peerdb-io-peerdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F10F1A65` [Domain D] | Yes (`d71c27c0...`) |
+| `CYCLE-20261129-1XIG` | `2026-11-29T00:10:22.312Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | Yes (`35934ecc...`) |
+| `CYCLE-20261129-2AE1` | `2026-11-29T00:10:39.001Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11178` | Yes (`305e2603...`) |
+| `CYCLE-20261129-2AEA` | `2026-11-29T00:10:39.010Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11178` | Yes (`5c33e0d5...`) |

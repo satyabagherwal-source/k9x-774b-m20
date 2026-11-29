@@ -14227,3 +14227,6 @@ Every entry in this ledger must capture:
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `4e3dc3ed` | Multi-dimensional audit evidence | 2026-11-29T00:00:48.197Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `c7752a3c` | Multi-dimensional audit evidence | 2026-11-29T00:00:55.297Z |
 | `learn-dom-d-f10f1a65` | `project://peerdb-io-peerdb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md` | 2026-11-29T00:01:32.987Z |
+| `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-11-29T00:10:22.317Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `3088e21c` | Multi-dimensional audit evidence | 2026-11-29T00:10:39.005Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9d7521f7` | Multi-dimensional audit evidence | 2026-11-29T00:10:39.014Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T00:01:33.458Z",
+  "last_updated": "2026-11-29T00:10:45.296Z",
   "total_verified_learnings": 9154,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27355,
+  "total_items": 27358,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231736,8 +231736,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "9d4909a3",
-      "content_hash": "084f1f6e4cbcda9f548ddb256d6b51a3d4aefe66a401fb71610222dd8ecf68a5",
+      "source_version": "9d7521f7",
+      "content_hash": "5c33e0d5566c4c960137ef481e2506a3d1d4d8850ff2db73221df255be6531a7",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232115,6 +232115,11 @@
           "number": 11167,
           "title": "Draft NUC 167 Population Clearing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11178,
+          "title": "Draft NUC 168 Colon-Free Number-Led Object Values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232122,7 +232127,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:28:40.640Z",
+      "verified_at": "2026-11-29T00:10:38.729Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232164,10 +232169,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b610bbf8",
-      "content_hash": "84ea0d3eeb7fa12782bb0223d4d324d006d6544ae8c44a1e1c12328005f1d741",
+      "source_version": "9d7521f7",
+      "content_hash": "7b42d329d8bc6e31d698cc2b090c1154903438a8b308c5048ecc79a3b0867992",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T22:08:55.058Z"
+      "persisted_at": "2026-11-29T00:10:39.535Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -232176,10 +232181,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "9d4909a3",
-      "content_hash": "35e481c416a4db2daaa433d758a9d0495f23923a49adf4dd8264733b93ba55dd",
+      "source_version": "9d7521f7",
+      "content_hash": "1a90578161d3c2227b3e1a843c6320ddc48376b3d1ecec389d0b6624cda08f29",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:28:41.655Z"
+      "persisted_at": "2026-11-29T00:10:39.758Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233367,9 +233372,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b13b9f15635b0dbe3f17873be78116fd5a29ad19a718304b3a7d0bd3b6cfe07",
+      "content_hash": "ecec77cd4b72fad766ddc5debe1ee45d72754b34e3c3a700fde2a9203be53f97",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:28:22.974Z"
+      "persisted_at": "2026-11-29T00:10:45.073Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -233379,9 +233384,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "1eda3233d7460e450d387864db72adf292331600bda7001ba744009993e3e1f6",
+      "content_hash": "e3060e82b38498a0d5ddb9a4d1935a710a1a9828642098e45bf43ad025d91d58",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:29:18.323Z"
+      "persisted_at": "2026-11-29T00:10:45.296Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -259224,9 +259229,9 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "69683401dcd4afd47dbb56ec23eab08238a250b25ef5bca4c24e0f60718adcfb",
+      "content_hash": "a927d297387db4a799cb783cf9c9a98a69f15a8e5d4619e3c6f1003469b63590",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T00:50:57.195Z"
+      "persisted_at": "2026-11-29T00:10:43.722Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings",
@@ -259236,9 +259241,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform-ydb-learnings",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0d79397f21babb8c10d4839ec7508edc9cdac05fca183e4fc9985d179913a5a",
+      "content_hash": "31812fa818a794fbdb97f0e986c326b1cdf92115eafd69bfc895b9e97e3c7336",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T00:50:57.469Z"
+      "persisted_at": "2026-11-29T00:10:43.940Z"
     },
     "rule-8694": {
       "learning_id": "rule-8694",
@@ -285082,7 +285087,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
       "source_version": "hf-fastvideo-fasth3-omni-comfy",
-      "content_hash": "546943546d85137584a01e9b39ae314855c11c90ab1655ec89beede77ba4f252",
+      "content_hash": "35934eccc904f73c862cdc2ddefccdaa956ec43b7566d60b465e54428d8e87b5",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
       "promoted_rules": [],
@@ -285091,7 +285096,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T10:21:20.365Z",
+      "verified_at": "2026-11-29T00:10:22.023Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285108,9 +285113,9 @@
       "title": "Research & Knowledge Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
       "repository": "FastVideo/FastH3-Omni-Comfy",
       "source_version": "hf-fastvideo-fasth3-omni-comfy",
-      "content_hash": "0ec3f6a1605234372b371aa0be2cc03f09753602e2f98aff6d5405e3ad07c8b4",
+      "content_hash": "e215a6b8ed25bfab06d52894c92f05ed03e74b1457198512808e9942c0eb93c5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T10:21:21.019Z"
+      "persisted_at": "2026-11-29T00:10:22.566Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in",
@@ -285120,9 +285125,9 @@
       "title": "Research & Knowledge Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "cde1e97ff704fc11d8e5cfdce3fe3bfce650d2846480496c48d8c2a26d8c533d",
+      "content_hash": "742f211c19a5b608601d0b08d732f23128b310b9c490baebe1a66f83b1cd4f3e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T10:26:16.101Z"
+      "persisted_at": "2026-11-29T00:10:42.962Z"
     },
     "learn-huggingface-baidu-unlimited-ocr-2": {
       "learning_id": "learn-huggingface-baidu-unlimited-ocr-2",
@@ -376282,6 +376287,44 @@
       "content_hash": "264711e57f249fe327ca3d62dc09f54323c51b6ebb10e584aadb8b1380ea8b64",
       "domain_letter": "A",
       "persisted_at": "2026-11-29T00:01:00.338Z"
+    },
+    "rule-11178": {
+      "learning_id": "rule-11178",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11178,
+      "title": "Draft NUC 168 Colon-Free Number-Led Object Values",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "9d7521f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T00:10:38.729Z"
+    },
+    "candidate_directive-draft-nuc-168-colon-free-number-led-object-values": {
+      "item_id": "candidate_directive-draft-nuc-168-colon-free-number-led-object-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2EWN-draft-nuc-168-colon-free-number-led-object-values.md",
+      "title": "Draft NUC 168 Colon-Free Number-Led Object Values",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eff86fa596295611afdac2f3396654813d9764973d7da43a71567b9874654457",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T00:10:44.859Z"
+    },
+    "candidate_directive-generated-column-validation-expression-lifetime": {
+      "item_id": "candidate_directive-generated-column-validation-expression-lifetime",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2DV2-generated-column-validation-expression-lifetime.md",
+      "title": "generated column validation expression lifetime",
+      "repository": "ydb-platform-ydb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1899ebb14838ac251cf2e0c3ad73d2017e56bad0476bd5609cf1d95ae790d129",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T00:10:43.505Z"
     }
   },
   "ai-builder-brain": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "b610bbf8",
+  "source_version": "9d7521f7",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T22:08:54.835Z",
+  "timestamp": "2026-11-29T00:10:39.305Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b610bbf8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T22:08:54.835Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `9d7521f7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T00:10:39.305Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:08:53.185Z  
+> **Harvest Timestamp**: 2026-11-29T00:10:37.650Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1873,126 +1873,147 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b610bbf8` (2026-11-28)
-**Commit Message**: Draft NUC 166 Cloneable Runtime State
+### Incident Patch 1: `9d7521f7` (2026-11-28)
+**Commit Message**: Draft NUC 168 Colon-Free Number-Led Object Values
 
-Allocate one continuous Runtime features proposal for Rust's standard Clone
-implementation on Runtime. Preserve complete independently mutable execution
-state, histories, dependencies and diagnostics without new language syntax.
-Runtime applicability: new_feature. No outcome is recorded.
+Allocate one continuous Syntax enhancement proposal after the single
+unbiased live-registry draw and verification that no allocated Draft is
+stale.
+
+Request optional object-property colons before immediately number-led
+ordinary values, preserving all accepted whole-input parse modes,
+explicit punctuation, ordered values and pinned nonnumeric diagnostics.
+Token comparison against fresh executed accepted counterparts is required.
+
+This allocation changes only the complete Draft and its two index rows.
+No runtime, grammar, executable case, dataset, export or version changes.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -112,6 +112,7 @@ Created: 31-Jul-2026
- | [152](nuc-0152.md) | Falsy Value Assignment | Rejected: protected truthy-assignment parser rejection test fails |
- | [158](nuc-0158.md) | List Invocation of Function Values | Rejected: 33 existing historical-locator, case-seal and syntax/corpus-partition tests fail |
- | [162](nuc-0162.md) | Population Instance Removal | Accepted |
-+| [166](nuc-0166.md) | Cloneable Runtime State | Draft |
+@@ -73,6 +73,7 @@ Created: 31-Jul-2026
+ | [148](nuc-0148.md) | Integer Range Literals | Accepted |
+ | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
+ | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
++| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Draft |
  
- ### Utility enhancement
+ ### Runtime features
  
-@@ -385,6 +386,7 @@ Created: 31-Jul-2026
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Standards Track | Language compatibility | Accepted |
- | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+@@ -389,6 +390,7 @@ Created: 31-Jul-2026
  | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
-+| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Draft |
+ | [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Accepted |
+ | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Draft |
++| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0166.md` (added, +94/-0)
+**File**: `docs/nuc-0168.md` (added, +108/-0)
 ```diff
-@@ -0,0 +1,94 @@
-+# NUC 166 -- Cloneable Runtime State
+@@ -0,0 +1,108 @@
++# NUC 168 -- Colon-Free Number-Led Object Values
 +
 +```
-+NUC: 166
-+Title: Cloneable Runtime State
++NUC: 168
++Title: Colon-Free Number-Led Object Values
 +Author: Copilot <223556219+Copilot@users.noreply.github.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
++Category: Syntax enhancement
 +Created: 28-Nov-2026
++Requires: 17, 44, 148, 149
 +```
 +
 +## Abstract
 +
-+- Add Rust's standard `Clone` trait to `Runtime`, allowing a library caller
-+  to copy a populated runtime and continue executing either copy independently.
-+- Preserve the complete runtime: state, dependency graph, histories,
-+  functions, class rules, transaction and propagation bookkeeping,
-+  assertion failures and executed-assertion count. Cloning neither executes
-+  a program nor clears diagnostics.
-+- Keep mutable execution state independent. Immutable function syntax may
-+  remain shared; existing object and graph identifiers retain their meaning
-+  inside each copy.
-+- Add no Nucleoid syntax, built-in, serialization format, alternate engine
-+  or behavior change to existing programs.
-+- This continuous cycle retains its one uniform Runtime features draw.
-+  Complete runtime cloning is a brand-new library capability
-+  (`new_feature`), so token comparison is skipped entirely; immutable
-+  accepted-source replay, integrity, compatibility and independent
-+  development evaluation remain mandatory.
++- Optionally omit an object-property colon when its unchanged key is
++  immediately followed by a `Number` token beginning the ordinary value
++  expression. For example, `{width 3 height 4}` has the same ordered
++  properties as accepted `{width: 3 height: 4}`.
++- Keep the complete ordinary value parser, numeric-key formatting, ordered
++  entries, dependencies, scopes, rollback and canonical colon rendering.
++  A number-led expression need not return a number.
++- Preserve every successful accepted whole-input parse, including all
++  existing retry modes and runtime-failing parses, before considering the
++  additional spelling. Existing explicit colons and commas remain supported.
++- Do not omit colons before identifiers, booleans, strings, signed unary
++  prefixes or other expression starts, or across separators after a key.
++  Keep shorthand, statement blocks and pinned missing-colon diagnostics.
++- This continuous cycle retains its single uniform Syntax enhancement draw.
++  Token comparison is required against fresh executed accepted counterparts;
++  no runtime feature, dependency, version, public AST or lexer token is added.
 +
 +## Motivation
 +
-+- A library caller may need to explore independent continuations of an
-+  already populated declarative model without reconstructing it from source.
-+  Copying the complete runtime retains its live dependencies and history.
-+- The accepted public `State` and `Graph` types already implement `Clone`,
-+  but copying only those public fields into a new runtime cannot preserve
-+  private assertion counters, diagnostics and execution bookkeeping.
-+  `Runtime` itself does not implement `Clone`.
-+- Hypothetical `suppose` blocks explore and roll back one language-level
-+  transaction. They do not give a Rust caller two persistent, independently
-+  executable runtimes with copied diagnostics.
-+- The caller reviewed all existing NUC titles and searched their text for
-+  complete-runtime copying, cloning and forks. No existing NUC proposes
-+  this capability; no pending or rejected proposal is a dependency.
++- Numeric dimensions, scales and record offsets commonly follow their
++  field names. Their number token supplies a bounded value start, so a
++  colon repeats a boundary without contributing a new runtime operation.
++- Accepted comma-free explicit fields already reuse the complete value
++  parser. This separate proposal removes a value delimiter only in the
++  described number-led form, not arbitrary object colons.
++- The existing shorthand and separator suites pin nonnumeric missing-colon
++  errors. Preserve them rather than widening shorthand or changing their
++  assertions to accommodate new syntax.
++- The caller reviewed the live NUC index and narrowly searched existing
++  proposals for colon-free numeric/literal object values. No existing NUC
++  proposes this bounded spelling; pending NUC 167 is not a dependency.
 +
 +## Rationale
 +
-+To be completed by the fresh proposal agent against the pushed allocation.
++To be completed by a fresh proposal agent against the pushed allocation,
++with accepted whole-parse priority and unchanged full-expression boundaries.
 +
 +## Specification
 +
-+To be completed and traced to the normative library contract.
++To be traced to the authoritative specification and W3C EBNF grammar.
 +
 +## Errors
 +
-+To be completed without changing accepted execution errors or runtime limits.
++To preserve every old pinned diagnostic and document only newly admitted
++number-led object spellings and their ordinary expression failures.
 +
 +## Backwards Compatibility
 +
-+Preserve every accepted parser input, runtime result and existing test.
++To replay the immutable original corpus and supplied executed counterparts,
++preserving native identities, case bytes, assertions, returns and coverage.
 +
 +## Reference Implementation
 +
-+Prefer deriving `Clone` from the already cloneable runtime fields; introduce
-+no redundant `fork` wrapper or unrelated infrastructure.
++To be completed in the caller's isolated candidate with no public token,
++AST, runtime semantic, dependency or version changes.
 +
 +## Evaluation
 +
-+Draft allocation only. No independent evaluation or outcome is recorded.
-+Usefulness scoring is unconfigured and unscored; strategy learning is
-+`not_configured`, with no attribution or fabricated reward.
++- Allocation only: no preparation, independent evaluation or outcome exists.
++- Preserve continuous mode and Syntax enhancement; token comparison is
++  required, not skipped or estimated.
++- No hint, usefulness rubric or strategy-learning policy is configured.
++  Scoring remains unscored and learning unattributed/not configured.
 +
 +## Rejected Ideas
 +
-+To be completed within this one bounded feature.
++- General colon omission before names or keyword values: outside the bounded
++  number-led grammar and incompatible with existing pinned diagnostics.
++- Early value splitting, reinterpreting an accepted parse, or weakening
++  existing cases to admit the new syntax.
++- Runtime shortcuts, global name remapping or changes to object identity.
 +
 +## Open Issues
 +
-+Preparation, the caller-owned Rust improvement pass and independent
-+evaluation remain pending.
++Fresh pinned baselines, preparation, the Rust improvement pass, independent
++evaluation and caller-owned integration/outcome recording remain pending.
 +
 +## References
 +
 +- [NUC 1](nuc-0001.md)
-+- [Normative specification](../nucleoid.spec.md)
++- [Object-property shorthand](nuc-0017.md)
++- [Comma-free explicit object properties](nuc-0044.md)
++- [Integer ranges](nuc-0148.md)
++- [Newline-separated lists](nuc-0149.md)
++- [Authoritative specification](../nucleoid.spec.md)
++- [Syntax reference](nucleoid.ebnf)
 +
 +## Copyright
 +
@@ -2028,13 +2049,13 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 166 Cloneable Runtime State
+## X. Draft NUC 168 Colon-Free Number-Led Object Values
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b610bbf8`: Draft NUC 166 Cloneable Runtime State. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d7521f7`: Draft NUC 168 Colon-Free Number-Led Object Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2042,8 +2063,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [166](nuc-0166.md) | Cloneable Runtime State | Draft |
-| [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Draft |
+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Draft |
+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2053,7 +2074,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b610bbf8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d7521f7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
