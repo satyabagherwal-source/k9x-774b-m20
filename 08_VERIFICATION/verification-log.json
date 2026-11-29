@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-OM3R",
-    "timestamp": "2026-11-27T18:08:25.575Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "fcd5bab914bec93e98c05589b35022243281597d3ce25660912f39de8f3fb4c8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-OPE7",
-    "timestamp": "2026-11-27T18:08:29.839Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "daddb870b685f8dff89d9d2b28457a866f455ddd15098f4912001c2e40dfc1ea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-OQJO",
     "timestamp": "2026-11-27T18:08:31.332Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "MaterializeInc/materialize",
     "learningId": "learn-github-materializeinc-materialize",
     "contentHash": "9f12f8c3d04434390b0fb6d54a1e8f3afbab73dc379f6e5e9b61a40c9c257c94",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-YI9R",
+    "timestamp": "2026-11-29T18:47:27.231Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+    "contentHash": "425df97eebd58c73a3dff4ff7a6cd54442b4dacb005cfc2eebae955cfae15708",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-YKOQ",
+    "timestamp": "2026-11-29T18:47:30.363Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "ba260ea1baab5c412f9fa48dea1271501aa8056cf02b6d6fcf2783a49e2883db",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

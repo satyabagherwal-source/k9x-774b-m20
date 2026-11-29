@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T18:38:47.971Z",
+  "last_updated": "2026-11-29T18:47:41.081Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -15758,8 +15758,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e2c34412c216d58ef77c0494f757a9de15427f531c331322bf8c96c4a5315f79",
-      "created_at": "2026-11-29T15:30:09.557Z"
+      "content_hash": "e2d2a015beb508737771b325d0390217afdaba079444c1e0b1a1a6acbfe06d89",
+      "created_at": "2026-11-29T18:47:41.081Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -17535,10 +17535,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "3620abac58c8fb9e8e399f221be3c28795fd48d54dff6677bc2ea0a4259730c4",
-      "created_at": "2026-11-27T02:58:15.872Z"
+      "content_hash": "91e00f276a2ba59552565bc9b24af16b8c7d6ce0c1a1bd6b3d9af5e3e7f1c8fc",
+      "created_at": "2026-11-29T18:47:27.486Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -18041,8 +18041,8 @@
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "2d34887b275da41650c9a90bd5758f0ec97ef5b66687e68bb1108ce0973a86b1",
-      "created_at": "2026-11-27T11:14:31.192Z"
+      "content_hash": "861e3296abd75e9f07e5ef574241af5a692723e3cef42f7f901c6ca9a4112245",
+      "created_at": "2026-11-29T18:47:30.868Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants",
@@ -18068,8 +18068,8 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-learnings-architecture-intelligence-facebook-folly-learnings-core.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "b4daf5cbb1f220a005342b067db690b157c74019169c8e89fa6f9425984fa999",
-      "created_at": "2026-11-27T11:14:38.621Z"
+      "content_hash": "249e49d06016b7675ef7248786bc12431cfb97bd333fd9295797ae4b9b2cfb11",
+      "created_at": "2026-11-29T18:47:39.460Z"
     },
     "DOM-D-5DB2A72D": {
       "record_id": "DOM-D-5DB2A72D",
@@ -22510,8 +22510,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-autotrust-decider-pro-vision-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-learnings-research-knowledge-intel.md",
       "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
-      "content_hash": "7aa9d6e0128a1f29d149aeb6b2277941f5fb62864b7377c4e1e6c8e4af382d3c",
-      "created_at": "2026-11-26T06:10:42.248Z"
+      "content_hash": "eed1fc7a9e74f60db73474756de9b13c4491824ea7f663dc2d0920714badd0ec",
+      "created_at": "2026-11-29T18:47:40.143Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria",

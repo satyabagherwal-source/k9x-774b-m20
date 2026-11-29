@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "af9c9650",
+    "sourceVersion": "08a35a08",
     "license": "Apache-2.0",
-    "contentHash": "f8382e60d3013ed492da15f7c0f9d338dee291fe4cc9c12ba0aee36977039a04",
-    "lastHarvestedAt": "2026-11-27T11:14:30.670Z",
+    "contentHash": "ba260ea1baab5c412f9fa48dea1271501aa8056cf02b6d6fcf2783a49e2883db",
+    "lastHarvestedAt": "2026-11-29T18:47:30.367Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {
@@ -12635,8 +12635,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
     "sourceVersion": "hf-autotrust-autotrust-decider-pro-vision-27b",
     "license": "Open-Source",
-    "contentHash": "bf42363186cca9cfc9082c7e1aa1cd657a464ea56a420b503946ae88855a42b7",
-    "lastHarvestedAt": "2026-11-26T06:10:23.701Z",
+    "contentHash": "425df97eebd58c73a3dff4ff7a6cd54442b4dacb005cfc2eebae955cfae15708",
+    "lastHarvestedAt": "2026-11-29T18:47:27.236Z",
     "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b"
   },
   "chocoford-excalidrawz": {

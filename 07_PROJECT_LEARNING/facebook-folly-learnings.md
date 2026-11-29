@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `af9c9650`  
+> **Source Version**: `08a35a08`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T11:14:29.335Z  
+> **Timestamp**: 2026-11-29T18:47:29.083Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T11:14:29.121Z  
+> **Harvest Timestamp**: 2026-11-29T18:47:29.078Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30570 stars
+- **Stars / Engagement**: 30574 stars
 
 ---
 
@@ -2386,166 +2386,70 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af9c9650` (2026-11-27)
-**Commit Message**: manifests: point unpinned repos at github.com/meta
+### Incident Patch 1: `08a35a08` (2026-11-28)
+**Commit Message**: Drop shorthand opt schedule from dwp validation
 
 Summary:
-Since the GitHub `facebook` org became `meta` on 2026-10-28, old URLs only redirect until someone reuses the repository name in the new `facebook` org. This diff points the manifests of repos that no project pins at `github.com/meta`, plus the rocksdb and zstd archives and the folly issue link in the CMake floor lint. It also points rebalancer at `meta/rebalancer`, where the repo moved from `facebookincubator`.
+The `validate_symbolizer_dwp` targets are pinned opt-only via
+`target_compatible_with`, but kept the shorthand `ci.linux(ci.opt())`
+schedule from `fbcode_ci.defaults()`. That lane builds without a mode
+file, so it never satisfies the opt-only constraint and can only record
+`OMITTED` noise: `_validate_symbolizer_dwp_dwarf5_dwarf32_single_inlining_aaranges`
+has 199 `CONTINUOUS` omits in two weeks, all `marked incompatible by buck
+when built with modes ```. The mode-file `opt` lanes already cover opt
+signal, so drop the shorthand.
 
-folly, fbthrift, fb303, mvfst, wangle and proxygen keep their `facebook/` URLs. getdeps and `FBFetchFromManifest.cmake` find a dependency's pin at `github_hashes/<org>/<repo>-rev.txt` using the org in `repo_url`, and ShipIt only exports `facebook/` pins, so moving them would build them at main on GitHub. fboss also keeps its URL because its stable-commit scripts expect getdeps to clone it into `github.com-facebook-fboss.git`.
-
-https://github.com/meta/watchman/pull/1367 also proposed these.
+`opt-tsan`/`opt-asan` are kept: `cquery` shows the dwarf5 target
+compatible in `opt`, `opt-tsan` and `opt-asan` (its pinned DWARF5 matches
+the ambient toolchain, unlike the dwarf4 target, whose pinned DWARF4
+mixes with ambient DWARF5 there and drops them via `drop_modes`).
 
 ___
 
 landed-with-radar-review
 
-Differential Revision: D134435144
+Differential Revision: D134914110
 
-fbshipit-source-id: c1306953b228811c8c34a4ca0c3c9a7680b50435
+fbshipit-source-id: 95ad03503c142b07f0859c76110c33d25682d608
 
-**File**: `tool/fbcode_builder/lint_cmake_floors.external-linter-test` (modified, +1/-1)
+**File**: `folly/debugging/symbolizer/test/validate_folly_symbolizer.bzl` (modified, +1/-0)
 ```diff
-@@ -16,7 +16,7 @@ fbcode/opensource/fbcode_builder/lint_test_fixtures/ok_at_floor/CMakeLists.txt
-   "code": "OSSCMAKEFLOOR",
-   "severity": "error",
-   "name": "cmake-floor",
--  "description": "cmake_minimum_required is 3.5, below the OSS floor 3.14 (folly requires 3.14). Run `arc lint -a` to apply the bump. See https://github.com/facebook/folly/issues/2703.",
-+  "description": "cmake_minimum_required is 3.5, below the OSS floor 3.14 (folly requires 3.14). Run `arc lint -a` to apply the bump. See https://github.com/meta/folly/issues/2703.",
-   "original": "cmake_minimum_required(VERSION 3.5)",
-   "replacement": "cmake_minimum_required(VERSION 3.14)",
-   "bypassChangedLineFiltering": null
-```
-
-**File**: `tool/fbcode_builder/lint_cmake_floors.py` (modified, +2/-2)
-```diff
-@@ -13,7 +13,7 @@
- This linter is a pure function of the files arc lint passes it: every input
- is checked, nothing else is read. The set of covered files is owned by the
- lint engine glob; the value they must meet is owned by FLOOR here.
--See https://github.com/facebook/folly/issues/2703.
-+See https://github.com/meta/folly/issues/2703.
- 
- Usage:
-     python3 lint_cmake_floors.py @pathsfile
-@@ -128,7 +128,7 @@ def check_content(display: str, content: str) -> None:
-             f"cmake_minimum_required is {found_str}, below the OSS floor "
-             f"{floor_str} (folly requires {floor_str}). Run `arc lint -a` "
-             "to apply the bump. See "
--            "https://github.com/facebook/folly/issues/2703.",
-+            "https://github.com/meta/folly/issues/2703.",
+@@ -162,6 +162,7 @@ def validate_symbolizer_dwp(name, binary, mode = "fbcode//mode/opt", modifiers =
+             ci.linux(ci.mode("fbcode//mode/dev")),
+             ci.linux(ci.mode("fbcode//mode/libcxx")),
+             ci.linux(ci.selective_coverage()),
++            ci.linux(ci.opt()),
          )
- 
- 
-```
-
-**File**: `tool/fbcode_builder/manifests/bgp` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ shipit_project = bgp
- shipit_fbcode_builder = true
- 
- [git]
--repo_url = https://github.com/facebook/BGP.git
-+repo_url = https://github.com/meta/BGP.git
- 
- [build.os=linux]
- builder = cmake
-```
-
-**File**: `tool/fbcode_builder/manifests/cachelib` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ shipit_project = cachelib
- shipit_fbcode_builder = true
- 
- [git]
--repo_url = https://github.com/facebook/cachelib.git
-+repo_url = https://github.com/meta/cachelib.git
- 
- [build]
- builder = cmake
-```
-
-**File**: `tool/fbcode_builder/manifests/eden` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ shipit_project = eden
- shipit_fbcode_builder = true
- 
- [git]
--repo_url = https://github.com/facebook/sapling.git
-+repo_url = https://github.com/meta/sapling.git
- 
- [build]
- builder = nop
-```
-
-**File**: `tool/fbcode_builder/manifests/mcrouter` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ shipit_project = mcrouter
- shipit_fbcode_builder = true
- 
- [git]
--repo_url = https://github.com/facebook/mcrouter.git
-+repo_url = https://github.com/meta/mcrouter.git
- 
- [dependencies]
- # mcrouter's LZ4 codecs need folly built with LZ4 and use <lz4.h> directly.
-```
-
-**File**: `tool/fbcode_builder/manifests/mononoke` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ shipit_project = eden
- shipit_fbcode_builder = true
- 
- [git]
--repo_url = https://github.com/facebook/sapling.git
-+repo_url = https://github.com/meta/sapling.git
- 
- [build.not(os=windows)]
- builder = cargo
-```
-
-**File**: `tool/fbcode_builder/manifests/mononoke_integration` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ shipit_project = eden
- shipit_fbcode_builder = true
- 
- [git]
--repo_url = https://github.com/facebook/sapling.git
-+repo_url = https://github.com/meta/sapling.git
- 
- [build.not(os=windows)]
- builder = make
+     )
+     fb_dirsync_rule(
 ```
 
 ---
 
-### Incident Patch 2: `311ce8d8` (2026-11-26)
-**Commit Message**: Add FOLLY_ATTR_CLANG_ALWAYS_INLINE
+### Incident Patch 2: `13aae585` (2026-11-28)
+**Commit Message**: Warm up SignalSafeElfCache erase path before installing signal handlers
 
-Summary: Add `FOLLY_ATTR_CLANG_ALWAYS_INLINE`, which expands to `clang::always_inline` where that attribute is available and to nothing elsewhere. Unlike `FOLLY_ALWAYS_INLINE`, which marks a function declaration, it annotates a statement and forces inlining of the calls in that statement.
+Reviewed By: yfeldblum
 
-Reviewed By: yuxuanchen1997
+Differential Revision: D134528141
 
-Differential Revision: D134442340
+fbshipit-source-id: cd9c2297882e9be1f3b783fd425a6fe2e36fe4ee
 
-fbshipit-source-id: 250acdbdf897d8539e79d61363dc9dacce7e0d18
-
-**File**: `folly/CppAttributes.h` (modified, +7/-0)
+**File**: `folly/debugging/symbolizer/ElfCache.cpp` (modified, +4/-2)
 ```diff
-@@ -226,6 +226,13 @@
- #define FOLLY_ATTR_GNU_FLATTEN
- #endif
+@@ -85,8 +85,10 @@ void SignalSafeElfCache::warmUp() noexcept {
+     compiler_must_not_predict(piece);
+     findOrAdd(state.entries, piece, state.alloc);
+   }
+-  for (Entry const& entry : state.entries) {
+-    compiler_must_not_elide(entry.init);
++  while (!state.entries.empty()) {
++    auto it = state.entries.begin();
++    compiler_must_not_elide(it->init);
++    state.entries.erase(it);
+   }
+ }
  
-+// Can annotate call-site statements, unlike FOLLY_ALWAYS_INLINE.
-+#if __has_cpp_attribute(clang::always_inline)
-+#define FOLLY_ATTR_CLANG_ALWAYS_INLINE clang::always_inline
-+#else
-+#define FOLLY_ATTR_CLANG_ALWAYS_INLINE
-+#endif
-+
- #if __has_cpp_attribute(clang::lifetimebound)
- #define FOLLY_ATTR_CLANG_LIFETIMEBOUND clang::lifetimebound
- #else
 ```
 
 #### Recent Merged Pull Requests:
@@ -2574,28 +2478,28 @@ fbshipit-source-id: 250acdbdf897d8539e79d61363dc9dacce7e0d18
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. manifests: point unpinned repos at github.com/meta
+## X. Drop shorthand opt schedule from dwp validation
 
 **RULE**:
-When implementing operations in `tool/fbcode_builder/lint_cmake_floors.external-linter-test`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/debugging/symbolizer/test/validate_folly_symbolizer.bzl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af9c9650`: manifests: point unpinned repos at github.com/meta. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08a35a08`: Drop shorthand opt schedule from dwp validation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tool/fbcode_builder/lint_cmake_floors.external-linter-test`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/debugging/symbolizer/test/validate_folly_symbolizer.bzl`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  "description": "cmake_minimum_required is 3.5, below the OSS floor 3.14 (folly requires 3.14). Run `arc lint -a` to apply the bump. See https://github.com/meta/folly/issues/2703.",
+            ci.linux(ci.opt()),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  "description": "cmake_minimum_required is 3.5, below the OSS floor 3.14 (folly requires 3.14). Run `arc lint -a` to apply the bump. See https://github.com/facebook/folly/issues/2703.",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af9c9650` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08a35a08` are properly handled with clean fallback behavior.

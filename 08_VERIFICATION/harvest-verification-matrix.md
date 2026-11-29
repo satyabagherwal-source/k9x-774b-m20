@@ -14382,3 +14382,5 @@
 | `CYCLE-20261129-MVQ4` | `2026-11-29T18:38:24.796Z` | `Abiray/MiniMax-H3-Image-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md` | Yes (`6ae6c1fe...`) |
 | `CYCLE-20261129-MXNG` | `2026-11-29T18:38:27.292Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11264` | Yes (`775252a4...`) |
 | `CYCLE-20261129-N7XP` | `2026-11-29T18:38:40.621Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11265` | Yes (`9f12f8c3...`) |
+| `CYCLE-20261129-YI9R` | `2026-11-29T18:47:27.231Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md` | Yes (`425df97e...`) |
+| `CYCLE-20261129-YKOQ` | `2026-11-29T18:47:30.363Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11266` | Yes (`ba260ea1...`) |

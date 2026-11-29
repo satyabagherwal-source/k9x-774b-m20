@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T18:38:40.629Z",
-  "total_cycles_completed": 13633,
-  "total_learnings_persisted": 13633,
-  "total_rules_promoted": 12204,
+  "last_updated": "2026-11-29T18:47:30.373Z",
+  "total_cycles_completed": 13635,
+  "total_learnings_persisted": 13635,
+  "total_rules_promoted": 12205,
   "history": [
-    {
-      "timestamp": "2026-11-28T22:47:07.678Z",
-      "repository": "o2sh/onefetch",
-      "learningId": "learn-github-o2sh-onefetch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T22:47:13.168Z",
-      "repository": "react-hook-form/react-hook-form",
-      "learningId": "learn-github-react-hook-form-react-hook-form",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T22:47:20.869Z",
       "repository": "trinodb/trino",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T18:38:40.629Z",
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T18:47:27.242Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T18:47:30.373Z",
+      "repository": "meta/folly",
+      "learningId": "learn-github-meta-folly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

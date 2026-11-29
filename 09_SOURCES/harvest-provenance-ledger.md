@@ -14415,3 +14415,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-abiray-minimax-h3-image-gguf` | `https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF` | `hf-abiray-` | Multi-dimensional audit evidence | 2026-11-29T18:38:24.800Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `6f040e8c` | Multi-dimensional audit evidence | 2026-11-29T18:38:27.295Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `cf91b003` | Multi-dimensional audit evidence | 2026-11-29T18:38:40.625Z |
+| `learn-huggingface-autotrust-autotrust-decider-pro-vision-27b` | `https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-29T18:47:27.236Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `08a35a08` | Multi-dimensional audit evidence | 2026-11-29T18:47:30.367Z |

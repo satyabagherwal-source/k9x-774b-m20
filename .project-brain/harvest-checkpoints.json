@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T18:38:40.638Z",
+  "last_updated": "2026-11-29T18:47:30.377Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "f8382e60d3013ed492da15f7c0f9d338dee291fe4cc9c12ba0aee36977039a04",
-      "verified_at": "2026-11-27T11:14:30.685Z",
+      "content_hash": "ba260ea1baab5c412f9fa48dea1271501aa8056cf02b6d6fcf2783a49e2883db",
+      "verified_at": "2026-11-29T18:47:30.376Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T11:14:30.685Z"
+      "last_updated": "2026-11-29T18:47:30.376Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",
@@ -18950,15 +18950,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
-      "content_hash": "a64f2ebaba65016f559fb248cf4e357537f6ef03474de27607c0e562085e3c78",
-      "verified_at": "2026-11-27T02:58:15.640Z",
+      "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "425df97eebd58c73a3dff4ff7a6cd54442b4dacb005cfc2eebae955cfae15708",
+      "verified_at": "2026-11-29T18:47:27.244Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T02:58:15.640Z"
+      "last_updated": "2026-11-29T18:47:27.244Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
