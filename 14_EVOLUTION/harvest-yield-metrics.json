@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T07:49:08.184Z",
-  "total_cycles_completed": 13552,
-  "total_learnings_persisted": 13552,
+  "last_updated": "2026-11-29T07:57:55.058Z",
+  "total_cycles_completed": 13553,
+  "total_learnings_persisted": 13553,
   "total_rules_promoted": 12152,
   "history": [
-    {
-      "timestamp": "2026-11-28T16:35:20.638Z",
-      "repository": "sweetpad-dev/sweetpad",
-      "learningId": "learn-github-sweetpad-dev-sweetpad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T16:35:24.137Z",
       "repository": "SeekStorm/SeekStorm",
@@ -1403,6 +1396,13 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T07:57:55.058Z",
+      "repository": "webAI-Official/TwIL-8B",
+      "learningId": "learn-huggingface-webai-official-twil-8b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -12065,8 +12065,8 @@
     "sourceUrl": "https://huggingface.co/webAI-Official/TwIL-8B",
     "sourceVersion": "hf-webai-official-twil-8b",
     "license": "Open-Source",
-    "contentHash": "78caf6c38f960aed2d717f64bf3591bce15b21b54bf3920a374a72515edbfcf6",
-    "lastHarvestedAt": "2026-11-26T00:46:23.589Z",
+    "contentHash": "cfd4c727e3c59e75f4893bc89efb739170b93e56f2d4bce8da991aab22c89a21",
+    "lastHarvestedAt": "2026-11-29T07:57:55.052Z",
     "learningId": "learn-huggingface-webai-official-twil-8b"
   },
   "hf-unsloth-qwen3.8-flash-next-gguf": {

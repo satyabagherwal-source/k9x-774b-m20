@@ -14290,3 +14290,4 @@
 | `CYCLE-20261129-3YY5` | `2026-11-29T07:39:51.341Z` | `ccore/Qwen3.5-4B-GLB-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md` | Yes (`3029e384...`) |
 | `CYCLE-20261129-FJN2` | `2026-11-29T07:48:51.374Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`afb213d9...`) |
 | `CYCLE-20261129-FWLQ` | `2026-11-29T07:49:08.174Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11215` | Yes (`360da7e2...`) |
+| `CYCLE-20261129-R753` | `2026-11-29T07:57:55.047Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`cfd4c727...`) |
