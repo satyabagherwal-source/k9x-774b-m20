@@ -14253,3 +14253,7 @@
 | `CYCLE-20261129-T9ZC` | `2026-11-29T04:43:34.728Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11200` | Yes (`c59fe693...`) |
 | `CYCLE-20261129-TCT8` | `2026-11-29T04:43:38.396Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11201` | Yes (`86f3f3bb...`) |
 | `CYCLE-20261129-THDJ` | `2026-11-29T04:43:44.311Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`0233c38e...`) |
+| `CYCLE-20261129-4WWW` | `2026-11-29T04:52:37.664Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md` | Yes (`32053a47...`) |
+| `CYCLE-20261129-4XZI` | `2026-11-29T04:52:39.054Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11202` | Yes (`df311ce9...`) |
+| `CYCLE-20261129-51Y8` | `2026-11-29T04:52:44.192Z` | `berty/berty` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9854` | Yes (`1c64d7ea...`) |
+| `CYCLE-20261129-584I` | `2026-11-29T04:52:52.194Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11203` | Yes (`56d39ac1...`) |

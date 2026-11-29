@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T01:18:56.917Z",
+  "timestamp": "2026-11-29T04:52:56.281Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nvidia-cuda-rust-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia-cuda-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T01:18:56.917Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T04:52:56.281Z`  
 > **Learning ID**: `LEARN-EVO-nvidia-cuda-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 91%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source**: github ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
-> **Source Version**: `8b91bb75`  
+> **Source Version**: `cd2b77a6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T01:18:44.143Z  
+> **Timestamp**: 2026-11-29T04:52:37.548Z  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T01:18:43.981Z  
+> **Harvest Timestamp**: 2026-11-29T04:52:37.539Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4112 stars
+- **Stars / Engagement**: 4117 stars
 
 ---
 
@@ -2304,587 +2304,1184 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `298736cf` (2026-11-27)
-**Commit Message**: fix(oxide-proofs): allow Step 8 Or-splitting when iteFuel reaches zero (#1868)
+### Incident Patch 1: `3fa56522` (2026-11-28)
+**Commit Message**: fix(cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fast BEq event dedup in #[verify] (#1891)
 
-Closes #1867.
+## Summary
 
-## What This PR Does
+Unlocks multi-read shared-memory reduction kernels (`rms_norm` /
+`ssmax_rows` / `argmax_rows` control-flow shapes) in `#[verify(...)]`
+across four areas:
 
-Fixes an indentation bug in
-`CudaOxide.Proofs.Program.Tactic.solveVcGoals` (`Tactic.lean`) where
-Step 8 (case-splitting `P ∨ Q` disjunction hypotheses in context) was
-nested inside Step 7's `if iteFuel > 0` guard:
+| Area | Fix |
 
-```text
-BEFORE (`main` - Step 8 indented inside `if iteFuel > 0`):
-  if iteFuel > 0 then
-    -- Step 7: split `if cond then a else b` subterms (consumes `iteFuel`)
-    -- Step 8: split `P ∨ Q` hypotheses  <-- skipped once 16 `ite` splits drain `iteFuel`!
+|:-----------------------------|:---------------------------------------------------------------------------|
+| `dedupEvents` `rfl` scaling | Replaces `[DecidableEq]` proof
+construction with `[BEq] [LawfulBEq]` (`16.7 min -> ~14s` on 20-read
+loops) |
+| Strided & `bool` loop vars | Proves `2^63 + 2^32` bounds on `while it
++ off < k`, admits `.unk` on `bool`/widened loop args, raises node cap
+to `256` |
+| Pre-barrier `while` loops | Reconverges pre-barrier loops in
+`activeGuardAt` when the barrier sits outside the loop cycle |
+| CTA-uniform early `return` | Permits certified CTA-uniform early
+`return`s before barriers while rejecting thread-divergent early returns
+|
 
-AFTER (This PR - un-indents Step 8 by 2 spaces):
-  if iteFuel > 0 then
-    -- Step 7: split `if cond then a else b` subterms (consumes `iteFuel`)
-  -- Step 8: split `P ∨ Q` hypotheses    <-- runs whenever structural `fuel > 0`!
-```
+### Before vs. After
 
----
+1. **20-read strided loop (`while it + 19 * 256 < k { x[it]; ...; x[it +
+19 * 256]; it += 20 * 256; }`)**
+   ```text
+Before: `dedupEvents` built `O(N^2)` `DecidableEq` proof terms in `whnf`
+(>16.7
 
-## Changes
-
-* **`CudaOxide/Proofs/Program/Tactic.lean`**: Un-indent Step 8 out of
-`if iteFuel > 0` while preserving structural `fuel - 1` recursion
-bounds.
-* **`tests/program/OrSplitAfterIteFuel.lean` & `check.py`**: Add two `0
-sorryAx` regression theorems covering both `iteFuel = 0` directly and
-`mir_solve_vc` after 16 `ite` splits exhaust `iteFuel`.
-
----
-
-## Verificatio
-
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Tactic.lean` (modified, +10/-10)
+**File**: `cuda-oxide/crates/lean-exporter/src/translate/program.rs` (modified, +3/-1)
 ```diff
-@@ -411,16 +411,16 @@ partial def solveVcGoals (fuel iteFuel : Nat) : TacticM Unit := do
-         solveVcGoals (fuel - 1) (iteFuel - 1)
-         setGoals []
-         return
--      for d in (← getLCtx) do                             -- Step 8: Case-split any `P ∨ Q` disjunction hypothesis
--        if !d.isImplementationDetail then
--          let dTy ← whnfR (← instantiateMVars d.type)
--          if dTy.isAppOfArity ``Or 2 then
--            let subs ← (← getMainGoal).cases d.fvarId
--            for sub in subs do
--              setGoals [sub.mvarId]
--              solveVcGoals (fuel - 1) iteFuel
--            setGoals []
--            return
-+    for d in (← getLCtx) do                               -- Step 8: Case-split any `P ∨ Q` disjunction hypothesis
-+      if !d.isImplementationDetail then
-+        let dTy ← whnfR (← instantiateMVars d.type)
-+        if dTy.isAppOfArity ``Or 2 then
-+          let subs ← (← getMainGoal).cases d.fvarId
-+          for sub in subs do
-+            setGoals [sub.mvarId]
-+            solveVcGoals (fuel - 1) iteFuel
-+          setGoals []
-+          return
-     if (← try evalTactic (← `(tactic| (mir_mul_mono; omega))); pure true catch _ => pure false) then return -- Step 9: Nonlinear bounds + `omega`
-     evalTactic (← `(tactic| omega))                       -- Final step: run `omega` directly so any failure prints a clean counterexample
- 
+@@ -1821,7 +1821,9 @@ pub(super) fn translate_mir_program(
+                                     CfgBranchCond::Coord(g.clone()),
+                                     CfgBranchCond::Coord(g.negate()),
+                                 )
+-                            } else if !divergent_vals.contains(&cond_v) && is_cyc {
++                            } else if !divergent_vals.contains(&cond_v)
++                                && (!spec.tmem_lifecycle || is_cyc)
++                            {
+                                 (CfgBranchCond::Uniform, CfgBranchCond::Uniform)
+                             } else if !lane_divergent_vals.contains(&cond_v) {
+                                 (CfgBranchCond::WarpUniform, CfgBranchCond::WarpUniform)
 ```
 
-**File**: `cuda-oxide/oxide-proofs-preview/check.py` (modified, +1/-0)
+**File**: `cuda-oxide/crates/lean-exporter/tests/export.rs` (modified, +104/-0)
 ```diff
-@@ -80,6 +80,7 @@ def main():
-     require_success("env", "lean", "tests/vecadd/Accepted.lean")
-     require_success("env", "lean", "tests/vecadd/Counterexamples.lean")
-     require_success("env", "lean", "tests/program/UnknownGuard.lean")
-+    require_success("env", "lean", "tests/program/OrSplitAfterIteFuel.lean")
-     print("PASS: scalar semantics, vecadd access model, typed indices, and counterexamples.", flush=True)
-     for filename, label in REJECTED:
-         rel_path = filename if "/" in filename else f"tests/vecadd/{filename}"
+@@ -3895,3 +3895,107 @@ mir.func @scale_quad: builtin.function <(mir.slice <builtin.fp32 ,mutable:false,
+             .expect_err("Lean 4 must reject inclusive `idx <= n` under `out.len() >= n`");
+     }
+ }
++
++#[test]
++fn verifies_cta_uniform_early_return_and_strided_bool_loops_and_rejects_divergent_returns() {
++    let valid_mir = r#"
++mir.func @strided_reduce_early_ret: builtin.function <(mir.slice <builtin.fp32 ,mutable:false,kind:SharedRef>, builtin.integer ui32, mir.slice <builtin.fp32 ,mutable:true,kind:UniqueRef>) -> ()>
++  [contract_requires_len_ge: builtin.string "0>=2", gpu_kernel: builtin.string "true", launch_contract_domain: builtin.integer <1: ui32>, reqntid_x: builtin.integer <256: ui32>, reqntid_y: builtin.integer <1: ui32>, reqntid_z: builtin.integer <1: ui32>, verify_disjoint_writes: builtin.string "2", verify_no_data_race: builtin.string "0", verify_no_oob_idx: builtin.string "0,2", verify_no_oob_shared: builtin.string "0", verify_uniform_barriers: builtin.string "true"]
++{
++  ^entry(x: mir.slice <builtin.fp32 ,mutable:false,kind:SharedRef>, m: builtin.integer ui32, y: mir.slice <builtin.fp32 ,mutable:true,kind:UniqueRef>):
++    bx32 = nvvm.read_ptx_sreg_ctaid_x () [] []: <() -> (builtin.integer ui32)>;
++    skip_blk = mir.ge (bx32, m) [] []: <(builtin.integer ui32, builtin.integer ui32) -> (builtin.integer i1)>;
++    mir.cond_br (skip_blk) [^exit, ^init] [builtin_operand_segment_sizes: builtin.operand_segment_sizes [1, 0, 0]]: <(builtin.integer i1) -> ()>
++
++  ^init():
++    tx32 = nvvm.read_ptx_sreg_tid_x () [] []: <() -> (builtin.integer ui32)>;
++    tid = mir.cast (tx32) [] [cast_kind: mir.cast_kind IntToInt]: <(builtin.integer ui32) -> (builtin.integer ui64)>;
++    k = mir.extract_field (x) [] [index: mir.field_index 1]: <(mir.slice <builtin.fp32 ,mutable:false,kind:SharedRef>) -> (builtin.integer ui64)>;
++    t_bool = mir.constant () [] [value: builtin.integer <1: i1>]: <() -> (builtin.integer i1)>;
++    mir.goto (tid, t_bool) [^loop_hdr] []: <(builtin.integer ui64, builtin.integer i1) -> ()>
++
++  ^loop_hdr(it: builtin.integer ui64, flag: builtin.integer i1):
++    c768 = mir.constant () [] [value: builtin.integer <768: ui64>]: <() -> (builtin.integer ui64)>;
++    it_end = mir.add (it, c768) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer ui64)>;
++    in_loop = mir.lt (it_end, k) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer i1)>;
++    mir.cond_br (in_loop) [^loop_body, ^post_loop] [builtin_operand_segment_sizes: builtin.operand_segment_sizes [1, 0, 0]]: <(builtin.integer i1) -> ()>
++
++  ^loop_body():
++    x_ptr = mir.extract_field (x) [] [index: mir.field_index 0]: <(mir.slice <builtin.fp32 ,mutable:false,kind:SharedRef>) -> (mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>)>;
++    p0 = mir.ptr_offset (x_ptr, it) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>, builtin.integer ui64) -> (mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>)>;
++    _v0 = mir.load (p0) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>) -> (builtin.fp32)>;
++    p3 = mir.ptr_offset (x_ptr, it_end) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>, builtin.integer ui64) -> (mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>)>;
++    _v3 = mir.load (p3) [] []: <(mir.ptr <builtin.fp32 ,mutable:false,addrspace:0,kind:Erased>) -> (builtin.fp32)>;
++    c1024 = mir.constant () [] [value: builtin.integer <1024: ui64>]: <() -> (builtin.integer ui64)>;
++    it_next = mir.add (it, c1024) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer ui64)>;
++    f_next = mir.not (flag) [] []: <(builtin.integer i1) -> (builtin.integer i1)>;
++    mir.goto (it_next, f_next) [^loop_hdr] []: <(builtin.integer ui64, builtin.integer i1) -> ()>
++
++  ^post_loop():
++    lane = nvvm.read_ptx_sreg_laneid () [] []: <() -> (builtin.integer ui32)>;
++    z32 = mir.constant () [] [value: builtin.integer <0: ui32>]: <() -> (builtin.integer ui32)>;
++    is_l0 = mir.eq (lane, z32) [] []: <(builtin.integer ui32, builtin.integer ui32) -> (builtin.integer i1)>;
++    mir.cond_br (is_l0) [^stage, ^sync] [builtin_operand_segment_sizes: builtin.operand_segment_sizes [1, 0, 0]]: <(builtin.integer i1) -> ()>
++
++  ^stage():
++    c32 = mir.constant () [] [value: builtin.integer <32: ui64>]: <() -> (builtin.integer ui64)>;
++    w_idx = mir.div (tid, c32) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer ui64)>;
++    ws_base = mir.shared_alloc () [] [elem_type: builtin.type builtin.fp32, size: builtin.integer <8: i64>, alloc_key: builtin.string "WSUM", source_name: builtin.string "k::WSUM"]: <() -> (mir.ptr <builtin.fp32 ,mutable:true,addrspace:3,kind:Erased>)>;
++    ws_slot = mir.ptr_offset (ws_base, w_idx) [] []: <(mir.ptr <builtin.fp32 ,mutable:true,addrspace:3,kind:Erased>, builtin.integer ui64) -> (mir.ptr <builtin.fp32 ,mutable:true,addrspace:3,kind:Erased>)>;
++  
 ```
 
-**File**: `cuda-oxide/oxide-proofs-preview/tests/program/OrSplitAfterIteFuel.lean` (added, +39/-0)
+**File**: `cuda-oxide/examples/safe_warp_reduce/src/main.rs` (modified, +81/-0)
 ```diff
-@@ -0,0 +1,39 @@
-+/-
-+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+SPDX-License-Identifier: Apache-2.0
-+-/
+@@ -110,6 +110,63 @@ mod kernels {
+             *out_elem = block_sum;
+         }
+     }
 +
-+import Lean
-+import CudaOxide
++    /// Batched multi-read strided block reduction with a CTA-uniform early
++    /// `return` (`if blockIdx_x() >= active_blocks { return; }`) and a
++    /// loop-carried `bool` flag (`all_finite`), matching real inference
++    /// reduction kernels (`rms_norm` / `argmax_rows` control-flow shape).
++    #[launch_bounds(256)]
++    #[launch_contract(
++        domain = 1,
++        block = (256, 1, 1),
++        requires = (data.len() >= out.len()),
++    )]
++    #[verify(
++        no_oob_idx(data, out, WSUM),
++        no_data_race(WSUM),
++        disjoint_writes(out),
++        uniform_barriers
++    )]
++    #[kernel]
++    pub fn batched_strided_reduce(data: &[f32], active_blocks: u32, out: &mut [f32]) {
++        /// Shared-memory scratchpad holding one partial sum per warp (`8` floats).
++        static mut WSUM: SharedArray<f32, 8> = SharedArray::UNINIT;
 +
-+/-!
-+Regression tests for `CudaOxide.Proofs.Program.Tactic.solveVcGoals`:
-+Step 8 must still case-split `Or` hypotheses in context when `iteFuel` reaches `0`.
-+-/
-+namespace OrSplitAfterIteFuelTests
-+open CudaOxide.Proofs.Program
-+
-+open Lean Elab Tactic in
-+local elab "mir_solve_vc_ite0" : tactic => solveVcGoals 512 0
-+
-+/-- Disjunction hypothesis splitting still fires when `iteFuel = 0` on a nonlinear goal
-+    that plain `omega` and `mir_mul_mono; omega` without `Or`-splitting cannot solve. -/
-+theorem orSplit_zero_iteFuel (a b c d M : Nat)
-+    (h : (a ≤ c ∧ c * b ≤ M) ∨ (a ≤ d ∧ d * b ≤ M)) : a * b ≤ M := by
-+  mir_solve_vc_ite0
-+
-+/-- Public `mir_solve_vc` (`iteFuel = 16`) still splits `Or` hypotheses after 16 `ite`
-+    splits exhaust `iteFuel`. -/
-+theorem orSplit_after_iteFuel_exhausted (t a b c d M : Nat) (ht : 16 ≤ t)
-+    (h : (a ≤ c ∧ c * b ≤ M) ∨ (a ≤ d ∧ d * b ≤ M))
-+    (h16 : (if t = 0 then 0 else if t = 1 then 0 else if t = 2 then 0 else if t = 3 then 0 else
-+            if t = 4 then 0 else if t = 5 then 0 else if t = 6 then 0 else if t = 7 then 0 else
-+            if t = 8 then 0 else if t = 9 then 0 else if t = 10 then 0 else if t = 11 then 0 else
-+            if t = 12 then 0 else if t = 13 then 0 else if t = 14 then 0 else if t = 15 then 0 else 1) = 1) :
-+    a * b ≤ M := by
-+  mir_solve_vc
-+
-+#print axioms orSplit_zero_iteFuel
-+#print axioms orSplit_after_iteFuel_exhausted
-+
-+end OrSplitAfterIteFuelTests
-```
-
----
-
-### Incident Patch 2: `8b91bb75` (2026-11-27)
-**Commit Message**: fix(lean-exporter): allocate OpaqueUint IDs from opaque_ids (#1881)
-
-Closes #1880.
-
-## What This PR Does
-
-Fixes an oracle-ID aliasing bug in `lean-exporter`
-(`translate/program.rs`) where `fallback_rhs_for` accepted an explicit
-ID map parameter and two call sites (`mir.extract_array_element` and
-`nvvm.clc_query_*`) passed the recycled register map `&val_ids` instead
-of the monotonic `&opaque_ids` map:
-
-```text
-BEFORE (`main`):
-  Block 1:  `ld0 = mir.load(...)`                  ──► `opaque_ids` #7  ──► `OpaqueUint(7, 32)`
-  Block 2:  `elem = mir.extract_array_element(..)` ──► `val_ids`    #7  ──► `OpaqueUint(7, 32)`  (COLLISION!)
-            Lean treated two unrelated runtime values as equal (`env.opaqueUint t 7`)!
-
-AFTER (This PR):
-  `fallback_rhs_for` captures `opaque_ids` directly (and `CtaUint1` on `clc_query_*` also reads
-  `opaque_ids`), so every opaque/CTA integer definition receives a strictly increasing ID.
-```
-
----
-
-## Changes
-
-* **`crates/lean-exporter/src/translate/program.rs`**:
-* Capture `opaque_ids` directly inside `fallback_rhs_for` and allocate
-`clc_query_*` (`CtaUint1` / `OpaqueUint`) IDs from `opaque_ids`.
-  * Remove the shadowed duplicate `"mir.array_element_addr
-
-**File**: `cuda-oxide/crates/lean-exporter/src/translate/program.rs` (modified, +27/-66)
-```diff
-@@ -1592,7 +1592,10 @@ pub(super) fn translate_mir_program(
- 
-     let mut pending_asserts: Vec<PendingAssert> = Vec::new();
- 
--    let fallback_rhs_for = |v: Value, opaque_ids: &HashMap<Value, usize>| -> MirRhs {
-+    // Capture `opaque_ids` directly so every fallback oracle ID is allocated from the
-+    // monotonic `opaque_ids` map (strictly increasing in RPO definition order) and can
-+    // never alias per-block `val_ids`.
-+    let fallback_rhs_for = |v: Value| -> MirRhs {
-         let w = mir_uint_width(ctx, v.get_type(ctx));
-         if w > 1 {
-             MirRhs::OpaqueUint(opaque_ids[&v], w)
-@@ -2278,25 +2281,24 @@ pub(super) fn translate_mir_program(
-                         span_elems,
-                     ));
-                 }
--                "nvvm.clc_query_is_canceled" if op.get_num_results() == 1 => {
--                    let res = op.get_result(0);
--                    let rhs = match op.operands().next() {
--                        Some(v) => MirRhs::CtaUnary(val_ids[&v]),
--                        None => MirRhs::CtaConst,
--                    };
--                    stmts.push(MirStmt::Assign(val_ids[&res], rhs));
--                }
--                "nvvm.clc_query_get_first_ctaid_x"
-+                "nvvm.clc_query_is_canceled"
-+                | "nvvm.clc_query_get_first_ctaid_x"
-                 | "nvvm.clc_query_get_first_ctaid_y"
-                 | "nvvm.clc_query_get_first_ctaid_z"
-                     if op.get_num_results() == 1 =>
-                 {
-                     let res = op.get_result(0);
-                     let w = mir_uint_width(ctx, res.get_type(ctx));
--                    let eff_w = if w > 1 { w } else { 32 };
--                    let rhs = match op.operands().next() {
--                        Some(v) => MirRhs::CtaUint1(val_ids[&res], eff_w, val_ids[&v]),
--                        None => MirRhs::OpaqueUint(val_ids[&res], eff_w),
-+                    let rhs = if w > 1 {
-+                        match op.operands().next() {
-+                            Some(v) => MirRhs::CtaUint1(opaque_ids[&res], w, val_ids[&v]),
-+                            None => MirRhs::OpaqueUint(opaque_ids[&res], w),
-+                        }
-+                    } else {
-+                        match op.operands().next() {
-+                            Some(v) => MirRhs::CtaUnary(val_ids[&v]),
-+                            None => MirRhs::CtaConst,
-+                        }
-                     };
-                     stmts.push(MirStmt::Assign(val_ids[&res], rhs));
-                 }
-@@ -2528,10 +2530,7 @@ pub(super) fn translate_mir_program(
-                     for r_idx in 0..op.get_num_results() {
-                         let res = op.get_result(r_idx);
-                         tags.insert(res, LocalTag::TmemLoadedReg(ld_id));
--                        stmts.push(MirStmt::Assign(
--                            val_ids[&res],
--                            fallback_rhs_for(res, &opaque_ids),
--                        ));
-+                        stmts.push(MirStmt::Assign(val_ids[&res], fallback_rhs_for(res)));
-                     }
-                 }
-                 "nvvm.tcgen05_load_wait" => {
-@@ -2817,10 +2816,7 @@ pub(super) fn translate_mir_program(
-                             pending_asserts.remove(pos);
-                         }
-                     }
--                    stmts.push(MirStmt::Assign(
--                        val_ids[&res],
--                        fallback_rhs_for(res, &val_ids),
--                    ));
-+                    stmts.push(MirStmt::Assign(val_ids[&res], fallback_rhs_for(res)));
-                 }
-                 "mir.insert_field" if op.get_num_operands() == 2 && op.get_num_results() == 1 => {
-                     let (base_s, fv, res) =
-@@ -2884,19 +2880,6 @@ pub(super) fn translate_mir_program(
-                         stmts.push(MirStmt::Assign(val_ids[&res], MirRhs::OpaqueVal));
-                     }
-                 }
--                "mir.array_element_addr"
--                    if op.get_num_operands() >= 2 && op.get_num_results() == 1 =>
--                {
--                    let idx_v = op.get_operand(1);
--                    if let Some(pos) = pending_asserts.iter().rposition(|p| p.idx_val == idx_v) {
--                        pending_asserts.remove(pos);
--                    }
--                    let res = op.get_result(0);
--                    if matches!(tags.get(&op.get_operand(0)), Some(LocalTag::StackSlot)) {
--                        tags.insert(res, LocalTag::StackSlot);
--                    }
--                    stmts.push(MirStmt::Assign(val_ids[&res], MirRhs::OpaqueVal));
--                }
-                 "mir.constant" | "builtin.constant" if op.get_num_results() == 1 => {
-                     let res = op.get_result(0);
-                     let w = mir_uint_width(ctx, res.get_type(ctx));
-@@ -2913,16 +2896,10 @@ pub(super) fn translate_mir_program(
-                             stmts
-                                 .push(Mi
-```
-
-**File**: `cuda-oxide/crates/lean-exporter/tests/export.rs` (modified, +138/-0)
-```diff
-@@ -2810,6 +2810,144 @@ fn accepts_raw_pointer_read_of_a_slice_parameter_no_verify_clause_names() {
-         .expect("raw read of a slice parameter that no verify clause names stays accepted");
++        let blk = thread::blockIdx_x();
++        if blk >= active_blocks {
++            return;
++        }
++        let tid = thread::threadIdx_x() as usize;
++        let k = data.len();
++        let mut acc = 0.0f32;
++        let mut all_finite = true;
++        let mut it = tid;
++        while it + 3 * 256 < k {
++            let v0 = data[it];
++            let v1 = data[it + 256];
++            let v2 = data[it + 2 * 256];
++            let v3 = data[it + 3 * 256];
++            all_finite &= v0.is_finite() && v1.is_finite() && v2.is_finite() && v3.is_finite();
++            acc += v0 + v1 + v2 + v3;
++            it += 4 * 256;
++        }
++        while it < k {
++            let v = data[it];
++            all_finite &= v.is_finite();
++            acc += v;
++            it += 256;
++        }
++        let part = warp::reduce_sum_f32(if all_finite { acc } else { 0.0 });
++        if warp::lane_id() == 0 {
++            WSUM[tid / 32] = part;
++        }
++        thread::sync_threads();
++        let total = WSUM[0] + WSUM[1] + WSUM[2] + WSUM[3] + WSUM[4] + WSUM[5] + WSUM[6] + WSUM[7];
++        let gid = (blk as usize) * 256 + tid;
++        if gid < out.len() {
++            out[gid] = total;
++        }
++    }
  }
  
-+/// Collect all `(id, width)` pairs from [`lean_exporter::translate::program::MirRhs::OpaqueUint`]
-+/// assignments in RPO block and statement emission order.
-+fn collect_program_opaque_uints(
-+    program: &lean_exporter::translate::program::MirProgramData,
-+) -> Vec<(usize, u32)> {
-+    use lean_exporter::translate::program::{MirRhs, MirStmt};
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+@@ -131,14 +188,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+ 
+     let prep_block = module.prepare_block_reduce_sum(config)?;
+     module.block_reduce_sum(&stream, &prep_block, &d_data, &mut d_block_out)?;
 +
-+    let mut out = Vec::new();
-+    for blk in &program.blocks {
-+        for stmt in &blk.stmts {
-+            if let MirStmt::Assign(
-+                _,
-+                MirRhs::OpaqueUint(id, width) | MirRhs::CtaUint1(id, width, _),
-+            ) = stmt
++    let mut d_batched_out = DeviceBuffer::from_host(&stream, &vec![0.0f32; N])?;
++    let prep_batched = module.prepare_batched_strided_reduce(config)?;
++    module.batched_strided_reduce(
++        &stream,
++        &prep_batched,
++        &d_data,
++        NUM_BLOCKS - 1,
++        &mut d_batched_out,
++    )?;
+     stream.synchronize()?;
+ 
+     let warp_out = d_warp_out.to_host_vec(&stream)?;
+     let block_out = d_block_out.to_host_vec(&stream)?;
++    let batched_out = d_batched_out.to_host_vec(&stream)?;
+ 
+     // Sum of 1..=32 is 32 * 33 / 2 = 528.0 per warp, and 8 * 528.0 = 4224.0 per 256-thread block.
+     let expected_warp_sum = 528.0f32;
+     let expected_block_sum = (WARPS_PER_BLOCK as f32) * expected_warp_sum;
++    let expected_grid_sum = (NUM_BLOCKS as f32) * expected_block_sum;
+ 
+     for (i, &got) in warp_out.iter().enumerate() {
+         assert!(
+@@ -152,6 +221,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+             "block_reduce_sum mismatch at {i}: got {got}, expected {expected_block_sum}"
+         );
+     }
++    let active_cutoff = ((NUM_BLOCKS - 1) * BLOCK_SIZE) as usize;
++    for (i, &got) in batched_out.iter().enumerate() {
++        let exp = if i < active_cutoff {
++            expected_grid_sum
++        } else {
++            0.0
++        };
++        assert!(
++            (got - exp).abs() < 1e-3,
++            "batched_strided_reduce mismatch at {i}: got {got}, expected {exp}"
++        );
++    }
+ 
+     println!("Contract & Lean 4 Proof Summary:");
+     println!("  • Launch contract:   domain = 1, block = (256, 1, 1)");
+```
+
+**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Contracts/ControlFlow.lean` (modified, +15/-8)
+```diff
+@@ -94,6 +94,16 @@ def NoUnbackpressuredLoop (cfg : ControlFlowCfg) : Prop :=
+     (prod, cons, bp) ∈ loopBackpressurePairs cfg →          -- IF `cons` reads a buffer/TMEM written by cyclic `prod`,
+     ¬ PathAvoiding cfg bp cons prod                         -- THEN NO CFG path `cons ->* prod` bypasses `bp`.
+ 
++/-- Every reachable non-CTA-uniform split block `u` (`0 ->* u` and `u ->* target`)
++    has no path `u ->* ret` to any `return` block bypassing `target`. -/
++def NoDivergentBypass (cfg : ControlFlowCfg) (target : Nat) : Prop :=
++  ∀ u : Nat,
++    PathAvoiding cfg [] 0 u →                               -- For any reachable block `u` (`0 ->* u`),
++    isCtaUniformSplit cfg u = false →                       --   whose outgoing split is NOT CTA-uniform,
++    PathAvoiding cfg [] u target →                          --   and from which `target` is reachable (`u ->* target`):
++    ∀ ret : Nat, ret ∈ returnBlocks cfg →                   --   for every `return` block `ret`,
++      ¬ PathAvoiding cfg [target] u ret                     --   NO path `u ->* ret` bypasses `target`.
++
+ /-- Structural CFG obligations for `uniform_barriers` on a refined `ControlFlowCfg`:
+     at least one barrier synchronizes the kernel, every `sync_threads()` and signaled
+     `mbarrier` wait executes in thread-uniform control flow across all paths from entry `0`
+@@ -102,22 +112,19 @@ def UniformBarriersCfg (cfg : ControlFlowCfg) : Prop :=
+   0 < countEffectiveBarriers cfg ∧                          -- At least one barrier synchronizes the phases, AND
+   (∀ b : Nat, b ∈ syncBarrierBlocks cfg →                   -- For EVERY block `b` containing `sync_threads()`:
+     activeGuardAt cfg b = .tr ∧                             --   (1) `b` sits outside thread-divergent `if` guards,
+-    (isCyclicBlockBool cfg b = false →                      --   (2) if `b` is acyclic, no path `0 ->* ret`
+-      ∀ ret : Nat, ret ∈ returnBlocks cfg →                 --       bypasses `b`, AND
+-        ¬ PathAvoiding cfg [b] 0 ret)) ∧
++    (isCyclicBlockBool cfg b = false →                      --   (2) if `b` is acyclic, no thread-divergent split
++      NoDivergentBypass cfg b)) ∧                           --       bypasses `b` to `return`, AND
+   ((cyclicBarrierBlocks cfg ≠ [] →                          --   (3) if cyclic barriers exist, an enclosing loop
+     cyclicBarrierLoopBodyStarts cfg ≠ []) ∧                 --       header dominates them, AND
+    ∀ hdr body : Nat,                                        --       from every loop body start `(hdr, body)`:
+     (hdr, body) ∈ cyclicBarrierLoopBodyStarts cfg →
+-    (∀ ret : Nat, ret ∈ returnBlocks cfg →                  --       • entry `0` cannot bypass `hdr` to `return`,
+-      ¬ PathAvoiding cfg [hdr] 0 ret) ∧
++    NoDivergentBypass cfg hdr ∧                             --       • no thread-divergent split bypasses `hdr` to `return`,
+     (∀ cb : Nat, cb ∈ cyclicBarrierBlocks cfg →             --       • no loop iteration `body ->* hdr` skips any
+       ¬ PathAvoiding cfg [cb] body hdr) ∧                   --         cyclic barrier `cb`, AND
+     (∀ ret : Nat, ret ∈ returnBlocks cfg →                  --       • no mid-loop exit `body ->* ret` bypasses
+       ¬ PathAvoiding cfg [hdr] body ret)) ∧                 --         the loop header `hdr`, AND
+-  (∀ rBlk : Nat, rBlk ∈ signaledMbarReadyBlocks cfg →       --   (4) every signaled `mbarrier` ready-block intercepts
+-    ∀ ret : Nat, ret ∈ returnBlocks cfg →                   --       all paths from entry `0` to `return`, AND
+-      ¬ PathAvoiding cfg [rBlk] 0 ret) ∧
++  (∀ rBlk : Nat, rBlk ∈ signaledMbarReadyBlocks cfg →       --   (4) no thread-divergent split preceding a signaled
++    NoDivergentBypass cfg rBlk) ∧                           --       `mbarrier` ready-block `rBlk` bypasses `rBlk` to `return`, AND
+   (∀ dBlk : Nat, dBlk ∈ unsyncedDsmemBlocks cfg →           --   (5) every cross-CTA DSMEM access executes `cluster_sync()`
+     ∀ ret : Nat, ret ∈ returnBlocks cfg →                   --       on all paths before any CTA exits (`mir.return`), AND
+       ¬ PathAvoiding cfg ((clusterSyncBlocks cfg).filter (· != dBlk)) dBlk ret) ∧
+```
+
+**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Mir/ControlFlow.lean` (modified, +58/-12)
+```diff
+@@ -571,33 +571,34 @@ def CtaState.subsumes (abs conc : CtaState) : Bool :=
+   (!abs.relinquishedPermitCg2 || conc.relinquishedPermitCg2) &&
+   natSubset conc.visitedPosBodies abs.visitedPosBodies
+ 
+-/-- Wave-by-wave breadth-first search avoiding `avoid` (recursion depth ≤ `cfg.blocks.length`). -/
++/-- Wave-by-wave breadth-first search avoiding `avoid` (recursion depth ≤ `cfg.blocks.length`,
++    using non-dependent `List.contains` so `whnf` never constructs `DecidableEq` proof terms). -/
+ def bfsWaveAvoiding (cfg : ControlFlowCfg) (avoid : List Nat) :
+     Nat → List Nat → List Nat → List Nat
+   | 0, _, visited => visited
+   | _ + 1, [], visited => visited
+   | fuel + 1, frontier, visited =>
+       let valid := frontier.foldl (fun acc u =>
+-        if u ∈ avoid || u ∈ visited || u ∈ acc || u ≥ cfg.blocks.length then acc else u :: acc) []
++        if avoid.contains u || visited.contains u || acc.contains u || u ≥ cfg.blocks.length then acc else u :: acc) []
+       if valid.isEmpty then
+         visited
+       else
+         let visited' := valid ++ visited
+         let nextFrontier := valid.foldl (fun acc u =>
+           ((cfg.blockAt u).succs.map Prod.snd).foldl (fun acc2 v =>
+-            if v ∈ avoid || v ∈ visited' || v ∈ acc2 then acc2 else v :: acc2) acc) []
++            if avoid.contains v || visited'.contains v || acc2.contains v then acc2 else v :: acc2) acc) []
+         bfsWaveAvoiding cfg avoid fuel nextFrontier visited'
+ 
+ /-- Compute all reachable block indices from `src` without stepping on any block in `avoid`. -/
+ def reachableNodesAvoiding (cfg : ControlFlowCfg) (src : Nat) (avoid : List Nat) : List Nat :=
+-  if src ∈ avoid || src ≥ cfg.blocks.length then
++  if avoid.contains src || src ≥ cfg.blocks.length then
+     []
+   else
+     bfsWaveAvoiding cfg avoid (cfg.blocks.length + 1) [src] []
+ 
+ /-- Computable reachability check: can `src` reach `dst` without touching `avoid`? -/
+ def canReachAvoiding (cfg : ControlFlowCfg) (src dst : Nat) (avoid : List Nat) : Bool :=
+-  dst ∈ reachableNodesAvoiding cfg src avoid
++  (reachableNodesAvoiding cfg src avoid).contains dst
+ 
+ /-- Computable dominance test: every path from entry `0` to `b` visits `dom`. -/
+ def dominatesBool (cfg : ControlFlowCfg) (dom b : Nat) : Bool :=
+@@ -625,7 +626,8 @@ def BranchCond.toGuardExpr (c : BranchCond) : GuardExpr :=
+   | .always | .mbarReady _ _ _ | .mbarSpin _ | .posLoopExit _ | .uniform => .tr
+ 
+ /-- Compute the active dominating `GuardExpr` at basic block `b` across all 2-way branches.
+-    Any nested `.unknown` branch (`1..N` levels deep) attaches `.unknown` until reconvergence. -/
++    Any nested `.unknown` branch (`1..N` levels deep) attaches `.unknown` until reconvergence.
++    Pre-barrier loops (`!canReachAvoiding cfg b brBlk []`) reconverge at loop exit. -/
+ def activeGuardAt (cfg : ControlFlowCfg) (b : Nat) : GuardExpr :=
+   let reach0 := reachableNodesAvoiding cfg 0 []
+   if !(b ∈ reach0) then .tr
+@@ -642,8 +644,18 @@ def activeGuardAt (cfg : ControlFlowCfg) (b : Nat) : GuardExpr :=
+               || canReachAvoiding cfg 0 b [brBlk] then
+             acc
+           else
+-            let g0 := if !canReachAvoiding cfg d1 b [brBlk] then g0e else .tr
+-            let g1 := if !canReachAvoiding cfg d0 b [brBlk] then g1e else .tr
++            let g0 :=
++              if canReachAvoiding cfg d1 b [brBlk] then .tr
++              else if (c0 == .unknown || c1 == .unknown)
++                  && !canReachAvoiding cfg b brBlk []
++                  && canReachAvoiding cfg d1 b [] then .tr
++              else g0e
++            let g1 :=
++              if canReachAvoiding cfg d0 b [brBlk] then .tr
++              else if (c0 == .unknown || c1 == .unknown)
++                  && !canReachAvoiding cfg b brBlk []
++                  && canReachAvoiding cfg d0 b [] then .tr
++              else g1e
+             acc.conj (g0.conj g1)
+       | _ => acc) .tr
+ 
+@@ -1138,6 +1150,25 @@ def validReturnState (requireTmem : Bool) (st : CtaState) : Bool :=
+ def returnBlocks (cfg : ControlFlowCfg) : List Nat :=
+   (List.range cfg.blocks.length).filter fun b => (cfg.blockAt b).isReturn
+ 
++/-- True when every outgoing edge of block `u` is CTA-uniform (`.always`, `.uniform`, or `.posLoopExit`). -/
++def isCtaUniformSplit (cfg : ControlFlowCfg) (u : Nat) : Bool :=
++  ((cfg.blockAt u).succs).all fun (bc, _) =>
++    match bc with
++    | .always | .uniform | .posLoopExit _ => true
++    | _ => false
++
++/-- Build the reversed CFG (`v -> u` for every edge `u -> v` in `cfg`, `u, v < cfg.blocks.length`)
++    in a single `O(V + E)` pass for backward reachability walks. -/
++def reverseCfg (cfg : ControlFlowCfg) : ControlFlowCfg :=
++  let n := cfg.blocks.length
++  let revBlocks := (List.range n).foldl (fun acc u =>
++    ((cfg.blockAt u).succs).foldl (fun acc2 (_, v) =>
++      if v < n then
++        let cur := acc2.getD v {}
++        acc2.set v { cur with succs := (.always, u) :: cur.succs }
++      else acc2) acc) (List.replicate n {})
++  { cfg with blocks :
+```
+
+**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/ControlFlow/Soundness.lean` (modified, +116/-16)
+```diff
+@@ -289,23 +289,123 @@ theorem noUnbackpressuredLoop_of_check {cfg : ControlFlowCfg}
+   have hcert := List.all_eq_true.mp hcheck (prod, cons, bp) hmem -- Extract its unreachability certificate
+   exact not_pathAvoiding_of_certify hcert                   -- Apply `not_pathAvoiding_of_certify`
+ 
++/-- Verify in `O(V + E)` that `vis` is a forward-closed superset of all blocks reachable from `0`. -/
++def validForwardSuperset (cfg : ControlFlowCfg) (vis : List Nat) : Bool :=
++  (decide (0 ≥ cfg.blocks.length) || vis.contains 0) &&
++  ((List.range cfg.blocks.length).all fun x =>
++    !vis.contains x ||
++    ((cfg.blockAt x).succs.all fun (_, w) => decide (w ≥ cfg.blocks.length) || vis.contains w))
++
++/-- Helper: forward edge-closure of `vis` propagates `vis.contains` along `PathAvoiding cfg []`. -/
++theorem mem_forwardSuperset_step {cfg : ControlFlowCfg} {vis : List Nat}
++    (hclosed : ((List.range cfg.blocks.length).all fun x =>
++      !vis.contains x ||
++      ((cfg.blockAt x).succs.all fun (_, w) => decide (w ≥ cfg.blocks.length) || vis.contains w)) = true)
++    {u v : Nat} (hp : PathAvoiding cfg [] u v) (hu : vis.contains u = true) :
++    vis.contains v = true := by
++  induction hp with
++  | refl _ _ => exact hu
++  | @step x w _ cond hbx _ hedge hrest ih =>
++      have hx := List.all_eq_true.mp hclosed x (List.mem_range.mpr hbx)
++      rw [hu] at hx; simp only [Bool.not_true, Bool.false_or] at hx
++      have hw := List.all_eq_true.mp hx (cond, w) hedge
++      have hwlt : w < cfg.blocks.length := by cases hrest with | refl hb _ => exact hb | step hb _ _ _ => exact hb
++      rcases Bool.or_eq_true_iff.mp hw with hge | hmem
++      · have hge' : w ≥ cfg.blocks.length := of_decide_eq_true hge; omega
++      · exact ih hmem
++
++/-- Soundness of `validForwardSuperset`: every block `u` with `PathAvoiding cfg [] 0 u` satisfies `vis.contains u`. -/
++theorem mem_forwardSuperset_of_pathAvoiding {cfg : ControlFlowCfg} {vis : List Nat} {u : Nat}
++    (hfwd : validForwardSuperset cfg vis = true)
++    (hp : PathAvoiding cfg [] 0 u) :
++    vis.contains u = true := by
++  rcases Bool.and_eq_true_iff.mp hfwd with ⟨h0, hclosed⟩
++  have h0lt : 0 < cfg.blocks.length := by cases hp with | refl hb _ => exact hb | step hb _ _ _ => exact hb
++  have h0mem : vis.contains 0 = true := by
++    rcases Bool.or_eq_true_iff.mp h0 with hge | hm
++    · have hge' : 0 ≥ cfg.blocks.length := of_decide_eq_true hge; omega
++    · exact hm
++  exact mem_forwardSuperset_step hclosed hp h0mem
++
++/-- Verify in `O(V + E)` that `vis` is a backward-closed superset of all blocks with an `avoid`-free path into `dsts`. -/
++def validBackwardSuperset (cfg : ControlFlowCfg) (avoid dsts vis : List Nat) : Bool :=
++  (dsts.all fun d => avoid.contains d || decide (d ≥ cfg.blocks.length) || vis.contains d) &&
++  ((List.range cfg.blocks.length).all fun x =>
++    avoid.contains x ||
++    ((cfg.blockAt x).succs.all fun (_, w) => !vis.contains w || vis.contains x))
++
++/-- Soundness of `validBackwardSuperset`: any `PathAvoiding cfg avoid u dst` with `dst ∈ dsts` forces `vis.contains u`. -/
++theorem mem_backwardSuperset_of_pathAvoiding {cfg : ControlFlowCfg} {avoid dsts vis : List Nat} {u dst : Nat}
++    (hbwd : validBackwardSuperset cfg avoid dsts vis = true)
++    (hp : PathAvoiding cfg avoid u dst)
++    (hdst : dst ∈ dsts) :
++    vis.contains u = true := by
++  rcases Bool.and_eq_true_iff.mp hbwd with ⟨hdsts, hclosed⟩
++  induction hp with
++  | @refl d hbd havd =>
++      have hd := List.all_eq_true.mp hdsts d hdst
++      rcases Bool.or_eq_true_iff.mp hd with hleft | hmem
++      · rcases Bool.or_eq_true_iff.mp hleft with hav | hge
++        · exact False.elim (havd (List.contains_iff_mem.mp hav))
++        · have hge' : d ≥ cfg.blocks.length := of_decide_eq_true hge; omega
++      · exact hmem
++  | @step x w _ cond hbx havx hedge _ ih =>
++      have hwVis := ih hdst
++      have hx := List.all_eq_true.mp hclosed x (List.mem_range.mpr hbx)
++      rcases Bool.or_eq_true_iff.mp hx with hav | hsuccs
++      · exact False.elim (havx (List.contains_iff_mem.mp hav))
++      · have hw := List.all_eq_true.mp hsuccs (cond, w) hedge
++        dsimp only at hw; rw [hwVis] at hw; simpa using hw
++
++/-- Two-backward-walk `O(V + E)` checker for `NoDivergentBypass`:
++    1. Walk backward once from `[target]` (`reachesTarget`),
++    2. Walk backward once from `rets` avoiding `[target]` (`reachesRetAvoid`),
++    3. Check that no reachable non-CTA-uniform split `u ∈ reach0` lies in both sets. -/
++def checkNoDivergentBypassWith (cfg revCfg : ControlFlowCfg) (reach0 rets : List Nat) (target : Nat) : Bool :=
++  let fuel := cfg.blocks.length + 1
++  let reachesTarget := bfsWaveAvoiding revCfg [] fuel [target] []
++  let reachesRetAvoid := bfsWaveAvoiding revCfg [target] fuel rets []
++  validBackwardSuperset cfg [] [target] reachesTarget &&
++  validBackwardSuperset cfg [target] rets reachesRetAvoid &&
++  (reach0.all fun u =>
++    isCtaUniformSplit cfg u || !reachesTarget.contains u || !reachesRetAvoid.contains u)
+```
+
+**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Exec.lean` (modified, +13/-1)
+```diff
+@@ -322,7 +322,19 @@ structure SymMemEvent where
+   pathCond : SymBool
+   /-- Symbolic barrier phase active at this access site. -/
+   phaseSpec : PhaseSpec
+-  deriving Repr, DecidableEq, Lean.ToExpr
++  deriving Repr, BEq, DecidableEq, Lean.ToExpr
++
++instance : LawfulBEq SymMemEvent where
++  rfl := by
++    intro a; cases a
++    change instBEqSymMemEvent.beq _ _ = true
++    simp [instBEqSymMemEvent.beq]
++  eq_of_beq := by
++    intro a b h; cases a; cases b
++    change instBEqSymMemEvent.beq _ _ = true at h
++    simp only [instBEqSymMemEvent.beq, Bool.and_eq_true, beq_iff_eq] at h
++    rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
++    subst h1; subst h2; subst h3; subst h4; subst h5; subst h6; subst h7; subst h8; subst h9; rfl
+ 
+ /-- Evaluate an optional symbolic `(barId, slotSym)` handle to `Option (Nat × Nat)`. -/
+ def evalSyncBar (env : InputEnv) (t : ThreadCtx) (havoc : Nat → Nat) :
+```
+
+**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Invariant.lean` (modified, +77/-42)
+```diff
+@@ -271,8 +271,10 @@ def pruneIntraBlockRegs (crossLive : List Nat) (regs : SymRegList) : SymRegList
+     | _ => if crossLive.contains v then sv else .unk
+   pruned.reverse.dropWhile (· == .unk) |>.reverse
+ 
+-/-- Single forward pass of `inferSymTable` parameterized by pre-seeded per-header `loopBounds`. -/
+-def inferSymTablePass (f : MirFunc) (hdrBounds : Nat → List (Nat × Nat × Nat)) : List SymBlockInv :=
++/-- Single forward pass of `inferSymTable` parameterized by pre-seeded per-header `loopBounds`
++    and `unkVars` (loop-header `BlockArg` IDs whose incoming edges widen to `.unk`). -/
++def inferSymTablePass (f : MirFunc) (hdrBounds : Nat → List (Nat × Nat × Nat))
++    (unkVars : List Nat := []) : List SymBlockInv :=
+   let n := f.blocks.length
+   if n == 0 then []
+   else
+@@ -297,7 +299,7 @@ def inferSymTablePass (f : MirFunc) (hdrBounds : Nat → List (Nat × Nat × Nat
+             let nextRegs :=
+               if dstBlk.isLoopHeader then
+                 dstBlk.args.foldl (fun r ba =>
+-                  if ba.width ≤ 1 then r.setVar ba.varId .unk
++                  if ba.width ≤ 1 || unkVars.contains ba.varId then r.setVar ba.varId .unk
+                   else r.setVar ba.varId (.int (.havoc ba.varId ba.width))) boundRegs
+               else
+                 boundRegs
+@@ -367,7 +369,7 @@ def pruneHdrBounds (f : MirFunc) (tbl : List SymBlockInv)
+           else
+             let pr := bindSymBlockArgs outRegs outRegs hdrBlk.args args
+             match pr.getVar vid with
+-            | .int e => symIntBoundedUnder ec e lim
++            | .int e => symIntBoundedUnder f ec e lim
+             | _ => false
+         match blk.term with
+         | .goto dst args => checkOne effC dst args
+@@ -379,16 +381,48 @@ def pruneHdrBounds (f : MirFunc) (tbl : List SymBlockInv)
+         | _ => true
+     if lbsOk.isEmpty then none else some (hdr, lbsOk)
+ 
+-/-- Infer the `List SymBlockInv` invariant table for `f` (including nested inductive ring bounds
++/-- Collect loop-header `BlockArg.varId`s (`width > 1`) whose incoming edges in `tbl` fail `symIntFitsWidth`. -/
++def collectUnkHdrVars (f : MirFunc) (tbl : List SymBlockInv) (hdrs : List Nat) : List Nat :=
++  let n := f.blocks.length
++  hdrs.flatMap fun hdr =>
++    let hdrBlk := f.blockAt hdr
++    let inBlocks := (List.range n).filter fun b =>
++      (tbl.getD b {}).reachable && termTargets (f.blockAt b).term hdr
++    hdrBlk.args.filterMap fun fa =>
++      if fa.width ≤ 1 then none
++      else
++        let fitsAll := inBlocks.all fun b =>
++          let inv := tbl.getD b {}
++          let blk := f.blockAt b
++          let (outRegs, _, _, _, _) := symExecStmts f inv.effCond inv.regs inv.phaseSpec blk.term blk.stmts
++          let checkArgs := fun dst args =>
++            if dst != hdr then true
++            else
++              let pr := bindSymBlockArgs outRegs outRegs hdrBlk.args args
++              match pr.getVar fa.varId with
++              | .int e => symIntFitsWidth f fa.width e
++              | _ => false
++          match blk.term with
++          | .goto dst args => checkArgs dst args
++          | .condBr _ tBlk tArgs fBlk fArgs => checkArgs tBlk tArgs && checkArgs fBlk fArgs
++          | _ => true
++        if fitsAll then none else some fa.varId
++
++/-- Infer the `List SymBlockInv` invariant table for `f` (including nested inductive ring/strided bounds
+     discovered via Houdini greatest-fixpoint pruning and independently certified by `validSymFunc`). -/
+ def inferSymTable (f : MirFunc) : List SymBlockInv :=
+-  let baseTbl := inferSymTablePass f (fun _ => [])
++  let rawTbl := inferSymTablePass f (fun _ => []) []
+   let n := f.blocks.length
+   let hdrs := (List.range n).filter fun hdr =>
+-    (f.blockAt hdr).isLoopHeader && (baseTbl.getD hdr {}).reachable
+-  if hdrs.isEmpty then baseTbl
++    (f.blockAt hdr).isLoopHeader && (rawTbl.getD hdr {}).reachable
++  if hdrs.isEmpty then rawTbl
+   else
+-    -- 1. Collect all wrap/mod bounds (`suggestRingBound`) from backedges across all loop headers:
++    let unkVars0 := collectUnkHdrVars f rawTbl hdrs
++    let baseTbl := if unkVars0.isEmpty then rawTbl else inferSymTablePass f (fun _ => []) unkVars0
++    let unkVars1 := collectUnkHdrVars f baseTbl hdrs
++    let unkVars := (unkVars0 ++ unkVars1).foldl (fun acc v => if acc.contains v then acc else v :: acc) []
++    let baseTbl := if unkVars1.isEmpty then baseTbl else inferSymTablePass f (fun _ => []) unkVars
++    -- 1. Collect all wrap/mod/strided bounds (`suggestRingBound`) from backedges across all loop headers:
+     let perHdrBackEdges : List (Nat × List (Nat × SymRegList × List Nat)) :=
+       hdrs.map fun hdr =>
+         let edges := (List.range n).flatMap fun b =>
+@@ -418,12 +452,12 @@ def inferSymTable (f : MirFunc) : List SymBlockInv :=
+                   | some lim => if acc3.contains lim then acc3 else lim :: acc3
+                   | none => acc3
+               | _ => acc3) acc2) acc) []
+-    -- 2. Seed optimistic candidate bounds (direct wrap bound OR outer loop arg ini
+```
+
+---
+
+### Incident Patch 2: `b9e9c240` (2026-11-28)
+**Commit Message**: feat(cuda-oxide): forward full launch_contract requires grammar and pure NVVM math in #[verify] (#1887)
+
+Closes #1869.
+
+## Summary
+
+Closes two gaps in the `#[verify(...)]` formal-verification pipeline
+(`cuda-macros` -> `mir-importer` -> `lean-exporter` -> `CudaOxide`):
+
+| Area | Fix |
+
+|:-----------------------------|:---------------------------------------------------------------------------|
+| Full `requires` grammar | Forwards `slice.len()`, unsigned scalars,
+literals, `+`, `-`, `*`, and all 6 comparisons to Lean 4 |
+| Pure NVVM scalar/packed math | Models per-lane
+`nvvm.scalar_arithmetic` (`.rn`), `scalar_math`, `cvt_*`, `prmt`, `dp*`,
+and packed ALU |
+
+### Before vs. After
+
+1. **Arithmetic and scalar `requires` (`y.len() >= n`, `x.len() >= 4 *
+out.len()`, `a.len() >= m * k`)**
+   ```text
+Before: Checked on the host launcher (`u64::checked_{add,sub,mul}`),
+dropped before Lean (`requiresLenGe := []` -> FAIL)
+After: Emits 1-to-1 `ReqRel` trees to Lean (`MirFunc.requires`) with
+matching `u64` checked bounds
+and commuted product monotonicity (`m * k` / `k * m` across `as usize`
+casts) in `mir_mul_mono`
+   ```
+
+2. **Explicit-rounding and per-lane NVVM value ops (`mul_rn_f32`,
+`add_r
+
+**File**: `cuda-oxide/crates/cuda-device/src/thread.rs` (modified, +11/-6)
+```diff
+@@ -1455,14 +1455,19 @@ pub fn __nounroll_config() {
+     // No runtime code is generated.
+ }
+ 
+-/// Internal compiler marker recording a `lhs.len() >= rhs.len()` precondition
+-/// from `#[launch_contract(requires = (...))]`.
+-///
+-/// Consumed and stripped during MIR import so `lean-exporter` can supply the
+-/// host-checked slice-length relation as a hypothesis to Lean proofs.
++/// Internal compiler marker recording one postfix step `(TAG, VAL)` of a
++/// `#[launch_contract(requires = (...))]` relation for `mir-importer`:
++/// - `TAG = 0`: push `u64` integer literal `VAL`
++/// - `TAG = 1`: push unsigned scalar parameter `param[VAL]`
++/// - `TAG = 2`: push slice element length `param[VAL].len()`
++/// - `TAG = 3`: apply binary arithmetic operator (`0 = +`, `1 = -`, `2 = *`)
++/// - `TAG = 4`: emit comparison relation (`0 = >=`, `1 = >`, `2 = <=`, `3 = <`, `4 = ==`, `5 = !=`)
++///
++/// Consumed and stripped during MIR import so `lean-exporter` can supply every
++/// host-checked `requires` precondition as a hypothesis to Lean proofs.
+ #[doc(hidden)]
+ #[inline(never)]
+-pub fn __launch_contract_requires_len_ge_config<const LHS_PARAM: usize, const RHS_PARAM: usize>() {
++pub fn __launch_contract_requires_step_config<const TAG: u8, const VAL: u64>() {
+     // Compiler marker: deliberately empty and removed during MIR import.
+ }
+ 
+```
+
+**File**: `cuda-oxide/crates/cuda-macros/src/kernel/scope.rs` (modified, +1/-1)
+```diff
+@@ -598,7 +598,7 @@ pub(crate) fn is_kernel_configuration_marker(statement: &Stmt) -> bool {
+         (module == "thread"
+             && (marker == "__launch_bounds_config"
+                 || marker == "__launch_contract_block_config"
+-                || marker == "__launch_contract_requires_len_ge_config"
++                || marker == "__launch_contract_requires_step_config"
+                 || marker == "__verify_no_oob_idx_config"
+                 || marker == "__verify_disjoint_writes_config"
+                 || marker == "__verify_writes_all_elems_config"
+```
+
+**File**: `cuda-oxide/crates/cuda-macros/src/launch_attrs.rs` (modified, +5/-9)
+```diff
+@@ -129,7 +129,7 @@ pub(crate) fn requires_params_from_inputs(
+ 
+ /// Validate the `requires` relations of any `#[launch_contract]` attribute
+ /// that `#[kernel]` is about to route onto a generated generic entry
+-/// wrapper, and return `__launch_contract_requires_len_ge_config` markers
++/// wrapper, and return `__launch_contract_requires_step_config` markers
+ /// resolved against the original parameter names.
+ ///
+ /// The wrapper's parameters carry synthetic `__cuda_oxide_arg_*` names, so
+@@ -156,11 +156,9 @@ pub(crate) fn validate_routed_launch_contract_requires(
+         }
+         if let Some(params) = requires_params_from_inputs(source_inputs) {
+             validate_requires_relations(&args.requires, &params)?;
+-            for (lhs_idx, rhs_idx) in
+-                crate::verify::extract_requires_len_ge_pairs(&args.requires, &params)
+-            {
++            for (tag, val) in crate::verify::encode_requires_step_markers(&args.requires, &params) {
+                 markers.push(parse_quote! {
+-                    ::cuda_device::thread::__launch_contract_requires_len_ge_config::<#lhs_idx, #rhs_idx>();
++                    ::cuda_device::thread::__launch_contract_requires_step_config::<#tag, #val>();
+                 });
+             }
+         }
+@@ -200,11 +198,9 @@ pub(crate) fn inject_launch_contract_markers(args: &LaunchContractArgs, input: &
+     }
+ 
+     if let Some(params) = standalone_requires_params(input) {
+-        for (lhs_idx, rhs_idx) in
+-            crate::verify::extract_requires_len_ge_pairs(&args.requires, &params)
+-        {
++        for (tag, val) in crate::verify::encode_requires_step_markers(&args.requires, &params) {
+             let req_marker: syn::Stmt = parse_quote! {
+-                ::cuda_device::thread::__launch_contract_requires_len_ge_config::<#lhs_idx, #rhs_idx>();
++                ::cuda_device::thread::__launch_contract_requires_step_config::<#tag, #val>();
+             };
+             input.block.stmts.insert(next, req_marker);
+             next += 1;
+```
+
+**File**: `cuda-oxide/crates/cuda-macros/src/verify.rs` (modified, +164/-62)
+```diff
+@@ -7,7 +7,7 @@
+ //! `#[verify(...)]` formal-verification attribute.
+ 
+ use crate::common::attr_path_ends_with;
+-use crate::cuda_module::model::{CudaModuleParam, CudaModuleParamMarshal};
++use crate::cuda_module::model::{CudaModuleParam, CudaModuleParamMarshal, ScalarIntClass};
+ use crate::launch_attrs::{requires_params_from_inputs, standalone_requires_params};
+ use proc_macro::TokenStream;
+ use quote::quote;
+@@ -19,59 +19,127 @@ use syn::{
+     visit_mut::{self, VisitMut},
+ };
+ 
+-/// Extract `(lhs_param_index, rhs_param_index)` pairs for `requires` relations
+-/// comparing two slice lengths (`>=`, `>`, `<=`, `<`, or `==`).
+-///
+-/// The Lean verifier tracks non-strict length lower bounds (`lhs.len() >= rhs.len()`):
+-/// - `lhs.len() == rhs.len()` emits both `(lhs, rhs)` and `(rhs, lhs)`.
+-/// - `lhs.len() > rhs.len()` and `lhs.len() < rhs.len()` weaken soundly to
+-///   `lhs.len() >= rhs.len()` and `rhs.len() >= lhs.len()`.
+-/// - `!=` implies no directional lower bound and is ignored.
+-pub(crate) fn extract_requires_len_ge_pairs(
+-    relations: &[Expr],
++/// Postfix step tag pushing a `u64` literal onto the `requires` expression stack.
++pub(crate) const REQ_STEP_CONST: u8 = 0;
++/// Postfix step tag pushing unsigned scalar parameter `VAL` onto the `requires` stack.
++pub(crate) const REQ_STEP_SCALAR: u8 = 1;
++/// Postfix step tag pushing `param[VAL].len()` onto the `requires` stack.
++pub(crate) const REQ_STEP_SLICE_LEN: u8 = 2;
++/// Postfix step tag applying binary arithmetic (`0 = +`, `1 = -`, `2 = *`).
++pub(crate) const REQ_STEP_BINOP: u8 = 3;
++/// Postfix step tag emitting a comparison (`0 = >=`, `1 = >`, `2 = <=`, `3 = <`, `4 = ==`, `5 = !=`).
++pub(crate) const REQ_STEP_CMP: u8 = 4;
++
++/// Peel outer parentheses and transparent macro [`Expr::Group`] wrappers on a `requires` node.
++fn peel_requires_expr(mut expr: &Expr) -> &Expr {
++    loop {
++        match expr {
++            Expr::Paren(paren) => expr = &paren.expr,
++            Expr::Group(group) => expr = &group.expr,
++            _ => return expr,
++        }
++    }
++}
++
++/// Encode one validated `requires` arithmetic subexpression into postfix `(TAG, VAL)` steps.
++fn encode_requires_operand(
++    expr: &Expr,
+     params: &[CudaModuleParam],
+-) -> Vec<(usize, usize)> {
+-    let mut pairs = Vec::new();
+-    let mut push_unique = |lhs: usize, rhs: usize| {
+-        if lhs != rhs && !pairs.contains(&(lhs, rhs)) {
+-            pairs.push((lhs, rhs));
++    out: &mut Vec<(u8, u64)>,
++) -> Option<()> {
++    match peel_requires_expr(expr) {
++        Expr::Lit(literal) => {
++            let syn::Lit::Int(int) = &literal.lit else {
++                return None;
++            };
++            let val = int.base10_parse::<u64>().ok()?;
++            out.push((REQ_STEP_CONST, val));
++            Some(())
+         }
+-    };
++        Expr::Path(path) => {
++            let ident = path.path.get_ident()?;
++            let (idx, param) = params
++                .iter()
++                .enumerate()
++                .find(|(_, param)| param.name == *ident)?;
++            if matches!(param.marshal, CudaModuleParamMarshal::Scalar)
++                && param.scalar_int == ScalarIntClass::Unsigned
 +            {
-+                out.push((*id, *width));
++                out.push((REQ_STEP_SCALAR, idx as u64));
++                Some(())
++            } else {
++                None
++            }
++        }
++        Expr::MethodCall(call) => {
++            if call.method != "len" || !call.args.is_empty() || call.turbofish.is_some() {
++                return None;
++            }
++            let Expr::Path(path) = peel_requires_expr(&call.receiver) else {
++                return None;
++            };
++            let ident = path.path.get_ident()?;
++            let (idx, param) = params
++                .iter()
++                .enumerate()
++                .find(|(_, param)| param.name == *ident)?;
++            match param.marshal {
++                CudaModuleParamMarshal::ReadOnlyDeviceBuffer { .. }
++                | CudaModuleParamMarshal::WritableDeviceBuffer { .. }
++                | CudaModuleParamMarshal::RowWidthDeviceBuffer { .. } => {
++                    out.push((REQ_STEP_SLICE_LEN, idx as u64));
++                    Some(())
++                }
++                CudaModuleParamMarshal::Scalar => None,
++            }
++        }
++        Expr::Binary(binary) => {
++            let op_code = match binary.op {
++                syn::BinOp::Add(_) => 0,
++                syn::BinOp::Sub(_) => 1,
++                syn::BinOp::Mul(_) => 2,
++                _ => return None,
++            };
++            encode_requires_operand(&binary.left, params, out)?;
++            encode_requires_operand(&binary.right, params, out)?;
++            out.push((REQ_STEP_BINOP, op_code));
++            Some(())
++        }
++        _ => None,
++    }
++}
++
++/// Encode validated `#[launch_contract(requires = (...))]` relations into deduplicated
++/// postfix `(TAG, VAL)` steps for `__launch_contract_requires_step_config`.
++pub(crate) fn encode_r
+```
+
+**File**: `cuda-oxide/crates/lean-exporter/src/codegen.rs` (modified, +25/-7)
+```diff
+@@ -16,7 +16,7 @@
+ 
+ use crate::{
+     ExportError,
+-    spec::KernelVerificationSpec,
++    spec::{KernelVerificationSpec, ReqExpr, ReqRel},
+     ssa::{
+         CfgBranchCond, CfgMbarWaitKind, CfgOpItem, GuardExpr, IdxExpr, TranscribedCfgBlock,
+         TranscribedControlFlowCfg,
+@@ -304,6 +304,28 @@ fn format_mir_rhs(rhs: &MirRhs) -> String {
+     }
+ }
+ 
++/// Format a [`ReqExpr`] into its `CudaOxide.Mir.Program.ReqExpr` Lean constructor tree.
++fn format_req_expr(expr: &ReqExpr) -> String {
++    match expr {
++        ReqExpr::Const(v) => format!("(.const {v})"),
++        ReqExpr::Scalar(p) => format!("(.scalar {p})"),
++        ReqExpr::SliceLen(p) => format!("(.sliceLen {p})"),
++        ReqExpr::Add(l, r) => format!("(.add {} {})", format_req_expr(l), format_req_expr(r)),
++        ReqExpr::Sub(l, r) => format!("(.sub {} {})", format_req_expr(l), format_req_expr(r)),
++        ReqExpr::Mul(l, r) => format!("(.mul {} {})", format_req_expr(l), format_req_expr(r)),
++    }
++}
++
++/// Format a [`ReqRel`] into a `CudaOxide.Mir.Program.ReqRel` Lean record literal.
++fn format_req_rel(rel: &ReqRel) -> String {
++    format!(
++        "{{ cmp := {}, lhs := {}, rhs := {} }}",
++        rel.cmp.lean_ctor(),
++        format_req_expr(&rel.lhs),
++        format_req_expr(&rel.rhs),
++    )
++}
++
+ /// Render a line-by-line [`MirProgramData`] (`CudaOxide.Mir.Program.MirFunc`) and its
+ /// declarative safety obligations (`MirNoOobGlobal`, `MirNoOobShared`, `MirDisjointWrites`,
+ /// `MirNoSharedRace`, `MirAssertRedundant`, `MirNoOobTmem`, `UniformBarriers`, `TmemLifecycle`,
+@@ -324,11 +346,7 @@ fn render_mir_program_module(
+             MirParamKind::DisjointSlice => ".disjointSlice".to_string(),
+         })
+         .collect();
+-    let req_strs: Vec<String> = spec
+-        .requires_len_ge
+-        .iter()
+-        .map(|&(l, r)| format!("({l}, {r})"))
+-        .collect();
++    let req_strs: Vec<String> = spec.requires.iter().map(format_req_rel).collect();
+     let shared_strs: Vec<String> = program
+         .shared_decls
+         .iter()
+@@ -588,7 +606,7 @@ fn render_mir_program_module(
+          , clusterDimX := {cdx}\n  \
+          , u32Coords := {}\n  \
+          , params := [{}]\n  \
+-         , requiresLenGe := [{}]\n  \
++         , requires := [{}]\n  \
+          , sharedDecls := [{}]\n\
+          {rf_shared_line}  , blocks := [\n{}\n    ]\n  }}\n\n\
+          {cfg_section}\
+```
+
+**File**: `cuda-oxide/crates/lean-exporter/src/runner.rs` (modified, +3/-3)
+```diff
+@@ -536,12 +536,12 @@ pub fn verify_module_kernels(
+                 for &assert_op in proven_assert_ops {
+                     Operation::erase(assert_op, ctx);
+                 }
+-                let requires_list = if spec.requires_len_ge.is_empty() {
++                let requires_list = if spec.requires.is_empty() {
+                     "none".to_string()
+                 } else {
+-                    spec.requires_len_ge
++                    spec.requires
+                         .iter()
+-                        .map(|(lhs, rhs)| format!("param[{lhs}].len() >= param[{rhs}].len()"))
++                        .map(ToString::to_string)
+                         .collect::<Vec<_>>()
+                         .join(", ")
+                 };
+```
+
+**File**: `cuda-oxide/crates/lean-exporter/src/spec.rs` (modified, +452/-18)
+```diff
+@@ -13,29 +13,169 @@
+ //!   Attributes on `mir.func @vecadd`             `KernelVerificationSpec`
+ //!   ────────────────────────────────────────     ─────────────────────────────────
+ //!   reqntid_x = 256                          ──► block_size: 256
+-//!   contract_requires_len_ge = "0>=2,1>=2"   ──► requires_len_ge: {(0, 2), (1, 2)}
++//!   contract_requires = "s0>=s2,s1>=s2"      ──► requires: [s0 >= s2, s1 >= s2]
+ //!   verify_no_oob_idx = "0,1,2"              ──► no_oob_idx: [0, 1, 2]
+ //!   verify_disjoint_writes = "2"             ──► disjoint_writes: [2]
+ //!   verify_writes_all_elems = "2"            ──► writes_all_elems: [2]
+ //! ```
+ 
+-use std::collections::BTreeSet;
++use std::{collections::BTreeSet, fmt};
+ 
+-use dialect_mir::types::{MirDisjointSliceType, MirPtrType, MirSliceType};
++use dialect_mir::types::{MirDisjointSliceType, MirPtrType, MirSliceType, MirStructType};
+ use pliron::{
+     attribute::AttributeDict,
+     builtin::{
+         attributes::{IntegerAttr, StringAttr, TypeAttr},
+         type_interfaces::FunctionTypeInterface,
+-        types::FunctionType,
++        types::{FunctionType, IntegerType},
+     },
+     context::{Context, Ptr},
+     operation::Operation,
+-    r#type::Typed,
++    r#type::{TypeHandle, Typed},
+ };
+ 
+ use crate::{ExportError, reject};
+ 
++/// Comparison operator in a host-checked `#[launch_contract(requires = (...))]` relation.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ReqCmp {
++    /// `lhs >= rhs`.
++    Ge,
++    /// `lhs > rhs`.
++    Gt,
++    /// `lhs <= rhs`.
++    Le,
++    /// `lhs < rhs`.
++    Lt,
++    /// `lhs == rhs`.
++    Eq,
++    /// `lhs != rhs`.
++    Ne,
++}
++
++impl ReqCmp {
++    /// Return the Lean `CudaOxide.Mir.Program.ReqCmp` constructor literal for `self`.
++    pub fn lean_ctor(self) -> &'static str {
++        match self {
++            Self::Ge => ".ge",
++            Self::Gt => ".gt",
++            Self::Le => ".le",
++            Self::Lt => ".lt",
++            Self::Eq => ".eq",
++            Self::Ne => ".ne",
++        }
++    }
++
++    /// Return the Rust source symbol (`>=`, `>`, `<=`, `<`, `==`, `!=`) for `self`.
++    pub fn symbol(self) -> &'static str {
++        match self {
++            Self::Ge => ">=",
++            Self::Gt => ">",
++            Self::Le => "<=",
++            Self::Lt => "<",
++            Self::Eq => "==",
++            Self::Ne => "!=",
++        }
++    }
++}
++
++/// Arithmetic expression node in a host-checked `#[launch_contract(requires = (...))]` relation.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub enum ReqExpr {
++    /// Unsigned 64-bit integer constant literal.
++    Const(u64),
++    /// Unsigned integer scalar parameter (`param[idx]`).
++    Scalar(usize),
++    /// Slice or `DisjointSlice` element count (`param[idx].len()`).
++    SliceLen(usize),
++    /// Checked 64-bit unsigned addition (`lhs + rhs`).
++    Add(Box<ReqExpr>, Box<ReqExpr>),
++    /// Checked 64-bit unsigned subtraction (`lhs - rhs`).
++    Sub(Box<ReqExpr>, Box<ReqExpr>),
++    /// Checked 64-bit unsigned multiplication (`lhs * rhs`).
++    Mul(Box<ReqExpr>, Box<ReqExpr>),
++}
++
++impl ReqExpr {
++    /// Return true when `self` references `param[target].len()`.
++    pub fn mentions_slice(&self, target: usize) -> bool {
++        match self {
++            Self::Const(_) | Self::Scalar(_) => false,
++            Self::SliceLen(idx) => *idx == target,
++            Self::Add(l, r) | Self::Sub(l, r) | Self::Mul(l, r) => {
++                l.mentions_slice(target) || r.mentions_slice(target)
 +            }
 +        }
 +    }
-+    out
-+}
 +
-+/// Ensure `nvvm.clc_query_*`, `mir.extract_array_element`, and `mir.load` allocate
-+/// globally distinct, strictly monotonic `OpaqueUint` IDs from `opaque_ids` across both a
-+/// minimal multi-block synthetic kernel and all shipped `MirFunc` exporter fixtures.
-+#[test]
-+fn clc_query_and_array_element_use_distinct_opaque_ids() {
-+    let collision_mir = r#"
-+builtin.module @opaque_id_collision {
-+  ^entry():
-+    mir.func @opaque_id_collision_k: builtin.function <(mir.slice <builtin.integer ui32 ,mutable:false,kind:SharedRef>) -> ()>
-+      [gpu_kernel: builtin.string "true", launch_contract_domain: builtin.integer <1: ui32>, reqntid_x: builtin.integer <32: ui32>, reqntid_y: builtin.integer <1: ui32>, reqntid_z: builtin.integer <1: ui32>, verify_no_oob_idx: builtin.string "0"]
-+    {
-+      ^entry(a: mir.slice <builtin.integer ui32 ,mutable:false,kind:SharedRef>):
-+        z64 = mir.constant () [] [value: builtin.integer <0: ui64>]: <() -> (builtin.integer ui64)>;
-+        a_ptr = mir.extract_field (a) [] [index: mir.field_index 0]: <(mir.slice <builtin.integer ui32 ,mutable:false,kind:SharedRef>) -> (mir.ptr <builtin.integer ui32 ,mutable:false,addrspace:0,kind:Erased>)>;
-+        a_len = mir.extract_field (a) [] [index: mir.field_index 1]: <(mir.slice <builtin.integer ui32 ,mutable:false,kind:SharedRef>) -> (builtin.integer ui64)>;
-+        ok = mir.lt (z64, a_len) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer i1)>;
-+        mir.cond_br (ok) [^blk0, ^exit] [builtin_operand_segment_sizes: builtin.operand_segment_sizes [1, 0, 0]]: <(builtin.integer i1) -> ()>
-+
-+      ^blk0():
-+        p0 = mir.ptr_offset (a_ptr, z64) [] []: <(mir.ptr <builtin.integer ui32 ,mutable:false,addrspace:0,kind:Erased>, builtin.integer ui64) -> (mir.ptr <builtin.integer ui32 ,mutable:false,addrspace:0,kind:Erased>)>;
-+        ld0 = mir.load (p0) [] []: <(mir.ptr <builtin.integer ui32 ,mutable:false,addrspace:0,kind:Erased>) -> (builtin.integer ui32)>;
-+        p1 = mir.ptr_offset (a_ptr, z64) [] []: <(mir.ptr <builtin.integer ui32 ,mutable:false,addrspace:0,kind:Erased>, builtin.integer ui64) -> (mir.ptr <builtin.integer ui32 ,mutable:false,addrspace:0,kind:Erased>)>;
-+        ld1 = mir.load (p1) [] []: <(mir.ptr <builtin.integer ui32 ,mutable:false,addrspace:0,kind:Erased>) -> (builtin.integer ui32)>;
-+        mir.goto () [^blk1] []: <() -> ()>
-+
-+      ^blk1():
-+        c_arr = mir.construct_array (ld0, ld1) [] []: <(builtin.integer ui32, builtin.integer ui32) -> (mir.array <builtin.integer ui32, 2>)>;
-+        _elem_v = mir.extract_array_element (c_arr, z64) [] []: <(mir.array <builtin.integer ui32, 2>, builtin.integer ui64) -> (builtin.integer ui32)>;
-+        _q_x = nvvm.clc_query_get_first_ctaid_x (z64, z64) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer ui32)>;
-+        _q_c = nvvm.clc_query_is_canceled (z64, z64) [] []: <(builtin.integer ui64, builtin.integer ui64) -> (builtin.integer ui32)>;
-+        mir.return () [] []: <() -> ()>
-+
-+      ^exit():
-+        mir.return () [] []: <() -> ()>
++    /// Operator precedence (`2` for atoms, `1` for `*`, `0` for `+` / `-`) for display formatting.
++    fn prec(&self) -> u8 {
++        match self {
++            Self::Const(_) | Self::Scalar(_) | Self::SliceLen(_) => 2,
++            Self::Mul(_, _) => 1,
++            Self::Add(_, _) | Self::Sub(_, _) => 0,
++        }
 +    }
 +}
-+"#;
-+    let prog = translate_named_mir_program(collision_mir, "opaque_id_collision_k");
-+    let opaques = collect_program_opaque_uints(&prog);
-+    assert_eq!(
-+        opaques.len(),
-+        5,
-+        "expected 5 OpaqueUint values: {opaques:?}"
-+    );
-+    let unique: std::collections::HashSet<usize> = opaques.iter().map(|&(id, _)| id).collect();
-+    assert_eq!(
-+        unique.len(),
-+        5,
-+        "load, extract_array_element, and clc_query_* must have distinct OpaqueUint IDs: {opaques:?}"
-+    );
-+    assert!(
-+        opaques.windows(2).all(|w| w[0].0 < w[1].0),
-+        "OpaqueUint IDs must be strictly increasing in RPO emission order: {opaques:?}"
-+    );
-+    let lean = export_named_source(collision_mir, "opaque_id_collision_k")
-+        .expect("transcribes opaque_id_collision_k");
-+    if let Some(lean_dir) = lean_package_dir_if_available() {
-+        lean_exporter::runner::check_generated_lean(&lean, &lean_dir)
-+            .expect("Lean 4 accepts kerne
++
++impl fmt::Display for ReqExpr {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::Const(v) => write!(f, "{v}"),
++            Self::Scalar(p) => write!(f, "param[{p}]"),
++            Self::SliceLen(p) => write!(f, "param[{p}].len()"),
++            Self::Add(l, r) | Self::Sub(l, r) => {
++                let op = if matches!(self, Self::Add(_, _)) {
++                    '+'
++                } else {
++                    '-'
++                };
++                if r.prec() == 0 {
++                    write!(f, "{l} {op} ({r})")
++                } else {
++                    write!(f, "{l} {op} {r}")
++                }
++            }
++            Self::Mul(l, r) => {
++                if l.prec() < 1 {
++                    write!(f, "({l}) * ")?;
++                } else {
++                    write!(f, "{l} * ")?;
++                }
++                if r.prec() < 1 {
++                    write!(f, "({r})")
++                } else {
++                    write!(f, "{r}")
++                }
++            }
++        }
++    }
++}
++
++/// One host-checked `lhs <cmp> rhs` p
 ```
 
----
-
-### Incident Patch 3: `28a30056` (2026-11-27)
-**Commit Message**: fix(verify): refuse reads of a shared array while a TMA copy into it is pending (#1877)
-
-## What This PR Does
-
-Closes a soundness gap in `#[verify(uniform_barriers)]` /
-`#[verify(no_data_race)]` where replacing an `mbarrier_try_wait_parity`
-spin loop with `thread::sync_threads()` after an asynchronous
-`cp_async_bulk_tensor_*_g2s` copy was accepted even though no thread
-awaited TMA completion before reading the destination `SharedArray`:
-
-```rust
-if tid == 0 {
-    let _ = mbarrier_arrive_expect_tx(&raw const BAR, 1, TILE_BYTES);
-    cp_async_bulk_tensor_2d_g2s_cta(&raw mut TILE as *mut u8, tensor_map, tile_x, tile_y, &raw mut BAR);
-}
-thread::sync_threads(); // orders Thread 0's issue instruction, NOT TMA completion!
-let val = TILE[tid];    // reads `TILE` while the TMA copy is still in flight
-```
-
-```text
-BEFORE (`main`):
-  1. `MirNoSharedRace` only compares events in the same `sync_threads()` phase
-     (TMA copy in Phase 0 vs. `TILE[tid]` in Phase 1 -> skipped!)
-  2. `stepOp` blocked `.sharedWrite` and `.tmemAsyncIssue` while `sharedPendingTma[s]`
-     was non-empty, but allowed `.sharedRead s` -> kernel falsely stamped proved!
-
-AFTER (This PR):
-  • `stepOp` on `.sharedRead s` (`M
-
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Mir/ControlFlow.lean` (modified, +6/-1)
+**File**: `cuda-oxide/crates/lean-exporter/src/translate/program.rs` (modified, +188/-13)
 ```diff
-@@ -750,7 +750,12 @@ def stepOp (cfg : ControlFlowCfg) (curBlk : Nat) (blkGuard : GuardExpr) (inCycle
-             | .needsFence => .clean
-             | other => other }
-   | .sharedRead s =>
--      if s < st.sharedProxy.length then some st else none
-+      if s ≥ st.sharedProxy.length || s ≥ st.sharedPendingTma.length then
-+        none
-+      else if !(st.sharedPendingTma.getD s []).isEmpty then
-+        none
-+      else
-+        some st
-   | .dsmemAccess s =>
-       if cfg.clusterDimX ≤ 1 || s ≥ st.sharedClusterSynced.length then
-         none
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/ControlFlow/Lattice.lean` (modified, +13/-5)
-```diff
-@@ -358,12 +358,20 @@ theorem stepOp_mono (cfg : ControlFlowCfg) (curBlk : Nat) (blkGuard : GuardExpr)
-       exact ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨
-         listSubsumes_map proxyStepFence_mono hsp, hpt⟩, hsc⟩,
-         listSubsumes_map proxyStepFence_mono hbp⟩, hbs⟩, htp⟩, hcl⟩, hac⟩, hmh⟩, hmi⟩, hcb⟩, htcr⟩, htr⟩, hufw⟩, hufl⟩, hpl⟩, hss⟩, hcs⟩, hrp⟩, hvp⟩
--  | sharedRead s =>                                       -- Case 4: Generic-proxy shared read
-+  | sharedRead s =>                                       -- Case 4: Generic-proxy shared read requires no pending TMA on `s`
-       dsimp only [stepOp] at hstep ⊢
--      rw [← hlenSP]
--      by_cases hslt : s < abs.sharedProxy.length
--      · rw [if_pos hslt] at hstep ⊢; injection hstep with hstep; subst hstep; exact ⟨conc, rfl, hsub⟩
--      · rw [if_neg hslt] at hstep; contradiction
-+      rw [← hlenSP, ← hlenPT]
-+      by_cases hpre : (decide (s ≥ abs.sharedProxy.length) || decide (s ≥ abs.sharedPendingTma.length)) = true
-+      · rw [if_pos hpre] at hstep; contradiction
-+      · rw [if_neg hpre] at hstep ⊢
-+        cases hemp : (abs.sharedPendingTma.getD s []).isEmpty
-+        · rw [hemp] at hstep; contradiction
-+        · rw [hemp] at hstep; simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hstep
-+          have hptS := listSubsumes_getD (sub := fun a c => natSubset c a) (d := []) (natSubset_refl []) s hpt
-+          have hcEmp : (conc.sharedPendingTma.getD s []).isEmpty = true := natSubset_isEmpty hptS hemp
-+          injection hstep with hstep; subst hstep
-+          simp only [hcEmp, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-+          exact ⟨conc, rfl, hsub⟩
-   | dsmemAccess s =>                                      -- Case 5: Cross-CTA DSMEM access requires `sharedClusterSynced[s]`
-       dsimp only [stepOp] at hstep ⊢
-       rw [← hlenSC]
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/check-exporter.py` (modified, +24/-0)
-```diff
-@@ -467,6 +467,30 @@ def main():
-             raise RuntimeError(f"Expected bypassing mbarrier_try_wait_parity to fail NoDataRace in Lean:\n{res_no_wait.stdout}")
-         print("REJECTED as expected: reading `TILE` without `mbarrier_try_wait_parity` fails `no_data_race`.", flush=True)
+@@ -185,7 +185,7 @@ pub struct MirProgramData {
+     pub has_cluster_rank_checks: bool,
+ }
  
-+        # Mutate async_copy_stage MIR by replacing the `mbarrier_try_wait_parity` loop with `sync_threads()`.
-+        # The copy and the read then sit in different barrier phases, so only `uniform_barriers` can refuse it:
-+        wait_loop = async_source[async_source.index("      ^wait_header():"):async_source.index("      ^consume_tile():")]
-+        sync_for_wait_mir = temporary / "async_copy_sync_for_wait.mir"
-+        sync_for_wait_mir.write_text(
-+            async_source.replace(
-+                wait_loop,
-+                "      ^wait_header():\n"
-+                "        nvvm.barrier0 () [] []: <() -> ()>;\n"
-+                "        mir.goto () [^consume_tile] []: <() -> ()>\n\n",
-+                1,
-+            )
+-/// Return the unsigned integer bit width (`8`, `16`, `32`, `64`) of `ty`, `1` for `i1`, or `0` otherwise.
++/// Return true when `ty` is an unsigned integer type (`8`, `16`, `32`, `64`), `1` for `i1`, or `0` otherwise.
+ fn mir_uint_width(ctx: &Context, ty: TypeHandle) -> u32 {
+     let ty_ref = ty.deref(ctx);
+     let Some(int_ty) = ty_ref.downcast_ref::<IntegerType>() else {
+@@ -200,6 +200,63 @@ fn mir_uint_width(ctx: &Context, ty: TypeHandle) -> u32 {
+     }
+ }
+ 
++/// Return true when `opid` is a pure, total, per-lane NVVM scalar or packed ALU,
++/// math, conversion, dot-product, or byte-permute operation with zero memory,
++/// barrier, pointer, or warp-convergence side effects.
++fn is_pure_nvvm_value_op(opid: &str) -> bool {
++    opid.starts_with("nvvm.cvt_")
++        || matches!(
++            opid,
++            "nvvm.scalar_arithmetic"
++                | "nvvm.scalar_math"
++                | "nvvm.scalar_conversion"
++                | "nvvm.extended_minmax"
++                | "nvvm.prmt"
++                | "nvvm.dp2a_s32"
++                | "nvvm.dp2a_u32"
++                | "nvvm.dp4a_s32"
++                | "nvvm.dp4a_u32"
++                | "nvvm.max_relu_s16x2"
++                | "nvvm.max_relu_s32"
++                | "nvvm.max_s16x2"
++                | "nvvm.max_u16x2"
++                | "nvvm.min_relu_s16x2"
++                | "nvvm.min_relu_s32"
++                | "nvvm.min_s16x2"
++                | "nvvm.min_u16x2"
++                | "nvvm.abs_bf16x2"
++                | "nvvm.abs_f16x2"
++                | "nvvm.neg_bf16x2"
++                | "nvvm.neg_f16x2"
++                | "nvvm.add_bf16x2"
++                | "nvvm.add_f16x2"
++                | "nvvm.add_f32x2"
++                | "nvvm.add_ftz_f32x2"
++                | "nvvm.sub_bf16x2"
++                | "nvvm.sub_f16x2"
++                | "nvvm.sub_f32x2"
++                | "nvvm.sub_ftz_f32x2"
++                | "nvvm.mul_bf16x2"
++                | "nvvm.mul_f16x2"
++                | "nvvm.mul_f32x2"
++                | "nvvm.mul_ftz_f32x2"
++                | "nvvm.max_bf16x2"
++                | "nvvm.max_f16x2"
++                | "nvvm.min_bf16x2"
++                | "nvvm.min_f16x2"
++                | "nvvm.fma_bf16x2"
++                | "nvvm.fma_f16x2"
++                | "nvvm.fma_f32x2"
++                | "nvvm.fma_ftz_f16x2"
++                | "nvvm.fma_ftz_f32x2"
++                | "nvvm.fma_ftz_relu_f16x2"
++                | "nvvm.fma_ftz_sat_f16x2"
++                | "nvvm.fma_relu_bf16x2"
++                | "nvvm.fma_relu_f16x2"
++                | "nvvm.fma_sat_f16x2"
 +        )
-+        sync_for_wait_lean = require_export(sync_for_wait_mir, "async_copy_stage")
-+        sync_for_wait_file = temporary / "AsyncCopySyncForWait.lean"
-+        sync_for_wait_file.write_text(
-+            "\n".join(line for line in sync_for_wait_lean.splitlines() if not line.startswith("#print axioms"))
-+        )
-+        res_sync_for_wait = run_lake("env", "lean", str(sync_for_wait_file))
-+        if (res_sync_for_wait.returncode == 0 or "checkUniformBarriersWith" not in res_sync_for_wait.stdout
-+                or "error: omega could not prove the goal:" in res_sync_for_wait.stdout):
-+            raise RuntimeError(f"Expected sync_threads in place of the mbarrier wait to fail only UniformBarriers in Lean:\n{res_sync_for_wait.stdout}")
-+        print("REJECTED as expected: `sync_threads()` in place of `mbarrier_try_wait_parity` before reading `TILE` fails `uniform_barriers`.", flush=True)
++}
 +
-         # Mutate async_copy_stage MIR with oversized 32 KB TMA byte count into 16 KB `TILE`:
-         oversized_tma_mir = temporary / "async_copy_oversized.mir"
-         oversized_tma_mir.write_text(
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/check.py` (modified, +13/-0)
-```diff
-@@ -27,6 +27,10 @@
-     ("tests/program/RejectedUnknownWriteCoverage.lean", "write coverage claimed across an untracked guard"),
-     ("tests/program/RejectedDivergentLoopUniformity.lean", "barrier loop bounded by a split-thread join"),
- )
-+# Refused by the CTA state machine: `decide` evaluates `checkUniformBarriersWith` to `false`.
-+REJECTED_BARRIERS = (
-+    ("RejectedTmaReadAfterSync.lean", "TMA destination read after sync_threads without an mbarrier wait"),
-+)
- 
- 
- def find_lake():
-@@ -91,6 +95,15 @@ def main():
-         if "error: omega could not prove the goal:" not in result.stdout:
-             raise RuntimeError(f"Unexpected failure in {filename}:\n{result.stdout}")
-         print(f"REJECTED as expected: {label}.", flush=True)
-+    for filename, label in REJECTED_BARRIERS:
-+        result = run_lake("env", "lean", f"tests/vecadd/{filename}")
-+        if result.returncode == 0:
-+            raise RuntimeError(f"The false obligation unexpectedly passed: {filename}")
-+        # Require the barrier check itself to evaluate to `false`, not an import or tool error.
-+        if ("error: Tactic `decide` proved that the proposition" not in result.stdout
-+                or "checkUniformBarriersWith" not in result.stdout):
-+            raise RuntimeError(f"Unexpected failure in {filename}:\n{result.stdout}")
-+        print(f"REJECTED as expected: {label}.", flush=True)
-     print("Model checks passed. Rust/MIR extraction is not implemented by this checker.")
- 
- 
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/tests/vecadd/Accepted.lean` (modified, +20/-0)
-```diff
-@@ -77,10 +77,30 @@ theorem rev_writes_all_elems :
-   apply CudaOxide.Proofs.Program.vcWritesAllElems rfl (by mir_bind_writes)
-   mir_vc revMirFunc
- 
-+/-- Thread `0` arms `BAR` and starts a TMA copy into `TILE` (block `3`), every thread waits on `BAR`
-+    (block `4`), then reads `TILE` (block `5`): the shape of `examples/safe_async_copy`.
-+    `RejectedTmaReadAfterSync.lean` replaces the wait with `sync_threads()`. -/
-+def tmaWaitCfg : ControlFlow.ControlFlowCfg :=
-+  { blockDimX := 256, blockDimY := 1, numShared := 1, numBarriers := 1
-+  , blocks := [
-+      { succs := [(.coord (.eq .tx (.const 0)), 1), (.coord (.ne .tx (.const 0)), 2)] },
-+      { ops := [.mbarInit 0 1, .proxyFenceAsyncShared], succs := [(.always, 2)] },
-+      { ops := [.syncThreads]
-+      , succs := [(.coord (.eq .tx (.const 0)), 3), (.coord (.ne .tx (.const 0)), 4)] },
-+      { ops := [.mbarArriveExpectTx 0 16384, .tmaCopyG2S 0 0], succs := [(.always, 4)] },
-+      { succs := [(.mbarSpin 0, 4), (.mbarReady 0 false, 5)] },
-+      { ops := [.sharedRead 0], succs := [(.always, 6)] },
-+      { isReturn := true } ] }
-+
-+theorem tma_read_after_wait : ControlFlow.UniformBarriersCfg tmaWaitCfg :=
-+  CudaOxide.Proofs.ControlFlow.uniform_barriers_cfg_of_stateMap
-+    (inv := CudaOxide.Proofs.ControlFlow.inferStateMap tmaWaitCfg) (by decide)
-+
- #print axioms no_oob_idx_all
- #print axioms disjoint_writes_c
- #print axioms writes_all_elems_c
- #print axioms rev_writes_all_elems
-+#print axioms tma_read_after_wait
- #print axioms CudaOxide.Mir.Program.ReachableTrapFree.toReachable
- #print axioms CudaOxide.Mir.Program.EmitsTrapFreeEvent.toEmitsEvent
- #print axioms index_lt_of_guard
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/tests/vecadd/RejectedTmaReadAfterSync.lean` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+/-
-+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+SPDX-License-Identifier: Apache-2.0
-+-/
-+
-+import CudaOxide
-+
-+/-!
-+Negative model test: thread `0` arms `BAR` and starts a TMA copy into `TILE` (block `3`), then every
-+thread executes `sync_threads()` (block `4`) and reads `TILE` (block `5`). Nobody waits on `BAR`.
-+A CTA barrier orders the instruction that starts the copy, not its completion, so the read can see
-+stale data. This is `examples/safe_async_copy` with `thread::sync_threads()` in place of the
-+`mbarrier` wait. `Accepted.tma_read_after_wait` is the same graph with the wait.
-+-/
-+open CudaOxide.Mir.ControlFlow
-+open CudaOxide.Contracts.ControlFlow
-+open CudaOxide.Proofs.ControlFlow
-+
-+namespace RejectedTmaReadAfterSync
-+
-+def cfg : ControlFlowCfg :=
-+  { blockDimX := 256, blockDimY := 1, numShared := 1, numBarriers := 1
-+  , blocks := [
-+      { succs := [(.coord (.eq .tx (.const 0)), 1), (.coord (.ne .tx (.const 0)), 2)] },
-+      { ops := [.mbarInit 0 1, .proxyFenceAsyncShared], succs := [(.always, 2)] },
-+      { ops := [.syncThreads]
-+      , succs := [(.coord (.eq .tx (.const 0)), 3), (.coord (.ne .tx (.const 0)), 4)] },
-+      { ops := [.mbarArriveExpectTx 0 16384, .tmaCopyG2S 0 0], succs := [(.always, 4)] },
-+      { ops := [.syncThreads], succs := [(.always, 5)] },
-+      { ops := [.sharedRead 0], succs := [(.always, 6)] },
-+      { isReturn := true } ] }
-+
-+-- Intentionally false: the read in block `5` is refused while the copy on `BAR` is still pending.
-+theorem false_claim : UniformBarriersCfg cfg :=
-+  uniform_barriers_cfg_of_stateMap (cfg := cfg) (inv := inferStateMap cfg) (by decide)
-+
-+end RejectedTmaReadAfterSync
+ /// Minimal syntactic provenance tag tracked solely to expand `extract_field` on slice
+ /// parameters, detect escaping pointers, pair `mir.assert` checks, and wire hardware
+ /// `Barrier` / `TMEM` / SMEM descriptor handles into `ControlFlowCfg` and `MirFunc`.
+@@ -417,7 +474,7 @@ pub(super) fn translate_mir_program(
+             || spec.disjoint_writes.contains(&p)
+             || spec.writes_all_elems.contains(&p)
+             || spec.mutable_slice_params.contains(&p)
+-            || spec.requires_len_ge.iter().any(|&(l, r)| l == p || r == p)
++            || spec.requires.iter().any(|r| r.mentions_slice(p))
+     };
+     // Parameters a `#[verify]` clause makes an access or coverage claim about.
+     let is_claimed_param = |p: usize| -> bool {
+@@ -577,15 +634,19 @@ pub(super) fn translate_mir_program(
+                         | "nvvm.clc_query_get_first_ctaid_y"
+                         | "nvvm.clc_query_get_first_ctaid_z"
+                 );
+-                let is_pure_comb = on.starts_with("mir.")
++                let is_pure_comb = (on.starts_with("mir.")
+                     && !matches!(
+                         on.as_str(),
+                         "mir.load"
+                             | "mir.call"
+                             | "mir.alloca"
+                             | "mir.shared_alloc"
+                             | "mir.ptr_offset"
+-                    );
++                    ))
++                    || (is_pure_nvvm_value_op(&on)
++                        && op.get_num_operands() <= 2
++                        && (mir_uint_width(ctx, op.get_result(0).get_type(ctx)) <= 1
++                            || op.get_num_operands() == 1));
+                 let is_div = if is_pure_uni_source
+                     || (on == "mir.shared_alloc"
+                         && race_free_shared_ptrs.contains(&op.get_result(0)))
+@@ -717,15 +778,19 @@ pub(super) fn translate_mir_program(
+                         (on == "mir.div" && c >= 32 && c.is_power_of_two())
+                             || (on == "mir.shr" && (5..=16).contains(&c))
+                     });
+-                let is_pure_comb = on.starts_with("mir.")
++                let is_pure_comb = (on.starts_with("mir.")
+                     && !matches!(
+                         on.as_str(),
+                 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1892** (2026-11-28): feat(cuda-oxide): verify warp vote collectives and scoped GPU atomics in Lean 4 (@nihalpasham)
+- **PR #1891** (2026-11-28): fix(cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fast BEq event dedup in #[verify] (@nihalpasham)
+- **PR #1887** (2026-11-28): feat(cuda-oxide): forward full launch_contract requires grammar and pure NVVM math in #[verify] (@nihalpasham)
 - **PR #1885** (2026-11-27): fix(cuda-oxide): enforce Blackwell cluster/tcgen05 fences in Lean 4 and support short-K GEMMs (@nihalpasham)
 - **PR #1884** (2026-11-27): perf(cuda-oxide): compact UniformBarriers certificates and IntToInt CTA uniformity (@nihalpasham)
 - **PR #1883** (2026-11-27): fix(lean-exporter): preserve register identity across blocks (@hs1167)
-- **PR #1881** (2026-11-27): fix(lean-exporter): allocate OpaqueUint IDs from opaque_ids (@hs1167)
-- **PR #1878** (2026-11-26): fix(cuda-oxide): support == requires, pure math intrinsics, and lake setup in #[verify] (@nihalpasham)
-- **PR #1877** (2026-11-27): fix(verify): refuse reads of a shared array while a TMA copy into it is pending (@bastianhagedorn)
 
 ---
 
@@ -2904,49 +3501,33 @@ AFTER (This PR):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. oxide-proofs): allow Step 8 Or-splitting when iteFuel reaches zero
+## X. cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fa
 
 **RULE**:
-When implementing operations in `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Tactic.lean`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cuda-oxide/crates/lean-exporter/src/translate/program.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `298736cf`: oxide-proofs): allow Step 8 Or-splitting when iteFuel reaches zero. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3fa56522`: cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fast BEq event dedup in #[verify]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Tactic.lean`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/lean-exporter/src/translate/program.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    for d in (← getLCtx) do                               -- Step 8: Case-split any `P ∨ Q` disjunction hypothesis
-      if !d.isImplementationDetail then
-        let dTy ← whnfR (← instantiateMVars d.type)
-        if dTy.isAppOfArity ``Or 2 then
-          let subs ← (← getMainGoal).cases d.fvarId
-          for sub in subs do
-            setGoals [sub.mvarId]
-            solveVcGoals (fuel - 1) iteFuel
-          setGoals []
-          return
+                            } else if !divergent_vals.contains(&cond_v)
+                                && (!spec.tmem_lifecycle || is_cyc)
+                            {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      for d in (← getLCtx) do                             -- Step 8: Case-split any `P ∨ Q` disjunction hypothesis
-        if !d.isImplementationDetail then
-          let dTy ← whnfR (← instantiateMVars d.type)
-          if dTy.isAppOfArity ``Or 2 then
-            let subs ← (← getMainGoal).cases d.fvarId
-            for sub in subs do
-              setGoals [sub.mvarId]
-              solveVcGoals (fuel - 1) iteFuel
-            setGoals []
-            return
+                            } else if !divergent_vals.contains(&cond_v) && is_cyc {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `298736cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3fa56522` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

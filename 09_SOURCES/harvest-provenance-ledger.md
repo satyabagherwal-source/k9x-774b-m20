@@ -14286,3 +14286,7 @@ Every entry in this ledger must capture:
 | `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `d0a56630` | Multi-dimensional audit evidence | 2026-11-29T04:43:34.732Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `c0ddbd4a` | Multi-dimensional audit evidence | 2026-11-29T04:43:38.401Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `394e837f` | Multi-dimensional audit evidence | 2026-11-29T04:43:44.316Z |
+| `learn-huggingface-fusioncow-sulphur-3` | `https://huggingface.co/FusionCow/Sulphur-3` | `hf-fusionc` | Multi-dimensional audit evidence | 2026-11-29T04:52:37.669Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `cd2b77a6` | Multi-dimensional audit evidence | 2026-11-29T04:52:39.058Z |
+| `learn-github-berty-berty` | `https://github.com/berty/berty` | `f4cd43b2` | Multi-dimensional audit evidence | 2026-11-29T04:52:44.196Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `00d81a56` | Multi-dimensional audit evidence | 2026-11-29T04:52:52.198Z |

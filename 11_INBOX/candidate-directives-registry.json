@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T04:43:50.113Z",
+  "last_updated": "2026-11-29T04:52:59.197Z",
   "directives": [
     {
       "id": "CD-001",
@@ -43936,14 +43936,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-WI2C",
+      "id": "CD-5DJ1",
       "directive_title": "Empirical Invariant Guard in package-lock.json",
       "source_repo": "berty-berty-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-WI2C-empirical-invariant-guard-in-package-lock-json.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-5DJ1-empirical-invariant-guard-in-package-lock-json.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-21",
+      "date_staged": "2026-11-29",
       "domain_letter": "D"
     },
     {
@@ -79191,6 +79191,48 @@
       "source_repo": "meshery-meshery",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D5779D-no-mistakes-ci-fixed-windows-token-file-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-4Y81",
+      "directive_title": "support CTA-uniform early returns, strided multi-read loops, and fa",
+      "source_repo": "NVIDIA/cuda-rust",
+      "source_commit": "cd2b77a6",
+      "staged_file": "11_INBOX/candidate-directives/CD-4Y81-support-cta-uniform-early-returns-strided-multi-read-loops-and-fa.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-58CS",
+      "directive_title": "keep more entities per group in hybrid group_by sub-searches",
+      "source_repo": "milvus-io/milvus",
+      "source_commit": "00d81a56",
+      "staged_file": "11_INBOX/candidate-directives/CD-58CS-keep-more-entities-per-group-in-hybrid-group_by-sub-searches.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5BE2",
+      "directive_title": "cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fa",
+      "source_repo": "nvidia-cuda-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5BE2-cuda-oxide-support-cta-uniform-early-returns-strided-multi-read-loops-and-fa.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A27A7E",
+      "directive_title": "Empirical Invariant Guard in package-lock.json",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "berty-berty",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A27A7E-empirical-invariant-guard-in-package-loc.md",
       "staged_date": "2026-11-29"
     }
   ]

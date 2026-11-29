@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T04:43:50.541Z",
+  "last_updated": "2026-11-29T04:52:59.688Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27425,
+  "total_items": 27430,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114177,10 +114177,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "abf63e92",
-      "content_hash": "8754dadbc1c0cf784e1713fdf869ccfcf15aa9ac0664f74a20df56a4d510792b",
+      "source_version": "00d81a56",
+      "content_hash": "426608b7736a8834b331addbb0ed0104056663a853ad545ee4057c98be8695ab",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T05:16:07.149Z"
+      "persisted_at": "2026-11-29T04:52:52.788Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114189,10 +114189,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "abf63e92",
-      "content_hash": "496f7bc3a075308beb35732c7f530fa1452719dab987de9aaeeed91acea53c3a",
+      "source_version": "00d81a56",
+      "content_hash": "b9fcf0d47f9f38a0ed300b933028ccedcab5177c258f051505a58076c0b39556",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T05:16:07.378Z"
+      "persisted_at": "2026-11-29T04:52:53.029Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -217207,8 +217207,8 @@
       "slug": "nvidia-cuda-rust",
       "platform": "github",
       "source_url": "https://github.com/NVIDIA/cuda-rust",
-      "source_version": "8b91bb75",
-      "content_hash": "45ee7bbf4709bf4a45baa30ec620c59cf74dd76f2c7970510fa94b02255e1181",
+      "source_version": "cd2b77a6",
+      "content_hash": "df311ce91c37b5d94de1f19774465bcc48d265a396be028af422c1b56655fe30",
       "dossier_path": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "promoted_rules": [
@@ -217261,6 +217261,11 @@
           "number": 11005,
           "title": "allow Step 8 Or-splitting when iteFuel reaches zero",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11202,
+          "title": "support CTA-uniform early returns, strided multi-read loops, and fa",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217268,7 +217273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T01:18:45.099Z",
+      "verified_at": "2026-11-29T04:52:38.701Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217310,10 +217315,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "8b91bb75",
-      "content_hash": "031cb27ca4f4b7d286d3ea7678159d40d12aa44608af8df87e62c7195a1813da",
+      "source_version": "cd2b77a6",
+      "content_hash": "96aabd369770749b638d539c3277f7e5caf9cee76e9335f7e979b5a6dcca71ef",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T01:18:45.822Z"
+      "persisted_at": "2026-11-29T04:52:39.651Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust",
@@ -217322,10 +217327,10 @@
       "relative_path": "08_VERIFICATION/nvidia-cuda-rust-verification-protocol-empirical-defect-shield-for-nvidia-cuda-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for NVIDIA/cuda-rust",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "8b91bb75",
-      "content_hash": "30fe698d8814d21b85996260b63f0d51ce1dc1c1e73cc30fe68c5d4ceedd28b2",
+      "source_version": "cd2b77a6",
+      "content_hash": "e3d6620c95d49f63e386d1f32f914279e70cb565cd44b298c6e8e75b0cc9aa19",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:18:46.020Z"
+      "persisted_at": "2026-11-29T04:52:39.940Z"
     },
     "learn-github-infinitered-reactotron": {
       "learning_id": "learn-github-infinitered-reactotron",
@@ -217724,9 +217729,9 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "735f6eb7e949f7b81ea483e909d7923610c5f0507743118ac12edf516a5bc1d7",
+      "content_hash": "d631d80d0ed6845912c5ba39a2a9c6fc17a62aef10d91cea140ff27494dc4cb0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T01:18:57.274Z"
+      "persisted_at": "2026-11-29T04:52:56.717Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings",
@@ -217736,9 +217741,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nvidia-cuda-rust-learnings",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "145cb52e5802f5c4bf51dc35c4ab9b872af57e474e31d466726d15604b7aab59",
+      "content_hash": "b7214da8dcd212e0a6933935a6ac423d809262f1a32ba534482751283b5b4d03",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:18:57.486Z"
+      "persisted_at": "2026-11-29T04:52:57.031Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants",
@@ -226228,8 +226233,8 @@
       "slug": "berty-berty",
       "platform": "github",
       "source_url": "https://github.com/berty/berty",
-      "source_version": "3d9720d4",
-      "content_hash": "d19c47c21500add003c1e204e6e3e1105ff8029ddec43eb8e50af035c80db9cc",
+      "source_version": "f4cd43b2",
+      "content_hash": "1c64d7ea0c11f82e092d301d9c96e77bf495a2780835a092976b66702332cce4",
       "dossier_path": "07_PROJECT_LEARNING/berty-berty-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/berty-berty-learnings.md",
       "promoted_rules": [
@@ -226246,7 +226251,7 @@
         {
           "number": 9854,
           "title": "Empirical Invariant Guard in package-lock.json",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226254,7 +226259,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-21T22:16:21.819Z",
+      "verified_at": "2026-11-29T04:52:43.848Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226296,10 +226301,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-berty-berty-architecture-intelligence-berty-berty-core-invariants.md",
       "title": "Architecture Intelligence: berty/berty Core Invariants",
       "repository": "berty/berty",
-      "source_version": "3d9720d4",
-      "content_hash": "0ca27da092999b3b7b5d048022af05a201fdf669222b745dee846370585dbee9",
+      "source_version": "f4cd43b2",
+      "content_hash": "0c2a489ee6786eb1e9cb9ed6c95e3884476440dfc09987b4ac2be3e19ab11772",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T22:16:22.440Z"
+      "persisted_at": "2026-11-29T04:52:44.733Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-berty-berty": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-berty-berty",
@@ -226308,10 +226313,10 @@
       "relative_path": "08_VERIFICATION/berty-berty-verification-protocol-empirical-defect-shield-for-berty-berty.md",
       "title": "Verification Protocol: Empirical Defect Shield for berty/berty",
       "repository": "berty/berty",
-      "source_version": "3d9720d4",
-      "content_hash": "d4b30114c57dd85107a2c5d44a253838fbcf9182d5c4f2a64ddbea2cbe2762cc",
+      "source_version": "f4cd43b2",
+      "content_hash": "5922567245006003f0dddf041bc1ea678ab941fa5e0fe016e24bf1e6185c43da",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T22:16:22.667Z"
+      "persisted_at": "2026-11-29T04:52:45.026Z"
     },
     "learn-huggingface-meta-llama-llama-2-7b": {
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b",
@@ -226502,9 +226507,9 @@
       "title": "Architecture Intelligence: berty-berty-learnings Core Invariants",
       "repository": "berty-berty-learnings",
       "source_version": "HEAD",
-      "content_hash": "e528a4b0669c2db865f72637e300763330a8d5955ea6d5cf4dfc5f393b1b8c31",
+      "content_hash": "cf9748629fa2d5a2c91ff5aef2395ceb019f1584b937ab44dc6f23aaac76000e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T22:16:28.987Z"
+      "persisted_at": "2026-11-29T04:52:59.453Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-berty-berty-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-berty-berty-learnings",
@@ -226514,9 +226519,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for berty-berty-learnings",
       "repository": "berty-berty-learnings",
       "source_version": "HEAD",
-      "content_hash": "a17f9984f7eb7439ead64e62c0bb49605da160d9c0b01385f3070774bc1e004f",
+      "content_hash": "430e5c555b6dd708d1428688c8d3df130eeb2b0187961e2939eb8ce364813988",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T22:16:29.170Z"
+      "persisted_at": "2026-11-29T04:52:59.688Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v3": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
@@ -245790,8 +245795,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "abf63e92",
-      "content_hash": "813ce7f1e4cac4839602956d5665fbfcc1d92b742c5da5d0fc34d33524b1ad63",
+      "source_version": "00d81a56",
+      "content_hash": "56d39ac12c599e1f3b85ca52b782b26642b37e505bb3dd1082f61a0e88d573af",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -245864,6 +245869,11 @@
           "number": 11041,
           "title": "Align REST v2 quota checks and hook order with gRPC",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11203,
+          "title": "keep more entities per group in hybrid group_by sub-searches",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245871,7 +245881,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T05:16:06.241Z",
+      "verified_at": "2026-11-29T04:52:51.868Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251020,7 +251030,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FusionCow/Sulphur-3",
       "source_version": "hf-fusioncow-sulphur-3",
-      "content_hash": "70465d66db34570d759de418641b916949128507ee3bc73b475015b59d3fb040",
+      "content_hash": "32053a475cccbc4516257809cc13a820099204f88cc5bb26a7805d0e0a5bd2a8",
       "dossier_path": "07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md",
       "promoted_rules": [],
@@ -251029,7 +251039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T15:07:09.488Z",
+      "verified_at": "2026-11-29T04:52:37.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251058,9 +251068,9 @@
       "title": "Research & Knowledge Intelligence: hf-fusioncow-sulphur-3-learnings Core Invariants",
       "repository": "hf-fusioncow-sulphur-3-learnings",
       "source_version": "HEAD",
-      "content_hash": "105f9134144f652ebdd7c9b4d0be9d76461406c69a3496f09a704e696db95bbd",
+      "content_hash": "381d6bf9e41e05d5791e2c1e37051d943cc8b466f155b75733ae27515d724a35",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T15:07:25.166Z"
+      "persisted_at": "2026-11-29T04:52:57.571Z"
     },
     "candidate_directive-iceberg-stop-iceberg-ddl-dml-from-silently-doing-nothing": {
       "item_id": "candidate_directive-iceberg-stop-iceberg-ddl-dml-from-silently-doing-nothing",
@@ -323275,25 +323285,25 @@
       "rule_number": 9854,
       "title": "Empirical Invariant Guard in package-lock.json",
       "source_url": "https://github.com/berty/berty",
-      "source_version": "3d9720d4",
+      "source_version": "f4cd43b2",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-21T22:16:21.819Z"
+      "verified_at": "2026-11-29T04:52:43.848Z"
     },
     "candidate_directive-empirical-invariant-guard-in-package-lock-json": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-package-lock-json",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WI2C-empirical-invariant-guard-in-package-lock-json.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5DJ1-empirical-invariant-guard-in-package-lock-json.md",
       "title": "Empirical Invariant Guard in package-lock.json",
       "repository": "berty-berty-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fbb83031b1f4de729e1167a8901bbba0eb3223d064bf29d13fa433a02092fb5",
+      "content_hash": "30ef544181e2bffb8d60885684246d91f38f2fe3c6c6b7bf325e2e3bc2d02248",
       "domain_letter": "D",
-      "persisted_at": "2026-11-21T22:16:28.788Z"
+      "persisted_at": "2026-11-29T04:52:59.197Z"
     },
     "candidate_directive-python-read-__all__-after-a-docstring-or-an-import-and-only-when-it-is-lite": {
       "item_id": "candidate_directive-python-read-__all__-after-a-docstring-or-an-import-and-only-when-it-is-lite",
@@ -323440,13 +323450,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
       "repository": "SulphurAI/Sulphur-3",
-      "source_version": "hf-sulphurai-sulphur-3",
-      "content_hash": "d86df01c5a4e8cfb63a6034a50bb2d7ce6a7a0afe394cb50982067abea0e3c1f",
+      "source_version": "hf-fusioncow-sulphur-3",
+      "content_hash": "4d0aca29efb778cac34f6e2ffde23fcfb3f551693e3768b80a397a89b0c5fb47",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T03:52:24.680Z"
+      "persisted_at": "2026-11-29T04:52:38.025Z"
     },
     "rule-9858": {
       "learning_id": "rule-9858",
@@ -377311,6 +377321,70 @@
       "content_hash": "51ced60c6356b1681ea47c819fcb951b2accbc836948d94c2786f3a6cd0886a5",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T04:43:48.988Z"
+    },
+    "rule-11202": {
+      "learning_id": "rule-11202",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11202,
+      "title": "support CTA-uniform early returns, strided multi-read loops, and fa",
+      "source_url": "https://github.com/NVIDIA/cuda-rust",
+      "source_version": "cd2b77a6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T04:52:38.701Z"
+    },
+    "candidate_directive-support-cta-uniform-early-returns-strided-multi-read-loops-and-fa": {
+      "item_id": "candidate_directive-support-cta-uniform-early-returns-strided-multi-read-loops-and-fa",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4Y81-support-cta-uniform-early-returns-strided-multi-read-loops-and-fa.md",
+      "title": "support CTA-uniform early returns, strided multi-read loops, and fa",
+      "repository": "NVIDIA/cuda-rust",
+      "source_version": "cd2b77a6",
+      "content_hash": "c65e859752f2a2f03f5821e2ef0b020da930170992db5c0a9eeac8eecf2f72c6",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T04:52:39.367Z"
+    },
+    "rule-11203": {
+      "learning_id": "rule-11203",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11203,
+      "title": "keep more entities per group in hybrid group_by sub-searches",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "00d81a56",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T04:52:51.868Z"
+    },
+    "candidate_directive-keep-more-entities-per-group-in-hybrid-group_by-sub-searches": {
+      "item_id": "candidate_directive-keep-more-entities-per-group-in-hybrid-group_by-sub-searches",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-58CS-keep-more-entities-per-group-in-hybrid-group_by-sub-searches.md",
+      "title": "keep more entities per group in hybrid group_by sub-searches",
+      "repository": "milvus-io/milvus",
+      "source_version": "00d81a56",
+      "content_hash": "46d6a90818cdf43c4be561c331d4517acc061405283260967f8117f59dc3b2a6",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T04:52:52.498Z"
+    },
+    "candidate_directive-cuda-oxide-support-cta-uniform-early-returns-strided-multi-read-loops-and-fa": {
+      "item_id": "candidate_directive-cuda-oxide-support-cta-uniform-early-returns-strided-multi-read-loops-and-fa",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5BE2-cuda-oxide-support-cta-uniform-early-returns-strided-multi-read-loops-and-fa.md",
+      "title": "cuda-oxide): support CTA-uniform early returns, strided multi-read loops, and fa",
+      "repository": "nvidia-cuda-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "222ba5c85157cdb6565ac04a352b51e612d210eac7b22f28142174d525b863c6",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T04:52:56.433Z"
     }
   },
   "ai-builder-brain": {

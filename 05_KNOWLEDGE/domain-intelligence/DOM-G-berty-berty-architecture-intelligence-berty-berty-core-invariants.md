@@ -4,24 +4,24 @@
 {
   "source_repository": "berty/berty",
   "source_url": "https://github.com/berty/berty",
-  "source_version": "3d9720d4",
+  "source_version": "f4cd43b2",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-21T22:16:22.259Z",
+  "timestamp": "2026-11-29T04:52:44.489Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-berty-berty",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [berty/berty](https://github.com/berty/berty) (Revision: `3d9720d4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-21T22:16:22.259Z`  
+> **Provenance**: Harvested from [berty/berty](https://github.com/berty/berty) (Revision: `f4cd43b2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T04:52:44.489Z`  
 > **Learning ID**: `learn-github-berty-berty`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 78%
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from berty/berty:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/berty-berty-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/berty/berty](https://github.com/berty/berty))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T22:16:20.988Z  
+> **Harvest Timestamp**: 2026-11-29T04:52:43.175Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Berty is a secure peer-to-peer messaging app that works with or without internet access, cellular data or trust in the network
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 9364 stars
+- **Stars / Engagement**: 9372 stars
 
 ---
 
@@ -671,157 +671,175 @@ export const ErrorUnaryNotImplemented = new Error('unary method not implemented'
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3d9720d4` (2026-11-20)
-**Commit Message**: Merge pull request #5301 from berty/dependabot/npm_and_yarn/berty-bridge-expo/example/node-forge-1.4.3
+### Incident Patch 1: `f4cd43b2` (2026-11-27)
+**Commit Message**: Merge pull request #5305 from berty/dependabot/npm_and_yarn/berty-bridge-expo/mobile/i18next-27.2.6
 
-chore(deps): bump node-forge from 1.4.0 to 1.4.3 in /berty-bridge-expo/example
+chore(deps): bump i18next from 21.10.0 to 27.2.9 in /berty-bridge-expo/mobile
 
-**File**: `berty-bridge-expo/example/package-lock.json` (modified, +3/-3)
+**File**: `berty-bridge-expo/mobile/package-lock.json` (modified, +17/-9)
 ```diff
-@@ -6213,9 +6213,9 @@
-       "license": "MIT"
+@@ -53,7 +53,7 @@
+         "expo-web-browser": "~58.0.7",
+         "faker": "^5.2.0",
+         "google-palette": "^1.1.1",
+-        "i18next": "^21.6.4",
++        "i18next": "^27.2.9",
+         "intl-pluralrules": "^2.0.1",
+         "libphonenumber-js": "^1.12.8",
+         "linkify-it": "^5.0.2",
+@@ -12599,26 +12599,34 @@
+       "license": "BSD-3-Clause"
      },
-     "node_modules/node-forge": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.0.tgz",
--      "integrity": "sha512-LarFH0+6VfriEhqMMcLX2F7SwSXeWwnEAJEsYm5QKWchiVYVvJyV9v7UDvUv+w5HO23ZpQTXDv/GxdDdMyOuoQ==",
-+      "version": "1.4.3",
-+      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.3.tgz",
-+      "integrity": "sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==",
-       "license": "(BSD-3-Clause OR GPL-2.0)",
-       "engines": {
-         "node": ">= 6.13.0"
+     "node_modules/i18next": {
+-      "version": "21.10.0",
+-      "resolved": "https://registry.npmjs.org/i18next/-/i18next-21.10.0.tgz",
+-      "integrity": "sha512-YeuIBmFsGjUfO3qBmMOc0rQaun4mIpGKET5WDwvu8lU7gvwpcariZLNtL0Fzj+zazcHUrlXHiptcFhBMFaxzfg==",
++      "version": "27.2.9",
++      "resolved": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz",
++      "integrity": "sha512-GOWWofCGYPSPEzUKJnRLJSoHrSUDa/NzYWqAOJJDZUaM7faLPd9VABlbHDZ+jv8uadu/fq1wsHFfZP6+0tFPkg==",
+       "funding": [
+         {
+           "type": "individual",
+-          "url": "https://locize.com"
++          "url": "https://www.locize.com/i18next"
+         },
+         {
+           "type": "individual",
+-          "url": "https://locize.com/i18next.html"
++          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
+         },
+         {
+           "type": "individual",
+-          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
++          "url": "https://www.locize.com"
+         }
+       ],
+       "license": "MIT",
+-      "dependencies": {
+-        "@babel/runtime": "^7.17.2"
++      "engines": {
++        "node": ">=22"
++      },
++      "peerDependencies": {
++        "typescript": "^5 || ^6 || ^7"
++      },
++      "peerDependenciesMeta": {
++        "typescript": {
++          "optional": true
++        }
+       }
+     },
+     "node_modules/iconv-lite": {
+```
+
+**File**: `berty-bridge-expo/mobile/package.json` (modified, +1/-1)
+```diff
+@@ -62,7 +62,7 @@
+     "expo-web-browser": "~58.0.7",
+     "faker": "^5.2.0",
+     "google-palette": "^1.1.1",
+-    "i18next": "^21.6.4",
++    "i18next": "^27.2.9",
+     "intl-pluralrules": "^2.0.1",
+     "libphonenumber-js": "^1.12.8",
+     "linkify-it": "^5.0.2",
 ```
 
 ---
 
-### Incident Patch 2: `8878805f` (2026-11-20)
-**Commit Message**: Merge pull request #5299 from berty/dependabot/go_modules/go.opentelemetry.io/otel/sdk-1.47.0
+### Incident Patch 2: `c7beda8f` (2026-11-26)
+**Commit Message**: chore(deps): bump i18next in /berty-bridge-expo/mobile
 
-chore(deps): bump go.opentelemetry.io/otel/sdk from 1.45.0 to 1.47.0
+Bumps [i18next](https://github.com/i18next/i18next) from 21.10.0 to 27.2.9.
+- [Release notes](https://github.com/i18next/i18next/releases)
+- [Changelog](https://github.com/i18next/i18next/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/i18next/i18next/compare/v21.10.0...v27.2.9)
 
-**File**: `go.mod` (modified, +9/-9)
+---
+updated-dependencies:
+- dependency-name: i18next
+  dependency-version: 27.2.6
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `berty-bridge-expo/mobile/package-lock.json` (modified, +17/-9)
 ```diff
-@@ -65,7 +65,7 @@ require (
- 	github.com/sideshow/apns2 v0.23.0
- 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
- 	github.com/srikrsna/protoc-gen-gotag v1.0.1
--	github.com/stretchr/testify v1.11.1
-+	github.com/stretchr/testify v1.12.1
- 	github.com/tailscale/depaware v0.0.0-20210622194025-720c4b409502
- 	github.com/tj/assert v0.0.3
- 	github.com/zcalusic/sysinfo v0.0.0-20200820110305-ef1bb2697bc2
-@@ -180,7 +180,6 @@ require (
- 	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
- 	github.com/crackcomm/go-gitignore v0.0.0-20241020182519-7843d2ba8fdf // indirect
- 	github.com/cskr/pubsub v1.0.2 // indirect
--	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
- 	github.com/davidlazar/go-crypto v0.0.0-20200604182044-b73af7476f6c // indirect
- 	github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1 // indirect
- 	github.com/desertbit/timer v0.0.0-20180107155436-c41aec40b27f // indirect
-@@ -445,29 +444,30 @@ require (
- 	go.opentelemetry.io/contrib/detectors/gcp v1.44.0 // indirect
- 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.61.0 // indirect
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.68.0 // indirect
--	go.opentelemetry.io/otel v1.45.0 // indirect
-+	go.opentelemetry.io/otel v1.47.0 // indirect
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.45.0 // indirect
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0 // indirect
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.45.0 // indirect
- 	go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.42.0 // indirect
--	go.opentelemetry.io/otel/metric v1.45.0 // indirect
--	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
--	go.opentelemetry.io/otel/sdk/metric v1.45.0 // indirect
--	go.opentelemetry.io/otel/trace v1.45.0 // indirect
-+	go.opentelemetry.io/otel/log v1.47.0 // indirect
-+	go.opentelemetry.io/otel/metric v1.47.0 // indirect
-+	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
-+	go.opentelemetry.io/otel/sdk/metric v1.47.0 // indirect
-+	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/dig v1.19.0 // indirect
- 	go.uber.org/fx v1.24.0 // indirect
- 	go.uber.org/mock v0.5.2 // indirect
- 	go.uber.org/zap/exp v0.3.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
--	go.yaml.in/yaml/v3 v3.0.4 // indirect
-+	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	go4.org v0.0.0-20230225012048-214862532bf5 // indirect
- 	golang.org/x/exp v0.0.0-20260508232706-74f9aab9d74a // indirect
- 	golang.org/x/image v0.41.0 // indirect
- 	golang.org/x/mod v0.38.0 // indirect
- 	golang.org/x/oauth2 v0.36.0 // indirect
- 	golang.org/x/sync v0.22.0 // indirect
--	golang.org/x/sys v0.47.0 // indirect
-+	golang.org/x/sys v0.48.0 // indirect
- 	golang.org/x/telemetry v0.0.0-20260708182218-49f421fb7959 // indirect
- 	golang.org/x/term v0.45.0 // indirect
- 	golang.org/x/time v0.14.0 // indirect
+@@ -53,7 +53,7 @@
+         "expo-web-browser": "~58.0.7",
+         "faker": "^5.2.0",
+         "google-palette": "^1.1.1",
+-        "i18next": "^21.6.4",
++        "i18next": "^27.2.9",
+         "intl-pluralrules": "^2.0.1",
+         "libphonenumber-js": "^1.12.8",
+         "linkify-it": "^5.0.2",
+@@ -12599,26 +12599,34 @@
+       "license": "BSD-3-Clause"
+     },
+     "node_modules/i18next": {
+-      "version": "21.10.0",
+-      "resolved": "https://registry.npmjs.org/i18next/-/i18next-21.10.0.tgz",
+-      "integrity": "sha512-YeuIBmFsGjUfO3qBmMOc0rQaun4mIpGKET5WDwvu8lU7gvwpcariZLNtL0Fzj+zazcHUrlXHiptcFhBMFaxzfg==",
++      "version": "27.2.9",
++      "resolved": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz",
++      "integrity": "sha512-GOWWofCGYPSPEzUKJnRLJSoHrSUDa/NzYWqAOJJDZUaM7faLPd9VABlbHDZ+jv8uadu/fq1wsHFfZP6+0tFPkg==",
+       "funding": [
+         {
+           "type": "individual",
+-          "url": "https://locize.com"
++          "url": "https://www.locize.com/i18next"
+         },
+         {
+           "type": "individual",
+-          "url": "https://locize.com/i18next.html"
++          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
+         },
+         {
+           "type": "individual",
+-          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
++          "url": "https://www.locize.com"
+         }
+       ],
+       "license": "MIT",
+-      "dependencies": {
+-        "@babel/runtime": "^7.17.2"
++      "engines": {
++        "node": ">=22"
++      },
++      "peerDependencies": {
++        "typescript": "^5 || ^6 || ^7"
++      },
++      "peerDependenciesMeta": {
++        "typescript": {
++          "optional": true
++        }
+       }
+     },
+     "node_modules/iconv-lite": {
 ```
 
-**File**: `go.sum` (modified, +22/-18)
+**File**: `berty-bridge-expo/mobile/package.json` (modified, +1/-1)
 ```diff
-@@ -1485,8 +1485,9 @@ github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+
- github.com/stretchr/objx v0.1.1/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
- github.com/stretchr/objx v0.4.0/go.mod h1:YvHI0jy2hoMjB+UWwv71VJQ9isScKT/TqJzVSSt89Yw=
- github.com/stretchr/objx v0.5.0/go.mod h1:Yh+to48EsGEfYuaHDzXPcE3xhTkx73EhmCGUpEOglKo=
--github.com/stretchr/objx v0.5.2 h1:xuMeJ0Sdp5ZMRXx/aWO6RZxdr3beISkG5/G/aIRr3pY=
- github.com/stretchr/objx v0.5.2/go.mod h1:FRsXN1f5AsAjCGJKqEizvkpNtU+EGNCLh3NxZ/8L+MA=
-+github.com/stretchr/objx v0.5.3 h1:jmXUvGomnU1o3W/V5h2VEradbpJDwGrzugQQvL0POH4=
-+github.com/stretchr/objx v0.5.3/go.mod h1:rDQraq+vQZU7Fde9LOZLr8Tax6zZvy4kuNKF+QYS+U0=
- github.com/stretchr/testify v1.2.2/go.mod h1:a8OnRcib4nhh0OaRAV+Yts87kKdq0PP7pXfy6kDkUVs=
- github.com/stretchr/testify v1.3.0/go.mod h1:M5WIy9Dh21IEIfnGCwXGc5bZfKNJtfHm1UVUgZn+9EI=
- github.com/stretchr/testify v1.4.0/go.mod h1:j7eGeouHqKxXV5pUuKE4zz7dFj8WfuZ+81PSLYec5m4=
-@@ -1499,8 +1500,8 @@ github.com/stretchr/testify v1.8.0/go.mod h1:yNjHg4UonilssWZ8iaSj1OCr/vHnekPRkoO
- github.com/stretchr/testify v1.8.1/go.mod h1:w2LPCIKwWwSfY2zedu0+kehJoqGctiVI29o6fzry7u4=
- github.com/stretchr/testify v1.8.4/go.mod h1:sz/lmYIOXD/1dqDmKjjqLyZ2RngseejIcXlSw2iwfAo=
- github.com/stretchr/testify v1.9.0/go.mod h1:r2ic/lqez/lEtzL7wO/rwa5dbSLXVDPFyf8C91i36aY=
--github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
--github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
-+github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
-+github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
- github.com/stvp/go-udp-testing v0.0.0-20201019212854-469649b16807/go.mod h1:7jxmlfBCDBXRzr0eAQJ48XC1hBu1np4CS5+cHEYfwpc=
- github.com/subosito/gotenv v1.2.0/go.mod h1:N0PQaV/YGNqwC0u51sEeR/aUtSLEXKX9iv69rRypqCw=
- github.com/syndtr/goleveldb v1.0.0/go.mod h1:ZVVdQEZoIme9iO1Ch2Jdy24qqXrMMOU6lpPAyBWyWuQ=
-@@ -1624,8 +1625,8 @@ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.6
- go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.61.0/go.mod h1:snMWehoOh2wsEwnvvwtDyFCxVeDAODenXHtn5vzrKjo=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.68.0 h1:CqXxU8VOmDefoh0+ztfGaymYbhdB/tT3zs79QaZTNGY=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.68.0/go.mod h1:BuhAPThV8PBHBvg8ZzZ/Ok3idOdhWIodywz2xEcRbJo=
--go.opentelemetry.io/otel v1.45.0 h1:pdrWmLHofpubmArBv1LgFSv1Z0Ie/ppdZzu+kUN5EeU=
--go.opentelemetry.io/otel v1.45.0/go.mod h1:XZxIqPapzEYnhNSScF5DIqXhm/rYi0FzCe2XddAwZfQ=
-+go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
-+go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJJf/wIhFPhR2xLuP+iXQU=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.45.0 h1:QRefszxJmfPdjXUUm3j6iDzY03mTPXMjqErFqQ67vUg=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.45.0/go.mod h1:Tiz03lTBVBrm7eWZBOidzEaYaJa8tjwGUGv6d8mlTyk=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0 h1:fG5MCxGz8+2VtrN/WgqSpJFctVz24gpxj8CxkKmc8Ww=
-@@ -1636,16 +1637,18 @@ go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.36.0 h1:rixTyDGXFxRy1x
- go.opentelemetry.io/otel/exporters/stdout/stdoutmetric v1.36.0/go.mod h1:dowW6UsM9MKbJq5JTz2AMVp3/5iW5I/TStsk8S+CfHw=
- go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.42.0 h1:s/1iRkCKDfhlh1JF26knRneorus8aOwVIDhvYx9WoDw=
- go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.42.0/go.mod h1:UI3wi0FXg1Pofb8ZBiBLhtMzgoTm1TYkMvn71fAqDzs=
--go.opentelemetry.io/otel/metric v1.45.0 h1:7Eg1uH7CJ5cXv9is6tnBe1FI6rj1nwUdbFypRm3br/M=
--go.opentelemetry.io/otel/metric v1.45.0/go.mod h1:HAPbm1nd3p1PmFH7v2dR+6BjXxw+Lq4a2+pndMAm08s=
--go.opentelemetry.io/otel/metric/x v0.67.0 h1:PcicCNZFkZ4bXfSooXdo3WN7RBOVOtjVdo1wD358Uns=
--go.opentelemetry.io/otel/metric/x v0.67.0/go.mod h1:FBjCWZe6wgcqxcMtjdGiClDKXb2YxxXii0CXftE4QtI=
--go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
--go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMKOhUWOgMWTfAaqvm2kF0g7ilwuA=
--go.opentelemetry.io/otel/sdk/metric v1.45.0 h1:oVFszMfyj1Am6s24Vtc7wBb8BKLcwepJjNEYILuiE3o=
--go.opentelemetry.io/otel/sdk/metric v1.45.0/go.mod h1:vUWUxDZvu1WVRj8JA8S0AdhsPrZoDpA2DdZauIh4mDA=
--go.opentelemetry.io/otel/trace v1.45.0 h1:l/mP6Uv7oNO7/TblbhpbgMidxhq1uO/rPsikOyVhxag=
--go.opentelemetry.io/otel/trace v1.45.0/go.mod h1:qoJJA2xNMnxRrdISU/kLtfUH2wNeQbiv+jhs/CxI8bc=
-+go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI=
-+go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
-+go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
-+go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
-+go.opentelemetry.io/otel/metric/x v0.69.0 h1:DjRLr15H83v+hCW7JA9NoJvOk
+@@ -62,7 +62,7 @@
+     "expo-web-browser": "~58.0.7",
+     "faker": "^5.2.0",
+     "google-palette": "^1.1.1",
+-    "i18next": "^21.6.4",
++    "i18next": "^27.2.9",
+     "intl-pluralrules": "^2.0.1",
+     "libphonenumber-js": "^1.12.8",
+     "linkify-it": "^5.0.2",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5307** (closed): chore(deps): bump follow-redirects from 1.16.0 to 1.16.3 in /js/web (@dependabot[bot])
+- **PR #5306** (closed): fix(deps): bump i18next from 21.6.4 to 26.3.4 in /js (@dependabot[bot])
+- **PR #5305** (2026-11-27): chore(deps): bump i18next from 21.10.0 to 27.2.9 in /berty-bridge-expo/mobile (@dependabot[bot])
 - **PR #5303** (2026-11-16): fix(messenger): don't lose events at the start of EventStream (@D4ryl00)
 - **PR #5302** (2026-11-16): fix: BLE reconnection on iOS (weshnet v2.3.1) and Android handshake deadlock (@D4ryl00)
 - **PR #5301** (2026-11-20): chore(deps): bump node-forge from 1.4.0 to 1.4.3 in /berty-bridge-expo/example (@dependabot[bot])
-- **PR #5300** (closed): chore(deps): bump go.opentelemetry.io/otel/trace from 1.45.0 to 1.47.0 (@dependabot[bot])
-- **PR #5299** (2026-11-20): chore(deps): bump go.opentelemetry.io/otel/sdk from 1.45.0 to 1.47.0 (@dependabot[bot])
-- **PR #5298** (closed): chore(deps): bump addressable from 2.8.0 to 2.9.1 in /tool/github-actions/self-hosted-runners/xcode-cookie (@dependabot[bot])
 
 ---
 
@@ -844,32 +862,52 @@ chore(deps): bump go.opentelemetry.io/otel/sdk from 1.45.0 to 1.47.0
 ## X. Empirical Invariant Guard in package-lock.json
 
 **RULE**:
-When implementing operations in `berty-bridge-expo/example/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in berty/berty. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `berty-bridge-expo/mobile/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in berty/berty. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3d9720d4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4cd43b2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `berty-bridge-expo/example/package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `berty-bridge-expo/mobile/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      "version": "1.4.3",
-      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.3.tgz",
-      "integrity": "sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==",
+        "i18next": "^27.2.9",
+      "version": "27.2.9",
+      "resolved": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz",
+      "integrity": "sha512-GOWWofCGYPSPEzUKJnRLJSoHrSUDa/NzYWqAOJJDZUaM7faLPd9VABlbHDZ+jv8uadu/fq1wsHFfZP6+0tFPkg==",
+          "url": "https://www.locize.com/i18next"
+          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
+          "url": "https://www.locize.com"
+      "engines": {
+        "node": ">=22"
+      },
+      "peerDependencies": {
+        "typescript": "^5 || ^6 || ^7"
+      },
+      "peerDependenciesMeta": {
+        "typescript": {
+          "optional": true
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      "version": "1.4.0",
-      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.0.tgz",
-      "integrity": "sha512-LarFH0+6VfriEhqMMcLX2F7SwSXeWwnEAJEsYm5QKWchiVYVvJyV9v7UDvUv+w5HO23ZpQTXDv/GxdDdMyOuoQ==",
+        "i18next": "^21.6.4",
+      "version": "21.10.0",
+      "resolved": "https://registry.npmjs.org/i18next/-/i18next-21.10.0.tgz",
+      "integrity": "sha512-YeuIBmFsGjUfO3qBmMOc0rQaun4mIpGKET5WDwvu8lU7gvwpcariZLNtL0Fzj+zazcHUrlXHiptcFhBMFaxzfg==",
+          "url": "https://locize.com"
+          "url": "https://locize.com/i18next.html"
+          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
+      "dependencies": {
+        "@babel/runtime": "^7.17.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3d9720d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4cd43b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

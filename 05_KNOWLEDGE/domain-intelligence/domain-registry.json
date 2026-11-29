@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T04:43:50.325Z",
+  "last_updated": "2026-11-29T04:52:59.453Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -9973,8 +9973,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "8754dadbc1c0cf784e1713fdf869ccfcf15aa9ac0664f74a20df56a4d510792b",
-      "created_at": "2026-11-28T05:16:07.149Z"
+      "content_hash": "426608b7736a8834b331addbb0ed0104056663a853ad545ee4057c98be8695ab",
+      "created_at": "2026-11-29T04:52:52.788Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -11674,8 +11674,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "031cb27ca4f4b7d286d3ea7678159d40d12aa44608af8df87e62c7195a1813da",
-      "created_at": "2026-11-28T01:18:45.822Z"
+      "content_hash": "96aabd369770749b638d539c3277f7e5caf9cee76e9335f7e979b5a6dcca71ef",
+      "created_at": "2026-11-29T04:52:39.651Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -11710,8 +11710,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "735f6eb7e949f7b81ea483e909d7923610c5f0507743118ac12edf516a5bc1d7",
-      "created_at": "2026-11-28T01:18:57.274Z"
+      "content_hash": "d631d80d0ed6845912c5ba39a2a9c6fc17a62aef10d91cea140ff27494dc4cb0",
+      "created_at": "2026-11-29T04:52:56.717Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -14196,8 +14196,8 @@
       "title": "Architecture Intelligence: berty/berty Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-berty-berty-architecture-intelligence-berty-berty-core-invariants.md",
       "repository": "berty/berty",
-      "content_hash": "0ca27da092999b3b7b5d048022af05a201fdf669222b745dee846370585dbee9",
-      "created_at": "2026-11-21T22:16:22.440Z"
+      "content_hash": "0c2a489ee6786eb1e9cb9ed6c95e3884476440dfc09987b4ac2be3e19ab11772",
+      "created_at": "2026-11-29T04:52:44.733Z"
     },
     "domain_intelligence-technical-construction-intelligence-meta-llama-llama-2-7b-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meta-llama-llama-2-7b-core-invariants",
@@ -14299,8 +14299,8 @@
       "title": "Architecture Intelligence: berty-berty-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-berty-berty-learnings-architecture-intelligence-berty-berty-learnings-core-invar.md",
       "repository": "berty-berty-learnings",
-      "content_hash": "e528a4b0669c2db865f72637e300763330a8d5955ea6d5cf4dfc5f393b1b8c31",
-      "created_at": "2026-11-21T22:16:28.987Z"
+      "content_hash": "cf9748629fa2d5a2c91ff5aef2395ceb019f1584b937ab44dc6f23aaac76000e",
+      "created_at": "2026-11-29T04:52:59.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v3-core-invariants",
@@ -21717,8 +21717,8 @@
       "title": "Research & Knowledge Intelligence: hf-fusioncow-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-learnings-research-knowledge-intelligence-hf-fusioncow-su.md",
       "repository": "hf-fusioncow-sulphur-3-learnings",
-      "content_hash": "105f9134144f652ebdd7c9b4d0be9d76461406c69a3496f09a704e696db95bbd",
-      "created_at": "2026-11-25T15:07:25.166Z"
+      "content_hash": "381d6bf9e41e05d5791e2c1e37051d943cc8b466f155b75733ae27515d724a35",
+      "created_at": "2026-11-29T04:52:57.571Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria",
@@ -39109,10 +39109,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "d86df01c5a4e8cfb63a6034a50bb2d7ce6a7a0afe394cb50982067abea0e3c1f",
-      "created_at": "2026-11-29T03:52:24.680Z"
+      "content_hash": "4d0aca29efb778cac34f6e2ffde23fcfb3f551693e3768b80a397a89b0c5fb47",
+      "created_at": "2026-11-29T04:52:38.025Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",

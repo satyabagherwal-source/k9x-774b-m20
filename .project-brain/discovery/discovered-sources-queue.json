@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T04:43:49.761Z",
+  "updated_at": "2026-11-29T04:52:58.878Z",
   "stats": {
-    "total_discovered": 11187,
-    "approved_pending_harvest": 10615,
+    "total_discovered": 11198,
+    "approved_pending_harvest": 10626,
     "harvested_count": 0,
     "rejected_count": 572,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10639,
+      "COMMUNITY_AND_EXPERT": 10650,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -242139,6 +242139,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
         "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-FD91118ED771": {
+      "id": "SRC-FD91118ED771",
+      "url": "https://registry.npmjs.org/i18next/-/i18next-21.10.0.tgz",
+      "title": "https://registry.npmjs.org/i18next/-/i18next-21.10.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:57.930Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-EAD08C620B4C": {
+      "id": "SRC-EAD08C620B4C",
+      "url": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz",
+      "title": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.031Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-4A3FC493B970": {
+      "id": "SRC-4A3FC493B970",
+      "url": "https://locize.com/",
+      "title": "https://locize.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.124Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-2AB494E43D84": {
+      "id": "SRC-2AB494E43D84",
+      "url": "https://www.locize.com/i18next",
+      "title": "https://www.locize.com/i18next",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.215Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-15A8C2BF06A4": {
+      "id": "SRC-15A8C2BF06A4",
+      "url": "https://locize.com/i18next.html",
+      "title": "https://locize.com/i18next.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-09A7D773D118": {
+      "id": "SRC-09A7D773D118",
+      "url": "https://www.i18next.com/how-to/faq",
+      "title": "https://www.i18next.com/how-to/faq",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-2A4AA2CC25F7": {
+      "id": "SRC-2A4AA2CC25F7",
+      "url": "https://www.locize.com/",
+      "title": "https://www.locize.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.506Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-32E67B7305AF": {
+      "id": "SRC-32E67B7305AF",
+      "url": "https://github.com/i18next/i18next",
+      "title": "https://github.com/i18next/i18next",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.606Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-7C3B3DF50409": {
+      "id": "SRC-7C3B3DF50409",
+      "url": "https://github.com/i18next/i18next/releases",
+      "title": "https://github.com/i18next/i18next/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.697Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-D1533159CFBB": {
+      "id": "SRC-D1533159CFBB",
+      "url": "https://github.com/i18next/i18next/blob/master/CHANGELOG.md",
+      "title": "https://github.com/i18next/i18next/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.788Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-5DF17CD980C6": {
+      "id": "SRC-5DF17CD980C6",
+      "url": "https://github.com/i18next/i18next/compare/v21.10.0...v27.2.9",
+      "title": "https://github.com/i18next/i18next/compare/v21.10.0...v27.2.9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T04:52:58.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
       }
     }
   }

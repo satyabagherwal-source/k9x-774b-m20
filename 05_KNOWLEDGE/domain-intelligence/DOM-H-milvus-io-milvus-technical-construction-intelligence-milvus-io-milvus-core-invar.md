@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "abf63e92",
+  "source_version": "00d81a56",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T05:16:06.909Z",
+  "timestamp": "2026-11-29T04:52:52.492Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `abf63e92`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T05:16:06.909Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `00d81a56`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T04:52:52.492Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T05:16:04.979Z  
+> **Harvest Timestamp**: 2026-11-29T04:52:50.817Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46752 stars
+- **Stars / Engagement**: 46753 stars
 
 ---
 
@@ -1582,1031 +1582,725 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1583dc4` (2026-11-27)
-**Commit Message**: fix: Align REST v2 quota checks and hook order with gRPC (#56117)
+### Incident Patch 1: `00d81a56` (2026-11-28)
+**Commit Message**: fix: keep more entities per group in hybrid group_by sub-searches (#56149)
 
-Fixes #56116
+issue: #52531
 
-## Changes
+## Problem
 
-- Apply the existing `DDLDB` quota to REST v2 `/databases/alter` and
-`/databases/alter_properties`.
-- Charge REST and gRPC import requests under `DMLBulkLoad`, using each
-request's protobuf size and the shared database, collection, and
-partition scope. Preserve the existing Backup/L0 restore exemption.
-- Run REST v2 quota admission inside the Hook callback, after
-authorization and `Before`. A Hook short-circuit skips the quota check.
-On quota rejection, `After` receives the failure status before the REST
-response is written. A normal quota rejection still returns HTTP 200
-with business code `1807`.
+In a hybrid search with `group_by`, each sub-search kept only
+`group_size` entities per group. The reranker then merged route scores
+by primary key. When two routes kept different entities of the same
+group, each entity lost the other route's score.
 
-## Verification
+Example from the issue thread (IP + FLAT, each route scores a row
+exactly `s`):
 
-- Focused HTTPServer and Proxy tests passed with Go 1.26.11, `-tags
-dynamic,test` and `-gcflags='all=-N -l'`.
-- Tests exercise the registered database and import routes, verify quota
-scope and charge, and assert that a rejected request never calls the
-backend. Hook tests cover short-circuiting and the status delivered to
-`After`.
-- The local tests used previously built native libraries and exercise
-the Go request path.
+| pk | group | dense | sparse |
+|---|---|---|---|
+| A1 | A | 0.95 | 0.90 |
+| A2 | A | 0.90 | 0.95 |
+| B1 | B | 0.80 | 0.80 |
 
-- Formatting and diff-scoped static checks passed for the c
+With `group_size=1`, dense kept A1 and sparse kept A2. A1 and A2 each
+got one route's score, while B1 got both, so `limit=1` returned group B,
+a group that loses to A1 on every route. This happened with
+WeightedRanker and RRFRanker, with and without `strict_group_size`. The
+scores also differed from the same search without `group_by`.
 
-**File**: `internal/distributed/proxy/httpserver/auth_report_test.go` (modified, +166/-0)
+## Fix
+
+Group-by search now has two sizes:
+
+| | entities a group must reach before the search stops | entities kept
+per group |
+|---|---|---|
+| non-strict | 1 (any group found counts) | `max(group_size,
+max_group_size)` |
+| strict | `group_size` | `max(group_size, max_group_size)` |
+
+- `planpb.QueryI
+
+**File**: `configs/milvus.yaml` (modified, +5/-0)
 ```diff
-@@ -29,9 +29,11 @@ import (
- 	"google.golang.org/grpc/codes"
- 	"google.golang.org/grpc/status"
- 
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/hook"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
- 	"github.com/milvus-io/milvus/internal/proxy"
-+	"github.com/milvus-io/milvus/internal/types"
- 	"github.com/milvus-io/milvus/internal/util/hookutil"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-@@ -133,3 +135,167 @@ func TestRateLimitRejectionIsNotReportedAsAuthorization(t *testing.T) {
- 	assert.EqualValues(t, merr.Code(merr.ErrHTTPRateLimit), code)
- 	assert.Empty(t, recorder.authorizeActions())
- }
-+
-+type restQuotaTestHook struct {
-+	hookutil.DefaultHook
-+	mockResponse any
-+	before       func(context.Context, any) (context.Context, error)
-+	after        func(any, error) error
-+}
-+
-+func (h restQuotaTestHook) Mock(context.Context, any, string) (bool, any, error) {
-+	return h.mockResponse != nil, h.mockResponse, nil
-+}
-+
-+func (h restQuotaTestHook) Before(ctx context.Context, req any, _ string) (context.Context, error) {
-+	if h.before != nil {
-+		return h.before(ctx, req)
-+	}
-+	return ctx, nil
-+}
-+
-+func (h restQuotaTestHook) After(_ context.Context, result any, err error, _ string) error {
-+	return h.after(result, err)
-+}
-+
-+func setRESTQuotaTestHook(t *testing.T, testHook hook.Hook) {
-+	t.Helper()
-+	original := hookutil.GetHook()
-+	hookutil.SetTestHook(testHook)
-+	t.Cleanup(func() { hookutil.SetTestHook(original) })
-+}
-+
-+func TestRESTProxyHookCanStopBeforeQuota(t *testing.T) {
-+	paramtable.Init()
-+	mockResponse := &milvuspb.SearchResults{Status: merr.Success()}
-+	for _, tc := range []struct {
-+		name     string
-+		mock     any
-+		before   func(context.Context, any) (context.Context, error)
-+		wantCode codes.Code
-+	}{
-+		{name: "mock response", mock: mockResponse, wantCode: codes.OK},
-+		{
-+			name: "before error",
-+			before: func(ctx context.Context, _ any) (context.Context, error) {
-+				return ctx, merr.ErrServiceUnavailable
-+			},
-+			wantCode: codes.InvalidArgument,
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			setRESTQuotaTestHook(t, restQuotaTestHook{mockResponse: tc.mock, before: tc.before, after: func(any, error) error {
-+				t.Fatal("After must not run when Mock or Before ends the request")
-+				return nil
-+			}})
-+			limiter := mockey.Mock(CheckLimiter).To(func(context.Context, any, types.ProxyComponent) (any, error) {
-+				t.Fatal("quota must not be checked when Mock or Before ends the request")
-+				return nil, nil
-+			}).Build()
-+			defer limiter.UnPatch()
-+
-+			c, _ := gin.CreateTestContext(httptest.NewRecorder())
-+			c.Request = httptest.NewRequest(http.MethodPost, "/v2/vectordb/entities/search", nil)
-+			resp, err := (&HandlersV2{}).wrapperProxyWithLimit(context.Background(), c, &milvuspb.SearchRequest{}, false, false,
-+				"/milvus.proto.milvus.MilvusService/Search", true, nil,
-+				func(context.Context, any) (any, error) {
-+					t.Fatal("business handler must not run")
-+					return nil, nil
-+				})
-+			assert.Equal(t, tc.wantCode, status.Code(err))
-+			assert.Equal(t, tc.mock, resp)
-+		})
-+	}
-+}
-+
-+func TestRESTProxyHookAfterReceivesQuotaRejection(t *testing.T) {
-+	paramtable.Init()
-+	type hookContextKey struct{}
-+	for _, tc := range []struct {
-+		name      string
-+		req       any
-+		method    string
-+		rejection any
-+		afterErr  error
-+	}{
-+		{
-+			name:      "search native response",
-+			req:       &milvuspb.SearchRequest{},
-+			method:    "/milvus.proto.milvus.MilvusService/Search",
-+			rejection: &milvuspb.SearchResults{Status: merr.Status(merr.ErrServiceQuotaExceeded)},
-+		},
-+		{
-+			name:   "refresh status fallback",
-+			req:    &milvuspb.RefreshExternalCollectionRequest{},
-+			method: "/milvus.proto.milvus.MilvusService/RefreshExternalCollection",
-+		},
-+		{
-+			name:     "after error takes precedence",
-+			req:      &milvuspb.SearchRequest{},
-+			method:   "/milvus.proto.milvus.MilvusService/Search",
-+			afterErr: merr.ErrServiceUnavailable,
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			var phases []string
-+			setRESTQuotaTestHook(t, restQuotaTestHook{
-+				before: func(ctx context.Context, req any) (context.Context, error) {
-+					phases = append(phases, "before")
-+					switch req := req.(type) {
-+					case *milvuspb.SearchRequest:
-+						req.CollectionName = "from_hook"
-+					case *milvuspb.RefreshExternalCollectionRequest:
-+						req.CollectionName = "from_hook"
-+					}
-+					return context.WithValue(ctx, hookContextKey{}, true), nil
-+				},
-+				after: func(rejection any, err error) error {
-+					phases = append(phases, "after")
-+					require.NoError(t, err)
-+					if tc.rejection != nil {
-+						require.Same(t, tc.rejection, rejection)
-+					} else {
-+						failure, ok := rejection.(*commonpb.Status)
-+						require.True(t, ok)
-+						assert.ErrorIs(t, merr.Error(failure), merr.ErrServiceQuotaExceeded)
-+					}
-+					return tc.afterErr
-+				
+@@ -495,6 +495,11 @@ proxy:
+   # If the number of result entries exceeds this limit, the search will be rejected.
+   # Disabled if the value is less or equal to 0.
+   maxResultEntries: -1
++  # In a hybrid search with group_by, each sub-search keeps up to group_size * hybridSearchGroupSizeFactor entities per group.
++  # The final result still returns group_size entities per group, and strict_group_size still fills each group to group_size.
++  # Keeping more entities per group lets the reranker see the score of an entity on every route, instead of losing it
++  # because the route kept a different entity of the same group. Values less than 1 are treated as 1.
++  hybridSearchGroupSizeFactor: 3
+   # maximum number of SearchAggregation result entries, calculated as Nq * DerivedTopK * DerivedGroupSize.
+   # DerivedTopK is the product of all aggregation level sizes. DerivedGroupSize is the max top_hits size across all levels, or 1 when top_hits is absent.
+   # If the number of derived result entries exceeds this limit, the search aggregation request will be rejected.
 ```
 
-**File**: `internal/distributed/proxy/httpserver/handler_v2.go` (modified, +24/-17)
+**File**: `internal/core/src/common/QueryInfo.h` (modified, +10/-0)
 ```diff
-@@ -800,28 +800,28 @@ func (h *HandlersV2) wrapperProxyWithLimit(ctx context.Context, ginCtx *gin.Cont
- 		}
- 		ctx = ginCtx.Request.Context()
- 	}
--	if checkLimit {
--		_, err := CheckLimiter(ctx, req, pxy)
--		if err != nil {
--			mlog.Warn(context.TODO(), "high level restful api, fail to check limiter", mlog.Err(err), mlog.String("method", fullMethod))
--			// A rate limit rejection is not an authorization decision and is
--			// not reported as one; the gRPC limiter does not report it either.
--			// The request still reaches the audit log through the report made
--			// when the RESTful request returns.
--			HTTPAbortReturn(ginCtx, http.StatusOK, gin.H{
--				HTTPReturnCode:    merr.Code(merr.ErrHTTPRateLimit),
--				HTTPReturnMessage: merr.ErrHTTPRateLimit.Error() + ", error: " + err.Error(),
--			})
--			return nil, RestRequestInterceptorErr
--		}
--	}
- 	mlog.Debug(ctx, "high level restful api, try to do a grpc call")
- 	username, ok := ginCtx.Get(ContextUsername)
- 	if !ok {
- 		username = ""
- 	}
+@@ -16,6 +16,7 @@
  
-+	var limitErr error
- 	forwardHandler := func(reqCtx context.Context, req any) (any, error) {
-+		if checkLimit {
-+			rejection, err := CheckLimiter(reqCtx, req, pxy)
-+			if err != nil {
-+				limitErr = err
-+				mlog.Warn(reqCtx, "high level restful api, fail to check limiter", mlog.Err(err), mlog.String("method", fullMethod))
-+				// After needs a native failure status so it can clean up
-+				// resources prepared by Before. Render the REST error outside
-+				// the hook chain.
-+				if rejection == nil {
-+					rejection = merr.Status(err)
-+				}
-+				return rejection, nil
-+			}
-+		}
- 		interceptor := streaming.ForwardLegacyProxyUnaryServerInterceptor()
- 		if token, ok := ginCtx.Get(ContextToken); ok {
- 			interceptor = streaming.ForwardLegacyProxyUnaryServerInterceptor(streaming.OptForwardAuth(token.(string)))
-@@ -831,6 +831,13 @@ func (h *HandlersV2) wrapperProxyWithLimit(ctx context.Context, ginCtx *gin.Cont
- 		})
- 	}
- 	response, err := proxy.HookInterceptor(ContextWithGin(ctx, ginCtx), req, username.(string), fullMethod, forwardHandler)
-+	if limitErr != nil && err == nil {
-+		HTTPAbortReturn(ginCtx, http.StatusOK, gin.H{
-+			HTTPReturnCode:    merr.Code(merr.ErrHTTPRateLimit),
-+			HTTPReturnMessage: merr.ErrHTTPRateLimit.Error() + ", error: " + limitErr.Error(),
-+		})
-+		return nil, RestRequestInterceptorErr
-+	}
- 	if response != nil {
- 		ginCtx.Set(ContextResponse, response)
- 	}
-@@ -3339,7 +3346,7 @@ func (h *HandlersV2) alterDatabase(ctx context.Context, c *gin.Context, anyReq a
- 	req.Properties = properties
+ #pragma once
  
- 	c.Set(ContextRequest, req)
--	resp, err := h.wrapperProxy(ctx, c, req, h.checkAuth, false, "/milvus.proto.milvus.MilvusService/AlterDatabase", func(reqCtx context.Context, req any) (interface{}, error) {
-+	resp, err := h.wrapperProxyWithLimit(ctx, c, req, h.checkAuth, false, "/milvus.proto.milvus.MilvusService/AlterDatabase", true, h.proxy, func(reqCtx context.Context, req any) (interface{}, error) {
- 		return h.proxy.AlterDatabase(reqCtx, req.(*milvuspb.AlterDatabaseRequest))
- 	})
- 	if err == nil {
-@@ -4179,7 +4186,7 @@ func (h *HandlersV2) createImportJob(ctx context.Context, c *gin.Context, anyReq
- 		}
- 		ctx = c.Request.Context()
- 	}
--	resp, err := h.wrapperProxy(ctx, c, req, false, false, "/milvus.proto.milvus.MilvusService/Import", func(reqCtx context.Context, req any) (interface{}, error) {
-+	resp, err := h.wrapperProxyWithLimit(ctx, c, req, false, false, "/milvus.proto.milvus.MilvusService/Import", true, h.proxy, func(reqCtx context.Context, req any) (interface{}, error) {
- 		return h.proxy.ImportV2(reqCtx, req.(*internalpb.ImportRequest))
- 	})
- 	if err == nil {
++#include <algorithm>
+ #include <memory>
+ #include <optional>
+ 
+@@ -54,7 +55,11 @@ struct BruteForceIndexParams {
+ 
+ struct SearchInfo {
+     int64_t topk_{0};
++    // Number of entities a strict_group_size search fills each group to.
+     int64_t group_size_{1};
++    // Maximum number of entities kept per group. Values not larger than
++    // group_size_ mean group_size_; use KeptGroupSize().
++    int64_t max_group_size_{0};
+     bool strict_group_size_{false};
+     StrictGroupStrategy strict_group_strategy_{StrictGroupStrategy::PerGroup};
+     int64_t strict_group_phase1_candidate_weight_{0};
+@@ -105,6 +110,11 @@ struct SearchInfo {
+     has_group_by() const {
+         return !group_by_field_ids_.empty();
+     }
++
++    int64_t
++    KeptGroupSize() const {
++        return std::max(group_size_, max_group_size_);
++    }
+ };
+ 
+ }  // namespace milvus
 ```
 
-**File**: `internal/distributed/proxy/httpserver/quota_admission_test.go` (added, +139/-0)
+**File**: `internal/core/src/exec/operator/SearchGroupByNode.cpp` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,139 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package httpserver
-+
-+import (
-+	"context"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/mock"
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/protobuf/proto"
-+
-+	"github.com/milvus-io/milvus/internal/json"
-+	"github.com/milvus-io/milvus/internal/mocks"
-+	"github.com/milvus-io/milvus/internal/proxy"
-+	"github.com/milvus-io/milvus/internal/proxy/metacache"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+)
-+
-+type restQuotaScope struct {
-+	dbID       int64
-+	partitions map[int64][]int64
-+	rateType   internalpb.RateType
-+	tokens     int
-+}
-+
-+type rejectingRESTAdmissionLimiter struct {
-+	checks []restQuotaScope
-+}
-+
-+func (l *rejectingRESTAdmissionLimiter) Check(dbID int64, partitions map[int64][]int64, rateType internalpb.RateType, tokens int) error {
-+	l.checks = append(l.checks, restQuotaScope{dbID: dbID, partitions: partitions, rateType: rateType, tokens: tokens})
-+	return merr.ErrServiceQuotaExceeded
-+}
-+
-+func (l *rejectingRESTAdmissionLimiter) Alloc(_ context.Context, dbID int64, partitions map[int64][]int64, rateType internalpb.RateType, tokens int) error {
-+	return l.Check(dbID, partitions, rateType, tokens)
-+}
-+
-+func TestRESTV2DatabaseAlterAndImportCheckQuota(t *testing.T) {
-+	paramtable.Init()
-+	params := paramtable.Get()
-+	quota := &params.QuotaConfig.QuotaAndLimitsEnabled
-+	auth := &proxy.Params.CommonCfg.AuthorizationEnabled
-+	originalQuota, originalAuth := quota.GetValue(), auth.GetValue()
-+	t.Cleanup(func() {
-+		assert.NoError(t, params.Save(quota.Key, originalQuota))
-+		assert.NoError(t, params.Save(auth.Key, originalAuth))
-+	})
-+	require.NoError(t, params.Save(quota.Key, "true"))
-+	require.NoError(t, params.Save(auth.Key, "false"))
-+
-+	dbQuota := restQuotaScope{
-+		dbID: util.InvalidDBID, partitions: map[int64][]int64{},
-+		rateType: internalpb.RateType_DDLDB, tokens: 1,
-+	}
-+	importRequest := &internalpb.ImportRequest{
-+		DbName: "target", CollectionName: "source", PartitionName: "p1",
-+		Files: []*internalpb.ImportFile{
-+			{Paths: []string{"a.json"}},
-+			{Paths: []string{"b.json", "c.json"}},
-+		},
-+	}
-+	for _, tc := range []struct {
-+		path string
-+		body string
-+		want restQuotaScope
-+	}{
-+		{
-+			path: versionalV2(DataBaseCategory, AlterAction),
-+			body: `{"dbName":"target","properties":{"database.replica.number":2}}`,
-+			want: dbQuota,
-+		},
-+		{
-+			path: versionalV2(DataBaseCategory, AlterPropertiesAction),
-+			body: `{"dbName":"target","properties":{"database.replica.number":2}}`,
-+			want: dbQuota,
-+		},
-+		{
-+			path: versionalV2(ImportJobCategory, CreateAction),
-+			body: `{"dbName":"target","collectionName":"source","partitionName":"p1","files":[["a.json"],["b.json","c.json"]]}`,
-+			want: restQuotaScope{
-+				dbID: 100, partitions: map[int64][]int64{10: {20}},
-+				rateType: internalpb.RateType_DMLBulkLoad, tokens: proto.Size(importRequest),
-+			},
-+		},
-+	} {
-+		t.Run(tc.path, func(t *testing.T) {
-+			cache := proxy.NewMockCache(t)
-+			if tc.want.rateType == internalpb.RateType_DMLBulkLoad {
-+				cache.EXPECT().GetDatabaseInfo(mock.Anything, "target").Return(&metacache.DatabaseInfo{DBID: 100}, nil).Once()
-+				cache.EXPECT().GetCollectionID(mock.Anything, "target", "source").Return(int64(10), nil).Once()
-+				cache.EXPECT().GetPartitionInfo(mock.Anything, "target", "source", "p1").Return(&metacache.PartitionInfo{PartitionID: 20}, nil).Once()
-+			}
-+
-+			backend := mocks.NewMockProxy(t)
-+			limiter := &rejectingRESTAdmissionLimiter{}
-+			backend.EXPECT().GetRateLimiter().Return(limiter, nil).Once()
-+			backend.EXPECT().AlterDatabase(mock.Anything, mock.Anything).Return(merr.Success(), nil).Maybe()
-+			backend.EXPECT().ImportV2(mock.Anything, mock.Anything).Return(&internalpb.ImportResponse{Status: merr.Success(), JobID: "123"}, nil).Maybe()
-+			server := initHTTPServerV2(proxyComponentWithMetaCache{ProxyComponent: backend, metaCache: cache}, false)
-+
-+			req := httptest.NewRequest(http.MethodPost, tc.path, strings.Ne
+@@ -117,7 +117,7 @@ PhySearchGroupByNode::GetOutput() {
+         }
+         search_result.composite_group_by_values_ =
+             std::move(composite_group_by_values);
+-        search_result.group_size_ = search_info_.group_size_;
++        search_result.group_size_ = search_info_.KeptGroupSize();
+         AssertInfo(search_result.seg_offsets_.size() ==
+                        search_result.composite_group_by_values_.value().size(),
+                    "Wrong state! search_result composite_group_by_values_ "
 ```
 
-**File**: `internal/proxy/rate_limit_interceptor.go` (modified, +0/-9)
+**File**: `internal/core/src/exec/operator/search-groupby/SearchGroupByOperator.cpp` (modified, +3/-2)
 ```diff
-@@ -25,10 +25,8 @@ import (
+@@ -227,7 +227,8 @@ GroupIteratorResult(const std::shared_ptr<VectorIterator>& iterator,
+     // 1. Create group map for composite keys
+     CompositeGroupByMap groupMap(search_info.topk_,
+                                  search_info.group_size_,
+-                                 search_info.strict_group_size_);
++                                 search_info.strict_group_size_,
++                                 search_info.KeptGroupSize());
  
- 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
- 	"github.com/milvus-io/milvus/internal/types"
--	"github.com/milvus-io/milvus/internal/util/importutilv2"
- 	"github.com/milvus-io/milvus/pkg/v3/metrics"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
--	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
- 	"github.com/milvus-io/milvus/pkg/v3/util"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-@@ -57,13 +55,6 @@ func RateLimitInterceptorWithMetaCache(GetMetaCache func() Cache, limiter types.
- 		if n == 0 {
- 			return handler(ctx, req)
- 		}
--		if rt == internalpb.RateType_DMLBulkLoad {
--			if importReq, ok := req.(*milvuspb.ImportRequest); ok {
--				if importutilv2.SkipDiskQuotaCheck(importReq.GetOptions()) {
--					return handler(ctx, req)
--				}
--			}
--		}
- 		err = limiter.Check(dbID, collectionIDToPartIDs, rt, n)
- 		nodeID := strconv.FormatInt(paramtable.GetNodeID(), 10)
- 		metrics.ProxyRateLimitReqCount.WithLabelValues(nodeID, rt.String(), metrics.TotalLabel).Inc()
-```
-
-**File**: `internal/proxy/rate_limit_interceptor_test.go` (modified, +55/-0)
-```diff
-@@ -33,6 +33,7 @@ import (
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/internal/util/importutilv2"
- 	"github.com/milvus-io/milvus/pkg/v3/common"
- 	"github.com/milvus-io/milvus/pkg/v3/metrics"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
-@@ -351,6 +352,9 @@ func TestRateLimitInterceptor(t *testing.T) {
- 		testGetFailedResponse(&milvuspb.DeleteRequest{}, internalpb.RateType_DMLDelete, merr.ErrServiceQuotaExceeded, "delete")
- 		testGetFailedResponse(&milvuspb.UpsertRequest{}, internalpb.RateType_DMLInsert, merr.ErrServiceQuotaExceeded, "upsert")
- 		testGetFailedResponse(&milvuspb.ImportRequest{}, internalpb.RateType_DMLBulkLoad, merr.ErrServiceMemoryLimitExceeded, "import")
-+		importResponse, ok := GetFailedResponse(&internalpb.ImportRequest{}, merr.ErrServiceQuotaExceeded).(*internalpb.ImportResponse)
-+		require.True(t, ok)
-+		assert.ErrorIs(t, merr.Error(importResponse.GetStatus()), merr.ErrServiceQuotaExceeded)
- 		testGetFailedResponse(&milvuspb.SearchRequest{}, internalpb.RateType_DQLSearch, merr.ErrServiceDiskLimitExceeded, "search")
- 		testGetFailedResponse(&milvuspb.QueryRequest{}, internalpb.RateType_DQLQuery, merr.ErrServiceQuotaExceeded, "query")
- 		testGetFailedResponse(&milvuspb.CreateCollectionRequest{}, internalpb.RateType_DDLCollection, merr.ErrServiceRateLimit, "createCollection")
-@@ -490,6 +494,57 @@ func TestRateLimitInterceptor_RegexpPartitionQuota(t *testing.T) {
- 	assert.ErrorIs(t, merr.Error(result.GetStatus()), merr.ErrServiceQuotaExceeded)
- }
+     auto is_element_id = search_info.element_level();
+     AssertInfo(element_indices == nullptr || is_element_id,
+@@ -318,7 +319,7 @@ SearchGroupBy(milvus::OpContext* op_ctx,
+     const auto& field_ids = search_info.group_by_field_ids_;
  
-+func TestGetRequestInfo_ImportQuota(t *testing.T) {
-+	ctx := context.Background()
-+	cache := NewMockCache(t)
-+	cache.EXPECT().GetDatabaseInfo(ctx, "db1").Return(&databaseInfo{DBID: 100}, nil)
-+	cache.EXPECT().GetCollectionID(ctx, "db1", "collection").Return(int64(10), nil)
-+	cache.EXPECT().GetPartitionInfo(ctx, "db1", "collection", "partition").Return(&partitionInfo{PartitionID: 20}, nil)
-+
-+	skip := &commonpb.KeyValuePair{Key: importutilv2.SkipDQC, Value: "true"}
-+	backup := &commonpb.KeyValuePair{Key: importutilv2.BackupFlag, Value: "true"}
-+	l0 := &commonpb.KeyValuePair{Key: importutilv2.L0Import, Value: "true"}
-+	for _, tc := range []struct {
-+		name    string
-+		options []*commonpb.KeyValuePair
-+		exempt  bool
-+	}{
-+		{name: "normal import"},
-+		{name: "skip alone", options: []*commonpb.KeyValuePair{skip}},
-+		{name: "backup alone", options: []*commonpb.KeyValuePair{backup}},
-+		{name: "backup with skip", options: []*commonpb.KeyValuePair{backup, skip}, exempt: true},
-+		{name: "L0 with skip", options: []*commonpb.KeyValuePair{l0, skip}, exempt: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			for _, req := range []proto.Message{
-+				&milvuspb.ImportRequest{
-+					DbName: "db1", CollectionName: "collection", PartitionName: "partition",
-+					Files: []string{"one.parquet", "two.parquet"}, Options: tc.options,
-+				},
-+				&internalpb.ImportRequest{
-+					DbName: "db1", CollectionName: "collection", PartitionName: "partition",
-+					Files: []*internalpb.ImportFile{
-+						{Paths: []string{"one.parquet"}},
-+						{Paths: []string{"two.parquet"}},
-+					},
-+					Options: tc.options,
-+				},
-+			} {
-+				dbID, collections, rateType, tokens, err := GetRequestInfo(ctx, cache, req)
-+				require.NoError(t, err)
-+				assert.EqualValues(t, 100, dbID)
-+				assert.Equal(t, map[int64][]int64{10: {20}}, collections)
-+				assert.Equal(t, internalpb.RateType_DMLBulkLoad, rateType)
-+				if tc.exempt {
-+					assert.Zero(t, tokens)
-+				} else {
-+					assert.Equal(t, proto.Size(req), tokens)
-+				}
-+			}
-+		})
-+	}
-+}
-+
- func TestRateLimitInterceptor_ZeroTokenRequestsBypassLimiter(t *testing.T) {
- 	quotaConfig := &Params.QuotaConfig.QuotaAndLimitsEnabled
- 	originalValue := quotaConfig.GetValue()
+     int max_total_size =
+-        search_info.topk_ * search_info.group_size_ * iterators.size();
++        search_info.topk_ * search_info.KeptGroupSize() * iterators.size();
+     seg_offsets.reserve(max_total_size);
+     distances.reserve(max_total_size);
+     composite_group_by_values.reserve(max_total_size);
 ```
 
-**File**: `internal/proxy/util.go` (modified, +18/-3)
+**File**: `internal/core/src/exec/operator/search-groupby/SearchGroupByOperator.h` (modified, +8/-3)
 ```diff
-@@ -41,6 +41,7 @@ import (
- 	"github.com/milvus-io/milvus/internal/util/function/embedding"
- 	"github.com/milvus-io/milvus/internal/util/function/models"
- 	"github.com/milvus-io/milvus/internal/util/hookutil"
-+	"github.com/milvus-io/milvus/internal/util/importutilv2"
- 	"github.com/milvus-io/milvus/internal/util/indexparamcheck"
- 	"github.com/milvus-io/milvus/internal/util/segcore"
- 	typeutil2 "github.com/milvus-io/milvus/internal/util/typeutil"
-@@ -2336,9 +2337,19 @@ func GetRequestInfo(ctx context.Context, metaCache Cache, req proto.Message) (in
- 	case *milvuspb.DeleteRequest:
- 		dbID, collToPartIDs, err := getCollectionAndPartitionID(ctx, metaCache, req.(reqPartName))
- 		return dbID, collToPartIDs, internalpb.RateType_DMLDelete, proto.Size(r), err
--	case *milvuspb.ImportRequest:
--		dbID, collToPartIDs, err := getCollectionAndPartitionID(ctx, metaCache, req.(reqPartName))
--		return dbID, collToPartIDs, internalpb.RateType_DMLBulkLoad, proto.Size(r), err
-+	case *milvuspb.ImportRequest, *internalpb.ImportRequest:
-+		importReq := r.(interface {
-+			reqPartName
-+			GetOptions() []*commonpb.KeyValuePair
-+		})
-+		dbID, collToPartIDs, err := getCollectionAndPartitionID(ctx, metaCache, importReq)
-+		tokens := 0
-+		if !importutilv2.SkipDiskQuotaCheck(importReq.GetOptions()) {
-+			// Charge the protobuf request as received by each entry point.
-+			// This preserves the gRPC charge and avoids flattening REST file groups.
-+			tokens = proto.Size(r)
-+		}
-+		return dbID, collToPartIDs, internalpb.RateType_DMLBulkLoad, tokens, err
- 	case *milvuspb.SearchRequest:
- 		dbID, collToPartIDs, err := getCollectionAndPartitionIDs(ctx, metaCache, req.(reqPartNames))
- 		return dbID, collToPartIDs, internalpb.RateType_DQLSearch, int(searchRequestNq(r)), err
-@@ -2448,6 +2459,10 @@ func GetFailedResponse(req any, err error) any {
- 		return &milvuspb.ImportResponse{
- 			Status: merr.Status(err),
- 		}
-+	case *internalpb.ImportRequest:
-+		return &internalpb.ImportResponse{
-+			Status: merr.Status(err),
-+		}
- 	case *milvuspb.SearchRequest:
- 		return &milvuspb.SearchResults{
- 			Status: merr.Status(err),
+@@ -567,16 +567,21 @@ struct CompositeGroupByMap {
+     std::unordered_map<CompositeGroupKey, int, CompositeGroupKeyHash>
+         group_map_{};
+     int group_capacity_{0};
++    // Entities a strict search fills each group to.
+     int group_size_{0};
++    // Entities kept per group, at least group_size_.
++    int kept_group_size_{0};
+     int enough_group_count_{0};
+     bool strict_group_size_{false};
+ 
+  public:
+     CompositeGroupByMap(int group_capacity,
+                         int group_size,
+-                        bool strict_group_size = false)
++                        bool strict_group_size = false,
++                        int kept_group_size = 0)
+         : group_capacity_(group_capacity),
+           group_size_(group_size),
++          kept_group_size_(std::max(group_size, kept_group_size)),
+           strict_group_size_(strict_group_size) {
+         if (group_capacity > 0) {
+             group_map_.reserve(static_cast<size_t>(group_capacity));
+@@ -604,11 +609,11 @@ struct CompositeGroupByMap {
+                 return false;
+             }
+         }
+-        if (it->second >= group_size_) {
++        if (it->second >= kept_group_size_) {
+             return false;
+         }
+         it->second += 1;
+-        if (it->second >= group_size_) {
++        if (it->second == group_size_) {
+             enough_group_count_ += 1;
+         }
+         return true;
+```
+
+**File**: `internal/core/src/exec/operator/search-groupby/StrictGroupFilteredSearch.cpp` (modified, +10/-4)
+```diff
+@@ -38,16 +38,21 @@ struct GroupByMap {
+     std::unordered_map<GroupKey, int> group_map_{};
+     std::vector<GroupKey> group_order_{};
+     int group_capacity_{0};
++    // Entities a strict search fills each group to.
+     int group_size_{0};
++    // Entities kept per group, at least group_size_.
++    int kept_group_size_{0};
+     int enough_group_count_{0};
+     bool strict_group_size_{false};
+ 
+  public:
+     GroupByMap(int group_capacity,
+                int group_size,
+-               bool strict_group_size = false)
++               bool strict_group_size = false,
++               int kept_group_size = 0)
+         : group_capacity_(group_capacity),
+           group_size_(group_size),
++          kept_group_size_(std::max(group_size, kept_group_size)),
+           strict_group_size_(strict_group_size){};
+     bool
+     IsGroupResEnough() const {
+@@ -111,15 +116,15 @@ struct GroupByMap {
+             group_order_.emplace_back(group);
+         }
+ 
+-        if (it->second >= group_size_) {
++        if (it->second >= kept_group_size_) {
+             //we ignore following input no matter the distance as knowhere::iterator doesn't guarantee
+             //strictly increase/decreasing distance output
+             //but this should not be a very serious influence to overall recall rate
+             return false;
+         }
+ 
+         it->second += 1;
+-        if (it->second >= group_size_) {
++        if (it->second == group_size_) {
+             enough_group_count_ += 1;
+         }
+         return true;
+@@ -710,7 +715,8 @@ TrySingleFieldStrictGroup(
+         query::CanUseStrictGroupControls(info, iterators.size())};
+     prefix.push_back(0);
+     for (const auto& iterator : iterators) {
+-        GroupByMap<T> map(info.topk_, info.group_size_, true);
++        GroupByMap<T> map(
++            info.topk_, info.group_size_, true, info.KeptGroupSize());
+         GroupByResultCollector<T> collector;
+         if (!TryStrictGroupFiltered(
+                 iterator, getter, map, collector, &context)) {
+```
+
+**File**: `internal/core/src/query/PlanProto.cpp` (modified, +1/-0)
+```diff
+@@ -217,6 +217,7 @@ ProtoParser::ParseSearchInfo(const planpb::VectorANNS& anns_proto) {
+         search_info.group_size_ = query_info_proto.group_size() > 0
+                                       ? query_info_proto.group_size()
+                                       : 1;
++        search_info.max_group_size_ = query_info_proto.max_group_size();
+         search_info.strict_group_size_ = query_info_proto.strict_group_size();
+         // Always set json_path to distinguish between unset and empty string
+         // Empty string means accessing the entire JSON object
+```
+
+**File**: `internal/core/src/query/Utils.h` (modified, +1/-0)
+```diff
+@@ -154,6 +154,7 @@ StrictGroupSearchInfo(const SearchInfo& original, int64_t remaining_topk) {
+     info.topk_ = remaining_topk;
+     info.group_by_field_ids_.clear();
+     info.group_size_ = 1;
++    info.max_group_size_ = 0;
+     info.strict_group_size_ = false;
+     info.iterative_filter_execution = false;
+     info.iterator_v2_info_.reset();
 ```
 
 ---
 
-### Incident Patch 2: `abf63e92` (2026-11-28)
-**Commit Message**: fix: Make REST v2 Query and Search default limits configurable (#56152)
+### Incident Patch 2: `2d8e8155` (2026-11-28)
+**Commit Message**: fix: propagate legacy collection migration errors (#55728)
 
-Fixes #56151
+issue: #55585
+
+## Summary
+
+Propagate legacy collection migration failures instead of returning a
+successful collection with an unpersisted default database ID.
+
+## Root Cause
+
+When a legacy collection is read through the default database,
+`fixDefaultDBIDConsistency` calls `AlterCollectionDB` but ignores its
+error. It then changes the returned metadata to `DefaultDBID` even when
+the default key was not written.
 
 ## Changes
 
-- Pass omitted REST v2 Query and Search limits through to the shared
-backend by default. Search, HybridSearch, and the `advanced_search`
-alias use the same search default.
-- Add refreshable integer settings `proxy.http.queryDefaultLimit` and
-`proxy.http.searchDefaultLimit`. Both default to `-1` to leave the limit
-unset. A positive value supplies the default for requests that omit
-`limit`. Set either setting to `100` to restore the historical behavior
-for that operation.
-- Preserve explicit limits and the existing result-window checks. In a
-hybrid sub-search, an omitted topK follows the backend's rank limit and
-offset rule.
+- Return migration errors from `fixDefaultDBIDConsistency`.
+- Propagate the error through single-collection loads and collection
+decoding.
+- Update the in-memory DBID only after `AlterCollectionDB` succeeds.
+- Add regression coverage for single reads, collection lists, recovery
+scans, and failure-then-retry behavior.
 
 ## Compatibility
 
-With the new defaults, `ORDER BY` and ordinary unfiltered Query requests
-need a limit. Ordinary Search needs a topK and HybridSearch needs a rank
-limit. Clients can send an explicit `limit` or configure the
-corresponding server default.
+No public API, key format, or metadata schema changes.
 
-## Tests
+## Validation
 
-- Focused HTTPServer tests passed for default and configured limits,
-explicit values, the hybrid aliases, batching, and Query grouping and
-sorting. The generated YAML consistency test passed.
-- Updated t
+Passed:
 
-**File**: `configs/milvus.yaml` (modified, +2/-0)
+- `gofmt`
+- `git diff --check`
+- Relevant `GetCollectionByID`, `ListCollections`, and recovery tests
+with `-tags dynamic,test` and `-gcflags="all=-N -l"`
+- Fault-injected memory KV test verifying that a failed migration leaves
+the legacy key intact and a later retry completes the migration
+
+Lim
+
+**File**: `internal/metastore/kv/rootcoord/kv_catalog.go` (modified, +11/-4)
 ```diff
-@@ -586,6 +586,8 @@ proxy:
-     hstsIncludeSubDomains: false # Include subdomains in Strict-Transport-Security
-     enableHSTS: false # Whether to enable setting the Strict-Transport-Security header
-     enableWebUI: true # Whether to enable setting the WebUI middleware on the metrics port
-+    queryDefaultLimit: -1 # Default limit for REST v2 Query requests that omit limit. Use -1 to leave it unset, or set a positive integer such as 100.
-+    searchDefaultLimit: -1 # Default limit for REST v2 Search and HybridSearch requests that omit limit. Use -1 to leave it unset, or set a positive integer such as 100.
-   ip:  # TCP/IP address of proxy. If not specified, use the first unicastable address
-   port: 19530 # TCP port of proxy
-   internalPort: 19529
-```
-
-**File**: `internal/distributed/proxy/httpserver/handler_v2.go` (modified, +22/-13)
-```diff
-@@ -299,7 +299,7 @@ func (h *HandlersV2) RegisterRoutesToV2(router gin.IRouter) {
- 	// Query
- 	router.POST(EntityCategory+QueryAction, h.dqlAdmission(restfulSizeMiddleware(dqlTimeoutMiddleware(wrapperPost(func() any {
- 		return &QueryReqV2{
--			Limit:        100,
-+			Limit:        max(0, paramtable.Get().HTTPCfg.QueryDefaultLimit.GetAsInt32()),
- 			OutputFields: []string{DefaultOutputFields},
- 		}
- 	}, wrapperTraceLog(h.query))), true)))
-@@ -323,21 +323,15 @@ func (h *HandlersV2) RegisterRoutesToV2(router gin.IRouter) {
- 	}, wrapperTraceLog(h.upsert))), false))
- 	// Search
- 	router.POST(EntityCategory+SearchAction, h.dqlAdmission(restfulSizeMiddleware(dqlTimeoutMiddleware(wrapperPost(func() any {
--		return &SearchReqV2{
--			Limit: 100,
--		}
-+		return &SearchReqV2{}
- 	}, wrapperTraceLog(h.search))), true)))
- 	// advanced_search, backward compatible uri
- 	router.POST(EntityCategory+AdvancedSearchAction, h.dqlAdmission(restfulSizeMiddleware(dqlTimeoutMiddleware(wrapperPost(func() any {
--		return &HybridSearchReq{
--			Limit: 100,
--		}
-+		return &HybridSearchReq{}
- 	}, wrapperTraceLog(h.advancedSearch))), true)))
- 	// HybridSearch
- 	router.POST(EntityCategory+HybridSearchAction, h.dqlAdmission(restfulSizeMiddleware(dqlTimeoutMiddleware(wrapperPost(func() any {
--		return &HybridSearchReq{
--			Limit: 100,
--		}
-+		return &HybridSearchReq{}
- 	}, wrapperTraceLog(h.advancedSearch))), true)))
- 
- 	router.POST(PartitionCategory+ListAction, timeoutMiddleware(wrapperPost(func() any { return &CollectionNameReq{} }, wrapperTraceLog(h.listPartitions))))
-@@ -2187,6 +2181,20 @@ func appendGroupParams(params []*commonpb.KeyValuePair, groupByField string, gro
- 	return params, nil
- }
- 
-+func appendSearchLimit(params []*commonpb.KeyValuePair, key string, limit *int32, fallback int32) []*commonpb.KeyValuePair {
-+	// A flat topk in the search parameters has historically taken precedence.
-+	if _, exists := funcutil.TryGetAttrByKeyFromRepeatedKV(key, params); exists {
-+		return params
-+	}
-+	if limit == nil {
-+		if fallback <= 0 {
-+			return params
-+		}
-+		limit = &fallback
-+	}
-+	return append(params, &commonpb.KeyValuePair{Key: key, Value: strconv.FormatInt(int64(*limit), 10)})
-+}
-+
- func (h *HandlersV2) search(ctx context.Context, c *gin.Context, anyReq any, dbName string) (interface{}, error) {
- 	vectorEncoding, err := parseFloatVectorEncoding(c.Request.Header)
- 	if err != nil {
-@@ -2351,7 +2359,7 @@ func (h *HandlersV2) search(ctx context.Context, c *gin.Context, anyReq any, dbN
- 		})
- 		return nil, err
- 	}
--	searchParams = append(searchParams, &commonpb.KeyValuePair{Key: common.TopKKey, Value: strconv.FormatInt(int64(httpReq.Limit), 10)})
-+	searchParams = appendSearchLimit(searchParams, common.TopKKey, httpReq.Limit, paramtable.Get().HTTPCfg.SearchDefaultLimit.GetAsInt32())
- 	searchParams = append(searchParams, &commonpb.KeyValuePair{Key: proxy.OffsetKey, Value: strconv.FormatInt(int64(httpReq.Offset), 10)})
- 	searchParams, err = appendGroupParams(searchParams, httpReq.GroupByField, httpReq.GroupSize, httpReq.StrictGroupSize)
- 	if err != nil {
-@@ -2586,7 +2594,8 @@ func (h *HandlersV2) advancedSearch(ctx context.Context, c *gin.Context, anyReq
- 			})
+@@ -306,7 +306,9 @@ func (kc *Catalog) loadCollection(ctx context.Context, dbID int64, collectionID
+ 			}
  			return nil, err
  		}
--		searchParams = append(searchParams, &commonpb.KeyValuePair{Key: common.TopKKey, Value: strconv.FormatInt(int64(subReq.Limit), 10)})
-+		// The proxy derives an omitted sub-search topK from the rank limit and offset.
-+		searchParams = appendSearchLimit(searchParams, common.TopKKey, subReq.Limit, 0)
- 		searchParams = append(searchParams, &commonpb.KeyValuePair{Key: proxy.OffsetKey, Value: strconv.FormatInt(int64(subReq.Offset), 10)})
- 		searchParams = append(searchParams, &commonpb.KeyValuePair{Key: proxy.AnnsFieldKey, Value: subReq.AnnsField})
- 		placeholderGroup, err := generatePlaceholderGroup(ctx, searchArray[i].Raw, collSchema, subReq.AnnsField)
-@@ -2637,10 +2646,10 @@ func (h *HandlersV2) advancedSearch(ctx context.Context, c *gin.Context, anyReq
- 	req.RankParams = []*commonpb.KeyValuePair{
- 		{Key: proxy.RankTypeKey, Value: httpReq.Rerank.Strategy},
- 		{Key: proxy.ParamsKey, Value: string(bs)},
--		{Key: proxy.LimitKey, Value: strconv.FormatInt(int64(httpReq.Limit), 10)},
- 		{Key: proxy.OffsetKey, Value: strconv.FormatInt(int64(httpReq.Offset), 10)},
- 		{Key: ParamRoundDecimal, Value: "-1"},
+-		kc.fixDefaultDBIDConsistency(ctx, info, ts)
++		if err := kc.fixDefaultDBIDConsistency(ctx, info, ts); err != nil {
++			return nil, err
++		}
+ 		return info, nil
  	}
-+	req.RankParams = appendSearchLimit(req.RankParams, proxy.LimitKey, httpReq.Limit, paramtable.Get().HTTPCfg.SearchDefaultLimit.GetAsInt32())
- 	if len(httpReq.FunctionChains) > 0 {
- 		if req.FunctionChains, err = genFunctionChains(httpReq.FunctionChains); err != nil {
- 			HTTPAbortReturn(c, http.StatusOK, gin.H{HTTPReturnCode: merr.Code(merr.ErrParameterInvalid), HTTPReturnMessage: err.Error()})
-```
-
-**File**: `internal/distributed/proxy/httpserver/handler_v2_test.go` (modified, +174/-4)
-```diff
-@@ -5530,6 +5530,177 @@ func TestQueryOrderByFields(t *testing.T) {
- 	assert.Equal(t, []string{"word_count:desc,book_id:asc"}, orderByValues)
+ 	info, err := kc.loadCollectionFromDb(ctx, dbID, collectionID, ts)
+@@ -502,7 +504,9 @@ func (kc *Catalog) decodeCollection(ctx context.Context, value []byte, ts typeut
+ 	if err := proto.Unmarshal(value, collMeta); err != nil {
+ 		return nil, false, merr.WrapErrDataIntegrity(err, "unmarshal collection metadata")
+ 	}
+-	kc.fixDefaultDBIDConsistency(ctx, collMeta, ts)
++	if err := kc.fixDefaultDBIDConsistency(ctx, collMeta, ts); err != nil {
++		return nil, false, err
++	}
+ 	return model.UnmarshalCollectionModel(collMeta), childMetadataStoredSeparately(collMeta), nil
  }
  
-+func TestRESTV2QueryDefaultLimit(t *testing.T) {
-+	paramtable.Init()
-+	params := paramtable.Get()
-+	queryDefaultLimit := &params.HTTPCfg.QueryDefaultLimit
-+	quotaEnabled := &params.QuotaConfig.QuotaAndLimitsEnabled
-+	originalLimit, originalQuota := queryDefaultLimit.GetValue(), quotaEnabled.GetValue()
-+	t.Cleanup(func() {
-+		assert.NoError(t, params.Save(queryDefaultLimit.Key, originalLimit))
-+		assert.NoError(t, params.Save(quotaEnabled.Key, originalQuota))
-+	})
-+	require.NoError(t, params.Reset(queryDefaultLimit.Key))
-+	require.Equal(t, int32(-1), queryDefaultLimit.GetAsInt32())
-+	require.NoError(t, params.Save(quotaEnabled.Key, "false"))
+@@ -967,15 +971,18 @@ func (kc *Catalog) ListCollections(ctx context.Context, dbID int64, ts typeutil.
+ // all collections in default database should be marked with dbID 1.
+ // this method also update dbid in meta store when dbid is 0
+ // see also: https://github.com/milvus-io/milvus/issues/33608
+-func (kc *Catalog) fixDefaultDBIDConsistency(ctx context.Context, collMeta *pb.CollectionInfo, ts typeutil.Timestamp) {
++func (kc *Catalog) fixDefaultDBIDConsistency(ctx context.Context, collMeta *pb.CollectionInfo, ts typeutil.Timestamp) error {
+ 	if collMeta.DbId == util.NonDBID {
+ 		coll := model.UnmarshalCollectionModel(collMeta)
+ 		cloned := coll.Clone()
+ 		cloned.DBID = util.DefaultDBID
+-		kc.AlterCollectionDB(ctx, coll, cloned, ts)
++		if err := kc.AlterCollectionDB(ctx, coll, cloned, ts); err != nil {
++			return err
++		}
+ 
+ 		collMeta.DbId = util.DefaultDBID
+ 	}
++	return nil
+ }
+ 
+ func (kc *Catalog) listAliasesBefore210(ctx context.Context, ts typeutil.Timestamp) ([]*model.Alias, error) {
+```
+
+**File**: `internal/metastore/kv/rootcoord/kv_catalog_tombstone_test.go` (modified, +99/-0)
+```diff
+@@ -11,7 +11,9 @@ import (
+ 	"google.golang.org/protobuf/proto"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
++	memkv "github.com/milvus-io/milvus/internal/kv/mem"
+ 	"github.com/milvus-io/milvus/internal/kv/mocks"
++	"github.com/milvus-io/milvus/pkg/v3/kv/predicates"
+ 	pb "github.com/milvus-io/milvus/pkg/v3/proto/etcdpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/util"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+@@ -26,6 +28,103 @@ import (
+ 
+ func tombstone() string { return string(SuffixSnapshotTombstone) }
+ 
++type failOnceMigrationKV struct {
++	*memkv.MemoryKV
++	err    error
++	failed bool
++}
 +
-+	const omitted = `{"collectionName":"book","filter":"book_id > 0"}`
-+	const explicit = `{"collectionName":"book","filter":"book_id > 0","limit":10}`
++func (kv *failOnceMigrationKV) MultiSaveAndRemove(
++	ctx context.Context,
++	saves map[string]string,
++	removals []string,
++	preds ...predicates.Predicate,
++) error {
++	if !kv.failed {
++		kv.failed = true
++		return kv.err
++	}
++	return kv.MemoryKV.MultiSaveAndRemove(ctx, saves, removals, preds...)
++}
++
++func TestCatalog_GetCollectionByID_LegacyMigrationErrorIsReturnedAndRetryable(t *testing.T) {
++	ctx := context.Background()
++	collectionID := int64(42)
++	legacyKey := BuildCollectionKey(util.NonDBID, collectionID)
++	defaultKey := BuildCollectionKey(util.DefaultDBID, collectionID)
++	legacy := &pb.CollectionInfo{
++		ID:                         collectionID,
++		DbId:                       util.NonDBID,
++		PartitionIDs:               []int64{43},
++		PartitionNames:             []string{"_default"},
++		PartitionCreatedTimestamps: []uint64{1},
++		State:                      pb.CollectionState_CollectionCreated,
++		Schema: &schemapb.CollectionSchema{
++			Name:   "legacy-collection",
++			Fields: []*schemapb.FieldSchema{{FieldID: 1, Name: "field"}},
++		},
++	}
++	legacyValue, err := proto.Marshal(legacy)
++	require.NoError(t, err)
++
++	injected := merr.WrapErrIoFailedReason("injected migration failure")
++	store := &failOnceMigrationKV{
++		MemoryKV: memkv.NewMemoryKV(),
++		err:      injected,
++	}
++	require.NoError(t, store.Save(ctx, legacyKey, string(legacyValue)))
++
++	kc := NewCatalog(store)
++	got, err := kc.GetCollectionByID(ctx, util.DefaultDBID, 1, collectionID)
++	require.ErrorIs(t, err, injected)
++	assert.Nil(t, got)
++
++	_, err = store.Load(ctx, defaultKey)
++	assert.ErrorIs(t, err, merr.ErrIoKeyNotFound)
++	_, err = store.Load(ctx, legacyKey)
++	require.NoError(t, err)
++
++	got, err = kc.GetCollectionByID(ctx, util.DefaultDBID, 1, collectionID)
++	require.NoError(t, err)
++	require.NotNil(t, got)
++	assert.Equal(t, util.DefaultDBID, got.DBID)
++
++	_, err = store.Load(ctx, defaultKey)
++	require.NoError(t, err)
++	_, err = store.Load(ctx, legacyKey)
++	assert.ErrorIs(t, err, merr.ErrIoKeyNotFound)
++}
++
++func TestCatalog_ListCollections_LegacyMigrationErrorIsReturned(t *testing.T) {
++	ctx := context.Background()
++	collection := &pb.CollectionInfo{
++		ID:                         42,
++		DbId:                       util.NonDBID,
++		PartitionIDs:               []int64{43},
++		PartitionNames:             []string{"_default"},
++		PartitionCreatedTimestamps: []uint64{1},
++		State:                      pb.CollectionState_CollectionCreated,
++		Schema: &schemapb.CollectionSchema{
++			Name:   "legacy-collection",
++			Fields: []*schemapb.FieldSchema{{FieldID: 1, Name: "field"}},
++		},
++	}
++	value, err := proto.Marshal(collection)
++	require.NoError(t, err)
++	injected := merr.WrapErrIoFailedReason("injected migration failure")
++
++	kv := mocks.NewTxnKV(t)
++	kv.EXPECT().LoadWithPrefix(mock.Anything, getDatabasePrefix(util.NonDBID)).
++		Return([]string{BuildCollectionKey(util.NonDBID, collection.ID)}, []string{string(value)}, nil)
++	kv.EXPECT().MultiSaveAndRemove(mock.Anything, mock.Anything, mock.Anything).
++		Return(injected).Once()
++
++	kc := NewCatalog(kv)
++	got, err := kc.ListCollections(ctx, util.NonDBID, 1)
++	require.ErrorIs(t, err, injected)
++	assert.Nil(t, got)
++}
++
+ func TestCatalog_ListCollections_SkipsTombstone(t *testing.T) {
+ 	ctx := context.Background()
+ 	coll := &pb.CollectionInfo{
+```
+
+**File**: `internal/metastore/kv/rootcoord/recovery_loader_test.go` (modified, +37/-1)
+```diff
+@@ -55,14 +55,18 @@ func newRecoveryMetaKV(
+ 	t *testing.T,
+ 	records map[string][]byte,
+ 	recorder *recoveryWalkRecorder,
++	getPathRequired ...bool,
+ ) *mocks.MetaKv {
+ 	t.Helper()
+ 	const rootPath = "test-root"
+ 
+ 	metaKV := mocks.NewMetaKv(t)
+-	metaKV.On("GetPath", mock.Anything).Return(func(key string) string {
++	getPathCall := metaKV.On("GetPath", mock.Anything).Return(func(key string) string {
+ 		return rootPath + "/" + key
+ 	})
++	if len(getPathRequired) > 0 && !getPathRequired[0] {
++		getPathCall.Maybe()
++	}
+ 	metaKV.On(
+ 		"WalkWithPrefix",
+ 		mock.Anything,
+@@ -150,6 +154,38 @@ func TestCatalogListCollectionsForRecoverySkipsChildScansForEmbeddedMetadata(t *
+ 	assert.Zero(t, recorder.calls[FunctionMetaPrefix+"/"])
+ }
+ 
++func TestCatalogListCollectionsForRecoveryReturnsLegacyMigrationError(t *testing.T) {
++	collection := &pb.CollectionInfo{
++		ID:                         100,
++		DbId:                       util.NonDBID,
++		PartitionIDs:               []int64{10},
++		PartitionNames:             []string{"p100"},
++		PartitionCreatedTimestamps: []uint64{1},
++		Schema: &schemapb.CollectionSchema{
++			Name:   "c100",
++			Fields: []*schemapb.FieldSchema{{FieldID: 11, Name: "f100"}},
++		},
++		State: pb.CollectionState_CollectionCreated,
++	}
++	records := map[string][]byte{
++		CollectionMetaPrefix + "/100": marshalRecoveryProto(t, collection),
++	}
++	recorder := &recoveryWalkRecorder{calls: make(map[string]int)}
++	metaKV := newRecoveryMetaKV(t, records, recorder, false)
++	injected := merr.WrapErrIoFailedReason("injected migration failure")
++	metaKV.EXPECT().MultiSaveAndRemove(mock.Anything, mock.Anything, mock.Anything).
++		Return(injected).Once()
++	catalog := NewCatalog(metaKV).(*Catalog)
++
++	got, err := catalog.ListCollectionsForRecovery(
++		context.Background(),
++		[]int64{util.NonDBID, util.DefaultDBID},
++		0,
++	)
++	require.ErrorIs(t, err, injected)
++	assert.Nil(t, got)
++}
++
+ func TestCatalogListCollectionsForRecoveryRequiresPrefixWalker(t *testing.T) {
+ 	catalog := NewCatalog(mocks.NewTxnKV(t)).(*Catalog)
+ 
+```
+
+---
+
+### Incident Patch 3: `7fcace44` (2026-11-28)
+**Commit Message**: fix: Retry proxy snapshot requests after deadline expiry (#55642)
+
+A deadline on a ProxyWatcher snapshot Get currently aborts startup or
+panics during watch recovery even when the watcher context is still
+active. Retry both Go context deadlines and gRPC DeadlineExceeded errors
+in the owning snapshot loop, using its existing backoff and parent
+cancellation checks. Permanent permission and malformed session errors
+still terminate recovery.
+
+Regression tests exercise a real clientv3 client against a test gRPC
+server for initial and recovery deadlines, snapshot callbacks, watch
+revision continuity, subsequent events, backoff, and parent deadline
+termination.
+
+Fixes #55602
+
+Validation:
+
+- Confirmed the new timeout tests fail on the previous implementation
+and pass with the fix.
+- Full `internal/util/proxyutil` tests passed against an isolated etcd
+instance.
+- Timeout regression tests passed for 10 consecutive runs.
+- Etcd error classifier and watch authentication failure tests passed.
+- `make static-check` passed for core, pkg, client, go_client, and
+segcore error boundaries.
+
+Go tests used `-tags dynamic,test -gcflags="all=-N -l"`.
+
+Signed-off-by: bigsheeper <[REDACTED_EMAIL]>
+
+**File**: `internal/util/proxyutil/proxy_watcher.go` (modified, +6/-2)
+```diff
+@@ -22,8 +22,11 @@ import (
+ 	"sync"
+ 	"time"
+ 
++	"github.com/cockroachdb/errors"
+ 	"go.etcd.io/etcd/api/v3/mvccpb"
+ 	clientv3 "go.etcd.io/etcd/client/v3"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
+ 
+ 	"github.com/milvus-io/milvus/internal/json"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
+@@ -142,8 +145,9 @@ func (p *ProxyWatcher) listAndWatch(ctx context.Context) (clientv3.WatchChan, er
+ 		if ctx.Err() != nil {
+ 			return nil, ctx.Err()
+ 		}
+-		// Only transient etcd errors are retried; a request timeout aborts.
+-		if !etcd.IsRetriableWatchErr(err) {
++		// A snapshot request deadline does not end the watcher's lifetime.
++		// clientv3 may return a context error or a gRPC deadline status.
++		if !errors.Is(err, context.DeadlineExceeded) && status.Code(err) != codes.DeadlineExceeded && !etcd.IsRetriableWatchErr(err) {
+ 			return nil, err
+ 		}
+ 		mlog.Warn(ctx, "failed to list proxy sessions, retry", mlog.Err(err))
+```
+
+**File**: `internal/util/proxyutil/proxy_watcher_recovery_test.go` (modified, +122/-26)
+```diff
+@@ -377,38 +377,78 @@ func TestProxyWatcher_StopDuringInitialList(t *testing.T) {
+ 	require.NoError(t, ctx.Err())
+ }
+ 
+-func TestProxyWatcher_SnapshotTimeoutAborts(t *testing.T) {
++func TestProxyWatcher_SnapshotTimeoutRecovery(t *testing.T) {
+ 	paramtable.Init()
+ 	key := paramtable.Get().EtcdCfg.RequestTimeout.Key
+ 	old := paramtable.Get().EtcdCfg.RequestTimeout.GetValue()
+ 	require.NoError(t, paramtable.Get().Save(key, "100"))
+ 	t.Cleanup(func() { paramtable.Get().Save(key, old) })
+-	blockUntilTimeout := func(ctx context.Context, _ int32) (*etcdserverpb.RangeResponse, error) {
+-		<-ctx.Done()
+-		return nil, ctx.Err()
 +	for _, tc := range []struct {
-+		name         string
-+		defaultLimit string
-+		body         string
-+		wantLimits   []string
++		name        string
++		timeoutCall int32
++		grpcTimeout bool
 +	}{
-+		{name: "omitted by default", body: omitted},
-+		{name: "omitted with default 100", defaultLimit: "100", body: omitted, wantLimits: []string{"100"}},
-+		{name: "omitted with default 200", defaultLimit: "200", body: omitted, wantLimits: []string{"200"}},
-+		{name: "out-of-range default", defaultLimit: "4294967396", body: omitted},
-+		{name: "explicit by default", body: explicit, wantLimits: []string{"10"}},
-+		{name: "explicit with default 100", defaultLimit: "100", body: explicit, wantLimits: []string{"10"}},
-+		{name: "zero with default 100", defaultLimit: "100", body: `{"collectionName":"book","filter":"book_id > 0","limit":0}`},
-+		{name: "count with default 100", defaultLimit: "100", body: `{"collectionName":"book","outputFields":["count(*)"]}`},
++		{name: "initial", timeoutCall: 1},
++		{name: "recovery", timeoutCall: 2},
++		{name: "initial_grpc_deadline", timeoutCall: 1, grpcTimeout: true},
++		{name: "recovery_grpc_deadline", timeoutCall: 2, grpcTimeout: true},
 +	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			if tc.defaultLimit != "" {
-+				require.NoError(t, params.Save(queryDefaultLimit.Key, tc.defaultLimit))
-+				t.Cleanup(func() { assert.NoError(t, params.Reset(queryDefaultLimit.Key)) })
-+			}
-+			mp := mocks.NewMockProxy(t)
-+			mp.EXPECT().DescribeCollection(mock.Anything, mock.Anything).Return(&milvuspb.DescribeCollectionResponse{
-+				CollectionName: DefaultCollectionName,
-+				Schema:         generateCollectionSchema(schemapb.DataType_Int64, false, true),
-+				Status:         &StatusSuccess,
-+			}, nil).Once()
-+			var limits []string
-+			mp.EXPECT().Query(mock.Anything, mock.Anything).RunAndReturn(func(_ context.Context, req *milvuspb.QueryRequest) (*milvuspb.QueryResults, error) {
-+				for _, param := range req.GetQueryParams() {
-+					if param.GetKey() == proxy.LimitKey {
-+						limits = append(limits, param.GetValue())
++			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
++			t.Cleanup(cancel)
++			requestDeadline := make(chan time.Time, 1)
++			retryStarted := make(chan time.Time, 1)
++			cli, service := newProxyRecoveryClient(t, func(ctx context.Context, call int32) (*etcdserverpb.RangeResponse, error) {
++				if call == tc.timeoutCall {
++					if tc.grpcTimeout {
++						// A server deadline can arrive before the local request
++						// context expires, leaving a raw gRPC status in clientv3.
++						requestDeadline <- time.Now()
++						return nil, status.Error(codes.DeadlineExceeded, "snapshot request timed out")
 +					}
++					deadline, _ := ctx.Deadline()
++					requestDeadline <- deadline
++					<-ctx.Done()
++					return nil, ctx.Err()
 +				}
-+				return &milvuspb.QueryResults{Status: commonSuccessStatus}, nil
-+			}).Once()
-+			validateTestCases(t, initHTTPServerV2(mp, false), []requestBodyTestCase{{
-+				path:        QueryAction,
-+				requestBody: []byte(tc.body),
-+			}}, false)
-+			assert.Equal(t, tc.wantLimits, limits)
-+		})
-+	}
-+}
-+
-+func TestRESTV2SearchDefaultLimit(t *testing.T) {
-+	paramtable.Init()
-+	params := paramtable.Get()
-+	searchDefaultLimit := &params.HTTPCfg.SearchDefaultLimit
-+	quotaEnabled := &params.QuotaConfig.QuotaAndLimitsEnabled
-+	originalLimit, originalQuota := searchDefaultLimit.GetValue(), quotaEnabled.GetValue()
-+	t.Cleanup(func() {
-+		assert.NoError(t, params.Save(searchDefaultLimit.Key, originalLimit))
-+		assert.NoError(t, params.Save(quotaEnabled.Key, originalQuota))
-+	})
-+	require.NoError(t, params.Reset(searchDefaultLimit.Key))
-+	require.Equal(t, -1, searchDefaultLimit.GetAsInt())
-+	require.NoError(t, params.Save(quotaEnabled.Key, "false"))
-+
-+	checkLimit := func(t *testing.T, pairs []*commonpb.KeyValuePair, key, want string) {
-+		t.Helper()
-+		var values []string
-+		for _, pair := range pairs {
-+			if pair.GetKey() == key {
-+				values = append(values, pair.GetValue())
++				if call == tc.timeoutCall+1 {
++					retryStarted <- time.Now()
++				}
++				return proxySnapshot(), nil
++			})
++			var snapshots [][]int64
++			var added []int64
++			p := NewProxyWatcher(cli, func(sessions []*sessionutil.Session) {
++				var ids []int64
++				for _, session := range sessions {
++					ids = append(ids, session.ServerID)
++				}
++				snapshots = append(snapshots, ids)
++			})
++			p.AddSessionFunc(func(session *sessionutil.Session) {
++				added = append(added, session.ServerID)
++				cancel()
++			})
++			t.Cleanup(p.Stop)
++			events, err := p.listAndWatch(ctx)
++			require.NoError(t, err)
++			// Run the loop on this goroutine so a regression reports a test
++			// failure instead of terminating the entire test process.
++			require.NotPanics(t, func() { p.startWatchEtcd(ctx, events) })
++			require.Equal(t, [][]int64{{200}, {200}}, snapshots)
++			require.Equal(t, []int64{201}, added, "watch must deliver events after recovering")
++			require.EqualValues(t, 3, service.rangeCalls.Load())
++			// Allow for transport overhead in the server's propagated deadline.
++			require.GreaterOrEqual(t, (<-retryStarted).Sub(<-requestDeadline), 150*time.Millisecond,
++				"a request timeout must use the recovery backoff")
++			require.Len(t, service.watchRequests, 2)
++			for range 2 {
++				req := <-service.watchRequests
++				require.EqualValues(t, 21, req.StartRevision, "watch must resume after the snapshot revision")
++				require.True(t, req.PrevKv)
 +			}
-+		}
-+		if want == "" {
-+			assert.Empty(t, values, key)
-+			return
-+		}
-+		assert.Equal(t, []string{want}, values, key)
-+	}
-+	for _, tc := range []struct {
-+		name         string
-+		defaultLimit string
-+		limit        any
-+		subLimit     any
-+		flatTopK     int
-+		wantSearch   string
-+		wantRank     string
-+		wantSub      string
-+	}{
-+		{name: "omitted"},
-+		{name: "omitted with default 100", defaultLimit: "100", wantSearch: "100", wantRank: "100"},
-+		{name: "explicit with default 100", defaultLimit: "100", limit: 10, subLimit: 20, wantSearch: "10", wantRank: "10", wantSub: "20"},
-+		{name: "explicit zero", defaultLimit: "100", limit: 0, subLimit: 0, wantSearch: "0", wantRank: "0", wantSub: "0"},
-+		{name: "explicit negative", defaultLimit: "100", limit: -1, subLimit: -1, wantSearch: "-1", wantRank: "-1", wantSub: "-1"},
-+		{name: "flat topk with default 100", defaultLimit: "100", flatTopK: 7, wantSearch: "7", wantRank: "100", wantSub: "7"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			if tc.defaultLimit != "" {
-+				require.NoError(t, params.Sav
-```
-
-**File**: `internal/distributed/proxy/httpserver/request_v2.go` (modified, +3/-3)
-```diff
-@@ -626,7 +626,7 @@ type SearchReqV2 struct {
- 	GroupByField      string                     `json:"groupingField"`
- 	GroupSize         *int32                     `json:"groupSize"`
- 	StrictGroupSize   *bool                      `json:"strictGroupSize"`
--	Limit             int32                      `json:"limit"`
-+	Limit             *int32                     `json:"limit"`
- 	Offset            int32                      `json:"offset"`
- 	OutputFields      []string                   `json:"outputFields"`
- 	SearchParams      map[string]interface{}     `json:"searchParams"`
-@@ -686,7 +686,7 @@ type SubSearchReq struct {
- 	Filter            string                     `json:"filter"`
- 	GroupByField      string                     `json:"groupingField"`
- 	MetricType        string                     `json:"metricType"`
--	Limit             int32                      `json:"limit"`
-+	Limit             *int32                     `json:"limit"`
- 	Offset            int32                      `json:"offset"`
- 	SearchParams      map[string]interface{}     `json:"params"`
- 	ExprParams        map[string]json.RawMessage `json:"exprParams"`
-@@ -700,7 +700,7 @@ type HybridSearchReq struct {
- 	PartitionNames    []string              `json:"partitionNames"`
- 	Search            []SubSearchReq        `json:"search"`
- 	Rerank            Rand                  `json:"rerank"`
--	Limit             int32                 `json:"limit"`
-+	Limit             *int32                `json:"limit"`
- 	Offset            int32                 `json:"offset"`
- 	GroupByField      string                `json:"groupingField"`
- 	GroupSize         *int32                `json:"groupSize"`
-```
-
-**File**: `pkg/util/paramtable/http_param.go` (modified, +35/-0)
-```diff
-@@ -16,6 +16,10 @@
- 
- package paramtable
- 
-+import "strconv"
-+
-+const unsetRESTDefaultLimit = "-1"
-+
- type httpConfig struct {
- 	Enabled               ParamItem `refreshable:"false"`
- 	EnableV1              ParamItem `refreshable:"false"`
-@@ -38,6 +42,9 @@ type httpConfig struct {
- 	HSTSIncludeSubDomains ParamItem `refreshable:"false"`
- 	EnableHSTS            ParamItem `refreshable:"false"`
- 	EnableWebUI           ParamItem `refreshable:"false"`
-+
-+	QueryDefaultLimit  ParamItem `refreshable:"true"`
-+	SearchDefaultLimit ParamItem `refreshable:"true"`
- }
- 
- func (p *httpConfig) init(base *BaseTable) {
-@@ -259,4 +266,32 @@ cost. Disabling restores the old always-decode behavior.`,
- 		Export:       true,
++		})
  	}
- 	p.EnableWebUI.Init(base.mgr)
-+
-+	p.QueryDefaultLimit = ParamItem{
-+		Key:          "proxy.http.queryDefaultLimit",
-+		DefaultValue: unsetRESTDefaultLimit,
-+		Version:      "3.0.1",
-+		Doc:          "Default limit for REST v2 Query requests that omit limit. Use -1 to leave it unset, or set a positive integer such as 100.",
-+		Formatter:    formatRESTDefaultLimit,
-+		Export:       true,
-+	}
-+	p.QueryDefaultLimit.Init(base.mgr)
-+
-+	p.SearchDefaultLimit = ParamItem{
-+		Key:          "proxy.http.searchDefaultLimit",
-+		DefaultValue: unsetRESTDefaultLimit,
-+		Version:      "3.0.1",
-+		Doc:          "Default limit for REST v2 Search and HybridSearch requests that omit limit. Use -1 to leave it unset, or set a positive integer such as 100.",
-+		Formatter:    formatRESTDefaultLimit,
-+		Export:       true,
-+	}
-+	p.SearchDefaultLimit.Init(base.mgr)
-+}
-+
-+func formatRESTDefaultLimit(value string) string {
-+	limit, err := strconv.ParseInt(value, 10, 32)
-+	if err != nil || (limit <= 0 && limit != -1) {
-+		return unsetRESTDefaultLimit
-+	}
-+	return value
+-
+-	t.Run("initial", func(t *testing.T) {
+-		cli, service := newProxyRecoveryClient(t, blockUntilTimeout)
+-		p := NewProxyWatcher(cli)
+-		t.Cleanup(p.Stop)
+-		err := p.WatchProxy(context.Background())
+-		// Depending on which deadline fires first, clientv3 returns the local
+-		// context error or the server's gRPC DeadlineExceeded status.
+-		if status.Code(err) != codes.DeadlineExceeded {
+-			require.ErrorIs(t, err, context.DeadlineExceeded)
+-		}
+-		require.EqualValues(t, 1, service.rangeCalls.Load(), "a snapshot timeout must not be retried")
+-	})
+-	t.Run("recovery", func(t *testing.T) {
+-		cli, service := newProxyRecoveryClient(t, blockUntilTimeout)
+-		p := NewProxyWatcher(cli)
+-		t.Cleanup(p.Stop)
+-		events := make(chan clientv3.WatchResponse, 1)
+-		events <- clientv3.WatchResponse{CompactRevision: 1}
+-		require.Panics(t, func() { p.startWatchEtcd(context.Background(), events) })
+-		require.EqualValues(t, 1, service.rangeCalls.Load(), "a snapshot timeout must not be retried")
+-	})
  }
-```
-
-**File**: `tests/restful_client_v2/testcases/test_query_aggregation.py` (modified, +12/-11)
-```diff
-@@ -313,19 +313,20 @@ def test_query_global_count_star_keeps_legacy_limit_behavior(self):
-         assert rows == [{"count(*)": NB}]
  
-     @pytest.mark.tags(CaseLabel.L1)
--    def test_query_global_mixed_count_aggregates_keep_legacy_limit_behavior(self):
-+    def test_query_global_mixed_count_aggregates_without_limit(self):
-         """
--        target: verify mixed global count aggregates retain the legacy REST default-limit behavior
--        method: query count(*) and sum(score) without groupByFields or an explicit limit
--        expected: Proxy rejects the REST default limit because global count(*) cannot use pagination
-+        target: verify mixed global count aggregates work without pagination
-+        method: query count(*) and sum(score) without a limit, then retry with an explicit limit
-+        expected: the first request returns exact aggregates and the second rejects pagination
-         """
--        rsp = self.vector_client.vector_query(
--            {
--                "collectionName": self.collection_name,
--                "filter": "id >= 0",
--                "outputFields": ["count(*)", "sum(score)"],
--            }
--        )
-+        payload = {
-+            "collectionName": self.collection_name,
-+            "filter": "id >= 0",
-+            "outputFields": ["count(*)", "sum(score)"],
-+        }
-+        assert self._query(payload) == _expected_grouped_rows([])
-+
-+        rsp = self.vector_client.vector_query({**payload, "limit": 100})
-         assert rsp["code"] == 1100, rsp
-         assert "count entities with pagination is not allowed" in rsp["message"], rsp
+ func TestProxyWatcher_RetryInitialSnapshot(t *testing.T) {
+@@ -442,6 +482,62 @@ func TestProxyWatcher_RetryInitialSnapshot(t *testing.T) {
+ 	require.NoError(t, ctx.Err())
+ }
  
-```
-
-**File**: `tests/restful_client_v2/testcases/test_query_order_by.py` (modified, +29/-12)
-```diff
-@@ -268,25 +268,42 @@ def test_query_order_by_with_filter(self):
-         self._assert_expected_ids(rows, expected)
- 
-     @pytest.mark.tags(CaseLabel.L0)
--    def test_query_order_by_default_limit(self):
-+    def test_query_order_by_requires_explicit_limit(self):
-         """
--        target: verify REST query applies the default limit when orderByFields omits limit
--        method: send orderByFields and omit limit
--        expected: request succeeds with 100 ordered rows
-+        target: verify ORDER BY requires an explicit limit under the default REST settings
-+        method: send orderByFields without a limit, then retry with an explicit limit of 100
-+        expected: the first request is rejected and the second returns 100 ordered rows
-         """
--        rows = self._query(
--            {
--                "collectionName": self.collection_name,
--                "filter": "id >= 0",
--                "outputFields": ["id", "score"],
--                "orderByFields": ["score:desc"],
--            }
--        )
-+        payload = {
-+            "collectionName": self.collection_name,
-+            "filter": "id >= 0",
-+            "outputFields": ["id", "score"],
-+            "orderByFields": ["score:desc"],
-+        }
-+        rsp = self.vector_client.vector_query(payload)
-+        assert rsp["code"] == 1100, rsp
-+        assert "ORDER BY requires explicit limit" in rsp["message"], rsp
++func TestProxyWatcher_SnapshotTimeoutParentDeadline(t *testing.T) {
++	paramtable.Init()
++	key := paramtable.Get().EtcdCfg.RequestTimeout.Key
++	old := paramtable.Get().EtcdCfg.RequestTimeout.GetValue()
++	require.NoError(t, paramtable.Get().Save(key, "100"))
++	t.Cleanup(func() { paramtable.Get().Save(key, old) })
 +
-+        rows = self._query({**payload, "limit": 100})
-         assert len(rows) == 100
-         self._assert_ordered(rows, "score", descending=True)
-         expected = _expected_rows(["score:desc"], limit=100)
-         self._assert_expected_ids(rows, expected)
- 
-+    @pytest.mark.tags(CaseLabel.L0)
-+    def test_query_without_filter_requires_explicit_limit(self):
-+        """
-+        target: verify an empty filter requires an explicit limit under the default REST settings
-+        method: query without a filter or limit, then retry with a limit
-+        expected: the first request is rejected and the second returns 10 rows
-+        """
-+        payload = {"collectionName": self.collection_name, "outputFields": ["id"]}
-+        rsp = self.vector_client.vector_query(payload)
-+        assert rsp["code"] == 1100, rsp
-+        assert "empty expression should be used with limit" in rsp["message"], rsp
-+
-+        assert len(self._query({**payload, "limit": 10})) == 10
-+
-     @pytest.mark.tags(CaseLabel.L1)
-     def test_query_order_by_with_offset(self):
-         """
-```
-
-**File**: `tests/restful_client_v2/testcases/test_search_order_by.py` (modified, +28/-0)
-```diff
-@@ -119,6 +119,34 @@ def _assert_id_distance_association(rows):
-             assert row["id"] in EXPECTED_DISTANCE_BY_ID
-             assert row["distance"] == pytest.approx(EXPECTED_DISTANCE_BY_ID[row["id"]])
- 
-+    @pytest.mark.tags(CaseLabel.L0)
-+    @pytest.mark.parametrize(
-+        "method,error_code,error_message",
-+        [
-+            ("vector_search", 1101, "topk is required"),
-+            ("vector_hybrid_search", 1100, "limit not found in rank_params"),
-+            ("vector_advanced_search", 1100, "limit not found in rank_params"),
-+        ],
-+        ids=["search", "hybrid-search", "advanced-search"],
-+    )
-+    def test_search_requires_explicit_limit(self, method, error_code, error_message):
-+        payload = {"collectionName": self.collection_name, "consistencyLevel": "Strong"}
-+        search_request = {"data": [[1.0, 0.0]], "annsField": "vector"}
-+        if method == "vector_search":
-+            payload.update(search_request)
-+        else:
-+            payload["search"] = [{**search_request, "limit": len(ROWS)}]
-+            payload["rerank"] = {"strategy": "rrf", "params": {"k": 60}}
-+
-+        search = getattr(self.vector_client, method)
-+        rsp = search(payload)
-+        assert rsp["code"] == error_code, rsp
-+        assert error_message in rsp["message"], rsp
-+
-+        rsp = search({**payload, "limit": 2})
-+        assert rsp["code"] == 0, rsp
-+        assert len(rsp["data"]) == 2
-+
-     @pytest.mark.tags(CaseLabel.L0)
-     @pytest.mark.parametrize(
-         "order_by,field_name,expected_values,expected_ids",
++	for _, recovery := range []bool{false, true} {
++		name := "initial"
++		if recovery {
++			name = "recovery"
++		}
++		t.Run(name, func(t *testing.T) {
++			ctx, cancel := context.WithTimeout(context.Background(), 800*time.Millisecond)
++			t.Cleanup(cancel)
++			cli, service := newPro
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #56152** (2026-11-28): fix: Make REST v2 Query and Search default limits configurable (@xiaofan-luan)
+- **PR #56149** (2026-11-28): fix: keep more entities per group in hybrid group_by sub-searches (@xiaofan-luan)
 - **PR #56145** (2026-11-27): test: Check external index state before refresh (@yanliang567)
+- **PR #56137** (2026-11-28): fix: flush pending WALSummary records on FlushAll (@chyezh)
 - **PR #56130** (2026-11-27): enhance: [3.0] Propagate caller context in console metadata handlers (@weiliu1031)
 - **PR #56128** (2026-11-27): enhance: Propagate caller context in console metadata handlers (@weiliu1031)
-- **PR #56124** (2026-11-27): test: Fix Parquet array validation and snapshot backfill waits (@yanliang567)
-- **PR #56123** (2026-11-27): test: [cp3.0] Fix Parquet array validation and snapshot backfill waits (@yanliang567)
 
 ---
 
@@ -2626,60 +2320,25 @@ sorting. The generated YAML consistency test passed.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Align REST v2 quota checks and hook order with gRPC
+## X. keep more entities per group in hybrid group_by sub-searches
 
 **RULE**:
-When implementing operations in `internal/distributed/proxy/httpserver/auth_report_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `configs/milvus.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1583dc4`: Align REST v2 quota checks and hook order with gRPC. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00d81a56`: keep more entities per group in hybrid group_by sub-searches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/distributed/proxy/httpserver/auth_report_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `configs/milvus.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-	"github.com/milvus-io/milvus/internal/types"
-
-type restQuotaTestHook struct {
-	hookutil.DefaultHook
-	mockResponse any
-	before       func(context.Context, any) (context.Context, error)
-	after        func(any, error) error
-}
-
-func (h restQuotaTestHook) Mock(context.Context, any, string) (bool, any, error) {
-	return h.mockResponse != nil, h.mockResponse, nil
-}
-
-func (h restQuotaTestHook) Before(ctx context.Context, req any, _ string) (context.Context, error) {
-	if h.before != nil {
-		return h.before(ctx, req)
-	}
-	return ctx, nil
-}
-
-func (h restQuotaTestHook) After(_ context.Context, result any, err error, _ string) error {
-	return h.after(result, err)
-}
-
-func setRESTQuotaTestHook(t *testing.T, testHook hook.Hook) {
-	t.Helper()
-	original := hookutil.GetHook()
-	hookutil.SetTestHook(testHook)
-	t.Cleanup(func() { hookutil.SetTestHook(original) })
-}
-
-func TestRESTProxyHookCanStopBeforeQuota(t *testing.T) {
-	paramtable.Init()
-	mockResponse := &milvuspb.SearchResults{Status: merr.Success()}
-	for _, tc := range []struct {
-		name     string
-		mock     any
-		before   func(context.Context, any) (context.Context, error)
-		wantCode codes.Cod
+  # In a hybrid search with group_by, each sub-search keeps up to group_size * hybridSearchGroupSizeFactor entities per group.
+  # The final result still returns group_size entities per group, and strict_group_size still fills each group to group_size.
+  # Keeping more entities per group lets the reranker see the score of an entity on every route, instead of losing it
+  # because the route kept a different entity of the same group. Values less than 1 are treated as 1.
+  hybridSearchGroupSizeFactor: 3
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2689,7 +2348,7 @@ func TestRESTProxyHookCanStopBeforeQuota(t *testing.T) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1583dc4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00d81a56` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
