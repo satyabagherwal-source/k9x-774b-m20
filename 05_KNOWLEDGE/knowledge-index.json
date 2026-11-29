@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T02:12:19.659Z",
+  "last_updated": "2026-11-29T02:24:02.909Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27396,
+  "total_items": 27398,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112245,10 +112245,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "977dd16f",
-      "content_hash": "19437f3bd1c7149f69f04ea39d597e45ccd6e3a09386a7f612dd0dd456b4e337",
+      "source_version": "42e60aa7",
+      "content_hash": "a95956b30c79933af6e48d46ba2b1268affb6043af566022fcc15cc2e6229f29",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:59:14.773Z"
+      "persisted_at": "2026-11-29T02:23:57.157Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112257,10 +112257,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "977dd16f",
-      "content_hash": "835b06b4d3d3ad7dd2ad95c8aaa6d887aa9dad3e60b4ac19e7da84b1cdf0446b",
+      "source_version": "42e60aa7",
+      "content_hash": "ff8f35de6e0c06d85aeeb08257f256099cf8b8fc87e8306c94feb5a823e9983d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:59:15.001Z"
+      "persisted_at": "2026-11-29T02:23:57.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -112282,9 +112282,9 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "9eb8e4adebc5cbd78d50330c9c6fdc9148d05dd3e87ac91007af0c41fa8cd6e5",
+      "content_hash": "233f8a3fd8658cdd1da28e5b16377a3019b57c0316360ff668af5653617795c8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:59:22.883Z"
+      "persisted_at": "2026-11-29T02:24:01.630Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning",
@@ -112294,9 +112294,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb-dragonfly-learnings",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "c37c359629735b9196ac1d95b2f3e69c715cddd09a28cbefd227d3f0e0017574",
+      "content_hash": "df771e1da4ddba42c9efb93c8f371b5242c94717ef9c679dd7bf1ec155569923",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:59:23.113Z"
+      "persisted_at": "2026-11-29T02:24:01.853Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "55a7bbade27b7e8e67f91660da9784a0ac032bddcea5374cbd2bef74a87c34bf",
+      "content_hash": "35a9d86e561a759d80f87b4a334482f8533defb3dd50a91c0aa0847acae07cb6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:12:19.439Z"
+      "persisted_at": "2026-11-29T02:24:02.677Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "336575f0def9aad24e62f968108b2c38783948000d068c8a4fab28fb90d8762a",
+      "content_hash": "793e81fe643c2410386d13ac837d7e65ce6f8f37028b1ce636ef6d8331e25509",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T02:12:19.659Z"
+      "persisted_at": "2026-11-29T02:24:02.909Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -242269,8 +242269,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "977dd16f",
-      "content_hash": "2231db6c4d3195db098f482eb0fbea7107e0831bcbd728d4d9521b886c61f9be",
+      "source_version": "42e60aa7",
+      "content_hash": "1750be1c432a001eb3eeecf143f36309026e7f99a6c11aaa81cfdb064642b714",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -242328,6 +242328,11 @@
           "number": 11022,
           "title": "evaluate and destroy FILTER/APPLY expressions without recursion",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11190,
+          "title": "reject push, blocking and DFLY commands over the HTTP API",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242335,7 +242340,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T02:59:13.917Z",
+      "verified_at": "2026-11-29T02:23:56.409Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257516,7 +257521,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiconStudio/Minimax-H3-VBVR",
       "source_version": "hf-liconstudio-minimax-h3-vbvr",
-      "content_hash": "6778b9204e06f8236a2ab446c677daced1536336df664194538090d2df9e54b2",
+      "content_hash": "d815340867bd6eba2d49291a0aa0044f3d3999f1e3d3dcafd0d18c1d85d58d00",
       "dossier_path": "07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md",
       "promoted_rules": [],
@@ -257525,7 +257530,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T12:39:06.510Z",
+      "verified_at": "2026-11-29T02:23:43.121Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257542,9 +257547,9 @@
       "title": "Research & Knowledge Intelligence: LiconStudio/Minimax-H3-VBVR Core Invariants",
       "repository": "LiconStudio/Minimax-H3-VBVR",
       "source_version": "hf-liconstudio-minimax-h3-vbvr",
-      "content_hash": "e94cf2e68855a45dc5443ba4e016110c1dc0ebd50b348df5afcff936ffe8bfea",
+      "content_hash": "15f565f3191defc280208b1e6699ba592cfcf4fabf7199b2005770d5b2faffad",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T12:39:07.164Z"
+      "persisted_at": "2026-11-29T02:23:43.667Z"
     },
     "learn-github-alexpasmantier-television": {
       "learning_id": "learn-github-alexpasmantier-television",
@@ -257699,9 +257704,9 @@
       "title": "Research & Knowledge Intelligence: hf-liconstudio-minimax-h3-vbvr-learnings Core Invariants",
       "repository": "hf-liconstudio-minimax-h3-vbvr-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0a5352d5914a8096203c9e54d829384d8e04a51c98dc8a2e1db97057ea5fbc9",
+      "content_hash": "e00048574dff00c9ef204bb896d0081975995b58327221aee08d39a2f58e5ec3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T12:39:28.444Z"
+      "persisted_at": "2026-11-29T02:24:00.546Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants",
@@ -362591,13 +362596,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ER9X-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TTVZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "05e8626ba258ad1f7b8e6483966a7c27c3a82e6bc76e837cb4fb5246f17cf9c6",
+      "content_hash": "02f375f169def8c0d87643c16eb8e84965a3d782e165a4888d7c36adf95c61c2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:12:19.224Z"
+      "persisted_at": "2026-11-29T02:24:02.450Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -376874,6 +376879,32 @@
       "content_hash": "3ba8cc79e42845066779f51acbccdbd3caeb0e124ba520320c8763729b27f518",
       "domain_letter": "F",
       "persisted_at": "2026-11-29T02:12:17.936Z"
+    },
+    "rule-11190": {
+      "learning_id": "rule-11190",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11190,
+      "title": "reject push, blocking and DFLY commands over the HTTP API",
+      "source_url": "https://github.com/dragonflydb/dragonfly",
+      "source_version": "42e60aa7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T02:23:56.409Z"
+    },
+    "candidate_directive-reject-push-blocking-and-dfly-commands-over-the-http-api": {
+      "item_id": "candidate_directive-reject-push-blocking-and-dfly-commands-over-the-http-api",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TT2M-reject-push-blocking-and-dfly-commands-over-the-http-api.md",
+      "title": "reject push, blocking and DFLY commands over the HTTP API",
+      "repository": "dragonflydb-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0d222a2ee1bd966b19af3d09000e06c60d583dd2c41fabfca5430bc0a436344a",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T02:24:01.393Z"
     }
   },
   "ai-builder-brain": {

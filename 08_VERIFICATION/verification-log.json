@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-XGIB",
-    "timestamp": "2026-11-27T05:11:28.979Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "9b917fc1e614d45d9d599ddb2a8f5c889c5784d1eb5c60c81bf247195e452be5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-A7GP",
-    "timestamp": "2026-11-27T05:21:23.785Z",
-    "repository": "Qwen/Qwen-Image-2.1-Turbo",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-    "contentHash": "161853850f54938c410bac72d99b8a9d5a144eda5af70ef086c1841a1558d374",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-A8J3",
     "timestamp": "2026-11-27T05:21:25.167Z",
     "repository": "domcyrus/rustnet",
@@ -7490,6 +7460,36 @@
     "repository": "kucherenko/jscpd",
     "learningId": "learn-github-kucherenko-jscpd",
     "contentHash": "649214bf32c1f5912c711fb56ef3de10983eead6c9575335241f30f8af071fec",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-TF7B",
+    "timestamp": "2026-11-29T02:23:43.415Z",
+    "repository": "LiconStudio/Minimax-H3-VBVR",
+    "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr",
+    "contentHash": "d815340867bd6eba2d49291a0aa0044f3d3999f1e3d3dcafd0d18c1d85d58d00",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-TPFL",
+    "timestamp": "2026-11-29T02:23:56.673Z",
+    "repository": "dragonflydb/dragonfly",
+    "learningId": "learn-github-dragonflydb-dragonfly",
+    "contentHash": "1750be1c432a001eb3eeecf143f36309026e7f99a6c11aaa81cfdb064642b714",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

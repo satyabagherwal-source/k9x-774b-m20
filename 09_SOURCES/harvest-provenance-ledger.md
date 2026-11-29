@@ -14255,3 +14255,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `dbb19c33` | Multi-dimensional audit evidence | 2026-11-29T02:03:26.182Z |
 | `learn-huggingface-diffuspace-clover-35b-a3b-preview` | `https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview` | `hf-diffusp` | Multi-dimensional audit evidence | 2026-11-29T02:12:05.099Z |
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `d4860507` | Multi-dimensional audit evidence | 2026-11-29T02:12:06.281Z |
+| `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-11-29T02:23:43.420Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `42e60aa7` | Multi-dimensional audit evidence | 2026-11-29T02:23:56.678Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T02:12:19.224Z",
+  "last_updated": "2026-11-29T02:24:02.450Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-ER9X",
+      "id": "CD-TTVZ",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ER9X-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TTVZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -78732,6 +78732,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-48E356-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-TT2M",
+      "directive_title": "reject push, blocking and DFLY commands over the HTTP API",
+      "source_repo": "dragonflydb-dragonfly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TT2M-reject-push-blocking-and-dfly-commands-over-the-http-api.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-53205F",
+      "directive_title": "reject push, blocking and DFLY commands over the HTTP API",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dragonflydb-dragonfly",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-53205F-reject-push-blocking-and-dfly-commands-o.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-10825A",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-10825A-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-11-29"
     }
   ]

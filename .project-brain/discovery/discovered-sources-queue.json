@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T02:12:17.248Z",
+  "updated_at": "2026-11-29T02:24:01.091Z",
   "stats": {
-    "total_discovered": 11175,
-    "approved_pending_harvest": 10605,
+    "total_discovered": 11177,
+    "approved_pending_harvest": 10606,
     "harvested_count": 0,
-    "rejected_count": 570,
+    "rejected_count": 571,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10627,
+      "COMMUNITY_AND_EXPERT": 10629,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -241889,6 +241889,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
         "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-CD0AEB61AF7F": {
+      "id": "SRC-CD0AEB61AF7F",
+      "url": "https://github.com/dragonflydb/dragonfly/pull/8886",
+      "title": "https://github.com/dragonflydb/dragonfly/pull/8886",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T02:24:01.002Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
+      }
+    },
+    "SRC-C3D5BA7752C8": {
+      "id": "SRC-C3D5BA7752C8",
+      "url": "http://localhost:{df_server.port",
+      "title": "http://localhost:{df_server.port",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T02:24:01.091Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
       }
     }
   }

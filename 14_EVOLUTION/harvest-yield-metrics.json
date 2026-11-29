@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T02:12:06.287Z",
-  "total_cycles_completed": 13485,
-  "total_learnings_persisted": 13485,
-  "total_rules_promoted": 12122,
+  "last_updated": "2026-11-29T02:23:56.684Z",
+  "total_cycles_completed": 13487,
+  "total_learnings_persisted": 13487,
+  "total_rules_promoted": 12123,
   "history": [
-    {
-      "timestamp": "2026-11-28T07:12:55.148Z",
-      "repository": "google/closure-compiler",
-      "learningId": "learn-github-google-closure-compiler",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T07:13:04.886Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T07:21:54.833Z",
       "repository": "sveltejs/svelte",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T02:12:06.287Z",
       "repository": "kucherenko/jscpd",
       "learningId": "learn-github-kucherenko-jscpd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T02:23:43.426Z",
+      "repository": "LiconStudio/Minimax-H3-VBVR",
+      "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T02:23:56.684Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

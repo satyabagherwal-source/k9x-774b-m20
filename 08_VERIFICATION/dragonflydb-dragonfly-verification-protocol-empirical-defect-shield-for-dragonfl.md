@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "977dd16f",
+  "source_version": "42e60aa7",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T02:59:14.502Z",
+  "timestamp": "2026-11-29T02:23:56.941Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `977dd16f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T02:59:14.502Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `42e60aa7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T02:23:56.941Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `977dd16f`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `42e60aa7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:59:12.879Z  
+> **Harvest Timestamp**: 2026-11-29T02:23:55.373Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 31951 stars
+- **Stars / Engagement**: 31960 stars
 
 ---
 
@@ -2311,11 +2311,11 @@ class Segment {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8889** (2026-11-28): **bugs found while fixing the HTTP API close crash**
+  *Symptoms*: will be fixed by https://github.com/dragonflydb/dragonfly/pull/8886 None of these are fixed by the HTTP API close fix (`BUG_HTTP_API_CONNECTION_CLOSE.md`). Line numbers are at `d05b8842a`. HTTP entries need `--expose_http_api`. Entry 1 is likely security-relevant: report it privately, not in a public issue.  ## 1. HTTP: interrupting a connection's first request aborts the server  - **Impact:** process abort (SIGABRT), in Release builds too. On SIGTERM or SHUTDOWN the   save-on-shutdown snapshot is lost. Any `/api` caller allowed a blocking read can arm it. - **Repro:** send `["BLPOP","q","0"]` (or `["XREAD","BLOCK","0","STREAMS","s","$"]`) as the first   request of a new HTTP connection. While it blocks, run CLIENT KILL or SHUTDOWN, or send SIGTERM:   `http_handler.cc:297] Check failed: socket_->IsOpen()`. As the second request on a keep-alive   connection, it survived CLIENT KILL. - **Cause:** the HTTP branch passes the protocol-detection bytes to helio's   `HttpConnection::ParseFromBuffer()`, which runs complete requests inline and ignores their   errors. `HandleRequests()` then CHECKs the socket that was shut down meanwhile. On shutdown, the   abort comes before `ServerFamily::Shutdown()` saves. - **Fix:** call `http_conn.HandleRequests()` only if the socket is open and the connection isn't   closing. In helio, return on a closed socket instead of CHECK-failing.  ## 2. HTTP: blocking commands outlive a client disconnect and later consume data  - **Impact:** silent data los
+
 - **Issue #8786** (2026-11-15): **HSET aborts with a false listpack corruption error when shrinking a value larger than 4 MiB**
   *Symptoms*: **Describe the bug** Replacing a listpack element larger than 4 MiB with a substantially smaller value aborts Dragonfly. We observed this abort four times in production and reproduced it with one hash field. The reported corruption is a false positive: the diagnostic compares the old logical listpack size with the new allocation size during an intentional shrink.  **To Reproduce** Run Dragonfly v2.0.2 or an image built from main commit 0219b0acb61418a1360dbe10a727bfcc07044e7f, store a 5 MiB hash value, and replace it with a small value:  ```sh #!/bin/sh set -eu  DRAGONFLY_IMAGE_NAME=${DRAGONFLY_IMAGE_NAME:-docker.dragonflydb.io/dragonflydb/dragonfly:v2.0.2} CONTAINER_NAME=lp-shrink-repro  docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true docker run -d --name "$CONTAINER_NAME" "$DRAGONFLY_IMAGE_NAME" --logtostderr --proactor_threads 1 >/dev/null until docker exec "$CONTAINER_NAME" redis-cli ping >/dev/null 2>&1; do sleep 0.2; done docker exec "$CONTAINER_NAME" sh -c '   head -c 5242880 /dev/zero | tr "\0" x > /tmp/big   redis-cli -x HSET k f < /tmp/big   redis-cli DEBUG OBJECT k   redis-cli HSET k f small ' sleep 1 docker inspect -f 'running={{.State.Running}} exit={{.State.ExitCode}}' "$CONTAINER_NAME" docker logs "$CONTAINER_NAME" 2>&1 | grep -E 'listpack size|SIGABRT' | head -2 ```  After the first `HSET`, Dragonfly stores the hash as a listpack containing the 5 MiB value. During the second `HSET`, Dragonfly compacts that listpack and shrinks its backing allocation for
-
-- **Issue #8754** (2026-11-10): **IoLoopV2 stalls a pipelined connection over pipeline_buffer_limit (debug: Check failed: is_deferred_reply_)**
-  *Symptoms*: Found by fuzz-pr on #8752; pre-existing on main and in v2.1.0: https://github.com/dragonflydb/dragonfly/actions/runs/42001650757/job/127158081546  Repro (the commands must arrive in one packet; interactive redis-cli does not trigger it):  ``` printf 'CONFIG SET pipeline_buffer_limit 1\r\nFT.SEARCH idx *\r\nCLIENT GETNAME\r\nSET a b\r\nPING\r\n' | nc 127.0.0.1 6379 ```  - Debug: `Check failed: is_deferred_reply_` (parsed_command.cc:113) in `ParsedCommand::CanReply()`   <- `Connection::HasControlEvent()` <- `ParkOnBackpressure()` <- `IoLoopV2()`. - Release (v2.1.0): no crash, but the connection stalls: PING gets no reply for 30+ s (4/4 runs on a fresh server). - Does not reproduce with `--enable_resp_io_loop_v2=false`, without the FT.SEARCH, or with INFO instead of CLIENT.  Likely cause: the sync CLIENT command waits behind the in-flight FT.SEARCH. Over the limit, the connection parks in `ParkOnBackpressure()`, whose wake predicate calls `parsed_head_->CanReply()` on a head that was never dispatched. The other `CanReply()` call sites check `IsDeferredReply()` first. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2332,660 +2332,227 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba5b2ddf` (2026-11-27)
-**Commit Message**: fix(search): evaluate and destroy FILTER/APPLY expressions without recursion (#8887)
+### Incident Patch 1: `42e60aa7` (2026-11-28)
+**Commit Message**: reject push, blocking and DFLY commands over the HTTP API (#8886)
 
-FT.AGGREGATE parses FILTER and APPLY expressions into a tree that gets one level deeper with every
-chained operator. Evaluating and destroying that tree recursed once per level, so a few thousand
-chained operators overflowed the fiber stack, even when the expression had a syntax error.
+fix: crash for http connection close
 
-- The expression nodes are a class hierarchy with a type tag, like the query AST, instead of a
-  variant. FilterExpr deletes through FilterExprDeleter, which detaches the children onto an
-  intrusive list and deletes the nodes one by one: constant stack, no allocation.
-- FilterExprEvaluator flattens the tree once per step into postfix code with jumps for && and ||
-  and runs it in a loop for every document; functions are resolved up front and get their
-  arguments as a span over the value stack.
-- The filter lexer reports byte offsets instead of rescanning the line for every token, which
-  made parsing quadratic in the expression length.
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-**File**: `src/server/search/CMakeLists.txt` (modified, +1/-0)
+**File**: `src/facade/dragonfly_connection.cc` (modified, +8/-1)
 ```diff
-@@ -13,6 +13,7 @@ else()
-   # (same pattern as src/core/search/CMakeLists.txt with dfly_search_core).
-   add_library(filter_parser_lib
-     filter_driver.cc
-+    filter_expr.cc
-     ${gen_dir}/filter_lexer.cc
-     ${gen_dir}/filter_parser.cc)
+@@ -1212,13 +1212,20 @@ void Connection::HandleRequests() {
+       cc_->authenticated = true;
+       auto ec = http_conn.ParseFromBuffer(io_buf_.InputBuffer());
+       io_buf_.ConsumeInput(io_buf_.InputLen());
+-      if (!ec) {
++
++      // ParseFromBuffer() runs the requests it parsed, and CLIENT KILL or a shutdown may close
++      // the socket meanwhile. HandleRequests() CHECK-fails on a closed socket.
++      if (!ec && socket_->IsOpen()) {
+         http_conn.HandleRequests();
+       }
  
+       // Release the ownership of the socket from http_conn so it would stay with
+       // this connection.
+       http_conn.ReleaseSocket();
++
++      // Commands sent over the HTTP API can register the context with server state (e.g. WATCH).
++      // Unregister it like ConnectionFlow() does, so nothing points to it once it is destroyed.
++      service_->OnConnectionClose(cc_.get());
+     } else {  // non-http
+       ioloop_v2_ = (protocol_ == Protocol::MEMCACHE && GetFlag(FLAGS_enable_memcache_io_loop_v2)) ||
+                    (protocol_ == Protocol::REDIS && GetFlag(FLAGS_enable_resp_io_loop_v2));
 ```
 
-**File**: `src/server/search/aggregator.cc` (modified, +4/-2)
+**File**: `src/server/http_api.cc` (modified, +36/-4)
 ```diff
-@@ -254,7 +254,8 @@ AggregationStep MakeLimitStep(size_t offset, size_t num) {
+@@ -4,6 +4,9 @@
  
- void Aggregator::DoFilter(const FilterExprNode& expr) {
-   auto& values = result.values;
--  std::erase_if(values, [&](const DocValues& doc) { return !IsTruthy(EvalFilterExpr(expr, doc)); });
-+  FilterExprEvaluator eval{expr};
-+  std::erase_if(values, [&](const DocValues& doc) { return !IsTruthy(eval.Eval(doc)); });
- }
+ #include "server/http_api.h"
  
- std::variant<AggregationStep, std::string> MakeFilterStep(std::string_view raw_expr) {
-@@ -275,8 +276,9 @@ std::variant<AggregationStep, std::string> MakeApplyStep(std::string_view raw_ex
- 
-   auto shared = std::shared_ptr<FilterExprNode>(std::get<FilterExpr>(std::move(parsed)).release());
-   return AggregationStep{[shared, alias = std::move(alias)](Aggregator* agg) {
-+    FilterExprEvaluator eval{*shared};
-     for (auto& doc : agg->result.values) {
--      doc[alias] = EvalFilterExpr(*shared, doc);
-+      doc[alias] = eval.Eval(doc);
-     }
-     agg->result.fields_to_print.insert(alias);
-   }};
-```
-
-**File**: `src/server/search/filter_eval.cc` (modified, +154/-65)
-```diff
-@@ -8,6 +8,7 @@
- #include <variant>
- #include <vector>
- 
-+#include "base/logging.h"
- #include "server/search/filter_functions.h"
- 
- namespace dfly::aggregate {
-@@ -24,9 +25,6 @@ bool IsTruthy(const Value& v) {
- 
- namespace {
- 
--// Forward declaration for mutual recursion.
--Value EvalNode(const FilterExprNode& node, const DocValues& doc);
--
- // Comparison evaluation
- Value EvalCmp(CmpOp op, const Value& lhs, const Value& rhs) {
-   // Numeric comparison when both sides are doubles.
-@@ -101,81 +99,172 @@ Value EvalArith(ArithOp op, const Value& lhs, const Value& rhs) {
-   return {};
- }
- 
--// Visitor
--struct EvalVisitor {
--  const DocValues& doc;
--
--  Value operator()(const FieldRef& n) const {
--    auto it = doc.find(n.name);
--    return it != doc.end() ? it->second : Value{};
--  }
--
--  Value operator()(const NumLiteral& n) const {
--    return n.value;
--  }
--
--  Value operator()(const StrLiteral& n) const {
--    return n.value;
--  }
--
--  Value operator()(const NullLiteral& /*n*/) const {
--    return {};
--  }
-+}  // namespace
- 
--  Value operator()(const CmpExpr& n) const {
--    return EvalCmp(n.op, EvalNode(*n.lhs, doc), EvalNode(*n.rhs, doc));
--  }
-+FilterExprEvaluator::FilterExprEvaluator(const FilterExprNode& root) {
-+  using Type = FilterExprNode::Type;
-+  struct Pending {
-+    const FilterExprNode* node;
-+    uint32_t done;  // children already compiled
-+    uint32_t jump;  // kAnd or kOr instruction to patch
-+  };
- 
--  Value operator()(const ArithExpr& n) const {
--    return EvalArith(n.op, EvalNode(*n.lhs, doc), EvalNode(*n.rhs, doc));
--  }
-+  std::vector<Pending> pending{{&root, 0, 0}};
-+  while (!pending.empty()) {
-+    Pending& p = pending.back();
-+    const FilterExprNode* child = nullptr;
-+    auto emit = [&](Op op, uint32_t arg = 0, const FuncImpl* fn = nullptr) {
-+      code_.push_back({op, arg, p.node, fn});
-+    };
-+    auto binary = [&](const auto& n, Op op) {
-+      if (p.done < 2)
-+        child = p.done == 0 ? n.lhs.get() : n.rhs.get();
-+      else
-+        emit(op);
-+    };
-+    auto unary = [&](const auto& n, Op op) {
-+      if (p.done == 0)
-+        child = n.operand.get();
-+      else
-+        emit(op);
-+    };
- 
--  Value operator()(const LogicExpr& n) const {
--    if (n.op == LogicOp::AND) {
--      // Short-circuit: don't evaluate RHS if LHS is false.
--      if (!IsTruthy(EvalNode(*n.lhs, doc)))
--        return 0.0;
--      return IsTruthy(EvalNode(*n.rhs, doc)) ? 1.0 : 0.0;
-+    switch (p.node->type()) {
-+      case Type::FIELD_REF:
-+        emit(Op::kField);
-+        break;
-+      case Type::NUM_LITERAL:
-+        emit(Op::kNum);
-+        break;
-+      case Type::STR_LITERAL:
-+        emit(Op::kStr);
-+        break;
-+      case Type::NULL_LITERAL:
-+        emit(Op::kNull);
-+        break;
-+      case Type::CMP:
-+        binary(static_cast<const CmpExpr&>(*p.node), Op::kCmp);
-+        break;
-+      case Type::ARITH:
-+        binary(static_cast<const ArithExpr&>(*p.node), Op::kArith);
-+        break;
-+      case Type::NOT:
-+        unary(static_cast<const NotExpr&>(*p.node), Op::kNot);
-+        break;
-+      case Type::NEGATE:
-+        unary(static_cast<const NegateExpr&>(*p.node), Op::kNegate);
-+        break;
-+      case Type::LOGIC: {
-+        const auto& n = static_cast<const LogicExpr&>(*p.node);
-+        if (p.done == 0) {
-+          child = n.lhs.get();
-+        } else if (p.done == 1) {
-+          p.jump = code_.size();
-+          emit(n.op == LogicOp::AND ? Op::kAnd : Op::kOr);
-+          child = n.rhs.get();
-+        } else {
-+          emit(Op::kToBool);
-+          code_[p.jump].arg = code_.size();
-+        }
-+        break;
-+      }
-+      case Type::FUNC_CALL: {
-+        const auto& n = static_cast<const FuncCallExpr&>(*p.node);
-+        const FuncImpl* fn = FindFilterFunction(n.name);
-+        if (!fn)
-+          emit(Op::kNull);  // unknown function -> null, its arguments are not evaluated
-+        else if (p.done < n.args.size())
-+          child = n.args[p.done].get();
-+        else
-+          emit(Op::kCall, n.args.size(), fn);
-+        break;
-+      }
-     }
--    // OR: short-circuit if LHS is true.
--    if (IsTruthy(EvalNode(*n.lhs, doc)))
--      return 1.0;
--    return IsTruthy(EvalNode(*n.rhs, doc)) ? 1.0 : 0.0;
--  }
- 
--  Value operator()(const NotExpr& n) const {
--    return IsTruthy(EvalNode(*n.operand, doc)) ? 0.0 : 1.0;
--  }
--
--  Value operator()(const NegateExpr& n) const {
--    Value v = EvalNode(*n.operand, doc);
--    if (!std::holds_alternative<double>(v))
--      return {};
--    return -std::get<double>(v);
-+    if (child) {
-+      ++p.done;
-+      pending.push_back({child, 0, 0});
-+    } else {
-+      pending.pop_back();
-+    }
++#include <absl/strings/ascii.h>
++#include <absl/strings/match.h>
++
+ #include "base/logging.h"
+ #include "common/borrowed_string.h"
+ #include "core/flatbuffers.h"
+@@ -118,7 +121,7 @@ struct CaptureVisitor {
    }
-+}
  
--  Value operator()(const FuncCallExpr& n) const {
--    const FuncImpl* fn = FindFilterFunction(n.name);
--    if (!fn)
--      return {};  // unknown function -> null
-+Value FilterExprEvaluator::Eval(const DocValues& doc) {
-+  stack_.clear();
+   void operator()(const payload::SimpleString& ss) {
+-    absl::StrAppend(&str, "\"", ss, "\"");
++    absl::StrAppend(&str, JsonEscape(ss));
+   }
  
--    std::vector<Value> arg_vals;
--    arg_vals.reserve(n.args.size());
--    for (
-```
-
-**File**: `src/server/search/filter_eval.h` (modified, +37/-0)
-```diff
-@@ -4,8 +4,11 @@
+   void operator()(const payload::BulkString& bs) {
+@@ -150,7 +153,13 @@ struct CaptureVisitor {
+   }
  
- #pragma once
+   void operator()(const payload::Error& err) {
+-    str = absl::StrCat(R"({"error": ")", err->first, "\"");
++    string error = absl::StrCat(R"({"error": )", JsonEscape(err->first));
++
++    // A top-level error replaces the result. A nested one (e.g. in an EXEC reply) is an element.
++    if (depth == 0)
++      str = std::move(error);
++    else
++      absl::StrAppend(&str, error, "}");
+   }
  
-+#include <vector>
-+
- #include "server/search/aggregator.h"
- #include "server/search/filter_expr.h"
-+#include "server/search/filter_functions.h"
+   void operator()(facade::OpStatus status) {
+@@ -167,6 +176,7 @@ struct CaptureVisitor {
+       return;
+     }
+     absl::StrAppend(&str, "[");
++    ++depth;
+     bool append_delimiter = false;
+     for (auto& pl : cp->arr) {
+       if (append_delimiter) {
+@@ -175,11 +185,23 @@ struct CaptureVisitor {
+       append_delimiter = true;
+       visit(*this, std::move(pl));
+     }
++    --depth;
+     absl::StrAppend(&str, "]");
+   }
+   string str;
++  unsigned depth = 0;  // nesting level of the collection being visited
+ };
  
- namespace dfly::aggregate {
- 
-@@ -15,6 +18,40 @@ namespace dfly::aggregate {
- //   empty string     -> false,  non-empty string  -> true
- bool IsTruthy(const Value& v);
- 
-+// Flattens the tree once into postfix code with jumps; the tree must outlive the evaluator.
-+class FilterExprEvaluator {
-+ public:
-+  explicit FilterExprEvaluator(const FilterExprNode& root);
-+
-+  Value Eval(const DocValues& doc);
-+
-+ private:
-+  enum class Op : uint8_t {
-+    kField,
-+    kNum,
-+    kStr,
-+    kNull,
-+    kCmp,
-+    kArith,
-+    kAnd,
-+    kOr,
-+    kToBool,
-+    kNot,
-+    kNegate,
-+    kCall
-+  };
-+
-+  struct Instr {
-+    Op op;
-+    uint32_t arg;  // jump target of kAnd and kOr, argument count of kCall
-+    const FilterExprNode* node;
-+    const FuncImpl* fn;
-+  };
-+
-+  std::vector<Instr> code_;
-+  std::vector<Value> stack_;
-+};
-+
- // Evaluate the filter expression AST against a single document.
- // Returns a Value; use IsTruthy() to convert the result to a boolean for
- // filtering purposes.
-```
-
-**File**: `src/server/search/filter_expr.cc` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+// Copyright 2026, DragonflyDB authors.  All rights reserved.
-+// See LICENSE for licensing terms.
-+//
-+
-+#include "server/search/filter_expr.h"
-+
-+namespace dfly::aggregate {
-+
-+void FilterExprDeleter::operator()(FilterExprNode* node) const noexcept {
-+  if (!node)
-+    return;
-+
-+  // Detach children before deleting their owner. The intrusive work list needs no allocation,
-+  // even when a failed parse is being unwound after an allocation failure.
-+  FilterExprNode* pending = node;
-+  node->teardown_next_ = nullptr;
-+  while (pending) {
-+    node = pending;
-+    pending = node->teardown_next_;
-+    node->Destroy(pending);
-+  }
++// An HTTP connection gets one reply per request. It can't receive messages pushed to it later
++// (MONITOR, (P|S)SUBSCRIBE, CLIENT TRACKING), and its hangup isn't noticed while a command blocks.
++// DFLY commands set up replication connections or move a connection to another thread.
++bool IsSupportedOverHttp(const CommandId& cid, const facade::ParsedArgs& args) {
++  string_view name = cid.name();
++  if (cid.IsBlocking() || cid.IsSubscribeFamily() || name == "MONITOR" || name == "DFLY")
++    return false;
++  return name != "CLIENT" || args.size() < 2 || !absl::EqualsIgnoreCase(args[1], "TRACKING");
 +}
 +
-+}  // namespace dfly::aggregate
-```
-
-**File**: `src/server/search/filter_expr.h` (modified, +118/-24)
-```diff
-@@ -6,6 +6,7 @@
+ }  // namespace
  
- #include <memory>
- #include <string>
-+#include <utility>
- #include <variant>
- #include <vector>
- 
-@@ -14,29 +15,113 @@ namespace dfly::aggregate {
- // Forward declaration -- FilterExpr is a pointer to a node
- struct FilterExprNode;
- 
-+// Keeps destruction of deeply nested expressions iterative and allocation-free.
-+struct FilterExprDeleter {
-+  FilterExprDeleter() = default;
-+
-+  // Allow nodes created with std::make_unique to transfer ownership into FilterExpr.
-+  template <typename T> FilterExprDeleter(std::default_delete<T>) {
-+  }
-+
-+  void operator()(FilterExprNode* node) const noexcept;
-+};
-+
- // Owning pointer to a filter expression node.
- // Enables recursive structures (nodes contain children of the same type).
--using FilterExpr = std::unique_ptr<FilterExprNode>;
-+using FilterExpr = std::unique_ptr<FilterExprNode, FilterExprDeleter>;
-+
-+// Nodes own their children through FilterExpr.
-+struct FilterExprNode {
-+  enum class Type {
-+    FIELD_REF,
-+    NUM_LITERAL,
-+    STR_LITERAL,
-+    NULL_LITERAL,
-+    CMP,
-+    ARITH,
-+    LOGIC,
-+    NOT,
-+    NEGATE,
-+    FUNC_CALL,
-+  };
-+
-+  virtual ~FilterExprNode() = default;
-+  FilterExprNode(const FilterExprNode&) = delete;
-+  FilterExprNode& operator=(const FilterExprNode&) = delete;
-+
-+  Type type() const {
-+    return type_;
-+  }
-+
-+ protected:
-+  explicit FilterExprNode(Type type) : type_{type} {
-+  }
-+
-+  static void EnqueueChild(FilterExpr& child, FilterExprNode*& pending) noexcept {
-+    if (auto* node = child.release()) {
-+      node->teardown_next_ = pending;
-+      pending = node;
-+    }
-+  }
-+
-+ private:
-+  friend struct FilterExprDeleter;
-+  virtual void Destroy(FilterExprNode*& pending) noexcept = 0;
-+
-+  const Type type_;
-+  FilterExprNode* teardown_next_ = nullptr;
-+};
-+
-+template <typename Derived, FilterExprNode::Type kNodeType>
-+struct TypedFilterExprNode : FilterExprNode {
-+ protected:
-+  TypedFilterExprNode() : FilterExprNode(kNodeType) {
-+  }
-+
-+ private:
-+  void Destroy(FilterExprNode*& pending) noexcept final {
-+    auto& self = static_cast<Derived&>(*this);
-+    if constexpr (requires { self.rhs; }) {
-+      EnqueueChild(self.lhs, pending);
-+      EnqueueChild(self.rhs, pending);
-+    } else if constexpr (requires { self.operand; }) {
-+      EnqueueChild(self.operand, pending);
-+    } else if constexpr (requires { self.args; }) {
-+      for (auto& arg : self.args)
-+        EnqueueChild(arg, pending);
-+    }
-+    delete &self;
-+  }
-+};
- 
- // Leaf nodes
- 
- // Reference to a pipeline field: @fieldname (stored without '@')
--struct FieldRef {
-+struct FieldRef final : TypedFilterExprNode<FieldRef, FilterExprNode::Type::FIELD_REF> {
-+  explicit FieldRef(std::string name) : name{std::move(name)} {
-+  }
-+
-   std::string name;
- };
- 
- // Numeric literal: 3.14, 1e5, inf
--struct NumLiteral {
-+struct NumLiteral final : TypedFilterExprNode<NumLiteral, FilterExprNode::Type::NUM_LITERAL> {
-+  explicit NumLiteral(double value) : value{value} {
-+  }
-+
-   double value;
- };
- 
- // String literal: 'hello' or "hello"
--struct StrLiteral {
-+struct StrLiteral final : TypedFilterExprNode<StrLiteral, FilterExprNode::Type::STR_LITERAL> {
-+  explicit StrLiteral(std::string value) : value{std::move(value)} {
-+  }
-+
-   std::string value;
- };
- 
- // NULL literal
--struct NullLiteral {};
-+struct NullLiteral final : TypedFilterExprNode<NullLiteral, FilterExprNode::Type::NULL_LITERAL> {};
- 
- // Operator enums
- 
-@@ -46,52 +131,61 @@ enum class LogicOp { AND, OR };
- 
- // Composite nodes (children stored as FilterExpr / unique_ptr)
- 
--struct CmpExpr {
-+struct CmpExpr final : TypedFilterExprNode<CmpExpr, FilterExprNode::Type::CMP> {
-+  CmpExpr(CmpOp op, FilterExpr lhs, FilterExpr rhs)
-+      : op{op}, lhs{std::move(lhs)}, rhs{std::move(rhs)} {
-+  }
-+
-   CmpOp op;
-   FilterExpr lhs, rhs;
- };
- 
--struct ArithExpr {
-+struct ArithExpr final : TypedFilterExprNode<ArithExpr, FilterExprNode::Type::ARITH> {
-+  ArithExpr(ArithOp op, FilterExpr lhs, FilterExpr rhs)
-+      : op{op}, lhs{std::move(lhs)}, rhs{std::move(rhs)} {
-+  }
-+
-   ArithOp op;
-   FilterExpr lhs, rhs;
- };
- 
- // Logical AND / OR
--struct LogicExpr {
-+struct LogicExpr final : TypedFilterExprNode<LogicExpr, FilterExprNode::Type::LOGIC> {
-+  LogicExpr(LogicOp op, FilterExpr lhs, FilterExpr rhs)
-+      : op{op}, lhs{std::move(lhs)}, rhs{std::move(rhs)} {
-+  }
-+
-   LogicOp op;
-   FilterExpr lhs, rhs;
- };
- 
- // Logical NOT: !operand
--struct NotExpr {
-+struct NotExpr final : TypedFilterExprNode<NotExpr, FilterExprNode::Type::NOT> {
-+  explicit NotExpr(FilterExpr operand) : operand{std::move(operand)} {
-+  }
-+
-   FilterExpr operand;
- };
- 
- // Unary minus: -operand
--struct NegateExpr {
-+struct NegateExpr final : TypedFilterExprNode<NegateExpr, FilterExprNode::Type::NEGATE> {
-+  explicit NegateExpr(FilterExpr operand) : operand{std::move(operand)} {
-+  }
-+
-   FilterExpr operand;
- };
- 
- // Function call: lower(@name), exists(@field), abs(@val), year(@ts), ...
- // name is always lowercase.
--struct FuncCallExpr {
-```
-
-**File**: `src/server/search/filter_expr_test.cc` (modified, +4/-0)
-```diff
-@@ -204,13 +204,17 @@ TEST(FilterExprTest, LogicalAnd) {
-   EXPECT_TRUE(EvalBool("@a == 'x' && @b < 1.0", doc));
-   EXPECT_FALSE(EvalBool("@a == 'x' && @b > 1.0", doc));
-   EXPECT_FALSE(EvalBool("@a == 'y' && @b < 1.0", doc));
-+  EXPECT_EQ(Eval("1 && @a", doc), Value(1.0));
-+  EXPECT_EQ(Eval("@c && 1", doc), Value(0.0));
- }
- 
- TEST(FilterExprTest, LogicalOr) {
-   DocValues doc{{"a", "x"}, {"b", 2.0}};
-   EXPECT_TRUE(EvalBool("@a == 'x' || @b > 5.0", doc));
-   EXPECT_TRUE(EvalBool("@a == 'z' || @b > 1.0", doc));
-   EXPECT_FALSE(EvalBool("@a == 'z' || @b > 5.0", doc));
-+  EXPECT_EQ(Eval("0 || @b", doc), Value(1.0));
-+  EXPECT_EQ(Eval("@a || 0", doc), Value(1.0));
- }
- 
- TEST(FilterExprTest, LogicalNot) {
-```
-
-**File**: `src/server/search/filter_parser.y` (modified, +22/-31)
-```diff
-@@ -44,6 +44,7 @@
-   #define yylex driver->scanner()->Lex
- 
-   using namespace dfly::aggregate;
-+  using std::make_unique;
- 
-   static double ParseNumber(const std::string& s) {
-     if (s == "inf")
-@@ -53,11 +54,6 @@
-     DCHECK(ok) << "invalid number token: " << s;
-     return v;
+ void HttpAPI(const http::QueryArgs& args, HttpRequest&& req, Service* service,
+@@ -223,8 +245,18 @@ void HttpAPI(const http::QueryArgs& args, HttpRequest&& req, Service* service,
+   for (size_t i = 0; i < vec.size(); ++i) {
+     cmd_cntx.PushArg(vec[i].AsString().c_str());
    }
--
--  template <typename T>
--  static FilterExpr MakeNode(T val) {
--    return std::make_unique<FilterExprNode>(std::move(val));
--  }
- }
+-  service->DispatchCommand(facade::ParsedArgs{cmd_cntx}, &cmd_cntx,
+-                           facade::AsyncPreference::ONLY_SYNC, nullptr);
++
++  facade::ParsedArgs cmd_args{cmd_cntx};
++  const CommandId* cid = service->FindCmd(absl::AsciiStrToUpper(cmd_args.Front()));
++  if (cid && !IsSupportedOverHttp(*cid, cmd_args)) {
++    // Fail a pending MULTI, as other errors while queuing do.
++    auto& exec_info = cmd_cntx.server_conn_cntx()->conn_state.exec_info;
++    if (exec_info.IsCollecting())
++      exec_info.error = true;
++    cmd_cntx.SendError("This command is not supported over the HTTP API");
++  } else {
++    service->DispatchCommand(cmd_args, &cmd_cntx, facade::AsyncPreference::ONLY_SYNC, nullptr);
++  }
+   facade::CapturingReplyBuilder::Payload payload = reply_builder.Take();
  
- %parse-param { FilterDriver* driver }
-@@ -120,33 +116,28 @@ final_expr:
- ;
- 
- expr:
--    expr OP_OR  expr  { $$ = MakeNode(LogicExpr{LogicOp::OR,  std::move($1), std::move($3)}); }
--  | expr OP_AND expr  { $$ = MakeNode(LogicExpr{LogicOp::AND, std::move($1), std::move($3)}); }
--  | OP_NOT expr       { $$ = MakeNode(NotExpr{std::move($2)}); }
--  | expr OP_EQ  expr  { $$ = MakeNode(CmpExpr{CmpOp::EQ,  std::move($1), std::move($3)}); }
--  | expr OP_NEQ expr  { $$ = MakeNode(CmpExpr{CmpOp::NEQ, std::move($1), std::move($3)}); }
--  | expr OP_LT  expr  { $$ = MakeNode(CmpExpr{CmpOp::LT,  std::move($1), std::move($3)}); }
--  | expr OP_LTE expr  { $$ = MakeNode(CmpExpr{CmpOp::LTE, std::move($1), std::move($3)}); }
--  | expr OP_GT  expr  { $$ = MakeNode(CmpExpr{CmpOp::GT,  std::move($1), std::move($3)}); }
--  | expr OP_GTE expr  { $$ = MakeNode(CmpExpr{CmpOp::GTE, std::move($1), std::move($3)}); }
--  | expr OP_PLUS  expr { $$ = MakeNode(ArithExpr{ArithOp::ADD, std::move($1), std::move($3)}); }
--  | expr OP_MINUS expr { $$ = MakeNode(ArithExpr{ArithOp::SUB, std::move($1), std::move($3)}); }
--  | expr OP_MUL   expr { $$ = MakeNode(ArithExpr{ArithOp::MUL, std::move($1), std::move($3)}); }
--  | expr OP_DIV   expr { $$ = MakeNode(ArithExpr{ArithOp::DIV, std::move($1), std::move($3)}); }
--  | expr OP_MOD   expr { $$ = MakeNode(ArithExpr{ArithOp::MOD, std::move($1), std::move($3)}); }
--  | expr OP_POW   expr { $$ = MakeNode(ArithExpr{ArithOp::POW, std::move($1), std::move($3)}); }
--  | OP_MINUS expr %prec UMINUS { $$ = MakeNode(NegateExpr{std::move($2)}); }
--  | NUMBER  { $$ = MakeNode(NumLiteral{ParseNumber($1)}); }
--  | STRING  { $$ = MakeNode(StrLiteral{std::move($1)}); }
--  | FIELD   { $$ = MakeNode(FieldRef{std::move($1)}); }
--  | KW_NULL { $$ = MakeNode(NullLiteral{}); }
-+    expr OP_OR  expr  { $$ = make_unique<LogicExpr>(LogicOp::OR,  std::move($1), std::move($3)); }
-+  | expr OP_AND expr  { $$ = make_unique<LogicExpr>(LogicOp::AND, std::move($1), std::move($3)); }
-+  | OP_NOT expr       { $$ = make_unique<NotExpr>(std::move($2)); }
-+  | expr OP_EQ  expr  { $$ = make_unique<CmpExpr>(CmpOp::EQ,  std::move($1), std::move($3)); }
-+  | expr OP_NEQ expr  { $$ = make_unique<CmpExpr>(CmpOp::NEQ, std::move($1), std::move($3)); }
-+  | expr OP_LT  expr  { $$ = make_unique<CmpExpr>(CmpOp::LT,  std::move($1), std::move($3)); }
-+  | expr OP_LTE expr  { $$ = make_unique<CmpExpr>(CmpOp::LTE, std::move($1), std::move($3)); }
-+  | expr OP_GT  expr  { $$ = make_unique<CmpExpr>(CmpOp::GT,  std::move($1), std::move($3)); }
-+  | expr OP_GTE expr  { $$ = make_unique<CmpExpr>(CmpOp::GTE, std::move($1), std::move($3)); }
-+  | expr OP_PLUS  expr { $$ = make_unique<ArithExpr>(ArithOp::ADD, std::move($1), std::move($3)); }
-+  | expr OP_MINUS expr { $$ = make_unique<ArithExpr>(ArithOp::SUB, std::move($1), std::move($3)); }
-+  | expr OP_MUL   expr { $$ = make_unique<ArithExpr>(ArithOp::MUL, std::move($1), std::move($3)); }
-+  | expr OP_DIV   expr { $$ = make_unique<ArithExpr>(ArithOp::DIV, std::move($1), std::move($3)); }
-+  | expr OP_MOD   expr { $$ = make_unique<ArithExpr>(ArithOp::MOD, std::move($1), std::move($3)); }
-+  | expr OP_POW   expr { $$ = make_unique<ArithExpr>(ArithOp::POW, std::move($1), std::move($3)); }
-+  | OP_MINUS expr %prec UMINUS { $$ = make_unique<NegateExpr>(std::move($2)); }
-+  | NUMBER  { $$ = make_unique<NumLiteral>(ParseNumber($1)); }
-+  | STRING  { $$ = make_unique<StrLiteral>(std::move($1)); }
-+  | FIELD   { $$ = make_unique<FieldRef>(std::move($1)); }
-+  | KW_NULL { $$ = make_unique<NullLiteral>(); }
-   | IDENT LPAREN opt_arg_list RPAREN
--      {
--        FuncCallExpr fc;
--        fc.name = std::move($1);
--        fc.args = std::move($3);
--        $$ = MakeNode(std::move(fc));
--      }
-+      { $$ = make_unique<FuncCallExpr>(std::move($1), std::move($3)); }
-   | LPAREN expr RPAREN { $$ = std::move($2); }
- ;
- 
+   auto response = http::MakeStringResponse();
 ```
 
----
-
-### Incident Patch 2: `e44ed29e` (2026-11-27)
-**Commit Message**: fix(search): reject a LOAD_FROM condition over a single index (#8888)
-
-FT.AGGREGATE accepted a LOAD_FROM condition whose both fields name the index being joined, for
-example "LOAD_FROM idx2 AS b 1 b.g1=b.g2". The join then looked for the foreign value in an
-index that is not joined yet: a debug build failed a DCHECK, a release build read out of
-bounds and crashed. Such a condition is now a syntax error.
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-**File**: `src/server/search/search_family.cc` (modified, +6/-0)
+**File**: `tests/dragonfly/http_conf_test.py` (modified, +76/-1)
 ```diff
-@@ -826,6 +826,12 @@ ParseResult<AggregateParams::JoinParams> ParseAggregatorJoinParams(
-                                             "'"));
-     }
+@@ -4,7 +4,7 @@
  
-+    if (l_index == r_index) {
-+      return CreateSyntaxError(
-+          absl::StrCat("bad arguments for LOAD_FROM: fields must be from different indexes. Got '",
-+                       left, "' and '", right, "'"));
-+    }
-+
-     if (l_index == join_params.index_alias) {
-       join_params.conditions.emplace_back(l_field, r_index, r_field);
-     } else if (r_index == join_params.index_alias) {
-```
-
-**File**: `src/server/search/search_family_test.cc` (modified, +5/-0)
-```diff
-@@ -5979,6 +5979,11 @@ TEST_F(SearchFamilyTest, AggregateWithLoadFromSyntaxErrors) {
-       ErrArg("bad arguments for LOAD_FROM: one of the field must be from the current index 'idx3'. "
-              "Got 'idx2.str2' and 'idx1.str1'"));
+ from . import dfly_args
+ from .instance import DflyInstance
+-from .utility import info_tick_timer
++from .utility import info_tick_timer, tick_timer
  
-+  // Test when both fields are from the same index
-+  EXPECT_THAT(Run({"ft.aggregate", "idx1", "*", "LOAD_FROM", "idx2", "1", "idx2.num2=idx2.str2"}),
-+              ErrArg("bad arguments for LOAD_FROM: fields must be from different indexes. "
-+                     "Got 'idx2.num2' and 'idx2.str2'"));
+ 
+ def get_http_session(*args):
+@@ -225,3 +225,78 @@ async def test_http_api_json_response(df_server: DflyInstance):
+             json_object = get_json_object(text)
+             assert json_object != None
+             assert json_object["result"] == ["k1", "k2"]
 +
-   // Test when field of index does not exist
-   EXPECT_THAT(Run({"ft.aggregate", "idx1", "*", "LOAD", "2", "idx1.num1", "idx1.str1", "LOAD_FROM",
-                    "idx2", "1", "idx2.num2=idx1.nonexistent_field"}),
++        # Quotes in replies and errors nested in an EXEC reply must keep the JSON valid.
++        for cmd, expected in (
++            (["multi"], {"result": "OK"}),
++            (["incr", "foo"], {"result": "QUEUED"}),
++            (["get", "foo"], {"result": "QUEUED"}),
++            (["exec"], {"result": [{"error": "value is not an integer or out of range"}, "bar"]}),
++            (['foo"'], {"error": 'unknown command `FOO"`'}),
++            (["eval", "return {ok='a\"b'}", "0"], {"result": 'a"b'}),
++        ):
++            async with session.post(f"http://localhost:{df_server.port}/api", json=cmd) as resp:
++                assert json.loads(await resp.text()) == expected
++
++
++@dfly_args({"proactor_threads": "1", "expose_http_api": "true"})
++async def test_http_api_client_killed_mid_request(df_server: DflyInstance):
++    """Killing an HTTP client while its first request runs used to fail a CHECK."""
++    client = df_server.client()
++    await client.execute_command("CLIENT", "PAUSE", "10000", "WRITE")
++
++    # Requests in the first read run before the HTTP loop starts. After PING, SET waits on the pause.
++    reader, writer = await asyncio.open_connection("localhost", df_server.port)
++    bodies = ('["ping"]', '["set", "k", "v"]')
++    requests = "".join(f"POST /api HTTP/1.1\r\nContent-Length: {len(b)}\r\n\r\n{b}" for b in bodies)
++    writer.write(requests.encode())
++    await reader.readuntil(b"PONG")
++
++    http_ids = [c["id"] for c in await client.client_list() if c.get("http") == "true"]
++    await client.execute_command("CLIENT", "KILL", "ID", http_ids[0])
++    await client.execute_command("CLIENT", "UNPAUSE")
++
++    # The killed connection closes once SET returns.
++    async for clients, breaker in tick_timer(client.client_list):
++        with breaker:
++            assert not any(c.get("http") == "true" for c in clients)
++    writer.close()
++
++
++@dfly_args({"proactor_threads": "1", "expose_http_api": "true"})
++async def test_http_api_unsupported_commands(df_server: DflyInstance):
++    """An HTTP connection gets one reply per request, so commands that push messages to it later or
++    block are rejected, as are DFLY commands. MONITOR used to crash the server."""
++    client = df_server.client()
++    url = f"http://localhost:{df_server.port}/api"
++    unsupported = {"error": "This command is not supported over the HTTP API"}
++
++    async with get_http_session() as session:
++
++        async def post(cmd):
++            async with session.post(url, json=cmd) as resp:
++                return await resp.json()
++
++        for cmd in (
++            ["monitor"],
++            ["subscribe", "ch"],
++            ["blpop", "q", "1"],
++            ["client", "tracking", "on"],
++            ["dfly", "thread", "0"],
++        ):
++            assert await post(cmd) == unsupported
++
++        # Like other errors while queuing, a rejected command fails the transaction.
++        assert await post(["multi"]) == {"result": "OK"}
++        assert await post(["monitor"]) == unsupported
++        assert "EXECABORT" in (await post(["exec"]))["error"]
++
++        assert await post(["watch", "k1", "k2"]) == {"result": "OK"}
++
++    # Closing the connection unwatches its keys.
++    async for clients, breaker in tick_timer(client.client_list):
++        with breaker:
++            assert not any(c.get("http") == "true" for c in clients)
++
++    # A leftover watch on k1 is written through by SET, one on k2 fails a debug check at shutdown.
++    assert await client.set("k1", "v")
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8890** (2026-11-27): feat: make OAHMap compatible with StringMap (@BorysTheDev)
 - **PR #8888** (2026-11-27): fix(search): reject a LOAD_FROM condition over a single index (@vyavdoshenko)
 - **PR #8887** (2026-11-27): fix(search): evaluate and destroy FILTER/APPLY expressions without recursion (@vyavdoshenko)
+- **PR #8886** (2026-11-28): reject push, blocking and DFLY commands over the HTTP API (@BorysTheDev)
 - **PR #8885** (2026-11-26): feat: store values inline for OAHMap (@BorysTheDev)
 - **PR #8884** (2026-11-27): feat: allow read commands during slot migration finalization (@BorysTheDev)
-- **PR #8883** (2026-11-26): fix(server): Treat nil-arrays as empty containers. (@abhijat)
 
 ---
 
@@ -3005,31 +2572,38 @@ Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. search): evaluate and destroy FILTER/APPLY expressions without recursion
+## X. reject push, blocking and DFLY commands over the HTTP API
 
 **RULE**:
-When implementing operations in `src/server/search/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/facade/dragonfly_connection.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba5b2ddf`: search): evaluate and destroy FILTER/APPLY expressions without recursion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42e60aa7`: reject push, blocking and DFLY commands over the HTTP API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/search/CMakeLists.txt`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/facade/dragonfly_connection.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    filter_expr.cc
+
+      // ParseFromBuffer() runs the requests it parsed, and CLIENT KILL or a shutdown may close
+      // the socket meanwhile. HandleRequests() CHECK-fails on a closed socket.
+      if (!ec && socket_->IsOpen()) {
+
+      // Commands sent over the HTTP API can register the context with server state (e.g. WATCH).
+      // Unregister it like ConnectionFlow() does, so nothing points to it once it is destroyed.
+      service_->OnConnectionClose(cc_.get());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      if (!ec) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba5b2ddf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42e60aa7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

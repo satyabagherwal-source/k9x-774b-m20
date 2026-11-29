@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T02:12:19.439Z",
+  "last_updated": "2026-11-29T02:24:02.677Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -8779,8 +8779,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "19437f3bd1c7149f69f04ea39d597e45ccd6e3a09386a7f612dd0dd456b4e337",
-      "created_at": "2026-11-28T02:59:14.773Z"
+      "content_hash": "a95956b30c79933af6e48d46ba2b1268affb6043af566022fcc15cc2e6229f29",
+      "created_at": "2026-11-29T02:23:57.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -8797,8 +8797,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "9eb8e4adebc5cbd78d50330c9c6fdc9148d05dd3e87ac91007af0c41fa8cd6e5",
-      "created_at": "2026-11-28T02:59:22.883Z"
+      "content_hash": "233f8a3fd8658cdd1da28e5b16377a3019b57c0316360ff668af5653617795c8",
+      "created_at": "2026-11-29T02:24:01.630Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -9679,8 +9679,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "55a7bbade27b7e8e67f91660da9784a0ac032bddcea5374cbd2bef74a87c34bf",
-      "created_at": "2026-11-29T02:12:19.439Z"
+      "content_hash": "35a9d86e561a759d80f87b4a334482f8533defb3dd50a91c0aa0847acae07cb6",
+      "created_at": "2026-11-29T02:24:02.677Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -23745,8 +23745,8 @@
       "title": "Research & Knowledge Intelligence: LiconStudio/Minimax-H3-VBVR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-research-knowledge-intelligence-liconstudio-minim.md",
       "repository": "LiconStudio/Minimax-H3-VBVR",
-      "content_hash": "e94cf2e68855a45dc5443ba4e016110c1dc0ebd50b348df5afcff936ffe8bfea",
-      "created_at": "2026-11-25T12:39:07.164Z"
+      "content_hash": "15f565f3191defc280208b1e6699ba592cfcf4fabf7199b2005770d5b2faffad",
+      "created_at": "2026-11-29T02:23:43.667Z"
     },
     "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants",
@@ -23814,8 +23814,8 @@
       "title": "Research & Knowledge Intelligence: hf-liconstudio-minimax-h3-vbvr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-learnings-research-knowledge-intelligence-hf-lico.md",
       "repository": "hf-liconstudio-minimax-h3-vbvr-learnings",
-      "content_hash": "f0a5352d5914a8096203c9e54d829384d8e04a51c98dc8a2e1db97057ea5fbc9",
-      "created_at": "2026-11-25T12:39:28.444Z"
+      "content_hash": "e00048574dff00c9ef204bb896d0081975995b58327221aee08d39a2f58e5ec3",
+      "created_at": "2026-11-29T02:24:00.546Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants",

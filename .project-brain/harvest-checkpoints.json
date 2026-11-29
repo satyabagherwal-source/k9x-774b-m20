@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T02:12:06.291Z",
+  "last_updated": "2026-11-29T02:23:56.687Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "2231db6c4d3195db098f482eb0fbea7107e0831bcbd728d4d9521b886c61f9be",
-      "verified_at": "2026-11-28T02:59:14.217Z",
+      "content_hash": "1750be1c432a001eb3eeecf143f36309026e7f99a6c11aaa81cfdb064642b714",
+      "verified_at": "2026-11-29T02:23:56.686Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T02:59:14.217Z"
+      "last_updated": "2026-11-29T02:23:56.686Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -17331,14 +17331,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
-      "content_hash": "6778b9204e06f8236a2ab446c677daced1536336df664194538090d2df9e54b2",
-      "verified_at": "2026-11-25T12:39:06.845Z",
+      "content_hash": "d815340867bd6eba2d49291a0aa0044f3d3999f1e3d3dcafd0d18c1d85d58d00",
+      "verified_at": "2026-11-29T02:23:43.429Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T12:39:06.845Z"
+      "last_updated": "2026-11-29T02:23:43.429Z"
     },
     "yuezhiai/jonex": {
       "repository": "yuezhiai/jonex",
