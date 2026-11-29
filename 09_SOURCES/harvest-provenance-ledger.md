@@ -14253,3 +14253,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-11-29T02:03:08.685Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `5cf7a980` | Multi-dimensional audit evidence | 2026-11-29T02:03:17.762Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `dbb19c33` | Multi-dimensional audit evidence | 2026-11-29T02:03:26.182Z |
+| `learn-huggingface-diffuspace-clover-35b-a3b-preview` | `https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview` | `hf-diffusp` | Multi-dimensional audit evidence | 2026-11-29T02:12:05.099Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `d4860507` | Multi-dimensional audit evidence | 2026-11-29T02:12:06.281Z |

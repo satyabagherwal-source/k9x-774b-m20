@@ -14220,3 +14220,5 @@
 | `CYCLE-20261129-2YH5` | `2026-11-29T02:03:08.681Z` | `mistralai/Mistral-Large-4-1T-A52B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md` | Yes (`bfb047bb...`) |
 | `CYCLE-20261129-35H9` | `2026-11-29T02:03:17.757Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11179` | Yes (`ea98a97e...`) |
 | `CYCLE-20261129-3BZ6` | `2026-11-29T02:03:26.178Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11188` | Yes (`be8c8a72...`) |
+| `CYCLE-20261129-EGDH` | `2026-11-29T02:12:05.093Z` | `Diffuspace/Clover-35B-A3B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md` | Yes (`7883c60a...`) |
+| `CYCLE-20261129-EHAC` | `2026-11-29T02:12:06.276Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11189` | Yes (`649214bf...`) |

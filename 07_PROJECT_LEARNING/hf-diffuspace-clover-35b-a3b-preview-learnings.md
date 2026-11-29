@@ -3,7 +3,7 @@
 > **Source Version**: `hf-diffuspac`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T12:28:55.692Z  
+> **Timestamp**: 2026-11-29T02:12:04.454Z  
 > **Learning ID**: `learn-huggingface-diffuspace-clover-35b-a3b-preview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview](https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T12:28:55.577Z  
+> **Harvest Timestamp**: 2026-11-29T02:12:04.349Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 6563 downloads | 282 likes
+- **Stars / Engagement**: 5473 downloads | 284 likes
 
 ---
 

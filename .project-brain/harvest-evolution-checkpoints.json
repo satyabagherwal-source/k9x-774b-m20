@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T02:03:33.356Z",
+  "last_updated": "2026-11-29T02:12:19.849Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T01:44:27.784Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-11-29T01:54:27.923Z",
+      "processed_at": "2026-11-29T02:12:18.874Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -858,7 +858,7 @@
       "staged_for_review": 1
     },
     "kucherenko-jscpd-learnings.md": {
-      "processed_at": "2026-11-27T22:46:00.432Z",
+      "processed_at": "2026-11-29T02:12:17.026Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3043,7 +3043,7 @@
       "staged_for_review": 1
     },
     "hf-diffuspace-clover-35b-a3b-preview-learnings.md": {
-      "processed_at": "2026-11-25T12:29:13.138Z",
+      "processed_at": "2026-11-29T02:12:18.362Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4093,7 +4093,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 5550,
+  "total_dossiers_evaluated": 5553,
   "total_canonical_promoted": 615,
-  "total_staged_for_review": 4217
+  "total_staged_for_review": 4219
 }

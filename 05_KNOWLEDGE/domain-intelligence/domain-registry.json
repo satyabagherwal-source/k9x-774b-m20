@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T02:03:32.907Z",
-  "total_records": 2944,
+  "last_updated": "2026-11-29T02:12:19.439Z",
+  "total_records": 2946,
   "domains": {
     "A": {
       "total": 29,
@@ -1163,7 +1163,7 @@
       ]
     },
     "F": {
-      "total": 126,
+      "total": 128,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1290,7 +1290,9 @@
         "domain_intelligence-design-intelligence-clementtsang-bottom-core-invariants",
         "domain_intelligence-design-intelligence-clementtsang-bottom-learnings-core-invariants",
         "domain_intelligence-design-intelligence-higress-group-higress-core-invariants",
-        "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants",
+        "domain_intelligence-design-intelligence-kucherenko-jscpd-learnings-core-invariants"
       ]
     },
     "G": {
@@ -9677,8 +9679,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "59f3e24f2d16907dafe49ec0bb71cabb5e1d8d0cf532edacd015870450f8df67",
-      "created_at": "2026-11-29T01:54:28.706Z"
+      "content_hash": "55a7bbade27b7e8e67f91660da9784a0ac032bddcea5374cbd2bef74a87c34bf",
+      "created_at": "2026-11-29T02:12:19.439Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -22733,8 +22735,8 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-research-knowledge-intelligence-diffuspace-.md",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
-      "content_hash": "ae68b8af04f87bd8824445ab15953ad218744c2b1442ce0a720f315d3ca1c9cc",
-      "created_at": "2026-11-25T12:28:56.526Z"
+      "content_hash": "80171d8a8b9f19a65ab663070b597bbdedf8787abea1f464e00d98cdc19c14ca",
+      "created_at": "2026-11-29T02:12:05.363Z"
     },
     "DOM-D-CBBB279C": {
       "record_id": "DOM-D-CBBB279C",
@@ -22784,8 +22786,8 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
-      "content_hash": "9ffdd38faa9a3aacbc8c6b32f8a3e762ce7fba2fd34b1bbaf8ac05fe568731b2",
-      "created_at": "2026-11-25T12:29:13.423Z"
+      "content_hash": "78eccd72db0c67b70e3ed83eba96be81eb429e08f377667d8b5f8954576c8d6f",
+      "created_at": "2026-11-29T02:12:18.620Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants",
@@ -50062,6 +50064,24 @@
       "repository": "liftbridge-io-liftbridge-learnings",
       "content_hash": "fca906d3ccf2a0bd397f06414b007b63c76c7b942973878b0773b5aa0afae615",
       "created_at": "2026-11-29T00:47:12.214Z"
+    },
+    "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: kucherenko/jscpd Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kucherenko-jscpd-design-intelligence-kucherenko-jscpd-core-invariants.md",
+      "repository": "kucherenko/jscpd",
+      "content_hash": "445ed0d4f2f7dcf0583532fd7c1064d510f7a5f2ef27ef170ec50543dac2f2ab",
+      "created_at": "2026-11-29T02:12:06.768Z"
+    },
+    "domain_intelligence-design-intelligence-kucherenko-jscpd-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-kucherenko-jscpd-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: kucherenko-jscpd-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kucherenko-jscpd-learnings-design-intelligence-kucherenko-jscpd-learnings-core-i.md",
+      "repository": "kucherenko-jscpd-learnings",
+      "content_hash": "3ba8cc79e42845066779f51acbccdbd3caeb0e124ba520320c8763729b27f518",
+      "created_at": "2026-11-29T02:12:17.936Z"
     }
   }
 }

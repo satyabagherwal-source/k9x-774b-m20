@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T01:34:33.668Z",
-    "lastVerified": "2026-11-29T01:34:33.668Z",
+    "lastChecked": "2026-11-29T02:12:16.838Z",
+    "lastVerified": "2026-11-29T02:12:16.838Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T02:03:29.731Z",
-    "lastVerified": "2026-11-29T02:03:29.731Z",
+    "lastChecked": "2026-11-29T02:12:16.846Z",
+    "lastVerified": "2026-11-29T02:12:16.846Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -936,9 +936,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-11-28T21:49:56.669Z",
+    "lastChecked": "2026-11-29T02:12:11.816Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-11-28T21:49:56.669Z"
+    "lastVerified": "2026-11-29T02:12:11.816Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2723,9 +2723,9 @@
   "welldone-software-why-did-you-render": {
     "name": "why-did-you-render",
     "officialUrl": "https://github.com/welldone-software/why-did-you-render",
-    "lastChecked": "2026-11-26T19:45:45.255Z",
+    "lastChecked": "2026-11-29T02:12:06.971Z",
     "revisionIdentifier": "3ec3512d",
-    "lastVerified": "2026-11-26T19:45:45.255Z"
+    "lastVerified": "2026-11-29T02:12:06.971Z"
   },
   "goodrain-rainbond": {
     "name": "rainbond",
@@ -4666,9 +4666,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-11-28T04:03:33.664Z",
+    "lastChecked": "2026-11-29T02:12:09.472Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-11-28T04:03:33.664Z"
+    "lastVerified": "2026-11-29T02:12:09.472Z"
   },
   "trailbaseio-trailbase": {
     "name": "trailbase",
@@ -4948,12 +4948,12 @@
     "officialUrl": "https://github.com/kucherenko/jscpd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T22:45:39.165Z",
-    "lastVerified": "2026-11-27T22:45:39.165Z",
+    "lastChecked": "2026-11-29T02:12:04.894Z",
+    "lastVerified": "2026-11-29T02:12:04.894Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kucherenko-jscpd",
-    "contentHash": "532ee2adbfa40d3873f688b4b8f7a3092ff6a5253718d7a69be87d950d02a9b5",
+    "contentHash": "649214bf32c1f5912c711fb56ef3de10983eead6c9575335241f30f8af071fec",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -7357,12 +7357,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "redisearch-redisearch": {
-    "name": "RediSearch/RediSearch",
+    "name": "RediSearch",
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T02:50:15.400Z",
-    "lastVerified": "2026-11-28T02:50:15.400Z",
+    "lastChecked": "2026-11-29T02:12:14.363Z",
+    "lastVerified": "2026-11-29T02:12:14.363Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
@@ -7371,7 +7371,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "14a608df"
   },
   "ynqa-jnv": {
     "name": "jnv",
@@ -13827,12 +13828,12 @@
     "officialUrl": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T12:28:55.577Z",
-    "lastVerified": "2026-11-25T12:28:55.577Z",
+    "lastChecked": "2026-11-29T02:12:04.349Z",
+    "lastVerified": "2026-11-29T02:12:04.349Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-    "contentHash": "4b58a83c8cfe87550952bb4cbc0dff4c8411770d469d85a28fc0976aa6625947",
+    "contentHash": "7883c60a862ad3b360ff6187e1008d7cefd5c67806aade7036889c1f534134b7",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

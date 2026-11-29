@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T02:03:26.192Z",
+  "last_updated": "2026-11-29T02:12:06.291Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7596,14 +7596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kucherenko-jscpd",
-      "content_hash": "532ee2adbfa40d3873f688b4b8f7a3092ff6a5253718d7a69be87d950d02a9b5",
-      "verified_at": "2026-11-27T22:45:40.890Z",
+      "content_hash": "649214bf32c1f5912c711fb56ef3de10983eead6c9575335241f30f8af071fec",
+      "verified_at": "2026-11-29T02:12:06.290Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T22:45:40.890Z"
+      "last_updated": "2026-11-29T02:12:06.290Z"
     },
     "akveo/kittenTricks": {
       "repository": "akveo/kittenTricks",
@@ -17301,14 +17301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "4b58a83c8cfe87550952bb4cbc0dff4c8411770d469d85a28fc0976aa6625947",
-      "verified_at": "2026-11-25T12:28:56.274Z",
+      "content_hash": "7883c60a862ad3b360ff6187e1008d7cefd5c67806aade7036889c1f534134b7",
+      "verified_at": "2026-11-29T02:12:05.107Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T12:28:56.274Z"
+      "last_updated": "2026-11-29T02:12:05.107Z"
     },
     "CherryHQ/cherry-studio": {
       "repository": "CherryHQ/cherry-studio",

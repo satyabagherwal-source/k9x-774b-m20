@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T02:03:26.188Z",
-  "total_cycles_completed": 13483,
-  "total_learnings_persisted": 13483,
-  "total_rules_promoted": 12121,
+  "last_updated": "2026-11-29T02:12:06.287Z",
+  "total_cycles_completed": 13485,
+  "total_learnings_persisted": 13485,
+  "total_rules_promoted": 12122,
   "history": [
-    {
-      "timestamp": "2026-11-28T06:53:33.997Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T07:03:38.003Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T07:12:55.148Z",
       "repository": "google/closure-compiler",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T02:03:26.188Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T02:12:05.104Z",
+      "repository": "Diffuspace/Clover-35B-A3B-Preview",
+      "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T02:12:06.287Z",
+      "repository": "kucherenko/jscpd",
+      "learningId": "learn-github-kucherenko-jscpd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

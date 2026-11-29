@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source**: github ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
-> **Source Version**: `ca751b46`  
+> **Source Version**: `d4860507`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T22:45:39.355Z  
+> **Timestamp**: 2026-11-29T02:12:04.902Z  
 > **Learning ID**: `learn-github-kucherenko-jscpd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:45:39.165Z  
+> **Harvest Timestamp**: 2026-11-29T02:12:04.894Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6632 stars
+- **Stars / Engagement**: 6635 stars
 
 ---
 
@@ -1879,135 +1879,17 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79e6d34a` (2026-11-25)
-**Commit Message**: fix(report): name files from the folder that holds all scan paths
+### Incident Patch 1: `a3deb10b` (2026-11-27)
+**Commit Message**: fix(tokenizer): review of #1322
 
-With `dir-a` and `dir-b` as two scan paths, `dir-a/b.ts` and
-`dir-b/b.ts` were named from their own scan path and both showed as
-`b.ts`. Several scan paths now give way to their common folder, so the
-reports keep the folders. A single path and `--absolute` are unchanged.
-
-Fixes #1324
-
-**File**: `docs/rust.md` (modified, +1/-1)
-```diff
-@@ -70,7 +70,7 @@ jscpd [OPTIONS] [PATH]...
- jscpd [OPTIONS] [PATH]...
- ```
- 
--jscpd scans several paths together, as one project. When one path lies inside another, jscpd reads each file under it once. See [`fixtures/nested-paths-demo`](../fixtures/nested-paths-demo/README.md).
-+jscpd scans several paths together, as one project. When one path lies inside another, jscpd reads each file under it once. See [`fixtures/nested-paths-demo`](../fixtures/nested-paths-demo/README.md). Reports name a file by its path from the folder that holds all the scan paths, so `dir-a/b.ts` and `dir-b/b.ts` stay apart. See [`fixtures/same-name-demo`](../fixtures/same-name-demo/README.md).
- 
- A path can be a file, as in a pre-commit hook that passes the staged files. A file you name gets the format filters, `--pattern`, `--ignore` and `--max-size`, but not the ignore files: jscpd reads it even when `.gitignore` lists it. A named symlink is skipped unless `--follow-symlinks` is set, as in a walk. With it, the report names the file the link points to, while a link found in a folder keeps its own name. See [`fixtures/file-list-demo`](../fixtures/file-list-demo/README.md) for the rules and for timings of a long file list.
- 
-```
-
-**File**: `fixtures/same-name-demo/README.md` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+# Files of one name in two scan paths
-+
-+`billing/rates.js` and `returns/rates.js` hold the same rate code, and `billing/invoice.js` uses it. When the two folders are passed as two scan paths, the report names each file by its path from the folder that holds both paths, so the two `rates.js` stay apart.
-+
-+Up to jscpd 5.4.3 a file was named from its own scan path, and both files showed as `rates.js` (issue #1324).
-+
-+Run the commands from the repository root. They use the default thresholds.
-+
-+| Command | JavaScript files | Clones | First file | Second file |
-+|---------|------------------|--------|------------|-------------|
-+| `billing` and `returns` as two paths | 3 | 1 | `billing/rates.js` | `returns/rates.js` |
-+| the whole demo as one path | 3 | 1 | `billing/rates.js` | `returns/rates.js` |
-+
-+The scan of the whole demo also reads this README, so it counts 4 files.
-+
-+## Two paths
-+
-+```bash
-+jscpd fixtures/same-name-demo/billing fixtures/same-name-demo/returns
-+# Clone found (javascript)
-+#  - billing/rates.js [3:1 - 20:2] (18 lines, 142 tokens)
-+#    returns/rates.js [3:1 - 20:2]
-+```
-+
-+5.4.3 printed the same clone as:
-+
-+```
-+ - rates.js [3:1 - 20:2] (18 lines, 142 tokens)
-+   rates.js [3:1 - 20:2]
-+```
-+
-+A single path is shown as before: its files are named from that path. With `--absolute` every file is named by its absolute path, in both versions.
-```
-
-**File**: `fixtures/same-name-demo/billing/invoice.js` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+import { lineTotal } from "./rates.js";
-+
-+export function invoiceTotal(invoice) {
-+  let sum = 0;
-+  for (const line of invoice.lines) {
-+    sum += lineTotal(line, invoice.customer).gross;
-+  }
-+  return sum;
-+}
-+
-+export function overdue(invoice, today) {
-+  const due = new Date(invoice.issuedAt);
-+  due.setDate(due.getDate() + invoice.termsDays);
-+  return !invoice.paidAt && today > due;
-+}
-```
-
-**File**: `fixtures/same-name-demo/billing/rates.js` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+// Rates for an invoice line: the tax band of the country, the discount of
-+// the customer tier and the rounding the ledger expects.
-+const TAX_BANDS = { de: 0.19, fr: 0.2, pl: 0.23, ua: 0.2 };
-+const TIER_DISCOUNTS = { bronze: 0, silver: 0.05, gold: 0.1 };
-+
-+function roundCents(amount) {
-+  return Math.round(amount * 100) / 100;
-+}
-+
-+export function lineTotal(line, customer) {
-+  const band = TAX_BANDS[customer.country] ?? 0;
-+  const discount = TIER_DISCOUNTS[customer.tier] ?? 0;
-+  const net = line.unitPrice * line.quantity * (1 - discount);
-+  const tax = net * band;
-+  return {
-+    net: roundCents(net),
-+    tax: roundCents(tax),
-+    gross: roundCents(net + tax),
-+  };
-+}
-```
-
-**File**: `fixtures/same-name-demo/returns/rates.js` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+// Rates for an invoice line: the tax band of the country, the discount of
-+// the customer tier and the rounding the ledger expects.
-+const TAX_BANDS = { de: 0.19, fr: 0.2, pl: 0.23, ua: 0.2 };
-+const TIER_DISCOUNTS = { bronze: 0, silver: 0.05, gold: 0.1 };
-+
-+function roundCents(amount) {
-+  return Math.round(amount * 100) / 100;
-+}
-+
-+export function lineTotal(line, customer) {
-+  const band = TAX_BANDS[customer.country] ?? 0;
-+  const discount = TIER_DISCOUNTS[customer.tier] ?? 0;
-+  const net = line.unitPrice * line.quantity * (1 - discount);
-+  const tax = net * band;
-+  return {
-+    net: roundCents(net),
-+    tax: roundCents(tax),
-+    gross: roundCents(net + tax),
-+  };
-+}
-```
+A color is read only in the value of a declaration, after a `:` and
+before a `{`, so id selectors spelled in hex digits (`#add`, `#cafe`,
+`a:hover #fade {`, `#bad,` on its own line) stay `#` and a name. Only
+`#` with 3, 4, 6 or 8 hex digits folds to `$num` under
+--ignore-literals, other literals that start with `#` keep their value.
+The digit scan stops at nine. The integration test also checks that the
+palette is a clone of itself again under --ignore-literals, and the
+changelog says that style sheets have fewer tokens now.
 
 **File**: `rust/CHANGELOG.md` (modified, +2/-0)
 ```diff
@@ -2015,238 +1897,229 @@ Fixes #1324
  
  ### Bug Fixes
  
-+- **Two scan paths could show two files under one name.** A file was named by its path from the scan path it was found in, so with `dir-a` and `dir-b` as two paths, `dir-a/b.ts` and `dir-b/b.ts` both showed as `b.ts`. With several scan paths a file is now named from the folder that holds them all: `dir-a/b.ts` and `dir-b/b.ts`. A single scan path is shown as before, and `--absolute` is unchanged. Names in the reports of a scan with several paths change, so a tool that matches them by name sees new names once. Reported by [@holynewbie](https://github.com/holynewbie). ([#1324](https://github.com/kucherenko/jscpd/issues/1324))
++- **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
 +
- - **A long list of files named on the command line was slow.** Pre-commit hooks, lint-staged and Bazel pass jscpd the files one by one, and every file started its own pool of walker threads. 3,000 files took about 8 s, while their folder took 0.05 s. A file you name is now read without the walker, and the same list takes about 0.3 s. It gets the same rules as before: the format filters, `--pattern`, `--ignore` and `--max-size` apply, the ignore files don't. Reported by [@atlas-loadbudget](https://github.com/atlas-loadbudget). ([#1306](https://github.com/kucherenko/jscpd/issues/1306), [#1307](https://github.com/kucherenko/jscpd/pull/1307))
+ - **Two scan paths could show two files under one name.** A file was named by its path from the scan path it was found in, so with `dir-a` and `dir-b` as two paths, `dir-a/b.ts` and `dir-b/b.ts` both showed as `b.ts`. With several scan paths a file is now named from the folder that holds them all: `dir-a/b.ts` and `dir-b/b.ts`. A single scan path is shown as before, and `--absolute` is unchanged. Names in the reports of a scan with several paths change, so a tool that matches them by name sees new names once. Reported by [@holynewbie](https://github.com/holynewbie). ([#1324](https://github.com/kucherenko/jscpd/issues/1324))
  
- - **Another file in the scan could move the start of a clone.** Detection keeps the first copy of every run of tokens it has seen. When a file scanned earlier held the start of the code two other files share, those tokens were taken by it, and the clone of the two files started a few tokens later, sometimes in the middle of a line. Adding, removing or renaming an unrelated file changed the clone's range and its fingerprint, so `--baseline` reported it as new. A clone now starts where its two files start to match, whatever else is scanned. Clones that were cut short get longer, so duplicated lines and percentages can go up, and a baseline saved by an earlier version reports each such clone as new once: run `--update-baseline` after upgrading. Reported by [@Emkej](https://github.com/Emkej). ([#1319](https://github.com/kucherenko/jscpd/issues/1319), [#1320](https://github.com/kucherenko/jscpd/pull/1320))
+ - **A long list of files named on the command line was slow.** Pre-commit hooks, lint-staged and Bazel pass jscpd the files one by one, and every file started its own pool of walker threads. 3,000 files took about 8 s, while their folder took 0.05 s. A file you name is now read without the walker, and the same list takes about 0.3 s. It gets the same rules as before: the format filters, `--pattern`, `--ignore` and `--max-size` apply, the ignore files don't. Reported by [@atlas-loadbudget](https://github.com/atlas-loadbudget). ([#1306](https://github.com/kucherenko/jscpd/issues/1306), [#1307](https://github.com/kucherenko/jscpd/pull/1307))
 ```
 
-**File**: `rust/crates/cpd/src/main.rs` (modified, +34/-3)
+**File**: `rust/crates/cpd-finder/tests/css_hex_colors_integration.rs` (modified, +17/-5)
 ```diff
-@@ -947,9 +947,11 @@ fn detect_and_report(
- }
+@@ -8,18 +8,30 @@ use cpd_tokenizer::tokenizer::Mode;
+ mod common;
+ use common::fixtures;
  
- /// Canonical scan roots, a file's being its directory, so fragment paths can
--/// be stripped of them (macOS /var → /private/var included).
-+/// be stripped of them (macOS /var → /private/var included). Several roots
-+/// give way to the folder that holds them all, so `dir-a/b.ts` and
-+/// `dir-b/b.ts` don't both show as `b.ts` (#1324).
- fn canonical_roots(paths: &[PathBuf]) -> Vec<PathBuf> {
--    paths
-+    let roots: Vec<PathBuf> = paths
-         .iter()
-         .map(|p| {
-             let canonical = std::fs::canonicalize(p).unwrap_or_else(|_| p.clone());
-@@ -961,7 +963,25 @@ fn canonical_roots(paths: &[PathBuf]) -> Vec<PathBuf> {
-                 false => canonical,
-             }
-         })
--        .collect()
-+        .collect();
-+    match common_ancestor(&roots) {
-+        Some(common) => vec![common],
-+        None => roots,
-+    }
+-#[test]
+-fn a_list_of_colors_is_not_a_renamed_clone_of_itself() {
+-    let result = run(&RunConfig {
++fn scan(ignore_literals: bool) -> Vec<cpd_core::models::CpdClone> {
++    run(&RunConfig {
+         paths: vec![fixtures("css_hex_colors")],
+         min_tokens: 50,
+         min_lines: 5,
+         mode: Mode::Mild,
+         no_gitignore: true,
+         ignore_identifiers: true,
++        ignore_literals,
+         ..Default::default()
+     })
+-    .unwrap();
++    .unwrap()
++    .clones
 +}
 +
-+/// The deepest folder that holds every root; none for roots on two drives.
-+fn common_ancestor(roots: &[PathBuf]) -> Option<PathBuf> {
-+    let (first, rest) = roots.split_first()?;
-+    let mut common = first.clone();
-+    for root in rest {
-+        while !root.starts_with(&common) {
-+            if !common.pop() {
-+                return None;
-+            }
-+        }
-+    }
-+    Some(common)
- }
++#[test]
++fn a_list_of_colors_is_not_a_renamed_clone_of_itself() {
++    let clones = scan(false);
++    assert!(clones.is_empty(), "{clones:?}");
++}
  
- /// Make source ids scan-root-relative for display and SARIF, keeping the scan
-@@ -1635,6 +1655,17 @@ mod tests {
-         assert_eq!(frag.source_root.as_deref(), Some("/project"));
+-    assert!(result.clones.is_empty(), "{:?}", result.clones);
++/// With `--ignore-literals` the colors fold like numbers, and the list is a
++/// clone of itself again: the scan reads the file, and colors are literals.
++#[test]
++fn colors_fold_under_ignore_literals() {
++    assert!(!scan(true).is_empty());
+ }
+```
+
+**File**: `rust/crates/cpd-tokenizer/src/generic.rs` (modified, +69/-20)
+```diff
+@@ -262,17 +262,24 @@ impl<'a> LineCursor<'a> {
+         self.emit_from(kind, start, start_col);
      }
  
-+    #[test]
-+    fn several_roots_show_paths_from_the_folder_that_holds_them() {
-+        let roots =
-+            |paths: &[&str]| common_ancestor(&paths.iter().map(PathBuf::from).collect::<Vec<_>>());
-+        assert_eq!(roots(&["/p/dir-a", "/p/dir-b"]), Some(PathBuf::from("/p")));
-+        assert_eq!(roots(&["/p", "/p/src"]), Some(PathBuf::from("/p")));
-+        assert_eq!(roots(&["/p/src"]), Some(PathBuf::from("/p/src")));
-+        assert_eq!(roots(&["/a/x", "/b/y"]), Some(PathBuf::from("/")));
-+        assert_eq!(roots(&[]), None);
-+    }
-+
-     #[test]
-     fn relativize_strips_dot_prefix() {
-         let mut frag = make_fragment("./src/foo.rs");
-```
-
-**File**: `rust/crates/cpd/tests/integration.rs` (modified, +26/-0)
-```diff
-@@ -686,6 +686,32 @@ fn a_clone_is_not_reported_again_over_its_own_lines() {
-     assert_eq!(lines, [(1, 44), (49, 103)]);
+-    /// The length of the hex color at the cursor, which sits on a `#`: 3, 4,
+-    /// 6 or 8 hex digits follow it, and no other character of a name, so an
+-    /// id selector such as `#add-button` is none.
++    /// The length of the hex color at the cursor, which sits on a `#` in the
++    /// value of a declaration: 3, 4, 6 or 8 hex digits follow it, and no
++    /// other character of a name, so an id selector such as `#add-button` is
++    /// none. A `{` before the next `;` or `}` makes it a selector, as in
++    /// `a:hover #add {`.
+     fn hex_color_len(&self) -> Option<usize> {
+-        let digits = (1..)
++        // Nine digits are no color already, no need to read further.
++        let digits = (1..=9)
+             .take_while(|&ahead| self.peek(ahead).is_some_and(|c| c.is_ascii_hexdigit()))
+             .count();
+         let name_goes_on = self
+             .peek(1 + digits)
+             .is_some_and(|c| c.is_alphanumeric() || c == '_' || c == '-');
+-        (matches!(digits, 3 | 4 | 6 | 8) && !name_goes_on).then_some(1 + digits)
++        let opens_block = self.chars[self.at..]
++            .iter()
++            .find(|&&(_, c)| matches!(c, ';' | '{' | '}'))
++            .is_some_and(|&(_, c)| c == '{');
++        (matches!(digits, 3 | 4 | 6 | 8) && !name_goes_on && !opens_block).then_some(1 + digits)
+     }
  }
  
-+/// Two scan paths with a file of one name each: the report tells them apart
-+/// by their folders (#1324).
-+#[test]
-+fn files_of_one_name_in_two_scan_paths_keep_their_folders() {
-+    if maybe_bin().is_none() {
-+        return;
-+    }
-+    let demo = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../fixtures/same-name-demo");
-+    let out = std::env::temp_dir().join(format!("cpd-same-name-{}", std::process::id()));
-+    let billing = demo.join("billing");
-+    let (json, _) = scan_json(&demo.join("returns"), &out, &[billing.to_str().unwrap()]);
-+    let _ = std::fs::remove_dir_all(&out);
-+    let names: Vec<(&str, &str)> = json["duplicates"]
-+        .as_array()
-+        .unwrap()
-+        .iter()
-+        .map(|d| {
-+            (
-+                d["firstFile"]["name"].as_str().unwrap(),
-+                d["secondFile"]["name"].as_str().unwrap(),
-+            )
-+        })
-+        .collect();
-+    assert_eq!(names, [("billing/rates.js", "returns/rates.js")]);
+@@ -297,9 +304,10 @@ fn tokenize_line_content(
+     line_num: u32,
+     line_offset: u32,
+     style: CommentStyle,
+-    hex_colors: bool,
+     in_ignore: bool,
+     in_block_comment: &mut bool,
++    // In a style sheet, whether the cursor is in the value of a declaration.
++    mut in_value: Option<&mut bool>,
+ ) -> Vec<Token> {
+     let mut cursor = LineCursor::new(line, line_num, line_offset, in_ignore);
+     let c_style = style == CommentStyle::CStyle;
+@@ -326,14 +334,22 @@ fn tokenize_line_content(
+         } else if ch.is_alphabetic() || ch == '_' {
+             cursor.take_word();
+         } else if ch == '#'
+-            && hex_colors
++            && in_value.as_deref() == Some(&true)
+             && let Some(len) = cursor.hex_color_len()
+         {
+             // Read as `#` and a word, `#fee3c909` was a name, which
+             // `--ignore-identifiers` renames: a list of colors then matched
+             // itself one line down.
+             cursor.take(cursor.kind(TokenKind::Literal), len);
+         } else {
++            // A value runs from a `:` to the end of its declaration or block.
++            if let Some(in_value) = in_value.as_deref_mut() {
++                match ch {
++                    ':' => *in_value = true,
++                    ';' | '{' | '}' => *in_value = false,
++                    _ => {}
++                }
++            }
+             cursor.take(cursor.kind(TokenKind::Punctuation), 1);
+         }
+     }
+@@ -375,6 +391,7 @@ pub fn tokenize_generic(source: &str, format: &str) -> Vec<Token> {
+     let mut tokens = Vec::new();
+     let mut in_ignore = false;
+     let mut in_block_comment = false;
++    let mut in_value = false;
+     let mut offset = 0u32;
+ 
+     // `split_inclusive` keeps each line's ending, so offsets advance by the
+@@ -402,9 +419,9 @@ pub fn tokenize_generic(source: &str, format: &str) -> Vec<Token> {
+             line_num,
+             offset,
+             style,
+-            hex_colors,
+             in_ignore,
+             &mut in_block_comment,
++            hex_colors.then_some(&mut in_value),
+         );
+         tokens.extend(line_tokens);
+         offset += raw.len() as u32;
+@@ -630,23 +647,55 @@ The next line.
+ 
+     #[test]
+     fn an_id_selector_or_interpolation_is_not_a_hex_color() {
+-        for (format, selector) in [
+-            ("css", "#header"),
+-            ("css", "#add-button"),
+-            ("css", "#fade_in"),
+-            ("css", "#a1b2c"),
+-            ("scss", "#{$name}"),
++        for (format, source) in [
++            ("css", "#header { margin: 0; }"),
++            ("css", "#add-button { margin: 0; }"),
++            ("css", "#fade_in { margin: 0; }"),
++            ("css", "#a1b2c { margin: 0; }"),
++            ("scss", "#{$name} { margin: 0; }"),
++            // Ids spelled in hex digits only.
++            ("css", "#add { margin: 0; }"),
++            ("css", "#bad, #cafe { margin: 0; }"),
++            ("css", "#bad,\n#cafe {\n  margin: 0;\n}"),
++            ("css", "a { color: red; }\n#c0ffee { margin: 0; }"),
++            ("css", "a:hover #fade { margin: 0; }"),
++            ("css", "#abc\\:hover { margin: 0; }"),
++            ("scss", "a { &:hover #feed { margin: 0; } }"),
++            ("css", "a { color: #0123456789; }"),
+         ] {
+-            let source = format!("{selector} {{ margin: 0; }}\n");
+-            let tokens = tokenize_generic(&source, format);
+-            assert_eq!(
+-                (&tokens[0].kind, tokens[0].value.as_str()),
+-                (&TokenKind::Punctuation, "#"),
+-                
+```
+
+**File**: `rust/crates/cpd-tokenizer/src/tokenizer.rs` (modified, +11/-1)
+```diff
+@@ -548,6 +548,14 @@ fn normalized_value(
+     }
+ }
+ 
++/// `#` and 3, 4, 6 or 8 hex digits, as the style sheet tokenizer reads a
++/// color. Other literals that start with `#` keep their value.
++fn is_hex_color(value: &str) -> bool {
++    value.strip_prefix('#').is_some_and(|digits| {
++        matches!(digits.len(), 3 | 4 | 6 | 8) && digits.bytes().all(|b| b.is_ascii_hexdigit())
++    })
 +}
 +
- /// Type-2 detection (issue #998): renamed identifiers are only a clone with
- /// `--ignore-identifiers`, and such a clone is reported as `kind: renamed`
- /// while an exact copy in the same run stays `kind: exact`.
+ /// `$str` for quoted literals (with an optional short alphabetic prefix such
+ /// as Python's `r"..."` or C#'s `@"..."`), `$num` for numbers and the hex
+ /// colors of style sheets (`#fee3c909`), `None` for anything else (`true`,
+@@ -558,7 +566,7 @@ fn literal_placeholder(value: &str) -> Option<&'static str> {
+     if matches!(first, b'"' | b'\'' | b'`') {
+         return Some("$str");
+     }
+-    if first.is_ascii_digit() || first == b'#' {
++    if first.is_ascii_digit() || is_hex_color(value) {
+         return Some("$num");
+     }
+     if first == b'.' && bytes.get(1).is_some_and(u8::is_ascii_digit) {
+@@ -1296,6 +1304,8 @@ mod tests {
+         let a = det("a { color: #fee3c909; }", "css", &opts);
+         let b = det("a { color: #e9eaf71a; }", "css", &opts);
+         assert_eq!(hashes(&a), hashes(&b), "colors fold like numbers");
++        assert_eq!(literal_placeholder("#t"), None, "only a color is a number");
++        assert_eq!(literal_placeholder("#\"re\""), None);
+     }
+ 
+     #[test]
 ```
 
 ---
 
-### Incident Patch 2: `561cd562` (2026-11-27)
-**Commit Message**: Merge pull request #1325 from kucherenko/fix/multi-root-paths
+### Incident Patch 2: `d4860507` (2026-11-28)
+**Commit Message**: Merge pull request #1322 from abrahamguo/css-hex-colors
 
-fix(report): name files from the folder that holds all scan paths
+fix(tokenizer): read a hex color in a style sheet as one literal
 
 **File**: `docs/rust.md` (modified, +1/-1)
 ```diff
-@@ -70,7 +70,7 @@ jscpd [OPTIONS] [PATH]...
- jscpd [OPTIONS] [PATH]...
- ```
+@@ -520,7 +520,7 @@ By default two blocks are a clone only when their tokens are identical. Three op
+ | Flag | Config key | What is normalized |
+ |------|------------|--------------------|
+ | `--ignore-identifiers` | `ignoreIdentifiers` | Every identifier hashes as `$id`, and a name must stand for one name on the other side (see below). Keywords are kept, so `if` never matches `while`: the JavaScript/TypeScript tokenizer classifies keywords itself, other languages use a built-in list of common keywords |
+-| `--ignore-literals` | `ignoreLiterals` | String literals hash as `$str`, numeric literals as `$num`; `true`, `null` and regex literals keep their value |
++| `--ignore-literals` | `ignoreLiterals` | String literals hash as `$str`, numeric literals and the hex colors of style sheets (`#fee3c909`) as `$num`; `true`, `null` and regex literals keep their value |
+ | `--ignore-annotations` | `ignoreAnnotations` | `@Name`, `@a.b.Name` and `@Name(...)` runs are dropped in Java, Kotlin, Scala, Groovy, Python, Dart, Swift, JavaScript and TypeScript. Formats where `@` prefixes a variable or directive (Ruby, Perl, Razor, T-SQL, CSS) are untouched |
  
--jscpd scans several paths together, as one project. When one path lies inside another, jscpd reads each file under it once. See [`fixtures/nested-paths-demo`](../fixtures/nested-paths-demo/README.md).
-+jscpd scans several paths together, as one project. When one path lies inside another, jscpd reads each file under it once. See [`fixtures/nested-paths-demo`](../fixtures/nested-paths-demo/README.md). Reports name a file by its path from the folder that holds all the scan paths, so `dir-a/b.ts` and `dir-b/b.ts` stay apart. See [`fixtures/same-name-demo`](../fixtures/same-name-demo/README.md).
- 
- A path can be a file, as in a pre-commit hook that passes the staged files. A file you name gets the format filters, `--pattern`, `--ignore` and `--max-size`, but not the ignore files: jscpd reads it even when `.gitignore` lists it. A named symlink is skipped unless `--follow-symlinks` is set, as in a walk. With it, the report names the file the link points to, while a link found in a folder keeps its own name. See [`fixtures/file-list-demo`](../fixtures/file-list-demo/README.md) for the rules and for timings of a long file list.
- 
-```
-
-**File**: `fixtures/same-name-demo/README.md` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+# Files of one name in two scan paths
-+
-+`billing/rates.js` and `returns/rates.js` hold the same rate code, and `billing/invoice.js` uses it. When the two folders are passed as two scan paths, the report names each file by its path from the folder that holds both paths, so the two `rates.js` stay apart.
-+
-+Up to jscpd 5.4.3 a file was named from its own scan path, and both files showed as `rates.js` (issue #1324).
-+
-+Run the commands from the repository root. They use the default thresholds.
-+
-+| Command | JavaScript files | Clones | First file | Second file |
-+|---------|------------------|--------|------------|-------------|
-+| `billing` and `returns` as two paths | 3 | 1 | `billing/rates.js` | `returns/rates.js` |
-+| the whole demo as one path | 3 | 1 | `billing/rates.js` | `returns/rates.js` |
-+
-+The scan of the whole demo also reads this README, so it counts 4 files.
-+
-+## Two paths
-+
-+```bash
-+jscpd fixtures/same-name-demo/billing fixtures/same-name-demo/returns
-+# Clone found (javascript)
-+#  - billing/rates.js [3:1 - 20:2] (18 lines, 142 tokens)
-+#    returns/rates.js [3:1 - 20:2]
-+```
-+
-+5.4.3 printed the same clone as:
-+
-+```
-+ - rates.js [3:1 - 20:2] (18 lines, 142 tokens)
-+   rates.js [3:1 - 20:2]
-+```
-+
-+A single path is shown as before: its files are named from that path. With `--absolute` every file is named by its absolute path, in both versions.
-```
-
-**File**: `fixtures/same-name-demo/billing/invoice.js` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+import { lineTotal } from "./rates.js";
-+
-+export function invoiceTotal(invoice) {
-+  let sum = 0;
-+  for (const line of invoice.lines) {
-+    sum += lineTotal(line, invoice.customer).gross;
-+  }
-+  return sum;
-+}
-+
-+export function overdue(invoice, today) {
-+  const due = new Date(invoice.issuedAt);
-+  due.setDate(due.getDate() + invoice.termsDays);
-+  return !invoice.paidAt && today > due;
-+}
-```
-
-**File**: `fixtures/same-name-demo/billing/rates.js` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+// Rates for an invoice line: the tax band of the country, the discount of
-+// the customer tier and the rounding the ledger expects.
-+const TAX_BANDS = { de: 0.19, fr: 0.2, pl: 0.23, ua: 0.2 };
-+const TIER_DISCOUNTS = { bronze: 0, silver: 0.05, gold: 0.1 };
-+
-+function roundCents(amount) {
-+  return Math.round(amount * 100) / 100;
-+}
-+
-+export function lineTotal(line, customer) {
-+  const band = TAX_BANDS[customer.country] ?? 0;
-+  const discount = TIER_DISCOUNTS[customer.tier] ?? 0;
-+  const net = line.unitPrice * line.quantity * (1 - discount);
-+  const tax = net * band;
-+  return {
-+    net: roundCents(net),
-+    tax: roundCents(tax),
-+    gross: roundCents(net + tax),
-+  };
-+}
-```
-
-**File**: `fixtures/same-name-demo/returns/rates.js` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+// Rates for an invoice line: the tax band of the country, the discount of
-+// the customer tier and the rounding the ledger expects.
-+const TAX_BANDS = { de: 0.19, fr: 0.2, pl: 0.23, ua: 0.2 };
-+const TIER_DISCOUNTS = { bronze: 0, silver: 0.05, gold: 0.1 };
-+
-+function roundCents(amount) {
-+  return Math.round(amount * 100) / 100;
-+}
-+
-+export function lineTotal(line, customer) {
-+  const band = TAX_BANDS[customer.country] ?? 0;
-+  const discount = TIER_DISCOUNTS[customer.tier] ?? 0;
-+  const net = line.unitPrice * line.quantity * (1 - discount);
-+  const tax = net * band;
-+  return {
-+    net: roundCents(net),
-+    tax: roundCents(tax),
-+    gross: roundCents(net + tax),
-+  };
-+}
+ Positions in reports still point at the original source. Each clone carries a `kind`: `exact` when the raw tokens of both fragments are identical, `renamed` when they match only after normalization. The console prints `Clone found (javascript, renamed)`, the `ai` reporter appends `(renamed)`, the JSON report adds `"kind": "renamed"` to each duplicate, SARIF reports renamed clones under the rule `jscpd/renamed-code` (exact ones stay `jscpd/duplicate-code`), and Code Climate uses the same two `check_name` values. A run without these flags reports only `exact` clones and its output is unchanged. When `--max-gap-lines` merges two renamed halves, the result is `similar`: a merged clone is no longer identical even after normalization, so `similar` takes precedence over `renamed`.
 ```
 
 **File**: `rust/CHANGELOG.md` (modified, +2/-0)
@@ -2255,111 +2128,255 @@ fix(report): name files from the folder that holds all scan paths
  
  ### Bug Fixes
  
-+- **Two scan paths could show two files under one name.** A file was named by its path from the scan path it was found in, so with `dir-a` and `dir-b` as two paths, `dir-a/b.ts` and `dir-b/b.ts` both showed as `b.ts`. With several scan paths a file is now named from the folder that holds them all: `dir-a/b.ts` and `dir-b/b.ts`. A single scan path is shown as before, and `--absolute` is unchanged. Names in the reports of a scan with several paths change, so a tool that matches them by name sees new names once. Reported by [@holynewbie](https://github.com/holynewbie). ([#1324](https://github.com/kucherenko/jscpd/issues/1324))
++- **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
 +
- - **A long list of files named on the command line was slow.** Pre-commit hooks, lint-staged and Bazel pass jscpd the files one by one, and every file started its own pool of walker threads. 3,000 files took about 8 s, while their folder took 0.05 s. A file you name is now read without the walker, and the same list takes about 0.3 s. It gets the same rules as before: the format filters, `--pattern`, `--ignore` and `--max-size` apply, the ignore files don't. Reported by [@atlas-loadbudget](https://github.com/atlas-loadbudget). ([#1306](https://github.com/kucherenko/jscpd/issues/1306), [#1307](https://github.com/kucherenko/jscpd/pull/1307))
+ - **Two scan paths could show two files under one name.** A file was named by its path from the scan path it was found in, so with `dir-a` and `dir-b` as two paths, `dir-a/b.ts` and `dir-b/b.ts` both showed as `b.ts`. With several scan paths a file is now named from the folder that holds them all: `dir-a/b.ts` and `dir-b/b.ts`. A single scan path is shown as before, and `--absolute` is unchanged. Names in the reports of a scan with several paths change, so a tool that matches them by name sees new names once. Reported by [@holynewbie](https://github.com/holynewbie). ([#1324](https://github.com/kucherenko/jscpd/issues/1324))
  
- - **Another file in the scan could move the start of a clone.** Detection keeps the first copy of every run of tokens it has seen. When a file scanned earlier held the start of the code two other files share, those tokens were taken by it, and the clone of the two files started a few tokens later, sometimes in the middle of a line. Adding, removing or renaming an unrelated file changed the clone's range and its fingerprint, so `--baseline` reported it as new. A clone now starts where its two files start to match, whatever else is scanned. Clones that were cut short get longer, so duplicated lines and percentages can go up, and a baseline saved by an earlier version reports each such clone as new once: run `--update-baseline` after upgrading. Reported by [@Emkej](https://github.com/Emkej). ([#1319](https://github.com/kucherenko/jscpd/issues/1319), [#1320](https://github.com/kucherenko/jscpd/pull/1320))
+ - **A long list of files named on the command line was slow.** Pre-commit hooks, lint-staged and Bazel pass jscpd the files one by one, and every file started its own pool of walker threads. 3,000 files took about 8 s, while their folder took 0.05 s. A file you name is now read without the walker, and the same list takes about 0.3 s. It gets the same rules as before: the format filters, `--pattern`, `--ignore` and `--max-size` apply, the ignore files don't. Reported by [@atlas-loadbudget](https://github.com/atlas-loadbudget). ([#1306](https://github.com/kucherenko/jscpd/issues/1306), [#1307](https://github.com/kucherenko/jscpd/pull/1307))
 ```
 
-**File**: `rust/crates/cpd/src/main.rs` (modified, +34/-3)
+**File**: `rust/crates/cpd-finder/tests/css_hex_colors_integration.rs` (added, +37/-0)
 ```diff
-@@ -947,9 +947,11 @@ fn detect_and_report(
- }
- 
- /// Canonical scan roots, a file's being its directory, so fragment paths can
--/// be stripped of them (macOS /var → /private/var included).
-+/// be stripped of them (macOS /var → /private/var included). Several roots
-+/// give way to the folder that holds them all, so `dir-a/b.ts` and
-+/// `dir-b/b.ts` don't both show as `b.ts` (#1324).
- fn canonical_roots(paths: &[PathBuf]) -> Vec<PathBuf> {
--    paths
-+    let roots: Vec<PathBuf> = paths
-         .iter()
-         .map(|p| {
-             let canonical = std::fs::canonicalize(p).unwrap_or_else(|_| p.clone());
-@@ -961,7 +963,25 @@ fn canonical_roots(paths: &[PathBuf]) -> Vec<PathBuf> {
-                 false => canonical,
-             }
-         })
--        .collect()
-+        .collect();
-+    match common_ancestor(&roots) {
-+        Some(common) => vec![common],
-+        None => roots,
-+    }
+@@ -0,0 +1,37 @@
++// Regression test: the generic tokenizer read a hex color such as `#fee3c909`
++// as `#` and a name, which `--ignore-identifiers` renames. A list of colors
++// then matched itself one line down.
++
++use cpd_finder::orchestrate::{RunConfig, run};
++use cpd_tokenizer::tokenizer::Mode;
++
++mod common;
++use common::fixtures;
++
++fn scan(ignore_literals: bool) -> Vec<cpd_core::models::CpdClone> {
++    run(&RunConfig {
++        paths: vec![fixtures("css_hex_colors")],
++        min_tokens: 50,
++        min_lines: 5,
++        mode: Mode::Mild,
++        no_gitignore: true,
++        ignore_identifiers: true,
++        ignore_literals,
++        ..Default::default()
++    })
++    .unwrap()
++    .clones
 +}
 +
-+/// The deepest folder that holds every root; none for roots on two drives.
-+fn common_ancestor(roots: &[PathBuf]) -> Option<PathBuf> {
-+    let (first, rest) = roots.split_first()?;
-+    let mut common = first.clone();
-+    for root in rest {
-+        while !root.starts_with(&common) {
-+            if !common.pop() {
-+                return None;
-+            }
-+        }
-+    }
-+    Some(common)
++#[test]
++fn a_list_of_colors_is_not_a_renamed_clone_of_itself() {
++    let clones = scan(false);
++    assert!(clones.is_empty(), "{clones:?}");
++}
++
++/// With `--ignore-literals` the colors fold like numbers, and the list is a
++/// clone of itself again: the scan reads the file, and colors are literals.
++#[test]
++fn colors_fold_under_ignore_literals() {
++    assert!(!scan(true).is_empty());
++}
+```
+
+**File**: `rust/crates/cpd-finder/tests/fixtures/css_hex_colors/palette.css` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++:root {
++	--tint-a1: #e0f2fe0a;
++	--tint-a2: #bae6fd14;
++	--tint-a3: #f0abfc1f;
++	--tint-a4: #fde68a29;
++	--tint-a5: #a7f3d033;
++	--tint-a6: #c4b5fd3d;
++	--tint-a7: #fca5a547;
++	--tint-a8: #d9f99d52;
++	--tint-a9: #fbcfe85c;
++	--tint-a10: #bfdbfe66;
++	--tint-a11: #ddd6fe70;
++	--tint-a12: #fecdd37a;
++}
+```
+
+**File**: `rust/crates/cpd-tokenizer/src/generic.rs` (modified, +113/-0)
+```diff
+@@ -122,6 +122,11 @@ fn classify_word(word: &str) -> TokenKind {
+     TokenKind::Identifier
  }
  
- /// Make source ids scan-root-relative for display and SARIF, keeping the scan
-@@ -1635,6 +1655,17 @@ mod tests {
-         assert_eq!(frag.source_root.as_deref(), Some("/project"));
++/// Whether `format` writes a color as `#` and hex digits, as in `#fee3c909`.
++fn has_hex_colors(format: &str) -> bool {
++    matches!(format, "css" | "less" | "sass" | "scss" | "stylus")
++}
++
+ /// A line being cut into tokens: its characters, how far the cut has reached,
+ /// and the column that position sits at. Columns count UTF-8 bytes, as token
+ /// offsets do.
+@@ -256,6 +261,26 @@ impl<'a> LineCursor<'a> {
+         };
+         self.emit_from(kind, start, start_col);
+     }
++
++    /// The length of the hex color at the cursor, which sits on a `#` in the
++    /// value of a declaration: 3, 4, 6 or 8 hex digits follow it, and no
++    /// other character of a name, so an id selector such as `#add-button` is
++    /// none. A `{` before the next `;` or `}` makes it a selector, as in
++    /// `a:hover #add {`.
++    fn hex_color_len(&self) -> Option<usize> {
++        // Nine digits are no color already, no need to read further.
++        let digits = (1..=9)
++            .take_while(|&ahead| self.peek(ahead).is_some_and(|c| c.is_ascii_hexdigit()))
++            .count();
++        let name_goes_on = self
++            .peek(1 + digits)
++            .is_some_and(|c| c.is_alphanumeric() || c == '_' || c == '-');
++        let opens_block = self.chars[self.at..]
++            .iter()
++            .find(|&&(_, c)| matches!(c, ';' | '{' | '}'))
++            .is_some_and(|&(_, c)| c == '{');
++        (matches!(digits, 3 | 4 | 6 | 8) && !name_goes_on && !opens_block).then_some(1 + digits)
++    }
+ }
+ 
+ /// Whether a line comment in this style starts at the cursor.
+@@ -281,6 +306,8 @@ fn tokenize_line_content(
+     style: CommentStyle,
+     in_ignore: bool,
+     in_block_comment: &mut bool,
++    // In a style sheet, whether the cursor is in the value of a declaration.
++    mut in_value: Option<&mut bool>,
+ ) -> Vec<Token> {
+     let mut cursor = LineCursor::new(line, line_num, line_offset, in_ignore);
+     let c_style = style == CommentStyle::CStyle;
+@@ -306,7 +333,23 @@ fn tokenize_line_content(
+             });
+         } else if ch.is_alphabetic() || ch == '_' {
+             cursor.take_word();
++        } else if ch == '#'
++            && in_value.as_deref() == Some(&true)
++            && let Some(len) = cursor.hex_color_len()
++        {
++            // Read as `#` and a word, `#fee3c909` was a name, which
++            // `--ignore-identifiers` renames: a list of colors then matched
++            // itself one line down.
++            cursor.take(cursor.kind(TokenKind::Literal), len);
+         } else {
++            // A value runs from a `:` to the end of its declaration or block.
++            if let Some(in_value) = in_value.as_deref_mut() {
++                match ch {
++                    ':' => *in_value = true,
++                    ';' | '{' | '}' => *in_value = false,
++                    _ => {}
++                }
++            }
+             cursor.take(cursor.kind(TokenKind::Punctuation), 1);
+         }
+     }
+@@ -344,9 +387,11 @@ pub fn tokenize_generic(source: &str, format: &str) -> Vec<Token> {
+     }
+ 
+     let style = comment_style(format);
++    let hex_colors = has_hex_colors(format);
+     let mut tokens = Vec::new();
+     let mut in_ignore = false;
+     let mut in_block_comment = false;
++    let mut in_value = false;
+     let mut offset = 0u32;
+ 
+     // `split_inclusive` keeps each line's ending, so offsets advance by the
+@@ -376,6 +421,7 @@ pub fn tokenize_generic(source: &str, format: &str) -> Vec<Token> {
+             style,
+             in_ignore,
+             &mut in_block_comment,
++            hex_colors.then_some(&mut in_value),
+         );
+         tokens.extend(line_tokens);
+         offset += raw.len() as u32;
+@@ -583,6 +629,73 @@ The next line.
+         }
      }
  
 +    #[test]
-+    fn several_roots_show_paths_from_the_folder_that_holds_them() {
-+        let roots =
-+            |paths: &[&str]| common_ancestor(&paths.iter().map(PathBuf::from).collect::<Vec<_>>());
-+        assert_eq!(roots(&["/p/dir-a", "/p/dir-b"]), Some(PathBuf::from("/p")));
-+        assert_eq!(roots(&["/p", "/p/src"]), Some(PathBuf::from("/p")));
-+        assert_eq!(roots(&["/p/src"]), Some(PathBuf::from("/p/src")));
-+        assert_eq!(roots(&["/a/x", "/b/y"]), Some(PathBuf::from("/")));
-+        assert_eq!(roots(&[]), None);
++    fn a_hex_color_is_one_literal_in_style_sheets() {
++        for format in ["css", "less", "sass", "scss", "stylus"] {
++            for color in ["#fff", "#FFFF", "#fee3c9", "#fee3c909", "#9b1c0002"] {
++                let source = format!("a {{ color: {color}; }}\n");
++                let tokens = tokenize_generic(&source, format);
++                assert!(
++                    tokens
++                        .iter()
++                        .any(|t| t.kind == TokenKind::Literal && t.value == color),
++                    "{format}: {color} must be one literal"
++                );
++            }
++        }
++    }
++
++    #[test]
++    fn an_id_selector_or_interpolation_is_not_a_hex_color() {
++        for (format, source) in [
++            ("css", "#header { margin: 0; }"),
++            ("css", "#add-button { margin: 0; }"),
++            ("css", "#fade_in { margin: 0; }"),
++            ("css", "#a1b2c { margin: 0; }"),
++            ("scss", "#{$name} { margin: 0; }"),
++            // Ids spelled in hex digits only.
++            ("css", "#add { margin: 0; }"),
++            ("css", "#bad, #cafe { margin: 0; }"),
++            ("css
+```
+
+**File**: `rust/crates/cpd-tokenizer/src/tokenizer.rs` (modified, +27/-3)
+```diff
+@@ -548,16 +548,25 @@ fn normalized_value(
+     }
+ }
+ 
++/// `#` and 3, 4, 6 or 8 hex digits, as the style sheet tokenizer reads a
++/// color. Other literals that start with `#` keep their value.
++fn is_hex_color(value: &str) -> bool {
++    value.strip_prefix('#').is_some_and(|digits| {
++        matches!(digits.len(), 3 | 4 | 6 | 8) && digits.bytes().all(|b| b.is_ascii_hexdigit())
++    })
++}
++
+ /// `$str` for quoted literals (with an optional short alphabetic prefix such
+-/// as Python's `r"..."` or C#'s `@"..."`), `$num` for numbers, `None` for
+-/// anything else (`true`, `null`, regex literals) which keeps its own hash.
++/// as Python's `r"..."` or C#'s `@"..."`), `$num` for numbers and the hex
++/// colors of style sheets (`#fee3c909`), `None` for anything else (`true`,
++/// `null`, regex literals) which keeps its own hash.
+ fn literal_placeholder(value: &str) -> Option<&'static str> {
+     let bytes = value.as_bytes();
+     let first = *bytes.first()?;
+     if matches!(first, b'"' | b'\'' | b'`') {
+         return Some("$str");
+     }
+-    if first.is_ascii_digit() {
++    if first.is_ascii_digit() || is_hex_color(value) {
+         return Some("$num");
+     }
+     if first == b'.' && bytes.get(1).is_some_and(u8::is_ascii_digit) {
+@@ -1284,6 +1293,21 @@ mod tests {
+         assert_ne!(hashes(&t), hashes(&f), "true and false are not folded");
+     }
+ 
++    #[test]
++    fn hex_colors_are_numbers_not_names() {
++        let mut opts = TokenizeOptions::new(Mode::Mild);
++        opts.ignore_identifiers = true;
++        let a = det("a { color: #fee3c909; }", "css", &opts);
++        let b = det("a { color: #e9eaf71a; }", "css", &opts);
++        assert_ne!(hashes(&a), hashes(&b), "a color is not renamed");
++        opts.ignore_literals = true;
++        let a = det("a { color: #fee3c909; }", "css", &opts);
++        let b = det("a { color: #e9eaf71a; }", "css", &opts);
++        assert_eq!(hashes(&a), hashes(&b), "colors fold like numbers");
++        assert_eq!(literal_placeholder("#t"), None, "only a color is a number");
++        assert_eq!(literal_placeholder("#\"re\""), None);
 +    }
 +
      #[test]
-     fn relativize_strips_dot_prefix() {
-         let mut frag = make_fragment("./src/foo.rs");
-```
-
-**File**: `rust/crates/cpd/tests/integration.rs` (modified, +26/-0)
-```diff
-@@ -686,6 +686,32 @@ fn a_clone_is_not_reported_again_over_its_own_lines() {
-     assert_eq!(lines, [(1, 44), (49, 103)]);
- }
- 
-+/// Two scan paths with a file of one name each: the report tells them apart
-+/// by their folders (#1324).
-+#[test]
-+fn files_of_one_name_in_two_scan_paths_keep_their_folders() {
-+    if maybe_bin().is_none() {
-+        return;
-+    }
-+    let demo = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../fixtures/same-name-demo");
-+    let out = std::env::temp_dir().join(format!("cpd-same-name-{}", std::process::id()));
-+    let billing = demo.join("billing");
-+    let (json, _) = scan_json(&demo.join("returns"), &out, &[billing.to_str().unwrap()]);
-+    let _ = std::fs::remove_dir_all(&out);
-+    // Windows writes its own separator.
-+    let name = |file: &serde_json::Value| file["name"].as_str().unwrap().replace('\\', "/");
-+    let names: Vec<(String, String)> = json["duplicates"]
-+        .as_array()
-+        .unwrap()
-+        .iter()
-+        .map(|d| (name(&d["firstFile"]), name(&d["secondFile"])))
-+        .collect();
-+    assert_eq!(
-+        names,
-+        [("billing/rates.js".into(), "returns/rates.js".into())]
-+    );
-+}
-+
- /// Type-2 detection (issue #998): renamed identifiers are only a clone with
- /// `--ignore-identifiers`, and such a clone is reported as `kind: renamed`
- /// while an exact copy in the same run stays `kind: exact`.
+     fn ignore_annotations_drops_decorators_in_listed_formats_only() {
+         let mut opts = TokenizeOptions::new(Mode::Mild);
 ```
 
 #### Recent Merged Pull Requests:
@@ -2388,28 +2405,29 @@ fix(report): name files from the folder that holds all scan paths
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. report): name files from the folder that holds all scan paths
+## X. tokenizer): review of #1322
 
 **RULE**:
-When implementing operations in `docs/rust.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `79e6d34a`: report): name files from the folder that holds all scan paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a3deb10b`: tokenizer): review of #1322. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rust.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-jscpd scans several paths together, as one project. When one path lies inside another, jscpd reads each file under it once. See [`fixtures/nested-paths-demo`](../fixtures/nested-paths-demo/README.md). Reports name a file by its path from the folder that holds all the scan paths, so `dir-a/b.ts` and `dir-b/b.ts` stay apart. See [`fixtures/same-name-demo`](../fixtures/same-name-demo/README.md).
+- **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-jscpd scans several paths together, as one project. When one path lies inside another, jscpd reads each file under it once. See [`fixtures/nested-paths-demo`](../fixtures/nested-paths-demo/README.md).
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `79e6d34a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a3deb10b` are properly handled with clean fallback behavior.

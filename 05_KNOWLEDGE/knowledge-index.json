@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T02:03:33.144Z",
+  "last_updated": "2026-11-29T02:12:19.659Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27391,
+  "total_items": 27396,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "59f3e24f2d16907dafe49ec0bb71cabb5e1d8d0cf532edacd015870450f8df67",
+      "content_hash": "55a7bbade27b7e8e67f91660da9784a0ac032bddcea5374cbd2bef74a87c34bf",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T01:54:28.706Z"
+      "persisted_at": "2026-11-29T02:12:19.439Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "01140e26be416763462823964cbb4a41477c87d4de6b3c71508f9e8c48f2b647",
+      "content_hash": "336575f0def9aad24e62f968108b2c38783948000d068c8a4fab28fb90d8762a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T01:54:28.993Z"
+      "persisted_at": "2026-11-29T02:12:19.659Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114813,10 +114813,10 @@
       "relative_path": "08_VERIFICATION/kucherenko-jscpd-verification-protocol-empirical-defect-shield-for-kucherenko-js.md",
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko/jscpd",
       "repository": "kucherenko/jscpd",
-      "source_version": "ca751b46",
-      "content_hash": "2c9bee976ae7ac4d2a13a4bb00b89f876411d91974405f72a9182801658caaa4",
+      "source_version": "d4860507",
+      "content_hash": "666708b50b5ca734182b0a670a746a782481abe7629f0efb53b377a379fcbdd8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T22:45:41.837Z"
+      "persisted_at": "2026-11-29T02:12:06.987Z"
     },
     "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359": {
       "item_id": "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359",
@@ -114874,9 +114874,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko-jscpd-learnings",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc7e91a535867fbe8580353754b46f7e2f2ca07c9aaa56c77f91a0bf90ec4552",
+      "content_hash": "3eb6a1536eb5d9e6f69e230c61f140d9fe46a8660392c64ff366774d33c3cd43",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T22:46:01.955Z"
+      "persisted_at": "2026-11-29T02:12:18.151Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -254404,7 +254404,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
       "source_version": "hf-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "4b58a83c8cfe87550952bb4cbc0dff4c8411770d469d85a28fc0976aa6625947",
+      "content_hash": "7883c60a862ad3b360ff6187e1008d7cefd5c67806aade7036889c1f534134b7",
       "dossier_path": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "promoted_rules": [
@@ -254429,7 +254429,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T12:28:56.002Z",
+      "verified_at": "2026-11-29T02:12:04.787Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254446,9 +254446,9 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
       "source_version": "hf-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "ae68b8af04f87bd8824445ab15953ad218744c2b1442ce0a720f315d3ca1c9cc",
+      "content_hash": "80171d8a8b9f19a65ab663070b597bbdedf8787abea1f464e00d98cdc19c14ca",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T12:28:56.526Z"
+      "persisted_at": "2026-11-29T02:12:05.363Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-diffuspace-clover-35b-a3b-preview-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-diffuspace-clover-35b-a3b-preview-learnings-c",
@@ -254458,9 +254458,9 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ffdd38faa9a3aacbc8c6b32f8a3e762ce7fba2fd34b1bbaf8ac05fe568731b2",
+      "content_hash": "78eccd72db0c67b70e3ed83eba96be81eb429e08f377667d8b5f8954576c8d6f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T12:29:13.423Z"
+      "persisted_at": "2026-11-29T02:12:18.620Z"
     },
     "learn-huggingface-pyannote-speaker-diarization-3-1": {
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-3-1",
@@ -310233,8 +310233,8 @@
       "slug": "kucherenko-jscpd",
       "platform": "github",
       "source_url": "https://github.com/kucherenko/jscpd",
-      "source_version": "ca751b46",
-      "content_hash": "532ee2adbfa40d3873f688b4b8f7a3092ff6a5253718d7a69be87d950d02a9b5",
+      "source_version": "d4860507",
+      "content_hash": "649214bf32c1f5912c711fb56ef3de10983eead6c9575335241f30f8af071fec",
       "dossier_path": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "promoted_rules": [
@@ -310262,6 +310262,11 @@
           "number": 10978,
           "title": "name files from the folder that holds all scan paths",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11189,
+          "title": "review of #1322",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -310269,7 +310274,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T22:45:40.537Z",
+      "verified_at": "2026-11-29T02:12:06.011Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -362586,13 +362591,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RT0S-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ER9X-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac99dbc2dadbda958d252c3079a60831be108689722db9f1ba41aaa0c62d4232",
+      "content_hash": "05e8626ba258ad1f7b8e6483966a7c27c3a82e6bc76e837cb4fb5246f17cf9c6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T01:54:28.403Z"
+      "persisted_at": "2026-11-29T02:12:19.224Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -376807,6 +376812,68 @@
       "content_hash": "c5649615c62e5f36f5982efec3fe595092c3c4f5e8fe40d2295f4767fdd01224",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T02:03:32.651Z"
+    },
+    "rule-11189": {
+      "learning_id": "rule-11189",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11189,
+      "title": "review of #1322",
+      "source_url": "https://github.com/kucherenko/jscpd",
+      "source_version": "d4860507",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T02:12:06.011Z"
+    },
+    "candidate_directive-review-of-1322": {
+      "item_id": "candidate_directive-review-of-1322",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EHHM-review-of-1322.md",
+      "title": "review of #1322",
+      "repository": "kucherenko/jscpd",
+      "source_version": "d4860507",
+      "content_hash": "2742eebd365f4c80d6b5605b573264bf18925911d38fb37c30b861d6fc074c43",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T02:12:06.542Z"
+    },
+    "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kucherenko-jscpd-design-intelligence-kucherenko-jscpd-core-invariants.md",
+      "title": "Design Intelligence: kucherenko/jscpd Core Invariants",
+      "repository": "kucherenko/jscpd",
+      "source_version": "d4860507",
+      "content_hash": "445ed0d4f2f7dcf0583532fd7c1064d510f7a5f2ef27ef170ec50543dac2f2ab",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T02:12:06.768Z"
+    },
+    "candidate_directive-tokenizer-review-of-1322": {
+      "item_id": "candidate_directive-tokenizer-review-of-1322",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EQ42-tokenizer-review-of-1322.md",
+      "title": "tokenizer): review of #1322",
+      "repository": "kucherenko-jscpd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d61a30d582e11c26faafb19bf25063d9c22b5a23bc3203dbc5b0fe54415cf4cd",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T02:12:17.718Z"
+    },
+    "domain_intelligence-design-intelligence-kucherenko-jscpd-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-kucherenko-jscpd-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kucherenko-jscpd-learnings-design-intelligence-kucherenko-jscpd-learnings-core-i.md",
+      "title": "Design Intelligence: kucherenko-jscpd-learnings Core Invariants",
+      "repository": "kucherenko-jscpd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ba8cc79e42845066779f51acbccdbd3caeb0e124ba520320c8763729b27f518",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T02:12:17.936Z"
     }
   },
   "ai-builder-brain": {
