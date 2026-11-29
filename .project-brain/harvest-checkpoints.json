@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T20:05:37.977Z",
+  "last_updated": "2026-11-29T20:13:53.723Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "12a832986e77cdcf6ab2ae026549d7f5d348939c86bf27543e5284789e457845",
-      "verified_at": "2026-11-28T15:19:21.344Z",
+      "content_hash": "fd564ce3b1e6e8835d3a69c65a5eb4e01756fcf382c7974973a05df62952dc35",
+      "verified_at": "2026-11-29T20:13:53.722Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T15:19:21.344Z"
+      "last_updated": "2026-11-29T20:13:53.722Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",
@@ -19266,14 +19266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-internlm-sage-s2-1-flash",
-      "content_hash": "f93bf8e71334bfd043f75fb9b032752ef2dade99ddedccb922d9c3d4d73d625a",
-      "verified_at": "2026-11-26T07:18:58.379Z",
+      "content_hash": "91071c93ac7e655933f11fe686c5d44e7b1acc7b6cdbe110c90d4bcba60c56e2",
+      "verified_at": "2026-11-29T20:13:45.865Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T07:18:58.379Z"
+      "last_updated": "2026-11-29T20:13:45.865Z"
     },
     "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic": {
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",

@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "8b30c334",
+    "sourceVersion": "34f194c6",
     "license": "NOASSERTION",
-    "contentHash": "12a832986e77cdcf6ab2ae026549d7f5d348939c86bf27543e5284789e457845",
-    "lastHarvestedAt": "2026-11-28T15:19:21.334Z",
+    "contentHash": "fd564ce3b1e6e8835d3a69c65a5eb4e01756fcf382c7974973a05df62952dc35",
+    "lastHarvestedAt": "2026-11-29T20:13:53.715Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {
@@ -12785,8 +12785,8 @@
     "sourceUrl": "https://huggingface.co/internlm/Sage-S2.1-Flash",
     "sourceVersion": "hf-internlm-sage-s2.1-flash",
     "license": "Open-Source",
-    "contentHash": "f93bf8e71334bfd043f75fb9b032752ef2dade99ddedccb922d9c3d4d73d625a",
-    "lastHarvestedAt": "2026-11-26T07:18:58.362Z",
+    "contentHash": "91071c93ac7e655933f11fe686c5d44e7b1acc7b6cdbe110c90d4bcba60c56e2",
+    "lastHarvestedAt": "2026-11-29T20:13:45.858Z",
     "learningId": "learn-huggingface-internlm-sage-s2-1-flash"
   },
   "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic": {

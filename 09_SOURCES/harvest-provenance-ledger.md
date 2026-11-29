@@ -14431,3 +14431,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-7c937564` | `project://matthart1983-netwatch` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md` | 2026-11-29T19:56:35.237Z |
 | `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-11-29T20:05:30.927Z |
 | `learn-github-necolas-react-native-web` | `https://github.com/necolas/react-native-web` | `a5a05f92` | Multi-dimensional audit evidence | 2026-11-29T20:05:37.968Z |
+| `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-11-29T20:13:45.858Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `34f194c6` | Multi-dimensional audit evidence | 2026-11-29T20:13:53.715Z |

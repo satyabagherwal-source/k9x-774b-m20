@@ -14398,3 +14398,5 @@
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T19:56:35.237Z` | `matthart1983-netwatch` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7C937564` [Domain D] | Yes (`980e28b4...`) |
 | `CYCLE-20261129-QW8B` | `2026-11-29T20:05:30.923Z` | `MiniMaxAI/MiniMax-H3-Image-PE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md` | Yes (`6ea58097...`) |
 | `CYCLE-20261129-R1NV` | `2026-11-29T20:05:37.963Z` | `necolas/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11270` | Yes (`458a7bd8...`) |
+| `CYCLE-20261129-1I4E` | `2026-11-29T20:13:45.854Z` | `internlm/Sage-S2.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md` | Yes (`91071c93...`) |
+| `CYCLE-20261129-1O6N` | `2026-11-29T20:13:53.711Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11271` | Yes (`fd564ce3...`) |

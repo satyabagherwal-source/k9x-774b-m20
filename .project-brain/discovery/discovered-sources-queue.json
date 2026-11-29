@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T20:05:42.925Z",
+  "updated_at": "2026-11-29T20:13:58.129Z",
   "stats": {
-    "total_discovered": 11396,
-    "approved_pending_harvest": 10806,
+    "total_discovered": 11399,
+    "approved_pending_harvest": 10809,
     "harvested_count": 0,
     "rejected_count": 590,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10846,
+      "COMMUNITY_AND_EXPERT": 10849,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
@@ -246611,6 +246611,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
         "fileName": "necolas-react-native-web-learnings.md"
+      }
+    },
+    "SRC-6493A76F21A7": {
+      "id": "SRC-6493A76F21A7",
+      "url": "https://github.com/TimOliver/TOCropViewController/tree/2.7.4/Objective-C/TOCropViewController",
+      "title": "https://github.com/TimOliver/TOCropViewController/tree/2.7.4/Objective-C/TOCropViewController",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T20:13:57.790Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-56BE28ED04E1": {
+      "id": "SRC-56BE28ED04E1",
+      "url": "https://ampcode.com/threads/T-01a22659-1296-763b-b9e3-4d8e25711b18",
+      "title": "https://ampcode.com/threads/T-01a22659-1296-763b-b9e3-4d8e25711b18",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T20:13:58.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-50F90016F1A5": {
+      "id": "SRC-50F90016F1A5",
+      "url": "https://ampcode.com/threads/T-01a21d77-0570-7655-b056-789b9c2fca8b",
+      "title": "https://ampcode.com/threads/T-01a21d77-0570-7655-b056-789b9c2fca8b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T20:13:58.129Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
       }
     }
   }

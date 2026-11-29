@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:05:37.974Z",
-  "total_cycles_completed": 13648,
-  "total_learnings_persisted": 13648,
-  "total_rules_promoted": 12209,
+  "last_updated": "2026-11-29T20:13:53.720Z",
+  "total_cycles_completed": 13650,
+  "total_learnings_persisted": 13650,
+  "total_rules_promoted": 12210,
   "history": [
-    {
-      "timestamp": "2026-11-28T23:38:12.959Z",
-      "repository": "karakeep-app/karakeep",
-      "learningId": "learn-github-karakeep-app-karakeep",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T23:38:21.475Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T23:47:54.153Z",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T20:05:37.974Z",
       "repository": "necolas/react-native-web",
       "learningId": "learn-github-necolas-react-native-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:13:45.863Z",
+      "repository": "internlm/Sage-S2.1-Flash",
+      "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:13:53.720Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

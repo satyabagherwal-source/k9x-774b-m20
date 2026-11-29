@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:05:44.961Z",
+  "last_updated": "2026-11-29T20:14:00.812Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T19:47:03.031Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-11-29T11:47:14.020Z",
+      "processed_at": "2026-11-29T20:13:59.623Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1853,7 +1853,7 @@
       "staged_for_review": 1
     },
     "tuist-tuist-learnings.md": {
-      "processed_at": "2026-11-28T15:19:37.676Z",
+      "processed_at": "2026-11-29T20:13:57.702Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3298,7 +3298,7 @@
       "staged_for_review": 0
     },
     "hf-internlm-sage-s2.1-flash-learnings.md": {
-      "processed_at": "2026-11-26T07:19:16.112Z",
+      "processed_at": "2026-11-29T20:13:59.176Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4098,7 +4098,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5784,
+  "total_dossiers_evaluated": 5787,
   "total_canonical_promoted": 624,
-  "total_staged_for_review": 4376
+  "total_staged_for_review": 4378
 }

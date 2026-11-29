@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T20:05:42.168Z",
-    "lastVerified": "2026-11-29T20:05:42.168Z",
+    "lastChecked": "2026-11-29T20:13:57.573Z",
+    "lastVerified": "2026-11-29T20:13:57.573Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -399,12 +399,12 @@
     "revisionIdentifier": "40d4f79e"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T19:37:59.582Z",
-    "lastVerified": "2026-11-29T19:37:59.582Z",
+    "lastChecked": "2026-11-29T20:13:57.564Z",
+    "lastVerified": "2026-11-29T20:13:57.564Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -413,7 +413,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bc3c4091"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -751,8 +752,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T14:37:14.916Z",
-    "lastVerified": "2026-11-29T14:37:14.916Z",
+    "lastChecked": "2026-11-29T20:13:52.622Z",
+    "lastVerified": "2026-11-29T20:13:52.622Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -2945,8 +2946,8 @@
     "officialUrl": "https://github.com/karmada-io/karmada",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T21:49:54.216Z",
-    "lastVerified": "2026-11-28T21:49:54.216Z",
+    "lastChecked": "2026-11-29T20:13:50.158Z",
+    "lastVerified": "2026-11-29T20:13:50.158Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-karmada-io-karmada",
@@ -5156,9 +5157,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-11-28T20:28:09.988Z",
+    "lastChecked": "2026-11-29T20:13:55.160Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-11-28T20:28:09.988Z"
+    "lastVerified": "2026-11-29T20:13:55.160Z"
   },
   "transact-rs-sqlx": {
     "name": "sqlx",
@@ -7853,9 +7854,9 @@
   "jetbrains-kotlinconf-app": {
     "name": "kotlinconf-app",
     "officialUrl": "https://github.com/JetBrains/kotlinconf-app",
-    "lastChecked": "2026-11-27T08:14:25.688Z",
+    "lastChecked": "2026-11-29T20:13:47.625Z",
     "revisionIdentifier": "146e891c",
-    "lastVerified": "2026-11-27T08:14:25.688Z"
+    "lastVerified": "2026-11-29T20:13:47.625Z"
   },
   "tickernelz-opencode-mem": {
     "name": "opencode-mem",
@@ -9534,14 +9535,14 @@
     "officialUrl": "https://github.com/tuist/tuist",
     "sourceType": "github",
     "technology": "Elixir",
-    "lastChecked": "2026-11-28T15:19:19.599Z",
-    "lastVerified": "2026-11-28T15:19:19.599Z",
+    "lastChecked": "2026-11-29T20:13:52.543Z",
+    "lastVerified": "2026-11-29T20:13:52.543Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tuist-tuist",
-    "contentHash": "12a832986e77cdcf6ab2ae026549d7f5d348939c86bf27543e5284789e457845",
+    "contentHash": "fd564ce3b1e6e8835d3a69c65a5eb4e01756fcf382c7974973a05df62952dc35",
     "promotedRulesCount": 1,
-    "recentFixesCount": 24,
+    "recentFixesCount": 21,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15194,12 +15195,12 @@
     "officialUrl": "https://huggingface.co/internlm/Sage-S2.1-Flash",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T07:18:57.540Z",
-    "lastVerified": "2026-11-26T07:18:57.540Z",
+    "lastChecked": "2026-11-29T20:13:45.155Z",
+    "lastVerified": "2026-11-29T20:13:45.155Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
-    "contentHash": "f93bf8e71334bfd043f75fb9b032752ef2dade99ddedccb922d9c3d4d73d625a",
+    "contentHash": "91071c93ac7e655933f11fe686c5d44e7b1acc7b6cdbe110c90d4bcba60c56e2",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
