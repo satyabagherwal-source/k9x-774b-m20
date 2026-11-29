@@ -14407,3 +14407,5 @@
 | `CYCLE-20261129-7S1N` | `2026-11-29T20:46:38.267Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`95ab0852...`) |
 | `CYCLE-20261129-7T5Z` | `2026-11-29T20:46:39.719Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11274` | Yes (`72679db8...`) |
 | `CYCLE-20261129-81EG` | `2026-11-29T20:46:50.392Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11275` | Yes (`523b95cd...`) |
+| `CYCLE-20261129-LV4H` | `2026-11-29T20:57:35.441Z` | `harness-hub/Qwen3.8-27B-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md` | Yes (`4ce3b14a...`) |
+| `CYCLE-20261129-M0SK` | `2026-11-29T20:57:42.788Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11276` | Yes (`d82c0463...`) |

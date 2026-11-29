@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T20:46:56.788Z",
+  "last_updated": "2026-11-29T20:57:50.176Z",
   "total_records": 2969,
   "domains": {
     "A": {
@@ -27956,8 +27956,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a710a8f33f9c35eec23d2ec84b2938788417e8461983bef56565a5ffc37ce705",
-      "created_at": "2026-11-29T19:47:03.809Z"
+      "content_hash": "d1d5c9cde44825105498ac18d6899ac02ec39129ee5ca888c09c0f64e2809d75",
+      "created_at": "2026-11-29T20:57:50.176Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -29859,8 +29859,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-pi-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-pi-adapted-research-knowledge-intelligence-harness-hu.md",
       "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-      "content_hash": "5572725eb60993f8a66d4ad3aca7399f8ae8e04b1ef77ec3d20745b671a28ce0",
-      "created_at": "2026-11-26T07:57:47.413Z"
+      "content_hash": "34a612ffd8508296ef731458a8b6ca8bd00fcf6a110a013e914e6556e51bdb46",
+      "created_at": "2026-11-29T20:57:35.781Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants",
@@ -29919,8 +29919,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-pi-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-pi-adapted-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-harness-hub-qwen3.8-27b-pi-adapted-learnings",
-      "content_hash": "3340d89061506b6e1e349b083b7f3b78ad8c343e174e81c23aff86dd2f33271c",
-      "created_at": "2026-11-26T07:58:00.154Z"
+      "content_hash": "4be3cf9cdbb126357834749546ab87e38ca6eb2ec2829794ca0ee897c4a4b1b9",
+      "created_at": "2026-11-29T20:57:47.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-core",
@@ -40178,8 +40178,8 @@
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "repository": "abue-ammar/tinycast",
-      "content_hash": "c53861883678f2c144c7bb9ebd3b5de0d107d18482d2cd85dcaff52438eb4f7f",
-      "created_at": "2026-11-25T00:43:33.330Z"
+      "content_hash": "07c276cb4412b15334ade21bfc37bbf572923f7e51eb8aad5e352656c377d9bb",
+      "created_at": "2026-11-29T20:57:43.416Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants",
@@ -40187,8 +40187,8 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-learnings-design-intelligence-abue-ammar-tinycast-learnings-.md",
       "repository": "abue-ammar-tinycast-learnings",
-      "content_hash": "bad6f19cca86a4d353163f8bca25c82f0b4578b843a0408d33ed14f1500850b0",
-      "created_at": "2026-11-25T00:43:49.018Z"
+      "content_hash": "548e8f2750dd728339c56e9b0ec921490ca7ce67cf47e712ede2cbcf6a3ddaa0",
+      "created_at": "2026-11-29T20:57:48.595Z"
     },
     "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants",

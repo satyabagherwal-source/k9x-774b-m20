@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:46:56.578Z",
+  "last_updated": "2026-11-29T20:57:49.867Z",
   "directives": [
     {
       "id": "CD-001",
@@ -33608,11 +33608,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-35SK",
+      "id": "CD-M696",
       "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-35SK-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-M696-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -81343,6 +81343,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-M51M",
+      "directive_title": "Convert bare c/f temperatures and read º as a degree sign",
+      "source_repo": "abue-ammar-tinycast-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M51M-convert-bare-c-f-temperatures-and-read-as-a-degree-sign.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-82022A",
+      "directive_title": "Convert bare c/f temperatures and read º as a degree sign",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "abue-ammar-tinycast",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-82022A-convert-bare-c-f-temperatures-and-read-a.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-5254EC",
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5254EC-soft-deactivation-fix-interrupted-catch-.md",
+      "staged_date": "2026-11-29"
     }
   ]
 }

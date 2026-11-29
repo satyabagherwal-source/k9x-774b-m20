@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T20:46:50.405Z",
+  "last_updated": "2026-11-29T20:57:42.804Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19326,14 +19326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-      "content_hash": "05467ae18678d432e6049e70e75faad3204b974c975aa237ba01563f6b2e2361",
-      "verified_at": "2026-11-26T07:57:47.099Z",
+      "content_hash": "4ce3b14a759c63f836baf0352dd9a944b2f9504e4ff22a452b06d9b0e33174d3",
+      "verified_at": "2026-11-29T20:57:35.457Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T07:57:47.099Z"
+      "last_updated": "2026-11-29T20:57:35.457Z"
     },
     "apple/FastFrames-L": {
       "repository": "apple/FastFrames-L",
@@ -19896,14 +19896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-abue-ammar-tinycast",
-      "content_hash": "942bddd7c8c32cbbc548f56cf01ebc042288c6136424e27447cf7ea7cba931f1",
-      "verified_at": "2026-11-27T09:08:06.874Z",
+      "content_hash": "d82c046385d9beadc544e31ca4377b23644f5187227abfdb1ce026ce2ebe003d",
+      "verified_at": "2026-11-29T20:57:42.803Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T09:08:06.874Z"
+      "last_updated": "2026-11-29T20:57:42.803Z"
     },
     "BaaRai/ARTEX": {
       "repository": "BaaRai/ARTEX",

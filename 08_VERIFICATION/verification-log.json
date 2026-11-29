@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-DP6V",
-    "timestamp": "2026-11-27T20:19:54.439Z",
-    "repository": "Kong/kubernetes-ingress-controller",
-    "learningId": "learn-github-kong-kubernetes-ingress-controller",
-    "contentHash": "3b8f04f82495e4e4602757475754c8bd184ab885cf8aa247cc82bf05635424d3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-DVR2",
-    "timestamp": "2026-11-27T20:20:02.942Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "924b169ad95a4da42f1ef98dced8111ab12a093f925a7d23411eb69c8553e2eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-1AOW",
     "timestamp": "2026-11-27T20:38:15.392Z",
     "repository": "jellyfin/Swiftfin",
@@ -7490,6 +7460,36 @@
     "repository": "rustls/rustls",
     "learningId": "learn-github-rustls-rustls",
     "contentHash": "523b95cd7351973c6af5cd36b4aba70ae30273d0d80ca73211b3e7da31ab1889",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-LV4H",
+    "timestamp": "2026-11-29T20:57:35.441Z",
+    "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+    "contentHash": "4ce3b14a759c63f836baf0352dd9a944b2f9504e4ff22a452b06d9b0e33174d3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-M0SK",
+    "timestamp": "2026-11-29T20:57:42.788Z",
+    "repository": "abue-ammar/tinycast",
+    "learningId": "learn-github-abue-ammar-tinycast",
+    "contentHash": "d82c046385d9beadc544e31ca4377b23644f5187227abfdb1ce026ce2ebe003d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

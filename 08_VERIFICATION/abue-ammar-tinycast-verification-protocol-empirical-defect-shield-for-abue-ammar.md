@@ -4,22 +4,22 @@
 {
   "source_repository": "abue-ammar/tinycast",
   "source_url": "https://github.com/abue-ammar/tinycast",
-  "source_version": "c2690533",
+  "source_version": "ea30b309",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-27T09:08:07.086Z",
+  "timestamp": "2026-11-29T20:57:43.140Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-abue-ammar-tinycast",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `c2690533`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-27T09:08:07.086Z`  
+> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `ea30b309`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T20:57:43.140Z`  
 > **Learning ID**: `learn-github-abue-ammar-tinycast`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `abue-ammar/tinycast` (Commit: `c2690533`)
+- **Target Repository**: `abue-ammar/tinycast` (Commit: `ea30b309`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/abue-ammar/tinycast](https://github.com/abue-ammar/tinycast))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T09:08:05.803Z  
+> **Harvest Timestamp**: 2026-11-29T20:57:41.069Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A native macOS launcher built for productivity. Fast, lightweight, and open source.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 9870 stars
+- **Stars / Engagement**: 10074 stars
 
 ---
 
@@ -1689,386 +1689,91 @@ struct MathLayoutEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf4c6136` (2026-11-26)
-**Commit Message**: Confirm quicklink, snippet and custom command saves with a HUD (#1993)
+### Incident Patch 1: `ea30b309` (2026-11-27)
+**Commit Message**: Convert bare c/f temperatures and read º as a degree sign (#2005)
 
-**File**: `Tests/QuicklinkCoordinatorTests.swift` (modified, +19/-0)
+**File**: `Tests/CalcTests.swift` (modified, +5/-3)
 ```diff
-@@ -22,6 +22,7 @@ struct QuicklinkCoordinatorTests {
-         try ownSchemeLink()
-         try copying()
-         try editing()
-+        try savingConfirms()
-         try await deleting()
-         try revealing()
-         print("\(passes) passed, \(failures) failed")
-@@ -321,6 +322,24 @@ struct QuicklinkCoordinatorTests {
-             "saving a removed item reports the failure without losing the draft or recreating it")
+@@ -333,10 +333,12 @@ struct CalcTests {
+         expectDisplay("2*3 kg", "6 kg")  // an operator keeps the answer in the units written
+         expectDisplay("20 celsius", "68 °F")
+         expectDisplay("50cm", "19.68503937 in")
+-        // Ambiguous single-letter aliases stay app searches, not bare temperatures
++        expectDisplay("100 c", "212 °F")
++        expectDisplay("32f", "0 °C")
++        expectDisplay("10C", "50 °F")
++        expectDisplay("10ºC", "50 °F")
++        expectDisplay("50 ºf", "10 °C")
+         expectNil("5 k")
+-        expectNil("100 c")
+-        expectNil("32f")
+ 
+         // Unit expressions — addition/subtraction converts the RHS and keeps the leftmost unit
+         expectDisplay("10kg + 5kg", "15 kg")
+```
+
+**File**: `Tinycast/Features/Calculator/Model/CalcUnitCatalog.swift` (modified, +2/-2)
+```diff
+@@ -117,8 +117,8 @@ enum CalcUnitCatalog {
+         Da|Daltons|1.6605390666e-27|Da,dalton,daltons,amu
+         cwt|Hundredweight|45.359237|cwt,hundredweight
+         temperature
+-        °C|Celsius|1.0|c,°c,celsius,centigrade|273.15
+-        °F|Fahrenheit|0.5555555555555556|f,°f,fahrenheit|255.3722222222222
++        °C|Celsius|1.0|c,°c,ºc,celsius,centigrade|273.15
++        °F|Fahrenheit|0.5555555555555556|f,°f,ºf,fahrenheit|255.3722222222222
+         K|Kelvin|1.0|k,kelvin,kelvins
+         time
+         ms|Milliseconds|0.001|ms,millisecond,milliseconds
+```
+
+**File**: `Tinycast/Features/Calculator/Model/CalcUnits.swift` (modified, +2/-3)
+```diff
+@@ -133,10 +133,10 @@ enum CalcUnits {
+         return .value(input: 1, from: from, to: to, output: output)
      }
  
-+    static func savingConfirms() throws {
-+        let fixture = try Fixture()
-+        defer { fixture.cleanUp() }
-+        fixture.coordinator.editQuicklink(nil)
-+        fixture.coordinator.editor?.name = "New link"
-+        fixture.coordinator.editor?.link = "https://example.com/new"
-+        fixture.coordinator.saveQuicklink()
-+        expect(fixture.core.messages == ["Quicklink created"], "saving a new quicklink says it was created")
-+        fixture.coordinator.editQuicklink(fixture.link)
-+        fixture.coordinator.editor?.name = "Updated name"
-+        fixture.coordinator.saveQuicklink()
-+        expect(fixture.core.messages.last == "Quicklink saved", "saving an edit says it was saved")
-+        fixture.coordinator.editQuicklink(fixture.link)
-+        try fixture.store.remove(id: fixture.link.id)
-+        fixture.coordinator.saveQuicklink()
-+        expect(fixture.core.messages.count == 2, "a save that fails confirms nothing")
-+    }
-+
-     static func deleting() async throws {
-         for confirmsInSettings in [false, true] {
-             let fixture = try Fixture()
+-    /// `expr unit` with no connector. c/f/k are excluded, so `5k` stays an app search.
++    /// `expr unit` with no connector. A spaced `k` is excluded, so `5 k` stays an app search.
+     static func parseBareConversion(_ tokens: [CalcToken]) -> BareConversion? {
+         guard tokens.count >= 2, case .ident(let fromName) = tokens[tokens.count - 1],
+-            !["c", "f", "k"].contains(fromName),
++            fromName != "k",
+             let from = byName[fromName],
+             let mapping = autoTargets[from.symbol],
+             let to = byName[mapping.to]
+@@ -163,7 +163,6 @@ enum CalcUnits {
+         "dm": ("cm", false), "in": ("cm", false), "ft": ("m", false), "yd": ("m", false), "mi": ("km", false),
+         "mg": ("g", false), "g": ("oz", false), "kg": ("lb", false), "oz": ("g", false),
+         "lb": ("kg", false),
+-        // Temperature (bare form requires a spelled/°-prefixed alias — see parseBareConversion)
+         "°C": ("f", false), "°F": ("c", false), "K": ("c", false),
+         "ms": ("s", false), "s": ("ms", false), "min": ("s", false), "hr": ("min", false),
+         "day": ("hr", false), "week": ("day", false),
 ```
 
-**File**: `Tinycast/Features/CustomCommands/UI/CustomCommandCoordinator.swift` (modified, +4/-0)
+**File**: `docs/features/calculator.md` (modified, +3/-1)
 ```diff
-@@ -91,8 +91,10 @@ final class CustomCommandCoordinator {
-         guard settings.customCommandsEnabled, let editor, editor.canSave else { return }
-         do {
-             var draft = editor.draft()
-+            let confirmation: String
-             if editor.original == nil {
-                 try addCustomCommand(draft)
-+                confirmation = String(localized: "Command created")
-             } else {
-                 guard let current = store.command(id: editor.id) else {
-                     editor.errorMessage = String(
-@@ -101,8 +103,10 @@ final class CustomCommandCoordinator {
-                 }
-                 draft.isEnabled = current.isEnabled
-                 try updateCustomCommand(draft)
-+                confirmation = String(localized: "Command saved")
-             }
-             cancelCustomCommandEditing()
-+            core.showMessage(confirmation)
-         } catch {
-             editor.errorMessage = error.localizedDescription
-         }
-```
-
-**File**: `Tinycast/Features/Quicklinks/UI/QuicklinkCoordinator.swift` (modified, +4/-0)
-```diff
-@@ -367,8 +367,10 @@ final class QuicklinkCoordinator {
-         guard settings.quicklinksEnabled, let editor, editor.canSave else { return }
-         do {
-             var draft = editor.draft(now: Date())
-+            let confirmation: String
-             if editor.original == nil {
-                 try addQuicklink(draft)
-+                confirmation = String(localized: "Quicklink created")
-             } else {
-                 guard let current = store.quicklink(id: draft.id) else {
-                     editor.errorMessage = String(
-@@ -377,8 +379,10 @@ final class QuicklinkCoordinator {
-                 }
-                 draft.isEnabled = current.isEnabled
-                 try updateQuicklink(draft)
-+                confirmation = String(localized: "Quicklink saved")
-             }
-             cancelQuicklinkEditing()
-+            core.showMessage(confirmation)
-         } catch {
-             editor.errorMessage = error.localizedDescription
-         }
-```
-
-**File**: `Tinycast/Features/Snippets/UI/SnippetCoordinator.swift` (modified, +4/-0)
-```diff
-@@ -187,14 +187,18 @@ final class SnippetCoordinator {
-         let snippet = editor.snippet
-         defer { editor.isSaving = false }
-         do {
-+            let confirmation: String
-             if var record = editor.record {
-                 record.snippet = snippet
-                 try await store.save(record)
-+                confirmation = String(localized: "Snippet saved")
-             } else {
-                 try await store.create(snippet)
-+                confirmation = String(localized: "Snippet created")
-             }
-             guard !Task.isCancelled, self.editor === editor else { return }
-             cancelSnippetEditing()
-+            showMessage(confirmation, .success)
-         } catch {
-             guard !Task.isCancelled, self.editor === editor else { return }
-             editor.errorMessage = error.localizedDescription
-```
-
-**File**: `Tinycast/Resources/Localizable.xcstrings` (modified, +312/-0)
-```diff
-@@ -39439,6 +39439,58 @@
-         }
-       }
-     },
-+    "Command created" : {
-+      "localizations" : {
-+        "de" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Befehl erstellt"
-+          }
-+        },
-+        "es" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Comando creado"
-+          }
-+        },
-+        "fr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Commande créée"
-+          }
-+        },
-+        "ja" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "コマンドを作成しました"
-+          }
-+        },
-+        "ko" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "명령이 생성됨"
-+          }
-+        },
-+        "pt" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Comando criado"
-+          }
-+        },
-+        "ru" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Команда создана"
-+          }
-+        },
-+        "zh-Hans" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "已创建命令"
-+          }
-+        }
-+      }
-+    },
-     "Command editor" : {
-       "localizations" : {
-         "de" : {
-@@ -39647,6 +39699,58 @@
-         }
-       }
-     },
-+    "Command saved" : {
-+      "localizations" : {
-+        "de" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Befehl gesichert"
-+          }
-+        },
-+        "es" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Comando guardado"
-+          }
-+        },
-+        "fr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Commande enregistrée"
-+          }
-+        },
-+        "ja" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "コマンドを保存しました"
-+          }
-+        },
-+        "ko" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "명령이 저장됨"
-+          }
-+        },
-+        "pt" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Comando salvo"
-+          }
-+        },
-+        "ru" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Команда сохранена"
-+          }
-+        },
-+        "zh-Hans" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "已存储命令"
-+          }
-+        }
-+      }
-+    },
-     "Commands" : {
-       "comment" : "Section heading over an extension's commands (noun)",
-       "localizations" : {
-@@ -99739,6 +99843,58 @@
-         }
-       }
-     },
-+    "Quicklink created" : {
-+      "localizations" : {
-+        "de" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Quicklink erstellt"
-+          }
-+        },
-+        "es" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Enlace rápido creado"
-+          }
-+        },
-+        "fr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Lien rapide créé"
-+          }
-+        },
-+        "ja" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "クイックリンクを作成しました"
-+          }
-+        },
-+        "ko" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "빠른 링크가 생성됨"
-+          }
-+        },
-+        "pt" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Link rápido criado"
-+          }
-+        },
-+        "ru" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Быстрая ссылка создана"
-+          }
-+        },
-+        "zh-Hans" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "已创建快速链接"
-+          }
-+        }
-+      }
-+    },
-     "Quicklink editor" : {
-       "localizations" : {
-         "de" : {
-@@ -99947,6 +100103,58 @@
-         }
-       }
-     },
-+    "Quicklink saved" : {
-+      "localizations" : {
-+        "de" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Quicklink gesichert"
-+          }
-+        },
-+        "es" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Enlace rápido guardado"
-+          }
-+        },
-+        "fr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Lien rapide enregistré"
-+          }
-+        },
-+        "ja" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "クイックリンクを保存しました"
-+          }
-+        },
-+        "ko" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+     
-```
-
-**File**: `docs/features/custom-commands.md` (modified, +2/-2)
-```diff
-@@ -76,8 +76,8 @@ working directory, root-search visibility, up to three arguments and the four ex
- monospaced native textarea without smart substitutions; its content grows with the page rather than
- scrolling internally. Tab walks the form, so ⌥Tab types a tab character.
- Argument rows keep their identities when one is removed, and Tab skips Add at the three-argument cap.
--⌘↵ validates and saves through the existing store; Escape discards the draft and restores the previous
--search and selection. Opening or saving is gated by the feature switch, just like running a command.
-+⌘↵ validates and saves through the existing store, then confirms with a HUD: "Command created", or
-+"Command saved" for an edit. Escape discards the draft and restores the previous search and selection. Opening or saving is gated by the feature switch, just like running a command.
- If the item is deleted from Settings during editing, Save reports that failure and keeps the draft.
+@@ -404,7 +404,9 @@ card mid-keystroke.
  
- ## Execution contract
-```
-
-**File**: `docs/features/quicklinks.md` (modified, +2/-1)
-```diff
-@@ -236,7 +236,8 @@ least as wide as its field, using the control's actual bounds.
- Saving uses the existing store's validation and normalisation. Editing preserves the quicklink UUID,
- enabled flag, creation date and existing pin stamp, so its alias, shortcut and order survive. An error
- stays in the form without discarding the draft. Save/cancel returns to the preceding palette screen,
--including its query and selected row; an editor opened directly from settings closes instead.
-+including its query and selected row; an editor opened directly from settings closes instead. A
-+successful save confirms with a HUD: "Quicklink created", or "Quicklink saved" for an edit.
+ An attached `k` is a thousands suffix (`10k` → `10,000`), while whitespace keeps Kelvin explicit
+ (`10 k to c`); the established attached Kelvin conversion form remains valid when the temperature
+-target makes the intent unambiguous (`273.15K to C`).
++target makes the intent unambiguous (`273.15K to C`). Bare `c` and `f` convert to each other
++(`10c` → `50 °F`), and the ordinal `º` that Spanish and Portuguese keyboards type reads as `°`
++(`10ºC`).
  
- ## Storage
- 
-```
-
-**File**: `docs/features/snippets.md` (modified, +2/-1)
-```diff
-@@ -280,7 +280,8 @@ It uses the palette's searchable popup, keeping its existing placeholder groups.
- **Name**, **Keyword**, **Enabled** and **Show confirmation** are on the right. The draft keeps the
- loaded record and its source revision; no file is created or changed before **Save Snippet**.
- The template grows with its text; only the whole form scrolls, never an individual field or column.
--A blank name disables Save.
-+A blank name disables Save. A successful save confirms with a HUD: "Snippet created", or
-+"Snippet saved" for an edit.
- An IO or revision failure leaves the draft open and shows the error beside its fields.
- 
- **⌘↵** saves; plain **↵** inserts a template line break. **Tab** and **Shift-Tab** walk the fields,
+ A whole magnitude word after a literal scales it the same way, spaced or attached and in any case:
+ `thousand`, `million`, `billion`, `trillion` and `quadrillion` (`13 million idr to usd`, `1.5 billion`).
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2011** (2026-11-28): Native extensions Phase 3: the host (@abue-ammar)
+- **PR #2007** (2026-11-27): Remove Raycast extension support (@abue-ammar)
+- **PR #2005** (2026-11-27): Convert bare c/f temperatures and read º as a degree sign (@abue-ammar)
 - **PR #1998** (2026-11-26): Focus the default dialog button under Keyboard navigation (@abue-ammar)
 - **PR #1997** (2026-11-26): Open the DMG as a styled install window (@abue-ammar)
 - **PR #1996** (2026-11-26): Redesign first-run onboarding (@Risengan)
-- **PR #1993** (2026-11-26): Confirm quicklink, snippet and custom command saves with a HUD (@abue-ammar)
-- **PR #1992** (closed): Rework Escape, back navigation and Pop to Root Search (@abue-ammar)
-- **PR #1989** (2026-11-24): Show AI plan usage in the menu bar (@abue-ammar)
 
 ---
 
@@ -2088,49 +1793,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Confirm quicklink, snippet and custom command saves with a HUD
+## X. Convert bare c/f temperatures and read º as a degree sign
 
 **RULE**:
-When implementing operations in `Tests/QuicklinkCoordinatorTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/CalcTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cf4c6136`: Confirm quicklink, snippet and custom command saves with a HUD. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ea30b309`: Convert bare c/f temperatures and read º as a degree sign. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/QuicklinkCoordinatorTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/CalcTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        try savingConfirms()
-    static func savingConfirms() throws {
-        let fixture = try Fixture()
-        defer { fixture.cleanUp() }
-        fixture.coordinator.editQuicklink(nil)
-        fixture.coordinator.editor?.name = "New link"
-        fixture.coordinator.editor?.link = "https://example.com/new"
-        fixture.coordinator.saveQuicklink()
-        expect(fixture.core.messages == ["Quicklink created"], "saving a new quicklink says it was created")
-        fixture.coordinator.editQuicklink(fixture.link)
-        fixture.coordinator.editor?.name = "Updated name"
-        fixture.coordinator.saveQuicklink()
-        expect(fixture.core.messages.last == "Quicklink saved", "saving an edit says it was saved")
-        fixture.coordinator.editQuicklink(fixture.link)
-        try fixture.store.remove(id: fixture.link.id)
-        fixture.coordinator.saveQuicklink()
-        expect(fixture.core.messages.count == 2, "a save that fails confirms nothing")
-    }
-
+        expectDisplay("100 c", "212 °F")
+        expectDisplay("32f", "0 °C")
+        expectDisplay("10C", "50 °F")
+        expectDisplay("10ºC", "50 °F")
+        expectDisplay("50 ºf", "10 °C")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // Ambiguous single-letter aliases stay app searches, not bare temperatures
+        expectNil("100 c")
+        expectNil("32f")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf4c6136` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ea30b309` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T20:46:50.402Z",
-  "total_cycles_completed": 13657,
-  "total_learnings_persisted": 13657,
-  "total_rules_promoted": 12214,
+  "last_updated": "2026-11-29T20:57:42.800Z",
+  "total_cycles_completed": 13659,
+  "total_learnings_persisted": 13659,
+  "total_rules_promoted": 12215,
   "history": [
-    {
-      "timestamp": "2026-11-29T00:10:22.323Z",
-      "repository": "FastVideo/FastH3-Omni-Comfy",
-      "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T00:10:39.011Z",
-      "repository": "ydb-platform/ydb",
-      "learningId": "learn-github-ydb-platform-ydb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T00:10:39.020Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T20:46:50.402Z",
       "repository": "rustls/rustls",
       "learningId": "learn-github-rustls-rustls",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:57:35.454Z",
+      "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
+      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T20:57:42.800Z",
+      "repository": "abue-ammar/tinycast",
+      "learningId": "learn-github-abue-ammar-tinycast",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

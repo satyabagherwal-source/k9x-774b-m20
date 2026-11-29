@@ -14440,3 +14440,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-11-29T20:46:38.272Z |
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `a7293f97` | Multi-dimensional audit evidence | 2026-11-29T20:46:39.724Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `c6eba8c5` | Multi-dimensional audit evidence | 2026-11-29T20:46:50.396Z |
+| `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-11-29T20:57:35.447Z |
+| `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `ea30b309` | Multi-dimensional audit evidence | 2026-11-29T20:57:42.793Z |

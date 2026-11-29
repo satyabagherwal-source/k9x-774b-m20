@@ -12825,8 +12825,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
     "sourceVersion": "hf-harness-hub-qwen3.8-27b-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "05467ae18678d432e6049e70e75faad3204b974c975aa237ba01563f6b2e2361",
-    "lastHarvestedAt": "2026-11-26T07:57:47.065Z",
+    "contentHash": "4ce3b14a759c63f836baf0352dd9a944b2f9504e4ff22a452b06d9b0e33174d3",
+    "lastHarvestedAt": "2026-11-29T20:57:35.447Z",
     "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted"
   },
   "hf-apple-fastframes-l": {
@@ -13183,10 +13183,10 @@
     "repository": "abue-ammar/tinycast",
     "platform": "github",
     "sourceUrl": "https://github.com/abue-ammar/tinycast",
-    "sourceVersion": "c2690533",
+    "sourceVersion": "ea30b309",
     "license": "NOASSERTION",
-    "contentHash": "942bddd7c8c32cbbc548f56cf01ebc042288c6136424e27447cf7ea7cba931f1",
-    "lastHarvestedAt": "2026-11-27T09:08:06.861Z",
+    "contentHash": "d82c046385d9beadc544e31ca4377b23644f5187227abfdb1ce026ce2ebe003d",
+    "lastHarvestedAt": "2026-11-29T20:57:42.793Z",
     "learningId": "learn-github-abue-ammar-tinycast"
   },
   "baarai-artex": {
