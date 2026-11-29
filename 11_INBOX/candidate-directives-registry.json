@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:37:41.949Z",
+  "last_updated": "2026-11-29T05:46:31.133Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-QVJW",
+      "id": "CD-27VH",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QVJW-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-27VH-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -79400,6 +79400,37 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-90BAAD-bump-version-number.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-1YG8",
+      "directive_title": "notification group batch delete could remove other users' new groups",
+      "source_repo": "nezhahq/nezha",
+      "source_commit": "583b95cc",
+      "staged_file": "11_INBOX/candidate-directives/CD-1YG8-notification-group-batch-delete-could-remove-other-users-new-groups.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-26MF",
+      "directive_title": "security: notification group batch delete could remove other users' new groups",
+      "source_repo": "nezhahq-nezha-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-26MF-security-notification-group-batch-delete-could-remove-other-users-new-groups.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-301CF1",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-301CF1-bump-version-number.md",
       "staged_date": "2026-11-29"
     }
   ]

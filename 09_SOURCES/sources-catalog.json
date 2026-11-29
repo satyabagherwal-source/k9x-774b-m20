@@ -5993,10 +5993,10 @@
     "repository": "nezhahq/nezha",
     "platform": "github",
     "sourceUrl": "https://github.com/nezhahq/nezha",
-    "sourceVersion": "13366231",
+    "sourceVersion": "583b95cc",
     "license": "WTFPL",
-    "contentHash": "119eaf39da7e5cd9e560086cff5a4defe3b6510304f12b816d406c49c74aa9c7",
-    "lastHarvestedAt": "2026-11-28T02:13:16.019Z",
+    "contentHash": "c8f4c1ee18cde5d544a673afa5a948a5c2072c820cef8bbf24bcd26e58105473",
+    "lastHarvestedAt": "2026-11-29T05:46:18.649Z",
     "learningId": "learn-github-nezhahq-nezha"
   },
   "tiajinsha-jkvideo": {
@@ -11825,8 +11825,8 @@
     "sourceUrl": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer",
     "sourceVersion": "hf-divagr1925-qwen3.5-4b-qwenputer",
     "license": "Open-Source",
-    "contentHash": "10f99a189d45b344da723428065bdf69f51af6288db5a570e3031255ee441662",
-    "lastHarvestedAt": "2026-11-25T15:57:28.395Z",
+    "contentHash": "f74dca8187fad0e8e9941919ae84a296cfc46c1db9b39bd7c554c94b01ee0a70",
+    "lastHarvestedAt": "2026-11-29T05:46:17.205Z",
     "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer"
   },
   "hf-abenzerps-qwen-image-2.1-turbo-quantized": {

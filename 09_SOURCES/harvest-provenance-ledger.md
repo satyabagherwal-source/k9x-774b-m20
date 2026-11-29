@@ -14301,3 +14301,5 @@ Every entry in this ledger must capture:
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `f63e43e4` | Multi-dimensional audit evidence | 2026-11-29T05:28:34.881Z |
 | `learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-29T05:37:27.635Z |
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `2f243aae` | Multi-dimensional audit evidence | 2026-11-29T05:37:33.885Z |
+| `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-11-29T05:46:17.205Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `583b95cc` | Multi-dimensional audit evidence | 2026-11-29T05:46:18.649Z |

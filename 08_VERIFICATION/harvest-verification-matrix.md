@@ -14268,3 +14268,5 @@
 | `CYCLE-20261129-F5FG` | `2026-11-29T05:28:34.876Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11208` | Yes (`3e516dfa...`) |
 | `CYCLE-20261129-QKI6` | `2026-11-29T05:37:27.630Z` | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md` | Yes (`6c7bb87a...`) |
 | `CYCLE-20261129-QPBS` | `2026-11-29T05:37:33.880Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11209` | Yes (`c6283b3c...`) |
+| `CYCLE-20261129-1X4G` | `2026-11-29T05:46:17.200Z` | `divagr1925/Qwen3.5-4B-Qwenputer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md` | Yes (`f74dca81...`) |
+| `CYCLE-20261129-1Y8K` | `2026-11-29T05:46:18.644Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11210` | Yes (`c8f4c1ee...`) |

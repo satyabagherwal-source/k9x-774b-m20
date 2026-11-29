@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T05:37:33.898Z",
+  "last_updated": "2026-11-29T05:46:18.658Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9111,14 +9111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nezhahq-nezha",
-      "content_hash": "119eaf39da7e5cd9e560086cff5a4defe3b6510304f12b816d406c49c74aa9c7",
-      "verified_at": "2026-11-28T02:13:16.031Z",
+      "content_hash": "c8f4c1ee18cde5d544a673afa5a948a5c2072c820cef8bbf24bcd26e58105473",
+      "verified_at": "2026-11-29T05:46:18.657Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T02:13:16.031Z"
+      "last_updated": "2026-11-29T05:46:18.657Z"
     },
     "tiajinsha/JKVideo": {
       "repository": "tiajinsha/JKVideo",
@@ -17796,14 +17796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-      "content_hash": "10f99a189d45b344da723428065bdf69f51af6288db5a570e3031255ee441662",
-      "verified_at": "2026-11-25T15:57:28.416Z",
+      "content_hash": "f74dca8187fad0e8e9941919ae84a296cfc46c1db9b39bd7c554c94b01ee0a70",
+      "verified_at": "2026-11-29T05:46:17.213Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T15:57:28.416Z"
+      "last_updated": "2026-11-29T05:46:17.213Z"
     },
     "abenzerps/Qwen-Image-2.1-Turbo-Quantized": {
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",

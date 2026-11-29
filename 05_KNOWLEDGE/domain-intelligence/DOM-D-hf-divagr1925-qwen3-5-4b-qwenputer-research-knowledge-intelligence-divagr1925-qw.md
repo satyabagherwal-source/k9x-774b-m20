@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer",
   "source_version": "hf-divagr1925-qwen3.5-4b-qwenputer",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T15:57:28.721Z",
+  "timestamp": "2026-11-29T05:46:17.452Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [divagr1925/Qwen3.5-4B-Qwenputer](https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer) (Revision: `hf-divagr1`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T15:57:28.721Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T05:46:17.452Z`  
 > **Learning ID**: `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer](https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T15:57:27.578Z  
+> **Harvest Timestamp**: 2026-11-29T05:46:16.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3894 downloads | 190 likes
+- **Stars / Engagement**: 3664 downloads | 191 likes
 
 ---
 

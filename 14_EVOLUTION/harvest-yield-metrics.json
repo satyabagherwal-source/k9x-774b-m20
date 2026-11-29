@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:37:33.893Z",
-  "total_cycles_completed": 13531,
-  "total_learnings_persisted": 13531,
-  "total_rules_promoted": 12145,
+  "last_updated": "2026-11-29T05:46:18.655Z",
+  "total_cycles_completed": 13533,
+  "total_learnings_persisted": 13533,
+  "total_rules_promoted": 12146,
   "history": [
-    {
-      "timestamp": "2026-11-28T13:55:44.347Z",
-      "repository": "avajs/ava",
-      "learningId": "learn-github-avajs-ava",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T13:55:50.173Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T13:55:57.609Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T05:37:33.893Z",
       "repository": "BuilderIO/builder",
       "learningId": "learn-github-builderio-builder",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:46:17.211Z",
+      "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
+      "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:46:18.655Z",
+      "repository": "nezhahq/nezha",
+      "learningId": "learn-github-nezhahq-nezha",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T05:37:39.238Z",
-    "lastVerified": "2026-11-29T05:37:39.238Z",
+    "lastChecked": "2026-11-29T05:46:28.913Z",
+    "lastVerified": "2026-11-29T05:46:28.913Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T05:10:49.635Z",
+    "lastChecked": "2026-11-29T05:46:28.904Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T05:10:49.635Z"
+    "lastVerified": "2026-11-29T05:46:28.904Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -480,8 +480,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-29T01:24:35.417Z",
-    "lastVerified": "2026-11-29T01:24:35.417Z",
+    "lastChecked": "2026-11-29T05:46:23.906Z",
+    "lastVerified": "2026-11-29T05:46:23.906Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -941,12 +941,12 @@
     "lastVerified": "2026-11-29T02:12:11.816Z"
   },
   "weaviate-weaviate": {
-    "name": "weaviate/weaviate",
+    "name": "weaviate",
     "officialUrl": "https://github.com/weaviate/weaviate",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T06:13:19.870Z",
-    "lastVerified": "2026-11-28T06:13:19.870Z",
+    "lastChecked": "2026-11-29T05:46:26.439Z",
+    "lastVerified": "2026-11-29T05:46:26.439Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-weaviate-weaviate",
@@ -955,7 +955,8 @@
     "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4c6a489e"
   },
   "ducaale-xh": {
     "name": "xh",
@@ -4152,9 +4153,9 @@
   "founded-labs-react-native-reusables": {
     "name": "react-native-reusables",
     "officialUrl": "https://github.com/founded-labs/react-native-reusables",
-    "lastChecked": "2026-11-26T23:24:02.555Z",
+    "lastChecked": "2026-11-29T05:46:19.061Z",
     "revisionIdentifier": "7df9e76c",
-    "lastVerified": "2026-11-26T23:24:02.555Z"
+    "lastVerified": "2026-11-29T05:46:19.061Z"
   },
   "liftbridge-io-liftbridge": {
     "name": "liftbridge-io/liftbridge",
@@ -6135,9 +6136,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-11-28T07:30:45.547Z",
+    "lastChecked": "2026-11-29T05:46:21.521Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-11-28T07:30:45.547Z"
+    "lastVerified": "2026-11-29T05:46:21.521Z"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -6314,12 +6315,12 @@
     "officialUrl": "https://github.com/nezhahq/nezha",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T02:13:14.442Z",
-    "lastVerified": "2026-11-28T02:13:14.442Z",
+    "lastChecked": "2026-11-29T05:46:17.349Z",
+    "lastVerified": "2026-11-29T05:46:17.349Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "119eaf39da7e5cd9e560086cff5a4defe3b6510304f12b816d406c49c74aa9c7",
+    "contentHash": "c8f4c1ee18cde5d544a673afa5a948a5c2072c820cef8bbf24bcd26e58105473",
     "promotedRulesCount": 1,
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
@@ -14207,12 +14208,12 @@
     "officialUrl": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T15:57:27.578Z",
-    "lastVerified": "2026-11-25T15:57:27.578Z",
+    "lastChecked": "2026-11-29T05:46:16.467Z",
+    "lastVerified": "2026-11-29T05:46:16.467Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-    "contentHash": "10f99a189d45b344da723428065bdf69f51af6288db5a570e3031255ee441662",
+    "contentHash": "f74dca8187fad0e8e9941919ae84a296cfc46c1db9b39bd7c554c94b01ee0a70",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

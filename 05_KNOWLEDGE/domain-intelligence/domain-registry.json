@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T05:37:42.225Z",
+  "last_updated": "2026-11-29T05:46:31.360Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -15737,8 +15737,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e5193b9696fa30607150e280a6691197069f913eaf1cae8a20c57faabbe2b6fd",
-      "created_at": "2026-11-29T05:37:42.225Z"
+      "content_hash": "e9367bfc515bf8ff5151eace02b665c9cd30eca14bda0a06afc2b417299eabed",
+      "created_at": "2026-11-29T05:46:31.360Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -25285,8 +25285,8 @@
       "title": "Research & Knowledge Intelligence: divagr1925/Qwen3.5-4B-Qwenputer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-research-knowledge-intelligence-divagr1925-qw.md",
       "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-      "content_hash": "6540c3147206d123574b23d17eb62e5404e333e77470979e5667c3f9c5c3b5c4",
-      "created_at": "2026-11-25T15:57:28.722Z"
+      "content_hash": "3776630795ad27e906ef6a84f0354ca5070170de34b14dd168a814f4b1a4b5b5",
+      "created_at": "2026-11-29T05:46:17.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor",
@@ -25294,8 +25294,8 @@
       "title": "Research & Knowledge Intelligence: hf-divagr1925-qwen3.5-4b-qwenputer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-divagr1925-qwen3.5-4b-qwenputer-learnings",
-      "content_hash": "a8956596ebaf544dd8cc71803187cc43f3edb3eec9e8f3a8b64e244007b859a6",
-      "created_at": "2026-11-25T15:57:40.499Z"
+      "content_hash": "a8770ffdb088fece42a19482d7eb75b55166ae4fe23ea9176b66f188c792d4b7",
+      "created_at": "2026-11-29T05:46:30.425Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants",
@@ -33353,8 +33353,8 @@
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "repository": "nezhahq/nezha",
-      "content_hash": "01878c3cce04c56050bebf76a52d6cc973c8c09316679f965475a2effb8138c8",
-      "created_at": "2026-11-28T02:13:16.678Z"
+      "content_hash": "838edbf9ff28890d09e74eeeb496b820d7c9f86187fcaf7c9af7c61113590993",
+      "created_at": "2026-11-29T05:46:19.145Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants",
@@ -33362,8 +33362,8 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-learnings-architecture-intelligence-nezhahq-nezha-learnings-core-i.md",
       "repository": "nezhahq-nezha-learnings",
-      "content_hash": "a3cc588d2111edd4250426d247dbd333bd40a3140c38427fc3d438b70c34e5bb",
-      "created_at": "2026-11-28T02:13:32.986Z"
+      "content_hash": "b54adbf8702cbeaacdbdf84283295359e3af2a932a5686726e08104ce5386782",
+      "created_at": "2026-11-29T05:46:29.740Z"
     },
     "DOM-L-03EC8831": {
       "record_id": "DOM-L-03EC8831",
