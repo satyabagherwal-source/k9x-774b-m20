@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T07:30:15.108Z",
-    "lastVerified": "2026-11-29T07:30:15.108Z",
+    "lastChecked": "2026-11-29T07:40:02.517Z",
+    "lastVerified": "2026-11-29T07:40:02.517Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T06:59:21.441Z",
+    "lastChecked": "2026-11-29T07:40:02.503Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T06:59:21.441Z"
+    "lastVerified": "2026-11-29T07:40:02.503Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1564,9 +1564,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-11-29T03:27:19.774Z",
+    "lastChecked": "2026-11-29T07:39:57.941Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-11-29T03:27:19.774Z"
+    "lastVerified": "2026-11-29T07:39:57.941Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2017,8 +2017,8 @@
     "officialUrl": "https://github.com/zilliztech/claude-context",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-28T08:09:05.639Z",
-    "lastVerified": "2026-11-28T08:09:05.639Z",
+    "lastChecked": "2026-11-29T07:40:00.208Z",
+    "lastVerified": "2026-11-29T07:40:00.208Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zilliztech-claude-context",
@@ -4923,9 +4923,9 @@
   "react-native-device-info-react-native-device-info": {
     "name": "react-native-device-info",
     "officialUrl": "https://github.com/react-native-device-info/react-native-device-info",
-    "lastChecked": "2026-11-27T01:06:46.046Z",
+    "lastChecked": "2026-11-29T07:39:52.625Z",
     "revisionIdentifier": "06a9ed6d",
-    "lastVerified": "2026-11-27T01:06:46.046Z"
+    "lastVerified": "2026-11-29T07:39:52.625Z"
   },
   "nitrictech-nitric": {
     "name": "nitric",
@@ -6938,8 +6938,8 @@
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T11:17:48.276Z",
-    "lastVerified": "2026-11-28T11:17:48.276Z",
+    "lastChecked": "2026-11-29T07:39:54.988Z",
+    "lastVerified": "2026-11-29T07:39:54.988Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
@@ -7237,9 +7237,9 @@
   "alexpasmantier-television": {
     "name": "television",
     "officialUrl": "https://github.com/alexpasmantier/television",
-    "lastChecked": "2026-11-28T04:03:25.952Z",
+    "lastChecked": "2026-11-29T07:39:47.554Z",
     "revisionIdentifier": "d91ab5b6",
-    "lastVerified": "2026-11-28T04:03:25.952Z"
+    "lastVerified": "2026-11-29T07:39:47.554Z"
   },
   "hf-baai-bge-large-en-v1.5": {
     "name": "BAAI/bge-large-en-v1.5",
@@ -14388,12 +14388,12 @@
     "officialUrl": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T00:26:21.827Z",
-    "lastVerified": "2026-11-26T00:26:21.827Z",
+    "lastChecked": "2026-11-29T07:39:50.468Z",
+    "lastVerified": "2026-11-29T07:39:50.468Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-    "contentHash": "ac9e97bda3f636e3dd4abd52fb3f43122095093ec2e3720f007f3ff463259d39",
+    "contentHash": "3029e384ba57e993a96930ac6209973bd51879efd69930509a4a7508ed5288d9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

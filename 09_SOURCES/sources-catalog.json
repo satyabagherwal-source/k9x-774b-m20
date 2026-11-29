@@ -12015,8 +12015,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-glb-3d-coder",
     "license": "Open-Source",
-    "contentHash": "ac9e97bda3f636e3dd4abd52fb3f43122095093ec2e3720f007f3ff463259d39",
-    "lastHarvestedAt": "2026-11-26T00:26:22.483Z",
+    "contentHash": "3029e384ba57e993a96930ac6209973bd51879efd69930509a4a7508ed5288d9",
+    "lastHarvestedAt": "2026-11-29T07:39:51.346Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder"
   },
   "davila7-claude-code-templates": {

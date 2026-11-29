@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T07:30:03.422Z",
+  "last_updated": "2026-11-29T07:39:51.357Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18081,14 +18081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-      "content_hash": "ac9e97bda3f636e3dd4abd52fb3f43122095093ec2e3720f007f3ff463259d39",
-      "verified_at": "2026-11-26T00:26:22.498Z",
+      "content_hash": "3029e384ba57e993a96930ac6209973bd51879efd69930509a4a7508ed5288d9",
+      "verified_at": "2026-11-29T07:39:51.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T00:26:22.498Z"
+      "last_updated": "2026-11-29T07:39:51.356Z"
     },
     "davila7/claude-code-templates": {
       "repository": "davila7/claude-code-templates",

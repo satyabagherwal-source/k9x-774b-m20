@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-OWG9",
-    "timestamp": "2026-11-27T09:44:45.897Z",
-    "repository": "tw93/Mole",
-    "learningId": "learn-github-tw93-mole",
-    "contentHash": "2a5861a12ce17665e313738b4e8cc478d8c2f6d03788a4b7d6237c3a6a2e0816",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-P3FU",
     "timestamp": "2026-11-27T09:44:54.954Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7475,21 @@
     "repository": "ricursiveAI/Ripple-65B-Preview",
     "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
     "contentHash": "758aa8f37279aefd6a97b7cb835c428e1bff6363084be34a422834d41ecf7157",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-3YY5",
+    "timestamp": "2026-11-29T07:39:51.341Z",
+    "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+    "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
+    "contentHash": "3029e384ba57e993a96930ac6209973bd51879efd69930509a4a7508ed5288d9",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
