@@ -14293,3 +14293,10 @@
 | `CYCLE-20261129-R753` | `2026-11-29T07:57:55.047Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`cfd4c727...`) |
 | `CYCLE-20261129-8D54` | `2026-11-29T08:11:15.976Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md` | Yes (`e892e5e1...`) |
 | `CYCLE-20261129-8M3Q` | `2026-11-29T08:11:27.590Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11216` | Yes (`3478b7af...`) |
+| `CYCLE-20261129-V9V7` | `2026-11-29T08:29:04.819Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11217, Rule 11218, Rule 11219` | Yes (`b91402fc...`) |
+| `CYCLE-20261129-WM2Z` | `2026-11-29T08:30:07.307Z` | `baidu/ERNIE-5.5-Flash-Base` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11220, Rule 11221, Rule 11222` | Yes (`545813b2...`) |
+| `CYCLE-20261129-WV3A` | `2026-11-29T08:30:18.982Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11223, Rule 11224, Rule 11225` | Yes (`f57973e2...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:30:54.312Z` | `apache-maka` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-315E0DA2` [Domain H] | Yes (`ce256199...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:31:35.101Z` | `hf-baidu-ernie-5.5-flash-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9605378C` [Domain H] | Yes (`b605face...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:32:23.100Z` | `hf-baidu-ernie-5.5-flash-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-FB431A41` [Domain F] | Yes (`e523a9eb...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:33:33.816Z` | `databendlabs-databend` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-436E26ED` [Domain K] | Yes (`85fbd860...`) |

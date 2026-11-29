@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-29T06:12:31.238Z",
+  "updated_at": "2026-11-29T08:33:33.813Z",
   "statistics": {
-    "total_nodes": 616,
+    "total_nodes": 620,
     "total_edges": 242,
     "domain_distribution": {
       "D": 363,
       "M": 1,
-      "H": 125,
+      "H": 127,
       "J": 23,
-      "K": 38,
+      "K": 39,
       "L": 9,
       "G": 1,
-      "F": 33,
+      "F": 34,
       "B": 5,
       "E": 2,
       "I": 14,
@@ -13740,6 +13740,94 @@
       ],
       "created_at": "2026-11-29T06:12:31.238Z",
       "updated_at": "2026-11-29T06:12:31.238Z"
+    },
+    "DOM-H-315E0DA2": {
+      "id": "DOM-H-315E0DA2",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Antigravity ACP Billing Multiplier Exploit & Profile Leak (BUG-EXT-01)",
+      "summary": "Maka attempted to configure the agent profile statically via disk injection and CLI profile flags (`--agent maka --add-dir`) instead of usin -> Do not configure runtime sub-agents via global or user-level disk profiles. Inject session instructions dynamically through protocol-level s",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://apache-maka/apache-maka-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:30:23.221Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-maka)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-11-29T08:30:54.308Z",
+      "updated_at": "2026-11-29T08:30:54.308Z"
+    },
+    "DOM-H-9605378C": {
+      "id": "DOM-H-9605378C",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Cross-Node MoE Buffer Overflow via Token Dispatch Skew (BUG-DEEPEP-01)",
+      "summary": "Missing dynamic overflow fallback and lack of routing feature splitting prior to token dispatch. When top-k probabilities were not normalize -> Extreme MoE configurations ($512$ experts) must implement split-feature routing and top-k probability normalization at the boundary to guara",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-baidu-ernie-5.5-flash-base/hf-baidu-ernie-5.5-flash-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:30:56.155Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-baidu-ernie-5.5-flash-base)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-11-29T08:31:35.098Z",
+      "updated_at": "2026-11-29T08:31:35.098Z"
+    },
+    "DOM-F-FB431A41": {
+      "id": "DOM-F-FB431A41",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "KV-Cache Compression Alignment Desynchronization at 1M Tokens (BUG-KVCOMP-02)",
+      "summary": "Failure to separate prompt-phase chunked compression from decode-phase rolling cache accumulation. -> Subsampled KV caches require a dual-buffer accumulation system to reconcile discrete chunked convolution with incremental token generation.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-baidu-ernie-5.5-flash-base/hf-baidu-ernie-5.5-flash-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:30:56.155Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-baidu-ernie-5.5-flash-base)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-11-29T08:32:23.097Z",
+      "updated_at": "2026-11-29T08:32:23.097Z"
+    },
+    "DOM-K-436E26ED": {
+      "id": "DOM-K-436E26ED",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Partitioned Payload Cursor Rollover Stagnation (BUG-DATABEND-01)",
+      "summary": "The developer conflated bitwise alignment (`page_id | page.rows`) with arithmetic accumulation (`page_id + row_per_page`). An offset *within -> Do not use bitwise OR as a shortcut for addition unless the operand is mathematically guaranteed to be strictly less than the alignment mask",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://databendlabs-databend/databendlabs-databend-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:32:24.837Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (databendlabs-databend)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-11-29T08:33:33.813Z",
+      "updated_at": "2026-11-29T08:33:33.813Z"
     }
   },
   "edges": [

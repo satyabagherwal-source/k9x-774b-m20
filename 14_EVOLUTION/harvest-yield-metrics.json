@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T08:11:27.600Z",
-  "total_cycles_completed": 13555,
-  "total_learnings_persisted": 13555,
-  "total_rules_promoted": 12153,
+  "last_updated": "2026-11-29T08:30:18.993Z",
+  "total_cycles_completed": 13558,
+  "total_learnings_persisted": 13558,
+  "total_rules_promoted": 12162,
   "history": [
-    {
-      "timestamp": "2026-11-28T17:09:55.108Z",
-      "repository": "fastify/fastify",
-      "learningId": "learn-github-fastify-fastify",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T17:09:57.567Z",
-      "repository": "callstack/react-native-builder-bob",
-      "learningId": "learn-github-callstack-react-native-builder-bob",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T17:25:22.178Z",
-      "repository": "Automattic/harper",
-      "learningId": "learn-github-automattic-harper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T17:25:28.808Z",
       "repository": "software-mansion/react-native-screens",
@@ -1403,6 +1382,27 @@
       "repository": "czy0729/Bangumi",
       "learningId": "learn-github-czy0729-bangumi",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T08:29:04.830Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T08:30:07.318Z",
+      "repository": "baidu/ERNIE-5.5-Flash-Base",
+      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T08:30:18.993Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

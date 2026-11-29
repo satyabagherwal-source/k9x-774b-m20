@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T08:11:27.604Z",
+  "last_updated": "2026-11-29T08:30:18.996Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "2a74a2223322b416a172c9df84ac5f3d3d3660c5a0c5f07c11ca943500b9cbf9",
-      "verified_at": "2026-11-28T09:54:33.767Z",
+      "content_hash": "b91402fc92d864cacb1888354ababb498153b46c916384e1a8e580c13ce2cd0f",
+      "verified_at": "2026-11-29T08:29:04.833Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T09:54:33.767Z"
+      "last_updated": "2026-11-29T08:29:04.833Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -18186,14 +18186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-base",
-      "content_hash": "62139ab7da6e3248cbe69f867e0855b00675bd5d36d2207bf6db2523d696a5f9",
-      "verified_at": "2026-11-26T01:07:57.456Z",
+      "content_hash": "545813b204c1b94c3b58e0c8b23459ae4090e34e9cfd84b58a14b449b118bb2c",
+      "verified_at": "2026-11-29T08:30:07.320Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T01:07:57.456Z"
+      "last_updated": "2026-11-29T08:30:07.320Z"
     },
     "github/squad": {
       "repository": "github/squad",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "f3dfeb6893975506ed11ebefdc696604aa3d7c18d8971942de7f1a24a8a0b511",
-      "verified_at": "2026-11-28T04:38:40.127Z",
+      "content_hash": "f57973e2e9b21f6caef99950ef6aadad3ee98de9fc38da1e2f4bc13e739b6136",
+      "verified_at": "2026-11-29T08:30:18.995Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T04:38:40.127Z"
+      "last_updated": "2026-11-29T08:30:18.995Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",

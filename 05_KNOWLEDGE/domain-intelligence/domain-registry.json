@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T08:11:34.336Z",
-  "total_records": 2949,
+  "last_updated": "2026-11-29T08:33:33.798Z",
+  "total_records": 2955,
   "domains": {
     "A": {
       "total": 29,
@@ -1163,7 +1163,7 @@
       ]
     },
     "F": {
-      "total": 128,
+      "total": 129,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1292,7 +1292,8 @@
         "domain_intelligence-design-intelligence-higress-group-higress-core-invariants",
         "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants",
         "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants",
-        "domain_intelligence-design-intelligence-kucherenko-jscpd-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-kucherenko-jscpd-learnings-core-invariants",
+        "DOM-F-FB431A41"
       ]
     },
     "G": {
@@ -1804,7 +1805,7 @@
       ]
     },
     "H": {
-      "total": 722,
+      "total": 726,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2527,7 +2528,11 @@
         "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-core-invariants",
         "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva",
         "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva"
+        "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva",
+        "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants",
+        "DOM-H-315E0DA2",
+        "DOM-H-9605378C",
+        "domain_intelligence-technical-construction-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core"
       ]
     },
     "I": {
@@ -2776,7 +2781,7 @@
       ]
     },
     "K": {
-      "total": 195,
+      "total": 196,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -2972,7 +2977,8 @@
         "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-core-invariant",
         "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core",
-        "DOM-K-B4B5794A"
+        "DOM-K-B4B5794A",
+        "DOM-K-436E26ED"
       ]
     },
     "L": {
@@ -11938,8 +11944,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "34fe5751c43dc5a51da04726bb21639155eac9ad41c3fb817101649a3b962e0d",
-      "created_at": "2026-11-24T23:41:54.869Z"
+      "content_hash": "e4357cd6977859b409ce206d5fd73eeb51823d2f9d6c961e935e8595ab9a269c",
+      "created_at": "2026-11-29T08:29:05.736Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -47469,8 +47475,8 @@
       "title": "Architecture Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-apache-maka-architecture-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "fe481c24563d38836b43137d14d41329293501c22a14ff40d5e9cca101076639",
-      "created_at": "2026-11-27T05:02:39.428Z"
+      "content_hash": "bb3c0afdc7ad62c4cdbc0afd52cf97ab0729a3d4840e740d5c95b7352f90feec",
+      "created_at": "2026-11-29T08:30:19.906Z"
     },
     "domain_intelligence-architecture-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-apache-maka-learnings-core-invariants",
@@ -47478,8 +47484,8 @@
       "title": "Architecture Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-apache-maka-learnings-architecture-intelligence-apache-maka-learnings-core-invar.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "2887227836b01c493bf941252ce2d501e72aa24f5a404655dc1eb7ad37325dd0",
-      "created_at": "2026-11-27T05:02:48.652Z"
+      "content_hash": "155cc90fb21162f6a93dca71b6407fa7a6a4ad9e44a6c7bc8d6d2fc21d705688",
+      "created_at": "2026-11-29T08:30:55.436Z"
     },
     "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-saluki-27b-1-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-saluki-27b-1-0-core-invariants",
@@ -50145,6 +50151,160 @@
       "repository": "czy0729-bangumi-learnings",
       "content_hash": "10b4e0b915a6400affe9cf14c64110c73145184ffa80cbebeb6b7ad1db4fcb48",
       "created_at": "2026-11-29T08:11:33.088Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: baidu/ERNIE-5.5-Flash-Base Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-baidu-ernie-5-5-flash-base-technical-construction-intelligence-baidu-ernie-5-.md",
+      "repository": "baidu/ERNIE-5.5-Flash-Base",
+      "content_hash": "c0ff8dff82bc2cba781bbea6b9e430f1f70fbc401df8f632f2b956c881d417a3",
+      "created_at": "2026-11-29T08:30:07.913Z"
+    },
+    "DOM-H-315E0DA2": {
+      "record_id": "DOM-H-315E0DA2",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Antigravity ACP Billing Multiplier Exploit & Profile Leak (BUG-EXT-01)",
+      "content": "Do not configure runtime sub-agents via global or user-level disk profiles. Inject session instructions dynamically through protocol-level system prompt parameters over framed transport pipes.",
+      "content_hash": "ce256199caabc4ff5bc06ec13fafa6f809f6b6051e2e800eb69d12348f48461a",
+      "summary": "Maka attempted to configure the agent profile statically via disk injection and CLI profile flags (`--agent maka --add-dir`) instead of usin -> Do not configure runtime sub-agents via global or user-level disk profiles. Inject session instructions dynamically through protocol-level s",
+      "provenance": {
+        "source_uri": "project://apache-maka/apache-maka-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:30:23.221Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-maka)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `35861513`, PR #7411. Tests: `products/maka/cli/tests/external_jobs.rs`, `tests/support/external_codex_cli.mjs`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T08:30:54.267Z"
+    },
+    "DOM-H-9605378C": {
+      "record_id": "DOM-H-9605378C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Cross-Node MoE Buffer Overflow via Token Dispatch Skew (BUG-DEEPEP-01)",
+      "content": "Extreme MoE configurations ($512$ experts) must implement split-feature routing and top-k probability normalization at the boundary to guarantee uniform buffer envelopes during non-uniform token bursts.",
+      "content_hash": "b605facee2c7a5fe7f7ddb63c0ea465bb859d017d747266029ddc2b32f047d1d",
+      "summary": "Missing dynamic overflow fallback and lack of routing feature splitting prior to token dispatch. When top-k probabilities were not normalize -> Extreme MoE configurations ($512$ experts) must implement split-feature routing and top-k probability normalization at the boundary to guara",
+      "provenance": {
+        "source_uri": "project://hf-baidu-ernie-5.5-flash-base/hf-baidu-ernie-5.5-flash-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:30:56.155Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-baidu-ernie-5.5-flash-base)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`moe_split_feature_routing: true`, `norm_topk_prob: true` in `config.json`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T08:31:35.065Z"
+    },
+    "DOM-F-FB431A41": {
+      "record_id": "DOM-F-FB431A41",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "KV-Cache Compression Alignment Desynchronization at 1M Tokens (BUG-KVCOMP-02)",
+      "content": "Subsampled KV caches require a dual-buffer accumulation system to reconcile discrete chunked convolution with incremental token generation.",
+      "content_hash": "e523a9eb68eed852ce86bffad1ba308f614f53f7b1bfdb9713042961c94019cd",
+      "summary": "Failure to separate prompt-phase chunked compression from decode-phase rolling cache accumulation. -> Subsampled KV caches require a dual-buffer accumulation system to reconcile discrete chunked convolution with incremental token generation.",
+      "provenance": {
+        "source_uri": "project://hf-baidu-ernie-5.5-flash-base/hf-baidu-ernie-5.5-flash-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:30:56.155Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-baidu-ernie-5.5-flash-base)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`compress_ratios` periodic array configuration in `config.json` with `-2` delimiters."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T08:32:23.048Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-baidu-ernie-5.5-flash-base-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-baidu-ernie-5-5-flash-base-learnings-technical-construction-intelligence-hf-b.md",
+      "repository": "hf-baidu-ernie-5.5-flash-base-learnings",
+      "content_hash": "53fe865dec4d623ea45cb1917f5f65cc7ff80ff1a34329c6d670c38ec9c84b77",
+      "created_at": "2026-11-29T08:32:24.304Z"
+    },
+    "DOM-K-436E26ED": {
+      "record_id": "DOM-K-436E26ED",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Partitioned Payload Cursor Rollover Stagnation (BUG-DATABEND-01)",
+      "content": "Do not use bitwise OR as a shortcut for addition unless the operand is mathematically guaranteed to be strictly less than the alignment mask ($Y < 2^k$). The upper bound of a range $[0, 2^k]$ equals $2^k$, which violates the non-overlapping bit invariant.",
+      "content_hash": "85fbd8608b9d6b700b48fa62185fef7936e4a7ce0c6193e332428d576e47b013",
+      "summary": "The developer conflated bitwise alignment (`page_id | page.rows`) with arithmetic accumulation (`page_id + row_per_page`). An offset *within -> Do not use bitwise OR as a shortcut for addition unless the operand is mathematically guaranteed to be strictly less than the alignment mask",
+      "provenance": {
+        "source_uri": "project://databendlabs-databend/databendlabs-databend-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:32:24.837Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (databendlabs-databend)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit SHA `debd0ccd`, PR #21260. Fixed on 2026-11-29."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T08:33:33.781Z"
     }
   }
 }

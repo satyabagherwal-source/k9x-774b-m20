@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-U5J7",
-    "timestamp": "2026-11-27T10:16:50.563Z",
-    "repository": "NativeScript/NativeScript",
-    "learningId": "learn-github-nativescript-nativescript",
-    "contentHash": "2b731e981673a018139d3b83ae11c601e5cabcc006378801fb364568f560dfaf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-5R5G",
-    "timestamp": "2026-11-27T10:25:51.796Z",
-    "repository": "datalab-to/indra-ocr",
-    "learningId": "learn-huggingface-datalab-to-indra-ocr",
-    "contentHash": "9426618718d6347d042244d7da5aac4d6ff41f166310a75f9e84b55d6a45d8ce",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-5SFI",
-    "timestamp": "2026-11-27T10:25:53.454Z",
-    "repository": "tokio-rs/tokio",
-    "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "bd907fd193800b8c9c16dbc595b123be7ef643da083f515a689759903956bebf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-GLKM",
     "timestamp": "2026-11-27T10:34:17.782Z",
     "repository": "oven-sh/bun",
@@ -7492,6 +7447,51 @@
     "contentHash": "3478b7af98ff4736cab91c762ec459d1cf90a0afe9985c40c80df6a23349df04",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-V9V7",
+    "timestamp": "2026-11-29T08:29:04.819Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "b91402fc92d864cacb1888354ababb498153b46c916384e1a8e580c13ce2cd0f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-WM2Z",
+    "timestamp": "2026-11-29T08:30:07.307Z",
+    "repository": "baidu/ERNIE-5.5-Flash-Base",
+    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
+    "contentHash": "545813b204c1b94c3b58e0c8b23459ae4090e34e9cfd84b58a14b449b118bb2c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-WV3A",
+    "timestamp": "2026-11-29T08:30:18.982Z",
+    "repository": "apache/maka",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "f57973e2e9b21f6caef99950ef6aadad3ee98de9fc38da1e2f4bc13e739b6136",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

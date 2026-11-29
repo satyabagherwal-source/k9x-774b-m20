@@ -14326,3 +14326,10 @@ Every entry in this ledger must capture:
 | `learn-huggingface-webai-official-twil-8b` | `https://huggingface.co/webAI-Official/TwIL-8B` | `hf-webai-o` | Multi-dimensional audit evidence | 2026-11-29T07:57:55.052Z |
 | `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-29T08:11:15.980Z |
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `fbfc1ac1` | Multi-dimensional audit evidence | 2026-11-29T08:11:27.594Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `dc443680` | Multi-dimensional audit evidence | 2026-11-29T08:29:04.824Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-base` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Base` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-11-29T08:30:07.312Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `0c53b2a5` | Multi-dimensional audit evidence | 2026-11-29T08:30:18.987Z |
+| `learn-dom-h-315e0da2` | `project://apache-maka` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md` | 2026-11-29T08:30:54.312Z |
+| `learn-dom-h-9605378c` | `project://hf-baidu-ernie-5.5-flash-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | 2026-11-29T08:31:35.101Z |
+| `learn-dom-f-fb431a41` | `project://hf-baidu-ernie-5.5-flash-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | 2026-11-29T08:32:23.100Z |
+| `learn-dom-k-436e26ed` | `project://databendlabs-databend` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md` | 2026-11-29T08:33:33.816Z |
