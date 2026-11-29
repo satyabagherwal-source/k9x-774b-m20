@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T02:09:47.093Z",
+  "timestamp": "2026-11-29T11:26:06.870Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-scantist-glm-5.3-slim-gguf-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-scantist-glm-5.3-slim-gguf-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T02:09:47.093Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T11:26:06.870Z`  
 > **Learning ID**: `LEARN-EVO-hf-scantist-glm-5.3-slim-gguf-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-scantist-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T02:09:32.502Z  
+> **Timestamp**: 2026-11-29T11:25:56.002Z  
 > **Learning ID**: `learn-huggingface-scantist-glm-5-3-slim-gguf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF](https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T02:09:32.383Z  
+> **Harvest Timestamp**: 2026-11-29T11:25:54.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 27248 downloads | 794 likes
+- **Stars / Engagement**: 27674 downloads | 794 likes
 
 ---
 

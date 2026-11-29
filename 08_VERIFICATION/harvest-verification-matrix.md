@@ -14318,3 +14318,4 @@
 | `CYCLE-20261129-Y9SV` | `2026-11-29T10:51:22.783Z` | `jhspetersson/fselect` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jhspetersson-fselect-learnings.md` | Yes (`b26e7122...`) |
 | `CYCLE-20261129-YK46` | `2026-11-29T10:51:36.150Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11234` | Yes (`3a09b6ad...`) |
 | `CYCLE-20261129-4OA7` | `2026-11-29T10:56:21.487Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`2d0c09c4...`) |
+| `CYCLE-20261129-6PYD` | `2026-11-29T11:25:56.581Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`086a2758...`) |

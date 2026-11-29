@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T10:56:21.499Z",
-  "total_cycles_completed": 13573,
-  "total_learnings_persisted": 13573,
+  "last_updated": "2026-11-29T11:25:56.590Z",
+  "total_cycles_completed": 13574,
+  "total_learnings_persisted": 13574,
   "total_rules_promoted": 12171,
   "history": [
-    {
-      "timestamp": "2026-11-28T18:58:32.037Z",
-      "repository": "makecindy/cindy",
-      "learningId": "learn-github-makecindy-cindy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T19:13:15.735Z",
       "repository": "Comfy-Org/Z-Image-Turbo",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-11-29T10:56:21.499Z",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
       "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T11:25:56.590Z",
+      "repository": "Scantist/GLM-5.3-SLIM-GGUF",
+      "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

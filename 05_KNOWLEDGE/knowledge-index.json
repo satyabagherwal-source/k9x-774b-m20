@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T10:56:30.926Z",
+  "last_updated": "2026-11-29T11:26:09.406Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -222157,7 +222157,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "c082142e1c2492f6c334554d1b68ef9255f1ca961f69cf87998a271322660ee2",
+      "content_hash": "086a2758ceaf0774a379e2f391dce16850a2e9172c7b70c9e0b09c288ce133db",
       "dossier_path": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "promoted_rules": [],
@@ -222166,7 +222166,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T02:09:32.780Z",
+      "verified_at": "2026-11-29T11:25:56.351Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222183,9 +222183,9 @@
       "title": "Research & Knowledge Intelligence: Scantist/GLM-5.3-SLIM-GGUF Core Invariants",
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "3fdcea34191f1a3c92b45a1e5f8c60567586a7332630fd454efe099468ed32c5",
+      "content_hash": "2b9456f6f417aa371f262c3eadb70d3d5ef6bf45f773f101b9e2ec4d3c309f82",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T02:09:33.232Z"
+      "persisted_at": "2026-11-29T11:25:56.817Z"
     },
     "rule-8413": {
       "learning_id": "rule-8413",
@@ -222221,9 +222221,9 @@
       "title": "Research & Knowledge Intelligence: hf-scantist-glm-5.3-slim-gguf-learnings Core Invariants",
       "repository": "hf-scantist-glm-5.3-slim-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8837942001ceaa3e5859189c1e556f0b62358a5e798a0798ddb2192a50cb246",
+      "content_hash": "b308ba010fda6774cd05adcfe7983a973fb576cab3eb99c784d4d5e7bc63fa33",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T02:09:47.216Z"
+      "persisted_at": "2026-11-29T11:26:06.975Z"
     },
     "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates",
@@ -230761,9 +230761,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5207ff1750e54dd9f8b7fad8be778c3054aa8a074bc360bc64bcc0cfdd74105b",
+      "content_hash": "13493c838ea6de7a0d490962265379a7b38d8b46ad506159d4cb8fae69d8b03d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T07:58:07.864Z"
+      "persisted_at": "2026-11-29T11:26:09.215Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230773,9 +230773,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd12149de5129bef66acf4ba273e0109f2a60d34e0f3cfb14c6953339d95a8e3",
+      "content_hash": "f7ddc9df26d289802452cb4f8d9ce55250d12242025f9e74830316341c287156",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T07:58:08.078Z"
+      "persisted_at": "2026-11-29T11:26:09.406Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -240571,9 +240571,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "df4bbc1c91610d1251227d59c1dd59b5857945a15143ae580da7514da1357665",
+      "content_hash": "6c08b986440d43dd7338a1c497ad8b878c52864c10b58e538b67cad63bf17f34",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T06:03:19.049Z"
+      "persisted_at": "2026-11-29T11:26:08.325Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -351894,13 +351894,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7AWB-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6ZIE-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "46c71f45434f3d42174654e5fe8521bdbcbae49a69d73a5f16231807671c2054",
+      "content_hash": "798d0ce03efecccae40ac229dcac6940fecb3da68c77925a7a87ec04456208da",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T10:30:24.491Z"
+      "persisted_at": "2026-11-29T11:26:08.967Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

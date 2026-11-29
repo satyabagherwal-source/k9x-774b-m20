@@ -14351,3 +14351,4 @@ Every entry in this ledger must capture:
 | `learn-github-jhspetersson-fselect` | `https://github.com/jhspetersson/fselect` | `b6241e09` | Multi-dimensional audit evidence | 2026-11-29T10:51:22.788Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `18408295` | Multi-dimensional audit evidence | 2026-11-29T10:51:36.155Z |
 | `learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf` | `https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-11-29T10:56:21.492Z |
+| `learn-huggingface-scantist-glm-5-3-slim-gguf` | `https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF` | `hf-scantis` | Multi-dimensional audit evidence | 2026-11-29T11:25:56.585Z |

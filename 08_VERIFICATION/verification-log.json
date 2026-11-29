@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-BN1P",
-    "timestamp": "2026-11-27T11:54:25.261Z",
-    "repository": "hashicorp/terraform",
-    "learningId": "learn-github-hashicorp-terraform",
-    "contentHash": "b0ac7a1cc71b4a631058a573010d19830a847768a15e5fd4d245e92500c2b9ce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-NFUS",
     "timestamp": "2026-11-27T12:03:35.812Z",
     "repository": "serpapi/google-search-results-python",
@@ -7490,6 +7475,21 @@
     "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
     "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
     "contentHash": "2d0c09c403075a00a94436eace34f712af944cad67272359170b0324396e2720",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-6PYD",
+    "timestamp": "2026-11-29T11:25:56.581Z",
+    "repository": "Scantist/GLM-5.3-SLIM-GGUF",
+    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
+    "contentHash": "086a2758ceaf0774a379e2f391dce16850a2e9172c7b70c9e0b09c288ce133db",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
