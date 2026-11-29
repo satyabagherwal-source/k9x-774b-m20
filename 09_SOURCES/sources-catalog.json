@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "5fbbc77a",
+    "sourceVersion": "fbfc1ac1",
     "license": "MIT",
-    "contentHash": "32cffb56a9d84ed878f637b229bb6fadc6dee7624fbe4dcef4a294074f83ef0c",
-    "lastHarvestedAt": "2026-11-24T17:23:03.614Z",
+    "contentHash": "3478b7af98ff4736cab91c762ec459d1cf90a0afe9985c40c80df6a23349df04",
+    "lastHarvestedAt": "2026-11-29T08:11:27.594Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {
@@ -12075,8 +12075,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-flash-next-gguf",
     "license": "Open-Source",
-    "contentHash": "d6635611622e9d9dc6fd609c39dbba2fed499aa811c82b19bf981ffcab0c2d72",
-    "lastHarvestedAt": "2026-11-26T00:59:23.571Z",
+    "contentHash": "e892e5e1836ccf3acbec33be92667a5d795afd820852247a99438cb8e7fef51c",
+    "lastHarvestedAt": "2026-11-29T08:11:15.980Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf"
   },
   "hf-baidu-ernie-5.5-flash-base": {

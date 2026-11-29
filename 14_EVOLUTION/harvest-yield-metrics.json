@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T07:57:55.058Z",
-  "total_cycles_completed": 13553,
-  "total_learnings_persisted": 13553,
-  "total_rules_promoted": 12152,
+  "last_updated": "2026-11-29T08:11:27.600Z",
+  "total_cycles_completed": 13555,
+  "total_learnings_persisted": 13555,
+  "total_rules_promoted": 12153,
   "history": [
-    {
-      "timestamp": "2026-11-28T16:35:24.137Z",
-      "repository": "SeekStorm/SeekStorm",
-      "learningId": "learn-github-seekstorm-seekstorm",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T17:00:17.989Z",
-      "repository": "wcandillon/react-native-skia",
-      "learningId": "learn-github-wcandillon-react-native-skia",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T17:09:55.108Z",
       "repository": "fastify/fastify",
@@ -1403,6 +1389,20 @@
       "repository": "webAI-Official/TwIL-8B",
       "learningId": "learn-huggingface-webai-official-twil-8b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T08:11:15.987Z",
+      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T08:11:27.600Z",
+      "repository": "czy0729/Bangumi",
+      "learningId": "learn-github-czy0729-bangumi",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T07:58:08.695Z",
+  "last_updated": "2026-11-29T08:11:34.057Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-RHO7",
+      "id": "CD-8R3C",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RHO7-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8R3C-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -79744,6 +79744,35 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CB0AB7-bump-version-number.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-8Q3N",
+      "directive_title": "- 把 keyboard-spacer 与 render-html 相关组件改写为函数组件，同步整理了组件内部结构，行为与之前保持一致",
+      "source_repo": "czy0729-bangumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8Q3N-keyboard-spacer-render-html.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-E454C6",
+      "directive_title": "- 把 keyboard-spacer 与 render-html 相关组件改写为函数组件，同步整理了组件内部结构，行为与之前保持一致",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "czy0729-bangumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E454C6--keyboard-spacer-render-html-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-5DD19A",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5DD19A-bump-version-number.md",
       "staged_date": "2026-11-29"
     }
   ]

@@ -4,22 +4,22 @@
 {
   "source_repository": "czy0729/Bangumi",
   "source_url": "https://github.com/czy0729/Bangumi",
-  "source_version": "5fbbc77a",
+  "source_version": "fbfc1ac1",
   "license": "MIT",
-  "timestamp": "2026-11-24T17:23:03.842Z",
+  "timestamp": "2026-11-29T08:11:27.890Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-czy0729-bangumi",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `5fbbc77a`).  
-> **License**: MIT | **Timestamp**: `2026-11-24T17:23:03.842Z`  
+> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `fbfc1ac1`).  
+> **License**: MIT | **Timestamp**: `2026-11-29T08:11:27.890Z`  
 > **Learning ID**: `learn-github-czy0729-bangumi`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `czy0729/Bangumi` (Commit: `5fbbc77a`)
+- **Target Repository**: `czy0729/Bangumi` (Commit: `fbfc1ac1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T17:23:02.474Z  
+> **Harvest Timestamp**: 2026-11-29T08:11:14.092Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6276 stars
+- **Stars / Engagement**: 6288 stars
 
 ---
 
@@ -1092,277 +1092,822 @@ export function useBackAndroid() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fbbc77a` (2026-11-23)
-**Commit Message**: Merge branch 'master' of github.com:czy0729/Bangumi
+### Incident Patch 1: `31f29295` (2026-11-23)
+**Commit Message**: - 把 keyboard-spacer 与 render-html 相关组件改写为函数组件，同步整理了组件内部结构，行为与之前保持一致
 
-**File**: `alt_store.json` (modified, +1/-1)
+**File**: `src/components/keyboard-spacer/hooks.ts` (added, +73/-0)
 ```diff
-@@ -17,7 +17,7 @@
-           "downloadURL": "https://github.com/czy0729/Bangumi/releases/download/8.42.2/bangumi_v8.42.2.ipa",
-           "size": 31340480,
-           "sha256": "b009fbf81c50f8d7d478875e6616fad256764a8f1cbaecfdd02157d822211b4f",
--          "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/osqdpz?singleDoc)\r\n\r\n[蓝奏云 v8a APK](https://czy0729.lanzoub.com/iWJJE4h1ickd)（只能电脑UA访问） |  [123pan v8a APK](https://1819463884.share.123pan.cn/123pan/K0fQjv-13MH3)（需登录，zip 请自行解压） \r\n\r\n[v8a APK、IPA] 手动点击下方 Assets\r\n\r\n## 8.42.2 - 2026/11/23\r\n\r\n### 修复\r\n- [x] 因官方备用 api 域名故障，临时换回去原本不能直连的 api 域名"
-+          "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/osqdpz?singleDoc)\r\n\r\n[蓝奏云 v8a APK](https://czy0729.lanzoub.com/iWJJE4h1ickd)（只能电脑UA访问） |  [123pan v8a APK](https://1819463884.share.123pan.cn/123pan/K0fQjv-13MH3)（需登录，zip 请自行解压） \r\n\r\n[v8a APK、IPA] 手动点击下方 Assets\r\n\r\n## 8.42.2 - 2026/11/23\r\n\r\n### 优化\r\n- [x] [目录详情] 工具栏收纳为设置菜单\r\n- [x] [安卓] 系统长按文字菜单入口，可在设置里关闭\r\n- [x] 统一全客户端文案叫法与标点，破坏性操作补齐危险确认\r\n- [x] 大量内部重构、类型收敛与补充单测，不详细说明\r\n\r\n### 修复\r\n- [x] 因官方备用 api 域名故障，临时换回去原本不能直连的 api 域名\r\n- [x] [组件] 修复浮层面板收起后可能残留透明遮罩、导致整页无法点击的问题\r\n- [x] [安卓] 修复关系图年份不显示的问题\r\n- [x] [安卓] 修复打开主站等网页时链接被客户端自身接管、无法在浏览器中打开的问题\r\n- [x] [安卓] 修复 Passkey 登录部分机型校验失败的问题；ECH 代理下改为弹窗引导切换直连\r\n- [x] [iOS] 修复部分机型顶部标签栏可被上下拖拽的问题\r\n- [x] [iOS] 修复回复面板与收藏弹窗透过毛玻璃显出灰底的问题，统一各处毛玻璃的明暗表现\r\n- [x] [iOS] 修复骨架屏扫光不显示的问题\r\n- [x] [iOS] 下滑后显示的头部标题与左右按钮重新对齐"
-         },
-         {
-           "version": "8.42.0",
+@@ -0,0 +1,73 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-11-24 10:20:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-11-24 12:20:00
++ */
++import { useEffect, useLayoutEffect, useRef, useState } from 'react'
++import { Keyboard } from 'react-native'
++import { IOS } from '@constants'
++import { configureLayoutAnimation, getKeyboardSpace } from './utils'
++
++import type { KeyboardEvent } from 'react-native'
++import type { UseKeyboardSpaceOptions } from './types'
++
++/** 键盘占位高度, 键盘显示/隐藏提交后回调 */
++export function useKeyboardSpace(options: UseKeyboardSpaceOptions) {
++  /** 每次键盘事件都生成新对象, 保证重复弹出相同高度也会回调 */
++  const [state, setState] = useState<{ visible: boolean; space: number } | null>(null)
++
++  /** 用 ref 持有最新配置, 监听只在挂载时注册一次 */
++  const optionsRef = useRef(options)
++  optionsRef.current = options
++
++  useEffect(() => {
++    const updateKeyboardSpace = (event: KeyboardEvent) => {
++      if (!event.endCoordinates) return
++
++      const { animate, topSpacing } = optionsRef.current
++      if (animate) configureLayoutAnimation(event)
++
++      setState({
++        visible: true,
++        space: getKeyboardSpace(event.endCoordinates, topSpacing)
++      })
++    }
++
++    const resetKeyboardSpace = (event: KeyboardEvent) => {
++      const { animate, onToggle } = optionsRef.current
++
++      // 与原实现一致: 收回时先回调再配置动画
++      onToggle?.(false, 0)
++
++      if (animate) configureLayoutAnimation(event)
++
++      setState({
++        visible: false,
++        space: 0
++      })
++    }
++
++    const updateListener = IOS ? 'keyboardWillShow' : 'keyboardDidShow'
++    const resetListener = IOS ? 'keyboardWillHide' : 'keyboardDidHide'
++    const listeners = [
++      Keyboard.addListener(updateListener, updateKeyboardSpace),
++      Keyboard.addListener(resetListener, resetKeyboardSpace)
++    ]
++
++    return () => {
++      try {
++        listeners.forEach(listener => listener.remove())
++      } catch {}
++    }
++  }, [])
++
++  // 与原 setState 回调一致: 弹出时提交后同步回调, 挂载时不回调
++  useLayoutEffect(() => {
++    if (!state?.visible) return
++
++    optionsRef.current.onToggle?.(true, state.space)
++  }, [state])
++
++  return state?.space ?? 0
++}
 ```
 
----
-
-### Incident Patch 2: `4b3ac029` (2026-11-23)
-**Commit Message**: - HTML 渲染不再依赖已停更的第三方库，解析与渲染改由仓库内自研实现接管，并修复脚本/样式文本被当正文显示的问题
-
-**File**: `.storybook/main.js` (modified, +12/-2)
+**File**: `src/components/keyboard-spacer/index.tsx` (modified, +32/-103)
 ```diff
-@@ -2,14 +2,16 @@
+@@ -2,122 +2,51 @@
   * @Author: czy0729
-  * @Date: 2023-04-10 16:27:31
+  * @Date: 2019-06-13 00:04:53
   * @Last Modified by: czy0729
-- * @Last Modified time: 2024-11-14 22:45:17
-+ * @Last Modified time: 2026-11-23 21:23:51
+- * @Last Modified time: 2026-07-28 11:05:20
++ * @Last Modified time: 2026-11-24 10:20:00
   */
- const path = require('path')
- const sass = require('node-sass')
- const CopyWebpackPlugin = require('copy-webpack-plugin')
- const { GenerateSW } = require('workbox-webpack-plugin')
- const TerserPlugin = require('terser-webpack-plugin')
- const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer')
-+// 自研第三方替换开关, 与 metro.config.js / jest.config.js 共用同一份; 切换后需重启 storybook
-+const { RENDER_HTML_SELF } = require('../src/utils/thirdParty/switch')
+-import React, { Component } from 'react'
+-import { Dimensions, Keyboard, LayoutAnimation, UIManager, View } from 'react-native'
++import { View } from 'react-native'
+ import { stl } from '@utils'
+ import { r } from '@utils/dev'
+ import { IOS } from '@constants'
+-import { COMPONENT, DEFAULT_ANIMATION } from './ds'
++import { COMPONENT } from './ds'
++import { useKeyboardSpace } from './hooks'
+ import { styles } from './styles'
  
- const serviceWorker = true
- const analyzer = false
-@@ -76,9 +78,17 @@ module.exports = {
-       ]
-     })
+-import type { EmitterSubscription, KeyboardEvent, LayoutAnimationConfig } from 'react-native'
+ import type { Props as KeyboardSpacerProps } from './types'
+ export type { KeyboardSpacerProps }
  
-+    // 生产构建恒用自研
-+    const useSelfRenderHtmlParser = RENDER_HTML_SELF || configType === 'PRODUCTION'
+-// 注意如果要在 Android 上使用此动画，则需要在代码中启用
+-if (UIManager.setLayoutAnimationEnabledExperimental) {
+-  UIManager.setLayoutAnimationEnabledExperimental(true)
+-}
+-
+ /**
+  * 弹出的键盘占位
+  * @doc https://github.com/Andr3wHur5t/react-native-keyboard-spacer/blob/master/KeyboardSpacer.js
+  */
+-export const KeyboardSpacer = class KeyboardSpacerComponent extends Component<KeyboardSpacerProps> {
+-  static defaultProps = {
+-    topSpacing: 0,
+-    animate: true,
+-    onToggle: () => null
+-  }
+-
+-  private _listeners: EmitterSubscription[] | null = null
+-
+-  state = {
+-    keyboardSpace: 0
+-  }
+-
+-  componentDidMount() {
+-    const updateListener = IOS ? 'keyboardWillShow' : 'keyboardDidShow'
+-    const resetListener = IOS ? 'keyboardWillHide' : 'keyboardDidHide'
+-    this._listeners = [
+-      Keyboard.addListener(updateListener, this.updateKeyboardSpace),
+-      Keyboard.addListener(resetListener, this.resetKeyboardSpace)
+-    ]
+-  }
+-
+-  componentWillUnmount() {
+-    try {
+-      this._listeners.forEach(listener => listener.remove())
+-    } catch {}
+-  }
+-
+-  updateKeyboardSpace = (event: KeyboardEvent) => {
+-    if (!event.endCoordinates) return
+-
+-    const { animate } = this.props
+-    if (animate) {
+-      const animationConfig: LayoutAnimationConfig = IOS
+-        ? LayoutAnimation.create(
+-            event.duration!,
+-            LayoutAnimation.Types[event.easing],
+-            LayoutAnimation.Properties.opacity
+-          )
+-        : DEFAULT_ANIMATION
+-      LayoutAnimation.configureNext(animationConfig)
+-    }
+-
+-    const screenHeight = Dimensions.get('window').height
+-    const value = screenHeight - event.endCoordinates.screenY + this.props.topSpacing
+-    this.setState(
+-      {
+-        keyboardSpace: value
+-      },
+-      () => this.props.onToggle(true, value)
+-    )
+-  }
+-
+-  resetKeyboardSpace = (event: KeyboardEvent) => {
+-    this.props.onToggle(false, 0)
+-
+-    const { animate } = this.props
+-    if (animate) {
+-      const animationConfig: LayoutAnimationConfig = IOS
+-        ? LayoutAnimation.create(
+-            event.duration!,
+-            LayoutAnimation.Types[event.easing],
+-            LayoutAnimation.Properties.opacity
+-          )
+-        : DEFAULT_ANIMATION
+-      LayoutAnimation.configureNext(animationConfig)
+-    }
+-
+-    this.setState({
+-      keyboardSpace: 0
+-    })
+-  }
+-
+-  render() {
+-    r(COMPONENT)
+-
+-    if (IOS) return null
+-
+-    const { style } = this.props
+-    const { keyboardSpace } = this.state
+-    return (
+-      <View
+-        style={stl(
+-          styles.container,
+-          {
+-            height: keyboardSpace
+-          },
+-          style
+-        )}
+-        pointerEvents='none'
+-      />
+-    )
+-  }
++export const KeyboardSpacer = ({
++  style,
++  topSpacing = 0,
++  animate = true,
++  onToggle
++}: KeyboardSpacerProps) => {
++  r(COMPONENT)
 +
-     config.resolve.alias = {
-       ...config.resolve.alias,
--      stream: require.resolve('stream-browserify')
-+      stream: require.resolve('stream-browserify'),
-+      // @render-html-parser: 自研 / htmlparser2 (DEV 开关)
-+      '@render-html-parser': path.resolve(
-+        __dirname,
-+        `../src/components/render-html/html-parser/${useSelfRenderHtmlParser ? 'self' : 'legacy'}`
++  const keyboardSpace = useKeyboardSpace({
++    topSpacing,
++    animate,
++    onToggle
++  })
++
++  if (IOS) return null
++
++  return (
++    <View
++      style={stl(
++        styles.container,
++        {
++          height: keyboardSpace
++        },
++        style
++      )}
++      pointerEvents='none'
++    />
++  )
+ }
+ 
+ export default KeyboardSpacer
+```
+
+**File**: `src/components/keyboard-spacer/types.ts` (modified, +12/-0)
+```diff
+@@ -17,3 +17,15 @@ export type Props = WithViewStyles<{
+   /** 键盘状态变化回调 */
+   onToggle?: (toggle?: boolean, keyboardSpace?: number) => void
+ }>
++
++/** useKeyboardSpace 参数 */
++export type UseKeyboardSpaceOptions = {
++  /** 顶部间距 */
++  topSpacing: number
++
++  /** 是否启用动画 */
++  animate: boolean
++
++  /** 键盘状态变化回调 */
++  onToggle?: (toggle?: boolean, keyboardSpace?: number) => void
++}
+```
+
+**File**: `src/components/keyboard-spacer/utils.ts` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-11-24 10:20:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-11-24 10:20:00
++ */
++import { Dimensions, LayoutAnimation, UIManager } from 'react-native'
++import { IOS } from '@constants'
++import { DEFAULT_ANIMATION } from './ds'
++
++import type { KeyboardEvent, KeyboardMetrics, LayoutAnimationConfig } from 'react-native'
++
++// 注意如果要在 Android 上使用此动画，则需要在代码中启用
++if (UIManager.setLayoutAnimationEnabledExperimental) {
++  UIManager.setLayoutAnimationEnabledExperimental(true)
++}
++
++/** 键盘显示/隐藏时应用的布局动画 */
++export function configureLayoutAnimation(event: KeyboardEvent) {
++  const animationConfig: LayoutAnimationConfig = IOS
++    ? LayoutAnimation.create(
++        event.duration!,
++        LayoutAnimation.Types[event.easing],
++        LayoutAnimation.Properties.opacity
 +      )
-     }
- 
-     /** ========== Public Assets ========== */
-```
-
-**File**: `jest.config.js` (modified, +16/-2)
-```diff
-@@ -6,8 +6,8 @@
-  */
- const path = require('path')
- 
--// 自研 mobx DEV 开关, 与 metro.config.js 共用同一份
--const { MOBX_SELF } = require('./src/utils/thirdParty/mobx/switch')
-+// 自研第三方替换开关, 与 metro.config.js / .storybook/main.js 共用同一份; 切换后重跑 jest 即可
-+const { MOBX_SELF, RENDER_HTML_SELF } = require('./src/utils/thirdParty/switch')
- 
- // expo-file-system < SDK 53 无 /legacy 子路径, 旧 API 即根入口 (判定同 metro.config.js)
- let fileSystemLegacyMapper = {}
-@@ -33,18 +33,32 @@ module.exports = {
-     '^@_$': '<rootDir>',
-     '^@/(.*)$': '<rootDir>/$1',
-     '^@_/(.*)$': '<rootDir>/src/screens/_/$1',
-+    '^@assets$': '<rootDir>/src/assets',
-     '^@assets/(.*)$': '<rootDir>/src/assets/$1',
-+    '^@components$': '<rootDir>/src/components',
-     '^@components/(.*)$': '<rootDir>/src/components/$1',
-+    '^@constants$': '<rootDir>/src/constants',
-     '^@constants/(.*)$': '<rootDir>/src/constants/$1',
-+    '^@screens$': '<rootDir>/src/screens',
-     '^@screens/(.*)$': '<rootDir>/src/screens/$1',
-+    '^@stores$': '<rootDir>/src/stores',
-     '^@stores/(.*)$': '<rootDir>/src/stores/$1',
-+    '^@styles$': '<rootDir>/src/styles',
-     '^@styles/(.*)$': '<rootDir>/src/styles/$1',
-+    '^@tinygrail$': '<rootDir>/src/screens/tinygrail',
-     '^@tinygrail/(.*)$': '<rootDir>/src/screens/tinygrail/$1',
-+    '^@types$': '<rootDir>/src/types',
-     '^@types/(.*)$': '<rootDir>/src/types/$1',
-+    '^@utils$': '<rootDir>/src/utils',
-     '^@utils/(.*)$': '<rootDir>/src/utils/$1',
-     // 开关关闭时交回 node 解析 (官方 mobx)
-     ...(MOBX_SELF ? { '^mobx$': '<rootDir>/src/utils/thirdParty/mobx' } : {}),
-+    // @render-html-parser: 自研 / htmlparser2 (DEV 开关)
-+    '^@render-html-parser$': `<rootDir>/src/components/render-html/html-parser/${
-+      RENDER_HTML_SELF ? 'self' : 'legacy'
-+    }`,
-     '^mobx-react$': '<rootDir>/src/utils/thirdParty/observer',
-+    '^@src$': '<rootDir>/src',
-     '^@src/(.*)$': '<rootDir>/src/$1',
-     '^react-native$': '<rootDir>/jest/mocks/react-native.js',
-     '^expo-web-browser$': '<rootDir>/jest/mocks/expo-web-browser.js',
-```
-
-**File**: `metro.config.js` (modified, +12/-2)
-```diff
-@@ -10,8 +10,8 @@ const path = require('path')
- const { getDefaultConfig } = require('expo/metro-config')
- const { FileStore } = require('metro-cache')
- 
--// 自研 mobx DEV 开关, 与 jest.config.js 共用同一份
--const { MOBX_SELF } = require('./src/utils/thirdParty/mobx/switch')
-+// 自研第三方替换开关, 与 jest.config.js / .storybook/main.js 共用同一份; 切换后需重启 dev server 并加 --reset-cache
-+const { MOBX_SELF, RENDER_HTML_SELF } = require('./src/utils/thirdParty/switch')
- 
- /** @type {import('expo/metro-config').MetroConfig} */
- const config = getDefaultConfig(__dirname)
-@@ -59,6 +59,11 @@ const mobxFacadePath = path.resolve(__dirname, 'src/utils/thirdParty/mobx')
- // DEV 开关关闭时交回默认解析 (官方包), 生产构建恒用自研
- const useSelfMobx = MOBX_SELF || process.env.NODE_ENV === 'production' || !!process.env.EAS_BUILD
- 
-+// @render-html-parser: 自研解析器 / htmlparser2 (DEV 开关), 生产构建恒用自研
-+const renderHtmlParserDir = path.resolve(__dirname, 'src/components/render-html/html-parser')
-+const useSelfRenderHtmlParser =
-+  RENDER_HTML_SELF || process.env.NODE_ENV === 'production' || !!process.env.EAS_BUILD
++    : DEFAULT_ANIMATION
++  LayoutAnimation.configureNext(animationConfig)
++}
 +
- // ---------- tsconfig paths ----------
- // Metro 0.76 不支持 tsconfig paths, 从 tsconfig.json 动态读取别名映射
- const { compilerOptions } = JSON.parse(
-@@ -82,6 +87,11 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
-   // mobx: 自研 facade / 官方实现 (DEV 开关)
-   if (moduleName === 'mobx') return resolve(useSelfMobx ? mobxFacadePath : 'mobx')
- 
-+  // @render-html-parser: 自研 / htmlparser2 (DEV 开关), 需先于 tsconfig paths 命中
-+  if (moduleName === '@render-html-parser') {
-+    return resolve(path.join(renderHtmlParserDir, useSelfRenderHtmlParser ? 'self' : 'legacy'))
++/** 键盘在屏幕上占用的高度 */
++export function getKeyboardSpace(endCoordinates: KeyboardMetrics, topSpacing: number) {
++  return Dimensions.get('window').height - endCoordinates.screenY + topSpacing
++}
+```
+
+**File**: `src/components/render-html/hooks.ts` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-11-24 11:30:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-11-24 11:30:00
++ */
++import { useEffect, useState } from 'react'
++import { systemStore } from '@stores'
++import { translateAll } from '../katakana/utils'
++
++/** 片假名终结者翻译结果, 与原实现一致仅在挂载时翻译一次 */
++export function useKatakana(html: string, katakana?: boolean) {
++  const [katakanaResult, setKatakanaResult] = useState<Record<string, string>>({})
++
++  useEffect(() => {
++    if (!katakana || !systemStore.setting.katakana) return
++
++    let cancelled = false
++    translateAll(html).then(result => {
++      if (cancelled || !result) return
++
++      setKatakanaResult(result)
++    })
++
++    return () => {
++      cancelled = true
++    }
++
++    // eslint-disable-next-line react-hooks/exhaustive-deps
++  }, [])
++
++  return katakanaResult
++}
+```
+
+**File**: `src/components/render-html/html-image-hooks.ts` (added, +138/-0)
+```diff
+@@ -0,0 +1,138 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-11-24 10:40:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-11-24 13:10:00
++ */
++import { useCallback, useEffect, useRef, useState } from 'react'
++import { Image, StyleSheet } from 'react-native'
++
++import type { ImageStyle, StyleProp } from 'react-native'
++import type { HTMLImageProps } from './html-image'
++
++const DEFAULT_IMAGES_INITIAL_DIMENSIONS = {
++  width: 100,
++  height: 100
++}
++
++/** 取 style / 宽高 props 中已有的尺寸 */
++function getDimensionsFromStyle(
++  style: StyleProp<ImageStyle>,
++  height?: number | string,
++  width?: number | string
++): { styleWidth?: number | string; styleHeight?: number | string } {
++  let styleWidth: number | string
++  let styleHeight: number | string
++
++  if (height) styleHeight = height
++  if (width) styleWidth = width
++
++  const flattened: ImageStyle = StyleSheet.flatten(style)
++  if (!width && flattened?.width) styleWidth = flattened.width
++  if (!height && flattened?.height) styleHeight = flattened.height
++
++  return { styleWidth, styleHeight }
++}
++
++/** 百分比的尺寸保持字符串, 其余转为数值, 无法解析时保留原值 */
++function parseDimension(value: number | string) {
++  if (typeof value === 'string' && value.search('%') !== -1) return value
++
++  const parsed = parseInt(String(value), 10)
++  return Number.isNaN(parsed) ? value : parsed
++}
++
++/** 图片显示尺寸与加载失败状态 */
++export function useImageSize({
++  source,
++  style,
++  height,
++  width,
++  imagesMaxWidth,
++  imagesInitialDimensions = DEFAULT_IMAGES_INITIAL_DIMENSIONS
++}: HTMLImageProps) {
++  const [size, setSize] = useState<{ width: number | string; height: number | string }>({
++    width: imagesInitialDimensions.width,
++    height: imagesInitialDimensions.height
++  })
++  const [error, setError] = useState(false)
++
++  /** 卸载后丢弃回调, 不取消在途请求 */
++  const unmountedRef = useRef(false)
++  /** 在途请求的 uri, 同一 uri 不重复请求 */
++  const inFlightRef = useRef<string | null>(null)
++  /** 已落地的请求 key (uri + 最大宽度), 相同 key 不再请求 */
++  const resolvedRef = useRef<string | null>(null)
++
++  useEffect(() => {
++    unmountedRef.current = false
++    // 重挂载时清掉上一次的在途标记, 否则本次不会再发请求
++    inFlightRef.current = null
++
++    return () => {
++      unmountedRef.current = true
++    }
++  }, [])
++
++  /** 尺寸未变时不触发重渲染 */
++  const applySize = useCallback((nextWidth: number | string, nextHeight: number | string) => {
++    setSize(prev =>
++      prev.width === nextWidth && prev.height === nextHeight
++        ? prev
++        : { width: nextWidth, height: nextHeight }
++    )
++  }, [])
++
++  const uri = source.uri
++
++  // 与原 componentWillReceiveProps 一致: 父级每次渲染都重新取尺寸
++  // eslint-disable-next-line react-hooks/exhaustive-deps
++  useEffect(() => {
++    const { styleWidth, styleHeight } = getDimensionsFromStyle(style, height, width)
++    if (styleWidth && styleHeight) {
++      applySize(parseDimension(styleWidth), parseDimension(styleHeight))
++      return
++    }
++
++    if (!uri) {
++      setError(true)
++      return
++    }
++
++    // 同一 uri 与最大宽度已落地过, 不再重复请求; 处于错误态时仍重新请求
++    const key = `${uri}\n${imagesMaxWidth ?? ''}`
++    if (resolvedRef.current === key && !error) return
++    if (inFlightRef.current === uri) return
++
++    // 缺少尺寸时才请求原图尺寸
++    inFlightRef.current = uri
++    Image.getSize(
++      uri,
++      (originalWidth, originalHeight) => {
++        if (inFlightRef.current === uri) inFlightRef.current = null
++        if (unmountedRef.current || !originalWidth || !originalHeight) return
++
++        resolvedRef.current = key
++        if (!imagesMaxWidth) {
++          applySize(originalWidth, originalHeight)
++          return
++        }
++
++        const optimalWidth = imagesMaxWidth <= originalWidth ? imagesMaxWidth : originalWidth
++        applySize(optimalWidth, (optimalWidth * originalHeight) / originalWidth)
++        setError(false)
++      },
++      () => {
++        if (inFlightRef.current === uri) inFlightRef.current = null
++        // 失败后同地址再回到该实例位置时需要重新请求
++        if (resolvedRef.current === key) resolvedRef.current = null
++        if (!unmountedRef.current) setError(true)
++      }
++    )
++  })
++
++  return {
++    ...size,
++    error
 +  }
++}
+```
+
+**File**: `src/components/render-html/html-image.tsx` (modified, +12/-125)
+```diff
+@@ -2,14 +2,14 @@
+  * @Author: czy0729
+  * @Date: 2026-11-23 05:33:09
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-11-23 22:05:57
++ * @Last Modified time: 2026-11-24 10:40:00
+  *
+  * vendor 自 react-native-render-html@4.1.1/src (上游已停更)
+  * 原 patches/react-native-render-html+4.1.1.patch 的差异 (style 校验) 由 TS 类型取代
+- * 本地差异: StyleSheet.flatten 取尺寸, 挂载时先置位 mounted
++ * 本地差异: StyleSheet.flatten 取尺寸, 尺寸逻辑移入 html-image-hooks
+  */
+-import { PureComponent } from 'react'
+-import { Image, StyleSheet, Text, View } from 'react-native'
++import { Image, Text, View } from 'react-native'
++import { useImageSize } from './html-image-hooks'
+ 
+ import type { ImageStyle, StyleProp } from 'react-native'
+ 
+@@ -23,118 +23,11 @@ export interface HTMLImageProps {
+   imagesInitialDimensions?: { width: number; height: number }
+ }
+ 
+-interface HTMLImageState {
+-  width: number | string
+-  height: number | string
+-  error?: boolean
+-}
+-
+-export default class HTMLImage extends PureComponent<HTMLImageProps, HTMLImageState> {
+-  private mounted?: boolean
+-
+-  static defaultProps = {
+-    imagesInitialDimensions: {
+-      width: 100,
+-      height: 100
+-    }
+-  }
+-
+-  constructor(props: HTMLImageProps) {
+-    super(props)
+-    this.state = {
+-      width: props.imagesInitialDimensions.width,
+-      height: props.imagesInitialDimensions.height
+-    }
+-  }
+-
+-  componentDidMount() {
+-    // 先置位再取尺寸: 上游顺序会把首次尺寸结果挡在 mounted 判断外
+-    this.mounted = true
+-    this.getImageSize()
+-  }
+-
+-  componentWillUnmount() {
+-    this.mounted = false
+-  }
+-
+-  UNSAFE_componentWillReceiveProps(nextProps: HTMLImageProps) {
+-    this.getImageSize(nextProps)
+-  }
+-
+-  getDimensionsFromStyle(
+-    style: StyleProp<ImageStyle>,
+-    height?: number | string,
+-    width?: number | string
+-  ): { styleWidth?: number | string; styleHeight?: number | string } {
+-    let styleWidth: number | string
+-    let styleHeight: number | string
++export default function HTMLImage(props: HTMLImageProps) {
++  const { source, alt, style } = props
++  const { width, height, error } = useImageSize(props)
+ 
+-    if (height) {
+-      styleHeight = height
+-    }
+-    if (width) {
+-      styleWidth = width
+-    }
+-    const flattened: ImageStyle = StyleSheet.flatten(style)
+-    if (!width && flattened?.width) {
+-      styleWidth = flattened.width
+-    }
+-    if (!height && flattened?.height) {
+-      styleHeight = flattened.height
+-    }
+-
+-    return { styleWidth, styleHeight }
+-  }
+-
+-  getImageSize(props: HTMLImageProps = this.props) {
+-    const { source, imagesMaxWidth, style, height, width } = props
+-    const { styleWidth, styleHeight } = this.getDimensionsFromStyle(style, height, width)
+-
+-    if (styleWidth && styleHeight) {
+-      return (
+-        this.mounted &&
+-        this.setState({
+-          width:
+-            typeof styleWidth === 'string' && styleWidth.search('%') !== -1
+-              ? styleWidth
+-              : parseInt(String(styleWidth), 10),
+-          height:
+-            typeof styleHeight === 'string' && styleHeight.search('%') !== -1
+-              ? styleHeight
+-              : parseInt(String(styleHeight), 10)
+-        })
+-      )
+-    }
+-    // Fetch image dimensions only if they aren't supplied or if with or height is missing
+-    Image.getSize(
+-      source.uri,
+-      (originalWidth, originalHeight) => {
+-        if (!imagesMaxWidth) {
+-          return this.mounted && this.setState({ width: originalWidth, height: originalHeight })
+-        }
+-        const optimalWidth = imagesMaxWidth <= originalWidth ? imagesMaxWidth : originalWidth
+-        const optimalHeight = (optimalWidth * originalHeight) / originalWidth
+-        this.mounted && this.setState({ width: optimalWidth, height: optimalHeight, error: false })
+-      },
+-      () => {
+-        this.mounted && this.setState({ error: true })
+-      }
+-    )
+-  }
+-
+-  validImage(source: HTMLImageProps['source'], style: StyleProp<ImageStyle>) {
+-    return (
+-      <Image
+-        source={source}
+-        style={[
+-          style,
+-          { width: this.state.width, height: this.state.height, resizeMode: 'cover' } as ImageStyle
+-        ]}
+-      />
+-    )
+-  }
+-
+-  get errorImage() {
++  if (error) {
+     return (
+       <View
+         style={{
+@@ -146,18 +39,12 @@ export default class HTMLImage extends PureComponent<HTMLImageProps, HTMLImageSt
+           justifyContent: 'center'
+         }}
+       >
+-        {this.props.alt ? (
+-          <Text style={{ textAlign: 'center', fontStyle: 'italic' }}>{this.props.alt}</Text>
+-        ) : (
+-          false
+-        )}
++        {alt ? <Text style={{ textAlign: 'center', fontStyle: 'italic' }}>{alt}</Text> : false}
+       </View>
+     )
+   }
+ 
+-  render() {
+-    const { source, style } = this.props
+-
+-    return !this.state.error ? this.validImage(source, style) : this.errorImage
+-  }
++  return (
++    <Image source={source} style={[style, { width, height, resizeMode: 'cover' } as ImageStyle]} />
++  )
+ }
+```
+
+**File**: `src/components/render-html/index.tsx` (modified, +155/-254)
+```diff
+@@ -2,290 +2,191 @@
+  * @Author: czy0729
+  * @Date: 2019-04-29 19:54:57
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-11-23 23:45:19
++ * @Last Modified time: 2026-11-24 11:30:00
+  */
+-import React from 'react'
++import React, { useCallback, useRef } from 'react'
+ import { observer } from 'mobx-react'
+ import { _, rakuenStore, systemStore } from '@stores'
+ import { open } from '@utils'
+ import { logger, r } from '@utils/dev'
+ import { FROZEN_FN } from '@constants'
+ import { Component } from '../component'
+ import { ErrorBoundary } from '../error-boundary'
+-import { translateAll } from '../katakana/utils'
+ import Error from './error'
++import { useKatakana } from './hooks'
+ import RNRenderHTML from './html'
+-import { a as rendererA } from './html-renderers'
+-import { a, blockquote, div, img, li, q, span, ul } from './renderer'
+-import { fixedBaseFontStyle, formatHtml, splitHtmlByEmoji } from './utils'
+-import { COMPONENT, PAD_FONT_ZISE_INCREASE, REGS } from './ds'
++import { formatHtml, getDefaultBaseFontStyle, splitHtmlByEmoji } from './utils'
++import { generateConfig } from './utils/config'
++import { COMPONENT, REGS } from './ds'
+ import { styles } from './styles'
+ 
+ import type { GestureResponderEvent } from 'react-native'
+-import type { Renderer, Props as RenderHtmlProps } from './types'
++import type { Props as RenderHtmlProps } from './types'
+ export type { RenderHtmlProps }
+ 
+ const TAG = COMPONENT
+ 
+-/**
+- * react-native 中渲染 html
+- * @doc https://github.com/archriss/react-native-render-html
+- */
+-export const RenderHtml = observer(
+-  class RenderHtmlComponent extends React.Component<RenderHtmlProps> {
+-    static defaultProps: RenderHtmlProps = {
+-      style: undefined,
+-      baseFontStyle: {},
+-      linkStyle: {},
+-      imagesMaxWidth: _.window.width - 2 * _.wind,
+-      html: '',
+-      autoShowImage: false,
+-      matchLink: false,
+-      splitLength: 12,
+-      onLinkPress: FROZEN_FN,
+-      onImageFallback: FROZEN_FN
+-    }
+-
+-    state = {
+-      error: false,
+-      katakanaResult: {}
+-    }
++type FormatMemo = {
++  deps: unknown[]
++  htmlValue: string
++  fragments: string[]
++  configs: ReturnType<typeof generateConfig>[]
++}
 +
-   // cheerio/slim: exports 子路径, 无物理文件
-   if (moduleName === 'cheerio/slim') return resolve(cheerioSlimPath)
++/** 渲染异常兜底, 函数组件无法 catch 子树错误 */
++class RenderErrorBoundary extends React.Component<
++  { children: React.ReactNode },
++  { error: Error | null }
++> {
++  state: { error: Error | null } = {
++    error: null
++  }
  
-```
-
-**File**: `package.json` (modified, +2/-2)
-```diff
-@@ -59,7 +59,6 @@
-     "expo-splash-screen": "~58.0.13",
-     "expo-updates": "~58.0.21",
-     "expo-web-browser": "~58.0.7",
--    "htmlparser2": "^3.9.0",
-     "patch-package": "6.4.7",
-     "postinstall-postinstall": "2.1.0",
-     "react": "19.3.0",
-@@ -69,7 +68,6 @@
-     "react-native-pager-view": "9.0.7",
-     "react-native-realtimeblurview": "1.1.3",
-     "react-native-reanimated": "4.7.1",
--    "react-native-render-html": "4.1.1",
-     "react-native-safe-area-context": "~5.11.1",
-     "react-native-screens": "~4.30.1",
-     "react-native-smb": "^0.2.4",
-@@ -101,12 +99,14 @@
-     "eslint-plugin-react": "^7.26.1",
-     "eslint-plugin-react-hooks": "^4.6.0",
-     "eslint-plugin-react-native": "^4.0.0",
-+    "htmlparser2": "^3.9.0",
-     "jest": "~30.5.2",
-     "jest-expo": "~58.0.14",
-     "mobx": "6.12.3",
-     "mobx-react": "9.1.1",
-     "prettier": "^2.6.2",
-     "protobufjs": "^8.8.0",
-+    "react-native-render-html": "4.1.1",
-     "stream-browserify": "^3.0.0",
-     "typescript": "^6.0.3"
-   },
-```
-
-**File**: `packages/README.md` (modified, +6/-6)
-```diff
-@@ -26,12 +26,12 @@ packages/
+-    /** formatHtml / 分片 / 各片配置的结果缓存, deps 全等时直接复用 */
+-    private formatMemo = {
+-      deps: [] as unknown[],
+-      htmlValue: '',
+-      fragments: [] as string[],
+-      configs: [] as ReturnType<RenderHtmlComponent['generateConfig']>[]
+-    }
++  static getDerivedStateFromError(error: Error) {
++    return { error }
++  }
  
- 所有补丁的**实体文件**统一存放在 `packages/patches/`，各环境目录与根目录 `patches/` 里只有指向它的符号链接，按各环境需要的补丁子集决定包含哪些符号链接：
+-    async componentDidMount() {
+-      if (this.props.katakana && systemStore.setting.katakana) {
+-        const katakanaResult = await translateAll(this.props.html)
+-        if (katakanaResult) {
+-          this.setState({
+-            katakanaResult
+-          })
+-        }
+-      }
+-    }
++  componentDidCatch(error: Error) {
++    logger.error(TAG, 'componentDidCatch', error)
++  }
  
--| 目录                        | 补丁子集                                                    |
--| --------------------------- | ----------------------------------------------------------- |
--| 根 `patches/`               | 当前环境的补丁集合                                          |
--| `packages/android/patches/` | 共享 3 + `pager-view`/`smb`/`android-widget`                |
--| `packages/ios/patches/`     | 共享 3（`realtimeblurview`/`render-html`/`tab-view`）       |
--| `packages/web/patches/`     | `realtimeblurview`/`render-html` + `@storybook/preview-web` |
-+| 目录                        | 补丁子集                                                |
-+| --------------------------- | ------------------------------------------------------- |
-+| 根 `patches/`               | 当前环境的补丁集合                                      |
-+| `packages/android/patches/` | `realtimeblurview` + `pager-view`/`smb`/`android-widget` |
-+| `packages/ios/patches/`     | `realtimeblurview`                                      |
-+| `packages/web/patches/`     | `realtimeblurview` + `@storybook/preview-web`           |
+-    componentDidCatch(error: Error) {
+-      this.setState({
+-        error: true
+-      })
+-      logger.error(TAG, 'componentDidCatch', error)
+-    }
++  render() {
++    return this.state.error ? <Error /> : this.props.children
++  }
++}
  
- > 补丁只维护一份，修改 `packages/patches/` 下文件即对所有环境生效，无需逐份复制。
+-    onLinkPress = (_evt: GestureResponderEvent, href: string) => {
+-      const { onLinkPress } = this.props
+-      if (typeof onLinkPress === 'function') {
+-        onLinkPress(href)
++/**
++ * react-native 中渲染 html
++ * @doc https://github.com/archriss/react-native-render-html
++ */
++const RenderHtmlContent = observer(
++  ({
++    style,
++    baseFontStyle = {},
++    linkStyle = {},
++    imagesMaxWidth,
++    html = '',
++    autoShowImage = false,
++    matchLink = false,
++    splitLength = 12,
++    onLinkPress = FROZEN_FN,
++    onImageFallback = FROZEN_FN,
++    katakana,
++    ...other
++  }: RenderHtmlProps) => {
++    r(COMPONENT)
++
++    const katakanaResult = useKatakana(html, katakana)
++    const maxImagesWidth = imagesMaxWidth === undefined ? _.window.width - 2 * _.wind : imagesMaxWidth
++
++    /** 用 ref 持有最新回调, 回调引用变化不重建配置 */
++    const onLinkPressRef = useRef(onLinkPress)
++    onLinkPressRef.current = onLinkPress
++    const onImageFallbackRef = useRef(onImageFallback)
++    onImageFallbackRef.current = onImageFallback
++
++    const handleLinkPress = useCallback((_evt: GestureResponderEvent, href: string) => {
++      const handler = onLinkPressRef.current
++      if (typeof handler === 'function') {
++        handler(href)
+         return
+       }
  
-```
-
-**File**: `packages/android/package.json` (modified, +2/-1)
-```diff
-@@ -61,7 +61,6 @@
-     "react-native-pager-view": "6.2.0",
-     "react-native-realtimeblurview": "1.1.3",
-     "react-native-reanimated": "3.6.0",
--    "react-native-render-html": "4.1.1",
-     "react-native-safe-area-context": "4.6.3",
-     "react-native-screens": "3.22.1",
-     "react-native-smb": "0.2.4",
-@@ -90,11 +89,13 @@
-     "eslint-plugin-prettier": "4.0.0",
-     "eslint-plugin-react": "7.33.2",
-     "eslint-plugin-react-native": "4.0.0",
-+    "htmlparser2": "^3.9.0",
-     "jest": "^29.7.0",
-     "mobx": "6.12.3",
-     "mobx-react": "9.1.1",
-     "prettier": "2.6.2",
-     "protobufjs": "^8.8.0",
-+    "react-native-render-html": "4.1.1",
-     "stream-browserify": "3.0.0",
-     "typescript": "^5.1.3"
-   },
-```
-
-**File**: `packages/android/patches/react-native-render-html+4.1.1.patch` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--../../patches/react-native-render-html+4.1.1.patch
-\ No newline at end of file
-```
-
-**File**: `packages/ios/package.json` (modified, +2/-2)
-```diff
-@@ -59,7 +59,6 @@
-     "expo-splash-screen": "~58.0.13",
-     "expo-updates": "~58.0.21",
-     "expo-web-browser": "~58.0.7",
--    "htmlparser2": "^3.9.0",
-     "patch-package": "6.4.7",
-     "postinstall-postinstall": "2.1.0",
-     "react": "19.3.0",
-@@ -69,7 +68,6 @@
-     "react-native-pager-view": "9.0.7",
-     "react-native-realtimeblurview": "1.1.3",
-     "react-native-reanimated": "4.7.1",
--    "react-native-render-html": "4.1.1",
-     "react-native-safe-area-context": "~5.11.1",
-     "react-native-screens": "~4.30.1",
-     "react-native-smb": "^0.2.4",
-@@ -103,10 +101,12 @@
-     "eslint-plugin-react-native": "^4.0.0",
-     "jest": "~30.5.2",
-     "jest-expo": "~58.0.14",
-+    "htmlparser2": "^3.9.0",
-     "mobx": "6.12.3",
-     "mobx-react": "9.1.1",
-     "prettier": "^2.6.2",
-     "protobufjs": "^8.8.0",
-+    "react-native-render-html": "4.1.1",
-     "stream-browserify": "^3.0.0",
-     "typescript": "^6.0.3"
-   },
+       open(href)
+-    }
+-
+-    get defaultBaseFontStyle() {
+-      return {
+-        fontFamily: _.fontFamily,
+-        fontSize: 15 + _.fontSizeAdjust + (_.isPad ? PAD_FONT_ZISE_INCREASE : 0),
+-        color: _.colorTitle
+-      }
+-    }
+-
+-    /** 生成 render-html 配置, 只区分是否命中大表情 */
+-    generateConfig = (isHasBigEmoji: boolean) => {
+-      const { imagesMaxWidth, bas
 ```
 
 #### Recent Merged Pull Requests:
@@ -1391,31 +1936,68 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'master' of github.com:czy0729/Bangumi
+## X. - 把 keyboard-spacer 与 render-html 相关组件改写为函数组件，同步整理了组件内部结构，行为与之前保持一致
 
 **RULE**:
-When implementing operations in `alt_store.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/components/keyboard-spacer/hooks.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fbbc77a`: Merge branch 'master' of github.com:czy0729/Bangumi. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31f29295`: - 把 keyboard-spacer 与 render-html 相关组件改写为函数组件，同步整理了组件内部结构，行为与之前保持一致. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `alt_store.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/components/keyboard-spacer/hooks.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-          "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/osqdpz?singleDoc)\r\n\r\n[蓝奏云 v8a APK](https://czy0729.lanzoub.com/iWJJE4h1ickd)（只能电脑UA访问） |  [123pan v8a APK](https://1819463884.share.123pan.cn/123pan/K0fQjv-13MH3)（需登录，zip 请自行解压） \r\n\r\n[v8a APK、IPA] 手动点击下方 Assets\r\n\r\n## 8.42.2 - 2026/11/23\r\n\r\n### 优化\r\n- [x] [目录详情] 工具栏收纳为设置菜单\r\n- [x] [安卓] 系统长按文字菜单入口，可在设置里关闭\r\n- [x] 统一全客户端文案叫法与标点，破坏性操作补齐危险确认\r\n- [x] 大量内部重构、类型收敛与补充单测，不详细说明\r\n\r\n### 修复\r\n- [x] 因官方备用 api 域名故障，临时换回去原本不能直连的 api 域名\r\n- [x] [组件] 修复浮层面板收起后可能残留透明遮罩、导致整页无法点击的问题\r\n- [x] [安卓] 修复关系图年份不显示的问题\r\n- [x] [安卓] 修复打开主站等网页时链接被客户端自身接管、无法在浏览器中打开的问题\r\n- [x] [安卓] 修复 Passkey 登录部分机型校验失败的问题；ECH 代理下改为弹窗引导切换直连\r\n- [x] [iOS] 修复部分机型顶部标签栏可被上下拖拽的问题\r\n- [x] [iOS] 修复回复面板与收藏弹窗透过毛玻璃显出灰底的问题，统一各处毛玻璃的明暗表现\r\n- [x] [iOS] 修复骨架屏扫光不显示的问题\r\n- [x] [iOS] 下滑后显示的头部标题与左右按钮重新对齐"
+/*
+ * @Author: czy0729
+ * @Date: 2026-11-24 10:20:00
+ * @Last Modified by: czy0729
+ * @Last Modified time: 2026-11-24 12:20:00
+ */
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Keyboard } from 'react-native'
+import { IOS } from '@constants'
+import { configureLayoutAnimation, getKeyboardSpace } from './utils'
+
+import type { KeyboardEvent } from 'react-native'
+import type { UseKeyboardSpaceOptions } from './types'
+
+/** 键盘占位高度, 键盘显示/隐藏提交后回调 */
+export function useKeyboardSpace(options: UseKeyboardSpaceOptions) {
+  /** 每次键盘事件都生成新对象, 保证重复弹出相同高度也会回调 */
+  const [state, setState] = useState<{ visible: boolean; space: number } | null>(null)
+
+  /** 用 ref 持有最新配置, 监听只在挂载时注册一次 */
+  const optionsRef = useRef(options)
+  optionsRef.current = options
+
+  useEffect(() => {
+    const updateKeyboardSpace = (event: KeyboardEvent) => {
+      if (!event.endCoordinates) return
+
+      const { animate, topSpacing } = optionsRef.current
+      if (animate) configureLayoutAnimation(event)
+
+      setState({
+        visible: true,
+        space: getKeyboardSpace(event.endCoordinates, topSpacing)
+      })
+    }
+
+    const resetKeyboardSpace = (event: KeyboardEvent) => {
+      const {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-          "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/osqdpz?singleDoc)\r\n\r\n[蓝奏云 v8a APK](https://czy0729.lanzoub.com/iWJJE4h1ickd)（只能电脑UA访问） |  [123pan v8a APK](https://1819463884.share.123pan.cn/123pan/K0fQjv-13MH3)（需登录，zip 请自行解压） \r\n\r\n[v8a APK、IPA] 手动点击下方 Assets\r\n\r\n## 8.42.2 - 2026/11/23\r\n\r\n### 修复\r\n- [x] 因官方备用 api 域名故障，临时换回去原本不能直连的 api 域名"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fbbc77a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31f29295` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

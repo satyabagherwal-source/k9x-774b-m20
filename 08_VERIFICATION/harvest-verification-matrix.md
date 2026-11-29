@@ -14291,3 +14291,5 @@
 | `CYCLE-20261129-FJN2` | `2026-11-29T07:48:51.374Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`afb213d9...`) |
 | `CYCLE-20261129-FWLQ` | `2026-11-29T07:49:08.174Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11215` | Yes (`360da7e2...`) |
 | `CYCLE-20261129-R753` | `2026-11-29T07:57:55.047Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`cfd4c727...`) |
+| `CYCLE-20261129-8D54` | `2026-11-29T08:11:15.976Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md` | Yes (`e892e5e1...`) |
+| `CYCLE-20261129-8M3Q` | `2026-11-29T08:11:27.590Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11216` | Yes (`3478b7af...`) |

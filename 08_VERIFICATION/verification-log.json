@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-TY5J",
-    "timestamp": "2026-11-27T10:16:40.999Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-    "contentHash": "d0067ed0c998aa3426bee92cc7086fa8a61645f605ab095e58699432061d2c21",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-U01Y",
-    "timestamp": "2026-11-27T10:16:43.462Z",
-    "repository": "astral-sh/ruff",
-    "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "d06cbac20d6f79706856fbd3c1c6253c77f8cdc506c3c437375d72b53ef996de",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-U5J7",
     "timestamp": "2026-11-27T10:16:50.563Z",
     "repository": "NativeScript/NativeScript",
@@ -7492,6 +7462,36 @@
     "contentHash": "cfd4c727e3c59e75f4893bc89efb739170b93e56f2d4bce8da991aab22c89a21",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-8D54",
+    "timestamp": "2026-11-29T08:11:15.976Z",
+    "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+    "contentHash": "e892e5e1836ccf3acbec33be92667a5d795afd820852247a99438cb8e7fef51c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-8M3Q",
+    "timestamp": "2026-11-29T08:11:27.590Z",
+    "repository": "czy0729/Bangumi",
+    "learningId": "learn-github-czy0729-bangumi",
+    "contentHash": "3478b7af98ff4736cab91c762ec459d1cf90a0afe9985c40c80df6a23349df04",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

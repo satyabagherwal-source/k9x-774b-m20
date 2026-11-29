@@ -14324,3 +14324,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-microsoft-florence-2-base` | `https://huggingface.co/microsoft/Florence-2-base` | `hf-microso` | Multi-dimensional audit evidence | 2026-11-29T07:48:51.379Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7bda4366` | Multi-dimensional audit evidence | 2026-11-29T07:49:08.179Z |
 | `learn-huggingface-webai-official-twil-8b` | `https://huggingface.co/webAI-Official/TwIL-8B` | `hf-webai-o` | Multi-dimensional audit evidence | 2026-11-29T07:57:55.052Z |
+| `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-29T08:11:15.980Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `fbfc1ac1` | Multi-dimensional audit evidence | 2026-11-29T08:11:27.594Z |

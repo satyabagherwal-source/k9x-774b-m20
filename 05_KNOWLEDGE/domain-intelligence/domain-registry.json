@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T07:58:08.922Z",
-  "total_records": 2947,
+  "last_updated": "2026-11-29T08:11:34.336Z",
+  "total_records": 2949,
   "domains": {
     "A": {
       "total": 29,
@@ -1296,7 +1296,7 @@
       ]
     },
     "G": {
-      "total": 501,
+      "total": 503,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1798,7 +1798,9 @@
         "domain_intelligence-architecture-intelligence-exyte-chat-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants",
-        "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-makecindy-cindy-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-czy0729-bangumi-core-invariants",
+        "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants"
       ]
     },
     "H": {
@@ -12338,8 +12340,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "12e855929b48447401e27290ab4afc1ab0ef06330c2e249f1df661056a5a7249",
-      "created_at": "2026-11-29T07:58:08.922Z"
+      "content_hash": "a4e6519fc04d52e5e81c28c183476b64c1ae08a5d71f389b8b341d920cb60ffa",
+      "created_at": "2026-11-29T08:11:34.336Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -23833,8 +23835,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-Flash-Next-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-flash-next-gguf-research-knowledge-intelligence-unsloth-qwen3.md",
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-      "content_hash": "52fea9a4455436f3a5302c3306196f029f8c6041bb9c761486eebcf01cd95059",
-      "created_at": "2026-11-26T00:59:23.821Z"
+      "content_hash": "4afd3c239fb215373be6ce529335593e9a0b6790bc1e5904d9018fbc9e0e8b09",
+      "created_at": "2026-11-29T08:11:16.272Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings-cor",
@@ -23842,8 +23844,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-flash-next-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-flash-next-gguf-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
-      "content_hash": "41c36bff2a3379a7251d27dc990ab73846672c3bca7eed10fcbfb8fbbd327fc6",
-      "created_at": "2026-11-26T00:59:36.703Z"
+      "content_hash": "1eedeffd9e1b17db81e67d7585f1f96bdeb4f751f791276002366b2e09cb356a",
+      "created_at": "2026-11-29T08:11:31.806Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-core-invariants",
@@ -50125,6 +50127,24 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T06:12:31.205Z"
+    },
+    "domain_intelligence-architecture-intelligence-czy0729-bangumi-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-czy0729-bangumi-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: czy0729/Bangumi Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-architecture-intelligence-czy0729-bangumi-core-invariants.md",
+      "repository": "czy0729/Bangumi",
+      "content_hash": "64272a5172321c5cb7576db26d14a2213861f8714a85ad5db093d88d23b52911",
+      "created_at": "2026-11-29T08:11:28.212Z"
+    },
+    "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: czy0729-bangumi-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-learnings-architecture-intelligence-czy0729-bangumi-learnings-co.md",
+      "repository": "czy0729-bangumi-learnings",
+      "content_hash": "10b4e0b915a6400affe9cf14c64110c73145184ffa80cbebeb6b7ad1db4fcb48",
+      "created_at": "2026-11-29T08:11:33.088Z"
     }
   }
 }
