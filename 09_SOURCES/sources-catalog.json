@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "0dcd4f40",
+    "sourceVersion": "a8da01c8",
     "license": "MIT",
-    "contentHash": "d81ddb59b2390cff398374f60b333d5ad36d309625c1083341fb7b562c0312c3",
-    "lastHarvestedAt": "2026-11-28T03:35:35.661Z",
+    "contentHash": "c974687cf7ae146a5c141bc41e51a88d36e1f9375feb6c3014518698588fa5ab",
+    "lastHarvestedAt": "2026-11-29T03:05:55.195Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -11595,8 +11595,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
     "sourceVersion": "hf-liquidai-lfm3-1.7b-gguf",
     "license": "Open-Source",
-    "contentHash": "7d2b2d59b4ca2497886fcccb339d28444360802df496f1a35a5cf55113fae245",
-    "lastHarvestedAt": "2026-11-25T13:20:25.086Z",
+    "contentHash": "08320405305d100e83b88e3a392d6a58e74c3fb858f839f67f9ce9c838a6515e",
+    "lastHarvestedAt": "2026-11-29T03:05:38.531Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf"
   },
   "hf-speridlabs-idol": {

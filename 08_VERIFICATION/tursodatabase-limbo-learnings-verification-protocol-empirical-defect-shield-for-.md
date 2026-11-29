@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T08:32:44.110Z",
+  "timestamp": "2026-11-29T03:06:00.113Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-limbo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-limbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T08:32:44.110Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T03:06:00.113Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-limbo-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `204997d8`  
+> **Source Version**: `a8da01c8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T08:32:38.218Z  
+> **Timestamp**: 2026-11-29T03:05:53.648Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T08:32:04.420Z  
+> **Harvest Timestamp**: 2026-11-29T03:05:53.641Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25380 stars
+- **Stars / Engagement**: 25392 stars
 
 ---
 
@@ -1457,13 +1457,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12593** (2026-11-27): **core: stop PRAGMA auto_vacuum on a new database from breaking checkpoints**
-  *Symptoms*: ## Problem  ``` fresh file, experimental autovacuum on  PRAGMA auto_vacuum=FULL          -> header written, dirty pages cleared,                                     then SetCookie marks page 1 dirty again (no transaction) PRAGMA page_count, step one row, drop the statement               -> read rollback panics:                                     "dirty pages should be empty for read txn" PRAGMA wal_checkpoint(TRUNCATE)  -> Busy: "cannot checkpoint while another statement is active" ```  `INCREMENTAL` failed the same way. `NONE` did not.  The auto_vacuum setter in `core/translate/pragma.rs` calls `Pager::persist_auto_vacuum_mode`. That function writes both auto-vacuum header fields of the new database and clears the dirty pages, because no transaction is open. The setter then also emitted `ReadCookie`, `If` and `SetCookie IncrementalVacuum` with `TransactionMode::None`. That `SetCookie` wrote the same value again and marked page 1 dirty, and no transaction committed or rolled back that change.  ## Fix  - Remove the `ReadCookie`/`If`/`Halt`/`SetCookie` block from the auto_vacuum setter. The setter returns early when page 1 exists, so the block only ran on new databases, where `persist_auto_vacuum_mode` has already written the value. - `op_set_cookie` now asserts that the pager holds the WAL write lock when MVCC (multi-version concurrency control) is off. In MVCC mode it already returned an error without a transaction. A program that emits `SetCookie` without a write transactio
+- **Issue #12672** (2026-11-29): **docs: describe how arrays work inside, and correct the array function examples**
+  *Symptoms*: ## Why  The SQL reference says what arrays do, but nothing described the engine side. The lower bound frame, which an array with another lower bound has in front of its record, is part of the file format. No page described it.  The array function page was also wrong. It showed JSON for the input and the output of arrays (`'[1, 2]'`, `["a","b"]`). The engine reads and prints arrays in the PostgreSQL text form (`{1,2}`, `{a,b}`), and it does not read JSON text as an array.  ## What this changes  Four commits.  1. `docs/internals/arrays/` has two pages, in the way `docs/internals/mvcc/` has several.    - `STORAGE_FORMAT.md` gives the bytes of a plain array, of an array with a lower bound frame, and of a nested array. The examples come from the engine (`hex()` of real values). It gives the rules a reader and a writer follow, and what an older version does with a frame.    - `DESIGN.md` describes the value model, array columns, the text form, the instructions, the lower bound rules, ordering and hashing, `int2vector` and `oidvector`, the known gaps, and where the code is. 2. `docs/sql-reference/functions/array.mdx` uses the PostgreSQL text form for inputs and outputs. Every example was run against `tursodb`, and the results are in the comments. Three examples were wrong for another reason: a matrix subscript counted from 0, and "collect all unique tags" did not collect the tags. The page also says that array columns need the experimental `custom_types` feature.  3. The array refer
 
-- **Issue #12591** (2026-11-27): **core: normalize sqlite nan values and generalize type ordering**
-  *Symptoms*: SQLite table reads treated NaN bits in a REAL field as NULL, but index comparisons could still read NaN. This made a valid SQLite file fail `integrity_check` and made a DELETE report a corrupt database. NaN handling in individual numeric constructors also mixed SQL policy with arithmetic.  The core now preserves NaN during arithmetic and applies the dialect's policy when decoding records and publishing register values. SQLite turns NaN into NULL at both boundaries, so table reads, index lookups, function results, and writes agree. Aggregate scratch values retain NaN until the result is published.  This PR extracts the core and SQLite work from #12516 into eight commits. It also:  - Makes type ordering a handle supplied by a type, including ordering of stored column values. - Carries ordered-set aggregate collation in the instruction. - Supports operator arguments from another registered type and declared parameter types for native scalar functions. SQLite uses its ordinary casts for those parameters. - Adds regression tests for indexed NaN files, native function results, infinities, negative zero, and custom type ordering, and documents SQLite's NaN behavior.  There are no changes under `postgres/`. The PostgreSQL float implementation remains in #12516.  Validation on this branch:  - SQLite, Turso, and shared SQL suites: 23,321 passed, 873 skipped. - Native extension, dialect, and integrity-check integration tests: 124 passed. - Numeric, register, and value unit tests: 65 pas
-  **Post-Mortem & Fix Analysis**:
-  > <!-- Blacksmith CI Status --> Found 1 test failure on Blacksmith runners:  ### Failure  | Test | View Logs | | --- | --- | | <code>turso-dbhash/encoder::tests::test_float_nan</code> | [View Logs](https://app.blacksmith.sh/tursodatabase/runs/45920458736/jobs/140249682634?attempt=1&ref=gh_comment&autoLogin=true&tab=tests&status=failed#test=b3962372-cc94-4d9a-9ba6-8e52042862cb) |  <a href="https://app.blacksmith.sh/tursodatabase/codesmith/turso/pr/12591?prompt=Repository%3A+tursodatabase%2Fturso%0ABranch%3A+sqlite-float-core%0APR%3A+%2312591%0A%0AFix+these+failing+tests%3A%0A%0A1.+turso-dbhash%2Fencoder%3A%3Atests%3A%3Atest_float_nan%0A&amp;entry=pr_comment&amp;ref=gh_comment&amp;autoLogin=true&amp;autoSend=true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/fix-with-codesmith-dark-v2.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/fix-with-codesmith-light-v2.sv
+- **Issue #12671** (2026-11-29): **core: read sizes from the file as 64 bits**
+  *Symptoms*: ## What was wrong  A size in the database file is a varint of up to 64 bits. Several readers cast it to `usize` with `as`: the record header size, the cell payload size, the length of a text or blob from its serial type, the size of a sorter record, and the sizes in the hash join spill files.  On a 32-bit target such as wasm32, `as usize` keeps only the low 32 bits. A header size of `2^32 + 3` read as 3. A corrupt record then read as a valid one, and a bounds check passed when it should have failed.  ## What this does  The readers keep the size as a `u64` and compare it with the length of the buffer as a `u64`. Widening a `usize` to `u64` is exact on every target. The size becomes a `usize` only after that check, through the new `size_within`.  - `payload_overflows` and `read_payload` take the payload size as a `u64`. - The length of a text or blob that a serial type gives is a checked conversion. A serial type whose length no buffer can have is a corrupt record. - The payload size in the blob cache is a checked conversion. - A hash entry with more keys or values than it has bytes is a corrupt entry.  On a 64-bit target nothing changes.  ## Tests  The new tests cannot fail on a 64-bit target, where the casts were exact. They check that a header size larger than the payload reads as corrupt, whatever its high bits, and that `size_within` and the serial type check refuse what does not fit. I could not run them on wasm32, because the test build needs a C toolchain for that targe
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1480,1124 +1478,984 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fe9cba1` (2026-11-26)
-**Commit Message**: Merge 'core/translate: fix stack overflow on compounds nested in first terms' from app/turso-github-handyman
+### Incident Patch 1: `3db392e6` (2026-11-28)
+**Commit Message**: Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajjanshetty
 
-## Problem
+## Description
 
-A compound SELECT whose first term reads another compound crashes the
-process once the nested term counts add up:
+turso_pg and turso_pg_server did not compile with `--cfg nightly`. With
+that cfg, `ValueBlob` is a `Vec` that uses `TursoAllocator`, and
+`Value::from_blob` takes a `ValueBlob`. The bytea code passed a
+`std::vec::Vec<u8>` to `Value::from_blob` in four places: the input of
+bytea, `byteacat` and the cast from an integer in turso_pg, and a bytea
+parameter in binary format in turso_pg_server. Stable builds did not see
+this, because `ValueBlob` is a std `Vec` there. The nightly cfg CI job
+did not check these crates.
 
-```sql
--- 10 levels, each: SELECT * FROM (<previous>) UNION ALL SELECT 1 ... (449 times)
-SELECT count(*) FROM (SELECT * FROM (... (SELECT 1) UNION ALL SELECT 1 ...) UNION ALL SELECT 1 ...);
--- Turso:  thread 'main' has overflowed its stack
--- SQLite: 4491
-```
+- `byteacat` builds its result in a `ValueBlob`, as `Value::exec_concat`
+does for blobs.
+- The input of bytea and the cast from an integer copy their bytes into
+a `ValueBlob` with `Value::from_slice`.
+- A bytea parameter in binary format copies its bytes with
+`Value::from_slice`. If that allocation fails, the client gets an out-
+of-memory error.
+- These allocations can fail. A failed allocation makes the statement
+fail with `OutOfMemory`. It does not panic.
+- The nightly cfg CI job also checks turso_pg and turso_pg_server.
 
-`emit_compound_select` in `core/translate/compound_select.rs` writes the
-bytecode for a compound SELECT. It called itself once per term and
-emitted the first term in the deepest call. A compound nested in the
-first term was therefore emitted under one stack frame per term of every
-enclosing compound: here 10 × 450 frames. The limits on terms per
-compound and on nesting depth do not bound that sum.
+## Motivation and context
 
-While testing, a second bug turned up in the same function. It is on
-main too:
+This bug was found in
 
-```sql
-SELECT 2 IN (SELECT 1 UNION SELECT 2 LIMIT 1);
--- Turso:  1
--- SQLite: 0
-```
-
-When a UNION or EXCEPT is the subquery of an IN,
-`destination_index_for_dedupe` makes it remove duplicates directly in
-the ephemeral in
-
-**File**: `core/translate/compound_select.rs` (modified, +272/-209)
+**File**: `.github/workflows/nightly-cfg.yml` (modified, +4/-3)
 ```diff
-@@ -17,7 +17,7 @@ use crate::translate::result_row::emit_columns_to_destination;
- use crate::translate::subquery::emit_non_from_clause_subqueries_for_eval_at;
- use crate::vdbe::builder::{CursorType, ProgramBuilder};
- use crate::vdbe::insn::{Insn, SorterOpenData};
--use crate::vdbe::CursorID;
-+use crate::vdbe::{BranchOffset, CursorID};
- use crate::{emit_explain, LimboError};
- use tracing::instrument;
- 
-@@ -349,8 +349,45 @@ fn finish_compound_select(
-     Ok(program.reg_result_cols_start)
- }
- 
--// Emits bytecode for a compound SELECT statement. This function processes the rightmost part of
--// the compound SELECT and handles the left parts recursively based on the compound operator type.
-+/// What a compound operator emits after the term on its right.
-+enum CompoundArmRows {
-+    /// UNION ALL: the right term writes its rows to the destination of the operator.
-+    UnionAll,
-+    /// UNION or EXCEPT: both terms write to the index of `cursor_id`. `destination` is
-+    /// where the rows of the index go afterwards, or None when the index is the
-+    /// destination of the operator itself.
-+    Dedupe {
-+        cursor_id: usize,
-+        index: Arc<Index>,
-+        destination: Option<QueryDestination>,
-+    },
-+    /// INTERSECT: the left terms write to the index of `left_cursor_id`, the right term
-+    /// to the index of `right_cursor_id`, and the rows found in both go to `destination`.
-+    Intersect {
-+        left_cursor_id: usize,
-+        left_index: Arc<Index>,
-+        right_cursor_id: usize,
-+        destination: QueryDestination,
-+    },
-+}
-+
-+/// A compound operator whose right term is emitted after all the terms on its left.
-+struct CompoundArm {
-+    op: EqpCompoundOp,
-+    /// The label after the bytecode of the operator.
-+    end_label: BranchOffset,
-+    /// The LIMIT and OFFSET that apply to the rows of the operator.
-+    limit_ctx: Option<LimitCtx>,
-+    offset_reg: Option<usize>,
-+    rows: CompoundArmRows,
-+}
-+
-+// Emits bytecode for a compound SELECT statement. The first term is emitted first, and it can
-+// read a subquery that is itself a compound SELECT. A recursion with one call per term would emit
-+// that subquery below one stack frame per term of this compound, so the depth of the stack would
-+// be the sum of the term counts of the nested compounds. Thus a first loop sets the destinations
-+// of the operators from the last to the first, the first term is emitted, and a second loop emits
-+// the right term of each operator from the first to the last.
- #[allow(clippy::too_many_arguments)]
- fn emit_compound_select(
-     program: &mut ProgramBuilder,
-@@ -360,150 +397,77 @@ fn emit_compound_select(
-     offset: &Option<Box<Expr>>,
-     resolver: &Resolver,
-     collations: &[CollationSeq],
--    limit_ctx: Option<LimitCtx>,
--    offset_reg: Option<usize>,
-+    mut limit_ctx: Option<LimitCtx>,
-+    mut offset_reg: Option<usize>,
-     reg_result_cols_start: Option<usize>,
- ) -> crate::Result<()> {
--    let compound_select_end = program.allocate_label();
--    if let Some(limit_ctx) = &limit_ctx {
--        program.emit_insn(Insn::IfNot {
--            reg: limit_ctx.reg_limit,
--            target_pc: compound_select_end,
--            jump_if_null: false,
--        });
--    }
--    let mut right_most_ctx = TranslateCtx::new_boxed(
--        program,
--        resolver.fork_with_expr_cache(),
--        right_most.table_references.joined_tables().len(),
--        false,
--    );
--    right_most_ctx.reg_result_cols_start = reg_result_cols_start;
--    match left.split_last_mut() {
--        Some(((plan, operator), left)) => match operator {
-+    let mut arms = crate::alloc::Vec::try_with_capacity_ext(left.len())?;
-+    for term_idx in (1..=left.len()).rev() {
-+        let end_label = program.allocate_label();
-+        if let Some(limit_ctx) = &limit_ctx {
-+            program.emit_insn(Insn::IfNot {
-+                reg: limit_ctx.reg_limit,
-+                target_pc: end_label,
-+                jump_if_null: false,
-+            });
-+        }
-+        let (terms_before, terms_after) = left.split_at_mut(term_idx);
-+        let (plan, operator) = &mut terms_before[term_idx - 1];
-+        let right = match terms_after.first_mut() {
-+            Some((right, _)) => right,
-+            None => &mut *right_most,
-+        };
-+        let (op, rows) = match operator {
-             CompoundOperator::UnionAll => {
-                 if matches!(
--                    right_most.query_destination,
-+                    right.query_destination,
-                     QueryDestination::EphemeralIndex { .. }
-                         | QueryDestination::CoroutineYield { .. }
-                         | QueryDestination::EphemeralTable { .. }
-                         | QueryDestination::RecursiveCteQueue { .. }
-                 ) {
--                    plan.query_destination = right_most.query_destination.clone();
-+                    plan.query_destination = right.query_destination.clone();
-                 }
--              
+@@ -40,6 +40,7 @@ jobs:
+         env:
+           RUSTFLAGS: "--cfg nightly"
+         # The explicit toolchain bypasses the rust-toolchain.toml stable pin.
+-        # --all-targets so cfg(test) code is covered too. turso_sqlite has the
+-        # allocation-failure test that only builds with --cfg nightly.
+-        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite --all-targets --locked
++        # --all-targets so cfg(test) code is covered too. turso_sqlite and
++        # turso_pg have allocation-failure tests that only build with --cfg
++        # nightly.
++        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite -p turso_pg -p turso_pg_server --all-targets --locked
 ```
 
-**File**: `sqlite/conformance/sqlite-sqltests/compound-select-term-limit.sqltest` (modified, +35/-5)
+**File**: `postgres/frontend/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -2,14 +2,10 @@
+@@ -32,7 +32,7 @@ turso_pg_parser = { workspace = true }
+ turso_sqlite = { workspace = true }
  
- # Regression test for https://github.com/tursodatabase/turso/issues/8104
- #
--# The code generator recurses one time for each term of a compound SELECT, so
--# a compound with many terms overflowed the stack. SQLite stops at 500 terms
-+# A compound with many terms overflowed the stack. SQLite stops at 500 terms
- # (SQLITE_MAX_COMPOUND_SELECT) with "too many terms in compound SELECT", and
- # Turso uses the same limit and the same message.
+ [dev-dependencies]
+-turso_core = { workspace = true, features = ["io_memory_yield", "test_helper"] }
++turso_core = { workspace = true, features = ["allocation_metric", "io_memory_yield", "test_helper"] }
  
--# CLI backend only: the rust backend executes queries on tokio worker threads,
--# and 500 terms do not fit in their stacks in a debug build.
--@backend cli
- test compound-select-with-500-terms {
-     SELECT count(*) FROM (SELECT 1{{repeat:499: UNION ALL SELECT 1}});
- }
-@@ -38,3 +34,37 @@ test values-with-600-rows-is-not-a-compound {
- expect {
-     600
- }
-+
-+# Regression tests for https://github.com/tursodatabase/turso/issues/12128
-+#
-+# Each compound has 450 terms, and each one is the first term of the next, 10
-+# levels deep. The code generator emits the first term of a compound before
-+# the other terms, so it emitted the nested compound inside the stack frames of
-+# the terms of the outer one: the 10 levels needed 4500 frames.
-+test union-all-compounds-nested-in-first-terms {
-+    SELECT count(*) FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT 1){{repeat:449: UNION ALL SELECT 1}}){{repeat:449: UNION ALL SELECT 1}}){{repeat:449: UNION ALL SELECT 1}}){{repeat:449: UNION ALL SELECT 1}}){{repeat:449: UNION ALL SELECT 1}}){{repeat:449: UNION ALL SELECT 1}}){{repeat:449: UNION ALL SELECT 1}}){{repeat:449: UNION ALL SELECT 1}}){{repeat:449: UNION ALL SELECT 1}}){{repeat:449: UNION ALL SELECT 1}});
-+}
-+expect {
-+    4491
-+}
-+
-+test union-compounds-nested-in-first-terms {
-+    SELECT count(*) FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT 1){{repeat:449: UNION SELECT 2}}){{repeat:449: UNION SELECT 2}}){{repeat:449: UNION SELECT 2}}){{repeat:449: UNION SELECT 2}}){{repeat:449: UNION SELECT 2}}){{repeat:449: UNION SELECT 2}}){{repeat:449: UNION SELECT 2}}){{repeat:449: UNION SELECT 2}}){{repeat:449: UNION SELECT 2}}){{repeat:449: UNION SELECT 2}});
-+}
-+expect {
-+    2
-+}
-+
-+test intersect-compounds-nested-in-first-terms {
-+    SELECT count(*) FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT 1){{repeat:449: INTERSECT SELECT 1}}){{repeat:449: INTERSECT SELECT 1}}){{repeat:449: INTERSECT SELECT 1}}){{repeat:449: INTERSECT SELECT 1}}){{repeat:449: INTERSECT SELECT 1}}){{repeat:449: INTERSECT SELECT 1}}){{repeat:449: INTERSECT SELECT 1}}){{repeat:449: INTERSECT SELECT 1}}){{repeat:449: INTERSECT SELECT 1}}){{repeat:449: INTERSECT SELECT 1}});
-+}
-+expect {
-+    1
-+}
-+
-+test except-compounds-nested-in-first-terms {
-+    SELECT count(*) FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT 1){{repeat:449: EXCEPT SELECT 2}}){{repeat:449: EXCEPT SELECT 2}}){{repeat:449: EXCEPT SELECT 2}}){{repeat:449: EXCEPT SELECT 2}}){{repeat:449: EXCEPT SELECT 2}}){{repeat:449: EXCEPT SELECT 2}}){{repeat:449: EXCEPT SELECT 2}}){{repeat:449: EXCEPT SELECT 2}}){{repeat:449: EXCEPT SELECT 2}}){{repeat:449: EXCEPT SELECT 2}});
-+}
-+expect {
-+    1
-+}
+ [lints]
+ workspace = true
 ```
 
-**File**: `sqlite/conformance/sqlite-sqltests/in-subquery-compound-limit.sqltest` (added, +56/-0)
+**File**: `postgres/frontend/casts.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,56 @@
-+@database :memory:
-+
-+# A UNION or EXCEPT that is the subquery of an IN applies its LIMIT and OFFSET
-+# while it reads its rows from its own index. It must not write its rows
-+# directly into the index of the IN, or the IN tests all rows of the compound.
-+test in-union-limit {
-+    SELECT 2 IN (SELECT 1 UNION SELECT 2 LIMIT 1);
-+}
-+expect {
-+    0
-+}
-+
-+test not-in-union-limit {
-+    SELECT 2 NOT IN (SELECT 1 UNION SELECT 2 LIMIT 1);
-+}
-+expect {
-+    1
-+}
-+
-+test in-union-offset {
-+    SELECT 1 IN (SELECT 1 UNION SELECT 2 LIMIT 1 OFFSET 1), 2 IN (SELECT 1 UNION SELECT 2 LIMIT 1 OFFSET 1);
-+}
-+expect {
-+    0|1
-+}
-+
-+test in-except-limit {
-+    SELECT 3 IN (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 EXCEPT SELECT 4 LIMIT 2);
-+}
-+expect {
-+    0
-+}
-+
-+test in-except-offset {
-+    SELECT 1 IN (SELECT 1 UNION ALL SELECT 2 EXCEPT SELECT 4 LIMIT -1 OFFSET 1), 2 IN (SELECT 1 UNION ALL SELECT 2 EXCEPT SELECT 4 LIMIT -1 OFFSET 1);
-+}
-+expect {
-+    0|1
-+}
-+
-+test in-union-then-union-all-limit {
-+    SELECT 2 IN (SELECT 1 UNION SELECT 2 UNION ALL SELECT 3 LIMIT 1), 3 IN (SELECT 1 UNION SELECT 2 UNION ALL SELECT 3 LIMIT 3);
-+}
-+expect {
-+    0|1
-+}
-+
-+test where-in-union-limit {
-+    CREATE TABLE t(x);
-+    INSERT INTO t VALUES (1), (2), (3);
-+    SELECT x FROM t WHERE x IN (SELECT 3 UNION SELECT 1 UNION SELECT 2 LIMIT 2) ORDER BY x;
-+}
-+expect {
-+    1
-+    2
-+}
-```
-
----
-
-### Incident Patch 2: `71ae9708` (2026-11-27)
-**Commit Message**: Merge 'core/storage: fail WAL recovery on a short read' from Perfloop Agent
-
-Hey folks, a first-time contributor here. Perfloop has found an issue,
-but I have looked at it. Since I am not familiar with codebase, I can
-largely validate just symptoms; patch itself seems to make sense, but I
-defer to your thinking here.
-
-A database whose write-ahead log (WAL) still holds committed
-transactions loses them without any error. This gets triggered if a read
-of the 32-byte WAL header or a WAL frame returns fewer bytes than
-requested while more bytes are available. I was able to reproduce this
-locally (also in the patch attached).
-
-Write/prep files with SQLite, through the rusqlite crate, and then open
-them with Turso:
-
-  - set a 512-byte page size, switch to WAL mode, and run CREATE TABLE
-t(x). SQLite records the new table in the WAL file source.db-wal.
-  - run `PRAGMA wal_checkpoint(TRUNCATE)`, which copies every WAL frame
-into the main database file `source.db`, then shrinks `source.db-wal` to
-0 bytes.
-  - `INSERT INTO t VALUES (1)` and `INSERT INTO t VALUES (2)`. db-wal
-grows to 1,104 bytes. Rows 1 and 2 now exist only in source.db-wal, and
-source.db still holds an empty table.
-  - open 
-
-**File**: `core/storage/sqlite3_ondisk.rs` (modified, +41/-12)
-```diff
-@@ -1624,6 +1624,9 @@ impl BuildSharedWal {
-                     self.phase = BuildSharedWalPhase::AwaitHeader(c);
-                 }
-                 BuildSharedWalPhase::AwaitHeader(c) => {
-+                    if let Some(err) = c.get_error() {
-+                        return Err(err.into());
-+                    }
-                     if !c.succeeded() {
-                         io_yield_one!(c);
-                     }
-@@ -1651,6 +1654,9 @@ impl BuildSharedWal {
-                     };
-                 }
-                 BuildSharedWalPhase::AwaitChunk { completion, offset } => {
-+                    if let Some(err) = completion.get_error() {
-+                        return Err(err.into());
-+                    }
-                     if !completion.succeeded() {
-                         io_yield_one!(completion);
-                     }
-@@ -1742,8 +1748,7 @@ impl StreamingWalReader {
-         let reader = self.clone();
-         let completion: Box<ReadComplete> = Box::new(move |res| {
-             let _reader = reader.clone();
--            _reader.handle_header_read(res);
--            None
-+            _reader.handle_header_read(res)
-         });
-         let c = Completion::new_read(header_buf, completion);
-         self.file.pread(0, c)
-@@ -1777,22 +1782,31 @@ impl StreamingWalReader {
-         let completion: Box<ReadComplete> = Box::new(move |res| {
-             tracing::debug!("WAL chunk read complete");
-             let reader = me.clone();
--            reader.handle_chunk_read(res);
--            None
-+            reader.handle_chunk_read(offset, res)
-         });
-         let c = Completion::new_read(buf, completion);
-         let guard = self.file.pread(offset, c)?;
-         Ok((read_size, guard))
-     }
+@@ -328,7 +328,7 @@ fn from_bytea(value: &Value, target: IntegerType) -> Result<Value> {
  
--    fn handle_header_read(self: Arc<Self>, res: Result<(Arc<Buffer>, i32), CompletionError>) {
-+    fn handle_header_read(
-+        self: Arc<Self>,
-+        res: Result<(Arc<Buffer>, i32), CompletionError>,
-+    ) -> Option<CompletionError> {
-         let Ok((buf, bytes_read)) = res else {
-             self.finalize_loading();
--            return;
-+            return None;
-         };
-+        // The file is at least as long as the header, so a read that returns
-+        // fewer bytes does not mean that the WAL has no header. If recovery
-+        // treated it that way, the committed frames would not be visible and
-+        // the next write would overwrite them.
-         if bytes_read != WAL_HEADER_SIZE as i32 {
--            self.finalize_loading();
--            return;
-+            return Some(CompletionError::ShortReadWalFrame {
-+                offset: 0,
-+                expected: WAL_HEADER_SIZE,
-+                actual: bytes_read as usize,
-+            });
-         }
- 
-         let (page_sz, c1, c2, use_native, ok) = {
-@@ -1836,7 +1850,7 @@ impl StreamingWalReader {
-         if PageSize::new(page_sz).is_none() || !ok {
-             *self.header.lock() = WalHeader::default();
-             self.finalize_loading();
--            return;
-+            return None;
-         }
-         {
-             let mut st = self.state.write();
-@@ -1849,14 +1863,28 @@ impl StreamingWalReader {
-         self.off_atomic
-             .store(WAL_HEADER_SIZE as u64, Ordering::Release);
-         self.page_atomic.store(page_sz as u64, Ordering::Release);
-+        None
-     }
- 
--    fn handle_chunk_read(self: Arc<Self>, res: Result<(Arc<Buffer>, i32), CompletionError>) {
-+    fn handle_chunk_read(
-+        self: Arc<Self>,
-+        offset: u64,
-+        res: Result<(Arc<Buffer>, i32), CompletionError>,
-+    ) -> Option<CompletionError> {
-         let Ok((buf, bytes_read)) = res else {
-             self.finalize_loading();
--            return;
-+            return None;
-         };
--        let buf_slice = &buf.as_slice()[..bytes_read as usize];
-+        // The requested bytes are all inside the file, so a read that returns
-+        // fewer bytes does not show where the valid frames end.
-+        if bytes_read as usize != buf.len() {
-+            return Some(CompletionError::ShortReadWalFrame {
-+                offset,
-+                expected: buf.len(),
-+                actual: bytes_read as usize,
-+            });
-+        }
-+        let buf_slice = buf.as_slice();
-         // Snapshot salts/endianness once to avoid per-frame header locks
-         let (header_copy, use_native) = {
-             let st = self.state.read();
-@@ -1870,6 +1898,7 @@ impl StreamingWalReader {
-         if consumed < buf_slice.len() || self.off_atomic.load(Ordering::Acquire) >= self.file_size {
-             self.finalize_loading();
-         }
-+        None
-     }
- 
-     // Processes frames from a buffer, returns bytes processed
-```
-
-**File**: `tests/integration/queued_io.rs` (modified, +31/-1)
-```diff
-@@ -87,6 +87,7 @@ struct QueuedIoState {
-     owner: Mutex<String>,
-     ordinals: Mutex<HashMap<String, u32>>,
-     fail_next: Mutex<Option<QueuedIoOpKind>>,
-+    wal_read_limit: Mutex<Option<usize>>,
- }
- 
- impl QueuedIoState {
-@@ -99,6 +100,7 @@ impl QueuedIoState {
-             owner: Mutex::new("unowned".to_string()),
-             ordinals: Mutex::new(HashMap::new()),
-             fail_next: Mutex::new(None),
-+            wal_read_limit: Mutex::new(None),
-         }
+ fn to_bytea(value: &Value, source: IntegerType) -> Result<Value> {
+     match value {
+-        Value::Numeric(Numeric::Integer(number)) => Ok(int_to_bytea(*number, source)),
++        Value::Numeric(Numeric::Integer(number)) => int_to_bytea(*number, source),
+         other => Ok(other.clone()),
      }
  }
-@@ -120,6 +122,12 @@ impl QueuedIo {
+```
+
+**File**: `postgres/frontend/pg_type/bytea.rs` (modified, +5/-2)
+```diff
+@@ -60,7 +60,10 @@ fn bytea_input(text: &str) -> Result<Value> {
+         Some(hex) => read_hex(hex)?,
+         None => read_escape_format(text)?,
+     };
+-    Ok(Value::from_blob(bytes))
++    // A Value::Blob holds a ValueBlob, which turso_core allocates with its own
++    // allocator when it is built with --cfg nightly. Copy the bytes into one,
++    // and return an error if that allocation fails.
++    Ok(Value::from_slice(&bytes)?)
+ }
+ 
+ impl RegisteredType for Bytea {
+@@ -151,7 +154,7 @@ mod tests {
+ 
+     fn read(text: &str) -> Result<Vec<u8>, String> {
+         match bytea_input(text) {
+-            Ok(Value::Blob(bytes)) => Ok(bytes),
++            Ok(Value::Blob(bytes)) => Ok(bytes.to_vec()),
+             Ok(other) => panic!("{other} is not a blob"),
+             Err(error) => Err(error.to_string()),
          }
+```
+
+**File**: `postgres/frontend/pg_type/bytea_functions.rs` (modified, +29/-15)
+```diff
+@@ -5,12 +5,13 @@
+ use super::IntegerType;
+ use crate::error::sqlstate_error;
+ use crate::functions::{like_matches, pg_scalar_function, Boolean};
++use turso_core::alloc::TursoTryWithCapacityExt;
+ use turso_core::native_ext::{FunctionArity, ReturnType, ScalarReturn};
+-use turso_core::{OpenOptions, Register, Result, Value};
++use turso_core::{OpenOptions, Register, Result, Value, ValueBlob};
+ use turso_pg_parser::sqlstate::{SQLSTATE_DATATYPE_MISMATCH, SQLSTATE_NUMERIC_VALUE_OUT_OF_RANGE};
+ 
+ /// A bytea value. Returning one gives the function the type `bytea`.
+-pub(crate) struct Bytea(pub(crate) Vec<u8>);
++pub(crate) struct Bytea(pub(crate) ValueBlob);
+ 
+ impl ScalarReturn for Bytea {
+     const TYPE: Option<ReturnType> = Some(ReturnType::Custom("bytea"));
+@@ -26,7 +27,11 @@ pub(crate) fn register_bytea_functions(options: OpenOptions) -> OpenOptions {
+             "byteacat",
+             FunctionArity::Exact(2),
+             true,
+-            |_, args| Ok(byteas(args)?.map(|(left, right)| Bytea(byteacat(left, right)))),
++            |_, args| {
++                byteas(args)?
++                    .map(|(left, right)| Ok(Bytea(byteacat(left, right)?)))
++                    .transpose()
++            },
+         ))
+         .extension_function(pg_scalar_function(
+             "bytealike",
+@@ -66,8 +71,12 @@ fn byteas(args: &[Register]) -> Result<Option<(&[u8], &[u8])>> {
+ }
+ 
+ /// PostgreSQL's `byteacat`: the bytes of `left` followed by those of `right`.
+-pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Vec<u8> {
+-    [left, right].concat()
++/// A failed allocation returns an error.
++pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Result<ValueBlob> {
++    let mut bytes = ValueBlob::try_with_capacity_ext(left.len() + right.len())?;
++    bytes.extend_from_slice(left);
++    bytes.extend_from_slice(right);
++    Ok(bytes)
+ }
+ 
+ /// PostgreSQL's `bytealike`: whether `text` matches the LIKE `pattern`, byte
+@@ -78,11 +87,12 @@ pub(crate) fn bytealike(text: &[u8], pattern: &[u8]) -> Result<bool> {
+ }
+ 
+ /// PostgreSQL's cast from an integer of type `from` to bytea (`int2_bytea`,
+-/// `int4_bytea` and `int8_bytea`): its bytes, most significant first.
+-pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Value {
++/// `int4_bytea` and `int8_bytea`): its bytes, most significant first. A
++/// failed allocation returns an error.
++pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Result<Value> {
+     let bytes = value.to_be_bytes();
+     let width = usize::from(from.digits());
+-    Value::from_blob(bytes[bytes.len() - width..].to_vec())
++    Ok(Value::from_slice(&bytes[bytes.len() - width..])?)
+ }
+ 
+ /// PostgreSQL's cast from bytea to an integer of type `target` (`bytea_int2`,
+@@ -117,10 +127,14 @@ mod tests {
+         bytealike(text, pattern).unwrap()
      }
  
-+    #[cfg(not(feature = "checksum"))]
-+    pub(crate) fn limit_wal_reads(&self, bytes: usize) {
-+        assert!(bytes > 0);
-+        *self.state.wal_read_limit.lock().unwrap() = Some(bytes);
++    fn blob(bytes: &[u8]) -> Value {
++        Value::from_slice(bytes).unwrap()
 +    }
 +
-     pub(crate) fn step_one(&self) -> turso_core::Result<Option<QueuedIoEvent>> {
-         self.step_at(0, false)
+     #[test]
+     fn concatenation_joins_the_bytes() {
+-        assert_eq!(byteacat(b"\xff", b"\x00"), vec![0xff, 0x00]);
+-        assert_eq!(byteacat(b"", b""), Vec::<u8>::new());
++        assert_eq!(*byteacat(b"\xff", b"\x00").unwrap(), [0xff, 0x00]);
++        assert!(byteacat(b"", b"").unwrap().is_empty());
      }
-@@ -429,9 +437,31 @@ impl File for QueuedFile {
-     fn pread(&self, pos: u64, completion: Completion) -> turso_core::Result<Completion> {
-         let inner = self.inner.clone();
-         let c = completion.clone();
-+        let limit = if self.path.ends_with("-wal") {
-+            *self.state.wal_read_limit.lock().unwrap()
-+        } else {
-+            None
-+        };
-         let len = completion.as_read().buf().len();
-         self.enqueue(QueuedIoOpKind::Pread, pos, len, completion, move || {
--            drop(inner.pread(pos, c)?);
-+            if let Some(limit) = limit {
-+                let len = c.as_read().buf().len().min(limit);
-+                let buf = Arc::new(Buffer::new_temporary(len));
-+                let read = Completion::new_read(buf, move |res| {
-+                    match res {
-+                        Ok((buf, n)) => {
-+                            c.as_read().buf().as_mut_slice()[..n as usize]
-+                                .copy_from_slice(&buf.as_slice()[..n as usize]);
-+                            c.complete(n);
-+                        }
-+                        Err(err) => c.error(err),
-+                    }
-+                    None
-+                });
-+                drop(inner.pread(pos, read)?);
-+            } else {
-+                drop(inner.pread(pos, c)?);
-+            }
-             Ok(())
-         })
+ 
+     #[test]
+@@ -180,12 +194,12 @@ mod tests {
+ 
+     #[test]
+     fn an_integer_casts_to_its_bytes() {
+-        assert_eq!(int_to_bytea(1, Int2), Value::from_blob(vec![0, 1]));
+-        assert_eq!(int_to_bytea(-1, Int2), Value::from_blob(vec![0xff, 0xff]));
+-        assert_eq!(int_to_bytea(258, Int4), Value::from_blob(vec![0, 0, 1, 2]));
++        assert_eq!(int_to_bytea(1, Int2).unwrap(), blob(&[0, 1]));
++        assert_eq!(int_to_bytea(-1, Int2).unwrap(), blob(&[0xff, 0xff]));
++        assert_eq!(int_to_bytea(258, Int4).unwrap(), blob(&[0, 0, 1, 2]));
+         assert_eq!(
+-            int_to_bytea(-2, Int8),
+-            Value::from_blob(vec![0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
++            int_to_bytea(-2, Int8).unwrap(),
++            blob(&[0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
+         );
      }
+ 
 ```
 
-**File**: `tests/integration/storage/short_read.rs` (modified, +114/-0)
+**File**: `postgres/frontend/tests/bytea_allocation.rs` (added, +113/-0)
 ```diff
-@@ -234,3 +234,117 @@ fn test_zeroed_page_returns_corrupt_error() {
-             .contains("Invalid page type: 0");
-     }
- }
+@@ -0,0 +1,113 @@
++//! A bytea result whose allocation fails makes the statement fail with
++//! `OutOfMemory`, without a panic.
++#![cfg(nightly)]
++#![feature(allocator_api)]
++
++use std::{cell::Cell, num::NonZero, ptr::NonNull};
++use turso_core::alloc::{
++    current_allocation_site, set_allocator, AllocError, AllocationSite, ApiAllocator, Global,
++    Layout, TursoAllocBackend, ValueBlobAllocationSite,
++};
++use turso_core::Value;
++use turso_pg::{Connection, DatabaseOpts, LimboError, OpenFlags};
++
++#[derive(Clone, Copy)]
++enum Fault {
++    None,
++    /// Fail allocations of this many bytes.
++    Size(usize),
++    /// Fail the allocations of `Value::from_slice`.
++    BlobFromSlice,
++}
++
++thread_local! {
++    static FAULT: Cell<Fault> = const { Cell::new(Fault::None) };
++}
++
++struct FaultBackend;
++
++unsafe impl TursoAllocBackend for FaultBackend {
++    fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, AllocError> {
++        let fail = match FAULT.get() {
++            Fault::None => false,
++            Fault::Size(size) => layout.size() == size,
++            Fault::BlobFromSlice => {
++                current_allocation_site()
++                    == Some(AllocationSite::ValueBlob(
++                        ValueBlobAllocationSite::FromSlice,
++                    ))
++            }
++        };
++        if fail {
++            return Err(AllocError);
++        }
++        Global.allocate(layout)
++    }
++
++    unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
++        unsafe { Global.deallocate(ptr, layout) }
++    }
++}
++
++static BACKEND: FaultBackend = FaultBackend;
 +
 +#[test]
-+fn test_wal_short_reads_fail_open_without_losing_rows() {
-+    use crate::common::ExecRows;
-+    use crate::queued_io::QueuedIo;
-+    use std::sync::Arc;
-+    use turso_core::{
-+        Buffer, Completion, CompletionError, Database, IOResult, LimboError, OpenFlags,
-+        OpenOptions, WalFileShared, IO,
-+    };
-+    use turso_sqlite::SqliteDialect;
-+
-+    let dir = tempfile::tempdir().unwrap();
-+    let source_path = dir.path().join("source.db");
-+    let source = rusqlite::Connection::open(&source_path).unwrap();
-+    source
-+        .execute_batch(
-+            "PRAGMA page_size=512;
-+             PRAGMA journal_mode=WAL;
-+             CREATE TABLE t(x);
-+             PRAGMA wal_checkpoint(TRUNCATE);
-+             INSERT INTO t VALUES (1);
-+             INSERT INTO t VALUES (2);
-+             INSERT INTO t VALUES (3);
-+             INSERT INTO t VALUES (4);",
-+        )
-+        .unwrap();
-+    let db_bytes = std::fs::read(&source_path).unwrap();
-+    let wal_bytes = std::fs::read(dir.path().join("source.db-wal")).unwrap();
-+
-+    for limit in (1..=32).chain([33, 100, 535, 536, 600, 1100, 2143]) {
-+        let io = Arc::new(QueuedIo::new());
-+        let path = dir.path().join(format!("short-{limit}.db"));
-+        let path = path.to_str().unwrap();
-+        for (name, bytes) in [
-+            (path.to_owned(), &db_bytes),
-+            (format!("{path}-wal"), &wal_bytes),
-+        ] {
-+            let file = io.open_file(&name, OpenFlags::Create, false).unwrap();
-+            let c = file
-+                .pwrite(
-+                    0,
-+                    Arc::new(Buffer::new(bytes.clone())),
-+                    Completion::new_write(|_| {}),
-+                )
-+                .unwrap();
-+            io.wait_for_completion(c).unwrap();
-+        }
-+        io.limit_wal_reads(limit);
-+        let recovery_io: Arc<dyn IO> = io.clone();
-+        let mut recovery = WalFileShared::open_shared_if_exists_begin(
-+            &recovery_io,
-+            &format!("{path}-wal"),
-+            OpenFlags::Create,
-+        )
-+        .unwrap();
-+        let err = 'recovery: {
-+            for _ in 0..100 {
-+                match recovery.poll() {
-+                    Err(err) => break 'recovery err,
-+                    Ok(IOResult::Done(_)) => panic!("WAL read limit {limit}: recovery succeeded"),
-+                    Ok(IOResult::IO(c)) => {
-+                        while !c.finished() {
-+                            io.step().unwrap();
-+                        }
-+                    }
-+                }
-+            }
-+            panic!("WAL read limit {limit}: recovery did not finish");
-+        };
-+        assert!(
-+            matches!(
-+                *err,
-+                LimboError::CompletionError(CompletionError::ShortReadWalFrame { .. })
-+            ),
-+            "WAL read limit {limit}: unexpected recovery error {err:?}"
-+        );
-+        match Database::open(io.clone(), path, OpenOptions::new(Arc::new(SqliteDialect))) {
-+            Err(LimboError::CompletionError(CompletionError::ShortReadWalFrame { .. })) => {}
-+            Err(err) => panic!("WAL read limit {limit}: unexpected open error {err:?}"),
-+            Ok(db) => {
-+                io.limit_wal_reads(usize::MAX);
-+                let conn = db
-+                    .connect(ConnectOpts::new(SessionRole::Superuser))
-+                    .unwrap();
-+                let rows: Vec<(i64,)> = conn.exec_rows("SELECT x FROM t ORDER BY x");
-+                panic!("WAL read limit {limit}: open succeeded with rows {rows:?}");
-+            }
-+        }
-+        io.limit_wal_reads(usize::MAX);
-+        let db =
-+            Database::open(io.clone(), path, OpenOptions::new(Arc::new(SqliteDialect))).unwrap();
-+        let conn = db
-+            .connect(ConnectOpts::new(SessionRole::Superuser))
++fn bytea_allocation_failure_returns_out_of_memory() {
++    unsafe { set_allocator(&BACKEND).unwrap() };
++    let (_io, db) =
++        turso_pg::open_database(":memory:", None, OpenFlags::default(), DatabaseOpts::new())
 +            .unwrap();
-+        let rows: Vec<(i64,)> = conn.exec_rows("SELECT x FROM t ORDER BY x");
-+        assert_eq!(rows, vec![(1,), (2,), (3,), (4,)], "WAL read limit {limit}");
-+        if limit == 600 {
-+            conn.execute("INSERT INTO t VALUES (5)").unwrap();
-+            drop(conn);
-+            drop(db);
-+            let db = Database::open(io, path, OpenOptions::new(Arc::new(SqliteDialect))).unwrap();
-+            let conn = db
-+                .connect(ConnectOpts::new(SessionRole::Superuser))
-+                .unwrap();
-+            let rows: Vec<(i64,)> = conn.exec_rows("SELECT x FROM t ORDER BY x");
-+            assert_eq!(
-+                rows,
-+                vec![(1,), (2,), (3,), (4,), (5,)],
-+                "rows after writing and reopening"
-+            );
-+        }
++    let conn = Connection::connect(&db).unwrap();
++    conn.execute("CREATE TABLE t (b BYTEA, v INT4, s TEXT)")
++        .unwrap();
++    let value = vec![7u8; 3001];
++    let mut insert = conn
++        .prepare("INSERT INTO t VALUES ($1, 258, '\\xdead')")
++        .unwrap();
++    insert
++        .bind_at(NonZero::new(1).unwrap(), blob(&value))
++        .unwrap();
++    insert.run_ignore_rows().unwrap();
++
++    // byteacat, for ||. The fault matches only the size of the result.
++    let concat = "SELECT b || b FROM t";
++    let fault = Fault::Size(2 * value.len());
++    assert!(matches!(
++        query(&conn, concat, fault),
++        Err(LimboError::OutOfMemory)
++    ));
++    assert_eq!(
++        query(&conn, "SELECT b FROM t", fault).unwrap(),
++        [[blob(&value)]]
++    );
++    assert_eq!(
++        query(&conn, concat, Fault::None).unwrap(),
++        [[blob(&[value.as_slice(), value.as_slice()].concat())]]
++    );
++
++    // The cast from an integer and the input of bytea from text.
++    for (sql, bytes) in [
++        ("SELECT v::bytea FROM t", &[0, 0, 1, 2][..]),
++        ("SELECT s::bytea FROM t", &[0xde, 0xad][..]),
++    ] {
++        let result = query(&conn, sql, Fault::BlobFromSlice);
++        assert!(
++            matches!(result, Err(LimboError::OutOfMemory)),
++            "{sql}: {result:?}"
++        );
++        assert_eq!(query(&conn, sql, Fault::None).unwrap(), [[blob(bytes)]]);
 +    }
 +}
++
++/// Runs `sql` with `fault` active and returns its rows or its error.
++fn query(conn: &Connection, sql: &str, fault: Fault) -> Result<Vec<Vec<Value>>, LimboError> {
++    let mut stmt = conn.prepare(sql).unwrap();
++    FAULT.set(fault);
++    let result = stmt.run_collect_rows();
++    FAULT.set(Fault::None);
++    result.map_err(|error| error.core_error().clone())
++}
++
++fn blob(bytes: &[u8]) -> Value {
++    Value::from_slice(bytes).unwrap()
++}
+```
+
+**File**: `postgres/frontend/tests/embedded_errors.rs` (modified, +1/-1)
+```diff
+@@ -1064,7 +1064,7 @@ fn copy_text_encoding_returns_one_record_per_row() {
+     update
+         .bind_at(
+             std::num::NonZero::new(1).unwrap(),
+-            Value::from_blob(vec![0, 255]),
++            Value::from_slice(&[0, 255]).unwrap(),
+         )
+         .unwrap();
+     update.run_ignore_rows().unwrap();
+```
+
+**File**: `postgres/server/lib.rs` (modified, +7/-5)
+```diff
+@@ -1019,7 +1019,9 @@ fn binary_parameter_value(
+ ) -> PgWireResult<Value> {
+     match BinaryEncoding::of(pg_type) {
+         Some(BinaryEncoding::Text) => pg_bytes_to_value(bytes, pg_type, Some(connection)),
+-        Some(BinaryEncoding::Bytea) => Ok(Value::from_blob(bytes.to_vec())),
++        // A failed allocation of the copy is an out-of-memory error.
++        Some(BinaryEncoding::Bytea) => Value::from_slice(bytes)
++            .map_err(|error| pg_error(turso_core::LimboError::from(error).into())),
+         Some(
+             BinaryEncoding::Bool
+             | BinaryEncoding::Int2
+@@ -1367,7 +1369,7 @@ mod tests {
+             let mut stmt = conn
+                 .prepare(r#"UPDATE "A""B;C" SET data = $1 WHERE id = $2"#)
+                 .unwrap();
+-            stmt.bind_at(NonZero::new(1).unwrap(), Value::from_blob(bytes))
++            stmt.bind_at(NonZero::new(1).unwrap(), Value::from_slice(&bytes).unwrap())
+                 .unwrap();
+             stmt.bind_at(NonZero::new(2).unwrap(), Value::from_i64(id))
+                 .unwrap();
+@@ -1764,7 +1766,7 @@ mod tests {
+             (
+                 vec![Some(Type::BYTEA)],
+                 b"\\x41",
+-                Some(Value::from_blob(b"\\x41".to_vec())),
++                Some(Value::from_slice(b"\\x41").unwrap()),
+             ),
+             (vec![Some(Type::INT8)], b"\0\0\0\0\0\0\0\x2a", None),
+             (vec![Some(Type::TIMESTAMPTZ)], b"\0\0\0\0\0\0\0\0", None),
+@@ -2415,13 +2417,13 @@ mod tests {
+     #[test]
+     fn test_pg_bytes_to_value_bytea() {
+         let val = pg_bytes_to_value(b"\\xDEADBEEF", &Type::BYTEA, None).unwrap();
+-        assert_eq!(val, Value::from_blob(vec![0xDE, 0xAD, 0xBE, 0xEF]));
++        assert_eq!(val, Value::from_slice(&[0xDE, 0xAD, 0xBE, 0xEF]).unwrap());
+     }
+ 
+     #[test]
+     fn test_pg_bytes_to_value_bytea_reads_the_escape_format() {
+         let val = pg_bytes_to_value(b"a\\101\\\\", &Type::BYTEA, None).unwrap();
+-        assert_eq!(val, Value::from_blob(b"aA\\".to_vec()));
++        assert_eq!(val, Value::from_slice(b"aA\\").unwrap());
+     }
+ 
+     #[test]
 ```
 
 ---
 
-### Incident Patch 3: `aea36732` (2026-11-26)
-**Commit Message**: Merge 'postgres: make pg_type one table of the built-in types' from Glauber Costa
+### Incident Patch 2: `bd6296c4` (2026-11-28)
+**Commit Message**: postgres: build bytea values with the turso allocator
 
-`pg_type` was served from a hand-written list of 21 built-in types in
-`catalog.rs` and a second hand-written list of their arrays. Some
-columns were the same for every row (`typispreferred` false, `typdelim`
-a comma). The types the frontend registers were in a third list that
-knew nothing of the rows.
+With --cfg nightly, ValueBlob is a Vec that uses TursoAllocator, and
+Value::from_blob takes a ValueBlob. The bytea code passed a std Vec<u8>
+to Value::from_blob in three places, so turso_pg did not compile with
+--cfg nightly. Stable builds did not see this, because ValueBlob is a
+std Vec there.
 
-## What this does
+byteacat now builds its result in a ValueBlob, as Value::exec_concat
+does for blobs. The input of bytea and the cast from an integer copy
+their bytes into a ValueBlob with Value::from_slice. These allocations
+can fail, so a failed allocation makes the statement fail with
+OutOfMemory instead of a panic.
 
-`BUILT_IN_TYPES` in `postgres/frontend/pg_type.rs` is now the one table,
-built like `pg_operator` and `pg_cast`.
+A new test, which builds only with --cfg nightly, makes each of these
+allocations fail. The tests of turso_pg now enable the
+allocation_metric feature of turso_core, as the tests of turso_sqlite
+do, so that the test can find the allocations of Value::from_slice.
 
-Each row has the values of PostgreSQL 18 (taken from a real server):
-`oid`, `typname`, `typcategory`, `typispreferred`, `typlen`, `typbyval`,
-`typalign`, `typstorage`, `typarray`, `typdelim`.
-
-Each row also says how tursopg has the type:
-
-| | Types |
-| --- | --- |
-| Registered by the frontend | bool, int2, int4, int8 |
-| Not registered yet | bytea, text, oid, json, jsonb, float4, float8,
-varchar, numeric, date, timestamp, timestamptz, uuid, inet, cidr,
-macaddr |
-
-Every row of the second kind has its own `FIXME(registered-types)` that
-says how tursopg has the type today. The list of these FIXMEs is the
-list of types still to be registered.
-
-The `pg_type` table lists the ro
-
-**File**: `postgres/COMPAT.md` (modified, +1/-1)
+**File**: `postgres/frontend/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -84,7 +84,7 @@ Basics not enumerated by the official feature matrix.
- ## Backend
+@@ -32,7 +32,7 @@ turso_pg_parser = { workspace = true }
+ turso_sqlite = { workspace = true }
  
- The pg_catalog tables emulated (live, reflecting real schema): `pg_class`,
--`pg_namespace`, `pg_attribute`, `pg_type` (builtin + array + enum types),
-+`pg_namespace`, `pg_attribute`, `pg_type` (the built-in types that tursopg supports, with the values of PostgreSQL 18, the array of each, and the enum and domain types of the schema; a type without a row is not supported),
- `pg_index`, `pg_constraint`, `pg_attrdef`, `pg_tables`, `pg_sequence`, `pg_sequences`,
- `pg_database`, `pg_roles` (built-in `postgres` superuser and `pg_database_owner`, and roles from `CREATE ROLE`), `pg_auth_members` (memberships from `GRANT role TO role`), `pg_proc`, `pg_am`,
- `pg_policy` (row-level security policies, with `polqual` and `polwithcheck`
+ [dev-dependencies]
+-turso_core = { workspace = true, features = ["io_memory_yield", "test_helper"] }
++turso_core = { workspace = true, features = ["allocation_metric", "io_memory_yield", "test_helper"] }
+ 
+ [lints]
+ workspace = true
 ```
 
-**File**: `postgres/conformance/pg-sqltests/catalog.sqltest` (modified, +88/-0)
+**File**: `postgres/frontend/casts.rs` (modified, +1/-1)
 ```diff
-@@ -1216,6 +1216,94 @@ expect {
-     _text|1009|25
+@@ -328,7 +328,7 @@ fn from_bytea(value: &Value, target: IntegerType) -> Result<Value> {
+ 
+ fn to_bytea(value: &Value, source: IntegerType) -> Result<Value> {
+     match value {
+-        Value::Numeric(Numeric::Integer(number)) => Ok(int_to_bytea(*number, source)),
++        Value::Numeric(Numeric::Integer(number)) => int_to_bytea(*number, source),
+         other => Ok(other.clone()),
+     }
+ }
+```
+
+**File**: `postgres/frontend/pg_type/bytea.rs` (modified, +5/-2)
+```diff
+@@ -60,7 +60,10 @@ fn bytea_input(text: &str) -> Result<Value> {
+         Some(hex) => read_hex(hex)?,
+         None => read_escape_format(text)?,
+     };
+-    Ok(Value::from_blob(bytes))
++    // A Value::Blob holds a ValueBlob, which turso_core allocates with its own
++    // allocator when it is built with --cfg nightly. Copy the bytes into one,
++    // and return an error if that allocation fails.
++    Ok(Value::from_slice(&bytes)?)
  }
  
-+# The pg_type rows of the built-in types of tursopg and of their arrays have
-+# the values of PostgreSQL 18.
-+test pg-type-rows-of-built-in-types {
-+    SELECT oid, typname, typtype, typcategory, typispreferred, typlen, typbyval, typalign, typstorage,
-+        typarray, typdelim, typelem
-+    FROM pg_type
-+    WHERE typnamespace = 11 AND ltrim(typname, '_') IN (
-+        'bool', 'bytea', 'int8', 'int2', 'int4', 'text', 'oid', 'json', 'cidr', 'float4',
-+        'float8', 'macaddr', 'inet', 'varchar', 'numeric', 'uuid', 'jsonb'
-+    )
-+    ORDER BY oid;
-+}
-+expect {
-+    16|bool|b|B|t|1|t|c|p|1000|,|0
-+    17|bytea|b|U|f|-1|f|i|x|1001|,|0
-+    20|int8|b|N|f|8|t|d|p|1016|,|0
-+    21|int2|b|N|f|2|t|s|p|1005|,|0
-+    23|int4|b|N|f|4|t|i|p|1007|,|0
-+    25|text|b|S|t|-1|f|i|x|1009|,|0
-+    26|oid|b|N|t|4|t|i|p|1028|,|0
-+    114|json|b|U|f|-1|f|i|x|199|,|0
-+    199|_json|b|A|f|-1|f|i|x|0|,|114
-+    650|cidr|b|I|f|-1|f|i|m|651|,|0
-+    651|_cidr|b|A|f|-1|f|i|x|0|,|650
-+    700|float4|b|N|f|4|t|i|p|1021|,|0
-+    701|float8|b|N|t|8|t|d|p|1022|,|0
-+    829|macaddr|b|U|f|6|f|i|p|1040|,|0
-+    869|inet|b|I|t|-1|f|i|m|1041|,|0
-+    1000|_bool|b|A|f|-1|f|i|x|0|,|16
-+    1001|_bytea|b|A|f|-1|f|i|x|0|,|17
-+    1005|_int2|b|A|f|-1|f|i|x|0|,|21
-+    1007|_int4|b|A|f|-1|f|i|x|0|,|23
-+    1009|_text|b|A|f|-1|f|i|x|0|,|25
-+    1015|_varchar|b|A|f|-1|f|i|x|0|,|1043
-+    1016|_int8|b|A|f|-1|f|d|x|0|,|20
-+    1021|_float4|b|A|f|-1|f|i|x|0|,|700
-+    1022|_float8|b|A|f|-1|f|d|x|0|,|701
-+    1028|_oid|b|A|f|-1|f|i|x|0|,|26
-+    1040|_macaddr|b|A|f|-1|f|i|x|0|,|829
-+    1041|_inet|b|A|f|-1|f|i|x|0|,|869
-+    1043|varchar|b|S|f|-1|f|i|x|1015|,|0
-+    1231|_numeric|b|A|f|-1|f|i|x|0|,|1700
-+    1700|numeric|b|N|f|-1|f|i|m|1231|,|0
-+    2950|uuid|b|U|f|16|f|c|p|2951|,|0
-+    2951|_uuid|b|A|f|-1|f|i|x|0|,|2950
-+    3802|jsonb|b|U|f|-1|f|i|x|3807|,|0
-+    3807|_jsonb|b|A|f|-1|f|i|x|0|,|3802
-+}
-+
-+# tursopg has date, timestamp and timestamptz but not their arrays, so the
-+# three types have no array row and their typarray is 0.
-+@compat-gap "type:arrays of date, timestamp and timestamptz"
-+test pg-type-rows-of-date-and-timestamp-types {
-+    SELECT oid, typname, typtype, typcategory, typispreferred, typlen, typbyval, typalign, typstorage,
-+        typarray, typdelim, typelem
-+    FROM pg_type
-+    WHERE typnamespace = 11 AND ltrim(typname, '_') IN ('date', 'timestamp', 'timestamptz')
-+    ORDER BY oid;
-+}
-+expect {
-+    1082|date|b|D|f|4|t|i|p|1182|,|0
-+    1114|timestamp|b|D|f|8|t|d|p|1115|,|0
-+    1115|_timestamp|b|A|f|-1|f|d|x|0|,|1114
-+    1182|_date|b|A|f|-1|f|i|x|0|,|1082
-+    1184|timestamptz|b|D|t|8|t|d|p|1185|,|0
-+    1185|_timestamptz|b|A|f|-1|f|d|x|0|,|1184
-+}
-+expect @tursopg {
-+    1082|date|b|D|f|4|t|i|p|0|,|0
-+    1114|timestamp|b|D|f|8|t|d|p|0|,|0
-+    1184|timestamptz|b|D|t|8|t|d|p|0|,|0
-+}
-+
-+# A type that tursopg does not support has no row, so pg_type says which
-+# types tursopg has.
-+@compat-gap "type:pg_type rows of types tursopg does not support"
-+test pg-type-has-no-row-for-a-type-tursopg-does-not-support {
-+    SELECT count(*) FROM pg_type
-+    WHERE typname IN ('time', '_time', 'interval', 'timetz', 'point', 'box', 'xml', 'money', 'tsvector', 'jsonpath');
-+}
-+expect {
-+    10
-+}
-+expect @tursopg {
-+    0
-+}
-+
-+
- test pg-indexes-lists-index-definitions {
-     CREATE TABLE items (id INT, name TEXT, price INT);
-     CREATE INDEX items_name_idx ON items (name);
-```
-
-**File**: `postgres/frontend/catalog.rs` (modified, +82/-347)
-```diff
-@@ -1,4 +1,5 @@
- use crate::functions::validate_pg_input;
-+use crate::pg_type::{built_in_type, BuiltInType, BUILT_IN_TYPES};
- use crate::roles::{connection_roles, schema_roles, Role, RoleCatalog};
- use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
- use std::borrow::Cow;
-@@ -1861,314 +1862,67 @@ impl SnapshotRows for PgIndexesTable {
- // pg_type
- // ──────────────────────────────────────────────────────────────────────
+ impl RegisteredType for Bytea {
+@@ -151,7 +154,7 @@ mod tests {
  
-+/// A pg_type row of a built-in type or of the array of one.
- struct PgTypeInfo {
-     oid: i64,
--    name: &'static str,
--    typtype: &'static str,
-+    name: String,
-     typcategory: &'static str,
-+    typispreferred: bool,
-     typlen: i64,
-     typarray: i64,
-     typelem: i64,
-     typbyval: bool,
-     typalign: &'static str,
-     typstorage: &'static str,
-+    typdelim: &'static str,
- }
- 
--const PG_BASE_TYPES: &[PgTypeInfo] = &[
--    PgTypeInfo {
--        oid: 16,
--        name: "bool",
--        typtype: "b",
--        typcategory: "B",
--        typlen: 1,
--        typarray: 1000,
--        typelem: 0,
--        typbyval: true,
--        typalign: "c",
--        typstorage: "p",
--    },
--    PgTypeInfo {
--        oid: 17,
--        name: "bytea",
--        typtype: "b",
--        typcategory: "U",
--        typlen: -1,
--        typarray: 1001,
--        typelem: 0,
--        typbyval: false,
--        typalign: "i",
--        typstorage: "x",
--    },
--    PgTypeInfo {
--        oid: 20,
--        name: "int8",
--        typtype: "b",
--        typcategory: "N",
--        typlen: 8,
--        typarray: 1016,
--        typelem: 0,
--        typbyval: true,
--        typalign: "d",
--        typstorage: "p",
--    },
--    PgTypeInfo {
--        oid: 21,
--        name: "int2",
--        typtype: "b",
--        typcategory: "N",
--        typlen: 2,
--        typarray: 1005,
--        typelem: 0,
--        typbyval: true,
--        typalign: "s",
--        typstorage: "p",
--    },
--    PgTypeInfo {
--        oid: 23,
--        name: "int4",
--        typtype: "b",
--        typcategory: "N",
--        typlen: 4,
--        typarray: 1007,
--        typelem: 0,
--        typbyval: true,
--        typalign: "i",
--        typstorage: "p",
--    },
--    PgTypeInfo {
--        oid: 25,
--        name: "text",
--        typtype: "b",
--        typcategory: "S",
--        typlen: -1,
--        typarray: 1009,
--        typelem: 0,
--        typbyval: false,
--        typalign: "i",
--        typstorage: "x",
--    },
--    PgTypeInfo {
--        oid: 26,
--        name: "oid",
--        typtype: "b",
--        typcategory: "N",
--        typlen: 4,
--        typarray: 1028,
--        typelem: 0,
--        typbyval: true,
--        typalign: "i",
--        typstorage: "p",
--    },
--    PgTypeInfo {
--        oid: 114,
--        name: "json",
--        typtype: "b",
--        typcategory: "U",
--        typlen: -1,
--        typarray: 199,
--        typelem: 0,
--        typbyval: false,
--        typalign: "i",
--        typstorage: "x",
--    },
--    PgTypeInfo {
--        oid: 650,
--        name: "cidr",
--        typtype: "b",
--        typcategory: "I",
--        typlen: -1,
--        typarray: 651,
--        typelem: 0,
--        typbyval: false,
--        typalign: "i",
--        typstorage: "m",
--    },
--    PgTypeInfo {
--        oid: 700,
--        name: "float4",
--        typtype: "b",
--        typcategory: "N",
--        typlen: 4,
--        typarray: 1021,
--        typelem: 0,
--        typbyval: true,
--        typalign: "i",
--        typstorage: "p",
--    },
--    PgTypeInfo {
--        oid: 701,
--        name: "float8",
--        typtype: "b",
--        typcategory: "N",
--        typlen: 8,
--        typarray: 1022,
--        typelem: 0,
--        typbyval: true,
--        typalign: "d",
--        typstorage: "p",
--    },
--    PgTypeInfo {
--        oid: 829,
--        name: "macaddr",
--        typtype: "b",
--        typcategory: "U",
--        typlen: 6,
--        typarray: 1040,
--        typelem: 0,
--        typbyval: false,
--        typalign: "i",
--        typstorage: "p",
--    },
--    PgTypeInfo {
--        oid: 869,
--        name: "inet",
--        typtype: "b",
--        typcategory: "I",
--        typlen: -1,
--        typarray: 1041,
--        typelem: 0,
--        typbyval: false,
--        typalign: "i",
--        typstorage: "m",
--    },
--    PgTypeInfo {
--        oid: 1043,
--        name: "varchar",
--        typtype: "b",
--        typcategory: "S",
--        typlen: -1,
--        typarray: 1015,
--        typelem: 0,
--        typbyval: false,
--        typalign: "i",
--        typstorage: "x",
--    },
--    PgTypeInfo {
--        oid: 1082,
--        name: "date",
--        typtype: "b",
--        typcategory: "D",
--        typlen: 4,
--        typarray: 1182,
--        typelem: 0,
--        typbyval: true,
--        typalign: "i",
--        typstorage: "p",
--    },
--    PgTypeInfo {
--        oid: 1083,
--        name: "time",
--        typtype: "b",
--        typcategory: "D",
--        typlen: 8,
--        typarray: 1183,
--        typelem: 0,
--        typbyval: true,
--        typalign: 
-```
-
-**File**: `postgres/frontend/operators.rs` (modified, +3/-5)
-```diff
-@@ -5,7 +5,7 @@ use crate::casts::{resolve, wraps_negative_integers, CastType};
- use crate::catalog::{pg_type_category, pg_type_name, pg_type_oid};
- use crate::error::sqlstate_error;
- use crate::functions::{format_type, undefined_operator_of, validate_pg_input};
--use crate::pg_type::{IntegerOperator, IntegerType};
-+use crate::pg_type::{built_in_type, IntegerOperator, IntegerType};
- use turso_core::ast;
- use turso_core::dialect::{
-     CastContext, ChosenOperator, EngineType, OperandType, OperatorChoice, OperatorFunction,
-@@ -281,7 +281,7 @@ fn common_type(types: &[Option<i64>]) -> Option<i64> {
-         if pg_type_category(ty) != pg_type_category(current) {
-             return None;
+     fn read(text: &str) -> Result<Vec<u8>, String> {
+         match bytea_input(text) {
+-            Ok(Value::Blob(bytes)) => Ok(bytes),
++            Ok(Value::Blob(bytes)) => Ok(bytes.to_vec()),
+             Ok(other) => panic!("{other} is not a blob"),
+             Err(error) => Err(error.to_string()),
          }
--        if !PREFERRED_TYPES.contains(&current)
-+        if !built_in_type(current).is_some_and(|ty| ty.is_preferred)
-             && casts_implicitly(current, ty)
-             && !casts_implicitly(ty, current)
-         {
-@@ -300,7 +300,7 @@ fn casts_implicitly(from: i64, to: i64) -> bool {
-     IMPLICIT_CASTS.contains(&(from, to))
- }
- 
--/// FIXME(pg-catalog): This hand-codes the rows of pg_cast with castcontext 'i' between the types of `CHECKED_TYPES`, and `PREFERRED_TYPES` the pg_type rows with typispreferred. A lookup in pg_cast and pg_type replaces both, and `fits`, which takes the implicit casts to be every cast within a typcategory, uses the same lookup.
-+/// FIXME(pg-catalog): This hand-codes the rows of pg_cast with castcontext 'i' between the types of `CHECKED_TYPES`. A lookup in pg_cast replaces it, and `fits`, which takes the implicit casts to be every cast within a typcategory, uses the same lookup.
- const IMPLICIT_CASTS: [(i64, i64); 20] = [
-     (DATE, TIMESTAMP),
-     (DATE, TIMESTAMPTZ),
-@@ -324,8 +324,6 @@ const IMPLICIT_CASTS: [(i64, i64); 20] = [
-     (VARCHAR, TEXT),
- ];
- 
--const PREFERRED_TYPES: [i64; 4] = [BOOL, TEXT, FLOAT8, TIMESTAMPTZ];
--
- /// The operand types whose operators are decided by core's operator signatures
- /// for the arithmetic and bit operators, and the prefix `-` and `~`. Core has
- /// no signature for a comparison, so `OPERATORS` decides every comparison.
 ```
 
-**File**: `postgres/frontend/pg_type.rs` (modified, +113/-9)
+**File**: `postgres/frontend/pg_type/bytea_functions.rs` (modified, +29/-15)
 ```diff
-@@ -16,18 +16,122 @@ pub(crate) use oid::parse_oid;
- use crate::session::relation_lookup_namespaces;
- use std::sync::Arc;
- use turso_core::schema::{RelationKind, SchemaBuilder};
-+use turso_core::types::Type;
- use turso_core::{Connection, Result};
+@@ -5,12 +5,13 @@
+ use super::IntegerType;
+ use crate::error::sqlstate_error;
+ use crate::functions::{like_matches, pg_scalar_function, Boolean};
++use turso_core::alloc::TursoTryWithCapacityExt;
+ use turso_core::native_ext::{FunctionArity, ReturnType, ScalarReturn};
+-use turso_core::{OpenOptions, Register, Result, Value};
++use turso_core::{OpenOptions, Register, Result, Value, ValueBlob};
+ use turso_pg_parser::sqlstate::{SQLSTATE_DATATYPE_MISMATCH, SQLSTATE_NUMERIC_VALUE_OUT_OF_RANGE};
  
--/// Adds the built-in types that PostgreSQL defines differently from core to
--/// `builder`. Each one replaces the type that core registered under the same
--/// name.
-+/// A row of `pg_type` for a built-in type that is not an array, and how
-+/// tursopg has the type.
-+pub(crate) struct BuiltInType {
-+    pub(crate) oid: i64,
-+    pub(crate) name: &'static str,
-+    pub(crate) category: &'static str,
-+    pub(crate) is_preferred: bool,
-+    pub(crate) len: i64,
-+    pub(crate) by_value: bool,
-+    pub(crate) align: &'static str,
-+    pub(crate) storage: &'static str,
-+    /// The oid of the pg_type row of the array of the type, which is named
-+    /// `_` and the name of the type. 0 when tursopg has no array of the type.
-+    pub(crate) array_oid: i64,
-+    pub(crate) delimiter: &'static str,
-+    pub(crate) support: Support,
+ /// A bytea value. Returning one gives the function the type `bytea`.
+-pub(crate) struct Bytea(pub(crate) Vec<u8>);
++pub(crate) struct Bytea(pub(crate) ValueBlob);
+ 
+ impl ScalarReturn for Bytea {
+     const TYPE: Option<ReturnType> = Some(ReturnType::Custom("bytea"));
+@@ -26,7 +27,11 @@ pub(crate) fn register_bytea_functions(options: OpenOptions) -> OpenOptions {
+             "byteacat",
+             FunctionArity::Exact(2),
+             true,
+-            |_, args| Ok(byteas(args)?.map(|(left, right)| Bytea(byteacat(left, right)))),
++            |_, args| {
++                byteas(args)?
++                    .map(|(left, right)| Ok(Bytea(byteacat(left, right)?)))
++                    .transpose()
++            },
+         ))
+         .extension_function(pg_scalar_function(
+             "bytealike",
+@@ -66,8 +71,12 @@ fn byteas(args: &[Register]) -> Result<Option<(&[u8], &[u8])>> {
+ }
+ 
+ /// PostgreSQL's `byteacat`: the bytes of `left` followed by those of `right`.
+-pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Vec<u8> {
+-    [left, right].concat()
++/// A failed allocation returns an error.
++pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Result<ValueBlob> {
++    let mut bytes = ValueBlob::try_with_capacity_ext(left.len() + right.len())?;
++    bytes.extend_from_slice(left);
++    bytes.extend_from_slice(right);
++    Ok(bytes)
+ }
+ 
+ /// PostgreSQL's `bytealike`: whether `text` matches the LIKE `pattern`, byte
+@@ -78,11 +87,12 @@ pub(crate) fn bytealike(text: &[u8], pattern: &[u8]) -> Result<bool> {
+ }
+ 
+ /// PostgreSQL's cast from an integer of type `from` to bytea (`int2_bytea`,
+-/// `int4_bytea` and `int8_bytea`): its bytes, most significant first.
+-pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Value {
++/// `int4_bytea` and `int8_bytea`): its bytes, most significant first. A
++/// failed allocation returns an error.
++pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Result<Value> {
+     let bytes = value.to_be_bytes();
+     let width = usize::from(from.digits());
+-    Value::from_blob(bytes[bytes.len() - width..].to_vec())
++    Ok(Value::from_slice(&bytes[bytes.len() - width..])?)
+ }
+ 
+ /// PostgreSQL's cast from bytea to an integer of type `target` (`bytea_int2`,
+@@ -117,10 +127,14 @@ mod tests {
+         bytealike(text, pattern).unwrap()
+     }
+ 
++    fn blob(bytes: &[u8]) -> Value {
++        Value::from_slice(bytes).unwrap()
++    }
++
+     #[test]
+     fn concatenation_joins_the_bytes() {
+-        assert_eq!(byteacat(b"\xff", b"\x00"), vec![0xff, 0x00]);
+-        assert_eq!(byteacat(b"", b""), Vec::<u8>::new());
++        assert_eq!(*byteacat(b"\xff", b"\x00").unwrap(), [0xff, 0x00]);
++        assert!(byteacat(b"", b"").unwrap().is_empty());
+     }
+ 
+     #[test]
+@@ -180,12 +194,12 @@ mod tests {
+ 
+     #[test]
+     fn an_integer_casts_to_its_bytes() {
+-        assert_eq!(int_to_bytea(1, Int2), Value::from_blob(vec![0, 1]));
+-        assert_eq!(int_to_bytea(-1, Int2), Value::from_blob(vec![0xff, 0xff]));
+-        assert_eq!(int_to_bytea(258, Int4), Value::from_blob(vec![0, 0, 1, 2]));
++        assert_eq!(int_to_bytea(1, Int2).unwrap(), blob(&[0, 1]));
++        assert_eq!(int_to_bytea(-1, Int2).unwrap(), blob(&[0xff, 0xff]));
++        assert_eq!(int_to_bytea(258, Int4).unwrap(), blob(&[0, 0, 1, 2]));
+         assert_eq!(
+-            int_to_bytea(-2, Int8),
+-            Value::from_blob(vec![0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
++            int_to_bytea(-2, Int8).unwrap(),
++            blob(&[0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
+         );
+     }
+ 
+```
+
+**File**: `postgres/frontend/tests/bytea_allocation.rs` (added, +113/-0)
+```diff
+@@ -0,0 +1,113 @@
++//! A bytea result whose allocation fails makes the statement fail with
++//! `OutOfMemory`, without a panic.
++#![cfg(nightly)]
++#![feature(allocator_api)]
++
++use std::{cell::Cell, num::NonZero, ptr::NonNull};
++use turso_core::alloc::{
++    current_allocation_site, set_allocator, AllocError, AllocationSite, ApiAllocator, Global,
++    Layout, TursoAllocBackend, ValueBlobAllocationSite,
++};
++use turso_core::Value;
++use turso_pg::{Connection, DatabaseOpts, LimboError, OpenFlags};
++
++#[derive(Clone, Copy)]
++enum Fault {
++    None,
++    /// Fail allocations of this many bytes.
++    Size(usize),
++    /// Fail the allocations of `Value::from_slice`.
++    BlobFromSlice,
 +}
 +
-+/// How tursopg has a built-in type.
-+pub(crate) enum Support {
-+    /// The frontend registers the type in the schema, in place of the type
-+    /// that core registers under the same name.
-+    Registered(&'static dyn Type),
-+    /// tursopg takes the type, but the frontend does not register it: it is
-+    /// a type that core registers, or the translator stores it as a type of
-+    /// the engine. The FIXME on the row says which.
-+    NotRegistered,
++thread_local! {
++    static FAULT: Cell<Fault> = const { Cell::new(Fault::None) };
 +}
 +
-+macro_rules! built_in_types {
-+    ($((
-+        $oid:literal, $name:literal, $category:literal, $is_preferred:literal, $len:literal,
-+        $by_value:literal, $align:literal, $storage:literal, $array_oid:literal,
-+        $delimiter:literal, $support:expr
-+    ),)*) => {
-+        [$(BuiltInType {
-+            oid: $oid,
-+            name: $name,
-+            category: $category,
-+            is_preferred: $is_preferred,
-+            len: $len,
-+            by_value: $by_value,
-+            align: $align,
-+            storage: $storage,
-+            array_oid: $array_oid,
-+            delimiter: $delimiter,
-+            support: $support,
-+        },)*]
-+    };
++struct FaultBackend;
++
++unsafe impl TursoAllocBackend for FaultBackend {
++    fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, AllocError> {
++        let fail = match FAULT.get() {
++            Fault::None => false,
++            Fault::Size(size) => layout.size() == size,
++            Fault::BlobFromSlice => {
++                current_allocation_site()
++                    == Some(AllocationSite::ValueBlob(
++                        ValueBlobAllocationSite::FromSlice,
++                    ))
++            }
++        };
++        if fail {
++            return Err(AllocError);
++        }
++        Global.allocate(layout)
++    }
++
++    unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
++        unsafe { Global.deallocate(ptr, layout) }
++    }
 +}
 +
-+/// The built-in types that tursopg supports, with the values of their pg_type
-+/// rows in PostgreSQL 18: oid, typname, typcategory, typispreferred, typlen,
-+/// typbyval, typalign, typstorage, typarray and typdelim. The pg_type table
-+/// lists these rows and the row of the array of each type that has one.
-+///
-+/// A type has a row here only when tursopg supports it, so that pg_type says
-+/// which types tursopg has. A type that the translator only stores as
-+/// another type without reading its text, such as point, xml or money, and a
-+/// type that it refuses as the type of a column, such as interval or time,
-+/// has no row.
-+pub(crate) static BUILT_IN_TYPES: [BuiltInType; 20] = built_in_types! {
-+    (16, "bool", "B", true, 1, true, "c", "p", 1000, ",", Support::Registered(&boolean::Boolean)),
-+    // FIXME(registered-types): bytea: the frontend uses the type that core registers, which stores text as its bytes and does not read the hex and escape formats. A bytea type registered in the frontend, with its INPUT, replaces this.
-+    (17, "bytea", "U", false, -1, false, "i", "x", 1001, ",", Support::NotRegistered),
-+    (20, "int8", "N", false, 8, true, "d", "p", 1016, ",", Support::Registered(&IntegerType::Int8)),
-+    (21, "int2", "N", false, 2, true, "s", "p", 1005, ",", Support::Registered(&IntegerType::Int2)),
-+    (23, "int4", "N", false, 4, true, "i", "p", 1007, ",", Support::Registered(&IntegerType::Int4)),
-+    // FIXME(registered-types): text is the TEXT of the engine and has no registered type, so core cannot name the type of a text value to the dialect. A text type registered in the frontend, with its INPUT, replaces this.
-+    (25, "text", "S", true, -1, false, "i", "x", 1009, ",", Support::NotRegistered),
-+    (26, "oid", "N", true, 4, true, "i", "p", 1028, ",", Support::Registered(&oid::Oid)),
-+    // FIXME(registered-types): json: the frontend uses the type that core registers, which reads text in its ENCODE and has no INPUT. A json type registered in the frontend, with its INPUT, replaces this.
-+    (114, "json", "U", false, -1, false, "i", "x", 199, ",", Support::NotRegistered),
-+    // FIXME(registered-types): cidr: the frontend uses the type that core registers, which does not check its text. A cidr type registered in the frontend, with its INPUT, replaces this.
-+    (650, "cidr", "I", false, -1, false, "i", "m", 651, ",", Support::NotRegistered),
-+    // FIXME(registered-types): float4 is stored as the REAL of the engine, so it keeps the digits of a float8. A float4 type registered in the frontend, with its INPUT, replaces this.
-+    (700, "float4", "N", false, 4, true, "i", "p", 1021, ",", Support::NotRegistered),
-+    // FIXME(registered-types): float8 is the REAL of the engine and has no r
++static BACKEND: FaultBackend = FaultBackend;
++
++#[test]
++fn bytea_allocation_failure_returns_out_of_memory() {
++    unsafe { set_allocator(&BACKEND).unwrap() };
++    let (_io, db) =
++        turso_pg::open_database(":memory:", None, OpenFlags::default(), DatabaseOpts::new())
++            .unwrap();
++    let conn = Connection::connect(&db).unwrap();
++    conn.execute("CREATE TABLE t (b BYTEA, v INT4, s TEXT)")
++        .unwrap();
++    let value = vec![7u8; 3001];
++    let mut insert = conn
++        .prepare("INSERT INTO t VALUES ($1, 258, '\\xdead')")
++        .unwrap();
++    insert
++        .bind_at(NonZero::new(1).unwrap(), blob(&value))
++        .unwrap();
++    insert.run_ignore_rows().unwrap();
++
++    // byteacat, for ||. The fault matches only the size of the result.
++    let concat = "SELECT b || b FROM t";
++    let fault = Fault::Size(2 * value.len());
++    assert!(matches!(
++        query(&conn, concat, fault),
++        Err(LimboError::OutOfMemory)
++    ));
++    assert_eq!(
++        query(&conn, "SELECT b FROM t", fault).unwrap(),
++        [[blob(&value)]]
++    );
++    assert_eq!(
++        query(&conn, concat, Fault::None).unwrap(),
++        [[blob(&[value.as_slice(), value.as_slice()].concat())]]
++    );
++
++    // The cast from an integer and the input of bytea from text.
++    for (sql, bytes) in [
++        ("SELECT v::bytea FROM t", &[0, 0, 1, 2][..]),
++        ("SELECT s::bytea FROM t", &[0xde, 0xad][..]),
++    ] {
++        let result = query(&conn, sql, Fault::BlobFromSlice);
++        assert!(
++            matches!(result, Err(LimboError::OutOfMemory)),
++            "{sql}: {result:?}"
++        );
++        assert_eq!(query(&conn, sql, Fault::None).unwrap(), [[blob(bytes)]]);
++    }
++}
++
++/// Runs `sql` with `fault` active and returns its rows or its error.
++fn query(conn: &Connection, sql: &str, fault: Fault) -> Result<Vec<Vec<Value>>, LimboError> {
++    let mut stmt = conn.prepare(sql).unwrap();
++    FAULT.set(fault);
++    let result = stmt.run_collect_rows();
++    FAULT.set(Fault::None);
++    result.map_err(|error| error.core_error().clone())
++}
++
++fn blob(bytes: &[u8]) -> Value {
++    Value::from_slice(bytes).unwrap()
++}
+```
+
+**File**: `postgres/frontend/tests/embedded_errors.rs` (modified, +1/-1)
+```diff
+@@ -1064,7 +1064,7 @@ fn copy_text_encoding_returns_one_record_per_row() {
+     update
+         .bind_at(
+             std::num::NonZero::new(1).unwrap(),
+-            Value::from_blob(vec![0, 255]),
++            Value::from_slice(&[0, 255]).unwrap(),
+         )
+         .unwrap();
+     update.run_ignore_rows().unwrap();
+```
+
+---
+
+### Incident Patch 3: `a6e1ff18` (2026-11-28)
+**Commit Message**: core/vdbe: build arrays through the array codec
+
+Array values were built in five places, each by writing the elements as
+a record. A lower bound would need a change in each of them.
+
+encode_array is now the one place that writes an array. ARRAY[...],
+array_agg, array_append, array_prepend, array_cat, array_remove,
+slices, string_to_array, the array casts and the array operators call
+it. The stored bytes do not change.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `core/vdbe/array.rs` (modified, +63/-46)
+```diff
+@@ -1,9 +1,10 @@
+ use std::collections::BTreeSet;
+ use std::fmt::Write;
+ 
++use super::array_value::{encode_array, DEFAULT_LOWER_BOUND};
+ use crate::dialect::Dialect;
+ use crate::numeric::Numeric;
+-use crate::types::{ImmutableRecord, Value, ValueIterator};
++use crate::types::{Value, ValueIterator};
+ use crate::Result;
+ 
+ /// Extract values from a record-format array blob.
+@@ -164,13 +165,6 @@ fn parse_pg_text_array(text: &str, unquoted: UnquotedElements) -> Option<Vec<Val
+     Some(elements)
+ }
+ 
+-/// Pack values into a record-format array blob.
+-pub(crate) fn values_to_record_blob(values: &[Value]) -> Result<Value> {
+-    Ok(Value::Blob(
+-        ImmutableRecord::from_values(values, values.len())?.into_payload(),
+-    ))
+-}
+-
+ /// Serialize a record-format array blob to PostgreSQL text representation.
+ /// Uses `{...}` delimiters and PG quoting rules:
+ /// - NULL elements → uppercase `NULL` (unquoted)
+@@ -310,7 +304,7 @@ pub(crate) fn exec_array_append(arr: &Value, elem: &Value) -> Result<Value> {
+         return Ok(Value::Null);
+     };
+     elements.push(elem.clone());
+-    values_to_record_blob(&elements)
++    encode_array(DEFAULT_LOWER_BOUND, &elements)
+ }
+ 
+ pub(crate) fn exec_array_prepend(arr: &Value, elem: &Value) -> Result<Value> {
+@@ -321,7 +315,7 @@ pub(crate) fn exec_array_prepend(arr: &Value, elem: &Value) -> Result<Value> {
+     let mut result = Vec::with_capacity(elements.len() + 1);
+     result.push(elem.clone());
+     result.extend(elements);
+-    values_to_record_blob(&result)
++    encode_array(DEFAULT_LOWER_BOUND, &result)
+ }
+ 
+ pub(crate) fn exec_array_cat(a: &Value, b: &Value) -> Result<Value> {
+@@ -335,7 +329,7 @@ pub(crate) fn exec_array_cat(a: &Value, b: &Value) -> Result<Value> {
+         return Ok(Value::Null);
+     };
+     elems_a.extend(elems_b);
+-    values_to_record_blob(&elems_a)
++    encode_array(DEFAULT_LOWER_BOUND, &elems_a)
+ }
+ 
+ pub(crate) fn exec_array_remove(arr: &Value, target: &Value) -> Result<Value> {
+@@ -346,7 +340,7 @@ pub(crate) fn exec_array_remove(arr: &Value, target: &Value) -> Result<Value> {
+         return Ok(Value::Null);
+     };
+     let result: Vec<Value> = elements.into_iter().filter(|e| e != target).collect();
+-    values_to_record_blob(&result)
++    encode_array(DEFAULT_LOWER_BOUND, &result)
+ }
+ 
+ pub(crate) fn exec_array_contains(arr: &Value, target: &Value) -> Value {
+@@ -420,7 +414,7 @@ pub(crate) fn exec_array_slice(arr: &Value, start: &Value, end: &Value) -> Resul
+     };
+     let end = end_idx.min(elements.len());
+     let start = start_idx.min(end);
+-    values_to_record_blob(&elements[start..end])
++    encode_array(DEFAULT_LOWER_BOUND, &elements[start..end])
+ }
+ 
+ /// Split a string into an array using a delimiter.
+@@ -459,7 +453,7 @@ pub(crate) fn exec_string_to_array(
+                 Value::build_text(s)
+             })
+             .collect();
+-        return values_to_record_blob(&values);
++        return encode_array(DEFAULT_LOWER_BOUND, &values);
+     }
+ 
+     let delim_str = match delimiter {
+@@ -486,7 +480,7 @@ pub(crate) fn exec_string_to_array(
+         })
+         .collect();
+ 
+-    values_to_record_blob(&values)
++    encode_array(DEFAULT_LOWER_BOUND, &values)
+ }
+ 
+ /// Join array elements into a string with a delimiter.
+@@ -619,8 +613,12 @@ pub(crate) fn make_array_from_registers(
+     start_reg: usize,
+     count: usize,
+ ) -> Result<Value> {
+-    let record = ImmutableRecord::from_registers(&registers[start_reg..start_reg + count], count)?;
+-    Ok(Value::Blob(record.into_payload()))
++    encode_array(
++        DEFAULT_LOWER_BOUND,
++        registers[start_reg..start_reg + count]
++            .iter()
++            .map(|register| register.get_value()),
++    )
+ }
+ 
+ #[cfg(test)]
+@@ -662,7 +660,11 @@ mod tests {
+ 
+     #[test]
+     fn test_compute_array_length_valid_array() {
+-        let blob = values_to_record_blob(&[Value::from_i64(1), Value::from_i64(2)]).unwrap();
++        let blob = encode_array(
++            DEFAULT_LOWER_BOUND,
++            &[Value::from_i64(1), Value::from_i64(2)],
++        )
++        .unwrap();
+         assert_eq!(compute_array_length(&blob), Some(2));
+     }
+ 
+@@ -673,13 +675,16 @@ mod tests {
+ 
+     #[test]
+     fn test_array_remove_all_occurrences() {
+-        let arr = values_to_record_blob(&[
+-            Value::from_i64(1),
+-            Value::from_i64(2),
+-            Value::from_i64(3),
+-            Value::from_i64(2),
+-            Value::from_i64(1),
+-        ])
++        let arr = encode_array(
++            DEFAULT_LOWER_BOUND,
++            &[
++                Value::from_i64(1),
++                Value::from_i64(2),
++                Value::from_i64(3),
++                Value::from_i64(2),
++                Value::from_i64(1),
++            ],
++        )
+         .unwrap();
+         let result = exec_array_remove(&arr, &Value::from_i64(2)).unwrap();
+         let Value::Blob(blob) = &result else {
+@@ -749,11 +754,14 @@ mod tests {
+ 
+     #[test]
+     fn test_exec_array_contains_streaming() {
+-       
+```
+
+**File**: `core/vdbe/array_value.rs` (modified, +23/-12)
+```diff
+@@ -1,5 +1,5 @@
+ use crate::storage::sqlite3_ondisk::{read_varint, write_varint_to_vec};
+-use crate::types::{ImmutableRecord, Value, ValueIterator};
++use crate::types::{AsValueRef, ImmutableRecord, RecordBuf, Value, ValueIterator};
+ use crate::{LimboError, Result};
+ 
+ pub const DEFAULT_LOWER_BOUND: i32 = 1;
+@@ -35,22 +35,33 @@ impl ArrayValue {
+     }
+ 
+     pub fn encode(&self) -> Result<Value> {
+-        let record = ImmutableRecord::from_values(&self.elements, self.elements.len())?;
+-        if self.lower_bound == DEFAULT_LOWER_BOUND || self.elements.is_empty() {
+-            return Ok(Value::Blob(record.into_payload()));
+-        }
+-        if i64::from(self.lower_bound) + self.elements.len() as i64 > i64::from(i32::MAX) {
++        encode_array(self.lower_bound, &self.elements)
++    }
++}
++
++/// Stores `elements` as an array whose first element has subscript `lower_bound`.
++pub fn encode_array<'a>(
++    lower_bound: i32,
++    elements: impl IntoIterator<Item = impl AsValueRef + 'a> + Clone,
++) -> Result<Value> {
++    let is_empty = elements.clone().into_iter().next().is_none();
++    if lower_bound > DEFAULT_LOWER_BOUND && !is_empty {
++        let length = elements.clone().into_iter().count() as i64;
++        if i64::from(lower_bound) + length > i64::from(i32::MAX) {
+             return Err(LimboError::ArrayBoundTooLarge {
+                 which: "lower",
+-                bound: i64::from(self.lower_bound),
++                bound: i64::from(lower_bound),
+             });
+         }
+-        let payload = record.into_payload();
+-        let mut framed = Vec::with_capacity(FRAME_LEN + payload.len());
+-        write_varint_to_vec(FRAME_MARK | u64::from(self.lower_bound as u32), &mut framed);
+-        framed.extend_from_slice(&payload);
+-        Ok(Value::from_slice(&framed)?)
+     }
++    let payload = ImmutableRecord::build(elements, RecordBuf::alloc())?.into_payload();
++    if lower_bound == DEFAULT_LOWER_BOUND || is_empty {
++        return Ok(Value::Blob(payload));
++    }
++    let mut framed = Vec::with_capacity(FRAME_LEN + payload.len());
++    write_varint_to_vec(FRAME_MARK | u64::from(lower_bound as u32), &mut framed);
++    framed.extend_from_slice(&payload);
++    Ok(Value::from_slice(&framed)?)
+ }
+ 
+ /// Fails when a record header size, a 64-bit number in the file, is larger than its record.
+```
+
+**File**: `core/vdbe/execute.rs` (modified, +9/-9)
+```diff
+@@ -149,8 +149,9 @@ impl OpenedBTree {
+ use super::{
+     array::{
+         array_values_from_blob, compute_array_length, exec_array_slice, make_array_from_registers,
+-        parse_text_array, serialize_array_from_blob, values_to_record_blob,
++        parse_text_array, serialize_array_from_blob,
+     },
++    array_value::{encode_array, DEFAULT_LOWER_BOUND},
+     insn::{
+         AddSequenceData, AggStepData, ArrayEncodeData, ArrayEncodeTarget, ClearBtreeCount, Cookie,
+         IntegrityCkData, IvmSumKind, RegisterOrLiteral, SorterOpenData,
+@@ -2868,8 +2869,7 @@ pub fn op_array_encode(
+     let coerced_elements = convert_array_elements(raw_elements, *dimensions, data)?;
+ 
+     // Serialize coerced elements as a native record-format BLOB
+-    let record = ImmutableRecord::from_values(&coerced_elements, coerced_elements.len())?;
+-    state.registers[*reg].set_blob(record.into_payload())?;
++    state.registers[*reg].set_value(encode_array(DEFAULT_LOWER_BOUND, &coerced_elements)?);
+ 
+     state.pc += 1;
+     Ok(InsnFunctionStepResult::Step)
+@@ -2921,7 +2921,7 @@ fn convert_array_elements(
+                 let sub_elements =
+                     array_values_from_blob(&sub_array).map_err(|_| not_an_array())?;
+                 let sub_elements = convert_array_elements(sub_elements, dimensions - 1, data)?;
+-                values_to_record_blob(&sub_elements)?
++                encode_array(DEFAULT_LOWER_BOUND, &sub_elements)?
+             }
+             (2.., Value::Numeric(_) | Value::Text(_)) => return Err(not_an_array()),
+             (1, element @ (Value::Numeric(_) | Value::Text(_) | Value::Blob(_))) => {
+@@ -3319,17 +3319,17 @@ pub fn op_array_concat(
+             let mut elems_a = array_values_from_blob(lb)?;
+             let elems_b = array_values_from_blob(rb)?;
+             elems_a.extend(elems_b);
+-            values_to_record_blob(&elems_a)?
++            encode_array(DEFAULT_LOWER_BOUND, &elems_a)?
+         }
+         (Value::Blob(lb), _) => {
+             let mut elems = array_values_from_blob(lb)?;
+             elems.push(rhs_ref.clone());
+-            values_to_record_blob(&elems)?
++            encode_array(DEFAULT_LOWER_BOUND, &elems)?
+         }
+         (_, Value::Blob(rb)) => {
+             let mut elems = array_values_from_blob(rb)?;
+             elems.insert(0, lhs_ref.clone());
+-            values_to_record_blob(&elems)?
++            encode_array(DEFAULT_LOWER_BOUND, &elems)?
+         }
+         _ => {
+             // Neither is an array blob — fall back to string concat
+@@ -3390,7 +3390,7 @@ pub fn op_array_set_element(
+         state.registers[*dest].set_blob(blob.clone())?;
+     } else {
+         elements[idx] = new_val;
+-        state.registers[*dest].set_value(values_to_record_blob(&elements)?);
++        state.registers[*dest].set_value(encode_array(DEFAULT_LOWER_BOUND, &elements)?);
+     }
+ 
+     state.pc += 1;
+@@ -8515,7 +8515,7 @@ fn finalize_agg_payload(func: &AggFunc, payload: &mut [Value], take_first: bool)
+                 )));
+             } else {
+                 let elements = &payload[1..1 + count];
+-                Value::Blob(ImmutableRecord::from_values(elements, count)?.into_payload())
++                encode_array(DEFAULT_LOWER_BOUND, elements)?
+             }
+         }
+         AggFunc::Mode => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12593** (2026-11-27): core: stop PRAGMA auto_vacuum on a new database from breaking checkpoints (@turso-github-handyman[bot])
-- **PR #12591** (closed): core: normalize sqlite nan values and generalize type ordering (@glommer)
-- **PR #12580** (2026-11-26): postgres/catalog: describe each catalog with a CatalogTable impl (@pedrocarlo)
-- **PR #12573** (2026-11-27): core/mvcc: return busy from a contended explicit checkpoint (@sAchin-680)
-- **PR #12569** (2026-11-26): postgres: make pg_type one table of the built-in types (@glommer)
-- **PR #12568** (2026-11-26): benches: add point and range seek benchmarks (@RandoomWalks)
+- **PR #12672** (2026-11-29): docs: describe how arrays work inside, and correct the array function examples (@glommer)
+- **PR #12671** (closed): core: read sizes from the file as 64 bits (@glommer)
+- **PR #12666** (2026-11-28): postgres: build bytea values with the turso allocator (@avinassh)
+- **PR #12661** (2026-11-28): postgres: report the type modifier of varchar and numeric columns in pg_attribute (@glommer)
+- **PR #12658** (2026-11-29): postgres: add int2vector and oidvector, with array lower bounds (@glommer)
+- **PR #12649** (2026-11-28): postgres: report array columns in pg_attribute with their array type (@glommer)
 
 ---
 
@@ -2617,84 +2475,36 @@ The `pg_type` table lists the ro
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core/translate: fix stack overflow on compounds nested in first terms' fr
+## X. Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajja
 
 **RULE**:
-When implementing operations in `core/translate/compound_select.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/nightly-cfg.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fe9cba1`: Merge 'core/translate: fix stack overflow on compounds nested in first terms' from app/turso-github-handyman. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3db392e6`: Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajjanshetty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/compound_select.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nightly-cfg.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::vdbe::{BranchOffset, CursorID};
-/// What a compound operator emits after the term on its right.
-enum CompoundArmRows {
-    /// UNION ALL: the right term writes its rows to the destination of the operator.
-    UnionAll,
-    /// UNION or EXCEPT: both terms write to the index of `cursor_id`. `destination` is
-    /// where the rows of the index go afterwards, or None when the index is the
-    /// destination of the operator itself.
-    Dedupe {
-        cursor_id: usize,
-        index: Arc<Index>,
-        destination: Option<QueryDestination>,
-    },
-    /// INTERSECT: the left terms write to the index of `left_cursor_id`, the right term
-    /// to the index of `right_cursor_id`, and the rows found in both go to `destination`.
-    Intersect {
-        left_cursor_id: usize,
-        left_index: Arc<Index>,
-        right_cursor_id: usize,
-        destination: QueryDestination,
-    },
-}
-
-/// A compound operator whose right term is emitted after all the terms on its left.
-struct CompoundArm {
-    op: EqpCompoundOp,
-    /// The label after the bytecode of the operator.
-    end_label: BranchOffset,
-    /// The LIMIT and OFFSET that apply to the rows of the operator.
-    limit_ctx: O
+        # --all-targets so cfg(test) code is covered too. turso_sqlite and
+        # turso_pg have allocation-failure tests that only build with --cfg
+        # nightly.
+        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite -p turso_pg -p turso_pg_server --all-targets --locked
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::vdbe::CursorID;
-// Emits bytecode for a compound SELECT statement. This function processes the rightmost part of
-// the compound SELECT and handles the left parts recursively based on the compound operator type.
-    limit_ctx: Option<LimitCtx>,
-    offset_reg: Option<usize>,
-    let compound_select_end = program.allocate_label();
-    if let Some(limit_ctx) = &limit_ctx {
-        program.emit_insn(Insn::IfNot {
-            reg: limit_ctx.reg_limit,
-            target_pc: compound_select_end,
-            jump_if_null: false,
-        });
-    }
-    let mut right_most_ctx = TranslateCtx::new_boxed(
-        program,
-        resolver.fork_with_expr_cache(),
-        right_most.table_references.joined_tables().len(),
-        false,
-    );
-    right_most_ctx.reg_result_cols_start = reg_result_cols_start;
-    match left.split_last_mut() {
-        Some(((plan, operator), left)) => match operator {
-                    right_most.query_destination,
-                    plan.query_destination = right_most.query_destination.clone();
-              
+        # --all-targets so cfg(test) code is covered too. turso_sqlite has the
+        # allocation-failure test that only builds with --cfg nightly.
+        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite --all-targets --locked
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fe9cba1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3db392e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

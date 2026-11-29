@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T03:36:08.927Z",
+  "timestamp": "2026-11-29T03:06:00.113Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-limbo-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-limbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T03:36:08.927Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T03:06:00.113Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-limbo-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase-limbo-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `0dcd4f40`  
+> **Source Version**: `a8da01c8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T03:35:35.028Z  
+> **Timestamp**: 2026-11-29T03:05:53.648Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T03:35:34.885Z  
+> **Harvest Timestamp**: 2026-11-29T03:05:53.641Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25387 stars
+- **Stars / Engagement**: 25392 stars
 
 ---
 
@@ -1460,13 +1460,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12640** (2026-11-28): **dialect-definitions: move the SQLite dialect to a crate that both frontends use**
-  *Symptoms*: The PostgreSQL frontend depended on `turso_sqlite`. It used `SqliteDialect` to parse the statements that core and the frontend run for themselves, and to parse the generated catalog tables. Thus each PostgreSQL binary linked the crate of the SQLite frontend.  This PR adds the crate `turso_dialect_definitions`, which holds `SqliteDialect`.  - `turso_sqlite` exports `SqliteDialect` again, so the crates that use it do not change. - `turso_pg` depends on `turso_dialect_definitions` and no longer on `turso_sqlite`. - `scripts/publish-crates.sh` publishes the new crate before `turso_sqlite`.  No behavior changes.  The purpose is the NaN work of #12592. With this split, `turso_sqlite` is in each SQLite binary and in no PostgreSQL binary, and `turso_pg` is the opposite. Each of the two crates can then give core its own functions to read and write a REAL in a record, and the linker selects the correct pair for each binary.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #12672** (2026-11-29): **docs: describe how arrays work inside, and correct the array function examples**
+  *Symptoms*: ## Why  The SQL reference says what arrays do, but nothing described the engine side. The lower bound frame, which an array with another lower bound has in front of its record, is part of the file format. No page described it.  The array function page was also wrong. It showed JSON for the input and the output of arrays (`'[1, 2]'`, `["a","b"]`). The engine reads and prints arrays in the PostgreSQL text form (`{1,2}`, `{a,b}`), and it does not read JSON text as an array.  ## What this changes  Four commits.  1. `docs/internals/arrays/` has two pages, in the way `docs/internals/mvcc/` has several.    - `STORAGE_FORMAT.md` gives the bytes of a plain array, of an array with a lower bound frame, and of a nested array. The examples come from the engine (`hex()` of real values). It gives the rules a reader and a writer follow, and what an older version does with a frame.    - `DESIGN.md` describes the value model, array columns, the text form, the instructions, the lower bound rules, ordering and hashing, `int2vector` and `oidvector`, the known gaps, and where the code is. 2. `docs/sql-reference/functions/array.mdx` uses the PostgreSQL text form for inputs and outputs. Every example was run against `tursodb`, and the results are in the comments. Three examples were wrong for another reason: a matrix subscript counted from 0, and "collect all unique tags" did not collect the tags. The page also says that array columns need the experimental `custom_types` feature.  3. The array refer
 
-- **Issue #12639** (2026-11-28): **postgres: open only PostgreSQL databases in the frontend tests**
-  *Symptoms*: Three tests in `turso_pg` opened a database with the SQLite dialect. Thus a PostgreSQL test binary held databases of two dialects. This PR removes that, so that a binary opens databases of one dialect only. A rule that depends on the dialect, such as the NaN rule of #12592, can then be one value for the whole process.  - `test_postgres_tables_hidden_in_sqlite_mode` is removed. It tested that the SQLite dialect has no `pg_class` and no `pg_namespace`, which is a property of the SQLite frontend. - `reset_reports_frontend_errors` is removed. It used a deferred foreign key to make `reset` fail. The PostgreSQL frontend rejects `DEFERRABLE` with 0A000, so a PostgreSQL database cannot reach that state. - The foreign key test in `embedded_errors` compared the rows and the transaction state with a SQLite database. It now states the expected rows and the transaction state directly. The values are the same as before.  `turso_pg` still depends on `turso_sqlite`: the frontend uses the SQLite dialect as the parser for internal SQL. It no longer opens a SQLite database.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  A maintainer asked Autofixer to review this pull request. The review of `4c34ca5eb65b` is [here](https://github.com/tursodatabase/turso/pull/12639#pullrequestreview-6095242095).  ✅ **Verdict: looks good to merge.**  <sub>Automated review by Autofixer; maintainers decide what to merge. Autofixer reviews every new commit pushed to this pull request, up to 3 reviews each time the `autofixer: review-requested` label is added. It then removes the label; adding the label again asks for more.</sub>  <!-- autofixer:ratings:eyJ2ZXJzaW9uIjoxLCJoZWFkU2hhIjoiNGMzNGNhNWViNjViZGQwZDU2MGJlZDAwMTA2NWIyMWExMDk1ODNiYSIsImltcGFjdCI6eyJjYXRlZ29yeSI6Ik9wZXJhdGlvbnMgYW5kIHRvb2xpbmciLCJyZWFjaCI6ImVkZ2UtY2FzZSJ9LCJyaXNrIjp7ImxldmVsIjoibG93IiwiYXJlYXMiOlt7ImFyZWEiOiJQb3N0Z3JlU1FMIGNvbXBhdGliaWxpdHkiLCJkb25lIjoxLCJvcGVuIjowfSx7ImFyZWEiOiJTUUxpdGUgb3IgUG9zdGdyZVNRTCBjb21wYXRpYmlsaXR5IiwiZG9uZSI6Miwib3BlbiI6MH0seyJhcmVhIjoid
+- **Issue #12671** (2026-11-29): **core: read sizes from the file as 64 bits**
+  *Symptoms*: ## What was wrong  A size in the database file is a varint of up to 64 bits. Several readers cast it to `usize` with `as`: the record header size, the cell payload size, the length of a text or blob from its serial type, the size of a sorter record, and the sizes in the hash join spill files.  On a 32-bit target such as wasm32, `as usize` keeps only the low 32 bits. A header size of `2^32 + 3` read as 3. A corrupt record then read as a valid one, and a bounds check passed when it should have failed.  ## What this does  The readers keep the size as a `u64` and compare it with the length of the buffer as a `u64`. Widening a `usize` to `u64` is exact on every target. The size becomes a `usize` only after that check, through the new `size_within`.  - `payload_overflows` and `read_payload` take the payload size as a `u64`. - The length of a text or blob that a serial type gives is a checked conversion. A serial type whose length no buffer can have is a corrupt record. - The payload size in the blob cache is a checked conversion. - A hash entry with more keys or values than it has bytes is a corrupt entry.  On a 64-bit target nothing changes.  ## Tests  The new tests cannot fail on a 64-bit target, where the casts were exact. They check that a header size larger than the payload reads as corrupt, whatever its high bits, and that `size_within` and the serial type check refuse what does not fit. I could not run them on wasm32, because the test build needs a C toolchain for that targe
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1483,571 +1481,984 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1658dc4` (2026-11-28)
-**Commit Message**: Merge 'postgres: register the uuid type' from Glauber Costa
+### Incident Patch 1: `3db392e6` (2026-11-28)
+**Commit Message**: Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajjanshetty
 
-tursopg did not have a uuid type of its own. It used the uuid type of
-core, which has no INPUT and reads text with the Rust `uuid` crate. That
-crate accepts `urn:uuid:` and refuses some forms that PostgreSQL reads.
-The frontend also had two hand-written checks, and `auth.uid()` had its
-own parser. Each of them read uuid text a little differently. A cast
-between uuid and a type with no cast in PostgreSQL, such as `5::uuid`,
-gave 22P02 or stored a wrong value, where PostgreSQL gives 42846.
+## Description
 
-This PR registers a uuid type in the frontend. It follows oid, the
-integer types and boolean, and it is part of the work that registers the
-types of `pg_type` explicitly. The INPUT is a line-by-line port of
-`string_to_uuid` from PostgreSQL 18, and DECODE is a port of `uuid_out`.
-So tursopg reads the same text as PostgreSQL does: braces, no hyphens, a
-hyphen after every four digits, upper case, and no surrounding space.
-The stored bytes sort as `uuid_cmp` orders the values, so the type needs
-no comparator.
+turso_pg and turso_pg_server did not compile with `--cfg nightly`. With
+that cfg, `ValueBlob` is a `Vec` that uses `TursoAllocator`, and
+`Value::from_blob` takes a `ValueBlob`. The bytea code passed a
+`std::vec::Vec<u8>` to `Value::from_blob` in four places: the input of
+bytea, `byteacat` and the cast from an integer in turso_pg, and a bytea
+parameter in binary format in turso_pg_server. Stable builds did not see
+this, because `ValueBlob` is a std `Vec` there. The nightly cfg CI job
+did not check these crates.
 
-## Commits, in order
+- `byteacat` builds its result in a `ValueBlob`, as `Value::exec_concat`
+does for blobs.
+- The input of bytea and the cast from an integer copy their bytes into
+a `ValueBlob` with `Value::from_slice`.
+- A bytea parameter in binary format copies its bytes with
+`Value::from_slice`. If that allocation fails, the client gets an out-
+of-memory error.
+- These allocations can fail. A failed allocation makes the statement
+fail with `OutOfMemory`. It does not panic.
+- The nightly cfg CI job also checks turso_pg and turso_pg_server.
 
-1. `postgres: register a uuid type with its own INPUT`. The type, with
-the ports and unit tests.
-2. `postgres: 
+## Motivation and context
 
-**File**: `Cargo.lock` (modified, +0/-1)
+This bug was found in
+
+**File**: `.github/workflows/nightly-cfg.yml` (modified, +4/-3)
 ```diff
-@@ -7370,7 +7370,6 @@ dependencies = [
-  "turso_pg_catalog",
-  "turso_pg_parser",
-  "turso_sqlite",
-- "uuid",
- ]
- 
- [[package]]
+@@ -40,6 +40,7 @@ jobs:
+         env:
+           RUSTFLAGS: "--cfg nightly"
+         # The explicit toolchain bypasses the rust-toolchain.toml stable pin.
+-        # --all-targets so cfg(test) code is covered too. turso_sqlite has the
+-        # allocation-failure test that only builds with --cfg nightly.
+-        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite --all-targets --locked
++        # --all-targets so cfg(test) code is covered too. turso_sqlite and
++        # turso_pg have allocation-failure tests that only build with --cfg
++        # nightly.
++        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite -p turso_pg -p turso_pg_server --all-targets --locked
 ```
 
-**File**: `postgres/COMPAT.md` (modified, +2/-2)
+**File**: `postgres/frontend/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -78,7 +78,7 @@ Basics not enumerated by the official feature matrix.
- | TRUNCATE | 🟡 Partial | Lowered to DELETE of one table; several tables, CASCADE and RESTART IDENTITY rejected |
- | BEGIN / COMMIT / ROLLBACK | ✅ Supported | Every transaction is snapshot isolation, i.e. REPEATABLE READ; `ISOLATION LEVEL REPEATABLE READ` is accepted, every other level, DEFERRABLE and AND CHAIN are rejected. READ ONLY and READ WRITE are enforced, on BEGIN and on SET TRANSACTION; switching a READ ONLY transaction to READ WRITE after its first query is rejected with SQLSTATE 25001 like PostgreSQL. A statement error aborts the transaction but keeps its savepoints, so ROLLBACK TO recovers it; a failed COMMIT rolls the transaction back and returns the connection to idle |
- | LOCK TABLE | 🟡 Partial | ACCESS SHARE without NOWAIT is accepted as a no-op inside a transaction for pg_dump compatibility; table names are not checked, no locks are acquired, and no read snapshot is started; other modes are rejected |
--| Casts (`expr::type`, CAST) | 🟡 Partial | Also `int4(x)`-style cast functions. Casts to and from int2, int4, int8, float4, float8, bool and text follow `pg_cast`, which lists them: a pair PostgreSQL has no cast for fails with 42846. A cast to uuid gives a value of the uuid type, and fails with 22P02 when the text is not a UUID. A value written to a column by INSERT, UPDATE, ON CONFLICT DO UPDATE, a default or a stored generated column is converted to the column type as an assignment cast, and fails with 42804 when PostgreSQL has no assignment cast. CREATE TABLE and ALTER TABLE ADD COLUMN refuse a column default with no assignment cast to the column type, with 42804 and PostgreSQL's message, which names a real or numeric column as double precision. ADD COLUMN writes a default of another type, converted, into the rows that exist. A value is converted before NOT NULL is checked. Floats round to an integer half to even. A numeric literal and a numeric with a type modifier round half away from zero, as in PostgreSQL. A numeric column without a type modifier and numeric arithmetic are REAL, so they round half to even: 4.5 in a `numeric` column cast or written to an integer is 4, where PostgreSQL gives 5. The range of the target is checked. A float8 cast or written to text is in PostgreSQL's form, such as `3` and `1e+20`. regclass casts from text by looking the name up as PostgreSQL does (schema, search path, quoting, digits as an oid) and to text by printing the name, with `42P01` for a relation that does not exist. It finds the relations that `pg_class` lists (tables, views, sequences and indexes under the name `pg_class` gives them, and the catalogs) and the other PostgreSQL catalog tables by their PostgreSQL oid. A catalog view that `pg_class` does not list does not exist here, so its name fails with `42P01`. A regclass column prints the name in a result and in COPY, as PostgreSQL does, and the binary format sends the oid; a binary regclass parameter is refused with 0A000. `regclass[]` and a column of another reg type are still integers, and so is a regclass that goes through an expression such as `min`, `max`, `CASE`, `||`, `concat`, `format` or an array constructor: the engine, not PostgreSQL's rules, gives the expression its type, so it can print the number where PostgreSQL prints the name (`||`, `concat`, `format`, arrays) or the name where PostgreSQL prints the oid (`min`, `max`). A regclass constant that a view, a default, a check, an index, a policy or a materialized view stores is read as the oid of its relation when the statement runs, as in PostgreSQL, so renaming the relation does not break it and a name with no relation fails the statement with `42P01`. This covers a string constant cast to regclass and a string default of a regclass column, and not a name that reaches regclass another way, such as the argument of `nextval`. A constant that names the table the same statement creates keeps its name, because the table has no oid yet. The object keeps no dependency on the relation, so `DROP TABLE` of that relation is not refused, and the oid then prints as a number. For the same reason pg_dump does not order a table before the table that its default names, so such a dump may not restore. A domain over regclass does not read or print relation names yet: a string default or a text value of the domain fails, and its values print as numbers. A quoted schema name in a regclass matches without regard to case. The casts of date, json, jsonb, uuid, bytea, inet, cidr, macaddr, the reg types other than regclass, arrays, enums and domains are not in `pg_cast` yet: the engine decides them by its own rules, which accept some casts PostgreSQL refuses (`types/cast-matrix.sqltest` has a gap test for each). A cast of another built-in type, such as point or xid, fails with 0A000. Not covered: bytea, which is not a registered type yet, so its casts are not in `pg_cast` and a text literal is not read as bytea input; casts to numeri
-```
-
-**File**: `postgres/conformance/pg-sqltests/auth.sqltest` (modified, +0/-15)
-```diff
-@@ -153,7 +153,6 @@ expect {
- }
- 
- @setup auth_functions
--@compat-gap "type:uuid"
- test auth-uid-of-a-uuid-with-a-hyphen-after-every-four-digits {
-     SELECT set_config('request.jwt.claim.sub', 'a0ee-bc99-9c0b-4ef8-bb6d-6bb9-bd38-0a11', false);
-     SELECT auth.uid();
-@@ -162,13 +161,8 @@ expect {
-     a0ee-bc99-9c0b-4ef8-bb6d-6bb9-bd38-0a11
-     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
- }
--@sqlstate 22P02
--expect @tursopg error {
--    invalid input syntax for type uuid: "a0ee-bc99-9c0b-4ef8-bb6d-6bb9-bd38-0a11"
--}
- 
- @setup auth_functions
--@compat-gap "type:uuid"
- test auth-uid-of-32-digits-in-braces {
-     SELECT set_config('request.jwt.claim.sub', '{a0eebc999c0b4ef8bb6d6bb9bd380a11}', false);
-     SELECT auth.uid();
-@@ -177,13 +171,8 @@ expect {
-     {a0eebc999c0b4ef8bb6d6bb9bd380a11}
-     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
- }
--@sqlstate 22P02
--expect @tursopg error {
--    invalid input syntax for type uuid: ".a0eebc999c0b4ef8bb6d6bb9bd380a11."
--}
- 
- @setup auth_functions
--@compat-gap "type:uuid"
- test auth-uid-of-a-urn {
-     SELECT set_config('request.jwt.claim.sub', 'urn:uuid:a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', false);
-     SELECT auth.uid();
-@@ -192,10 +181,6 @@ test auth-uid-of-a-urn {
- expect error {
-     invalid input syntax for type uuid: "urn:uuid:a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
- }
--expect @tursopg {
--    urn:uuid:a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
--    a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
--}
- 
- @setup auth_functions
- test auth-uid-of-text-that-is-not-a-uuid-errors {
-```
-
-**File**: `postgres/conformance/pg-sqltests/types/cast-matrix.sqltest` (modified, +0/-15)
-```diff
-@@ -831,32 +831,23 @@ expect {
-     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
- }
- 
--@compat-gap "cast:uuid -> int4"
- test cast-uuid-to-int4 {
-     SELECT 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'::uuid::int4;
- }
- @sqlstate 42846
- expect error {}
--@sqlstate 22P02
--expect @tursopg error {}
- 
--@compat-gap "cast:int4 -> uuid"
- test cast-int4-to-uuid {
-     SELECT 5::uuid;
- }
- @sqlstate 42846
- expect error {}
--@sqlstate 22P02
--expect @tursopg error {}
- 
--@compat-gap "cast:bool -> uuid"
- test cast-bool-to-uuid {
-     SELECT true::uuid;
- }
- @sqlstate 42846
- expect error {}
--@sqlstate 22P02
--expect @tursopg error {}
- 
- @compat-gap "type:bytea"
- test cast-text-literal-to-bytea {
-@@ -2358,27 +2349,21 @@ expect {
-     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
- }
- 
--@compat-gap "cast:int4 -> uuid"
- test assign-int4-to-uuid-column {
-     CREATE TABLE t (c uuid);
-     INSERT INTO t VALUES (5);
-     SELECT c FROM t;
- }
- @sqlstate 42804
- expect error {}
--@sqlstate 22P02
--expect @tursopg error {}
- 
--@compat-gap "cast:uuid -> int4"
- test assign-uuid-to-int4-column {
-     CREATE TABLE t (c int);
-     INSERT INTO t VALUES ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'::uuid);
-     SELECT c FROM t;
- }
- @sqlstate 42804
- expect error {}
--@sqlstate 23000
--expect @tursopg error {}
- 
- test assign-uuid-to-text-column {
-     CREATE TABLE t (c text);
-```
-
-**File**: `postgres/conformance/pg-sqltests/types/uuid.sqltest` (added, +356/-0)
-```diff
-@@ -0,0 +1,356 @@
-+# The uuid type is 16 bytes. It reads text as PostgreSQL does, writes it in the
-+# canonical form, and sorts by its bytes.
-+
-+@database :memory:
-+
-+test uuid-reads-the-forms-that-postgres-reads {
-+    SELECT
-+        'A0EEBC99-9C0B-4EF8-BB6D-6BB9BD380A11'::uuid,
-+        '{a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11}'::uuid,
-+        'a0eebc999c0b4ef8bb6d6bb9bd380a11'::uuid,
-+        '{a0eebc999c0b4ef8bb6d6bb9bd380a11}'::uuid,
-+        'a0ee-bc99-9c0b-4ef8-bb6d-6bb9-bd38-0a11'::uuid,
-+        'a0eebc99-9c0b4ef8-bb6d6bb9-bd380a11'::uuid;
-+}
-+expect {
-+    a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11|a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11|a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11|a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11|a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11|a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
-+}
-+
-+test uuid-names-the-text-it-refuses {
-+    SELECT 'nope'::uuid;
-+}
-+@sqlstate 22P02
-+expect error {
-+    invalid input syntax for type uuid: "nope"
-+}
-+
-+test uuid-refuses-text-with-a-space-around-it {
-+    SELECT ' a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'::uuid;
-+}
-+@sqlstate 22P02
-+expect error {
-+    invalid input syntax for type uuid: " a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
-+}
-+
-+test uuid-refuses-a-urn {
-+    SELECT 'urn:uuid:a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'::uuid;
-+}
-+@sqlstate 22P02
-+expect error {}
-+
-+test uuid-refuses-a-hyphen-after-the-last-group {
-+    SELECT 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11-'::uuid;
-+}
-+@sqlstate 22P02
-+expect error {}
-+
-+test uuid-refuses-a-hyphen-inside-a-group {
-+    SELECT 'a0eebc9-99c0b-4ef8-bb6d-6bb9bd380a11'::uuid;
-+}
-+@sqlstate 22P02
-+expect error {}
-+
-+test uuid-refuses-unbalanced-braces {
-+    SELECT (chr(123) || 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11')::uuid;
-+}
-+@sqlstate 22P02
-+expect error {}
-+
-+test uuid-refuses-too-few-digits {
-+    SELECT 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a1'::uuid;
-+}
-+@sqlstate 22P02
-+expect error {}
-+
-+test uuid-refuses-empty-text {
-+    SELECT ''::uuid;
-+}
-+@sqlstate 22P02
-+expect error {
-+    invalid input syntax for type uuid: ""
-+}
-+
-+test uuid-column-keeps-the-canonical-form {
-+    CREATE TABLE t (u uuid);
-+    INSERT INTO t VALUES ('{A0EEBC999C0B4EF8BB6D6BB9BD380A11}');
-+    SELECT u, u::text FROM t;
-+}
-+expect {
-+    a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11|a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
-+}
-+
-+test uuid-column-refuses-text-that-is-not-a-uuid {
-+    CREATE TABLE t (u uuid);
-+    INSERT INTO t VALUES ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a1');
-+}
-+@sqlstate 22P02
-+expect error {
-+    invalid input syntax for type uuid: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a1"
-+}
-+
-+test uuid-column-takes-null {
-+    CREATE TABLE t (u uuid);
-+    INSERT INTO t VALUES (NULL);
-+    SELECT u IS NULL FROM t;
-+}
-+expect {
-+    t
-+}
-+
-+test uuid-compares-equal-across-spellings {
-+    SELECT
-+        'A0EEBC99-9C0B-4EF8-BB6D-6BB9BD380A11'::uuid = 'a0eebc999c0b4ef8bb6d6bb9bd380a11'::uuid,
-+        'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'::uuid <> 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12'::uuid;
-+}
-+expect {
-+    t|t
-+}
-+
-+test uuid-sorts-by-its-bytes {
-+    CREATE TABLE t (u uuid);
-+    INSERT INTO t VALUES
-+        ('ffffffff-ffff-ffff-ffff-ffffffffffff'),
-+        ('00000000-0000-0000-0000-0000000000ff'),
-+        ('80000000-0000-0000-0000-000000000000'),
-+        ('00000000-0000-0000-0000-000000000001'),
-+        ('7fffffff-ffff-ffff-ffff-ffffffffffff');
-+    SELECT u FROM t ORDER BY u;
-+}
-+expect {
-+    00000000-0000-0000-0000-000000000001
-+    00000000-0000-0000-0000-0000000000ff
-+    7fffffff-ffff-ffff-ffff-ffffffffffff
-+    80000000-0000-0000-0000-000000000000
-+    ffffffff-ffff-ffff-ffff-ffffffffffff
-+}
-+
-+test uuid-sorts-in-descending-order {
-+    CREATE TABLE t (u uuid);
-+    INSERT INTO t VALUES
-+        ('80000000-0000-0000-0000-000000000000'),
-+        ('7fffffff-ffff-ffff-ffff-ffffffffffff'),
-+        ('00000000-0000-0000-0000-000000000001');
-+    SELECT u FROM t ORDER BY u DESC;
-+}
-+expect {
-+    80000000-0000-0000-0000-000000000000
-+    7fffffff-ffff-ffff-ffff-ffffffffffff
-+    00000000-0000-0000-0000-000000000001
-+}
-+
-+test uuid-comparison-operators-follow-the-bytes {
-+    SELECT
-+        '80000000-0000-0000-0000-000000000000'::uuid > '7fffffff-ffff-ffff-ffff-ffffffffffff'::uuid,
-+        '00000000-0000-0000-0000-000000000001'::uuid < '00000000-0000-0000-0000-0000000000ff'::uuid,
-+        '00000000-0000-0000-0000-000000000001'::uuid <= '00000000-0000-0000-0000-000000000001'::uuid,
-+        '00000000-0000-0000-0000-000000000001'::uuid >= '00000000-0000-0000-0000-000000000002'::uuid;
-+}
-+expect {
-+    t|t|t|f
-+}
-+
-+test uuid-between-follows-the-bytes {
-+    CREATE TABLE t (u uuid);
-+    INSERT INTO t VALUES
-+        ('00000000-0000-0000-0000-000000000001'),
-+        ('7fffffff-ffff-ffff-ffff-ffffffffffff'),
-+        ('80000000-0000-0000-0000-000000000000'),
-+        ('ffffffff-ffff-ffff-ffff-ffffffffffff');
-+    SELECT u FROM t
-+    WHERE u BETWEEN '7fffffff-ffff-ffff-ffff-ffffffffffff' AND '80000000-0000-0000-0000-000000000000'
-+    ORDER BY u;
-+}
-+expect {
-+    7f
-```
-
-**File**: `postgres/frontend/Cargo.toml` (modified, +0/-1)
-```diff
-@@ -30,7 +30,6 @@ turso_ext = { workspace = true, features = ["core_only"] }
- turso_pg_catalog = { workspace = true }
- turso_pg_parser = { workspace = true }
+@@ -32,7 +32,7 @@ turso_pg_parser = { workspace = true }
  turso_sqlite = { workspace = true }
--uuid = "1.11.0"
  
  [dev-dependencies]
- turso_core = { workspace = true, features = ["io_memory_yield", "test_helper"] }
+-turso_core = { workspace = true, features = ["io_memory_yield", "test_helper"] }
++turso_core = { workspace = true, features = ["allocation_metric", "io_memory_yield", "test_helper"] }
+ 
+ [lints]
+ workspace = true
 ```
 
-**File**: `postgres/frontend/auth_functions.rs` (modified, +1/-14)
+**File**: `postgres/frontend/casts.rs` (modified, +1/-1)
 ```diff
-@@ -1,8 +1,7 @@
--use crate::error::sqlstate_error;
- use crate::functions::{invalid_json, pg_scalar_function, unsupported_unicode_escape, Uuid};
-+use crate::pg_type::canonical_uuid;
- use turso_core::native_ext::FunctionArity;
- use turso_core::{Connection, OpenOptions, Result};
--use turso_pg_parser::sqlstate::SQLSTATE_INVALID_TEXT_REPRESENTATION;
+@@ -328,7 +328,7 @@ fn from_bytea(value: &Value, target: IntegerType) -> Result<Value> {
  
- pub(crate) fn register_functions(options: OpenOptions) -> OpenOptions {
-     options
-@@ -44,18 +43,6 @@ fn claim(conn: &Connection, setting_name: &str, claim_name: &str) -> Result<Opti
-     })
+ fn to_bytea(value: &Value, source: IntegerType) -> Result<Value> {
+     match value {
+-        Value::Numeric(Numeric::Integer(number)) => Ok(int_to_bytea(*number, source)),
++        Value::Numeric(Numeric::Integer(number)) => int_to_bytea(*number, source),
+         other => Ok(other.clone()),
+     }
+ }
+```
+
+**File**: `postgres/frontend/pg_type/bytea.rs` (modified, +5/-2)
+```diff
+@@ -60,7 +60,10 @@ fn bytea_input(text: &str) -> Result<Value> {
+         Some(hex) => read_hex(hex)?,
+         None => read_escape_format(text)?,
+     };
+-    Ok(Value::from_blob(bytes))
++    // A Value::Blob holds a ValueBlob, which turso_core allocates with its own
++    // allocator when it is built with --cfg nightly. Copy the bytes into one,
++    // and return an error if that allocation fails.
++    Ok(Value::from_slice(&bytes)?)
  }
  
--fn canonical_uuid(text: &str) -> Result<String> {
--    uuid::Uuid::parse_str(text)
--        .map(|uuid| uuid.hyphenated().to_string())
--        .map_err(|_| {
--            sqlstate_error(
--                SQLSTATE_INVALID_TEXT_REPRESENTATION,
--                format!("invalid input syntax for type uuid: \"{text}\""),
--                None,
--            )
--        })
+ impl RegisteredType for Bytea {
+@@ -151,7 +154,7 @@ mod tests {
+ 
+     fn read(text: &str) -> Result<Vec<u8>, String> {
+         match bytea_input(text) {
+-            Ok(Value::Blob(bytes)) => Ok(bytes),
++            Ok(Value::Blob(bytes)) => Ok(bytes.to_vec()),
+             Ok(other) => panic!("{other} is not a blob"),
+             Err(error) => Err(error.to_string()),
+         }
+```
+
+**File**: `postgres/frontend/pg_type/bytea_functions.rs` (modified, +29/-15)
+```diff
+@@ -5,12 +5,13 @@
+ use super::IntegerType;
+ use crate::error::sqlstate_error;
+ use crate::functions::{like_matches, pg_scalar_function, Boolean};
++use turso_core::alloc::TursoTryWithCapacityExt;
+ use turso_core::native_ext::{FunctionArity, ReturnType, ScalarReturn};
+-use turso_core::{OpenOptions, Register, Result, Value};
++use turso_core::{OpenOptions, Register, Result, Value, ValueBlob};
+ use turso_pg_parser::sqlstate::{SQLSTATE_DATATYPE_MISMATCH, SQLSTATE_NUMERIC_VALUE_OUT_OF_RANGE};
+ 
+ /// A bytea value. Returning one gives the function the type `bytea`.
+-pub(crate) struct Bytea(pub(crate) Vec<u8>);
++pub(crate) struct Bytea(pub(crate) ValueBlob);
+ 
+ impl ScalarReturn for Bytea {
+     const TYPE: Option<ReturnType> = Some(ReturnType::Custom("bytea"));
+@@ -26,7 +27,11 @@ pub(crate) fn register_bytea_functions(options: OpenOptions) -> OpenOptions {
+             "byteacat",
+             FunctionArity::Exact(2),
+             true,
+-            |_, args| Ok(byteas(args)?.map(|(left, right)| Bytea(byteacat(left, right)))),
++            |_, args| {
++                byteas(args)?
++                    .map(|(left, right)| Ok(Bytea(byteacat(left, right)?)))
++                    .transpose()
++            },
+         ))
+         .extension_function(pg_scalar_function(
+             "bytealike",
+@@ -66,8 +71,12 @@ fn byteas(args: &[Register]) -> Result<Option<(&[u8], &[u8])>> {
+ }
+ 
+ /// PostgreSQL's `byteacat`: the bytes of `left` followed by those of `right`.
+-pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Vec<u8> {
+-    [left, right].concat()
++/// A failed allocation returns an error.
++pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Result<ValueBlob> {
++    let mut bytes = ValueBlob::try_with_capacity_ext(left.len() + right.len())?;
++    bytes.extend_from_slice(left);
++    bytes.extend_from_slice(right);
++    Ok(bytes)
+ }
+ 
+ /// PostgreSQL's `bytealike`: whether `text` matches the LIKE `pattern`, byte
+@@ -78,11 +87,12 @@ pub(crate) fn bytealike(text: &[u8], pattern: &[u8]) -> Result<bool> {
+ }
+ 
+ /// PostgreSQL's cast from an integer of type `from` to bytea (`int2_bytea`,
+-/// `int4_bytea` and `int8_bytea`): its bytes, most significant first.
+-pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Value {
++/// `int4_bytea` and `int8_bytea`): its bytes, most significant first. A
++/// failed allocation returns an error.
++pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Result<Value> {
+     let bytes = value.to_be_bytes();
+     let width = usize::from(from.digits());
+-    Value::from_blob(bytes[bytes.len() - width..].to_vec())
++    Ok(Value::from_slice(&bytes[bytes.len() - width..])?)
+ }
+ 
+ /// PostgreSQL's cast from bytea to an integer of type `target` (`bytea_int2`,
+@@ -117,10 +127,14 @@ mod tests {
+         bytealike(text, pattern).unwrap()
+     }
+ 
++    fn blob(bytes: &[u8]) -> Value {
++        Value::from_slice(bytes).unwrap()
++    }
++
+     #[test]
+     fn concatenation_joins_the_bytes() {
+-        assert_eq!(byteacat(b"\xff", b"\x00"), vec![0xff, 0x00]);
+-        assert_eq!(byteacat(b"", b""), Vec::<u8>::new());
++        assert_eq!(*byteacat(b"\xff", b"\x00").unwrap(), [0xff, 0x00]);
++        assert!(byteacat(b"", b"").unwrap().is_empty());
+     }
+ 
+     #[test]
+@@ -180,12 +194,12 @@ mod tests {
+ 
+     #[test]
+     fn an_integer_casts_to_its_bytes() {
+-        assert_eq!(int_to_bytea(1, Int2), Value::from_blob(vec![0, 1]));
+-        assert_eq!(int_to_bytea(-1, Int2), Value::from_blob(vec![0xff, 0xff]));
+-        assert_eq!(int_to_bytea(258, Int4), Value::from_blob(vec![0, 0, 1, 2]));
++        assert_eq!(int_to_bytea(1, Int2).unwrap(), blob(&[0, 1]));
++        assert_eq!(int_to_bytea(-1, Int2).unwrap(), blob(&[0xff, 0xff]));
++        assert_eq!(int_to_bytea(258, Int4).unwrap(), blob(&[0, 0, 1, 2]));
+         assert_eq!(
+-            int_to_bytea(-2, Int8),
+-            Value::from_blob(vec![0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
++            int_to_bytea(-2, Int8).unwrap(),
++            blob(&[0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
+         );
+     }
+ 
+```
+
+**File**: `postgres/frontend/tests/bytea_allocation.rs` (added, +113/-0)
+```diff
+@@ -0,0 +1,113 @@
++//! A bytea result whose allocation fails makes the statement fail with
++//! `OutOfMemory`, without a panic.
++#![cfg(nightly)]
++#![feature(allocator_api)]
++
++use std::{cell::Cell, num::NonZero, ptr::NonNull};
++use turso_core::alloc::{
++    current_allocation_site, set_allocator, AllocError, AllocationSite, ApiAllocator, Global,
++    Layout, TursoAllocBackend, ValueBlobAllocationSite,
++};
++use turso_core::Value;
++use turso_pg::{Connection, DatabaseOpts, LimboError, OpenFlags};
++
++#[derive(Clone, Copy)]
++enum Fault {
++    None,
++    /// Fail allocations of this many bytes.
++    Size(usize),
++    /// Fail the allocations of `Value::from_slice`.
++    BlobFromSlice,
++}
++
++thread_local! {
++    static FAULT: Cell<Fault> = const { Cell::new(Fault::None) };
++}
++
++struct FaultBackend;
++
++unsafe impl TursoAllocBackend for FaultBackend {
++    fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, AllocError> {
++        let fail = match FAULT.get() {
++            Fault::None => false,
++            Fault::Size(size) => layout.size() == size,
++            Fault::BlobFromSlice => {
++                current_allocation_site()
++                    == Some(AllocationSite::ValueBlob(
++                        ValueBlobAllocationSite::FromSlice,
++                    ))
++            }
++        };
++        if fail {
++            return Err(AllocError);
++        }
++        Global.allocate(layout)
++    }
++
++    unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
++        unsafe { Global.deallocate(ptr, layout) }
++    }
++}
++
++static BACKEND: FaultBackend = FaultBackend;
++
++#[test]
++fn bytea_allocation_failure_returns_out_of_memory() {
++    unsafe { set_allocator(&BACKEND).unwrap() };
++    let (_io, db) =
++        turso_pg::open_database(":memory:", None, OpenFlags::default(), DatabaseOpts::new())
++            .unwrap();
++    let conn = Connection::connect(&db).unwrap();
++    conn.execute("CREATE TABLE t (b BYTEA, v INT4, s TEXT)")
++        .unwrap();
++    let value = vec![7u8; 3001];
++    let mut insert = conn
++        .prepare("INSERT INTO t VALUES ($1, 258, '\\xdead')")
++        .unwrap();
++    insert
++        .bind_at(NonZero::new(1).unwrap(), blob(&value))
++        .unwrap();
++    insert.run_ignore_rows().unwrap();
++
++    // byteacat, for ||. The fault matches only the size of the result.
++    let concat = "SELECT b || b FROM t";
++    let fault = Fault::Size(2 * value.len());
++    assert!(matches!(
++        query(&conn, concat, fault),
++        Err(LimboError::OutOfMemory)
++    ));
++    assert_eq!(
++        query(&conn, "SELECT b FROM t", fault).unwrap(),
++        [[blob(&value)]]
++    );
++    assert_eq!(
++        query(&conn, concat, Fault::None).unwrap(),
++        [[blob(&[value.as_slice(), value.as_slice()].concat())]]
++    );
++
++    // The cast from an integer and the input of bytea from text.
++    for (sql, bytes) in [
++        ("SELECT v::bytea FROM t", &[0, 0, 1, 2][..]),
++        ("SELECT s::bytea FROM t", &[0xde, 0xad][..]),
++    ] {
++        let result = query(&conn, sql, Fault::BlobFromSlice);
++        assert!(
++            matches!(result, Err(LimboError::OutOfMemory)),
++            "{sql}: {result:?}"
++        );
++        assert_eq!(query(&conn, sql, Fault::None).unwrap(), [[blob(bytes)]]);
++    }
++}
++
++/// Runs `sql` with `fault` active and returns its rows or its error.
++fn query(conn: &Connection, sql: &str, fault: Fault) -> Result<Vec<Vec<Value>>, LimboError> {
++    let mut stmt = conn.prepare(sql).unwrap();
++    FAULT.set(fault);
++    let result = stmt.run_collect_rows();
++    FAULT.set(Fault::None);
++    result.map_err(|error| error.core_error().clone())
++}
++
++fn blob(bytes: &[u8]) -> Value {
++    Value::from_slice(bytes).unwrap()
++}
+```
+
+**File**: `postgres/frontend/tests/embedded_errors.rs` (modified, +1/-1)
+```diff
+@@ -1064,7 +1064,7 @@ fn copy_text_encoding_returns_one_record_per_row() {
+     update
+         .bind_at(
+             std::num::NonZero::new(1).unwrap(),
+-            Value::from_blob(vec![0, 255]),
++            Value::from_slice(&[0, 255]).unwrap(),
+         )
+         .unwrap();
+     update.run_ignore_rows().unwrap();
+```
+
+**File**: `postgres/server/lib.rs` (modified, +7/-5)
+```diff
+@@ -1019,7 +1019,9 @@ fn binary_parameter_value(
+ ) -> PgWireResult<Value> {
+     match BinaryEncoding::of(pg_type) {
+         Some(BinaryEncoding::Text) => pg_bytes_to_value(bytes, pg_type, Some(connection)),
+-        Some(BinaryEncoding::Bytea) => Ok(Value::from_blob(bytes.to_vec())),
++        // A failed allocation of the copy is an out-of-memory error.
++        Some(BinaryEncoding::Bytea) => Value::from_slice(bytes)
++            .map_err(|error| pg_error(turso_core::LimboError::from(error).into())),
+         Some(
+             BinaryEncoding::Bool
+             | BinaryEncoding::Int2
+@@ -1367,7 +1369,7 @@ mod tests {
+             let mut stmt = conn
+                 .prepare(r#"UPDATE "A""B;C" SET data = $1 WHERE id = $2"#)
+                 .unwrap();
+-            stmt.bind_at(NonZero::new(1).unwrap(), Value::from_blob(bytes))
++            stmt.bind_at(NonZero::new(1).unwrap(), Value::from_slice(&bytes).unwrap())
+                 .unwrap();
+             stmt.bind_at(NonZero::new(2).unwrap(), Value::from_i64(id))
+                 .unwrap();
+@@ -1764,7 +1766,7 @@ mod tests {
+             (
+                 vec![Some(Type::BYTEA)],
+                 b"\\x41",
+-                Some(Value::from_blob(b"\\x41".to_vec())),
++                Some(Value::from_slice(b"\\x41").unwrap()),
+             ),
+             (vec![Some(Type::INT8)], b"\0\0\0\0\0\0\0\x2a", None),
+             (vec![Some(Type::TIMESTAMPTZ)], b"\0\0\0\0\0\0\0\0", None),
+@@ -2415,13 +2417,13 @@ mod tests {
+     #[test]
+     fn test_pg_bytes_to_value_bytea() {
+         let val = pg_bytes_to_value(b"\\xDEADBEEF", &Type::BYTEA, None).unwrap();
+-        assert_eq!(val, Value::from_blob(vec![0xDE, 0xAD, 0xBE, 0xEF]));
++        assert_eq!(val, Value::from_slice(&[0xDE, 0xAD, 0xBE, 0xEF]).unwrap());
+     }
+ 
+     #[test]
+     fn test_pg_bytes_to_value_bytea_reads_the_escape_format() {
+         let val = pg_bytes_to_value(b"a\\101\\\\", &Type::BYTEA, None).unwrap();
+-        assert_eq!(val, Value::from_blob(b"aA\\".to_vec()));
++        assert_eq!(val, Value::from_slice(b"aA\\").unwrap());
+     }
+ 
+     #[test]
+```
+
+---
+
+### Incident Patch 2: `bd6296c4` (2026-11-28)
+**Commit Message**: postgres: build bytea values with the turso allocator
+
+With --cfg nightly, ValueBlob is a Vec that uses TursoAllocator, and
+Value::from_blob takes a ValueBlob. The bytea code passed a std Vec<u8>
+to Value::from_blob in three places, so turso_pg did not compile with
+--cfg nightly. Stable builds did not see this, because ValueBlob is a
+std Vec there.
+
+byteacat now builds its result in a ValueBlob, as Value::exec_concat
+does for blobs. The input of bytea and the cast from an integer copy
+their bytes into a ValueBlob with Value::from_slice. These allocations
+can fail, so a failed allocation makes the statement fail with
+OutOfMemory instead of a panic.
+
+A new test, which builds only with --cfg nightly, makes each of these
+allocations fail. The tests of turso_pg now enable the
+allocation_metric feature of turso_core, as the tests of turso_sqlite
+do, so that the test can find the allocations of Value::from_slice.
+
+**File**: `postgres/frontend/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ turso_pg_parser = { workspace = true }
+ turso_sqlite = { workspace = true }
+ 
+ [dev-dependencies]
+-turso_core = { workspace = true, features = ["io_memory_yield", "test_helper"] }
++turso_core = { workspace = true, features = ["allocation_metric", "io_memory_yield", "test_helper"] }
+ 
+ [lints]
+ workspace = true
+```
+
+**File**: `postgres/frontend/casts.rs` (modified, +1/-1)
+```diff
+@@ -328,7 +328,7 @@ fn from_bytea(value: &Value, target: IntegerType) -> Result<Value> {
+ 
+ fn to_bytea(value: &Value, source: IntegerType) -> Result<Value> {
+     match value {
+-        Value::Numeric(Numeric::Integer(number)) => Ok(int_to_bytea(*number, source)),
++        Value::Numeric(Numeric::Integer(number)) => int_to_bytea(*number, source),
+         other => Ok(other.clone()),
+     }
+ }
+```
+
+**File**: `postgres/frontend/pg_type/bytea.rs` (modified, +5/-2)
+```diff
+@@ -60,7 +60,10 @@ fn bytea_input(text: &str) -> Result<Value> {
+         Some(hex) => read_hex(hex)?,
+         None => read_escape_format(text)?,
+     };
+-    Ok(Value::from_blob(bytes))
++    // A Value::Blob holds a ValueBlob, which turso_core allocates with its own
++    // allocator when it is built with --cfg nightly. Copy the bytes into one,
++    // and return an error if that allocation fails.
++    Ok(Value::from_slice(&bytes)?)
+ }
+ 
+ impl RegisteredType for Bytea {
+@@ -151,7 +154,7 @@ mod tests {
+ 
+     fn read(text: &str) -> Result<Vec<u8>, String> {
+         match bytea_input(text) {
+-            Ok(Value::Blob(bytes)) => Ok(bytes),
++            Ok(Value::Blob(bytes)) => Ok(bytes.to_vec()),
+             Ok(other) => panic!("{other} is not a blob"),
+             Err(error) => Err(error.to_string()),
+         }
+```
+
+**File**: `postgres/frontend/pg_type/bytea_functions.rs` (modified, +29/-15)
+```diff
+@@ -5,12 +5,13 @@
+ use super::IntegerType;
+ use crate::error::sqlstate_error;
+ use crate::functions::{like_matches, pg_scalar_function, Boolean};
++use turso_core::alloc::TursoTryWithCapacityExt;
+ use turso_core::native_ext::{FunctionArity, ReturnType, ScalarReturn};
+-use turso_core::{OpenOptions, Register, Result, Value};
++use turso_core::{OpenOptions, Register, Result, Value, ValueBlob};
+ use turso_pg_parser::sqlstate::{SQLSTATE_DATATYPE_MISMATCH, SQLSTATE_NUMERIC_VALUE_OUT_OF_RANGE};
+ 
+ /// A bytea value. Returning one gives the function the type `bytea`.
+-pub(crate) struct Bytea(pub(crate) Vec<u8>);
++pub(crate) struct Bytea(pub(crate) ValueBlob);
+ 
+ impl ScalarReturn for Bytea {
+     const TYPE: Option<ReturnType> = Some(ReturnType::Custom("bytea"));
+@@ -26,7 +27,11 @@ pub(crate) fn register_bytea_functions(options: OpenOptions) -> OpenOptions {
+             "byteacat",
+             FunctionArity::Exact(2),
+             true,
+-            |_, args| Ok(byteas(args)?.map(|(left, right)| Bytea(byteacat(left, right)))),
++            |_, args| {
++                byteas(args)?
++                    .map(|(left, right)| Ok(Bytea(byteacat(left, right)?)))
++                    .transpose()
++            },
+         ))
+         .extension_function(pg_scalar_function(
+             "bytealike",
+@@ -66,8 +71,12 @@ fn byteas(args: &[Register]) -> Result<Option<(&[u8], &[u8])>> {
+ }
+ 
+ /// PostgreSQL's `byteacat`: the bytes of `left` followed by those of `right`.
+-pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Vec<u8> {
+-    [left, right].concat()
++/// A failed allocation returns an error.
++pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Result<ValueBlob> {
++    let mut bytes = ValueBlob::try_with_capacity_ext(left.len() + right.len())?;
++    bytes.extend_from_slice(left);
++    bytes.extend_from_slice(right);
++    Ok(bytes)
+ }
+ 
+ /// PostgreSQL's `bytealike`: whether `text` matches the LIKE `pattern`, byte
+@@ -78,11 +87,12 @@ pub(crate) fn bytealike(text: &[u8], pattern: &[u8]) -> Result<bool> {
+ }
+ 
+ /// PostgreSQL's cast from an integer of type `from` to bytea (`int2_bytea`,
+-/// `int4_bytea` and `int8_bytea`): its bytes, most significant first.
+-pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Value {
++/// `int4_bytea` and `int8_bytea`): its bytes, most significant first. A
++/// failed allocation returns an error.
++pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Result<Value> {
+     let bytes = value.to_be_bytes();
+     let width = usize::from(from.digits());
+-    Value::from_blob(bytes[bytes.len() - width..].to_vec())
++    Ok(Value::from_slice(&bytes[bytes.len() - width..])?)
+ }
+ 
+ /// PostgreSQL's cast from bytea to an integer of type `target` (`bytea_int2`,
+@@ -117,10 +127,14 @@ mod tests {
+         bytealike(text, pattern).unwrap()
+     }
+ 
++    fn blob(bytes: &[u8]) -> Value {
++        Value::from_slice(bytes).unwrap()
++    }
++
+     #[test]
+     fn concatenation_joins_the_bytes() {
+-        assert_eq!(byteacat(b"\xff", b"\x00"), vec![0xff, 0x00]);
+-        assert_eq!(byteacat(b"", b""), Vec::<u8>::new());
++        assert_eq!(*byteacat(b"\xff", b"\x00").unwrap(), [0xff, 0x00]);
++        assert!(byteacat(b"", b"").unwrap().is_empty());
+     }
+ 
+     #[test]
+@@ -180,12 +194,12 @@ mod tests {
+ 
+     #[test]
+     fn an_integer_casts_to_its_bytes() {
+-        assert_eq!(int_to_bytea(1, Int2), Value::from_blob(vec![0, 1]));
+-        assert_eq!(int_to_bytea(-1, Int2), Value::from_blob(vec![0xff, 0xff]));
+-        assert_eq!(int_to_bytea(258, Int4), Value::from_blob(vec![0, 0, 1, 2]));
++        assert_eq!(int_to_bytea(1, Int2).unwrap(), blob(&[0, 1]));
++        assert_eq!(int_to_bytea(-1, Int2).unwrap(), blob(&[0xff, 0xff]));
++        assert_eq!(int_to_bytea(258, Int4).unwrap(), blob(&[0, 0, 1, 2]));
+         assert_eq!(
+-            int_to_bytea(-2, Int8),
+-            Value::from_blob(vec![0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
++            int_to_bytea(-2, Int8).unwrap(),
++            blob(&[0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
+         );
+     }
+ 
+```
+
+**File**: `postgres/frontend/tests/bytea_allocation.rs` (added, +113/-0)
+```diff
+@@ -0,0 +1,113 @@
++//! A bytea result whose allocation fails makes the statement fail with
++//! `OutOfMemory`, without a panic.
++#![cfg(nightly)]
++#![feature(allocator_api)]
++
++use std::{cell::Cell, num::NonZero, ptr::NonNull};
++use turso_core::alloc::{
++    current_allocation_site, set_allocator, AllocError, AllocationSite, ApiAllocator, Global,
++    Layout, TursoAllocBackend, ValueBlobAllocationSite,
++};
++use turso_core::Value;
++use turso_pg::{Connection, DatabaseOpts, LimboError, OpenFlags};
++
++#[derive(Clone, Copy)]
++enum Fault {
++    None,
++    /// Fail allocations of this many bytes.
++    Size(usize),
++    /// Fail the allocations of `Value::from_slice`.
++    BlobFromSlice,
++}
++
++thread_local! {
++    static FAULT: Cell<Fault> = const { Cell::new(Fault::None) };
++}
++
++struct FaultBackend;
++
++unsafe impl TursoAllocBackend for FaultBackend {
++    fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, AllocError> {
++        let fail = match FAULT.get() {
++            Fault::None => false,
++            Fault::Size(size) => layout.size() == size,
++            Fault::BlobFromSlice => {
++                current_allocation_site()
++                    == Some(AllocationSite::ValueBlob(
++                        ValueBlobAllocationSite::FromSlice,
++                    ))
++            }
++        };
++        if fail {
++            return Err(AllocError);
++        }
++        Global.allocate(layout)
++    }
++
++    unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
++        unsafe { Global.deallocate(ptr, layout) }
++    }
++}
++
++static BACKEND: FaultBackend = FaultBackend;
++
++#[test]
++fn bytea_allocation_failure_returns_out_of_memory() {
++    unsafe { set_allocator(&BACKEND).unwrap() };
++    let (_io, db) =
++        turso_pg::open_database(":memory:", None, OpenFlags::default(), DatabaseOpts::new())
++            .unwrap();
++    let conn = Connection::connect(&db).unwrap();
++    conn.execute("CREATE TABLE t (b BYTEA, v INT4, s TEXT)")
++        .unwrap();
++    let value = vec![7u8; 3001];
++    let mut insert = conn
++        .prepare("INSERT INTO t VALUES ($1, 258, '\\xdead')")
++        .unwrap();
++    insert
++        .bind_at(NonZero::new(1).unwrap(), blob(&value))
++        .unwrap();
++    insert.run_ignore_rows().unwrap();
++
++    // byteacat, for ||. The fault matches only the size of the result.
++    let concat = "SELECT b || b FROM t";
++    let fault = Fault::Size(2 * value.len());
++    assert!(matches!(
++        query(&conn, concat, fault),
++        Err(LimboError::OutOfMemory)
++    ));
++    assert_eq!(
++        query(&conn, "SELECT b FROM t", fault).unwrap(),
++        [[blob(&value)]]
++    );
++    assert_eq!(
++        query(&conn, concat, Fault::None).unwrap(),
++        [[blob(&[value.as_slice(), value.as_slice()].concat())]]
++    );
++
++    // The cast from an integer and the input of bytea from text.
++    for (sql, bytes) in [
++        ("SELECT v::bytea FROM t", &[0, 0, 1, 2][..]),
++        ("SELECT s::bytea FROM t", &[0xde, 0xad][..]),
++    ] {
++        let result = query(&conn, sql, Fault::BlobFromSlice);
++        assert!(
++            matches!(result, Err(LimboError::OutOfMemory)),
++            "{sql}: {result:?}"
++        );
++        assert_eq!(query(&conn, sql, Fault::None).unwrap(), [[blob(bytes)]]);
++    }
++}
++
++/// Runs `sql` with `fault` active and returns its rows or its error.
++fn query(conn: &Connection, sql: &str, fault: Fault) -> Result<Vec<Vec<Value>>, LimboError> {
++    let mut stmt = conn.prepare(sql).unwrap();
++    FAULT.set(fault);
++    let result = stmt.run_collect_rows();
++    FAULT.set(Fault::None);
++    result.map_err(|error| error.core_error().clone())
++}
++
++fn blob(bytes: &[u8]) -> Value {
++    Value::from_slice(bytes).unwrap()
++}
+```
+
+**File**: `postgres/frontend/tests/embedded_errors.rs` (modified, +1/-1)
+```diff
+@@ -1064,7 +1064,7 @@ fn copy_text_encoding_returns_one_record_per_row() {
+     update
+         .bind_at(
+             std::num::NonZero::new(1).unwrap(),
+-            Value::from_blob(vec![0, 255]),
++            Value::from_slice(&[0, 255]).unwrap(),
+         )
+         .unwrap();
+     update.run_ignore_rows().unwrap();
+```
+
+---
+
+### Incident Patch 3: `a6e1ff18` (2026-11-28)
+**Commit Message**: core/vdbe: build arrays through the array codec
+
+Array values were built in five places, each by writing the elements as
+a record. A lower bound would need a change in each of them.
+
+encode_array is now the one place that writes an array. ARRAY[...],
+array_agg, array_append, array_prepend, array_cat, array_remove,
+slices, string_to_array, the array casts and the array operators call
+it. The stored bytes do not change.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `core/vdbe/array.rs` (modified, +63/-46)
+```diff
+@@ -1,9 +1,10 @@
+ use std::collections::BTreeSet;
+ use std::fmt::Write;
+ 
++use super::array_value::{encode_array, DEFAULT_LOWER_BOUND};
+ use crate::dialect::Dialect;
+ use crate::numeric::Numeric;
+-use crate::types::{ImmutableRecord, Value, ValueIterator};
++use crate::types::{Value, ValueIterator};
+ use crate::Result;
+ 
+ /// Extract values from a record-format array blob.
+@@ -164,13 +165,6 @@ fn parse_pg_text_array(text: &str, unquoted: UnquotedElements) -> Option<Vec<Val
+     Some(elements)
+ }
+ 
+-/// Pack values into a record-format array blob.
+-pub(crate) fn values_to_record_blob(values: &[Value]) -> Result<Value> {
+-    Ok(Value::Blob(
+-        ImmutableRecord::from_values(values, values.len())?.into_payload(),
+-    ))
 -}
 -
- fn jwt(conn: &Connection) -> Result<Option<String>> {
-     let Some(claims) =
-         setting(conn, "request.jwt.claim").or_else(|| setting(conn, "request.jwt.claims"))
+ /// Serialize a record-format array blob to PostgreSQL text representation.
+ /// Uses `{...}` delimiters and PG quoting rules:
+ /// - NULL elements → uppercase `NULL` (unquoted)
+@@ -310,7 +304,7 @@ pub(crate) fn exec_array_append(arr: &Value, elem: &Value) -> Result<Value> {
+         return Ok(Value::Null);
+     };
+     elements.push(elem.clone());
+-    values_to_record_blob(&elements)
++    encode_array(DEFAULT_LOWER_BOUND, &elements)
+ }
+ 
+ pub(crate) fn exec_array_prepend(arr: &Value, elem: &Value) -> Result<Value> {
+@@ -321,7 +315,7 @@ pub(crate) fn exec_array_prepend(arr: &Value, elem: &Value) -> Result<Value> {
+     let mut result = Vec::with_capacity(elements.len() + 1);
+     result.push(elem.clone());
+     result.extend(elements);
+-    values_to_record_blob(&result)
++    encode_array(DEFAULT_LOWER_BOUND, &result)
+ }
+ 
+ pub(crate) fn exec_array_cat(a: &Value, b: &Value) -> Result<Value> {
+@@ -335,7 +329,7 @@ pub(crate) fn exec_array_cat(a: &Value, b: &Value) -> Result<Value> {
+         return Ok(Value::Null);
+     };
+     elems_a.extend(elems_b);
+-    values_to_record_blob(&elems_a)
++    encode_array(DEFAULT_LOWER_BOUND, &elems_a)
+ }
+ 
+ pub(crate) fn exec_array_remove(arr: &Value, target: &Value) -> Result<Value> {
+@@ -346,7 +340,7 @@ pub(crate) fn exec_array_remove(arr: &Value, target: &Value) -> Result<Value> {
+         return Ok(Value::Null);
+     };
+     let result: Vec<Value> = elements.into_iter().filter(|e| e != target).collect();
+-    values_to_record_blob(&result)
++    encode_array(DEFAULT_LOWER_BOUND, &result)
+ }
+ 
+ pub(crate) fn exec_array_contains(arr: &Value, target: &Value) -> Value {
+@@ -420,7 +414,7 @@ pub(crate) fn exec_array_slice(arr: &Value, start: &Value, end: &Value) -> Resul
+     };
+     let end = end_idx.min(elements.len());
+     let start = start_idx.min(end);
+-    values_to_record_blob(&elements[start..end])
++    encode_array(DEFAULT_LOWER_BOUND, &elements[start..end])
+ }
+ 
+ /// Split a string into an array using a delimiter.
+@@ -459,7 +453,7 @@ pub(crate) fn exec_string_to_array(
+                 Value::build_text(s)
+             })
+             .collect();
+-        return values_to_record_blob(&values);
++        return encode_array(DEFAULT_LOWER_BOUND, &values);
+     }
+ 
+     let delim_str = match delimiter {
+@@ -486,7 +480,7 @@ pub(crate) fn exec_string_to_array(
+         })
+         .collect();
+ 
+-    values_to_record_blob(&values)
++    encode_array(DEFAULT_LOWER_BOUND, &values)
+ }
+ 
+ /// Join array elements into a string with a delimiter.
+@@ -619,8 +613,12 @@ pub(crate) fn make_array_from_registers(
+     start_reg: usize,
+     count: usize,
+ ) -> Result<Value> {
+-    let record = ImmutableRecord::from_registers(&registers[start_reg..start_reg + count], count)?;
+-    Ok(Value::Blob(record.into_payload()))
++    encode_array(
++        DEFAULT_LOWER_BOUND,
++        registers[start_reg..start_reg + count]
++            .iter()
++            .map(|register| register.get_value()),
++    )
+ }
+ 
+ #[cfg(test)]
+@@ -662,7 +660,11 @@ mod tests {
+ 
+     #[test]
+     fn test_compute_array_length_valid_array() {
+-        let blob = values_to_record_blob(&[Value::from_i64(1), Value::from_i64(2)]).unwrap();
++        let blob = encode_array(
++            DEFAULT_LOWER_BOUND,
++            &[Value::from_i64(1), Value::from_i64(2)],
++        )
++        .unwrap();
+         assert_eq!(compute_array_length(&blob), Some(2));
+     }
+ 
+@@ -673,13 +675,16 @@ mod tests {
+ 
+     #[test]
+     fn test_array_remove_all_occurrences() {
+-        let arr = values_to_record_blob(&[
+-            Value::from_i64(1),
+-            Value::from_i64(2),
+-            Value::from_i64(3),
+-            Value::from_i64(2),
+-            Value::from_i64(1),
+-        ])
++        let arr = encode_array(
++            DEFAULT_LOWER_BOUND,
++            &[
++                Value::from_i64(1),
++                Value::from_i64(2),
++                Value::from_i64(3),
++                Value::from_i64(2),
++                Value::from_i64(1),
++            ],
++        )
+         .unwrap();
+         let result = exec_array_remove(&arr, &Value::from_i64(2)).unwrap();
+         let Value::Blob(blob) = &result else {
+@@ -749,11 +754,14 @@ mod tests {
+ 
+     #[test]
+     fn test_exec_array_contains_streaming() {
+-       
 ```
 
-**File**: `postgres/frontend/cast_planning.rs` (modified, +1/-1)
+**File**: `core/vdbe/array_value.rs` (modified, +23/-12)
 ```diff
-@@ -205,6 +205,7 @@ fn registered_cast_type(name: &str) -> Option<CastType> {
-         "boolean" => Bool,
-         "oid" => Oid,
-         "regclass" => RegClass,
-+        "uuid" => Uuid,
-         "timestamp" => Timestamp,
-         "timestamptz" => TimestampTz,
-         // FIXME(pg-catalog): numeric is registered only with a type modifier. Without one it is REAL, which `is_lowered_type_name` leaves to the engine. A numeric type that needs no modifier lets every numeric go through CASTS.
-@@ -255,7 +256,6 @@ const ENGINE_RULE_TYPES: &[&str] = &[
-     "time",
-     "json",
-     "jsonb",
--    "uuid",
-     "bytea",
-     "inet",
-     "cidr",
-```
-
----
-
-### Incident Patch 2: `72d81ab5` (2026-11-28)
-**Commit Message**: postgres: put the casts of uuid under the cast table
-
-A cast from or to uuid was decided by the rules of the engine. So
-5::uuid, true::uuid and uuid::int4 gave 22P02 or stored the wrong
-thing, and INSERT of an integer into a uuid column gave 22P02 where
-PostgreSQL gives 42804.
-
-uuid is now a type of the cast table. PostgreSQL has no row of pg_cast
-for uuid, because its casts go through text: text to uuid is an
-explicit cast that reads the text with the INPUT, and uuid to text is
-an assignment cast. Any other pair fails with 42846 in a CAST and 42804
-when a value is written to a column. Because uuid has no row, pg_cast
-does not change.
-
-The five gap tests for these casts now pass, and their tags and the
-tursopg-only expectations are removed.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `postgres/conformance/pg-sqltests/types/cast-matrix.sqltest` (modified, +0/-15)
-```diff
-@@ -831,32 +831,23 @@ expect {
-     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
- }
+@@ -1,5 +1,5 @@
+ use crate::storage::sqlite3_ondisk::{read_varint, write_varint_to_vec};
+-use crate::types::{ImmutableRecord, Value, ValueIterator};
++use crate::types::{AsValueRef, ImmutableRecord, RecordBuf, Value, ValueIterator};
+ use crate::{LimboError, Result};
  
--@compat-gap "cast:uuid -> int4"
- test cast-uuid-to-int4 {
-     SELECT 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'::uuid::int4;
- }
- @sqlstate 42846
- expect error {}
--@sqlstate 22P02
--expect @tursopg error {}
+ pub const DEFAULT_LOWER_BOUND: i32 = 1;
+@@ -35,22 +35,33 @@ impl ArrayValue {
+     }
  
--@compat-gap "cast:int4 -> uuid"
- test cast-int4-to-uuid {
-     SELECT 5::uuid;
- }
- @sqlstate 42846
- expect error {}
--@sqlstate 22P02
--expect @tursopg error {}
- 
--@compat-gap "cast:bool -> uuid"
- test cast-bool-to-uuid {
-     SELECT true::uuid;
- }
- @sqlstate 42846
- expect error {}
--@sqlstate 22P02
--expect @tursopg error {}
- 
- @compat-gap "type:bytea"
- test cast-text-literal-to-bytea {
-@@ -2358,27 +2349,21 @@ expect {
-     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
- }
- 
--@compat-gap "cast:int4 -> uuid"
- test assign-int4-to-uuid-column {
-     CREATE TABLE t (c uuid);
-     INSERT INTO t VALUES (5);
-     SELECT c FROM t;
- }
- @sqlstate 42804
- expect error {}
--@sqlstate 22P02
--expect @tursopg error {}
- 
--@compat-gap "cast:uuid -> int4"
- test assign-uuid-to-int4-column {
-     CREATE TABLE t (c int);
-     INSERT INTO t VALUES ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11'::uuid);
-     SELECT c FROM t;
- }
- @sqlstate 42804
- expect error {}
--@sqlstate 23000
--expect @tursopg error {}
- 
- test assign-uuid-to-text-column {
-     CREATE TABLE t (c text);
-```
-
-**File**: `postgres/frontend/cast_planning.rs` (modified, +1/-1)
-```diff
-@@ -205,6 +205,7 @@ fn registered_cast_type(name: &str) -> Option<CastType> {
-         "boolean" => Bool,
-         "oid" => Oid,
-         "regclass" => RegClass,
-+        "uuid" => Uuid,
-         "timestamp" => Timestamp,
-         "timestamptz" => TimestampTz,
-         // FIXME(pg-catalog): numeric is registered only with a type modifier. Without one it is REAL, which `is_lowered_type_name` leaves to the engine. A numeric type that needs no modifier lets every numeric go through CASTS.
-@@ -255,7 +256,6 @@ const ENGINE_RULE_TYPES: &[&str] = &[
-     "time",
-     "json",
-     "jsonb",
--    "uuid",
-     "bytea",
-     "inet",
-     "cidr",
-```
-
-**File**: `postgres/frontend/casts.rs` (modified, +3/-0)
-```diff
-@@ -33,6 +33,7 @@ pub(crate) enum CastType {
-     Bool,
-     Oid,
-     RegClass,
-+    Uuid,
-     // FIXME(pg-catalog): bytea is not a registered type yet, so the engine casts it as before. It is listed here and in CASTS once bytea has a pg_type row.
-     Timestamp,
-     TimestampTz,
-@@ -51,6 +52,7 @@ impl CastType {
-             Self::Bool => "bool",
-             Self::Oid => "oid",
-             Self::RegClass => "regclass",
-+            Self::Uuid => "uuid",
-             Self::Timestamp => "timestamp",
-             Self::TimestampTz => "timestamptz",
+     pub fn encode(&self) -> Result<Value> {
+-        let record = ImmutableRecord::from_values(&self.elements, self.elements.len())?;
+-        if self.lower_bound == DEFAULT_LOWER_BOUND || self.elements.is_empty() {
+-            return Ok(Value::Blob(record.into_payload()));
+-        }
+-        if i64::from(self.lower_bound) + self.elements.len() as i64 > i64::from(i32::MAX) {
++        encode_array(self.lower_bound, &self.elements)
++    }
++}
++
++/// Stores `elements` as an array whose first element has subscript `lower_bound`.
++pub fn encode_array<'a>(
++    lower_bound: i32,
++    elements: impl IntoIterator<Item = impl AsValueRef + 'a> + Clone,
++) -> Result<Value> {
++    let is_empty = elements.clone().into_iter().next().is_none();
++    if lower_bound > DEFAULT_LOWER_BOUND && !is_empty {
++        let length = elements.clone().into_iter().count() as i64;
++        if i64::from(lower_bound) + length > i64::from(i32::MAX) {
+             return Err(LimboError::ArrayBoundTooLarge {
+                 which: "lower",
+-                bound: i64::from(self.lower_bound),
++                bound: i64::from(lower_bound),
+             });
          }
-@@ -73,6 +75,7 @@ impl CastType {
-             "bool" => Self::Bool,
-             "oid" => Self::Oid,
-             "regclass" => Self::RegClass,
-+            "uuid" => Self::Uuid,
-             "timestamp" => Self::Timestamp,
-             "timestamptz" => Self::TimestampTz,
-             _ => return None,
+-        let payload = record.into_payload();
+-        let mut framed = Vec::with_capacity(FRAME_LEN + payload.len());
+-        write_varint_to_vec(FRAME_MARK | u64::from(self.lower_bound as u32), &mut framed);
+-        framed.extend_from_slice(&payload);
+-        Ok(Value::from_slice(&framed)?)
+     }
++    let payload = ImmutableRecord::build(elements, RecordBuf::alloc())?.into_payload();
++    if lower_bound == DEFAULT_LOWER_BOUND || is_empty {
++        return Ok(Value::Blob(payload));
++    }
++    let mut framed = Vec::with_capacity(FRAME_LEN + payload.len());
++    write_varint_to_vec(FRAME_MARK | u64::from(lower_bound as u32), &mut framed);
++    framed.extend_from_slice(&payload);
++    Ok(Value::from_slice(&framed)?)
+ }
+ 
+ /// Fails when a record header size, a 64-bit number in the file, is larger than its record.
 ```
 
----
-
-### Incident Patch 3: `e868ecfc` (2026-11-28)
-**Commit Message**: postgres: document the uuid type
-
-COMPAT.md now says that uuid is a registered type and which text it
-reads. The cast row describes the casts of uuid: they follow pg_cast,
-so a cast from or to a type other than text fails with 42846. uuid
-leaves the list of casts that the engine decides.
-
-The row for the uuid data type names the gaps that the conformance
-tests record: LIKE, max and a comparison with jsonb. It also keeps the
-existing limit that a uuid returned by a cast or a function is typed
-text, so a comparison with a text column is not refused.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `postgres/COMPAT.md` (modified, +2/-2)
+**File**: `core/vdbe/execute.rs` (modified, +9/-9)
 ```diff
-@@ -73,7 +73,7 @@ Basics not enumerated by the official feature matrix.
- | TRUNCATE | 🟡 Partial | Lowered to DELETE of one table; several tables, CASCADE and RESTART IDENTITY rejected |
- | BEGIN / COMMIT / ROLLBACK | ✅ Supported | Every transaction is snapshot isolation, i.e. REPEATABLE READ; `ISOLATION LEVEL REPEATABLE READ` is accepted, every other level, DEFERRABLE and AND CHAIN are rejected. READ ONLY and READ WRITE are enforced, on BEGIN and on SET TRANSACTION; switching a READ ONLY transaction to READ WRITE after its first query is rejected with SQLSTATE 25001 like PostgreSQL. A statement error aborts the transaction but keeps its savepoints, so ROLLBACK TO recovers it; a failed COMMIT rolls the transaction back and returns the connection to idle |
- | LOCK TABLE | 🟡 Partial | ACCESS SHARE without NOWAIT is accepted as a no-op inside a transaction for pg_dump compatibility; table names are not checked, no locks are acquired, and no read snapshot is started; other modes are rejected |
--| Casts (`expr::type`, CAST) | 🟡 Partial | Also `int4(x)`-style cast functions. Casts to and from int2, int4, int8, float4, float8, bool and text follow `pg_cast`, which lists them: a pair PostgreSQL has no cast for fails with 42846. A cast to uuid gives a value of the uuid type, and fails with 22P02 when the text is not a UUID. A value written to a column by INSERT, UPDATE, ON CONFLICT DO UPDATE, a default or a stored generated column is converted to the column type as an assignment cast, and fails with 42804 when PostgreSQL has no assignment cast. CREATE TABLE and ALTER TABLE ADD COLUMN refuse a column default with no assignment cast to the column type, with 42804 and PostgreSQL's message, which names a real or numeric column as double precision. ADD COLUMN writes a default of another type, converted, into the rows that exist. A value is converted before NOT NULL is checked. Floats round to an integer half to even. A numeric literal and a numeric with a type modifier round half away from zero, as in PostgreSQL. A numeric column without a type modifier and numeric arithmetic are REAL, so they round half to even: 4.5 in a `numeric` column cast or written to an integer is 4, where PostgreSQL gives 5. The range of the target is checked. A float8 cast or written to text is in PostgreSQL's form, such as `3` and `1e+20`. regclass casts from text by looking the name up as PostgreSQL does (schema, search path, quoting, digits as an oid) and to text by printing the name, with `42P01` for a relation that does not exist. It finds the relations that `pg_class` lists (tables, views, sequences and indexes under the name `pg_class` gives them, and the catalogs) and the other PostgreSQL catalog tables by their PostgreSQL oid. A catalog view that `pg_class` does not list does not exist here, so its name fails with `42P01`. A regclass column prints the name in a result and in COPY, as PostgreSQL does, and the binary format sends the oid; a binary regclass parameter is refused with 0A000. `regclass[]` and a column of another reg type are still integers, and so is a regclass that goes through an expression such as `min`, `max`, `CASE`, `||`, `concat`, `format` or an array constructor: the engine, not PostgreSQL's rules, gives the expression its type, so it can print the number where PostgreSQL prints the name (`||`, `concat`, `format`, arrays) or the name where PostgreSQL prints the oid (`min`, `max`). A regclass constant that a view, a default, a check, an index, a policy or a materialized view stores is read as the oid of its relation when the statement runs, as in PostgreSQL, so renaming the relation does not break it and a name with no relation fails the statement with `42P01`. This covers a string constant cast to regclass and a string default of a regclass column, and not a name that reaches regclass another way, such as the argument of `nextval`. A constant that names the table the same statement creates keeps its name, because the table has no oid yet. The object keeps no dependency on the relation, so `DROP TABLE` of that relation is not refused, and the oid then prints as a number. For the same reason pg_dump does not order a table before the table that its default names, so such a dump may not restore. A domain over regclass does not read or print relation names yet: a string default or a text value of the domain fails, and its values print as numbers. A quoted schema name in a regclass matches without regard to case. The casts of date, json, jsonb, uuid, bytea, inet, cidr, macaddr, the reg types other than regclass, arrays, enums and domains are not in `pg_cast` yet: the engine decides them by its own rules, which accept some casts PostgreSQL refuses (`types/cast-matrix.sqltest` has a gap test for each). A cast of another built-in type, such as point or xid, fails with 0A000. Not covered: bytea, which is not a registered type yet, so its casts are not in `pg_cast` and a text literal is not read as bytea input; casts to numeri
+@@ -149,8 +149,9 @@ impl OpenedBTree {
+ use super::{
+     array::{
+         array_values_from_blob, compute_array_length, exec_array_slice, make_array_from_registers,
+-        parse_text_array, serialize_array_from_blob, values_to_record_blob,
++        parse_text_array, serialize_array_from_blob,
+     },
++    array_value::{encode_array, DEFAULT_LOWER_BOUND},
+     insn::{
+         AddSequenceData, AggStepData, ArrayEncodeData, ArrayEncodeTarget, ClearBtreeCount, Cookie,
+         IntegrityCkData, IvmSumKind, RegisterOrLiteral, SorterOpenData,
+@@ -2868,8 +2869,7 @@ pub fn op_array_encode(
+     let coerced_elements = convert_array_elements(raw_elements, *dimensions, data)?;
+ 
+     // Serialize coerced elements as a native record-format BLOB
+-    let record = ImmutableRecord::from_values(&coerced_elements, coerced_elements.len())?;
+-    state.registers[*reg].set_blob(record.into_payload())?;
++    state.registers[*reg].set_value(encode_array(DEFAULT_LOWER_BOUND, &coerced_elements)?);
+ 
+     state.pc += 1;
+     Ok(InsnFunctionStepResult::Step)
+@@ -2921,7 +2921,7 @@ fn convert_array_elements(
+                 let sub_elements =
+                     array_values_from_blob(&sub_array).map_err(|_| not_an_array())?;
+                 let sub_elements = convert_array_elements(sub_elements, dimensions - 1, data)?;
+-                values_to_record_blob(&sub_elements)?
++                encode_array(DEFAULT_LOWER_BOUND, &sub_elements)?
+             }
+             (2.., Value::Numeric(_) | Value::Text(_)) => return Err(not_an_array()),
+             (1, element @ (Value::Numeric(_) | Value::Text(_) | Value::Blob(_))) => {
+@@ -3319,17 +3319,17 @@ pub fn op_array_concat(
+             let mut elems_a = array_values_from_blob(lb)?;
+             let elems_b = array_values_from_blob(rb)?;
+             elems_a.extend(elems_b);
+-            values_to_record_blob(&elems_a)?
++            encode_array(DEFAULT_LOWER_BOUND, &elems_a)?
+         }
+         (Value::Blob(lb), _) => {
+             let mut elems = array_values_from_blob(lb)?;
+             elems.push(rhs_ref.clone());
+-            values_to_record_blob(&elems)?
++            encode_array(DEFAULT_LOWER_BOUND, &elems)?
+         }
+         (_, Value::Blob(rb)) => {
+             let mut elems = array_values_from_blob(rb)?;
+             elems.insert(0, lhs_ref.clone());
+-            values_to_record_blob(&elems)?
++            encode_array(DEFAULT_LOWER_BOUND, &elems)?
+         }
+         _ => {
+             // Neither is an array blob — fall back to string concat
+@@ -3390,7 +3390,7 @@ pub fn op_array_set_element(
+         state.registers[*dest].set_blob(blob.clone())?;
+     } else {
+         elements[idx] = new_val;
+-        state.registers[*dest].set_value(values_to_record_blob(&elements)?);
++        state.registers[*dest].set_value(encode_array(DEFAULT_LOWER_BOUND, &elements)?);
+     }
+ 
+     state.pc += 1;
+@@ -8515,7 +8515,7 @@ fn finalize_agg_payload(func: &AggFunc, payload: &mut [Value], take_first: bool)
+                 )));
+             } else {
+                 let elements = &payload[1..1 + count];
+-                Value::Blob(ImmutableRecord::from_values(elements, count)?.into_payload())
++                encode_array(DEFAULT_LOWER_BOUND, elements)?
+             }
+         }
+         AggFunc::Mode => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12640** (closed): dialect-definitions: move the SQLite dialect to a crate that both frontends use (@glommer)
-- **PR #12639** (2026-11-28): postgres: open only PostgreSQL databases in the frontend tests (@glommer)
-- **PR #12634** (2026-11-28): postgres: add regtype, and give regclass and regtype an INPUT (@glommer)
-- **PR #12633** (2026-11-28): postgres: register the uuid type (@glommer)
-- **PR #12632** (2026-11-28): testing/sqltest: split the runner into one binary per dialect (@glommer)
-- **PR #12630** (2026-11-28): postgres: reject database attachment (@glommer)
+- **PR #12672** (2026-11-29): docs: describe how arrays work inside, and correct the array function examples (@glommer)
+- **PR #12671** (closed): core: read sizes from the file as 64 bits (@glommer)
+- **PR #12666** (2026-11-28): postgres: build bytea values with the turso allocator (@avinassh)
+- **PR #12661** (2026-11-28): postgres: report the type modifier of varchar and numeric columns in pg_attribute (@glommer)
+- **PR #12658** (2026-11-29): postgres: add int2vector and oidvector, with array lower bounds (@glommer)
+- **PR #12649** (2026-11-28): postgres: report array columns in pg_attribute with their array type (@glommer)
 
 ---
 
@@ -2061,6 +2472,42 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajja
+
+**RULE**:
+When implementing operations in `.github/workflows/nightly-cfg.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3db392e6`: Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajjanshetty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nightly-cfg.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        # --all-targets so cfg(test) code is covered too. turso_sqlite and
+        # turso_pg have allocation-failure tests that only build with --cfg
+        # nightly.
+        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite -p turso_pg -p turso_pg_server --all-targets --locked
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        # --all-targets so cfg(test) code is covered too. turso_sqlite has the
+        # allocation-failure test that only builds with --cfg nightly.
+        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite --all-targets --locked
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3db392e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

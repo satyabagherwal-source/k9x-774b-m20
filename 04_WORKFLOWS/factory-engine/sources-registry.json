@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T02:51:00.729Z",
-    "lastVerified": "2026-11-29T02:51:00.729Z",
+    "lastChecked": "2026-11-29T03:05:58.922Z",
+    "lastVerified": "2026-11-29T03:05:58.922Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -199,8 +199,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T02:23:55.208Z",
-    "lastVerified": "2026-11-29T02:23:55.208Z",
+    "lastChecked": "2026-11-29T03:05:49.901Z",
+    "lastVerified": "2026-11-29T03:05:49.901Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1385,9 +1385,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-11-28T22:36:32.983Z",
+    "lastChecked": "2026-11-29T03:05:44.789Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-11-28T22:36:32.983Z"
+    "lastVerified": "2026-11-29T03:05:44.789Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3056,9 +3056,9 @@
   "gregberge-svgr": {
     "name": "svgr",
     "officialUrl": "https://github.com/gregberge/svgr",
-    "lastChecked": "2026-11-26T20:31:40.812Z",
+    "lastChecked": "2026-11-29T03:05:40.024Z",
     "revisionIdentifier": "975215ef",
-    "lastVerified": "2026-11-26T20:31:40.812Z"
+    "lastVerified": "2026-11-29T03:05:40.024Z"
   },
   "litmuschaos-litmus": {
     "name": "litmus",
@@ -4990,9 +4990,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-11-28T04:48:05.370Z",
+    "lastChecked": "2026-11-29T03:05:42.299Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-11-28T04:48:05.370Z"
+    "lastVerified": "2026-11-29T03:05:42.299Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -5223,12 +5223,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "grpc-grpc-rust": {
-    "name": "grpc/grpc-rust",
+    "name": "grpc-rust",
     "officialUrl": "https://github.com/grpc/grpc-rust",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-27T23:30:25.679Z",
-    "lastVerified": "2026-11-27T23:30:25.679Z",
+    "lastChecked": "2026-11-29T03:05:34.832Z",
+    "lastVerified": "2026-11-29T03:05:34.832Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-grpc-grpc-rust",
@@ -5237,7 +5237,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c7e68c59"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {
     "name": "stabilityai/stable-diffusion-3-medium",
@@ -7715,14 +7716,14 @@
     "officialUrl": "https://github.com/tursodatabase/limbo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T03:35:34.885Z",
-    "lastVerified": "2026-11-28T03:35:34.885Z",
+    "lastChecked": "2026-11-29T03:05:53.641Z",
+    "lastVerified": "2026-11-29T03:05:53.641Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "d81ddb59b2390cff398374f60b333d5ad36d309625c1083341fb7b562c0312c3",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 7,
+    "contentHash": "c974687cf7ae146a5c141bc41e51a88d36e1f9375feb6c3014518698588fa5ab",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13916,12 +13917,12 @@
     "officialUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T13:20:24.299Z",
-    "lastVerified": "2026-11-25T13:20:24.299Z",
+    "lastChecked": "2026-11-29T03:05:37.529Z",
+    "lastVerified": "2026-11-29T03:05:37.529Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-    "contentHash": "7d2b2d59b4ca2497886fcccb339d28444360802df496f1a35a5cf55113fae245",
+    "contentHash": "08320405305d100e83b88e3a392d6a58e74c3fb858f839f67f9ce9c838a6515e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

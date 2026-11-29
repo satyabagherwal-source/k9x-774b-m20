@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T02:51:03.721Z",
+  "last_updated": "2026-11-29T03:06:02.113Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -9155,10 +9155,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "aa03ee33d4a15d8ce0603f1824b62e74e7a41c3e57e36fc378c62545f5585afa",
-      "created_at": "2026-11-28T06:53:34.231Z"
+      "content_hash": "d01bc60439710624b848d3927241d845585eb6df205cae05126747925414acfc",
+      "created_at": "2026-11-29T03:05:55.870Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -24618,8 +24618,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "b7a8a50e7eee4d15eccb0429110fc31e43c935ed7dcc91514e97eb19f1319e97",
-      "created_at": "2026-11-28T03:36:09.088Z"
+      "content_hash": "b25e3fd4c9d0dd1c2d2d7d52ef9f130dedbb551019bd7e5db9e90c15e211ed7a",
+      "created_at": "2026-11-29T03:06:00.561Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -26766,8 +26766,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-gguf-research-knowledge-intelligence-liquidai-lfm3-1-7b-gg.md",
       "repository": "LiquidAI/LFM3-1.7B-GGUF",
-      "content_hash": "ed1143f7af0c7b9952df96879044bfe5f35e88a709f0cc9e7c66063678b8cbbe",
-      "created_at": "2026-11-25T13:20:25.324Z"
+      "content_hash": "ee9b71d9c78b66e5b46c6271b4bc9e7efa20fb1f4afda6f50e0cf8afe71d3364",
+      "created_at": "2026-11-29T03:05:38.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-gguf-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-gguf-learnings-core-invari",
@@ -26775,8 +26775,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-gguf-learnings-research-knowledge-intelligence-hf-liquidai.md",
       "repository": "hf-liquidai-lfm3-1.7b-gguf-learnings",
-      "content_hash": "0d0e54408872b6463740474afe2286aa1ad403ef3e864addb0d1f1bdc1b3a238",
-      "created_at": "2026-11-25T13:20:41.507Z"
+      "content_hash": "1543b8391c456e890a764ccbe0820fbcdd029195731398ed918f8539e42f37e9",
+      "created_at": "2026-11-29T03:05:59.537Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-query-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-query-core-invariants",
@@ -27933,8 +27933,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "ebbce0a266095553ceb65540e050ff0c12f2b2607be0afbe4aae3f747a9a9e90",
-      "created_at": "2026-11-29T01:44:28.746Z"
+      "content_hash": "7b34093263adc1918109746cc16c9c6e2d7f571a3747e9b02da663f5bcda02b2",
+      "created_at": "2026-11-29T03:06:02.113Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",

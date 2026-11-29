@@ -14264,3 +14264,5 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `8d978f48` | Multi-dimensional audit evidence | 2026-11-29T02:40:49.571Z |
 | `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-11-29T02:50:42.840Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `2bb94fdf` | Multi-dimensional audit evidence | 2026-11-29T02:50:56.935Z |
+| `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T03:05:38.531Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `a8da01c8` | Multi-dimensional audit evidence | 2026-11-29T03:05:55.195Z |

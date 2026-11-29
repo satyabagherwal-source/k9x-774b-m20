@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T02:50:56.946Z",
+  "last_updated": "2026-11-29T03:05:55.208Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "b5519ce8d4f689a8cdea6b50819fb0aa973766f4bf1aeb5387b755314afc5e12",
-      "verified_at": "2026-11-28T06:53:34.000Z",
+      "content_hash": "c974687cf7ae146a5c141bc41e51a88d36e1f9375feb6c3014518698588fa5ab",
+      "verified_at": "2026-11-29T03:05:55.207Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T06:53:34.000Z"
+      "last_updated": "2026-11-29T03:05:55.207Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -17436,14 +17436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-      "content_hash": "7d2b2d59b4ca2497886fcccb339d28444360802df496f1a35a5cf55113fae245",
-      "verified_at": "2026-11-25T13:20:25.103Z",
+      "content_hash": "08320405305d100e83b88e3a392d6a58e74c3fb858f839f67f9ce9c838a6515e",
+      "verified_at": "2026-11-29T03:05:38.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T13:20:25.103Z"
+      "last_updated": "2026-11-29T03:05:38.542Z"
     },
     "speridlabs/idol": {
       "repository": "speridlabs/idol",

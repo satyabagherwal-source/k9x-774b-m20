@@ -14231,3 +14231,5 @@
 | `CYCLE-20261129-FEZK` | `2026-11-29T02:40:49.568Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11193` | Yes (`dbc91b88...`) |
 | `CYCLE-20261129-S4R6` | `2026-11-29T02:50:42.834Z` | `OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md` | Yes (`21d5b4a6...`) |
 | `CYCLE-20261129-SFMP` | `2026-11-29T02:50:56.929Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11194` | Yes (`342b236f...`) |
+| `CYCLE-20261129-BBVI` | `2026-11-29T03:05:38.526Z` | `LiquidAI/LFM3-1.7B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md` | Yes (`08320405...`) |
+| `CYCLE-20261129-BOQF` | `2026-11-29T03:05:55.191Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11195` | Yes (`c974687c...`) |
