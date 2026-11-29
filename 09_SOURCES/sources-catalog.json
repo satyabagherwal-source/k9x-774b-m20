@@ -11665,8 +11665,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-0.6b",
     "license": "Open-Source",
-    "contentHash": "c93c066b6344b42ab52e4c7ba3f5ec9998aa052d86b2c0793fe5ec370ef4c09d",
-    "lastHarvestedAt": "2026-11-25T14:23:45.114Z",
+    "contentHash": "4e85dbb2268cc56bde80870d7888419af60ed393f04bf5ae4a998ea936c6a84e",
+    "lastHarvestedAt": "2026-11-29T04:02:06.391Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b"
   },
   "dagoste-squadra": {

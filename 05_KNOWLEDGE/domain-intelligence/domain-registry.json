@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T03:52:39.191Z",
+  "last_updated": "2026-11-29T04:02:20.256Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -21184,10 +21184,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "c8bfe8d52c82cc9d9923c0304f1170a77baf9c9bc4e3caea11047fb4e3b7f115",
-      "created_at": "2026-11-25T14:41:41.172Z"
+      "content_hash": "8db131d5168a3aab0f1ba5e4a7e20b43723743d23051d810f6e3db41e2fd69bc",
+      "created_at": "2026-11-29T04:02:06.765Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -27933,8 +27933,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "fd3f1fc8711f7cc18d018780f14ecd8c530e2a141c8fb727cf212751629be46a",
-      "created_at": "2026-11-29T03:27:27.762Z"
+      "content_hash": "0375906569a6b4958a8be7c61d82c704d3b2ce399f960a3f8be32b9b6db04a7b",
+      "created_at": "2026-11-29T04:02:18.617Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -34076,8 +34076,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "561a233e7331dab53ba553a29c53a6994af41ba0f0ff7a5e390653ad7f9110f3",
-      "created_at": "2026-11-29T03:52:37.497Z"
+      "content_hash": "d3e160c3665e7a53fd34751e272dcf89a369efda86d622465ce95fb8c0e29e26",
+      "created_at": "2026-11-29T04:02:20.256Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -39213,8 +39213,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
-      "content_hash": "81be9c5c75bbfac84a24d22556da0940465f4b2e697ac98a0a9aebf127e85775",
-      "created_at": "2026-11-25T14:24:01.974Z"
+      "content_hash": "99404b8c019c3249929bbc3c2cc18b39e1ef2d41d8c9cfd5fc7c876bc3ca5c41",
+      "created_at": "2026-11-29T04:02:17.330Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants",

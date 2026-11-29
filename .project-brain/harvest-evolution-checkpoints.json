@@ -1,14 +1,14 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T03:52:39.386Z",
+  "last_updated": "2026-11-29T04:02:21.054Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-11-29T03:27:26.822Z",
+      "processed_at": "2026-11-29T04:02:17.663Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-11-29T03:52:36.743Z",
+      "processed_at": "2026-11-29T04:02:19.174Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3683,7 +3683,7 @@
       "staged_for_review": 0
     },
     "hf-edge0-audio8-tts-realistic-0.6b-learnings.md": {
-      "processed_at": "2026-11-25T14:24:01.693Z",
+      "processed_at": "2026-11-29T04:02:16.970Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4093,7 +4093,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 5583,
+  "total_dossiers_evaluated": 5586,
   "total_canonical_promoted": 615,
-  "total_staged_for_review": 4239
+  "total_staged_for_review": 4241
 }

@@ -14275,3 +14275,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-29T03:44:09.286Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `1e21e539` | Multi-dimensional audit evidence | 2026-11-29T03:44:23.431Z |
 | `learn-huggingface-sulphurai-sulphur-3` | `https://huggingface.co/SulphurAI/Sulphur-3` | `hf-sulphur` | Multi-dimensional audit evidence | 2026-11-29T03:52:24.444Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-11-29T04:02:06.391Z |

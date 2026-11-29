@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T03:52:24.449Z",
-  "total_cycles_completed": 13505,
-  "total_learnings_persisted": 13505,
+  "last_updated": "2026-11-29T04:02:06.398Z",
+  "total_cycles_completed": 13506,
+  "total_learnings_persisted": 13506,
   "total_rules_promoted": 12131,
   "history": [
-    {
-      "timestamp": "2026-11-28T09:33:31.535Z",
-      "repository": "TanStack/router",
-      "learningId": "learn-github-tanstack-router",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T09:33:45.035Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-11-29T03:52:24.449Z",
       "repository": "SulphurAI/Sulphur-3",
       "learningId": "learn-huggingface-sulphurai-sulphur-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T04:02:06.398Z",
+      "repository": "Edge0/Audio8-TTS-Realistic-Air",
+      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T03:52:39.191Z",
+  "last_updated": "2026-11-29T04:02:20.783Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6202306ff9a2f99a65b33b6b55ec117747d3aa37be14c2b5e98c97c0dbdfa28e",
+      "content_hash": "3a96be0d12a2c63ddafcd5fa7ca463fbdfcb923ff014c6a01b21483238452d03",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T03:52:37.698Z"
+      "persisted_at": "2026-11-29T04:02:20.532Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f133cb26c147194effc85e536cb24c809e75e822e4578e1bf471cb69b1e17e0",
+      "content_hash": "5a0f4d5099245c83e1741efb28b8a8306e8e47320564e14884d54df34fe975c8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T03:52:37.876Z"
+      "persisted_at": "2026-11-29T04:02:20.783Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfa8f89f26e1ee1e352d7fc28ad2d26b1b2063b89d0689a3511ccdbe1f6d9180",
+      "content_hash": "999aa7f7a7f795513624642de58b545a4a8600e7620212aa6a2e5edfd331ff28",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T03:27:28.077Z"
+      "persisted_at": "2026-11-29T04:02:18.892Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -226700,7 +226700,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
       "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
-      "content_hash": "c93c066b6344b42ab52e4c7ba3f5ec9998aa052d86b2c0793fe5ec370ef4c09d",
+      "content_hash": "4e85dbb2268cc56bde80870d7888419af60ed393f04bf5ae4a998ea936c6a84e",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md",
       "promoted_rules": [
@@ -226725,7 +226725,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T14:23:44.811Z",
+      "verified_at": "2026-11-29T04:02:06.031Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249067,13 +249067,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "source_version": "hf-edge0-audio8-tts-realistic-air",
-      "content_hash": "c8bfe8d52c82cc9d9923c0304f1170a77baf9c9bc4e3caea11047fb4e3b7f115",
+      "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
+      "content_hash": "8db131d5168a3aab0f1ba5e4a7e20b43723743d23051d810f6e3db41e2fd69bc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T14:41:41.172Z"
+      "persisted_at": "2026-11-29T04:02:06.765Z"
     },
     "learn-github-mrkai77-loop": {
       "learning_id": "learn-github-mrkai77-loop",
@@ -278935,9 +278935,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd3f1fc8711f7cc18d018780f14ecd8c530e2a141c8fb727cf212751629be46a",
+      "content_hash": "0375906569a6b4958a8be7c61d82c704d3b2ce399f960a3f8be32b9b6db04a7b",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T03:27:27.762Z"
+      "persisted_at": "2026-11-29T04:02:18.617Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -302352,9 +302352,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "561a233e7331dab53ba553a29c53a6994af41ba0f0ff7a5e390653ad7f9110f3",
+      "content_hash": "d3e160c3665e7a53fd34751e272dcf89a369efda86d622465ce95fb8c0e29e26",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T03:52:37.497Z"
+      "persisted_at": "2026-11-29T04:02:20.256Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -323505,9 +323505,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "81be9c5c75bbfac84a24d22556da0940465f4b2e697ac98a0a9aebf127e85775",
+      "content_hash": "99404b8c019c3249929bbc3c2cc18b39e1ef2d41d8c9cfd5fc7c876bc3ca5c41",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T14:24:01.974Z"
+      "persisted_at": "2026-11-29T04:02:17.330Z"
     },
     "candidate_directive-utils-add-repository-field-for-npm-provenance-publish": {
       "item_id": "candidate_directive-utils-add-repository-field-for-npm-provenance-publish",
@@ -364215,13 +364215,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZQU7-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C8FQ-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "91e7b6d523060385728571a08781bb19905492e0c0487c256ac4325ce415326a",
+      "content_hash": "9f5c0dde98f803f8e122c905fb01d0269c0d01d775235e7a4a76e4922a427b24",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T03:52:37.280Z"
+      "persisted_at": "2026-11-29T04:02:19.959Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -376375,13 +376375,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3DVB-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C764-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f9c9bf563b7fcb29d8e2b4bf36435f8521c3323152d6c98888e8b7f3bc17c5c",
+      "content_hash": "f442b5fbd229c1279845b7485005ce901d8a3e67c11b2c3165cd5271b5d9049a",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T03:27:27.479Z"
+      "persisted_at": "2026-11-29T04:02:18.316Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",

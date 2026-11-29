@@ -14242,3 +14242,4 @@
 | `CYCLE-20261129-OUV6` | `2026-11-29T03:44:09.282Z` | `AtomicChat/LFM3-1.7B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md` | Yes (`cf25d9d5...`) |
 | `CYCLE-20261129-P5S4` | `2026-11-29T03:44:23.428Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11198` | Yes (`fa0c0833...`) |
 | `CYCLE-20261129-ZGXL` | `2026-11-29T03:52:24.441Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md` | Yes (`2fb5dc4c...`) |
+| `CYCLE-20261129-BXYQ` | `2026-11-29T04:02:06.386Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md` | Yes (`4e85dbb2...`) |

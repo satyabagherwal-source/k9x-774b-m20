@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-0BKT",
-    "timestamp": "2026-11-27T06:37:41.405Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-    "contentHash": "e2a4d90b5a3f3e5774edd51ecafe51cf6368a1a9f432728e31539d43480a653c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-0C73",
     "timestamp": "2026-11-27T06:37:42.207Z",
     "repository": "zvec-ai/zvec-grep",
@@ -7490,6 +7475,21 @@
     "repository": "SulphurAI/Sulphur-3",
     "learningId": "learn-huggingface-sulphurai-sulphur-3",
     "contentHash": "2fb5dc4c75786f3182992f41d13cd3cf4fe7a8be525c519bb711db29c76a5eb4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-BXYQ",
+    "timestamp": "2026-11-29T04:02:06.386Z",
+    "repository": "Edge0/Audio8-TTS-Realistic-Air",
+    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
+    "contentHash": "4e85dbb2268cc56bde80870d7888419af60ed393f04bf5ae4a998ea936c6a84e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
