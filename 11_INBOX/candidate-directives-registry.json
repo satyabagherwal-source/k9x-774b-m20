@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T06:50:33.559Z",
+  "last_updated": "2026-11-29T06:59:23.884Z",
   "directives": [
     {
       "id": "CD-001",
@@ -49830,14 +49830,14 @@
     },
     {
       "id": "CD-NXWS",
-      "directive_title": "topdown: Reuse pooled step continuation for bare terms",
-      "source_repo": "open-policy-agent-opa-learnings",
+      "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NXWS-topdown-reuse-pooled-step-continuation-for-bare-terms.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-NXWS-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-23",
-      "domain_letter": "H"
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
     },
     {
       "id": "CD-REV-F4A474",
@@ -78315,11 +78315,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-PHR8",
+      "id": "CD-NWY9",
       "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PHR8-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-NWY9-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -79585,6 +79585,33 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-10BA24-bump-version-number.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-640D50",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-640D50-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-65C2F2",
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-65C2F2-soft-deactivation-fix-interrupted-catch-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-CB57CB",
+      "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CB57CB-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
       "staged_date": "2026-11-29"
     }
   ]

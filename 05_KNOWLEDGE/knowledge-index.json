@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T06:50:33.980Z",
+  "last_updated": "2026-11-29T06:59:24.530Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cadf05d42e72f3649fb4677095d701a8d901f787718eb31990724b417b289ea8",
+      "content_hash": "a56c47a1e4d7050b9c2efc2b79c02e32fd1abddc8d98da52113e4b5cc19e13be",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:22:49.779Z"
+      "persisted_at": "2026-11-29T06:59:24.335Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "79fe1cf6b9eb557ea8da48379678863da95e08db825c4f410c312b860af9a817",
+      "content_hash": "60376db8668d7e30607c7c1124592bfe24ccd35346ee63f55dd24f047e8faf59",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:22:50.034Z"
+      "persisted_at": "2026-11-29T06:59:24.530Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "34f13cfde702c7d96ff3f833fb26a9cb64b3b304de106b750ff0fab96fb56a69",
+      "content_hash": "20432100f1bff29af4dfe080d8d5f33a400294138595b629473c2d96d7af624a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:32:37.236Z"
+      "persisted_at": "2026-11-29T06:59:23.089Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -279000,9 +279000,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "81f94e2a3337c7cf8af3c2bb4b53e315f0c56e5cbfee66db67550f9dc5c2e3d8",
+      "content_hash": "a5add9db9e2d09750c8a612e60ba839009c69efb0a5eb9d74cd68441bfe684c9",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T06:32:36.952Z"
+      "persisted_at": "2026-11-29T06:59:22.871Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -283868,13 +283868,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6f3a1dbf56f3df87216e9d59900ded954874d5af4f4e9a9c19b115266f7264b",
+      "content_hash": "34c5c9415cff28f7c19c7ac97abe421b719a6c2d39d9522d3d3f66da057aa03a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:08:59.626Z"
+      "persisted_at": "2026-11-29T06:59:21.897Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -284063,7 +284063,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "34be4abc281f762ea7a8b27c1725724509506ea2cd38f438a33a59c485e3cbd5",
+      "content_hash": "81310817dfc5f06060d3c5018a8bf4b014ed107aa987335fcafef01a266559f1",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -284072,7 +284072,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T23:49:59.983Z",
+      "verified_at": "2026-11-29T06:59:09.695Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284089,9 +284089,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "d64728c715e7c098e7620b75816aedb299d58b100dd32fbe26e61de211e13323",
+      "content_hash": "06e3c226e1bd7dc41f8d7a82b80a9cc22a8f85cb4946c52750c52567c4a32fbc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:50:00.464Z"
+      "persisted_at": "2026-11-29T06:59:10.243Z"
     },
     "rule-9024": {
       "learning_id": "rule-9024",
@@ -302422,9 +302422,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0ff4e7d90d029e94da46f03319187b65090e6af20c98d3b845c030b10354efe",
+      "content_hash": "5f268fe48d9e3b6a6333feb58dfecbc2e25c3309741e286ee10a5853fb442160",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:22:49.500Z"
+      "persisted_at": "2026-11-29T06:59:24.117Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -364295,13 +364295,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CWHA-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NXWS-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "38326fcc10c8bef9a0d7b585d47f29db71e7d6b564328fee3bdf8a9be01c4f8d",
+      "content_hash": "db44a1a1e50ba0ac900b99366768fee30acf8fe9625d1ec0bc3ba2afc8513438",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:22:49.198Z"
+      "persisted_at": "2026-11-29T06:59:23.884Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -376455,13 +376455,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PHR8-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NWY9-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bc46fb528682f6721d627b55968bed578d01b4f56c82942f9819b30a5792490",
+      "content_hash": "30184687deee2325dfc7117b993a9152b865cab14dab1e7abebaca0780e1c31f",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T06:32:36.644Z"
+      "persisted_at": "2026-11-29T06:59:22.642Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",

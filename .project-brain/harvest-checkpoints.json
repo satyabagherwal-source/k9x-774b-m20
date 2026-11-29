@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T06:50:21.065Z",
+  "last_updated": "2026-11-29T06:59:10.004Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17916,14 +17916,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "34be4abc281f762ea7a8b27c1725724509506ea2cd38f438a33a59c485e3cbd5",
-      "verified_at": "2026-11-25T23:50:00.251Z",
+      "content_hash": "81310817dfc5f06060d3c5018a8bf4b014ed107aa987335fcafef01a266559f1",
+      "verified_at": "2026-11-29T06:59:10.004Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T23:50:00.251Z"
+      "last_updated": "2026-11-29T06:59:10.004Z"
     },
     "matthart1983/netwatch": {
       "repository": "matthart1983/netwatch",

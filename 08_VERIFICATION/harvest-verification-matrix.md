@@ -14282,3 +14282,4 @@
 | `CYCLE-20261129-151O` | `2026-11-29T06:41:40.044Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11212` | Yes (`d3eba095...`) |
 | `CYCLE-20261129-C9YO` | `2026-11-29T06:50:19.632Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`a484a374...`) |
 | `CYCLE-20261129-CB23` | `2026-11-29T06:50:21.051Z` | `Ataraxy-Labs/sem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11213` | Yes (`866e0e99...`) |
+| `CYCLE-20261129-NN6U` | `2026-11-29T06:59:09.990Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md` | Yes (`81310817...`) |

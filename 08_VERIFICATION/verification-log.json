@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-9L4V",
-    "timestamp": "2026-11-27T09:32:51.391Z",
-    "repository": "arkivanov/Decompose",
-    "learningId": "learn-github-arkivanov-decompose",
-    "contentHash": "0eff7d989b0009bbafb23f659407cf5cbff581bfc4396ea3d36472ce0d73c227",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-BKD0",
     "timestamp": "2026-11-27T09:34:23.700Z",
     "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -7492,6 +7477,21 @@
     "contentHash": "866e0e99650bb9495a9906ac94b15b946015e7360fe01d3d364777f592d3932d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-NN6U",
+    "timestamp": "2026-11-29T06:59:09.990Z",
+    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
+    "contentHash": "81310817dfc5f06060d3c5018a8bf4b014ed107aa987335fcafef01a266559f1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

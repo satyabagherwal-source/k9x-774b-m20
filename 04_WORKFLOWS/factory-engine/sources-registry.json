@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T06:50:31.417Z",
-    "lastVerified": "2026-11-29T06:50:31.417Z",
+    "lastChecked": "2026-11-29T06:59:21.451Z",
+    "lastVerified": "2026-11-29T06:59:21.451Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T06:22:39.866Z",
+    "lastChecked": "2026-11-29T06:59:21.441Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T06:22:39.866Z"
+    "lastVerified": "2026-11-29T06:59:21.441Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1191,8 +1191,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T02:40:37.509Z",
-    "lastVerified": "2026-11-29T02:40:37.509Z",
+    "lastChecked": "2026-11-29T06:59:16.507Z",
+    "lastVerified": "2026-11-29T06:59:16.507Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1627,9 +1627,9 @@
   "seaql-sea-orm": {
     "name": "sea-orm",
     "officialUrl": "https://github.com/SeaQL/sea-orm",
-    "lastChecked": "2026-11-28T07:30:50.556Z",
+    "lastChecked": "2026-11-29T06:59:18.916Z",
     "revisionIdentifier": "c453c64e",
-    "lastVerified": "2026-11-28T07:30:50.556Z"
+    "lastVerified": "2026-11-29T06:59:18.916Z"
   },
   "software-mansion-argent": {
     "name": "software-mansion/argent",
@@ -4665,9 +4665,9 @@
   "wix-react-native-ui-lib": {
     "name": "react-native-ui-lib",
     "officialUrl": "https://github.com/wix/react-native-ui-lib",
-    "lastChecked": "2026-11-27T00:33:00.124Z",
+    "lastChecked": "2026-11-29T06:59:11.673Z",
     "revisionIdentifier": "d9ab2e6a",
-    "lastVerified": "2026-11-27T00:33:00.124Z"
+    "lastVerified": "2026-11-29T06:59:11.673Z"
   },
   "sealerio-sealer": {
     "name": "sealer",
@@ -6690,9 +6690,9 @@
   "someengineering-fixinventory": {
     "name": "fixinventory",
     "officialUrl": "https://github.com/someengineering/fixinventory",
-    "lastChecked": "2026-11-28T09:54:23.000Z",
+    "lastChecked": "2026-11-29T06:59:13.957Z",
     "revisionIdentifier": "21183338",
-    "lastVerified": "2026-11-28T09:54:23.000Z"
+    "lastVerified": "2026-11-29T06:59:13.957Z"
   },
   "olric-data-olric": {
     "name": "olric",
@@ -6903,9 +6903,9 @@
   "sentrux-sentrux": {
     "name": "sentrux",
     "officialUrl": "https://github.com/sentrux/sentrux",
-    "lastChecked": "2026-11-28T03:26:21.420Z",
+    "lastChecked": "2026-11-29T06:59:06.388Z",
     "revisionIdentifier": "6f8ff3c1",
-    "lastVerified": "2026-11-28T03:26:21.420Z"
+    "lastVerified": "2026-11-29T06:59:06.388Z"
   },
   "hf-baai-bge-base-en-v1.5": {
     "name": "BAAI/bge-base-en-v1.5",
@@ -14317,12 +14317,12 @@
     "officialUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T23:49:59.580Z",
-    "lastVerified": "2026-11-25T23:49:59.580Z",
+    "lastChecked": "2026-11-29T06:59:09.226Z",
+    "lastVerified": "2026-11-29T06:59:09.226Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-    "contentHash": "34be4abc281f762ea7a8b27c1725724509506ea2cd38f438a33a59c485e3cbd5",
+    "contentHash": "81310817dfc5f06060d3c5018a8bf4b014ed107aa987335fcafef01a266559f1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T06:50:21.061Z",
-  "total_cycles_completed": 13544,
-  "total_learnings_persisted": 13544,
+  "last_updated": "2026-11-29T06:59:10.001Z",
+  "total_cycles_completed": 13545,
+  "total_learnings_persisted": 13545,
   "total_rules_promoted": 12150,
   "history": [
-    {
-      "timestamp": "2026-11-28T15:19:21.341Z",
-      "repository": "tuist/tuist",
-      "learningId": "learn-github-tuist-tuist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T15:19:24.258Z",
       "repository": "TypeWhisper/typewhisper-mac",
@@ -1403,6 +1396,13 @@
       "repository": "Ataraxy-Labs/sem",
       "learningId": "learn-github-ataraxy-labs-sem",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:59:10.001Z",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
