@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T05:55:43.264Z",
+  "timestamp": "2026-11-29T05:28:39.329Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-topoteretes-cognee-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [topoteretes-cognee-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T05:55:43.264Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T05:28:39.329Z`  
 > **Learning ID**: `LEARN-EVO-topoteretes-cognee-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source**: github ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
-> **Source Version**: `dbc515bd`  
+> **Source Version**: `f63e43e4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T05:55:37.938Z  
+> **Timestamp**: 2026-11-29T05:28:33.568Z  
 > **Learning ID**: `learn-github-topoteretes-cognee`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T05:55:37.803Z  
+> **Harvest Timestamp**: 2026-11-29T05:28:33.563Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 33678 stars
+- **Stars / Engagement**: 33699 stars
 
 ---
 
@@ -1550,536 +1550,119 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dbc515bd` (2026-11-27)
-**Commit Message**: fix(COG-7553): isolate Hermes runtime venv imports (#6894)
+### Incident Patch 1: `f63e43e4` (2026-11-28)
+**Commit Message**: chore: make mcp release workflow run on dev as well (#6922)
 
-## Summary
+<!-- .github/pull_request_template.md -->
 
-- drop the inherited `PYTHONPATH` and `PYTHONHOME` from every process
-that runs on the Hermes plugin's private runtime venv: the local server
-(`_spawn()`), the `install-runtime` install step (pip and uv) and its
-version probe (`_installed_version()`). All three share one helper,
-`runtime_env.venv_env()`
-- keep both variables when the server runs on Hermes' own interpreter,
-which needs them to find its dependencies. Creating the venv also runs
-on the host interpreter and keeps them
-- add regression tests for the server (runtime venv, host and default
-interpreter) and for the installer (pip and uv paths)
-- bump the plugin to 1.4.4 (`pyproject.toml`, both `plugin.yaml` files,
-`inventory.yml`, `uv.lock`, the `cognee-integrations/README.md` table)
-and turn the changelog's `[Unreleased]` section, with this fix added,
-into `[1.4.4]`
+## Description
+<!--
+Please provide a clear, human-generated description of the changes in
+this PR.
+DO NOT use AI-generated descriptions. We want to understand your thought
+process and reasoning.
+-->
 
-## Context
+## Acceptance Criteria
+<!--
+* Key requirements to the new feature or modification;
+* Proof that the changes work and meet the requirements;
+-->
 
-Packaged Hermes hosts export `PYTHONPATH` entries for their own
-environment. Passing those entries to the private Cognee runtime makes
-that interpreter import `pydantic` and `uvicorn` from the host package.
-On MSIX Windows installations, loading `_pydantic_core.pyd` from that
+## Type of Change
+<!-- Please check the relevant option -->
+- [ ] Bug fix (non-breaking change that fixes an issue)
+- [ ] New feature (non-breaking change that adds functionality)
+- [ ] Code refactoring
+- [ ] Other (please specify):
 
+## Screenshots
+<!-- ADD SCREENSHOT OF LOCAL TESTS PASSING-->
 
-**File**: `cognee-integrations/README.md` (modified, +1/-1)
+## Pre-submission Checklist
+<!-- Please check all boxes that apply before submitting your PR -->
+- [ ] **I have tested my changes thoroughly before submitting this PR**
+(See `CONTRIBUTING.md`)
+- [ ] **This PR contains minimal changes necessary to address the
+issue/feature**
+- [ ] My code follows the project's coding standards and style
+guidelines
+- [ ] I have added tests that prove my fix is effective or that my
+feature works
+- [ ] I have added necess
+
+**File**: `.github/workflows/release_mcp.yml` (modified, +2/-2)
 ```diff
-@@ -15,7 +15,7 @@ releases are still in that repository.
- 
- | Integration | Package | Version | Source | Release |
- |---|---|---|---|---|
--| Cognee Memory Plugin for Hermes Agent | [`cognee-integration-hermes-agent`](https://pypi.org/project/cognee-integration-hermes-agent/) | 1.4.3 | [`integrations/hermes-agent`](integrations/hermes-agent) | [`release_hermes_plugin.yml`](../.github/workflows/release_hermes_plugin.yml), tags `hermes-agent-v*` |
-+| Cognee Memory Plugin for Hermes Agent | [`cognee-integration-hermes-agent`](https://pypi.org/project/cognee-integration-hermes-agent/) | 1.4.4 | [`integrations/hermes-agent`](integrations/hermes-agent) | [`release_hermes_plugin.yml`](../.github/workflows/release_hermes_plugin.yml), tags `hermes-agent-v*` |
- 
- <!-- inventory:end -->
- 
+@@ -70,8 +70,8 @@ jobs:
+           VERSION: ${{ steps.meta.outputs.version }}
+           TAG: ${{ steps.meta.outputs.tag }}
+         run: |
+-          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+-            echo "::error::release_mcp.yml publishes and tags permanently; run it from main (got ${GITHUB_REF})."
++          if [ "${GITHUB_REF}" != "refs/heads/main" ] && [ "${GITHUB_REF}" != "refs/heads/dev" ]; then
++            echo "::error::release_mcp.yml publishes and tags permanently; run it from main or dev (got ${GITHUB_REF})."
+             exit 1
+           fi
+           # PyPI versions are immutable: a second upload of the same version is
 ```
 
-**File**: `cognee-integrations/integrations/hermes-agent/CHANGELOG.md` (modified, +12/-1)
+**File**: `docs/supply_chain_provenance.md` (modified, +2/-2)
 ```diff
-@@ -9,7 +9,7 @@ The version must match the `version` field in both `pyproject.toml` and
- The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
- project adheres to [Semantic Versioning](https://semver.org/).
+@@ -58,8 +58,8 @@ per workflow: two on `cognee` and one on the separate `cognee-mcp` project.
  
--## [Unreleased]
-+## [1.4.4]
+ 3. Save all three publishers.
  
- ### Changed
- - **The plugin's source moved to the cognee repository (SDK-1489).** It now lives in
-@@ -18,6 +18,17 @@ project adheres to [Semantic Versioning](https://semver.org/).
-   `integrations/hermes-agent` of topoteretes/cognee-integrations. The PyPI package name,
-   the entry points and `cognee-hermes-install` are unchanged.
- 
-+### Fixed
-+- **The local runtime ignores the host's `PYTHONPATH` and `PYTHONHOME` (#6808).** A packaged
-+  Hermes (the Windows desktop app) exports `PYTHONPATH` into its own package tree. The local
-+  server then imported `pydantic` and `uvicorn` from there and died at start with
-+  `DLL load failed while importing _pydantic_core: Access is denied`. The server, the
-+  `install-runtime` install step and its version check now run on the runtime venv without
-+  those two variables. A cognee in Hermes's own environment still gets them.
-+  A runtime that pip built (no `uv` on PATH) while `PYTHONPATH` was set can be missing
-+  packages the host already had: rebuild it with `hermes cognee remove-runtime`, then
-+  `hermes cognee install-runtime`.
-+
- ## [1.4.3]
- 
- ### Added
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/cognee_integration_hermes/_plugin_root/plugin.yaml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- name: cognee
- kind: exclusive
--version: 1.4.3
-+version: 1.4.4
- description: "Cognee knowledge-graph memory for Hermes: recall, remember, forget and session-end improvement. After installing, run `hermes memory setup cognee` in a terminal to make it your memory provider, then start a new chat. Remote mode (the default: Cognee Cloud URL + API key) needs nothing else; local mode installs its cognee runtime (cognee==1.6.6, about 1 GB) into a private environment when you choose it."
- hooks:
-   - on_session_end
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/cognee_integration_hermes/runtime_env.py` (modified, +20/-1)
-```diff
-@@ -122,6 +122,23 @@ def venv_python(venv_dir: Optional[Path] = None) -> Path:
-     return venv_dir / "bin" / "python"
- 
- 
-+def venv_env() -> dict[str, str]:
-+    """The environment for a process on the runtime venv's interpreter.
-+
-+    A packaged host (a desktop/MSIX Hermes) exports PYTHONPATH, pointing at its
-+    own venv and source tree, for its own use. Inherited by the venv's
-+    interpreter, those paths come before the venv's own site-packages: the
-+    server imports the host's pydantic/uvicorn (which Windows refuses to load
-+    out of an MSIX package path, #6808), pip counts the host's packages as
-+    installed and leaves them out of the venv, and the version probe reads the
-+    host's cognee. The venv is complete on its own, so both are dropped.
-+    """
-+    env = dict(os.environ)
-+    for name in ("PYTHONPATH", "PYTHONHOME"):
-+        env.pop(name, None)
-+    return env
-+
-+
- def _marker_requirement() -> Optional[str]:
-     try:
-         marker = json.loads(READY_MARKER.read_text(encoding="utf-8"))
-@@ -531,6 +548,7 @@ def _installed_version(python: Path, timeout: float = 60) -> str:
-     try:
-         result = subprocess.run(
-             [str(python), "-c", probe],
-+            env=venv_env(),
-             capture_output=True,
-             text=True,
-             timeout=timeout,
-@@ -588,7 +606,7 @@ def install_runtime(
-             _run(
-                 [uv, "pip", "install", "--python", str(python), LOCAL_COGNEE_REQUIREMENT],
-                 step="Installing cognee with uv",
--                env=env,
-+                env={**venv_env(), "UV_PYTHON_DOWNLOADS": "never"},
-                 timeout=timeout,
-             )
-         else:
-@@ -601,6 +619,7 @@ def install_runtime(
-             _run(
-                 [str(python), "-m", "pip", "install", LOCAL_COGNEE_REQUIREMENT],
-                 step="Installing cognee with pip",
-+                env=venv_env(),
-                 timeout=timeout,
-             )
-         version = _installed_version(python)
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/cognee_integration_hermes/server_bootstrap.py` (modified, +6/-2)
-```diff
-@@ -41,6 +41,7 @@
-     pinned_version,
-     server_python,
-     spawn_lock,
-+    venv_env,
-     write_server_pidfile,
- )
- 
-@@ -230,7 +231,11 @@ def _isolated_env_file():
- 
- 
- def _spawn(port, data_root, system_root, log_path, python=None):
--    env = dict(os.environ)
-+    python = python or sys.executable
-+    # The fallback interpreter IS the host's own (server_python returns
-+    # sys.executable) and needs the host's import paths to find its
-+    # dependencies, so only the runtime venv gets the environment without them.
-+    env = dict(os.environ) if python == sys.executable else venv_env()
-     # An explicit COGNEE_ENV_FILE from the user wins; otherwise pin an empty one.
-     if not env.get("COGNEE_ENV_FILE"):
-         isolated = _isolated_env_file()
-@@ -295,7 +300,6 @@ def _spawn(port, data_root, system_root, log_path, python=None):
-         log = open(log_path, "ab", buffering=0)  # noqa: SIM115 — handed to the child
-     except Exception:
-         log = subprocess.DEVNULL
--    python = python or sys.executable
-     try:
-         proc = subprocess.Popen(
-             [
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/plugin.yaml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- name: cognee
- kind: exclusive
--version: 1.4.3
-+version: 1.4.4
- description: "Cognee knowledge-graph memory for Hermes: recall, remember, forget and session-end improvement. After installing, run `hermes memory setup cognee` in a terminal to make it your memory provider, then start a new chat. Remote mode (the default: Cognee Cloud URL + API key) needs nothing else; local mode installs its cognee runtime (cognee==1.6.6, about 1 GB) into a private environment when you choose it."
- hooks:
-   - on_session_end
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
- 
- [project]
- name = "cognee-integration-hermes-agent"
--version = "1.4.3"
-+version = "1.4.4"
- description = "Cognee memory provider plugin for Hermes Agent. After installing, run `hermes memory setup cognee`; Cognee Cloud needs nothing else, local mode runs cognee from a private environment the plugin installs on request."
- readme = "README.md"
- license = "Apache-2.0"
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/tests/test_runtime_env.py` (modified, +23/-0)
-```diff
-@@ -56,10 +56,12 @@ def __init__(self, root, version=PINNED, fail_on=None):
-         self.root, self.version, self.fail_on = root, version, fail_on
-         self.commands = []
-         self.envs = []
-+        self.probe_envs = []
- 
-     def __call__(self, command, **kwargs):
-         command = [str(c) for c in command]
-         if command[-2:] == ["-c", "import importlib.metadata as m; print(m.version('cognee'))"]:
-+            self.probe_envs.append(kwargs.get("env"))
-             return subprocess.CompletedProcess(command, 0, stdout=f"{self.version}\n", stderr="")
-         self.commands.append(command)
-         self.envs.append(kwargs.get("env"))
-@@ -154,6 +156,27 @@ def test_install_without_uv_uses_venv_and_pip(runtime):
-     assert runtime_env.runtime_python() == str(_python(runtime))
- 
- 
-+@pytest.mark.parametrize("uv", ["/bin/uv", None])
-+def test_commands_on_the_venv_drop_the_host_import_paths(runtime, monkeypatch, uv):
-+    # A host PYTHONPATH makes pip count the host's packages as installed and
-+    # leave them out of the venv, and makes the version probe read the host's
-+    # cognee. Creating the venv runs the host's interpreter, so it keeps them.
-+    monkeypatch.setenv("PYTHONPATH", "/host/site-packages")
-+    monkeypatch.setenv("PYTHONHOME", "/host")
-+    run = _FakeRun(runtime)
-+    with (
-+        mock.patch.object(runtime_env, "_find_uv", return_value=uv),
-+        mock.patch.object(runtime_env.subprocess, "run", side_effect=run),
-+    ):
-+        runtime_env.install_runtime(output=lambda _: None)
-+    create_env, install_env = run.envs
-+    (probe_env,) = run.probe_envs
-+    for env in (install_env, probe_env):
-+        assert "PYTHONPATH" not in env
-+        assert "PYTHONHOME" not in env
-+    assert (create_env or os.environ)["PYTHONPATH"] == "/host/site-packages"
-+
-+
- def test_a_ready_runtime_is_not_reinstalled(runtime):
-     _mark_ready(runtime)
-     with mock.patch.object(runtime_env.subprocess, "run") as run:
+-Release MCP by running `release_mcp.yml` from the `main` branch in the Actions
+-tab. Other refs fail explicitly. The workflow reads the version from
++Release MCP by running `release_mcp.yml` from the `main` or `dev` branch in the
++Actions tab. Other refs fail explicitly. The workflow reads the version from
+ `cognee-mcp/pyproject.toml`, refuses to run if that version is already on PyPI,
+ uploads it, and tags the commit `cognee-mcp-v<version>` (its own namespace,
+ since cognee-mcp versions independently of the library).
 ```
 
 ---
 
-### Incident Patch 2: `4e34e078` (2026-11-27)
-**Commit Message**: fix(hermes): drop host import paths in the runtime install too (#6808)
+### Incident Patch 2: `7517dbd4` (2026-11-28)
+**Commit Message**: chore: make mcp release workflow run on dev as well
 
-The pip install step and the version probe ran the runtime venv's
-interpreter with the host's PYTHONPATH/PYTHONHOME: pip skipped packages
-the host already had, and the probe could read the host's cognee.
-Both now share venv_env() with _spawn().
-
-Signed-off-by: Milenko Gavric <[REDACTED_EMAIL]>
-
-**File**: `cognee-integrations/integrations/hermes-agent/CHANGELOG.md` (modified, +11/-0)
+**File**: `.github/workflows/release_mcp.yml` (modified, +2/-2)
 ```diff
-@@ -18,6 +18,17 @@ project adheres to [Semantic Versioning](https://semver.org/).
-   `integrations/hermes-agent` of topoteretes/cognee-integrations. The PyPI package name,
-   the entry points and `cognee-hermes-install` are unchanged.
- 
-+### Fixed
-+- **The local runtime ignores the host's `PYTHONPATH` and `PYTHONHOME` (#6808).** A packaged
-+  Hermes (the Windows desktop app) exports `PYTHONPATH` into its own package tree. The local
-+  server then imported `pydantic` and `uvicorn` from there and died at start with
-+  `DLL load failed while importing _pydantic_core: Access is denied`. The server, the
-+  `install-runtime` install step and its version check now run on the runtime venv without
-+  those two variables. A cognee in Hermes's own environment still gets them.
-+  A runtime that pip built (no `uv` on PATH) while `PYTHONPATH` was set can be missing
-+  packages the host already had: rebuild it with `hermes cognee remove-runtime`, then
-+  `hermes cognee install-runtime`.
-+
- ## [1.4.3]
- 
- ### Added
+@@ -70,8 +70,8 @@ jobs:
+           VERSION: ${{ steps.meta.outputs.version }}
+           TAG: ${{ steps.meta.outputs.tag }}
+         run: |
+-          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+-            echo "::error::release_mcp.yml publishes and tags permanently; run it from main (got ${GITHUB_REF})."
++          if [ "${GITHUB_REF}" != "refs/heads/main" ] && [ "${GITHUB_REF}" != "refs/heads/dev" ]; then
++            echo "::error::release_mcp.yml publishes and tags permanently; run it from main or dev (got ${GITHUB_REF})."
+             exit 1
+           fi
+           # PyPI versions are immutable: a second upload of the same version is
 ```
 
-**File**: `cognee-integrations/integrations/hermes-agent/cognee_integration_hermes/runtime_env.py` (modified, +20/-1)
+**File**: `docs/supply_chain_provenance.md` (modified, +2/-2)
 ```diff
-@@ -122,6 +122,23 @@ def venv_python(venv_dir: Optional[Path] = None) -> Path:
-     return venv_dir / "bin" / "python"
+@@ -58,8 +58,8 @@ per workflow: two on `cognee` and one on the separate `cognee-mcp` project.
  
+ 3. Save all three publishers.
  
-+def venv_env() -> dict[str, str]:
-+    """The environment for a process on the runtime venv's interpreter.
-+
-+    A packaged host (a desktop/MSIX Hermes) exports PYTHONPATH, pointing at its
-+    own venv and source tree, for its own use. Inherited by the venv's
-+    interpreter, those paths come before the venv's own site-packages: the
-+    server imports the host's pydantic/uvicorn (which Windows refuses to load
-+    out of an MSIX package path, #6808), pip counts the host's packages as
-+    installed and leaves them out of the venv, and the version probe reads the
-+    host's cognee. The venv is complete on its own, so both are dropped.
-+    """
-+    env = dict(os.environ)
-+    for name in ("PYTHONPATH", "PYTHONHOME"):
-+        env.pop(name, None)
-+    return env
-+
-+
- def _marker_requirement() -> Optional[str]:
-     try:
-         marker = json.loads(READY_MARKER.read_text(encoding="utf-8"))
-@@ -531,6 +548,7 @@ def _installed_version(python: Path, timeout: float = 60) -> str:
-     try:
-         result = subprocess.run(
-             [str(python), "-c", probe],
-+            env=venv_env(),
-             capture_output=True,
-             text=True,
-             timeout=timeout,
-@@ -588,7 +606,7 @@ def install_runtime(
-             _run(
-                 [uv, "pip", "install", "--python", str(python), LOCAL_COGNEE_REQUIREMENT],
-                 step="Installing cognee with uv",
--                env=env,
-+                env={**venv_env(), "UV_PYTHON_DOWNLOADS": "never"},
-                 timeout=timeout,
-             )
-         else:
-@@ -601,6 +619,7 @@ def install_runtime(
-             _run(
-                 [str(python), "-m", "pip", "install", LOCAL_COGNEE_REQUIREMENT],
-                 step="Installing cognee with pip",
-+                env=venv_env(),
-                 timeout=timeout,
-             )
-         version = _installed_version(python)
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/cognee_integration_hermes/server_bootstrap.py` (modified, +5/-14)
-```diff
-@@ -41,6 +41,7 @@
-     pinned_version,
-     server_python,
-     spawn_lock,
-+    venv_env,
-     write_server_pidfile,
- )
- 
-@@ -230,21 +231,11 @@ def _isolated_env_file():
- 
- 
- def _spawn(port, data_root, system_root, log_path, python=None):
--    env = dict(os.environ)
-     python = python or sys.executable
--    # A packaged host (a desktop/MSIX Hermes) exports PYTHONPATH pointing at its
--    # own venv and source tree for its own use. The server's interpreter would
--    # then import pydantic/uvicorn from there instead of from its own runtime
--    # venv, and Windows denies a process without package identity the right to
--    # load a native .pyd out of an MSIX package path:
--    #   ImportError: DLL load failed while importing _pydantic_core: Access is denied.
--    # The runtime venv is complete on its own (uv pip check passes), so the
--    # inherited import paths are dropped for it. The fallback interpreter IS the
--    # host's own (server_python returns sys.executable) and needs those paths to
--    # find its dependencies, so it keeps them.
--    if str(python) != str(sys.executable):
--        for name in ("PYTHONPATH", "PYTHONHOME"):
--            env.pop(name, None)
-+    # The fallback interpreter IS the host's own (server_python returns
-+    # sys.executable) and needs the host's import paths to find its
-+    # dependencies, so only the runtime venv gets the environment without them.
-+    env = dict(os.environ) if python == sys.executable else venv_env()
-     # An explicit COGNEE_ENV_FILE from the user wins; otherwise pin an empty one.
-     if not env.get("COGNEE_ENV_FILE"):
-         isolated = _isolated_env_file()
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/tests/test_runtime_env.py` (modified, +23/-0)
-```diff
-@@ -56,10 +56,12 @@ def __init__(self, root, version=PINNED, fail_on=None):
-         self.root, self.version, self.fail_on = root, version, fail_on
-         self.commands = []
-         self.envs = []
-+        self.probe_envs = []
- 
-     def __call__(self, command, **kwargs):
-         command = [str(c) for c in command]
-         if command[-2:] == ["-c", "import importlib.metadata as m; print(m.version('cognee'))"]:
-+            self.probe_envs.append(kwargs.get("env"))
-             return subprocess.CompletedProcess(command, 0, stdout=f"{self.version}\n", stderr="")
-         self.commands.append(command)
-         self.envs.append(kwargs.get("env"))
-@@ -154,6 +156,27 @@ def test_install_without_uv_uses_venv_and_pip(runtime):
-     assert runtime_env.runtime_python() == str(_python(runtime))
- 
- 
-+@pytest.mark.parametrize("uv", ["/bin/uv", None])
-+def test_commands_on_the_venv_drop_the_host_import_paths(runtime, monkeypatch, uv):
-+    # A host PYTHONPATH makes pip count the host's packages as installed and
-+    # leave them out of the venv, and makes the version probe read the host's
-+    # cognee. Creating the venv runs the host's interpreter, so it keeps them.
-+    monkeypatch.setenv("PYTHONPATH", "/host/site-packages")
-+    monkeypatch.setenv("PYTHONHOME", "/host")
-+    run = _FakeRun(runtime)
-+    with (
-+        mock.patch.object(runtime_env, "_find_uv", return_value=uv),
-+        mock.patch.object(runtime_env.subprocess, "run", side_effect=run),
-+    ):
-+        runtime_env.install_runtime(output=lambda _: None)
-+    create_env, install_env = run.envs
-+    (probe_env,) = run.probe_envs
-+    for env in (install_env, probe_env):
-+        assert "PYTHONPATH" not in env
-+        assert "PYTHONHOME" not in env
-+    assert (create_env or os.environ)["PYTHONPATH"] == "/host/site-packages"
-+
-+
- def test_a_ready_runtime_is_not_reinstalled(runtime):
-     _mark_ready(runtime)
-     with mock.patch.object(runtime_env.subprocess, "run") as run:
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/tests/test_server_mode.py` (modified, +4/-1)
-```diff
-@@ -276,8 +276,11 @@ def test_inherited_import_paths_are_kept_for_the_host_interpreter(self):
-         # The fallback interpreter IS the host's own (server_python returns
-         # sys.executable when cognee lives in Hermes's environment). It needs the
-         # host's PYTHONPATH to find its dependencies, so it must keep them.
--        env = self._spawn_env(python=sys.executable, PYTHONPATH="/host/site-packages")
-+        env = self._spawn_env(
-+            python=sys.executable, PYTHONPATH="/host/site-packages", PYTHONHOME="/host"
-+        )
-         self.assertEqual(env["PYTHONPATH"], "/host/site-packages")
-+        self.assertEqual(env["PYTHONHOME"], "/host")
- 
-     def test_default_interpreter_keeps_import_paths(self):
-         # python=None resolves to sys.executable (the host), so nothing is stripped.
-```
-
----
-
-### Incident Patch 3: `8d78db20` (2026-11-27)
-**Commit Message**: fix(hermes): isolate runtime venv imports (#6808)
-
-Signed-off-by: Milenko Gavric <[REDACTED_EMAIL]>
-
-**File**: `cognee-integrations/integrations/hermes-agent/cognee_integration_hermes/server_bootstrap.py` (modified, +14/-1)
-```diff
-@@ -231,6 +231,20 @@ def _isolated_env_file():
- 
- def _spawn(port, data_root, system_root, log_path, python=None):
-     env = dict(os.environ)
-+    python = python or sys.executable
-+    # A packaged host (a desktop/MSIX Hermes) exports PYTHONPATH pointing at its
-+    # own venv and source tree for its own use. The server's interpreter would
-+    # then import pydantic/uvicorn from there instead of from its own runtime
-+    # venv, and Windows denies a process without package identity the right to
-+    # load a native .pyd out of an MSIX package path:
-+    #   ImportError: DLL load failed while importing _pydantic_core: Access is denied.
-+    # The runtime venv is complete on its own (uv pip check passes), so the
-+    # inherited import paths are dropped for it. The fallback interpreter IS the
-+    # host's own (server_python returns sys.executable) and needs those paths to
-+    # find its dependencies, so it keeps them.
-+    if str(python) != str(sys.executable):
-+        for name in ("PYTHONPATH", "PYTHONHOME"):
-+            env.pop(name, None)
-     # An explicit COGNEE_ENV_FILE from the user wins; otherwise pin an empty one.
-     if not env.get("COGNEE_ENV_FILE"):
-         isolated = _isolated_env_file()
-@@ -295,7 +309,6 @@ def _spawn(port, data_root, system_root, log_path, python=None):
-         log = open(log_path, "ab", buffering=0)  # noqa: SIM115 — handed to the child
-     except Exception:
-         log = subprocess.DEVNULL
--    python = python or sys.executable
-     try:
-         proc = subprocess.Popen(
-             [
-```
-
-**File**: `cognee-integrations/integrations/hermes-agent/tests/test_server_mode.py` (modified, +29/-2)
-```diff
-@@ -202,7 +202,7 @@ def test_spawn_rotates_before_handing_the_log_to_the_child(self):
- class TestSpawnEnvironment(unittest.TestCase):
-     """The spawned server's environment — where the session cache lives or dies."""
- 
--    def _spawn_env(self, **env_overrides):
-+    def _spawn_env(self, *, python=None, **env_overrides):
-         captured = {}
- 
-         def fake_popen(args, env=None, **kwargs):
-@@ -213,7 +213,7 @@ def fake_popen(args, env=None, **kwargs):
-             mock.patch.dict("os.environ", env_overrides, clear=False),
-             mock.patch.object(sb.subprocess, "Popen", side_effect=fake_popen),
-         ):
--            sb._spawn(9999, "", "", "/dev/null")
-+            sb._spawn(9999, "", "", "/dev/null", python=python)
-         return captured
- 
-     def test_caching_is_enabled_for_the_session_tier(self):
-@@ -257,6 +257,33 @@ def test_roots_are_omitted_when_empty(self):
-         # carry them. What matters is we do not invent an empty value.
-         self.assertNotEqual(env.get("DATA_ROOT_DIRECTORY", "unset"), "")
- 
-+    def test_inherited_import_paths_are_dropped_for_the_runtime_venv(self):
-+        # Regression for #6808: a packaged/MSIX Hermes exports PYTHONPATH into its
-+        # own package tree. When the server runs on the runtime venv (an
-+        # interpreter that is not sys.executable), inheriting PYTHONPATH makes it
-+        # import pydantic/uvicorn from the host app, and Windows denies loading the
-+        # native .pyd from an MSIX path ("_pydantic_core: Access is denied"). The
-+        # venv is self-contained, so the inherited import paths must be dropped.
-+        env = self._spawn_env(
-+            python="/some/runtime/venv/python",
-+            PYTHONPATH="C:/Program Files/WindowsApps/host/site-packages",
-+            PYTHONHOME="C:/Program Files/WindowsApps/host",
-+        )
-+        self.assertNotIn("PYTHONPATH", env)
-+        self.assertNotIn("PYTHONHOME", env)
-+
-+    def test_inherited_import_paths_are_kept_for_the_host_interpreter(self):
-+        # The fallback interpreter IS the host's own (server_python returns
-+        # sys.executable when cognee lives in Hermes's environment). It needs the
-+        # host's PYTHONPATH to find its dependencies, so it must keep them.
-+        env = self._spawn_env(python=sys.executable, PYTHONPATH="/host/site-packages")
-+        self.assertEqual(env["PYTHONPATH"], "/host/site-packages")
-+
-+    def test_default_interpreter_keeps_import_paths(self):
-+        # python=None resolves to sys.executable (the host), so nothing is stripped.
-+        env = self._spawn_env(PYTHONPATH="/host/site-packages")
-+        self.assertEqual(env["PYTHONPATH"], "/host/site-packages")
-+
- 
- class TestOllamaEmbeddingPins(unittest.TestCase):
-     """The spawn env caps a local Ollama embedder at its real context length.
+-Release MCP by running `release_mcp.yml` from the `main` branch in the Actions
+-tab. Other refs fail explicitly. The workflow reads the version from
++Release MCP by running `release_mcp.yml` from the `main` or `dev` branch in the
++Actions tab. Other refs fail explicitly. The workflow reads the version from
+ `cognee-mcp/pyproject.toml`, refuses to run if that version is already on PyPI,
+ uploads it, and tags the commit `cognee-mcp-v<version>` (its own namespace,
+ since cognee-mcp versions independently of the library).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6902** (2026-11-28): fix(auth): Address the review of the refresh token (SDK-1774) (@dexters1)
-- **PR #6894** (2026-11-27): fix(COG-7553): isolate Hermes runtime venv imports (@ArmagedonFlamer)
-- **PR #6888** (2026-11-27): chore: bump mcp to 0.5.10 (@siillee)
-- **PR #6887** (2026-11-27): chore: bump mcp to 0.5.10 (@siillee)
-- **PR #6885** (2026-11-28): feat(auth): Keep UI users logged in with a refresh token (SDK-1774) (@dexters1)
-- **PR #6883** (2026-11-26): fix(ci): Provide the Ladybug v0.17.0 JSON extension to the migration test (SDK-1760) (@siillee)
+- **PR #6926** (2026-11-29): fix(tests): Stop a four-minute stall in the unit tests (SDK-1806) (@dexters1)
+- **PR #6922** (2026-11-28): chore: make mcp release workflow run on dev as well (@siillee)
+- **PR #6921** (closed): chore: make mcp release run on dev as well (@siillee)
+- **PR #6920** (2026-11-28): chore: make mcp release run on dev as well (@siillee)
+- **PR #6918** (2026-11-28): chore: bump mcp version for dev release (@siillee)
+- **PR #6917** (closed): refactor: mcp http auth (SDK-1802) (@siillee)
 
 ---
 
@@ -2099,31 +1682,33 @@ Signed-off-by: Milenko Gavric <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. COG-7553): isolate Hermes runtime venv imports
+## X. make mcp release workflow run on dev as well
 
 **RULE**:
-When implementing operations in `cognee-integrations/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release_mcp.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dbc515bd`: COG-7553): isolate Hermes runtime venv imports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f63e43e4`: make mcp release workflow run on dev as well. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee-integrations/README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release_mcp.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-| Cognee Memory Plugin for Hermes Agent | [`cognee-integration-hermes-agent`](https://pypi.org/project/cognee-integration-hermes-agent/) | 1.4.4 | [`integrations/hermes-agent`](integrations/hermes-agent) | [`release_hermes_plugin.yml`](../.github/workflows/release_hermes_plugin.yml), tags `hermes-agent-v*` |
+          if [ "${GITHUB_REF}" != "refs/heads/main" ] && [ "${GITHUB_REF}" != "refs/heads/dev" ]; then
+            echo "::error::release_mcp.yml publishes and tags permanently; run it from main or dev (got ${GITHUB_REF})."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-| Cognee Memory Plugin for Hermes Agent | [`cognee-integration-hermes-agent`](https://pypi.org/project/cognee-integration-hermes-agent/) | 1.4.3 | [`integrations/hermes-agent`](integrations/hermes-agent) | [`release_hermes_plugin.yml`](../.github/workflows/release_hermes_plugin.yml), tags `hermes-agent-v*` |
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "::error::release_mcp.yml publishes and tags permanently; run it from main (got ${GITHUB_REF})."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dbc515bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f63e43e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

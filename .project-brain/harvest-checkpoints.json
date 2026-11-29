@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T05:19:44.539Z",
+  "last_updated": "2026-11-29T05:28:34.890Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10266,14 +10266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topoteretes-cognee",
-      "content_hash": "8c402e4131015189c8e1989a83e0ad05fee3b3e5d5164a94a64c3bebd3d5af1b",
-      "verified_at": "2026-11-28T05:55:39.250Z",
+      "content_hash": "3e516dfa9772ec339c1fcd643373a27418d24b344a18749bec99ab9bb6aec3d0",
+      "verified_at": "2026-11-29T05:28:34.889Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T05:55:39.250Z"
+      "last_updated": "2026-11-29T05:28:34.889Z"
     },
     "radix-ui/primitives": {
       "repository": "radix-ui/primitives",
@@ -17706,14 +17706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "3a98c189c310e6c515a855c464e40618265df174a301873bca93846cd1ae13f6",
-      "verified_at": "2026-11-25T15:38:59.907Z",
+      "content_hash": "8a0cf185f40efa6d6369a8efd32ce5642594b52f71fab2953ce163f08027e561",
+      "verified_at": "2026-11-29T05:28:21.362Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T15:38:59.907Z"
+      "last_updated": "2026-11-29T05:28:21.362Z"
     },
     "alfa546/Crawler": {
       "repository": "alfa546/Crawler",

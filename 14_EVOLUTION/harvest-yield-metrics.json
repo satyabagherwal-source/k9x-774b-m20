@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:19:44.536Z",
-  "total_cycles_completed": 13527,
-  "total_learnings_persisted": 13527,
-  "total_rules_promoted": 12143,
+  "last_updated": "2026-11-29T05:28:34.887Z",
+  "total_cycles_completed": 13529,
+  "total_learnings_persisted": 13529,
+  "total_rules_promoted": 12144,
   "history": [
-    {
-      "timestamp": "2026-11-28T12:35:57.122Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T13:17:57.051Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T13:18:17.171Z",
       "repository": "gitroomhq/postiz-app",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T05:19:44.536Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:28:21.359Z",
+      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:28:34.887Z",
+      "repository": "topoteretes/cognee",
+      "learningId": "learn-github-topoteretes-cognee",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

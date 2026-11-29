@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-VYYO",
-    "timestamp": "2026-11-27T07:58:17.280Z",
-    "repository": "vllm-sr/d3",
-    "learningId": "learn-huggingface-vllm-sr-d3",
-    "contentHash": "a2a18e4d83f06c4b2e65940fcb23b5561e53cd2d424c431e7bc9b2994533fae8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-W0G6",
-    "timestamp": "2026-11-27T07:58:19.206Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "e5a899658fe5b9d365a06d0aa5d36533110c860f22fc08095e0d5553283e7232",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-W43J",
     "timestamp": "2026-11-27T07:58:23.935Z",
     "repository": "necolas/react-native-web",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "b11bad0f9830671290ad99441e34e2494abb725a21b304045cca76d785fe5b15",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-EUZO",
+    "timestamp": "2026-11-29T05:28:21.348Z",
+    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
+    "contentHash": "8a0cf185f40efa6d6369a8efd32ce5642594b52f71fab2953ce163f08027e561",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-F5FG",
+    "timestamp": "2026-11-29T05:28:34.876Z",
+    "repository": "topoteretes/cognee",
+    "learningId": "learn-github-topoteretes-cognee",
+    "contentHash": "3e516dfa9772ec339c1fcd643373a27418d24b344a18749bec99ab9bb6aec3d0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

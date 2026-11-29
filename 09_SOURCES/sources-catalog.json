@@ -6803,10 +6803,10 @@
     "repository": "topoteretes/cognee",
     "platform": "github",
     "sourceUrl": "https://github.com/topoteretes/cognee",
-    "sourceVersion": "dbc515bd",
+    "sourceVersion": "f63e43e4",
     "license": "Apache-2.0",
-    "contentHash": "8c402e4131015189c8e1989a83e0ad05fee3b3e5d5164a94a64c3bebd3d5af1b",
-    "lastHarvestedAt": "2026-11-28T05:55:39.242Z",
+    "contentHash": "3e516dfa9772ec339c1fcd643373a27418d24b344a18749bec99ab9bb6aec3d0",
+    "lastHarvestedAt": "2026-11-29T05:28:34.881Z",
     "learningId": "learn-github-topoteretes-cognee"
   },
   "radix-ui-primitives": {
@@ -11765,8 +11765,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
     "sourceVersion": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "3a98c189c310e6c515a855c464e40618265df174a301873bca93846cd1ae13f6",
-    "lastHarvestedAt": "2026-11-25T15:38:59.891Z",
+    "contentHash": "8a0cf185f40efa6d6369a8efd32ce5642594b52f71fab2953ce163f08027e561",
+    "lastHarvestedAt": "2026-11-29T05:28:21.353Z",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf"
   },
   "alfa546-crawler": {

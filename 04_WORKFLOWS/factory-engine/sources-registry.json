@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T04:52:48.307Z",
-    "lastVerified": "2026-11-29T04:52:48.307Z",
+    "lastChecked": "2026-11-29T05:28:33.096Z",
+    "lastVerified": "2026-11-29T05:28:33.096Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T05:19:47.934Z",
-    "lastVerified": "2026-11-29T05:19:47.934Z",
+    "lastChecked": "2026-11-29T05:28:38.307Z",
+    "lastVerified": "2026-11-29T05:28:38.307Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -266,8 +266,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-11-29T01:04:59.246Z",
-    "lastVerified": "2026-11-29T01:04:59.246Z",
+    "lastChecked": "2026-11-29T05:28:28.093Z",
+    "lastVerified": "2026-11-29T05:28:28.093Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -770,14 +770,14 @@
     "officialUrl": "https://github.com/topoteretes/cognee",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-11-28T05:55:37.803Z",
-    "lastVerified": "2026-11-28T05:55:37.803Z",
+    "lastChecked": "2026-11-29T05:28:33.563Z",
+    "lastVerified": "2026-11-29T05:28:33.563Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topoteretes-cognee",
-    "contentHash": "8c402e4131015189c8e1989a83e0ad05fee3b3e5d5164a94a64c3bebd3d5af1b",
+    "contentHash": "3e516dfa9772ec339c1fcd643373a27418d24b344a18749bec99ab9bb6aec3d0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4019,9 +4019,9 @@
   "gorhom-react-native-bottom-sheet": {
     "name": "react-native-bottom-sheet",
     "officialUrl": "https://github.com/gorhom/react-native-bottom-sheet",
-    "lastChecked": "2026-11-26T22:59:49.470Z",
+    "lastChecked": "2026-11-29T05:28:23.194Z",
     "revisionIdentifier": "9bfbeb52",
-    "lastVerified": "2026-11-26T22:59:49.470Z"
+    "lastVerified": "2026-11-29T05:28:23.195Z"
   },
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
@@ -6003,9 +6003,9 @@
   "goss-org-goss": {
     "name": "goss",
     "officialUrl": "https://github.com/goss-org/goss",
-    "lastChecked": "2026-11-28T07:12:54.234Z",
+    "lastChecked": "2026-11-29T05:28:25.565Z",
     "revisionIdentifier": "dcd065d9",
-    "lastVerified": "2026-11-28T07:12:54.234Z"
+    "lastVerified": "2026-11-29T05:28:25.565Z"
   },
   "arangodb-arangodb": {
     "name": "arangodb/arangodb",
@@ -6158,12 +6158,12 @@
     "revisionIdentifier": "2b86687b"
   },
   "xudong-huang-may": {
-    "name": "Xudong-Huang/may",
+    "name": "may",
     "officialUrl": "https://github.com/Xudong-Huang/may",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T01:54:47.287Z",
-    "lastVerified": "2026-11-28T01:54:47.287Z",
+    "lastChecked": "2026-11-29T05:28:18.049Z",
+    "lastVerified": "2026-11-29T05:28:18.049Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xudong-huang-may",
@@ -6172,7 +6172,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cc8fdfa5"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -14172,12 +14173,12 @@
     "officialUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T15:38:59.161Z",
-    "lastVerified": "2026-11-25T15:38:59.161Z",
+    "lastChecked": "2026-11-29T05:28:20.589Z",
+    "lastVerified": "2026-11-29T05:28:20.589Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-    "contentHash": "3a98c189c310e6c515a855c464e40618265df174a301873bca93846cd1ae13f6",
+    "contentHash": "8a0cf185f40efa6d6369a8efd32ce5642594b52f71fab2953ce163f08027e561",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

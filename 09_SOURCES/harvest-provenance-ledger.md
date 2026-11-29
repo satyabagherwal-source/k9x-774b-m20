@@ -14297,3 +14297,5 @@ Every entry in this ledger must capture:
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `eccafa0c` | Multi-dimensional audit evidence | 2026-11-29T05:10:47.988Z |
 | `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-11-29T05:19:28.360Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `307cdc1a` | Multi-dimensional audit evidence | 2026-11-29T05:19:44.530Z |
+| `learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-29T05:28:21.353Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `f63e43e4` | Multi-dimensional audit evidence | 2026-11-29T05:28:34.881Z |

@@ -14264,3 +14264,5 @@
 | `CYCLE-20261129-SA7K` | `2026-11-29T05:10:47.984Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11206` | Yes (`d6db1257...`) |
 | `CYCLE-20261129-3FQB` | `2026-11-29T05:19:28.355Z` | `pyannote/speaker-diarization-3.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md` | Yes (`310e0daf...`) |
 | `CYCLE-20261129-3S7I` | `2026-11-29T05:19:44.526Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11207` | Yes (`b11bad0f...`) |
+| `CYCLE-20261129-EUZO` | `2026-11-29T05:28:21.348Z` | `AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md` | Yes (`8a0cf185...`) |
+| `CYCLE-20261129-F5FG` | `2026-11-29T05:28:34.876Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11208` | Yes (`3e516dfa...`) |
