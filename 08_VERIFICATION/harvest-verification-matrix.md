@@ -14226,3 +14226,6 @@
 | `CYCLE-20261129-TPFL` | `2026-11-29T02:23:56.673Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11190` | Yes (`1750be1c...`) |
 | `CYCLE-20261129-3YHU` | `2026-11-29T02:31:54.978Z` | `Pika-Labs/Pika-H3-Flex` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md` | Yes (`26287582...`) |
 | `CYCLE-20261129-4ACE` | `2026-11-29T02:32:10.334Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11191` | Yes (`ccdbff9b...`) |
+| `CYCLE-20261129-F0I0` | `2026-11-29T02:40:30.792Z` | `LiquidAI/LFM3-Audio-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md` | Yes (`837316b6...`) |
+| `CYCLE-20261129-F1MJ` | `2026-11-29T02:40:32.251Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11192` | Yes (`8634e2a0...`) |
+| `CYCLE-20261129-FEZK` | `2026-11-29T02:40:49.568Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11193` | Yes (`dbc91b88...`) |

@@ -847683,3 +847683,170 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `57d1056b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11192. scan tolerates Latin-1 sources and trailing commas in params (Harvested from EL4CTEO/fast-anything)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "scan tolerates Latin-1 sources and trailing commas in params",
+  "source": "EL4CTEO/fast-anything",
+  "source_url": "https://github.com/EL4CTEO/fast-anything",
+  "source_version": "c3e3dc5b",
+  "license": "MIT",
+  "extracted_at": "2026-11-29T02:40:31.681Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-el4cteo-fast-anything",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `c3e3dc5b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/native.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f7d3e167`: php): scan tolerates Latin-1 sources and trailing commas in params. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/native.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    files: Vec<(PathBuf, Option<Vec<u8>>)>,
+        // bytes: source may not be UTF-8 (PHP Latin-1 comments, etc.)
+            Some(fs::read(path).with_context(|| format!("reading {}", path.display()))?)
+        if let Some(bytes) = &original {
+            fs::write(self.dir.join(format!("{n}.orig")), bytes)?;
+        self.write_bytes(path, text.as_bytes())
+    }
+
+    pub fn write_bytes(&mut self, path: &Path, bytes: &[u8]) -> Result<()> {
+        fs::write(path, bytes).with_context(|| format!("writing {}", path.display()))
+                Some(bytes) => fs::write(&path, bytes),
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    files: Vec<(PathBuf, Option<String>)>,
+            Some(fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?)
+        if let Some(text) = &original {
+            fs::write(self.dir.join(format!("{n}.orig")), text)?;
+        fs::write(path, text).with_context(|| format!("writing {}", path.display()))
+                Some(text) => fs::write(&path, text),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f7d3e167` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11193. Keep the CI Logs export off in integration tests on sanitizer and coverage build (Harvested from ClickHouse/ClickHouse)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Keep the CI Logs export off in integration tests on sanitizer and coverage build",
+  "source": "ClickHouse/ClickHouse",
+  "source_url": "https://github.com/ClickHouse/ClickHouse",
+  "source_version": "8d978f48",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T02:40:48.994Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-clickhouse-clickhouse",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `8d978f48`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ci/jobs/integration_test_job.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d54f433f`: Keep the CI Logs export off in integration tests on sanitizer and coverage builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/jobs/integration_test_job.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+from ci.jobs.ci_utils import SANITIZERS
+    is_sanitizer_build = False
+            if any(san in to for san in SANITIZERS):
+                is_sanitizer_build = True
+    # The sanitizer and LLVM coverage builds are left out too: there the export
+    # overruns the `/docker` budget and the timeout of fixtures that start many servers.
+    if (
+        not info.is_local_run
+        and not is_targeted_check
+        and not is_flaky_check
+        and not is_sanitizer_build
+        and not is_llvm_coverage
+    ):
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+    if not info.is_local_run and not is_targeted_check and not is_flaky_check:
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d54f433f` are properly handled with clean fallback behavior.

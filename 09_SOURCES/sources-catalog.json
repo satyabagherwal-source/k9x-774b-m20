@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "7ca0f9c3",
+    "sourceVersion": "8d978f48",
     "license": "Apache-2.0",
-    "contentHash": "9f45e10fa9c4b4b933958d95d5b4cec3dc32b74b73774e0b7041ccc2238f5007",
-    "lastHarvestedAt": "2026-11-28T03:17:53.653Z",
+    "contentHash": "dbc91b88861afd187c803e7328bb76a99038a6e961516a5969ccb3c7ea8e4871",
+    "lastHarvestedAt": "2026-11-29T02:40:49.571Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -11565,8 +11565,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
     "sourceVersion": "hf-liquidai-lfm3-audio-2b",
     "license": "Open-Source",
-    "contentHash": "bdd70dbfecb01ebdbbc49bb8eb472750f333250efae7b4bdcd665e41cbb560f1",
-    "lastHarvestedAt": "2026-11-25T12:56:29.186Z",
+    "contentHash": "837316b6742d3ac43e437fc306f5ddf4547c1fc2282f266de4c310243f694496",
+    "lastHarvestedAt": "2026-11-29T02:40:30.796Z",
     "learningId": "learn-huggingface-liquidai-lfm3-audio-2b"
   },
   "mobile-next-mobile-mcp": {
@@ -13233,10 +13233,10 @@
     "repository": "EL4CTEO/fast-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/EL4CTEO/fast-anything",
-    "sourceVersion": "e3d8635b",
+    "sourceVersion": "c3e3dc5b",
     "license": "MIT",
-    "contentHash": "2b9ad466df372bbcd567dd7ee2ee1a67c8a5afb1e23c1c534d15b3aa22e4afcd",
-    "lastHarvestedAt": "2026-11-27T23:12:51.300Z",
+    "contentHash": "8634e2a047e83e38158b92525e6fdbe3021021e3c0024d0cf850d626f5794671",
+    "lastHarvestedAt": "2026-11-29T02:40:32.259Z",
     "learningId": "learn-github-el4cteo-fast-anything"
   },
   "daveebbelaar-bama": {

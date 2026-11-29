@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T02:32:16.419Z",
+  "last_updated": "2026-11-29T02:40:55.687Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -8947,8 +8947,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "58f3ac6c21712504c4009db6b77cb1076a0690caf302a38282718447a56fed17",
-      "created_at": "2026-11-28T03:17:54.269Z"
+      "content_hash": "098e87f45c5b01a1eb65ae94c9b81e9743ef1abd027cd143b81a5a4fe998bff2",
+      "created_at": "2026-11-29T02:40:50.057Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -19188,8 +19188,8 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-learnings-technical-construction-intelligence-clickhouse-c.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "aad6919a03a342cc5c93f73cfbca23da1124d359d19a614526f804c9cdc55378",
-      "created_at": "2026-11-28T03:17:59.734Z"
+      "content_hash": "bff073c7094275d78e8e5900433dd0318d8ca292eb89d8a32073e9d60738d646",
+      "created_at": "2026-11-29T02:40:55.687Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-",
@@ -25054,8 +25054,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Audio-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-research-knowledge-intelligence-liquidai-lfm3-audio-2b.md",
       "repository": "LiquidAI/LFM3-Audio-2B",
-      "content_hash": "f42536466960e8961fee2d585033c284efeaf26b92c336cd7feea212c2e6e086",
-      "created_at": "2026-11-25T12:56:29.461Z"
+      "content_hash": "1dd9babee13090bc06315bced5a4a3284bfe19c0359af3fcb6baa75ad38d78ec",
+      "created_at": "2026-11-29T02:40:31.037Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants",
@@ -25081,8 +25081,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-audio-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-learnings-research-knowledge-intelligence-hf-liquidai-.md",
       "repository": "hf-liquidai-lfm3-audio-2b-learnings",
-      "content_hash": "22e0af0390572541d3b74db14046c24b0d171ae76192ae4f0ef1dec77fd82fbd",
-      "created_at": "2026-11-25T12:56:46.530Z"
+      "content_hash": "46571b8ca79b07f12289f14d2a528d8af57f3d973c8ff61c1ca9d7865d52ab1c",
+      "created_at": "2026-11-29T02:40:54.339Z"
     },
     "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants",
@@ -41019,8 +41019,8 @@
       "title": "Architecture Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-architecture-intelligence-el4cteo-fast-anything-core-invar.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "4d3ed6f7042b2d413a217badf5a8e2dbd0a5877373fc37c19b009185c804a534",
-      "created_at": "2026-11-27T23:12:51.756Z"
+      "content_hash": "c4993479c7626e3612c961f8f11b1d6a0c82878cf30b71009e025a07c895f611",
+      "created_at": "2026-11-29T02:40:32.720Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants",
@@ -41037,8 +41037,8 @@
       "title": "Architecture Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-learnings-architecture-intelligence-el4cteo-fast-anything-.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "713c5f1583ab3e09ee890d570cb93892384c5b0c9ac13f157d79a4d39d7a08d0",
-      "created_at": "2026-11-27T23:13:02.760Z"
+      "content_hash": "06f965f25bf5ba8748f7f1c8a21fee66d3461c0d14b0649c2ccbc618aebc9593",
+      "created_at": "2026-11-29T02:40:53.705Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants",

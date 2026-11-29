@@ -14259,3 +14259,6 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `42e60aa7` | Multi-dimensional audit evidence | 2026-11-29T02:23:56.678Z |
 | `learn-huggingface-pika-labs-pika-h3-flex` | `https://huggingface.co/Pika-Labs/Pika-H3-Flex` | `hf-pika-la` | Multi-dimensional audit evidence | 2026-11-29T02:31:54.982Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `ef9639c1` | Multi-dimensional audit evidence | 2026-11-29T02:32:10.338Z |
+| `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T02:40:30.796Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `c3e3dc5b` | Multi-dimensional audit evidence | 2026-11-29T02:40:32.259Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `8d978f48` | Multi-dimensional audit evidence | 2026-11-29T02:40:49.571Z |

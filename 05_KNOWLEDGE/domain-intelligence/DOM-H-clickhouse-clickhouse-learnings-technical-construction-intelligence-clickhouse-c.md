@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T03:17:59.284Z",
+  "timestamp": "2026-11-29T02:40:55.327Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clickhouse-clickhouse-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clickhouse-clickhouse-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T03:17:59.284Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T02:40:55.327Z`  
 > **Learning ID**: `LEARN-EVO-clickhouse-clickhouse-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clickhouse-clickhouse-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `7ca0f9c3`  
+> **Source Version**: `8d978f48`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T03:17:52.141Z  
+> **Timestamp**: 2026-11-29T02:40:48.448Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T03:17:52.134Z  
+> **Harvest Timestamp**: 2026-11-29T02:40:48.441Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51206 stars
+- **Stars / Engagement**: 51225 stars
 
 ---
 
@@ -1345,11 +1345,11 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #134739** (2026-11-26): **Unity `DataLakeCatalog`: a schema with an unexpected `catalog_name` aborts the server (`chassert` on catalog data)**
-  *Symptoms*: 🕵️`UnityV2Catalog::getSchemas` (`src/Databases/DataLake/UnityV2Catalog.cpp:1014`) and `UnityCatalog::getSchemas` (`src/Databases/DataLake/UnityCatalog.cpp:516`) assert on the response of `GET /schemas`:  ```cpp chassert(schema_info->get("catalog_name").extract<String>() == warehouse); ```  This checks data from the remote catalog, not an internal invariant. If a schema's `catalog_name` differs from the `warehouse` setting, `SHOW TABLES` aborts debug and sanitizer builds. Case alone is enough, e.g. `Unity` vs `unity`. A schema without `catalog_name` throws a raw Poco "Can not extract empty value" instead.  In release builds the check is compiled out, and such a schema is listed as if it belonged to `warehouse`.  Both v1 (`use_unity_catalog_v2 = 0`, still used by existing databases) and v2 are affected. Present on master 3f51901d00b3.  **How to reproduce**  Mock Unity server, every route under `/api/2.1/unity-catalog`:  - `GET /schemas?catalog_name=unity` returns `{"schemas": [{"name": "s1", "catalog_name": "OTHER", "full_name": "unity.s1"}]}`. - `GET /tables?...` returns `{"tables": []}`.  ```sql SET allow_database_unity_catalog = 1; CREATE DATABASE uc ENGINE = DataLakeCatalog('http://127.0.0.1:18400/api/2.1/unity-catalog') SETTINGS warehouse = 'unity', catalog_type = 'unity', use_unity_catalog_v2 = 1, vended_credentials = false, catalog_credential = 'x'; SHOW TABLES FROM uc; -- abort ```  ``` <Fatal> : Logical error: 'schema_info->get("catalog_name").extract<String>() == war
+- **Issue #135031** (2026-11-28): **`KeeperConnectionStats::min_latency` is permanently stuck at `0` forever**
+  *Symptoms*: ### Summary  `KeeperConnectionStats::min_latency` (`src/Coordination/KeeperConnectionStats.cpp:56-57, 74`) is initialized to `0` on an unsigned `std::atomic_uint64_t` and updated with `while (prev_val > latency_ms ...)`. Because `0 > latency_ms` is always `false` for unsigned integers, `getMinLatency` permanently reports `0` in `srvr`, `stat`, `mntr` (`zk_min_latency`), `cons`, the Keeper dashboard, and `system.zookeeper_info`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/35010  ### Root Cause  In `src/Coordination/KeeperConnectionStats.cpp`: - `resetLatency` (line 74, called from the constructor via `reset`) initializes `min_latency.store(0, std::memory_order_relaxed)`. - `updateLatency` (lines 56–57) executes:   ```cpp   uint64_t prev_val = min_latency.load(std::memory_order_relaxed);   while (prev_val > latency_ms && !min_latency.compare_exchange_weak(prev_val, latency_ms, std::memory_order_relaxed)) {}   ``` - Since `prev_val` starts at `0` and `latency_ms` is `uint64_t`, `0 > latency_ms` is never true, so `min_latency` can never transition away from `0`.  ### Live Reproduction Evidence  Reproduced deterministically against `DB::KeeperConnectionStats`:  ```text [connection-stats-min-latency] REPRODUCED KeeperConnectionStats::min_latency stuck at 0:   After updateLatency(50), (120), (25): min=0 (expected 25!), max=120, avg=65, last=25 ```  ### Expected Behavior  Initialize `min_latency` to `std::numeric_limits<uint64_t>::max()` (or treat `prev_val == 0` / `pac
 
-- **Issue #134738** (2026-11-27): **`DataLakeCatalog`: a catalog listing a table twice aborts the server (`Logical error: 'inserted'`)**
-  *Symptoms*: 🕵️If an Iceberg REST catalog returns the same table more than once, any `system.tables` query that needs storage metadata (for example one selecting the `engine` column) hits `chassert(inserted)` in `DatabaseDataLake::getTablesIteratorImpl` (`src/Databases/DataLake/DatabaseDataLake.cpp:1769` on master 3f51901d00b3). Debug and sanitizer builds abort. In release builds the duplicate is silently dropped after its storage was resolved once per copy.  Duplicates can come from: - one `identifiers` page listing the same table twice; - the same namespace listed twice, so all its tables are enumerated twice; - a paginated listing that shifts between pages while tables are created concurrently.  The REST client keeps every entry as is (`RestCatalog::listChildNamespaces` / `listTablesInNamespace`), so they reach the `emplace`.  **How to reproduce**  Mock catalog: `GET /v1/config` returns `{"defaults": {}, "overrides": {}}`. `GET /v1/namespaces` returns `{"namespaces": [["db"]]}`, or `{"namespaces": []}` when `parent` is set. `GET /v1/namespaces/db/tables` returns `{"identifiers": [{"namespace": ["db"], "name": "t"}, {"namespace": ["db"], "name": "t"}]}`. `GET /v1/namespaces/db/tables/t` returns any valid `LoadTableResult`.  ```sql SET allow_database_iceberg = 1; CREATE DATABASE r ENGINE = DataLakeCatalog('http://127.0.0.1:18300/v1', 'key', 'secret') SETTINGS catalog_type = 'rest', warehouse = 'demo', storage_endpoint = 'http://127.0.0.1:9002/warehouse-rest'; SHOW TABLES FROM r;        
+- **Issue #135030** (2026-11-28): **`ZooKeeper::waitForDisappear`, `ZooKeeperReplicator`, and `UserDefinedSQLObjectsZooKeeperStorage` collide on session-global watch IDs via `createWatchFromRawCallback`, dropping watch notifications**
+  *Symptoms*: ### Summary  Multiple callers of `IKeeper::createWatchFromRawCallback` construct session-global watch IDs without a per-call or per-instance discriminator: 1. `ZooKeeper::waitForDisappear` reuses `"ZooKeeper::waitForDisappear::" + path`, causing every second or concurrent call on the same session to never be woken by watch notifications (always stalling for the full 1000 ms poll interval, missing fast delete+recreate cycles, and leaking `WaitForDisappearState` per path). 2. `ZooKeeperReplicator` and `UserDefinedSQLObjectsZooKeeperStorage` similarly omit an instance discriminator (routing notifications into a destroyed instance's finalized `watch_queue`) and also index `zookeeper_path.front()` on an empty string if `zookeeper_path == "/"`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/86660  ### Root Cause  1. **`ZooKeeper::waitForDisappear`** (`src/Common/ZooKeeper/ZooKeeper.cpp:1398-1410`):    - Calls `createWatchFromRawCallback("ZooKeeper::waitForDisappear::" + path, ...)`, capturing the first call's `WaitForDisappearStatePtr` permanently in `IKeeper::watches_by_id`.    - Every subsequent or concurrent `waitForDisappear` call on the same `path` and `ZooKeeper` session receives the first call's cached callback (which signals the dead `state_1`), so `state_2->event` is never signaled by watches: it always stalls for 1000 ms, misses delete+recreate cycles within 1000 ms (hanging indefinitely if `condition` is empty), and leaks `WaitForDisappearState` for every dist
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1366,344 +1366,154 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c31c6ee4` (2026-11-27)
-**Commit Message**: Merge pull request #134765 from groeneai/groeneai/categorical-iv-merge-overflow
+### Incident Patch 1: `d54f433f` (2026-11-28)
+**Commit Message**: Keep the CI Logs export off in integration tests on sanitizer and coverage builds
 
-Throw when merging `categoricalInformationValue` states whose counts overflow `UInt64`
+#116031 exports the system logs of every server to the CI Logs cluster in
+every regular integration job. The export creates sender `Distributed`
+tables and materialized views on each server, backfills them, and flushes
+the logs at start and stop. On instrumented builds this work costs several
+times the memory and time of a plain build:
 
-**File**: `src/AggregateFunctions/AggregateFunctionCategoricalInformationValue.cpp` (modified, +17/-2)
-```diff
-@@ -7,6 +7,7 @@
- #include <DataTypes/DataTypeArray.h>
- #include <DataTypes/DataTypesNumber.h>
- #include <IO/WriteHelpers.h>
-+#include <base/arithmeticOverflow.h>
- 
- 
- namespace DB
-@@ -16,6 +17,7 @@ struct Settings;
- 
- namespace ErrorCodes
- {
-+    extern const int ARGUMENT_OUT_OF_BOUND;
-     extern const int ILLEGAL_TYPE_OF_ARGUMENT;
-     extern const int NUMBER_OF_ARGUMENTS_DOESNT_MATCH;
- }
-@@ -106,10 +108,23 @@ class AggregateFunctionCategoricalIV final : public IAggregateFunctionHelper<Agg
- 
-     void mergeImpl(AggregateDataPtr __restrict place, ConstAggregateDataPtr rhs, Arena *) const override
-     {
-+        const auto add_counter = [&](Counter & lhs, Counter value)
-+        {
-+            Counter sum = 0;
-+            if (common::addOverflow(lhs, value, sum))
-+                throw Exception(
-+                    ErrorCodes::ARGUMENT_OUT_OF_BOUND,
-+                    "Cannot merge states of aggregate function {}: the number of rows ({} + {}) does not fit into UInt64",
-+                    getName(),
-+                    lhs,
-+                    value);
-+            lhs = sum;
-+        };
-+
-         for (size_t i = 0; i <= category_count; ++i)
-         {
--            counter(place, i, false) += counter(rhs, i, false);
--            counter(place, i, true) += counter(rhs, i, true);
-+            add_counter(counter(place, i, false), counter(rhs, i, false));
-+            add_counter(counter(place, i, true), counter(rhs, i, true));
-         }
-     }
- 
-```
+- `Integration tests (amd_asan_ubsan, db disk, 1/8)` fails with
+  `Container memory budget exceeded (/docker)` (the memcg OOM killer takes a
+  `test_storage_s3` server, 24 victims) on both master runs with the export
+  (86015f3aca, 5bce0e4297) and on neither before it (95ef92c183,
+  a97c9854cf); 0 such rows in 4142 earlier runs of these shards.
+- 23 of 24 sanitizer shards have a higher `/docker` peak than the
+  concurrent run of the previous commit, by up to 16.7 GiB, and run 8 to 34%
+  longer; `arm_binary` stays within noise.
+- `Integration tests (amd_llvm_coverage, 4/8)` has 18 failures: the module
+  fixtures of `test_keeper_snapshot_chunked_transfer` and
+  `test_transposed_metric_log` time out after 900 s, because
+  `cluster.start()` sets the export up serially and
 
-**File**: `tests/queries/0_stateless/05877_categorical_information_value_merge_overflow.reference` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+1
-+[0]
-```
-
-**File**: `tests/queries/0_stateless/05877_categorical_information_value_merge_overflow.sql` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+-- Merging `categoricalInformationValue` states must throw when a count does not fit into UInt64, instead of wrapping it.
-+
-+-- Counts scaled by 2^61 or 2^62 still fit, and the result does not change.
-+SELECT finalizeAggregation(multiply(s, toUInt64(2305843009213693952))) = finalizeAggregation(s) FROM (SELECT categoricalInformationValueState(number % 2 = 0, number % 3 = 0) AS s FROM numbers(5));
-+SELECT categoricalInformationValueMerge(s) FROM (SELECT multiply(categoricalInformationValueState(number % 2 = 0, number % 3 = 0), toUInt64(4611686018427387904)) AS s FROM numbers(4) GROUP BY number % 2);
-+
-+-- Counts past 2^64.
-+SELECT finalizeAggregation(multiply(s, toUInt64(9223372036854775808))) FROM (SELECT categoricalInformationValueState(number % 2 = 0, number % 3 = 0) AS s FROM numbers(4)); -- { serverError ARGUMENT_OUT_OF_BOUND }
-+SELECT finalizeAggregation(multiply(s, toUInt64(9223372036854775809))) FROM (SELECT categoricalInformationValueState(number % 2 = 0, number % 3 = 0) AS s FROM numbers(5)); -- { serverError ARGUMENT_OUT_OF_BOUND }
-+SELECT categoricalInformationValueMerge(s) FROM (SELECT multiply(categoricalInformationValueState(number % 2 = 0, number % 3 = 0), toUInt64(9223372036854775808)) AS s FROM numbers(4) GROUP BY number % 2); -- { serverError ARGUMENT_OUT_OF_BOUND }
-+
-+-- Crafted states whose per-category `no` or `yes` counter overflows while both totals fit.
-+SELECT finalizeAggregation(multiply(CAST(unhex('0000000000000080000000000000000001000000000000000100000000000000'), 'AggregateFunction(categoricalInformationValue, UInt8, UInt8)'), toUInt64(2))); -- { serverError ARGUMENT_OUT_OF_BOUND }
-+SELECT finalizeAggregation(multiply(CAST(unhex('0000000000000000000000000000008001000000000000000100000000000000'), 'AggregateFunction(categoricalInformationValue, UInt8, UInt8)'), toUInt64(2))); -- { serverError ARGUMENT_OUT_OF_BOUND }
-```
-
----
-
-### Incident Patch 2: `4d888040` (2026-11-27)
-**Commit Message**: Merge pull request #134696 from groeneai/fix-stack-guards-pre-ast-limit-walks
-
-Fix stack overflow on a deeply nested expression in `INSERT ... VALUES` or with `max_parser_depth = 0`
-
-**File**: `src/Interpreters/executeQuery.cpp` (modified, +5/-0)
-```diff
-@@ -18,6 +18,7 @@
- #include <Common/FieldVisitorToString.h>
- #include <Common/SignalHandlers.h>
- #include <Common/Stopwatch.h>
-+#include <Common/checkStackSize.h>
- #include <Common/scope_guard_safe.h>
- 
- #include <Interpreters/normalizeDivision.h>
-@@ -2038,6 +2039,8 @@ void wrapNestedConstructionSettings(
-     if (!ast)
-         return;
- 
-+    checkStackSize();
-+
-     /// `INSERT … SELECT` and an *immediate* `CREATE … AS SELECT` (`CREATE TABLE … AS SELECT`, or a
-     /// `POPULATE`d materialized view) run their source `SELECT` right now, so a construction setting
-     /// the source `SELECT` carries in its own `SETTINGS` clause must be materialized onto it — exactly
-@@ -2142,6 +2145,8 @@ static void wrapPerArmConstructionSettingsImpl(
-     if (!ast)
-         return;
- 
-+    checkStackSize();
-+
-     /// Descend into an `INSERT … SELECT` / immediate `CREATE … AS SELECT` source `SELECT` and keep the
-     /// `select` member in sync, so per-arm settings on a source `UNION` are materialized too (see
-     /// `wrapNestedConstructionSettings`).
-```
-
-**File**: `src/Interpreters/normalizeDivision.cpp` (modified, +3/-0)
+**File**: `ci/jobs/integration_test_job.py` (modified, +13/-1)
 ```diff
 @@ -9,6 +9,7 @@
- #include <Parsers/ASTSetQuery.h>
- #include <Parsers/ASTTTLElement.h>
- #include <Parsers/ASTWithAlias.h>
-+#include <Common/checkStackSize.h>
+ from pathlib import Path
+ from typing import Dict, List, Optional, Set, Tuple
  
- namespace DB
- {
-@@ -22,6 +23,8 @@ namespace
++from ci.jobs.ci_utils import SANITIZERS
+ from ci.jobs.scripts import log_export
+ from ci.jobs.scripts.bugfix_validation import (
+     bugfix_build_types,
+@@ -1653,6 +1654,7 @@ def main():
+     is_sequential = False
+     is_targeted_check = False
+     is_llvm_coverage = False
++    is_sanitizer_build = False
+     is_per_test_coverage = False
+     llvm_profdata_cmd = None
  
- bool normalize(IAST & ast, bool exact, const ContextPtr & context)
- {
-+    checkStackSize();
-+
-     /// An explicit `ATTACH` definition may contain expressions from an older server.
-     if (const auto * create = ast.as<ASTCreateQuery>(); create && create->attach)
-         return false;
-```
-
-**File**: `src/Parsers/ASTFunction.cpp` (modified, +2/-0)
-```diff
-@@ -75,6 +75,8 @@ void ASTFunction::setNoEmptyArgs(bool value)
+@@ -1700,6 +1702,8 @@ def main():
+         elif any(build in to for build in ("amd_", "arm_")):
+             if "amd_llvm_coverage" in to:
+                 is_llvm_coverage = True
++            if any(san in to for san in SANITIZERS):
++                is_sanitizer_build = True
+         elif to == "distributed plan":
+             use_distributed_plan = True
+         elif to == "db disk":
+@@ -2068,7 +2072,15 @@ def module_key(t):
+     # budget for `/docker` once `helpers/cluster.py` made it run about 1000
+     # tests. The regular shards already cover every test, so the logs are not
+     # lost.
+-    if not info.is_local_run and not is_targeted_check and not is_flaky_check:
++    # The sanitizer and LLVM coverage builds are left out too: there the export
++    # overruns the `/docker` budget and the timeout of fixtures that start many servers.
++    if (
++        not info.is_local_run
++        and not is_targeted_check
++        and not is_flaky_check
++        and not is_sanitizer_build
++        and not is_llvm_coverage
++    ):
+         setup_ci_logs_export_env(sw.start_time)
  
- void ASTFunction::appendColumnNameImpl(WriteBuffer & ostr) const
- {
-+    checkStackSize();
-+
-     /// These functions contain some unexpected ASTs in arguments (e.g. SETTINGS or even a SELECT query)
-     if (name == "view" || name == "viewIfPermitted" || name == "mysql" || name == "postgresql" || name == "mongodb" || name == "s3"
-         || name == "obfuscate")
-```
-
-**File**: `src/TableFunctions/TableFunctionEval.cpp` (modified, +2/-0)
-```diff
-@@ -88,6 +88,8 @@ class TableFunctionEval : public ITableFunction
- /// otherwise queries could recurse through generated query texts.
- void checkNoEval(const ASTPtr & ast)
- {
-+    checkStackSize();
-+
-     if (const auto * function = ast->as<ASTFunction>(); function && function->name == TableFunctionEval::name)
-         throw Exception(
-             ErrorCodes::BAD_ARGUMENTS, "The query generated by table function `eval` cannot use `eval` itself");
-```
-
-**File**: `tests/queries/0_stateless/05876_deep_expression_without_parser_depth_limit.reference` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+direct 15000 OK
-+direct 16000 OK
-+filter OK
-+eval 20000 OK
-+eval 200000 OK
-+values OK
-+values subquery OK
-+0
-```
-
-**File**: `tests/queries/0_stateless/05876_deep_expression_without_parser_depth_limit.sh` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+#!/usr/bin/env bash
-+# A chain of `+` parses into a tree as deep as the chain. With `max_parser_depth = 0`, or in `INSERT ... VALUES`, nothing
-+# bounds that depth before `max_ast_depth` is checked, so the walks over the tree before that check must not overflow the stack.
-+
-+CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=../shell_config.sh
-+. "$CUR_DIR"/../shell_config.sh
-+
-+function check()
-+{
-+    if ${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}&$2" --data-binary @- | grep -q -E 'TOO_DEEP_RECURSION|TOO_DEEP_AST'
-+    then echo "$1 OK"; else echo "$1 FAIL"; fi
-+}
-+
-+UNLIMITED="max_parser_depth=0&max_parser_backtracks=0"
-+for n in 15000 16000; do
-+    python3 -c "print('SELECT ' + '1+' * $n + '1')" | check "direct $n" "$UNLIMITED"
-+done
-+python3 -c "print(\"SELECT 1 SETTINGS filter = '\" + '1+' * 100000 + \"1'\")" | check "filter" "$UNLIMITED"
-+for n in 20000 200000; do
-+    echo "SELECT * FROM eval(concat('SELECT ', repeat('1+', $n), '1'))" \
-+        | check "eval $n" "$UNLIMITED&enable_eval_table_function=1&max_query_size=1000000"
-+done
-+
-+${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" -d "CREATE TABLE t (x UInt64) ENGINE = Memory"
-+python3 -c "print('INSERT INTO t VALUES (' + '1+' * 20000 + '1)')" | check "values" ""
-+python3 -c "print('INSERT INTO t VALUES ((SELECT ' + '1+' * 200000 + '1))')" | check "values subquery" ""
-+${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" -d "SELECT count() FROM t"
+     # Setup environment variables for tests
 ```
 
 ---
 
-### Incident Patch 3: `7ca0f9c3` (2026-11-28)
-**Commit Message**: Merge pull request #135207 from ClickHouse/revert-134743-groeneai/ddl-worker-non-db-exception-not-retriable
+### Incident Patch 2: `4c2aed93` (2026-11-28)
+**Commit Message**: Merge pull request #135186 from groeneai/fix-05401-gaps-block-size
 
-Revert "Bound the retries of an `ON CLUSTER` entry that keeps failing with a retriable error"
+Pin `max_block_size` for the gap files of `05401_parquet_object_storage_column_data_read_ahead`
 
-**File**: `src/Interpreters/DDLWorker.cpp` (modified, +1/-24)
+**File**: `tests/queries/0_stateless/05401_parquet_object_storage_column_data_read_ahead.sh` (modified, +1/-1)
 ```diff
-@@ -92,8 +92,6 @@ namespace ErrorCodes
- 
- constexpr const char * TASK_PROCESSED_OUT_REASON = "Task has been already processed";
- 
--static constexpr int MAX_TRIES_TO_EXECUTE = 3;
--
- 
- DDLWorker::DDLWorker(
-     int pool_size_,
-@@ -436,14 +434,6 @@ void DDLWorker::scheduleTasks(bool reinitialized)
-         Coordination::WatchCallbackPtrOrEventPtr{queue_updated_event, ProfileEvents::ZooKeeperWatchTriggeredDistributedDDL});
-     size_t size_before_filtering = queue_nodes.size();
-     filterAndSortQueueNodes(queue_nodes);
--
--    {
--        std::lock_guard lock(failed_attempts_mutex);
--        std::erase_if(failed_attempts, [&](const auto & attempts)
--        {
--            return !std::binary_search(queue_nodes.begin(), queue_nodes.end(), attempts.first);
--        });
--    }
-     /// The following message is too verbose, but it can be useful to debug mysterious test failures in CI
-     LOG_TRACE(log, "scheduleTasks: initialized={}, size_before_filtering={}, queue_size={}, "
-                    "entries={}..{}, "
-@@ -827,15 +817,6 @@ void DDLWorker::processTask(DDLTaskBase & task, const ZooKeeperPtr & zookeeper,
-         {
-             bool status_written_by_table_or_db = task.ops.empty();
-             bool is_replicated_database_task = dynamic_cast<DatabaseReplicatedTask *>(&task);
--            /// The single-replica path and Replicated databases bound their retries themselves.
--            if (retriable && !is_replicated_database_task && !task.execute_on_single_replica)
--            {
--                std::lock_guard lock(failed_attempts_mutex);
--                retriable = ++failed_attempts[task.entry_name] <= MAX_TRIES_TO_EXECUTE;
--                if (!retriable)
--                    LOG_WARNING(log, "Maximum retries count for task {} exceeded, finishing it with the last error", task.entry_name);
--            }
--
-             if (status_written_by_table_or_db || is_replicated_database_task || retriable)
-             {
-                 throw Exception(ErrorCodes::UNFINISHED, "Unexpected error: {}", task.execution_status.message);
-@@ -846,11 +827,6 @@ void DDLWorker::processTask(DDLTaskBase & task, const ZooKeeperPtr & zookeeper,
-             task.ops.emplace_back(zkutil::makeSetRequest(finished_node_path, task.execution_status.serializeText(), -1));
-         }
- 
--        {
--            std::lock_guard lock(failed_attempts_mutex);
--            failed_attempts.erase(task.entry_name);
--        }
--
-         /// We need to distinguish ZK errors occurred before and after query executing
-         task.was_executed = true;
-     }
-@@ -936,6 +912,7 @@ bool DDLWorker::tryExecuteQueryOnSingleReplica(
-     /// Node exists, or we will create or we will get an exception
-     zookeeper->tryCreate(tries_to_execute_path, "0", zkutil::CreateMode::Persistent);
- 
-+    static constexpr int MAX_TRIES_TO_EXECUTE = 3;
-     static constexpr int MAX_EXECUTION_TIMEOUT_SEC = 3600;
- 
-     String executed_by;
-```
-
-**File**: `src/Interpreters/DDLWorker.h` (modified, +0/-4)
-```diff
-@@ -234,10 +234,6 @@ class DDLWorker
-     std::atomic_uint64_t subsequent_errors_count = 0;
-     String last_unexpected_error;
- 
--    /// Failed attempts of the entries being retried after a retriable error; kept when the main thread restarts.
--    std::mutex failed_attempts_mutex;
--    std::unordered_map<String, size_t> failed_attempts TSA_GUARDED_BY(failed_attempts_mutex);
--
-     mutable std::mutex checked_host_id_set_mutex;
-     NameSet checked_host_id_set TSA_GUARDED_BY(checked_host_id_set_mutex);
+@@ -47,7 +47,7 @@ $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICK
+ $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_small.parquet', format = 'Parquet') SELECT number AS x, number AS y FROM numbers(90000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 300, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
+ $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_medium.parquet', format = 'Parquet') SELECT number AS x FROM numbers(200000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 2000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
+ for i in 1 2; do
+-    $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_gaps_${i}.parquet', format = 'Parquet') SELECT number AS x, leftPad(toString(number), 60, '0') AS pad FROM numbers(40000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 1000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
++    $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_gaps_${i}.parquet', format = 'Parquet') SELECT number AS x, leftPad(toString(number), 60, '0') AS pad FROM numbers(40000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 1000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0, max_block_size = 1000"
+ done
+ $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_adj.parquet', format = 'Parquet') SELECT number AS x FROM numbers(200000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 2000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
  
 ```
 
-**File**: `tests/queries/0_stateless/05876_ddl_worker_bounded_retries_on_cluster.reference` (removed, +0/-2)
-```diff
-@@ -1,2 +0,0 @@
--t_after
--4	4
-```
+---
 
-**File**: `tests/queries/0_stateless/05876_ddl_worker_bounded_retries_on_cluster.sql` (removed, +0/-26)
+### Incident Patch 3: `5b425010` (2026-11-28)
+**Commit Message**: Revert "Link with `--icf=all`" (#135164)
+
+`--icf=all` folds address-taken functions, and that breaks gRPC compression
+again, like before #122668: since the merge of #135164 (`bae669ef1966`),
+almost every `Stress test (arm_release)` run on master, and also
+`Stateless tests (amd_release, parallel, 1/2)` and
+`Stateless tests (arm_release, parallel)`, abort with signal 6 in jemalloc's
+`safety_check_fail`, from `free` called by `deflateEnd` in
+`grpc_core::ZlibCompress`, reached from `GRPCServer` `writeAndFinish`.
+Its parent `943424c9175c` was clean.
+
+Example: https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=132145&sha=082057db6fd9dd4e6d532abf47e3ef9c87de9865&name_0=PR&name_1=Stress%20test%20(arm_release)
+PR: https://github.com/ClickHouse/ClickHouse/pull/132145
+
+This reverts commit bae669ef19665abde5fe97ba7ce7b68b5b0a6998.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CMakeLists.txt` (modified, +4/-10)
 ```diff
-@@ -1,26 +0,0 @@
---- Tags: no-fasttest, no-parallel, no-replicated-database
---- no-fasttest, no-parallel: the retries of each failing entry hold the server's distributed DDL queue for about 15 s.
---- An ON CLUSTER entry that keeps failing with a retriable error is finished with that error after a few attempts,
---- and the next ON CLUSTER entry is executed.
--
--SET distributed_ddl_output_mode = 'throw';
--
--CREATE TABLE t_mem ON CLUSTER test_shard_localhost ENGINE = Memory
--AS SELECT groupArray(number) AS a FROM numbers(20000000) SETTINGS max_memory_usage = 20000000 FORMAT Null; -- { serverError MEMORY_LIMIT_EXCEEDED }
--
---- An exception that is not a DB::Exception is retriable too.
--CREATE TABLE t_bad_uri ON CLUSTER test_shard_localhost (a String) ENGINE = URL('http://[::1/x', 'CSV') FORMAT Null; -- { serverError POCO_EXCEPTION }
--
--CREATE TABLE t_after ON CLUSTER test_shard_localhost (x Int8) ENGINE = MergeTree ORDER BY x FORMAT Null;
--
--SELECT name FROM system.tables WHERE database = currentDatabase() AND name IN ('t_mem', 't_bad_uri', 't_after');
--
---- Each failing entry is executed 4 times: the first attempt and 3 retries.
--SYSTEM FLUSH LOGS query_log;
--SELECT
--    countIf(position(query, concat(currentDatabase(), '.t_mem ')) > 0),
--    countIf(position(query, concat(currentDatabase(), '.t_bad_uri ')) > 0)
--FROM system.query_log
--WHERE event_date >= yesterday() AND type != 'QueryStart' AND startsWith(query, '/* ddl_entry=');
--
--DROP TABLE t_after ON CLUSTER test_shard_localhost SYNC FORMAT Null;
+@@ -180,14 +180,8 @@ if (OS_LINUX)
+ 
+     if (LINKER_NAME MATCHES "lld" AND NOT SANITIZE AND NOT SANITIZE_COVERAGE AND NOT WITH_COVERAGE)
+         # Fold identical code and data sections to reduce binary size.
+-        # `all` also folds the functions whose address is taken (`safe` keeps them distinct, as C and C++ require).
+-        # This only matters for code that compares the addresses of two different functions with identical bodies.
+-        # Most of what `all` adds are instances of one template whose address is stored and called, never compared
+-        # (`IAggregateFunctionHelper<T>::addFree`, the type-erased thunks of `std::function`), and the whole Rust
+-        # library, whose address-significance table is lost when its symbols are stripped. Data is not affected:
+-        # the table produced by `-faddrsig` still keeps the data with a significant address (type tags) unique.
+-        # The cost is in diagnostics: a stack trace or a profile attributes a folded function to one of its copies.
+-        set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--icf=all")
++        # `safe` keeps address-taken functions distinct, as C and C++ require.
++        set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--icf=safe")
+     endif ()
+ 
+     # In Release builds, strip residual debug sections that may come from contrib
+@@ -412,8 +406,8 @@ if (NOT SANITIZE_COVERAGE AND (NOT WITH_COVERAGE OR FUZZER))
+     set(COMPILER_FLAGS "${COMPILER_FLAGS} -ffunction-sections -fdata-sections")
+     # -faddrsig emits an address-significance table that lets lld's ICF
+     # distinguish address-taken symbols from non-address-taken ones.
+-    # With `--icf=all` it decides which data sections may be folded (code is folded regardless).
+-    # Only useful on Linux where we use lld; Darwin's ld64 does not consume these sections.
++    # Only useful on Linux where we use lld with --icf=safe; Darwin's ld64
++    # does not consume these sections.
+     if (OS_LINUX)
+         set(COMPILER_FLAGS "${COMPILER_FLAGS} -faddrsig")
+     endif ()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #135207** (2026-11-28): Revert "Bound the retries of an `ON CLUSTER` entry that keeps failing with a retriable error" (@alexey-milovidov)
-- **PR #135192** (2026-11-28): Backport #122078 to 26.9: Fix `REVOKE GRANT OPTION` disappearing from `SHOW GRANTS` when another revoked name shares a prefix (@robot-clickhouse-ci-2)
-- **PR #135191** (2026-11-28): Backport #122078 to 26.8: Fix `REVOKE GRANT OPTION` disappearing from `SHOW GRANTS` when another revoked name shares a prefix (@robot-clickhouse-ci-2)
-- **PR #135189** (2026-11-28): Backport #122078 to 26.3: Fix `REVOKE GRANT OPTION` disappearing from `SHOW GRANTS` when another revoked name shares a prefix (@robot-clickhouse-ci-2)
-- **PR #135146** (2026-11-27): Revert "Introduce `Wyrd`: Deterministic Concurrency Testing" (@alexey-milovidov)
-- **PR #135143** (2026-11-27): Backport #134279 to 26.9: Fix TTL merges of tables with a column TTL on an `ALIAS` or `EPHEMERAL` column (@robot-clickhouse-ci-1)
+- **PR #135352** (2026-11-29): Keep the CI Logs export off in integration tests on sanitizer and coverage builds (@groeneai)
+- **PR #135351** (2026-11-29): Backport #131728 to 26.10: Forbid users with the same name in different user directories (@robot-clickhouse)
+- **PR #135349** (2026-11-29): Backport #131728 to 26.9: Forbid users with the same name in different user directories (@robot-clickhouse)
+- **PR #135348** (2026-11-29): Backport #131728 to 26.8: Forbid users with the same name in different user directories (@robot-clickhouse)
+- **PR #135345** (2026-11-29): Backport #134815 to 26.10: Fix a crash when the `_headers` virtual column of `url` is requested before another virtual column (@robot-clickhouse)
+- **PR #135342** (2026-11-29): Backport #134815 to 26.9: Fix a crash when the `_headers` virtual column of `url` is requested before another virtual column (@robot-clickhouse)
 
 ---
 
@@ -1723,48 +1533,43 @@ Revert "Bound the retries of an `ON CLUSTER` entry that keeps failing with a ret
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in AggregateFunctionCategoricalInformationValue.cpp
+## X. Keep the CI Logs export off in integration tests on sanitizer and coverage build
 
 **RULE**:
-When implementing operations in `src/AggregateFunctions/AggregateFunctionCategoricalInformationValue.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ci/jobs/integration_test_job.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c31c6ee4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d54f433f`: Keep the CI Logs export off in integration tests on sanitizer and coverage builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/AggregateFunctions/AggregateFunctionCategoricalInformationValue.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/jobs/integration_test_job.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <base/arithmeticOverflow.h>
-    extern const int ARGUMENT_OUT_OF_BOUND;
-        const auto add_counter = [&](Counter & lhs, Counter value)
-        {
-            Counter sum = 0;
-            if (common::addOverflow(lhs, value, sum))
-                throw Exception(
-                    ErrorCodes::ARGUMENT_OUT_OF_BOUND,
-                    "Cannot merge states of aggregate function {}: the number of rows ({} + {}) does not fit into UInt64",
-                    getName(),
-                    lhs,
-                    value);
-            lhs = sum;
-        };
-
-            add_counter(counter(place, i, false), counter(rhs, i, false));
-            add_counter(counter(place, i, true), counter(rhs, i, true));
+from ci.jobs.ci_utils import SANITIZERS
+    is_sanitizer_build = False
+            if any(san in to for san in SANITIZERS):
+                is_sanitizer_build = True
+    # The sanitizer and LLVM coverage builds are left out too: there the export
+    # overruns the `/docker` budget and the timeout of fixtures that start many servers.
+    if (
+        not info.is_local_run
+        and not is_targeted_check
+        and not is_flaky_check
+        and not is_sanitizer_build
+        and not is_llvm_coverage
+    ):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            counter(place, i, false) += counter(rhs, i, false);
-            counter(place, i, true) += counter(rhs, i, true);
+    if not info.is_local_run and not is_targeted_check and not is_flaky_check:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c31c6ee4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d54f433f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

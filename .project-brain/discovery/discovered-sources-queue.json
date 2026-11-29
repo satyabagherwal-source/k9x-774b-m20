@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T02:24:01.091Z",
+  "updated_at": "2026-11-29T02:40:55.064Z",
   "stats": {
-    "total_discovered": 11177,
-    "approved_pending_harvest": 10606,
+    "total_discovered": 11181,
+    "approved_pending_harvest": 10610,
     "harvested_count": 0,
     "rejected_count": 571,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10629,
+      "COMMUNITY_AND_EXPERT": 10633,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -241926,6 +241926,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
         "fileName": "dragonflydb-dragonfly-learnings.md"
+      }
+    },
+    "SRC-0F6646039767": {
+      "id": "SRC-0F6646039767",
+      "url": "https://github.com/ClickHouse/ClickHouse/pull/35010",
+      "title": "https://github.com/ClickHouse/ClickHouse/pull/35010",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T02:40:54.834Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-6BF53F25ABF0": {
+      "id": "SRC-6BF53F25ABF0",
+      "url": "https://github.com/ClickHouse/ClickHouse/pull/86660",
+      "title": "https://github.com/ClickHouse/ClickHouse/pull/86660",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T02:40:54.921Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-E193B5F965EE": {
+      "id": "SRC-E193B5F965EE",
+      "url": "https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=132145&sha=082057db6fd9dd4e6d532abf47e3ef9c87de9865&name_0=PR&name_1=Stress+test+%28arm_release",
+      "title": "https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=132145&sha=082057db6fd9dd4e6d532abf47e3ef9c87de9865&name_0=PR&name_1=Stress+test+%28arm_release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T02:40:54.994Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-86295C8F472A": {
+      "id": "SRC-86295C8F472A",
+      "url": "https://github.com/ClickHouse/ClickHouse/pull/132145",
+      "title": "https://github.com/ClickHouse/ClickHouse/pull/132145",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T02:40:55.064Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
       }
     }
   }

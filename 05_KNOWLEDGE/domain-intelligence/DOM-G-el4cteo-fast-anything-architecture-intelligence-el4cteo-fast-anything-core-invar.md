@@ -4,24 +4,24 @@
 {
   "source_repository": "EL4CTEO/fast-anything",
   "source_url": "https://github.com/EL4CTEO/fast-anything",
-  "source_version": "e3d8635b",
+  "source_version": "c3e3dc5b",
   "license": "MIT",
-  "timestamp": "2026-11-27T23:12:51.542Z",
+  "timestamp": "2026-11-29T02:40:32.519Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-el4cteo-fast-anything",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `e3d8635b`).  
-> **License**: MIT | **Timestamp**: `2026-11-27T23:12:51.542Z`  
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `c3e3dc5b`).  
+> **License**: MIT | **Timestamp**: `2026-11-29T02:40:32.519Z`  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from EL4CTEO/fast-anything:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:12:49.963Z  
+> **Harvest Timestamp**: 2026-11-29T02:40:31.093Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4453 stars
+- **Stars / Engagement**: 4711 stars
 
 ---
 
@@ -1059,11 +1059,11 @@ fn pairs<T: PartialEq + Sync>(clean: &[Vec<T>], max: usize) -> Vec<(usize, usize
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #166** (2026-11-27): **report, mcp: use calibrated scan baseline in report and status_json in fast_status**
-  *Symptoms*: ### Problem `0.9.0` (`e7950c9`) added `scan --calibrate` (`state.unprofiled`) and exposed `unprofiled_seconds` in `scan --json`, `status --json`, and MCP `fast_scan`, leaving two places out of sync: 1. `report::scan_section` (`src/report.rs`) still ignored `state.unprofiled` and always compared `s.wall` against `b.before.median`, so `FAST_REPORT.md` could quote a different unprofiled time and overhead ratio than `scan --calibrate` and `status`. 2. MCP `fast_status` (`src/mcp.rs`) built a 3-field `{ command, ports, bench }` object inline instead of calling `show::status_json(&ctx)`, omitting `lang`, `wall_seconds`, `unprofiled_seconds`, and per-port `stale` flags.  ### What Changed - `src/report.rs`: Prefer `s.unprofiled` (`when calibrated`) over `b.before.median` (`the original's median above`) in `scan_section`, and add a calibrated-state unit test in `report::tests`. - `src/mcp.rs`: Delegate `fast_status` to `crate::show::status_json(&ctx)` and verify `lang`, `wall_seconds`, and `unprofiled_seconds` in `mcp::tests`.  ### Verification - `cargo fmt --check` - `cargo clippy --all-targets -- -D warnings` - `cargo test report::tests` - `cargo test mcp::tests` - `cargo test show::tests`   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Status results now include language and timing details, providing a more complete view of the current state.   * Scan reports now compare
+- **Issue #173** (2026-11-29): **fix(php): scan tolerates Latin-1 sources and trailing commas (#171, #172)**
+  *Symptoms*: ## Summary - PHP `describe.php`: skip phantom parameters from trailing commas or whitespace-only lists between `(` and `)` (PHP 8 valid syntax). - Instrument/record PHP sources as bytes; `Patches` backs up/restores bytes so Latin-1 (and other non-UTF-8) comments no longer abort `scan` with a bare UTF-8 error, and the original encoding is restored. - Tests: trailing-comma/`__construct()` describe, Latin-1 `profile`, byte `insert_at`.  Fixes #171 Fixes #172  ## Test plan - [x] `cargo test --bin fast-anything php::` (Docker rust:1.91-bookworm + php-cli) — 7/7 ok - [ ] CI matrix on the PR
 
-- **Issue #165** (2026-11-27): **Android evidence import, doctor and scan notes (#136, #142, #143)**
-  *Symptoms*: Works through the open items of #136, #142 and #143.  - `import gfxinfo | json | perfetto | simpleperf`: keeps evidence measured on an Android device under `.fast/android`, with required device and build metadata and a SHA-256 of the raw input. `report` shows it in its own "On-device (ART)" section and never computes a speed-up against the host numbers (#143). Perfetto and simpleperf files are stored and hashed, not parsed. - `doctor`: a JDK found through `JAVA_HOME` that is older than 22 shows as too old instead of not found; `adb` is listed as not used (#136). - `scan`: notes when the profiler has no call counts, and when most of the run is outside the app's functions (#142, item 11). - `report`: says when no port is switched on any more instead of describing a switch (#142, item 18).  Not included: AndroidForge's own JSON as gfxinfo input, trace symbolization, an MCP tool for `import`, and keeping the app's output on a successful scan (#142, item 16).  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #172** (2026-11-29): **PHP scan aborts with "stream did not contain valid UTF-8" (no file named) if any source file isn't UTF-8**
+  *Symptoms*: [Claude Opus 5.5] posting on behalf of [alekb]  ## What happens  If any `.php` file under the entry script's directory is not valid UTF-8, `fast-anything scan` aborts before profiling and does not say which file:  ``` $ fast-anything scan -- php app.php ⚡ fast-anything v0.9.0 ▸ profiling php app.php ✗ stream did not contain valid UTF-8 ```  Minimal repro, with a single Latin-1 byte in a comment:  ```sh mkdir repro && cd repro cat > app.php <<'PHP' <?php require __DIR__.'/lib.php'; $t = 0; for ($i = 0; $i < 100000; $i++) $t += twice($i); echo $t, "\n"; PHP printf '<?php\n// caf\xe9 (Latin-1 byte in a comment)\nfunction twice(int $x): int { return $x * 2; }\n' > lib.php php app.php                       # runs fine: 9999900000 fast-anything scan -- php app.php # ✗ stream did not contain valid UTF-8 ```  PHP itself doesn't care about the encoding of source files. Legacy code with Latin-1 or Windows-1252 comments, or a stray non-UTF-8 byte, runs fine, but it makes the whole project unscannable. In my case the culprit was one file with broken bytes in a commented-out block. I found it only by running `iconv` over every file by hand, because the error names no path.  ## Expected  Any of these, roughly in order of preference:  1. Read and patch the file as bytes (the inserted profiler line is ASCII and is placed at a byte offset `describe.php` already computes), so encoding doesn't matter. 2. Skip the file with a warning that names it, and profile the rest. 3. At minimum, name the f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1080,125 +1080,186 @@ fn pairs<T: PartialEq + Sync>(clean: &[Vec<T>], max: usize) -> Vec<(usize, usize
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3d8635b` (2026-11-27)
-**Commit Message**: report: name scan --calibrate as the baseline's source (#166)
+### Incident Patch 1: `f7d3e167` (2026-11-29)
+**Commit Message**: fix(php): scan tolerates Latin-1 sources and trailing commas in params (#173)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+PHP 8 trailing commas and empty multiline parameter lists no longer
+deserialize as null names. Instrumenting reads files as bytes so
+non-UTF-8 comments do not abort the scan, and Patches backs up bytes
+so restores keep the original encoding. Fixes #171 and #172.
 
-**File**: `src/report.rs` (modified, +2/-2)
+Co-authored-by: SIGEX <[REDACTED_EMAIL]>
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
+
+**File**: `src/native.rs` (modified, +11/-6)
 ```diff
-@@ -131,7 +131,7 @@ fn scan_section(s: &State, b: &BenchResult) -> String {
-     );
-     let (wall, original) = (s.wall, s.unprofiled.filter(|&u| u > 0.0).unwrap_or(b.before.median));
-     let baseline =
--        if s.unprofiled.is_some_and(|u| u > 0.0) { "when calibrated" } else { "the original's median above" };
-+        if s.unprofiled.is_some_and(|u| u > 0.0) { "timed by scan --calibrate" } else { "the original's median above" };
-     if wall > 0.0 && original > 0.0 {
-         md.push_str(&if wall >= original {
-             format!(
-@@ -507,7 +507,7 @@ mod tests {
-         let calibrated = State { unprofiled: Some(3.1), ..s.clone() };
-         let md = markdown("app", &b, &calibrated, &[]);
-         assert!(
--            md.contains("`python app.py`, which took **12.40s** under the profiler against **3.10s** without it (when calibrated): profiling made it run 4.0× as long."),
-+            md.contains("`python app.py`, which took **12.40s** under the profiler against **3.10s** without it (timed by scan --calibrate): profiling made it run 4.0× as long."),
-             "{md}"
-         );
+@@ -493,7 +493,7 @@ fn close(x: f64, y: f64, scale: f64) -> bool {
+ /// sits in .fast/backup until then, so even a killed run is undone by the next one.
+ pub struct Patches {
+     dir: PathBuf,
+-    files: Vec<(PathBuf, Option<String>)>,
++    files: Vec<(PathBuf, Option<Vec<u8>>)>,
+ }
  
-```
-
----
-
-### Incident Patch 2: `c7366c7c` (2026-11-27)
-**Commit Message**: Merge #166
-
-**File**: `src/mcp.rs` (modified, +16/-1)
-```diff
-@@ -121,7 +121,7 @@ fn call(params: &Value) -> Result<Value> {
-         "fast_report" => serde_json::to_value(pipeline::report(&root, false)?)?,
-         "fast_status" => {
-             let ctx = state::Ctx::open(&root)?;
--            json!({ "command": ctx.state.command, "ports": ctx.state.ports, "bench": ctx.state.bench })
-+            crate::show::status_json(&ctx)
+ impl Patches {
+@@ -508,30 +508,35 @@ impl Patches {
+         if self.files.iter().any(|(p, _)| p == path) {
+             return Ok(());
          }
-         other => anyhow::bail!("unknown tool {other}"),
-     })
-@@ -216,6 +216,21 @@ mod tests {
-         assert!(handle(&json!({ "jsonrpc": "2.0", "method": "notifications/initialized" })).is_none());
-         let bad = handle(&json!({ "jsonrpc": "2.0", "id": 3, "method": "nope" })).unwrap();
-         assert_eq!(bad["error"]["code"], -32601);
-+
-+        let dir = std::env::temp_dir().join(format!("fa-mcp-status-{}", std::process::id()));
-+        let _ = std::fs::remove_dir_all(&dir);
-+        std::fs::create_dir_all(dir.join(".fast")).unwrap();
-+        std::fs::write(
-+            dir.join(".fast/state.json"),
-+            r#"{"version": 1, "command": ["python", "app.py"], "lang": "python", "wall": 4.0, "unprofiled": 1.0}"#,
-+        )
-+        .unwrap();
-+        let status = call(&json!({ "name": "fast_status", "arguments": { "path": dir } })).unwrap();
-+        let _ = std::fs::remove_dir_all(&dir);
-+        assert_eq!(
-+            (&status["lang"], &status["wall_seconds"], &status["unprofiled_seconds"]),
-+            (&json!("python"), &json!(4.0), &json!(1.0))
-+        );
++        // bytes: source may not be UTF-8 (PHP Latin-1 comments, etc.)
+         let original = if path.exists() {
+-            Some(fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?)
++            Some(fs::read(path).with_context(|| format!("reading {}", path.display()))?)
+         } else {
+             None
+         };
+         let n = self.files.len();
+         fs::write(self.dir.join(format!("{n}.path")), path.to_string_lossy().as_bytes())?;
+-        if let Some(text) = &original {
+-            fs::write(self.dir.join(format!("{n}.orig")), text)?;
++        if let Some(bytes) = &original {
++            fs::write(self.dir.join(format!("{n}.orig")), bytes)?;
+         }
+         self.files.push((path.to_path_buf(), original));
+         Ok(())
      }
  
-     #[test]
+     pub fn write(&mut self, path: &Path, text: &str) -> Result<()> {
++        self.write_bytes(path, text.as_bytes())
++    }
++
++    pub fn write_bytes(&mut self, path: &Path, bytes: &[u8]) -> Result<()> {
+         self.track(path)?;
+-        fs::write(path, text).with_context(|| format!("writing {}", path.display()))
++        fs::write(path, bytes).with_context(|| format!("writing {}", path.display()))
+     }
+ 
+     pub fn restore(&mut self) -> Result<()> {
+         let mut first_err = None;
+         for (path, original) in self.files.drain(..).rev() {
+             let r = match original {
+-                Some(text) => fs::write(&path, text),
++                Some(bytes) => fs::write(&path, bytes),
+                 None => fs::remove_file(&path)
+                     .or_else(|e| if e.kind() == std::io::ErrorKind::NotFound { Ok(()) } else { Err(e) }),
+             };
 ```
 
-**File**: `src/report.rs` (modified, +16/-4)
+**File**: `src/php.rs` (modified, +69/-8)
 ```diff
-@@ -129,16 +129,18 @@ fn scan_section(s: &State, b: &BenchResult) -> String {
-         s.command.join(" "),
-         secs(s.wall)
-     );
--    let (wall, original) = (s.wall, b.before.median);
-+    let (wall, original) = (s.wall, s.unprofiled.filter(|&u| u > 0.0).unwrap_or(b.before.median));
-+    let baseline =
-+        if s.unprofiled.is_some_and(|u| u > 0.0) { "when calibrated" } else { "the original's median above" };
-     if wall > 0.0 && original > 0.0 {
-         md.push_str(&if wall >= original {
-             format!(
--                " against **{}** without it (the original's median above): profiling made it run {} as long",
-+                " against **{}** without it ({baseline}): profiling made it run {} as long",
-                 secs(original),
-                 times(wall / original)
-             )
-         } else {
--            format!(", less than the original's **{}** median above: the scan was likely stopped early", secs(original))
-+            format!(", less than the **{}** without it ({baseline}): the scan was likely stopped early", secs(original))
-         });
+@@ -133,11 +133,12 @@ fn hotspot(ctx: &Ctx, f: &Func, calls: u64, own: f64, cum: f64) -> Hotspot {
+ }
+ 
+ /// Insert text right after the { of each function (same line: no line numbers move).
+-fn insert_at(text: &str, mut at: Vec<(usize, String)>) -> String {
++/// Offsets are byte indexes into the original file (PHP's tokenizer is byte-based).
++fn insert_at(text: &[u8], mut at: Vec<(usize, String)>) -> Vec<u8> {
+     at.sort_by_key(|a| std::cmp::Reverse(a.0));
+-    let mut out = text.to_string();
++    let mut out = text.to_vec();
+     for (offset, piece) in at {
+-        out.insert_str(offset, &piece);
++        out.splice(offset..offset, piece.into_bytes());
      }
-     md.push_str(
-@@ -497,7 +499,17 @@ mod tests {
- 
-         let stopped_early = State { wall: 2.0, ..s.clone() };
-         let md = markdown("app", &b, &stopped_early, &[]);
--        assert!(md.contains("less than the original's **4.00s** median above") && !md.contains("as long"), "{md}");
-+        assert!(
-+            md.contains("less than the **4.00s** without it (the original's median above)") && !md.contains("as long"),
-+            "{md}"
-+        );
+     out
+ }
+@@ -202,8 +203,8 @@ pub fn profile(ctx: &Ctx, php: &str, args: &[String], duration: Option<f64>) ->
+     let _ = fs::remove_file(&out);
+     let mut patches = Patches::new(ctx)?;
+     for (path, at) in by_file {
+-        let text = fs::read_to_string(path)?;
+-        patches.write(path, &insert_at(&text, at))?;
++        let text = fs::read(path).with_context(|| format!("reading {}", path.display()))?;
++        patches.write_bytes(path, &insert_at(&text, at))?;
+     }
+     let run = run_php_for(ctx, php, &prof, args, &[("FAST_ANYTHING_PROF_OUT", &out)], duration);
+     patches.restore()?;
+@@ -250,13 +251,13 @@ pub fn record(ctx: &Ctx, php: &str, args: &[String], hs: &Hotspot, out: &Path, l
+         " if (!\\FastAnythingRec::$inside) return \\FastAnythingRec::record({}, func_get_args(), static fn(...$__faA) => {call}(...$__faA));",
+         name_const(hs)
+     );
+-    let text = fs::read_to_string(&file)?;
++    let text = fs::read(&file).with_context(|| format!("reading {}", file.display()))?;
+     let rec = ctx.fast.join("rec.php");
+     fs::write(&rec, REC)?;
+     let meta = out.with_extension("meta.json");
+     let _ = fs::remove_file(&meta);
+     let mut patches = Patches::new(ctx)?;
+-    patches.write(&file, &insert_at(&text, vec![(f.body_offset, line)]))?;
++    patches.write_bytes(&file, &insert_at(&text, vec![(f.body_offset, line)]))?;
+     let run = run_php(ctx, php, &rec, args, &[("FAST_ANYTHING_RECORD_OUT", out), ("FAST_ANYTHING_RECORD_META", &meta)]);
+     patches.restore()?;
+     let run = run?;
+@@ -597,6 +598,66 @@ mod tests {
+         assert_eq!(default_json("NULL").as_deref(), Some("null"));
+         assert_eq!(default_json("array()").as_deref(), Some("[]"));
+         assert_eq!(rust_type("?int").as_deref(), Some("Option<i64>"));
+-        assert_eq!(insert_at("function f() {\n}", vec![(14, " X;".into())]), "function f() { X;\n}");
++        assert_eq!(insert_at(b"function f() {\n}", vec![(14, " X;".into())]), b"function f() { X;\n}");
++        // Latin-1 0xe9 is not UTF-8; insert still works at a byte offset
++        let latin1 = b"function f() {\n // caf\xe9\n}";
++        let patched = insert_at(latin1, vec![(14, " X;".into())]);
++        assert_eq!(&patched[..17], b"function f() { X;");
++        assert!(patched.contains(&0xe9), "{patched:?}");
++    }
 +
-+        let calibrated = State { unprofiled: Some(3.1), ..s.clone() };
-+        let md = markdown("app", &b, &calibrated, &[]);
-+        assert!(
-+            md.contains("`python app.py`, which took **12.40s** under the profiler against **3.10s** without it (when calibrated): profiling made it run 4.0× as long."),
-+            "{md}"
-+        );
- 
-         let no_scan = State { hotspots: vec![], ..s };
-         let md = markdown("app", &b, &no_scan, &[]);
++    #[test]
++    fn describes_trailing_comma_and_empty_params() {
++        if !Command::new("php").arg("-v").output().is_ok_and(|o| o.status.success()) {
++            eprintln!("no php on PATH, skipping");
++            return;
++        }
++        let dir = std::env::temp_dir().join(format!("fa-php-params-test-{}", std::process::id()));
++        fs::create_dir_all(&dir).unwrap();
++        let app = "<?php\nfunction add(\n    int $a,\n    int $b,\n): int\n{\n    return $a + $b;\n}\nfinal class Greeter\n{\n    public function __construct(\n    ) {\n    }\n    public static function hi(string $n): string\n    {\n        return \"hi $n\";\n    }\n}\n$t = 0; for ($i = 0; $i < 1000; $i++) $t += add($i, 1);\necho Greeter::hi('x'), $t, \"\\n\";\n";
++        fs::write(dir.join("app.php"), app).unwrap();
++        let ctx = Ctx::open(&dir).unwrap();
++        let found = describe(&ctx, "php", &[dir.join("app.php")]).unwrap();
++        let _ = fs::remove_dir_all(&dir);
++        let add = found.iter().find(|f| f.name == "add").unwrap();
++        assert_eq!(add.params.len(), 2, "{:?}", add.params);
++        assert_eq!(add.params[0].name, "a");
++        assert_eq!(add.params[1].name, "b");
++        let ctor = found.iter().find(|f| f.name == "__construct").unwrap();
++        assert!(ctor.params.is_empty(), "{:?}", ctor.params);
++        let hi = found.iter().find(|f| f.name == "hi").unwrap();
++        assert_eq!(hi.params.len(), 1);
++        assert_eq!(hi.params[0].name, "n");
++    }
++
++    #[test]
++    fn profiles_latin1_source_comments() {
++        if !Command::new("php").arg("-v").output().is_ok_and(|o| o.status.success()) {
++            eprintln!("no php on PATH, skipping");
++            return;
++        }
++        let dir = std::env::temp_dir().join(format!("fa-php-latin1-test-{}", std::process::id()));
++        fs::create_dir_all(&dir).unwrap();
++        fs::write(
++            dir.join("app.php"),
++            b"<?php\nrequire __DIR__.'/lib.php';\n$t = 0; for ($i = 0; $i < 100000; $i
+```
+
+**File**: `src/php/describe.php` (modified, +2/-0)
+```diff
+@@ -132,6 +132,8 @@ function describe_file(string $path): array {
+                 $type .= text($t);
+             }
+             $type = trim($type);
++            // trailing comma, or whitespace-only between ( and ): no parameter
++            if ($var === null) { $cur = []; return; }
+             if ($type !== '' && !in_array(strtolower($type), SCALARS, true)) $blockers[] = "takes a $type";
+             $params[] = ['name' => $var, 'annotation' => $type === '' ? null : $type, 'default' => $default === null ? null : trim($default)];
+             $cur = [];
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #173** (2026-11-29): fix(php): scan tolerates Latin-1 sources and trailing commas (#171, #172) (@leodalaqua)
+- **PR #170** (2026-11-29): Docs: add reproduction note to Results (thread scaling + independent 337× measurement) (@dgtlchika)
+- **PR #167** (2026-11-29): hotspot: mark helpers blocked only by location or signature as covered by their portable caller (@brixtonpham)
 - **PR #166** (2026-11-27): report, mcp: use calibrated scan baseline in report and status_json in fast_status (@brixtonpham)
 - **PR #165** (2026-11-27): Android evidence import, doctor and scan notes (#136, #142, #143) (@EL4CTEO)
 - **PR #164** (2026-11-27): node: warn when a scan attributes less than half the run to project functions (@brixtonpham)
-- **PR #163** (2026-11-27): scan, report: show self and total time shares for hot functions (@brixtonpham)
-- **PR #162** (2026-11-26): java, kotlin: pass NaN and infinity between the app and the port (@mohitmishra786)
-- **PR #160** (2026-11-26): tests: build the C test apps without FMA contraction (@mohitmishra786)
 
 ---
 
@@ -1218,33 +1279,46 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. report: name scan --calibrate as the baseline's source
+## X. php): scan tolerates Latin-1 sources and trailing commas in params
 
 **RULE**:
-When implementing operations in `src/report.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/native.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3d8635b`: report: name scan --calibrate as the baseline's source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7d3e167`: php): scan tolerates Latin-1 sources and trailing commas in params. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/report.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/native.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        if s.unprofiled.is_some_and(|u| u > 0.0) { "timed by scan --calibrate" } else { "the original's median above" };
-            md.contains("`python app.py`, which took **12.40s** under the profiler against **3.10s** without it (timed by scan --calibrate): profiling made it run 4.0× as long."),
+    files: Vec<(PathBuf, Option<Vec<u8>>)>,
+        // bytes: source may not be UTF-8 (PHP Latin-1 comments, etc.)
+            Some(fs::read(path).with_context(|| format!("reading {}", path.display()))?)
+        if let Some(bytes) = &original {
+            fs::write(self.dir.join(format!("{n}.orig")), bytes)?;
+        self.write_bytes(path, text.as_bytes())
+    }
+
+    pub fn write_bytes(&mut self, path: &Path, bytes: &[u8]) -> Result<()> {
+        fs::write(path, bytes).with_context(|| format!("writing {}", path.display()))
+                Some(bytes) => fs::write(&path, bytes),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if s.unprofiled.is_some_and(|u| u > 0.0) { "when calibrated" } else { "the original's median above" };
-            md.contains("`python app.py`, which took **12.40s** under the profiler against **3.10s** without it (when calibrated): profiling made it run 4.0× as long."),
+    files: Vec<(PathBuf, Option<String>)>,
+            Some(fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?)
+        if let Some(text) = &original {
+            fs::write(self.dir.join(format!("{n}.orig")), text)?;
+        fs::write(path, text).with_context(|| format!("writing {}", path.display()))
+                Some(text) => fs::write(&path, text),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3d8635b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7d3e167` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
