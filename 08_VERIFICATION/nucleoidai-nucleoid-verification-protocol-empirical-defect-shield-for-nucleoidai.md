@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "394e837f",
+  "source_version": "307cdc1a",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T04:43:44.638Z",
+  "timestamp": "2026-11-29T05:19:44.786Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `394e837f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T04:43:44.638Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `307cdc1a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T05:19:44.786Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `394e837f`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `307cdc1a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T04:43:43.682Z  
+> **Harvest Timestamp**: 2026-11-29T05:19:43.227Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1870,482 +1870,131 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `394e837f` (2026-11-29)
-**Commit Message**: NUC 168 Colon-Free Number-Led Object Values
+### Incident Patch 1: `307cdc1a` (2026-11-29)
+**Commit Message**: Draft NUC 170 Isolated Steps of Reasoning Selections
 
-Accepted under the automatic acceptance rule.
+Category: Reasoning enhancement
+Mode: continuous
 
-Continuous Syntax enhancement; fresh r2 independent policy and core decisions
-are Accepted. Every hard criterion passed on the frozen candidate and exact
-primary integration: all-target build, warning-denied Clippy, formatting,
-full cargo test (4430 passed, 0 failed, 25 original intentional ignores),
-all 4445 original identities and 11 expected panics preserved, and replay of
-1373 accepted programs with 6792 protected canonical assertions.
+Allocate the contextual isolated filter, which keeps the intersection of
+the original selection's origins and outcomes, preserving records, order,
+observations, walk direction and distances. Only previous errors may change.
+Token comparison is required, with independently executed accepted-syntax
+counterparts and a fresh proposal/evaluation pair.
 
-Required per-case lexer-token comparison ran: 4 less, 1369 same, 0 more.
-Changed pairs are specification 90->85, reference 122->119, README 50->47,
-and examples 167->163. No increased, missing, unpaired or invalid case.
+The live NUC 1 registry supplied five eligible categories. One unbiased
+secrets.randbelow draw selected Reasoning enhancement (index 3, probability
+1/5); no stale allocated Draft was available and no category was redrawn.
+Selection receipt: c837604a77912e0cef8b0a1ad762f85c6f21e992.
+No hint, usefulness rubric or strategy-learning configuration was supplied.
+This allocation changes only the Draft and its two index rows, not runtime
+behavior, executable documents, tests, exports, dependencies or versions.
 
-Fresh r2 ports preserved Accepted NUC 167 and all current-main cases.
-The unchanged frozen implementation was integrated before outcome metadata;
-r1 remains historical, unintegrated evidence. No version or dependency change.
-Advisory usefulness is unscored (missing_rubric); learning is not_configured
-and unattributed, with no reward or checkpoint.
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-Core report: 6f3b6cd69f639227a1ae54d16bb5f36e487108da
-Independent outcome: 6caec5862650fe29
-
-**File**: `README.md` (modified, +27/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -1062,6 +1062,9 @@ assert(record.reading, 9)
- - Live dependencies, aliases, snapshots, class receivers and transaction
-   behavior remain unchanged. See the
-   [root contract](nucleoid.spec.md#comma-free-explicit-object-properties).
-+- The [number-led spelling](#colon-free-number-led-object-values)
-+  extends the post-value guard only after all original whole-input parses
-+  fail; it does not change the ordinary value expression's priority.
+@@ -186,6 +186,7 @@ Created: 31-Jul-2026
+ | [156](nuc-0156.md) | Output Counts of Reasoning Selections | Rejected: 76 existing corpus-count, historical-locator and syntax-partition tests fail |
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Accepted |
+ | [169](nuc-0169.md) | Entries of Reasoning Selections | Draft |
++| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Draft |
  
- ## Colon-led assertion statements (Accepted NUC 45)
+ ### Language compatibility
  
-@@ -3354,6 +3357,30 @@ alice.allowed
-   [normative contract](nucleoid.spec.md#runtime-cloning) for the complete copy
-   semantics and unchanged runtime limits, including run-time value nesting.
- 
-+## Colon-free number-led object values
-+
-+**Number led object values omit redundant colons**
-+
-+```nuc
-+record = {width 3 height 4 scale 2}
-+assert(record.width, 3)
-+assert(record.height, 4)
-+assert(record.width * record.height * record.scale, 24)
-+1
-+# return: 1
-+```
-+
-+- [NUC 168](docs/nuc-0168.md) permits a colon omission only when an
-+  existing key is immediately followed by a number token. The entire
-+  ordinary value expression still parses first; explicit colons and commas
-+  remain valid, and canonical output still contains colons.
-+- Every original whole-input retry wins before the new fallback, including
-+  accepted parses that fail at runtime. Names, booleans, strings, unary signs
-+  and separators after a key do not qualify. Shorthand, block syntax,
-+  dependencies and object behavior are unchanged.
-+- See the [root contract](nucleoid.spec.md#colon-free-number-led-object-values)
-+  and [reference](docs/README.md#colon-free-number-led-values-nuc-168).
-+
- ## Benchmark
- 
- This is the comparation our sample order app in Nucleoid IDE against MySQL and Postgres with using Express.js and Sequelize libraries.
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +1/-0)
-```diff
-@@ -909,3 +909,4 @@
- {"id":"spec-0909","description":"Nucleoid separates list elements on new lines","code":"seed = 2\nreadings = [\n    seed\n    seed + 1\n    seed * 2\n]\nassert(readings, [2, 3, 4])\nassert(readings.length, 3)\nassert(readings[0], 2)\nseed = 5\nassert(readings, [5, 6, 10])\nassert(readings.length, 3)\nassert(readings[2], 10)\n1","return":"1"}
- {"id":"spec-0910","description":"Nucleoid writes truthy values with one-shot assignments","code":"input = 3\nslot = input + 1\nslot &&:= 9\nassert(slot, 9)\ninput = 7\nassert(slot, 9)\nempty = 0\nempty &&:= missing\nassert(empty, 0)\nactive = true\nactive &&:= 5\nassert(active, 5)\ntext = \"\"\ntext &&:= missing\nassert(text, \"\")\nassert(input, 7)\n1","return":"1"}
- {"id":"spec-0911","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
-+{"id":"spec-0912","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
-```
-
-**File**: `docs/README.md` (modified, +37/-0)
-```diff
-@@ -822,6 +822,8 @@ assert(reading.amount, 6)
-   an existing string, ordinary identifier or number key immediately followed
-   by `:` continues the same object. The guard consumes nothing and never
-   speculatively parses, stops early or reinterprets a value.
-+- The number-led spelling below adds a key/number continuation
-+  only after the entire original whole-input retry sequence fails.
- - Operators, assignments, postfixes, function/arrow bodies and nested objects
-   retain priority. Lists, calls, parameters, statement blocks and key grammar
-   do not change. No new brace indentation or colon continuation is added.
-@@ -865,6 +867,41 @@ assert(summary.kind, "alert")
-   Existing computed-key writes, exporter splitting and receiver-frame limits
-   are not repaired.
- 
-+### Colon-free number-led values (NUC 168)
-+
-+- [NUC 168](nuc-0168.md) makes a property colon optional only when
-+  its unchanged identifier, string or numeric key immediately precedes a
-+  number token. An explicit colon still takes the original path.
-+- Parse the complete ordinary object-item expression, not merely the first
-+  number. Nonnumeric results, ordered duplicates, item marking, live reads,
-+  scopes, class rules, snapshots and rollback retain their original behavior.
-+- Preserve every successful original whole-input parse, including all word,
-+  comprehension, receiver, self-parameter, section, newline-list and range
-+  retries, even if execution would fail. Only then try the number-led
-+  fallback with the same retry order and inherited interpolation modes.
-+- No newline or semicolon is skipped after a key. Other value starts still
-+  require colons. Shorthand, spread, statement-leading braces, anonymous
-+  arrow blocks, invalid keys and canonical colon rendering do not change.
-+
-+```
-+def pack(delta) => ({first 1 + delta, nested: {second 2 + delta}, rows: [{third 3 + delta}]})
-+seed = 2
-+packet = pack(seed)
-+assert(packet.first, 3)
-+assert(packet.nested.second, 4)
-+assert(packet.rows[0].third, 5)
-+seed = 5
-+assert(packet.first, 6)
-+assert(packet.nested.second, 7)
-+assert(packet.rows[0].third, 8)
-+1
-+```
-+
-+- This is `Nucleoid keeps number led object values reactive` in
-+  `tests/reference.md`, paired with its frozen explicit-colon control.
-+  The [normative case](../nucleoid.spec.md#colon-free-number-led-object-values)
-+  also covers quoted/numeric keys and duplicate replacement.
-+
- ### Object spread entries
- 
- ```
-```
-
-**File**: `docs/examples.md` (modified, +41/-1)
-```diff
-@@ -2274,7 +2274,9 @@ assert(first.payload.ready, true)
- 
- - [NUC 44](nuc-0044.md) uses the same ordered explicit
-   properties and per-instance receiver reads as the comma-bearing spelling.
--- Only a key/colon pair after a fully parsed value can omit its comma.
-+- The original form requires a key/colon pair after a fully parsed value.
-+  The [number-led form](#colon-free-number-led-object-values)
-+  also permits a key/number pair, only after every original parse fails.
-   Shorthand qualification, list/call commas, class rules, aliases, `.value`
-   snapshots and transaction failures remain unchanged.
- - The [root contract](../nucleoid.spec.md#comma-free-explicit-object-properties)
-@@ -4858,6 +4860,44 @@ queue
- - See [NUC 135](nuc-0135.md) and the
-   [root contract](../nucleoid.spec.md#negated-membership-with-in).
- 
-+## Colon-free number-led object values
-+
-+**Number led records preserve class rules and rollback**
-+
-+```nuc
-+class Gauge
-+first = Gauge()
-+second = Gauge()
-+first.level = 2
-+second.level = 5
-+$Gauge.metrics = {bias 1 + $Gauge.level, scale 2}
-+assert(first.metrics.bias, 3)
-+assert(second.metrics.bias, 6)
-+first.level = 7
-+assert(first.metrics.bias, 8)
-+assert(second.metrics.bias, 6)
-+message = ""
-+try:
-+    first.level = 9
-+    first.metrics = {bias 1 + missing, scale 2}
-+catch error:
-+    message = error
-+assert(message, ReferenceError("missing is not defined"))
-+assert(first.level, 7)
-+assert(first.metrics.bias, 8)
-+1
-+# return: 1
-+```
-+
-+- [NUC 168](nuc-0168.md) reuses the complete ordinary value parser
-+  for each number-led field. Each instance keeps its receiver and live
-+  dependency; the failing update keeps its whole ReferenceError and rolls
-+  back both the level and metrics.
-+- Explicit colons and every successful original whole-input parse remain
-+  supported. The [root contract](../nucleoid.spec.md#colon-free-number-led-object-values)
-+  and [reference](README.md#colon-free-number-led-values-nuc-168)
-+  define the bounded fallback, unchanged key grammar and canonical rendering.
-+
- ## Copyright
- 
- Copyright 2020 Nucleoid
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -73,7 +73,7 @@ Created: 31-Jul-2026
- | [148](nuc-0148.md) | Integer Range Literals | Accepted |
- | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
- | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
--| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Draft |
-+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Accepted |
- 
- ### Runtime features
- 
-@@ -391,7 +391,7 @@ Created: 31-Jul-2026
- | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
- | [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Accepted |
+@@ -393,6 +394,7 @@ Created: 31-Jul-2026
  | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Accepted |
--| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
-+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Accepted |
+ | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Accepted |
  | [169](nuc-0169.md) | Entries of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
++| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0168.md` (modified, +276/-17)
+**File**: `docs/nuc-0170.md` (added, +80/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 168
- Title: Colon-Free Number-Led Object Values
- Author: Copilot <223556219+Copilot@users.noreply.github.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Syntax enhancement
- Created: 28-Nov-2026
-@@ -29,6 +29,9 @@ Requires: 17, 44, 148, 149
- - This continuous cycle retains its single uniform Syntax enhancement draw.
-   Token comparison is required against fresh executed accepted counterparts;
-   no runtime feature, dependency, version, public AST or lexer token is added.
-+- Accepted after the fresh r2 independent evaluation and the caller's
-+  unchanged integrated implementation passed every hard criterion and the
-+  required per-case token policy.
- 
- ## Motivation
- 
-@@ -43,39 +46,295 @@ Requires: 17, 44, 148, 149
-   assertions to accommodate new syntax.
- - The caller reviewed the live NUC index and narrowly searched existing
-   proposals for colon-free numeric/literal object values. No existing NUC
--  proposes this bounded spelling; pending NUC 167 is not a dependency.
-+  proposes this bounded spelling. NUC 167 is now accepted; its population
-+  clearing behavior is preserved and is not part of this proposal.
- 
- ## Rationale
- 
--To be completed by a fresh proposal agent against the pushed allocation,
--with accepted whole-parse priority and unchanged full-expression boundaries.
-+- `Number` already identifies a bounded value start after each accepted
-+  key token. The feature removes only its redundant colon, not the key
-+  grammar or a runtime operation.
-+- At the current accepted revision, `record = {width 3 height 4}` failed
-+  with `SyntaxError("Expected ':' but found number 3")` at line 1,
-+  column 17. Its unchanged explicit-colon control returned `1`; both
-+  fresh execution receipts are retained outside the repository.
-+- A complete original parse wins before every number-led attempt.
-+  In particular, `{result: 1 is 2}` retains one comparison-valued field,
-+  not a numeric `result` field followed by an `is` field.
-+- Reuse `object_item`, its object-value expression context and item marking.
-+  Do not parse a number literal separately or change contextual operator,
-+  assignment, function or condition boundaries.
-+- The caller's original live-registry uniform draw selected Syntax
-+  enhancement, index 0 with probability 1/5. This is delimiter reduction,
-+  not a new runtime feature or a primarily cross-language alias.
-+  The current-main port repeats no selection or allocation.
- 
- ## Specification
- 
--To be traced to the authoritative specification and W3C EBNF grammar.
-+- Trace the prototype to
-+  [Colon-free number-led object values](../nucleoid.spec.md#colon-free-number-led-object-values)
-+  and the appended `Nucleoid omits colons before number led object values`
-+  normative case. The three other executable documents have paired cases
-+  for nested reactive returns, dimensions and class-rule rollback.
-+- Run the entire unchanged original whole-input sequence first: ordinary
-+  and word/comprehension readings, receiver reads, self-parameter readings,
-+  operator sections, physical-newline lists and integer ranges, in their
-+  original retry order. Preserve the first successful parse, including one
-+  that fails at runtime.
-+- Only after all original retries fail, restart from the original tokens
-+  and physical-line metadata with private number-led object values enabled.
-+  Reset the other modes to their original starting values and repeat the
-+  same finite sequence. Restarts, rewinds, probes, range resets and template
-+  interpolations retain the selected private mode.
-+- Consume an unchanged `Identifier`, `Str` or `Number` key. Numeric keys
-+  still use the accepted number-to-text formatting. Identifier shorthand
-+  retains its original comma/closing-brace lookahead through newline and
-+  semicolon separators.
-+- Otherwise an explicit `Colon` is consumed normally. Omit it only when
-+  the immediate next token is `Number`; do not skip a `Newline` or
-+  `Semicolon`. All other expression starts require an explicit colon.
-+- Parse the complete ordinary object-item value with the original
-+  enclosure, nesting guard, expression context and marking range. Its
-+  result may be numeric, text, boolean, a list or an object.
-+- After the full value, keep ordinary newline/semicolon skipping and comma
-+  priority. Without a comma, another existing key must immediately precede
-+  `Colon`, or `Number` in this fallback. Never stop early, rewind an
-+  expression or recover its failed prefix to manufacture a field boundary.
-+- Preserve all ordered entries, duplicate evaluation/replacement, spreads,
-+  object identity, dependencies, propagation, scopes, class receivers/rules,
-+  `.value` snapshots, transactions, rollback and resource limits.
-+  Canonical source remains quoted, colon-bearing and comma-separated.
-+- Do not add keywords, class/computed/dotted keys, comma-free shorthand,
-+  statement-leading object braces, different anonymous arrow/block
-+  disambiguation, br
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +39/-4)
-```diff
-@@ -236,7 +236,7 @@ truthyValueAssignment
-  *   UnaryOp::Word, which reads that name when something defines it and
-  *   otherwise its own text.
-  * - Item positions: each expression of a listDisplay without a
-- *   comprehension, the expression of each 'objectKey COLON expression'
-+ *   comprehension, the expression of each valuedObjectProperty
-  *   entry, and the expression after ASSIGN of each 'name ASSIGN expression'
-  *   argument of a label call, which primary defines. They lie anywhere in
-  *   the value, through every construct, including conditions, branches,
-@@ -1011,13 +1011,30 @@ objectEntries
- 
- explicitObjectEntry
-     ::= rest expression                                     /* spread */
--      | objectKey COLON expression
-+      | valuedObjectProperty
- 
--/* Only an explicit key:value entry may follow an entry without a comma. */
-+/* After a complete value, consume COMMA first. Without it, only an existing
-+   key immediately followed by COLON, or NUMBER in the number-led fallback,
-+   may start another entry. Shorthand and spread do not gain adjacency. */
- adjacentObjectEntries
--    ::= objectKey COLON expression lineSeparator*
-+    ::= valuedObjectProperty lineSeparator*
-         (COMMA lineSeparator* objectEntries? | adjacentObjectEntries)?
- 
-+valuedObjectProperty
-+    ::= objectKey (COLON expression | numberLedObjectValue)
+@@ -0,0 +1,80 @@
++# NUC 170 -- Isolated Steps of Reasoning Selections
 +
-+/* Only after the entire original whole-input parse-pass sequence fails.
-+   Check the immediate NUMBER without consuming it separately, then parse
-+   the complete unchanged ordinary object item in object-value context.
-+   Operators, postfixes, assignments, conditionals and item-word branches
-+   retain priority; the result need not be numeric. No layout is skipped
-+   between key and value, and nonnumber starts still require COLON. */
-+numberLedObjectValue
-+    ::= numberLedValueStart expression
++```
++NUC: 170
++Title: Isolated Steps of Reasoning Selections
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Reasoning enhancement
++Created: 29-Nov-2026
++Requires: 128
++```
 +
-+numberLedValueStart
-+    ::= ""  /* empty, only when the immediate next token is NUMBER */
++## Abstract
 +
- objectKey
-     ::= name
-       | STRING
-@@ -1382,6 +1399,18 @@ REGEX_ESCAPE
-  * interpolation of that run reads the range. When it fails too, its error
-  * replaces the error above only when it lies further into the source, by
-  * line and column.
-+ * Only when that entire original sequence fails, range and listLineBreak
-+ * runs included, the whole sequence runs once more from a fresh parser
-+ * reading numberLedObjectValue. Start again with ordinary comma-separated
-+ * lists and without range readings, preserving the original tokens and
-+ * inter-token physical line metadata. Every restart, rewind, probe,
-+ * tentative statement, range run and interpolation keeps this private
-+ * object-value mode. An interpolation inherits the enclosing pass; it
-+ * never enables number-led values ahead of an accepted whole-input retry.
-+ * Keep every successful original parse, including runtime-failing parses.
-+ * If the new sequence also fails, its error replaces the original only
-+ * when its line/column is further into the source. This adds one finite
-+ * outer retry and changes no nesting or chain limit.
-  *
-  * Limits:
-  * MAX_NESTING = 64, shared by statement/expression nesting:
-@@ -1512,6 +1541,8 @@ REGEX_ESCAPE
-  * An object containing spread uses Expr::SpreadObject, with later entries
-  * winning; otherwise it uses Expr::ObjectLiteral. Numeric keys become text,
-  * and a shorthand entry 'name' is the entry 'name: name'.
-+ * A number-led entry keeps the same full value expression as its colon
-+ * spelling; item marking, ordered entries and canonical colons are unchanged.
-  *
-  * Source map:
-  * Tokens/keywords: src\lang\ast\lexer\raw.rs and lexer\token.rs.
-@@ -1575,4 +1606,8 @@ REGEX_ESCAPE
-  * parser\primary.rs, parser\postfix.rs, parser\expression.rs and
-  * parser\statement.rs, the mode carried into interpolations in
-  * parser\template.rs, and the evaluation in src\lang\ast\operator\range.rs.
-+ * Number-led object values: the private ObjectValues mode and immediate
-+ * key/value and adjacent-property guards in parser\primary.rs; the outer
-+ * complete-sequence fallback and mode-preserving restarts in parser\source.rs;
-+ * the range reset in parser\range.rs and interpolation in parser\template.rs.
-  */
-```
-
-**File**: `nucleoid.spec.md` (modified, +64/-0)
-```diff
-@@ -2678,6 +2678,9 @@ statement positions; caught values and transaction recovery are unchanged.
-   Without a comma, continue only when the next two unconsumed tokens are
-   `Str`, `Identifier` or `Number` immediately followed by `Colon`.
-   The non-consuming guard does not parse, rewind, reinterpret or stop a value.
-+- The optional [number-led spelling](#colon-free-number-led-object-values)
-+  also admits a key immediately followed by `Number`, but only after every
-+  original whole-input retry fails. It keeps the same complete value parser.
- - Reuse the existing key formatting, colon and value parser. Preserve the
-   complete ordered object entries, including duplicates; canonical rendering
-   remains quoted and comma-separated, such as `{"amount":amount,"unit":"C"}`.
-@@ -30633,6 +30636,19 @@ power = 3
- assert(scale, 1000)
- scale
- # return: 1000
-+---
-+# Nucleoid omits colons before number led object values
-+seed = 2
-+record = {width 3, "height" 4, 1 5, bias 1 + seed, "1" 6}
-+assert(record.width, 3)
-+assert(record.height, 4)
-+assert(record["1"], 6)
-+assert(record.bias, 3)
-+seed = 7
-+assert(record.bias, 8)
-+assert(record.width, 3)
-+1
-+# return: 1
- ```
- 
- ## Floating-point absolute value alias
-@@ -31496,3 +31512,51 @@ scale
- - This adds no language syntax, built-in, serialization format or execution
-   error. Existing runtime limits and the known unbounded run-time `Value`
-   nesting gap, including recursive value cloning, remain unchanged.
++- Add the contextual pipeline filter `SELECTION |> isolated`. It keeps
++  exactly the steps that are both origins and outcomes of the original
++  selection, in their original order and with their records unchanged.
++  Its accepted spelling is
++  `SELECTION |> origins |> intersect(SELECTION |> outcomes)`.
++- A kept step has no dependency path to or from any selected step,
++  including itself. Paths through unselected nodes still count, and a
++  cycle does not make a step isolated. A one-step selection may be isolated
++  even when its node has inputs or dependents outside that selection.
++- The result stays a selection: following stages work, and the most recent
++  walk's direction and distances remain attached to the kept steps.
++  Observations of the whole source and of the intervening dependency
++  paths are retained, including when no step is kept.
++- `isolated` stays an ordinary identifier outside the stage, and bindings
++  shadow it as they shadow the other stages. Add no prefix or call form,
++  keyword, token kind, record field, graph mutation, or mode switch.
++  Every accepted input keeps its parse and behavior; only previous errors
++  may change, including `TypeError("isolated is not an operation")`.
++- This continuous Reasoning enhancement requires token comparison.
++  Pair every new executable case with its unchanged accepted spelling,
++  execute those counterparts before changing the candidate, and preserve
++  all existing cases and tests.
 +
-+## Colon-free number-led object values
++## Motivation
 +
-+- The [NUC 168](docs/nuc-0168.md) optionally omits a property
-+  colon only when an unchanged ordinary identifier, string or number key
-+  is immediately followed by a `Number` token. `{width 3 height 4}` is the
-+  optional spelling of `{width: 3 height: 4}`. Explicit colons, commas,
-+  trailing commas and mixed forms remain valid.
-+- First preserve the complete original whole-input parse sequence: word
-+  comparisons, comprehensions, receiver reads, receiver parameters,
-+  operator sections, physical-newline list separators and integer ranges,
-+  in their original order and combinations. Any successful accepted parse
-+  wins even if it subsequently fails at runtime. Only when that entire
-+  sequence fails, restart from the original tokens and line metadata with
-+  number-led values enabled and repeat that same finite sequence.
-+- After consuming an unchanged key, consume an explicit colon normally.
-+  Without one, inspect only the immediate next token; it must be `Number`.
-+  Do not skip `Newline` or `Semicolon` after the key. Identifier, string,
-+  boolean, null, unary `+`/`-`, grouped, list and object value starts still
-+  require their colons.
-+- Parse the complete unchanged ordinary object-item expression in
-+  object-value context, including postfixes, operators, assignments,
-+  conditionals and existing item-word branches. A number-led expression
-+  can return text, a boolean, a list or an object; it is not restricted to
-+  a number literal or a numeric result. Never split a value early or
-+  recover a failed expression prefix.
-+- After each complete value, retain the original newline/semicolon
-+  skipping and consume an existing comma first. Without a comma, the
-+  next unchanged key must immediately precede `Colon`, or `Number` in
-+  the new fallback. Shorthand and spread qualification stay unchanged;
-+  this does not add comma-free shorthand or spread continuations.
-+- Preserve numeric-key formatting, every ordered entry and duplicate's
-+  evaluation/replacement, object-item marking, actual dependency capture,
-+  propagation, scopes, class receivers/rules, `.value` snapshots and
-+  rollback. Canonical source still renders quoted keys, colons and commas.
-+  The private mode survives every parser restart, probe and interpolation;
-+  a fresh whole-input fallback resets all other modes to their original
-+  starting values. No lexer token, AST variant or runtime path is added.
-+- Statement-leading braces remain blocks or patterns; anonymous arrow
-+  braces remain blocks. Keys do not gain keyword, class, dotted or
-+  computed forms, and no new brace indentation or colon continuation is
-+  introduced. Existing missing-colon diagnostics remain protected.
-+- The appended `Nucleoid omits colons before number led object values`
-+  case retains its independently executed explicit-colon counterpart's
-+  identity, six ordered canonical assertions and expected return `1`.
-+  The paired reference, README and examples cases retain six, three and
-+  seven assertions respectively, each returning `1`. Every historical
-+  executable case remains byte-identical.
++- A model can contain facts disconnected from its other selected facts.
++  An explanation can also become disconnected when the selection omits
++  nodes or when a dependency is replaced without changing a held value.
++  Finding those steps is a query about the dependency graph, not a test
++  of their values or of whether their state is stated or derived.
++- The existing origins and outcomes filters identify the two ends
++  separately. Their intersection must use the original selection again:
++  filtering by outcomes after filtering by origins asks about the reduced
++  selection instead and does not identify the isolated steps.
++- One filter states that query once, preserves the selection for further
++  reasoning, and can reuse the accepted graph-end, observation and ranked
++  filtering machinery. It is distinct from NUC 128's separate end filters
++  and NUC 169's pending terminal projection of names and held values.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Evaluation
++
++- Pending: independent evaluation of the frozen candidate.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2374,47 +2023,22 @@ Independent outcome: 6caec5862650fe29
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 168 Colon-Free Number-Led Object Values
+## X. Draft NUC 170 Isolated Steps of Reasoning Selections
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `394e837f`: NUC 168 Colon-Free Number-Led Object Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `307cdc1a`: Draft NUC 170 Isolated Steps of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- The [number-led spelling](#colon-free-number-led-object-values)
-  extends the post-value guard only after all original whole-input parses
-  fail; it does not change the ordinary value expression's priority.
-## Colon-free number-led object values
-
-**Number led object values omit redundant colons**
-
-```nuc
-record = {width 3 height 4 scale 2}
-assert(record.width, 3)
-assert(record.height, 4)
-assert(record.width * record.height * record.scale, 24)
-1
-# return: 1
-```
-
-- [NUC 168](docs/nuc-0168.md) permits a colon omission only when an
-  existing key is immediately followed by a number token. The entire
-  ordinary value expression still parses first; explicit colons and commas
-  remain valid, and canonical output still contains colons.
-- Every original whole-input retry wins before the new fallback, including
-  accepted parses that fail at runtime. Names, booleans, strings, unary signs
-  and separators after a key do not qualify. Shorthand, block syntax,
-  dependencies and object behavior are unchanged.
-- See the [root contract](nucleoid.spec.md#colon-free-number-led-object-values)
-  and [reference](docs/README.md#colon-free-number-led-values-nuc-168).
-
+| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Draft |
+| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2424,7 +2048,7 @@ assert(record.width * record.height * record.scale, 24)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `394e837f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `307cdc1a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

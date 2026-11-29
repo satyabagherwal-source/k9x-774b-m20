@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:10:53.835Z",
+  "last_updated": "2026-11-29T05:19:50.366Z",
   "directives": [
     {
       "id": "CD-001",
@@ -78315,11 +78315,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-SEQ3",
+      "id": "CD-3WPQ",
       "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SEQ3-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3WPQ-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -79304,6 +79304,35 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-141F6A-soft-deactivation-fix-interrupted-catch-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-3VU5",
+      "directive_title": "Draft NUC 170 Isolated Steps of Reasoning Selections",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3VU5-draft-nuc-170-isolated-steps-of-reasoning-selections.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-EFCE2E",
+      "directive_title": "Draft NUC 170 Isolated Steps of Reasoning Selections",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EFCE2E-draft-nuc-170-isolated-steps-of-reasonin.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-2FA395",
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2FA395-soft-deactivation-fix-interrupted-catch-.md",
       "staged_date": "2026-11-29"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T05:10:54.082Z",
+  "last_updated": "2026-11-29T05:19:50.582Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -16025,8 +16025,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7b42d329d8bc6e31d698cc2b090c1154903438a8b308c5048ecc79a3b0867992",
-      "created_at": "2026-11-29T00:10:39.535Z"
+      "content_hash": "14128be4146eda47958e77767cb415f069c55a18bd8fe7c08e703efa76167f61",
+      "created_at": "2026-11-29T05:19:44.999Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16475,8 +16475,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "ecec77cd4b72fad766ddc5debe1ee45d72754b34e3c3a700fde2a9203be53f97",
-      "created_at": "2026-11-29T00:10:45.073Z"
+      "content_hash": "d752890db7a659838d7adf80c0b59a64396154c877b9347d0d3c374ab098feb9",
+      "created_at": "2026-11-29T05:19:49.433Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -22795,8 +22795,8 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-3.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-research-knowledge-intelligence-pyannote-spe.md",
       "repository": "pyannote/speaker-diarization-3.1",
-      "content_hash": "b76bac5f2ba4e0ca6abccb5c64d0780d7ead904ef14b325d838eee24f5d971ef",
-      "created_at": "2026-11-25T15:29:54.961Z"
+      "content_hash": "919124a4c9b2f2cd56af1b77c59a7f2e29a1625a4fe71dcbf32c7dc86db13c47",
+      "created_at": "2026-11-29T05:19:28.605Z"
     },
     "DOM-D-6A7F4F3B": {
       "record_id": "DOM-D-6A7F4F3B",
@@ -22846,8 +22846,8 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-3.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-pyannote-speaker-diarization-3.1-learnings",
-      "content_hash": "e3fbe32d104aa00041eb70ff46268d25957e2dedf5743155d7712f410fb4926a",
-      "created_at": "2026-11-25T15:30:18.334Z"
+      "content_hash": "7d72c1db7aeb0fdb339a1230c3e7f3f25baa89be115aecbee85e0f533928ed3c",
+      "created_at": "2026-11-29T05:19:48.364Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants",
@@ -27933,8 +27933,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c83848b02abc33dc692e16a10f4cdb72fa48e900634cd996b7c4b8c6b01f6f75",
-      "created_at": "2026-11-29T05:10:54.082Z"
+      "content_hash": "da53d51abee9d83db2f6934497aadd338e99c5e90de42df4b65c283e44e72a30",
+      "created_at": "2026-11-29T05:19:50.582Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",

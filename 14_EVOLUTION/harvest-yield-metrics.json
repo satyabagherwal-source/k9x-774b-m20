@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:10:47.993Z",
-  "total_cycles_completed": 13525,
-  "total_learnings_persisted": 13525,
-  "total_rules_promoted": 12142,
+  "last_updated": "2026-11-29T05:19:44.536Z",
+  "total_cycles_completed": 13527,
+  "total_learnings_persisted": 13527,
+  "total_rules_promoted": 12143,
   "history": [
-    {
-      "timestamp": "2026-11-28T12:35:42.919Z",
-      "repository": "apache/arrow",
-      "learningId": "learn-github-apache-arrow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T12:35:45.652Z",
-      "repository": "mswjs/msw",
-      "learningId": "learn-github-mswjs-msw",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T12:35:57.122Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T05:10:47.993Z",
       "repository": "gocd/gocd",
       "learningId": "learn-github-gocd-gocd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:19:28.366Z",
+      "repository": "pyannote/speaker-diarization-3.1",
+      "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:19:44.536Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -14295,3 +14295,5 @@ Every entry in this ledger must capture:
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `0f0d5f77` | Multi-dimensional audit evidence | 2026-11-29T05:02:44.401Z |
 | `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-11-29T05:10:37.966Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `eccafa0c` | Multi-dimensional audit evidence | 2026-11-29T05:10:47.988Z |
+| `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-11-29T05:19:28.360Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `307cdc1a` | Multi-dimensional audit evidence | 2026-11-29T05:19:44.530Z |

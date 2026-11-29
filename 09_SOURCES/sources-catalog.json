@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "394e837f",
+    "sourceVersion": "307cdc1a",
     "license": "Apache-2.0",
-    "contentHash": "0233c38eba796a07a39ed5d038d118c6af3d9fcb91ecbf2ae753ca4d0345ff78",
-    "lastHarvestedAt": "2026-11-29T04:43:44.316Z",
+    "contentHash": "b11bad0f9830671290ad99441e34e2494abb725a21b304045cca76d785fe5b15",
+    "lastHarvestedAt": "2026-11-29T05:19:44.530Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -11755,8 +11755,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
     "sourceVersion": "hf-pyannote-speaker-diarization-3.1",
     "license": "Open-Source",
-    "contentHash": "e46347baceb8cfa839e8813777931db75eaa3ecce3609fccf4917522ee34cc8a",
-    "lastHarvestedAt": "2026-11-25T15:29:54.716Z",
+    "contentHash": "310e0daf11ce4ecc0edf9e2cd067683d7b6282921f0eb22ac9f9cc8ccad332d8",
+    "lastHarvestedAt": "2026-11-29T05:19:28.360Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1"
   },
   "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf": {

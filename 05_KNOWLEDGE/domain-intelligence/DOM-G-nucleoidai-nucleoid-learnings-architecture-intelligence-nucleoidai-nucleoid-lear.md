@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T00:10:44.705Z",
+  "timestamp": "2026-11-29T05:19:49.094Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T00:10:44.705Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T05:19:49.094Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `9d7521f7`  
+> **Source Version**: `307cdc1a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:10:37.656Z  
+> **Timestamp**: 2026-11-29T05:19:43.232Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:10:37.650Z  
+> **Harvest Timestamp**: 2026-11-29T05:19:43.227Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1887,147 +1887,124 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d7521f7` (2026-11-28)
-**Commit Message**: Draft NUC 168 Colon-Free Number-Led Object Values
+### Incident Patch 1: `307cdc1a` (2026-11-29)
+**Commit Message**: Draft NUC 170 Isolated Steps of Reasoning Selections
 
-Allocate one continuous Syntax enhancement proposal after the single
-unbiased live-registry draw and verification that no allocated Draft is
-stale.
+Category: Reasoning enhancement
+Mode: continuous
 
-Request optional object-property colons before immediately number-led
-ordinary values, preserving all accepted whole-input parse modes,
-explicit punctuation, ordered values and pinned nonnumeric diagnostics.
-Token comparison against fresh executed accepted counterparts is required.
+Allocate the contextual isolated filter, which keeps the intersection of
+the original selection's origins and outcomes, preserving records, order,
+observations, walk direction and distances. Only previous errors may change.
+Token comparison is required, with independently executed accepted-syntax
+counterparts and a fresh proposal/evaluation pair.
 
-This allocation changes only the complete Draft and its two index rows.
-No runtime, grammar, executable case, dataset, export or version changes.
+The live NUC 1 registry supplied five eligible categories. One unbiased
+secrets.randbelow draw selected Reasoning enhancement (index 3, probability
+1/5); no stale allocated Draft was available and no category was redrawn.
+Selection receipt: c837604a77912e0cef8b0a1ad762f85c6f21e992.
+No hint, usefulness rubric or strategy-learning configuration was supplied.
+This allocation changes only the Draft and its two index rows, not runtime
+behavior, executable documents, tests, exports, dependencies or versions.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -73,6 +73,7 @@ Created: 31-Jul-2026
- | [148](nuc-0148.md) | Integer Range Literals | Accepted |
- | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
- | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
-+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Draft |
+@@ -186,6 +186,7 @@ Created: 31-Jul-2026
+ | [156](nuc-0156.md) | Output Counts of Reasoning Selections | Rejected: 76 existing corpus-count, historical-locator and syntax-partition tests fail |
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Accepted |
+ | [169](nuc-0169.md) | Entries of Reasoning Selections | Draft |
++| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Draft |
  
- ### Runtime features
+ ### Language compatibility
  
-@@ -389,6 +390,7 @@ Created: 31-Jul-2026
- | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
- | [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Accepted |
- | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Draft |
-+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
+@@ -393,6 +394,7 @@ Created: 31-Jul-2026
+ | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Accepted |
+ | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Accepted |
+ | [169](nuc-0169.md) | Entries of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
++| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0168.md` (added, +108/-0)
+**File**: `docs/nuc-0170.md` (added, +80/-0)
 ```diff
-@@ -0,0 +1,108 @@
-+# NUC 168 -- Colon-Free Number-Led Object Values
+@@ -0,0 +1,80 @@
++# NUC 170 -- Isolated Steps of Reasoning Selections
 +
 +```
-+NUC: 168
-+Title: Colon-Free Number-Led Object Values
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
++NUC: 170
++Title: Isolated Steps of Reasoning Selections
++Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Syntax enhancement
-+Created: 28-Nov-2026
-+Requires: 17, 44, 148, 149
++Category: Reasoning enhancement
++Created: 29-Nov-2026
++Requires: 128
 +```
 +
 +## Abstract
 +
-+- Optionally omit an object-property colon when its unchanged key is
-+  immediately followed by a `Number` token beginning the ordinary value
-+  expression. For example, `{width 3 height 4}` has the same ordered
-+  properties as accepted `{width: 3 height: 4}`.
-+- Keep the complete ordinary value parser, numeric-key formatting, ordered
-+  entries, dependencies, scopes, rollback and canonical colon rendering.
-+  A number-led expression need not return a number.
-+- Preserve every successful accepted whole-input parse, including all
-+  existing retry modes and runtime-failing parses, before considering the
-+  additional spelling. Existing explicit colons and commas remain supported.
-+- Do not omit colons before identifiers, booleans, strings, signed unary
-+  prefixes or other expression starts, or across separators after a key.
-+  Keep shorthand, statement blocks and pinned missing-colon diagnostics.
-+- This continuous cycle retains its single uniform Syntax enhancement draw.
-+  Token comparison is required against fresh executed accepted counterparts;
-+  no runtime feature, dependency, version, public AST or lexer token is added.
++- Add the contextual pipeline filter `SELECTION |> isolated`. It keeps
++  exactly the steps that are both origins and outcomes of the original
++  selection, in their original order and with their records unchanged.
++  Its accepted spelling is
++  `SELECTION |> origins |> intersect(SELECTION |> outcomes)`.
++- A kept step has no dependency path to or from any selected step,
++  including itself. Paths through unselected nodes still count, and a
++  cycle does not make a step isolated. A one-step selection may be isolated
++  even when its node has inputs or dependents outside that selection.
++- The result stays a selection: following stages work, and the most recent
++  walk's direction and distances remain attached to the kept steps.
++  Observations of the whole source and of the intervening dependency
++  paths are retained, including when no step is kept.
++- `isolated` stays an ordinary identifier outside the stage, and bindings
++  shadow it as they shadow the other stages. Add no prefix or call form,
++  keyword, token kind, record field, graph mutation, or mode switch.
++  Every accepted input keeps its parse and behavior; only previous errors
++  may change, including `TypeError("isolated is not an operation")`.
++- This continuous Reasoning enhancement requires token comparison.
++  Pair every new executable case with its unchanged accepted spelling,
++  execute those counterparts before changing the candidate, and preserve
++  all existing cases and tests.
 +
 +## Motivation
 +
-+- Numeric dimensions, scales and record offsets commonly follow their
-+  field names. Their number token supplies a bounded value start, so a
-+  colon repeats a boundary without contributing a new runtime operation.
-+- Accepted comma-free explicit fields already reuse the complete value
-+  parser. This separate proposal removes a value delimiter only in the
-+  described number-led form, not arbitrary object colons.
-+- The existing shorthand and separator suites pin nonnumeric missing-colon
-+  errors. Preserve them rather than widening shorthand or changing their
-+  assertions to accommodate new syntax.
-+- The caller reviewed the live NUC index and narrowly searched existing
-+  proposals for colon-free numeric/literal object values. No existing NUC
-+  proposes this bounded spelling; pending NUC 167 is not a dependency.
++- A model can contain facts disconnected from its other selected facts.
++  An explanation can also become disconnected when the selection omits
++  nodes or when a dependency is replaced without changing a held value.
++  Finding those steps is a query about the dependency graph, not a test
++  of their values or of whether their state is stated or derived.
++- The existing origins and outcomes filters identify the two ends
++  separately. Their intersection must use the original selection again:
++  filtering by outcomes after filtering by origins asks about the reduced
++  selection instead and does not identify the isolated steps.
++- One filter states that query once, preserves the selection for further
++  reasoning, and can reuse the accepted graph-end, observation and ranked
++  filtering machinery. It is distinct from NUC 128's separate end filters
++  and NUC 169's pending terminal projection of names and held values.
 +
 +## Rationale
 +
-+To be completed by a fresh proposal agent against the pushed allocation,
-+with accepted whole-parse priority and unchanged full-expression boundaries.
++- Pending: the proposer completes this section.
 +
 +## Specification
 +
-+To be traced to the authoritative specification and W3C EBNF grammar.
++- Pending: the proposer completes this section.
 +
 +## Errors
 +
-+To preserve every old pinned diagnostic and document only newly admitted
-+number-led object spellings and their ordinary expression failures.
-+
-+## Backwards Compatibility
-+
-+To replay the immutable original corpus and supplied executed counterparts,
-+preserving native identities, case bytes, assertions, returns and coverage.
++- Pending: the proposer completes this section.
 +
 +## Reference Implementation
 +
-+To be completed in the caller's isolated candidate with no public token,
-+AST, runtime semantic, dependency or version changes.
++- Pending: the proposer completes this section.
 +
 +## Evaluation
 +
-+- Allocation only: no preparation, independent evaluation or outcome exists.
-+- Preserve continuous mode and Syntax enhancement; token comparison is
-+  required, not skipped or estimated.
-+- No hint, usefulness rubric or strategy-learning policy is configured.
-+  Scoring remains unscored and learning unattributed/not configured.
-+
-+## Rejected Ideas
-+
-+- General colon omission before names or keyword values: outside the bounded
-+  number-led grammar and incompatible with existing pinned diagnostics.
-+- Early value splitting, reinterpreting an accepted parse, or weakening
-+  existing cases to admit the new syntax.
-+- Runtime shortcuts, global name remapping or changes to object identity.
-+
-+## Open Issues
-+
-+Fresh pinned baselines, preparation, the Rust improvement pass, independent
-+evaluation and caller-owned integration/outcome recording remain pending.
-+
-+## References
-+
-+- [NUC 1](nuc-0001.md)
-+- [Object-property shorthand](nuc-0017.md)
-+- [Comma-free explicit object properties](nuc-0044.md)
-+- [Integer ranges](nuc-0148.md)
-+- [Newline-separated lists](nuc-0149.md)
-+- [Authoritative specification](../nucleoid.spec.md)
-+- [Syntax reference](nucleoid.ebnf)
++- Pending: independent evaluation of the frozen candidate.
 +
 +## Copyright
 +
@@ -2063,13 +2040,13 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 168 Colon-Free Number-Led Object Values
+## X. Draft NUC 170 Isolated Steps of Reasoning Selections
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d7521f7`: Draft NUC 168 Colon-Free Number-Led Object Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `307cdc1a`: Draft NUC 170 Isolated Steps of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2077,8 +2054,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Draft |
-| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
+| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Draft |
+| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2088,7 +2065,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d7521f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `307cdc1a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

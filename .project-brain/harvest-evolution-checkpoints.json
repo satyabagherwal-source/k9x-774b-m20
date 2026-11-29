@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:10:54.459Z",
+  "last_updated": "2026-11-29T05:19:50.962Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-11-29T05:10:53.372Z",
+      "processed_at": "2026-11-29T05:19:49.863Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-11-29T02:03:31.795Z",
+      "processed_at": "2026-11-29T05:19:48.596Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3048,7 +3048,7 @@
       "staged_for_review": 0
     },
     "hf-pyannote-speaker-diarization-3.1-learnings.md": {
-      "processed_at": "2026-11-25T15:30:18.087Z",
+      "processed_at": "2026-11-29T05:19:48.106Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4093,7 +4093,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 5607,
+  "total_dossiers_evaluated": 5610,
   "total_canonical_promoted": 615,
-  "total_staged_for_review": 4256
+  "total_staged_for_review": 4258
 }
