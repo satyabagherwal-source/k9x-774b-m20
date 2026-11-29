@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T05:46:28.913Z",
-    "lastVerified": "2026-11-29T05:46:28.913Z",
+    "lastChecked": "2026-11-29T05:54:33.491Z",
+    "lastVerified": "2026-11-29T05:54:33.491Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -400,12 +400,12 @@
     "revisionIdentifier": "40d4f79e"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T05:19:43.227Z",
-    "lastVerified": "2026-11-29T05:19:43.227Z",
+    "lastChecked": "2026-11-29T05:54:33.480Z",
+    "lastVerified": "2026-11-29T05:54:33.480Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -414,7 +414,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "307cdc1a"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -574,8 +575,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T01:34:28.687Z",
-    "lastVerified": "2026-11-29T01:34:28.687Z",
+    "lastChecked": "2026-11-29T05:54:28.506Z",
+    "lastVerified": "2026-11-29T05:54:28.506Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -1017,9 +1018,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-11-28T06:22:07.671Z",
+    "lastChecked": "2026-11-29T05:54:31.067Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-11-28T06:22:07.671Z"
+    "lastVerified": "2026-11-29T05:54:31.067Z"
   },
   "eclipse-theia-theia": {
     "name": "eclipse-theia/theia",
@@ -4208,9 +4209,9 @@
   "react-native-image-picker-react-native-image-picker": {
     "name": "react-native-image-picker",
     "officialUrl": "https://github.com/react-native-image-picker/react-native-image-picker",
-    "lastChecked": "2026-11-26T23:32:17.002Z",
+    "lastChecked": "2026-11-29T05:54:23.630Z",
     "revisionIdentifier": "61c0cd41",
-    "lastVerified": "2026-11-26T23:32:17.002Z"
+    "lastVerified": "2026-11-29T05:54:23.630Z"
   },
   "go-chassis-go-chassis": {
     "name": "go-chassis",
@@ -6211,12 +6212,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "octodns-octodns": {
-    "name": "octodns/octodns",
+    "name": "octodns",
     "officialUrl": "https://github.com/octodns/octodns",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-11-28T07:40:14.027Z",
-    "lastVerified": "2026-11-28T07:40:14.027Z",
+    "lastChecked": "2026-11-29T05:54:26.005Z",
+    "lastVerified": "2026-11-29T05:54:26.005Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-octodns-octodns",
@@ -6225,7 +6226,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "31bb4d3b"
   },
   "citusdata-citus": {
     "name": "citus",
@@ -6370,8 +6372,8 @@
     "officialUrl": "https://github.com/u-root/u-root",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T02:22:17.328Z",
-    "lastVerified": "2026-11-28T02:22:17.328Z",
+    "lastChecked": "2026-11-29T05:54:18.569Z",
+    "lastVerified": "2026-11-29T05:54:18.569Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-u-root-u-root",
@@ -14225,12 +14227,12 @@
     "officialUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T16:05:54.934Z",
-    "lastVerified": "2026-11-25T16:05:54.934Z",
+    "lastChecked": "2026-11-29T05:54:21.166Z",
+    "lastVerified": "2026-11-29T05:54:21.166Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-    "contentHash": "0e982773b2b7482abbb710057a8383b041c2ed30b0a72163d5aebe26071352bc",
+    "contentHash": "75ff925fed3a8bda90a5a94b311c30d591f009f43b9307bcbd9c069b21c138a6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:46:18.655Z",
-  "total_cycles_completed": 13533,
-  "total_learnings_persisted": 13533,
+  "last_updated": "2026-11-29T05:54:21.906Z",
+  "total_cycles_completed": 13534,
+  "total_learnings_persisted": 13534,
   "total_rules_promoted": 12146,
   "history": [
-    {
-      "timestamp": "2026-11-28T13:55:57.609Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T14:29:24.840Z",
       "repository": "dubzzz/fast-check",
@@ -1403,6 +1396,13 @@
       "repository": "nezhahq/nezha",
       "learningId": "learn-github-nezhahq-nezha",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:54:21.906Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

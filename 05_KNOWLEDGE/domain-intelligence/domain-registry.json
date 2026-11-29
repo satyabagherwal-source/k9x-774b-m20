@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T05:46:31.360Z",
+  "last_updated": "2026-11-29T05:54:35.763Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -12337,8 +12337,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "4a0aa94c79aab0acc40d63634749f7220d17f73d671c1b6714e4f081ae0ff2d7",
-      "created_at": "2026-11-29T05:28:40.794Z"
+      "content_hash": "3b72b4d9520b0aaf619cce7fff5c56af1358ed51ef223cafb27fa2ad66fe74e1",
+      "created_at": "2026-11-29T05:54:35.763Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -15737,8 +15737,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e9367bfc515bf8ff5151eace02b665c9cd30eca14bda0a06afc2b417299eabed",
-      "created_at": "2026-11-29T05:46:31.360Z"
+      "content_hash": "7e3271f1a918dcdbfc058b566b7c322e462972745427a0223a79eeb9197be0c4",
+      "created_at": "2026-11-29T05:54:34.794Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19345,10 +19345,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "de7ff7472eddd7e80533dce23de06be514c3295e462b554a9ce728e97d04d1c1",
-      "created_at": "2026-11-27T06:37:41.675Z"
+      "content_hash": "c422f15cabd7e4e7ed6f00ec48ae9e06ff9e34faac698c77d194140dc3656343",
+      "created_at": "2026-11-29T05:54:22.136Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -25705,8 +25705,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
-      "content_hash": "0ed9f095d5893c4ed91311c09bccb4dc8416d0cea665af2ae9d9b50166fd94f4",
-      "created_at": "2026-11-25T16:06:15.428Z"
+      "content_hash": "9e2e1de8fe1538d3b3eea9da32e3756b467d1ce6bab18810e0f2c125e90d2629",
+      "created_at": "2026-11-29T05:54:33.895Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants",

@@ -11835,8 +11835,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
     "license": "Open-Source",
-    "contentHash": "0e982773b2b7482abbb710057a8383b041c2ed30b0a72163d5aebe26071352bc",
-    "lastHarvestedAt": "2026-11-25T16:05:55.564Z",
+    "contentHash": "75ff925fed3a8bda90a5a94b311c30d591f009f43b9307bcbd9c069b21c138a6",
+    "lastHarvestedAt": "2026-11-29T05:54:21.900Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized"
   },
   "agentlas-ai-agentlas-os": {

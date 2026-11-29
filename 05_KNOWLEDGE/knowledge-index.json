@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T05:46:31.573Z",
+  "last_updated": "2026-11-29T05:54:35.954Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -219897,9 +219897,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a0aa94c79aab0acc40d63634749f7220d17f73d671c1b6714e4f081ae0ff2d7",
+      "content_hash": "3b72b4d9520b0aaf619cce7fff5c56af1358ed51ef223cafb27fa2ad66fe74e1",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T05:28:40.794Z"
+      "persisted_at": "2026-11-29T05:54:35.763Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -219909,9 +219909,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "0527ed4ab51578855e6139761273479325b4b54d62913abba5467cb025367c09",
+      "content_hash": "199451473df4aa0ebba1756801e451f28fbe5496e65f47384a9e1e20c12739c9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:28:41.012Z"
+      "persisted_at": "2026-11-29T05:54:35.954Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -230711,9 +230711,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9367bfc515bf8ff5151eace02b665c9cd30eca14bda0a06afc2b417299eabed",
+      "content_hash": "7e3271f1a918dcdbfc058b566b7c322e462972745427a0223a79eeb9197be0c4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T05:46:31.360Z"
+      "persisted_at": "2026-11-29T05:54:34.794Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230723,9 +230723,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "94077dfcb4982ae0a7ea2c24430aaf829def3481cff75af83b198d86799b6a35",
+      "content_hash": "e8c77d5f161ba1ff95f44eb51cb91e1e8f470df075799a92770399d9ad96cc94",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:46:31.573Z"
+      "persisted_at": "2026-11-29T05:54:34.993Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -243623,13 +243623,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "82a9ced48ae938f584ae717a5b262ec6ee9dd4cc735d5eca2bf484257b09b7e8",
+      "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
+      "content_hash": "c422f15cabd7e4e7ed6f00ec48ae9e06ff9e34faac698c77d194140dc3656343",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T09:21:58.909Z"
+      "persisted_at": "2026-11-29T05:54:22.136Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -268140,7 +268140,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
-      "content_hash": "0e982773b2b7482abbb710057a8383b041c2ed30b0a72163d5aebe26071352bc",
+      "content_hash": "75ff925fed3a8bda90a5a94b311c30d591f009f43b9307bcbd9c069b21c138a6",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "promoted_rules": [],
@@ -268149,7 +268149,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T16:05:55.336Z",
+      "verified_at": "2026-11-29T05:54:21.639Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268338,9 +268338,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ed9f095d5893c4ed91311c09bccb4dc8416d0cea665af2ae9d9b50166fd94f4",
+      "content_hash": "9e2e1de8fe1538d3b3eea9da32e3756b467d1ce6bab18810e0f2c125e90d2629",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T16:06:15.428Z"
+      "persisted_at": "2026-11-29T05:54:33.895Z"
     },
     "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue": {
       "item_id": "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue",
@@ -351773,13 +351773,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-27VH-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CLNP-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf861f2df4b6f816a22b99e03e50e4d9a95fe41c3a2fbf847d65501ff1cdd08e",
+      "content_hash": "54265b4f3493ba38466cf0a704174a611c80b691b2387cbf5f4cea4a55e5807f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T05:46:31.133Z"
+      "persisted_at": "2026-11-29T05:54:35.557Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

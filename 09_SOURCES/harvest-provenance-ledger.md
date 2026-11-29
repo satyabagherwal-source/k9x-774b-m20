@@ -14303,3 +14303,4 @@ Every entry in this ledger must capture:
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `2f243aae` | Multi-dimensional audit evidence | 2026-11-29T05:37:33.885Z |
 | `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-11-29T05:46:17.205Z |
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `583b95cc` | Multi-dimensional audit evidence | 2026-11-29T05:46:18.649Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-11-29T05:54:21.900Z |
