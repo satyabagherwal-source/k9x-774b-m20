@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T23:11:32.018Z",
+  "last_updated": "2026-11-29T23:20:43.878Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -305,14 +305,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-moonshotai-kimi-k3",
-      "content_hash": "112e4d5cbf6735e874fa57be8ff3b80462607a599eecf4ae3a3b99ec50f6210e",
-      "verified_at": "2026-11-26T10:50:29.364Z",
+      "content_hash": "1164e4daf940b2d78d18cb791ce58814fa100ab4dce9c105b60d1de10cf61b8f",
+      "verified_at": "2026-11-29T23:20:34.089Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T10:50:29.364Z"
+      "last_updated": "2026-11-29T23:20:34.089Z"
     },
     "stabilityai/stable-diffusion-xl-base-1.0": {
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -5841,14 +5841,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-liftbridge-io-liftbridge",
-      "content_hash": "b61255d39140408d25ae6191349a60c4c6d94b4f614b8c717ad79b6bec19d3bc",
-      "verified_at": "2026-11-29T00:47:07.348Z",
+      "content_hash": "61104cfba8bf0684012b7bab8fbe234fb0e53b51c667aa56e8a427370fa46fc9",
+      "verified_at": "2026-11-29T23:20:43.877Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:47:07.348Z"
+      "last_updated": "2026-11-29T23:20:43.877Z"
     },
     "erikgrinaker/toydb": {
       "repository": "erikgrinaker/toydb",

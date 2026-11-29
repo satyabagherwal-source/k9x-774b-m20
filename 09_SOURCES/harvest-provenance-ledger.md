@@ -14480,3 +14480,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-31aeec28` | `project://msasikanth-twine` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/msasikanth-twine-learnings.md` | 2026-11-29T23:02:14.461Z |
 | `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-11-29T23:11:19.927Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `16ffe73e` | Multi-dimensional audit evidence | 2026-11-29T23:11:32.010Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-11-29T23:20:34.080Z |
+| `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `125e9129` | Multi-dimensional audit evidence | 2026-11-29T23:20:43.867Z |

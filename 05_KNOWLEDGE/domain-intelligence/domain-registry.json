@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T23:11:37.699Z",
+  "last_updated": "2026-11-29T23:20:50.923Z",
   "total_records": 2982,
   "domains": {
     "A": {
@@ -18632,8 +18632,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "9d5f776c7a09ee5596a0ce5a08dacf7d6f3f71495f06e295e5701579bd4f935f",
-      "created_at": "2026-11-29T20:14:00.611Z"
+      "content_hash": "c74d03b4cd7ffe450f597c7adaf57a97496dd7f3b6f2152a0809dff849efac9b",
+      "created_at": "2026-11-29T23:20:50.923Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -30022,8 +30022,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-research-knowledge-intelligence-moonshotai-kimi-k3-core-in.md",
       "repository": "moonshotai/Kimi-K3",
-      "content_hash": "e7649633261a486753b849ad94e0078f23a7370bb7480ad3c5f2969969316ee9",
-      "created_at": "2026-11-26T10:50:29.573Z"
+      "content_hash": "eaba7ec57d064e361687eb7b91dfa7ddf1dec34c6468346d20b2aa5c3d2e50c1",
+      "created_at": "2026-11-29T23:20:34.372Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
@@ -30031,8 +30031,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-learnings-research-knowledge-intelligence-hf-moonshotai-ki.md",
       "repository": "hf-moonshotai-kimi-k3-learnings",
-      "content_hash": "fd75c24fafc7f595e27f4956f047f15665ecf4e77baaf911f280c7cffb75afb6",
-      "created_at": "2026-11-26T10:50:49.948Z"
+      "content_hash": "92eac843e3bec1813386b4147142133ba124165a0718a43011695120c1009b6e",
+      "created_at": "2026-11-29T23:20:48.028Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria",
@@ -50089,8 +50089,8 @@
       "title": "Technical Construction Intelligence: liftbridge-io/liftbridge Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-technical-construction-intelligence-liftbridge-io-liftb.md",
       "repository": "liftbridge-io/liftbridge",
-      "content_hash": "9e4e0d175cb390d1f7d61ba35dfb6d17ec2f1a1c3321de5925b07cb5a600402b",
-      "created_at": "2026-11-29T00:47:07.821Z"
+      "content_hash": "9d81ecffcf6e616ed04d2af0edd31560200d96ce9dbeabbbcc131674e3cac0a8",
+      "created_at": "2026-11-29T23:20:44.419Z"
     },
     "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva",
@@ -50098,8 +50098,8 @@
       "title": "Technical Construction Intelligence: liftbridge-io-liftbridge-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-learnings-technical-construction-intelligence-liftbridg.md",
       "repository": "liftbridge-io-liftbridge-learnings",
-      "content_hash": "fca906d3ccf2a0bd397f06414b007b63c76c7b942973878b0773b5aa0afae615",
-      "created_at": "2026-11-29T00:47:12.214Z"
+      "content_hash": "a3fec52bb0efef864032c77883694f9ab6df4b0592ab3734b8848a0f1cf12247",
+      "created_at": "2026-11-29T23:20:48.988Z"
     },
     "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants",

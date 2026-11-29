@@ -275,8 +275,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3",
     "sourceVersion": "hf-moonshotai-kimi-k3",
     "license": "Open-Source",
-    "contentHash": "112e4d5cbf6735e874fa57be8ff3b80462607a599eecf4ae3a3b99ec50f6210e",
-    "lastHarvestedAt": "2026-11-26T10:50:29.350Z",
+    "contentHash": "1164e4daf940b2d78d18cb791ce58814fa100ab4dce9c105b60d1de10cf61b8f",
+    "lastHarvestedAt": "2026-11-29T23:20:34.080Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
@@ -3813,10 +3813,10 @@
     "repository": "liftbridge-io/liftbridge",
     "platform": "github",
     "sourceUrl": "https://github.com/liftbridge-io/liftbridge",
-    "sourceVersion": "0f7a8df8",
+    "sourceVersion": "125e9129",
     "license": "Apache-2.0",
-    "contentHash": "b61255d39140408d25ae6191349a60c4c6d94b4f614b8c717ad79b6bec19d3bc",
-    "lastHarvestedAt": "2026-11-29T00:47:07.340Z",
+    "contentHash": "61104cfba8bf0684012b7bab8fbe234fb0e53b51c667aa56e8a427370fa46fc9",
+    "lastHarvestedAt": "2026-11-29T23:20:43.867Z",
     "learningId": "learn-github-liftbridge-io-liftbridge"
   },
   "erikgrinaker-toydb": {

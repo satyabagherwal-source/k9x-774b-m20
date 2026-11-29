@@ -14447,3 +14447,5 @@
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T23:02:14.461Z` | `msasikanth-twine` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-31AEEC28` [Domain D] | Yes (`c5bd9714...`) |
 | `CYCLE-20261129-DUUP` | `2026-11-29T23:11:19.921Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`82de649c...`) |
 | `CYCLE-20261129-E46E` | `2026-11-29T23:11:32.006Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11293` | Yes (`35cc3611...`) |
+| `CYCLE-20261129-PQFW` | `2026-11-29T23:20:34.076Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`1164e4da...`) |
+| `CYCLE-20261129-PXZR` | `2026-11-29T23:20:43.863Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11294` | Yes (`61104cfb...`) |

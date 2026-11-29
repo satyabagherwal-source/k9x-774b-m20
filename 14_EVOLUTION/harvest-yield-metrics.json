@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T23:11:32.015Z",
-  "total_cycles_completed": 13694,
-  "total_learnings_persisted": 13694,
-  "total_rules_promoted": 12234,
+  "last_updated": "2026-11-29T23:20:43.873Z",
+  "total_cycles_completed": 13696,
+  "total_learnings_persisted": 13696,
+  "total_rules_promoted": 12235,
   "history": [
-    {
-      "timestamp": "2026-11-29T03:05:38.538Z",
-      "repository": "LiquidAI/LFM3-1.7B-GGUF",
-      "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T03:05:55.202Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T03:14:48.035Z",
       "repository": "speridlabs/idol",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T23:11:32.015Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T23:20:34.086Z",
+      "repository": "moonshotai/Kimi-K3",
+      "learningId": "learn-huggingface-moonshotai-kimi-k3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T23:20:43.873Z",
+      "repository": "liftbridge-io/liftbridge",
+      "learningId": "learn-github-liftbridge-io-liftbridge",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

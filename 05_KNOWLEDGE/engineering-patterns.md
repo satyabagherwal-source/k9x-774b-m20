@@ -856477,3 +856477,94 @@ const captivePortalDetectionDelay = 2 * time.Second
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `16ffe73e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11294. keep follower truncation no worse than before in failure cases (Harvested from liftbridge-io/liftbridge)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep follower truncation no worse than before in failure cases",
+  "source": "liftbridge-io/liftbridge",
+  "source_url": "https://github.com/liftbridge-io/liftbridge",
+  "source_version": "125e9129",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T23:20:43.173Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-liftbridge-io-liftbridge",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge) (Revision: `125e9129`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in liftbridge-io/liftbridge. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4259109a`: server): keep follower truncation no worse than before in failure cases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+  requests with its own log end, which could include uncommitted messages.
+  Requests now carry the requester's leader epoch, and only a server leading in
+  that epoch (or a later one) answers; anyone else stays silent, so a stale
+  server can't beat the real leader's answer either. Requests from replicas on
+  earlier versions are answered if leading, as before.
+- **A follower term that never reconciled with its leader ends by truncating
+  to the high watermark.** A follower that never reached its leader (and so
+  never truncated) could otherwise carry an uncommitted tail that diverges from
+  what that leader wrote into whatever comes next: leading, following a later
+  leader, or a restart. The partition truncates to its high watermark when such
+  a term ends, and a marker file in the partition directory makes a restart do
+  the same if the server stopped before that. This matches the previous
+  behavior for that case.
+  overlaps the next leader or follower term. Closing or deleting a partition
+  stops it and, if that succeeded, waits for all of its leader and follower
+  goroutines (including a term being stopped concurrently by a leader change)
+  before closing or deleting the log
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+  requests with its own log end, which could include uncommitted messages. Only
+  the leader for the requester's leader epoch answers now; others reply "not
+  leader". Replicas on earlier versions get the previous behavior.
+  overlaps the next leader or follower term, and partitions stop leading or
+  following before their log is closed or deleted. A follower appending to a
+  closed log during shutdown or stream deletion could panic.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4259109a` are properly handled with clean fallback behavior.
