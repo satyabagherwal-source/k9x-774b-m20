@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T03:44:23.438Z",
+  "last_updated": "2026-11-29T03:52:24.452Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19820,15 +19820,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-fusioncow-sulphur-3",
-      "content_hash": "70465d66db34570d759de418641b916949128507ee3bc73b475015b59d3fb040",
-      "verified_at": "2026-11-25T15:07:09.811Z",
+      "learning_id": "learn-huggingface-sulphurai-sulphur-3",
+      "content_hash": "2fb5dc4c75786f3182992f41d13cd3cf4fe7a8be525c519bb711db29c76a5eb4",
+      "verified_at": "2026-11-29T03:52:24.452Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T15:07:09.811Z"
+      "last_updated": "2026-11-29T03:52:24.452Z"
     },
     "PrunaAI/P-Image-OSS-Comfy": {
       "repository": "PrunaAI/P-Image-OSS-Comfy",

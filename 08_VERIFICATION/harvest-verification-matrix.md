@@ -14241,3 +14241,4 @@
 | `CYCLE-20261129-EG66` | `2026-11-29T03:36:03.678Z` | `Efficient-Large-Model/Open-H3-Regenerate-2K` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md` | Yes (`3bb9d5d1...`) |
 | `CYCLE-20261129-OUV6` | `2026-11-29T03:44:09.282Z` | `AtomicChat/LFM3-1.7B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md` | Yes (`cf25d9d5...`) |
 | `CYCLE-20261129-P5S4` | `2026-11-29T03:44:23.428Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11198` | Yes (`fa0c0833...`) |
+| `CYCLE-20261129-ZGXL` | `2026-11-29T03:52:24.441Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md` | Yes (`2fb5dc4c...`) |

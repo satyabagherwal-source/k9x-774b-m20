@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T03:44:29.040Z",
+  "last_updated": "2026-11-29T03:52:39.191Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a6f7ea8b6156c87d3920c6664106178aa2598ab7f89ef0148d0cfc5b6e6a175",
+      "content_hash": "6202306ff9a2f99a65b33b6b55ec117747d3aa37be14c2b5e98c97c0dbdfa28e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T00:38:20.503Z"
+      "persisted_at": "2026-11-29T03:52:37.698Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ecbf965c22d5d19163722c0e1272ce4bf6a20458d69f491426e09fb29b20e35",
+      "content_hash": "6f133cb26c147194effc85e536cb24c809e75e822e4578e1bf471cb69b1e17e0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T00:38:20.751Z"
+      "persisted_at": "2026-11-29T03:52:37.876Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -240471,9 +240471,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "df2a499206370e9519318fc9009325388a8457b6effa716eb3fe47c00019a7fe",
+      "content_hash": "ea3cdcfcd62a88818dabbce7d5f9b68bec45ad6b7f85dac17d23205f752bfc37",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T03:36:16.952Z"
+      "persisted_at": "2026-11-29T03:52:39.191Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -302352,9 +302352,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8671cb37c97297d7feea366a3fbfeb640c5cc5933b508946a923db3632a00ec0",
+      "content_hash": "561a233e7331dab53ba553a29c53a6994af41ba0f0ff7a5e390653ad7f9110f3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T00:38:20.227Z"
+      "persisted_at": "2026-11-29T03:52:37.497Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -323403,7 +323403,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SulphurAI/Sulphur-3",
       "source_version": "hf-sulphurai-sulphur-3",
-      "content_hash": "891bcc8c9c7ba7bba451f73eb0a6faf28f8d3be01db74ee670efb2347052d42b",
+      "content_hash": "2fb5dc4c75786f3182992f41d13cd3cf4fe7a8be525c519bb711db29c76a5eb4",
       "dossier_path": "07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md",
       "promoted_rules": [],
@@ -323412,7 +323412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T14:14:22.902Z",
+      "verified_at": "2026-11-29T03:52:24.189Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -323425,13 +323425,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
       "repository": "SulphurAI/Sulphur-3",
-      "source_version": "hf-fusioncow-sulphur-3",
-      "content_hash": "b14df88fafa2ef4e5c4bffda0b75c550ff5b7890fafb20409024325894c5ba6e",
+      "source_version": "hf-sulphurai-sulphur-3",
+      "content_hash": "d86df01c5a4e8cfb63a6034a50bb2d7ce6a7a0afe394cb50982067abea0e3c1f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T15:07:10.129Z"
+      "persisted_at": "2026-11-29T03:52:24.680Z"
     },
     "rule-9858": {
       "learning_id": "rule-9858",
@@ -323493,9 +323493,9 @@
       "title": "Research & Knowledge Intelligence: hf-sulphurai-sulphur-3-learnings Core Invariants",
       "repository": "hf-sulphurai-sulphur-3-learnings",
       "source_version": "HEAD",
-      "content_hash": "95ff28aa217435facf127b55f35b4f5ccab92f2531b4521eb7a5b3e7edd47bfb",
+      "content_hash": "881544d675d16b7153ac66768dfebd6ea755bb937792ec1e2dceb40b21108a7e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T14:14:39.810Z"
+      "persisted_at": "2026-11-29T03:52:36.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-0-6b-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-0-6b-learnings-cor",
@@ -364215,13 +364215,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1VYJ-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZQU7-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb541aa387e476cdd76d3b83f874743ddf90246978a3d426a3ab5a078e6156c1",
+      "content_hash": "91e7b6d523060385728571a08781bb19905492e0c0487c256ac4325ce415326a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T00:38:19.915Z"
+      "persisted_at": "2026-11-29T03:52:37.280Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",

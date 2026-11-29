@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-PIZL",
-    "timestamp": "2026-11-27T06:29:17.793Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "8e2e61f510c65664434c67e732dc0a1e908d371b008de8032fb2c14c6211fdae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-0BKT",
     "timestamp": "2026-11-27T06:37:41.405Z",
     "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -7492,6 +7477,21 @@
     "contentHash": "fa0c08332eece45567cb2968911bc00d690f28fb2c33fbce9d62c9e09bdcd905",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-ZGXL",
+    "timestamp": "2026-11-29T03:52:24.441Z",
+    "repository": "SulphurAI/Sulphur-3",
+    "learningId": "learn-huggingface-sulphurai-sulphur-3",
+    "contentHash": "2fb5dc4c75786f3182992f41d13cd3cf4fe7a8be525c519bb711db29c76a5eb4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

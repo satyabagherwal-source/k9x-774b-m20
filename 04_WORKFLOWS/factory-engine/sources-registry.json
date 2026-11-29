@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T03:44:26.763Z",
-    "lastVerified": "2026-11-29T03:44:26.763Z",
+    "lastChecked": "2026-11-29T03:52:36.109Z",
+    "lastVerified": "2026-11-29T03:52:36.109Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T03:14:59.166Z",
+    "lastChecked": "2026-11-29T03:52:36.096Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T03:14:59.166Z"
+    "lastVerified": "2026-11-29T03:52:36.096Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1795,8 +1795,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T23:28:31.255Z",
-    "lastVerified": "2026-11-28T23:28:31.255Z",
+    "lastChecked": "2026-11-29T03:52:31.211Z",
+    "lastVerified": "2026-11-29T03:52:31.211Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -3379,9 +3379,9 @@
   "runanywhereai-runanywhere-sdks": {
     "name": "runanywhere-sdks",
     "officialUrl": "https://github.com/RunanywhereAI/runanywhere-sdks",
-    "lastChecked": "2026-11-26T21:17:26.686Z",
+    "lastChecked": "2026-11-29T03:52:26.261Z",
     "revisionIdentifier": "87865ea8",
-    "lastVerified": "2026-11-26T21:17:26.686Z"
+    "lastVerified": "2026-11-29T03:52:26.261Z"
   },
   "cdk-team-cdk": {
     "name": "CDK",
@@ -5335,8 +5335,8 @@
     "officialUrl": "https://github.com/saltstack/salt",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-11-28T05:33:43.867Z",
-    "lastVerified": "2026-11-28T05:33:43.867Z",
+    "lastChecked": "2026-11-29T03:52:28.745Z",
+    "lastVerified": "2026-11-29T03:52:28.745Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-saltstack-salt",
@@ -5557,9 +5557,9 @@
   "tokio-rs-console": {
     "name": "console",
     "officialUrl": "https://github.com/tokio-rs/console",
-    "lastChecked": "2026-11-28T00:19:11.471Z",
+    "lastChecked": "2026-11-29T03:52:21.082Z",
     "revisionIdentifier": "b59758e5",
-    "lastVerified": "2026-11-28T00:19:11.471Z"
+    "lastVerified": "2026-11-29T03:52:21.082Z"
   },
   "hf-baidu-unlimited-ocr": {
     "name": "baidu/Unlimited-OCR",
@@ -8017,12 +8017,12 @@
     "lastVerified": "2026-11-27T08:58:16.304Z"
   },
   "apache-pinot": {
-    "name": "apache/pinot",
+    "name": "pinot",
     "officialUrl": "https://github.com/apache/pinot",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-11-28T04:21:12.552Z",
-    "lastVerified": "2026-11-28T04:21:12.552Z",
+    "lastChecked": "2026-11-29T03:52:33.721Z",
+    "lastVerified": "2026-11-29T03:52:33.721Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-pinot",
@@ -8031,7 +8031,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5260361d"
   },
   "arxanas-git-branchless": {
     "name": "arxanas/git-branchless",
@@ -14002,12 +14003,12 @@
     "officialUrl": "https://huggingface.co/SulphurAI/Sulphur-3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T14:14:22.402Z",
-    "lastVerified": "2026-11-25T14:14:22.402Z",
+    "lastChecked": "2026-11-29T03:52:23.720Z",
+    "lastVerified": "2026-11-29T03:52:23.720Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sulphurai-sulphur-3",
-    "contentHash": "891bcc8c9c7ba7bba451f73eb0a6faf28f8d3be01db74ee670efb2347052d42b",
+    "contentHash": "2fb5dc4c75786f3182992f41d13cd3cf4fe7a8be525c519bb711db29c76a5eb4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

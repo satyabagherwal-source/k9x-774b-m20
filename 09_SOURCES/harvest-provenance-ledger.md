@@ -14274,3 +14274,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-11-29T03:36:03.683Z |
 | `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-29T03:44:09.286Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `1e21e539` | Multi-dimensional audit evidence | 2026-11-29T03:44:23.431Z |
+| `learn-huggingface-sulphurai-sulphur-3` | `https://huggingface.co/SulphurAI/Sulphur-3` | `hf-sulphur` | Multi-dimensional audit evidence | 2026-11-29T03:52:24.444Z |

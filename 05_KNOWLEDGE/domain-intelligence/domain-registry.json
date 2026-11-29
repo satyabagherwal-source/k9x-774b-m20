@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T03:44:28.862Z",
+  "last_updated": "2026-11-29T03:52:39.191Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -18596,8 +18596,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "df2a499206370e9519318fc9009325388a8457b6effa716eb3fe47c00019a7fe",
-      "created_at": "2026-11-29T03:36:16.952Z"
+      "content_hash": "ea3cdcfcd62a88818dabbce7d5f9b68bec45ad6b7f85dac17d23205f752bfc37",
+      "created_at": "2026-11-29T03:52:39.191Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -34076,8 +34076,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8671cb37c97297d7feea366a3fbfeb640c5cc5933b508946a923db3632a00ec0",
-      "created_at": "2026-11-29T00:38:20.227Z"
+      "content_hash": "561a233e7331dab53ba553a29c53a6994af41ba0f0ff7a5e390653ad7f9110f3",
+      "created_at": "2026-11-29T03:52:37.497Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -39109,10 +39109,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "b14df88fafa2ef4e5c4bffda0b75c550ff5b7890fafb20409024325894c5ba6e",
-      "created_at": "2026-11-25T15:07:10.129Z"
+      "content_hash": "d86df01c5a4e8cfb63a6034a50bb2d7ce6a7a0afe394cb50982067abea0e3c1f",
+      "created_at": "2026-11-29T03:52:24.680Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",
@@ -39162,8 +39162,8 @@
       "title": "Research & Knowledge Intelligence: hf-sulphurai-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-learnings-research-knowledge-intelligence-hf-sulphurai-su.md",
       "repository": "hf-sulphurai-sulphur-3-learnings",
-      "content_hash": "95ff28aa217435facf127b55f35b4f5ccab92f2531b4521eb7a5b3e7edd47bfb",
-      "created_at": "2026-11-25T14:14:39.810Z"
+      "content_hash": "881544d675d16b7153ac66768dfebd6ea755bb937792ec1e2dceb40b21108a7e",
+      "created_at": "2026-11-29T03:52:36.521Z"
     },
     "DOM-D-8372CBCD": {
       "record_id": "DOM-D-8372CBCD",
