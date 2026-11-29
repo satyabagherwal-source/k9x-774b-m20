@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T14:37:19.544Z",
-    "lastVerified": "2026-11-29T14:37:19.544Z",
+    "lastChecked": "2026-11-29T15:30:06.910Z",
+    "lastVerified": "2026-11-29T15:30:06.910Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T15:21:05.238Z",
-    "lastVerified": "2026-11-29T15:21:05.238Z",
+    "lastChecked": "2026-11-29T15:30:06.920Z",
+    "lastVerified": "2026-11-29T15:30:06.920Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -993,9 +993,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-11-28T17:34:11.423Z",
+    "lastChecked": "2026-11-29T15:29:59.575Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-11-28T17:34:11.423Z"
+    "lastVerified": "2026-11-29T15:29:59.575Z"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -1094,9 +1094,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-11-29T06:50:26.417Z",
+    "lastChecked": "2026-11-29T15:30:01.987Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-11-29T06:50:26.417Z"
+    "lastVerified": "2026-11-29T15:30:01.987Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -3611,8 +3611,8 @@
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
     "sourceType": "github",
     "technology": "PHP",
-    "lastChecked": "2026-11-28T15:27:47.659Z",
-    "lastVerified": "2026-11-28T15:27:47.659Z",
+    "lastChecked": "2026-11-29T15:30:04.423Z",
+    "lastVerified": "2026-11-29T15:30:04.423Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-neuron-core-neuron-ai",
@@ -6366,9 +6366,9 @@
   "gitpoint-git-point": {
     "name": "git-point",
     "officialUrl": "https://github.com/gitpoint/git-point",
-    "lastChecked": "2026-11-27T04:36:48.901Z",
+    "lastChecked": "2026-11-29T15:29:57.079Z",
     "revisionIdentifier": "3f015344",
-    "lastVerified": "2026-11-27T04:36:48.901Z"
+    "lastVerified": "2026-11-29T15:29:57.079Z"
   },
   "snyk-driftctl": {
     "name": "driftctl",
@@ -8578,14 +8578,14 @@
     "officialUrl": "https://github.com/agent-of-empires/agent-of-empires",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T07:40:06.726Z",
-    "lastVerified": "2026-11-28T07:40:06.726Z",
+    "lastChecked": "2026-11-29T15:29:56.770Z",
+    "lastVerified": "2026-11-29T15:29:56.770Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "b05bfbdf195777c2e2cb6d8193adc4bd48f6d5148cab783c0799e0890a954342",
+    "contentHash": "3fefb3ac3ecbb4d0e29a1eefb28cf3fe9ed3ce5ad6b53efe9c96e5bb85dd664c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14773,12 +14773,12 @@
     "officialUrl": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T03:46:40.356Z",
-    "lastVerified": "2026-11-26T03:46:40.356Z",
+    "lastChecked": "2026-11-29T15:29:54.721Z",
+    "lastVerified": "2026-11-29T15:29:54.721Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-    "contentHash": "c5e9fbd79af6da5ae7645cb225c0c1e9a8221820f0ac3d330c0fc3549eb84420",
+    "contentHash": "003aef630d27f68219dac01cfd8a2e662a2483895dc880ee08b3dfcda940906e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

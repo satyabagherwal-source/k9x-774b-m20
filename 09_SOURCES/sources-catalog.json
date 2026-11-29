@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "13db8d17",
+    "sourceVersion": "f80442ea",
     "license": "MIT",
-    "contentHash": "b05bfbdf195777c2e2cb6d8193adc4bd48f6d5148cab783c0799e0890a954342",
-    "lastHarvestedAt": "2026-11-28T07:40:08.133Z",
+    "contentHash": "3fefb3ac3ecbb4d0e29a1eefb28cf3fe9ed3ce5ad6b53efe9c96e5bb85dd664c",
+    "lastHarvestedAt": "2026-11-29T15:29:58.059Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -12395,8 +12395,8 @@
     "sourceUrl": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
     "sourceVersion": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m",
     "license": "Open-Source",
-    "contentHash": "c5e9fbd79af6da5ae7645cb225c0c1e9a8221820f0ac3d330c0fc3549eb84420",
-    "lastHarvestedAt": "2026-11-26T03:46:41.002Z",
+    "contentHash": "003aef630d27f68219dac01cfd8a2e662a2483895dc880ee08b3dfcda940906e",
+    "lastHarvestedAt": "2026-11-29T15:29:55.452Z",
     "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m"
   },
   "tonhowtf-omniget": {

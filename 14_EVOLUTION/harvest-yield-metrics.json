@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T15:21:01.016Z",
-  "total_cycles_completed": 13596,
-  "total_learnings_persisted": 13596,
-  "total_rules_promoted": 12182,
+  "last_updated": "2026-11-29T15:29:58.065Z",
+  "total_cycles_completed": 13598,
+  "total_learnings_persisted": 13598,
+  "total_rules_promoted": 12183,
   "history": [
-    {
-      "timestamp": "2026-11-28T20:36:59.856Z",
-      "repository": "slatedb/slatedb",
-      "learningId": "learn-github-slatedb-slatedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T20:46:41.278Z",
-      "repository": "orcarouter/OrcaCyber-Nano-1.0",
-      "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T20:46:49.763Z",
       "repository": "lingyired/status-trio",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T15:21:01.016Z",
       "repository": "GeoPortApp/geoport-desktop",
       "learningId": "learn-github-geoportapp-geoport-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T15:29:55.458Z",
+      "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T15:29:58.065Z",
+      "repository": "agent-of-empires/agent-of-empires",
+      "learningId": "learn-github-agent-of-empires-agent-of-empires",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

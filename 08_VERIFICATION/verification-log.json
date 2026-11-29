@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-N9XM",
-    "timestamp": "2026-11-27T13:55:26.602Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "3375ecdc342c19758c68036ed2df057be65865f0f620ce98c3321a0000a4b5cc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-ZSLD",
-    "timestamp": "2026-11-27T14:05:10.657Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "bae4568beb2413778e219431bf7acee92b3aa0cb73b852ae97bd64430251485d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-24DH",
     "timestamp": "2026-11-27T14:06:59.237Z",
     "repository": "Automattic/harper",
@@ -7490,6 +7460,36 @@
     "repository": "GeoPortApp/geoport-desktop",
     "learningId": "learn-github-geoportapp-geoport-desktop",
     "contentHash": "6fb07bd9ac1bd26788bfccd7aca0be32ddc7cb107b43fce785839019f6252c20",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-WHDJ",
+    "timestamp": "2026-11-29T15:29:55.447Z",
+    "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
+    "contentHash": "003aef630d27f68219dac01cfd8a2e662a2483895dc880ee08b3dfcda940906e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-WJDY",
+    "timestamp": "2026-11-29T15:29:58.054Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "3fefb3ac3ecbb4d0e29a1eefb28cf3fe9ed3ce5ad6b53efe9c96e5bb85dd664c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

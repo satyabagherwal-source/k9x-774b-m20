@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T15:21:11.098Z",
+  "updated_at": "2026-11-29T15:30:07.509Z",
   "stats": {
-    "total_discovered": 11335,
-    "approved_pending_harvest": 10746,
+    "total_discovered": 11340,
+    "approved_pending_harvest": 10751,
     "harvested_count": 0,
     "rejected_count": 589,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10785,
+      "COMMUNITY_AND_EXPERT": 10790,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
@@ -245276,6 +245276,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
         "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-3F800BE6A232": {
+      "id": "SRC-3F800BE6A232",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/46245624975",
+      "title": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/46245624975",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T15:30:07.187Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-6D3E4174D5B5": {
+      "id": "SRC-6D3E4174D5B5",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/46083865949/job/140791555149",
+      "title": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/46083865949/job/140791555149",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T15:30:07.262Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-1F940CDC8A63": {
+      "id": "SRC-1F940CDC8A63",
+      "url": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/45849802232/job/140081536597",
+      "title": "https://github.com/agent-of-empires/agent-of-empires/actions/runs/45849802232/job/140081536597",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T15:30:07.344Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-E24C32F2A919": {
+      "id": "SRC-E24C32F2A919",
+      "url": "https://login.tailscale.com/admin/acls/file",
+      "title": "https://login.tailscale.com/admin/acls/file",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T15:30:07.428Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-7ADCD3E6E2E7": {
+      "id": "SRC-7ADCD3E6E2E7",
+      "url": "https://tailscale.com/cap/funnel-ports",
+      "title": "https://tailscale.com/cap/funnel-ports",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T15:30:07.509Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
       }
     }
   }

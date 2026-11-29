@@ -14376,3 +14376,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-29T15:11:02.200Z |
 | `learn-huggingface-zyphra-zonos3-mini` | `https://huggingface.co/Zyphra/ZONOS3-Mini` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-11-29T15:20:53.715Z |
 | `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `df945681` | Multi-dimensional audit evidence | 2026-11-29T15:21:01.010Z |
+| `learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m` | `https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-11-29T15:29:55.452Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `f80442ea` | Multi-dimensional audit evidence | 2026-11-29T15:29:58.059Z |

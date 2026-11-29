@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T00:52:07.050Z",
+  "timestamp": "2026-11-29T15:30:07.651Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T00:52:07.050Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T15:30:07.651Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from agent-of-empires-agent-of-empires-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `a6717a44`  
+> **Source Version**: `f80442ea`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T00:51:55.795Z  
+> **Timestamp**: 2026-11-29T15:29:56.775Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T00:51:55.670Z  
+> **Harvest Timestamp**: 2026-11-29T15:29:56.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4847 stars
+- **Stars / Engagement**: 5133 stars
 
 ---
 
@@ -68,7 +68,7 @@ The following architectural invariants have been empirically discovered and reco
 ### Core Architecture Module: `acp-worker/aoe-agent/src/aoeMeta.ts`
 ```
 /**
- * `_meta.aoe` v1 for outgoing updates, see
+ * `_meta.aoe` v2 for outgoing updates, see
  * docs/development/internals/acp-primitive-contract.md. Its own module so it
  * is testable without connecting to stdio.
  */
@@ -77,7 +77,7 @@ The following architectural invariants have been empirically discovered and reco
 export function toolCallMeta(toolCallId: string, label: string) {
   return {
     aoe: {
-      v: 1,
+      v: 2,
       key: `tool-call:${toolCallId}`,
       tool_presentation: { label },
     },
@@ -1206,7 +1206,7 @@ impl RunnerIdentity {
             birth_fingerprint: record
                 .runner_identity
                 .as_ref()
-                .map(|identity| identity.fingerprint()),
+                .map(crate::process::process_birth_fingerprint),
         }
     }
 
@@ -1217,7 +1217,7 @@ impl RunnerIdentity {
                 == record
                     .runner_identity
                     .as_ref()
-                    .map(|identity| identity.fingerprint())
+                    .map(crate::process::process_birth_fingerprint)
     }
     pub fn disowns_record(&self, record: &crate::process::worker_registry::WorkerRecord) -> bool {
         !self.matches_record(record.pid, record.generation)
@@ -1227,7 +1227,7 @@ impl RunnerIdentity {
                     record
                         .runner_identity
                         .as_ref()
-                        .map(|identity| identity.fingerprint()),
+                        .map(crate::process::process_birth_fingerprint),
                 )
                 .is_some_and(|(expected, current)| expected != current)
     }
@@ -1332,6 +1332,8 @@ struct Construction {
     idle_baseline_ms: std::sync::atomic::AtomicI64,
     /// Prompts admitted to this epoch; an idle stop observed before one is void.
     admissions: std::sync::atomic::AtomicU64,
+    /// Admitted prompts whose publication has not settled yet.
+    unsettled_admissions: std::sync::atomic::AtomicU64,
     /// A rate limit rejecting this launch belongs to its caller, which reads it from the error.
     defers_rate_limit_rejection: std::sync::atomic::AtomicBool,
 }
@@ -1358,6 +1360,7 @@ impl Default for Construction {
                 crate::time::Timestamp::now().as_millis(),
             ),
             admissions: std::sync::atomic::AtomicU64::new(0),
+            unsettled_admissions: std::sync::atomic::AtomicU64::new(0),
             defers_rate_limit_rejection: std::sync::atomic::AtomicBool::new(false),
         }
     }
@@ -1387,6 +1390,17 @@ pub(crate) struct AdapterRetirementRoute {
     pub(crate) retired: std::sync::atomic::AtomicBool,
 }
 
+/// Holds an admission unsettled until its prompt's publication ends.
+pub(crate) struct AdmissionGuard(Arc<Construction>);
+
+impl Drop for AdmissionGuard {
+    fn drop(&mut self) {
+        self.0
+            .unsettled_admissions
+            .fetch_sub(1, std::sync::atomic::Ordering::AcqRel);
+    }
+}
+
 impl Lease {
     /// When this epoch was admitted or last became running, in ms since the Unix epoch.
     pub(crate) fn idle_baseline_ms(&self) -> i64 {
@@ -1401,11 +1415,32 @@ impl Lease {
             .load(std::sync::atomic::Ordering::Acquire)
     }
 
+    /// Whether an admitted prompt is still being published. Read after
+    /// [`Self::admissions`]: an admission that count missed fails a stop
+    /// observed with it, and one it saw is either settled or reported here.
+    pub(crate) fn has_unsettled_admission(&self) -> bool {
+        self.construction
+            .unsettled_admissions
+            .load(std::sync::atomic::Ordering::Acquire)
+            > 0
+    }
+
     #[cfg(test)]
     pub(crate) fn test_backdate_idle_baseline(&self, ms: i64) {
         self.construction
             .idle_baseline_ms
             .store(ms, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    /// The closing `Stopped` reason a stop asked for, published or not.
+    #[cfg(test)]
+    pub(crate) fn test_stop_reason(&self) -> Option<String> {
+        self.construction
+            .stop_completion
+            .lock()
+            .unwrap()
+            .as_ref()
+            .and_then(|debt| debt.reason.clone())
     }
 
     /// An attach observes the original runner until installation or an explicit stop.
@@ -1422,47 +1457,7 @@ impl Lease {
             .store(true, std::sync::atomic::Ordering::Release);
     }
 
-    pub(crate) fn retirement(&self) -> &crate::acp::supervisor::RetirementResources {
-        &self.construction.retirement
-    }
-
-    pub(crate) fn owe_stop_completion(&self, reason: Option<&str>) {
-        let mut slot = self
-            .construction
-            .stop_completion
-            .lock()
-            .unwrap_or_else(|error| error.into_inner());
-        match slot.as_mut() {
-            None => {
-                *slot = Some(StopCompletion {
-                    reason: reason.map(str::to_owned),
-                    done: false,
-                })
-            }
-            Some(debt) if debt.reason.is_none() && reason.is_some() => {
-                debt.reason = reason.map(str::to_owned);
-                debt.done = false;
-            }
-            Some(_) => {}
-        }
-    }
-
-    pub(crate) fn pending_stop_completion(&self) -> Option<StopCompletion> {
-        self.construction
-            .stop_completion
-            .lock()
-            .unwrap_or_else(|error| error.into_inner())
-            .as_ref()
-            .filter(|debt| !debt.done)
-            .cloned()
-    }
-
-    pub(crate) fn stop_completion_pending(&self) -> bool {
-        self.construction
-            .stop_completion
-            .lock()
-            .unwrap_or_else(|error| error.into_inner())
-            .as_ref(
+    pub(crate) fn retirement(&self) -> &cr
 ```
 
 ### Core Architecture Module: `src/acp/state.rs`
@@ -1601,23 +1596,46 @@ pub struct ThinkingSignal {
     pub started_at: Timestamp,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, schemars::JsonSchema)]
-pub struct RateLimitInfo {
-    pub status: String,
-    /// When the quota window clears, if the agent reported it.
-    pub resets_at: Option<Timestamp>,
-    pub kind: String,
-}
+pub use aoe_daemon_client::RateLimitInfo;
+/// Maximum length of a standalone quota notice.
+pub(super) const AGENT_TEXT_MAX_CHARS: usize = 200;
 
-impl RateLimitInfo {
-    /// A park whose reporting `RateLimit` event was pruned: a limit with no reset time.
-    pub fn undated() -> Self {
-        Self {
-            status: "limited".into(),
-            resets_at: None,
-            kind: "rate_limit".into(),
-        }
+/// Recognize a provider quota notice without interpreting its reset time.
+pub(crate) fn rate_limit_from_agent_text(text: &str) -> Option<RateLimitInfo> {
+    let text = text.trim();
+    if text.is_empty() || text.contains('\n') || text.chars().count() > AGENT_TEXT_MAX_CHARS {
+        return None;
     }
+    let lower = text.to_lowercase().replace('\u{2019}', "'");
+    let clause = lower
+        .split(['·', '∙', '|'])
+        .next()
+        .unwrap_or_default()
+        .trim();
+    const WINDOWS: [&str; 8] = [
+        "5-hour",
+        "five-hour",
+        "session",
+        "daily",
+        "weekly",
+        "monthly",
+        "usage",
+        "opus",
+    ];
+    let named_window = clause
+        .strip_prefix("you've hit your")
+        .and_then(|rest| rest.strip_suffix("limit"))
+        .is_some_and(|name| name.split_whitespace().all(|word| WINDOWS.contains(&word)));
+    let matched = named_window
+        || matches!(
+            clause,
+            "usage limit reached" | "claude usage limit reached" | "claude ai usage limit reached"
+        );
+    matched.then(|| RateLimitInfo {
+        status: text.to_string(),
+        resets_at: None,
+        kind: "rate_limit".into(),
+    })
 }
 
 /// A live advisory the agent pushed outside the turn flow (approaching a rate
@@ -1632,6 +1650,9 @@ pub struct SessionNotice {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
 }
+
+/// Key of the notice a `neutral_boot` fallback posts; it lasts as long as the degraded session.
+pub const PROXY_DEGRADED_NOTICE_KEY: &str = "proxy-degraded";
 
 /// A keyed notice keeps one id across updates; others are minted from the seq.
 pub fn notice_id(key: Option<&str>, seq: u64) -> String {
@@ -1746,39 +1767,7 @@ pub struct AvailableCommand {
 pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 
 /// Semantic category of an ACP `SessionConfigOption`; unknown values round-trip as `Other`.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
-pub enum ConfigOptionCategory {
-    Mode,
-    Model,
-    ThoughtLevel,
-    #[serde(untagged)]
-    Other(String),
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct ConfigOptionChoice {
-    pub value: String,
-    pub name: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-}
-
-/// One ACP `SessionConfigOption` selector.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct ConfigOptionDescriptor {
-    pub id: String,
-    pub name: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-    pub category: ConfigOptionCategory,
-    pub current_value: String,
-    pub options: Vec<ConfigOptionChoice>,
-}
-
-impl ConfigOptionDescriptor {
-    /// A `model_config` option whose only choices are `on` and `off`.
-    pub fn is_model_config_toggl
+#[derive(Debug, Clone, 
 ```
 
 
@@ -1787,14 +1776,11 @@ impl ConfigOptionDescriptor {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5984** (2026-11-24): **Plugin recovery: remove empty staging directories after reclaiming native resources**
-  *Symptoms*: ## What happened?  After a Daemon crash during strict remote plugin staging, successful startup recovery can leave an empty `.staging-*` directory behind after reclaiming the native resource.  Remove the empty directory associated with the recovered operation once resource absence and directory ownership are proven. Leave live, unowned, or non-empty directories untouched. Extend the crash/restart regression to assert that the recovered directory is gone.  Follow-up to #5759 ([review](https://github.com/agent-of-empires/agent-of-empires/pull/5759#pullrequestreview-6021907124)).  ## aoe version and OS  Reported in the review of #5759 against `8cb687e82`. Applies to strict native staging recovery; OS not specified in the review.  ## AI usage  Drafted with OpenAI Codex via omp. 
-  **Post-Mortem & Fix Analysis**:
-  > **Castellan triage**  Applied: - Label `P2` - Label `area:agents` - Priority: P2 - Size: S - Status: Backlog  Reasons: - priority: Real issue affecting resource cleanup after daemon recovery, but not a blocker or regression. - area: Plugin staging and resource recovery is part of the agent plugin system. - type: Bug fix to properly clean up empty staging directories left after crash recovery. - size: Single component change to add directory cleanup logic and extend existing regression tests.  Fit is not set by triage; it stays with maintainers.  <!-- castellan triage 0cae083c50d9c4a08332ab6c70872177e02bc660956d0328bd0af79b06f3ea35 -->
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#5759 - fix(plugin): bound pre-consent staging disk use [open] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have feedbac
+- **Issue #6240** (2026-11-29): **Nix build of main is failing**
+  *Symptoms*: `nix build .#aoe-with-web` failed, so main does not build under Nix.  Run: https://github.com/agent-of-empires/agent-of-empires/actions/runs/46245624975 Commit: cd806e2e1c360337c9c46f01c15ce7d30046d107  Close this once a `Push to Cachix` run on main succeeds.
 
-- **Issue #5975** (2026-11-24): **Web dashboard: banner calls a stop-fenced Session a missing adapter, and a prompt to a stopped Session doesn't start it**
-  *Symptoms*: **Note:** Claude handled the investigation and prose via back-and-forth. Idea, decisions, and everything else are mine. — @Seluj78  ## Problem  After a durable stop (`aoe acp stop`, `aoe killall`), a message sent to the Session sits queued and the Web dashboard shows the banner "Claude Code couldn't start in Structured view. The ACP adapter, the program that connects AoE to Claude Code, didn't start. It's usually missing or out of date." with an `npm install -g @agentclientprotocol/claude-agent-acp@latest` command. The adapter is fine. The Session was stopped on purpose and waits for an explicit start. Clicking Retry fixes it, which makes the failure look random.  Two defects:  1. The banner describes the stop fence as a missing adapter. 2. A prompt sent to a stopped Session does not start it, while a prompt sent to an idle auto-stopped Session ("deep sleep") does. Both look the same in the UI, so the difference reads as randomness.  ## Evidence from the affected session  Session `03439a289b024085`, acp-workers log and `acp_events.db`:  - Idle auto-stop wakes normally: `auto-stopped idle structured view worker idle_secs=3600`, then `waking idle-dormant structured view session on prompt; spawning a fresh worker` (twice, Nov 22 20:57Z and Nov 23 06:04Z). - 08:02:35Z: a separate `aoe` CLI process (pid 63602) stops the worker: `acp.runner: shutdown signal received`, `restart_decision: registry entry gone, treating as user-initiated stop`. Event seq 3080 `Stopped {"reason":"user_s
+- **Issue #6163** (2026-11-29): **test: flaky "edit a queued follow-up before it fires" in queue.spec.ts:56 (Playwright (live))**
+  *Symptoms*: `web/tests/live/acp-stories/queue.spec.ts:56` "edit a queued follow-up before it fires" fails sometimes in `Playwright (live)` and passes on rerun.  ## Evidence  - https://github.com/agent-of-empires/agent-of-empires/actions/runs/46083865949/job/140791555149 (push to `main`, 2026-11-27 23:51 UTC) - https://github.com/agent-of-empires/agent-of-empires/actions/runs/45849802232/job/140081536597 (pull_request, attempt 2, 2026-11-26 18:04 UTC)  Searched: every `Tests` workflow `Playwright (live)` job (all attempts, success and failure) created since 2026-11-27, plus failed runs since 2026-11-26 12:00 UTC.  ``` [chromium] › tests/live/acp-stories/queue.spec.ts:56:1 › edit a queued follow-up before it fires Error: expect(locator).toBeVisible() failed Locator: getByRole('button', { name: /^edited queued text$/ }) Timeout: 5000ms Error: element(s) not found   > 69 |   await expect(page.getByRole("button", { name: /^edited queued text$/ })).toBeVisible({ timeout: 5_000 });     at web/tests/live/acp-stories/queue.spec.ts:69:76 ```  ## Suspected race  Not verified. After `queuedRow.click()`, the test takes `page.locator("textarea:focus")` as the queue editor. If the composer textarea still has focus when that locator resolves, `fill` and `Enter` go to the composer, not the editor, and the queued row is never renamed. The other possibility is that the edit save reaches the daemon but the row does not re-render with the new text within 5s.  Deflake per .tessl/plugins/agent-of-empires/aoe-m
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1811,1004 +1797,1108 @@ impl ConfigOptionDescriptor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a5f7f027` (2026-11-24)
-**Commit Message**: perf(web): throttle structured view persistence and cache per-chunk work (#5928)
+### Incident Patch 1: `06ea9f35` (2026-11-29)
+**Commit Message**: fix(daemon): recognize renamed release binary, report socket overflow (#6115)
 
-* test(web): add structured view streaming perf harness
+* fix(daemon): recognize a renamed release binary and explain socket path overflow
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+command_is_aoe_serve required the executable basename to be `aoe` or
+`agent-of-empires`, so a daemon run as `aoe-darwin-arm64` was classified
+Foreign and startup was reported unconfirmed after 60s. A renamed
+executable is now accepted when its argv is `serve --daemon-child`,
+which daemon_child_args always emits.
 
-* perf(web): throttle acp state persistence
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* perf(web): hoist the assistant-ui convertMessage identity
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* perf(web): cache shiki highlight results across remounts
+start_daemon now checks the Unix socket path length before spawning, so
+an overlong HOME fails with the path limit error instead of "Daemon
+exited before readiness". The limit check is shared with bind_private.
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* perf(web): key the edit tool card diff stats on stable strings
+* test(daemon): pin negative renamed-binary cases
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(web): read pending acp state after in-memory eviction
+* fix(daemon): require launch evidence for a renamed daemon executable
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+command_is_aoe_serve is name-only again. A renamed binary such as
+aoe-darwin-arm64 is Verified only when its argv ends in `serve
+--daemon-child` and serve.launch records the same PID with an instance id
+the live process carries. Without that evidence it is Indeterminate, so a
+st
 
-* refactor(web): drop incidental line moves in highlight cache change
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(web): fail perf harness when history never settles
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(web): keep typing for the whole measured turn in the perf harness
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(web): keep cached highlight across theme switch
-
-Seed the highlight result
-
-**File**: `web/playwright.perf.config.ts` (added, +18/-0)
+**File**: `src/cli/serve.rs` (modified, +184/-31)
 ```diff
-@@ -0,0 +1,18 @@
-+import { defineConfig } from "@playwright/test";
-+
-+// Perf harness: not picked up by playwright.config.ts (it only matches *.spec.ts).
-+export default defineConfig({
-+  testDir: "./tests/perf",
-+  testMatch: "**/*.perf.ts",
-+  globalSetup: "./tests/helpers/liveGlobalSetup.ts",
-+  timeout: 300_000,
-+  fullyParallel: false,
-+  workers: 1,
-+  retries: 0,
-+  reporter: "list",
-+  use: {
-+    headless: true,
-+    viewport: { width: 1440, height: 900 },
-+  },
-+  projects: [{ name: "chromium", use: { browserName: "chromium" } }],
-+});
-```
-
-**File**: `web/src/components/__tests__/FilesPane.test.tsx` (modified, +1/-0)
-```diff
-@@ -24,6 +24,7 @@ vi.mock("../../hooks/useShikiTheme", () => ({
-   useShikiTheme: () => ({ theme: "github-dark", appearance: "dark" }),
- }));
- vi.mock("../../lib/snippetHighlighter", () => ({
-+  peekHighlight: () => undefined,
-   highlightSnippet: vi.fn().mockResolvedValue(null),
- }));
- 
-```
-
-**File**: `web/src/components/acp/AcpRuntime.tsx` (modified, +3/-1)
-```diff
-@@ -97,6 +97,8 @@ export interface AcpContext {
-   loadingEarlierHistory: boolean;
+@@ -1137,29 +1137,24 @@ enum DaemonProcessIdentity {
+     Indeterminate,
  }
  
-+const identityMessage: ExternalStoreAdapter<ThreadMessageLike>["convertMessage"] = (m) => m;
-+
- /** Owns the external store so a new `key` builds a fresh runtime. A `/clear`
-  *  shortens a kept message's parts, and assistant-ui's store would otherwise read
-  *  a stale part index and crash the view (assistant-ui#5708). */
-@@ -222,7 +224,7 @@ export function AcpRuntime({
-     // gate, or a background sub-agent with an idle main turn silently eats
-     // every keystroke.
-     isRunning: acp.state.turnActive,
--    convertMessage: (m) => m,
-+    convertMessage: identityMessage,
-     // The idle Enter path: text comes from the message, attachments from our staging.
-     onNew: async (msg) => {
-       const text = msg.content
-```
-
-**File**: `web/src/components/acp/CoreToolCards.test.tsx` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+// @vitest-environment jsdom
-+
-+import { afterEach, expect, it, vi } from "vitest";
-+import { cleanup, render } from "@testing-library/react";
-+
-+vi.mock("../../lib/diffPair", async (importOriginal) => {
-+  const actual = await importOriginal<typeof import("../../lib/diffPair")>();
-+  return { ...actual, diffPair: vi.fn(actual.diffPair) };
-+});
-+vi.mock("../../hooks/useShikiTheme", () => ({
-+  useShikiTheme: () => ({ theme: "dark-plus", appearance: "dark" }),
-+}));
-+
-+import { diffPair } from "../../lib/diffPair";
-+import { AgentProfileProvider } from "../../lib/agentProfileContext";
-+import { AcpFileRefContext } from "./AcpFileRefContext";
-+import { EditToolCard } from "./CoreToolCards";
-+import { makeToolCall } from "./__fixtures__/toolCalls";
-+
-+afterEach(cleanup);
-+
-+const edit = (text: string) => {
-+  const diffs = [{ path: "a.rs", old_text: "a", new_text: text, created_at: "t" }];
-+  return makeToolCall({ kind: "edit", args_preview: JSON.stringify({ _aoe_diffs: diffs }), diffs });
-+};
-+
-+const ui = (tool: ReturnType<typeof edit>) => (
-+  <AcpFileRefContext.Provider value={{ fileRefSession: null, onOpenFileRef: undefined }}>
-+    <AgentProfileProvider toolKey={null}>
-+      <EditToolCard tool={tool} />
-+    </AgentProfileProvider>
-+  </AcpFileRefContext.Provider>
-+);
-+
-+it("does not re-run diffPair for a new-but-equal diffs array, and does when args_preview changes", () => {
-+  const { rerender } = render(ui(edit("b")));
-+  expect(diffPair).toHaveBeenCalledTimes(1);
-+  rerender(ui(edit("b")));
-+  expect(diffPair).toHaveBeenCalledTimes(1);
-+  rerender(ui(edit("bc")));
-+  expect(diffPair).toHaveBeenCalledTimes(2);
-+});
-```
-
-**File**: `web/src/components/acp/CoreToolCards.tsx` (modified, +3/-1)
-```diff
-@@ -181,7 +181,9 @@ export function EditToolCard({ tool, result }: ToolCardProps) {
-       },
-       { adds: 0, dels: 0 },
-     );
--  }, [tool.diffs, legacyOld, legacyNew]);
-+    // `tool.diffs` is rebuilt every render from `args_preview` (its `_aoe_diffs` key), so the string is the stable key.
-+    // eslint-disable-next-line react-hooks/exhaustive-deps
-+  }, [tool.args_preview, legacyOld, legacyNew]);
- 
-   return (
-     <CardChrome
-```
-
-**File**: `web/src/components/acp/Markdown.test.tsx` (modified, +37/-2)
-```diff
-@@ -11,11 +11,16 @@ import remarkGfm from "remark-gfm";
- 
- import type { FileRefSession } from "../../lib/fileRef";
- 
-+const { shikiThemeRef } = vi.hoisted(() => ({
-+  shikiThemeRef: { current: { theme: "vitesse-dark", appearance: "dark" } },
-+}));
-+
- vi.mock("../../hooks/useShikiTheme", () => ({
--  useShikiTheme: () => ({ theme: "vitesse-dark", appearance: "dark" }),
-+  useShikiTheme: () => shikiThemeRef.current,
- }));
- 
- vi.mock("../../lib/snippetHighlighter", () => ({
-+  peekHighlight: vi.fn((): string | undefined => undefined),
-   highlightSnippet: vi.fn().mockResolvedValue("<pre><code>highlighted</code></pre>"),
- }));
- 
-@@ -59,7 +64,7 @@ vi.mock("../../lib/clipboard", () => ({
- 
- import { Markdown, remarkPluginsFor } from "./Markdown";
- import { AcpFileRefContext } from "./AcpFileRefContext";
--import { highlightSnippet } from "../../lib/snippetHighlighter";
-+import { highlightSnippet, peekHighlight } from "../../lib/snippetHighlighter";
- import { writeClipboard } from "../../lib/clipboard";
- import type { SyntaxHighlighterProps } from "@assistant-ui/react-markdown";
- import { renderWithLateResolution } from "../../__tests__/lateResolution";
-@@ -311,6 +316,36 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
-   afterEach(() => {
-     vi.mocked(highlightSnippet).mockReset();
-     vi.mocked(highlightSnippet).mockResolvedValue("<pre><code>highlighted</code></pre>");
-+    vi.mocked(peekHighlight).mockReset();
-+    vi.mocked(peekHighlight).mockReturnValue(undefined);
-+    shikiThemeRef.current = { theme: "vitesse-dark", appearance: "dark" };
-+  });
-+
-+  it("keeps a mount-time cache hit while an uncached theme is pending", async () => {
-+    vi.mocked(peekHighlight).mockImplementation((_code, opts) =>
-+      opts?.theme === "vitesse-dark" ? '<pre class="shiki">theme A</pre>' : undefined,
-+    );
-+    const pending = Promise.withResolvers<string | null>();
-+    const started = Promise.withResolvers<void>();
-+    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
-+      started.resolve();
-+      return pending.promise;
-+    });
-+    const Comp = getSyntaxHighlighter();
-+
-+    const { container, rerender } = render(<Comp language="rust" code="fn main() {}" />);
-+    expect(container.textContent).toContain("theme A");
-+
-+    shikiThemeRef.current = { theme: "vitesse-light", appearance: "light" };
-+    rerender(<Comp language="rust" code="fn main() {}" />);
-+    await started.promise;
-+    expect(container.textContent).toContain("theme A");
-+
-+    pending.resolve('<pre class="shiki">theme B</pre>');
-+    await waitFor(() => {
-+      expect(container.textContent).toContain("theme B");
-+    });
-+    expect(container.textContent).not.toContain("theme A");
-   });
- 
-   it("clears highlighted output when a reused block transitions to unfenced text", async () => {
-```
-
-**File**: `web/src/components/acp/Markdown.tsx` (modified, +16/-4)
-```diff
-@@ -12,7 +12,7 @@ import remarkGfm from "remark-gfm";
- 
- import { writeClipboard } from "../../lib/clipboard";
- import { tableSource } from "../../lib/tableMarkdown";
--import { highlightSnippet } from "../../lib/snippetHighlighter";
-+import { highlightSnippet, peekHighlight } from "../../lib/snippetHighlighter";
- import { useShikiTheme } from "../../hooks/useShikiTheme";
- import { parseFileRef, resolveArtifactUrl, resolveToRepoRelative } from "../../lib/fileRef";
- import { useAcpFileRef } from "./AcpFileRefContext";
-@@ -170,13 +170,25 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-   // NUL-delimited (as the escape sequence: a raw NUL byte in source makes
-   // git treat the file as binary) so field concatenations cannot collide.
-   const inputKey = `${language ?? ""}\u0000${code}`;
--  const [result, setResult] = useState<{ key: string; html: string } | null>(null);
-   const shiki = useShikiTheme();
-+  // A cache hit renders highlighted on first paint, so a remounted block never flashes plain text.
-+  const cached = useMemo(
-+    () =>
-+      language
-+        ? peekHighlight(code, { langHint: language, theme: shiki.theme, appearance: shiki.appearance })
-+        : undefined,
-+    [language, code, shiki.theme, shiki.appearance],
-+  );
-+  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
-+  const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
-+    cached !== undefined ? { key: inputKey, html: cached } : null,
-+  );
-   const [wrapped, toggleWrap] = useWrapState();
- 
-   useEffect(() => {
-     let cancelled = false;
-     if (!language) return;
-+    if (cached !== undefined) return;
-     (async () => {
-       try {
-         const out = await highlightSnippet(code, {
-@@ -193,9 +205,9 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-     return () => {
-       cancelled = true;
-     };
--  }, [language, code, inputKey, shiki.theme, shiki.appearance]);
-+  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached]);
- 
--  const html = result && result.key === inputKey ? result.html : null;
-+  const html = cached ?? (result && result.key === inputKey ? result.html : null);
- 
-   // The em-based size carries no line-height, so set it or code inherits the looser body leading.
-   return (
-```
-
-**File**: `web/src/components/acp/ReadFileResult.test.tsx` (modified, +1/-0)
-```diff
-@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
- import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
- 
- vi.mock("../../lib/snippetHighlighter", () => ({
-+  peekHighlight: () => undefined,
-   highlightSnippet: vi.fn().mockResolvedValue(null),
-   getSnippetHighlighter: vi.fn().mockResolvedValue(null),
-   langHintForPath: () => "",
-```
-
----
-
-### Incident Patch 2: `204b9f32` (2026-11-24)
-**Commit Message**: fix(plugin): journal default-mode publication (#5989)
-
-* fix(plugin): journal default-mode publication
-
-Record durable publication authority before installed-tree changes.
-Recover proven outcomes and retain ambiguous state for manual repair.
-
-* fix(plugin): distinguish pre-journal refusals
-
-Keep uncertain publication fenced and verify rename destinations.
-Exercise daemon startup with isolated cross-platform crash fixtures.
-
-* fix(plugin): preserve recovery for prior backups
-
-Clean the unjournaled copy before fencing an ambiguous prior backup.
-Isolate the restart fixture from the host tmux socket.
-
-**File**: `docs/plugins.md` (modified, +18/-0)
-```diff
-@@ -158,6 +158,24 @@ The previous tree stays backed up until both metadata writes commit. Restoration
- preserves the prior enabled, source, dev, grant, dismissal and settings values
- without overwriting unrelated config. A backup cleanup failure after commit is
- reported as recovery required; do not restore that backup over the committed tree.
-+
-+Default-mode remote installs and updates write
-+`<app_dir>/.plugin-publication-active` before changing the installed tree. On
-+writable Daemon startup, recovery takes the plugin operation lock. It can
-+restore the prior installation if no build or metadata write could have
-+started, or keep a committed installation and remove its owned backup if
-+both metadata entries and descriptor-derived directory birth identities
-+match the journal. Publication requires file birth and mount identity
-+support. Recovery never traverses a mounted directory during cleanup.
-+
-+An interrupted build, a partial metadata write, or conflicting evidence
-+still requires manual recovery. While the journal remains, plugin mutations
-+and external worker launches are fenced. Verify that owned commands have
-+exited and restore or confirm the intended tree and both metadata entries
-+before removing the journal. Recovery does not scan or delete abandoned
-+acquisition directories. Local sources and strict staging keep their
-+existing recovery rules.
-+
- Local release-binary targets must be regular executable files before publication.
- Release assets are streamed into staging and may only add files: an asset entry
- that would replace a file already in the source tree, or that is a symlink,
-```
-
-**File**: `src/plugin/fetch.rs` (modified, +17/-0)
-```diff
-@@ -183,6 +183,14 @@ fn cleanup_staging(
- }
- 
- impl FetchedPlugin {
-+    pub(super) fn journals_publication(&self) -> bool {
-+        matches!(&self.source, PluginSource::Github { .. })
-+            && self
-+                .staging
-+                .as_ref()
-+                .is_some_and(|stage| stage.marker.is_none())
-+    }
-+
-     pub(super) fn begin_publication(&self) -> Result<()> {
-         if let Some(marker) = self
-             .staging
-@@ -302,6 +310,15 @@ fn stage(
-     stage_with_limit(source, plugins_root, clone_url, STAGING_LIMIT)
- }
- 
-+#[cfg(test)]
-+pub(super) fn stage_remote_fixture(source: PluginSource, repo: &Path) -> Result<FetchedPlugin> {
-+    stage(
-+        source,
-+        super::plugins_dir()?,
-+        Some(format!("file://{}", repo.display())),
-+    )
-+}
-+
- fn stage_with_limit(
-     source: PluginSource,
-     plugins_root: PathBuf,
-```
-
-**File**: `src/plugin/install.rs` (modified, +722/-61)
-```diff
-@@ -21,6 +21,8 @@ use super::registry::ValidationState;
- use super::source::PluginSource;
- use super::NodeEnv;
- 
-+mod publication;
-+
- pub enum OperationLog {
-     Inherit,
-     File(std::fs::File),
-@@ -468,7 +470,7 @@ fn check_recovery_evidence_inner(allow_live_staging: bool) -> Result<()> {
-         bail!("plugin recovery is required in this Daemon process; stop the Daemon, verify owned commands have exited and restore the installation before restarting");
-     }
-     let live = LIVE_STAGING.lock();
--    for name in [RECOVERY_MARKER, STAGING_MARKER] {
-+    for name in [RECOVERY_MARKER, STAGING_MARKER, publication::MARKER] {
-         let evidence = root.join(name);
-         if name == STAGING_MARKER && allow_live_staging && live.contains(&evidence) {
-             continue;
-@@ -482,6 +484,16 @@ fn check_recovery_evidence_inner(allow_live_staging: bool) -> Result<()> {
-     Ok(())
- }
- 
-+pub(crate) fn recover_stale_publication() -> Result<()> {
-+    let app = crate::session::get_app_dir()?;
-+    if !publication::exists(&app)? {
-+        return Ok(());
-+    }
-+    let _operation = crate::session::try_acquire_storage_flock(&app, OPERATION_LOCK)?
-+        .context("another plugin operation owns publication recovery")?;
-+    publication::recover(&app)
-+}
-+
- pub(crate) fn begin_operation() -> Result<Arc<StorageFlock>> {
-     let root = crate::session::get_app_dir()?;
-     #[cfg(test)]
-@@ -492,6 +504,7 @@ pub(crate) fn begin_operation() -> Result<Arc<StorageFlock>> {
-         .ok_or_else(|| {
-             anyhow!("another plugin operation is running; inspect its outcome before retrying")
-         })?;
-+    publication::recover(&root).context("recovering interrupted plugin publication")?;
-     if !LIVE_STAGING.lock().contains(&root.join(STAGING_MARKER))
-         && std::fs::symlink_metadata(root.join(STAGING_MARKER)).is_ok()
-     {
-@@ -800,6 +813,7 @@ async fn prepare_install(
-     result
- }
- 
-+#[derive(Serialize)]
- struct PriorMetadata {
-     config: Option<PluginConfig>,
-     locked: Option<LockedPlugin>,
-@@ -869,10 +883,43 @@ fn apply_prepared_install(
-         "installing {} {}",
-         p.id, p.fetched.manifest.version
-     ));
--    move_into_place(&p.fetched, &final_dir)?;
-+    if p.fetched.journals_publication() {
-+        with_publication_transaction(&p.fetched, &final_dir, &prior, false, |tree, journal| {
-+            place_publication_tree(journal.as_deref(), tree, &final_dir)?;
-+            settle_install(p, &final_dir, node_env, log, &prior, journal)
-+        })?;
-+    } else {
-+        move_into_place(&p.fetched, &final_dir)?;
-+        settle_install(p, &final_dir, node_env, log, &prior, None)?;
-+    }
-+    super::reload_registry();
-+    log.line(&format!(
-+        "installed {} {}",
-+        p.id, p.fetched.manifest.version
-+    ));
-+    tracing::info!(target: "plugin.install", plugin = %p.id, version = %p.fetched.manifest.version, "plugin installed");
-+
-+    Ok(InstallReport {
-+        id: p.id.clone(),
-+        version: p.fetched.manifest.version.clone(),
-+        capabilities: p.capabilities.clone(),
-+        granted: true,
-+        validation: p.validation,
-+    })
-+}
-+
-+fn settle_install(
-+    p: &PreparedInstall,
-+    final_dir: &Path,
-+    node_env: &NodeEnv,
-+    log: &OperationLog,
-+    prior: &PriorMetadata,
-+    mut journal: Option<&mut publication::Journal>,
-+) -> Result<()> {
-+    before_publication_build(&mut journal, final_dir, &p.fetched.manifest)?;
-     if let Err(e) = build_in_place(
-         &p.id,
--        &final_dir,
-+        final_dir,
-         &p.fetched.manifest,
-         node_env,
-         log,
-@@ -883,7 +930,7 @@ fn apply_prepared_install(
-         {
-             return Err(e);
-         }
--        remove_owned_tree(&final_dir).map_err(|error| {
-+        remove_published_tree(journal.as_deref(), final_dir).map_err(|error| {
-             super::execution::RecoveryRequired(format!(
-                 "removing failed install {}: {error}; original failure: {e:#}",
-                 final_dir.display()
-@@ -892,9 +939,10 @@ fn apply_prepared_install(
-         return Err(e);
-     }
- 
-+    #[cfg(test)]
-+    fetch::test_gate::reach(final_dir, "metadata-commit");
-+    publication_working(&mut journal, final_dir)?;
-     let persisted = (|| -> Result<()> {
--        #[cfg(test)]
--        fetch::test_gate::reach(&final_dir, "metadata-commit");
-         persist_install(
-             &p.persisted_source,
-             &p.id,
-@@ -911,30 +959,17 @@ fn apply_prepared_install(
-     })();
-     if let Err(e) = persisted {
-         #[cfg(test)]
--        fetch::test_gate::reach(&final_dir, "rollback");
-+        fetch::test_gate::reach(final_dir, "rollback");
-         let metadata = prior.restore(&p.id);
--        let tree = remove_owned_tree(&final_dir);
-+        let tree = remove_published_tree(journal.as_deref(), final_dir);
-         if metadata.is_err() || tree.is_err() {
-             return Err(super::execution::RecoveryRequired(format!(
-                 "install {} failed: {e:#}; metadata restoration
-```
-
-**File**: `src/plugin/install/publication.rs` (added, +518/-0)
-```diff
-@@ -0,0 +1,518 @@
-+use std::ffi::OsStr;
-+use std::io::{Read, Write};
-+use std::os::fd::{AsFd, BorrowedFd};
-+use std::os::unix::fs::MetadataExt;
-+use std::path::{Path, PathBuf};
-+use std::time::SystemTime;
-+
-+use anyhow::{ensure, Context, Result};
-+use serde::{Deserialize, Serialize};
-+use sha2::{Digest, Sha256};
-+
-+use crate::session::AnchoredDir;
-+
-+use super::{publication_error, remove_owned_tree_checked, PriorMetadata};
-+
-+pub(super) const MARKER: &str = ".plugin-publication-active";
-+const MAX_RECORD: usize = 4096;
-+
-+#[derive(Debug, thiserror::Error)]
-+#[error("publication backup already exists")]
-+pub(super) struct PriorBackup;
-+
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(deny_unknown_fields)]
-+pub(super) struct Identity {
-+    device: u64,
-+    inode: u64,
-+    birth: SystemTime,
-+}
-+
-+impl Identity {
-+    pub(super) fn capture(fd: BorrowedFd<'_>) -> Result<Self> {
-+        let metadata = std::fs::File::from(fd.try_clone_to_owned()?).metadata()?;
-+        ensure!(
-+            metadata.is_dir() && metadata.uid() == nix::unistd::geteuid().as_raw(),
-+            "publication path is not an owned directory"
-+        );
-+        Ok(Self {
-+            device: metadata.dev(),
-+            inode: metadata.ino(),
-+            birth: metadata
-+                .created()
-+                .context("publication directory birth is unproven")?,
+-fn command_is_aoe_serve(command: &[u8]) -> bool {
+-    let args: Vec<&[u8]> = if command.contains(&0) {
+-        command
+-            .split(|byte| *byte == 0)
+-            .filter(|arg| !arg.is_empty())
+-            .collect()
+-    } else {
+-        command
+-            .split(|byte| byte.is_ascii_whitespace())
+-            .filter(|arg| !arg.is_empty())
+-            .collect()
+-    };
+-    let Some(executable) = args.first() else {
+-        return false;
+-    };
+-    let basename = executable
+-        .rsplit(|byte| *byte == b'/')
+-        .next()
+-        .unwrap_or(executable);
+-    if !matches!(basename, b"aoe" | b"agent-of-empires") {
+-        return false;
+-    }
++/// NUL-separated when the source is `/proc/<pid>/cmdline`, otherwise `ps` output,
++/// which joins argv with spaces.
++fn split_argv(command: &[u8]) -> Vec<&[u8]> {
++    let nul_delimited = command.contains(&0);
++    command
++        .split(|byte| {
++            if nul_delimited {
++                *byte == 0
++            } else {
++                byte.is_ascii_whitespace()
++            }
 +        })
-+    }
++        .filter(|arg| !arg.is_empty())
++        .collect()
++}
+ 
++/// Index of the `serve` subcommand once the top-level globals are skipped.
++fn serve_subcommand_index(args: &[&[u8]]) -> Option<usize> {
+     // The top-level globals declared on `Cli` in `src/cli/definition.rs`, so a
+     // value like `--profile work` is not mistaken for the subcommand.
+     // `parser_knows_every_top_level_global` fails if that list changes.
+@@ -1169,7 +1164,7 @@ fn command_is_aoe_serve(command: &[u8]) -> bool {
+             b"-p" | b"--profile" | b"--daemon-url" => {
+                 index += 2;
+                 if index > args.len() {
+-                    return false;
++                    return None;
+                 }
+             }
+             b"--no-autostart" => index += 1,
+@@ -1180,11 +1175,53 @@ fn command_is_aoe_serve(command: &[u8]) -> bool {
+             {
+                 index += 1;
+             }
+-            b"serve" => return true,
+-            _ => return false,
++            b"serve" => return Some(index),
++            _ => return None,
+         }
+     }
+-    false
++    None
 +}
 +
-+#[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(deny_unknown_fields)]
-+enum Phase {
-+    Ready,
-+    // The operation lock proves the publisher is gone, not its build children.
-+    Working,
-+    Committed { metadata: [u8; 32] },
-+}
-+
-+#[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(deny_unknown_fields)]
-+pub(super) struct Journal {
-+    schema: u32,
-+    id: String,
-+    directory: String,
-+    plugins: Identity,
-+    container: Identity,
-+    new_tree: Identity,
-+    old_tree: Option<Identity>,
-+    prior_metadata: [u8; 32],
-+    phase: Phase,
-+}
-+
-+fn metadata_digest(metadata: &PriorMetadata) -> Result<[u8; 32]> {
-+    Ok(Sha256::digest(toml::to_string(metadata)?).into())
-+}
-+
-+pub(super) fn exists(app: &Path) -> Result<bool> {
-+    marker_exists(app, MARKER)
-+}
-+
-+fn marker_exists(app: &Path, name: &str) -> Result<bool> {
-+    match std::fs::symlink_metadata(app.join(name)) {
-+        Ok(_) => Ok(true),
-+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
-+        Err(error) => Err(error).with_context(|| format!("inspecting plugin evidence {name}")),
-+    }
-+}
-+
-+fn read(app: &AnchoredDir) -> Result<Journal> {
-+    let file = app
-+        .open_regular(Path::new(MARKER), MAX_RECORD)?
-+        .context("publication journal is not a bounded regular file")?;
-+    crate::process::validate_recovery_file(&file)?;
-+    crate::process::prove_same_mount(app.descriptor(), file.as_fd())?;
-+    let mut bytes = Vec::new();
-+    file.take(MAX_RECORD as u64 + 1).read_to_end(&mut bytes)?;
-+    ensure!(
-+        bytes.len() <= MAX_RECORD && bytes.last() == Some(&b'\n'),
-+        "incomplete publication journal"
-+    );
-+    let record: Journal = serde_json::from_slice(&bytes).context("invalid publication journal")?;
-+    ensure!(record.schema == 1, "unsupported publication journal schema");
-+    aoe_plugin_api::PluginId::new(record.id.as_str())?;
-+    ensure!(
-+        record
-+            .directory
-+            .strip_prefix(".publish-")
-+            .is_some_and(|suffix| {
-+                !suffix.is_empty() && suffix.bytes().all(|byte| byte.is_ascii_alphanumeric())
-+            }),
-+        "invalid publication directory"
-+    );
-+    ensure!(
-+        record.container != record.new_tree
-+            && record.old_tree != Some(record.new_tree)
-+            && record.old_tree != Some(record.container)
-+            && [
-+                Some(record.container),
-+                Some(record.new_tree),
-+                record.old_tree
-+            ]
-+            .into_iter()
-+            .flatten()
-+            .all(|identity| identity.device == record.plugins.device && identity.inode != 0),
-+        "invalid publication tree identities"
-+    );
-+    Ok(record)
-+}
-+
-+fn directory_at(parent: &AnchoredDir, leaf: &Path) -> Result<Option<Identity>> {
-+    let Some(stat) = parent.entry_stat(leaf)? else {
-+        return Ok(None);
++fn command_is_aoe_serve(command: &[u8]) -> bool {
++    let args = split_argv(command);
++    let Some(executable) = args.first() else {
++        return false;
 +    };
-+    ensure!(
-+        stat.st_mode & libc::S_IFMT == libc::S_IFDIR
-+            && stat.st_uid == nix::unistd::geteuid().as_raw(),
-+        "publication path {} is not an owned directory",
-+        parent.path().join(leaf).display()
-+    );
-+    #[cfg(target_os = "macos")]
-+    let device = stat.st_dev as u64;
-+    #[cfg(not(target_os = "macos"))]
-+    let device = stat.st_dev;
-+    let child = parent.child(leaf)?;
-+    crate::process::prove_same_mount(parent.descriptor(), child.descriptor())?;
-+    let identity = Identity::capture(child.descriptor())?;
-+    ensure!(
-+        (identity.device, identity.inode) == (device, stat.st_ino),
-+
-```
-
-**File**: `src/process/linux.rs` (modified, +14/-5)
-```diff
-@@ -830,18 +830,27 @@ pub(super) fn prove_staging_host_mount_absent(mount: &Path) -> anyhow::Result<()
-         "/proc/self/fd/{}/..",
-         mount.as_raw_fd()
-     )))?;
--    let mount_id = |file: &fs::File| -> anyhow::Result<u64> {
--        let info = fs::read_to_string(format!("/proc/self/fdinfo/{}", file.as_raw_fd()))?;
-+    use std::os::fd::AsFd as _;
-+    prove_same_mount(parent.as_fd(), mount.as_fd()).context("staging path remains a host mount")
++    let basename = executable
++        .rsplit(|byte| *byte == b'/')
++        .next()
++        .unwrap_or(executable);
++    matches!(basename, b"aoe" | b"agent-of-empires") && serve_subcommand_index(&args).is_some()
 +}
 +
-+pub(super) fn prove_same_mount(
-+    parent: std::os::fd::BorrowedFd<'_>,
-+    child: std::os::fd::BorrowedFd<'_>,
-+) -> anyhow::Result<()> {
-+    use std::os::fd::AsRawFd as _;
-+    let mount_id = |fd: std::os::fd::BorrowedFd<'_>| -> anyhow::Result<u64> {
-+        let info = fs::read_to_string(format!("/proc/self/fdinfo/{}", fd.as_raw_fd()))?;
-         Ok(info
-             .lines()
-             .find_map(|line| line.strip_prefix("mnt_id:"))
--            .context("staging host mount identity unavailable")?
-+            .context("host mount identity unavailable")?
-             .trim()
-             .parse()?)
-     };
-     anyhow::ensure!(
--        mount_id(&mount)? == mount_id(&parent)?,
--        "staging path remains a host mount"
-+        mount_id(child)? == mount_id(parent)?,
-+        "operation crosses a host mount"
-     );
-     Ok(())
- }
-```
-
-**File**: `src/process/macos.rs` (modified, +22/-0)
-```diff
-@@ -85,6 +85,28 @@ pub(super) fn prove_staging_host_mount_absent(mount: &std::path::Path) -> anyhow
-     Ok(())
++/// Whether `args` is `<any executable> [globals] serve --daemon-child`, the argv
++/// `daemon_child_args` always emits.
++fn renamed_daemon_child_argv(args: &[&[u8]]) -> bool {
++    serve_subcommand_index(args)
++        .is_some_and(|index| args.get(index + 1) == Some(&&b"--daemon-child"[..]))
++}
++
++/// A renamed release binary (`aoe-darwin-arm64`) has no trustworthy name, so it
++/// is the daemon only when `serve.launch` records this PID with an instance id
++/// the live process carries. Absent or mismatched metadata is not evidence.
++fn renamed_daemon_evidence(launch: Option<&ServeLaunch>, pid: u32, instance_is_live: bool) -> bool {
++    launch
++        .is_some_and(|launch| launch.pid == pid && launch.instance_id.is_some() && instance_is_live)
++}
++
++/// `None` when `args` is not a daemon child. Otherwise `Verified` with launch
++/// evidence, else `Indeterminate`, so a stale PID is never signalled and its
++/// launch state is never deleted.
++fn classify_renamed_daemon(pid: u32, args: &[&[u8]]) -> Option<DaemonProcessIdentity> {
++    renamed_daemon_child_argv(args).then(|| {
++        let launch = read_serve_launch().ok();
++        let live = launch.as_ref().is_some_and(|l| instance_is_live(l, pid));
++        if renamed_daemon_evidence(launch.as_ref(), pid, live) {
++            DaemonProcessIdentity::Verified
++        } else {
++            DaemonProcessIdentity::Indeterminate
++        }
++    })
  }
  
-+pub(super) fn prove_same_mount(
-+    parent: std::os::fd::BorrowedFd<'_>,
-+    child: std::os::fd::BorrowedFd<'_>,
-+) -> anyhow::Result<()> {
-+    use std::os::fd::AsRawFd as _;
-+    let mount = |fd: std::os::fd::BorrowedFd<'_>| -> anyhow::Result<_> {
-+        let mut stat = std::mem::MaybeUninit::<libc::statfs>::uninit();
-+        // SAFETY: fd is borrowed and stat points to writable storage.
-+        if unsafe { libc::fstatfs(fd.as_raw_fd(), stat.as_mut_ptr()) } != 0 {
-+            return Err(std::io::Error::last_os_error()).context("inspecting host mount");
-+        }
-+        // SAFETY: successful fstatfs initialized stat.
-+        let stat = unsafe { stat.assume_init() };
-+        Ok((stat.f_mntonname, stat.f_mntfromname))
-+    };
+ /// Cross-platform check that `pid` belongs to an `aoe serve` process.
+@@ -1196,7 +1233,8 @@ fn inspect_daemon_process(pid: i32) -> DaemonProcessIdentity {
+     if std::path::Path::new(&proc_path).exists() {
+         return match std::fs::read(&proc_path) {
+             Ok(cmdline) if command_is_aoe_serve(&cmdline) => DaemonProcessIdentity::Verified,
+-            Ok(_) => DaemonProcessIdentity::Foreign,
++            Ok(cmdline) => classify_renamed_daemon(pid as u32, &split_argv(&cmdline))
++                .unwrap_or(DaemonProcessIdentity::Foreign),
+             Err(_) => DaemonProcessIdentity::Indeterminate,
+         };
+     }
+@@ -1214,14 +1252,36 @@ fn inspect_daemon_process(pid: i32) -> DaemonProcessIdentity {
+             DaemonProcessIdentity::Indeterminate
+         }
+         Ok(Some(out)) if command_is_aoe_serve(&out.stdout) => DaemonProcessIdentity::Verified,
+-        Ok(Some(out)) if command_mentions_
+```
+
+**File**: `src/daemon/host_transport.rs` (modified, +21/-0)
+```diff
+@@ -147,6 +147,17 @@ pub(crate) fn local_socket_path() -> anyhow::Result<std::path::PathBuf> {
+         .join("api.sock"))
+ }
+ 
++/// `sockaddr_un.sun_path` is 104 bytes on macOS, including the NUL.
++pub(crate) fn ensure_socket_path_fits(path: &Path) -> anyhow::Result<()> {
++    use std::os::unix::ffi::OsStrExt;
 +    anyhow::ensure!(
-+        mount(parent)? == mount(child)?,
-+        "operation crosses a host mount"
++        path.as_os_str().as_bytes().len() < 104,
++        "Daemon Unix socket path is too long: {}",
++        path.display()
 +    );
 +    Ok(())
 +}
 +
- impl StagingVolume {
-     #[cfg(test)]
-     pub(super) fn create(private_mount_path: &std::path::Path, limit: u64) -> anyhow::Result<Self> {
+ pub(crate) fn prepare_runtime_directory(parent: &Path) -> anyhow::Result<()> {
+     use std::os::unix::fs::{DirBuilderExt, MetadataExt};
+     match std::fs::DirBuilder::new().mode(0o700).create(parent) {
+@@ -296,6 +307,16 @@ pub fn local_unix_endpoint(
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn socket_path_must_leave_room_for_the_nul() {
++        for (len, fits) in [(103, true), (104, false)] {
++            let path = std::path::PathBuf::from("/".repeat(len));
++            assert_eq!(ensure_socket_path_fits(&path).is_ok(), fits, "{len}");
++        }
++        let err = ensure_socket_path_fits(Path::new(&"/a".repeat(60))).unwrap_err();
++        assert!(err.to_string().contains("too long"), "{err}");
++    }
++
+     #[test]
+     fn ancestor_trust_allows_only_owner_or_root_sticky_writes() {
+         const ME: u32 = 1000;
+```
+
+**File**: `src/process/macos.rs` (modified, +58/-45)
+```diff
+@@ -3007,6 +3007,60 @@ pub(super) fn boot_id() -> Option<String> {
+     (!value.is_empty()).then(|| value.to_owned())
+ }
+ 
++/// The structured argv of `pid`, with each argument kept whole.
++pub(super) fn process_argv(pid: u32) -> Option<Vec<Vec<u8>>> {
++    let mut mib = [
++        libc::CTL_KERN,
++        libc::KERN_PROCARGS2,
++        i32::try_from(pid).ok()?,
++    ];
++    let mut length = 0usize;
++    if unsafe {
++        libc::sysctl(
++            mib.as_mut_ptr(),
++            3,
++            std::ptr::null_mut(),
++            &mut length,
++            std::ptr::null_mut(),
++            0,
++        )
++    } != 0
++        || length > 256 * 1024
++    {
++        return None;
++    }
++    let mut bytes = vec![0u8; length];
++    if unsafe {
++        libc::sysctl(
++            mib.as_mut_ptr(),
++            3,
++            bytes.as_mut_ptr().cast(),
++            &mut length,
++            std::ptr::null_mut(),
++            0,
++        )
++    } != 0
++    {
++        return None;
++    }
++    bytes.truncate(length);
++    let count = i32::from_ne_bytes(bytes.get(..4)?.try_into().ok()?);
++    if !(1..=4096).contains(&count) {
++        return None;
++    }
++    let tail = bytes.get(4..)?;
++    let executable_end = tail.iter().position(|byte| *byte == 0)?;
++    let padding = tail.get(executable_end + 1..)?;
++    let start = padding.iter().position(|byte| *byte != 0)?;
++    Some(
++        padding[start..]
++            .split(|byte| *byte == 0)
++            .take(count as usize)
++            .map(<[u8]>::to_vec)
++            .collect(),
++    )
++}
++
+ pub(super) fn foreground_arguments(shell_pid: u32) -> Vec<super::ProcessArguments> {
+     let Some(foreground) = get_foreground_pid(shell_pid) else {
+         return Vec::new();
+@@ -3021,51 +3075,10 @@ pub(super) fn foreground_arguments(shell_pid: u32) -> Vec<super::ProcessArgument
+             if unsafe { libc::getpgid(pid as i32) } != group {
+                 return None;
+             }
+-            let mut mib = [libc::CTL_KERN, libc::KERN_PROCARGS2, pid as i32];
+-            let mut length = 0usize;
+-            if unsafe {
+-                libc::sysctl(
+-                    mib.as_mut_ptr(),
+-                    3,
+-                    std::ptr::null_mut(),
+-                    &mut length,
+-                    std::ptr::null_mut(),
+-                    0,
+-                )
+-            } != 0
+-                || length > 256 * 1024
+-            {
+-                return None;
+-            }
+-            let mut bytes = vec![0u8; length];
+-            if unsafe {
+-                libc::sysctl(
+-                    mib.as_mut_ptr(),
+-                    3,
+-                    bytes.as_mut_ptr().cast(),
+-                    &mut length,
+-                    std::ptr::null_mut(),
+-                    0,
+-                )
+-            } != 0
+-            {
+-                return None;
+-            }
+-            bytes.truncate(length);
+-            let count = i32::from_ne_bytes(bytes.get(..4)?.try_into().ok()?);
+-            if !(1..=4096).contains(&count) {
+-                return None;
+-            }
+-            let tail = bytes.get(4..)?;
+-            let executable_end = tail.iter().position(|byte| *byte == 0)?;
+-            let padding = tail.get(executable_end + 1..)?;
+-            let start = padding.iter().position(|byte| *byte != 0)?;
+-            let mut arguments = padding[start..].split(|byte| *byte == 0);
+-            let argv: Vec<String> = arguments
+-                .by_ref()
+-                .take(count as usize)
+-                .map(|word| std::str::from_utf8(word).map(str::to_owned))
+-                .collect::<Result<_, _>>()
++            let argv = process_argv(pid)?
++                .into_iter()
++                .map(String::from_utf8)
++                .collect::<Result<Vec<_>, _>>()
+                 .ok()?;
+ 
+             Some(super::ProcessArguments {
 ```
 
 **File**: `src/process/mod.rs` (modified, +15/-0)
 ```diff
-@@ -195,6 +195,21 @@ pub(crate) fn prove_staging_host_mount_absent(mount: &Path) -> anyhow::Result<()
+@@ -2228,6 +2228,21 @@ pub(crate) fn foreground_arguments(shell_pid: u32) -> Vec<ProcessArguments> {
      }
  }
  
-+pub(crate) fn prove_same_mount(
-+    parent: std::os::fd::BorrowedFd<'_>,
-+    child: std::os::fd::BorrowedFd<'_>,
-+) -> anyhow::Result<()> {
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
++/// The structured argv of `pid` on macOS, where `ps` flattens it. Linux callers
++/// read `/proc/<pid>/cmdline` directly.
++pub(crate) fn process_argv(pid: u32) -> Option<Vec<Vec<u8>>> {
++    #[cfg(target_os = "macos")]
 +    {
-+        platform::prove_same_mount(parent, child)
++        macos::process_argv(pid)
 +    }
-+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
++
++    #[cfg(not(target_os = "macos"))]
 +    {
-+        let _ = (parent, child);
-+        anyhow::bail!("mount identity unavailable on this platform")
++        let _ = pid;
++        None
 +    }
 +}
 +
- /// A private filesystem with an enforced allocation ceiling. Unsupported hosts fail closed.
- pub(crate) struct StagingVolume {
-     #[cfg(any(target_os = "linux", target_os = "macos"))]
+ /// The parent pid and `argv[0]` of `pid`, or `None` when it cannot be read.
+ pub fn parent_and_argv0(pid: u32) -> Option<(u32, String)> {
+     #[cfg(target_os = "linux")]
 ```
 
-**File**: `src/server/startup.rs` (modified, +6/-0)
+**File**: `src/server/peer.rs` (modified, +1/-6)
 ```diff
-@@ -520,6 +520,12 @@ pub(crate) async fn start_server(
-     crate::process::systemd::mark_daemon();
-     raise_fd_limit();
- 
-+    if !read_only {
-+        if let Err(error) = crate::plugin::install::recover_stale_publication() {
-+            tracing::warn!(target: "plugin.install", %error, "plugin publication recovery is fenced");
-+        }
-+    }
-+
-     // Single live `FileWatchService` per daemon.
-     let file_watch = FileWatchService::new().unwrap_or_else(|e| {
-         tracing::warn!(
+@@ -91,13 +91,8 @@ impl Drop for SocketLease {
+ pub(super) async fn bind_private(
+     path: &std::path::Path,
+ ) -> anyhow::Result<(OwnerUnixListener, SocketLease)> {
+-    use std::os::unix::ffi::OsStrExt;
+     use std::os::unix::fs::{FileTypeExt, MetadataExt, PermissionsExt};
+-    anyhow::ensure!(
+-        path.as_os_str().as_bytes().len() < 104,
+-        "Daemon Unix socket path is too long: {}",
+-        path.display()
+-    );
++    crate::daemon::host_transport::ensure_socket_path_fits(path)?;
+     let parent = path
+         .parent()
+         .ok_or_else(|| anyhow::anyhow!("Daemon socket has no directory"))?;
 ```
 
 ---
 
-### Incident Patch 3: `121dc011` (2026-11-24)
-**Commit Message**: fix(web): show Trash as an icon with a count badge (#6006)
+### Incident Patch 2: `cbd14f34` (2026-11-29)
+**Commit Message**: fix(web): deflake four web tests with causal waits and a stale queue list guard (#6220)
 
-* fix(web): show Trash as an icon with a count badge
+* fix(web): wait for fold correction before measuring opened card
 
-The footer Trash control showed an icon, a count pill and the word "Trash".
-It is now a 32px icon button beside Settings with a count badge (99+ above
-99), named "Trash, N sessions" for screen readers and the tooltip. The badge
-no longer collides with Settings on the compact rail.
+A fold commits before the transcript's ResizeObserver correction runs, so a
+one-shot boundingBox() read could land on a 209px transient. Measure only
+after the card's y is unchanged across two animation frames, then assert once.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(web): match the Trash badge to the activity bar badge
+* fix(web): wait for the initial pin before scrolling away in submit-repin spec
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The spec only waited for the transcript to overflow, not for the initial
+stick-to-bottom pin. Under load scrollTop could still be 0, so the
+scrollTop = 0 write fired no scroll event, the pin was never dropped, and
+the later pin made the "not pinned" poll fail. Poll for the pin first.
 
-* fix(web): stack the rail footer so Trash and Settings fit with scaled text
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-At a 24px root font the side-by-side 2rem controls overflowed the fixed
-88px compact rail, putting Settings over the resize handle. Stack them in
-rail mode and cover a 24px root font in the bounds test.
+* fix(web): keep a local queue edit when an older list response arrives
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+A queue list issued before a local edit or removal could resolve after it
+and overwrite the optimistic row with the older server text. Count local
+queue mutations per session and re-list when one landed during a list.
+The live edit spec now waits for the daemon to h
 
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `web/src/components/WorkspaceSidebar.tsx` (modified, +6/-1)
+**File**: `web/src/components/__tests__/SuggestionsSetup.test.tsx` (modified, +1/-1)
 ```diff
-@@ -466,7 +466,12 @@ export function WorkspaceSidebar(props: Props) {
- 
-         <SidebarSystemHealth />
- 
--        <div className="border-t border-surface-700/20 p-2 max-md:pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center gap-1">
-+        {/* The rail is a fixed 88px, so its controls stack to fit a scaled root font. */}
-+        <div
-+          className={`border-t border-surface-700/20 p-2 max-md:pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center ${
-+            compact ? "flex-col gap-2" : "gap-1"
-+          }`}
-+        >
-           {(trashedWorkspaces.length > 0 || (props.trashedCount ?? 0) > 0) && (
-             <TrashMenu
-               trashedWorkspaces={trashedWorkspaces}
+@@ -115,7 +115,7 @@ describe("first-run hint", () => {
+     renderHint();
+     const hint = await screen.findByTestId("suggestions-hint");
+     expect(hint.textContent).toContain("based on your GitHub issues and PRs?");
+-    expect(vi.mocked(reportFeatureUse).mock.calls).toEqual([["suggest_tip_shown"]]);
++    await waitFor(() => expect(vi.mocked(reportFeatureUse).mock.calls).toEqual([["suggest_tip_shown"]]));
+     fireEvent.click(screen.getByTestId("suggestions-hint-open"));
+     expect(screen.getByTestId("suggestions-setup-sheet")).toBeTruthy();
+     expect(vi.mocked(reportFeatureUse).mock.calls).toEqual([
 ```
 
-**File**: `web/src/components/__tests__/WorkspaceSidebarTrash.test.tsx` (modified, +10/-7)
+**File**: `web/src/hooks/useAcpSession.test.ts` (modified, +105/-4)
 ```diff
-@@ -184,14 +184,17 @@ describe("WorkspaceSidebar Trash control", () => {
-     ]);
+@@ -941,6 +941,8 @@ describe("server queue", () => {
+   let queuePostUncommitted: Promise<void> | null;
+   // Holds a DELETE of one row before it is applied.
+   let queueDeleteHeld: Promise<void> | null;
++  // Holds a PATCH before it is applied.
++  let queuePatchHeld: Promise<void> | null;
+   const row = (id: string, text: string, extra: Partial<ServerQueuedPrompt> = {}): ServerQueuedPrompt => ({
+     id,
+     seq: serverQueue.size,
+@@ -961,6 +963,7 @@ describe("server queue", () => {
+     deliveredOnPost = new Set();
+     queuePostUncommitted = null;
+     queueDeleteHeld = null;
++    queuePatchHeld = null;
+     vi.mocked(reportAcpInteraction).mockClear();
+     vi.mocked(listServerQueue).mockClear();
+     calls = installAcpFakes(({ url, method, body }) => {
+@@ -990,10 +993,13 @@ describe("server queue", () => {
+           return queuePostHeld ? queuePostHeld.then(() => json(saved)) : json(saved);
+         }
+         if (method === "PATCH" && item) {
+-          const existing = serverQueue.get(decodeURIComponent(item));
+-          if (!existing) return new Response("queued prompt not found", { status: 404 });
+-          existing.text = (JSON.parse(body!) as { text: string }).text;
+-          return new Response(null, { status: 204 });
++          const apply = () => {
++            const existing = serverQueue.get(decodeURIComponent(item));
++            if (!existing) return new Response("queued prompt not found", { status: 404 });
++            existing.text = (JSON.parse(body!) as { text: string }).text;
++            return new Response(null, { status: 204 });
++          };
++          return queuePatchHeld ? queuePatchHeld.then(apply) : apply();
+         }
+         if (method === "DELETE" && item && queueDeleteHeld) {
+           return queueDeleteHeld.then(() =>
+@@ -1132,6 +1138,101 @@ describe("server queue", () => {
+     hook.unmount();
    });
  
--  it("puts the count right after the Trash icon, not against Settings (#2574)", () => {
--    withTrash();
 +  it.each([
-+    [1, "1", "Trash, 1 session"],
-+    [4, "4", "Trash, 4 sessions"],
-+    [120, "99+", "Trash, 120 sessions"],
-+  ])("labels %i trashed sessions with an icon and a count badge, not a text label", (n, badge, name) => {
-+    renderSidebar([], { trashedWorkspaces: [], trashedCount: n, trashLoaded: false });
-     const toggle = screen.getByTestId("sidebar-trash-toggle");
--    const badge = screen.getByTestId("sidebar-trash-count");
--    expect(badge.textContent).toBe("1");
--    expect(toggle.contains(badge)).toBe(true);
--    const label = Array.from(toggle.querySelectorAll("span")).find((s) => s.textContent === "Trash")!;
--    expect(follows(badge, label)).toBe(true);
-+    expect(toggle.getAttribute("aria-label")).toBe(name);
-+    expect(toggle.getAttribute("title")).toBe(name);
-+    expect(toggle.textContent).toBe(badge);
-+    expect(screen.getByTestId("sidebar-trash-count").getAttribute("aria-hidden")).toBe("true");
-   });
- 
-   it.each([
-```
-
-**File**: `web/src/components/sidebar/TrashMenu.tsx` (modified, +16/-11)
-```diff
-@@ -101,6 +101,7 @@ export function TrashMenu({
-   // Sessions, the unit the daemon reports before the rows load, so the badge does not change meaning when Trash opens.
-   const loadedCount = trashedWorkspaces.reduce((sum, ws) => sum + ws.sessions.length, 0);
-   const count = loaded ? loadedCount : loadedCount || trashedCount;
-+  const label = `Trash, ${count} ${count === 1 ? "session" : "sessions"}`;
-   const pendingMenu = menu?.ws.sessions.some(hasPendingTrash) ?? false;
-   const menuTargets = menu
-     ? menu.ws.sessions
-@@ -109,7 +110,7 @@ export function TrashMenu({
-     : [];
- 
-   return (
--    <div ref={ref} className="relative min-w-0 flex-1">
-+    <div ref={ref} className="relative shrink-0">
-       <button
-         onClick={() => {
-           if (!open) {
-@@ -121,18 +122,22 @@ export function TrashMenu({
-         aria-expanded={open}
-         aria-controls={open ? "sidebar-trash-panel" : undefined}
-         data-testid="sidebar-trash-toggle"
--        className="h-8 w-full min-w-0 flex items-center gap-2 rounded-md px-2.5 text-text-secondary hover:text-text-primary hover:bg-surface-800/50 cursor-pointer transition-colors"
--        title={`Trash (${count})`}
--        aria-label={`Trash (${count})`}
-+        className="relative w-8 h-8 flex items-center justify-center rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-800/50 cursor-pointer transition-colors"
-+        title={label}
-+        aria-label={label}
-       >
--        <Trash2 className="h-4 w-4 shrink-0" />
--        <span
--          data-testid="sidebar-trash-count"
--          className="shrink-0 rounded-full bg-surface-900 px-1.5 py-0.5 text-[10px] font-mono tabular-nums text-text-dim leading-none"
--        >
--          {count}
-+        <span className="relative">
-+          <Trash2 className="h-4 w-4" />
-+          {count > 0 && (
-+            <span
-+              data-testid="sidebar-trash-count"
-+              aria-hidden="true"
-+              className="pointer-events-none absolute -top-1.5 -right-2.5 min-w-[1rem] rounded-full border border-surface-600 bg-surface-800 px-1 text-[10px] font-semibold leading-[0.875rem] tabular-nums text-text-secondary text-center"
-+            >
-+              {count > 99 ? "99+" : count}
-+            </span>
-+          )}
-         </span>
--        <span className="min-w-0 flex-1 truncate text-left text-[13px] font-medium">Trash</span>
-       </button>
-       {open &&
-         panelPosition &&
-```
-
-**File**: `web/tests/coverage-matrix.json` (modified, +3/-2)
-```diff
-@@ -2390,8 +2390,9 @@
-       "id": "sidebar.trash-control",
-       "kind": "vitest",
-       "risk": "medium",
--      "specs": ["src/components/__tests__/WorkspaceSidebarTrash.test.tsx"],
--      "components": ["web/src/components/WorkspaceSidebar.tsx", "web/src/components/sidebar/TrashMenu.tsx"]
-+      "specs": ["src/components/__tests__/WorkspaceSidebarTrash.test.tsx", "tests/session-trash.spec.ts"],
-+      "components": ["web/src/components/WorkspaceSidebar.tsx", "web/src/components/sidebar/TrashMenu.tsx"],
-+      "notes": "The footer Trash control is an icon button beside Settings, shown only while something is trashed. Its count is a badge on the icon (99+ above 99) and its accessible name and tooltip read \"Trash, N sessions\". On the compact rail Trash stacks above Settings, so both stay inside the rail and the badge clear of Settings with a 24px root font."
-     },
-     {
-       "id": "sidebar.trash-on-demand",
-```
-
-**File**: `web/tests/live/session-actions.spec.ts` (modified, +1/-1)
-```diff
-@@ -166,7 +166,7 @@ test.describe("delete and trash (#1220, #2489)", () => {
-     await expect(row).toHaveCount(0, { timeout: 10_000 });
- 
-     const trashToggle = page.locator("[data-testid='sidebar-trash-toggle']");
--    await expect(trashToggle).toHaveAttribute("aria-label", "Trash (1)");
-+    await expect(trashToggle).toHaveAttribute("aria-label", "Trash, 1 session");
-     await trashToggle.click();
-     const restorePromise = page.waitForResponse(
-       (res) => res.url().endsWith(`/api/sessions/${sessionId}/restore`) && res.request().method() === "POST",
-```
-
-**File**: `web/tests/session-trash.spec.ts` (modified, +35/-0)
-```diff
-@@ -10,6 +10,7 @@ import {
-   trashRows,
-   trashToggle,
- } from "./helpers/trashMocks";
-+import { dragSidebarHandle } from "./helpers/sidebar";
- 
- test.use({ viewport: { width: 1280, height: 720 } });
- 
-@@ -65,6 +66,40 @@ test.describe("Session trash flow", () => {
-     await confirmDelete(dialog);
-     await expect.poll(() => handle.deletedIds.length, { timeout: 10_000 }).toBe(1);
-   });
-+
-+  // A 24px root font is browser text scaled to 150%.
-+  for (const rootFontPx of [16, 24]) {
-+    test(`the footer Trash and Settings controls stay inside the compact rail at a ${rootFontPx}px root font`, async ({
-+      page,
-+    }) => {
-+      await installTrashMocks(page, [{ ...SESSION, trashed: true }]);
-+      await page.addInitScript((px) => {
-+        document.addEventListener("DOMContentLoaded", () => {
-+          document.documentElement.style.fontSize = `${px}px`;
-+        });
-+      }, rootFontPx);
-+      await page.goto("/");
-+      await expect(trashToggle(page)).toHaveAccessibleName("Trash, 1 session");
-+      await dragSidebarHandle(page, 100);
-+      const panel = page.locator('[data-tour="sidebar"]');
-+      await expect(panel).toHaveAttribute("data-compact", "true");
-+
-+      const panelBox = (await panel.boundingBox())!;
-+      const toggle = (await trashToggle(page).boundingBox())!;
-+      const badge = (await page.getByTestId("sidebar-trash-count").boundingBox())!;
-+      const settings = (await page.getByRole("button", { name: "Settings" }).boundingBox())!;
-+      for (const box of [toggle, badge, settings]) {
-+        expect(box.x).toBeGreaterThanOrEqual(panelBox.x);
-+        expect(box.x + box.width).toBeLessThanOrEqual(panelBox.x + panelBox.width);
-+      }
-+      const overlaps =
-+        badge.x < settings.x + settings.width &&
-+        settings.x < badge.x + badge.width &&
-+        badge.y < settings.y + settings.height &&
-+        settings.y < badge.y + badge.height;
-+      expect(overlaps).toBe(false);
++    ["edit", (acp: ReturnType<typeof useAcpSession>) => acp.editQueuedPrompt("q1", "edited"), ["edited"]],
++    ["removal", (acp: ReturnType<typeof useAcpSession>) => acp.removeQueuedPrompt("q1"), []],
++  ])("keeps a local queue %s when a list issued before it resolves after it", async (_name, mutate, expected) => {
++    const id = "sess-stale-list";
++    serverQueue.set("q1", row("q1", "original"));
++    const hook = renderHook(({ polled }: { polled: number }) => useAcpSession(id, "running", null, null, polled), {
++      wrapper: profileWrapper,
++      initialProps: { polled: 0 },
 +    });
-+  }
- });
++    await flushAsync();
++    lastSocket().open();
++    await waitFor(() => expect(hook.result.current.state.queuedPrompts.map((q) => q.text)).toEqual(["original"]));
++
++    // The list snapshots the queue when it is issued, then answers after the local mutation.
++    const snapshot = [...serverQueue.values()].map((r) => ({ ...r }));
++    const answer = Promise.withResolvers<ServerQueuedPrompt[]>();
++    vi.mocked(listServerQueue).mockImplementationOnce(() => answer.promise);
++    vi.mocked(listServerQueue).mockClear();
++    hook.rerender({ polled: 1 });
++    await waitFor(() => expect(listServerQueue).toHaveBeenCalledTimes(1));
++
++    act(() => mutate(hook.result.current));
++    await waitFor(() => expect(calls.some((c) => c.method === (expected.length ? "PATCH" : "DELETE"))).toBe(true));
++    await act(async () => {
++      answer.resolve(snapshot);
++      await answer.promise;
++    });
++    await flushAsync();
++
++    expect(hook.result.current.state.queuedPrompts.map((q) => q.text)).toEqual(expected);
++    hook.unmount();
++  });
++
++  it.each([
++    ["edit", (acp: ReturnType<typeof useAcpSession>) => acp.editQueuedPrompt("q1", "edited"), ["edited"]],
++    ["removal", (acp: ReturnType<typeof useAcpSession>) => acp.removeQueuedPrompt("q1"), []],
++  ])("re-lists after a pending %s commits when a list resolved before it", async (_name, mutate, expected) => {
++    const id = "sess-pending-write";
++    serverQueue.set("q1", row("q1", "original"));
++    const hook = renderHook(({ polled }: { polled: number }) => useAcpSession(id, "running", null, null, polled), {
++      wrapper: profileWrapper,
++      initialProps: { polled: 0 },
++    });
++    await flushAsync();
++    lastSocket().open();
++    await waitFor(() => expect(hook.result.current.state.queuedPrompts.map((q) => q.text)).toEqual(["original"]));
++
++    // The write is held uncommitted while a list that started after its issue resolves with the old rows.
++    const commit = Promise.withResolvers<void>();
++    if (expected.length) queuePatchHeld = commit.promise;
++    else queueDeleteHeld = commit.promise;
++    act(() => mutate(hook.result.current));
++    await waitFor(() => expect(calls.some((c) => c.method === (expected.length ? "PATCH" : "DELETE"))).toBe(true));
++    const snapshot = [...serverQueue.values()].map((r) => ({ ...r }));
++    vi.mocked(listServerQueue).mockImplementationOnce(async () => snapshot);
++    vi.mocked(listServerQueue).mockClear();
++    hook.rerender({ polled: 1 });
++    await waitFor(() => e
+```
+
+**File**: `web/src/hooks/useAcpSession.ts` (modified, +40/-4)
+```diff
+@@ -24,6 +24,7 @@ import {
+   removeServerQueuedPrompt,
+   reportAcpInteraction,
+   setSessionSnooze,
++  type ServerQueuedPrompt,
+ } from "../lib/api";
+ import { classifyResolveResponse, reducer, type Action } from "./acpSession/reducer";
+ import { ACP_MAX_RETRIES, useAcpConnection } from "./acpSession/useAcpConnection";
+@@ -251,6 +252,30 @@ function markQueuedEdited(sessionId: string, id: string, text: string): void {
+   queuePosts.get(sessionId)?.edited.set(id, text);
+ }
  
- // #2530, #2533: sessions on one `repoPath::branch` form one workspace even when
++// Counts local queue edits and removals, bumped at issue and again when the server call settles.
++// One monotonic counter, not per session: another session's bump only costs a spare re-list.
++let queueMutations = 0;
++
++function bumpQueueMutations(): void {
++  queueMutations += 1;
++}
++
++// In-flight edit and removal requests per session; a list waits only for its own session's,
++// so it never snapshots uncommitted state and another session's write never delays it.
++const queueWrites = new Map<string, Set<Promise<unknown>>>();
++
++function trackQueueWrite(sessionId: string, write: Promise<unknown>): void {
++  const tracked: Promise<unknown> = write.finally(() => {
++    const writes = queueWrites.get(sessionId);
++    writes?.delete(tracked);
++    if (!writes?.size) queueWrites.delete(sessionId);
++    bumpQueueMutations();
++  });
++  let writes = queueWrites.get(sessionId);
++  if (!writes) queueWrites.set(sessionId, (writes = new Set()));
++  writes.add(tracked);
++}
++
+ /** Waits before re-listing after a failed queue list; then the next poll change or turn retries. */
+ const QUEUE_LIST_RETRY_MS = [2000, 5000, 15000];
+ 
+@@ -559,8 +584,17 @@ export function useAcpSession(
+     void (async () => {
+       await migrated;
+       for (const delay of [...QUEUE_LIST_RETRY_MS, null]) {
+-        const rows = await listServerQueue(sessionId);
+-        if (cancelled) return;
++        let rows: ServerQueuedPrompt[] | null;
++        let mutations: number;
++        do {
++          mutations = queueMutations;
++          rows = await listServerQueue(sessionId);
++          if (cancelled) return;
++          const pending = queueWrites.get(sessionId);
++          if (pending?.size) await Promise.allSettled([...pending]);
++          if (cancelled) return;
++          // A list that overlapped a local edit or removal would overwrite it; list again.
++        } while (rows !== null && queueMutations !== mutations);
+         if (rows !== null) {
+           queueListedRef.current = true;
+           dispatch({ kind: "hydrate_server_queue", rows });
+@@ -586,7 +620,8 @@ export function useAcpSession(
+       dispatch({ kind: "dequeue_prompt", id });
+       if (!sessionId) return;
+       markQueuedRemoved(sessionId, [id]);
+-      void removeServerQueuedPrompt(sessionId, id);
++      bumpQueueMutations();
++      trackQueueWrite(sessionId, removeServerQueuedPrompt(sessionId, id));
+     },
+     [sessionId],
+   );
+@@ -596,7 +631,8 @@ export function useAcpSession(
+       dispatch({ kind: "edit_queued_prompt", id, text });
+       if (!sessionId) return;
+       markQueuedEdited(sessionId, id, text);
+-      void editServerQueuedPrompt(sessionId, id, text);
++      bumpQueueMutations();
++      trackQueueWrite(sessionId, editServerQueuedPrompt(sessionId, id, text));
+     },
+     [sessionId],
+   );
+```
+
+**File**: `web/src/hooks/useDiffFiles.test.ts` (modified, +25/-0)
+```diff
+@@ -72,6 +72,31 @@ describe("useDiffFiles", () => {
+     expect(mockReportSeen).not.toHaveBeenCalled();
+   });
+ 
++  it("reports diff_panel as soon as the panel opens, without waiting for a poll", async () => {
++    mockGetFiles.mockResolvedValue(resp());
++    const { rerender } = renderHook(({ on }) => useDiffFiles("s1", on), { initialProps: { on: false } });
++    await waitFor(() => expect(mockGetFiles).toHaveBeenCalledTimes(1));
++    await act(async () => {});
++    expect(mockReportSeen).not.toHaveBeenCalled();
++
++    rerender({ on: true });
++    await waitFor(() => expect(mockReportSeen.mock.calls).toEqual([["diff_panel"]]));
++    expect(mockGetFiles).toHaveBeenCalledTimes(2);
++  });
++
++  it("lets a load already in flight report when the panel opens, instead of superseding it", async () => {
++    let finish: (r: RichDiffFilesResponse) => void = () => {};
++    mockGetFiles.mockReturnValueOnce(new Promise((r) => (finish = r)));
++    const { rerender, result } = renderHook(({ on }) => useDiffFiles("s1", on), { initialProps: { on: false } });
++    await waitFor(() => expect(mockGetFiles).toHaveBeenCalledTimes(1));
++
++    rerender({ on: true });
++    await act(async () => finish(resp()));
++    await waitFor(() => expect(result.current.revision).toBe(1));
++    expect(mockGetFiles).toHaveBeenCalledTimes(1);
++    expect(mockReportSeen.mock.calls).toEqual([["diff_panel"]]);
++  });
++
+   it("keeps revision 0 on a null response, but counts an empty list", async () => {
+     mockGetFiles.mockResolvedValue(null);
+     const { result } = renderHook(() => useDiffFiles("s1", true));
+```
+
+**File**: `web/src/hooks/useDiffFiles.ts` (modified, +19/-1)
+```diff
+@@ -31,6 +31,7 @@ export function useDiffFiles(
+   const [revision, setRevision] = useState(0);
+   const lastFingerprintRef = useRef("");
+   const requestIdRef = useRef(0);
++  const pendingRef = useRef(0);
+   const currentSessionIdRef = useRef(sessionId);
+   const diffPanelSeenForRef = useRef<string | null>(null);
+   const enabledRef = useLatestRef(enabled);
+@@ -41,7 +42,13 @@ export function useDiffFiles(
+     if (capturedSessionId !== currentSessionIdRef.current) return;
+     const reqId = ++requestIdRef.current;
+     const shown = requestedScope;
+-    const resp = await getSessionDiffFiles(capturedSessionId, shown);
++    pendingRef.current += 1;
++    let resp: Awaited<ReturnType<typeof getSessionDiffFiles>>;
++    try {
++      resp = await getSessionDiffFiles(capturedSessionId, shown);
++    } finally {
++      pendingRef.current -= 1;
++    }
+     if (reqId !== requestIdRef.current || capturedSessionId !== currentSessionIdRef.current) return;
+     if (resp) {
+       // Include bases and warning: a base change can leave the file list identical (#3329).
+@@ -96,6 +103,17 @@ export function useDiffFiles(
+     return () => clearTimeout(timer);
+   }, [sessionId, fetchFiles]);
+ 
++  // Opening the panel fetches at once, so diff_panel reports now rather than on the next poll tick.
++  // A request already in flight reads `enabled` when it lands, so a second one would only supersede it.
++  const wasEnabledRef = useRef(enabled);
++  useEffect(() => {
++    const opened = enabled && !wasEnabledRef.current;
++    wasEnabledRef.current = enabled;
++    // Reacts to the panel opening, which no handler in this hook observes.
++    // eslint-disable-next-line react-you-might-not-need-an-effect/no-event-handler
++    if (opened && sessionId && pendingRef.current === 0) void fetchFiles();
++  }, [enabled, sessionId, fetchFiles]);
++
+   useEffect(() => {
+     if (!enabled || !sessionId) return;
+     const id = setInterval(() => void fetchFiles(), POLL_INTERVAL);
+```
+
+**File**: `web/tests/acp-mobile-jump-to-bottom.spec.ts` (modified, +3/-8)
+```diff
+@@ -7,6 +7,7 @@ import {
+   stopped,
+   waitForComposerConnected,
+ } from "./helpers/acpMock";
++import { waitForInitialPin } from "./helpers/pin";
+ 
+ // Only a real wheel or touch gesture drops stick-to-bottom, so dispatch one before scrolling.
+ async function userScroll(viewport: Locator, top: number) {
+@@ -16,12 +17,6 @@ async function userScroll(viewport: Locator, top: number) {
+   }, top);
+ }
+ 
+-async function waitForInitialPin(viewport: Locator) {
+-  await expect
+-    .poll(() => viewport.evaluate((el) => el.scrollTop > 0 && el.scrollHeight - el.clientHeight - el.scrollTop <= 1))
+-    .toBe(true);
+-}
+-
+ // On a coarse pointer a jump-to-latest button appears while scrolled up.
+ test.use({ ...devices["iPhone 13"] });
+ 
+@@ -41,7 +36,7 @@ test.describe("mobile jump-to-bottom", () => {
+     await expect(button).toBeHidden();
+ 
+     const readingTop = 240;
+-    await waitForInitialPin(viewport);
++    await waitForInitialPin(viewport, "transcript line 119");
+     await userScroll(viewport, readingTop);
+     await expect(button).toBeVisible();
+     await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBe(readingTop);
+@@ -73,7 +68,7 @@ test.describe("mobile jump-to-bottom", () => {
+     const viewport = page.getByTestId("acp-viewport");
+     const button = page.getByTestId("acp-jump-to-bottom");
+     const distanceToBottom = () => viewport.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
+-    await waitForInitialPin(viewport);
++    await waitForInitialPin(viewport, "History 119.");
+     await userScroll(viewport, 0);
+     await expect(button).toBeVisible();
+     await observeFor(page, 300, async () => {
+```
+
+**File**: `web/tests/acp-structured-view.spec.ts` (modified, +30/-4)
+```diff
+@@ -19,6 +19,9 @@ import { iPhone13 } from "./helpers/viewports";
+ const composerBox = (page: Page) => page.getByRole("textbox", { name: /Send a message/i });
+ const acpViewport = (page: Page) => page.getByTestId("acp-viewport");
+ 
++// A frame is ~16ms at 60fps, so this caps a stability wait near 10s.
++const MAX_STABLE_FRAMES = 600;
++
+ /** The element's horizontal overflow, in px. */
+ const overflowX = (locator: Locator) =>
+   locator.evaluate((el) => (el as HTMLElement).scrollWidth - (el as HTMLElement).clientWidth);
+@@ -504,6 +507,29 @@ test.describe("tool run folding", () => {
+       })
+       .toBe(px);
+ 
++  // Resolves with the locator's y once it is unchanged across two frames. A fold commits before the
++  // transcript's resize correction runs, so a one-shot read can land on the transient position.
++  const settledY = (locator: Locator) =>
++    locator.evaluate(
++      (el, maxFrames) =>
++        new Promise<number>((resolve, reject) => {
++          let last = Number.NaN;
++          let frames = 0;
++          const sample = () => {
++            const y = el.getBoundingClientRect().y;
++            if (y === last) resolve(y);
++            else if (++frames > maxFrames)
++              reject(new Error(`y not stable after ${maxFrames} frames: y=${y}, last=${last}`));
++            else {
++              last = y;
++              requestAnimationFrame(() => requestAnimationFrame(sample));
++            }
++          };
++          sample();
++        }),
++      MAX_STABLE_FRAMES,
++    );
++
+   // An unfinished turn: the agent is busy, so its trailing run may still grow.
+   const liveTurn = { UserPromptSent: { text: "go", prompt_id: "p-fold" } };
+ 
+@@ -767,12 +793,12 @@ test.describe("tool run folding", () => {
+     await expect(page.getByText("3 actions")).toBeVisible();
+ 
+     await expect(opened).toContainText("line 1");
+-    const after = await opened.boundingBox();
++    const after = await settledY(opened);
+ 
+-    expect(Math.abs(after!.y - before!.y)).toBeLessThanOrEqual(1);
++    expect(Math.abs(after - before!.y)).toBeLessThanOrEqual(1);
+     await expect(page.getByText("After 60.", { exact: true })).toBeVisible({ timeout: 10_000 });
+-    const afterText = await opened.boundingBox();
+-    expect(Math.abs(afterText!.y - after!.y)).toBeLessThanOrEqual(1);
++    const afterText = await settledY(opened);
++    expect(Math.abs(afterText - after)).toBeLessThanOrEqual(1);
+   });
+ 
+   // The fold lands while following the bottom. Anchors it left behind must not
+```
+
+**File**: `web/tests/acp-submit-repin.spec.ts` (modified, +2/-0)
+```diff
+@@ -6,6 +6,7 @@ import {
+   stopped,
+   waitForComposerConnected,
+ } from "./helpers/acpMock";
++import { waitForInitialPin } from "./helpers/pin";
+ 
+ // User story (#3993): on a desktop browser the reader is no longer stuck to the
+ // bottom (they scrolled up, or a growing composer dropped the pin). Sending a
+@@ -22,6 +23,7 @@ test("sending a prompt re-pins the transcript and follows the reply", async ({ p
+   const viewport = page.getByTestId("acp-viewport");
+   const isPinned = () => viewport.evaluate((el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 16);
+   await expect.poll(() => viewport.evaluate((el) => el.scrollHeight > el.clientHeight + 40)).toBe(true);
++  await waitForInitialPin(viewport, "history line 119");
+   await viewport.evaluate((el) => {
+     el.dispatchEvent(new WheelEvent("wheel", { deltaY: -300, bubbles: true }));
+     el.scrollTop = 0;
+```
+
+---
+
+### Incident Patch 3: `f50b15ce` (2026-11-29)
+**Commit Message**: fix(serve): check the Funnel port before restart and use CLI wording in --status (#6207)
+
+* fix(serve): check the Funnel port before stopping the daemon on restart
+
+A restart with a Funnel port the tailnet does not allow stopped the
+running daemon first, then failed in the tunnel pre-flight and left the
+user with no daemon. Run the same port check before the stop, so the
+restart is refused with the existing error and the daemon keeps running.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(serve): use CLI wording for the Funnel restart hint in --status
+
+`aoe serve --status` printed the TUI screen name ("Restart Remote
+Access") for a lost Funnel. The notice now takes the surface it is
+shown on, so the CLI names `aoe serve`. The `Funnel:` status line had
+no test; it is now built by a small function that one test covers.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(serve): bound the restart Funnel preflight with a timeout
+
+The restart preflight awaited `tailscale status --json` with no deadline
+while holding the lifecycle transaction. A hung `tailscale` blocked the
+restart before the stop and every later lifecycle call. The preflight now
+gives up after the
+
+**File**: `src/cli/serve.rs` (modified, +60/-10)
+```diff
+@@ -1105,20 +1105,41 @@ pub fn read_serve_funnel() -> crate::server::tunnel::FunnelReach {
+     }
+ }
+ 
+-/// The sentence Remote Access and `aoe serve --status` show while the Funnel URL is withdrawn.
+-pub fn funnel_notice(reach: crate::server::tunnel::FunnelReach) -> Option<&'static str> {
++/// Where a Funnel notice is shown, so the restart hint names that surface's own step.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum NoticeSurface {
++    Tui,
++    Cli,
++}
++
++/// The sentence shown while the Funnel URL is withdrawn, worded for `surface`.
++pub fn funnel_notice(
++    reach: crate::server::tunnel::FunnelReach,
++    surface: NoticeSurface,
++) -> Option<&'static str> {
+     use crate::server::tunnel::FunnelReach;
+-    match reach {
+-        FunnelReach::Ours => None,
+-        FunnelReach::Lost => Some(
++    match (reach, surface) {
++        (FunnelReach::Ours, _) => None,
++        (FunnelReach::Lost, NoticeSurface::Tui) => Some(
+             "Tailscale Funnel now routes to another server. This dashboard is reachable from this machine only. Restart Remote Access once the other server stops.",
+         ),
+-        FunnelReach::Unknown => Some(
++        (FunnelReach::Lost, NoticeSurface::Cli) => Some(
++            "Tailscale Funnel now routes to another server. This dashboard is reachable from this machine only. Restart `aoe serve` once the other server stops.",
++        ),
++        (FunnelReach::Unknown, _) => Some(
+             "Tailscale isn't answering, so the Funnel link is hidden until it does. This dashboard is reachable from this machine only for now.",
+         ),
+     }
+ }
+ 
++/// The `Funnel:` line of `aoe serve --status`, only for tailscale mode with a notice.
++fn funnel_status_line(mode: &str, reach: crate::server::tunnel::FunnelReach) -> Option<String> {
++    if mode != "tailscale" {
++        return None;
++    }
++    funnel_notice(reach, NoticeSurface::Cli).map(|notice| format!("Funnel: {notice}"))
++}
++
+ fn read_serve_mode_label() -> Option<&'static str> {
+     let dir = crate::session::get_app_dir().ok()?;
+     let raw = std::fs::read_to_string(dir.join("serve.mode")).ok()?;
+@@ -2495,6 +2516,18 @@ async fn replay_managed_launch(
+         },
+     )?;
+     validate_launch_args(&launch.profile, &args).await?;
++    // Refuse a disallowed Funnel port before the running Daemon is stopped.
++    if let Some(port) = args.funnel_port {
++        use crate::server::tunnel::{preflight_funnel_port, skips_tailscale, tailscale_probe};
++        let skipped = skips_tailscale(
++            args.no_tailscale,
++            args.tunnel_name.as_deref(),
++            args.tunnel_url.as_deref(),
++        );
++        if !skipped && tailscale_probe().await.use_funnel()? {
++            preflight_funnel_port(port.number()).await?;
++        }
++    }
+     retain_rollback_launch(&transaction, &launch, predecessor_passphrase.as_deref())?;
+ 
+     if announce {
+@@ -2970,10 +3003,8 @@ fn print_local_status() -> Result<()> {
+     } else {
+         println!("URL:    (serve.url missing)");
+     }
+-    if mode == "tailscale" {
+-        if let Some(notice) = funnel_notice(read_serve_funnel()) {
+-            println!("Funnel: {notice}");
+-        }
++    if let Some(line) = funnel_status_line(mode, read_serve_funnel()) {
++        println!("{line}");
+     }
+     if let Some(p) = log_path {
+         println!("Log:    {}", p.display());
+@@ -3002,6 +3033,25 @@ pub fn cached_serve_mode_label() -> Option<&'static str> {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn funnel_status_line_uses_cli_wording() {
++        use crate::server::tunnel::FunnelReach;
++        let lost = super::funnel_status_line("tailscale", FunnelReach::Lost).unwrap();
++        assert!(lost.starts_with("Funnel: "));
++        assert!(lost.contains("aoe serve"));
++        assert!(!lost.contains("Remote Access"));
++
++        let unknown = super::funnel_status_line("tailscale", FunnelReach::Unknown).unwrap();
++        assert!(unknown.starts_with("Funnel: Tailscale isn't answering"));
++
++        assert_eq!(
++            super::funnel_status_line("tailscale", FunnelReach::Ours),
++            None
++        );
++        assert_eq!(super::funnel_status_line("local", FunnelReach::Lost), None);
++        assert_eq!(super::funnel_status_line("tunnel", FunnelReach::Lost), None);
++    }
++
+     #[tokio::test(start_paused = true)]
+     async fn daemon_readiness_outcomes() {
+         use std::os::unix::process::ExitStatusExt;
+```
+
+**File**: `src/server/tunnel.rs` (modified, +94/-21)
+```diff
+@@ -251,27 +251,7 @@ impl TunnelHandle {
+         );
+ 
+         // Pre-flight 1.
+-        let caps = match check_funnel_capability(program).await {
+-            Ok(caps) => {
+-                if let Some(allowed) = funnel_port_refusal(&caps, https_port) {
+-                    anyhow::bail!(
+-                        "this tailnet allows Tailscale Funnel only on {allowed}, not port \
+-                         {https_port}. Pass a --funnel-port it allows, change the `funnel` nodeAttr \
+-                         at https://login.tailscale.com/admin/acls/file, or pass --no-tailscale to \
+-                         use Cloudflare."
+-                    );
+-                }
+-                caps
+-            }
+-            Err(e) => {
+-                debug!(reason = %e, "spawn_tailscale: funnel cap check failed");
+-                anyhow::bail!(
+-                    "Tailscale Funnel is not enabled for this tailnet. \
+-                     Enable it at https://login.tailscale.com/admin/acls/file \
+-                     (add `funnel` to nodeAttrs), or pass --no-tailscale to use Cloudflare."
+-                );
+-            }
+-        };
++        let caps = check_funnel_port(program, https_port).await?;
+ 
+         // Held until this start succeeds or its reset ends; the guard owns it, so it's released
+         // after the guard's own `off`. Another aoe daemon can't activate in between.
+@@ -1416,6 +1396,57 @@ fn funnel_preflight_on(
+     ))
+ }
+ 
++/// Refuse a Funnel port the tailnet doesn't allow, or a tailnet without Funnel; returns the caps.
++pub(crate) async fn check_funnel_port(
++    program: &std::ffi::OsStr,
++    https_port: u16,
++) -> anyhow::Result<Vec<String>> {
++    match check_funnel_capability(program).await {
++        Ok(caps) => {
++            if let Some(allowed) = funnel_port_refusal(&caps, https_port) {
++                anyhow::bail!(
++                    "this tailnet allows Tailscale Funnel only on {allowed}, not port \
++                     {https_port}. Pass a --funnel-port it allows, change the `funnel` nodeAttr \
++                     at https://login.tailscale.com/admin/acls/file, or pass --no-tailscale to \
++                     use Cloudflare."
++                );
++            }
++            Ok(caps)
++        }
++        Err(e) => {
++            debug!(reason = %e, "check_funnel_port: funnel cap check failed");
++            anyhow::bail!(
++                "Tailscale Funnel is not enabled for this tailnet. \
++                 Enable it at https://login.tailscale.com/admin/acls/file \
++                 (add `funnel` to nodeAttrs), or pass --no-tailscale to use Cloudflare."
++            );
++        }
++    }
++}
++
++/// `check_funnel_port` against the installed `tailscale`, for callers that only need the verdict.
++pub(crate) async fn preflight_funnel_port(https_port: u16) -> anyhow::Result<()> {
++    check_funnel_port_within(std::ffi::OsStr::new("tailscale"), https_port, PROBE_TIMEOUT).await
++}
++
++/// `check_funnel_port` that gives up after `deadline`; dropping it kills the `tailscale` child.
++async fn check_funnel_port_within(
++    program: &std::ffi::OsStr,
++    https_port: u16,
++    deadline: std::time::Duration,
++) -> anyhow::Result<()> {
++    tokio::time::timeout(deadline, check_funnel_port(program, https_port))
++        .await
++        .map_err(|_| {
++            anyhow::anyhow!(
++                "`tailscale` didn't answer within {}s, so aoe couldn't check the Funnel port. \
++                 The running daemon was left untouched.",
++                deadline.as_secs_f32()
++            )
++        })?
++        .map(|_| ())
++}
++
+ const FUNNEL_CAP_PREFIX: &str = "https://tailscale.com/cap/funnel-ports";
+ 
+ /// Verify this node has the Funnel node-capability set in its ACL, and return its cap keys.
+@@ -3015,6 +3046,48 @@ esac
+         }
+     }
+ 
++    #[cfg(unix)]
++    #[tokio::test]
++    async fn the_funnel_port_check_refuses_before_anything_starts() {
++        use std::os::unix::fs::PermissionsExt;
++        let dir = tempfile::tempdir().unwrap();
++        let fake = dir.path().join("tailscale");
++        let script = |body: &str| {
++            std::fs::write(&fake, format!("#!/bin/sh\n{body}\n")).unwrap();
++            std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
++        };
++        let status = format!(r#"{{"Self":{{"CapMap":{{"{FUNNEL_CAP_PREFIX}?ports=443":null}}}}}}"#);
++        script(&format!("echo '{status}'"));
++        let check = |port| check_funnel_port(fake.as_os_str(), port);
++        assert_eq!(check(443).await.unwrap().len(), 1);
++        let refused = check(8443).await.unwrap_err().to_string();
++        assert!(
++            refused.contains("allows Tailscale Funnel only on ports 443, not port 8443"),
++            "{refused}"
++        );
++        script("exit 1");
++        let off = check(443).await.unwrap_err().to_string();
++        assert!(off.starts_with("Tailscale Funnel is not enabled"), "{off}");
++    }
++
++    #[cfg(unix)]
++    #[toki
+```
+
+**File**: `src/tui/dialogs/serve/render.rs` (modified, +8/-3)
+```diff
+@@ -675,7 +675,7 @@ fn render_active(
+     frame.render_widget(Paragraph::new(Line::from(header_spans)), header_inner);
+ 
+     let url = active_url.url.as_str();
+-    let notice = crate::cli::serve::funnel_notice(*funnel);
++    let notice = crate::cli::serve::funnel_notice(*funnel, crate::cli::serve::NoticeSurface::Tui);
+     let center = |line: Line<'static>| Paragraph::new(line).alignment(Alignment::Center);
+     let labeled = |label: &'static str, value: String, style: Style| {
+         center(Line::from(vec![
+@@ -1384,7 +1384,8 @@ mod tests {
+             for width in [60, 100] {
+                 let buf = draw_at(&view, width);
+                 let screen = text_in(&buf, buf.area);
+-                let notice = crate::cli::serve::funnel_notice(reach);
++                let notice =
++                    crate::cli::serve::funnel_notice(reach, crate::cli::serve::NoticeSurface::Tui);
+                 if let Some(notice) = notice {
+                     assert!(screen.contains(notice), "{reach:?} at {width}: {screen}");
+                 }
+@@ -1421,7 +1422,11 @@ mod tests {
+             FunnelReach::Ours,
+             0,
+         ));
+-        let notice = crate::cli::serve::funnel_notice(FunnelReach::Unknown).unwrap();
++        let notice = crate::cli::serve::funnel_notice(
++            FunnelReach::Unknown,
++            crate::cli::serve::NoticeSurface::Tui,
++        )
++        .unwrap();
+         for width in [60, 100] {
+             let buf = draw_at(&view, width);
+             let screen = text_in(&buf, buf.area);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6027** (2026-11-24): docs(agents): add a record-pr-demo skill for recording PR demo videos (@njbrake)
-- **PR #6022** (2026-11-24): ci(tessl): let the Tessl App's relabel wake Implement (@Seluj78)
-- **PR #6020** (2026-11-24): ci(tessl): move factory loops into tessl.json with maintainer allowlist (@tessl-app[bot])
-- **PR #6012** (2026-11-24): fix(server): refuse Agent default model writes while pin is on (@klubrake)
-- **PR #6011** (2026-11-24): refactor(server): call Instance::handoff_refused without a wrapper (@klubrake)
-- **PR #6007** (2026-11-24): feat(web): crisper terminal text and a font dropdown with JetBrains Mono (@njbrake)
+- **PR #6253** (2026-11-29): docs(agents): reviewers check open issues for design direction (@athal7)
+- **PR #6249** (2026-11-29): feat(core): conditional diff base write with a per-target generation (@Seluj78)
+- **PR #6242** (2026-11-29): feat(web): j/k and a focus frame for keyboard session switching (@Seluj78)
+- **PR #6237** (2026-11-29): docs: use cargo nextest run as the local test command (#5798) (@Seluj78)
+- **PR #6236** (2026-11-29): test(server): make the tailscale probe timeout tests load-independent (@njbrake)
+- **PR #6233** (2026-11-29): fix(containers): gate launch_stop test helpers to Linux (@njbrake)
 
 ---
 
@@ -2828,48 +2918,94 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): throttle structured view persistence and cache per-chunk work
+## X. daemon): recognize renamed release binary, report socket overflow
 
 **RULE**:
-When implementing operations in `web/playwright.perf.config.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cli/serve.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a5f7f027`: web): throttle structured view persistence and cache per-chunk work. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `06ea9f35`: daemon): recognize renamed release binary, report socket overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/playwright.perf.config.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/serve.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { defineConfig } from "@playwright/test";
+/// NUL-separated when the source is `/proc/<pid>/cmdline`, otherwise `ps` output,
+/// which joins argv with spaces.
+fn split_argv(command: &[u8]) -> Vec<&[u8]> {
+    let nul_delimited = command.contains(&0);
+    command
+        .split(|byte| {
+            if nul_delimited {
+                *byte == 0
+            } else {
+                byte.is_ascii_whitespace()
+            }
+        })
+        .filter(|arg| !arg.is_empty())
+        .collect()
+}
+/// Index of the `serve` subcommand once the top-level globals are skipped.
+fn serve_subcommand_index(args: &[&[u8]]) -> Option<usize> {
+                    return None;
+            b"serve" => return Some(index),
+            _ => return None,
+    None
+}
 
-// Perf harness: not picked up by playwright.config.ts (it only matches *.spec.ts).
-export default defineConfig({
-  testDir: "./tests/perf",
-  testMatch: "**/*.perf.ts",
-  globalSetup: "./tests/helpers/liveGlobalSetup.ts",
-  timeout: 300_000,
-  fullyParallel: false,
-  workers: 1,
-  retries: 0,
-  reporter: "list",
-  use: {
-    headless: true,
-    viewport: { width: 1440, height: 900 },
-  },
-  projects: [{ name: "chromium", use: { browserName: "chromium" } }],
-});
+fn command_is_aoe_serve(command: &[u8]) -> bool {
+    let args = split_argv(command);
+    let Some(executable) = args.first() else {
+        return false;
+    };
+    let basename = executable
+        .rsplit(|byte| *byte == b'/')
+        .next()
+        .unwrap_or(executable);
+    matches!(basename, b"aoe" | b"agent-of-empires") && serve_subcommand_index(&args).is_some()
+}
+
+/// Whether `args` is `<any executable> [globals] serve --daemon-child`, the argv
+/// `daemon_child_args` always em
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+fn command_is_aoe_serve(command: &[u8]) -> bool {
+    let args: Vec<&[u8]> = if command.contains(&0) {
+        command
+            .split(|byte| *byte == 0)
+            .filter(|arg| !arg.is_empty())
+            .collect()
+    } else {
+        command
+            .split(|byte| byte.is_ascii_whitespace())
+            .filter(|arg| !arg.is_empty())
+            .collect()
+    };
+    let Some(executable) = args.first() else {
+        return false;
+    };
+    let basename = executable
+        .rsplit(|byte| *byte == b'/')
+        .next()
+        .unwrap_or(executable);
+    if !matches!(basename, b"aoe" | b"agent-of-empires") {
+        return false;
+    }
+                    return false;
+            b"serve" => return true,
+            _ => return false,
+    false
+            Ok(_) => DaemonProcessIdentity::Foreign,
+        Ok(Some(out)) if command_mentions_
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a5f7f027` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `06ea9f35` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
