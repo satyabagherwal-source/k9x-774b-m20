@@ -11685,8 +11685,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-air",
     "license": "Open-Source",
-    "contentHash": "ea27053e2a47b6b2465f5b1ca32b30bc830e36092796507651d17ee3116f13f1",
-    "lastHarvestedAt": "2026-11-25T14:41:40.936Z",
+    "contentHash": "d41984a58e2dbdead8531d0ea7358e8f4f15a340e61b43f983d0efcf3b56c3e8",
+    "lastHarvestedAt": "2026-11-29T04:25:45.914Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air"
   },
   "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated": {

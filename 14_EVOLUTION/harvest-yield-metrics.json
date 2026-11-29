@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T04:10:59.620Z",
-  "total_cycles_completed": 13508,
-  "total_learnings_persisted": 13508,
+  "last_updated": "2026-11-29T04:25:45.921Z",
+  "total_cycles_completed": 13509,
+  "total_learnings_persisted": 13509,
   "total_rules_promoted": 12132,
   "history": [
-    {
-      "timestamp": "2026-11-28T09:54:23.753Z",
-      "repository": "TanStack/query",
-      "learningId": "learn-github-tanstack-query",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T09:54:33.762Z",
       "repository": "databendlabs/databend",
@@ -1403,6 +1396,13 @@
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T04:25:45.921Z",
+      "repository": "Edge0/Audio8-TTS-Realistic-Air",
+      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

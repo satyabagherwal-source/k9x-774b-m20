@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T04:11:06.015Z",
+  "last_updated": "2026-11-29T04:26:01.066Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "999aa7f7a7f795513624642de58b545a4a8600e7620212aa6a2e5edfd331ff28",
+      "content_hash": "0f7f397794dccb0b5fe2fce11712ef7517db74ed229066e816dd45066a9e033a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:02:18.892Z"
+      "persisted_at": "2026-11-29T04:26:01.066Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bc663022bfc4a5d4ebc72b3753e88d77e01a292d5071097ef5a28c7812795fe",
+      "content_hash": "38167b5ab2951974f4ff4fe8dfd9e211d0b3cfa81314e90c43bfb981c3593c15",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T03:44:28.862Z"
+      "persisted_at": "2026-11-29T04:25:59.085Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "786acf2f732e447c1ce16f9f3c67ad6764b6f252368fdfda237e52296ba1b18f",
+      "content_hash": "979d8464f27c83c5d38227f65c15b84e2b9f3ecfc641b065da3b529b37d65802",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T03:44:29.040Z"
+      "persisted_at": "2026-11-29T04:25:59.455Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -249029,7 +249029,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
       "source_version": "hf-edge0-audio8-tts-realistic-air",
-      "content_hash": "ea27053e2a47b6b2465f5b1ca32b30bc830e36092796507651d17ee3116f13f1",
+      "content_hash": "d41984a58e2dbdead8531d0ea7358e8f4f15a340e61b43f983d0efcf3b56c3e8",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md",
       "promoted_rules": [
@@ -249054,7 +249054,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T14:41:40.697Z",
+      "verified_at": "2026-11-29T04:25:45.520Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249067,13 +249067,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
-      "content_hash": "8db131d5168a3aab0f1ba5e4a7e20b43723743d23051d810f6e3db41e2fd69bc",
+      "source_version": "hf-edge0-audio8-tts-realistic-air",
+      "content_hash": "6fd5ef03572ba372cc57f69bcaa3a2aa4162d884aaa4524e58a569bb0cbe3a26",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:02:06.765Z"
+      "persisted_at": "2026-11-29T04:25:46.210Z"
     },
     "learn-github-mrkai77-loop": {
       "learning_id": "learn-github-mrkai77-loop",
@@ -249294,9 +249294,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-air-learnings Core Invariants",
       "repository": "hf-edge0-audio8-tts-realistic-air-learnings",
       "source_version": "HEAD",
-      "content_hash": "3477fb0afb4c2bfd8c16122bd0f5d25034ed0dc96329fd898a3ecbb2605db1ce",
+      "content_hash": "9761637518478da089052f3d29c73d4a9e742de2974d016b9cf442d200a2258d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T14:41:55.497Z"
+      "persisted_at": "2026-11-29T04:25:57.936Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -278935,9 +278935,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0375906569a6b4958a8be7c61d82c704d3b2ce399f960a3f8be32b9b6db04a7b",
+      "content_hash": "854103750d499e964248b97f230858addad615727852a02dc193c53d89398b43",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T04:02:18.617Z"
+      "persisted_at": "2026-11-29T04:26:00.770Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -362636,13 +362636,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-P9SO-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6N78-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "03d38ad887cd0fff25eeb5ad9e41e6020d7819788c972446a8c586ba13b2434a",
+      "content_hash": "eb1443f4bd5bb1b262855305624937994c73ecd4e9e1002d5d52ee1a10e5415d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T03:44:28.637Z"
+      "persisted_at": "2026-11-29T04:25:58.776Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -376375,13 +376375,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C764-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6OHL-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f442b5fbd229c1279845b7485005ce901d8a3e67c11b2c3165cd5271b5d9049a",
+      "content_hash": "99d0c1b6952c128b929ff7eb5f86fd37d2f27a1395b71d37627c6080f038fa17",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T04:02:18.316Z"
+      "persisted_at": "2026-11-29T04:26:00.441Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",

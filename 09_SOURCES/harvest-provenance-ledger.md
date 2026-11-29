@@ -14278,3 +14278,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-11-29T04:02:06.391Z |
 | `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-11-29T04:10:48.042Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `8cce3eb1` | Multi-dimensional audit evidence | 2026-11-29T04:10:59.615Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-air` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-11-29T04:25:45.914Z |

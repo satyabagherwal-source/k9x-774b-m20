@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T04:10:59.624Z",
+  "last_updated": "2026-11-29T04:25:45.925Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17585,15 +17585,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
-      "content_hash": "4e85dbb2268cc56bde80870d7888419af60ed393f04bf5ae4a998ea936c6a84e",
-      "verified_at": "2026-11-29T04:02:06.402Z",
+      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-air",
+      "content_hash": "d41984a58e2dbdead8531d0ea7358e8f4f15a340e61b43f983d0efcf3b56c3e8",
+      "verified_at": "2026-11-29T04:25:45.924Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T04:02:06.402Z"
+      "last_updated": "2026-11-29T04:25:45.924Z"
     },
     "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated": {
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
