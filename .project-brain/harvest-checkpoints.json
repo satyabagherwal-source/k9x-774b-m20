@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T14:37:25.632Z",
+  "last_updated": "2026-11-29T14:52:11.946Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "0daaaa0c4cd694058d293e532e02e5f47a2160b26586bdaa73297e2ad26fd67c",
-      "verified_at": "2026-11-29T13:20:11.883Z",
+      "content_hash": "79de2c5b1b5aec6a3b517749357908b25e112122ee2729b7a84fd08b287c9957",
+      "verified_at": "2026-11-29T14:52:11.945Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T13:20:11.883Z"
+      "last_updated": "2026-11-29T14:52:11.945Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -9276,14 +9276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-agent-device",
-      "content_hash": "8e4886c885a0138baf923cc9bf5ea29ab0b02686a3f02447d42fad2a93b775a9",
-      "verified_at": "2026-11-27T04:18:23.873Z",
+      "content_hash": "0f23c7ec989874b952cde0d3cdd51456e3523372a39d3e0a24c305c60eddd5a3",
+      "verified_at": "2026-11-29T14:52:03.730Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T04:18:23.873Z"
+      "last_updated": "2026-11-29T14:52:03.730Z"
     },
     "open-policy-agent/opa": {
       "repository": "open-policy-agent/opa",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "062c639bcf4f29f1b3a6bb9ffa7e0652da2992dfd3963415fb892e5c6d5ce125",
-      "verified_at": "2026-11-26T06:43:59.207Z",
+      "content_hash": "7b347e59a4b9c11ef80b92fd5035f531a8b0ab58a9f783a09184006df7c2b8b3",
+      "verified_at": "2026-11-29T14:51:56.548Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T06:43:59.207Z"
+      "last_updated": "2026-11-29T14:51:56.548Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",
@@ -18561,14 +18561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-mirage",
-      "content_hash": "6371256beaa2d308fcd117f414af925c6902c92f88c3185a2b4645a1a36f2056",
-      "verified_at": "2026-11-26T03:21:24.407Z",
+      "content_hash": "d4a84e28c73b2da50eade4f9d7e169c926080b5caa17554bf7c30d50adb6a36a",
+      "verified_at": "2026-11-29T14:51:55.141Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T03:21:24.407Z"
+      "last_updated": "2026-11-29T14:51:55.141Z"
     },
     "ConwayResearch/Underdog-Woof": {
       "repository": "ConwayResearch/Underdog-Woof",

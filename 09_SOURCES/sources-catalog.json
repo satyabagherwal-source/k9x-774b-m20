@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "f8ca5192",
+    "sourceVersion": "93ab5332",
     "license": "NOASSERTION",
-    "contentHash": "0daaaa0c4cd694058d293e532e02e5f47a2160b26586bdaa73297e2ad26fd67c",
-    "lastHarvestedAt": "2026-11-29T13:20:11.876Z",
+    "contentHash": "79de2c5b1b5aec6a3b517749357908b25e112122ee2729b7a84fd08b287c9957",
+    "lastHarvestedAt": "2026-11-29T14:52:11.938Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -6103,10 +6103,10 @@
     "repository": "callstack/agent-device",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/agent-device",
-    "sourceVersion": "3e0814c5",
+    "sourceVersion": "47e3fbe2",
     "license": "MIT",
-    "contentHash": "8e4886c885a0138baf923cc9bf5ea29ab0b02686a3f02447d42fad2a93b775a9",
-    "lastHarvestedAt": "2026-11-27T04:18:23.859Z",
+    "contentHash": "0f23c7ec989874b952cde0d3cdd51456e3523372a39d3e0a24c305c60eddd5a3",
+    "lastHarvestedAt": "2026-11-29T14:52:03.723Z",
     "learningId": "learn-github-callstack-agent-device"
   },
   "open-policy-agent-opa": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "690f59f2",
+    "sourceVersion": "1820091e",
     "license": "MIT",
-    "contentHash": "062c639bcf4f29f1b3a6bb9ffa7e0652da2992dfd3963415fb892e5c6d5ce125",
-    "lastHarvestedAt": "2026-11-26T06:43:59.190Z",
+    "contentHash": "7b347e59a4b9c11ef80b92fd5035f531a8b0ab58a9f783a09184006df7c2b8b3",
+    "lastHarvestedAt": "2026-11-29T14:51:56.540Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
@@ -12335,8 +12335,8 @@
     "sourceUrl": "https://huggingface.co/Cactus-Compute/mirage",
     "sourceVersion": "hf-cactus-compute-mirage",
     "license": "Open-Source",
-    "contentHash": "6371256beaa2d308fcd117f414af925c6902c92f88c3185a2b4645a1a36f2056",
-    "lastHarvestedAt": "2026-11-26T03:21:24.389Z",
+    "contentHash": "d4a84e28c73b2da50eade4f9d7e169c926080b5caa17554bf7c30d50adb6a36a",
+    "lastHarvestedAt": "2026-11-29T14:51:55.133Z",
     "learningId": "learn-huggingface-cactus-compute-mirage"
   },
   "hf-conwayresearch-underdog-woof": {

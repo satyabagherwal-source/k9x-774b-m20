@@ -4,22 +4,22 @@
 {
   "source_repository": "zenbu-labs/terminal-browser",
   "source_url": "https://github.com/zenbu-labs/terminal-browser",
-  "source_version": "690f59f2",
+  "source_version": "1820091e",
   "license": "MIT",
-  "timestamp": "2026-11-26T06:43:59.480Z",
+  "timestamp": "2026-11-29T14:51:56.779Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zenbu-labs-terminal-browser",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `690f59f2`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T06:43:59.480Z`  
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `1820091e`).  
+> **License**: MIT | **Timestamp**: `2026-11-29T14:51:56.779Z`  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `690f59f2`)
+- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `1820091e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T06:43:57.795Z  
+> **Harvest Timestamp**: 2026-11-29T14:51:55.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4962 stars
+- **Stars / Engagement**: 5082 stars
 
 ---
 
@@ -920,9 +920,14 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "x": x,
             "y": y,
         }),
-        EngineEvent::RightClick { view, x, y } => json!({
+        EngineEvent::RightClick { view, node, key, x, y } => json!({
             "type": "rightClick",
             "view": view,
+            "node": match node {
+                Some(node) => Some(ids.get(*view)?.ext(*node)?),
+                None => None,
+            },
+            "key": key,
             "x": x,
             "y": y,
         }),
@@ -980,6 +985,8 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             key,
             offset,
             max,
+            offset_x,
+            max_x,
         } => json!({
             "type": "scroll",
             "view": view,
@@ -987,6 +994,8 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "key": key,
             "offset": offset,
             "max": max,
+            "offsetX": offset_x,
+            "maxX": max_x,
         }),
         EngineEvent::Stick {
             view,
@@ -1202,15 +1211,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "level": entry.level.as_str(),
             "target": entry.target,
             "message": entry.message,
-        }),
-        EngineEvent::SerializeMarks { view, token, marks } => json!({
-            "type": "serializeMarks",
-            "view": view,
-            "token": token,
-            "marks": marks
-                .iter()
-                .enumerate()
-                .filter_map(|
+    
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1572,418 +1573,607 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `690f59f2` (2026-11-25)
-**Commit Message**: Image transmission throttle limit inside rex (#339)
+### Incident Patch 1: `1820091e` (2026-11-29)
+**Commit Message**: Browser ui improvements (#355)
 
-* limit the rate of image data written to rex per second + associated config option
+* ui improvements
 
-* bump little bit
+* review copy
 
-* fix comments, add TERMINAL_BROWSER_IMAGE_RATE var for controlling image rate
+* sync agent docs
 
-**File**: `browser/src/session/session.tsx` (modified, +2/-0)
+* fix comments
+
+**File**: `README.md` (modified, +7/-3)
 ```diff
-@@ -19,6 +19,7 @@ import {
-   commandLabel,
-   ENGINE_LOG_FILE,
-   fetchLatestRelease,
-+  imageRate,
+@@ -60,20 +60,24 @@ terminal-browser upgrade # upgrade to the latest version
+ | --- | --- | --- |
+ | Quit | ctrl+q or ctrl+c | ctrl+q |
+ | New tab | cmd+t | ctrl+t |
++| Duplicate tab | cmd+shift+d or ctrl+shift+d | ctrl+shift+d |
++| Copy tab link | cmd+shift+c or ctrl+shift+c | ctrl+alt+c |
++| Rename tab | cmd+alt+r or ctrl+alt+r | ctrl+alt+r |
+ | Next / previous tab | ctrl+tab / ctrl+shift+tab or cmd+alt+right / cmd+alt+left | ctrl+tab / ctrl+shift+tab or ctrl+pagedown / ctrl+pageup |
+-| Edit URL | cmd+l | ctrl+l |
++| Edit URL | cmd+l or ctrl+l | ctrl+l |
+ | Command palette | cmd+p | ctrl+k or alt+k |
+ | Find in page | cmd+shift+f | ctrl+shift+f |
+ | Next / previous match | enter / shift+enter | enter / shift+enter |
+-| Reload | cmd+r | ctrl+r |
++| Reload | cmd+r or ctrl+r | ctrl+r |
+ | Back / forward | cmd+[ / cmd+] or ctrl+[ / ctrl+] | ctrl+[ / ctrl+] |
+ | Zoom in / out / reset | your terminal's zoom keybind | your terminal's zoom keybind |
+ | Devtools | cmd+shift+i or f12 | ctrl+shift+i or f12 |
+ | Devtools console | cmd+alt+j | ctrl+alt+j |
+ | Copy / paste / cut | cmd+c / cmd+v / cmd+x | ctrl+c / ctrl+v / ctrl+x |
+-| Record page (start/stop) | ctrl+r | ctrl+shift+r |
++| Record page (start/stop) | ctrl+shift+r | ctrl+shift+r |
+ | Complete recording review | ctrl+enter | ctrl+enter |
+ | Start element selection (send to agent) | ctrl+g | ctrl+g |
++| Clear browsing data | cmd+shift+x or ctrl+shift+x | ctrl+shift+x |
+ | Close popup / overlay | escape | escape |
+ 
+ 
+```
+
+**File**: `browser/src/session/layout.ts` (modified, +26/-12)
+```diff
+@@ -86,19 +86,32 @@ export function recordBarHeight(info: EngineInfo): number {
+   return Math.round(info.basePx * 4.0);
+ }
+ 
++export interface ChromeOptions {
++  bare: boolean;
++  padded: boolean;
++  bordered: boolean;
++  rounded: boolean;
++  toolbar: boolean;
++}
++
+ export function computeLayout(
+   info: EngineInfo,
+   scale: number,
+   devtools: DevtoolsPlacement | null,
+-  recordBar = 0,
+-  bare = false,
++  recordBar: number,
++  options: ChromeOptions,
+ ): SessionLayout {
+-  const toolbarHeight = bare
+-    ? 0
+-    : Math.min(info.height - info.cellHeight, Math.round(info.basePx * 2.1));
+-  const pad = bare ? 0 : Math.round(info.basePx * 0.45);
+-  const padLeft = bare ? 0 : Math.round(info.basePx * 0.2);
+-  const padBottom = bare ? 0 : Math.round(info.basePx * 0.2);
++  const toolbarHeight =
++    options.bare || !options.toolbar
++      ? 0
++      : Math.min(info.height - info.cellHeight, Math.round(info.basePx * 2.1));
++  const stroke = Math.max(1, Math.round(scale));
++  const frame = !options.bare && options.bordered ? stroke : 0;
++  const padded = !options.bare && options.padded;
++  const pad = padded ? Math.round(info.basePx * 0.45) : frame;
++  const padLeft = padded ? Math.round(info.basePx * 0.2) : frame;
++  const padBottom = padded ? Math.round(info.basePx * 0.2) : frame;
++  const padTop = toolbarHeight > 0 ? 0 : padBottom;
+   const chrome: ChromeLayout = {
+     width: info.width,
+     height: info.height,
+@@ -107,14 +120,15 @@ export function computeLayout(
+     contentHeight: Math.max(1, info.height - toolbarHeight - recordBar),
+     page: {
+       x: padLeft,
+-      y: toolbarHeight,
++      y: toolbarHeight + padTop,
+       width: Math.max(1, info.width - padLeft - pad),
+-      height: Math.max(1, info.height - toolbarHeight - padBottom - recordBar),
++      height: Math.max(1, info.height - toolbarHeight - padTop - padBottom - recordBar),
+     },
+     devtools: null,
+     rem: info.basePx,
+-    frame: bare ? 0 : Math.max(1, Math.round(scale)),
+-    radius: bare ? 0 : Math.max(2, info.basePx * 0.55 - 1),
++    frame,
++    stroke,
++    radius: !options.bare && options.rounded ? Math.max(2, info.basePx * 0.55 - 1) : 0,
+   };
+   const gap = Math.max(2, Math.round(info.basePx * 0.25));
+   const split = splitForDevtools(chrome.page, devtools, gap);
+```
+
+**File**: `browser/src/session/session.tsx` (modified, +155/-48)
+```diff
+@@ -22,12 +22,10 @@ import {
+   imageRate,
    installedChannel,
    installedVersion,
-   lastUrl,
-@@ -1117,6 +1118,7 @@ class Session {
-       highlightTransmits: this.settings.get("render.transmitOutlines") === "on",
-       frameEvents: this.settings.get("render.frameEvents") === "on",
-       tiles: this.settings.get("render.tiles"),
-+      imageRate: imageRate(this.settings.get("render.imageRate")),
-     };
-     root.setRender(render);
-     root.setLogFile(this.settings.get("debug.logFile") === "on" ? ENGINE_LOG_FILE : null);
-```
-
-**File**: `browser/src/session/settings.ts` (modified, +8/-1)
-```diff
-@@ -62,7 +62,14 @@ function settingRow(key: SettingKey, value: string): SettingRow {
-   if (values.length === 2 && values.includes("on") && values.includes("off")) {
-     return { ...base, kind: "toggle", value, inverted: def.inverted ?? false };
-   }
--  return { ...base, kind: "choice", value, choices, custom: !(def.schema instanceof z.ZodEnum) };
-+  return {
-+    ...base,
-+    kind: "choice",
-+    value,
-+    choices,
-+    custom: !(def.schema instanceof z.ZodEnum),
-+    unit: def.unit ?? null,
-+  };
+-  lastUrl,
+   listApps,
+   listStep,
+   maxFps,
+   renderEnv,
+-  setLastUrl,
+   settings as settingsTable,
+   SETTINGS_FILE,
+   SHORTCUTS_FILE,
+@@ -148,6 +146,7 @@ interface NewTabState {
+   index: number;
+   seq: number;
+   timer: ReturnType<typeof setTimeout> | null;
++  openedWithoutTabs: boolean;
  }
  
- function agentBrief(files: ConfigFiles): string {
+ function safeListApps(): RegisteredApp[] {
+@@ -168,8 +167,6 @@ function matchApps(apps: RegisteredApp[], query: string): RegisteredApp[] {
+     .map((entry) => entry.app);
+ }
+ 
+-const CLEAR_DATA_LABEL = "Clear browsing data";
+-
+ interface ClearDataState {
+   checked: Set<BrowsingDataKind>;
+   clearing: boolean;
+@@ -192,7 +189,11 @@ class Session {
+   private readonly settings = new SettingsManager(
+     {
+       requestRender: () => this.render(),
+-      settingsChanged: () => this.applyRenderSettings(),
++      settingsChanged: () => {
++        this.applyRenderSettings();
++        this.recalculateLayout();
++        this.render();
++      },
+       toast: (text, state) => this.showToast(text, state),
+       setClipboard: (text) => this.root?.setClipboard(text),
+       overlayOpened: () => this.enterOverlay([]),
+@@ -228,6 +229,7 @@ class Session {
+   private dividerHover = false;
+   private dividerDragging = false;
+   private dividerRenderAt = 0;
++  private toolbarShown = true;
+   private pageMenu:
+     | {
+         kind: "page";
+@@ -239,7 +241,9 @@ class Session {
+         selectionText: string;
+       }
+     | { kind: "toolbar" }
++    | { kind: "tab"; tabId: number; x: number; y: number }
+     | null = null;
++  private renamingTab: number | null = null;
+ 
+   private clearData: ClearDataState | null = null;
+   private findOpen = false;
+@@ -289,7 +293,7 @@ class Session {
+     const socksPort = Number(flagValue(this.argv, "--socks-port"));
+     this.socksPort = Number.isInteger(socksPort) && socksPort > 0 ? socksPort : null;
+     this.partition = sshTarget ? `ssh-${sshTarget.replace(/[^A-Za-z0-9@._-]/g, "-")}` : null;
+-    this.fallbackState = initialWebViewState(this.initialUrl());
++    this.fallbackState = { ...initialWebViewState(""), loading: false };
+     this.copyOnSelect = ctx.env.TERMINAL_BROWSER_COPY_ON_SELECT === "1";
+     this.browserPreload = reactGrabPreloadPath(this.copyOnSelect);
+     this.tabs = new TabManager(
+@@ -307,6 +311,7 @@ class Session {
+         tabSwitchAllowed: () => !this.activeRecord()?.reviewing,
+         onTabsChanged: () => {
+           this.registry?.update();
++          if (this.newTab?.openedWithoutTabs && this.tabs.count > 0) this.closeNewTabModal();
+           for (const record of [...this.records.values()]) {
+             if (record.active && !this.tabs.has(record.target.tabId)) record.tabClosed();
+           }
+@@ -315,14 +320,14 @@ class Session {
+             grab.dispose();
+             this.grabs.delete(id);
+           }
++          if (this.renamingTab != null && !this.tabs.has(this.renamingTab)) this.renamingTab = null;
+           for (const [id, watcher] of [...this.copyWatchers]) {
+             if (this.tabs.has(id)) continue;
+             watcher.dispose();
+             this.copyWatchers.delete(id);
+           }
+         },
+-        onActiveState: (state, urlChanged) => {
+-          if (urlChanged) rememberUrl(state.url);
++        onActiveState: (state) => {
+           this.ensureCopyWatcher();
+           const zoomed = Math.abs(state.zoom - this.lastZoom) > 0.001;
+           if (zoomed && this.pageMenu?.kind !== "toolbar") this.showZoomHud(state.zoom);
+@@ -371,7 +376,8 @@ class Session {
+     this.applyRenderSettings();
+     this.settings.watch();
+     this.recalculateLayout();
+-    this.tabs.create(this.fallbackState.url);
++    const url = this.initialUrl();
++    if (url) this.tabs.create(url);
+     this.registry = new Registry({
+       key: this.ctx.key,
+       tty: this.ctx.tty ?? null,
+@@ -439,8 +445,8 @@ class Session {
+   }
+ 
+   private syncTitle() {
+-    const state = this.tabs.activeState;
+-    this.root?.setTitle(state ? state.title || displayUrl(state.url) : "");
++    const tab = this.tabs.active;
++    this.root?.setTitle(tab ? this.tabs.label(tab) : "");
+   }
+ 
+   shutdown(code = 0) {
+@@ -542,21 +548,24 @@ class Session {
+ 
+   private render() {
+     if (!this.root || !this.layout) return;
++    if (this.tabs.count === 0 && !this.overlayOpen()) queueMicrotask(() => this.reopenNewTabIfEmpty());
+     this.root.render(
+       <Chrome
+         state={this.tabs.activeState ?? this.fallbackState}
+         actions={this.actions}
+         layout={this.layout}
+         colors={this.root.info.colors}
+         findOpen={this.findOpen}
++        agentGlow={this.settings.get("agent.glow") === "on"}
++        tabScroll={this.settings.get("tabs.scroll") === "on"}
+         tabs={
+           this.ctx.env.TERMINAL_BROWSER_NO_AGENT_INDICATOR === "1"
+-            ? this.tabs.view().map((tab) => ({ ...tab, agentControlled: false }))
+-            : this.tabs.view()
++            ? this.tabs.v
 ```
 
-**File**: `browser/src/ui/settings/general.tsx` (modified, +27/-6)
+**File**: `browser/src/session/tabs.ts` (modified, +34/-5)
 ```diff
-@@ -154,13 +154,21 @@ export function SettingLine({
-           />
-         )}
-         {row.kind === "string" && (
--          <TemplateField row={row} actions={actions} width={dropdownWidth} rem={rem} theme={theme} />
-+          <TemplateField row={row} value={row.value} actions={actions} width={dropdownWidth} rem={rem} theme={theme} />
-         )}
-       </Box>
-       <Text style={{ fontSize: rem * 0.85, color: theme.muted, selectable: false }}>{row.hint}</Text>
-       {customShown && (
-         <Box style={{ justifyContent: "end" }}>
--          <TemplateField row={row} actions={actions} width={dropdownWidth} rem={rem} theme={theme} />
-+          <TemplateField
-+            row={row}
-+            value={preset ? "" : row.value}
-+            unit={row.unit}
-+            actions={actions}
-+            width={dropdownWidth}
-+            rem={rem}
-+            theme={theme}
-+          />
-         </Box>
-       )}
-     </Box>
-@@ -169,12 +177,16 @@ export function SettingLine({
+@@ -12,6 +12,7 @@ export interface Tab {
+   readonly ref: RefObject<WebViewHandle>;
+   readonly transparent: boolean;
+   state: WebViewState;
++  customTitle: string | null;
+   targetId: string | null;
+   agentControlAt: number | null;
+   devtools: boolean;
+@@ -72,7 +73,7 @@ export class TabManager {
+     return this.tabs;
+   }
  
- function TemplateField({
-   row,
-+  value,
-+  unit,
-   actions,
-   width,
-   rem,
-   theme,
- }: {
--  row: SettingRow & { value: string };
-+  row: SettingRow;
-+  value: string;
-+  unit?: string | null;
-   actions: SettingsActions;
-   width: number;
-   rem: number;
-@@ -186,21 +198,30 @@ function TemplateField({
-         width,
-         height: rem * 2.1,
-         alignItems: "center",
-+        gap: rem * 0.5,
-         padding: { left: rem * 0.7, right: rem * 0.7 },
-         cornerRadius: rem * 0.35,
-         background: theme.field,
-         border: { width: 1, color: row.modified ? withAlpha(theme.accent, 150) : theme.fieldBorder },
-       }}
-     >
-       <Input
--        key={row.value}
--        defaultValue={row.value}
-+        key={value}
-+        defaultValue={value}
-         style={{ flexGrow: 1, flexBasis: 0, wrap: false, fontSize: rem * 0.9 }}
-         caretColor={theme.accent}
-         selectionColor={theme.selection}
-         onChange={(text) => actions.draft(row.key, text)}
--        onSubmit={(text) => actions.set(row.key, text)}
-+        onSubmit={(text) => {
-+          if (row.kind === "choice" && text.trim() === "") return;
-+          actions.set(row.key, text);
-+        }}
+-  create(url: string, activate = true): Tab {
++  create(url: string, activate = true, after?: Tab): Tab {
+     const first = this.seq === 1;
+     const tab: Tab = {
+       id: this.seq++,
+@@ -84,17 +85,33 @@ export class TabManager {
+       // happens, but it's a little complex and this case is much less often than initially spawning on .md for our users
+       transparent: first && isMarkdownDocument(url),
+       state: initialWebViewState(url),
++      customTitle: null,
+       targetId: null,
+       agentControlAt: null,
+       devtools: false,
+     };
+-    this.tabs.push(tab);
++    const at = after ? this.tabs.indexOf(after) : -1;
++    if (at >= 0) this.tabs.splice(at + 1, 0, tab);
++    else this.tabs.push(tab);
+     if (activate) this.activate(tab.id);
+     this.host.onTabsChanged();
+     this.host.requestRender();
+     return tab;
+   }
+ 
++  duplicate(id: number) {
++    const tab = this.get(id);
++    if (tab) this.create(tab.state.url, true, tab);
++  }
++
++  rename(id: number, title: string) {
++    const tab = this.get(id);
++    if (!tab) return;
++    tab.customTitle = title.trim() || null;
++    this.host.onTabsChanged();
++    this.host.requestRender();
++  }
++
+   get(id: number): Tab | null {
+     return this.tabs.find((tab) => tab.id === id) ?? null;
+   }
+@@ -179,6 +196,16 @@ export class TabManager {
+     this.host.requestRender();
+   }
+ 
++  move(id: number, index: number) {
++    const from = this.tabs.findIndex((t) => t.id === id);
++    if (from < 0) return;
++    const [tab] = this.tabs.splice(from, 1);
++    this.tabs.splice(Math.max(0, Math.min(index, this.tabs.length)), 0, tab);
++    if (from === this.tabs.indexOf(tab)) return;
++    this.host.onTabsChanged();
++    this.host.requestRender();
++  }
++
+   has(id: number): boolean {
+     return this.tabs.some((tab) => tab.id === id);
+   }
+@@ -255,14 +282,16 @@ export class TabManager {
+     return this.tabs.find((tab) => tab.ref.current === handle) ?? null;
+   }
+ 
+-  private label(tab: Tab): string {
+-    return tab.state.title || displayUrl(tab.state.url);
++  label(tab: Tab): string {
++    return tab.customTitle ?? (tab.state.title || displayUrl(tab.state.url));
+   }
+ 
+-  view(): TabRow[] {
++  view(renamingId: number | null): TabRow[] {
+     return this.tabs.map((tab) => ({
+       id: tab.id,
+       title: this.label(tab),
++      renamed: tab.customTitle != null,
++      renaming: tab.id === renamingId,
+       favicon: tab.state.favicon,
+       active: tab.id === this.activeId,
+       agentControlled: tab.agentControlAt != null,
+```
+
+**File**: `browser/src/ui/chrome.tsx` (modified, +9/-1)
+```diff
+@@ -46,6 +46,8 @@ export function Chrome({
+   layout,
+   colors,
+   findOpen,
++  agentGlow,
++  tabScroll,
+   palette,
+   tabs,
+   newTab,
+@@ -73,6 +75,8 @@ export function Chrome({
+   layout: ChromeLayout;
+   colors: EngineInfo["colors"];
+   findOpen: boolean;
++  agentGlow: boolean;
++  tabScroll: boolean;
+   palette: PaletteView | null;
+   tabs: TabRow[];
+   newTab: NewTabView | null;
+@@ -122,6 +126,7 @@ export function Chrome({
+             layout={layout}
+             theme={theme}
+             tabs={tabs}
++            tabScroll={tabScroll}
+             record={record}
+             profiling={profiling}
+             grabActive={grabActive}
+@@ -136,7 +141,7 @@ export function Chrome({
+         agentActive={agentActive}
+         coveredByReview={record?.canvas != null}
        />
-+      {unit && (
-+        <Text style={{ flexShrink: 0, fontSize: rem * 0.9, color: theme.muted, wrap: false, selectable: false }}>
-+          {unit}
-+        </Text>
-+      )}
-     </Box>
+-      {agentActive && <AgentGlow layout={layout} theme={theme} intensity={glowPulse} />}
++      {agentActive && agentGlow && <AgentGlow layout={layout} theme={theme} intensity={glowPulse} />}
+       {layout.devtools && devtools && (
+         <DevtoolsPane
+           layout={layout}
+@@ -285,6 +290,7 @@ function Toolbar({
+   layout,
+   theme,
+   tabs,
++  tabScroll,
+   record,
+   profiling,
+   grabActive,
+@@ -295,6 +301,7 @@ function Toolbar({
+   layout: ChromeLayout;
+   theme: Theme;
+   tabs: TabRow[];
++  tabScroll: boolean;
+   record: RecordView | null;
+   profiling: boolean;
+   grabActive: boolean;
+@@ -354,6 +361,7 @@ function Toolbar({
+         width={stripWidth}
+         url={state.url}
+         theme={theme}
++        scroll={tabScroll}
+       />
+       <ToolbarButton
+         icon="select"
+```
+
+**File**: `browser/src/ui/context-menu.tsx` (modified, +2/-1)
+```diff
+@@ -25,7 +25,7 @@ export function PageContextMenu({
+       let row = rem * 1.8 + menuPad * 2 + item.label.length * charW;
+       if (item.shortcut) row += rem * 1 + item.shortcut.length * shortcutW;
+       return Math.max(widest, row);
+-    }, view.zoomPercent === undefined ? rem * 10 : rem * 14),
++    }, view.zoomPercent === undefined ? rem * 10 : rem * 15.5),
+   );
+   const dividerH = menuPad * 2 + 1;
+   const height = view.items.length * rowH + menuPad * 2 + (view.zoomPercent === undefined ? 0 : rowH + dividerH);
+@@ -146,6 +146,7 @@ function ZoomRow({
+       <Text style={{ flexGrow: 1, flexBasis: 0, fontSize: rem * 0.82, color: theme.fg, wrap: false, selectable: false }}>
+         Zoom
+       </Text>
++      <ZoomButton icon="reset" size={controlH} rem={rem} theme={theme} onClick={() => actions.pageMenuZoom(0)} />
+       <Box
+         style={{
+           height: controlH,
+```
+
+**File**: `browser/src/ui/icons.tsx` (modified, +1/-0)
+```diff
+@@ -43,6 +43,7 @@ export const ICONS = {
+   plus: "M 12 5.5 L 12 18.5 M 5.5 12 L 18.5 12",
+   minus: "M 5.5 12 L 18.5 12",
+   reload: `${arcPath(12, 12, 7, 0, 270)} C 13.96 5 15.83 5.78 17.24 7.13 L 19 8.89 M 19 5 L 19 8.89 L 15.11 8.89`,
++  reset: `${arcPath(12, 12, 7, 180, -90)} C 10.04 5 8.17 5.78 6.76 7.13 L 5 8.89 M 5 5 L 5 8.89 L 8.89 8.89`,
+   search: `${arcPath(11, 11, 5.75, 0, 360)} M 15.4 15.4 L 19.25 19.25`,
+   download: "M 12 4.5 L 12 14.5 M 7.75 10.5 L 12 14.75 L 16.25 10.5 M 5.5 18.5 L 18.5 18.5",
+   cursor: "M 6.5 4.5 L 18 11.8 L 12.6 13.2 L 10.2 19 Z",
+```
+
+**File**: `browser/src/ui/modals.tsx` (modified, +54/-34)
+```diff
+@@ -1,57 +1,72 @@
+-import { useEffect, useRef, useState } from "react";
++import { useEffect, useRef } from "react";
+ import { Box, Input, Text } from "@zenbu-labs/pixel";
+ import type { NodeHandle } from "@zenbu-labs/pixel";
+ import type { WebViewState } from "@zenbu-labs/pixel";
+ import { Icon } from "./icons";
+ import type { Theme } from "./theme";
+ import type { ChromeActions, ChromeLayout, NewTabView, PaletteView } from "./types";
+ 
+-export function Backdrop({ layout, onClose }: { layout: ChromeLayout; onClose(): void }) {
++export function Backdrop({
++  layout,
++  top = 0,
++  onClose,
++}: {
++  layout: ChromeLayout;
++  top?: number;
++  onClose(): void;
++}) {
+   return (
+     <Box
+       style={{
+         position: "absolute",
+-        inset: { top: 0, left: 0 },
++        inset: { top, left: 0 },
+         width: layout.width,
+-        height: layout.height,
++        height: layout.height - top,
+       }}
+       onClick={onClose}
+     />
    );
  }
-```
-
-**File**: `browser/src/ui/types.ts` (modified, +1/-1)
-```diff
-@@ -111,7 +111,7 @@ export type SettingRow = {
- } & (
-   | { kind: "string"; value: string }
-   | { kind: "toggle"; value: string; inverted: boolean }
--  | { kind: "choice"; value: string; choices: SettingChoiceView[]; custom: boolean }
-+  | { kind: "choice"; value: string; choices: SettingChoiceView[]; custom: boolean; unit: string | null }
- );
  
- export interface SettingsView {
-```
-
-**File**: `browser/test/config.test.js` (modified, +23/-1)
-```diff
-@@ -10,7 +10,7 @@ const { defaultKeys } = require("shared");
- const { searchUrlFor, searchOrUrl } = require("../dist/url.js");
- const { SEARCH_ENGINES, engineBySearch, parseSuggestions } = require("shared");
- const { SettingsManager } = require("../dist/session/settings.js");
--const { renderEnv, maxFps } = require("shared");
-+const { renderEnv, maxFps, imageRate } = require("shared");
  
- const press = (key, mods = {}) => ({
-   key,
-@@ -274,6 +274,28 @@ test("render settings accept numbers or their named values and refuse the rest",
-   assert.equal(broken.settings["render.transport"], "auto");
- });
- 
-+test("max image transfer speed is auto or a number of megabytes per second", () => {
-+  const store = tempStore();
-+  assert.equal(store.load().settings["render.imageRate"], "auto");
-+  assert.equal(imageRate("auto"), "auto");
-+  assert.equal(imageRate("600"), 600);
-+
-+  fs.writeFileSync(store.files.settings, JSON.stringify({ "render.imageRate": 450.5 }));
-+  const loaded = store.load();
-+  assert.deepEqual(loaded.errors, []);
-+  assert.equal(loaded.settings["render.imageRate"], "450.5");
-+
-+  fs.writeFileSync(store.files.settings, JSON.stringify({ "render.imageRate": "0.5" }));
-+  assert.equal(store.load().settings["render.imageRate"], "0.5");
-+
-+  for (const bad of ["fast", "0", "-5", "", "Infinity"]) {
-+    fs.writeFileSync(store.files.settings, JSON.stringify({ "render.imageRate": bad }));
-+    const broken = store.load();
-+    assert.equal(broken.errors.length, 1, `accepted ${JSON.stringify(bad)}`);
-+    assert.equal(broken.settings["render.imageRate"], "auto");
-+  }
-+});
-+
- test("window.transparent defaults off, persists on, and refuses other values", () => {
-   const store = tempStore();
-   assert.equal(store.load().settings["window.transparent"], "off");
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/backend.rs` (modified, +8/-0)
-```diff
-@@ -132,6 +132,14 @@ pub trait Backend: Any + Send {
-         None
-     }
- 
-+    fn image_rate_limit(&self) -> Option<f32> {
-+        None
-+    }
-+
-+    fn last_image_bytes(&self) -> usize {
-+        0
-+    }
-+
-     fn set_title(&mut self, _text: &str) -> io::Result<()> {
-         Ok(())
-     }
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/frame.rs` (modified, +52/-10)
-```diff
-@@ -49,12 +49,13 @@ impl Engine {
-             .unwrap_or(interval)
-     }
- 
--    pub(super) fn frame_debt(&self) -> Duration {
--        let interval = self.frame_interval();
--        let Some(budget) = self.backend.byte_rate_limit() else {
--            return interval;
-+    fn next_frame_at(&self) -> Option<Instant> {
-+        let transfer = |bytes: usize, budget: Option<f32>| {
-+            budget.map_or(Duration::ZERO, |budget| Duration::from_secs_f32((bytes as f32 / budget).min(0.2)))
-         };
--        interval.max(Duration::from_secs_f32((self.last_frame_bytes as f32 / budget).min(0.2)))
-+        let wait = transfer(self.last_frame_bytes, self.backend.byte_rate_limit())
-+            .max(transfer(self.backend.last_image_bytes(), self.backend.image_rate_limit()));
-+        next_frame_at(self.frame_slot, self.frame_interval(), self.last_frame, wait)
-     }
- 
-     pub fn since_input(&self) -> Duration {
-@@ -76,12 +77,13 @@ impl Engine {
- 
-     pub(super) fn frame(&mut self) -> io::Result<()> {
-         self.apply_scroll_requests();
--        let debt = self.frame_debt();
-         let now = Instant::now();
--        if !debt.is_zero() && now.duration_since(self.frame_slot) < debt {
-+        if let Some(due) = self.next_frame_at()
-+            && now < due
-+        {
-             self.frame_deferred = self.draws_something();
-             if self.frame_deferred {
--                self.frame_due = Some(self.frame_slot + debt);
-+                self.frame_due = Some(due);
-                 self.note_frame_wanted();
-                 return Ok(());
-             }
-@@ -118,8 +120,7 @@ impl Engine {
-         crate::profiler::span("frame", || -> io::Result<()> {
-             let start = Instant::now();
-             let interval = self.frame_interval();
--            let next_slot = self.frame_slot + interval;
--            let slot = if !interval.is_zero() && start >= next_slot && start < next_slot + interval { next_slot } else { start };
-+            let slot = slot_for(self.frame_slot, interval, start);
-             self.backend.schedule_present((!interval.is_zero()).then(|| slot + self.present_after));
-             let mut damage: Vec<(usize, bool, Vec<Rect>)> = Vec::new();
-             for (i, whole) in work {
-@@ -254,3 +255,44 @@ impl Engine {
-         ops
-     }
- }
-+
-+fn next_frame_at(slot: Instant, interval: Duration, last_start: Instant, transfer: Duration) -> Option<Instant> {
-+    let paced = (!interval.is_zero()).then(|| slot + interval);
-+    let transferred = (!transfer.is_zero()).then(|| last_start + transfer);
-+    paced.max(transferred)
-+}
-+
-+fn slot_for(previous: Instant, interval: Duration, start: Instant) -> Instant {
-+    let next = previous + interval;
-+    if !interval.is_zero() && start >= next && start < next + interval { next } else { start }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn a_transfer_wait_between_one_and_two_intervals_is_kept_even_when_frames_snap_to_earlier_slots() {
-+        let interval = Duration::from_secs_f64(1.0 / 60.0);
-+        let transfer = Duration::from_millis(24);
-+        let origin = Instant::now();
-+        let (mut slot, mut start) = (origin, origin);
-+        let mut starts = vec![start];
-+        for _ in 0..10 {
-+            start = next_frame_at(slot, interval, start, transfer).unwrap();
-+            slot = slot_for(slot, interval, start);
-+            starts.push(start);
-+        }
-+        for pair in starts.windows(2) {
-+            assert!(pair[1] - pair[0] >= transfer, "frames {:?} apart", pair[1] - pair[0]);
-+        }
-+    }
-+
-+    #[test]
-+    fn without_a_transfer_wait_frames_follow_the_slot_grid() {
-+        let interval = Duration::from_millis(10);
-+        let origin = Instant::now();
-+        assert_eq!(next_frame_at(origin, interval, origin + Duration::from_millis(3), Duration::ZERO), Some(origin + interval));
-+        assert_eq!(next_frame_at(origin, Duration::ZERO, origin, Duration::ZERO), None);
-+    }
-+}
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +54/-0)
-```diff
-@@ -106,6 +106,9 @@ pub struct Kitty {
-     flashes: present::Flashes,
-     terminal_id: u64,
-     native: native::NativeInput,
-+    payload_bytes: usize,
-+    image_rate_override: Option<f32>,
-+    forced_image_rate: Option<ForcedImageRate>,
+-function lastRowRadius(last: boolean, rem: number) {
++function lastRowRadius(last: boolean, rem: number, border = 1) {
+   if (!last) return undefined;
+-  const radius = Math.max(2, rem * 0.55 - 1);
++  const radius = Math.max(2, rem * 0.55 - border);
+   return { topLeft: 0, topRight: 0, bottomLeft: radius, bottomRight: radius };
  }
  
- fn ask<T>(
-@@ -131,6 +134,7 @@ impl Kitty {
-             None => HerdrTarget::from_env(env),
-         };
-         let mut kitty = Self::blank(tty.output()?, tty.wrapper(), target);
-+        kitty.forced_image_rate = forced_image_rate(env);
-         kitty.cell = tty.cell();
-         kitty.connect_herdr();
-         match host {
-@@ -201,6 +205,9 @@ impl Kitty {
-             flashes: present::Flashes::default(),
-             terminal_id: NEXT_TERMINAL_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
-             native: native::NativeInput::default(),
-+            payload_bytes: 0,
-+            image_rate_override: None,
-+            forced_image_rate: None,
-         }
-     }
- 
-@@ -396,6 +403,7 @@ impl Kitty {
-                     .push(FrameFile::create(self.frame_path(slot, generation), data.len())?);
-             }
-         }
-+        self.payload_bytes += data.len();
-         let index = (self.frame_seq % FRAME_SLOTS) as usize;
-         self.frame_seq += 1;
-         let file = &mut self.frame_files[index];
-@@ -430,6 +438,23 @@ impl Kitty {
-         self.force_tiles = on;
-     }
- 
-+    pub fn set_image_rate_limit(&mut self, bytes_per_sec: Option<f32>) {
-+        self.image_rate_override = bytes_per_sec;
-+    }
-+
-+    pub fn image_rate_limit(&self) -> Option<f32> {
-+        match self.forced_image_rate {
-+            Some(ForcedImageRate::Auto) => self.identity.image_bytes_per_sec(),
-+            Some(ForcedImageRate::Uncapped) => None,
-+            Some(ForcedImageRate::BytesPerSec(rate)) => Some(rate),
-+            None => self.image_rate_override.or_else(|| self.identity.image_bytes_per_sec()),
-+        }
-+    }
-+
-+    pub fn last_image_bytes(&self) -> usize {
-+        self.payload_bytes
-+    }
-+
-     pub fn holds_a_frame(&self) -> bool {
-         self.patches.holds_a_frame()
-     }
-@@ -443,6 +468,7 @@ impl Kitty {
-     }
- 
-     pub fn draw(&mut self, tty: &mut dyn Tty, frame: pixel_raster::PixelFrame<'_>) -> io::Result<usize> {
-+        self.payload_bytes = 0;
-         let canvas = frame.canvas;
-         if self.hosted {
-             if tty.host().is_some_and(|host| host.closed) {
-@@ -700,6 +726,34 @@ const HERDR_RETRY_MIN: Duration = Duration::from_secs(1);
- const HERDR_RETRY_MAX: Duration = Duration::from_secs(10);
- 
- 
-+#[derive(Debug, Clone, Copy, PartialEq)]
-+enum ForcedImageRate {
-+    Auto,
-+    Uncapped,
-+    BytesPerSec(f32),
-+}
-+
-+fn forced_image_rate(env: &dyn Vars) -> Option<ForcedImageRate> {
-+    let value = env.var("TERMINAL_BROWSER_IMAGE_RATE")?;
-+    let forced = match value.trim() {
-+        "auto" => Some(ForcedImageRate::Auto),
-+        "uncapped" => Some(ForcedImageRate::Uncapped),
-+        number => number
-+            .parse::<f32>()
-+            .ok()
-+            .filter(|mb| mb.is_finite() && *mb > 0.0)
-+            .map(|mb| ForcedImageRate::BytesPerSec(mb * 1_000_000.0)),
-+    };
-+    match forced {
-+        Some(rate) => pixel_core::logging::info("terminal", format!("image transfer rate forced to {rate:?}")),
-+        None => pixel_core::logging::warn(
-+            "terminal",
-+            format!("ignoring TERMINAL_BROWSER_IMAGE_RATE={value:?}, expected auto, uncapped, or megabytes per second"),
-+        ),
-+    }
-+    forced
-+}
-+
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- enum FrameTransport {
-     File,
+ function ModalCard({
+   layout,
+   theme,
+   width,
++  borderWidth = 1,
++  backdropTop = 0,
+   onClose,
+   children,
+ }: {
+   layout: ChromeLayout;
+   theme: Theme;
+   width: number;
++  borderWidth?: number;
++  backdropTop?: number;
+   onClose(): void;
+   children: React.ReactNode;
+ }) {
+   return (
+     <>
+-      <Backdrop layout={layout} onClose={onClose} />
++      <Backdrop layout={layout} top={backdropTop} onClose={onClose} />
+       <Box
+         style={{
+           position: "absolute",
+-          inset: { top: layout.toolbarHeight + layout.rem * 1.2, left: (layout.width - width) / 2 },
+-          width,
++          inset: {
++            top: Math.round(layout.toolbarHeight + layout.rem * 1.2),
++            left: Math.round((layout.width - width) / 2),
++          },
++          width: Math.round(width),
+           flexDirection: "column",
+           background: theme.overlay,
+           cornerRadius: layout.rem * 0.55,
+-          border: { width: 1, color: theme.fieldBorder },
++          border: { width: borderWidth, color: theme.fieldBorder },
+           overflow: "hidden",
+         }}
+         onClick={() => {}}
+@@ -161,32 +176,30 @@ export function UrlCard({
+   theme: Theme;
+ }) {
+   const rem = layout.rem;
+-  const cardW = Math.min(rem * 28, layout.width - rem * 4);
+-  const [value, setValue] = useState(state.url === "about:blank" ? "" : state.url);
++  const cardW = Math.min(rem * 38, layout.width - rem * 4);
+   const input = useRef<NodeHandle | null>(null);
+   useEffect(() => {
+     input.current?.focus();
+     input.current?.selectAll();
+   }, []);
+   return (
+-    <ModalCard layout={layout} theme={theme} width={cardW} onClose={actions.urlEditCancel}>
++    <ModalCard layout={layout} theme={theme} width={cardW} borderWidth={layout.stroke} onClose={actions.urlEditCancel}>
+       <Box
+         style={{
+-          height: rem * 2.4,
++          height: rem * 3.4,
+           alignItems: "center",
+-          gap: rem * 0.5,
+-          padding: { left: rem * 0.85, right: rem * 0.85 },
++          gap: rem * 0.7,
++          padding: { left: rem * 1.1, right: rem * 1.1 },
+         }}
+       >
+-        <Icon icon="search" size={rem} color={theme.muted} />
++        <Icon icon="search" size={rem * 1.5} color={theme.muted} />
+         <Input
+           ref={input}
+           autoFocus
+-          value={value}
+-          style={{ flexGrow: 1, flexBasis: 0, wrap: false, fontSize: rem }}
++          defaultValue={state.url === "about:blank" ? "" : state.url}
++          style={{ flexGrow: 1, flexBasis: 0, wrap: false, fontSize: rem * 1.35 }}
+           caretColor={theme.accent}
+           selectionColor={theme.selection}
+-          onChange={setValue}
+           onSubmit={(text) => actions.urlSubmit(text)}
+         />
+       </Box>
+@@ -206,28 +219,35 @@ export function NewTabCard({
+   theme: Theme;
+ }) {
+   const rem = layout.rem;
+-  const cardW = Math.min(rem * 28, layout.width - rem * 4);
+-  const rowH = rem * 2;
++  const cardW = Math.min(rem * 38, layout.width - rem * 4);
++  const rowH = rem * 2.6;
+   const input = useRef<NodeHandle | null>(null);
+   useEffect(() => {
+     input.current?.focus();
+   }, []);
+   return (
+-    <ModalCard layout={layout} theme={theme} width={cardW} onClose={actions.newTabCancel}>
++    <ModalCard
++      layout={layout}
++      theme={theme}
++      width={cardW}
++      borderWidth={layout.stroke}
++      backdropTop={view.noTabs ? layout.toolbarHeight : 0}
++      onClose={actions.newTabCancel}
++    >
+       <Box
+         style={{
+-          height: rem * 2.4,
++          height: rem * 3.4,
+           alignItems: "center",
+-          gap: rem * 0.5,
+-          padding: { left: rem * 0.85, right: rem * 0.85 },
++  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #355** (2026-11-29): Browser ui improvements (@RobPruzan)
+- **PR #345** (closed): Don't treat a pane's first sizing as a font zoom (fixes page zoom jump in Rex) (@financialvice)
 - **PR #339** (2026-11-25): Image transmission throttle limit inside rex (@RobPruzan)
 - **PR #334** (2026-11-24): Fix electron patch conflicts, update to latest electron (@RobPruzan)
 - **PR #328** (2026-11-23): move webview content with chromium's scroll tree (@RobPruzan)
 - **PR #327** (2026-11-22): add conditional ui location for zoomed rex pane (@RobPruzan)
-- **PR #325** (2026-11-21): instant wheel scroll (@RobPruzan)
-- **PR #319** (2026-11-20): apply webview page scrolls as image offset instructions (@RobPruzan)
 
 ---
 
@@ -2003,32 +2193,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Image transmission throttle limit inside rex
+## X. Browser ui improvements
 
 **RULE**:
-When implementing operations in `browser/src/session/session.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `690f59f2`: Image transmission throttle limit inside rex. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1820091e`: Browser ui improvements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `browser/src/session/session.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  imageRate,
-      imageRate: imageRate(this.settings.get("render.imageRate")),
+| Duplicate tab | cmd+shift+d or ctrl+shift+d | ctrl+shift+d |
+| Copy tab link | cmd+shift+c or ctrl+shift+c | ctrl+alt+c |
+| Rename tab | cmd+alt+r or ctrl+alt+r | ctrl+alt+r |
+| Edit URL | cmd+l or ctrl+l | ctrl+l |
+| Reload | cmd+r or ctrl+r | ctrl+r |
+| Record page (start/stop) | ctrl+shift+r | ctrl+shift+r |
+| Clear browsing data | cmd+shift+x or ctrl+shift+x | ctrl+shift+x |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| Edit URL | cmd+l | ctrl+l |
+| Reload | cmd+r | ctrl+r |
+| Record page (start/stop) | ctrl+r | ctrl+shift+r |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `690f59f2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1820091e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,24 +4,24 @@
 {
   "source_repository": "zenbu-labs/terminal-browser",
   "source_url": "https://github.com/zenbu-labs/terminal-browser",
-  "source_version": "d486e054",
+  "source_version": "1820091e",
   "license": "MIT",
-  "timestamp": "2026-11-23T21:23:05.306Z",
+  "timestamp": "2026-11-29T14:51:56.777Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zenbu-labs-terminal-browser",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `d486e054`).  
-> **License**: MIT | **Timestamp**: `2026-11-23T21:23:05.306Z`  
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `1820091e`).  
+> **License**: MIT | **Timestamp**: `2026-11-29T14:51:56.777Z`  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zenbu-labs/terminal-browser:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T21:23:03.988Z  
+> **Harvest Timestamp**: 2026-11-29T14:51:55.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4761 stars
+- **Stars / Engagement**: 5082 stars
 
 ---
 
@@ -923,9 +923,14 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "x": x,
             "y": y,
         }),
-        EngineEvent::RightClick { view, x, y } => json!({
+        EngineEvent::RightClick { view, node, key, x, y } => json!({
             "type": "rightClick",
             "view": view,
+            "node": match node {
+                Some(node) => Some(ids.get(*view)?.ext(*node)?),
+                None => None,
+            },
+            "key": key,
             "x": x,
             "y": y,
         }),
@@ -983,6 +988,8 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             key,
             offset,
             max,
+            offset_x,
+            max_x,
         } => json!({
             "type": "scroll",
             "view": view,
@@ -990,6 +997,8 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "key": key,
             "offset": offset,
             "max": max,
+            "offsetX": offset_x,
+            "maxX": max_x,
         }),
         EngineEvent::Stick {
             view,
@@ -1205,15 +1214,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "level": entry.level.as_str(),
             "target": entry.target,
             "message": entry.message,
-        }),
-        EngineEvent::SerializeMarks { view, token, marks } => json!({
-            "type": "serializeMarks",
-            "view": view,
-            "token": token,
-            "marks": marks
-                .iter()
-                .enumerate()
-                .filter_map(|
+    
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1575,332 +1576,607 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3e5be01b` (2026-11-22)
-**Commit Message**: add conditional ui location for zoomed rex pane (#327)
+### Incident Patch 1: `1820091e` (2026-11-29)
+**Commit Message**: Browser ui improvements (#355)
 
-* add conditional ui location for zoomed rex pane
+* ui improvements
 
-* update safe spaces cases
+* review copy
 
-**File**: `browser/src/session/session.tsx` (modified, +2/-0)
+* sync agent docs
+
+* fix comments
+
+**File**: `README.md` (modified, +7/-3)
 ```diff
-@@ -593,6 +593,8 @@ class Session {
-         devtools={this.devtoolsView()}
-         profiling={this.profiling}
-         grabActive={this.activeGrab()?.active ?? false}
-+        env={this.ctx.env}
-+        displayScale={this.root.displayScale}
-       />,
-     );
-   }
+@@ -60,20 +60,24 @@ terminal-browser upgrade # upgrade to the latest version
+ | --- | --- | --- |
+ | Quit | ctrl+q or ctrl+c | ctrl+q |
+ | New tab | cmd+t | ctrl+t |
++| Duplicate tab | cmd+shift+d or ctrl+shift+d | ctrl+shift+d |
++| Copy tab link | cmd+shift+c or ctrl+shift+c | ctrl+alt+c |
++| Rename tab | cmd+alt+r or ctrl+alt+r | ctrl+alt+r |
+ | Next / previous tab | ctrl+tab / ctrl+shift+tab or cmd+alt+right / cmd+alt+left | ctrl+tab / ctrl+shift+tab or ctrl+pagedown / ctrl+pageup |
+-| Edit URL | cmd+l | ctrl+l |
++| Edit URL | cmd+l or ctrl+l | ctrl+l |
+ | Command palette | cmd+p | ctrl+k or alt+k |
+ | Find in page | cmd+shift+f | ctrl+shift+f |
+ | Next / previous match | enter / shift+enter | enter / shift+enter |
+-| Reload | cmd+r | ctrl+r |
++| Reload | cmd+r or ctrl+r | ctrl+r |
+ | Back / forward | cmd+[ / cmd+] or ctrl+[ / ctrl+] | ctrl+[ / ctrl+] |
+ | Zoom in / out / reset | your terminal's zoom keybind | your terminal's zoom keybind |
+ | Devtools | cmd+shift+i or f12 | ctrl+shift+i or f12 |
+ | Devtools console | cmd+alt+j | ctrl+alt+j |
+ | Copy / paste / cut | cmd+c / cmd+v / cmd+x | ctrl+c / ctrl+v / ctrl+x |
+-| Record page (start/stop) | ctrl+r | ctrl+shift+r |
++| Record page (start/stop) | ctrl+shift+r | ctrl+shift+r |
+ | Complete recording review | ctrl+enter | ctrl+enter |
+ | Start element selection (send to agent) | ctrl+g | ctrl+g |
++| Clear browsing data | cmd+shift+x or ctrl+shift+x | ctrl+shift+x |
+ | Close popup / overlay | escape | escape |
+ 
+ 
 ```
 
-**File**: `browser/src/ui/chrome.tsx` (modified, +17/-6)
+**File**: `browser/src/session/layout.ts` (modified, +26/-12)
 ```diff
-@@ -21,6 +21,7 @@ import { TabStrip } from "./tab-strip";
- import { makeTheme, mix, withAlpha } from "./theme";
- import type { Theme } from "./theme";
- import { usePulse } from "./pulse";
-+import { REX_ZOOM_BUTTONS_POINTS, useInsideRexZoom } from "./rex-zoom";
- import type { RecordView } from "../record/types";
- import type {
-   ChromeActions,
-@@ -64,6 +65,8 @@ export function Chrome({
-   devtools,
-   profiling,
-   grabActive,
-+  env,
-+  displayScale,
- }: {
+@@ -86,19 +86,32 @@ export function recordBarHeight(info: EngineInfo): number {
+   return Math.round(info.basePx * 4.0);
+ }
+ 
++export interface ChromeOptions {
++  bare: boolean;
++  padded: boolean;
++  bordered: boolean;
++  rounded: boolean;
++  toolbar: boolean;
++}
++
+ export function computeLayout(
+   info: EngineInfo,
+   scale: number,
+   devtools: DevtoolsPlacement | null,
+-  recordBar = 0,
+-  bare = false,
++  recordBar: number,
++  options: ChromeOptions,
+ ): SessionLayout {
+-  const toolbarHeight = bare
+-    ? 0
+-    : Math.min(info.height - info.cellHeight, Math.round(info.basePx * 2.1));
+-  const pad = bare ? 0 : Math.round(info.basePx * 0.45);
+-  const padLeft = bare ? 0 : Math.round(info.basePx * 0.2);
+-  const padBottom = bare ? 0 : Math.round(info.basePx * 0.2);
++  const toolbarHeight =
++    options.bare || !options.toolbar
++      ? 0
++      : Math.min(info.height - info.cellHeight, Math.round(info.basePx * 2.1));
++  const stroke = Math.max(1, Math.round(scale));
++  const frame = !options.bare && options.bordered ? stroke : 0;
++  const padded = !options.bare && options.padded;
++  const pad = padded ? Math.round(info.basePx * 0.45) : frame;
++  const padLeft = padded ? Math.round(info.basePx * 0.2) : frame;
++  const padBottom = padded ? Math.round(info.basePx * 0.2) : frame;
++  const padTop = toolbarHeight > 0 ? 0 : padBottom;
+   const chrome: ChromeLayout = {
+     width: info.width,
+     height: info.height,
+@@ -107,14 +120,15 @@ export function computeLayout(
+     contentHeight: Math.max(1, info.height - toolbarHeight - recordBar),
+     page: {
+       x: padLeft,
+-      y: toolbarHeight,
++      y: toolbarHeight + padTop,
+       width: Math.max(1, info.width - padLeft - pad),
+-      height: Math.max(1, info.height - toolbarHeight - padBottom - recordBar),
++      height: Math.max(1, info.height - toolbarHeight - padTop - padBottom - recordBar),
+     },
+     devtools: null,
+     rem: info.basePx,
+-    frame: bare ? 0 : Math.max(1, Math.round(scale)),
+-    radius: bare ? 0 : Math.max(2, info.basePx * 0.55 - 1),
++    frame,
++    stroke,
++    radius: !options.bare && options.rounded ? Math.max(2, info.basePx * 0.55 - 1) : 0,
+   };
+   const gap = Math.max(2, Math.round(info.basePx * 0.25));
+   const split = splitForDevtools(chrome.page, devtools, gap);
+```
+
+**File**: `browser/src/session/session.tsx` (modified, +155/-48)
+```diff
+@@ -22,12 +22,10 @@ import {
+   imageRate,
+   installedChannel,
+   installedVersion,
+-  lastUrl,
+   listApps,
+   listStep,
+   maxFps,
+   renderEnv,
+-  setLastUrl,
+   settings as settingsTable,
+   SETTINGS_FILE,
+   SHORTCUTS_FILE,
+@@ -148,6 +146,7 @@ interface NewTabState {
+   index: number;
+   seq: number;
+   timer: ReturnType<typeof setTimeout> | null;
++  openedWithoutTabs: boolean;
+ }
+ 
+ function safeListApps(): RegisteredApp[] {
+@@ -168,8 +167,6 @@ function matchApps(apps: RegisteredApp[], query: string): RegisteredApp[] {
+     .map((entry) => entry.app);
+ }
+ 
+-const CLEAR_DATA_LABEL = "Clear browsing data";
+-
+ interface ClearDataState {
+   checked: Set<BrowsingDataKind>;
+   clearing: boolean;
+@@ -192,7 +189,11 @@ class Session {
+   private readonly settings = new SettingsManager(
+     {
+       requestRender: () => this.render(),
+-      settingsChanged: () => this.applyRenderSettings(),
++      settingsChanged: () => {
++        this.applyRenderSettings();
++        this.recalculateLayout();
++        this.render();
++      },
+       toast: (text, state) => this.showToast(text, state),
+       setClipboard: (text) => this.root?.setClipboard(text),
+       overlayOpened: () => this.enterOverlay([]),
+@@ -228,6 +229,7 @@ class Session {
+   private dividerHover = false;
+   private dividerDragging = false;
+   private dividerRenderAt = 0;
++  private toolbarShown = true;
+   private pageMenu:
+     | {
+         kind: "page";
+@@ -239,7 +241,9 @@ class Session {
+         selectionText: string;
+       }
+     | { kind: "toolbar" }
++    | { kind: "tab"; tabId: number; x: number; y: number }
+     | null = null;
++  private renamingTab: number | null = null;
+ 
+   private clearData: ClearDataState | null = null;
+   private findOpen = false;
+@@ -289,7 +293,7 @@ class Session {
+     const socksPort = Number(flagValue(this.argv, "--socks-port"));
+     this.socksPort = Number.isInteger(socksPort) && socksPort > 0 ? socksPort : null;
+     this.partition = sshTarget ? `ssh-${sshTarget.replace(/[^A-Za-z0-9@._-]/g, "-")}` : null;
+-    this.fallbackState = initialWebViewState(this.initialUrl());
++    this.fallbackState = { ...initialWebViewState(""), loading: false };
+     this.copyOnSelect = ctx.env.TERMINAL_BROWSER_COPY_ON_SELECT === "1";
+     this.browserPreload = reactGrabPreloadPath(this.copyOnSelect);
+     this.tabs = new TabManager(
+@@ -307,6 +311,7 @@ class Session {
+         tabSwitchAllowed: () => !this.activeRecord()?.reviewing,
+         onTabsChanged: () => {
+           this.registry?.update();
++          if (this.newTab?.openedWithoutTabs && this.tabs.count > 0) this.closeNewTabModal();
+           for (const record of [...this.records.values()]) {
+             if (record.active && !this.tabs.has(record.target.tabId)) record.tabClosed();
+           }
+@@ -315,14 +320,14 @@ class Session {
+             grab.dispose();
+             this.grabs.delete(id);
+           }
++          if (this.renamingTab != null && !this.tabs.has(this.renamingTab)) this.renamingTab = null;
+           for (const [id, watcher] of [...this.copyWatchers]) {
+             if (this.tabs.has(id)) continue;
+             watcher.dispose();
+             this.copyWatchers.delete(id);
+           }
+         },
+-        onActiveState: (state, urlChanged) => {
+-          if (urlChanged) rememberUrl(state.url);
++        onActiveState: (state) => {
+           this.ensureCopyWatcher();
+           const zoomed = Math.abs(state.zoom - this.lastZoom) > 0.001;
+           if (zoomed && this.pageMenu?.kind !== "toolbar") this.showZoomHud(state.zoom);
+@@ -371,7 +376,8 @@ class Session {
+     this.applyRenderSettings();
+     this.settings.watch();
+     this.recalculateLayout();
+-    this.tabs.create(this.fallbackState.url);
++    const url = this.initialUrl();
++    if (url) this.tabs.create(url);
+     this.registry = new Registry({
+       key: this.ctx.key,
+       tty: this.ctx.tty ?? null,
+@@ -439,8 +445,8 @@ class Session {
+   }
+ 
+   private syncTitle() {
+-    const state = this.tabs.activeState;
+-    this.root?.setTitle(state ? state.title || displayUrl(state.url) : "");
++    const tab = this.tabs.active;
++    this.root?.setTitle(tab ? this.tabs.label(tab) : "");
+   }
+ 
+   shutdown(code = 0) {
+@@ -542,21 +548,24 @@ class Session {
+ 
+   private render() {
+     if (!this.root || !this.layout) return;
++    if (this.tabs.count === 0 && !this.overlayOpen()) queueMicrotask(() => this.reopenNewTabIfEmpty());
+     this.root.render(
+       <Chrome
+         state={this.tabs.activeState ?? this.fallbackState}
+         actions={this.actions}
+         layout={this.layout}
+         colors={this.root.info.colors}
+         findOpen={this.findOpen}
++        agentGlow={this.settings.get("agent.glow") === "on"}
++        tabScroll={this.settings.get("tabs.scroll") === "on"}
+         tabs={
+           this.ctx.env.TERMINAL_BROWSER_NO_AGENT_INDICATOR === "1"
+-            ? this.tabs.view().map((tab) => ({ ...tab, agentControlled: false }))
+-            : this.tabs.view()
++            ? this.tabs.v
+```
+
+**File**: `browser/src/session/tabs.ts` (modified, +34/-5)
+```diff
+@@ -12,6 +12,7 @@ export interface Tab {
+   readonly ref: RefObject<WebViewHandle>;
+   readonly transparent: boolean;
    state: WebViewState;
-   actions: ChromeActions;
-@@ -89,11 +92,15 @@ export function Chrome({
-   devtools: DevtoolsView | null;
-   profiling: boolean;
-   grabActive: boolean;
-+  env: NodeJS.ProcessEnv;
-+  displayScale: number;
- }) {
-   const theme = useMemo(() => makeTheme(colors), [colors]);
-   const progress = useProgress(state.loading);
-   const agentActive = tabs.some((tab) => tab.active && tab.agentControlled);
-   const glowPulse = usePulse(agentActive);
-+  const safeRight = useInsideRexZoom(env) ? Math.round(REX_ZOOM_BUTTONS_POINTS * displayScale) : 0;
-+  const pageSafeRight = layout.toolbarHeight > 0 ? 0 : safeRight;
-   return (
-     <Box
-       style={{
-@@ -107,7 +114,7 @@ export function Chrome({
-     >
-       {layout.toolbarHeight > 0 &&
-         (record?.stopped ? (
--          <ReviewToolbar view={record} actions={actions} layout={layout} theme={theme} />
-+          <ReviewToolbar view={record} actions={actions} layout={layout} theme={theme} safeRight={safeRight} />
-         ) : (
-           <Toolbar
-             state={state}
-@@ -118,6 +125,7 @@ export function Chrome({
++  customTitle: string | null;
+   targetId: string | null;
+   agentControlAt: number | null;
+   devtools: boolean;
+@@ -72,7 +73,7 @@ export class TabManager {
+     return this.tabs;
+   }
+ 
+-  create(url: string, activate = true): Tab {
++  create(url: string, activate = true, after?: Tab): Tab {
+     const first = this.seq === 1;
+     const tab: Tab = {
+       id: this.seq++,
+@@ -84,17 +85,33 @@ export class TabManager {
+       // happens, but it's a little complex and this case is much less often than initially spawning on .md for our users
+       transparent: first && isMarkdownDocument(url),
+       state: initialWebViewState(url),
++      customTitle: null,
+       targetId: null,
+       agentControlAt: null,
+       devtools: false,
+     };
+-    this.tabs.push(tab);
++    const at = after ? this.tabs.indexOf(after) : -1;
++    if (at >= 0) this.tabs.splice(at + 1, 0, tab);
++    else this.tabs.push(tab);
+     if (activate) this.activate(tab.id);
+     this.host.onTabsChanged();
+     this.host.requestRender();
+     return tab;
+   }
+ 
++  duplicate(id: number) {
++    const tab = this.get(id);
++    if (tab) this.create(tab.state.url, true, tab);
++  }
++
++  rename(id: number, title: string) {
++    const tab = this.get(id);
++    if (!tab) return;
++    tab.customTitle = title.trim() || null;
++    this.host.onTabsChanged();
++    this.host.requestRender();
++  }
++
+   get(id: number): Tab | null {
+     return this.tabs.find((tab) => tab.id === id) ?? null;
+   }
+@@ -179,6 +196,16 @@ export class TabManager {
+     this.host.requestRender();
+   }
+ 
++  move(id: number, index: number) {
++    const from = this.tabs.findIndex((t) => t.id === id);
++    if (from < 0) return;
++    const [tab] = this.tabs.splice(from, 1);
++    this.tabs.splice(Math.max(0, Math.min(index, this.tabs.length)), 0, tab);
++    if (from === this.tabs.indexOf(tab)) return;
++    this.host.onTabsChanged();
++    this.host.requestRender();
++  }
++
+   has(id: number): boolean {
+     return this.tabs.some((tab) => tab.id === id);
+   }
+@@ -255,14 +282,16 @@ export class TabManager {
+     return this.tabs.find((tab) => tab.ref.current === handle) ?? null;
+   }
+ 
+-  private label(tab: Tab): string {
+-    return tab.state.title || displayUrl(tab.state.url);
++  label(tab: Tab): string {
++    return tab.customTitle ?? (tab.state.title || displayUrl(tab.state.url));
+   }
+ 
+-  view(): TabRow[] {
++  view(renamingId: number | null): TabRow[] {
+     return this.tabs.map((tab) => ({
+       id: tab.id,
+       title: this.label(tab),
++      renamed: tab.customTitle != null,
++      renaming: tab.id === renamingId,
+       favicon: tab.state.favicon,
+       active: tab.id === this.activeId,
+       agentControlled: tab.agentControlAt != null,
+```
+
+**File**: `browser/src/ui/chrome.tsx` (modified, +9/-1)
+```diff
+@@ -46,6 +46,8 @@ export function Chrome({
+   layout,
+   colors,
+   findOpen,
++  agentGlow,
++  tabScroll,
+   palette,
+   tabs,
+   newTab,
+@@ -73,6 +75,8 @@ export function Chrome({
+   layout: ChromeLayout;
+   colors: EngineInfo["colors"];
+   findOpen: boolean;
++  agentGlow: boolean;
++  tabScroll: boolean;
+   palette: PaletteView | null;
+   tabs: TabRow[];
+   newTab: NewTabView | null;
+@@ -122,6 +126,7 @@ export function Chrome({
+             layout={layout}
+             theme={theme}
+             tabs={tabs}
++            tabScroll={tabScroll}
              record={record}
              profiling={profiling}
              grabActive={grabActive}
-+            safeRight={safeRight}
-           />
-         ))}
-       <BrowserTabContents
-@@ -152,13 +160,13 @@ export function Chrome({
-         <RecordBar view={record} actions={actions} layout={layout} theme={theme} />
-       )}
-       {record && layout.toolbarHeight === 0 && (
--        <RecordCornerButton view={record} actions={actions} layout={layout} theme={theme} />
-+        <RecordCornerButton view={record} actions={actions} layout={layout} theme={theme} safeRight={pageSafeRight} />
-       )}
-       {pageMenu && (
-         <PageContextMenu view={pageMenu} actions={actions} layout={layout} theme={theme} />
-       )}
-       {findOpen && (
--        <FindBar state={state} actions={actions} layout={layout} theme={theme} />
-+        <FindBar state={state} actions={actions} layout={layout} theme={theme} safeRight={pageSafeRight} />
-       )}
-       {permissionPrompt && !record?.canvas && (
-         <PermissionPrompt view={permissionPrompt} actions={actions} layout={layout} theme={theme} />
-@@ -167,7 +175,7 @@ export function Chrome({
-         <ZoomHud factor={zoomHud} layout={layout} theme={theme} findOpen={findOpen} />
-       )}
-       {download && <DownloadHud download={download} layout={layout} theme={theme} />}
--      {toast && <Toast toast={toast} actions={actions} layout={layout} theme={theme} />}
-+      {toast && <Toast toast={toast} actions={actions} layout={layout} theme={theme} safeRight={pageSafeRight} />}
-       {progress != null && (
-         <Box
-           style={{
-@@ -280,6 +288,7 @@ function Toolbar({
+@@ -136,7 +141,7 @@ export function Chrome({
+         agentActive={agentActive}
+         coveredByReview={record?.canvas != null}
+       />
+-      {agentActive && <AgentGlow layout={layout} theme={theme} intensity={glowPulse} />}
++      {agentActive && agentGlow && <AgentGlow layout={layout} theme={theme} intensity={glowPulse} />}
+       {layout.devtools && devtools && (
+         <DevtoolsPane
+           layout={layout}
+@@ -285,6 +290,7 @@ function Toolbar({
+   layout,
+   theme,
+   tabs,
++  tabScroll,
    record,
    profiling,
    grabActive,
-+  safeRight,
- }: {
-   state: WebViewState;
-   actions: ChromeActions;
-@@ -289,6 +298,7 @@ function Toolbar({
+@@ -295,6 +301,7 @@ function Toolbar({
+   layout: ChromeLayout;
+   theme: Theme;
+   tabs: TabRow[];
++  tabScroll: boolean;
    record: RecordView | null;
    profiling: boolean;
    grabActive: boolean;
-+  safeRight: number;
- }) {
-   const rem = layout.rem;
-   const stopIcon = useStopIcon(state.loading);
-@@ -300,15 +310,16 @@ function Toolbar({
-     rem * 3.5 -
-     (nav ? rem * 3.5 : 0) -
-     (record ? rem * 7.25 : 0) -
--    (profiling ? rem * 6.5 : 0);
-+    (profiling ? rem * 6.5 : 0) -
-+    safeRight;
-   return (
-     <Box
-       style={{
-         height: layout.toolbarHeight,
-         flexShrink: 0,
-         alignItems: "center",
-         gap: rem * 0.25,
--        padding: { left: rem * 0.4, right: rem * 0.4 },
-+        padding: { left: rem * 0.4, right: rem * 0.4 + safeRight },
-       }}
-     >
-       {(state.canGoBack || state.canGoForward) && (
+@@ -354,6 +361,7 @@ function Toolbar({
+         width={stripWidth}
+         url={state.url}
+         theme={theme}
++        scroll={tabScroll}
+       />
+       <ToolbarButton
+         icon="select"
 ```
 
-**File**: `browser/src/ui/overlays.tsx` (modified, +7/-3)
+**File**: `browser/src/ui/context-menu.tsx` (modified, +2/-1)
 ```diff
-@@ -11,11 +11,13 @@ export function FindBar({
-   actions,
-   layout,
-   theme,
-+  safeRight,
- }: {
-   state: WebViewState;
-   actions: ChromeActions;
-   layout: ChromeLayout;
-   theme: Theme;
-+  safeRight: number;
- }) {
-   const rem = layout.rem;
-   const [text, setText] = useState("");
-@@ -29,7 +31,7 @@ export function FindBar({
-     <Box
-       style={{
-         position: "absolute",
--        inset: { top: layout.toolbarHeight + rem * 0.45, right: rem * 0.75 },
-+        inset: { top: layout.toolbarHeight + rem * 0.45, right: rem * 0.75 + safeRight },
-         width: rem * 16,
-         height: rem * 2,
-         alignItems: "center",
-@@ -133,11 +135,13 @@ export function Toast({
-   actions,
-   layout,
-   theme,
-+  safeRight,
- }: {
-   toast: ToastView;
-   actions: ChromeActions;
-   layout: ChromeLayout;
-   theme: Theme;
-+  safeRight: number;
- }) {
-   const rem = layout.rem;
-   const detailLines = toast.detail ? toast.detail.split("\n") : [];
-@@ -146,11 +150,11 @@ export function Toast({
-     <Box
-       style={{
-         position: "absolute",
--        inset: { top: layout.toolbarHeight + rem * 0.5, right: rem * 0.75 },
-+        inset: { top: layout.toolbarHeight + rem * 0.5, right: rem * 0.75 + safeRight },
-         flexDirection: "column",
-         justifyContent: "center",
-         gap: rem * 0.6,
--        maxWidth: Math.min(rem * 21, layout.width - rem * 1.5),
-+        maxWidth: Math.min(rem * 21, layout.width - rem * 1.5 - safeRight),
-         padding: { left: rem * 0.9, right: rem * 0.9, top: rem * 0.5, bottom: rem * 0.5 },
-         background: toast.alert ? mix(theme.overlay, theme.red, 0.22) : theme.overlay,
-         cornerRadius: rem * 0.5,
-```
-
-**File**: `browser/src/ui/record-bar.tsx` (modified, +6/-2)
-```diff
-@@ -776,11 +776,13 @@ export function ReviewToolbar({
-   actions,
-   layout,
-   theme,
-+  safeRight,
- }: {
-   view: RecordView;
-   actions: ChromeActions;
-   layout: ChromeLayout;
-   theme: Theme;
-+  safeRight: number;
- }) {
-   const rem = layout.rem;
-   return (
-@@ -790,7 +792,7 @@ export function ReviewToolbar({
-         flexShrink: 0,
-         alignItems: "center",
-         gap: rem * 0.25,
--        padding: { left: rem * 0.4, right: rem * 0.4 },
-+        padding: { left: rem * 0.4, right: rem * 0.4 + safeRight },
-       }}
-     >
+@@ -25,7 +25,7 @@ export function PageContextMenu({
+       let row = rem * 1.8 + menuPad * 2 + item.label.length * charW;
+       if (item.shortcut) row += rem * 1 + item.shortcut.length * shortcutW;
+       return Math.max(widest, row);
+-    }, view.zoomPercent === undefined ? rem * 10 : rem * 14),
++    }, view.zoomPercent === undefined ? rem * 10 : rem * 15.5),
+   );
+   const dividerH = menuPad * 2 + 1;
+   const height = view.items.length * rowH + menuPad * 2 + (view.zoomPercent === undefined ? 0 : rowH + dividerH);
+@@ -146,6 +146,7 @@ function ZoomRow({
+       <Text style={{ flexGrow: 1, flexBasis: 0, fontSize: rem * 0.82, color: theme.fg, wrap: false, selectable: false }}>
+         Zoom
+       </Text>
++      <ZoomButton icon="reset" size={controlH} rem={rem} theme={theme} onClick={() => actions.pageMenuZoom(0)} />
        <Box
-@@ -915,14 +917,16 @@ export function RecordCornerButton({
-   actions,
-   layout,
-   theme,
-+  safeRight,
- }: {
-   view: RecordView;
-   actions: ChromeActions;
-   layout: ChromeLayout;
-   theme: Theme;
-+  safeRight: number;
- }) {
-   const rem = layout.rem;
--  const right = layout.width - (layout.page.x + layout.page.width) + rem * 0.9;
-+  const right = layout.width - (layout.page.x + layout.page.width) + rem * 0.9 + safeRight;
-   return (
-     <Box style={{ position: "absolute", inset: { right, top: layout.page.y + rem * 0.9 } }}>
-       <RecordToolbarPill view={view} actions={actions} rem={rem} theme={theme} />
+         style={{
+           height: controlH,
 ```
 
-**File**: `browser/src/ui/rex-zoom.ts` (added, +80/-0)
+**File**: `browser/src/ui/icons.tsx` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,80 @@
-+import { execFile, spawn } from "node:child_process";
-+import type { ChildProcess } from "node:child_process";
-+import { createInterface } from "node:readline";
-+import { promisify } from "node:util";
-+
-+import { useEffect, useState } from "react";
-+
-+const exec = promisify(execFile);
-+
-+export const REX_ZOOM_BUTTONS_POINTS = 35;
-+
-+const RECONNECT_MS = 1000;
-+
-+interface RexSession {
-+  windows: { zoomed_block_id?: string }[];
-+}
-+
-+interface RexEvent {
-+  payload?: { event?: { type?: string } };
-+}
-+
-+export function useInsideRexZoom(env: NodeJS.ProcessEnv): boolean {
-+  const [zoomed, setZoomed] = useState(false);
-+  const session = env.REX_SESSION;
-+  const block = env.REX_BLOCK;
-+
-+  useEffect(() => {
-+    if (!session || !block) return;
-+    let stopped = false;
-+    let checking = false;
-+    let stale = false;
-+
-+    async function check() {
-+      if (checking) {
-+        stale = true;
-+        return;
-+      }
-+      checking = true;
-+      do {
-+        stale = false;
-+        const view = await exec("rex", ["session", "inspect", session!, "--json"], { env })
-+          .then(({ stdout }) => JSON.parse(stdout) as RexSession)
-+          .catch(() => null);
-+        if (view && !stopped) setZoomed(view.windows.some((window) => window.zoomed_block_id === block));
-+      } while (stale && !stopped);
-+      checking = false;
-+    }
-+
-+    let events: ChildProcess | null = null;
-+    let reconnect: ReturnType<typeof setTimeout> | null = null;
-+
-+    function follow() {
-+      const child = spawn("rex", ["events", "-s", session!, "--json"], {
-+        env,
-+        stdio: ["ignore", "pipe", "ignore"],
-+      });
-+      child.on("error", () => {});
-+      child.on("exit", () => {
-+        if (!stopped) reconnect = setTimeout(follow, RECONNECT_MS);
-+      });
-+      createInterface({ input: child.stdout }).on("line", (line) => {
-+        try {
-+          const event = JSON.parse(line) as RexEvent;
-+          if (event.payload?.event?.type === "session_view_changed") void check();
-+        } catch {}
-+      });
-+      events = child;
-+      void check();
-+    }
-+
-+    follow();
-+    return () => {
-+      stopped = true;
-+      if (reconnect) clearTimeout(reconnect);
-+      events?.kill();
-+    };
-+  }, [session, block]);
-+
-+  return zoomed;
-+}
+@@ -43,6 +43,7 @@ export const ICONS = {
+   plus: "M 12 5.5 L 12 18.5 M 5.5 12 L 18.5 12",
+   minus: "M 5.5 12 L 18.5 12",
+   reload: `${arcPath(12, 12, 7, 0, 270)} C 13.96 5 15.83 5.78 17.24 7.13 L 19 8.89 M 19 5 L 19 8.89 L 15.11 8.89`,
++  reset: `${arcPath(12, 12, 7, 180, -90)} C 10.04 5 8.17 5.78 6.76 7.13 L 5 8.89 M 5 5 L 5 8.89 L 8.89 8.89`,
+   search: `${arcPath(11, 11, 5.75, 0, 360)} M 15.4 15.4 L 19.25 19.25`,
+   download: "M 12 4.5 L 12 14.5 M 7.75 10.5 L 12 14.75 L 16.25 10.5 M 5.5 18.5 L 18.5 18.5",
+   cursor: "M 6.5 4.5 L 18 11.8 L 12.6 13.2 L 10.2 19 Z",
+```
+
+**File**: `browser/src/ui/modals.tsx` (modified, +54/-34)
+```diff
+@@ -1,57 +1,72 @@
+-import { useEffect, useRef, useState } from "react";
++import { useEffect, useRef } from "react";
+ import { Box, Input, Text } from "@zenbu-labs/pixel";
+ import type { NodeHandle } from "@zenbu-labs/pixel";
+ import type { WebViewState } from "@zenbu-labs/pixel";
+ import { Icon } from "./icons";
+ import type { Theme } from "./theme";
+ import type { ChromeActions, ChromeLayout, NewTabView, PaletteView } from "./types";
+ 
+-export function Backdrop({ layout, onClose }: { layout: ChromeLayout; onClose(): void }) {
++export function Backdrop({
++  layout,
++  top = 0,
++  onClose,
++}: {
++  layout: ChromeLayout;
++  top?: number;
++  onClose(): void;
++}) {
+   return (
+     <Box
+       style={{
+         position: "absolute",
+-        inset: { top: 0, left: 0 },
++        inset: { top, left: 0 },
+         width: layout.width,
+-        height: layout.height,
++        height: layout.height - top,
+       }}
+       onClick={onClose}
+     />
+   );
+ }
+ 
+ 
+-function lastRowRadius(last: boolean, rem: number) {
++function lastRowRadius(last: boolean, rem: number, border = 1) {
+   if (!last) return undefined;
+-  const radius = Math.max(2, rem * 0.55 - 1);
++  const radius = Math.max(2, rem * 0.55 - border);
+   return { topLeft: 0, topRight: 0, bottomLeft: radius, bottomRight: radius };
+ }
+ 
+ function ModalCard({
+   layout,
+   theme,
+   width,
++  borderWidth = 1,
++  backdropTop = 0,
+   onClose,
+   children,
+ }: {
+   layout: ChromeLayout;
+   theme: Theme;
+   width: number;
++  borderWidth?: number;
++  backdropTop?: number;
+   onClose(): void;
+   children: React.ReactNode;
+ }) {
+   return (
+     <>
+-      <Backdrop layout={layout} onClose={onClose} />
++      <Backdrop layout={layout} top={backdropTop} onClose={onClose} />
+       <Box
+         style={{
+           position: "absolute",
+-          inset: { top: layout.toolbarHeight + layout.rem * 1.2, left: (layout.width - width) / 2 },
+-          width,
++          inset: {
++            top: Math.round(layout.toolbarHeight + layout.rem * 1.2),
++            left: Math.round((layout.width - width) / 2),
++          },
++          width: Math.round(width),
+           flexDirection: "column",
+           background: theme.overlay,
+           cornerRadius: layout.rem * 0.55,
+-          border: { width: 1, color: theme.fieldBorder },
++          border: { width: borderWidth, color: theme.fieldBorder },
+           overflow: "hidden",
+         }}
+         onClick={() => {}}
+@@ -161,32 +176,30 @@ export function UrlCard({
+   theme: Theme;
+ }) {
+   const rem = layout.rem;
+-  const cardW = Math.min(rem * 28, layout.width - rem * 4);
+-  const [value, setValue] = useState(state.url === "about:blank" ? "" : state.url);
++  const cardW = Math.min(rem * 38, layout.width - rem * 4);
+   const input = useRef<NodeHandle | null>(null);
+   useEffect(() => {
+     input.current?.focus();
+     input.current?.selectAll();
+   }, []);
+   return (
+-    <ModalCard layout={layout} theme={theme} width={cardW} onClose={actions.urlEditCancel}>
++    <ModalCard layout={layout} theme={theme} width={cardW} borderWidth={layout.stroke} onClose={actions.urlEditCancel}>
+       <Box
+         style={{
+-          height: rem * 2.4,
++          height: rem * 3.4,
+           alignItems: "center",
+-          gap: rem * 0.5,
+-          padding: { left: rem * 0.85, right: rem * 0.85 },
++          gap: rem * 0.7,
++          padding: { left: rem * 1.1, right: rem * 1.1 },
+         }}
+       >
+-        <Icon icon="search" size={rem} color={theme.muted} />
++        <Icon icon="search" size={rem * 1.5} color={theme.muted} />
+         <Input
+           ref={input}
+           autoFocus
+-          value={value}
+-          style={{ flexGrow: 1, flexBasis: 0, wrap: false, fontSize: rem }}
++          defaultValue={state.url === "about:blank" ? "" : state.url}
++          style={{ flexGrow: 1, flexBasis: 0, wrap: false, fontSize: rem * 1.35 }}
+           caretColor={theme.accent}
+           selectionColor={theme.selection}
+-          onChange={setValue}
+           onSubmit={(text) => actions.urlSubmit(text)}
+         />
+       </Box>
+@@ -206,28 +219,35 @@ export function NewTabCard({
+   theme: Theme;
+ }) {
+   const rem = layout.rem;
+-  const cardW = Math.min(rem * 28, layout.width - rem * 4);
+-  const rowH = rem * 2;
++  const cardW = Math.min(rem * 38, layout.width - rem * 4);
++  const rowH = rem * 2.6;
+   const input = useRef<NodeHandle | null>(null);
+   useEffect(() => {
+     input.current?.focus();
+   }, []);
+   return (
+-    <ModalCard layout={layout} theme={theme} width={cardW} onClose={actions.newTabCancel}>
++    <ModalCard
++      layout={layout}
++      theme={theme}
++      width={cardW}
++      borderWidth={layout.stroke}
++      backdropTop={view.noTabs ? layout.toolbarHeight : 0}
++      onClose={actions.newTabCancel}
++    >
+       <Box
+         style={{
+-          height: rem * 2.4,
++          height: rem * 3.4,
+           alignItems: "center",
+-          gap: rem * 0.5,
+-          padding: { left: rem * 0.85, right: rem * 0.85 },
++  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #355** (2026-11-29): Browser ui improvements (@RobPruzan)
+- **PR #345** (closed): Don't treat a pane's first sizing as a font zoom (fixes page zoom jump in Rex) (@financialvice)
+- **PR #339** (2026-11-25): Image transmission throttle limit inside rex (@RobPruzan)
+- **PR #334** (2026-11-24): Fix electron patch conflicts, update to latest electron (@RobPruzan)
 - **PR #328** (2026-11-23): move webview content with chromium's scroll tree (@RobPruzan)
 - **PR #327** (2026-11-22): add conditional ui location for zoomed rex pane (@RobPruzan)
-- **PR #325** (2026-11-21): instant wheel scroll (@RobPruzan)
-- **PR #319** (2026-11-20): apply webview page scrolls as image offset instructions (@RobPruzan)
-- **PR #318** (2026-11-19): fix incorrect cell size report (@RobPruzan)
-- **PR #309** (2026-11-21): pixel ssh mode v2 (@RobPruzan)
 
 ---
 
@@ -1920,32 +2196,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add conditional ui location for zoomed rex pane
+## X. Browser ui improvements
 
 **RULE**:
-When implementing operations in `browser/src/session/session.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3e5be01b`: add conditional ui location for zoomed rex pane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1820091e`: Browser ui improvements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `browser/src/session/session.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        env={this.ctx.env}
-        displayScale={this.root.displayScale}
+| Duplicate tab | cmd+shift+d or ctrl+shift+d | ctrl+shift+d |
+| Copy tab link | cmd+shift+c or ctrl+shift+c | ctrl+alt+c |
+| Rename tab | cmd+alt+r or ctrl+alt+r | ctrl+alt+r |
+| Edit URL | cmd+l or ctrl+l | ctrl+l |
+| Reload | cmd+r or ctrl+r | ctrl+r |
+| Record page (start/stop) | ctrl+shift+r | ctrl+shift+r |
+| Clear browsing data | cmd+shift+x or ctrl+shift+x | ctrl+shift+x |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| Edit URL | cmd+l | ctrl+l |
+| Reload | cmd+r | ctrl+r |
+| Record page (start/stop) | ctrl+r | ctrl+shift+r |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3e5be01b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1820091e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T19:45:02.168Z",
+  "timestamp": "2026-11-29T14:52:18.640Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T19:45:02.168Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T14:52:18.640Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack-agent-device-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `b2d4ec05`  
+> **Source Version**: `47e3fbe2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T19:44:48.996Z  
+> **Timestamp**: 2026-11-29T14:52:02.510Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T19:44:48.803Z  
+> **Harvest Timestamp**: 2026-11-29T14:52:02.504Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5503 stars
+- **Stars / Engagement**: 5552 stars
 
 ---
 
@@ -249,7 +249,7 @@ export async function runAdReplay(
 import type { SessionAction } from '@agent-device/contracts/session';
 import type { SessionRuntimeHints } from '@agent-device/kernel/contracts';
 import { appendScreenshotScriptFlags } from '@agent-device/contracts/capture';
-import { splitRefGenerationSuffix } from '@agent-device/kernel/snapshot';
+import { splitRecordedRefGenerationSuffix } from '@agent-device/kernel/snapshot';
 
 const SCRIPT_RUNTIME_PLATFORMS = {
   ios: true,
@@ -264,8 +264,9 @@ function isScriptRuntimePlatform(
 }
 
 /**
- * #1076 versioned refs: a recorded ref positional may carry a `~s<generation>`
- * pin from the client that issued it (`@e12~s3`). Generations are meaningless
+ * #1076 versioned refs: a recorded ref positional may carry a generation pin
+ * (`@e12-s3`, or the retired whole-token `@e12~s3` spelling from a script saved
+ * before the pin separator changed). Generations are meaningless
  * outside the session that minted them — a replayed script runs against a NEW
  * session with its own generation counter — so replay parsing and script
  * writing strip well-formed suffixes and IGNORE the generation instead of
@@ -275,7 +276,7 @@ function isScriptRuntimePlatform(
  */
 export function stripRecordedRefGeneration(token: string): string {
   if (!token.startsWith('@')) return token;
-  const split = splitRefGenerationSuffix(token);
+  const split = splitRecordedRefGenerationSuffix(token);
   return split?.base ?? token;
 }
 
@@ -491,8 +492,7 @@ export function formatDivergenceActionLabel(action: DivergenceActionLabelInput):
 }
 
 /**
- * The identifying (non-text) positional tokens of a typing action:
- * `@ref`, a two-token point (`x y`), or a singl
+ * The identifying (non-text) posi
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -1771,14 +1771,17 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5023** (2026-11-24): **iOS Duo: press/scroll/longpress fail with APP_SCREEN_WINDOW_UNRESOLVED on a deep AX tree**
-  *Symptoms*: > Written by an AI agent on behalf of @Elehiggle.  ### Problem  On the iPhone Duo simulator, gestures fail without dispatching when the AX tree is deep enough that XCTest rejects the app root. On the test app's heavy feed, `press 'id="heavy-post-0-like"' --json` returns (trimmed):  ```json {   "code": "COMMAND_FAILED",   "message": "Neither the target app nor the system surface resolved a window, so no display could be named.",   "hint": "The capture follows the display that owns a window, so this is a runtime that is answering no window for any process; runner.log names the window frame and the query answer it refused.",   "details": { "runnerErrorCode": "APP_SCREEN_WINDOW_UNRESOLVED", "dispatched": "no" } } ```  `get text` still reads the screen. In the runner log, XCTest rejects the app's tree right before the lit-panel walk reports an empty window list:  ``` AGENT_DEVICE_RUNNER_COMMAND_ACCEPTED command=tap AGENT_DEVICE_RUNNER_AX_SNAPSHOT_ISSUE_SUPPRESSED count=4 description=Failed to resolve query: Error kAXErrorIllegalArgument getting snapshot for element <AXUIElementRef …> {pid=<app>} {uid=[ID:1 hash:0x0]} AGENT_DEVICE_RUNNER_LIT_PANEL_WINDOW lit=1(466x678) windows=0 outcome=no resolved application window frame=(inf,inf 0x0) AGENT_DEVICE_RUNNER_COMMAND_COMPLETED command=tap  ok=0 ```  Before the feed opened, the same walk found `windows=2` on the Settings screen.  From reading main (not traced at runtime): `RunnerCopyWindowList` returns nil when the query throws or retu
-
-- **Issue #5002** (2026-11-24): **iOS alert get fails when no alert is up, while Android reports none**
-  *Symptoms*: ## Purpose Agents use `alert get` as a "is anything up?" check. On Android (and the tree driver) a screen with no alert returns success with `No alert visible`. On an iOS simulator it fails with `COMMAND_FAILED: alert not found` and the generic hint "Read the diagnostics log for the failing step", so a scripted check exits non-zero and agents chase a failure that isn't one.  ## Current behavior - iOS: `RunnerTests+CommandExecution.swift` returns `alertNotFound`, and `packages/platform-apple/src/alert.ts` (`readAppleAlert`) passes it through as a failure. - Android and tree driver: `packages/capture-kit/src/alert-tree-driver.ts` returns `status: none`. - `website/docs/docs/commands.md` documents the split.  ## Required behavior (proposal) `alert get` with no alert succeeds on iOS with the same `status: none` shape as Android. `alert accept|dismiss` with no alert keep failing.  If maintainers prefer to keep the iOS error, attach the alert-not-found hint instead of "Read the diagnostics log".  ## Completion `alert get` on an iOS simulator with no alert exits 0 with `status: none`, matching Android, and the docs drop the platform note. 
+- **Issue #5153** (2026-11-28): **Provider endpoint overrides can send credentials over plain http**
+  *Symptoms*: Follow-up from the review of #5150, which refuses daemon, proxy and cloud credentials over plain http to non-loopback hosts.  The WebDriver provider paths are not covered yet. BrowserStack endpoint overrides (hub, session details, app upload; packages/provider-webdriver/src/browserstack-provider.ts) reach the WebDriver senders (packages/provider-webdriver/src/webdriver-transport.ts) and helper fetches with basic-auth credentials, and nothing refuses an `http://` override to a non-loopback host.  Expected: apply the same credential-transport rule (https, or loopback http over a direct connection) to every provider send that carries credentials, through the shared host-kit credential primitive introduced in #5150. Keep the same typed refusal reason, and refuse before anything is sent.  Until this lands, docs/security-trust.md should not claim that provider credentials never travel over plain http.
   **Post-Mortem & Fix Analysis**:
-  > The Apple read path now returns `status: none` for a quiet screen, with accept and dismiss still refusing when there is no alert. The change is in #5039 and `v0.21.43-nightly.20261124.245`. Could you confirm the original `alert get --json` case on that build? 
-  > Confirmed on `0.21.43-nightly.20261124.245`, iPhone 17 Pro simulator (iOS 27.2), Settings in front, no alert up:  ```text $ agent-device alert get --json {"success": true, "data": {"kind": "alertStatus", "platform": "ios", "action": "get", "alert": null, "status": "none", "message": "No alert visible"}} rc=0  $ agent-device alert accept --json {"success": false, "error": {"code": "COMMAND_FAILED", "message": "alert not found", ... "runnerErrorCode": "ALERT_NOT_FOUND", "dispatched": "no"}} rc=1  $ agent-device alert dismiss Error (COMMAND_FAILED): alert not found. Not dispatched. ... rc=1 ```  `commands.md` now says `status: none` on every platform. That covers the completion points, so I'm closing this. 
+  > ## Apex Sentinel · Issue review  **Suggested label:** `bug`  The issue reports a concrete security defect: BrowserStack WebDriver provider endpoint overrides can still transmit basic-auth credentials over plain http because the credential-transport check from #​5150 was not applied to those provider send paths.  ### Required sections - [ ] Steps to reproduce (missing) - [ ] Expected and actual behavior (missing) - [ ] Version or environment (missing)  <!-- apex-sentinel:issue-review -->
+  > Closing as out of scope under ADR 0041. The credential transport rule covers first-party credentials (daemon, proxy, cloud, Metro bridge, upload tickets) at operator-configured URLs. Provider endpoint overrides such as BrowserStack hubs carry the provider's own credentials. Self-hosted WebDriver grids are commonly reached over plain http on private networks, so a blanket refusal there would break supported setups. A provider-specific rule needs its own decision.
+
+- **Issue #5117** (2026-11-28): **XCTest Nightly: zh-Hans tracking prompt vocabulary assertion fails on the iPhone runner**
+  *Symptoms*: ## Problem  The iPhone full-suite job in XCTest Nightly failed on two consecutive main runs with the same assertion in `testDeviceVocabularyRowsArePairsTheOSShipsForZhHans`. The simulator's preferred-language string lookup did not contain the pair `Ask App Not to Track` → `要求App不追踪`. This is distinct from the physical-device wording `要求App不跟踪` already covered as a versioned row.  - [Nov 25 run](https://github.com/callstack/agent-device/actions/runs/45547608570) - [Nov 26 run](https://github.com/callstack/agent-device/actions/runs/45755993894) - [Vocabulary change #4859](https://github.com/callstack/agent-device/pull/4859)  ## Required behavior  Identify the OS build and source of each observed wording before changing the vocabulary or its proof. Preserve the shipped physical-device match. If simulator wording differs by OS version, prove the supported pair for each observed version and keep the CI assertion meaningful.  ## Acceptance  The focused vocabulary test passes on the nightly iPhone runtime with a non-empty OS string table. A regression test verifies recognition of every independently observed wording. A full XCTest Nightly passes on main. 
+  **Post-Mortem & Fix Analysis**:
+  > ## Apex Sentinel · Issue review  **Suggested label:** `bug`  The issue reports a repeated CI assertion failure in a specific XCTest vocabulary test, with run links and a clear mismatch involving zh-Hans wording on the iPhone runner.  ### Required sections - [ ] Steps to reproduce (missing) - [ ] Expected and actual behavior (missing) - [ ] Version or environment (missing)  <!-- apex-sentinel:issue-review -->
+  > An agent is picking this up. It will check which iPhone runtime ships each wording and preserve the physical-device match. The PR will link here.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1795,835 +1798,1093 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4dffcd31` (2026-11-24)
-**Commit Message**: fix(harmonyos): clamp the open foreground probe's hdc read to the request deadline (#5055)
+### Incident Patch 1: `21f8edd2` (2026-11-28)
+**Commit Message**: feat(security): warn before sending credentials over plain http to non-loopback hosts (#5179)
 
-* fix(harmonyos): clamp the open foreground probe's hdc read to the request deadline
+* feat(security): warn before sending credentials over plain http to non-loopback hosts
 
-The pre-dispatch already-foreground probe ran one `aa dump -l` read on a
-fixed 15s timeout, so a hung read could hold the dispatch past a request
-deadline the post-open foreground poll (#4293) would have respected. The
-probe now receives the request's deadline beside the signal, clamps its
-read to the remaining budget (Math.min against the 15s default), skips
-the device entirely when a spent deadline leaves no room for one read,
-and still claims nothing when the deadline or a cancel cuts the read —
-the advisory outcome machinery is unchanged and no reason set grows.
+A configured URL that receives a first-party credential should be https, or
+plain http to a loopback host. agent-device 0.21.x warns on stderr, once per
+origin, for any other URL; 0.22 will refuse with
+reason insecure_credential_transport. Nothing breaks in this release.
 
-Follow-up to the optional question the #4860 review left open.
+Checked destinations: the remote daemon URL, the cloud URL (including the
+stored issuer on refresh), the Metro bridge URL, and the @agent-device/proxy
+upstream URL with its default transport. A direct-upload ticket that fails the
+rule is dropped unsent and the upload takes the legacy route.
 
-* test: retrigger the android emulator smoke lane (no code change)
+AGENT_DEVICE_ALLOW_INSECURE_TRANSPORT=1 in the sending process's environment
+allows plain http. @agent-device/proxy reads it from the new `env` option.
 
-* docs(evidence): record the JDY-AL50 live runs for the open probe deadline clamp
+The daemon resolution and Revyl loopback classifiers now share one owner.
 
-Scenario a: the already-foreground open answers with the alreadyForeground
-warning at 0.7 s with no added probe latency. Scenario b: an hdc wrapper that
-sleeps on the probe read cannot hold the dispatch past the admitted request
-budg
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/evidence/ad-5055-lega/one-line.ad` (added, +1/-0)
+* chore(gates): record the credential transport exports and upload wire digests
+
+Two new contracts exports, and acks for the upload preflight declarations that
+now judg
+
+**File**: `packages/contracts/package.json` (modified, +8/-0)
 ```diff
-@@ -0,0 +1 @@
-+open com.sankuai.dianping --platform harmonyos
-```
-
-**File**: `docs/evidence/ad-5055-lega/replay-lega.json` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+{
-+  "success": false,
-+  "error": {
-+    "code": "REPLAY_DIVERGENCE",
-+    "message": "Daemon request deadline exceeded",
-+    "hint": "Check completed steps and the current device state before retrying the timed-out operation.",
-+    "diagnosticId": "mwu8qema-6d287442",
-+    "logPath": "<state-dir>/sessions/cwd_1dd430edfb664982_default/requests/97d848997a368c7f.ndjson",
-+    "diagnosticsRecord": {
-+      "session": "cwd:1dd430edfb664982:default",
-+      "requestId": "97d848997a368c7f"
+@@ -164,6 +164,10 @@
+       "types": "./src/command-policy.ts",
+       "default": "./src/command-policy.ts"
+     },
++    "./credential-transport": {
++      "types": "./src/credential-transport.ts",
++      "default": "./src/credential-transport.ts"
 +    },
-+    "details": {
-+      "reason": "daemon_request_timeout",
-+      "replayPath": "one-line.ad",
-+      "step": 1,
-+      "action": "open",
-+      "positionals": ["<arg>"],
-+      "artifactPaths": [],
-+      "divergence": {
-+        "version": 1,
-+        "kind": "action-failure",
-+        "step": {
-+          "index": 1,
-+          "source": {
-+            "path": "one-line.ad",
-+            "line": 1
-+          }
-+        },
-+        "action": "open \"com.sankuai.dianping\"",
-+        "cause": {
-+          "code": "COMMAND_FAILED",
-+          "message": "request canceled",
-+          "hint": "The request was canceled intentionally (explicit cancel or client disconnect) \u2014 no retry is needed unless the cancellation was unintended."
-+        },
-+        "screen": {
-+          "state": "unavailable",
-+          "reason": "no-session",
-+          "hint": "The session closed before a post-failure screen could be captured."
-+        },
-+        "suggestions": [],
-+        "suggestionCount": 0,
-+        "resume": {
-+          "allowed": true,
-+          "from": 1,
-+          "planDigest": "2777bba07a19f1bcec3952098a94d9748a792d6b4d6b986703a7295929933ccc"
-+        },
-+        "repairHint": "manual"
-+      },
-+      "causeReason": "request_canceled",
-+      "timeoutMs": 3000
-+    }
-+  }
-+}
-```
-
-**File**: `docs/evidence/ad-5055-lega/request-97d84899.ndjson` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+{"ts":"2026-11-24T05:14:59.075Z","level":"info","phase":"request_start","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","data":{"publicSession":"default","effectiveSession":"cwd:1dd430edfb664982:default","command":"replay","requestLogPath":"/tmp/ad5055-lega-r2-130926/state/sessions/cwd_1dd430edfb664982_default/requests/97d848997a368c7f.ndjson","runnerLogPath":"/tmp/ad5055-lega-r2-130926/state/sessions/cwd_1dd430edfb664982_default/runner.log"}}
-+{"ts":"2026-11-24T05:14:59.685Z","level":"info","phase":"resolve_target_device","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","durationMs":609,"data":{"platform":"harmonyos","cacheHit":false}}
-+{"ts":"2026-11-24T05:14:59.703Z","level":"info","phase":"request_start","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","data":{"publicSession":"cwd:1dd430edfb664982:default","effectiveSession":"cwd:1dd430edfb664982:default","command":"open","requestLogPath":"/tmp/ad5055-lega-r2-130926/state/sessions/cwd_1dd430edfb664982_default/requests/97d848997a368c7f.ndjson","runnerLogPath":"/tmp/ad5055-lega-r2-130926/state/sessions/cwd_1dd430edfb664982_default/runner.log"}}
-+{"ts":"2026-11-24T05:14:59.835Z","level":"info","phase":"resolve_target_device","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","durationMs":131,"data":{"platform":"harmonyos","cacheHit":false}}
-+{"ts":"2026-11-24T05:14:59.836Z","level":"info","phase":"resolve_target_device","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","durationMs":0,"data":{"platform":"harmonyos","cacheHit":true}}
-+{"ts":"2026-11-24T05:14:59.837Z","level":"info","phase":"resolve_target_device","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","durationMs":0,"data":{"platform":"harmonyos","cacheHit":true}}
-+{"ts":"2026-11-24T05:15:02.461Z","level":"warn","phase":"device_claim_open_effects_unconfirmed","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","data":{"deviceKey":"local:harmonyos:none:77TYD26826028730","outcome":"abandoned"}}
-+{"ts":"2026-11-24T05:15:02.461Z","level":"error","phase":"request_failed","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","data":{"error":"request canceled"}}
-+{"ts":"2026-11-24T05:15:02.462Z","level":"error","phase":"request_failed","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","data":{"code":"COMMAND_FAILED","message":"request canceled"}}
-+{"ts":"2026-11-24T05:15:02.464Z","level":"error","phase":"request_failed","session":"cwd:1dd430edfb664982:default","requestId":"97d848997a368c7f","command":"replay","data":{"code":"REPLAY_DIVERGENCE","message":"Replay failed at step 1 (open \"com.sankuai.dianping\"): request canceled"}}
-```
-
-**File**: `docs/evidence/ad-5055-partb.ad` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+# 5055 part-b replay: open an already-foreground target under a 3s request deadline
-+context platform=harmonyos
-+open com.sankuai.dianping
-+close
-```
-
-**File**: `docs/evidence/ad-5055-partb/571738ebf4f3424a.ndjson` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+{"ts":"2026-11-24T03:59:01.629Z","level":"info","phase":"request_start","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"571738ebf4f3424a","command":"replay","data":{"publicSession":"default","effectiveSession":"cwd:e93f14f237f7fd4f:harmonyos","command":"replay","requestLogPath":"/tmp/ad-5055-partb/state/sessions/cwd_e93f14f237f7fd4f_harmonyos/requests/571738ebf4f3424a.ndjson","runnerLogPath":"/tmp/ad-5055-partb/state/sessions/cwd_e93f14f237f7fd4f_harmonyos/runner.log"}}
-+{"ts":"2026-11-24T03:59:01.629Z","level":"info","phase":"request_start","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"571738ebf4f3424a","command":"replay","data":{"publicSession":"cwd:e93f14f237f7fd4f:harmonyos","effectiveSession":"cwd:e93f14f237f7fd4f:harmonyos","command":"open","requestLogPath":"/tmp/ad-5055-partb/state/sessions/cwd_e93f14f237f7fd4f_harmonyos/requests/571738ebf4f3424a.ndjson","runnerLogPath":"/tmp/ad-5055-partb/state/sessions/cwd_e93f14f237f7fd4f_harmonyos/runner.log"}}
-+{"ts":"2026-11-24T03:59:05.054Z","level":"error","phase":"request_failed","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"571738ebf4f3424a","command":"replay","data":{"error":"request canceled"}}
-+{"ts":"2026-11-24T03:59:05.057Z","level":"error","phase":"request_failed","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"571738ebf4f3424a","command":"replay","data":{"code":"COMMAND_FAILED","message":"request canceled"}}
-+{"ts":"2026-11-24T03:59:05.061Z","level":"error","phase":"request_failed","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"571738ebf4f3424a","command":"replay","data":{"code":"REPLAY_DIVERGENCE","message":"Replay failed at step 1 (open \"com.sankuai.dianping\"): request canceled"}}
-```
-
-**File**: `docs/evidence/ad-5055-partb/619fa17961d1bd2f.ndjson` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+{"ts":"2026-11-24T03:56:52.198Z","level":"info","phase":"request_start","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"619fa17961d1bd2f","command":"replay","data":{"publicSession":"default","effectiveSession":"cwd:e93f14f237f7fd4f:harmonyos","command":"replay","requestLogPath":"/tmp/ad-5055-partb/state/sessions/cwd_e93f14f237f7fd4f_harmonyos/requests/619fa17961d1bd2f.ndjson","runnerLogPath":"/tmp/ad-5055-partb/state/sessions/cwd_e93f14f237f7fd4f_harmonyos/runner.log"}}
-+{"ts":"2026-11-24T03:56:52.199Z","level":"info","phase":"request_start","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"619fa17961d1bd2f","command":"replay","data":{"publicSession":"cwd:e93f14f237f7fd4f:harmonyos","effectiveSession":"cwd:e93f14f237f7fd4f:harmonyos","command":"open","requestLogPath":"/tmp/ad-5055-partb/state/sessions/cwd_e93f14f237f7fd4f_harmonyos/requests/619fa17961d1bd2f.ndjson","runnerLogPath":"/tmp/ad-5055-partb/state/sessions/cwd_e93f14f237f7fd4f_harmonyos/runner.log"}}
-+{"ts":"2026-11-24T03:56:55.587Z","level":"error","phase":"request_failed","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"619fa17961d1bd2f","command":"replay","data":{"error":"request canceled"}}
-+{"ts":"2026-11-24T03:56:55.589Z","level":"error","phase":"request_failed","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"619fa17961d1bd2f","command":"replay","data":{"code":"COMMAND_FAILED","message":"request canceled"}}
-+{"ts":"2026-11-24T03:56:55.593Z","level":"error","phase":"request_failed","session":"cwd:e93f14f237f7fd4f:harmonyos","requestId":"619fa17961d1bd2f","command":"replay","data":{"code":"REPLAY_DIVERGENCE","message":"Replay failed at step 1 (open \"com.sankuai.dianping\"): request canceled"}}
-```
-
-**File**: `docs/evidence/ad-5055-partb/one-line.ad` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+open com.sankuai.dianping --platform harmonyos
-```
-
-**File**: `docs/evidence/ad-5055-partb/replay-oneline.json` (added, +55/-0)
-```diff
-@@ -0,0 +1,55 @@
-+{
-+  "success": false,
-+  "error": {
-+    "code": "REPLAY_DIVERGENCE",
-+    "message": "Daemon request deadline exceeded",
-+    "hint": "Check completed steps and the current device state before retrying the timed-out operation.",
-+    "diagnosticId": "mwu60q2l-f83095c6",
-+    "logPath": "<state-dir>/sessions/cwd_e93f14f237f7fd4f_harmonyos/requests/571738ebf4f3424a.ndjson",
-+    "diagnosticsRecord": {
-+      "session": "cwd:e93f14f237f7fd4f:harmonyos",
-+      "requestId": "571738ebf4f3424a"
+     "./daemon-command-surface": {
+       "types": "./src/daemon-command-surface.ts",
+       "default": "./src/daemon-command-surface.ts"
+@@ -280,6 +284,10 @@
+       "types": "./src/interactor-types.ts",
+       "default": "./src/interactor-types.ts"
+     },
++    "./loopback-host": {
++      "types": "./src/loopback-host.ts",
++      "default": "./src/loopback-host.ts"
 +    },
-+    "details": {
-+      "reason": "daemon_request_timeout",
-+      "replayPath": "one-line.ad",
-+      "step": 1,
-+      "action": "open",
-+      "positionals": ["<arg>"],
-+      "artifactPaths": [],
-+      "divergence": {
-+        "version": 1,
-+        "kind": "action-failure",
-+        "step": {
-+          "index": 1,
-+          "source": {
-+            "path": "one-line.ad",
-+            "line": 1
-+          }
-+        },
-+        "action": "open \"com.sankuai.dianping\"",
-+        "cause": {
-+          "code": "COMMAND_FAILED",
-+          "message": "request canceled",
-+          "hint": "The request was canceled intentionally (explicit cancel or client disconnect) — no retry is needed unless the cancellation was unintended."
-+        },
-+        "screen": {
-+          "state": "unavailable",
-+          "reason": "request-canceled",
-+          "hint": "Post-failure snapshot skipped after request cancellation; the original replay failure is unaffected."
-+        },
-+        "suggestions": [],
-+        "suggestionCount": 0,
-+        "resume": {
-+          "allowed": true,
-+          "from": 1,
-+          "planDigest": "2777bba07a19f1bcec3952098a94d9748a792d6b4d6b986703a7295929933ccc",
-+          "alternateFrom": 2
-+        },
-+        "repairHint": "manual"
-+      },
-+      "causeReason": "request_canceled",
-+      "timeoutMs": 3000
-+    }
-+  }
-+}
+     "./unsupported-interactor": {
+       "types": "./src/unsupported-interactor.ts",
+       "default": "./src/unsupported-interactor.ts"
 ```
 
----
-
-### Incident Patch 2: `a7440cc4` (2026-11-23)
-**Commit Message**: ci(linux): install cached desktop packages without an apt index refresh (#5021)
-
-* ci(linux): install cached desktop packages without an apt index refresh
-
-The Smoke job failed when a slow Ubuntu mirror could not finish
-`apt-get update` within 3x30s, although the restored archive cache
-already held every package the step needs. Install the cached .debs
-directly, and refresh the index only when they do not cover the
-package set. The cache key is unique per run attempt so a refreshed
-set replaces a stale one.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* ci(linux): stage cached debs in the apt archive before the cached install
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* ci(linux): leave dpkg headroom inside the install step budget
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* ci(linux): resolve cached packages against the lists that selected them
-
-Cache the authenticated package lists with the archives apt selected for
-the package set, keep both outside the system directories, and install
-only when the offline plan needs no download. A failed cached install
-recovers dpkg state and falls back to a clean archive directory. Every
-install runs with --no-downl
-
-**File**: `.github/workflows/linux.yml` (modified, +126/-41)
+**File**: `packages/contracts/src/credential-transport.test.ts` (added, +69/-0)
 ```diff
-@@ -58,37 +58,51 @@ jobs:
-         run: node --experimental-strip-types scripts/device-lane-impact.ts replay-linux linux-command-evidence
- 
-       # Unbounded, this step could not fail — it could only stall. On 2026-08-19 a slow mirror
--      # held apt past the job's 30-minute budget on four main-branch runs and several unrelated
--      # PRs, which reported as a red check on branches that never ran a line of project code.
--      # On 2026-10-22 it recurred: the step took 20-60s normally, but 10 of 73 runs hit the
--      # 6-minute backstop. The Azure mirror appears to be a pull-through cache. A package nobody
--      # else requested recently (poppler-data, fonts-urw-base35, pulled in by gnome-calculator)
--      # is fetched from a slow upstream on first request, and the download crawls or stalls. The
--      # retry that warmed the mirror then succeeded in seconds, which is why re-runs were green.
--      # Three bounds fix that: the downloaded .debs are cached so most runs never ask the mirror
--      # for them, a download that does stall is dropped and retried under a per-attempt deadline
--      # (apt resumes with the files already fetched), and `timeout-minutes` stays as the
--      # backstop. dpkg itself never runs under a deadline.
--      - name: Restore Linux desktop package archives
--        id: apt-archives
-+      # held apt past the job's 30-minute budget. On 2026-10-22 a pull-through mirror crawled on
-+      # packages nobody else had requested recently (poppler-data, fonts-urw-base35, pulled in by
-+      # gnome-calculator). In November 2026 the index refresh itself became the failure: a slow
-+      # archive.ubuntu.com mirror could not serve the ~41 MB of indexes within the deadline.
-+      #
-+      # The cache holds the Ubuntu package lists of the last refresh and the archives that apt
-+      # selected for PACKAGES from them. A run verifies the signatures, list digests and archive
-+      # hashes, resolves PACKAGES against those lists and installs only when the plan needs no
-+      # download, so it never asks a mirror for anything. A miss, a failed check, a plan that
-+      # needs a download (a changed package list or runner image) or a failed install discards
-+      # the restored set, refreshes into empty job-private directories and saves a new entry.
-+      # The key is unique per run attempt, so restore-keys load the newest entry and a refreshed
-+      # set replaces a stale one.
-+      #
-+      # Every install runs with --no-download, so the network is reached only inside a bounded
-+      # phase. Worst case: cached install lock wait 60s, refresh 2 x (60s + 5s kill grace),
-+      # download 2 x (75s + 5s), final install lock wait 60s. That is 410s of the 540s step,
-+      # which leaves 130s for dpkg (2-5s per run in CI), the checks and the cache copy. dpkg
-+      # itself never runs under a deadline.
-+      - name: Restore Linux desktop packages
-         if: steps.impact.outputs.run != 'false'
-         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.2.3
-         with:
--          path: ~/apt-archives
--          key: apt-archives-${{ runner.os }}-${{ hashFiles('.github/workflows/linux.yml') }}
--          restore-keys: apt-archives-${{ runner.os }}-
-+          path: ~/apt-cache
-+          key: apt-cache-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-+          restore-keys: apt-cache-${{ runner.os }}-
- 
-       - name: Install Linux desktop dependencies
-+        id: apt-install
-         if: steps.impact.outputs.run != 'false'
--        timeout-minutes: 6
-+        timeout-minutes: 9
-         run: |
-           set -euo pipefail
-+          CACHE="$HOME/apt-cache"
-+          KEYRING=/usr/share/keyrings/ubuntu-archive-keyring.gpg
-           APT_OPTS=(
-             -o Acquire::Retries=2
-             -o Acquire::http::Timeout=15
-             -o Acquire::https::Timeout=15
-             # The runner's own unattended-upgrades timer holds the dpkg lock; wait, don't hang.
-             -o DPkg::Lock::Timeout=60
-+            # Job-private lists and archives: the runner's periodic index update cannot change the
-+            # plan between download and install, and a fallback never reuses a restored archive.
-+            -o "Dir::State::Lists=$CACHE/lists/"
-+            -o "Dir::Cache::Archives=$CACHE/archives/"
-           )
-           PACKAGES=(
-             xvfb
-@@ -102,40 +116,111 @@ jobs:
-             gnome-calculator
-             wmctrl
-           )
--          # Retry a network phase under a per-attempt deadline.
-+          stamp() { printf 'APT %s (UTC): %s\n' "$1" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; }
-+          all_installed() {
-+            local missing
-+            missing="$(dpkg-query -W -f='${db:Status-Status} ${Package}\n' "${PACKAGES[@]}" 2>&1 | grep -v '^installed ' || true)"
-+            [ -z "$missing" ] || { printf 'Not installed:\n%s\n' "$missing"; return 1; }
-+          }
-+          # apt trusts a list by the presence of InRelease and an archiv
-```
-
----
-
-### Incident Patch 3: `b3acd235` (2026-11-23)
-**Commit Message**: fix(refs): name the settled diff in the plain-ref refusal and issue its replacement refs (#5037)
-
-After `fill @e3 … --settle; press @e4` with @e4 taken from the earlier full
-snapshot, the plain-ref refusal offered nothing: the agent could not tell
-that a settled diff replaced the frame and paid a full `snapshot -i` every
-time (#4571, the most common agent-blocking error in the dogfood data).
-
-The frame value now records which publication minted it. `RefFrameOrigin`
-(`complete` | `settle-diff` | `partial`) is set at issuance through the same
-factories; every partial publication flows through one choke point
-(`markSessionPartialRefsIssued`), and only the settle path
-(`issueSettleRefs`) passes `settle-diff`, so find, audit, replay divergence,
-and ambiguity issuances keep their refusal shape unchanged. Origin is
-diagnostic only: no admission decision and no ref lifetime changes — whether
-refs a diff left unchanged stay valid stays open for maintainers on #4571.
-
-When the refusing frame is settle-diff and the refused plain ref is not one
-of its issued refs, the refusal:
-
-- names the settled diff as the replacement in the message (and says when
-  the diff issued no refs),
-- carries `deta
-
-**File**: `docs/adr/0014-session-ref-frame-lifetime.md` (modified, +12/-0)
-```diff
-@@ -231,6 +231,18 @@ hint: Capture a fresh interactive snapshot or use a stable selector.
- The daemon cannot truthfully report `mintedGeneration` for a plain ref.
- When the actual failure is lifetime expiration, error messages must not claim that a found ref was missing or lacked bounds.
- 
-+#### 2026-11-24 amendment: a settled-diff frame names itself in the plain-ref refusal
+@@ -0,0 +1,69 @@
++import { expect, test } from 'vitest';
++import { credentialTransportRefusal } from './credential-transport.ts';
++import { isLoopbackHostname } from './loopback-host.ts';
 +
-+Issue #4571 measured the plain-ref refusal as the most common agent-blocking error after `--settle`: a bare ref from the earlier full snapshot is refused, the refusal offers nothing, and the agent pays a full `snapshot -i`.
-+The frame now records which publication minted it: a bounded `origin` (`complete`, `settle-diff`, or `partial`) set at issuance through the same factories.
-+The settle issuance path passes `settle-diff`; every other partial publication keeps `partial`.
-+Origin is diagnostic only: it changes no admission decision and no ref lifetime — whether refs a diff left unchanged stay valid remains an open contract question for maintainers.
-+
-+When a settled diff replaced the frame and the refused plain ref is not one of its issued refs, the refusal names the settled diff as the replacement and carries `details.replacedBy: "settle-diff"` plus `details.replacementRefs`, each issued ref pinned to the frame epoch in the ready-to-copy `@eN~s<epoch>` form.
-+The hint offers the same refs and keeps the fresh-snapshot escape.
-+When the diff issued no refs, the refusal still names the diff and keeps the recapture guidance.
-+The exact-emitted-ref suggestion (`details.suggestedRef`) keeps precedence when the refused body is itself in scope.
-+
- ### Expiration occurs at the side-effect seam
- 
- Expiration occurs after these and all other pre-action guards pass:
-```
-
-**File**: `packages/daemon/src/core/__tests__/ref-frame.test.ts` (modified, +20/-0)
-```diff
-@@ -8,6 +8,7 @@ import {
-   expireRefFrame,
-   refFrame,
-   refFrameEpoch,
-+  refFrameOrigin,
-   refFrameScope,
-   refFrameState,
-   type RefFrameAdmission,
-@@ -136,6 +137,25 @@ test('activateCompleteRefFrame re-authorizes a complete frame after expiry', ()
-   });
- });
- 
-+test('frame origin records which publication minted it and survives expiry', () => {
-+  // No issuance yet: no origin.
-+  assert.equal(refFrameOrigin(session()), undefined);
-+
-+  // A complete publication, the partial default, and the settle-diff partial.
-+  const complete = session({ snapshotGeneration: 42 });
-+  activateCompleteRefFrame(complete);
-+  assert.equal(refFrameOrigin(complete), 'complete');
-+  assert.equal(refFrameOrigin(partialSession(42, new Set(['e1']))), 'partial');
-+  const settled = session({ snapshotGeneration: 42 });
-+  activatePartialRefFrame(settled, new Set(['e1']), 'settle-diff');
-+  assert.equal(refFrameOrigin(settled), 'settle-diff');
-+
-+  // Expiry replaces the frame whole; the origin rides along.
-+  expireRefFrame(settled);
-+  assert.equal(refFrameState(settled), 'expired');
-+  assert.equal(refFrameOrigin(settled), 'settle-diff');
++test('loopback hostnames are recognized in each spelling a base URL carries', () => {
++  expect(isLoopbackHostname('LocalHost ')).toBe(true);
++  expect(isLoopbackHostname('127.0.0.1')).toBe(true);
++  expect(isLoopbackHostname('[::1]')).toBe(true);
++  expect(isLoopbackHostname('::ffff:127.0.0.1')).toBe(true);
++  expect(isLoopbackHostname('0.0.0.0')).toBe(false);
++  expect(isLoopbackHostname('127.1.2.3')).toBe(true);
++  expect(isLoopbackHostname('localhost.example.test')).toBe(false);
++  expect(isLoopbackHostname('')).toBe(false);
 +});
 +
- test('expireRefFrame clears scoped-snapshot lineage at the seam (ADR 0014)', () => {
-   const scopeTree = {
-     nodes: [],
-```
-
-**File**: `packages/daemon/src/core/ref-frame-slot.ts` (modified, +15/-0)
-```diff
-@@ -21,11 +21,20 @@ export type RefFrameScope = 'all' | ReadonlySet<string>;
- /** Lifecycle state of the current frame. */
- export type RefFrameState = 'active' | 'expired';
- 
-+/**
-+ * Which publication minted the frame. Diagnostic only — it feeds refusal text and
-+ * details (#4571) and never an admission decision. `partial` covers every non-settle
-+ * partial publication (`find`, `audit`, replay divergence, ambiguity candidates), which
-+ * all refuse a plain ref with the same recapture guidance.
-+ */
-+export type RefFrameOrigin = 'complete' | 'settle-diff' | 'partial';
-+
- type RefFrameFields = Readonly<{
-   state: RefFrameState;
-   scope: RefFrameScope;
-   tree: SnapshotState | undefined;
-   generation: number | undefined;
-+  origin: RefFrameOrigin | undefined;
- }>;
- 
- /**
-@@ -57,6 +66,10 @@ class SessionRefFrame {
-     return this.#fields.generation;
-   }
- 
-+  get origin(): RefFrameOrigin | undefined {
-+    return this.#fields.origin;
-+  }
-+
-   /** Idempotent by identity: an expired frame is returned as is, so repeated expiry compares `===`. */
-   static expire(frame: SessionRefFrame): SessionRefFrame {
-     if (frame.#fields.state === 'expired') return frame;
-@@ -77,13 +90,15 @@ export const PRISTINE_REF_FRAME: RefFrame = new SessionRefFrame({
-   scope: 'all',
-   tree: undefined,
-   generation: undefined,
-+  origin: undefined,
- });
- 
- /** The frame an issuance mints. Retention and epoch semantics are the caller's; see `ref-frame.ts`. */
- export function issuedRefFrame(fields: {
-   scope: RefFrameScope;
-   tree: SnapshotState | undefined;
-   generation: number | undefined;
-+  origin: RefFrameOrigin;
- }): RefFrame {
-   return new SessionRefFrame({ state: 'active', ...fields });
- }
-```
-
-**File**: `packages/daemon/src/core/ref-frame.ts` (modified, +24/-4)
-```diff
-@@ -5,6 +5,7 @@ import {
-   issuedRefFrame,
-   PRISTINE_REF_FRAME,
-   type RefFrame,
-+  type RefFrameOrigin,
-   type RefFrameScope,
-   type RefFrameState,
- } from './ref-frame-slot.ts';
-@@ -153,7 +154,7 @@ export function readSessionRuntimeRevision(session: SessionState): number {
-  * {@link activateRefFrame}.
-  */
- export function activateCompleteRefFrame(session: SessionState): void {
--  activateRefFrame(session, 'all');
-+  activateRefFrame(session, 'all', 'complete');
- }
- 
- /**
-@@ -165,8 +166,12 @@ export function activateCompleteRefFrame(session: SessionState): void {
-  * empty result must not (see `markSessionPartialRefsIssued`) — but the transition itself
-  * belongs here, with the complete form, because the two differ only in scope.
-  */
--export function activatePartialRefFrame(session: SessionState, scope: ReadonlySet<string>): void {
--  activateRefFrame(session, scope);
-+export function activatePartialRefFrame(
-+  session: SessionState,
-+  scope: ReadonlySet<string>,
-+  origin: RefFrameOrigin = 'partial',
-+): void {
-+  activateRefFrame(session, scope, origin);
- }
- 
- /**
-@@ -179,18 +184,31 @@ export function activatePartialRefFrame(session: SessionState, scope: ReadonlySe
-  * `session.snapshot` without disturbing this tree, so a ref keeps resolving against the
-  * namespace that authorized it.
-  */
--function activateRefFrame(session: SessionState, scope: RefFrameScope): void {
-+function activateRefFrame(
-+  session: SessionState,
-+  scope: RefFrameScope,
-+  origin: RefFrameOrigin,
-+): void {
-   session.refFrame = issuedRefFrame({
-     scope,
-     tree: session.snapshot,
-     generation: session.snapshotGeneration,
-+    origin,
-   });
- }
- 
- export function refFrameState(session: SessionState): RefFrameState {
-   return refFrame(session).state;
- }
- 
-+/**
-+ * Which publication minted the frame (`ref-frame-slot.ts`). Diagnostic only: refusal text
-+ * and details read it (#4571); admission never does. Undefined before any issuance.
-+ */
-+export function refFrameOrigin(session: SessionState): RefFrameOrigin | undefined {
-+  return refFrame(session).origin;
-+}
-+
- export function refFrameScope(session: SessionState): RefFrameScope {
-   return refFrame(session).scope;
- }
-@@ -199,6 +217,7 @@ export type RefMutationFrame = {
-   admission: RefFrameAdmission;
-   scope: RefFrameScope;
-   currentGeneration: number | undefined;
-+  origin: RefFrameOrigin | undefined;
- };
- 
- export function readRefMutationFrame(params: {
-@@ -215,6 +234,7 @@ export function readRefMutationFrame(params: {
-     }),
-     scope: refFrameScope(params.session),
-     currentGeneration: refFrameEpoch(params.session),
-+    origin: refFrameOrigin(params.session),
-   };
- }
- 
-```
-
-**File**: `packages/daemon/src/execution/__tests__/session-snapshot.test.ts` (modified, +4/-0)
-```diff
-@@ -19,6 +19,7 @@ import {
-   expireRefFrame,
-   refFrame,
-   refFrameEpoch,
-+  refFrameOrigin,
-   refFrameScope,
-   refFrameState,
- } from '../../core/ref-frame.ts';
-@@ -257,6 +258,9 @@ for (const retire of [false, true]) {
-     } else {
-       expect(generation).toBe(session.snapshotGeneration);
-       expect(refFrameScope(session)).toEqual(new Set(['e1']));
-+      // #4571: the settle-diff origin is what lets a later plain-ref refusal name
-+      // this diff as the replacement instead of a generic recapture.
-+      expect(refFrameOrigin(session)).toBe('settle-diff');
-     }
-   });
- }
-```
-
-**File**: `packages/daemon/src/execution/interaction/internal/__tests__/interaction-ref-policy.test.ts` (modified, +85/-0)
-```diff
-@@ -39,7 +39,92 @@ test('a plain ref outside the emitted partial scope keeps the recapture hint', (
- 
-   expect(response?.ok).toBe(false);
-   if (response && !response.ok) {
-+    expect(response.error.message).toBe(
-+      'Ref @e19 needs a complete snapshot — the current frame only authorizes its emitted refs',
-+    );
-     expect(response.error.details?.suggestedRef).toBeUndefined();
-+    expect(response.error.details?.replacedBy).toBeUndefined();
-+    expect(response.error.details?.replacementRefs).toBeUndefined();
-+    expect(response.error.details?.hint).toBe(
-+      'Capture a fresh interactive snapshot (snapshot -i) or use a stable selector, then retry.',
-+    );
-+  }
++test.each([
++  'https://fleet.example.test/agent-device',
++  'https://10.0.0.7:4310',
++  'http://127.0.0.1:4310/agent-device',
++  'http://127.1:4310',
++  'http://[::1]:4310',
++  'http://[::ffff:127.0.0.1]:4310',
++  'http://LOCALHOST:4310',
++])('a credential may travel to %s', (url) => {
++  expect(credentialTransportRefusal(url, {})).toBeUndefined();
 +});
 +
-+// #4571: `fill @e3 … --settle; press @e4` with @e4 from the earlier full snapshot — the
-+// settle diff replaced the frame, so the refusal names it and hands back what it issued
-+// instead of leaving the caller a full `snapshot -i` round trip.
-+test('a settled-diff frame names the diff as the replacement and lists its issued refs pinned', () => {
-+  const session = makeStaleRefSession('settle-frame-replacement');
-+  session.snapshotGeneration = 531_735;
-+  activatePartialRefFrame(session, new Set(['e34', 'e7']), 'settle-diff');
-+
-+  const response = refMutationAdmissionResponse({
-+    ref: '@e4',
-+    mintedGeneration: undefined,
-+    staleRefsWarning: undefined,
-+    frame: readRefMutationFrame({ session, ref: '@e4', mintedGeneration: undefined }),
++test.each([
++  'http://fleet.example.test/agent-device',
++  'http://10.0.0.7:4310',
++  'http://100.64.1.2:4310',
++  'http://0.0.0.0:4310',
++  'http://localhost.:4310',
++  'http://127.0.0.1.nip.io:4310',
++  'ws://127.0.0.1:4310',
++  'http:',
++])('a credential may not travel to %s', (url) => {
++  expect(credentialTransportRefusal(url, {})).toMatchObject({
++    code: 'INVALID_ARGS',
++    details: { reason: 'insecure_credential_transport' },
 +  });
-+
-+  expect(response?.ok).toBe(false);
-+  if (response && !response.ok) {
-+    expect(response.error.message).toBe(
-+      'Ref @e4 needs a complete snapshot — a settled diff replaced the ref frame and only authorizes its issued refs',
-+    );
-+    expect(response.error.details).toMatchObject({
-+      reason: 'plain_ref_requires_complete_frame',
-+      currentGeneration: 531_735,
-+      replacedBy: 'settle-diff',
-+      replacementRefs: ['@e34~s531735', '@e7~s531735'],
-+      hint: 'Retry with one of the refs the settled diff issued: @e34~s531735, @e7~s531735 — or capture a fresh interactive snapshot (snapshot -i).',
-+    });
-+  }
 +});
 +
-+test('a settled-diff frame keeps the exact-emitted suggestion when the refused body is one it issued', () => {
-+  const session = makeStaleRefSession('settle-frame-emitted');
-+  session.snapshotGeneration = 531_735;
-+  activatePartialRefFrame(session, new Set(['e34']), 'settle-diff');
-+
-+  const response = refMutationAdmissionResponse({
-+    ref: '@e34',
-+    mintedGeneration: undefined,
-+    staleRefsWarning: undefined,
-+    frame: readRefMutationFrame({ session, ref: '@e34', mintedGeneration: undefined }),
-+  });
-+
-+  expect(response?.ok).toBe(false);
-+  if (response && !response.ok) {
-+    expect(response.error.details).toMatchObject({
-+      suggestedRef: '@e34~s531735',
-+      hint: 'Retry with the exact emitted ref @e34~s531735.',
-+    });
-+    expect(response.error.details?.replacementRefs).toBeUndefined();
-+  }
-+});
-+
-+test('a settled-diff frame that issued no refs keeps the recapture guidance', () => {
-+  const session = makeStaleRefSession('settle-frame-empty');
-+  session.snapshotGeneration = 531_735;
-+  activatePartialRefFrame(session, new Set(), 'settle-diff');
-+
-+  const response = refMutationAdmissionResponse({
-+    ref: '@e19',
-+    mintedGeneration: undefined,
-+    staleRefsWarning: undefined,
-+    frame: readRefMutationFrame({ session, ref: '@e19', mintedGeneration: undefined }),
-+  });
-+
-+  expect(response?.ok).toBe(false);
-+  if (response && !response.ok) {
-+    expect(response.error.message).toBe(
-+      'Ref @e19 needs a complete snapshot — a settled diff replaced the ref frame and issued no refs',
-+    );
-+    expect(response.error.details).toMatchObject({
-+      reason: 'plain_ref_requires_complete_frame',
-+      replacedBy: 'settle-diff',
-+    });
-+    expect(response.error.details?.replacementRefs).toBeUndefined();
-     expect(response.error.details?.hint).toBe(
-       'Capture a fresh interactive snapshot (snapshot -i) or use a stable selector, then retry.',
-     );
-```
-
-**File**: `packages/daemon/src/execution/interaction/internal/interaction-ref-policy.ts` (modified, +77/-13)
-```diff
-@@ -37,30 +37,94 @@ export function assertRefMutationAdmitted(params: {
-     currentGeneration !== undefined
-       ? `@${refBody}~s${currentGeneration}`
-       : undefined;
--  throw new AppError('COMMAND_FAILED', rejectionMessage(admission.reason, params.ref), {
--    reason: admission.reason,
--    ref: params.ref,
--    currentGeneration,
--    scope: scope === 'all' ? 'all' : Array.from(scope),
--    ...(params.mintedGeneration !== undefined ? { mintedGeneration: params.mintedGeneration } : {}),
--    ...(suggestedRef ? { suggestedRef } : {}),
--    hint: suggestedRef
--      ? `Retry with the exact emitted ref ${suggestedRef}.`
--      : (params.staleRefsWarning ?? REJECTION_HINT),
--  });
-+  const replacement = settledDiffReplacement(params.frame, suggestedRef);
-+  throw new AppError(
-+    'COMMAND_FAILED',
-+    rejectionMessage(admission.reason, params.ref, replacement),
-+    {
-+      reason: admission.reason,
-+      ref: params.ref,
-+      currentGeneration,
-+      scope: scope === 'all' ? 'all' : Array.from(scope),
-+      ...(params.mintedGeneration !== undefined
-+        ? { mintedGeneration: params.mintedGeneration }
-+        : {}),
-+      ...(suggestedRef ? { suggestedRef } : {}),
-+      ...(replacement ? { replacedBy: 'settle-diff' } : {}),
-+      ...(replacement?.replacementRefs ? { replacementRefs: replacement.replacementRefs } : {}),
-+      hint: suggestedRef
-+        ? `Retry with the exact emitted ref ${suggestedRef}.`
-+        : (replacement?.hint ?? params.staleRefsWarning ?? REJECTION_HINT),
-+    },
++test('the refusal names the origin and the override, and nothing else from the URL', () => {
++  const refusal = credentialTransportRefusal(
++    'http://operator:hunter2@fleet.example.test:7777/private?token=secret',
++    {},
 +  );
- }
- 
- const REJECTION_HINT =
-   'Capture a fresh interactive snapshot (snapshot -i) or use a stable selector, then retry.';
- 
--function rejectionMessage(reason: RefFrameRejectReason, ref: string): string {
-+/**
-+ * The settled-diff replacement of a plain-ref refusal (#4571): the refusal names the diff
-+ * that replaced the frame and hands back the refs that diff issued, each pinned to the
-+ * epoch the caller faces (#4853 paste-ready standard). The frame already authorized
-+ * exactly these bodies at this epoch, so printing them issues nothing new — a pasted ref
-+ * is admitted without another capture. Undefined for every other refusal shape.
-+ */
-+type SettledDiffReplacement = {
-+  /** `details.replacementRefs`; absent when the diff issued none or the exact-emitted suggestion won. */
-+  replacementRefs: string[] | undefined;
-+  /** The replacement hint; absent when the refusal keeps the recapture guidance. */
-+  hint: string | undefined;
-+};
 +
-+function settledDiffReplacement(
-+  frame: RefMutationFrame,
-+  suggestedRef: string | undefined,
-+): SettledDiffReplacement | undefined {
-+  if (
-+    frame.admission.admitted ||
-+    frame.admission.reason !== 'plain_ref_requires_complete_frame' ||
-+    frame.origin !== 'settle-diff'
-+  ) {
++  expect(refusal?.message).toContain('http://fleet.example.test:7777');
++  expect(refusal?.details?.hint).toContain('AGENT_DEVICE_ALLOW_INSECURE_TRANSPORT=1');
++  expect(JSON.stringify([refusal?.message, refusal?.details])).not.toMatch(
++    /operator|hunter2|private|secret/,
++  );
++});
++
++test.each([
++  ['1', true],
++  ['true', false],
++  ['0', false],
++  [' 1', false],
++  ['', false],
++])('the override value %j admits plain http: %s', (value, admitted) => {
++  const refusal = credentialTransportRefusal('http://10.0.0.7:4310', {
++    AGENT_DEVICE_ALLOW_INSECURE_TRANSPORT: value,
++  });
++
++  expect(refusal === undefined).toBe(admitted);
++});
+```
+
+**File**: `packages/contracts/src/credential-transport.ts` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++import { AppError, type ReasonTable } from '@agent-device/kernel/errors';
++import type { EnvMap } from '@agent-device/kernel/source-value';
++import { isLoopbackHostname } from './loopback-host.ts';
++
++const CREDENTIAL_TRANSPORT_REASONS = {
++  // A first-party credential would go to a configured URL that is neither https nor plain http to a
++  // loopback host, and the CLI or SDK environment does not set
++  // AGENT_DEVICE_ALLOW_INSECURE_TRANSPORT=1 (@agent-device/proxy has no override). agent-device
++  // 0.21.x warns on stderr instead of failing with it; 0.22 refuses with it before sending anything.
++  insecureTransport: { reason: 'insecure_credential_transport' },
++} as const satisfies ReasonTable<'remote connection'>;
++
++/**
++ * The rule for a configured URL that receives a first-party credential: https, or plain http to a
++ * loopback host. Returns the refusal for any other URL, unless the operator set
++ * `AGENT_DEVICE_ALLOW_INSECURE_TRANSPORT=1`. The refusal names the origin only.
++ *
++ * `env` is the sending process's own environment, never a value from a profile, ticket or peer.
++ * A sender with no override passes an empty `env` and a `hint` that names its own fixes.
++ */
++export function credentialTransportRefusal(
++  url: string,
++  env: Readonly<EnvMap>,
++  hint = 'Use https, ssh -L, or Tailscale Serve, or set AGENT_DEVICE_ALLOW_INSECURE_TRANSPORT=1.',
++): AppError | undefined {
++  if (env.AGENT_DEVICE_ALLOW_INSECURE_TRANSPORT === '1') return undefined;
++  const destination = URL.parse(url);
++  if (destination?.protocol === 'https:') return undefined;
++  if (destination?.protocol === 'http:' && isLoopbackHostname(destination.hostname)) {
 +    return undefined;
 +  }
-+  const replacementRefs =
-+    suggestedRef === undefined &&
-+    frame.scope !== 'all' &&
-+    frame.scope.size > 0 &&
-+    frame.currentGeneration !== undefined
-+      ? Array.from(frame.scope, (body) => `@${body}~s${frame.currentGeneration}`)
-+      : undefined;
++  const origin = destination?.origin ?? 'an invalid URL';
++  return new AppError('INVALID_ARGS', `Refusing to send a credential in cleartext to ${origin}.`, {
++    reason: CREDENTIAL_TRANSPORT_REASONS.insecureTransport.reason,
++    origin,
++    hint,
++  });
++}
+```
+
+**File**: `packages/contracts/src/loopback-host.ts` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++import net from 'node:net';
++
++const LOOPBACK_BLOCK_LIST = new net.BlockList();
++LOOPBACK_BLOCK_LIST.addSubnet('127.0.0.0', 8, 'ipv4');
++LOOPBACK_BLOCK_LIST.addAddress('::1', 'ipv6');
++LOOPBACK_BLOCK_LIST.addSubnet('::ffff:127.0.0.0', 104, 'ipv6');
++
++/** Whether a host names this machine: `localhost` or a loopback literal. No name is resolved. */
++export function isLoopbackHostname(hostname: string): boolean {
++  const normalized = hostname
++    .trim()
++    .toLowerCase()
++    .replace(/^\[(.*)\]$/, '$1');
++  if (normalized === 'localhost') return true;
++  if (net.isIPv4(normalized)) return LOOPBACK_BLOCK_LIST.check(normalized, 'ipv4');
++  if (net.isIPv6(normalized)) return LOOPBACK_BLOCK_LIST.check(normalized, 'ipv6');
++  return false;
++}
+```
+
+**File**: `packages/daemon-client/src/__tests__/daemon-client-lifecycle-remote-trust.test.ts` (added, +55/-0)
+```diff
+@@ -0,0 +1,55 @@
++// A remote daemon token over plain http off loopback is warned about from the settings the client
++// reads, before the first request leaves.
++
++import assert from 'node:assert/strict';
++import http from 'node:http';
++import { afterEach, test, vi } from 'vitest';
++import { beginStderrCapture, createTestHostEnvironment } from '@agent-device/test-kit';
++import { assertRemoteServesCheckedRpc } from '../index.ts';
++
++afterEach(() => {
++  vi.restoreAllMocks();
++});
++
++/** The stderr written by the time the first request to `daemonBaseUrl` opens; nothing is sent. */
++async function stderrAtFirstSend(
++  daemonBaseUrl: string,
++  env: Record<string, string> = {},
++): Promise<string> {
++  const stderr = beginStderrCapture();
++  let atSend: string | undefined;
++  vi.spyOn(http, 'request').mockImplementation(() => {
++    atSend ??= stderr.read();
++    throw new Error('stop at the socket');
++  });
++  try {
++    await assert.rejects(
++      assertRemoteServesCheckedRpc(
++        { daemonBaseUrl, daemonAuthToken: 'remote-secret' },
++        createTestHostEnvironment({ env }),
++      ),
++    );
++  } finally {
++    stderr.restore();
++  }
++  assert.ok(atSend !== undefined, 'the client never reached the socket');
++  return atSend;
++}
++
++test('a plain http daemon off loopback is warned about before the token leaves', async () => {
++  const warning = await stderrAtFirstSend('http://warned.example.test:7777/agent-device');
++
++  assert.match(warning, /http:\/\/warned\.example\.test:7777 are sent in cleartext/);
++  assert.doesNotMatch(warning, /remote-secret|agent-device\/health/);
++});
++
++test.each([
++  ['a loopback daemon', 'http://127.0.0.1:7777', {}],
++  [
++    'the override in the host environment',
++    'http://overridden.example.test:7777',
++    { AGENT_DEVICE_ALLOW_INSECURE_TRANSPORT: '1' },
++  ],
++] as const)('%s is not warned about', async (_label, daemonBaseUrl, env) => {
++  assert.equal(await stderrAtFirstSend(daemonBaseUrl, env), '');
++});
+```
+
+**File**: `packages/daemon-client/src/__tests__/index.test.ts` (modified, +4/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import type { RequestProgressEvent } from '@agent-device/contracts/progress';
+-import { test } from 'vitest';
++import { test, vi } from 'vitest';
+ import assert from 'node:assert/strict';
+ import http from 'node:http';
+ import net from 'node:net';
+@@ -37,10 +37,13 @@ async function withRemoteDaemonEnv<T>(callback: () => Promise<T>): Promise<T> {
+   const previousAuthToken = process.env.AGENT_DEVICE_DAEMON_AUTH_TOKEN;
+   process.env.AGENT_DEVICE_DAEMON_BASE_URL = 'http://remote-mac.example.test:7777/agent-device';
+   process.env.AGENT_DEVICE_DAEMON_AUTH_TOKEN = 'remote-secret';
++  // This host is not loopback: the transport warning would reach the tests that read stderr.
++  vi.stubEnv('AGENT_DEVICE_ALLOW_INSECURE_TRANSPORT', '1');
+ 
+   try {
+     return await callback();
+   } finally {
++    vi.unstubAllEnvs();
+     if (previousBaseUrl === undefined) delete process.env.AGENT_DEVICE_DAEMON_BASE_URL;
+     else process.env.AGENT_DEVICE_DAEMON_BASE_URL = previousBaseUrl;
+     if (previousAuthToken === undefined) delete process.env.AGENT_DEVICE_DAEMON_AUTH_TOKEN;
+```
+
+**File**: `packages/daemon-client/src/daemon-client-lifecycle.ts` (modified, +4/-1)
+```diff
+@@ -5,6 +5,8 @@ import type {
+   EnsureDaemonOptions,
+ } from '@agent-device/contracts/client';
+ import type { DaemonResponse } from '@agent-device/kernel/contracts';
++import { isLoopbackHostname } from '@agent-device/contracts/loopback-host';
++import { admitCredentialDestination } from '@agent-device/host-kit/credential-admission';
+ import { AppError, normalizeError, type NormalizedError } from '@agent-device/kernel/errors';
+ import type { EnvMap, HostEnvironment } from '@agent-device/kernel/source-value';
+ import { readReplayDivergenceResume } from '@agent-device/ad-replay/divergence';
+@@ -15,7 +17,6 @@ import {
+   type OwnedReplayStateDir,
+ } from '@agent-device/daemon-contracts/daemon-registration-owner';
+ import {
+-  isLoopbackHostname,
+   resolveDaemonPaths,
+   resolveDaemonServerMode,
+   resolveDaemonTransportPreference,
+@@ -254,6 +255,8 @@ function resolveRemoteClientSettings(
+   const remoteBaseUrl = resolveRemoteDaemonBaseUrl(rawBaseUrl);
+   const authToken = suppliedAuthToken ?? env.AGENT_DEVICE_DAEMON_AUTH_TOKEN;
+   validateRemoteDaemonTrust(remoteBaseUrl, authToken);
++  // Every remote request sends the token to this base URL.
++  if (remoteBaseUrl) admitCredentialDestination(remoteBaseUrl, env);
+   const daemonRpc = resolveDaemonRpcMode(req.flags?.daemonRpc);
+   return { rawBaseUrl, remoteBaseUrl, authToken, daemonRpc };
+ }
+```
+
+**File**: `packages/daemon-contracts/src/daemon-resolution-loopback.test.ts` (modified, +1/-12)
+```diff
+@@ -1,5 +1,5 @@
+ import { expect, test } from 'vitest';
+-import { daemonBaseUrlIsLocal, isLoopbackHostname } from './daemon-resolution.ts';
++import { daemonBaseUrlIsLocal } from './daemon-resolution.ts';
+ 
+ test('a daemon base URL on loopback addresses this machine', () => {
+   expect(daemonBaseUrlIsLocal(undefined)).toBe(true);
+@@ -15,14 +15,3 @@ test('a daemon base URL off loopback addresses another machine', () => {
+   // An unusable base URL is refused when the transport resolves it; here it is treated as remote.
+   expect(daemonBaseUrlIsLocal('not a url')).toBe(false);
+ });
+-
+-test('loopback hostnames are recognized in each spelling a base URL carries', () => {
+-  expect(isLoopbackHostname('LocalHost ')).toBe(true);
+-  expect(isLoopbackHostname('127.0.0.1')).toBe(true);
+-  expect(isLoopbackHostname('[::1]')).toBe(true);
+-  expect(isLoopbackHostname('::ffff:127.0.0.1')).toBe(true);
+-  expect(isLoopbackHostname('0.0.0.0')).toBe(false);
+-  expect(isLoopbackHostname('127.1.2.3')).toBe(true);
+-  expect(isLoopbackHostname('localhost.example.test')).toBe(false);
+-  expect(isLoopbackHostname('')).toBe(false);
+-});
+```
+
+---
+
+### Incident Patch 2: `c39c5a2c` (2026-11-28)
+**Commit Message**: fix(daemon): release the diagnostics read stream when a caller hangs up (#5159)
+
+* fix(daemon): release the diagnostics read stream a caller abandons
+
+* refactor(daemon): reuse the shared response disconnect signal for diagnostics reads
+
+* fix(daemon): truncate a diagnostics download the record cannot complete
+
+* fix(daemon): keep an error listener on the diagnostics read stream
+
+An abandoned diagnostics fetch destroyed a record stream that was still
+opening with no `error` listener, so a failed open reached
+`uncaughtException` and closed the daemon.
+
+Restore the `pipe` route, whose listener lives from creation to close, and
+destroy the stream when the response finishes, errors or is abandoned.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/daemon/src/server/__tests__/request-diagnostics-http.test.ts` (modified, +285/-4)
+```diff
+@@ -17,18 +17,55 @@ import {
+ 
+ const RECORD = '{"phase":"request_start"}\n{"phase":"request_failed"}\n';
+ 
+-function writeRecord(sessionsDir: string, session: string, requestId: string): string {
++// A record large enough that the daemon is still writing the response body when the
++// client hangs up: the read stream is mid-read, which is the state that leaks its fd.
++const LARGE_RECORD_BYTES = 32 * 1024 * 1024;
++
++const OPEN_DENIED = Object.assign(new Error('permission denied'), { code: 'EACCES' });
++
++const realSetTimeout = setTimeout;
++const realClearTimeout = clearTimeout;
++
++/** Bounds an I/O promise the same way `upload-http-deadline.test.ts` does. */
++async function withIO<T>(pending: Promise<T>, label: string): Promise<T> {
++  let timeout: ReturnType<typeof setTimeout> | undefined;
++  const guard = new Promise<never>((_, reject) => {
++    timeout = realSetTimeout(() => reject(new Error(`${label} did not complete in 2s`)), 2_000);
++  });
++  try {
++    return await Promise.race([pending, guard]);
++  } finally {
++    realClearTimeout(timeout);
++  }
++}
++
++function writeRecord(
++  sessionsDir: string,
++  session: string,
++  requestId: string,
++  content: string | Buffer = RECORD,
++): string {
+   const recordPath = resolveSessionRequestLogPath(
+     path.join(sessionsDir, safeSessionName(session)),
+     requestId,
+   );
+   fs.mkdirSync(path.dirname(recordPath), { recursive: true });
+-  fs.writeFileSync(recordPath, RECORD);
++  fs.writeFileSync(recordPath, content);
+   return recordPath;
+ }
+ 
++/** Resolves once `isDone()` holds, spinning the event loop rather than a clock. */
++async function flushUntilDone(isDone: () => boolean, label: string): Promise<void> {
++  await withIO(
++    (async () => {
++      while (!isDone()) await new Promise((resolve) => setImmediate(resolve));
++    })(),
++    label,
++  );
++}
++
+ async function withDiagnosticsServer(
+-  run: (context: { baseUrl: string; sessionsDir: string }) => Promise<void>,
++  run: (context: { baseUrl: string; sessionsDir: string; server: http.Server }) => Promise<void>,
+   leaseRegistry?: LeaseRegistry,
+ ): Promise<void> {
+   const stateDir = mkdtempForTestSync('agent-device-request-diagnostics-');
+@@ -47,13 +84,97 @@ async function withDiagnosticsServer(
+   });
+   try {
+     const port = await listenOnLoopback(server);
+-    await run({ baseUrl: `http://127.0.0.1:${port}`, sessionsDir });
++    await run({ baseUrl: `http://127.0.0.1:${port}`, sessionsDir, server });
+   } finally {
+     await closeLoopbackServer(server);
+     fs.rmSync(stateDir, { recursive: true, force: true });
+   }
+ }
+ 
++/** `src/daemon.ts` exits on `uncaughtException`, so an abandoned read must never raise one. */
++function watchUncaughtExceptions() {
++  const uncaught: unknown[] = [];
++  const record = (error: unknown) => {
++    uncaught.push(error);
++  };
++  process.on('uncaughtException', record);
++  return { uncaught, stop: () => process.off('uncaughtException', record) };
++}
++
++/** Holds every record open the route starts until the test answers it. */
++function holdRecordOpens() {
++  const createReadStream = fs.createReadStream;
++  const opens: Array<{ stream: fs.ReadStream; answer: (error?: Error) => void }> = [];
++  const spy = vi.spyOn(fs, 'createReadStream').mockImplementation((file, options) => {
++    const stream: fs.ReadStream = createReadStream(file, {
++      ...(typeof options === 'object' ? options : {}),
++      fs: {
++        ...fs,
++        open: (openFile, flags, mode, callback) => {
++          const answer = (error?: Error) => {
++            if (error) callback(error);
++            else fs.open(openFile, flags, mode, callback);
++          };
++          opens.push({ stream, answer });
++        },
++      },
++    });
++    return stream;
++  });
++  return { opens, restore: () => spy.mockRestore() };
++}
++
++/** Sends a diagnostics request for the test to abandon before the daemon answers it. */
++function requestToAbandon(server: http.Server, baseUrl: string) {
++  let response: http.ServerResponse | undefined;
++  server.once('request', (_request, res) => {
++    response = res;
++  });
++  let answered = false;
++  const request = http.get(
++    diagnosticsUrl(baseUrl, 'default', 'abc123'),
++    { headers: { authorization: 'Bearer daemon-secret' } },
++    () => {
++      answered = true;
++    },
++  );
++  request.on('error', () => {});
 +  return {
-+    replacementRefs,
-+    hint: replacementRefs ? settleReplacementHint(replacementRefs) : undefined,
++    async hangUp(): Promise<void> {
++      request.destroy();
++      await flushUntilDone(() => response?.destroyed === true, 'the daemon to see the hang-up');
++    },
++    assertNothingWritten(): void {
++      assert.equal(answered, false);
++      assert.equal(response?.headersSent, false);
++      assert.equal(response?.writableEnded, false);
++    },
 +  };
 +}
 +
-+/** The replacement route for a settled-diff frame: the diff's issued refs, ready to paste. */
-+function settleReplacementHint(replacementRefs: string[]): string {
-+  const list = replacementRefs.join(', ');
-+  return replacementRefs.length === 1
-+    ? `Retry with the ref the settled diff issued: ${list} — or capture a fresh interactive snapshot (snapshot -i).`
-+    : `Retry with one of the refs the settled diff issued: ${list} — or capture a fresh interactive snapshot (snapshot -i).`;
-+}
-+
-+function rejectionMessage(
-+  reason: RefFrameRejectReason,
-+  ref: string,
-+  replacement: SettledDiffReplacement | undefined,
-+): string {
-   switch (reason) {
-     case 'ref_frame_expired':
-       return `Ref ${ref} belongs to an expired ref frame — a device action since the snapshot invalidated it`;
-     case 'ref_generation_mismatch':
-       return `Ref ${ref} was minted from a superseded snapshot generation`;
-     case 'plain_ref_requires_complete_frame':
--      return `Ref ${ref} needs a complete snapshot — the current frame only authorizes its emitted refs`;
-+      if (!replacement) {
-+        return `Ref ${ref} needs a complete snapshot — the current frame only authorizes its emitted refs`;
-+      }
-+      return replacement.replacementRefs
-+        ? `Ref ${ref} needs a complete snapshot — a settled diff replaced the ref frame and only authorizes its issued refs`
-+        : `Ref ${ref} needs a complete snapshot — a settled diff replaced the ref frame and issued no refs`;
-     case 'ref_not_issued':
-       return `Ref ${ref} was not issued by the current ref frame`;
-   }
++/** Answers a held open of an abandoned record and expects the stream to close quietly. */
++async function assertAbandonedRecordCloses(
++  open: ReturnType<typeof holdRecordOpens>['opens'][number],
++  openError: Error | undefined,
++): Promise<void> {
++  const { stream, answer } =
 ```
 
-**File**: `packages/daemon/src/execution/session-snapshot.ts` (modified, +14/-3)
+**File**: `packages/daemon/src/server/request-diagnostics-http.ts` (modified, +3/-0)
+```diff
+@@ -16,6 +16,7 @@
+ 
+ import fs from 'node:fs';
+ import http from 'node:http';
++import { finished } from 'node:stream';
+ import { AppError, normalizeError, type DiagnosticsRecordRef } from '@agent-device/kernel/errors';
+ import type { DaemonRequest } from '../core/daemon-request.ts';
+ import { isSafeSessionSegment } from '@agent-device/host-kit/session-paths';
+@@ -153,6 +154,8 @@ async function handleRequestDiagnostics(
+     }
+ 
+     const stream = fs.createReadStream(recordPath);
++    // `pipe` only unpipes from a response that goes away, which would leave the record open.
++    finished(res, () => stream.destroy());
+     res.statusCode = 200;
+     res.setHeader('content-type', REQUEST_DIAGNOSTICS_CONTENT_TYPE);
+     res.setHeader('content-length', String(stats.size));
+```
+
+**File**: `test/wire-compat/ledger.json` (modified, +3/-3)
+```diff
+@@ -91,7 +91,7 @@
+     "packages/daemon/src/server/request-diagnostics-http.ts#REQUEST_DIAGNOSTICS_CONTENT_TYPE": "sha256:16bbd9ae7eaeaaa8c8cbd6e65c4ce786a6c5230c5351288228bbf1a6f11bdcdc",
+     "packages/daemon/src/server/request-diagnostics-http.ts#RequestDiagnosticsHttpAuthorizer": "sha256:24b0fa6b1d965e5cf6503a4665148dc6360c56bf5a0ae710eeaa76a73a62c52a",
+     "packages/daemon/src/server/request-diagnostics-http.ts#RequestDiagnosticsHttpOptions": "sha256:cd2c0dda77d2bc434857aea07206a5491ce5f0b82cb86628569f607d6c2cebcf",
+-    "packages/daemon/src/server/request-diagnostics-http.ts#handleRequestDiagnostics": "sha256:08d3fd203cd7e47814cf8c50f710e86bee28ac2818dbf93910ae49725b97468a",
++    "packages/daemon/src/server/request-diagnostics-http.ts#handleRequestDiagnostics": "sha256:08bac2c80b78af4da35d18ee79b662003b6b3d3853717d48fd4c8ca8dfc46cab",
+     "packages/daemon/src/server/request-diagnostics-http.ts#resolveRequestDiagnosticsHttpRoute": "sha256:4ff07623b27a6f7461e1addb87aabd149904da63f7462149ae4114d14336cde0",
+     "packages/daemon-contracts/src/request-progress-protocol.ts#DaemonProgressEnvelope": "sha256:16162d01cfc43fc6a0198dbba3358981c1a278a70f7494ebe70d051f517cfb22",
+     "packages/daemon-contracts/src/request-progress-protocol.ts#DaemonResponseEnvelope": "sha256:202ae64836af890549a1d95963903f9a506294b80bd0862c1b708e72d7f286d0",
+@@ -354,8 +354,8 @@
+     },
+     {
+       "declaration": "packages/daemon/src/server/request-diagnostics-http.ts#handleRequestDiagnostics",
+-      "digest": "sha256:08d3fd203cd7e47814cf8c50f710e86bee28ac2818dbf93910ae49725b97468a",
+-      "rationale": "#2198 context: asks isTenantAddressableSessionName instead of applying the prefix rule locally. Same UNAUTHORIZED code, same 'Session is outside this tenant' message and same 401 body for the attested-tenant case the rule still refuses; the only difference a peer can observe is that an unattested tenant now gets the 200 + ndjson record it already knows how to read instead of a 401 it could not act on. Implementation-only HTTP error repair under ADR 0006: setup failures use the shared streamed failure helper. Before headers, it emits the existing REST JSON error shape with an error status; after headers, it destroys the incomplete transfer. Successful diagnostics remain 200 with the same NDJSON bytes. Released clients reject error statuses before reading diagnostic records, so no successful response parser or request requirement changes."
++      "digest": "sha256:08bac2c80b78af4da35d18ee79b662003b6b3d3853717d48fd4c8ca8dfc46cab",
++      "rationale": "Server-side cleanup only. The record read stream is now destroyed once the response finishes, errors or is abandoned, so a caller that hangs up no longer leaks the file descriptor. The response head, body bytes, status codes and JSON error shapes are unchanged, and no request or response field changes, so a released client parses every answer as before."
+     },
+     {
+       "declaration": "packages/kernel/src/contracts.ts#LEASE_BACKENDS",
+```
+
+---
+
+### Incident Patch 3: `b69cf456` (2026-11-27)
+**Commit Message**: fix(android): stop closing foreign apps during recording dialog recovery (#5142)
+
+* fix(android): stop closing foreign apps during recording dialog recovery
+
+A recording-only recovery tapped Close app on any "isn't responding"
+dialog before type and every generic-route command, including a dialog
+owned by another app. Delete it. The blocking-dialog guard already runs
+for type and the guarded generic commands with or without a recording:
+it recovers the session app's ANR and refuses another app's ANR with the
+alert dismiss hint. app-switcher now declares that guard like home and
+back. screenshot and telephony stay unguarded, so a recording no longer
+makes them close dialogs.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(android): resolve ANR owners and wait for the dialog before relaunch
+
+An ANR window title names a process, not a package. The observer now
+resolves the owning package from dumpsys activity processes, and a
+process with no single owning package stays unowned, so the guard
+refuses it. When no window dump answers, a visible ANR is found by its
+Wait button and its not-responding process. App-ANR recovery relaunches
+the app only after the dialog has left. app
+
+**File**: `packages/contracts/src/android-observation.ts` (modified, +20/-2)
+```diff
+@@ -4,7 +4,13 @@ import type { SnapshotNode } from '@agent-device/kernel/snapshot';
+ 
+ /** Focus facts that are safe to pass between the daemon and an Android owner. */
+ export type AndroidBlockingDialogFocus = Readonly<{
++  /**
++   * The package that owns the not-responding process. It is present only when the observer
++   * resolved exactly one owning package, so an absent package means foreign or unresolved.
++   */
+   package?: string;
++  /** The not-responding process that the dialog names. A process name is not a package name. */
++  process?: string;
+   focusedWindow: string;
+   raw: string;
+ }>;
+@@ -29,14 +35,23 @@ export type AndroidObservationCommandResult = Readonly<{
+   stderr: string;
+ }>;
+ 
++/**
++ * `requireComplete` rejects a truncated or sparse capture. Only a reader that infers a node is
++ * absent sets it; a reader that looks for a present node can use a partial capture.
++ */
++export type AndroidSnapshotReadOptions = Readonly<{ requireComplete?: boolean }>;
++
+ /** Raw Android mechanics supplied by root composition to the package-owned observer. */
+ export type AndroidObservationHost = Readonly<{
+   runAdb(
+     device: DeviceInfo,
+     args: readonly string[],
+     options?: Readonly<{ allowFailure?: boolean; timeoutMs?: number }>,
+   ): Promise<AndroidObservationCommandResult>;
+-  readSnapshotNodes(device: DeviceInfo): Promise<SnapshotNode[]>;
++  readSnapshotNodes(
++    device: DeviceInfo,
++    options?: AndroidSnapshotReadOptions,
++  ): Promise<SnapshotNode[]>;
+   openApp(device: DeviceInfo, appBundleId: string): Promise<void>;
+ }>;
+ 
+@@ -49,7 +64,10 @@ export type AndroidObservationAdapter = Readonly<{
+     appBundleId: string,
+     options?: Readonly<{ requireNoBlockingDialog?: boolean }>,
+   ): Promise<boolean>;
+-  readSnapshotNodes(device: DeviceInfo): Promise<SnapshotNode[]>;
++  readSnapshotNodes(
++    device: DeviceInfo,
++    options?: AndroidSnapshotReadOptions,
++  ): Promise<SnapshotNode[]>;
+   tap(device: DeviceInfo, x: number, y: number): Promise<AndroidObservationCommandResult>;
+   openApp(device: DeviceInfo, appBundleId: string): Promise<void>;
+   readScreenSize(device: DeviceInfo): Promise<Readonly<{ width: number; height: number }>>;
+```
+
+**File**: `packages/daemon/src/__tests__/support/android-anr-observation.ts` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
++import type { AndroidObservationAdapter } from '@agent-device/contracts/android-observation';
++import type { SnapshotNode } from '@agent-device/kernel/snapshot';
++
++/** The event a tap on the ANR dialog's Close app button records. */
++export const ANR_CLOSE_APP_TAP_EVENT = 'tap 210 640';
++/** The event recorded when a snapshot first shows the ANR dialog gone. */
++export const ANR_DIALOG_CLEARED_EVENT = 'dialog cleared';
++
++/**
++ * An Android observation port with an "isn't responding" dialog owned by `dialogPackage` in focus.
++ * The tap on Close app does not remove the dialog by itself: the next snapshot sees it gone, as
++ * Android removes the dialog after it kills the process. `events` records taps, the dialog
++ * clearing, and app launches in order.
++ */
++export function makeAnrDialogObservation(dialogPackage: string): {
++  observation: AndroidObservationAdapter;
++  events: string[];
++} {
++  const events: string[] = [];
++  const dialogNodes: SnapshotNode[] = [
++    {
++      index: 0,
++      ref: 'e0',
++      type: 'android.widget.TextView',
++      label: `${dialogPackage} isn't responding`,
++      rect: { x: 50, y: 400, width: 500, height: 80 },
++    },
++    {
++      index: 1,
++      ref: 'e1',
++      type: 'android.widget.Button',
++      label: 'Close app',
++      identifier: 'android:id/aerr_close',
++      rect: { x: 100, y: 600, width: 220, height: 80 },
++    },
++    {
++      index: 2,
++      ref: 'e2',
++      type: 'android.widget.Button',
++      label: 'Wait',
++      identifier: 'android:id/aerr_wait',
++      rect: { x: 100, y: 700, width: 220, height: 80 },
++    },
++  ];
++  let closeTapped = false;
++  let cleared = false;
++  const observation: AndroidObservationAdapter = {
++    readAppState: async () => ({}),
++    readBlockingDialog: async () =>
++      cleared
++        ? { status: 'clear' }
++        : {
++            status: 'dialog',
++            focus: {
++              package: dialogPackage,
++              process: dialogPackage,
++              focusedWindow: `Application Not Responding: ${dialogPackage}`,
++              raw: `mCurrentFocus=Window{ffeedd u0 Application Not Responding: ${dialogPackage}}`,
++            },
++          },
++    readAppFocus: async (_device, appBundleId) => cleared && events.includes(`open ${appBundleId}`),
++    readSnapshotNodes: async () => {
++      if (closeTapped && !cleared) {
++        cleared = true;
++        events.push(ANR_DIALOG_CLEARED_EVENT);
++      }
++      return cleared ? [] : dialogNodes;
++    },
++    tap: async (_device, x, y) => {
++      events.push(`tap ${x} ${y}`);
++      closeTapped = true;
++      return { exitCode: 0, stdout: '', stderr: '' };
++    },
++    openApp: async (_device, appBundleId) => {
++      events.push(`open ${appBundleId}`);
++    },
++    readScreenSize: async () => ({ width: 1080, height: 1920 }),
++    isPermissionPackage: async () => false,
++  };
++  return { observation, events };
++}
+```
+
+**File**: `packages/daemon/src/__tests__/support/android-observation-fixture.ts` (modified, +3/-1)
 ```diff
 @@ -10,6 +10,7 @@ import {
-   refFrameState,
-   REF_FRAME_REASONS,
- } from '../core/ref-frame.ts';
-+import type { RefFrameOrigin } from '../core/ref-frame-slot.ts';
- import type { SessionRef, SessionState } from '../core/session-state.ts';
- import type { SessionStore } from '../core/session-store.ts';
+   getAndroidBlockingDialogObservation,
+   getAndroidScreenSize,
+   isAndroidPermissionPackage,
++  requireCompleteAndroidSnapshotCapture,
+   openAndroidApp,
+   runAndroidAdb,
+   snapshotAndroid,
+@@ -22,8 +23,9 @@ const mechanicsObservationHost: AndroidObservationHost = Object.freeze({
+     const result = await runAndroidAdb(device, args, options);
+     return { exitCode: result.exitCode, stdout: result.stdout, stderr: result.stderr };
+   },
+-  async readSnapshotNodes(device) {
++  async readSnapshotNodes(device, options) {
+     const rawSnapshot = await snapshotAndroid(device, { interactiveOnly: false });
++    if (options?.requireComplete) requireCompleteAndroidSnapshotCapture(rawSnapshot);
+     return buildSnapshotState(androidSnapshotPublicationInput(rawSnapshot), undefined).nodes;
+   },
+   async openApp(device, appBundleId) {
+```
+
+**File**: `packages/daemon/src/execution/__tests__/android-owner-seam.test.ts` (modified, +1/-7)
+```diff
+@@ -2,10 +2,7 @@ import { test, expect, vi } from 'vitest';
+ import type { AndroidObservationAdapter } from '@agent-device/contracts/android-observation';
+ import { makeAndroidSession } from '../../__tests__/support/session-factories.ts';
+ import { makeTestScreenRecordingResource } from '../../__tests__/support/screen-recording-live-handle.ts';
+-import {
+-  ensureAndroidBlockingSystemDialogReady,
+-  recoverAndroidBlockingSystemDialog,
+-} from '../android-system-dialog.ts';
++import { ensureAndroidBlockingSystemDialogReady } from '../android-system-dialog.ts';
+ import { detectAndroidEscapeSurface } from '../android-foreground-surface.ts';
+ import { resolveDirectTouchReferenceFrameSafely } from '../interaction/internal/interaction-touch-reference-frame.ts';
+ import { SessionStore } from '../../core/session-store.ts';
+@@ -48,9 +45,6 @@ test('provider-owned Android sessions bypass local observation and recovery', as
+       observation,
+     }),
+   ).resolves.toEqual({ status: 'clear' });
+-  await expect(recoverAndroidBlockingSystemDialog({ session, observation })).resolves.toEqual({
+-    status: 'absent',
+-  });
+   await expect(detectAndroidEscapeSurface(session, observation)).resolves.toBeNull();
+   session.snapshot = {
+     createdAt: 0,
+```
+
+**File**: `packages/daemon/src/execution/__tests__/android-system-dialog-occlusion.test.ts` (modified, +133/-99)
+```diff
+@@ -1,24 +1,45 @@
+ import { test, expect, vi } from 'vitest';
  
-@@ -98,8 +99,16 @@ function normalizeRefBody(ref: string): string {
-  * epoch — a plain ref then requires a complete frame, and a pinned ref outside
-  * the set is rejected. An empty partial result does not supersede existing
-  * authority (it leaves the frame untouched), so a useful prior frame survives.
-+ *
-+ * `origin` records which publication issued the frame (ADR 0014 amendment): the
-+ * settle path passes `settle-diff` so a later plain-ref refusal can name the
-+ * diff as the replacement; every other partial publication keeps `partial`.
-  */
--export function markSessionPartialRefsIssued(session: SessionState, refs: Iterable<string>): void {
-+export function markSessionPartialRefsIssued(
-+  session: SessionState,
-+  refs: Iterable<string>,
-+  origin: RefFrameOrigin = 'partial',
-+): void {
-   const scope = new Set<string>();
-   for (const ref of refs) {
-     const body = normalizeRefBody(ref);
-@@ -115,7 +124,7 @@ export function markSessionPartialRefsIssued(session: SessionState, refs: Iterab
-   // depend on ancestors, siblings and viewport outside the emitted subset, so the whole
-   // tree is kept while the issuance set bounds authority) and the frozen epoch that keeps
-   // a later read-only capture from invalidating a correct pin from this frame.
--  activatePartialRefFrame(session, scope);
-+  activatePartialRefFrame(session, scope, origin);
+-// #1832: blocking-dialog recovery reads the daemon presentation, so it must also consume that
+-// presentation's OCCLUSION result. A stale "App isn't responding" surface left under the foreground
+-// one must not trigger recovery, and a covered "Close app" must not be tapped ahead of the visible
++// #1832: app-ANR recovery reads the daemon presentation, so it must also consume that
++// presentation's OCCLUSION result. A covered "Close app" must not be tapped ahead of the visible
+ // one — the exact disagreement routing through buildSnapshotState exists to remove.
+ vi.mock('@agent-device/platform-android/mechanics', async (importOriginal) => {
+   const actual = await importOriginal<typeof import('@agent-device/platform-android/mechanics')>();
+   return { ...actual, snapshotAndroid: vi.fn(), runAndroidAdb: vi.fn() };
+ });
+ 
+-import { runAndroidAdb, snapshotAndroid } from '@agent-device/platform-android/mechanics';
+-import { recoverAndroidBlockingSystemDialog as recoverOwnedAndroidBlockingSystemDialog } from '../android-system-dialog.ts';
++import {
++  createAndroidSnapshotCapture,
++  runAndroidAdb,
++  snapshotAndroid,
++} from '@agent-device/platform-android/mechanics';
++import type { AndroidObservationAdapter } from '@agent-device/contracts/android-observation';
++import { ensureAndroidBlockingSystemDialogReady } from '../android-system-dialog.ts';
+ import { androidObservationPolicyFixture as androidObservation } from '../../__tests__/support/android-observation-fixture.ts';
+ import { makeAndroidSession } from '../../__tests__/support/session-factories.ts';
+-import { makeTestScreenRecordingResource } from '../../__tests__/support/screen-recording-live-handle.ts';
+ import { makeAndroidSnapshotCapture } from '@agent-device/platform-android/snapshot-capture-fixtures';
+ 
+-const recoverAndroidBlockingSystemDialog = (
+-  params: Omit<Parameters<typeof recoverOwnedAndroidBlockingSystemDialog>[0], 'observation'>,
+-) => recoverOwnedAndroidBlockingSystemDialog({ ...params, observation: androidObservation });
++const APP = 'com.example.demo';
++
++/** The session app's ANR is in focus; the Close app taps and the relaunch go through mechanics. */
++const appAnrObservation: AndroidObservationAdapter = {
++  ...androidObservation,
++  readBlockingDialog: async () => ({
++    status: 'dialog',
++    focus: { package: APP, focusedWindow: `Application Not Responding: ${APP}`, raw: 'ANR' },
++  }),
++  readAppFocus: async () => true,
++  openApp: async () => undefined,
++};
++
++async function recoverAppAnr(sessionName: string) {
++  return await ensureAndroidBlockingSystemDialogReady({
++    session: makeAndroidSession(sessionName, { appBundleId: APP }),
++    command: 'press',
++    phase: 'before-command',
++    observation: appAnrObservation,
++  });
++}
+ 
+ const SCREEN = { x: 0, y: 0, width: 1080, height: 2400 };
+ 
+@@ -31,16 +52,6 @@ const foregroundSheet = (index: number) => ({
+   rect: SCREEN,
+ });
+ 
+-function recordingSession(name: string) {
+-  const session = makeAndroidSession(name);
+-  session.screenRecording = makeTestScreenRecordingResource(session, {
+-    backend: 'adb screenrecord',
+-    outPath: '/tmp/anr.mp4',
+-    startedAt: 0,
+-  });
+-  return session;
+-}
+-
+ function tappedPoints(): Array<{ x: number; y: number }> {
+   return vi
+     .mocked(runAndroidAdb)
+@@ -101,57 +112,12 @@ test('recovery taps the reachable Close app, not a covered one that comes first'
+     .mockResolvedValue(makeAndroidSnapshotCapture([]) as never);
+   vi.mocked(runAndroidAdb).mockResolvedValue({ exitCode: 0, stdout: '', stderr: '' } as never);
+ 
+-  const result = await recoverAndroidBlockingSystemDialog({
+-    session: recordingSession('anr-covered-button'),
+-  });
++  const result = await recoverAppAnr('anr-covered-button');
+ 
+   expect(result.status).toBe('recovered');
+   expect(tappedPoints()).toEqual([{ x: 140, y: 1840 }]);
+ });
+ 
+-test('a fully covered dialog does not trigger recovery', async () => {
+-  vi.mocked(runAndroidAdb).mockReset();
+-  const staleDialog = {
+-    index: 0,
+-    type: 'TextView',
+-    label: "App isn't responding",
+-    hittable: true,
+-    rect: { x: 0, y: 100, width: 1080, height: 60 },
+-  };
+-  const staleCloseApp = {
+-    index: 1,
+-    type: 'Button',
+-    label: 'Close app',
+-    identifier: 'android:id/aerr_close',
+-    hittable: true,
+-    rect: { x: 40, y: 300, width: 200, height: 80 },
+-  };
+-  const staleWait = {
+-    index: 2,
+-    type: 'Button',
+-    label: 'Wait',
+-    identifier: 'android:id/aerr_wait',
+-    hittable: true,
+-    rect: { x: 40, y: 400, width: 200, height: 80 },
+-  };
+-  vi.mocked(snapshotAndroid).mockResolvedValue(
+-    makeAndroidSnapshotCapture([
+-      staleDialog,
+-      staleCloseApp,
+-      staleWait,
+-      foregroundSheet(3),
+-    ]) as never,
+-  );
+-  vi.mocked(runAndroidAdb).mockResolvedValue({ exitCode: 0, stdout: '', stderr: '' } as never);
+-
+-  const result = await recoverAndroidBlockingSystemDialog({
+-    session: record
+```
+
+**File**: `packages/daemon/src/execution/__tests__/android-system-dialog-readiness.test.ts` (modified, +10/-2)
+```diff
+@@ -49,6 +49,13 @@ function anrDialogNodes(): RawSnapshotNode[] {
+       identifier: 'android:id/aerr_close',
+       rect: CLOSE_APP_RECT,
+     },
++    {
++      index: 2,
++      type: 'android.widget.Button',
++      label: 'Wait',
++      identifier: 'android:id/aerr_wait',
++      rect: { x: 100, y: 700, width: 220, height: 80 },
++    },
+   ];
  }
  
- /**
-@@ -140,7 +149,9 @@ export function issueSettleRefs(
-   if (!ref || !settle?.diff) return undefined;
-   const session = sessionStore.resolveCurrent(ref);
-   if (!session) return undefined;
--  markSessionPartialRefsIssued(session, collectSettleIssuedRefBodies(settle));
-+  // The settle-diff origin is what lets a later plain-ref refusal (#4571) name this
-+  // diff as the replacement instead of pointing at a generic recapture.
-+  markSessionPartialRefsIssued(session, collectSettleIssuedRefBodies(settle), 'settle-diff');
-   return session.snapshotGeneration;
- }
+@@ -60,7 +67,7 @@ function coveredCloseAppNodes(): RawSnapshotNode[] {
+   return [
+     ...anrDialogNodes(),
+     {
+-      index: 2,
++      index: 3,
+       type: 'com.google.android.material.bottomsheet.BottomSheetDialog',
+       identifier: 'com.example:id/bottom_sheet',
+       hittable: true,
+@@ -173,10 +180,11 @@ test('an ANR that surfaces between two commands is recovered by the next pre-dis
+ test("the session app's ANR is recovered on a device in another language", async () => {
+   // Recovery finds Close app by its framework id, so a translated label does not hide it.
+   const session = makeAndroidSession('readiness-anr-localized', { appBundleId: APP });
+-  const [title, closeApp] = anrDialogNodes();
++  const [title, closeApp, wait] = anrDialogNodes();
+   screenNodes = [
+     { ...title!, label: `${APP} reagiert nicht` },
+     { ...closeApp!, label: 'App schließen' },
++    { ...wait!, label: 'Warten' },
+   ];
+   const { observation, calls } = makeObservation(anrFocus);
  
+```
+
+**File**: `packages/daemon/src/execution/__tests__/android-system-dialog-ref-frame.test.ts` (modified, +27/-27)
+```diff
+@@ -1,66 +1,66 @@
+ import { test, expect, vi } from 'vitest';
+ 
+-// ADR 0014: Android blocking-dialog recovery is itself device-mutating, so its
+-// recovery tap must cross the side-effect seam and expire the ref frame.
++// ADR 0014: Android app-ANR recovery is itself device-mutating, so its recovery tap must cross the
++// side-effect seam and expire the ref frame.
+ vi.mock('@agent-device/platform-android/mechanics', async (importOriginal) => {
+   const actual = await importOriginal<typeof import('@agent-device/platform-android/mechanics')>();
+   return { ...actual, snapshotAndroid: vi.fn(), runAndroidAdb: vi.fn() };
+ });
+ 
+ import { runAndroidAdb, snapshotAndroid } from '@agent-device/platform-android/mechanics';
+-import { recoverAndroidBlockingSystemDialog as recoverOwnedAndroidBlockingSystemDialog } from '../android-system-dialog.ts';
++import type { AndroidObservationAdapter } from '@agent-device/contracts/android-observation';
++import { ensureAndroidBlockingSystemDialogReady } from '../android-system-dialog.ts';
+ import { androidObservationPolicyFixture as androidObservation } from '../../__tests__/support/android-observation-fixture.ts';
+ import { makeAndroidSession } from '../../__tests__/support/session-factories.ts';
+-import { makeTestScreenRecordingResource } from '../../__tests__/support/screen-recording-live-handle.ts';
+ import { makeAndroidSnapshotCapture } from '@agent-device/platform-android/snapshot-capture-fixtures';
+ import { refFrameState } from '../../core/ref-frame.ts';
+ 
+-const recoverAndroidBlockingSystemDialog = (
+-  params: Omit<Parameters<typeof recoverOwnedAndroidBlockingSystemDialog>[0], 'observation'>,
+-) => recoverOwnedAndroidBlockingSystemDialog({ ...params, observation: androidObservation });
++const APP = 'com.example.demo';
+ 
+-test('android blocking-dialog recovery expires the ref frame before its recovery tap', async () => {
+-  const dialog = {
+-    index: 0,
+-    type: 'TextView',
+-    label: "App isn't responding",
+-    rect: { x: 0, y: 0, width: 300, height: 60 },
+-  };
++test('android app-ANR recovery expires the ref frame before its recovery tap', async () => {
+   const closeApp = {
+-    index: 1,
++    index: 0,
+     type: 'Button',
+     label: 'Close app',
+     identifier: 'android:id/aerr_close',
+     hittable: true,
+     rect: { x: 20, y: 200, width: 120, height: 44 },
+   };
+   const wait = {
+-    index: 2,
++    index: 1,
+     type: 'Button',
+     label: 'Wait',
+     identifier: 'android:id/aerr_wait',
+     hittable: true,
+     rect: { x: 20, y: 260, width: 120, height: 44 },
+   };
+-  // First read: the blocking dialog is present (drives recovery). Post-tap poll:
+-  // the dialog is gone, so recovery completes without sleeping through retries.
++  // First read: the dialog drives recovery. Next read: the dialog has left after Close app.
+   vi.mocked(snapshotAndroid)
+-    .mockResolvedValueOnce(makeAndroidSnapshotCapture([dialog, closeApp, wait]) as never)
++    .mockResolvedValueOnce(makeAndroidSnapshotCapture([closeApp, wait]) as never)
+     .mockResolvedValue(makeAndroidSnapshotCapture([]) as never);
+   vi.mocked(runAndroidAdb).mockResolvedValue({ exitCode: 0, stdout: '', stderr: '' } as never);
++  const observation: AndroidObservationAdapter = {
++    ...androidObservation,
++    readBlockingDialog: async () => ({
++      status: 'dialog',
++      focus: { package: APP, focusedWindow: `Application Not Responding: ${APP}`, raw: 'ANR' },
++    }),
++    readAppFocus: async () => true,
++    openApp: async () => undefined,
++  };
+ 
+-  const session = makeAndroidSession('anr-recovery');
+-  session.screenRecording = makeTestScreenRecordingResource(session, {
+-    backend: 'adb screenrecord',
+-    outPath: '/tmp/anr.mp4',
+-    startedAt: 0,
+-  });
++  const session = makeAndroidSession('anr-recovery', { appBundleId: APP });
+   expect(refFrameState(session)).toBe('active');
+ 
+-  const result = await recoverAndroidBlockingSystemDialog({ session });
++  const result = await ensureAndroidBlockingSystemDialogReady({
++    session,
++    command: 'press',
++    phase: 'before-command',
++    observation,
++  });
+ 
+   // The recovery tap was dispatched, and the frame is expired as a result.
+   expect(vi.mocked(runAndroidAdb)).toHaveBeenCalled();
+   expect(refFrameState(session)).toBe('expired');
+-  expect(result.status).not.toBe('absent');
++  expect(result.status).toBe('recovered');
+ });
+```
+
+**File**: `packages/daemon/src/execution/__tests__/android-system-dialog.test.ts` (removed, +0/-47)
+```diff
+@@ -1,47 +0,0 @@
+-import { test, expect, vi } from 'vitest';
+-import { AppError } from '@agent-device/kernel/errors';
+-import { makeAndroidSession } from '../../__tests__/support/session-factories.ts';
+-import { makeTestScreenRecordingResource } from '../../__tests__/support/screen-recording-live-handle.ts';
+-
+-vi.mock('@agent-device/platform-android/mechanics', async (importOriginal) => {
+-  const actual = await importOriginal<typeof import('@agent-device/platform-android/mechanics')>();
+-  return { ...actual, snapshotAndroid: vi.fn() };
+-});
+-
+-import { snapshotAndroid } from '@agent-device/platform-android/mechanics';
+-import { recoverAndroidBlockingSystemDialog as recoverOwnedAndroidBlockingSystemDialog } from '../android-system-dialog.ts';
+-import { androidObservationPolicyFixture as androidObservation } from '../../__tests__/support/android-observation-fixture.ts';
+-
+-const recoverAndroidBlockingSystemDialog = (
+-  params: Omit<Parameters<typeof recoverOwnedAndroidBlockingSystemDialog>[0], 'observation'>,
+-) => recoverOwnedAndroidBlockingSystemDialog({ ...params, observation: androidObservation });
+-
+-test('inspection failure is carried as a bounded unknown readiness warning', async () => {
+-  const longErrorMessage = `Android snapshot helper is unavailable:\n\t${'message  '.repeat(60)}`;
+-  const longHint = `Run pnpm build:android after checking the helper.\n\t${'hint  '.repeat(60)}`;
+-  vi.mocked(snapshotAndroid).mockRejectedValue(
+-    new AppError('COMMAND_FAILED', longErrorMessage, {
+-      hint: longHint,
+-    }),
+-  );
+-  const session = makeAndroidSession('inspection-warning');
+-  session.screenRecording = makeTestScreenRecordingResource(session, {
+-    backend: 'adb screenrecord',
+-    outPath: '/tmp/inspection-warning.mp4',
+-    startedAt: 0,
+-  });
+-
+-  const result = await recoverAndroidBlockingSystemDialog({ session });
+-
+-  expect(result).toMatchObject({
+-    status: 'unknown',
+-    reason: 'inspection-failed',
+-    warning: expect.stringContaining('Android blocking-dialog readiness could not be inspected'),
+-  });
+-  if (result.status === 'unknown') {
+-    expect(result.warning).toMatch(
+-      /^Android blocking-dialog readiness could not be inspected; the command continued\. Inspection error: .{239}… Hint: .{239}…$/,
+-    );
+-    expect(result.warning).not.toMatch(/[\t\r\n]| {2,}/);
+-  }
+-});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5079** (2026-11-24): fix(apple): press Home through simulator HID on a foldable simulator (@kacperkapusciak)
-- **PR #5077** (2026-11-24): test(daemon-client): publish startup phase fixtures atomically (@thymikee)
-- **PR #5076** (2026-11-24): fix(device): select the only booted iPhone or iPad before ranking iPhones above iPads (@sjkim-expo)
-- **PR #5075** (2026-11-24): fix(settings): accept union-valued permission targets without mode (@thymikee)
-- **PR #5073** (closed): fix(test): repair provider restart test imports on 0.22 (@thymikee)
-- **PR #5072** (2026-11-24): refactor(daemon): bind find actions to the admitted session lifetime (@thymikee)
+- **PR #5200** (2026-11-29): perf(ios): reuse orientation when preparing a synthesized tap (@thymikee)
+- **PR #5197** (2026-11-29): perf(snapshot): resolve the local bridge target while the surface probe runs (@thymikee)
+- **PR #5196** (2026-11-29): perf(apple-runner): read an installed package's runner fingerprint once (@thymikee)
+- **PR #5195** (2026-11-29): perf(ios): verify a warm Simulator bridge read's target in the guest (@thymikee)
+- **PR #5194** (2026-11-29): perf(daemon-client): replay a built checkout's code signature from the stat cache (@thymikee)
+- **PR #5193** (2026-11-29): perf(daemon-client): read the registration lock without a process-table run (@thymikee)
 
 ---
 
@@ -2643,54 +2904,28 @@ of its issued refs, the refusal:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. harmonyos): clamp the open foreground probe's hdc read to the request deadline
+## X. security): warn before sending credentials over plain http to non-loopback hosts
 
 **RULE**:
-When implementing operations in `docs/evidence/ad-5055-lega/replay-lega.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/contracts/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4dffcd31`: harmonyos): clamp the open foreground probe's hdc read to the request deadline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21f8edd2`: security): warn before sending credentials over plain http to non-loopback hosts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/evidence/ad-5055-lega/replay-lega.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/contracts/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-{
-  "success": false,
-  "error": {
-    "code": "REPLAY_DIVERGENCE",
-    "message": "Daemon request deadline exceeded",
-    "hint": "Check completed steps and the current device state before retrying the timed-out operation.",
-    "diagnosticId": "mwu8qema-6d287442",
-    "logPath": "<state-dir>/sessions/cwd_1dd430edfb664982_default/requests/97d848997a368c7f.ndjson",
-    "diagnosticsRecord": {
-      "session": "cwd:1dd430edfb664982:default",
-      "requestId": "97d848997a368c7f"
+    "./credential-transport": {
+      "types": "./src/credential-transport.ts",
+      "default": "./src/credential-transport.ts"
     },
-    "details": {
-      "reason": "daemon_request_timeout",
-      "replayPath": "one-line.ad",
-      "step": 1,
-      "action": "open",
-      "positionals": ["<arg>"],
-      "artifactPaths": [],
-      "divergence": {
-        "version": 1,
-        "kind": "action-failure",
-        "step": {
-          "index": 1,
-          "source": {
-            "path": "one-line.ad",
-            "line": 1
-          }
-        },
-        "action": "open \"com.sankuai.dianping\"",
-        "cause": {
-          "code": "COMMAND_FAILED",
-          "message": "request canceled",
-          "hint": "The request was canceled intentionally (explicit cancel or client disconnect) \u2014 no retry is needed unless the cancellation was
+    "./loopback-host": {
+      "types": "./src/loopback-host.ts",
+      "default": "./src/loopback-host.ts"
+    },
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2700,7 +2935,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4dffcd31` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21f8edd2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

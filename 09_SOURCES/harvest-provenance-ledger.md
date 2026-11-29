@@ -14369,3 +14369,7 @@ Every entry in this ledger must capture:
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `4426cb51` | Multi-dimensional audit evidence | 2026-11-29T14:37:12.888Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `234e8119` | Multi-dimensional audit evidence | 2026-11-29T14:37:25.621Z |
 | `learn-dom-d-54846c0d` | `project://hf-conwayresearch-underdog-woof` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | 2026-11-29T14:38:07.479Z |
+| `learn-huggingface-cactus-compute-mirage` | `https://huggingface.co/Cactus-Compute/mirage` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-11-29T14:51:55.133Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `1820091e` | Multi-dimensional audit evidence | 2026-11-29T14:51:56.540Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `47e3fbe2` | Multi-dimensional audit evidence | 2026-11-29T14:52:03.723Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `93ab5332` | Multi-dimensional audit evidence | 2026-11-29T14:52:11.938Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T14:38:08.960Z",
+  "last_updated": "2026-11-29T14:52:18.962Z",
   "total_records": 2963,
   "domains": {
     "A": {
@@ -13020,8 +13020,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "054de8fddde594eed58222df2429e3e603fbfbe300d4cf023b8556d7b2b8d633",
-      "created_at": "2026-11-29T13:20:12.334Z"
+      "content_hash": "8461e1b13083c0d89a4d78703f3b85bea6520ba947e725c3c5d758bf61f40ed6",
+      "created_at": "2026-11-29T14:52:12.373Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -17749,8 +17749,8 @@
       "title": "Technical Construction Intelligence: callstack/agent-device Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-technical-construction-intelligence-callstack-agent-devic.md",
       "repository": "callstack/agent-device",
-      "content_hash": "1a0ed37669330a9a0148d2eec56d6f80764faff3ab404fb1d1fbab0578bdcedd",
-      "created_at": "2026-11-24T19:44:50.794Z"
+      "content_hash": "72b0cf821b5a32a5ac70e554ec83f123dff2f3be07bbbe129cda959fecb00bd6",
+      "created_at": "2026-11-29T14:52:04.192Z"
     },
     "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants",
@@ -17827,8 +17827,8 @@
       "title": "Technical Construction Intelligence: callstack-agent-device-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-learnings-technical-construction-intelligence-callstack-a.md",
       "repository": "callstack-agent-device-learnings",
-      "content_hash": "922d8dc014d2301bea22511b622d485077c9d74e405e1478100d5e28b2f61f93",
-      "created_at": "2026-11-24T19:45:02.488Z"
+      "content_hash": "397e21943fb4e252ed085f7f0d04d92b17e2f47a6a94458868e6a762ab5a7ac5",
+      "created_at": "2026-11-29T14:52:18.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants",
@@ -23376,8 +23376,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/mirage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-research-knowledge-intelligence-cactus-compute-mirage-c.md",
       "repository": "Cactus-Compute/mirage",
-      "content_hash": "abca0b08aeb3085a58fe5b5b21aa47854fd1870721e1748f1dcd526b9f6672e5",
-      "created_at": "2026-11-26T03:21:24.638Z"
+      "content_hash": "3f45174fbe43e173e9c011603150adec02227df0ceaea61498c26a27c6bd9802",
+      "created_at": "2026-11-29T14:51:55.377Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian",
@@ -23385,8 +23385,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-learnings-research-knowledge-intelligence-hf-cactus-com.md",
       "repository": "hf-cactus-compute-mirage-learnings",
-      "content_hash": "20e8b1d31536e06cdb1f60f87195c72d3942bff7c0a8decbb85bb283b3e3de4b",
-      "created_at": "2026-11-26T03:21:37.449Z"
+      "content_hash": "ec51e53698a0e7739c5445a20926c0b4314b1ca6b3fb61915b8032112af26bf3",
+      "created_at": "2026-11-29T14:52:16.694Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar",
@@ -41647,8 +41647,8 @@
       "title": "Design Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-zenbu-labs-terminal-browser-design-intelligence-zenbu-labs-terminal-browser-core.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "00c6396c76e8541cda12bb32f9a8676a73ef96a892ca2cd0a87f86c9d83e2e1e",
-      "created_at": "2026-11-23T21:23:05.477Z"
+      "content_hash": "47cdb1b6636a2ee3d4fd796a7a2a1df095fe91ea14e42dd711b9ca68b4ad6e35",
+      "created_at": "2026-11-29T14:51:57.001Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -41656,8 +41656,8 @@
       "title": "Design Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-zenbu-labs-terminal-browser-learnings-design-intelligence-zenbu-labs-terminal-br.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "2ac9200059b31532242dcc8d90e802007c465e5573b8cee39ba084abb82a9b84",
-      "created_at": "2026-11-23T21:23:17.018Z"
+      "content_hash": "d982af84564c8964dc76522174c51ec1f9720a1e34bebc8f55ea25f03917c00f",
+      "created_at": "2026-11-29T14:52:16.086Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ling-3-2-air-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ling-3-2-air-core-invariants",

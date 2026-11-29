@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T14:38:09.265Z",
+  "last_updated": "2026-11-29T14:52:19.321Z",
   "total_verified_learnings": 9156,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27532,
+  "total_items": 27539,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "f8ca5192",
-      "content_hash": "24d9d34c0c44f9cc045c63aeaad1ebf1d4542e2e8bbaad7c935aa0c09492911c",
+      "source_version": "93ab5332",
+      "content_hash": "54b9f8f3f7727a1fefde7238565ddf0d51b241aaca41f1343b194ced7518a28b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T13:20:12.533Z"
+      "persisted_at": "2026-11-29T14:52:12.559Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -220984,8 +220984,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "f8ca5192",
-      "content_hash": "0daaaa0c4cd694058d293e532e02e5f47a2160b26586bdaa73297e2ad26fd67c",
+      "source_version": "93ab5332",
+      "content_hash": "79de2c5b1b5aec6a3b517749357908b25e112122ee2729b7a84fd08b287c9957",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221263,6 +221263,11 @@
           "number": 11237,
           "title": "load the MAIN script once; fix globals read before the row's calls",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11244,
+          "title": "create the column-name Lua strings once, not per row",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221270,7 +221275,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T13:20:11.601Z",
+      "verified_at": "2026-11-29T14:52:11.699Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222462,10 +222467,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "f8ca5192",
-      "content_hash": "054de8fddde594eed58222df2429e3e603fbfbe300d4cf023b8556d7b2b8d633",
+      "source_version": "93ab5332",
+      "content_hash": "8461e1b13083c0d89a4d78703f3b85bea6520ba947e725c3c5d758bf61f40ed6",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T13:20:12.334Z"
+      "persisted_at": "2026-11-29T14:52:12.373Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -231447,8 +231452,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "690f59f2",
-      "content_hash": "062c639bcf4f29f1b3a6bb9ffa7e0652da2992dfd3963415fb892e5c6d5ce125",
+      "source_version": "1820091e",
+      "content_hash": "7b347e59a4b9c11ef80b92fd5035f531a8b0ab58a9f783a09184006df7c2b8b3",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -231496,6 +231501,11 @@
           "number": 10617,
           "title": "Image transmission throttle limit inside rex",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11242,
+          "title": "Browser ui improvements",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231503,7 +231513,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T06:43:58.845Z",
+      "verified_at": "2026-11-29T14:51:56.282Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231557,10 +231567,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "690f59f2",
-      "content_hash": "e0e315eeca6cb5d76c6a426fd70b4aa9bc5ac362b6946ffa406f73953dda946a",
+      "source_version": "1820091e",
+      "content_hash": "d1718846ddd17297bad173afeb62af003e732ae740ea4447a1613fbee989a7c1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T06:43:59.995Z"
+      "persisted_at": "2026-11-29T14:51:57.198Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -232341,9 +232351,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "613799efc22e7ba5a77e195deb0788cc66917cc25e69463612a897524dfe3691",
+      "content_hash": "9f44550681e2e0686e99109fd39a7aa0b2341b5fdb234e2f041d0111d39bf4d2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T06:44:12.387Z"
+      "persisted_at": "2026-11-29T14:52:16.272Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -237361,8 +237371,8 @@
       "slug": "callstack-agent-device",
       "platform": "github",
       "source_url": "https://github.com/callstack/agent-device",
-      "source_version": "3e0814c5",
-      "content_hash": "8e4886c885a0138baf923cc9bf5ea29ab0b02686a3f02447d42fad2a93b775a9",
+      "source_version": "47e3fbe2",
+      "content_hash": "0f23c7ec989874b952cde0d3cdd51456e3523372a39d3e0a24c305c60eddd5a3",
       "dossier_path": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "promoted_rules": [
@@ -237395,6 +237405,11 @@
           "number": 10823,
           "title": "name a sandbox-denied connect and leave that daemon alone",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11243,
+          "title": "warn before sending credentials over plain http to non-loopback hosts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237402,7 +237417,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T04:18:23.590Z",
+      "verified_at": "2026-11-29T14:52:03.469Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237444,10 +237459,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-technical-construction-intelligence-callstack-agent-devic.md",
       "title": "Technical Construction Intelligence: callstack/agent-device Core Invariants",
       "repository": "callstack/agent-device",
-      "source_version": "b2d4ec05",
-      "content_hash": "1a0ed37669330a9a0148d2eec56d6f80764faff3ab404fb1d1fbab0578bdcedd",
+      "source_version": "47e3fbe2",
+      "content_hash": "72b0cf821b5a32a5ac70e554ec83f123dff2f3be07bbbe129cda959fecb00bd6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T19:44:50.794Z"
+      "persisted_at": "2026-11-29T14:52:04.192Z"
     },
     "agent_contract-agent-contract-callstack-agent-device-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-callstack-agent-device-autonomous-specialist-persona",
@@ -237456,10 +237471,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/callstack-agent-device-agent-contract-callstack-agent-device-autonomous-speciali.md",
       "title": "Agent Contract: callstack/agent-device Autonomous Specialist Persona",
       "repository": "callstack/agent-device",
-      "source_version": "3e0814c5",
-      "content_hash": "b207c97f10a5a56ffd427044cb5e9023a7420dd6d9fb56caaef223191fa35bc2",
-      "domain_letter": "K",
-      "persisted_at": "2026-11-27T04:18:24.526Z"
+      "source_version": "47e3fbe2",
+      "content_hash": "4ebff6ecec01aae324c6a30399b913f9da670ea2931ad7faf1e898387c4c612d",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T14:52:04.372Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device",
@@ -237468,10 +237483,10 @@
       "relative_path": "08_VERIFICATION/callstack-agent-device-verification-protocol-empirical-defect-shield-for-callsta.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/agent-device",
       "repository": "callstack/agent-device",
-      "source_version": "3e0814c5",
-      "content_hash": "4ff5aa26de2bee3949021e595a4a4c88208a4ac2d60288bbed3bc86989425aee",
+      "source_version": "47e3fbe2",
+      "content_hash": "0f7a21ff2aaddbe6f32994293bf2cf851d38415904ae5b2bb063824098025327",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T04:18:24.721Z"
+      "persisted_at": "2026-11-29T14:52:04.535Z"
     },
     "learn-github-apache-pinot": {
       "learning_id": "learn-github-apache-pinot",
@@ -237667,9 +237682,9 @@
       "title": "Technical Construction Intelligence: callstack-agent-device-learnings Core Invariants",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "922d8dc014d2301bea22511b622d485077c9d74e405e1478100d5e28b2f61f93",
+      "content_hash": "397e21943fb4e252ed085f7f0d04d92b17e2f47a6a94458868e6a762ab5a7ac5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T19:45:02.488Z"
+      "persisted_at": "2026-11-29T14:52:18.962Z"
     },
     "agent_contract-agent-contract-callstack-agent-device-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-callstack-agent-device-learnings-autonomous-specialist-persona",
@@ -237679,9 +237694,9 @@
       "title": "Agent Contract: callstack-agent-device-learnings Autonomous Specialist Persona",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7538996e6ccfc8d59cd4c37e4e20d2ed619b91d07a68396e5c25efed59717ee",
-      "domain_letter": "K",
-      "persisted_at": "2026-11-27T04:18:38.309Z"
+      "content_hash": "97e477abdbaf23563d036fec359d4c2ebc4560038b98722b2d27279578a5fc46",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T14:52:19.156Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin",
@@ -237691,9 +237706,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-agent-device-learnings",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "e675d550733066bcbc499174d99510876b0a922033a23fb57d89207583312cb8",
+      "content_hash": "5d74770b7d22c86430d5aee57de5e758dd53d2464d26f8cc4c7c19e4155d4bb0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T04:18:38.492Z"
+      "persisted_at": "2026-11-29T14:52:19.321Z"
     },
     "learn-huggingface-canberkkkkkk-ema-lightning": {
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
@@ -256143,7 +256158,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cactus-Compute/mirage",
       "source_version": "hf-cactus-compute-mirage",
-      "content_hash": "6371256beaa2d308fcd117f414af925c6902c92f88c3185a2b4645a1a36f2056",
+      "content_hash": "d4a84e28c73b2da50eade4f9d7e169c926080b5caa17554bf7c30d50adb6a36a",
       "dossier_path": "07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md",
       "promoted_rules": [],
@@ -256152,7 +256167,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T03:21:24.129Z",
+      "verified_at": "2026-11-29T14:51:54.870Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256169,9 +256184,9 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/mirage Core Invariants",
       "repository": "Cactus-Compute/mirage",
       "source_version": "hf-cactus-compute-mirage",
-      "content_hash": "abca0b08aeb3085a58fe5b5b21aa47854fd1870721e1748f1dcd526b9f6672e5",
+      "content_hash": "3f45174fbe43e173e9c011603150adec02227df0ceaea61498c26a27c6bd9802",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T03:21:24.638Z"
+      "persisted_at": "2026-11-29T14:51:55.377Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian",
@@ -256181,9 +256196,9 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
       "repository": "hf-cactus-compute-mirage-learnings",
       "source_version": "HEAD",
-      "content_hash": "20e8b1d31536e06cdb1f60f87195c72d3942bff7c0a8decbb85bb283b3e3de4b",
+      "content_hash": "ec51e53698a0e7739c5445a20926c0b4314b1ca6b3fb61915b8032112af26bf3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T03:21:37.449Z"
+      "persisted_at": "2026-11-29T14:52:16.694Z"
     },
     "learn-github-dicklesworthstone-destructive_command_guard": {
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
@@ -335376,10 +335391,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-zenbu-labs-terminal-browser-design-intelligence-zenbu-labs-terminal-browser-core.md",
       "title": "Design Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "d486e054",
-      "content_hash": "00c6396c76e8541cda12bb32f9a8676a73ef96a892ca2cd0a87f86c9d83e2e1e",
+      "source_version": "1820091e",
+      "content_hash": "47cdb1b6636a2ee3d4fd796a7a2a1df095fe91ea14e42dd711b9ca68b4ad6e35",
       "domain_letter": "F",
-      "persisted_at": "2026-11-23T21:23:05.477Z"
+      "persisted_at": "2026-11-29T14:51:57.001Z"
     },
     "rule-10127": {
       "learning_id": "rule-10127",
@@ -335427,9 +335442,9 @@
       "title": "Design Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ac9200059b31532242dcc8d90e802007c465e5573b8cee39ba084abb82a9b84",
+      "content_hash": "d982af84564c8964dc76522174c51ec1f9720a1e34bebc8f55ea25f03917c00f",
       "domain_letter": "F",
-      "persisted_at": "2026-11-23T21:23:17.018Z"
+      "persisted_at": "2026-11-29T14:52:16.086Z"
     },
     "candidate_directive-build-appports-2-4-0-91": {
       "item_id": "candidate_directive-build-appports-2-4-0-91",
@@ -378892,6 +378907,96 @@
       "content_hash": "a5bf5d0d6c6b03c6e086995baef958e084f7da1eaf4135b79da78227f25f7c26",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T14:38:08.664Z"
+    },
+    "rule-11242": {
+      "learning_id": "rule-11242",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11242,
+      "title": "Browser ui improvements",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "1820091e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T14:51:56.282Z"
+    },
+    "candidate_directive-browser-ui-improvements": {
+      "item_id": "candidate_directive-browser-ui-improvements",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K1VT-browser-ui-improvements.md",
+      "title": "Browser ui improvements",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "afa94bae60ec81cf3bcbcc7970161af650562d68b4a87d078923eb8742ec7ddd",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T14:52:15.884Z"
+    },
+    "rule-11243": {
+      "learning_id": "rule-11243",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11243,
+      "title": "warn before sending credentials over plain http to non-loopback hosts",
+      "source_url": "https://github.com/callstack/agent-device",
+      "source_version": "47e3fbe2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T14:52:03.469Z"
+    },
+    "candidate_directive-warn-before-sending-credentials-over-plain-http-to-non-loopback-hosts": {
+      "item_id": "candidate_directive-warn-before-sending-credentials-over-plain-http-to-non-loopback-hosts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JSP9-warn-before-sending-credentials-over-plain-http-to-non-loopback-hosts.md",
+      "title": "warn before sending credentials over plain http to non-loopback hosts",
+      "repository": "callstack/agent-device",
+      "source_version": "47e3fbe2",
+      "content_hash": "2d2785e3f427094eafdeceb9633d92de4646ff94834d4d09bc4cb925a36897d9",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T14:52:03.985Z"
+    },
+    "rule-11244": {
+      "learning_id": "rule-11244",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11244,
+      "title": "create the column-name Lua strings once, not per row",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "93ab5332",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T14:52:11.699Z"
+    },
+    "candidate_directive-create-the-column-name-lua-strings-once-not-per-row": {
+      "item_id": "candidate_directive-create-the-column-name-lua-strings-once-not-per-row",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JZ10-create-the-column-name-lua-strings-once-not-per-row.md",
+      "title": "create the column-name Lua strings once, not per row",
+      "repository": "dathere/qsv",
+      "source_version": "93ab5332",
+      "content_hash": "b96c7300966f9caa4c656fe418c7c5cbaeb05d3fb836bdccf345e2a0e684227e",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T14:52:12.183Z"
+    },
+    "candidate_directive-security-warn-before-sending-credentials-over-plain-http-to-non-loopback-hosts": {
+      "item_id": "candidate_directive-security-warn-before-sending-credentials-over-plain-http-to-non-loopback-hosts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K442-security-warn-before-sending-credentials-over-plain-http-to-non-loopback-hosts.md",
+      "title": "security): warn before sending credentials over plain http to non-loopback hosts",
+      "repository": "callstack-agent-device-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f88d7728f6835454ad52bca10dd5f3b4bcf306316cc9c8a009bd4a8184f24af9",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T14:52:18.773Z"
     }
   },
   "ai-builder-brain": {

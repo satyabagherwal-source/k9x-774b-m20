@@ -14336,3 +14336,7 @@
 | `CYCLE-20261129-0P4J` | `2026-11-29T14:37:12.883Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11240` | Yes (`a6f5e0ed...`) |
 | `CYCLE-20261129-0YY8` | `2026-11-29T14:37:25.616Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11241` | Yes (`37fd2be9...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T14:38:07.479Z` | `hf-conwayresearch-underdog-woof` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-54846C0D` [Domain D] | Yes (`d6992004...`) |
+| `CYCLE-20261129-JLVD` | `2026-11-29T14:51:55.129Z` | `Cactus-Compute/mirage` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md` | Yes (`d4a84e28...`) |
+| `CYCLE-20261129-JMYG` | `2026-11-29T14:51:56.536Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11242` | Yes (`7b347e59...`) |
+| `CYCLE-20261129-JSHY` | `2026-11-29T14:52:03.718Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11243` | Yes (`0f23c7ec...`) |
+| `CYCLE-20261129-JYU6` | `2026-11-29T14:52:11.934Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11244` | Yes (`79de2c5b...`) |
