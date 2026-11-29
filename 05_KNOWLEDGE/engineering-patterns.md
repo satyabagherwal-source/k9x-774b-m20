@@ -850830,3 +850830,364 @@ fn drop_anti_pattern(worker: &mut ExternalPhysicalWorker) {
 Inject a forced panic or socket abort during a high-throughput SQLite transaction; assert that the process emits an unconfirmed receipt error, does NOT delete the `.lock`/WAL file, and preserves state without re-leasing the storage root.
 
 ---
+
+
+---
+
+## 11226. Atomic Order-Preserving Rollback Invariant (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Atomic Order-Preserving Rollback Invariant",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "f2f9e678",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T08:53:37.219Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `f2f9e678`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing an in-memory transactional key-value or property store that relies on insertion-ordered dictionaries (`IndexMap`), mutations that insert or remove entries MUST capture both the prior value and its structural insertion index. On transaction rollback, entries MUST NOT merely be re-inserted at the tail; they MUST be re-indexed to their exact pre-mutation ordinal position using `insert_full` combined with `move_index`.
+
+**WHY**:
+Re-inserting restored elements at the end of an ordered dictionary mutates object key iteration order (`Object.keys()`, `for..in`, shape hashing). In declarative engines and serialization round-trips, altered key orders invalidate AST caches, break deterministic hash keys, cause false-positive graph dirty invalidations, and destabilize neuro-symbolic reasoning agents relying on predictable schema shapes.
+
+**WHEN TO APPLY**:
+Any state engine, interpreter memory model, graph database, or AST manipulation system using ordered collections (Rust `indexmap::IndexMap`, Python 3.7+ `dict`, JavaScript `Map`/object key order) featuring transactional rollback or undo logs.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use indexmap::IndexMap;
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Value {
+    String(String),
+    Number(f64),
+}
+
+#[derive(Debug, Clone)]
+pub enum PropertyUndo {
+    Updated { property: String, previous_value: Value },
+    Added { property: String },
+    Removed { property: String, index: usize, value: Value },
+}
+
+pub struct TransactionalStore {
+    properties: IndexMap<String, Value>,
+    undo_log: Vec<PropertyUndo>,
+}
+
+impl TransactionalStore {
+    pub fn new() -> Self {
+        Self {
+            properties: IndexMap::new(),
+            undo_log: Vec::new(),
+        }
+    }
+
+    pub fn delete_property(&mut self, property: &str) -> Option<Value> {
+        // Shift remove preserves relative order of remaining items, but records exact slot
+        if let Some((index, key, value)) = self.properties.shift_remove_full(property) {
+            self.undo_log.push(PropertyUndo::Removed {
+                property: key,
+                index,
+                value: value.clone(),
+            });
+            Some(value)
+        } else {
+            None
+        }
+    }
+
+    pub fn rollback(&mut self) {
+        while let Some(undo) = self.undo_log.pop() {
+            match undo {
+                PropertyUndo::Updated { property, previous_value } => {
+                    self.properties.insert(property, previous_value);
+                }
+                PropertyUndo::Added { property } => {
+                    self.properties.shift_remove(&property);
+                }
+                PropertyUndo::Removed { property, index, value } => {
+                    // Restore key-value pair and relocate to original index
+                    let (current_idx, _) = self.properties.insert_full(property, value);
+                    let target_idx = index.min(self.properties.len().saturating_sub(1));
+                    self.properties.move_index(current_idx, target_idx);
+                }
+            }
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Restoring removed properties by simple insertion.
+// Keys are appended to the tail, destroying iteration order and breaking deterministic evaluation!
+pub fn naive_rollback_removed(properties: &mut IndexMap<String, Value>, prop: String, val: Value) {
+    properties.insert(prop, val); // BUG: Appends to end, permanently corrupting original key sequence!
+}
+```
+
+**VERIFICATION METHOD**:
+Property test asserting that for any arbitrary sequence of property additions, updates, and deletions, executing a transaction rollback produces a bit-exact identical key iteration order and hash signature compared to the initial pre-transaction state:
+```rust
+#[test]
+fn test_order_preserving_rollback() {
+    let mut store = TransactionalStore::new();
+    store.properties.insert("a".into(), Value::Number(1.0));
+    store.properties.insert("b".into(), Value::Number(2.0));
+    store.properties.insert("c".into(), Value::Number(3.0));
+
+    let original_keys: Vec<String> = store.properties.keys().cloned().collect();
+
+    // Perform state deletion
+    store.delete_property("b");
+    assert_eq!(store.properties.keys().cloned().collect::<Vec<_>>(), vec!["a", "c"]);
+
+    // Rollback must restore "b" at index 1
+    store.rollback();
+    assert_eq!(store.properties.keys().cloned().collect::<Vec<_>>(), original_keys);
+}
+```
+
+---
+
+
+---
+
+## 11227. Guarded Parser Recursion Budget Invariant (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guarded Parser Recursion Budget Invariant",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "f2f9e678",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T08:53:37.883Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `f2f9e678`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Every parser operating on user or LLM-generated code MUST enforce an explicit integer recursion limit (`depth <= MAX_NESTING`) checked at every recursive statement or expression entry point, using RAII or strict pre/post entry decrement invariants. Parser methods MUST NOT rely on OS thread stack overflow triggers or default language recursion unwinding.
+
+**WHY**:
+LLMs frequently hallucinate adversarial or deeply nested structures (e.g., thousands of nested brackets, chained unary operators, or malicious input strings). Unbounded recursion causes a native stack overflow (`SIGSEGV` or `STATUS_STACK_OVERFLOW`), bypassing standard application error handling, abruptly terminating the process, corrupting unpersisted world-model state, and creating denial-of-service vectors.
+
+**WHEN TO APPLY**:
+All custom tokenizers, recursive descent parsers, expression tree evaluators, and recursive AST serializers across native (Rust, C++, Go) and managed (Node.js, Python) platforms.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+pub const MAX_NESTING: usize = 256;
+
+#[derive(Debug)]
+pub struct ParseError {
+    pub message: String,
+}
+
+pub struct Parser {
+    pub depth: usize,
+    tokens: Vec<String>,
+    cursor: usize,
+}
+
+impl Parser {
+    pub fn parse_statement(&mut self) -> Result<String, ParseError> {
+        self.depth += 1;
+        if self.depth > MAX_NESTING {
+            self.depth -= 1;
+            return Err(ParseError {
+                message: "Statements are nested too deeply".to_string(),
+            });
+        }
+
+        // Execute inner parsing logic with depth guaranteed to be decremented
+        let result = self.statement_inner();
+
+        self.depth -= 1;
+        result
+    }
+
+    fn statement_inner(&mut self) -> Result<String, ParseError> {
+        // Nested block or expression parsing recurses safely
+        Ok("parsed".to_string())
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Recursive statement parsing without depth counter.
+// A malformed script containing 10,000 unclosed '{' crashes the host binary via stack overflow.
+impl NaiveParser {
+    pub fn parse_block(&mut self) -> Result<AST, Error> {
+        // Missing depth check:
+        let stmt = self.parse_statement()?; // CRASH: Thread stack exhausted
+        Ok(stmt)
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Compile-time unit test passing an input string with $N > \text{MAX\_NESTING}$ nested braces or parentheses, verifying that the parser returns `Err("Statements are nested too deeply")` within milliseconds and preserves normal thread execution without crashing.
+
+---
+
+
+---
+
+## 11228. Defensive Lineage Iteration Depth Boundary (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Defensive Lineage Iteration Depth Boundary",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "f2f9e678",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-11-29T08:53:38.585Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `f2f9e678`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When traversing structural, prototypical, or class-based inheritance hierarchies, the traversal generator MUST explicitly constrain iteration depth by the total number of known classes (`.take(self.classes.len())`). Traversals MUST NOT execute unconstrained `while let` or `iter::successors` loops based solely on parent-pointer presence.
+
+**WHY**:
+Runtime state corruption, desynchronized transactions, or circular class definitions (e.g., `ClassA extends ClassB`, `ClassB extends ClassA`) will cause infinite loops inside the runtime process. A bounded `.take(self.classes.len())` guarantees deterministic termination in $O(N)$ operations even if cyclic inheritance structures enter memory during partial compilations or failed AST transformations.
+
+**WHEN TO APPLY**:
+Prototype chains, object inheritance hierarchies, symbolic graph taxonomies, class metadata lookups, and dependency resolution passes.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::collections::HashMap;
+
+pub struct ClassData {
+    pub name: String,
+    pub parent: Option<String>,
+}
+
+pub struct State {
+    classes: HashMap<String, ClassData>,
+}
+
+impl State {
+    pub fn lineage<'s>(&'s self, class: Option<&'s ClassData>) -> impl Iterator<Item = &'s ClassData> {
+        std::iter::successors(class, |data| {
+            data.parent.as_deref().and_then(|parent| self.classes.get(parent))
+        })
+        .take(self.classes.len()) // INVARIANT: Halts unconditionally even on cyclic lineage graph
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Unbounded prototype traversal
+pub fn bad_lineage<'s>(state: &'s State, mut current: Option<&'s ClassData>) -> Vec<&'s ClassData> {
+    let mut result = Vec::new();
+    while let Some(cls) = current { // CRASH: Infinite loop if circular dependency exists!
+        result.push(cls);
+        current = cls.parent.as_deref().and_then(|p| state.classes.get(p));
+    }
+    result
+}
+```
+
+**VERIFICATION METHOD**:
+Inject a synthesized circular class definition (`A.parent = Some("B")`, `B.parent = Some("A")`) into state metadata and assert that calling `state.lineage(Some(a)).collect::<Vec<_>>()` finishes in finite time with `vec.len() <= state.classes.len()`.
+
+---

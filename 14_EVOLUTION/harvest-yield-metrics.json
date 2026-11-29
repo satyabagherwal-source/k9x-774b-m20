@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T08:30:18.993Z",
-  "total_cycles_completed": 13558,
-  "total_learnings_persisted": 13558,
-  "total_rules_promoted": 12162,
+  "last_updated": "2026-11-29T08:53:39.317Z",
+  "total_cycles_completed": 13560,
+  "total_learnings_persisted": 13560,
+  "total_rules_promoted": 12165,
   "history": [
-    {
-      "timestamp": "2026-11-28T17:25:28.808Z",
-      "repository": "software-mansion/react-native-screens",
-      "learningId": "learn-github-software-mansion-react-native-screens",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T17:25:31.085Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T17:34:10.036Z",
       "repository": "max-sixty/worktrunk",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T08:30:18.993Z",
       "repository": "apache/maka",
       "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T08:49:19.094Z",
+      "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+      "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T08:53:39.317Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

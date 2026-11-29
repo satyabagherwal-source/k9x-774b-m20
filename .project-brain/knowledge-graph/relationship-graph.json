@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-29T08:33:33.813Z",
+  "updated_at": "2026-11-29T08:55:00.010Z",
   "statistics": {
-    "total_nodes": 620,
+    "total_nodes": 622,
     "total_edges": 242,
     "domain_distribution": {
       "D": 363,
       "M": 1,
-      "H": 127,
+      "H": 129,
       "J": 23,
       "K": 39,
       "L": 9,
@@ -13828,6 +13828,50 @@
       ],
       "created_at": "2026-11-29T08:33:33.813Z",
       "updated_at": "2026-11-29T08:33:33.813Z"
+    },
+    "DOM-H-09734A60": {
+      "id": "DOM-H-09734A60",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Predicate Population Removal Incomplete Rollback & Type Violation (BUG-NUC-172)",
+      "summary": "The runtime lacked a single atomic primitive for bulk population filtering and deletion that integrated with `Runtime::transaction`. When de -> Batch mutations on declarative collections must execute under a single transaction frame. Multi-statement loops in client code cannot be tru",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:53:44.237Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-11-29T08:54:17.443Z",
+      "updated_at": "2026-11-29T08:54:17.443Z"
+    },
+    "DOM-H-05D8A2B5": {
+      "id": "DOM-H-05D8A2B5",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Process Exit Code Truncation in ARC Evaluation Bridge (BUG-ARC-EXIT-01)",
+      "summary": "POSIX operating system process exit codes are 8-bit unsigned integers (range 0–255). A return value of $256 \\pmod{256} = 0$, causing automat -> Never cast domain metric values directly to POSIX process exit codes without explicit bit-width clamping.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:53:44.237Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-11-29T08:55:00.010Z",
+      "updated_at": "2026-11-29T08:55:00.010Z"
     }
   },
   "edges": [

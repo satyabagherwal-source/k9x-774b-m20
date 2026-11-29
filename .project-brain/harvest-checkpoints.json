@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T08:30:18.996Z",
+  "last_updated": "2026-11-29T08:53:39.321Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "360da7e2fd471dc7ad1102c5da73f522f043524c690299abcd55354ce7422073",
-      "verified_at": "2026-11-29T07:49:08.187Z",
+      "content_hash": "076491855b4494e41180dc62e5ddec7f06eac87abcbde7939adca906790dfb75",
+      "verified_at": "2026-11-29T08:53:39.320Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T07:49:08.187Z"
+      "last_updated": "2026-11-29T08:53:39.320Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18231,14 +18231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
-      "content_hash": "f13892b6056d4785534968202ae7a9d82eb612b02b6f4e2a97d40124ac24c49d",
-      "verified_at": "2026-11-26T01:17:49.415Z",
+      "content_hash": "0d08d2f274c9b3a8e2aeeae47ad1c4d2baebb095ae3c674e7bdb13f8d8d0a52b",
+      "verified_at": "2026-11-29T08:49:19.097Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T01:17:49.415Z"
+      "last_updated": "2026-11-29T08:49:19.097Z"
     },
     "PrunaAI/P-H3-Image": {
       "repository": "PrunaAI/P-H3-Image",

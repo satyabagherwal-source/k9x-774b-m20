@@ -14300,3 +14300,7 @@
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:31:35.101Z` | `hf-baidu-ernie-5.5-flash-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9605378C` [Domain H] | Yes (`b605face...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:32:23.100Z` | `hf-baidu-ernie-5.5-flash-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-FB431A41` [Domain F] | Yes (`e523a9eb...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:33:33.816Z` | `databendlabs-databend` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-436E26ED` [Domain K] | Yes (`85fbd860...`) |
+| `CYCLE-20261129-LASR` | `2026-11-29T08:49:19.083Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md` | Yes (`0d08d2f2...`) |
+| `CYCLE-20261129-QVL7` | `2026-11-29T08:53:39.307Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11226, Rule 11227, Rule 11228` | Yes (`07649185...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:54:17.447Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-09734A60` [Domain H] | Yes (`839a2307...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T08:55:00.013Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-05D8A2B5` [Domain H] | Yes (`3c657220...`) |

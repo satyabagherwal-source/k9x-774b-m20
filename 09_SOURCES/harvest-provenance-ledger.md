@@ -14333,3 +14333,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-9605378c` | `project://hf-baidu-ernie-5.5-flash-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | 2026-11-29T08:31:35.101Z |
 | `learn-dom-f-fb431a41` | `project://hf-baidu-ernie-5.5-flash-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | 2026-11-29T08:32:23.100Z |
 | `learn-dom-k-436e26ed` | `project://databendlabs-databend` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md` | 2026-11-29T08:33:33.816Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-11-29T08:49:19.087Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f2f9e678` | Multi-dimensional audit evidence | 2026-11-29T08:53:39.311Z |
+| `learn-dom-h-09734a60` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-11-29T08:54:17.447Z |
+| `learn-dom-h-05d8a2b5` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-11-29T08:55:00.013Z |

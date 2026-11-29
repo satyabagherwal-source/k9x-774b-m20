@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T08:32:24.582Z",
+  "last_updated": "2026-11-29T08:55:05.888Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27487,
+  "total_items": 27493,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea27935d67b67067c06616ea5e9effa4aea9e3332f9677ebf26c1204c0041f6f",
+      "content_hash": "499298dc47ce0f7ee86c951a429aac1df853891e19efadc3ba1a218cb7ad6dec",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T07:09:14.078Z"
+      "persisted_at": "2026-11-29T08:55:05.592Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "744dc01ff5e64315c5bbfdd65c13b1861de5f954c22cbdd05cbbbfa990e6c629",
+      "content_hash": "fa3c0b6cfeb67a9227dd4dd38b9eb9cc71039a58dfa5adfac54c644fb11ed71b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T07:09:14.369Z"
+      "persisted_at": "2026-11-29T08:55:05.888Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -231801,8 +231801,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "7bda4366",
-      "content_hash": "360da7e2fd471dc7ad1102c5da73f522f043524c690299abcd55354ce7422073",
+      "source_version": "f2f9e678",
+      "content_hash": "076491855b4494e41180dc62e5ddec7f06eac87abcbde7939adca906790dfb75",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232200,6 +232200,21 @@
           "number": 11215,
           "title": "Add input grids to ARC dataset objects",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11226,
+          "title": "Atomic Order-Preserving Rollback Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11227,
+          "title": "Guarded Parser Recursion Budget Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11228,
+          "title": "Defensive Lineage Iteration Depth Boundary",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232207,7 +232222,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T07:49:07.915Z",
+      "verified_at": "2026-11-29T08:53:38.964Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232261,10 +232276,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7bda4366",
-      "content_hash": "4f55bf50882fda5149789bc5249427a0ecc46bb29abd881fc8b9f100108159e6",
+      "source_version": "f2f9e678",
+      "content_hash": "f86607c7f80fcc3e24f78b020e6ed077878c067918053031b0ea68cd65147b2c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T07:49:08.857Z"
+      "persisted_at": "2026-11-29T08:53:40.626Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233469,9 +233484,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "59033696cfae968a1a2bf6ccef623d0ca3fc7501fbcf598d72a37a46e3d4e910",
+      "content_hash": "267814e290b9f03c08800add090350c4118141dfcee7d2236fbe14e5c13974b8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T07:49:13.379Z"
+      "persisted_at": "2026-11-29T08:55:02.240Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -233995,10 +234010,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "394e837f",
-      "content_hash": "4822f055ddb4c8dc5eb45201ef2d2cdfde1f4c8c0ac9ee6896a49276bcf782f2",
+      "source_version": "f2f9e678",
+      "content_hash": "9b6e38fa6880a9c76fd13678b1fe079fd60b17db32830ad20fe84546bcc647b5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T04:43:44.848Z"
+      "persisted_at": "2026-11-29T08:53:40.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -234020,9 +234035,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "828f6c0eba4787086e009cff4d47dcf8a66bdfdeeb2c42c42685e02b082e7505",
+      "content_hash": "5a13dd6e1eaf24516fb2126cf09b510eac106caaee0e9bac0e3bf0962858dbc1",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:03:32.907Z"
+      "persisted_at": "2026-11-29T08:55:01.522Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -269647,7 +269662,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
-      "content_hash": "f13892b6056d4785534968202ae7a9d82eb612b02b6f4e2a97d40124ac24c49d",
+      "content_hash": "0d08d2f274c9b3a8e2aeeae47ad1c4d2baebb095ae3c674e7bdb13f8d8d0a52b",
       "dossier_path": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md",
       "promoted_rules": [],
@@ -269656,7 +269671,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T01:17:49.193Z",
+      "verified_at": "2026-11-29T08:49:18.704Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269673,9 +269688,9 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic Core Invariants",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
-      "content_hash": "41b5ec249e40009ed13779b2c41751391259552586baac9a741aa455bee800fe",
+      "content_hash": "c26f9692bd441d9a193019bbdfa0d1ebbd750d5124ac8c4b0c6229dfdd50ff11",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:17:49.614Z"
+      "persisted_at": "2026-11-29T08:49:19.384Z"
     },
     "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -269697,9 +269712,9 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings Core Invariants",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings",
       "source_version": "HEAD",
-      "content_hash": "531d4e8e0386f6cb3959aeb8d8176e77d30e7ecb2f5e3a0807eea979d385da77",
+      "content_hash": "00a2004952a3ec1359ef9a2f5fe080c0d6d09975e0f8a205484430c5ea6d13b9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T01:18:09.054Z"
+      "persisted_at": "2026-11-29T08:53:43.982Z"
     },
     "candidate_directive-cmd-add-grpc-max-conn-age-grace": {
       "item_id": "candidate_directive-cmd-add-grpc-max-conn-age-grace",
@@ -362777,13 +362792,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0L32-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SPX4-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f81ddc9a592c93d7ecc5733334b10c8fc80bd8d335e271c1d3896d8a1df67b79",
+      "content_hash": "3091953bd1ebad8bcc67faa39ab0bede1ee5bf6a59c906ee080bb0d0f0256f2f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T07:09:13.796Z"
+      "persisted_at": "2026-11-29T08:55:05.291Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -378224,6 +378239,84 @@
       "content_hash": "cf8e1e22b786a4fdacdbdde3b20a72ff317807eee53812d1cd3a367529fe320f",
       "domain_letter": "K",
       "persisted_at": "2026-11-29T08:32:24.582Z"
+    },
+    "rule-11226": {
+      "learning_id": "rule-11226",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11226,
+      "title": "Atomic Order-Preserving Rollback Invariant",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "f2f9e678",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T08:53:38.964Z"
+    },
+    "rule-11227": {
+      "learning_id": "rule-11227",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11227,
+      "title": "Guarded Parser Recursion Budget Invariant",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "f2f9e678",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T08:53:38.964Z"
+    },
+    "rule-11228": {
+      "learning_id": "rule-11228",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11228,
+      "title": "Defensive Lineage Iteration Depth Boundary",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "f2f9e678",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T08:53:38.964Z"
+    },
+    "candidate_directive-atomic-order-preserving-rollback-invariant": {
+      "item_id": "candidate_directive-atomic-order-preserving-rollback-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SM66-atomic-order-preserving-rollback-invariant.md",
+      "title": "Atomic Order-Preserving Rollback Invariant",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c2e802e8ea05cb59dce31841d3671a4dfe32bcac8e9f2c2669c9381b24fdd71",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T08:55:00.416Z"
+    },
+    "candidate_directive-guarded-parser-recursion-budget-invariant": {
+      "item_id": "candidate_directive-guarded-parser-recursion-budget-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SM67-guarded-parser-recursion-budget-invariant.md",
+      "title": "Guarded Parser Recursion Budget Invariant",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "707261390b64b59736595579ee3ce8e9663bc1e34169bee1d05428393f282021",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T08:55:00.766Z"
+    },
+    "candidate_directive-defensive-lineage-iteration-depth-boundary": {
+      "item_id": "candidate_directive-defensive-lineage-iteration-depth-boundary",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SM68-defensive-lineage-iteration-depth-boundary.md",
+      "title": "Defensive Lineage Iteration Depth Boundary",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b6a138a171c5678794818957968cfd2c53bd199facb0174e6cb0343094fe44ee",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T08:55:01.144Z"
     }
   },
   "ai-builder-brain": {

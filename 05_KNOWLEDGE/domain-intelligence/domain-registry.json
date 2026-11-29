@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T08:33:33.798Z",
-  "total_records": 2955,
+  "last_updated": "2026-11-29T08:55:05.592Z",
+  "total_records": 2957,
   "domains": {
     "A": {
       "total": 29,
@@ -1805,7 +1805,7 @@
       ]
     },
     "H": {
-      "total": 726,
+      "total": 728,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2532,7 +2532,9 @@
         "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants",
         "DOM-H-315E0DA2",
         "DOM-H-9605378C",
-        "domain_intelligence-technical-construction-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core"
+        "domain_intelligence-technical-construction-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core",
+        "DOM-H-09734A60",
+        "DOM-H-05D8A2B5"
       ]
     },
     "I": {
@@ -9688,8 +9690,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ea27935d67b67067c06616ea5e9effa4aea9e3332f9677ebf26c1204c0041f6f",
-      "created_at": "2026-11-29T07:09:14.078Z"
+      "content_hash": "499298dc47ce0f7ee86c951a429aac1df853891e19efadc3ba1a218cb7ad6dec",
+      "created_at": "2026-11-29T08:55:05.592Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16718,8 +16720,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "4822f055ddb4c8dc5eb45201ef2d2cdfde1f4c8c0ac9ee6896a49276bcf782f2",
-      "created_at": "2026-11-29T04:43:44.848Z"
+      "content_hash": "9b6e38fa6880a9c76fd13678b1fe079fd60b17db32830ad20fe84546bcc647b5",
+      "created_at": "2026-11-29T08:53:40.388Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -16778,8 +16780,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "828f6c0eba4787086e009cff4d47dcf8a66bdfdeeb2c42c42685e02b082e7505",
-      "created_at": "2026-11-29T02:03:32.907Z"
+      "content_hash": "5a13dd6e1eaf24516fb2126cf09b510eac106caaee0e9bac0e3bf0962858dbc1",
+      "created_at": "2026-11-29T08:55:01.522Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -25876,8 +25878,8 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-research-knowledge-in.md",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-      "content_hash": "41b5ec249e40009ed13779b2c41751391259552586baac9a741aa455bee800fe",
-      "created_at": "2026-11-26T01:17:49.614Z"
+      "content_hash": "c26f9692bd441d9a193019bbdfa0d1ebbd750d5124ac8c4b0c6229dfdd50ff11",
+      "created_at": "2026-11-29T08:49:19.384Z"
     },
     "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -25894,8 +25896,8 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-learnings-research-kn.md",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings",
-      "content_hash": "531d4e8e0386f6cb3959aeb8d8176e77d30e7ecb2f5e3a0807eea979d385da77",
-      "created_at": "2026-11-26T01:18:09.054Z"
+      "content_hash": "00a2004952a3ec1359ef9a2f5fe080c0d6d09975e0f8a205484430c5ea6d13b9",
+      "created_at": "2026-11-29T08:53:43.982Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants",
@@ -50305,6 +50307,74 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T08:33:33.781Z"
+    },
+    "DOM-H-09734A60": {
+      "record_id": "DOM-H-09734A60",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Predicate Population Removal Incomplete Rollback & Type Violation (BUG-NUC-172)",
+      "content": "Batch mutations on declarative collections must execute under a single transaction frame. Multi-statement loops in client code cannot be trusted to handle state rollbacks cleanly.",
+      "content_hash": "839a2307de286f32e30c379ac88e50974a54a14d618718322b2a27fb4e8de808",
+      "summary": "The runtime lacked a single atomic primitive for bulk population filtering and deletion that integrated with `Runtime::transaction`. When de -> Batch mutations on declarative collections must execute under a single transaction frame. Multi-statement loops in client code cannot be tru",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:53:44.237Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `f2f9e678`, `docs/nuc-0172.md`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T08:54:17.403Z"
+    },
+    "DOM-H-05D8A2B5": {
+      "record_id": "DOM-H-05D8A2B5",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Process Exit Code Truncation in ARC Evaluation Bridge (BUG-ARC-EXIT-01)",
+      "content": "Never cast domain metric values directly to POSIX process exit codes without explicit bit-width clamping.",
+      "content_hash": "3c657220d7af006171c7bf6f4ff9ff189b9610039a035a94036ea7939bab130d",
+      "summary": "POSIX operating system process exit codes are 8-bit unsigned integers (range 0–255). A return value of $256 \\pmod{256} = 0$, causing automat -> Never cast domain metric values directly to POSIX process exit codes without explicit bit-width clamping.",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T08:53:44.237Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`arc/server.ts`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T08:54:59.870Z"
     }
   }
 }
