@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T15:11:02.205Z",
-  "total_cycles_completed": 13594,
-  "total_learnings_persisted": 13594,
-  "total_rules_promoted": 12181,
+  "last_updated": "2026-11-29T15:21:01.016Z",
+  "total_cycles_completed": 13596,
+  "total_learnings_persisted": 13596,
+  "total_rules_promoted": 12182,
   "history": [
-    {
-      "timestamp": "2026-11-28T20:36:52.925Z",
-      "repository": "sceneview/sceneview",
-      "learningId": "learn-github-sceneview-sceneview",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T20:36:56.273Z",
-      "repository": "kubeedge/kubeedge",
-      "learningId": "learn-github-kubeedge-kubeedge",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T20:36:59.856Z",
       "repository": "slatedb/slatedb",
@@ -1403,6 +1389,20 @@
       "repository": "Comfy-Org/RelayVSR",
       "learningId": "learn-huggingface-comfy-org-relayvsr",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T15:20:53.722Z",
+      "repository": "Zyphra/ZONOS3-Mini",
+      "learningId": "learn-huggingface-zyphra-zonos3-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T15:21:01.016Z",
+      "repository": "GeoPortApp/geoport-desktop",
+      "learningId": "learn-github-geoportapp-geoport-desktop",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

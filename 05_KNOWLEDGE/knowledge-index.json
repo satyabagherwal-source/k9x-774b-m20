@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T15:11:16.168Z",
-  "total_verified_learnings": 9156,
+  "last_updated": "2026-11-29T15:21:13.529Z",
+  "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27539,
+  "total_items": 27546,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230776,9 +230776,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "92f251adcff10b7776ceb7dec5b84107463dbe0e9f21bab1510f24458cebc8bd",
+      "content_hash": "20525aa81d81fccbbf64ea7684a319afae1c5f6c8611233c9caa3b56eab2b67c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T13:25:01.369Z"
+      "persisted_at": "2026-11-29T15:21:13.249Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230788,9 +230788,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2d4eaa4380703e439b659fc1659d438e03ab6226ebc837763179cf5712091b6",
+      "content_hash": "0c09512344356685864eb1fabd4ce83a9757d02ebf98783fd9be6ba5957ade34",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T13:25:01.578Z"
+      "persisted_at": "2026-11-29T15:21:13.529Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -264286,7 +264286,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
       "source_version": "hf-zyphra-zonos3-mini",
-      "content_hash": "47b697125ec47875099ea838d89a2340d9a5e892db2bd5b3373c1828a24ff949",
+      "content_hash": "cca07199814ee2db92c28673ad9b31444e56fa72dd4772bc0c06e23b6e9a8fc4",
       "dossier_path": "07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md",
       "promoted_rules": [],
@@ -264295,7 +264295,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T03:38:14.993Z",
+      "verified_at": "2026-11-29T15:20:53.357Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264312,9 +264312,9 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Mini Core Invariants",
       "repository": "Zyphra/ZONOS3-Mini",
       "source_version": "hf-zyphra-zonos3-mini",
-      "content_hash": "9b2e6bd06defa9a7b6c4ab82ed5ead19092a30c98444a527f8068b6ee864c406",
+      "content_hash": "5440decfda46364c35060575bdd80219927bef8d60aea5f4626c191341f4a9a2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T03:38:15.488Z"
+      "persisted_at": "2026-11-29T15:20:54.055Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants",
@@ -264324,9 +264324,9 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-mini-learnings Core Invariants",
       "repository": "hf-zyphra-zonos3-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "d56cf4d5f8d0aa7983af46d6ea8bc314fbd97e287ae3741f5fab199a0e63e286",
+      "content_hash": "cb7f66363f47cb303f26f4577cc182291afd58d39255540d5a72aec75f321d68",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T03:38:27.489Z"
+      "persisted_at": "2026-11-29T15:21:05.805Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants",
@@ -351939,13 +351939,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8GOZ-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LA7O-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "46149cb823cf08f76f684d5a26b6852813df035923f5fe05ad0f12b91eba79c5",
+      "content_hash": "5dd986a85149a613c80a12fd572bc495612868253a760a5ee0381ceb981e8de4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T15:11:14.819Z"
+      "persisted_at": "2026-11-29T15:21:12.949Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -363678,9 +363678,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for geoportapp-geoport-learnings",
       "repository": "geoportapp-geoport-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf5e5e70665eedf9fda710b9a3c3ae3cf1f42f886019ced858b850d0bfd1fa85",
+      "content_hash": "168f37ba5aee1852e0cb1e24e22bd024001188d5b70ab32c601a6c3d9e325289",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T04:37:02.040Z"
+      "persisted_at": "2026-11-29T15:21:12.046Z"
     },
     "rule-10828": {
       "learning_id": "rule-10828",
@@ -378997,6 +378997,113 @@
       "content_hash": "f88d7728f6835454ad52bca10dd5f3b4bcf306316cc9c8a009bd4a8184f24af9",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T14:52:18.773Z"
+    },
+    "learn-github-geoportapp-geoport-desktop": {
+      "learning_id": "learn-github-geoportapp-geoport-desktop",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "GeoPortApp/geoport-desktop",
+      "repository": "GeoPortApp/geoport-desktop",
+      "slug": "geoportapp-geoport",
+      "platform": "github",
+      "source_url": "https://github.com/GeoPortApp/GeoPort",
+      "source_version": "df945681",
+      "content_hash": "6fb07bd9ac1bd26788bfccd7aca0be32ddc7cb107b43fce785839019f6252c20",
+      "dossier_path": "07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11245,
+          "title": "update Desktop broadcast message [gp-ops]",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-11-29T15:21:00.674Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11245": {
+      "learning_id": "rule-11245",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11245,
+      "title": "update Desktop broadcast message [gp-ops]",
+      "source_url": "https://github.com/GeoPortApp/GeoPort",
+      "source_version": "df945681",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T15:21:00.674Z"
+    },
+    "candidate_directive-update-desktop-broadcast-message-gp-ops": {
+      "item_id": "candidate_directive-update-desktop-broadcast-message-gp-ops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L19K-update-desktop-broadcast-message-gp-ops.md",
+      "title": "update Desktop broadcast message [gp-ops]",
+      "repository": "GeoPortApp/geoport-desktop",
+      "source_version": "df945681",
+      "content_hash": "dadb08d64ba4c71202b7e20d306e8c72d85b08b5d419d5184eb9eb4427ad53cb",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T15:21:01.353Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-desktop-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-desktop-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-technical-construction-intelligence-geoportapp-geoport-deskto.md",
+      "title": "Technical Construction Intelligence: GeoPortApp/geoport-desktop Core Invariants",
+      "repository": "GeoPortApp/geoport-desktop",
+      "source_version": "df945681",
+      "content_hash": "732ab8968b20f95e0b9f248c2a66834e3efd2e4e32b6e92d3338c1eff4a3c4ce",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T15:21:01.639Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-geoportapp-geoport-desktop": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-geoportapp-geoport-desktop",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/geoportapp-geoport-verification-protocol-empirical-defect-shield-for-geoportapp-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for GeoPortApp/geoport-desktop",
+      "repository": "GeoPortApp/geoport-desktop",
+      "source_version": "df945681",
+      "content_hash": "9e2ab42946760239ed69dd799c799ce7f7ae95b7edf50125f78908d3ffb28856",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T15:21:01.920Z"
+    },
+    "candidate_directive-broadcast-update-desktop-broadcast-message-gp-ops": {
+      "item_id": "candidate_directive-broadcast-update-desktop-broadcast-message-gp-ops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L92E-broadcast-update-desktop-broadcast-message-gp-ops.md",
+      "title": "broadcast): update Desktop broadcast message [gp-ops]",
+      "repository": "geoportapp-geoport-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b4558da629d1c0a3dedf0cb0371d76b6e8d76c14405a39391e532cfe080915ff",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T15:21:11.464Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-learnings-technical-construction-intelligence-geoportapp-geop.md",
+      "title": "Technical Construction Intelligence: geoportapp-geoport-learnings Core Invariants",
+      "repository": "geoportapp-geoport-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9beee331420ace418f6fa847e5d038129cd328d3edc59f9778665e23a51c7af5",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T15:21:11.768Z"
     }
   },
   "ai-builder-brain": {

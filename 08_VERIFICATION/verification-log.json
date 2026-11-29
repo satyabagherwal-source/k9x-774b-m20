@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-ZFA8",
-    "timestamp": "2026-11-27T13:36:53.792Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "8ae27b8b5c05997a346eaac0862735e7eb3e9066b5c4c814944e49872d8616cf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-BZCB",
-    "timestamp": "2026-11-27T13:46:39.659Z",
-    "repository": "langchain4j/langchain4j",
-    "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "afa15b35aefc4f696d7e7259149a69c4f9a45e59708d836996fa5c3bb520d99c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-N9XM",
     "timestamp": "2026-11-27T13:55:26.602Z",
     "repository": "gocd/gocd",
@@ -7492,6 +7462,36 @@
     "contentHash": "c36603ea469ee0f7d29465ef0f85c4aeb6586e543d8ef6d6ce1271bd943b32b6",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-KVD9",
+    "timestamp": "2026-11-29T15:20:53.709Z",
+    "repository": "Zyphra/ZONOS3-Mini",
+    "learningId": "learn-huggingface-zyphra-zonos3-mini",
+    "contentHash": "cca07199814ee2db92c28673ad9b31444e56fa72dd4772bc0c06e23b6e9a8fc4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-L0ZX",
+    "timestamp": "2026-11-29T15:21:01.005Z",
+    "repository": "GeoPortApp/geoport-desktop",
+    "learningId": "learn-github-geoportapp-geoport-desktop",
+    "contentHash": "6fb07bd9ac1bd26788bfccd7aca0be32ddc7cb107b43fce785839019f6252c20",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

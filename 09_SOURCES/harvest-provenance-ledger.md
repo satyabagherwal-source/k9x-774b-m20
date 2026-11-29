@@ -14374,3 +14374,5 @@ Every entry in this ledger must capture:
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `47e3fbe2` | Multi-dimensional audit evidence | 2026-11-29T14:52:03.723Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `93ab5332` | Multi-dimensional audit evidence | 2026-11-29T14:52:11.938Z |
 | `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-29T15:11:02.200Z |
+| `learn-huggingface-zyphra-zonos3-mini` | `https://huggingface.co/Zyphra/ZONOS3-Mini` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-11-29T15:20:53.715Z |
+| `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `df945681` | Multi-dimensional audit evidence | 2026-11-29T15:21:01.010Z |

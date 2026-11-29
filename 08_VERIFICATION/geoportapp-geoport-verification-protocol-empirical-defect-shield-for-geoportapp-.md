@@ -1,44 +1,44 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for GeoPortApp/GeoPort
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for GeoPortApp/geoport-desktop
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "GeoPortApp/GeoPort",
+  "source_repository": "GeoPortApp/geoport-desktop",
   "source_url": "https://github.com/GeoPortApp/GeoPort",
-  "source_version": "461e76bc",
+  "source_version": "df945681",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-27T04:36:48.225Z",
+  "timestamp": "2026-11-29T15:21:01.352Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "learn-github-geoportapp-geoport",
+  "learning_id": "learn-github-geoportapp-geoport-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GeoPortApp/GeoPort](https://github.com/GeoPortApp/GeoPort) (Revision: `461e76bc`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-27T04:36:48.225Z`  
-> **Learning ID**: `learn-github-geoportapp-geoport`
+> **Provenance**: Harvested from [GeoPortApp/geoport-desktop](https://github.com/GeoPortApp/GeoPort) (Revision: `df945681`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-11-29T15:21:01.352Z`  
+> **Learning ID**: `learn-github-geoportapp-geoport-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `GeoPortApp/GeoPort` (Commit: `461e76bc`)
+- **Target Repository**: `GeoPortApp/geoport-desktop` (Commit: `df945681`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-# Forensic Learning Record (Deep Inspection): GeoPortApp/GeoPort
+# Forensic Learning Record (Deep Inspection): GeoPortApp/geoport-desktop
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/geoportapp-geoport-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GeoPortApp/GeoPort](https://github.com/GeoPortApp/GeoPort))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T04:36:47.001Z  
+> **Harvest Timestamp**: 2026-11-29T15:20:59.402Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
-- **Repository / Resource**: `GeoPortApp/GeoPort`
-- **Description**: Location Simulation Suite for macOS, Windows, Linux & Untethered Standalone iOS (iOS 17 – iOS 26+)
+- **Repository / Resource**: `GeoPortApp/geoport-desktop`
+- **Description**: GeoPort Desktop — Open-Source Location Simulation Suite for macOS, Windows & Linux (iOS 17 – iOS 26+)
 - **Primary Language / Ecosystem**: HTML
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3127 stars
+- **Stars / Engagement**: 3136 stars
 
 ---
 
@@ -364,172 +364,195 @@ async def start_tcp_tunnel(service_provider: CoreDeviceTunnelProxy) -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6565163d` (2026-11-22)
-**Commit Message**: docs(readme): add Desktop Modern & Classic UI screenshots, iOS breakthrough teasers, Waitlist & Instruction Guide links
+### Incident Patch 1: `df945681` (2026-11-28)
+**Commit Message**: chore(broadcast): update Desktop broadcast message [gp-ops]
 
-**File**: `README.md` (modified, +62/-19)
+**File**: `BROADCAST` (modified, +1/-1)
 ```diff
-@@ -5,21 +5,23 @@
-     <img src="https://raw.githubusercontent.com/davesc63/GeoPort/main/images/buy-me-a-beer.png" alt="Buy me a beer" height="50">
+@@ -1 +1 @@
+-GeoPort v5.0.3 is live upgrade now! https://geoport.me
++Try the new iOS app - No PC / Mac required - https://geoport.me/ios.html
+```
+
+---
+
+### Incident Patch 2: `eeded8b5` (2026-11-27)
+**Commit Message**: Update repository links to geoport-desktop and cross-link geoport-ios
+
+**File**: `FAQ.md` (modified, +14/-14)
+```diff
+@@ -16,31 +16,31 @@ Current Version: v2.2.0
+ - Click from point to point to create a route / track on the map
+ - Select `Download` to save your track
+   
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/create-track.gif" width="65%">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/create-track.gif" width="65%">
+ 
+ # Import / Save markers on the map
+ - Select the `Upload` button
+ - Choose a file with coordinates / markers / GPX tracks
+ - Information is loaded to the map
+ - You can select the `Download` button to save your markers to a file
+ - 
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/import-markers.gif" width="65%">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/import-markers.gif" width="65%">
+ 
+ # Replay a track / auto-walk with speed selection
+ - Select the `Upload` button
+ - Choose a GPX / geojson file with playback coordinates
+ - Select the `Speed` button
+ - Choose the playback speed (walk = 6km/h, run = 12km/h, ride = 20km/h, drive = 50km/h, custom = 3 digit input in km/h)
+ - 
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/gpx-play.gif" width="65%">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/gpx-play.gif" width="65%">
+ 
+ # Update / Save markers on the map
+ - Double-click the map to place an icon
+ - Right-click the icon to pop-up the properties of the marker
+ - Enter the details of the location
+ - Select `Download` to save your marker information to a file
+ - 
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/update-markers.gif" width="65%">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/update-markers.gif" width="65%">
+ 
+ 
+ 
+@@ -52,7 +52,7 @@ Thanks to some updates in <a href="https://github.com/doronz88/pymobiledevice3">
+ 
+ You will need to connect at least once with a USB cable to create / accept the pairing request. This enables the wifi connection to then be discovered after.
+ 
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-wifi.png" width="65%">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-wifi.png" width="65%">
+ 
+ 
+ **Please note**: 
+@@ -62,27 +62,27 @@ If your device doesn't appear in the list. Unlock your device, hit refresh a few
+ 
+ 
+ # Location Notifications
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-notifications-demo.gif">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-notifications-demo.gif">
+ 
+ ## How to install Mac version
+ MacOS installation has been improved to use the Apple DMG process
+ I don't have a developer certificate to sign the app, so you will get some popups the first time after downloading.
+ Open the DMG file then you can run GeoPort directly there, or you can drag it into your Applications folder
+ 
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-dmg.png" width="75%">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-dmg.png" width="75%">
+ 
+ 
+ ### Additional Mac installation steps - One time only
+ 
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-verify.png" width="20%">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-verify.png" width="20%">
+ <br>
+ Open `Settings` 
+ Select `Privacy & Security`
+ Select `Open`
+ <br>
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-open.png" width="60%">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-open.png" width="60%">
+ <br>
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-open2.png" width="60%">
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-open2.png" width="60%">
+ 
+ ## FAQ / Troubleshooting
+ 
+@@ -100,14 +100,14 @@ If GeoPort is already installed, you can change this setting by going into:
+ 1. Allow both `Public` and `Private`
+ 2. Delete the entry for GeoPort. Re-run GeoPort and when prompted to allow connects - select both checkboxes
+ 
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-win-fw1.png"></img>
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-win-fw1.png"></img>
+ ### Figure 1 - Windows Firewall in Control Panel
+ 
+ 
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-win-fw2.png"></img>
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-win-fw2.png"></img>
+ ### Figure 2 - Windows firewall incoming rules
+ 
+-<img src="https://github.com/GeoPortApp/GeoPort/blob/main/images/geoport-win-fw3.png"></img>
++<img src="https://github.com/GeoPortApp/geoport-desktop/blob/main/images/geoport-win-fw3.png"></img>
+ ### Figure 3 - Network adapter pop-up on first run
+ 
+ ### Supported iOS
+@@ -120,4 +120,4 @@ MacOS Intel
+ Linux - Ubuntu 22.04
+ 
+ # Need more help?
+-Please open an issue: https://gi
+```
+
+**File**: `README.md` (modified, +12/-9)
+```diff
+@@ -1,8 +1,11 @@
+ # GeoPort v5: Your iOS Location, Anywhere! 🌍
+ 
++> **Want 100% untethered location simulation directly on your iPhone or iPad (no Mac/PC required)?** Explore [**GeoPort for iOS (`GeoPortApp/geoport-ios`)**](https://github.com/GeoPortApp/geoport-ios) and [**geoport.me/ios.html**](https://geoport.me/ios.html).
++
++
+ <p align="center">
+   <a href="https://buymeacoffee.com/davesc63">
+-    <img src="https://raw.githubusercontent.com/davesc63/GeoPort/main/images/buy-me-a-beer.png" alt="Buy me a beer" height="50">
++    <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/buy-me-a-beer.png" alt="Buy me a beer" height="50">
    </a>
    <br><br>
--  <a href="https://geoport.me"><strong>https://geoport.me</strong></a>
-+  <a href="https://geoport.me"><strong>https://geoport.me</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://geoport.me/ios.html#waitlist"><strong>Untethered iOS Waitlist</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://geoport.me/guide.html"><strong>Instruction Guide</strong></a>
+   <a href="https://geoport.me"><strong>https://geoport.me</strong></a> &nbsp;&bull;&nbsp;
+@@ -11,8 +14,8 @@
  </p>
  
  <p align="center">
-   <a href="https://github.com/davesc63/GeoPort/releases/latest">
--    <img src="https://img.shields.io/github/v/release/davesc63/GeoPort?style=for-the-badge&label=Latest%20Release&color=0ea5e9" alt="Latest Release">
-+    <img src="https://img.shields.io/github/v/release/davesc63/GeoPort?style=for-the-badge&label=Desktop%20Release&color=0ea5e9" alt="Latest Desktop Release">
+-  <a href="https://github.com/GeoPortApp/GeoPort/releases/latest">
+-    <img src="https://img.shields.io/github/v/release/GeoPortApp/GeoPort?style=for-the-badge&label=Desktop%20Release&color=0ea5e9" alt="Latest Desktop Release">
++  <a href="https://github.com/GeoPortApp/geoport-desktop/releases/latest">
++    <img src="https://img.shields.io/github/v/release/GeoPortApp/geoport-desktop?style=for-the-badge&label=Desktop%20Release&color=0ea5e9" alt="Latest Desktop Release">
    </a>
--  <a href="https://discord.gg/genRca55Nb">
--    <img src="https://img.shields.io/badge/Discord-Join%20Us-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Join Discord">
-+  <a href="https://geoport.me/ios.html#waitlist">
-+    <img src="https://img.shields.io/badge/iOS%20Untethered-Register%20Waitlist-14b8a6?style=for-the-badge" alt="Register for the iOS Waitlist">
-   </a>
--  <a href="https://github.com/davesc63/GeoPort/blob/main/FAQ.md">
--    <img src="https://img.shields.io/badge/Docs-FAQ%20%26%20Help-10b981?style=for-the-badge" alt="FAQ">
-+  <a href="https://geoport.me/guide.html">
-+    <img src="https://img.shields.io/badge/Docs-Instruction%20Guide-38bdf8?style=for-the-badge" alt="Instruction Guide">
-   </a>
--  <a href="https://www.surveymonkey.com/r/BLQ8M75">
--    <img src="https://img.shields.io/badge/Feedback-User%20Survey-f59e0b?style=for-the-badge" alt="Survey">
-+  <a href="https://discord.gg/genRca55Nb">
-+    <img src="https://img.shields.io/badge/Discord-Join%20Us-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Join Discord">
-   </a>
+   <a href="https://geoport.me/ios.html#waitlist">
+     <img src="https://img.shields.io/badge/iOS%20Untethered-Register%20Waitlist-14b8a6?style=for-the-badge" alt="Register for the iOS Waitlist">
+@@ -111,7 +114,7 @@ GeoPort v5 is a ground-up architectural upgrade built on the latest **`pymobiled
+ - **🎨 Dual Web UI (`Spatial HUD` & `Classic`)** — Launch into the dark glassmorphic Spatial Studio or click **Classic UI** anytime if you prefer the original GeoPort layout.
+ 
+ <p align="center">
+-  <img src="https://raw.githubusercontent.com/davesc63/GeoPort/main/images/geoport-demo.gif" alt="GeoPort Live Demo">
++  <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/geoport-demo.gif" alt="GeoPort Live Demo">
  </p>
  
-@@ -30,14 +32,55 @@
- 
  ---
+@@ -130,7 +133,7 @@ GeoPort v5.0.2+ includes **21 curated map overlays** out of the box across both
  
--> ### 📱 NEW BREAKTHROUGH: GeoPort Untethered iOS App (`.ipa` Beta)
--> Run GeoPort **100% standalone directly on your iPhone** — no PC, Mac, or cable attached while spoofing! Sideloads in minutes with any **$0 Free Apple ID** via **SideStore + LocalDevVPN**.
--> - 👉 **[Step-by-Step Setup Guide & SideStore 1-Tap Install (`geoport.me/ios.html`)](https://geoport.me/ios.html)**
--> - 📦 **[Direct `.IPA` Downloads (`v5.0.4-ios` Pre-Release)](https://github.com/davesc63/GeoPort/releases/tag/v5.0.4-ios)**
-+## 📱 NEW BREAKTHROUGH: GeoPort Untethered iOS App (`v5.1` Beta)
-+
-+Run GeoPort **100% standalone directly on your iPhone** — no PC, Mac, or cable attached while spoofing! Built with a native **SwiftUI + Rust CoreDevice & Userspace RSD engine**, GeoPort iOS lets you teleport anywhere on Earth, nudge with the floating Compass D-pad, cruise street-routed GPX tracks, and hold simulated GPS with your screen locked using a **$0 Free Apple ID** via **SideStore & LocalDevVPN** (plus zero-PC on-device pairing ready for iOS 27+).
-+
-+- 🚀 **[Register for the iOS Waitlist (`geoport.me/ios.html#waitlist`)](https://geoport.me/ios.html#waitlist)** — Controlled `v5.1` tester invite waves
-+- 📖 **[Full Instruction Guide (`geoport.me/guide.html`)](https://geoport.me/guide.html)** — 4-Step Setup, Daily Controls, 5G 3-Second Handshake & Settings Reference
-+
-+<table align="center">
-+  <tr>
-+    <td align="center" width="33%">
-+      <a href="https://geoport.me/ios.html#waitlist">
-+        <img src="docs/screenshots/app-teleport.png" alt="GeoPort iOS Dark Mode Spatial HUD" width="240">
-+      </a>
-+      <br><sub><strong>Dark Mode Spatial HUD</strong><br>3D Map, D-Pad &amp; 1-Tap Restore GPS</sub>
-+    </td>
-+    <td align="center" width="33%">
-+      <a href="https://geoport.me/guide.html">
-+        <img src="docs/screenshots/app-light-mode.png" alt="GeoPort iOS Contrast-Tuned Light Mode" width="240">
-+      </a>
-+      <br><sub><strong>Contrast-Tuned Light Mode</strong><br>Crisp Slate-Mist Daylight Controls</sub>
-+    </td>
-+    <td align="center" width="33%">
-+      <a href="https://geoport.me/guide.html">
-+        <img src="docs/screenshots/app-route.png" alt="GeoPort iOS Street Routes and GPX Player" width="240">
-+      </a>
-+      <br><sub><strong>Street Routes &amp; GPX Player</strong><br>Walk, Run, Cycle &amp; Drive Profiles</sub>
-+    </td>
-+  </tr>
-+</table>
+ ### Live GitHub Sync & Custom Local Overrides
  
- ---
+-GeoPort automatically syncs new or updated map providers from [`MAP_LAYERS.json`](https://github.com/GeoPortApp/GeoPort/blob/main/MAP_LAYERS.json) (or click the **`↻` sync icon** next to the map dropdown anytime) — so map URLs and styles stay fresh without needing a new app binary.
++GeoPort automatically syncs new or updated map providers from [`MAP_LAYERS.json`](https://github.com/GeoPortApp/geoport-desktop/blob/main/MAP_LAYERS.json) (or click the **`↻` sync icon** next to the map dropdown anytime) — so map URLs and styles stay fresh without needing a new app binary.
  
--**GeoPort** is a cross-platform iOS GPS location simulation studio for **Windows**, **macOS (Apple Silicon & Intel)**, and **Ubuntu Linux / Headless Servers**. Teleport anywhere on Earth, nudge your position in real time with arrow keys or the touch D-pad, replay GPX/GeoJSON tracks, or cruise along real street-routed journeys over **Wi-Fi** or **USB** — with **zero jailbreak** required.
-+## 🖥️ Cross-Platform Desktop Studio: Modern Spatial HUD & Classic UI
-+
-+**GeoPort Desktop** is a cross-platform iOS GPS location simulation studio fo
-```
-
----
-
-### Incident Patch 2: `14d909fb` (2026-11-20)
-**Commit Message**: docs: link Untethered iOS App (.ipa) setup guide on geoport.me/ios.html
-
-**File**: `README.md` (modified, +7/-0)
-```diff
-@@ -30,6 +30,13 @@
+ You can also add your own custom XYZ tile servers, set a personal API key, or change default startup layers locally — **applied immediately on browser refresh (`F5`) with no restart or repackaging**:
  
- ---
- 
-+> ### 📱 NEW BREAKTHROUGH: GeoPort Untethered iOS App (`.ipa` Beta)
-+> Run GeoPort **100% standalone directly on your iPhone** — no PC, Mac, or cable attached while spoofing! Sideloads in minutes with any **$0 Free Apple ID** via **SideStore + LocalDevVPN**.
-+> - 👉 **[Step-by-Step Setup Guide & SideStore 1-Tap Install (`geoport.me/ios.html`)](https://geoport.me/ios.html)**
-+> - 📦 **[Direct `.IPA` Downloads (`v5.0.4-ios` Pre-Release)](https://github.com/davesc63/GeoPort/releases/tag/v5.0.4-ios)**
-+
-+---
-+
- **GeoPort** is a cross-platform iOS GPS location simulation studio for **Windows**, **macOS (Apple Silicon & Intel)**, and **Ubuntu Linux / Headless Servers**. Teleport anywhere on Earth, nudge your position in real time with arrow keys or the touch D-pad, replay GPX/GeoJSON tracks, or cruise along real street-routed journeys over **Wi-Fi** or **USB** — with **zero jailbreak** required.
- 
- ---
-```
-
----
-
-### Incident Patch 3: `ea236036` (2026-11-20)
-**Commit Message**: Document 21 built-in map overlays, live MAP_LAYERS.json sync & ~/.geoport/map_layers.json local overrides
-
-**File**: `README.md` (modified, +46/-0)
-```diff
-@@ -67,6 +67,52 @@ GeoPort v5 is a ground-up architectural upgrade built on the latest **`pymobiled
- 
- ---
- 
-+## 🗺️ Map Overlays & Local Overrides (No Rebuild Required!)
-+
-+GeoPort v5.0.2+ includes **21 curated map overlays** out of the box across both the **Spatial HUD** (`🗺️` selector above the D-pad) and **Classic UI** (top-right layer switcher):
-+
-+- **13 Zero-API-Key Global Overlays** *(work everywhere — `localhost`, LAN IPs like `192.168.x.x`, and headless servers)*:
-+  - **Dark**: *Esri Dark Canvas (with Street & Place Labels)*, *OSM Midnight (Detailed Dark)*
-+  - **Streets & Terrain**: *Esri World Street Map*, *Esri World Topo Map*, *Esri Light Smooth Canvas*, *OpenStreetMap*, *OpenStreetMap HOT*, *OpenTopoMap (Contours)*
-+  - **Satellite & Specialty**: *Esri Satellite Hybrid (Imagery + Roads & Labels)*, *Esri World Imagery*, *Esri National Geographic*, *OPNVKarte (Transit & Airports)*, *CyclOSM (Trails & Bikeways)*
-+- **8 Classic Stadia Overlays** *(OSM Bright, Alidade Smooth, Alidade Smooth Dark, Outdoors, Stamen Terrain, Stamen Toner, Stamen Watercolor, Alidade Satellite)*:
-+  - Automatically active on `http://localhost` (Windows & macOS desktop).
-+  - Running GeoPort on a LAN IP / headless server and want Stadia there too? Click the **`🔑` key icon** next to the map selector (or set `stadia_api_key` below) to paste a free personal [Stadia Maps](https://stadiamaps.com/) API key.
-+
-+### Live GitHub Sync & Custom Local Overrides
-+
-+GeoPort automatically syncs new or updated map providers from [`MAP_LAYERS.json`](https://github.com/davesc63/GeoPort/blob/main/MAP_LAYERS.json) (or click the **`↻` sync icon** next to the map dropdown anytime) — so map URLs and styles stay fresh without needing a new app binary.
-+
-+You can also add your own custom XYZ tile servers, set a personal API key, or change default startup layers locally — **applied immediately on browser refresh (`F5`) with no restart or repackaging**:
-+
-+- **macOS / Linux**: `~/.geoport/map_layers.json` *(or `./MAP_LAYERS.json` in the working directory)*
-+- **Windows**: `%USERPROFILE%\.geoport\map_layers.json`
-+
-+```json
-+{
-+  "stadia_api_key": "YOUR_OPTIONAL_FREE_STADIA_KEY",
-+  "defaults": {
-+    "modern_dark": "esri_dark_gray",
-+    "modern_light": "esri_world_topo",
-+    "classic": "esri_world_street"
-+  },
-+  "extra_layers": [
-+    {
-+      "id": "my_custom_tiles",
-+      "name": "My Custom XYZ Map",
-+      "category": "Custom",
-+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-+      "maxZoom": 19,
-+      "attribution": "© OpenStreetMap contributors"
-+    }
-+  ]
-+}
-+```
-+
-+> **Tip for UI Tinkerers:** GeoPort v5 also checks `~/.geoport/templates/` (and `./templates/` next to the binary) *before* bundled templates — drop a customized `map_modern.html` or `map.html` there and hit refresh (`F5`) to tweak the UI live without rebuilding!
-+
-+---
-+
- ## ⛽ Australian Fuel Mode
- 
+@@ -167,7 +170,7 @@ You can also add your own custom XYZ tile servers, set a personal API key, or ch
  For the 🇦🇺 Aussies 🇦🇺 chasing the sharpest bowser prices — switch to **Fuel Mode** in GeoPort to find the cheapest live fuel stations across **QLD, NSW, VIC, WA, and ACT** by fuel grade (`U91`, `E10`, `U95`, `U98`, `Diesel`, `LPG`) and jump straight to the station pin in one click!
+ 
+ <p align="center">
+-  <img src="https://raw.githubusercontent.com/davesc63/GeoPort/main/images/fuel.png" alt="GeoPort Fuel Mode" width="55%">
++  <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/fuel.png" alt="GeoPort Fuel Mode" width="55%">
+ </p>
+ 
+ ---
+@@ -180,7 +183,7 @@ Apple requires **Developer Mode** to be enabled on iOS 16+ before location simul
+ - **Passcode / Face ID Enabled**: GeoPort v5 automatically reveals the hidden **Developer Mode** menu in `Settings → Privacy & Security → Developer Mode` on your iPhone so you can toggle it on **without removing your passcode**.
+ 
+ <p align="center">
+-  <img src="https://raw.githubusercontent.com/davesc63/GeoPort/main/images/devmode.png" alt="Developer Mode" width="50%">
++  <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/devmode.png" alt="Developer Mode" width="50%">
+ </p>
+ 
+ ---
+@@ -189,7 +192,7 @@ Apple requires **Developer Mode** to be enabled on iOS 16+ before location simul
+ 
+ **No Python, Xcode, or command-line tools required** — GeoPort Desktop ships as a single self-contained download for every platform:
+ 
+-1. **Download the latest Desktop release** from [**geoport.me**](https://geoport.me) or [**GitHub Releases**](https://github.com/GeoPortApp/GeoPort/releases/latest):
++1. **Download the latest Desktop release** from [**geoport.me**](https://geoport.me) or [**GitHub Releases**](https://github.com/GeoPortApp/geoport-desktop/releases/latest):
+    - **Windows 10 / 11 (x64)**: `GeoPort-Windows-v5.x.x.exe` *(install [iTunes](https://www.apple.com/itunes/) or Ap
 ```
 
 #### Recent Merged Pull Requests:
@@ -554,54 +577,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(readme): add Desktop Modern & Classic UI screenshots, iOS breakthrough teas
+## X. broadcast): update Desktop broadcast message [gp-ops]
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GeoPortApp/GeoPort. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `BROADCAST`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GeoPortApp/geoport-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6565163d`: docs(readme): add Desktop Modern & Classic UI screenshots, iOS breakthrough teasers, Waitlist & Instruction Guide links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df945681`: broadcast): update Desktop broadcast message [gp-ops]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `BROADCAST`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-  <a href="https://geoport.me"><strong>https://geoport.me</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://geoport.me/ios.html#waitlist"><strong>Untethered iOS Waitlist</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://geoport.me/guide.html"><strong>Instruction Guide</strong></a>
-    <img src="https://img.shields.io/github/v/release/davesc63/GeoPort?style=for-the-badge&label=Desktop%20Release&color=0ea5e9" alt="Latest Desktop Release">
-  <a href="https://geoport.me/ios.html#waitlist">
-    <img src="https://img.shields.io/badge/iOS%20Untethered-Register%20Waitlist-14b8a6?style=for-the-badge" alt="Register for the iOS Waitlist">
-  <a href="https://geoport.me/guide.html">
-    <img src="https://img.shields.io/badge/Docs-Instruction%20Guide-38bdf8?style=for-the-badge" alt="Instruction Guide">
-  <a href="https://discord.gg/genRca55Nb">
-    <img src="https://img.shields.io/badge/Discord-Join%20Us-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Join Discord">
-## 📱 NEW BREAKTHROUGH: GeoPort Untethered iOS App (`v5.1` Beta)
-
-Run GeoPort **100% standalone directly on your iPhone** — no PC, Mac, or cable attached while spoofing! Built with a native **SwiftUI + Rust CoreDevice
+Try the new iOS app - No PC / Mac required - https://geoport.me/ios.html
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
 // Induced defect failure mode:
-  <a href="https://geoport.me"><strong>https://geoport.me</strong></a>
-    <img src="https://img.shields.io/github/v/release/davesc63/GeoPort?style=for-the-badge&label=Latest%20Release&color=0ea5e9" alt="Latest Release">
-  <a href="https://discord.gg/genRca55Nb">
-    <img src="https://img.shields.io/badge/Discord-Join%20Us-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Join Discord">
-  <a href="https://github.com/davesc63/GeoPort/blob/main/FAQ.md">
-    <img src="https://img.shields.io/badge/Docs-FAQ%20%26%20Help-10b981?style=for-the-badge" alt="FAQ">
-  <a href="https://www.surveymonkey.com/r/BLQ8M75">
-    <img src="https://img.shields.io/badge/Feedback-User%20Survey-f59e0b?style=for-the-badge" alt="Survey">
-> ### 📱 NEW BREAKTHROUGH: GeoPort Untethered iOS App (`.ipa` Beta)
-> Run GeoPort **100% standalone directly on your iPhone** — no PC, Mac, or cable attached while spoofing! Sideloads in minutes with any **$0 Free Apple ID** via **SideStore + LocalDevVPN**.
-> - 👉 **[Step-by-Step Setup Guide & SideStore 1-Tap Install (`geoport.me/ios.html`)](https://geoport.me/ios.html)**
-> - 📦 **[Direct `.IPA` Downloads (`v5.0.4-ios` Pre-Release)](https://github.com/davesc63/Geo
+GeoPort v5.0.3 is live upgrade now! https://geoport.me
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6565163d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df945681` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T15:11:15.978Z",
-  "total_records": 2963,
+  "last_updated": "2026-11-29T15:21:13.249Z",
+  "total_records": 2965,
   "domains": {
     "A": {
       "total": 29,
@@ -1808,7 +1808,7 @@
       ]
     },
     "H": {
-      "total": 730,
+      "total": 732,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2539,7 +2539,9 @@
         "DOM-H-09734A60",
         "DOM-H-05D8A2B5",
         "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-desktop-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants"
       ]
     },
     "I": {
@@ -15754,8 +15756,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "92f251adcff10b7776ceb7dec5b84107463dbe0e9f21bab1510f24458cebc8bd",
-      "created_at": "2026-11-29T13:25:01.369Z"
+      "content_hash": "20525aa81d81fccbbf64ea7684a319afae1c5f6c8611233c9caa3b56eab2b67c",
+      "created_at": "2026-11-29T15:21:13.249Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24999,8 +25001,8 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-mini-research-knowledge-intelligence-zyphra-zonos3-mini-core-in.md",
       "repository": "Zyphra/ZONOS3-Mini",
-      "content_hash": "9b2e6bd06defa9a7b6c4ab82ed5ead19092a30c98444a527f8068b6ee864c406",
-      "created_at": "2026-11-26T03:38:15.488Z"
+      "content_hash": "5440decfda46364c35060575bdd80219927bef8d60aea5f4626c191341f4a9a2",
+      "created_at": "2026-11-29T15:20:54.055Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants",
@@ -25008,8 +25010,8 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-mini-learnings-research-knowledge-intelligence-hf-zyphra-zonos3.md",
       "repository": "hf-zyphra-zonos3-mini-learnings",
-      "content_hash": "d56cf4d5f8d0aa7983af46d6ea8bc314fbd97e287ae3741f5fab199a0e63e286",
-      "created_at": "2026-11-26T03:38:27.489Z"
+      "content_hash": "cb7f66363f47cb303f26f4577cc182291afd58d39255540d5a72aec75f321d68",
+      "created_at": "2026-11-29T15:21:05.805Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants",
@@ -50534,6 +50536,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T14:38:07.436Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-desktop-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-desktop-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: GeoPortApp/geoport-desktop Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-technical-construction-intelligence-geoportapp-geoport-deskto.md",
+      "repository": "GeoPortApp/geoport-desktop",
+      "content_hash": "732ab8968b20f95e0b9f248c2a66834e3efd2e4e32b6e92d3338c1eff4a3c4ce",
+      "created_at": "2026-11-29T15:21:01.639Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: geoportapp-geoport-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-learnings-technical-construction-intelligence-geoportapp-geop.md",
+      "repository": "geoportapp-geoport-learnings",
+      "content_hash": "9beee331420ace418f6fa847e5d038129cd328d3edc59f9778665e23a51c7af5",
+      "created_at": "2026-11-29T15:21:11.768Z"
     }
   }
 }

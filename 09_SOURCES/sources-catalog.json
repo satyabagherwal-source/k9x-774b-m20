@@ -12375,8 +12375,8 @@
     "sourceUrl": "https://huggingface.co/Zyphra/ZONOS3-Mini",
     "sourceVersion": "hf-zyphra-zonos3-mini",
     "license": "Open-Source",
-    "contentHash": "47b697125ec47875099ea838d89a2340d9a5e892db2bd5b3373c1828a24ff949",
-    "lastHarvestedAt": "2026-11-26T03:38:15.249Z",
+    "contentHash": "cca07199814ee2db92c28673ad9b31444e56fa72dd4772bc0c06e23b6e9a8fc4",
+    "lastHarvestedAt": "2026-11-29T15:20:53.715Z",
     "learningId": "learn-huggingface-zyphra-zonos3-mini"
   },
   "unovue-reka-ui": {
@@ -13600,14 +13600,14 @@
     "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf"
   },
   "geoportapp-geoport": {
-    "repository": "GeoPortApp/GeoPort",
+    "repository": "GeoPortApp/geoport-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/GeoPortApp/GeoPort",
-    "sourceVersion": "461e76bc",
+    "sourceVersion": "df945681",
     "license": "GPL-3.0",
-    "contentHash": "63a53dd5580ee342a6ea8fca09bcad582f9b60b1bd54720ab996238dbb364099",
-    "lastHarvestedAt": "2026-11-27T04:36:47.811Z",
-    "learningId": "learn-github-geoportapp-geoport"
+    "contentHash": "6fb07bd9ac1bd26788bfccd7aca0be32ddc7cb107b43fce785839019f6252c20",
+    "lastHarvestedAt": "2026-11-29T15:21:01.010Z",
+    "learningId": "learn-github-geoportapp-geoport-desktop"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
     "repository": "oracle-devrel/oracle-ai-developer-hub",

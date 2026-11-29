@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T15:11:02.208Z",
+  "last_updated": "2026-11-29T15:21:01.021Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18621,14 +18621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zyphra-zonos3-mini",
-      "content_hash": "47b697125ec47875099ea838d89a2340d9a5e892db2bd5b3373c1828a24ff949",
-      "verified_at": "2026-11-26T03:38:15.263Z",
+      "content_hash": "cca07199814ee2db92c28673ad9b31444e56fa72dd4772bc0c06e23b6e9a8fc4",
+      "verified_at": "2026-11-29T15:20:53.726Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T03:38:15.263Z"
+      "last_updated": "2026-11-29T15:20:53.726Z"
     },
     "unovue/reka-ui": {
       "repository": "unovue/reka-ui",
@@ -20654,6 +20654,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-11-29T14:37:08.537Z"
+    },
+    "GeoPortApp/geoport-desktop": {
+      "repository": "GeoPortApp/geoport-desktop",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-geoportapp-geoport-desktop",
+      "content_hash": "6fb07bd9ac1bd26788bfccd7aca0be32ddc7cb107b43fce785839019f6252c20",
+      "verified_at": "2026-11-29T15:21:01.020Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-11-29T15:21:01.020Z"
     }
   },
   "repos": {
