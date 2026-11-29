@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T07:40:06.056Z",
+  "last_updated": "2026-11-29T07:49:14.247Z",
   "total_records": 2947,
   "domains": {
     "A": {
@@ -15738,8 +15738,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "7e3271f1a918dcdbfc058b566b7c322e462972745427a0223a79eeb9197be0c4",
-      "created_at": "2026-11-29T05:54:34.794Z"
+      "content_hash": "69b08e6b0fb1dc16138d108c31065bc919edb7976caaf9d78e2d75f6ee655557",
+      "created_at": "2026-11-29T07:49:14.247Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -16026,8 +16026,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "14128be4146eda47958e77767cb415f069c55a18bd8fe7c08e703efa76167f61",
-      "created_at": "2026-11-29T05:19:44.999Z"
+      "content_hash": "d6c2acc1e4e1dcadd93db94515d0cee7919ed49be01ddba2506e703653021092",
+      "created_at": "2026-11-29T07:49:08.650Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16476,8 +16476,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "d752890db7a659838d7adf80c0b59a64396154c877b9347d0d3c374ab098feb9",
-      "created_at": "2026-11-29T05:19:49.433Z"
+      "content_hash": "ad7948d0c4671f7b5ecaf8c84ff65a5da77b7ad38a6ea90c3c576d88d58c613a",
+      "created_at": "2026-11-29T07:49:13.159Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -23414,8 +23414,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Florence-2-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-florence-2-base-research-knowledge-intelligence-microsoft-florence-.md",
       "repository": "microsoft/Florence-2-base",
-      "content_hash": "6a3beff98c322d8e68a4c81db70a9777c140268a0c340e5818f9eb99f9f69221",
-      "created_at": "2026-11-26T00:34:45.206Z"
+      "content_hash": "869ff7f5d8417b2662255fa9fc15f5e89c26d06f80fd6803a831e3e9ebe65c83",
+      "created_at": "2026-11-29T07:48:51.624Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-core-invariants",
@@ -23432,8 +23432,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-florence-2-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-florence-2-base-learnings-research-knowledge-intelligence-hf-micros.md",
       "repository": "hf-microsoft-florence-2-base-learnings",
-      "content_hash": "015c7584a926543e7b067ac70f1d365482ba716c724c081aca8461e2cb54acd0",
-      "created_at": "2026-11-26T00:35:02.812Z"
+      "content_hash": "c5ff287e2e0258e9c6e0c17f72b62bb53e48e19f6302e3bd867cb8eed8a31ad4",
+      "created_at": "2026-11-29T07:49:12.027Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants",

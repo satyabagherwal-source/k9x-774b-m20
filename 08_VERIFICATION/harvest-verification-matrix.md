@@ -14288,3 +14288,5 @@
 | `CYCLE-20261129-BOG8` | `2026-11-29T07:17:51.368Z` | `nvidia/NVIDIA-NemotronLabs-RE-USE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md` | Yes (`8f90b351...`) |
 | `CYCLE-20261129-RDAN` | `2026-11-29T07:30:03.407Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`758aa8f3...`) |
 | `CYCLE-20261129-3YY5` | `2026-11-29T07:39:51.341Z` | `ccore/Qwen3.5-4B-GLB-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md` | Yes (`3029e384...`) |
+| `CYCLE-20261129-FJN2` | `2026-11-29T07:48:51.374Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`afb213d9...`) |
+| `CYCLE-20261129-FWLQ` | `2026-11-29T07:49:08.174Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11215` | Yes (`360da7e2...`) |

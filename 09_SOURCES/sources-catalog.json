@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "307cdc1a",
+    "sourceVersion": "7bda4366",
     "license": "Apache-2.0",
-    "contentHash": "b11bad0f9830671290ad99441e34e2494abb725a21b304045cca76d785fe5b15",
-    "lastHarvestedAt": "2026-11-29T05:19:44.530Z",
+    "contentHash": "360da7e2fd471dc7ad1102c5da73f522f043524c690299abcd55354ce7422073",
+    "lastHarvestedAt": "2026-11-29T07:49:08.179Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12055,8 +12055,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Florence-2-base",
     "sourceVersion": "hf-microsoft-florence-2-base",
     "license": "Open-Source",
-    "contentHash": "2beed75feacc704af399219a77dc3124bb23ee7e679f7a3a28b1ca462b6493e7",
-    "lastHarvestedAt": "2026-11-26T00:34:44.977Z",
+    "contentHash": "afb213d9b8c7127c527e50f49de6ddf318e07c2d55cade238e10cafa013eacee",
+    "lastHarvestedAt": "2026-11-29T07:48:51.379Z",
     "learningId": "learn-huggingface-microsoft-florence-2-base"
   },
   "hf-webai-official-twil-8b": {

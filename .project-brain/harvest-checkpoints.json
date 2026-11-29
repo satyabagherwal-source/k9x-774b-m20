@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T07:39:51.357Z",
+  "last_updated": "2026-11-29T07:49:08.188Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "b11bad0f9830671290ad99441e34e2494abb725a21b304045cca76d785fe5b15",
-      "verified_at": "2026-11-29T05:19:44.538Z",
+      "content_hash": "360da7e2fd471dc7ad1102c5da73f522f043524c690299abcd55354ce7422073",
+      "verified_at": "2026-11-29T07:49:08.187Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T05:19:44.538Z"
+      "last_updated": "2026-11-29T07:49:08.187Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18141,14 +18141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
-      "content_hash": "2beed75feacc704af399219a77dc3124bb23ee7e679f7a3a28b1ca462b6493e7",
-      "verified_at": "2026-11-26T00:34:44.992Z",
+      "content_hash": "afb213d9b8c7127c527e50f49de6ddf318e07c2d55cade238e10cafa013eacee",
+      "verified_at": "2026-11-29T07:48:51.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T00:34:44.992Z"
+      "last_updated": "2026-11-29T07:48:51.387Z"
     },
     "webAI-Official/TwIL-8B": {
       "repository": "webAI-Official/TwIL-8B",

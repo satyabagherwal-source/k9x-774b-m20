@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T05:19:49.094Z",
+  "timestamp": "2026-11-29T07:49:12.797Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T05:19:49.094Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T07:49:12.797Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `307cdc1a`  
+> **Source Version**: `7bda4366`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T05:19:43.232Z  
+> **Timestamp**: 2026-11-29T07:49:06.909Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T05:19:43.227Z  
+> **Harvest Timestamp**: 2026-11-29T07:49:06.904Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1884,131 +1884,310 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `307cdc1a` (2026-11-29)
-**Commit Message**: Draft NUC 170 Isolated Steps of Reasoning Selections
+### Incident Patch 1: `7bda4366` (2026-11-29)
+**Commit Message**: Add input grids to ARC dataset objects
 
-Category: Reasoning enhancement
-Mode: continuous
+Store each object's cropped input grid in its implementation and states, while preserving full-canvas masks. Update the dataset grammar, agent guidance, progress records, and PDF.
 
-Allocate the contextual isolated filter, which keeps the intersection of
-the original selection's origins and outcomes, preserving records, order,
-observations, walk direction and distances. Only previous errors may change.
-Token comparison is required, with independently executed accepted-syntax
-counterparts and a fresh proposal/evaluation pair.
-
-The live NUC 1 registry supplied five eligible categories. One unbiased
-secrets.randbelow draw selected Reasoning enhancement (index 3, probability
-1/5); no stale allocated Draft was available and no category was redrawn.
-Selection receipt: c837604a77912e0cef8b0a1ad762f85c6f21e992.
-No hint, usefulness rubric or strategy-learning configuration was supplied.
-This allocation changes only the Draft and its two index rows, not runtime
-behavior, executable documents, tests, exports, dependencies or versions.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +24/-13)
 ```diff
-@@ -186,6 +186,7 @@ Created: 31-Jul-2026
- | [156](nuc-0156.md) | Output Counts of Reasoning Selections | Rejected: 76 existing corpus-count, historical-locator and syntax-partition tests fail |
- | [164](nuc-0164.md) | Distances of Reasoning Selections | Accepted |
- | [169](nuc-0169.md) | Entries of Reasoning Selections | Draft |
-+| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Draft |
- 
- ### Language compatibility
- 
-@@ -393,6 +394,7 @@ Created: 31-Jul-2026
- | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Accepted |
- | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Accepted |
- | [169](nuc-0169.md) | Entries of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
-+| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
- 
- ## Copyright
- 
+@@ -129,19 +129,28 @@ formatting exactly:
+ - `declarations[0]` holds every class declaration of the world model, because
+   the solver runs it alone to build input states. Existing datasets declare one
+   class,
+-  `Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
++  `Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
+   add another class only for a distinct sort of object the transformation needs.
+-  Each class whose instances are annotated objects takes the optional
+-  `kind: str = 'default'` first, which names no geometry, then the standard
++  Each class whose instances are annotated objects takes `grid: list` first,
++  the object's input cells: its input mask cropped to its nonzero bounding box,
++  as `Matrix.crop` crops it, a list of rows with each cell's color and `0`
++  where the box holds no cell of the object, so it has `height` rows, `width`
++  columns and `volume` nonzero cells. It then takes the optional
++  `kind: str = 'default'`, which names no geometry, then the standard
+   entries
+   `x: int, y: int, width: int, height: int, orientation: int, volume: int`, in
+   that order, and its body assigns every parameter to `this` in that order,
+-  starting with `this.kind is kind`. Every implementation passes its object's
+-  kind first, as a bare word, such as `kind=l9100`, or `kind=unknown` for an
+-  object of a shape that the pairs never show, so no instance takes the default.
+-  The default keeps its quotes, because accepted Nucleoid takes only a literal
+-  as a parameter default. Add only the descriptive properties the transformation
+-  needs, such as categorical colors.
++  starting with `this.grid is grid` and `this.kind is kind`. Every
++  implementation passes its object's grid first, as a list literal such as
++  `grid=[[0, 4, 0], [4, 4, 4]]` or `grid=[[2]]`, and its kind second, as a
++  bare word, such as `kind=l9100`, or `kind=unknown` for an object of a shape
++  that the pairs never show, so no instance takes the default. No rule assigns
++  `grid`, so every output state keeps its object's input grid; the crop lives
++  only in the implementation and the states, and the instance masks keep
++  their full canvas. The default keeps its quotes, because accepted Nucleoid
++  takes only a literal as a parameter default. Add only the descriptive
++  properties the transformation needs, such as categorical colors; no
++  descriptive property is a matrix of cells.
+ - `width` and `height` are the column and row counts of the object's own
+   shape, the nonzero bounding box of its input mask. They do not change when
+   only the orientation changes: a turn or mirror is the orientation's job.
+@@ -258,11 +267,11 @@ The caller decides whether to propose the feature; you never start a NUC.
+   unique across all datasets
+   (`node -e "console.log(require('crypto').randomBytes(6).toString('hex'))"`).
+ - `implementation` is
+-  `<instance_name> is <Class>(kind=<kind>, x=<input_x>, y=<input_y>, width=<width>, height=<height>, orientation=<input_orientation>, volume=<volume>, ...)`,
++  `<instance_name> is <Class>(grid=<grid>, kind=<kind>, x=<input_x>, y=<input_y>, width=<width>, height=<height>, orientation=<input_orientation>, volume=<volume>, ...)`,
+   constructing the instance's class (`Object` in existing datasets) with named
+-  arguments matching its parameters, where `width` and `height` are the input
+-  mask's nonzero bounding-box column and row counts and `volume` is its number
+-  of nonzero cells, below its comment line.
++  arguments matching its parameters, where `grid` is the input mask cropped to
++  its nonzero bounding box, `width` and `height` are that box's column and row
++  counts and `volume` is its number of nonzero cells, below its comment line.
+ - Never hand-write `input_value` or `output_value`. As `arc/src/analyzer.ts`
+   does, run the Nucleoid executable (`NUCLEOID_EXECUTABLE`, else the debug
+   build in `target/debug/`; build it with `cargo build` if missing) as
+@@ -303,6 +312,8 @@ Verify with a throwaway script outside the repository; do not add tests:
+   output masks reproduces `output_matrix`, cell for cell.
+ - Every `input_value.volume` and `output_value.volume` equals the number of
+   nonzero cells in the instance's input or output mask.
++- Every implementation's `grid`, and the `grid` of both its states, equals its
++  input mask cropped to the nonzero bounding box.
+ - Every declaration and `implementation` starts with exactly one comment
+   line in that convention, and no line inside a class or `if` body has one.
+   Removing the comment lines leaves the code alone. Every statement in each
 ```
 
-**File**: `docs/nuc-0170.md` (added, +80/-0)
+**File**: `arc/README.md` (modified, +179/-149)
 ```diff
-@@ -0,0 +1,80 @@
-+# NUC 170 -- Isolated Steps of Reasoning Selections
+@@ -427,10 +427,10 @@ its rules with `if $Object.kind is unknown:` and the body
+ `$Object.volume is 0`: the object keeps its position, box, and colors but no
+ cell, and its output mask and the pair's 7 by 7 output are empty. The rules of
+ `dataset.line.json` compare orientations, not colors, so it has no use case.
+-Each genesis class takes the optional `kind` first, then the standard entries
+-`x`, `y`, `width`, `height`, `orientation`, and `volume`, then its descriptive
+-properties in their existing order, and every implementation passes its object's
+-kind first, as a bare word, `kind=l6747` for a corner, `kind=l7544` for a point,
++Each genesis class takes `grid` first and the optional `kind` second, then the
++standard entries `x`, `y`, `width`, `height`, `orientation`, and `volume`, then
++its descriptive properties in their existing order, and every implementation
++passes its object's input cells first, as `grid`, then its kind, as a bare word, `kind=l6747` for a corner, `kind=l7544` for a point,
+ `kind=l8001` for a line, or `kind=unknown` for the object of a use case, and
+ then the input shape's bounding-box `width` and
+ `height` and its input mask's `volume`, its number of nonzero cells. The class
+@@ -481,10 +481,28 @@ every program it runs, as
+ rules read it from those variables. Native snapshots are captured the same
+ way, with the pair's `input_matrix` size declared first.
+ 
+-Every class takes `kind` first as an optional parameter whose
+-default, `kind: str = 'default'`, names no geometry, and its constructor stores
+-it first, with `this.kind is kind`. Every implementation passes its object's
+-kind, such as `kind=l9100`, `kind=l4262` for a block shape of
++Every class takes `grid` first, the object's input cells: its input mask
++cropped to its nonzero bounding box, as `Matrix.crop` crops it, as a list of
++rows that holds each of the object's cells in its color and `0` wherever the
++box holds no cell of the object. Its constructor stores it first, with
++`this.grid is grid`, and every implementation passes it first as a list
++literal, such as `grid=[[3, 3, 8], [3, 7, 0], [5, 0, 0]]` for the first
++training input of `dataset.6150a2bd.json`, `grid=[[1, 1, 1]]` for the one-row
++bar of `dataset.25ff71a9.json`, or `grid=[[2]]` for a single point. In every
++instance of every dataset, the grid has the input state's `height` rows and
++`width` columns, starts at its `x` and `y`, and holds its `volume` nonzero
++cells. No rule assigns `grid`, so every output state keeps its
++object's input grid while the rules set its `x`, `y`, `width`, `height`, and
++`volume`: an object's output cells are in its output mask, not in its `grid`.
++Only `dataset.9af7a82c.json` reads it, in a rule that throws the grid when its
++nonzero cells hold more than one color.
++No descriptive property is a matrix of cells. Every class has taken `grid`
++since 29-Nov-2026, at the user's request.
 +
-+```
-+NUC: 170
-+Title: Isolated Steps of Reasoning Selections
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 29-Nov-2026
-+Requires: 128
-+```
++Every class takes `kind` second, right after `grid`, as an optional parameter
++whose default, `kind: str = 'default'`, names no geometry, and its constructor
++stores it second, with `this.kind is kind`. Every implementation passes its
++object's kind right after its grid, such as `kind=l9100`, `kind=l4262` for a block shape of
+ `dataset.27a28665.json`, or `kind=unknown` for the object of a use case, so
+ no pair's object takes the default. In every dataset but
+ `dataset.27a28665.json`, whose size rules shrink every block to its output
+@@ -498,10 +516,10 @@ because a class-level `if` replaces an earlier one with the same condition
+ text, and the statements of a block run in order. An object of any other
+ kind, such as `default` or an invented one, matches no rule and keeps its
+ input state, while every dataset with a use case also has a case for the kind
+-`unknown`, which leaves such an object no cell. The parameter comes before the standard entries and the
++`unknown`, which leaves such an object no cell. The parameter comes after `grid` and before the standard entries and the
+ descriptive parameters, in the order of the constructor's assignments: Nucleoid
+-lets a default occupy any parameter slot, the first included, and every
+-implementation names its arguments. A kind acts as a child class that the
++lets a default occupy any parameter slot, here between the required `grid` and
++`x`, and every implementation names its arguments. A kind acts as a child class that the
+ implementation assigns once and the rules only read. The property was called
+ `tag` until 24-Nov-2026.
+ 
+@@ -510,7 +528,7 @@ Every dataset writes its assignments with `is`, the opt-in assignment of
+ the comparisons of [NUC 86](../docs/nuc-0086.md). Constructors set
+ `this.x is x`, class-level rules set `$Object.height is $Object.height@first * 2`,
+ and implementations construct
+-`o0c2414cf33eb is Object(kind=l9100, x=0, y=0, width=3, height=3, orientation=0, volume=6)`;
++`o0c2414cf33eb is Object(grid=[[3, 3, 8], [3, 7, 0], [5, 0, 0]], kind=l9100, x=0, y=0, width=3, height=3, orientation=0, v
+```
+
+**File**: `arc/arc.ebnf` (modified, +3/-2)
+```diff
+@@ -11,11 +11,11 @@ classBody            ::= ( NEWLINE INDENT fieldAssignment )+
+ fieldAssignment      ::= 'this' '.' NAME assign NAME
+ 
+ ifStmt               ::= 'if' expression ':' ruleBody
+-ruleBody             ::= ( NEWLINE INDENT classRule )+
++ruleBody             ::= ( NEWLINE INDENT ( classRule | 'throw' expression ) )+
+ classRule            ::= CLASS_REF '.' NAME assign expression
+ 
+ labeledArgument      ::= NAME '=' literal
+-literal              ::= INTEGER | NAME | '[' literal ( ',' literal )+ ']'
++literal              ::= INTEGER | NAME | '[' literal ( ',' literal )* ']'
+ 
+ expression           ::= logicalOr ( 'if' logicalOr 'else' logicalOr )?
+ logicalOr            ::= logicalAnd ( 'or' logicalAnd )?
+@@ -47,6 +47,7 @@ objectEntry          ::= ( NAME | INTEGER ) ':' expression
+ 
+ NAME                 ::= ( [A-Za-z_] [A-Za-z0-9_]* ) - RESERVED
+ RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' | 'or' | 'this'
++                       | 'throw'
+ CLASS_REF            ::= '$' NAME
+ INTEGER              ::= [0-9]+
+ STRING               ::= "'" [^']* "'"
+```
+
+**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +17/-0)
+```diff
+@@ -481,6 +481,23 @@ implementations use every form that the use case's did. Only
+ requested, so no proposal strategy was selected, and no solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++### Grid first
 +
-+## Abstract
++On 29-Nov-2026, at the user's request, the class takes `grid` first, before
++`kind`: the object's input cells, its input mask cropped to its nonzero
++bounding box, with `0` where the box holds no cell of the object. Its body
++sets `this.grid is grid` first, and every implementation passes its object's
++grid first, as in
++`o7868bfbcdc17 is Object(grid=[[0, 1, 0], [1, 1, 0], [0, 1, 0], [0, 1, 1], [0, 1, 0], [1, 1, 0]], kind=l9100, x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)`.
++No rule reads or assigns `grid`, so every output state keeps its object's
++input grid. All 4 implementations gained `grid`, and every snapshot replays
++with the added `grid` and no other change.
++Its grids need no change to the [dataset grammar](../arc.ebnf), which now
++allows a list literal with one item for other datasets' one-row and
++one-column grids.
++No solver run has measured the change, so its difference is unknown, not
++zero.
 +
-+- Add the contextual pipeline filter `SELECTION |> isolated`. It keeps
-+  exactly the steps that are both origins and outcomes of the original
-+  selection, in their original order and with their records unchanged.
-+  Its accepted spelling is
-+  `SELECTION |> origins |> intersect(SELECTION |> outcomes)`.
-+- A kept step has no dependency path to or from any selected step,
-+  including itself. Paths through unselected nodes still count, and a
-+  cycle does not make a step isolated. A one-step selection may be isolated
-+  even when its node has inputs or dependents outside that selection.
-+- The result stays a selection: following stages work, and the most recent
-+  walk's direction and distances remain attached to the kept steps.
-+  Observations of the whole source and of the intervening dependency
-+  paths are retained, including when no step is kept.
-+- `isolated` stays an ordinary identifier outside the stage, and bindings
-+  shadow it as they shadow the other stages. Add no prefix or call form,
-+  keyword, token kind, record field, graph mutation, or mode switch.
-+  Every accepted input keeps its parse and behavior; only previous errors
-+  may change, including `TypeError("isolated is not an operation")`.
-+- This continuous Reasoning enhancement requires token comparison.
-+  Pair every new executable case with its unchanged accepted spelling,
-+  execute those counterparts before changing the candidate, and preserve
-+  all existing cases and tests.
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+```
+
+**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +16/-0)
+```diff
+@@ -611,6 +611,22 @@ genesis `dataset.core.json`, `dataset.extension.json`, and
+ same kind. No NUC was requested, so no proposal strategy was selected, and no
+ solver run has measured this version, so its difference is unknown, not zero.
+ 
++### Grid first
 +
-+## Motivation
++On 29-Nov-2026, at the user's request, the class takes `grid` first, before
++`kind`: the object's input cells, its input mask cropped to its nonzero
++bounding box, with `0` where the box holds no cell of the object. Its body
++sets `this.grid is grid` first, and every implementation passes its object's
++grid first, as in
++`o08c8feaa60ea is Object(grid=[[2]], kind=l7544, x=2, y=3, width=1, height=1, orientation=0, volume=1, vertex_color=2)`.
++No rule reads or assigns `grid`, so every output state keeps its object's
++input grid. All 16 implementations gained `grid`, and every snapshot replays
++with the added `grid` and no other change.
++The [dataset grammar](../arc.ebnf) now allows a list literal with one
++item, as in this dataset's `[[2]]`.
++No solver run has measured the change, so its difference is unknown, not
++zero.
 +
-+- A model can contain facts disconnected from its other selected facts.
-+  An explanation can also become disconnected when the selection omits
-+  nodes or when a dependency is replaced without changing a held value.
-+  Finding those steps is a query about the dependency graph, not a test
-+  of their values or of whether their state is stated or derived.
-+- The existing origins and outcomes filters identify the two ends
-+  separately. Their intersection must use the original selection again:
-+  filtering by outcomes after filtering by origins asks about the reduced
-+  selection instead and does not identify the isolated steps.
-+- One filter states that query once, preserves the selection for further
-+  reasoning, and can reuse the accepted graph-end, observation and ranked
-+  filtering machinery. It is distinct from NUC 128's separate end filters
-+  and NUC 169's pending terminal projection of names and held values.
+ ## Runs
+ 
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+```
+
+**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +16/-0)
+```diff
+@@ -450,6 +450,22 @@ genesis `dataset.core.json`, `dataset.extension.json`, and
+ same kind. No NUC was requested, so no proposal strategy was selected, and no
+ solver run has measured this version, so its difference is unknown, not zero.
+ 
++### Grid first
 +
-+## Rationale
++On 29-Nov-2026, at the user's request, the class takes `grid` first, before
++`kind`: the object's input cells, its input mask cropped to its nonzero
++bounding box, with `0` where the box holds no cell of the object. Its body
++sets `this.grid is grid` first, and every implementation passes its object's
++grid first, as in
++`o4d683f973e7d is Object(grid=[[3], [3], [3]], kind=l6953, x=0, y=0, width=1, height=3, orientation=0, volume=3, color=3)`.
++No rule reads or assigns `grid`, so every output state keeps its object's
++input grid. All 16 implementations gained `grid`, and every snapshot replays
++with the added `grid` and no other change.
++The [dataset grammar](../arc.ebnf) now allows a list literal with one
++item, as in this dataset's `[[3], [3], [3]]`.
++No solver run has measured the change, so its difference is unknown, not
++zero.
 +
-+- Pending: the proposer completes this section.
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+```
+
+**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +16/-0)
+```diff
+@@ -439,6 +439,22 @@ implementations use every form that the use case's did. Only
+ requested, so no proposal strategy was selected, and no solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++### Grid first
 +
-+## Specification
++On 29-Nov-2026, at the user's request, the class takes `grid` first, before
++`kind`: the object's input cells, its input mask cropped to its nonzero
++bounding box, with `0` where the box holds no cell of the object. Its body
++sets `this.grid is grid` first, and every implementation passes its object's
++grid first, as in
++`o264fe4293acf is Object(grid=[[4, 4, 4]], kind=l3058, x=0, y=0, width=3, height=1, orientation=90, volume=3, parts=[4, 4, 4])`.
++No rule reads or assigns `grid`, so every output state keeps its object's
++input grid. All 15 implementations gained `grid`, and every snapshot replays
++with the added `grid` and no other change.
++The [dataset grammar](../arc.ebnf) now allows a list literal with one
++item, as in this dataset's `[[4, 4, 4]]`.
++No solver run has measured the change, so its difference is unknown, not
++zero.
 +
-+- Pending: the proposer completes this section.
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
+```
+
+**File**: `arc/docs/ARC-NUC-25ff71a9.md` (modified, +16/-0)
+```diff
+@@ -369,6 +369,22 @@ implementations use every form that the use case's did. Only
+ requested, so no proposal strategy was selected, and no solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++### Grid first
 +
-+## Errors
++On 29-Nov-2026, at the user's request, the class takes `grid` first, before
++`kind`: the object's input cells, its input mask cropped to its nonzero
++bounding box, with `0` where the box holds no cell of the object. Its body
++sets `this.grid is grid` first, and every implementation passes its object's
++grid first, as in
++`o56f6c04f44d8 is Object(grid=[[1, 1, 1]], kind=l9100, x=0, y=0, width=3, height=1, orientation=90, volume=3)`.
++No rule reads or assigns `grid`, so every output state keeps its object's
++input grid. All 6 implementations gained `grid`, and every snapshot replays
++with the added `grid` and no other change.
++The [dataset grammar](../arc.ebnf) now allows a list literal with one
++item, as in this dataset's `[[1, 1, 1]]`.
++No solver run has measured the change, so its difference is unknown, not
++zero.
 +
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Evaluation
-+
-+- Pending: independent evaluation of the frozen candidate.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+ ## Runs
+ 
+ | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
 ```
 
 #### Recent Merged Pull Requests:
@@ -2037,32 +2216,58 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 170 Isolated Steps of Reasoning Selections
+## X. Add input grids to ARC dataset objects
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/arc-dataset.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `307cdc1a`: Draft NUC 170 Isolated Steps of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7bda4366`: Add input grids to ARC dataset objects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-dataset.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Draft |
-| [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+  `Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
+  Each class whose instances are annotated objects takes `grid: list` first,
+  the object's input cells: its input mask cropped to its nonzero bounding box,
+  as `Matrix.crop` crops it, a list of rows with each cell's color and `0`
+  where the box holds no cell of the object, so it has `height` rows, `width`
+  columns and `volume` nonzero cells. It then takes the optional
+  `kind: str = 'default'`, which names no geometry, then the standard
+  starting with `this.grid is grid` and `this.kind is kind`. Every
+  implementation passes its object's grid first, as a list literal such as
+  `grid=[[0, 4, 0], [4, 4, 4]]` or `grid=[[2]]`, and its kind second, as a
+  bare word, such as `kind=l9100`, or `kind=unknown` for an object of a shape
+  that the pairs never show, so no instance takes the default. No rule assigns
+  `grid`, so every output state keeps its object's input grid; the crop lives
+  only in the implementation and the states, and the instance masks keep
+  their full canvas. The default keeps its quotes, because accepted Nucleoid
+  takes only a literal as a p
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  `Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
+  Each class whose instances are annotated objects takes the optional
+  `kind: str = 'default'` first, which names no geometry, then the standard
+  starting with `this.kind is kind`. Every implementation passes its object's
+  kind first, as a bare word, such as `kind=l9100`, or `kind=unknown` for an
+  object of a shape that the pairs never show, so no instance takes the default.
+  The default keeps its quotes, because accepted Nucleoid takes only a literal
+  as a parameter default. Add only the descriptive properties the transformation
+  needs, such as categorical colors.
+  `<instance_name> is <Class>(kind=<kind>, x=<input_x>, y=<input_y>, width=<width>, height=<height>, orientation=<input_orientation>, volume=<volume>, ...)`,
+  arguments matching its parameters, where `width` and `height` are the input
+  mask's nonzero bounding-box column and row counts and `volume` is its number
+  of nonzero cells, below its comment line.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `307cdc1a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7bda4366` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T07:39:51.353Z",
-  "total_cycles_completed": 13550,
-  "total_learnings_persisted": 13550,
-  "total_rules_promoted": 12151,
+  "last_updated": "2026-11-29T07:49:08.184Z",
+  "total_cycles_completed": 13552,
+  "total_learnings_persisted": 13552,
+  "total_rules_promoted": 12152,
   "history": [
-    {
-      "timestamp": "2026-11-28T15:36:17.867Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T16:35:14.795Z",
-      "repository": "lapce/lapce",
-      "learningId": "learn-github-lapce-lapce",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T16:35:20.638Z",
       "repository": "sweetpad-dev/sweetpad",
@@ -1403,6 +1389,20 @@
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
       "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T07:48:51.385Z",
+      "repository": "microsoft/Florence-2-base",
+      "learningId": "learn-huggingface-microsoft-florence-2-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T07:49:08.184Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
