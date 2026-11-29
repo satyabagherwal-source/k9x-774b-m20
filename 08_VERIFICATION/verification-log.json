@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-6KLX",
-    "timestamp": "2026-11-27T06:14:33.429Z",
-    "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-    "contentHash": "84ed3098eed3661c7789da94dacea90ef07c09600106f30bce0f144d0ae2ff83",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-6M1L",
     "timestamp": "2026-11-27T06:14:35.289Z",
     "repository": "oracle-devrel/oracle-ai-developer-hub",
@@ -7492,6 +7477,21 @@
     "contentHash": "1f3a8eff60125701054d45ab19e2de4f060c03ba936bc4a85c371d47292396e5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-32SO",
+    "timestamp": "2026-11-29T03:27:13.128Z",
+    "repository": "Comfy-Org/Wan-2.2",
+    "learningId": "learn-huggingface-comfy-org-wan-2-2",
+    "contentHash": "261f347f590325529fab3a77635c6f97cffc5da7d04d531a8f3a69028b90c2a8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T03:15:08.583Z",
+  "last_updated": "2026-11-29T03:27:27.762Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -8806,8 +8806,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-research-knowledge-intelligence-comfy-org-wan-2-2-core-inva.md",
       "repository": "Comfy-Org/Wan-2.2",
-      "content_hash": "a189a6883f37248d73cae4917afc4148c8afac6229334acef013e8d42be0e3a2",
-      "created_at": "2026-11-25T13:39:56.651Z"
+      "content_hash": "839567e628b91a224275838699e0eaf502346ca542506f283df66c0a54707e5f",
+      "created_at": "2026-11-29T03:27:13.460Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-core-invariants",
@@ -8893,8 +8893,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-learnings-research-knowledge-intelligence-hf-comfy-org-wan-.md",
       "repository": "hf-comfy-org-wan-2.2-learnings",
-      "content_hash": "f4e16f10eb03a12c4e3948416f4568362fc2068281ccb79802a1f0283fbe6ae6",
-      "created_at": "2026-11-25T13:40:08.711Z"
+      "content_hash": "1ecb142634b068fc9d32c04540aeddad6aa4687f0980cf565f066b5d228a0b35",
+      "created_at": "2026-11-29T03:27:25.177Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -9679,8 +9679,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "35a9d86e561a759d80f87b4a334482f8533defb3dd50a91c0aa0847acae07cb6",
-      "created_at": "2026-11-29T02:24:02.677Z"
+      "content_hash": "e5f629342c47b2e7e67f8f7853213c00a6a71b62f0836fdf8a6e6c3269a5ad87",
+      "created_at": "2026-11-29T03:27:26.245Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -27933,8 +27933,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "7b34093263adc1918109746cc16c9c6e2d7f571a3747e9b02da663f5bcda02b2",
-      "created_at": "2026-11-29T03:06:02.113Z"
+      "content_hash": "fd3f1fc8711f7cc18d018780f14ecd8c530e2a141c8fb727cf212751629be46a",
+      "created_at": "2026-11-29T03:27:27.762Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",

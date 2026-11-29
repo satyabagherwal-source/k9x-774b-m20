@@ -14270,3 +14270,4 @@ Every entry in this ledger must capture:
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `1d3183d5` | Multi-dimensional audit evidence | 2026-11-29T03:14:49.128Z |
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `0db1ea97` | Multi-dimensional audit evidence | 2026-11-29T03:14:55.265Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `69b2c17c` | Multi-dimensional audit evidence | 2026-11-29T03:15:02.285Z |
+| `learn-huggingface-comfy-org-wan-2-2` | `https://huggingface.co/Comfy-Org/Wan-2.2` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-29T03:27:13.133Z |

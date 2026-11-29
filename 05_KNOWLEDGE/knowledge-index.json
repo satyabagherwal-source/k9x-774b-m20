@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T03:15:08.834Z",
+  "last_updated": "2026-11-29T03:27:28.077Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffc1b2024a772b66502688a45f1b8fbb017419f8837f0492a35c0252d3191d83",
+      "content_hash": "cfa8f89f26e1ee1e352d7fc28ad2d26b1b2063b89d0689a3511ccdbe1f6d9180",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T03:06:02.404Z"
+      "persisted_at": "2026-11-29T03:27:28.077Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112306,9 +112306,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "repository": "Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "a189a6883f37248d73cae4917afc4148c8afac6229334acef013e8d42be0e3a2",
+      "content_hash": "839567e628b91a224275838699e0eaf502346ca542506f283df66c0a54707e5f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T13:39:56.651Z"
+      "persisted_at": "2026-11-29T03:27:13.460Z"
     },
     "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745": {
       "item_id": "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745",
@@ -112474,9 +112474,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "repository": "hf-comfy-org-wan-2.2-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4e16f10eb03a12c4e3948416f4568362fc2068281ccb79802a1f0283fbe6ae6",
+      "content_hash": "1ecb142634b068fc9d32c04540aeddad6aa4687f0980cf565f066b5d228a0b35",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T13:40:08.711Z"
+      "persisted_at": "2026-11-29T03:27:25.177Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "35a9d86e561a759d80f87b4a334482f8533defb3dd50a91c0aa0847acae07cb6",
+      "content_hash": "e5f629342c47b2e7e67f8f7853213c00a6a71b62f0836fdf8a6e6c3269a5ad87",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:24:02.677Z"
+      "persisted_at": "2026-11-29T03:27:26.245Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "793e81fe643c2410386d13ac837d7e65ce6f8f37028b1ce636ef6d8331e25509",
+      "content_hash": "82b129d008bbfd181dc9ad816deca6006f3d941aeed06180d0ed7d6caa9b965c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T02:24:02.909Z"
+      "persisted_at": "2026-11-29T03:27:26.541Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -278930,9 +278930,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b34093263adc1918109746cc16c9c6e2d7f571a3747e9b02da663f5bcda02b2",
+      "content_hash": "fd3f1fc8711f7cc18d018780f14ecd8c530e2a141c8fb727cf212751629be46a",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T03:06:02.113Z"
+      "persisted_at": "2026-11-29T03:27:27.762Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -289481,7 +289481,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "5da8a82fbc8aed98619b36811985411f2a0368f36043be67e1a0310dc83e8d07",
+      "content_hash": "261f347f590325529fab3a77635c6f97cffc5da7d04d531a8f3a69028b90c2a8",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "promoted_rules": [],
@@ -289490,7 +289490,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T13:39:56.181Z",
+      "verified_at": "2026-11-29T03:27:12.787Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -362631,13 +362631,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TTVZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3CP9-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "02f375f169def8c0d87643c16eb8e84965a3d782e165a4888d7c36adf95c61c2",
+      "content_hash": "ba616940c63d2d09a2f08ae083d1fd0c3369cf7d2dad9f2bcb97db8e1061f187",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:24:02.450Z"
+      "persisted_at": "2026-11-29T03:27:25.971Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -376370,13 +376370,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BTU8-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3DVB-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b74729b413df351a530162699fd658e27c359d5b907457aa12fe67a41b16ecf",
+      "content_hash": "9f9c9bf563b7fcb29d8e2b4bf36435f8521c3323152d6c98888e8b7f3bc17c5c",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T03:06:01.809Z"
+      "persisted_at": "2026-11-29T03:27:27.479Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",
