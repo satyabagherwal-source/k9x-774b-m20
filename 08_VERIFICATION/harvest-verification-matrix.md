@@ -14330,3 +14330,5 @@
 | `CYCLE-20261129-FQCZ` | `2026-11-29T13:24:55.475Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`0643b5f3...`) |
 | `CYCLE-20261129-8ULU` | `2026-11-29T13:47:34.002Z` | `Comfy-Org/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md` | Yes (`5dc6b213...`) |
 | `CYCLE-20261129-95JA` | `2026-11-29T13:47:48.166Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11238` | Yes (`361d330e...`) |
+| `CYCLE-20261129-XDSK` | `2026-11-29T14:06:38.612Z` | `mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md` | Yes (`59fd2971...`) |
+| `CYCLE-20261129-XR7I` | `2026-11-29T14:06:55.998Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11239` | Yes (`78840e5d...`) |

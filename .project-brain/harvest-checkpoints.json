@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T13:47:48.182Z",
+  "last_updated": "2026-11-29T14:06:56.012Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6fe8a8d2a67700ce0c0fc43753c52e42c311f3a2bd5186093574da8a2a1f2b1f",
-      "verified_at": "2026-11-29T12:26:52.154Z",
+      "content_hash": "78840e5ddb774f4c0419db1c71631cb9f03149945eb8098de62454f8e9b251e7",
+      "verified_at": "2026-11-29T14:06:56.012Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T12:26:52.154Z"
+      "last_updated": "2026-11-29T14:06:56.012Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18501,14 +18501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "0260b28342fdd3e65cc6cba83e8c413bf6c3b4f9fe28864ac32b6053005643ea",
-      "verified_at": "2026-11-26T03:04:26.543Z",
+      "content_hash": "59fd29718fae28253e816f310962f29fadfb9ad0b93725aaab95b9577ccf63fd",
+      "verified_at": "2026-11-29T14:06:38.625Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T03:04:26.543Z"
+      "last_updated": "2026-11-29T14:06:38.625Z"
     },
     "yyjeqhc/webcodex": {
       "repository": "yyjeqhc/webcodex",

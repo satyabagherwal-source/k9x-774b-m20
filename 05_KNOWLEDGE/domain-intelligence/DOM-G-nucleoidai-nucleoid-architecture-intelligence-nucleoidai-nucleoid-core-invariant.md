@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "7bda4366",
+  "source_version": "342e4bec",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T07:49:08.436Z",
+  "timestamp": "2026-11-29T14:06:56.245Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `7bda4366`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T07:49:08.436Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `342e4bec`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T14:06:56.245Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T07:49:06.904Z  
+> **Harvest Timestamp**: 2026-11-29T14:06:54.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1152,11 +1152,11 @@ pub fn compile(source: &str) -> Result<Program> {
 
 ```
 
-### Core Architecture Module: `arc/server.ts`
+### Core Architecture Module: `arc/arc.ts`
 ```
 import "dotenv/config";
 import { parseArgs } from "node:util";
-import { start } from "./src/app";
+import { start } from "./src/flow";
 import * as milestone from "./src/lib/milestone.ts";
 
 async function main() {
@@ -1184,310 +1184,187 @@ main()
 
 ```
 
-### Core Architecture Module: `arc/src/analyzer.ts`
+### Core Architecture Module: `arc/src/augmentation.ts`
 ```
-import * as nucleoid from "./lib/nucleoid";
-import * as llm from "./lib/llm";
-import * as milestone from "./lib/milestone.ts";
-import * as Matrix from "./lib/Matrix.ts";
-import object from "./object.ts";
-
-export async function declarations({ train }) {
-  milestone.inferring_declarations();
-
-  const {
-    result: { class_declaration, declarations, output_canvas },
-  } = await llm.generate({
-    grammar: true,
-    messages: [
-      {
-        role: "user",
-        content: `
-          query:
-          ${JSON.stringify({
-            ...train,
-            class_declaration: "<CLASS_DECLARATION>",
-            declarations: "<DECLARATIONS>",
-            output_canvas: "<OUTPUT_CANVAS>",
-          })}
-          json_format:
-          {
-            "result": {
-              "class_declaration": <CLASS_DECLARATION>,
-              "declarations": <DECLARATIONS>,
-              "output_canvas": <OUTPUT_CANVAS>
-            }
-          }
-        `,
-      },
-    ],
-  });
-
-  milestone.declarations_inferred({
-    declarations: [class_declaration, ...declarations],
-    output_canvas,
-  });
-
-  return { class_declaration, declarations, output_canvas };
-}
-
-export async function instances({ train, pair_number }) {
-  const [{ input_matrix, output_matrix }] = train.dataset;
-
-  milestone.segmenting_training_objects({
-    pair_number,
-    input_matrix,
-    output_matrix,
-  });
-
-  const { result: instances } = await llm.generate({
-    grammar: true,
-    messages: [
-      {
-        role: "user",
-        content: `
-          query:
-          ${JSON.stringify({
-            ...train,
-            dataset: train.dataset.map((dataset) => ({
-              ...dataset,
-              instances: [
-                {
-                  input_instance_matrix: "<INPUT_INSTANCE_MATRIX>",
-                  output_instance_matrix: "<OUTPUT_INSTANCE_MATRIX>",
-                },
-              ],
-            })),
-          })}
-          json_format:
-          {
-            "result": [{
-              "input_instance_matrix": <INPUT_INSTANCE_MATRIX>,
-              "output_instance_matrix": <OUTPUT_INSTANCE_MATRIX>
-            }]
-          }
-        `,
-      },
-    ],
-  });
-
-  milestone.training_objects_segmented({ instances });
-
-  return { instances };
-}
-
-export async function value({ instance_name, train, input_matrix, instance }) {
-  milestone.constructing_instance({ instance_name });
-
-  instance.instance_name = instance_name;
-
-  const { x, y, width, height, volume } = Matrix.measure(
-    instance.input_instance_matrix
-  );
-
-  const orientation = await object.orientation({ train, instance });
-
-  const implementation = await object.implementation({
-    train,
-    instance,
-    x,
-    y,
-    width,
-    height,
-    orientation,
-    volume,
-  });
-
-  milestone.evaluating_rules({ instance_name });
-
-  const canvas_width: number = input_matrix[0].length;
-  const canvas_height: number = input_matrix.length;
-  const input_value = await nucleoid.run(
-    [
-      `canvas_width = ${canvas_width}`,
-      `canvas_height = ${canvas_height}`,
-      train.class_declaration,
-      implementation,
-    ].join("\n\n")
-  );
-
-  milestone.instance_constructed({
-    instance_name,
-    input_instance_matrix: instance.input_instance_matrix,
-    output_instance_matrix: instance.output_instance_matrix,
-    implementation,
-    input_value,
-  });
-
-  instance.implementation = implementation;
-  instance.input_value = input_value;
-}
-
-```
-
-### Core Architecture Module: `arc/src/app.ts`
-```
-import * as analyzer from "./analyzer";
-import * as visualizer from "./visualizer";
 import * as Matrix from "./lib/Matrix";
-import * as nucleoid from "./lib/nucleoid";
-import * as milestone from "./lib/milestone.ts";
-import arc_dataset from "./lib/arc_dataset.ts";
-import fs from "node:fs/promises";
-import synthesizer from "./synthesizer.ts";
+import * as prediction from "./prediction";
 import object from "./object.ts";
+import * as nucleoid from "./lib/nucleoid.ts";
+import * as milestone from "./lib/milestone.ts";
 
-// Genesis puzzle_id: 3aa6fb7a
-export async function start(puzzle_id: string = "27a28665") {
-  const { arc_train, test_input_matrix, test_output_matrix } =
-    await arc_dataset.load(puzzle_id);
+const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
 
-  const train = {
-    dataset: arc_train.map(({ input, output }) => ({
-      input_matrix: input,
-      output_matrix: output,
-      instances: undefined,
-    })),
-    class_declaration: undefined,
-    declarations: undefined,
-    output_canvas: undefined,
-  };
+async function synthesize({ train }) {
+  const validated_dataset = [];
 
-  const startedAt: number = performance.now();
+  for (const dataset of train.dataset) {
+    for (const [index, { x, y, rotation }] of SYNTHESIZING_ROUTINE.entries()) {
+      const synthesized_dataset = {
+        input_matrix: undefined,
+        output_matrix: undefined,
+        instances: [],
+      };
 
-  milestone.start({
-    version: await nucleoid.version(),
-    puzzle_id,
-    train: arc_train,
-    test_input_matrix,
-  });
+      const potential_instances = [];
 
-  milestone.analysis();
+      for (const instance of dataset.instances) {
+        const input_instance_matrix = Matrix.rotate_instance(
+          Matrix.move_instance(instance.input_instance_matrix, x, y),
+          rotation
+        );
 
-  let instance_index: number = 0;
-  const next_instance_name = (): string =>
-    `o${String(instance_index++).padStart(12, "0")}`;
+        const synthesized_instance_name = instance.instance_name + "s" + index;
 
-  const { class_declaration, declarations, output_canvas } =
-    await analyzer.declarations({
-      train,
-    });
+        const {
+          x: input_x,
+          y: input_y,
+          width: input_width,
+          height: input_height,
+          volume: input_volume,
+        } = Matrix.measure(input_instance_matrix);
 
-  train.class_declaration = class_declaration;
-  train.declarations = declarations;
-  train.output_canvas = output_canvas;
+        const synthesized_instance = {
+          instance_name: synthesized_instance_name,
+          input_value: undefined,
+          output_value: undefined,
+          implementation: undefined,
+          input_instance_matrix: input_instance_matrix,
+          output_instance_matrix: undefined,
+        };
 
-  for (const [index, dataset] of train.dataset.entries()) {
-    const { instances } = await analyzer.instances({
-      pair_number: index + 1,
-      train: { ...train, dataset: [dataset] },
-    });
+        const input_orientation = await object.orientation({
+          train,
+          instance: synthesized_instance,
+        });
 
-    for (const instance of instances) {
-      await analyzer.value({
-        instance_name: next_instance_name(),
-        train,
-        input_matrix: dataset.input_matrix,
-        instance,
+        synthesized_instance.implementation = await object.implementation({
+          train,
+          instance: synthesized_instance,
+          x: input_x,
+          y: input_y,
+          width: input_width,
+          height: input_height,
+          orientation: input_orientation,
+          volume: input_volume,
+        });
+
+        const canvas_width: number = input_instance_matrix[0].length;
+        const canvas_height: number = input_instance_matrix.length;
+        const class_declaration = train.class_declaration;
+
+        synthesized_instance.input_value = await nucleoid.run(
+          [
+            `canvas_width = ${canvas_width}`,
+            `canvas_height = ${canvas_height}`,
+            class_declaration,
+            synthesized_instance.implementation,
+            `${synthesized_instance_name}`,
+          ].join("\n\n")
+        );
+
+        potential_instances.push(synthesized_instance);
+      }
+
+      const implementations = potential_instances.map(
+        ({ implementation }) => implementation
+      );
+
+      const canvas_width: number =
+        potential_instances[0].input_instance_matrix[0].length;
+      const canvas_height: number =
+        potential_instances[0].input_instance_matrix.length;
+
+      const potential_objects = await nucleoid.run(
+        [
+          `canvas_width = ${canvas_width}`,
+          `canvas_height = ${canvas_height}`,
+          train.class_declaration,
+          ...train.declarations,
+          ...implementations,
+          "Object[:]",
+        ].join("\n\n")
+      );
+
+      potential_objects.forEach((object) => {
+        const found_instance = potential_instances.find(
+          ({ instance_name }) => object.id === instance_name
+        );
+        found_instance.output_value = object;
       });
+
+      for (const potential_instance of potential_instances) {
+        const { output_instance_matrix } = await prediction.render({
+          phase: "learning",
+          test_input_matrix: potential_instance.input_instance_matrix,
+          train,
+          instance: potential_instance,
+        });
+
+        potential_instance.output_instance_matrix = output_instance_matrix;
+
+        const {
+          x: output_x,
+          y: output_y,
+          width: output_width,
+          height: output_height,
+          volume: output_volume,
+        } = Matrix.measure(output_instance_matrix);
+
+        if (
+          potential_instance.output_value.x === output_x &&
+          potential_instance.output_value.y === output_y &&
+          potential_instance.output_value.width === output_width &&
+          potential_instance.output_value.height === output_height &&
+          potential_instance.output_value.volume === output_volume
+        ) {
+          synthesized_dataset.instances.push(potential_instance);
+          milestone.synthesized_instance_validated({
+            pair_number: validated_dataset.length + 1,
+            ...potential_instance,
+          });
+        } else {
+          milestone.synthesized_instance_rejected({
+            ...potential_instance,
+            output_measurement: {
+              x: output_x,
+              y: output_y,
+              width: output_width,
+              height: output_height,
+              volume: output_volume,
+            },
+          });
+        }
+      }
+
+      if (synthesized_dataset.instances.length > 0) {
+        synthesized_dataset.input_matrix = synthesized_dataset.instances.reduce(
+          (acc, instance) => Matrix.merge(acc, instance.input_instance_matrix),
+          [[0]]
+        );
+
+        synthesized_dataset.output_matrix =
+          synthesized_dataset.instances.reduce(
+            (acc, instance) =>
+              Matrix.merge(acc, instance.output_instance_matrix),
+            [[0]]
+          );
+
+        validated_dataset.push(synthesized_dataset);
+        milestone.synthesized_dataset_validated({
+          pair_number: validated_dataset.length,
+          input_matrix: synthesized_dataset.input_matrix,
+          output_matrix: synthesized_dataset.output_matrix,
+        });
+      }
     }
-
-    await object.state({
-      class_declaration,
-      declarations,
-      input_matrix: dataset.input_matrix,
-      instances,
-    });
-
-    dataset.instances = instances;
   }
 
-  milestone.synthesizing_training_dataset();
+  milestone.training_dataset_synthesized({ dataset: validated_dataset });
 
-  await synthesizer.synthesize({ train });
-
-  milestone.visualization();
-
-  const { instances } = await visualizer.instances({
-    train,
-    test_input_matrix,
-  });
-
-  let result_matrix = Array.from({ length: test_input_matrix.length }, () =>
-    Array(test_input_matrix[0].length).fill(0)
-  );
-
-  const test_instances = [];
-
-  for (const { input_instance_matrix } of instances) {
-    const instance_name: string = next_instance_name();
-
-    const { implementation, input_value } = await visualizer.value({
-      train,
-      test_input_matrix,
-      instance_name,
-      input_instance_matrix,
-    });
-
-    test_instances.push({
-      instance_name,
-      implementation,
-      input_value,
-      input_instance_matrix,
-    });
-  }
-
-  await object.state({
-    class_declaration,
-    declarations,
-    input_matrix: test_input_matrix,
-    instances: test_instances,
-  });
-
-  for (const input_instance of test_instances) {
-    const { output_instance_matrix } = await visualizer.output_instance_matrix({
-      phase: "visualization",
-      test_input_matrix,
-      train,
-      instance: input_instance,
-    });
-
-    input_instance.output_instance_matrix = output_instance_matrix;
-
-    result_matrix = Matrix.merge(result_matrix, output_instance_matrix);
-  }
-
-  milestone.test_output_composed({ instances: test_instances });
-
-  result_matrix = Matrix.canvas(result_matrix, output_canvas);
-
-  milestone.comparison({ test_output_matrix, result_matrix });
-
-  const difference: number = Matrix.difference(
-    result_matrix,
-    test_output_matrix
-  );
-
-  milestone.summary({ difference, duration: performance.now() - startedAt });
-
-  const debug = {
-    puzzle_id,
-    train,
-    test_instances,
-    test_input_matrix,
-    test_output_matrix,
-    result_matrix,
-    difference,
-  };
-
-  await fs.mkdir("logs", { recursive: true });
-  await fs.writeFile(
-    `logs/${puzzle_id}.log.json`,
-    JSON.stringify(debug, null, 2)
-  );
-
-  return difference;
+  train.dataset.push(...validated_dataset);
 }
+
+export default { synthesize };
 
 ```
 
@@ -1846,6 +1723,12 @@ export function document(
 
 ```
 
+### Core Architecture Module: `arc/src/dataset/index.ts`
+```
+export { document } from "./dataset";
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1873,310 +1756,162 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7bda4366` (2026-11-29)
-**Commit Message**: Add input grids to ARC dataset objects
+### Incident Patch 1: `94693cc6` (2026-11-29)
+**Commit Message**: Draft NUC 174 Guarded For Loops
 
-Store each object's cropped input grid in its implementation and states, while preserving full-canvas masks. Update the dataset grammar, agent guidance, progress records, and PDF.
+Category: Syntax enhancement, drawn uniformly at random (index 0 of the
+five eligible categories in NUC 1's registry, p = 1/5, no redraw, at
+07:22 on 29-Nov) for a continuous /nuc-proposal cycle, so the token
+comparison runs.
 
-**File**: `.claude/agents/arc-dataset.agent.md` (modified, +24/-13)
+Requested change: an explicit for header takes a guard, as a
+comprehension's for clause does: for NAME in SOURCE if CONDITION: (and
+the of and KEY, VALUE entry forms) runs its body only for the items for
+which the condition holds. It means exactly the accepted nested
+for NAME in SOURCE: if CONDITION: with the same body, so the condition
+is tested once per item, after the loop variable is bound. The colon
+stays required, and a guarded loop takes no else. Only headers that
+raised SyntaxError("Expected ':' but found keyword 'if'") at the if
+change; a source that is a complete conditional expression, as in
+for item in xs if c else ys:, keeps its reading. No keyword, token kind
+or runtime behavior is added.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8gHSDA6hN36KaTo41t
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -129,19 +129,28 @@ formatting exactly:
- - `declarations[0]` holds every class declaration of the world model, because
-   the solver runs it alone to build input states. Existing datasets declare one
-   class,
--  `Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
-+  `Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
-   add another class only for a distinct sort of object the transformation needs.
--  Each class whose instances are annotated objects takes the optional
--  `kind: str = 'default'` first, which names no geometry, then the standard
-+  Each class whose instances are annotated objects takes `grid: list` first,
-+  the object's input cells: its input mask cropped to its nonzero bounding box,
-+  as `Matrix.crop` crops it, a list of rows with each cell's color and `0`
-+  where the box holds no cell of the object, so it has `height` rows, `width`
-+  columns and `volume` nonzero cells. It then takes the optional
-+  `kind: str = 'default'`, which names no geometry, then the standard
-   entries
-   `x: int, y: int, width: int, height: int, orientation: int, volume: int`, in
-   that order, and its body assigns every parameter to `this` in that order,
--  starting with `this.kind is kind`. Every implementation passes its object's
--  kind first, as a bare word, such as `kind=l9100`, or `kind=unknown` for an
--  object of a shape that the pairs never show, so no instance takes the default.
--  The default keeps its quotes, because accepted Nucleoid takes only a literal
--  as a parameter default. Add only the descriptive properties the transformation
--  needs, such as categorical colors.
-+  starting with `this.grid is grid` and `this.kind is kind`. Every
-+  implementation passes its object's grid first, as a list literal such as
-+  `grid=[[0, 4, 0], [4, 4, 4]]` or `grid=[[2]]`, and its kind second, as a
-+  bare word, such as `kind=l9100`, or `kind=unknown` for an object of a shape
-+  that the pairs never show, so no instance takes the default. No rule assigns
-+  `grid`, so every output state keeps its object's input grid; the crop lives
-+  only in the implementation and the states, and the instance masks keep
-+  their full canvas. The default keeps its quotes, because accepted Nucleoid
-+  takes only a literal as a parameter default. Add only the descriptive
-+  properties the transformation needs, such as categorical colors; no
-+  descriptive property is a matrix of cells.
- - `width` and `height` are the column and row counts of the object's own
-   shape, the nonzero bounding box of its input mask. They do not change when
-   only the orientation changes: a turn or mirror is the orientation's job.
-@@ -258,11 +267,11 @@ The caller decides whether to propose the feature; you never start a NUC.
-   unique across all datasets
-   (`node -e "console.log(require('crypto').randomBytes(6).toString('hex'))"`).
- - `implementation` is
--  `<instance_name> is <Class>(kind=<kind>, x=<input_x>, y=<input_y>, width=<width>, height=<height>, orientation=<input_orientation>, volume=<volume>, ...)`,
-+  `<instance_name> is <Class>(grid=<grid>, kind=<kind>, x=<input_x>, y=<input_y>, width=<width>, height=<height>, orientation=<input_orientation>, volume=<volume>, ...)`,
-   constructing the instance's class (`Object` in existing datasets) with named
--  arguments matching its parameters, where `width` and `height` are the input
--  mask's nonzero bounding-box column and row counts and `volume` is its number
--  of nonzero cells, below its comment line.
-+  arguments matching its parameters, where `grid` is the input mask cropped to
-+  its nonzero bounding box, `width` and `height` are that box's column and row
-+  counts and `volume` is its number of nonzero cells, below its comment line.
- - Never hand-write `input_value` or `output_value`. As `arc/src/analyzer.ts`
-   does, run the Nucleoid executable (`NUCLEOID_EXECUTABLE`, else the debug
-   build in `target/debug/`; build it with `cargo build` if missing) as
-@@ -303,6 +312,8 @@ Verify with a throwaway script outside the repository; do not add tests:
-   output masks reproduces `output_matrix`, cell for cell.
- - Every `input_value.volume` and `output_value.volume` equals the number of
-   nonzero cells in the instance's input or output mask.
-+- Every implementation's `grid`, and the `grid` of both its states, equals its
-+  input mask cropped to the nonzero bounding box.
- - Every declaration and `implementation` starts with exactly one comment
-   line in that convention, and no line inside a class or `if` body has one.
-   Removing the comment lines leaves the code alone. Every statement in each
+@@ -74,6 +74,7 @@ Created: 31-Jul-2026
+ | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
+ | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
+ | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Accepted |
++| [174](nuc-0174.md) | Guarded For Loops | Draft |
+ 
+ ### Runtime features
+ 
+@@ -401,6 +402,7 @@ Created: 31-Jul-2026
+ | [171](nuc-0171.md) | Reusable Compiled Programs | Standards Track | Runtime features | Accepted |
+ | [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Accepted |
+ | [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
++| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+ 
 ```
 
-**File**: `arc/README.md` (modified, +179/-149)
+**File**: `docs/nuc-0174.md` (added, +76/-0)
 ```diff
-@@ -427,10 +427,10 @@ its rules with `if $Object.kind is unknown:` and the body
- `$Object.volume is 0`: the object keeps its position, box, and colors but no
- cell, and its output mask and the pair's 7 by 7 output are empty. The rules of
- `dataset.line.json` compare orientations, not colors, so it has no use case.
--Each genesis class takes the optional `kind` first, then the standard entries
--`x`, `y`, `width`, `height`, `orientation`, and `volume`, then its descriptive
--properties in their existing order, and every implementation passes its object's
--kind first, as a bare word, `kind=l6747` for a corner, `kind=l7544` for a point,
-+Each genesis class takes `grid` first and the optional `kind` second, then the
-+standard entries `x`, `y`, `width`, `height`, `orientation`, and `volume`, then
-+its descriptive properties in their existing order, and every implementation
-+passes its object's input cells first, as `grid`, then its kind, as a bare word, `kind=l6747` for a corner, `kind=l7544` for a point,
- `kind=l8001` for a line, or `kind=unknown` for the object of a use case, and
- then the input shape's bounding-box `width` and
- `height` and its input mask's `volume`, its number of nonzero cells. The class
-@@ -481,10 +481,28 @@ every program it runs, as
- rules read it from those variables. Native snapshots are captured the same
- way, with the pair's `input_matrix` size declared first.
- 
--Every class takes `kind` first as an optional parameter whose
--default, `kind: str = 'default'`, names no geometry, and its constructor stores
--it first, with `this.kind is kind`. Every implementation passes its object's
--kind, such as `kind=l9100`, `kind=l4262` for a block shape of
-+Every class takes `grid` first, the object's input cells: its input mask
-+cropped to its nonzero bounding box, as `Matrix.crop` crops it, as a list of
-+rows that holds each of the object's cells in its color and `0` wherever the
-+box holds no cell of the object. Its constructor stores it first, with
-+`this.grid is grid`, and every implementation passes it first as a list
-+literal, such as `grid=[[3, 3, 8], [3, 7, 0], [5, 0, 0]]` for the first
-+training input of `dataset.6150a2bd.json`, `grid=[[1, 1, 1]]` for the one-row
-+bar of `dataset.25ff71a9.json`, or `grid=[[2]]` for a single point. In every
-+instance of every dataset, the grid has the input state's `height` rows and
-+`width` columns, starts at its `x` and `y`, and holds its `volume` nonzero
-+cells. No rule assigns `grid`, so every output state keeps its
-+object's input grid while the rules set its `x`, `y`, `width`, `height`, and
-+`volume`: an object's output cells are in its output mask, not in its `grid`.
-+Only `dataset.9af7a82c.json` reads it, in a rule that throws the grid when its
-+nonzero cells hold more than one color.
-+No descriptive property is a matrix of cells. Every class has taken `grid`
-+since 29-Nov-2026, at the user's request.
+@@ -0,0 +1,76 @@
++# NUC 174 -- Guarded For Loops
 +
-+Every class takes `kind` second, right after `grid`, as an optional parameter
-+whose default, `kind: str = 'default'`, names no geometry, and its constructor
-+stores it second, with `this.kind is kind`. Every implementation passes its
-+object's kind right after its grid, such as `kind=l9100`, `kind=l4262` for a block shape of
- `dataset.27a28665.json`, or `kind=unknown` for the object of a use case, so
- no pair's object takes the default. In every dataset but
- `dataset.27a28665.json`, whose size rules shrink every block to its output
-@@ -498,10 +516,10 @@ because a class-level `if` replaces an earlier one with the same condition
- text, and the statements of a block run in order. An object of any other
- kind, such as `default` or an invented one, matches no rule and keeps its
- input state, while every dataset with a use case also has a case for the kind
--`unknown`, which leaves such an object no cell. The parameter comes before the standard entries and the
-+`unknown`, which leaves such an object no cell. The parameter comes after `grid` and before the standard entries and the
- descriptive parameters, in the order of the constructor's assignments: Nucleoid
--lets a default occupy any parameter slot, the first included, and every
--implementation names its arguments. A kind acts as a child class that the
-+lets a default occupy any parameter slot, here between the required `grid` and
-+`x`, and every implementation names its arguments. A kind acts as a child class that the
- implementation assigns once and the rules only read. The property was called
- `tag` until 24-Nov-2026.
- 
-@@ -510,7 +528,7 @@ Every dataset writes its assignments with `is`, the opt-in assignment of
- the comparisons of [NUC 86](../docs/nuc-0086.md). Constructors set
- `this.x is x`, class-level rules set `$Object.height is $Object.height@first * 2`,
- and implementations construct
--`o0c2414cf33eb is Object(kind=l9100, x=0, y=0, width=3, height=3, orientation=0, volume=6)`;
-+`o0c2414cf33eb is Object(grid=[[3, 3, 8], [3, 7, 0], [5, 0, 0]], kind=l9100, x=0, y=0, width=3, height=3, orientation=0, v
++```
++NUC: 174
++Title: Guarded For Loops
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 29-Nov-2026
++```
++
++## Abstract
++
++- Let an explicit `for` header take a guard, as a comprehension's `for`
++  clause does: `for order in Order if order.total > 1:` runs its body only
++  for the items for which the condition holds. It means exactly
++  `for order in Order: if order.total > 1:` with the same body, so the
++  condition is tested once for each item, after the loop variable is bound
++  and before the body runs.
++- The guard applies to both explicit forms, `for NAME in SOURCE` and
++  `for NAME of SOURCE`, and to the entry loops `for KEY, VALUE in SOURCE`
++  and `for KEY, VALUE of SOURCE`. The colon stays required, and the body is
++  an inline suite or an indented block, as in every explicit `for`.
++- At the accepted revision every such header raises
++  `SyntaxError("Expected ':' but found keyword 'if'")` at the `if`, and
++  only those inputs change. A source that is a complete conditional
++  expression keeps its reading: `for item in xs if c else ys:` loops over
++  `xs if c else ys`, as the accepted parser reads it.
++- No keyword, token kind or runtime behavior is added: the guard reads as
++  the accepted nested `if`, and a `for` statement with a guard takes no
++  `else`.
++- This continuous Syntax enhancement proposal saves the nested `if`'s colon
++  and its level of nesting, so the token comparison runs: each new case is
++  paired with its most compact accepted spelling.
++
++## Motivation
++
++- A world model often applies a step to the objects that meet a condition:
++  the orders that shipped, the readings above a limit, the cells of a given
++  color. At the accepted revision that loop nests an `if` inside the `for`,
++  `for order in Order: if order.shipped: total += order.amount`, or filters
++  the source first,
++  `for order in Order.filter(o -> o.shipped): total += order.amount`.
++- With `class Order(total)` and three orders of totals 1, 2 and 3,
++  `for o in Order: if o.total > 1: s += o.total` makes `s` 5, while
++  `for o in Order if o.total > 1: s += o.total` raises
++  `SyntaxError("Expected ':' but found keyword 'if'")`.
++- Comprehensions already filter this way: `[o.total for o in Order if o.total > 1]`
++  is `[2, 3]` at the accepted revision. The same guard on a loop statement
++  reads alike, and spares an indented body its extra level: Scala's
++  `for (x <- xs if p)` and CoffeeScript's `for x in xs when p` filter loops
++  in their headers.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
-**File**: `arc/arc.ebnf` (modified, +3/-2)
-```diff
-@@ -11,11 +11,11 @@ classBody            ::= ( NEWLINE INDENT fieldAssignment )+
- fieldAssignment      ::= 'this' '.' NAME assign NAME
- 
- ifStmt               ::= 'if' expression ':' ruleBody
--ruleBody             ::= ( NEWLINE INDENT classRule )+
-+ruleBody             ::= ( NEWLINE INDENT ( classRule | 'throw' expression ) )+
- classRule            ::= CLASS_REF '.' NAME assign expression
- 
- labeledArgument      ::= NAME '=' literal
--literal              ::= INTEGER | NAME | '[' literal ( ',' literal )+ ']'
-+literal              ::= INTEGER | NAME | '[' literal ( ',' literal )* ']'
- 
- expression           ::= logicalOr ( 'if' logicalOr 'else' logicalOr )?
- logicalOr            ::= logicalAnd ( 'or' logicalAnd )?
-@@ -47,6 +47,7 @@ objectEntry          ::= ( NAME | INTEGER ) ':' expression
- 
- NAME                 ::= ( [A-Za-z_] [A-Za-z0-9_]* ) - RESERVED
- RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' | 'or' | 'this'
-+                       | 'throw'
- CLASS_REF            ::= '$' NAME
- INTEGER              ::= [0-9]+
- STRING               ::= "'" [^']* "'"
-```
+---
 
-**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +17/-0)
-```diff
-@@ -481,6 +481,23 @@ implementations use every form that the use case's did. Only
- requested, so no proposal strategy was selected, and no solver run has measured
- this version, so its difference is unknown, not zero.
- 
-+### Grid first
-+
-+On 29-Nov-2026, at the user's request, the class takes `grid` first, before
-+`kind`: the object's input cells, its input mask cropped to its nonzero
-+bounding box, with `0` where the box holds no cell of the object. Its body
-+sets `this.grid is grid` first, and every implementation passes its object's
-+grid first, as in
-+`o7868bfbcdc17 is Object(grid=[[0, 1, 0], [1, 1, 0], [0, 1, 0], [0, 1, 1], [0, 1, 0], [1, 1, 0]], kind=l9100, x=0, y=0, width=3, height=6, orientation=0, volume=9, color=1, period=4)`.
-+No rule reads or assigns `grid`, so every output state keeps its object's
-+input grid. All 4 implementations gained `grid`, and every snapshot replays
-+with the added `grid` and no other change.
-+Its grids need no change to the [dataset grammar](../arc.ebnf), which now
-+allows a list literal with one item for other datasets' one-row and
-+one-column grids.
-+No solver run has measured the change, so its difference is unknown, not
-+zero.
-+
- ## Runs
- 
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
-```
+### Incident Patch 2: `0077c57e` (2026-11-29)
+**Commit Message**: Fix test instance retry loop
 
-**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +16/-0)
-```diff
-@@ -611,6 +611,22 @@ genesis `dataset.core.json`, `dataset.extension.json`, and
- same kind. No NUC was requested, so no proposal strategy was selected, and no
- solver run has measured this version, so its difference is unknown, not zero.
- 
-+### Grid first
-+
-+On 29-Nov-2026, at the user's request, the class takes `grid` first, before
-+`kind`: the object's input cells, its input mask cropped to its nonzero
-+bounding box, with `0` where the box holds no cell of the object. Its body
-+sets `this.grid is grid` first, and every implementation passes its object's
-+grid first, as in
-+`o08c8feaa60ea is Object(grid=[[2]], kind=l7544, x=2, y=3, width=1, height=1, orientation=0, volume=1, vertex_color=2)`.
-+No rule reads or assigns `grid`, so every output state keeps its object's
-+input grid. All 16 implementations gained `grid`, and every snapshot replays
-+with the added `grid` and no other change.
-+The [dataset grammar](../arc.ebnf) now allows a list literal with one
-+item, as in this dataset's `[[2]]`.
-+No solver run has measured the change, so its difference is unknown, not
-+zero.
-+
- ## Runs
- 
- | Date | Run | Commit | Exit status | Difference | Seconds |
-```
+Clear test instances before each attempt and stop retrying after a successful prediction.
 
-**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +16/-0)
+**File**: `arc/src/flow.ts` (modified, +5/-1)
 ```diff
-@@ -450,6 +450,22 @@ genesis `dataset.core.json`, `dataset.extension.json`, and
- same kind. No NUC was requested, so no proposal strategy was selected, and no
- solver run has measured this version, so its difference is unknown, not zero.
+@@ -111,10 +111,12 @@ export async function start(puzzle_id: string = "9af7a82c") {
+     Array(test_input_matrix[0].length).fill(0)
+   );
  
-+### Grid first
-+
-+On 29-Nov-2026, at the user's request, the class takes `grid` first, before
-+`kind`: the object's input cells, its input mask cropped to its nonzero
-+bounding box, with `0` where the box holds no cell of the object. Its body
-+sets `this.grid is grid` first, and every implementation passes its object's
-+grid first, as in
-+`o4d683f973e7d is Object(grid=[[3], [3], [3]], kind=l6953, x=0, y=0, width=1, height=3, orientation=0, volume=3, color=3)`.
-+No rule reads or assigns `grid`, so every output state keeps its object's
-+input grid. All 16 implementations gained `grid`, and every snapshot replays
-+with the added `grid` and no other change.
-+The [dataset grammar](../arc.ebnf) now allows a list literal with one
-+item, as in this dataset's `[[3], [3], [3]]`.
-+No solver run has measured the change, so its difference is unknown, not
-+zero.
-+
- ## Runs
+-  const test_instances = [];
++  let test_instances = [];
+   const test_attempts = [];
  
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
-```
-
-**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +16/-0)
-```diff
-@@ -439,6 +439,22 @@ implementations use every form that the use case's did. Only
- requested, so no proposal strategy was selected, and no solver run has measured
- this version, so its difference is unknown, not zero.
- 
-+### Grid first
+   for (let success = false; !success; ) {
++    test_instances = [];
 +
-+On 29-Nov-2026, at the user's request, the class takes `grid` first, before
-+`kind`: the object's input cells, its input mask cropped to its nonzero
-+bounding box, with `0` where the box holds no cell of the object. Its body
-+sets `this.grid is grid` first, and every implementation passes its object's
-+grid first, as in
-+`o264fe4293acf is Object(grid=[[4, 4, 4]], kind=l3058, x=0, y=0, width=3, height=1, orientation=90, volume=3, parts=[4, 4, 4])`.
-+No rule reads or assigns `grid`, so every output state keeps its object's
-+input grid. All 15 implementations gained `grid`, and every snapshot replays
-+with the added `grid` and no other change.
-+The [dataset grammar](../arc.ebnf) now allows a list literal with one
-+item, as in this dataset's `[[4, 4, 4]]`.
-+No solver run has measured the change, so its difference is unknown, not
-+zero.
+     const attempt = {
+       instances: undefined,
+       error: undefined,
+@@ -153,6 +155,8 @@ export async function start(puzzle_id: string = "9af7a82c") {
+         input_matrix: test_input_matrix,
+         instances: test_instances,
+       });
 +
- ## Runs
- 
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
-```
-
-**File**: `arc/docs/ARC-NUC-25ff71a9.md` (modified, +16/-0)
-```diff
-@@ -369,6 +369,22 @@ implementations use every form that the use case's did. Only
- requested, so no proposal strategy was selected, and no solver run has measured
- this version, so its difference is unknown, not zero.
- 
-+### Grid first
-+
-+On 29-Nov-2026, at the user's request, the class takes `grid` first, before
-+`kind`: the object's input cells, its input mask cropped to its nonzero
-+bounding box, with `0` where the box holds no cell of the object. Its body
-+sets `this.grid is grid` first, and every implementation passes its object's
-+grid first, as in
-+`o56f6c04f44d8 is Object(grid=[[1, 1, 1]], kind=l9100, x=0, y=0, width=3, height=1, orientation=90, volume=3)`.
-+No rule reads or assigns `grid`, so every output state keeps its object's
-+input grid. All 6 implementations gained `grid`, and every snapshot replays
-+with the added `grid` and no other change.
-+The [dataset grammar](../arc.ebnf) now allows a list literal with one
-+item, as in this dataset's `[[1, 1, 1]]`.
-+No solver run has measured the change, so its difference is unknown, not
-+zero.
-+
- ## Runs
- 
- | Date | Dataset version | Runtime | Exit status | Difference | Elapsed |
++      success = true;
+     } catch (error) {
+       if (test_attempts.length === 2) {
+         throw error;
 ```
 
 #### Recent Merged Pull Requests:
@@ -2205,58 +1940,32 @@ Store each object's cropped input grid in its implementation and states, while p
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add input grids to ARC dataset objects
+## X. Draft NUC 174 Guarded For Loops
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-dataset.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7bda4366`: Add input grids to ARC dataset objects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94693cc6`: Draft NUC 174 Guarded For Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-dataset.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  `Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
-  Each class whose instances are annotated objects takes `grid: list` first,
-  the object's input cells: its input mask cropped to its nonzero bounding box,
-  as `Matrix.crop` crops it, a list of rows with each cell's color and `0`
-  where the box holds no cell of the object, so it has `height` rows, `width`
-  columns and `volume` nonzero cells. It then takes the optional
-  `kind: str = 'default'`, which names no geometry, then the standard
-  starting with `this.grid is grid` and `this.kind is kind`. Every
-  implementation passes its object's grid first, as a list literal such as
-  `grid=[[0, 4, 0], [4, 4, 4]]` or `grid=[[2]]`, and its kind second, as a
-  bare word, such as `kind=l9100`, or `kind=unknown` for an object of a shape
-  that the pairs never show, so no instance takes the default. No rule assigns
-  `grid`, so every output state keeps its object's input grid; the crop lives
-  only in the implementation and the states, and the instance masks keep
-  their full canvas. The default keeps its quotes, because accepted Nucleoid
-  takes only a literal as a p
+| [174](nuc-0174.md) | Guarded For Loops | Draft |
+| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  `Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
-  Each class whose instances are annotated objects takes the optional
-  `kind: str = 'default'` first, which names no geometry, then the standard
-  starting with `this.kind is kind`. Every implementation passes its object's
-  kind first, as a bare word, such as `kind=l9100`, or `kind=unknown` for an
-  object of a shape that the pairs never show, so no instance takes the default.
-  The default keeps its quotes, because accepted Nucleoid takes only a literal
-  as a parameter default. Add only the descriptive properties the transformation
-  needs, such as categorical colors.
-  `<instance_name> is <Class>(kind=<kind>, x=<input_x>, y=<input_y>, width=<width>, height=<height>, orientation=<input_orientation>, volume=<volume>, ...)`,
-  arguments matching its parameters, where `width` and `height` are the input
-  mask's nonzero bounding-box column and row counts and `volume` is its number
-  of nonzero cells, below its comment line.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7bda4366` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94693cc6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

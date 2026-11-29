@@ -14363,3 +14363,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-11-29T13:24:55.479Z |
 | `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-29T13:47:34.008Z |
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `95751de9` | Multi-dimensional audit evidence | 2026-11-29T13:47:48.171Z |
+| `learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf` | `https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-11-29T14:06:38.617Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `342e4bec` | Multi-dimensional audit evidence | 2026-11-29T14:06:56.003Z |

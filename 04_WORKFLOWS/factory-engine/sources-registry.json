@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T13:47:52.207Z",
-    "lastVerified": "2026-11-29T13:47:52.207Z",
+    "lastChecked": "2026-11-29T14:06:59.394Z",
+    "lastVerified": "2026-11-29T14:06:59.394Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -403,14 +403,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T12:26:51.145Z",
-    "lastVerified": "2026-11-29T12:26:51.145Z",
+    "lastChecked": "2026-11-29T14:06:54.616Z",
+    "lastVerified": "2026-11-29T14:06:54.616Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6fe8a8d2a67700ce0c0fc43753c52e42c311f3a2bd5186093574da8a2a1f2b1f",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "78840e5ddb774f4c0419db1c71631cb9f03149945eb8098de62454f8e9b251e7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -555,8 +555,8 @@
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T16:12:41.884Z",
-    "lastVerified": "2026-11-28T16:12:41.884Z",
+    "lastChecked": "2026-11-29T14:06:42.784Z",
+    "lastVerified": "2026-11-29T14:06:42.784Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -665,9 +665,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-11-29T06:03:10.807Z",
+    "lastChecked": "2026-11-29T14:06:45.332Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-11-29T06:03:10.807Z"
+    "lastVerified": "2026-11-29T14:06:45.332Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -3300,9 +3300,9 @@
   "milvus-io-bootcamp": {
     "name": "bootcamp",
     "officialUrl": "https://github.com/milvus-io/bootcamp",
-    "lastChecked": "2026-11-28T14:29:29.962Z",
+    "lastChecked": "2026-11-29T14:06:47.891Z",
     "revisionIdentifier": "b2be8cc8",
-    "lastVerified": "2026-11-28T14:29:29.962Z"
+    "lastVerified": "2026-11-29T14:06:47.891Z"
   },
   "clementtsang-bottom": {
     "name": "ClementTsang/bottom",
@@ -6078,9 +6078,9 @@
   "tiajinsha-jkvideo": {
     "name": "JKVideo",
     "officialUrl": "https://github.com/tiajinsha/JKVideo",
-    "lastChecked": "2026-11-27T03:54:56.803Z",
+    "lastChecked": "2026-11-29T14:06:40.338Z",
     "revisionIdentifier": "3592d036",
-    "lastVerified": "2026-11-27T03:54:56.803Z"
+    "lastVerified": "2026-11-29T14:06:40.338Z"
   },
   "diggerhq-digger": {
     "name": "digger",
@@ -8357,9 +8357,9 @@
   "railwayapp-nixpacks": {
     "name": "nixpacks",
     "officialUrl": "https://github.com/railwayapp/nixpacks",
-    "lastChecked": "2026-11-28T06:53:16.789Z",
+    "lastChecked": "2026-11-29T14:06:35.291Z",
     "revisionIdentifier": "144b4f9a",
-    "lastVerified": "2026-11-28T06:53:16.789Z"
+    "lastVerified": "2026-11-29T14:06:35.291Z"
   },
   "hf-microsoft-frognano-4b-2609": {
     "name": "microsoft/FrogNano-4B-2609",
@@ -14687,12 +14687,12 @@
     "officialUrl": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T03:04:25.674Z",
-    "lastVerified": "2026-11-26T03:04:25.674Z",
+    "lastChecked": "2026-11-29T14:06:37.887Z",
+    "lastVerified": "2026-11-29T14:06:37.887Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-    "contentHash": "0260b28342fdd3e65cc6cba83e8c413bf6c3b4f9fe28864ac32b6053005643ea",
+    "contentHash": "59fd29718fae28253e816f310962f29fadfb9ad0b93725aaab95b9577ccf63fd",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

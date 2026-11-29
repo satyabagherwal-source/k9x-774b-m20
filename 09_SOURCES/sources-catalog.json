@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "1092a785",
+    "sourceVersion": "342e4bec",
     "license": "Apache-2.0",
-    "contentHash": "6fe8a8d2a67700ce0c0fc43753c52e42c311f3a2bd5186093574da8a2a1f2b1f",
-    "lastHarvestedAt": "2026-11-29T12:26:52.083Z",
+    "contentHash": "78840e5ddb774f4c0419db1c71631cb9f03149945eb8098de62454f8e9b251e7",
+    "lastHarvestedAt": "2026-11-29T14:06:56.003Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12295,8 +12295,8 @@
     "sourceUrl": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
     "sourceVersion": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
     "license": "Open-Source",
-    "contentHash": "0260b28342fdd3e65cc6cba83e8c413bf6c3b4f9fe28864ac32b6053005643ea",
-    "lastHarvestedAt": "2026-11-26T03:04:26.524Z",
+    "contentHash": "59fd29718fae28253e816f310962f29fadfb9ad0b93725aaab95b9577ccf63fd",
+    "lastHarvestedAt": "2026-11-29T14:06:38.617Z",
     "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf"
   },
   "yyjeqhc-webcodex": {

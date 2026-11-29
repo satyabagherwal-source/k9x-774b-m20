@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T13:47:48.178Z",
-  "total_cycles_completed": 13584,
-  "total_learnings_persisted": 13584,
-  "total_rules_promoted": 12175,
+  "last_updated": "2026-11-29T14:06:56.009Z",
+  "total_cycles_completed": 13586,
+  "total_learnings_persisted": 13586,
+  "total_rules_promoted": 12176,
   "history": [
-    {
-      "timestamp": "2026-11-28T20:05:41.097Z",
-      "repository": "higress-group/higress",
-      "learningId": "learn-github-higress-group-higress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T20:05:45.556Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T20:14:25.774Z",
       "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T13:47:48.178Z",
       "repository": "xerj-org/xerj",
       "learningId": "learn-github-xerj-org-xerj",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T14:06:38.622Z",
+      "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+      "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T14:06:56.009Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T13:47:56.327Z",
+  "last_updated": "2026-11-29T14:07:02.015Z",
   "total_records": 2961,
   "domains": {
     "A": {
@@ -12352,8 +12352,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "421e150c423955ecf4a22e8b5ac993c6ce877a94748b024c786dfe9908259d31",
-      "created_at": "2026-11-29T10:30:24.699Z"
+      "content_hash": "3c68419ac5175c0edd65ec9c3a3af3bb7ad446f229d699b8c4ff41792bb16887",
+      "created_at": "2026-11-29T14:07:02.015Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16040,8 +16040,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d6c2acc1e4e1dcadd93db94515d0cee7919ed49be01ddba2506e703653021092",
-      "created_at": "2026-11-29T07:49:08.650Z"
+      "content_hash": "85e1fe0212f26f3c149ac60faf14dea1514301b147d6fb97f6d2390d7dce60ed",
+      "created_at": "2026-11-29T14:06:56.444Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16490,8 +16490,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "ad7948d0c4671f7b5ecaf8c84ff65a5da77b7ad38a6ea90c3c576d88d58c613a",
-      "created_at": "2026-11-29T07:49:13.159Z"
+      "content_hash": "8142ad31057662744ebbbfe6b33ab113c3dbf0ba08748dbfcf1c241793621d26",
+      "created_at": "2026-11-29T14:07:01.040Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -23176,8 +23176,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/gemma-4-31B-it-ARA-heretic-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-research-knowledge-intelligence-.md",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "content_hash": "fb28aab47569a905c35e0327a510be36025e26f136229ef311a6b220b53a1544",
-      "created_at": "2026-11-26T03:04:26.836Z"
+      "content_hash": "c87f355887c696c6d49e9b7d4ef68c8c99a8f49069d5c480fa9e41c3d915831f",
+      "created_at": "2026-11-29T14:06:38.864Z"
     },
     "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -23287,8 +23287,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings-research-knowledge-int.md",
       "repository": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings",
-      "content_hash": "25399e34b673679ae7d9659e5473134265404cbd329525fa71a1f0903194f0be",
-      "created_at": "2026-11-26T03:04:45.182Z"
+      "content_hash": "c15c139fbe48d8a0086051a7c4545f1233c7801f43db63e9f7547ec5cf283101",
+      "created_at": "2026-11-29T14:06:59.840Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants",

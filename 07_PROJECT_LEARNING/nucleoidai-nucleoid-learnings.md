@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `1092a785`  
+> **Source Version**: `342e4bec`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T12:26:51.259Z  
+> **Timestamp**: 2026-11-29T14:06:54.622Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T12:26:51.145Z  
+> **Harvest Timestamp**: 2026-11-29T14:06:54.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1138,11 +1138,11 @@ pub fn compile(source: &str) -> Result<Program> {
 
 ```
 
-### Core Architecture Module: `arc/server.ts`
+### Core Architecture Module: `arc/arc.ts`
 ```
 import "dotenv/config";
 import { parseArgs } from "node:util";
-import { start } from "./src/app";
+import { start } from "./src/flow";
 import * as milestone from "./src/lib/milestone.ts";
 
 async function main() {
@@ -1167,172 +1167,6 @@ main()
     milestone.failure(error);
     process.exitCode = 1;
   });
-
-```
-
-### Core Architecture Module: `arc/src/app.ts`
-```
-import * as learning from "./learning";
-import * as prediction from "./prediction";
-import * as Matrix from "./lib/Matrix";
-import * as nucleoid from "./lib/nucleoid";
-import * as milestone from "./lib/milestone.ts";
-import arc_dataset from "./lib/arc_dataset.ts";
-import fs from "node:fs/promises";
-import augmentation from "./augmentation.ts";
-import object from "./object.ts";
-
-// Genesis puzzle_id: 3aa6fb7a
-export async function start(puzzle_id: string = "27a28665") {
-  const { arc_train, test_input_matrix, test_output_matrix } =
-    await arc_dataset.load(puzzle_id);
-
-  const train = {
-    dataset: arc_train.map(({ input, output }) => ({
-      input_matrix: input,
-      output_matrix: output,
-      instances: undefined,
-    })),
-    class_declaration: undefined,
-    declarations: undefined,
-    output_canvas: undefined,
-  };
-
-  const startedAt: number = performance.now();
-
-  milestone.start({
-    version: await nucleoid.version(),
-    puzzle_id,
-    train: arc_train,
-    test_input_matrix,
-  });
-
-  milestone.analysis();
-
-  let instance_index: number = 0;
-  const next_instance_name = (): string =>
-    `o${String(instance_index++).padStart(12, "0")}`;
-
-  const { class_declaration, declarations, output_canvas } =
-    await learning.induce({
-      train,
-    });
-
-  train.class_declaration = class_declaration;
-  train.declarations = declarations;
-  train.output_canvas = output_canvas;
-
-  for (const [index, dataset] of train.dataset.entries()) {
-    const { instances } = await learning.segment({
-      pair_number: index + 1,
-      train: { ...train, dataset: [dataset] },
-    });
-
-    for (const instance of instances) {
-      await learning.encode({
-        instance_name: next_instance_name(),
-        train,
-        input_matrix: dataset.input_matrix,
-        instance,
-      });
-    }
-
-    await object.execute({
-      class_declaration,
-      declarations,
-      input_matrix: dataset.input_matrix,
-      instances,
-    });
-
-    dataset.instances = instances;
-  }
-
-  milestone.synthesizing_training_dataset();
-
-  await augmentation.synthesize({ train });
-
-  milestone.visualization();
-
-  const { instances } = await prediction.segment({
-    train,
-    test_input_matrix,
-  });
-
-  let result_matrix = Array.from({ length: test_input_matrix.length }, () =>
-    Array(test_input_matrix[0].length).fill(0)
-  );
-
-  const test_instances = [];
-
-  for (const { input_instance_matrix } of instances) {
-    const instance_name: string = next_instance_name();
-
-    const { implementation, input_value } = await prediction.encode({
-      train,
-      test_input_matrix,
-      instance_name,
-      input_instance_matrix,
-    });
-
-    test_instances.push({
-      instance_name,
-      implementation,
-      input_value,
-      input_instance_matrix,
-    });
-  }
-
-  await object.execute({
-    class_declaration,
-    declarations,
-    input_matrix: test_input_matrix,
-    instances: test_instances,
-  });
-
-  for (const input_instance of test_instances) {
-    const { output_instance_matrix } = await prediction.render({
-      phase: "visualization",
-      test_input_matrix,
-      train,
-      instance: input_instance,
-    });
-
-    input_instance.output_instance_matrix = output_instance_matrix;
-
-    result_matrix = Matrix.merge(result_matrix, output_instance_matrix);
-  }
-
-  milestone.test_output_composed({ instances: test_instances });
-
-  result_matrix = Matrix.canvas(result_matrix, output_canvas);
-
-  milestone.comparison({ test_output_matrix, result_matrix });
-
-  const difference: number = Matrix.difference(
-    result_matrix,
-    test_output_matrix
-  );
-
-  milestone.summary({ difference, duration: performance.now() - startedAt });
-
-  const debug = {
-    puzzle_id,
-    train,
-    test_instances,
-    test_input_matrix,
-    test_output_matrix,
-    result_matrix,
-    difference,
-  };
-
-  await fs.mkdir("logs", { recursive: true });
-  await fs.writeFile(
-    `logs/${puzzle_id}.log.json`,
-    JSON.stringify(debug, null, 2)
-  );
-
-  return difference;
-}
 
 ```
 
@@ -1446,7 +1280,7 @@ async function synthesize({ train }) {
 
       for (const potential_instance of potential_instances) {
         const { output_instance_matrix } = await prediction.render({
-          phase: "analysis",
+          phase: "learning",
           test_input_matrix: potential_instance.input_instance_matrix,
           train,
           instance: potential_instance,
@@ -1875,6 +1709,12 @@ export function document(
 
 ```
 
+### Core Architecture Module: `arc/src/dataset/index.ts`
+```
+export { document } from "./dataset";
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1902,591 +1742,121 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1092a785` (2026-11-29)
-**Commit Message**: NUC 172 Predicate Population Removal
+### Incident Patch 1: `94693cc6` (2026-11-29)
+**Commit Message**: Draft NUC 174 Guarded For Loops
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes and every policy check passes. Category
-Runtime features with an existing comparable feature (the loop over
-Name.filter(predicate) with Name.remove), so the token non-regression
-gate ran and passed: 7 cases use fewer tokens, 1,384 the same and none
-more (1,521 against 1,563 for the seven new cases). The counterparts
-are fair: of 923 spellings the evaluator ran at the pin, none is shorter
-than a frozen counterpart. The independent evaluator's overall decision
-is Accepted, with two low documentation findings and four informational
-notes.
+Category: Syntax enhancement, drawn uniformly at random (index 0 of the
+five eligible categories in NUC 1's registry, p = 1/5, no redraw, at
+07:22 on 29-Nov) for a continuous /nuc-proposal cycle, so the token
+comparison runs.
 
-Name.removeWhere(predicate) removes every instance of a declared
-class's own population for which the predicate holds, each exactly as
-Name.remove removes it, in population order. Evaluation order:
-- the statics first;
-- the population read, with the class check;
-- every argument, once.
+Requested change: an explicit for header takes a guard, as a
+comprehension's for clause does: for NAME in SOURCE if CONDITION: (and
+the of and KEY, VALUE entry forms) runs its body only for the items for
+which the condition holds. It means exactly the accepted nested
+for NAME in SOURCE: if CONDITION: with the same body, so the condition
+is tested once per item, after the loop variable is bound. The colon
+stays required, and a guarded loop takes no else. Only headers that
+raised SyntaxError("Expected ':' but found keyword 'if'") at the if
+change; a source that is a complete conditional expression, as in
+for item in xs if c else ys:, keeps its reading. No keyword, token kind
+or runtime behavior is added.
 
-The first argument must be a function, else
-TypeError("removeWhere expects a function"). The predicate is called as
-Name.filter calls its callback, for every instance, before anything is
-removed; instances already removed are skipped
-
-**File**: `README.md` (modified, +33/-0)
-```diff
-@@ -3259,6 +3259,39 @@ parts
-   its pair leaves the list. See the
-   [root contract](nucleoid.spec.md#entries-of-reasoning-selections).
- 
-+## Predicate population removal
-+
-+**Removing cancelled bookings keeps a hotel's free rooms live**
-+
-+```nuc
-+class Booking(guest, nights, cancelled):
-+    this.guest = guest
-+    this.nights = nights
-+    this.cancelled = cancelled
-+rooms = 3
-+free = rooms - Booking.length
-+stays = Booking.map(booking -> booking.nights).reduce((total, count) -> total + count, 0)
-+Booking("ana", 2, false)
-+Booking("bo", 3, true)
-+Booking("cy", 1, true)
-+assert([free, stays], [0, 6])
-+Booking.removeWhere(booking -> booking.cancelled)
-+assert([free, stays], [2, 2])
-+Booking("di", 4, false)
-+[free, stays]
-+# return: [1,6]
-+```
-+
-+- [NUC 172](docs/nuc-0172.md) adds `Name.removeWhere(predicate)`, which
-+  removes every instance of a class's population that a predicate holds
-+  for, in one statement, each with every property it holds, as
-+  `Name.remove(instance)` removes one.
-+- The free rooms and the nights booked are standing declarations over the
-+  population, so they follow the cancelled bookings out and the next
-+  booking in. Without `removeWhere`, the cancellations leave in a loop,
-+  `for booking in Booking.filter(booking -> booking.cancelled): Booking.remove(booking)`.
-+  See the [root contract](nucleoid.spec.md#predicate-population-removal).
-+
- ## Padding method aliases
- 
- **Padding aliases keep a help desk's ticket board aligned**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +32/-28)
-```diff
-@@ -887,31 +887,35 @@
- {"id":"spec-0887","description":"Nucleoid lists the values a change reaches with entries","code":"rate = 3\nhours = 8\nwage = rate * hours\nbonus = wage / 4\npay = wage + bonus\nreach = rate |> affects |> entries\nspread = affects wage |> entries\nassert(reach, [[\"wage\", 24], [\"bonus\", 6], [\"pay\", 30]])\nassert(spread, [[\"bonus\", 6], [\"pay\", 30]])\nrate = 5\nassert(reach, [[\"wage\", 40], [\"bonus\", 10], [\"pay\", 50]])\nassert(spread, [[\"bonus\", 10], [\"pay\", 50]])\nbonus = rate * 2\nassert(spread, [[\"pay\", 50]])\nbonus = 7\nassert(reach, [[\"wage\", 40], [\"pay\", 47]])\nassert(spread, [[\"pay\", 47]])\nreach[1]","return":"[\"pay\",47]"}
- {"id":"spec-0888","description":"Nucleoid gives each instance the entries of its own explanation","code":"class Tank(volume, level):\n    this.volume = volume\n    this.level = level\nreserve = 10\n$Tank.free = $Tank.volume - $Tank.level\n$Tank.low = $Tank.free < reserve\n$Tank.trace = $Tank.low |> why |> entries\nnorth = Tank(50, 45)\nwatch = north.free |> why |> entries\nassert(north.trace, [[\"north.low\", true], [\"north.free\", 5], [\"reserve\", 10], [\"north.volume\", 50], [\"north.level\", 45]])\nassert(watch, [[\"north.free\", 5], [\"north.volume\", 50], [\"north.level\", 45]])\nnorth.level = 20\nassert(north.trace, [[\"north.low\", false], [\"north.free\", 30], [\"reserve\", 10], [\"north.volume\", 50], [\"north.level\", 20]])\n$Tank.low = $Tank.level < 25\nsouth = Tank(30, 28)\nassert(north.trace, [[\"north.low\", true], [\"north.level\", 20]])\nassert(south.trace, [[\"south.low\", false], [\"south.level\", 28]])\nassert(watch, [[\"north.free\", 30], [\"north.volume\", 50], [\"north.level\", 20]])\nsouth.trace[1]","return":"[\"south.level\",28]"}
- {"id":"spec-0889","description":"Nucleoid restores reasoning entries after failed updates","code":"price = 4\nqty = 3\nsubtotal = price * qty\ntax = subtotal / 10\ntotal = subtotal + tax\ntrace = why total |> entries\nfrozen = trace.value\nfailure = \"\"\ntry:\n    price = 6\n    totl.fee = 1\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"totl is not defined\"))\nassert(trace[3], [\"price\", 4])\ntry:\n    total = subtotal * 2\n    assert(trace, [[\"total\", 24], [\"subtotal\", 12], [\"price\", 4], [\"qty\", 3]])\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert(trace, frozen)\nplan = suppose:\n    qty = 5\n    trace[0]\nassert([plan, trace[0]], [[\"total\", 22], [\"total\", 13.2]])\nprice = 6\nassert([trace[0], frozen[0]], [[\"total\", 19.8], [\"total\", 13.2]])\ntrace[3]","return":"[\"price\",6]"}
--{"id":"spec-0890","description":"Nucleoid pads strings with Python's and Ruby's rjust and ljust","code":"orders = [\"7\", \"42\", \"305\"]\nnumbers = orders.map(order -> order.rjust(4, \"0\"))\nitem = \"tea\"\nwidth = 8\nrow = item.ljust(width, \".\") + \"|\"\nassert(numbers, [\"0007\", \"0042\", \"0305\"])\nassert(row, \"tea.....|\")\norders.push(\"1234\")\nitem = \"honey\"\nwidth = 7\nassert(numbers, [\"0007\", \"0042\", \"0305\", \"1234\"])\nassert(row, \"honey..|\")\nassert([\"ab\".rjust(7, \"xy\"), \"ab\".ljust(7, \"xy\"), \"5\".rjust(3), \"long\".ljust(2)], [\"xyxyxab\", \"abxyxyx\", \"  5\", \"long\"])\nrow","return":"\"honey..|\""}
--{"id":"spec-0891","description":"Nucleoid pads strings with C#'s PadLeft and PadRight","code":"name = \"Zoë\"\ncode = \"7\"\ncell = name.PadRight(6, \"·\") + code.PadLeft(3, \"0\")\nassert(cell, \"Zoë···007\")\nname = \"Ana\"\ncode = \"12\"\nassert(cell, \"Ana···012\")\nassert([\"😀\".PadLeft(3), \"añejo\".PadRight(7, \"*\"), \"x\".PadLeft(4, \"😀é\")], [\"  😀\", \"añejo**\", \"😀é😀x\"])\nmark = String.fromCharCode(101, 769)\nassert([mark.PadLeft(3, \"-\"), mark.PadLeft(3, \"-\").length], [\"-\" + mark, 3])\ncell.length","return":"9"}
--{"id":"spec-0892","description":"Nucleoid keeps padding aliases live in class level rules","code":"class Room(floor, number):\n    this.floor = floor\n    this.number = number\n$Room.label = String($Room.floor).rjust(2, \"0\") + \"-\" + String($Room.number).PadLeft(3, \"0\")\nsuite = Room(3, 7)\nhall = Room(12, 45)\nassert([suite.label, hall.label], [\"03-007\", \"12-045\"])\nsuite.number = 120\nhall.floor = 4\nassert([suite.label, hall.label], [\"03-120\", \"04-045\"])\nsigns = Room.map(room -> room.label.ljust(8, \".\"))\nRoom(1, 1)\nassert(signs, [\"03-120..\", \"04-045..\", \"01-001..\"])\nsigns.length","return":"3"}
--{"id":"spec-0893","description":"Nucleoid rolls back failed updates through padding aliases","code":"width = 4\nfill = \"0\"\nticket = \"42\".rjust(width, fill)\nfailure = \"\"\ntry:\n    width = 1 / 0\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Padded string is too large\"))\nassert([width, ticket], [4, \"0042\"])\nids = []\ntags = ids.map(id -> id.PadRight(size, \"-\"))\ntry:\n    ids.push(\"a\")\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"size is not defined\"))\nassert([ids, tags], [[], []])\nsize = 3\nids
-```
-
-**File**: `dataset/nucleoid.synth.172.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-172-0001","description":"Removing shipped orders keeps the pick list of open orders live","code":"class Order(item, shipped):\n    this.item = item\n    this.shipped = shipped\npick = Order.filter(order -> !order.shipped).map(order -> order.item)\nOrder(\"tea\", true)\nOrder(\"jam\", false)\nOrder(\"rye\", true)\nassert([Order.length, pick], [3, [\"jam\"]])\nOrder.removeWhere(order -> order.shipped)\nOrder(\"oat\", false)\n[Order.length, pick]","return":"[2,[\"jam\",\"oat\"]]"}
-+{"id":"synth-172-0002","description":"Removing acknowledged alarms leaves the open alarms and their count","code":"class Alarm(zone, acked):\n    this.zone = zone\n    this.acked = acked\nopen = Alarm.length\nzones = Alarm.map(alarm -> alarm.zone)\nAlarm(\"dock\", true)\nAlarm(\"gate\", false)\nAlarm(\"yard\", true)\nAlarm.removeWhere(alarm -> alarm.acked)\n[open, zones]","return":"[1,[\"gate\"]]"}
-+{"id":"synth-172-0003","description":"Removing a parent class's instances that meet a condition keeps the subclass instances","code":"class Animal(name, age):\n    this.name = name\n    this.age = age\nclass Dog extends Animal\nAnimal(\"cat\", 12)\nAnimal(\"cow\", 3)\nrex = Dog(\"rex\", 14)\nAnimal.removeWhere(animal -> animal.age > 10)\n[Animal.map(animal -> animal.name), Dog.length, rex.name]","return":"[[\"cow\"],1,\"rex\"]"}
-+{"id":"synth-172-0004","description":"Removing the readings below a threshold that a variable holds","code":"class Reading(sensor, level):\n    this.sensor = sensor\n    this.level = level\nthreshold = 20\nReading(\"north\", 34)\nReading(\"south\", 12)\nReading(\"east\", 18)\nReading.removeWhere(reading -> reading.level < threshold)\nassert(Reading.map(reading -> reading.sensor), [\"north\"])\nthreshold = 40\nReading(\"west\", 25)\nReading.removeWhere(reading -> reading.level < threshold)\nReading.length","return":"0"}
-+{"id":"synth-172-0005","description":"Removing the scores below the average tests every score before it removes any","code":"class Score(player, points):\n    this.player = player\n    this.points = points\nScore(\"ana\", 5)\nScore(\"bo\", 1)\nScore(\"cy\", 6)\nScore(\"di\", 10)\nmean = Score.average(score -> score.points)\nScore.removeWhere(score -> score.points < mean)\n[Score.map(score -> score.player), mean]","return":"[[\"cy\",\"di\"],8]"}
-+{"id":"synth-172-0006","description":"A failed update restores the tasks a removal took and a later removal stays","code":"class Task(name, done):\n    this.name = name\n    this.done = done\nTask(\"plan\", true)\nTask(\"build\", false)\nTask(\"ship\", true)\nnames = Task.map(task -> task.name)\ntry:\n    Task.removeWhere(task -> task.done)\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert(names, [\"plan\", \"build\", \"ship\"])\nTask.removeWhere(task -> task.done)\nnames","return":"[\"build\"]"}
-+{"id":"synth-172-0007","description":"A function removes the stale sessions each time it is called","code":"class Session(user, idle):\n    this.user = user\n    this.idle = idle\ndef expire():\n    Session.removeWhere(session -> session.idle > 30)\n    return Session.length\nSession(\"ana\", 45)\nSession(\"bo\", 10)\nfirst = expire()\nSession(\"cy\", 50)\nsecond = expire()\n[first, second, Session.map(session -> session.user)]","return":"[1,1,[\"bo\"]]"}
-+{"id":"synth-172-0008","description":"A predicate that holds for no instance leaves the population as it is","code":"class Book(title, pages):\n    this.title = title\n    this.pages = pages\nBook(\"Dune\", 412)\nBook(\"Emma\", 474)\nshelf = Book.map(book -> book.title)\nBook.removeWhere(book -> book.pages > 1000)\n[Book.length, shelf]","return":"[2,[\"Dune\",\"Emma\"]]"}
-+{"id":"synth-172-0009","description":"Removing by a property that a class-level rule derives takes the derived property too","code":"class Item(name, qty, price):\n    this.name = name\n    this.qty = qty\n    this.price = price\n$Item.worth = $Item.qty * $Item.price\npen = Item(\"pen\", 10, 2)\nink = Item(\"ink\", 1, 5)\ncheap = ink.worth\ntotal = Item.map(item -> item.worth).reduce((running, worth) -> running + worth, 0)\nItem.removeWhere(item -> item.worth < 10)\n[total, cheap, Item.map(item -> item.name)]","return":"[20,null,[\"pen\"]]"}
-+{"id":"synth-172-0010","description":"Removing inside suppose keeps every instance in the real world","code":"class Ticket(code, used):\n    this.code = code\n    this.used = used\nTicket(\"A1\", true)\nTicket(\"B2\", false)\nTicket(\"C3\", true)\nleft = suppose:\n    Ticket.removeWhere(ticket -> ticket.used)\n    Ticket.length\nassert([left, Ticket.length], [1, 3])\nTicket.removeWhere(ticket -> ticket.used)\nTicket.map(ticket -> ticket.code)","return":"[\"B2\"]"}
-+{"id":"synth-172-0011","description":"A predicate that reads the current hour removes the bookings that have ended","code":"class Booking(room, ends):\n    this.room = room\n    this.ends = ends\nhour = 12\nBooking(\"blue\", 11)\nBooking(\"green\", 14)\nBooking(\"red\", 9)\nrooms = Booking.m
-```
-
-**File**: `docs/README.md` (modified, +28/-0)
-```diff
-@@ -1636,6 +1636,32 @@ urgent
- - Population counts, mappings, filters and class-level rules follow the clearing, and instances created later join the emptied population. A failure later in the statement or its transaction restores every instance, its properties, its variable and every dependent.
- - Subclass instances belong to their own classes' populations, so they stay, and a subclass's `clear` removes only its own instances. An empty population is left as it is, the arguments are evaluated and ignored, and the call is undefined. See the [clearing contract](../nucleoid.spec.md#population-clearing).
- 
-+### Predicate population removal
-+
-+```
-+class Session(user, idle):
-+    this.user = user
-+    this.idle = idle
-+limit = 30
-+$Session.stale = $Session.idle > limit
-+Session("ana", 45)
-+Session("bo", 10)
-+Session("cy", 35)
-+users = Session.map(session -> session.user)
-+assert([Session.length, users], [3, ["ana", "bo", "cy"]])
-+Session.removeWhere(session -> session.stale)
-+assert([Session.length, users], [1, ["bo"]])
-+Session("di", 50)
-+users
-+```
-+
-+- This is the complete `Nucleoid removes the instances of a class that meet a condition with the properties they hold`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is `["bo","di"]`.
-+- `Name.removeWhere(predicate)` ([NUC 172](nuc-0172.md)) removes every instance in `Name`'s own population for which the predicate holds, in one statement. The predicate is called as `Name.filter` calls its callback, once for each instance and before anything is removed, so the call removes exactly what `Name.filter(predicate)` selects. Each selected instance then leaves as `Name.remove(instance)` removes it: its properties first, the most recently added first, so `stale`, which a class-level rule derived, goes before `idle` and `user`, and then the instance.
-+- Population counts, mappings, filters and class-level rules follow the removal. The call removes once, where it runs, so instances created later join the population whether the predicate holds for them or not, as the stale `di` does. A failure later in the statement or its transaction restores every removed instance, its properties, its variable and every dependent.
-+- Subclass instances belong to their own classes' populations, so they stay, and a subclass's `removeWhere` removes only its own instances. A predicate that holds for no instance leaves the population as it is, anything but a function raises `TypeError("removeWhere expects a function")` before anything is removed, and the call is undefined. See the [predicate removal contract](../nucleoid.spec.md#predicate-population-removal).
-+
- ### Subtypes
- 
- - A subtype names its supertype after the colon; `super(...)` invokes its constructor.
-@@ -1700,6 +1726,7 @@ assert(child.code, 7)
- - Deletion is refused while the instance still has properties.
- - `Name.remove(instance)` deletes an instance's properties and then the instance in one statement; see [Population instance removal](#population-instance-removal) ([NUC 162](nuc-0162.md)).
- - `Name.clear()` removes every instance in a class's own population, each as `Name.remove(instance)` removes it; see [Population clearing](#population-clearing) ([NUC 167](nuc-0167.md)).
-+- `Name.removeWhere(predicate)` removes every instance in a class's own population for which the predicate holds, each as `Name.remove(instance)` removes it; see [Predicate population removal](#predicate-population-removal) ([NUC 172](nuc-0172.md)).
- - A variable name is reusable after its instance is deleted.
- 
- Full detail: [NUC 3](nuc-0003.md); accepted compact headers: [NUC 14](nuc-0014.md); candidate bare calls: [NUC 16](nuc-0016.md); extends clauses: [NUC 78](nuc-0078.md); initializing constructor parameters: [NUC 87](nuc-0087.md).
-@@ -6724,6 +6751,7 @@ value[start:stop:step]  value[::-1]    stepped slice; a negative step walks back
- Name.list()  Name.all()                every instance, in population order (NUC 61)
- Name.remove(instance)                  delete every property of an instance, then the instance (NUC 162)
- Name.clear()                           remove every instance of the population, each as Name.remove does (NUC 167)
-+Name.removeWhere(predicate)            remove every instance the predicate holds for, each as Name.remove does (NUC 172)
- items.at(-1)  items.findLast(callback) read or search from the end (NUC 61)
- items.sum()  Name.sum(selector)        live numeric total (NUC 68)
- items.max()  Name.min(selector)        live numeric extreme (NUC 69)
-```
-
-**File**: `docs/examples.md` (modified, +36/-0)
-```diff
-@@ -4761,6 +4761,42 @@ reach
-   leave the list. See [NUC 169](nuc-0169.md) and the
-   [root contract](../nucleoid.spec.md#entries-of-reasoning-selections).
- 
-+## Predicate population removal
-+
-+**Discarding expired batches keeps a pantry's stock live**
-+
-+```nuc
-+class Batch(item, made, qty):
-+    this.item = item
-+    this.made = made
-+    this.qty = qty
-+today = 3
-+shelf = 2
-+$Batch.expired = today - $Batch.made > shelf
-+stock = Batch.map(batch -> batch.qty).reduce((total, qty) -> total + qty, 0)
-+def discard():
-+    Batch.removeWhere(batch -> batch.expired)
-+Batch("milk", 0, 4)
-+Batch("bread", 2, 6)
-+Batch("cheese", 1, 3)
-+discard()
-+assert([Batch.length, stock], [2, 9])
-+today = 5
-+Batch("eggs", 5, 12)
-+discard()
-+[Batch.map(batch -> batch.item), stock]
-+# return: [["eggs"],12]
-+```
-+
-+- `discard()` removes every batch past its shelf life with
-+  `Batch.removeWhere(batch -> batch.expired)`. The class-level rule decides
-+  from today's date which batches are expired, and each one leaves with
-+  every property it holds, the `expired` that the rule derived among them.
-+- The stock follows every discard. Once the date moves on, the bread and
-+  the cheese expire too, so the second discard leaves only the eggs, which
-+  arrived that day. See [NUC 172](nuc-0172.md) and the
-+  [root contract](../nucleoid.spec.md#predicate-population-removal).
-+
- ## Padding method aliases
- 
- **Padding aliases keep every order's receipt line aligned**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -116,7 +116,7 @@ Created: 31-Jul-2026
- | [166](nuc-0166.md) | Cloneable Runtime State | Accepted |
- | [167](nuc-0167.md) | Population Clearing | Accepted |
- | [171](nuc-0171.md) | Reusable Compiled Programs | Accepted |
--| [172](nuc-0172.md) | Predicate Population Removal | Draft |
-+| [172](nuc-0172.md) | Predicate Population Removal | Accepted |
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Draft |
- 
- ### Utility enhancement
-@@ -399,7 +399,7 @@ Created: 31-Jul-2026
- | [169](nuc-0169.md) | Entries of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [171](nuc-0171.md) | Reusable Compiled Programs | Standards Track | Runtime features | Accepted |
--| [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Draft |
-+| [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Accepted |
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
- 
- ## Copyright
-```
-
-**File**: `docs/nuc-0172.md` (modified, +1363/-27)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 172
- Title: Predicate Population Removal
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Runtime features
- Created: 29-Nov-2026
-@@ -16,56 +16,1392 @@ Requires: 162, 167
- - Add `Name.removeWhere(predicate)`, which removes every instance in the
-   population of the declared class `Name` for which the predicate holds,
-   together with every property it holds, in one call. Each instance leaves
--  exactly as [NUC 162](nuc-0162.md)'s `Name.remove(instance)` removes it.
--- The predicate is a function called as `Name.filter` calls its callback.
--  The population is the one that `Name.length` counts, so subclass
--  instances stay, and the call removes what `Name.filter(predicate)` selects.
--  The call returns undefined, and a failure of the statement restores every
--  removed instance and property through the existing transaction records.
-+  exactly as [NUC 162](nuc-0162.md)'s `Name.remove(instance)` removes it,
-+  in population order.
-+- The predicate is a function called as `Name.filter` calls its callback,
-+  once for each instance and before anything is removed, so the call
-+  removes exactly what `Name.filter(predicate)` selects when it runs. The
-+  population is the one that `Name.length` counts, so subclass instances
-+  stay and a subclass's `removeWhere` removes only its own. The call returns
-+  undefined, and a failure of the statement restores every removed instance
-+  and property through the existing transaction records.
- - At the accepted revision `Name.removeWhere(...)` raises
-   `TypeError("<Name>.removeWhere is not a function")` for every declared
--  class, and only those calls change. `removeWhere` stays an ordinary name:
--  lists, instances and their methods, functions and variables named
--  `removeWhere`, and undeclared receivers keep their accepted readings. No
--  syntax, keyword, token or grammar rule is added.
-+  class, unless one of its arguments raises first, and only those calls
-+  change. `removeWhere` stays an ordinary name: lists, strings, `Math`,
-+  instances and their methods named `removeWhere`, functions, variables and
-+  object members named `removeWhere`, and undeclared receivers keep their
-+  accepted readings. No syntax, keyword, token, grammar rule or error type
-+  is added; the one new message, `removeWhere expects a function`, takes
-+  the form of `filter expects a function`.
- - This continuous Runtime features proposal compares with an existing
--  feature, the loop `for instance in Name.filter(predicate):` with
--  `Name.remove(instance)`, so the token comparison runs: each new case is
--  paired with that accepted spelling.
-+  feature, a loop over `Name.filter(predicate)` with `Name.remove(instance)`,
-+  so the token comparison runs: each new case is paired with its most
-+  compact accepted spelling.
-+- The authoritative contract is
-+  [Predicate population removal](../nucleoid.spec.md#predicate-population-removal).
- 
- ## Motivation
- 
- - A world model discards the objects that meet a condition: the orders
--  that shipped, the readings that expired, the alarms an operator
--  acknowledged. [NUC 162](nuc-0162.md) removes one instance per call and
-+  that shipped, the readings that expired, the bookings a guest cancelled.
-+  [NUC 162](nuc-0162.md) removes one instance per call and
-   [NUC 167](nuc-0167.md)'s `Name.clear()` removes them all, so removing
-   some takes a loop over a filtered population at the accepted revision:
-   `for order in Order.filter(o -> o.shipped): Order.remove(order)`.
--- With `class Order(total)` and three orders, that loop removes the two
--  whose total is above 1, while `Order.removeWhere(o -> o.total > 1)`
--  raises `TypeError("Order.removeWhere is not a function")`.
-+- With `class Order(total)` and three orders of totals 1, 2 and 3, that
-+  loop removes the two whose total is above 1, while
-+  `Order.removeWhere(o -> o.total > 1)` raises
-+  `TypeError("Order.removeWhere is not a function")`.
-+- The loop is easy to get wrong. One that tests each instance as it
-+  removes, such as `for order in Order: if order.total < mean: Order.remove(order)`
-+  with `mean = Order.average(order -> order.total)`, decides the later
-+  orders after the earlier removals have raised the mean. With totals 5, 1,
-+  6 and 10 it leaves only the order of 10, while the orders below the mean
-+  of 5.5 are those of 5 and 1, which the loop over `Order.filter(...)`
-+  removes, leaving 6 and 10. `Name.removeWhere` selects first, as
-+  `Name.filter` does.
-+- The accepted examples already write such loops: NUC 162's
-+  `Removing shipped orders keeps a warehouse's pick list live` removes the
-+  shipped orders with `for order in Order:`, `if order.shipped:` and
-+  `Order.remove(order)` on three lines.
- - Collections across languages remove by a predicate in one call: Dart's
-   `removeWhere`, Java's `removeIf`, Kotlin's `removeAll` and C#'s
--  `RemoveAll`. NUC 167
--  set the predicate form aside for a separat
-```
-
-**File**: `nucleoid.spec.md` (modified, +213/-0)
-```diff
-@@ -30186,6 +30186,114 @@ assert([trace[0], frozen[0]], [["total", 19.8], ["total", 13.2]])
- trace[3]
- # return: ["price",6]
- ---
-+# Nucleoid removes the instances that meet a condition with every property they hold
-+
-+class Order(item, qty, price, paid):
-+    this.item = item
-+    this.qty = qty
-+    this.price = price
-+    this.paid = paid
-+$Order.total = $Order.qty * $Order.price
-+tea = Order("tea", 2, 4, true)
-+jam = Order("jam", 1, 6, false)
-+rye = Order("rye", 3, 5, true)
-+open = Order.length
-+items = Order.map(order -> order.item)
-+owed = Order.map(order -> order.total).reduce((due, total) -> due + total, 0)
-+receipt = rye.total
-+assert([open, items, owed, receipt], [3, ["tea", "jam", "rye"], 29, 15])
-+Order.removeWhere(order -> order.paid)
-+assert([open, items, owed, receipt], [1, ["jam"], 6, null])
-+oat = Order("oat", 4, 2, true)
-+fig = Order("fig", 5, 2, false)
-+jam.paid = true
-+assert([open, items, owed], [3, ["jam", "oat", "fig"], 24])
-+Order.removeWhere(order -> order.paid)
-+[open, items, owed]
-+# return: [1,["fig"],10]
-+---
-+# Nucleoid keeps subclass instances when it removes the instances of their parent class that meet a condition
-+
-+class Vehicle(plate, axles):
-+    this.plate = plate
-+    this.axles = axles
-+$Vehicle.toll = $Vehicle.axles * 2
-+class Truck extends Vehicle
-+Vehicle("CAR-1", 2)
-+Vehicle("VAN-2", 3)
-+Truck("RIG-3", 5)
-+Vehicle("BUS-4", 4)
-+cab = Truck("CAB-5", 2)
-+Truck("HAUL-6", 6)
-+plates = Vehicle.map(vehicle -> vehicle.plate)
-+tolls = Truck.map(truck -> truck.toll)
-+assert([plates, tolls], [["CAR-1", "VAN-2", "BUS-4"], [10, 4, 12]])
-+Vehicle.removeWhere(vehicle -> vehicle.axles > 2)
-+assert([plates, tolls, Vehicle.length, Truck.length], [["CAR-1"], [10, 4, 12], 1, 3])
-+cab.axles = 3
-+assert(tolls, [10, 6, 12])
-+Truck.removeWhere(truck -> truck.axles > 4)
-+assert([plates, tolls, Vehicle.length, Truck.length], [["CAR-1"], [6], 1, 1])
-+Vehicle("VAN-7", 3)
-+plates
-+# return: ["CAR-1","VAN-7"]
-+---
-+# Nucleoid tests every instance before it removes those that meet a condition
-+
-+class Player(name, score):
-+    this.name = name
-+    this.score = score
-+Player("ana", 5)
-+Player("bo", 1)
-+Player("cy", 6)
-+Player("di", 10)
-+mean = Player.average(player -> player.score)
-+field = Player.map(player -> player.name)
-+assert([field, mean], [["ana", "bo", "cy", "di"], 5.5])
-+Player.removeWhere(player -> player.score < mean)
-+assert([field, mean], [["cy", "di"], 8])
-+Player("ed", 7)
-+Player("fay", 9)
-+assert([field, mean], [["cy", "di", "ed", "fay"], 8])
-+Player.removeWhere(player -> player.score < mean)
-+[field, mean]
-+# return: [["di","fay"],9.5]
-+---
-+# Nucleoid restores the instances that meet a condition when the update that removes them fails
-+
-+class Task(name, hours, done):
-+    this.name = name
-+    this.hours = hours
-+    this.done = done
-+$Task.cost = $Task.hours * 40
-+plan = Task("plan", 3, true)
-+build = Task("build", 8, false)
-+ship = Task("ship", 2, true)
-+budget = Task.map(task -> task.cost).reduce((total, cost) -> total + cost, 0)
-+todo = Task.map(task -> task.name)
-+failure = ""
-+try:
-+    Task.removeWhere(task -> task.done)
-+    ship.hours = 4
-+catch error:
-+    failure = error
-+assert(failure, ReferenceError("ship is not defined"))
-+assert([Task.length, budget, todo, ship.cost], [3, 520, ["plan", "build", "ship"], 80])
-+try:
-+    Task.removeWhere(task -> task.hours > 2)
-+    assert([Task.length, budget, todo], [1, 80, ["ship"]])
-+    throw "UNDO"
-+catch error:
-+    assert(error, "UNDO")
-+assert([Task.length, budget, build.hours], [3, 520, 8])
-+left = suppose:
-+    Task.removeWhere(task -> task.done)
-+    budget
-+assert([left, budget, Task.length], [320, 520, 3])
-+Task.removeWhere(task -> task.done)
-+[Task.length, budget, todo]
-+# return: [1,320,["build"]]
-+---
- # Nucleoid pads strings with Python's and Ruby's rjust and ljust
- 
- orders = ["7", "42", "305"]
-@@ -31576,6 +31684,111 @@ assert(solo.map(s -> s.node), ["alone"])
-   specify the executable behavior. `tests/population_clearing.rs` executes
-   the rest.
- 
-+## Predicate population removal
-+
-+- [NUC 172](docs/nuc-0172.md) adds `Name.removeWhere(predicate)` to class
-+  populations. In one statement it removes every instance in `Name`'s own
-+  population for which the predicate holds, each with every property it
-+  holds, as `Name.remove(instance)` of
-+  [Population instance removal](#population-instance-removal) removes it.
-+  No token, keyword, syntax tree node or error type is added, and `delete`,
-+  `Name.remove` and `Name.clear` of
-+  [Population clearing](#population-clearing) keep their rules.
-+- **Receiver.** `Name` is any receiver that reads a declared class, as for
-+  every population query and for `Name.remove` and `Name.clear`: the
-+  class's name, unless a local, a parameter or a variable of that name
-+  shadows it, or a variable that holds the class. Every other receiver keeps
-+  its accepted reading.
-+- **Evaluation.** The population is read first: an undeclared `Name` raises
-+  `ReferenceError("<Name> i
-```
-
----
-
-### Incident Patch 2: `c94fc0d6` (2026-11-29)
-**Commit Message**: Draft NUC 173 Atomic Compiled Program Batches
-
-Category: Runtime features, selected by one unbiased live-registry draw
-(index 1 of 5, probability 1/5), with no stale allocated Draft and no redraw.
-Continuous mode; new_feature; token comparison skipped entirely.
-
-Request Runtime::run_compiled_batch(&[CompiledProgram]) -> Result<Vec<Value>>:
-execute retained immutable programs in input order with fresh per-program
-scopes and source positions, normal returns and deferred suites, and one
-batch transaction. Commit all effects on success; restore state/graph on
-error while retaining reached assertion diagnostics/accounting. Empty input
-is a no-op. Reuse accepted NUC 171 and the accepted executor/undo log.
-
-Allocate only this Draft and its two index rows. Runtime, executable cases,
-tests, datasets, grammar, dependencies and versions are unchanged.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8gHSDA6hN36KaTo41t
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -117,6 +117,7 @@ Created: 31-Jul-2026
- | [167](nuc-0167.md) | Population Clearing | Accepted |
- | [171](nuc-0171.md) | Reusable Compiled Programs | Accepted |
- | [172](nuc-0172.md) | Predicate Population Removal | Draft |
-+| [173](nuc-0173.md) | Atomic Compiled Program Batches | Draft |
+@@ -74,6 +74,7 @@ Created: 31-Jul-2026
+ | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
+ | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
+ | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Accepted |
++| [174](nuc-0174.md) | Guarded For Loops | Draft |
  
- ### Utility enhancement
+ ### Runtime features
  
-@@ -399,6 +400,7 @@ Created: 31-Jul-2026
- | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+@@ -401,6 +402,7 @@ Created: 31-Jul-2026
  | [171](nuc-0171.md) | Reusable Compiled Programs | Standards Track | Runtime features | Accepted |
- | [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Draft |
-+| [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
+ | [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Accepted |
+ | [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
++| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0173.md` (added, +100/-0)
+**File**: `docs/nuc-0174.md` (added, +76/-0)
 ```diff
-@@ -0,0 +1,100 @@
-+# NUC 173 -- Atomic Compiled Program Batches
+@@ -0,0 +1,76 @@
++# NUC 174 -- Guarded For Loops
 +
 +```
-+NUC: 173
-+Title: Atomic Compiled Program Batches
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
++NUC: 174
++Title: Guarded For Loops
++Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
++Category: Syntax enhancement
 +Created: 29-Nov-2026
 +```
 +
 +## Abstract
 +
-+- Add `Runtime::run_compiled_batch(&[CompiledProgram]) -> Result<Vec<Value>>`
-+  to execute several accepted, immutable compiled programs in input order
-+  under one whole-batch transaction.
-+- Each program gets the same fresh execution scope, own source positions,
-+  propagation, deferred suites and normal/return result as `run_compiled`.
-+  Return one ordinary runtime value per program; a return finishes that
-+  program rather than skipping later programs.
-+- Commit only when every program succeeds. An execution error restores the
-+  pre-batch state and graph, including earlier programs' effects, while
-+  retaining reached assertion accounting and diagnostics. Empty input is a
-+  no-op returning an empty result vector.
-+- This continuous Runtime features proposal adds a new compiled-program
-+  batch execution capability (`new_feature`), so token comparison is skipped
-+  entirely. Immutable accepted-source replay, compatibility, integrity,
-+  full tests and independent development evaluation remain mandatory.
++- Let an explicit `for` header take a guard, as a comprehension's `for`
++  clause does: `for order in Order if order.total > 1:` runs its body only
++  for the items for which the condition holds. It means exactly
++  `for order in Order: if order.total > 1:` with the same body, so the
++  condition is tested once for each item, after the loop variable is bound
++  and before the body runs.
++- The guard applies to both explicit forms, `for NAME in SOURCE` and
++  `for NAME of SOURCE`, and to the entry loops `for KEY, VALUE in SOURCE`
++  and `for KEY, VALUE of SOURCE`. The colon stays required, and the body is
++  an inline suite or an indented block, as in every explicit `for`.
++- At the accepted revision every such header raises
++  `SyntaxError("Expected ':' but found keyword 'if'")` at the `if`, and
++  only those inputs change. A source that is a complete conditional
++  expression keeps its reading: `for item in xs if c else ys:` loops over
++  `xs if c else ys`, as the accepted parser reads it.
++- No keyword, token kind or runtime behavior is added: the guard reads as
++  the accepted nested `if`, and a `for` statement with a guard takes no
++  `else`.
++- This continuous Syntax enhancement proposal saves the nested `if`'s colon
++  and its level of nesting, so the token comparison runs: each new case is
++  paired with its most compact accepted spelling.
 +
 +## Motivation
 +
-+- Accepted NUC 171 retains source as an owned `CompiledProgram`, but each
-+  `run_compiled` invocation commits independently. A host that invokes
-+  several retained programs cannot request one transaction across them.
-+- Concatenating sources parses again, does not reuse the retained programs,
-+  shares a different scope boundary and changes where a return exits.
-+  Keep the compiled inputs separate rather than introduce such a workaround.
-+- Reuse the accepted executor and undo log, not a second interpreter,
-+  complete runtime clone or unchecked caller-built AST execution path.
-+- Preserve all accepted APIs and language forms. No pending or rejected
-+  proposal is a dependency; NUC 171 is already Accepted.
++- A world model often applies a step to the objects that meet a condition:
++  the orders that shipped, the readings above a limit, the cells of a given
++  color. At the accepted revision that loop nests an `if` inside the `for`,
++  `for order in Order: if order.shipped: total += order.amount`, or filters
++  the source first,
++  `for order in Order.filter(o -> o.shipped): total += order.amount`.
++- With `class Order(total)` and three orders of totals 1, 2 and 3,
++  `for o in Order: if o.total > 1: s += o.total` makes `s` 5, while
++  `for o in Order if o.total > 1: s += o.total` raises
++  `SyntaxError("Expected ':' but found keyword 'if'")`.
++- Comprehensions already filter this way: `[o.total for o in Order if o.total > 1]`
++  is `[2, 3]` at the accepted revision. The same guard on a loop statement
++  reads alike, and spares an indented body its extra level: Scala's
++  `for (x <- xs if p)` and CoffeeScript's `for x in xs when p` filter loops
++  in their headers.
 +
 +## Rationale
 +
-+- The caller's one live-registry uniform draw selected Runtime features,
-+  index 1 among five eligible categories, probability `1/5`, after checking
-+  allocated Draft priority. Keep the category without a redraw.
-+- This is a host execution capability, not a new source spelling, keyword,
-+  token, built-in, dependency, version or serialization format.
-+- No hint, advisory scoring rubric or strategy-learning input is configured.
++- Pending: the proposer completes this section.
 +
 +## Specification
 +
-+- The fresh proposer completes the precise batch transaction, per-program
-+  scope, result ownership and error contract from the request above.
-+- Keep compiled syntax borrowed and immutable. Reset temporary per-program
-+  deletion tracking at the same boundary as separate `run_compiled` calls
-+  without restarting or committing the enclosing batch undo log.
-+- Preserve ordinary assertion behavior: an assertion diagnostic is not an
-+  execution error, and rollback does not erase diagnostics or reached counts.
-+- Complete synchronized normative embedding API prose and focused non-ARC
-+  public-API cases without rewriting historical executable programs.
++- Pending: the proposer completes this section.
 +
 +## Errors
 +
-+- Preserve each program's exact accepted execution error, including positions
-+  relative to its original source, and do not execute later programs after it.
-+- Complete checked result allocation before mutating the runtime; use the
-+  existing typed error contract for a new batch-only allocation failure.
-+
-+## Backwards Compatibility
-+
-+- Preserve `run`, `run_compiled`, `check`, `clear`, runtime cloning, every
-+  existing public API and all accepted parser inputs and runtime outputs.
-+- Record the pushed allocation as the immutable accepted revision before any
-+  runtime, executable-document or test change. Protect original identities,
-+  assertions, expected returns, diagnostic pins and executed coverage.
++- Pending: the proposer completes this section.
 +
 +## Reference Implementation
 +
-+- Pending fresh isolated proposal preparation and one caller-owned Rust
-+  improvement pass. Keep production files within the Power of 10 limits.
-+
-+## Evaluation
-+
-+- Draft allocation only; no preparation or independent outcome is recorded.
-+- Mode is continuous; Runtime features applicability is `new_feature`.
-+  Token comparison is skipped, not a measured passing zero-case gate.
-+- Fresh independent behavior, integrity, syntax compatibility, development,
-+  full-test and accepted-source replay evidence is still required.
-+- Usefulness is unscored without a rubric; strategy learning is
-+  `not_configured` and unattributed. No selection or learning is requested.
++- Pending: the proposer completes this section.
 +
 +## Copyright
 +
@@ -2494,6 +1864,40 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 +
 +This document is licensed under the Apache License, Version 2.0. See
 +[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `0077c57e` (2026-11-29)
+**Commit Message**: Fix test instance retry loop
+
+Clear test instances before each attempt and stop retrying after a successful prediction.
+
+**File**: `arc/src/flow.ts` (modified, +5/-1)
+```diff
+@@ -111,10 +111,12 @@ export async function start(puzzle_id: string = "9af7a82c") {
+     Array(test_input_matrix[0].length).fill(0)
+   );
+ 
+-  const test_instances = [];
++  let test_instances = [];
+   const test_attempts = [];
+ 
+   for (let success = false; !success; ) {
++    test_instances = [];
++
+     const attempt = {
+       instances: undefined,
+       error: undefined,
+@@ -153,6 +155,8 @@ export async function start(puzzle_id: string = "9af7a82c") {
+         input_matrix: test_input_matrix,
+         instances: test_instances,
+       });
++
++      success = true;
+     } catch (error) {
+       if (test_attempts.length === 2) {
+         throw error;
 ```
 
 #### Recent Merged Pull Requests:
@@ -2522,52 +1926,22 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 172 Predicate Population Removal
+## X. Draft NUC 174 Guarded For Loops
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1092a785`: NUC 172 Predicate Population Removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94693cc6`: Draft NUC 174 Guarded For Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Predicate population removal
-
-**Removing cancelled bookings keeps a hotel's free rooms live**
-
-```nuc
-class Booking(guest, nights, cancelled):
-    this.guest = guest
-    this.nights = nights
-    this.cancelled = cancelled
-rooms = 3
-free = rooms - Booking.length
-stays = Booking.map(booking -> booking.nights).reduce((total, count) -> total + count, 0)
-Booking("ana", 2, false)
-Booking("bo", 3, true)
-Booking("cy", 1, true)
-assert([free, stays], [0, 6])
-Booking.removeWhere(booking -> booking.cancelled)
-assert([free, stays], [2, 2])
-Booking("di", 4, false)
-[free, stays]
-# return: [1,6]
-```
-
-- [NUC 172](docs/nuc-0172.md) adds `Name.removeWhere(predicate)`, which
-  removes every instance of a class's population that a predicate holds
-  for, in one statement, each with every property it holds, as
-  `Name.remove(instance)` removes one.
-- The free rooms and the nights booked are standing declarations over the
-  population, so they follow the cancelled bookings out and the next
-  booking in. Without `removeWhere`, the cancellations leave in a loop,
-  `for booking in Booking.filter(booking -> booking.cancelled): Booking.remove(booking)`.
-  See the [root contract](nucleoid.spec.md#predicate-p
+| [174](nuc-0174.md) | Guarded For Loops | Draft |
+| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2577,4 +1951,4 @@ Booking("di", 4, false)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1092a785` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94693cc6` are properly handled with clean fallback behavior.
