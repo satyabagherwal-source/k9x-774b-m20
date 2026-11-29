@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-VQGK",
-    "timestamp": "2026-11-27T23:21:53.588Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "fc0ca59ab6b3a75978c7c216f4182edfe4ea66bd52774c88b6ff6c4adabe5a45",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-VQT2",
-    "timestamp": "2026-11-27T23:21:54.038Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "d0392915ce2d2023731838cade3f19390413bc97e74cd93e40b252ebad261273",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-6QMM",
-    "timestamp": "2026-11-27T23:30:27.022Z",
-    "repository": "grpc/grpc-rust",
-    "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "d916cda6bde86a3c505fd1cc4bac969f8d77c9113616d962357f8cacf2b4fedf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-6VJ3",
     "timestamp": "2026-11-27T23:30:33.375Z",
     "repository": "ShiftHackZ/SDAI-KMP",
@@ -7492,6 +7447,51 @@
     "contentHash": "34a78dc464cdc038740e3f5196fd09e0d20c9da9921ef724e8c4aba9d7c2bfcb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-06T3",
+    "timestamp": "2026-11-29T23:00:42.231Z",
+    "repository": "black-forest-labs/FLUX.1-dev",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+    "contentHash": "3beee9cbb7c677496144b3bca94246c520e7a067fab930eba846f64f3bee49d4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-084I",
+    "timestamp": "2026-11-29T23:00:43.938Z",
+    "repository": "ajeetdsouza/zoxide",
+    "learningId": "learn-github-ajeetdsouza-zoxide",
+    "contentHash": "05cd0726645279324bc8a41343389a8384dbceeb7e57e8ce2d0bf19e0e10ea08",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-0BQ5",
+    "timestamp": "2026-11-29T23:00:48.605Z",
+    "repository": "msasikanth/twine",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "320a56cf79bdd76da2a7be6ca80b7f99f477ac4cc23e021a0118c871c9f89869",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T22:50:56.123Z",
+  "last_updated": "2026-11-29T23:02:15.330Z",
   "total_verified_learnings": 9158,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -287707,7 +287707,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
       "source_version": "hf-black-forest-labs-flux.1-dev",
-      "content_hash": "8141eae3c27c518a213b87bb0e0cf687e8f59f9346791effd95f3f5deed0e33f",
+      "content_hash": "3beee9cbb7c677496144b3bca94246c520e7a067fab930eba846f64f3bee49d4",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
       "promoted_rules": [],
@@ -287716,7 +287716,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T10:30:50.866Z",
+      "verified_at": "2026-11-29T23:00:41.877Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287733,9 +287733,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "repository": "black-forest-labs/FLUX.1-dev",
       "source_version": "hf-black-forest-labs-flux.1-dev",
-      "content_hash": "e2507c74e0e8ff086aa86d4f8a0a093484f90a0d6058b0c4fcb4abc95468bd79",
+      "content_hash": "b7f67de287f4e965924c8e684490865de62673c356d8303b2e78072e4ca79a96",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T10:30:51.540Z"
+      "persisted_at": "2026-11-29T23:00:42.577Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -287745,9 +287745,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee0bd4662a717c6b1b76b9a34ba24c3ed9c72326a6b44e1d0a9cb152a53314a2",
+      "content_hash": "2b7aa5541e3b6e64a0b77985dc35c4dd39e43943c155ae4167ad2f80cb109329",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T10:31:04.477Z"
+      "persisted_at": "2026-11-29T23:01:31.406Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-r1": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
@@ -293860,8 +293860,8 @@
       "slug": "msasikanth-twine",
       "platform": "github",
       "source_url": "https://github.com/msasikanth/twine",
-      "source_version": "0ad4751d",
-      "content_hash": "d3c810030d3c7dffffe4e85034b1d29e39f506c590188255e92375261142c7e0",
+      "source_version": "58f61d0f",
+      "content_hash": "320a56cf79bdd76da2a7be6ca80b7f99f477ac4cc23e021a0118c871c9f89869",
       "dossier_path": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "promoted_rules": [
@@ -293896,7 +293896,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T11:24:50.424Z",
+      "verified_at": "2026-11-29T23:00:48.275Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295932,8 +295932,8 @@
       "slug": "ajeetdsouza-zoxide",
       "platform": "github",
       "source_url": "https://github.com/ajeetdsouza/zoxide",
-      "source_version": "473ac4f3",
-      "content_hash": "e3d42044fd9ee277df5e391e43c8c6ddd4af58cbe2c3d6576cbb4c5a25763858",
+      "source_version": "f8822242",
+      "content_hash": "05cd0726645279324bc8a41343389a8384dbceeb7e57e8ce2d0bf19e0e10ea08",
       "dossier_path": "07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
       "promoted_rules": [
@@ -295963,7 +295963,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T15:02:13.239Z",
+      "verified_at": "2026-11-29T23:00:43.599Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296005,10 +296005,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ajeetdsouza-zoxide-technical-construction-intelligence-ajeetdsouza-zoxide-core-i.md",
       "title": "Technical Construction Intelligence: ajeetdsouza/zoxide Core Invariants",
       "repository": "ajeetdsouza/zoxide",
-      "source_version": "473ac4f3",
-      "content_hash": "e4b4c5757f6a89b70795f71a698b2d772bf4afe5a6526f5ed9f0e8cc7acbf307",
+      "source_version": "f8822242",
+      "content_hash": "409ea17b79eadcf3679f5f553586c9558670fd99aa6474637d0827c2cce3901e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T15:02:14.044Z"
+      "persisted_at": "2026-11-29T23:00:44.300Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide",
@@ -296068,9 +296068,9 @@
       "title": "Technical Construction Intelligence: ajeetdsouza-zoxide-learnings Core Invariants",
       "repository": "ajeetdsouza-zoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "96eaf328a45a37446e7447def61adca37827c021b1b3aa98102daa3211beeb5c",
+      "content_hash": "d85a102df109d8bd8a6ea22f58f36225de11a456ff393d26e3d16e31e191524f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T15:02:29.956Z"
+      "persisted_at": "2026-11-29T23:01:30.677Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide-learnings",
@@ -348181,10 +348181,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "repository": "msasikanth/twine",
-      "source_version": "0ad4751d",
-      "content_hash": "158ae148fff8117a5484ff8d4888d366f5b630fe47a28822ec4ba4223a6b0eaa",
+      "source_version": "58f61d0f",
+      "content_hash": "5ce88fb7962baf83e282ea48b2bd10fe3cdec8180e280b5a34d02be67b37a3e4",
       "domain_letter": "J",
-      "persisted_at": "2026-11-27T11:24:51.446Z"
+      "persisted_at": "2026-11-29T23:00:48.954Z"
     },
     "rule-10433": {
       "learning_id": "rule-10433",
@@ -348258,9 +348258,9 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "repository": "msasikanth-twine-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c6f2ac347abaa70a5dd5e94a814cd43fb67c55a9285b1b587c008da2ee12079",
+      "content_hash": "83b1143303bafe9ef77df0a59770711bf46c866dd5501aa005691862df925fac",
       "domain_letter": "J",
-      "persisted_at": "2026-11-27T11:25:11.651Z"
+      "persisted_at": "2026-11-29T23:02:15.330Z"
     },
     "rule-10435": {
       "learning_id": "rule-10435",

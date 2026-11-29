@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-29T21:49:25.934Z",
+  "updated_at": "2026-11-29T23:02:14.456Z",
   "statistics": {
-    "total_nodes": 629,
+    "total_nodes": 631,
     "total_edges": 243,
     "domain_distribution": {
-      "D": 366,
+      "D": 368,
       "M": 1,
       "H": 130,
       "J": 23,
@@ -14027,6 +14027,50 @@
       ],
       "created_at": "2026-11-29T21:49:25.934Z",
       "updated_at": "2026-11-29T21:49:25.934Z"
+    },
+    "DOM-D-E4FA6356": {
+      "id": "DOM-D-E4FA6356",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): ajeetdsouza/zoxide",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md`  \n> **Source**: github ([https://github.com/ajeetds -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md`  \n> **Source**: github ([https://github.com/ajeetds",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://ajeetdsouza-zoxide/ajeetdsouza-zoxide-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T23:00:53.543Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (ajeetdsouza-zoxide)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-11-29T23:01:30.021Z",
+      "updated_at": "2026-11-29T23:01:30.021Z"
+    },
+    "DOM-D-31AEEC28": {
+      "id": "DOM-D-31AEEC28",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): msasikanth/twine",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  \n> **Source**: github ([https://github.com/msasikant -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  \n> **Source**: github ([https://github.com/msasikant",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://msasikanth-twine/msasikanth-twine-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T23:01:31.728Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (msasikanth-twine)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-11-29T23:02:14.456Z",
+      "updated_at": "2026-11-29T23:02:14.456Z"
     }
   },
   "edges": [

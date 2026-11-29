@@ -215,8 +215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceVersion": "hf-black-forest-labs-flux.1-dev",
     "license": "Open-Source",
-    "contentHash": "8141eae3c27c518a213b87bb0e0cf687e8f59f9346791effd95f3f5deed0e33f",
-    "lastHarvestedAt": "2026-11-26T10:30:51.212Z",
+    "contentHash": "3beee9cbb7c677496144b3bca94246c520e7a067fab930eba846f64f3bee49d4",
+    "lastHarvestedAt": "2026-11-29T23:00:42.236Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev"
   },
   "hf-francisring-prism": {
@@ -2663,10 +2663,10 @@
     "repository": "ajeetdsouza/zoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/ajeetdsouza/zoxide",
-    "sourceVersion": "473ac4f3",
+    "sourceVersion": "f8822242",
     "license": "MIT",
-    "contentHash": "e3d42044fd9ee277df5e391e43c8c6ddd4af58cbe2c3d6576cbb4c5a25763858",
-    "lastHarvestedAt": "2026-11-26T15:02:13.520Z",
+    "contentHash": "05cd0726645279324bc8a41343389a8384dbceeb7e57e8ce2d0bf19e0e10ea08",
+    "lastHarvestedAt": "2026-11-29T23:00:43.945Z",
     "learningId": "learn-github-ajeetdsouza-zoxide"
   },
   "react-native-elements-react-native-elements": {
@@ -7653,10 +7653,10 @@
     "repository": "msasikanth/twine",
     "platform": "github",
     "sourceUrl": "https://github.com/msasikanth/twine",
-    "sourceVersion": "0ad4751d",
+    "sourceVersion": "58f61d0f",
     "license": "GPL-3.0",
-    "contentHash": "d3c810030d3c7dffffe4e85034b1d29e39f506c590188255e92375261142c7e0",
-    "lastHarvestedAt": "2026-11-27T11:24:50.794Z",
+    "contentHash": "320a56cf79bdd76da2a7be6ca80b7f99f477ac4cc23e021a0118c871c9f89869",
+    "lastHarvestedAt": "2026-11-29T23:00:48.610Z",
     "learningId": "learn-github-msasikanth-twine"
   },
   "facebook-folly": {

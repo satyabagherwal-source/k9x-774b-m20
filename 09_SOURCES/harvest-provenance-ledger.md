@@ -14473,3 +14473,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-29T22:50:38.100Z |
 | `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-29T22:50:40.663Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `dd775e05` | Multi-dimensional audit evidence | 2026-11-29T22:50:50.621Z |
+| `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-11-29T23:00:42.236Z |
+| `learn-github-ajeetdsouza-zoxide` | `https://github.com/ajeetdsouza/zoxide` | `f8822242` | Multi-dimensional audit evidence | 2026-11-29T23:00:43.945Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `58f61d0f` | Multi-dimensional audit evidence | 2026-11-29T23:00:48.610Z |
+| `learn-dom-d-e4fa6356` | `project://ajeetdsouza-zoxide` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md` | 2026-11-29T23:01:30.025Z |
+| `learn-dom-d-31aeec28` | `project://msasikanth-twine` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/msasikanth-twine-learnings.md` | 2026-11-29T23:02:14.461Z |

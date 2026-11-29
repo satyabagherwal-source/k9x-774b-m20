@@ -14440,3 +14440,8 @@
 | `CYCLE-20261129-N8NJ` | `2026-11-29T22:50:38.095Z` | `AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md` | Yes (`ee8222cd...`) |
 | `CYCLE-20261129-NAMQ` | `2026-11-29T22:50:40.658Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`7a7b708c...`) |
 | `CYCLE-20261129-NIBC` | `2026-11-29T22:50:50.616Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11292` | Yes (`34a78dc4...`) |
+| `CYCLE-20261129-06T3` | `2026-11-29T23:00:42.231Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`3beee9cb...`) |
+| `CYCLE-20261129-084I` | `2026-11-29T23:00:43.938Z` | `ajeetdsouza/zoxide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md` | Yes (`05cd0726...`) |
+| `CYCLE-20261129-0BQ5` | `2026-11-29T23:00:48.605Z` | `msasikanth/twine` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/msasikanth-twine-learnings.md` | Yes (`320a56cf...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T23:01:30.025Z` | `ajeetdsouza-zoxide` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E4FA6356` [Domain D] | Yes (`b2372023...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T23:02:14.461Z` | `msasikanth-twine` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-31AEEC28` [Domain D] | Yes (`c5bd9714...`) |

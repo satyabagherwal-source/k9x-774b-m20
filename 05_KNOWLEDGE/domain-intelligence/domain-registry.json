@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T22:50:55.898Z",
-  "total_records": 2980,
+  "last_updated": "2026-11-29T23:02:15.330Z",
+  "total_records": 2982,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1079,
+      "total": 1081,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1159,7 +1159,9 @@
         "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-learnings-core-inv",
         "domain_intelligence-research-knowledge-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored-ggu",
-        "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-"
+        "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-",
+        "DOM-D-E4FA6356",
+        "DOM-D-31AEEC28"
       ]
     },
     "E": {
@@ -29966,8 +29968,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-research-knowledge-intelligence-black-forest-lab.md",
       "repository": "black-forest-labs/FLUX.1-dev",
-      "content_hash": "e2507c74e0e8ff086aa86d4f8a0a093484f90a0d6058b0c4fcb4abc95468bd79",
-      "created_at": "2026-11-26T10:30:51.540Z"
+      "content_hash": "b7f67de287f4e965924c8e684490865de62673c356d8303b2e78072e4ca79a96",
+      "created_at": "2026-11-29T23:00:42.577Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -29975,8 +29977,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-learnings-research-knowledge-intelligence-hf-bla.md",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
-      "content_hash": "ee0bd4662a717c6b1b76b9a34ba24c3ed9c72326a6b44e1d0a9cb152a53314a2",
-      "created_at": "2026-11-26T10:31:04.477Z"
+      "content_hash": "2b7aa5541e3b6e64a0b77985dc35c4dd39e43943c155ae4167ad2f80cb109329",
+      "created_at": "2026-11-29T23:01:31.406Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants",
@@ -32103,8 +32105,8 @@
       "title": "Technical Construction Intelligence: ajeetdsouza/zoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ajeetdsouza-zoxide-technical-construction-intelligence-ajeetdsouza-zoxide-core-i.md",
       "repository": "ajeetdsouza/zoxide",
-      "content_hash": "e4b4c5757f6a89b70795f71a698b2d772bf4afe5a6526f5ed9f0e8cc7acbf307",
-      "created_at": "2026-11-26T15:02:14.044Z"
+      "content_hash": "409ea17b79eadcf3679f5f553586c9558670fd99aa6474637d0827c2cce3901e",
+      "created_at": "2026-11-29T23:00:44.300Z"
     },
     "domain_intelligence-technical-construction-intelligence-ajeetdsouza-zoxide-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ajeetdsouza-zoxide-learnings-core-invariants",
@@ -32112,8 +32114,8 @@
       "title": "Technical Construction Intelligence: ajeetdsouza-zoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ajeetdsouza-zoxide-learnings-technical-construction-intelligence-ajeetdsouza-zox.md",
       "repository": "ajeetdsouza-zoxide-learnings",
-      "content_hash": "96eaf328a45a37446e7447def61adca37827c021b1b3aa98102daa3211beeb5c",
-      "created_at": "2026-11-26T15:02:29.956Z"
+      "content_hash": "d85a102df109d8bd8a6ea22f58f36225de11a456ff393d26e3d16e31e191524f",
+      "created_at": "2026-11-29T23:01:30.677Z"
     },
     "DOM-H-50457654": {
       "record_id": "DOM-H-50457654",
@@ -44335,8 +44337,8 @@
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "repository": "msasikanth/twine",
-      "content_hash": "158ae148fff8117a5484ff8d4888d366f5b630fe47a28822ec4ba4223a6b0eaa",
-      "created_at": "2026-11-27T11:24:51.446Z"
+      "content_hash": "5ce88fb7962baf83e282ea48b2bd10fe3cdec8180e280b5a34d02be67b37a3e4",
+      "created_at": "2026-11-29T23:00:48.954Z"
     },
     "DOM-D-95A94518": {
       "record_id": "DOM-D-95A94518",
@@ -44395,8 +44397,8 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-learnings-search-distribution-intelligence-msasikanth-twine-lea.md",
       "repository": "msasikanth-twine-learnings",
-      "content_hash": "0c6f2ac347abaa70a5dd5e94a814cd43fb67c55a9285b1b587c008da2ee12079",
-      "created_at": "2026-11-27T11:25:11.651Z"
+      "content_hash": "83b1143303bafe9ef77df0a59770711bf46c866dd5501aa005691862df925fac",
+      "created_at": "2026-11-29T23:02:15.330Z"
     },
     "DOM-D-615F4579": {
       "record_id": "DOM-D-615F4579",
@@ -50828,6 +50830,90 @@
       "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
       "content_hash": "2451d68fcada0f8cda7066e16fb30f2c8845b984634047b3556fc777ea96e587",
       "created_at": "2026-11-29T22:50:54.595Z"
+    },
+    "DOM-D-E4FA6356": {
+      "record_id": "DOM-D-E4FA6356",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ajeetdsouza/zoxide",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md`  \n> **Source**: github ([https://github.com/ajeetdsouza/zoxide](https://github.com/ajeetdsouza/zoxide))  \n> **Source Version**: `f8822242`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synth",
+      "content_hash": "b237202345add59bb48638a0f4708ace1ca1ab95a4e82c6b30198e5f61165584",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md`  \n> **Source**: github ([https://github.com/ajeetds -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md`  \n> **Source**: github ([https://github.com/ajeetds",
+      "provenance": {
+        "source_uri": "project://ajeetdsouza-zoxide/ajeetdsouza-zoxide-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T23:00:53.543Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (ajeetdsouza-zoxide)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of ajeetdsouza-zoxide"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T23:01:29.982Z"
+    },
+    "DOM-D-31AEEC28": {
+      "record_id": "DOM-D-31AEEC28",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): msasikanth/twine",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  \n> **Source**: github ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  \n> **Source Version**: `58f61d0f`  \n> **License**: GPL-3.0  \n> **Synthesized By**: zero-clone-structural-synthes",
+      "content_hash": "c5bd9714fa7bc689c94b33dd8211c2831542a6fc6a824fcd46bf17fa62881515",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  \n> **Source**: github ([https://github.com/msasikant -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  \n> **Source**: github ([https://github.com/msasikant",
+      "provenance": {
+        "source_uri": "project://msasikanth-twine/msasikanth-twine-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T23:01:31.728Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (msasikanth-twine)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of msasikanth-twine"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T23:02:14.405Z"
     }
   }
 }
