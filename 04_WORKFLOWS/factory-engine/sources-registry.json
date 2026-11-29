@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T06:41:35.165Z",
-    "lastVerified": "2026-11-29T06:41:35.165Z",
+    "lastChecked": "2026-11-29T07:18:02.740Z",
+    "lastVerified": "2026-11-29T07:18:02.740Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T07:09:11.174Z",
-    "lastVerified": "2026-11-29T07:09:11.174Z",
+    "lastChecked": "2026-11-29T07:18:02.750Z",
+    "lastVerified": "2026-11-29T07:18:02.750Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1387,9 +1387,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-11-29T03:05:44.789Z",
+    "lastChecked": "2026-11-29T07:17:57.754Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-11-29T03:05:44.789Z"
+    "lastVerified": "2026-11-29T07:17:57.754Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1815,8 +1815,8 @@
     "officialUrl": "https://github.com/alibaba/zvec",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-11-28T07:49:37.684Z",
-    "lastVerified": "2026-11-28T07:49:37.684Z",
+    "lastChecked": "2026-11-29T07:18:00.484Z",
+    "lastVerified": "2026-11-29T07:18:00.484Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alibaba-zvec",
@@ -4799,9 +4799,9 @@
   "fangwei716-30-days-of-react-native": {
     "name": "30-days-of-react-native",
     "officialUrl": "https://github.com/fangwei716/30-days-of-react-native",
-    "lastChecked": "2026-11-27T00:50:09.508Z",
+    "lastChecked": "2026-11-29T07:17:52.837Z",
     "revisionIdentifier": "66af6134",
-    "lastVerified": "2026-11-27T00:50:09.508Z"
+    "lastVerified": "2026-11-29T07:17:52.837Z"
   },
   "gocrane-crane": {
     "name": "crane",
@@ -6793,8 +6793,8 @@
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T10:36:10.201Z",
-    "lastVerified": "2026-11-28T10:36:10.201Z",
+    "lastChecked": "2026-11-29T07:17:55.371Z",
+    "lastVerified": "2026-11-29T07:17:55.371Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
@@ -7100,12 +7100,12 @@
     "revisionIdentifier": "a452de5f"
   },
   "graphprotocol-graph-node": {
-    "name": "graphprotocol/graph-node",
+    "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T03:44:48.326Z",
-    "lastVerified": "2026-11-28T03:44:48.326Z",
+    "lastChecked": "2026-11-29T07:17:47.811Z",
+    "lastVerified": "2026-11-29T07:17:47.811Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-graphprotocol-graph-node",
@@ -7114,7 +7114,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "58d6e98a"
   },
   "hf-bingsu-adetailer": {
     "name": "Bingsu/adetailer",
@@ -14351,12 +14352,12 @@
     "officialUrl": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T00:09:17.376Z",
-    "lastVerified": "2026-11-26T00:09:17.376Z",
+    "lastChecked": "2026-11-29T07:17:50.623Z",
+    "lastVerified": "2026-11-29T07:17:50.623Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
-    "contentHash": "3624385b887f0cccef8d5ee7bc2d0e19931b0b00198eba937c544d0bebcf2aff",
+    "contentHash": "8f90b351ebd8600044bca6bb3c84095430078c6efb8010e96778993087709b19",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

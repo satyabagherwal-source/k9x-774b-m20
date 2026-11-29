@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T07:09:14.369Z",
+  "last_updated": "2026-11-29T07:18:05.772Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a56c47a1e4d7050b9c2efc2b79c02e32fd1abddc8d98da52113e4b5cc19e13be",
+      "content_hash": "bb74c916046adce91b59cc805ea025396dada344ef931e536d5c385966d9de9c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:59:24.335Z"
+      "persisted_at": "2026-11-29T07:18:05.586Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "60376db8668d7e30607c7c1124592bfe24ccd35346ee63f55dd24f047e8faf59",
+      "content_hash": "feca0ec6cc3b5ebb42d333ad40a7f2c421f465b5cd0cb6bcefab582d1647ea2e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:59:24.530Z"
+      "persisted_at": "2026-11-29T07:18:05.772Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "20432100f1bff29af4dfe080d8d5f33a400294138595b629473c2d96d7af624a",
+      "content_hash": "08aa1d71bd0598d9e66c70b5d25a88316b7ee0a07f252ae9756dbf3a61eebec5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:59:23.089Z"
+      "persisted_at": "2026-11-29T07:18:04.353Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -217862,7 +217862,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
       "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "3624385b887f0cccef8d5ee7bc2d0e19931b0b00198eba937c544d0bebcf2aff",
+      "content_hash": "8f90b351ebd8600044bca6bb3c84095430078c6efb8010e96778993087709b19",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
       "promoted_rules": [],
@@ -217871,7 +217871,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T00:09:17.972Z",
+      "verified_at": "2026-11-29T07:17:51.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217888,9 +217888,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
       "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "1fece616450a29d45df3c5332d91d61a6c0aa4d8df3698c8050d7833eb1104b0",
+      "content_hash": "d382b3de28c6f626e35a996bbbf8d9a8774b5d844e60877e9dd4df665db64482",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T00:09:18.637Z"
+      "persisted_at": "2026-11-29T07:17:51.623Z"
     },
     "learn-github-streetwriters-notesnook": {
       "learning_id": "learn-github-streetwriters-notesnook",
@@ -218077,9 +218077,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf026a7d49cd82476bec4da4e05039d733b2f618b939ffd8c3bfcffc0ce530aa",
+      "content_hash": "140bb35f4da4bd03025f35fe860612ca15b0bee1dd04e8c7226e2558d1701d19",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T00:09:37.531Z"
+      "persisted_at": "2026-11-29T07:18:03.179Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants",
@@ -279005,9 +279005,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a5add9db9e2d09750c8a612e60ba839009c69efb0a5eb9d74cd68441bfe684c9",
+      "content_hash": "cf64bcb2d4a8980c203c8ee050e8901c30a2e604fd9f01fc4d066e4ddaefca29",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T06:59:22.871Z"
+      "persisted_at": "2026-11-29T07:18:04.149Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -302427,9 +302427,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f268fe48d9e3b6a6333feb58dfecbc2e25c3309741e286ee10a5853fb442160",
+      "content_hash": "3bd7dc82fb58949e4ec335cbe4cbbd1a3bd530af9c83ebac8fa7de4db3b8843e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:59:24.117Z"
+      "persisted_at": "2026-11-29T07:18:05.378Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -364300,13 +364300,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NXWS-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BZ2N-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "db44a1a1e50ba0ac900b99366768fee30acf8fe9625d1ec0bc3ba2afc8513438",
+      "content_hash": "77d99631840fe196fc2f4030eef97018dc6c6b291baa4063c59ac35f9eef10a3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T06:59:23.884Z"
+      "persisted_at": "2026-11-29T07:18:05.135Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -376460,13 +376460,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NWY9-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BY56-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "30184687deee2325dfc7117b993a9152b865cab14dab1e7abebaca0780e1c31f",
+      "content_hash": "3e789dc718c8fb34d7c245680221216e522df334e3f00831347ae411048744f0",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T06:59:22.642Z"
+      "persisted_at": "2026-11-29T07:18:03.931Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",

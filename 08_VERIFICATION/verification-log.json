@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-OQLN",
-    "timestamp": "2026-11-27T09:44:38.315Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-Base",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-    "contentHash": "2cba1916f12396231bd98aa0b22527dba59ae53f05aa215b45d056b7ee9f2668",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-OS7W",
     "timestamp": "2026-11-27T09:44:40.412Z",
     "repository": "oxc-project/oxc",
@@ -7492,6 +7477,21 @@
     "contentHash": "2203ae7d0ad195fa48a05a8a8f345888e2be69b4e47abc724b60e9889287ae33",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-BOG8",
+    "timestamp": "2026-11-29T07:17:51.368Z",
+    "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+    "contentHash": "8f90b351ebd8600044bca6bb3c84095430078c6efb8010e96778993087709b19",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

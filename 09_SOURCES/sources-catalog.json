@@ -11945,8 +11945,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
     "sourceVersion": "hf-nvidia-nvidia-nemotronlabs-re-use",
     "license": "Open-Source",
-    "contentHash": "3624385b887f0cccef8d5ee7bc2d0e19931b0b00198eba937c544d0bebcf2aff",
-    "lastHarvestedAt": "2026-11-26T00:09:18.294Z",
+    "contentHash": "8f90b351ebd8600044bca6bb3c84095430078c6efb8010e96778993087709b19",
+    "lastHarvestedAt": "2026-11-29T07:17:51.373Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use"
   },
   "hf-ricursiveai-ripple-65b-preview": {

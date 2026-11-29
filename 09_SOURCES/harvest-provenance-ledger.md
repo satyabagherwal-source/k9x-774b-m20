@@ -14318,3 +14318,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-11-29T06:59:09.995Z |
 | `learn-huggingface-prunaai-p-h3-image-comfy` | `https://huggingface.co/PrunaAI/P-H3-Image-Comfy` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-11-29T07:08:55.429Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ac26b5b4` | Multi-dimensional audit evidence | 2026-11-29T07:09:07.422Z |
+| `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-11-29T07:17:51.373Z |

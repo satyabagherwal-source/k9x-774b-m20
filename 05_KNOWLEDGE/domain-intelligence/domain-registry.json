@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T07:09:14.078Z",
+  "last_updated": "2026-11-29T07:18:05.378Z",
   "total_records": 2947,
   "domains": {
     "A": {
@@ -11840,8 +11840,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotronlabs-re-use-research-knowledge-intelligence-nvidia-nvid.md",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
-      "content_hash": "1fece616450a29d45df3c5332d91d61a6c0aa4d8df3698c8050d7833eb1104b0",
-      "created_at": "2026-11-26T00:09:18.637Z"
+      "content_hash": "d382b3de28c6f626e35a996bbbf8d9a8774b5d844e60877e9dd4df665db64482",
+      "created_at": "2026-11-29T07:17:51.623Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-core-invariants",
@@ -11900,8 +11900,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
-      "content_hash": "bf026a7d49cd82476bec4da4e05039d733b2f618b939ffd8c3bfcffc0ce530aa",
-      "created_at": "2026-11-26T00:09:37.531Z"
+      "content_hash": "140bb35f4da4bd03025f35fe860612ca15b0bee1dd04e8c7226e2558d1701d19",
+      "created_at": "2026-11-29T07:18:03.179Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants",
@@ -27934,8 +27934,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a5add9db9e2d09750c8a612e60ba839009c69efb0a5eb9d74cd68441bfe684c9",
-      "created_at": "2026-11-29T06:59:22.871Z"
+      "content_hash": "cf64bcb2d4a8980c203c8ee050e8901c30a2e604fd9f01fc4d066e4ddaefca29",
+      "created_at": "2026-11-29T07:18:04.149Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -34077,8 +34077,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "5f268fe48d9e3b6a6333feb58dfecbc2e25c3309741e286ee10a5853fb442160",
-      "created_at": "2026-11-29T06:59:24.117Z"
+      "content_hash": "3bd7dc82fb58949e4ec335cbe4cbbd1a3bd530af9c83ebac8fa7de4db3b8843e",
+      "created_at": "2026-11-29T07:18:05.378Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
