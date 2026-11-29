@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T21:31:39.093Z",
+  "last_updated": "2026-11-29T21:39:59.078Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -37,14 +37,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-convaiinnovations-laya",
-      "content_hash": "a3f07cad995ee99b11e924b404679709de92a7363ce024771de8f7e1b8e8634f",
-      "verified_at": "2026-11-26T08:57:21.247Z",
+      "content_hash": "a265dc31af6f3ccb0a95822ff30f593cb9fb79e278dde26e4458c3810caed2e9",
+      "verified_at": "2026-11-29T21:39:43.268Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T08:57:21.247Z"
+      "last_updated": "2026-11-29T21:39:43.268Z"
     },
     "Edge0/Audio8-ASR-Infinite": {
       "repository": "Edge0/Audio8-ASR-Infinite",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "0ddcc6de3a1c081964f280fe5f19ac3300a2bd92fe1c21bcc82f0d6760d717d9",
-      "verified_at": "2026-11-28T21:50:04.518Z",
+      "content_hash": "40023d78c56eac8261c69480a8ee399673ffe3a80a4e4dd5fbaaf79c11d82197",
+      "verified_at": "2026-11-29T21:39:59.078Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:50:04.518Z"
+      "last_updated": "2026-11-29T21:39:59.078Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",

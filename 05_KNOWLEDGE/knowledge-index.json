@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T21:31:47.783Z",
+  "last_updated": "2026-11-29T21:40:05.028Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27640,
+  "total_items": 27642,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219927,9 +219927,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "54d73b3650b570963b6fd64f7c2eb564755346b20cf7509eff538b711da5a146",
+      "content_hash": "2bf25425c8ff86a6e43f0bb3adc333cf0ea0523038865f6e419e1a03d994346d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T20:37:51.350Z"
+      "persisted_at": "2026-11-29T21:40:04.824Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -219939,9 +219939,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e520ba284cd43cf55ffe0b744045c2c0fbdc8fe2e15ad40d5bd699f223c8e30d",
+      "content_hash": "8475ab607ce3266724ac25eb517cade2df5f390e0decb796dc36b3e8a2344e6c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:37:51.576Z"
+      "persisted_at": "2026-11-29T21:40:05.028Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -257280,8 +257280,8 @@
       "slug": "etcd-io-etcd",
       "platform": "github",
       "source_url": "https://github.com/etcd-io/etcd",
-      "source_version": "84a45138",
-      "content_hash": "0ddcc6de3a1c081964f280fe5f19ac3300a2bd92fe1c21bcc82f0d6760d717d9",
+      "source_version": "c3628c65",
+      "content_hash": "40023d78c56eac8261c69480a8ee399673ffe3a80a4e4dd5fbaaf79c11d82197",
       "dossier_path": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "promoted_rules": [
@@ -257324,6 +257324,11 @@
           "number": 11154,
           "title": "tests/integration: poll instead of sleeping in TestV3WatchCancellation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11281,
+          "title": "Empirical Invariant Guard in ordering_kv_test.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257331,7 +257336,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:50:04.166Z",
+      "verified_at": "2026-11-29T21:39:58.799Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257359,10 +257364,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "repository": "etcd-io/etcd",
-      "source_version": "84a45138",
-      "content_hash": "f9114b22792e18f9007a77d89cbdd1282274f9284106beed09db8bac5872e10b",
+      "source_version": "c3628c65",
+      "content_hash": "c88b37755caa2bb7c581347aec1a138a413173e297a4796a332bb1e50fd657e4",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T21:50:05.144Z"
+      "persisted_at": "2026-11-29T21:39:59.553Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd",
@@ -257371,10 +257376,10 @@
       "relative_path": "08_VERIFICATION/etcd-io-etcd-verification-protocol-empirical-defect-shield-for-etcd-io-etcd.md",
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io/etcd",
       "repository": "etcd-io/etcd",
-      "source_version": "84a45138",
-      "content_hash": "7a120cc7a4eb710c1d0f732c1a6b72a1205c7734ecbab7004b60d043adde10f4",
+      "source_version": "c3628c65",
+      "content_hash": "cbba9f7811b9e4243317f7d7951112add86f50edad99b76158f787867550d2a3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:50:05.426Z"
+      "persisted_at": "2026-11-29T21:39:59.732Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria",
@@ -257408,9 +257413,9 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3045f6e20ae0199cd05b9d8bde19036763beab6a2db288a3aa2c27ede29d86a",
+      "content_hash": "68fdcf166c2654e3e2b795cf97b7213cdfe7d099852ca370c6569cbe804f150f",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T21:50:12.185Z"
+      "persisted_at": "2026-11-29T21:40:03.950Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings",
@@ -257420,9 +257425,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io-etcd-learnings",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb9626f0ff28a885c74ee4bad54b8d76886c113c313c25129f51c9430e0932d6",
+      "content_hash": "367c7a5357962861b13ca1c48284cc179f5be021dceaa03f2854c9cae685586e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:50:12.460Z"
+      "persisted_at": "2026-11-29T21:40:04.128Z"
     },
     "learn-github-metrolistgroup-metrolist": {
       "learning_id": "learn-github-metrolistgroup-metrolist",
@@ -286351,7 +286356,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "a3f07cad995ee99b11e924b404679709de92a7363ce024771de8f7e1b8e8634f",
+      "content_hash": "a265dc31af6f3ccb0a95822ff30f593cb9fb79e278dde26e4458c3810caed2e9",
       "dossier_path": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "promoted_rules": [
@@ -286376,7 +286381,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T08:57:20.929Z",
+      "verified_at": "2026-11-29T21:39:43.030Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286393,9 +286398,9 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "repository": "convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "b0f9962030f3d2339e5783076f1a9c3509973d489b0f8f3743864d462c1647ed",
+      "content_hash": "20d488a062f7867fa5d63a5546327b0a20b0afc0a459122aad39c77c0ed0cca9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T08:57:21.486Z"
+      "persisted_at": "2026-11-29T21:39:43.485Z"
     },
     "rule-9054": {
       "learning_id": "rule-9054",
@@ -286519,9 +286524,9 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "repository": "hf-convaiinnovations-laya-learnings",
       "source_version": "HEAD",
-      "content_hash": "07e94f40ef0b85240521e56b129e146da600a91d0468b14d337ea6fa2cfd5a6e",
+      "content_hash": "eb31e64076f84ecc69d737c27803c5e8b0efe4816a48cff46fce01adbcc913fe",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T08:57:40.773Z"
+      "persisted_at": "2026-11-29T21:40:02.870Z"
     },
     "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case": {
       "item_id": "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case",
@@ -352114,13 +352119,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WHAZ-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4I3J-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6552000580b9b29783ec84354db05a0bc1f7a2f7e4d1e5940ec0d6a0a8de780",
+      "content_hash": "282c8cd1557c60611f719d545ac31b7fdf5cb631c83242b4e84c616c77cc871e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T20:37:51.132Z"
+      "persisted_at": "2026-11-29T21:40:04.640Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -380475,6 +380480,32 @@
       "content_hash": "163f9679e9b0aaef150cf52fe4ad696b12cbdfa7e8ec838b2700702c1d806e1e",
       "domain_letter": "K",
       "persisted_at": "2026-11-29T21:31:44.629Z"
+    },
+    "rule-11281": {
+      "learning_id": "rule-11281",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11281,
+      "title": "Empirical Invariant Guard in ordering_kv_test.go",
+      "source_url": "https://github.com/etcd-io/etcd",
+      "source_version": "c3628c65",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T21:39:58.799Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-ordering_kv_test-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-ordering_kv_test-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4HEV-empirical-invariant-guard-in-ordering_kv_test-go.md",
+      "title": "Empirical Invariant Guard in ordering_kv_test.go",
+      "repository": "etcd-io-etcd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ad0b4803758c5d4ec055b6982fcd3e77026175f6c80e8c9e4e9a6f605cc6d84",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-29T21:40:03.752Z"
     }
   },
   "ai-builder-brain": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-W4TV",
-    "timestamp": "2026-11-27T21:30:13.747Z",
-    "repository": "slatedb/slatedb",
-    "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "0d4a3a2c5c0cfccacaa5156810cbb839305f34cdc0eccc03f33086f12af92043",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-79P4",
-    "timestamp": "2026-11-27T21:38:53.272Z",
-    "repository": "Cloudflare/clairic",
-    "learningId": "learn-huggingface-cloudflare-clairic",
-    "contentHash": "a747855b5063fce1007623401110baf33ff208022f878323884edc4a77d4c315",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-7LXH",
     "timestamp": "2026-11-27T21:39:09.125Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7460,36 @@
     "repository": "sqlpage/SQLPage",
     "learningId": "learn-github-sqlpage-sqlpage",
     "contentHash": "92214b32eb0d90634096b9ba676a25530cf07daab043bdf32e82d0eacfe2d091",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-41LL",
+    "timestamp": "2026-11-29T21:39:43.257Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "a265dc31af6f3ccb0a95822ff30f593cb9fb79e278dde26e4458c3810caed2e9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-4DSS",
+    "timestamp": "2026-11-29T21:39:59.068Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "40023d78c56eac8261c69480a8ee399673ffe3a80a4e4dd5fbaaf79c11d82197",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

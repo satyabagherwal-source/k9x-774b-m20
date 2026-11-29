@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T21:50:11.731Z",
+  "timestamp": "2026-11-29T21:40:03.650Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-etcd-io-etcd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [etcd-io-etcd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T21:50:11.731Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T21:40:03.650Z`  
 > **Learning ID**: `LEARN-EVO-etcd-io-etcd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source**: github ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
-> **Source Version**: `84a45138`  
+> **Source Version**: `c3628c65`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T21:50:02.948Z  
+> **Timestamp**: 2026-11-29T21:39:57.971Z  
 > **Learning ID**: `learn-github-etcd-io-etcd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T21:50:02.941Z  
+> **Harvest Timestamp**: 2026-11-29T21:39:57.967Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Distributed reliable key-value store for the most critical data of a distributed system
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 52669 stars
+- **Stars / Engagement**: 52675 stars
 
 ---
 
@@ -716,60 +716,82 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84a45138` (2026-07-09)
-**Commit Message**: tests/integration: poll instead of sleeping in TestV3WatchCancellation
+### Incident Patch 1: `c3628c65` (2026-11-29)
+**Commit Message**: Merge pull request #22593 from Aadeen/fix-ordering-kv-flaky-tests
 
-TestV3WatchCancellation opened and cancelled 1000 watchers, then slept a
-fixed 3s before reading etcd_debugging_mvcc_watcher_total and asserting it
-had settled back to the single persistent watch. Watcher cleanup is
-asynchronous, so the fixed sleep is both slower than necessary and flaky:
-on a loaded runner the cleanup can take longer than 3s and the test fails
-spuriously.
+tests/integration/clientv3: replace flaky time.Sleep with require.Eve…
 
-Poll the metric with require.Eventuallyf until it settles (or a generous
-10s ceiling) instead. The test asserts the same final state, runs in ~2.1s
-instead of ~3.8s locally, and no longer races the fixed 3s window.
-
-Signed-off-by: Nikolaus Schuetz <[REDACTED_EMAIL]>
-
-**File**: `tests/integration/clientv3/watch/v3_watch_test.go` (modified, +12/-12)
+**File**: `tests/integration/clientv3/ordering_kv_test.go` (modified, +26/-8)
 ```diff
-@@ -1365,23 +1365,23 @@ func TestV3WatchCancellation(t *testing.T) {
- 		wcancel()
- 	}
+@@ -15,6 +15,7 @@
+ package clientv3test
  
--	// Wait a little for cancellations to take hold
--	time.Sleep(3 * time.Second)
--
--	minWatches, err := clus.Members[0].Metric("etcd_debugging_mvcc_watcher_total")
+ import (
++	"context"
+ 	"errors"
+ 	"testing"
+ 	"time"
+@@ -54,9 +55,12 @@ func TestDetectKvOrderViolation(t *testing.T) {
+ 
+ 	// stop third member in order to force the member to have an outdated revision
+ 	clus.Members[2].Stop(t)
+-	time.Sleep(1 * time.Second) // give enough time for operation
+-	_, err = cli.Put(ctx, "foo", "buzz")
 -	require.NoError(t, err)
--
--	var expected string
-+	expected := "1"
- 	if integration.ThroughProxy {
- 		// grpc proxy has additional 2 watches open
- 		expected = "3"
--	} else {
--		expected = "1"
- 	}
- 
--	if minWatches != expected {
--		t.Fatalf("expected %s watch, got %s", expected, minWatches)
--	}
-+	// Cancelled watchers are cleaned up asynchronously, so poll the metric until
-+	// it settles rather than waiting a fixed amount of time. A fixed wait is both
-+	// slower than necessary and flaky: on a loaded runner the cleanup can take
-+	// longer than the wait and spuriously fail the test.
-+	var minWatches string
-+	var lastErr error
 +	require.Eventuallyf(t, func() bool {
-+		minWatches, lastErr = clus.Members[0].Metric("etcd_debugging_mvcc_watcher_total")
-+		return lastErr == nil && minWatches == expected
-+	}, 10*time.Second, 10*time.Millisecond,
-+		"expected %s watch, got %s (last err: %v)", expected, minWatches, lastErr)
- }
++		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
++		defer cancel()
++		_, err = cli.Put(timeoutCtx, "foo", "buzz")
++		return err == nil
++	}, 5*time.Second, 50*time.Millisecond, "failed to execute Put after member stop")
  
- // TestV3WatchCloseCancelRace ensures that watch close doesn't decrement the watcher total too far.
+ 	// perform get request against the first member, in order to
+ 	// set up kvOrdering to expect "foo" revisions greater than that of
+@@ -76,7 +80,12 @@ func TestDetectKvOrderViolation(t *testing.T) {
+ 	require.NoError(t, clus.Members[2].Restart(t))
+ 	// force OrderingKv to query the third member
+ 	cli.SetEndpoints(clus.Members[2].GRPCURL)
+-	time.Sleep(2 * time.Second) // FIXME: Figure out how pause SetEndpoints sufficiently that this is not needed
++	require.Eventuallyf(t, func() bool {
++		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
++		defer cancel()
++		_, err = cli.Get(timeoutCtx, "foo", clientv3.WithSerializable())
++		return err == nil
++	}, 5*time.Second, 50*time.Millisecond, "failed to establish gRPC connection to restarted member")
+ 
+ 	t.Logf("Quering m2 after restart")
+ 	v, err = orderingKv.Get(ctx, "foo", clientv3.WithSerializable())
+@@ -113,9 +122,12 @@ func TestDetectTxnOrderViolation(t *testing.T) {
+ 
+ 	// stop third member in order to force the member to have an outdated revision
+ 	clus.Members[2].Stop(t)
+-	time.Sleep(1 * time.Second) // give enough time for operation
+-	_, err = clus.Client(1).Put(ctx, "foo", "buzz")
+-	require.NoError(t, err)
++	require.Eventuallyf(t, func() bool {
++		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
++		defer cancel()
++		_, err = clus.Client(1).Put(timeoutCtx, "foo", "buzz")
++		return err == nil
++	}, 5*time.Second, 50*time.Millisecond, "failed to execute Put after member stop")
+ 
+ 	// perform get request against the first member, in order to
+ 	// set up kvOrdering to expect "foo" revisions greater than that of
+@@ -138,7 +150,13 @@ func TestDetectTxnOrderViolation(t *testing.T) {
+ 	require.NoError(t, clus.Members[2].Restart(t))
+ 	// force OrderingKv to query the third member
+ 	cli.SetEndpoints(clus.Members[2].GRPCURL)
+-	time.Sleep(2 * time.Second) // FIXME: Figure out how pause SetEndpoints sufficiently that this is not needed
++	require.Eventuallyf(t, func() bool {
++		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
++		defer cancel()
++		_, err = cli.Get(timeoutCtx, "foo", clientv3.WithSerializable())
++		return err == nil
++	}, 5*time.Second, 50*time.Millisecond, "failed to establish gRPC connection to restarted member")
++
+ 	_, err = orderingKv.Get(ctx, "foo", clientv3.WithSerializable())
+ 	if !errors.Is(err, errOrderViolation) {
+ 		t.Fatalf("expected %v, got %v", errOrderViolation, err)
 ```
 
 #### Recent Merged Pull Requests:
@@ -798,53 +820,63 @@ Signed-off-by: Nikolaus Schuetz <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tests/integration: poll instead of sleeping in TestV3WatchCancellation
+## X. Empirical Invariant Guard in ordering_kv_test.go
 
 **RULE**:
-When implementing operations in `tests/integration/clientv3/watch/v3_watch_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/integration/clientv3/ordering_kv_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84a45138`: tests/integration: poll instead of sleeping in TestV3WatchCancellation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3628c65`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/clientv3/watch/v3_watch_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/clientv3/ordering_kv_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	expected := "1"
-	// Cancelled watchers are cleaned up asynchronously, so poll the metric until
-	// it settles rather than waiting a fixed amount of time. A fixed wait is both
-	// slower than necessary and flaky: on a loaded runner the cleanup can take
-	// longer than the wait and spuriously fail the test.
-	var minWatches string
-	var lastErr error
+	"context"
 	require.Eventuallyf(t, func() bool {
-		minWatches, lastErr = clus.Members[0].Metric("etcd_debugging_mvcc_watcher_total")
-		return lastErr == nil && minWatches == expected
-	}, 10*time.Second, 10*time.Millisecond,
-		"expected %s watch, got %s (last err: %v)", expected, minWatches, lastErr)
+		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
+		defer cancel()
+		_, err = cli.Put(timeoutCtx, "foo", "buzz")
+		return err == nil
+	}, 5*time.Second, 50*time.Millisecond, "failed to execute Put after member stop")
+	require.Eventuallyf(t, func() bool {
+		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
+		defer cancel()
+		_, err = cli.Get(timeoutCtx, "foo", clientv3.WithSerializable())
+		return err == nil
+	}, 5*time.Second, 50*time.Millisecond, "failed to establish gRPC connection to restarted member")
+	require.Eventuallyf(t, func() bool {
+		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
+		defer cancel()
+		_, err = clus.Client(1).Put(timeoutCtx, "foo", "buzz")
+		return err == nil
+	}, 5*time.Second, 50*time.Millisecond, "failed to execute Put after member stop")
+	require.Eventuallyf(t, func() bool {
+		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
+		defer cancel()
+		_, err = cli.Get(timeoutCtx, "foo", clientv3.WithSerializable())
+		return err == nil
+	}, 5*time.Second, 50*time.Millisecond, "failed to establish gRPC connection to restarted member")
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// Wait a little for cancellations to take hold
-	time.Sleep(3 * time.Second)
-
-	minWatches, err := clus.Members[0].Metric("etcd_debugging_mvcc_watcher_total")
+	time.Sleep(1 * time.Second) // give enough time for operation
+	_, err = cli.Put(ctx, "foo", "buzz")
 	require.NoError(t, err)
-
-	var expected string
-	} else {
-		expected = "1"
-	if minWatches != expected {
-		t.Fatalf("expected %s watch, got %s", expected, minWatches)
-	}
+	time.Sleep(2 * time.Second) // FIXME: Figure out how pause SetEndpoints sufficiently that this is not needed
+	time.Sleep(1 * time.Second) // give enough time for operation
+	_, err = clus.Client(1).Put(ctx, "foo", "buzz")
+	require.NoError(t, err)
+	time.Sleep(2 * time.Second) // FIXME: Figure out how pause SetEndpoints sufficiently that this is not needed
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84a45138` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3628c65` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

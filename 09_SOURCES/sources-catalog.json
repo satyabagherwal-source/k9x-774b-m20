@@ -115,8 +115,8 @@
     "sourceUrl": "https://huggingface.co/convaiinnovations/laya",
     "sourceVersion": "hf-convaiinnovations-laya",
     "license": "Open-Source",
-    "contentHash": "a3f07cad995ee99b11e924b404679709de92a7363ce024771de8f7e1b8e8634f",
-    "lastHarvestedAt": "2026-11-26T08:57:21.231Z",
+    "contentHash": "a265dc31af6f3ccb0a95822ff30f593cb9fb79e278dde26e4458c3810caed2e9",
+    "lastHarvestedAt": "2026-11-29T21:39:43.261Z",
     "learningId": "learn-huggingface-convaiinnovations-laya"
   },
   "hf-edge0-audio8-asr-infinite": {
@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "84a45138",
+    "sourceVersion": "c3628c65",
     "license": "Apache-2.0",
-    "contentHash": "0ddcc6de3a1c081964f280fe5f19ac3300a2bd92fe1c21bcc82f0d6760d717d9",
-    "lastHarvestedAt": "2026-11-28T21:50:04.507Z",
+    "contentHash": "40023d78c56eac8261c69480a8ee399673ffe3a80a4e4dd5fbaaf79c11d82197",
+    "lastHarvestedAt": "2026-11-29T21:39:59.072Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {

@@ -14450,3 +14450,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-29T21:31:23.846Z |
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `c6f5d7eb` | Multi-dimensional audit evidence | 2026-11-29T21:31:32.022Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `de9ed800` | Multi-dimensional audit evidence | 2026-11-29T21:31:39.082Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-11-29T21:39:43.261Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `c3628c65` | Multi-dimensional audit evidence | 2026-11-29T21:39:59.072Z |

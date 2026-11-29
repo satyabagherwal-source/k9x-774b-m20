@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T21:31:42.817Z",
-    "lastVerified": "2026-11-29T21:31:42.817Z",
+    "lastChecked": "2026-11-29T21:40:02.459Z",
+    "lastVerified": "2026-11-29T21:40:02.459Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -122,12 +122,12 @@
     "officialUrl": "https://huggingface.co/convaiinnovations/laya",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T08:57:20.469Z",
-    "lastVerified": "2026-11-26T08:57:20.469Z",
+    "lastChecked": "2026-11-29T21:39:42.582Z",
+    "lastVerified": "2026-11-29T21:39:42.582Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-convaiinnovations-laya",
-    "contentHash": "a3f07cad995ee99b11e924b404679709de92a7363ce024771de8f7e1b8e8634f",
+    "contentHash": "a265dc31af6f3ccb0a95822ff30f593cb9fb79e278dde26e4458c3810caed2e9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -403,8 +403,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T20:57:46.767Z",
-    "lastVerified": "2026-11-29T20:57:46.767Z",
+    "lastChecked": "2026-11-29T21:39:54.972Z",
+    "lastVerified": "2026-11-29T21:39:54.973Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -783,12 +783,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "automattic-harper": {
-    "name": "Automattic/harper",
+    "name": "harper",
     "officialUrl": "https://github.com/Automattic/harper",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T17:25:20.400Z",
-    "lastVerified": "2026-11-28T17:25:20.400Z",
+    "lastChecked": "2026-11-29T21:39:40.148Z",
+    "lastVerified": "2026-11-29T21:39:40.148Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-automattic-harper",
@@ -797,7 +797,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ff22a642"
   },
   "hf-black-forest-labs-flux.1-dev": {
     "name": "black-forest-labs/FLUX.1-dev",
@@ -1459,8 +1460,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T16:37:08.262Z",
-    "lastVerified": "2026-11-29T16:37:08.262Z",
+    "lastChecked": "2026-11-29T21:39:50.028Z",
+    "lastVerified": "2026-11-29T21:39:50.028Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -3459,9 +3460,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-11-28T23:10:11.055Z",
+    "lastChecked": "2026-11-29T21:39:47.584Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-11-28T23:10:11.055Z"
+    "lastVerified": "2026-11-29T21:39:47.584Z"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -5711,14 +5712,14 @@
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T21:50:02.941Z",
-    "lastVerified": "2026-11-28T21:50:02.941Z",
+    "lastChecked": "2026-11-29T21:39:57.967Z",
+    "lastVerified": "2026-11-29T21:39:57.967Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "0ddcc6de3a1c081964f280fe5f19ac3300a2bd92fe1c21bcc82f0d6760d717d9",
+    "contentHash": "40023d78c56eac8261c69480a8ee399673ffe3a80a4e4dd5fbaaf79c11d82197",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8235,9 +8236,9 @@
   "jordanbaird-ice": {
     "name": "Ice",
     "officialUrl": "https://github.com/jordanbaird/Ice",
-    "lastChecked": "2026-11-27T10:01:31.047Z",
+    "lastChecked": "2026-11-29T21:39:45.071Z",
     "revisionIdentifier": "11edd391",
-    "lastVerified": "2026-11-27T10:01:31.047Z"
+    "lastVerified": "2026-11-29T21:39:45.071Z"
   },
   "ouch-org-ouch": {
     "name": "ouch",

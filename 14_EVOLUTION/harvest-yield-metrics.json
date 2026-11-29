@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T21:31:39.089Z",
-  "total_cycles_completed": 13667,
-  "total_learnings_persisted": 13667,
-  "total_rules_promoted": 12220,
+  "last_updated": "2026-11-29T21:39:59.076Z",
+  "total_cycles_completed": 13669,
+  "total_learnings_persisted": 13669,
+  "total_rules_promoted": 12221,
   "history": [
-    {
-      "timestamp": "2026-11-29T00:47:07.346Z",
-      "repository": "liftbridge-io/liftbridge",
-      "learningId": "learn-github-liftbridge-io-liftbridge",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T00:55:49.401Z",
-      "repository": "prithivMLmods/Gender-Classifier-Mini",
-      "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T00:56:08.747Z",
       "repository": "ytsaurus/ytsaurus",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T21:31:39.089Z",
       "repository": "sqlpage/SQLPage",
       "learningId": "learn-github-sqlpage-sqlpage",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T21:39:43.266Z",
+      "repository": "convaiinnovations/laya",
+      "learningId": "learn-huggingface-convaiinnovations-laya",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T21:39:59.076Z",
+      "repository": "etcd-io/etcd",
+      "learningId": "learn-github-etcd-io-etcd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

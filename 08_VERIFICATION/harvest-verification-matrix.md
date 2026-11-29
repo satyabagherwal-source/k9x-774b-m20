@@ -14417,3 +14417,5 @@
 | `CYCLE-20261129-TC8X` | `2026-11-29T21:31:23.841Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`112b4de6...`) |
 | `CYCLE-20261129-TIK1` | `2026-11-29T21:31:32.017Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11279` | Yes (`9df6fecc...`) |
 | `CYCLE-20261129-TO05` | `2026-11-29T21:31:39.077Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11280` | Yes (`92214b32...`) |
+| `CYCLE-20261129-41LL` | `2026-11-29T21:39:43.257Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`a265dc31...`) |
+| `CYCLE-20261129-4DSS` | `2026-11-29T21:39:59.068Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11281` | Yes (`40023d78...`) |
