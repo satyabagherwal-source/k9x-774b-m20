@@ -2203,10 +2203,10 @@
     "repository": "higress-group/higress",
     "platform": "github",
     "sourceUrl": "https://github.com/higress-group/higress",
-    "sourceVersion": "e41d82d2",
+    "sourceVersion": "7dfd8708",
     "license": "Apache-2.0",
-    "contentHash": "b674df434c1414453f481b3fa6745b40a05347c203bc0315c009b08c5ecbcfdb",
-    "lastHarvestedAt": "2026-11-28T20:05:41.092Z",
+    "contentHash": "bba49db26291815252a1a21e91142d7b0cf6da7e336e5172f3a5bea85c2f9ca4",
+    "lastHarvestedAt": "2026-11-29T18:30:19.257Z",
     "learningId": "learn-github-higress-group-higress"
   },
   "openziti-zrok": {
@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "1185d7cf",
+    "sourceVersion": "5c90b2af",
     "license": "Apache-2.0",
-    "contentHash": "6e5be600d9b802b26c12a7645da4a943507d8b914bb29721a4cf6eea5c4f8c4a",
-    "lastHarvestedAt": "2026-11-24T22:30:11.688Z",
+    "contentHash": "8b0aa628337f5ff96f657308c072da5d768974c6d086cd588caf632f392c7bd4",
+    "lastHarvestedAt": "2026-11-29T18:30:17.246Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "4ba28fb5",
+    "sourceVersion": "556a6415",
     "license": "MIT",
-    "contentHash": "f2d06e619a7168cc840c9abb60fb95b7398e47443ca3b13afb52d78d64bd460f",
-    "lastHarvestedAt": "2026-11-28T12:09:26.023Z",
+    "contentHash": "e5af2f642b0d3bdc14f9311aebf627a80c2fd32d8522f993818a27291225016a",
+    "lastHarvestedAt": "2026-11-29T18:30:11.494Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -12595,8 +12595,8 @@
     "sourceUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
     "sourceVersion": "hf-conceptcountry-qwen-concept-27b",
     "license": "Open-Source",
-    "contentHash": "69b044a0894cb21bb4ce25d53319b044c350f50a22434c308111078e80707206",
-    "lastHarvestedAt": "2026-11-26T05:48:34.745Z",
+    "contentHash": "b5ad3bd0ca02107bd7fea5b8d4439c6d3225df09b705d57ccb68e5182a0e1751",
+    "lastHarvestedAt": "2026-11-29T18:30:09.478Z",
     "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b"
   },
   "hf-abiray-minimax-h3-image-gguf": {

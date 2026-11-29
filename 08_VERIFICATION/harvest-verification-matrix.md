@@ -14375,3 +14375,7 @@
 | `CYCLE-20261129-NME7` | `2026-11-29T18:10:59.743Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | Yes (`d80182b2...`) |
 | `CYCLE-20261129-NOIB` | `2026-11-29T18:11:02.483Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11260` | Yes (`a71f8b55...`) |
 | `CYCLE-20261129-0R5J` | `2026-11-29T18:21:12.439Z` | `higurashi-ai/Haru-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | Yes (`9e9334ac...`) |
+| `CYCLE-20261129-C9J5` | `2026-11-29T18:30:09.473Z` | `ConceptCountry/qwen-concept-27b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | Yes (`b5ad3bd0...`) |
+| `CYCLE-20261129-CB36` | `2026-11-29T18:30:11.490Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11261` | Yes (`e5af2f64...`) |
+| `CYCLE-20261129-CFIX` | `2026-11-29T18:30:17.241Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11262` | Yes (`8b0aa628...`) |
+| `CYCLE-20261129-CH2S` | `2026-11-29T18:30:19.252Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11263` | Yes (`bba49db2...`) |

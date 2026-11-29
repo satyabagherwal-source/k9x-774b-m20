@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T18:21:26.833Z",
+  "last_updated": "2026-11-29T18:30:26.154Z",
   "directives": [
     {
       "id": "CD-001",
@@ -80879,6 +80879,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2ECB7F-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-CBAM",
+      "directive_title": "Raise `IndexError` for out-of-range `Categories` lookups",
+      "source_repo": "pola-rs/polars",
+      "source_commit": "556a6415",
+      "staged_file": "11_INBOX/candidate-directives/CD-CBAM-raise-indexerror-for-out-of-range-categories-lookups.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CFQ7",
+      "directive_title": "reset the pinned spec listener when downstream notification throws",
+      "source_repo": "kotest/kotest",
+      "source_commit": "5c90b2af",
+      "staged_file": "11_INBOX/candidate-directives/CD-CFQ7-reset-the-pinned-spec-listener-when-downstream-notification-throws.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-CHA1",
+      "directive_title": "release v2.2.7",
+      "source_repo": "higress-group/higress",
+      "source_commit": "7dfd8708",
+      "staged_file": "11_INBOX/candidate-directives/CD-CHA1-release-v2-2-7.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-CK4F",
+      "directive_title": "python): Raise `IndexError` for out-of-range `Categories` lookups",
+      "source_repo": "pola-rs-polars-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CK4F-python-raise-indexerror-for-out-of-range-categories-lookups.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CMEF",
+      "directive_title": "engine): reset the pinned spec listener when downstream notification throws",
+      "source_repo": "kotest-kotest-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CMEF-engine-reset-the-pinned-spec-listener-when-downstream-notification-throws.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "K"
     }
   ]
 }

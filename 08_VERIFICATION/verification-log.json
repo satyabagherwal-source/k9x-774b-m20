@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-E4QC",
-    "timestamp": "2026-11-27T17:32:16.884Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "35265a76ed857642bddc401ae0a5f7421e19ecf2f883552fafacfd0a2ffd4a33",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-QEFS",
-    "timestamp": "2026-11-27T17:41:49.336Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "818fa7fedad4054a88e335d2529422ba092975653d752bb7aea87840a960a79e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-QO8U",
-    "timestamp": "2026-11-27T17:42:02.046Z",
-    "repository": "neuron-core/neuron-ai",
-    "learningId": "learn-github-neuron-core-neuron-ai",
-    "contentHash": "48c81c130ec44132b6a166b5f2d3f3051f071a80d578c338324d32984ac96dea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-19E4",
-    "timestamp": "2026-11-27T17:50:16.012Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "d3d5c229d0144ab01db63a9120d91e9641239177de2609be20ff4bdbce04ae45",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-1B8F",
     "timestamp": "2026-11-27T17:50:18.399Z",
     "repository": "matrixorigin/matrixone",
@@ -7492,6 +7432,66 @@
     "contentHash": "9e9334ac566f47fbb6e5375982d3deb9d120dc29e5375f91fb9c6a64e77f0a34",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-C9J5",
+    "timestamp": "2026-11-29T18:30:09.473Z",
+    "repository": "ConceptCountry/qwen-concept-27b",
+    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
+    "contentHash": "b5ad3bd0ca02107bd7fea5b8d4439c6d3225df09b705d57ccb68e5182a0e1751",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-CB36",
+    "timestamp": "2026-11-29T18:30:11.490Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "e5af2f642b0d3bdc14f9311aebf627a80c2fd32d8522f993818a27291225016a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-CFIX",
+    "timestamp": "2026-11-29T18:30:17.241Z",
+    "repository": "kotest/kotest",
+    "learningId": "learn-github-kotest-kotest",
+    "contentHash": "8b0aa628337f5ff96f657308c072da5d768974c6d086cd588caf632f392c7bd4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-CH2S",
+    "timestamp": "2026-11-29T18:30:19.252Z",
+    "repository": "higress-group/higress",
+    "learningId": "learn-github-higress-group-higress",
+    "contentHash": "bba49db26291815252a1a21e91142d7b0cf6da7e336e5172f3a5bea85c2f9ca4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

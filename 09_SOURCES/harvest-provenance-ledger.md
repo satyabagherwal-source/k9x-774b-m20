@@ -14408,3 +14408,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-11-29T18:10:59.749Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `618c2546` | Multi-dimensional audit evidence | 2026-11-29T18:11:02.489Z |
 | `learn-huggingface-higurashi-ai-haru-4b` | `https://huggingface.co/higurashi-ai/Haru-4B` | `hf-higuras` | Multi-dimensional audit evidence | 2026-11-29T18:21:12.445Z |
+| `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-11-29T18:30:09.478Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `556a6415` | Multi-dimensional audit evidence | 2026-11-29T18:30:11.494Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `5c90b2af` | Multi-dimensional audit evidence | 2026-11-29T18:30:17.246Z |
+| `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `7dfd8708` | Multi-dimensional audit evidence | 2026-11-29T18:30:19.257Z |

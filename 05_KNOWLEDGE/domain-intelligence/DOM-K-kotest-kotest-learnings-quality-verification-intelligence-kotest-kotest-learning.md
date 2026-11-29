@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-22T07:37:23.770Z",
+  "timestamp": "2026-11-29T18:30:26.008Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kotest-kotest-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kotest-kotest-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-22T07:37:23.770Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T18:30:26.008Z`  
 > **Learning ID**: `LEARN-EVO-kotest-kotest-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kotest-kotest-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source**: github ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
-> **Source Version**: `1bdf1431`  
+> **Source Version**: `5c90b2af`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T07:37:09.495Z  
+> **Timestamp**: 2026-11-29T18:30:15.957Z  
 > **Learning ID**: `learn-github-kotest-kotest`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T07:37:09.489Z  
+> **Harvest Timestamp**: 2026-11-29T18:30:15.951Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Powerful, elegant and flexible test framework for Kotlin with assertions, property testing and data driven tests.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4790 stars
+- **Stars / Engagement**: 4791 stars
 
 ---
 
@@ -400,6 +400,7 @@ module.exports = {
     },
     "framework/isolation_mode",
     "framework/concurrency6",
+    "framework/output_capture",
     "framework/lifecycle_hooks",
     {
       "type": "category",
@@ -704,13 +705,11 @@ export default Home;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6292** (2026-11-19): **use our gradle wrapper over the default gradle when the plugin is in use**
-  *Symptoms*: <!--  If this PR updates documentation, please update all relevant versions of the docs, see: https://github.com/kotest/kotest/tree/master/documentation/versioned_docs The documentation at https://github.com/kotest/kotest/tree/master/documentation/docs is the documentation for the next minor or major version _TO BE RELEASED_ --> use our gradle wrapper over the default gradle when the plugin is in use
-  **Post-Mortem & Fix Analysis**:
-  > merging and releasing this cause I need it - feel free to comment later :) 
+- **Issue #6299** (2026-11-28): **fix(gradle-plugin): support Gradle isolated projects**
+  *Symptoms*: Fixes #6297  ## What was wrong  With Gradle isolated projects enabled, a subproject applying the plugin fails to configure:  - `Project ':app' cannot access 'Project.layout' functionality on another project ':'`: the root reports dir was read from `rootProject.layout.buildDirectory` - `Project ':app' cannot dynamically look up a property in the parent project ':'`: `kotest.include` was read with `Project.findProperty`  ## What changed  - The root reports dir is now `<rootDir>/build` (`Project.DEFAULT_BUILD_DIR_NAME`). A build that relocates the root `buildDirectory` now gets root reports under `<rootDir>/build` (covered by a test). - `kotest.include` is read with `providers.gradleProperty`. `-P` and `gradle.properties` keep working (`-P` is covered by a test), and `ext` entries are no longer picked up. On Gradle 9.4.1, `-D` system properties were not picked up by `findProperty` either.  ## How to verify  `KotestPluginIsolatedProjectsTest` (Gradle TestKit) configures a sample multi-project build with `org.gradle.unsafe.isolated-projects=true` and checks three things: `:app:tasks --all` configures (this fails on master with the two problems above), the root reports dir stays under `<rootDir>/build`, and `-Pkotest.include` reaches the task.  ``` :kotest-framework:kotest-framework-plugin-gradle:check ``` 
 
-- **Issue #6291** (2026-11-20): **Fix case-insensitive substring matching for Unicode strings**
-  *Symptoms*: `"İx" shouldNotContainIgnoringCase "X"` reports a match at index 2, even though the x is at index 1. Lowercasing İ expands it to an i followed by a combining dot, so the matcher reports an index into the lowercased copy.  Use `indexOf(substr, ignoreCase = true)` on the original string. This also brings matching in line with Kotlin's case-insensitive comparison: searching for the combining dot alone no longer matches İ.  Ran the assertions-core JVM tests and `apiCheck`. 
+- **Issue #6298** (2026-11-28): **fix(engine): invoke afterSpec callbacks when beforeSpec fails (#6208)**
+  *Symptoms*: Fixes #6208  ## What was wrong  When any `beforeSpec` callback threw, the engine skipped every `afterSpec` callback for that spec instance. Cleanup code never ran, and autocloseables registered before the failure were leaked.  ## What changed  `BeforeAfterSpecCallbacksInterceptor` now always invokes the `afterSpec` callbacks (which also closes the autocloseables), whether `beforeSpec` or the tests threw.  The tests are still skipped when `beforeSpec` fails, and the reported error is unchanged for the existing cases: a single error stays as it was, several errors become a `MultipleExceptions`. When both `beforeSpec` and `afterSpec` fail, all errors are reported, each as its own entry. This mirrors what the test-level `LifecycleInterceptor` already does.  The docs and the `BeforeSpecListener` KDoc are updated to match.  ## How to verify  ``` ./gradlew :kotest-framework:kotest-framework-engine:jvmTest --tests "com.sksamuel.kotest.engine.extensions.spec.beforespec.BeforeSpecFailureAfterSpecTest" ```  `BeforeSpecFailureAfterSpecTest` covers listeners, the `afterSpec` override and DSL function in all four isolation modes, autocloseables, and the both-fail case. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -727,472 +726,843 @@ export default Home;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c74cc918` (2026-11-19)
-**Commit Message**: fix(assertions): correct empty-collection KDoc on shouldNotContainExactCopies (#6280) (#6281)
+### Incident Patch 1: `64e971d0` (2026-11-28)
+**Commit Message**: fix(engine): reset the pinned spec listener when downstream notification throws (#6294)
 
-Fixes #6280.
+Fixes #6293
 
-## Summary
+## What
 
-The KDoc on both negated overloads of `shouldNotContainExactCopies`
-claimed that "An empty collection will always fail", but the assertion
-passes vacuously for empty collections: the underlying matcher reports 0
-copies found, which is not equal to `copies` (which must be >= 1), so
-the negated assertion succeeds. This PR documents the actual behavior
-instead of changing it.
+When a downstream engine listener throws while a spec is being reported
+(e.g. an `OutOfMemoryError` inside Gradle's
+`JUnitPlatformTestExecutionListener`), the engine no longer swallows the
+fatal error and `PinnedSpecTestEngineListener` no longer stays pinned to
+the failed spec forever. Two changes:
 
-## Why docs, not behavior
+1. `PinnedSpecTestEngineListener` now releases the pin and replays
+queued callbacks when the downstream `specStarted`/`specFinished` call
+throws.
+2. `SpecRefExecutor.invokeEngineListeners` now rethrows fatal errors
+(`OutOfMemoryError`, `StackOverflowError`) instead of only printing
+them.
 
-The passing-on-empty semantics are consistent with the convention this
-repository already established for negated matchers in #4849, where
-`shouldNotBeIn`, `shouldNotBeOneOf` and `shouldNotContainAnyOf` are
-documented as "will always pass (vacuous truth)" on empty inputs,
-matching standard Kotlin `any`/`none` semantics (#4384). The sentence on
-`shouldNotContainExactCopies` appears to be a copy-paste leftover from
-the positive overloads (whose "An empty collection will always fail" is
-correct).
+## Why
 
-Minimal repro (from the issue body):
+The sequence from [#6293](https://github.com/kotest/kotest/issues/6293):
+a spec constructor throws `OutOfMemoryError`, Kotest adds the
+`SpecInstantiationException` placeholder, and when `specFinished`
+reports it, Gradle's
+`JUnitPlatformTestExecutionListener.executionFinished` throws a second
+`OutOfMemoryError`. That error is caught in
+`SpecRefExecutor.invokeEngineListeners` with `catch (t: Throwable) {
+t.printStackTrace() }`, and — because
+`PinnedSpecTestEngineListener.specFinished` ca
 
-```kotlin
-listOf<Int>().shouldNotContainExactCopies(element = 1, copies = 2) // PASSES, KDoc claims it fails
+**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/listener/PinnedSpecTestEngineListener.kt` (modified, +18/-4)
+```diff
+@@ -49,7 +49,16 @@ class PinnedSpecTestEngineListener(val listener: TestEngineListener) : TestEngin
+    override suspend fun specStarted(ref: SpecRef) {
+       if (runningSpec == null) {
+          runningSpec = ref.descriptor().path().value
+-         listener.specStarted(ref)
++         try {
++            listener.specStarted(ref)
++         } catch (t: Throwable) {
++            // the downstream listener failed to process the start event, and since the
++            // executor will not invoke specFinished for a spec that failed to start, we
++            // must release the pin here or every subsequent spec would be queued forever
++            runningSpec = null
++            replay()
++            throw t
++         }
+       } else {
+          queue {
+             specStarted(ref)
+@@ -59,9 +68,14 @@ class PinnedSpecTestEngineListener(val listener: TestEngineListener) : TestEngin
+ 
+    override suspend fun specFinished(ref: SpecRef, result: TestResult) {
+       if (runningSpec == ref.descriptor().path().value) {
+-         listener.specFinished(ref, result)
+-         runningSpec = null
+-         replay()
++         try {
++            listener.specFinished(ref, result)
++         } finally {
++            // if the downstream listener throws, we must still release the pin and replay
++            // the queued callbacks, otherwise every subsequent spec is queued and never reported
++            runningSpec = null
++            replay()
++         }
+       } else {
+          queue {
+             specFinished(ref, result)
 ```
 
-## Changes
-
-- `ContainE
-
-**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/collections/ContainExactCopies.kt` (modified, +4/-2)
+**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/spec/execution/PlatformErrors.kt` (added, +11/-0)
 ```diff
-@@ -28,7 +28,8 @@ fun DoubleArray.shouldNotContainExactCopies(element: Double, copies: Int): Doubl
-  * Verifies that this element is not in [array] by comparing value in
-  * exactly the specified number of copies
-  *
-- * An empty collection will always fail.
-+ * An empty collection will always pass (vacuous truth).
-+ * See: https://en.wikipedia.org/wiki/Vacuous_truth
-  *
-  * @see [containExactCopies]
-  */
-@@ -40,7 +41,8 @@ fun <T, I : Iterable<T>> I.shouldNotContainExactCopies(element: T, copies: Int):
-  * Verifies that this element is not in [array] by comparing value in
-  * exactly the specified number of copies
-  *
-- * An empty collection will always fail.
-+ * An empty collection will always pass (vacuous truth).
-+ * See: https://en.wikipedia.org/wiki/Vacuous_truth
-  *
-  * @see [containExactCopies]
-  */
+@@ -0,0 +1,11 @@
++package io.kotest.engine.spec.execution
++
++/**
++ * Returns true if this throwable is a fatal error that must be rethrown rather than
++ * swallowed by the engine, even when it originates from an internal listener.
++ *
++ * On the JVM this covers OutOfMemoryError and StackOverflowError; on other platforms
++ * fatal conditions (such as out-of-memory) abort the process and cannot be caught, so
++ * no throwable is considered fatal there.
++ */
++internal expect fun Throwable.isFatalEngineError(): Boolean
 ```
 
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/collections/ContainExactCopiesTest.kt` (modified, +14/-0)
+**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/spec/execution/SpecRefExecutor.kt` (modified, +5/-1)
 ```diff
-@@ -38,6 +38,14 @@ class ContainExactCopiesTest : WordSpec() {
-                listOf(1, 2, 3).shouldContainExactCopies(element = 4, copies = 0)
-             }.message shouldBe "Copies must be at least 1, was 0."
+@@ -123,7 +123,10 @@ internal class SpecRefExecutor(
+    /**
+     * Executes the engine callbacks for the spec.
+     *
+-    * Any errors here will be swallowed and logged as we cannot do anything about them.
++    * Any errors here will be swallowed and logged as we cannot do anything about them,
++    * except fatal errors such as OutOfMemoryError on the JVM, which are rethrown so they
++    * are not silently lost -- otherwise the engine keeps running with listeners that never
++    * receive another event and the overall run can still report success.
+     */
+    private suspend fun invokeEngineListeners(ref: SpecRef) {
+       try {
+@@ -135,6 +138,7 @@ internal class SpecRefExecutor(
+          // not much we can do here because if we failed to notify junit of starting or finishing,
+          // we can't very well notify it again that we failed
+          t.printStackTrace()
++         if (t.isFatalEngineError()) throw t
+       }
+    }
+ 
+```
+
+**File**: `kotest-framework/kotest-framework-engine/src/jvmCommonMain/kotlin/io/kotest/engine/spec/execution/PlatformErrors.jvm.kt` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++package io.kotest.engine.spec.execution
++
++/**
++ * JVM implementation - OutOfMemoryError and StackOverflowError corrupt the engine state
++ * and must not be silently swallowed.
++ */
++internal actual fun Throwable.isFatalEngineError(): Boolean =
++   this is OutOfMemoryError || this is StackOverflowError
+```
+
+**File**: `kotest-framework/kotest-framework-engine/src/jvmTest/kotlin/com/sksamuel/kotest/engine/listener/PinnedSpecTestEngineListenerTest.kt` (modified, +65/-0)
+```diff
+@@ -1,13 +1,16 @@
+ package com.sksamuel.kotest.engine.listener
+ 
++import io.kotest.assertions.throwables.shouldThrow
+ import io.kotest.core.annotation.EnabledIf
+ import io.kotest.core.annotation.LinuxOnlyGithubCondition
+ import io.kotest.core.spec.SpecRef
+ import io.kotest.core.spec.style.WordSpec
+ import io.kotest.engine.test.TestResult
++import io.kotest.engine.listener.AbstractTestEngineListener
+ import io.kotest.engine.listener.PinnedSpecTestEngineListener
+ import io.kotest.engine.listener.TestEngineListener
+ import io.kotest.engine.listener.ThreadSafeTestEngineListener
++import io.kotest.matchers.shouldBe
+ import io.mockk.mockk
+ import io.mockk.verify
+ import io.mockk.verifyOrder
+@@ -107,6 +110,68 @@ class PinnedSpecTestEngineListenerTest : WordSpec({
           }
-+         "fail for an empty collection" {
-+            shouldThrow<AssertionError> {
-+               listOf<Int>().shouldContainExactCopies(element = 1, copies = 1)
-+               arrayOf<Int>().shouldContainExactCopies(element = 1, copies = 1)
-+            }.message.shouldContain(
-+               "Collection should contain 1 copies of element 1; but contained 0 copies but the collection is []"
-+            )
+       }
+ 
++      "reset the pinned spec when the downstream listener throws from specFinished" {
++
++         val log = mutableListOf<String>()
++         val downstream = object : AbstractTestEngineListener() {
++            override suspend fun specStarted(ref: SpecRef) {
++               log.add("started " + ref.kclass.simpleName)
++            }
++
++            override suspend fun specFinished(ref: SpecRef, result: TestResult) {
++               if (ref.kclass == IsolationTestSpec1::class) throw OutOfMemoryError("kaboom")
++               log.add("finished " + ref.kclass.simpleName)
++            }
 +         }
-          "find similar element" {
-             shouldThrow<AssertionError> {
-                listOf(sweetRedApple, sweetRedCherry).shouldContainExactCopies(
-@@ -72,6 +80,12 @@ class ContainExactCopiesTest : WordSpec() {
-             floatArrayOf(1f, 2f, 3f).shouldNotContainExactCopies(element = 2f, copies = 2)
-             doubleArrayOf(1.0, 2.0, 3.0).shouldNotContainExactCopies(element = 2.0, copies = 2)
-          }
-+         "pass vacuously for an empty collection" {
-+            listOf<Int>().shouldNotContainExactCopies(element = 1, copies = 1)
-+            listOf<String>().shouldNotContainExactCopies(element = "a", copies = 2)
-+            arrayOf<Int>().shouldNotContainExactCopies(element = 1, copies = 1)
-+            arrayOf<String>().shouldNotContainExactCopies(element = "a", copies = 2)
++         val listener = PinnedSpecTestEngineListener(downstream)
++
++         listener.specStarted(SpecRef.Reference(IsolationTestSpec1::class))
++         shouldThrow<OutOfMemoryError> {
++            listener.specFinished(SpecRef.Reference(IsolationTestSpec1::class), TestResult.Success(0.seconds))
 +         }
++
++         // the downstream listener failed on the first spec, but the pinned listener must not
++         // remain stuck on it, otherwise every subsequent spec is queued and never reported
++         listener.specStarted(SpecRef.Reference(IsolationTestSpec2::class))
++         listener.specFinished(SpecRef.Reference(IsolationTestSpec2::class), TestResult.Success(0.seconds))
++
++         log shouldBe listOf(
++            "started IsolationTestSpec1",
++            "started IsolationTestSpec2",
++            "finished IsolationTestSpec2",
++         )
++      }
++
++      "reset the pinned spec when the downstream listener throws from specStarted" {
++
++         val log = mutableListOf<String>()
++         val downstream = object : AbstractTestEngineListener() {
++            override suspend fun specStarted(ref: SpecRef) {
++               if (ref.kclass == IsolationTestSpec1::class) throw OutOfMemoryError("kaboom")
++               log.add("started " + ref.kclass.simpleName)
++            }
++
++            override suspend fun specFinished(ref: SpecRef, result: TestResult) {
++               log.add("finished " + ref.kclass.simpleName)
++            }
++         }
++         val listener = PinnedSpecTestEngineListener(downstream)
++
++         shouldThrow<OutOfMemoryError> {
++            listener.specStarted(SpecRef.Reference(IsolationTestSpec1::class))
++         }
++
++         // the spec was never started downstream, so its specFinished will never arrive,
++         // the pin must be released here or every subsequent spec is queued and never reported
++         listener.specStarted(SpecRef.Reference(IsolationTestSpec2::class))
++         listener.specFinished(SpecRef.Reference(IsolationTestSpec2::class), TestResult.Success(0.seconds))
++
++         log shouldBe listOf(
++            "started IsolationTestSpec2",
++            "finished IsolationTestSpec2",
++         )
++      }
++
+       "run all callbacks without race conditions" {
+ 
+          val mock = mockk<TestEngineListener>(relaxed = true)
+```
+
+**File**: `kotest-framework/kotest-framework-engine/src/jvmTest/kotlin/com/sksamuel/kotest/engine/spec/execution/SpecRefExecutorTest.kt` (modified, +14/-0)
+```diff
+@@ -1,5 +1,6 @@
+ package com.sksamuel.kotest.engine.spec.execution
+ 
++import io.kotest.assertions.throwables.shouldThrow
+ import io.kotest.common.KotestTesting
+ import io.kotest.common.Platform
+ import io.kotest.core.annotation.AlwaysFalseCondition
+@@ -144,6 +145,19 @@ class SpecRefExecutorTest : FunSpec() {
+          e.execute(SpecRef.Reference(FooSpec::class))
+          specListenerOrder shouldBe "abc"
+       }
++
++      test("SpecRefExecutor should rethrow fatal errors thrown while notifying the engine listeners") {
++         val listener = object : AbstractTestEngineListener() {
++            override suspend fun specFinished(ref: SpecRef, result: TestResult) {
++               throw OutOfMemoryError("kaboom")
++            }
++         }
++         val c = object : AbstractProjectConfig() {}
++         val e = SpecRefExecutor(TestEngineContext(c, listener))
++         shouldThrow<OutOfMemoryError> {
++            e.execute(SpecRef.Reference(BasicSpec::class))
++         }
++      }
+    }
+ }
+ 
+```
+
+**File**: `kotest-framework/kotest-framework-engine/src/nonjvmMain/kotlin/io/kotest/engine/spec/execution/PlatformErrors.nonjvm.kt` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++package io.kotest.engine.spec.execution
++
++/**
++ * Non-JVM implementation - fatal errors such as out-of-memory abort the process and
++ * cannot be caught, so no throwable is considered a rethrowable fatal error here.
++ */
++internal actual fun Throwable.isFatalEngineError(): Boolean = false
+```
+
+---
+
+### Incident Patch 2: `9d84d7e4` (2026-11-28)
+**Commit Message**: fix(engine): invoke afterSpec callbacks when beforeSpec fails (#6208) (#6298)
+
+Fixes #6208
+
+## What was wrong
+
+When any `beforeSpec` callback threw, the engine skipped every
+`afterSpec` callback for that spec instance. Cleanup code never ran, and
+autocloseables registered before the failure were leaked.
+
+## What changed
+
+`BeforeAfterSpecCallbacksInterceptor` now always invokes the `afterSpec`
+callbacks (which also closes the autocloseables), whether `beforeSpec`
+or the tests threw.
+
+The tests are still skipped when `beforeSpec` fails, and the reported
+error is unchanged for the existing cases: a single error stays as it
+was, several errors become a `MultipleExceptions`. When both
+`beforeSpec` and `afterSpec` fail, all errors are reported, each as its
+own entry. This mirrors what the test-level `LifecycleInterceptor`
+already does.
+
+The docs and the `BeforeSpecListener` KDoc are updated to match.
+
+## How to verify
+
+```
+./gradlew :kotest-framework:kotest-framework-engine:jvmTest --tests "com.sksamuel.kotest.engine.extensions.spec.beforespec.BeforeSpecFailureAfterSpecTest"
+```
+
+`BeforeSpecFailureAfterSpecTest` covers listeners, the `afterSpec`
+override and DSL function in all four isol
+
+**File**: `documentation/docs/framework/lifecycle_hooks.md` (modified, +1/-1)
+```diff
+@@ -135,6 +135,6 @@ The same applies to `after-each`, `after-container` and `after-any`.
+ | Callback    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+ |-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+ | before-spec | Invoked after the Engine instantiates a spec to be used as part of a test execution.<br/><br/>The callback is provided with the `Spec` instance that the test will be executed under.<br/><br/>If a spec is instantiated multiple times - for example, if `InstancePerRoot` isolation mode is used, then this callback will be invoked for each instance created, just before the first test is executed for that spec.<br/><br/>This callback should be used if you need to perform setup each time a new spec instance is created.<br/><br/>This callback runs before any test level hooks functions are invoked.                                                                                                                                                                                              |
+-| after-spec  | Is invoked after all the tests that are part of a particular spec instance have completed.<br/><br/>If a spec is instantiated multiple times - for example, if `InstancePerRoot` isolation mode is used, then this callback will be invoked for each instantiated spec, after the tests that are applicable to that spec instance have returned.<br/><br/>This callback should be used if you need to perform cleanup after each individual spec instance.<br/><br/>This callback runs after any test level callbacks have been invoked.<br/><br/>In case there is any exception in `beforeSpec`, `afterSpec` will be skipped.                                                                                                                                                                                   |
++| after-spec  | Is invoked after all the tests that are part of a particular spec instance have completed.<br/><br/>If a spec is instantiated multiple times - for example, if `InstancePerRoot` isolation mode is used, then this callback will be invoked for each instantiated spec, after the tests that are applicable to that spec instance have returned.<br/><br/>This callback should be used if you need to perform cleanup after each individual spec instance.<br/><br/>This callback runs after any test level callbacks have been invoked.<br/><br/>This callback is invoked even if `beforeSpec` raised an exception, so that cleanup is always attempted.                                                                                                                                                        |
+ 
+ 
+```
+
+**File**: `documentation/docs/framework/spec_lifecycle.md` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ Kotest has an extensive selection of hooks through which you can integrate into
+ | If spec creation is successful, then any [SpecInitializeExtensions](https://github.com/kotest/kotest/blob/master/kotest-framework/kotest-framework-api/src/commonMain/kotlin/io/kotest/core/extensions/SpecInitializeExtension.kt) are invoked and if spec creation fails, then any [SpecCreationErrorListeners](https://github.com/kotest/kotest/blob/master/kotest-framework/kotest-framework-api/src/commonMain/kotlin/io/kotest/core/extensions/SpecCreationErrorListener.kt) are invoked with the exception. |
+ | Any [SpecInterceptExtensions](https://github.com/kotest/kotest/blob/master/kotest-framework/kotest-framework-api/src/commonMain/kotlin/io/kotest/core/extensions/SpecInterceptExtension.kt) are invoked passing in the created spec. These extensions may opt to skip execution or continue. Any changes to the coroutine context are propagated downstream. |
+ | If the spec is active (contains at least one, enabled, root test case), then any [PrepareSpecListeners](https://github.com/kotest/kotest/blob/master/kotest-framework/kotest-framework-api/src/commonMain/kotlin/io/kotest/core/listeners/PrepareSpecListener.kt) are invoked. Otherwise, the spec is inactive, and any [InactiveSpecListeners](https://github.com/kotest/kotest/blob/master/kotest-framework/kotest-framework-api/src/commonMain/kotlin/io/kotest/core/extensions/InactiveSpecListener.kt) are invoked and execution is skipped. |
+-| Any [BeforeSpecListeners](https://github.com/kotest/kotest/blob/master/kotest-framework/kotest-framework-api/src/commonMain/kotlin/io/kotest/core/listeners/BeforeSpecListener.kt) are invoked passing in the spec instance. Any errors in these extensions will cause test execution and after spec listeners to be skipped. |
++| Any [BeforeSpecListeners](https://github.com/kotest/kotest/blob/master/kotest-framework/kotest-framework-api/src/commonMain/kotlin/io/kotest/core/listeners/BeforeSpecListener.kt) are invoked passing in the spec instance. Any errors in these extensions will cause test execution to be skipped, but the after spec listeners are still invoked. |
+ | All tests in the spec are executed. |
+ | Any [AfterSpecListeners](https://github.com/kotest/kotest/blob/master/kotest-framework/kotest-framework-api/src/commonMain/kotlin/io/kotest/core/listeners/AfterSpecListener.kt) are invoked passing in the spec instance. |
+ | Any [FinalizeSpecListeners](https://github.com/kotest/kotest/blob/master/kotest-framework/kotest-framework-api/src/commonMain/kotlin/io/kotest/core/listeners/FinalizeSpecListener.kt) are invoked passing in the `KClass` reference to the spec that was completed. |
+```
+
+**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/core/listeners/BeforeSpecListener.kt` (modified, +3/-3)
+```diff
+@@ -12,9 +12,9 @@ interface BeforeSpecListener : Extension {
+     * This callback is only invoked if the spec has active tests. If all tests in a spec
+     * are disabled, or the spec has no tests defined, then this listener will NOT be invoked.
+     *
+-    * Any errors in this listener will be propagated to the engine and further execution, including
+-    * [AfterSpecListener]s will be skipped. If you wish have before/after control even in the
+-    * case of exceptions, then consider using the [io.kotest.core.extensions.SpecExtension].
++    * Any errors in this listener will be propagated to the engine and the tests in the spec
++    * will not be executed. The [AfterSpecListener]s are still invoked, so any resources
++    * acquired here can be released.
+     *
+     * If a spec is instantiated multiple times - for example, if
+     * [io.kotest.core.spec.IsolationMode.InstancePerRoot] isolation mode is used,
+```
+
+**File**: `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/spec/interceptor/instance/BeforeAfterSpecCallbacksInterceptor.kt` (modified, +24/-8)
+```diff
+@@ -5,13 +5,19 @@ import io.kotest.core.listeners.BeforeSpecListener
+ import io.kotest.core.spec.Spec
+ import io.kotest.core.spec.SpecRef
+ import io.kotest.core.test.TestCase
++import io.kotest.engine.errors.ExtensionExceptionExtractor
++import io.kotest.engine.extensions.MultipleExceptions
+ import io.kotest.engine.spec.SpecExtensions
+ import io.kotest.engine.spec.interceptor.NextSpecInterceptor
+ import io.kotest.engine.spec.interceptor.SpecInterceptor
+ import io.kotest.engine.test.TestResult
+ 
+ /**
+  * Invokes any [BeforeSpecListener] and [AfterSpecListener] callbacks for the given spec.
++ *
++ * Any error in a user callback causes the spec to be aborted. The [AfterSpecListener]s are
++ * still invoked when a [BeforeSpecListener] failed, so that resources acquired by the
++ * callbacks that did run are released. If both fail, all errors are reported.
+  */
+ internal class BeforeAfterSpecCallbacksInterceptor(
+    private val specExtensions: SpecExtensions,
+@@ -23,15 +29,25 @@ internal class BeforeAfterSpecCallbacksInterceptor(
+       next: NextSpecInterceptor,
+    ): Result<Map<TestCase, TestResult>> {
+ 
+-      return try {
+-         // any errors in user callbacks cause us to abort the spec
++      // any errors in user callbacks cause us to abort the spec
++      // next.invoke must be unwrapped here, otherwise a failure Result would be wrapped in
++      // another success Result and its exception lost when combined with the after callbacks
++      val result = runCatching {
+          specExtensions.beforeSpec(spec)
+-         val results = next.invoke(spec)
+-         // any errors in user callbacks cause us to abort the spec
+-         specExtensions.afterSpec(spec).getOrThrow()
+-         results
+-      } catch (t: Throwable) {
+-         Result.failure(t)
++         next.invoke(spec).getOrThrow()
++      }
++
++      // the after callbacks must run even if the before callbacks failed, so that
++      // resources they acquired are released
++      val afterResult = specExtensions.afterSpec(spec)
++
++      val errors = listOfNotNull(result.exceptionOrNull(), afterResult.exceptionOrNull())
++         .flatMap { ExtensionExceptionExtractor.flatten(it) }
++
++      return when (errors.size) {
++         0 -> result
++         1 -> Result.failure(errors.first())
++         else -> Result.failure(MultipleExceptions(errors))
        }
     }
  }
 ```
 
----
-
-### Incident Patch 2: `62dc04b4` (2026-11-19)
-**Commit Message**: docs(assertions): fix date/time KDoc examples referencing nonexistent overloads (#6289)
-
-Fixes #6287.
-
-## Summary
-
-Several KDoc examples in the date/time matcher families reference API
-surface that does not exist, so the fenced examples cannot compile as
-written, or exercise a matcher other than the one documented. All
-signatures were verified against master sources (`1aa3e3c2d`) and, for
-the `java.time` factories, via `javap` on JDK 21. 10 sites in 5 files
-are corrected, docs-only:
-
-**A. Nonexistent 2-arg `after(a, b)` in `between` KDoc (6 sites).**
-Every `after` in the codebase takes exactly one argument; there is no
-two-parameter overload anywhere. The first half of each `between`
-matcher example called `date shouldBe after(firstDate, secondDate)` and
-could not compile, while the second half of the same example already
-used the matcher this KDoc documents. Corrected to `date shouldBe
-between(firstDate, secondDate)` in:
-
--
-`kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/date/matchers.kt`
-(lines 2029, 2117, 2206, 2295 — `between` for `LocalDate`,
-`LocalDateTime`, `ZonedDateTime`, `OffsetDateTime`)
--
-`kotest-assertions/kotest-assertions-kotlinx-datet
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jsMain/kotlin/io/kotest/matchers/date/date.kt` (modified, +2/-2)
+**File**: `kotest-framework/kotest-framework-engine/src/jvmTest/kotlin/com/sksamuel/kotest/engine/extensions/spec/beforespec/BeforeSpecFailureAfterSpecTest.kt` (added, +161/-0)
 ```diff
-@@ -257,7 +257,7 @@ fun after(other: Date): Matcher<Date> = object : Matcher<Date> {
-  * ```
-  *    val date = Date(2019, 2, 15, 12, 0, 0, 0)
-  *
-- *    date.shouldHaveDayOfWeek(2019) // Assertion passes
-+ *    date.shouldHaveYear(2019) // Assertion passes
-  * ```
-  */
- infix fun Date.shouldHaveYear(year: Int) = this.getFullYear() shouldBe year
-@@ -280,7 +280,7 @@ infix fun Date.shouldHaveDayOfWeek(day: Int) = this.getDay() shouldBe day
-  * ```
-  *    val date = Date(2019, 2, 15, 12, 0, 0, 0)
-  *
-- *    date.shouldHaveDayOfWeek(5) // Assertion passes
-+ *    date.shouldHaveDayOfMonth(15) // Assertion passes
-  * ```
-  */
- infix fun Date.shouldHaveDayOfMonth(day: Int) = this.getDate() shouldBe day
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jsTest/kotlin/com/sksamuel/kotest/matchers/date/DateMatchersTest.kt` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+@file:Suppress("RUNTIME_ANNOTATION_NOT_SUPPORTED")
+@@ -0,0 +1,161 @@
++package com.sksamuel.kotest.engine.extensions.spec.beforespec
 +
-+package com.sksamuel.kotest.matchers.date
-+
-+import io.kotest.assertions.shouldFail
-+import io.kotest.core.spec.style.StringSpec
-+import io.kotest.matchers.date.shouldHaveDayOfMonth
-+import io.kotest.matchers.date.shouldHaveYear
-+import kotlin.js.Date
-+
-+class DateMatchersTest : StringSpec({
-+   "Date shouldHaveYear (pins the corrected KDoc example)" {
-+      Date(2019, 2, 15, 12, 0, 0, 0).shouldHaveYear(2019)
-+      shouldFail {
-+         Date(2019, 2, 15, 12, 0, 0, 0).shouldHaveYear(2020)
-+      }
-+   }
-+
-+   "Date shouldHaveDayOfMonth (pins the corrected KDoc example)" {
-+      Date(2019, 2, 15, 12, 0, 0, 0).shouldHaveDayOfMonth(15)
-+      shouldFail {
-+         Date(2019, 2, 15, 12, 0, 0, 0).shouldHaveDayOfMonth(16)
-+      }
-+   }
-+})
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/date/matchers.kt` (modified, +4/-4)
-```diff
-@@ -2026,7 +2026,7 @@ fun LocalDate.shouldNotBeBetween(a: LocalDate, b: LocalDate) = this shouldNotBe
-  *    val firstDate = LocalDate.of(2019, 2, 15)
-  *    val secondDate = LocalDate.of(2019, 2, 17)
-  *
-- *    date shouldBe after(firstDate, secondDate) // Assertion passes
-+ *    date shouldBe between(firstDate, secondDate) // Assertion passes
-  *
-  *
-  *    val date = LocalDate.of(2019, 2, 15)
-@@ -2114,7 +2114,7 @@ fun LocalDateTime.shouldNotBeBetween(a: LocalDateTime, b: LocalDateTime) = this
-  *    val firstDate = LocalDateTime.of(2019, 2, 15, 12, 0, 0)
-  *    val secondDate = LocalDateTime.of(2019, 2, 17, 12, 0, 0)
-  *
-- *    date shouldBe after(firstDate, secondDate) // Assertion passes
-+ *    date shouldBe between(firstDate, secondDate) // Assertion passes
-  *
-  *
-  *    val date = LocalDateTime.of(2019, 2, 15, 12, 0, 0)
-@@ -2203,7 +2203,7 @@ fun ZonedDateTime.shouldNotBeBetween(a: ZonedDateTime, b: ZonedDateTime) = this
-  *    val firstDate = ZonedDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneId.of("America/Sao_Paulo"))
-  *    val secondDate = ZonedDateTime.of(2019, 2, 17, 12, 0, 0, 0, ZoneId.of("America/Sao_Paulo"))
-  *
-- *    date shouldBe after(firstDate, secondDate) // Assertion passes
-+ *    date shouldBe between(firstDate, secondDate) // Assertion passes
-  *
-  *
-  *    val date = ZonedDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneId.of("America/Sao_Paulo"))
-@@ -2292,7 +2292,7 @@ fun OffsetDateTime.shouldNotBeBetween(a: OffsetDateTime, b: OffsetDateTime) = th
-  *    val firstDate = OffsetDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneOffset.ofHours(-3))
-  *    val secondDate = OffsetDateTime.of(2019, 2, 17, 12, 0, 0, 0, ZoneOffset.ofHours(-3))
-  *
-- *    date shouldBe after(firstDate, secondDate) // Assertion passes
-+ *    date shouldBe between(firstDate, secondDate) // Assertion passes
-  *
-  *
-  *    val date = OffsetDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneOffset.ofHours(-3))
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/date/offsetdatetime.kt` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ fun OffsetDateTime.shouldBeToday() = this should beInTodayODT()
-  * Asserts that the OffsetDateTime does not have a date component of today
-  *
-  * ```
-- *      OffsetDateTime.of(2009, Month.APRIL, 2,2,2).shouldNotBeToday() // Assertion passes
-+ *      OffsetDateTime.of(2009, 4, 2, 2, 2, 0, 0, ZoneOffset.ofHours(-3)).shouldNotBeToday() // Assertion passes
-  * ```
-  */
- fun OffsetDateTime.shouldNotBeToday() = this shouldNot beInTodayODT()
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmMain/kotlin/io/kotest/matchers/date/zoneddatetime.kt` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ fun beInTodayZDT() = object : Matcher<ZonedDateTime> {
-  * Asserts that the ZonedDateTime does not have a date component of today
-  *
-  * ```
-- *      ZonedDateTime.of(2009, Month.APRIL, 2,2,2).shouldNotBeToday() // Assertion passes
-+ *      ZonedDateTime.of(2009, 4, 2, 2, 2, 0, 0, ZoneId.of("America/Sao_Paulo")).shouldNotBeToday() // Assertion passes
-  * ```
-  */
- fun ZonedDateTime.shouldNotBeToday() = this shouldNot beInTodayZDT()
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/date/DateMatchersTest.kt` (modified, +25/-0)
-```diff
-@@ -6,6 +6,7 @@ import io.kotest.core.spec.style.StringSpec
- import io.kotest.matchers.date.after
- import io.kotest.matchers.date.atSameZone
- import io.kotest.matchers.date.before
-+import io.kotest.matchers.date.between
- import io.kotest.matchers.date.haveSameDay
- import io.kotest.matchers.date.haveSameHours
- import io.kotest.matchers.date.haveSameInstantAs
-@@ -348,6 +349,30 @@ class DateMatchersTest : StringSpec() {
-       OffsetDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneOffset.ofHours(-3)).shouldNotBeBetween(OffsetDateTime.of(2019, 2, 16, 12, 0, 0, 0, ZoneOffset.ofHours(-3)), OffsetDateTime.of(2019, 2, 17, 12, 0, 0, 0, ZoneOffset.ofHours(-3)))
-     }
- 
-+    "between() matcher should pass for in-range values and fail otherwise (pins the corrected KDoc examples)" {
-+      LocalDate.of(2019, 2, 16) shouldBe between(LocalDate.of(2019, 2, 15), LocalDate.of(2019, 2, 17))
-+      LocalDateTime.of(2019, 2, 16, 12, 0, 0) shouldBe between(LocalDateTime.of(2019, 2, 15, 12, 0, 0), LocalDateTime.of(2019, 2, 17, 12, 0, 0))
-+      ZonedDateTime.of(2019, 2, 16, 12, 0, 0, 0, ZoneId.of("America/Sao_Paulo")) shouldBe between(ZonedDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneId.of("America/Sao_Paulo")), ZonedDateTime.of(2019, 2, 17, 12, 0, 0, 0, ZoneId.of("America/Sao_Paulo")))
-+      OffsetDateTime.of(2019, 2, 16, 12, 0, 0, 0, ZoneOffset.ofHours(-3)) shouldBe between(OffsetDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneOffset.ofHours(-3)), OffsetDateTime.of(2019, 2, 17, 12, 0, 0, 0, ZoneOffset.ofHours(-3)))
-+      shouldFail {
-+        LocalDate.of(2019, 2, 15) shouldBe between(LocalDate.of(2019, 2, 16), LocalDate.of(2019, 2, 17))
-+      }
-+    }
-+
-+    "between() matcher should compare instants when the value and the range bounds are in different timezones" {
-+      ZonedDateTime.of(2019, 2, 16, 12, 0, 0, 0, ZoneId.of("America/Sao_Paulo")) shouldBe between(ZonedDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneId.of("UTC")), ZonedDateTime.of(2019, 2, 17, 12, 0, 0, 0, ZoneId.of("Asia/Kolkata")))
-+      OffsetDateTime.of(2019, 2, 16, 12, 0, 0, 0, ZoneOffset.ofHours(-3)) shouldBe between(OffsetDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneOffset.UTC), OffsetDateTime.of(2019, 2, 17, 12, 0, 0, 0, ZoneOffset.ofHours(5)))
-+      shouldFail {
-+        // the value's instant is equal to the start of the range, so it is not between
-+        ZonedDateTime.of(2019, 2, 15, 9, 0, 0, 0, ZoneId.of("America/Sao_Paulo")) shouldBe between(ZonedDateTime.of(2019, 2, 15, 12, 0, 0, 0, ZoneId.of("UTC")), ZonedDateTime.of(2019, 2, 17, 12, 0, 0, 0, ZoneId.of("Asia/Kolkata")))
-+      }
-+    }
-+
-+    "ZonedDateTime and OffsetDateTime shouldNotBeToday with explicit zones (pins the corrected KDoc examples)" {
-+      ZonedDateTime.of(2009, 4, 2, 2, 2, 0, 0, ZoneId.of("America/Sao_Paulo")).shouldNotBeToday()
-+      OffsetDateTime.of(2009, 4, 2, 2, 2, 0, 0, ZoneOffset.ofHours(-3)).shouldNotBeToday()
-+    }
-+
-     "LocalDate.shouldBeToday() should match today" {
-       LocalDate.now().shouldBeToday()
-     }
-```
-
-**File**: `kotest-assertions/kotest-assertions-kotlinx-datetime/src/commonMain/kotlin/io/kotest/matchers/kotlinx/datetime/datetime.kt` (modified, +2/-2)
-```diff
-@@ -850,7 +850,7 @@ fun LocalDate.shouldNotBeBetween(a: LocalDate, b: LocalDate) = this shouldNotBe
-  *    val firstDate = LocalDate(2019, 2, 15)
-  *    val secondDate = LocalDate(2019, 2, 17)
-  *
-- *    date shouldBe after(firstDate, secondDate) // Assertion passes
-+ *    date shouldBe between(firstDate, secondDate) // Assertion passes
-  *
-  *
-  *    val date = LocalDate(2019, 2, 15)
-@@ -937,7 +937,7 @@ fun LocalDateTime.shouldNotBeBetween(a: LocalDateTime, b: LocalDateTime) = this
-  *    val firstDate = LocalDateTime(2019, 2, 15, 12, 0, 0)
-  *    val secondDate = LocalDateTime(2019, 2, 17, 12, 0, 0)
-  *
-- *    date shouldBe after(firstDate, secondDate) // Assertion passes
-+ *    date shouldBe between(firstDate, secondDate) // Assertion passes
-  *
-  *
-  *    val date = LocalDateTime(2019, 2, 15, 12, 0, 0)
-```
-
-**File**: `kotest-assertions/kotest-assertions-kotlinx-datetime/src/jvmTest/kotlin/io/kotest/matchers/kotlinx/datetime/LocalDateTest.kt` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+package io.kotest.matchers.kotlinx.datetime
-+
-+import io.kotest.assertions.shouldFail
-+import io.kotest.core.spec.style.StringSpec
++import io.kotest.core.config.AbstractProjectConfig
++import io.kotest.core.extensions.Extension
++import io.kotest.core.listeners.AfterSpecListener
++import io.kotest.core.listeners.BeforeSpecListener
++import io.kotest.core.spec.IsolationMode
++import io.kotest.core.spec.Spec
++import io.kotest.core.spec.SpecRef
++import io.kotest.core.spec.style.FunSpec
++import io.kotest.datatest.withTests
++import io.kotest.engine.TestEngineLauncher
++import io.kotest.engine.extensions.ExtensionException
++import io.kotest.engine.extensions.MultipleExceptions
++import io.kotest.engine.listener.CollectingTestEngineListener
++import io.kotest.matchers.booleans.shouldBeTrue
++import io.kotest.matchers.collections.shouldBeEmpty
++import io.kotest.matchers.collections.shouldContainExactly
 +import io.kotest.matchers.shouldBe
-+import kotlinx.datetime.LocalDate
++import io.kotest.matchers.types.shouldBeInstanceOf
++import java.util.Collections
++import kotlin.reflect.KClass
 +
-+class LocalDateTest : StringSpec({
++/**
++ * A failing beforeSpec callback aborts the spec, but the afterSpec callbacks must still be
++ * invoked so that resources acquired by the callbacks that did run are released.
++ */
++class BeforeSpecFailureAfterSpecTest : FunSpec() {
 +
-+    "between() matcher should pass for in-range values and fail otherwise (pins the corrected KDoc examples)" {
-+        LocalDate(2019, 2, 16) shouldBe between(LocalDate(2019, 2, 15), LocalDate(2019, 2, 17))
-+        shouldFail {
-+            LocalDate(2019, 2, 15) shouldBe between(LocalDate(2019, 2, 16), LocalDate(2019, 2, 17))
-+        }
-+    }
++   init {
 +
-+    "between() matcher treats the start and end of the range as exclusive" {
-+        // value equal to the start of the range is not between
-+        shouldFail {
-+            LocalDate(2019, 2, 15) shouldBe between(LocalDate(2019, 2, 15), LocalDate(2019, 2, 17))
-+        }
-+        // value equal to the end of the range is not between
-+        shouldFail {
-+            LocalDate(2019, 2, 17) shouldBe between(LocalDate(2019, 2, 15), LocalDate(2019, 2, 17))
-+        }
-+        // values immediately inside the range are between
-+        LocalDate(2019, 2, 16) shouldBe between(LocalDate(2019, 2, 15), LocalDate(2019, 2, 17))
-+    }
-+})
++      afterEach {
++         recorder.clear()
++      }
++
++      test("afterSpec listeners should be invoked when a beforeSpec listener fails") {
++
++         val container = object : BeforeSpecListener, AfterSpecListener {
++            override suspend fun beforeSpec(spec: Spec) {
++               recorder.add("container started")
++            }
++
++            override suspend fun afterSpec(spec: Spec) {
++               recorder.add("container stopped")
++            }
++         }
++
++         val listener = execute(PlainSpec::class, projectConfig(container, FailingBeforeSpecListener))
++
++         recorder shouldContainExactly listOf("container started", "boom", "container stopped")
++         listener.specs.values.single().errorOrNull.shouldBeInstanceOf<ExtensionException.BeforeSpecException>()
++         listener.tests.keys.shouldBeEmpty()
++      }
++
++      context("afterSpec function overrides and DSL functions should be invoked when beforeSpec fails") {
++         withTests(
++            IsolationMode.SingleInstance,
++            IsolationMode.InstancePerRoot,
++            IsolationMode.InstancePerTest,
++            IsolationMode.InstancePerLeaf,
++         ) { isolationMode ->
++            val config = object : AbstractProjectConfig() {
++               override val isolationMode = isolationMode
++            }
++
++            val listener = execute(BeforeSpecErrorSpec::class, config)
++
++            listener.specs.values.single().isError.shouldBeTrue()
++            listener.tests.keys.shouldBeEmpty()
++            recorder shouldContainExactly listOf("beforeSpec", "afterSpec function", "afterSpec DSL")
++         }
++      }
++
++      test("autocloseables registered before the failure should be closed") {
++         execute(AutoCloseSpec::class, projectConfig(FailingBeforeSpecListener))
++         closed.shouldBeTrue()
++      }
++
++      test("errors from afterSpec should be reported alongside the beforeSpec error") {
++         val listener = execute(PlainSpec::class, projectConfig(FailingBeforeSpecListener, FailingAfterSpecListener))
++
++         val error = listener.specs.values.single().errorOrNull
++         error.shouldBeInstanceOf<MultipleExceptions>()
++         error.causes.map { it::class } shouldContainExactly listOf(
++            ExtensionException.BeforeSpecException::class,
++            ExtensionException.AfterSpecException::class,
++         )
++      }
++   }
++}
++
++private fun projectConfig(vararg exts: Extension) = object : AbstractProjectConfig() {
++   override val extensions = exts.toList()
++}
++
++private suspend fun execute(
++   kclass: KClass<out Spec>,
++   config: AbstractProjectConfig,
++): CollectingTestEngineListener {
++   val listener = CollectingTestEngineListener()
++   // the specs under test must run even when this test class was selected by a filter
++   TestEngineLauncher().withoutEnvFilters()
++      .withListener(listener)
++      .withSpecRefs(SpecRef.Reference(kclass))
++      .withProjectConfig(config)
++      .execute()
++   return listener
++}
++
++private val recorder = Collections.synchronizedList(mutableListOf<String>())
++
++@Volatile
++private var closed = false
++
++private object FailingBeforeSpecListener : BeforeSpecListener {
++   override suspend fun beforeSpec(spec: Spec) {
++      recorder.add("boom")
++      error("boom")
++   }
++}
++
++private object FailingAfterSpecListener : AfterSpecListener {
++   override suspend fun afterSpec(spec: Spec) {
++      error("bang")
++   }
++}
++
++private class PlainSpec : FunSpec() {
++   init {
++      test("a") {}
++   }
++}
++
++private class BeforeSpecErrorSpec : FunSpec() {
++   override suspend fun beforeSpec(spec: Spec) {
++      recorder.add("beforeSpec")
++      error("boom")
++   }
++
++   override suspend fun afterSpec(spec: Spec) {
++    
+```
+
+**File**: `kotest-framework/kotest-framework-engine/src/jvmTest/kotlin/com/sksamuel/kotest/engine/spec/interceptor/BeforeAfterSpecCallbacksInterceptorTest.kt` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++package com.sksamuel.kotest.engine.spec.interceptor
++
++import io.kotest.core.config.AbstractProjectConfig
++import io.kotest.core.listeners.AfterSpecListener
++import io.kotest.core.spec.Spec
++import io.kotest.core.spec.SpecRef
++import io.kotest.core.spec.style.FunSpec
++import io.kotest.core.test.TestCase
++import io.kotest.engine.config.ProjectConfigResolver
++import io.kotest.engine.config.SpecConfigResolver
++import io.kotest.engine.extensions.ExtensionException
++import io.kotest.engine.extensions.MultipleExceptions
++import io.kotest.engine.spec.SpecExtensions
++import io.kotest.engine.spec.interceptor.NextSpecInterceptor
++import io.kotest.engine.spec.interceptor.instance.BeforeAfterSpecCallbacksInterceptor
++import io.kotest.engine.test.TestResult
++import io.kotest.matchers.shouldBe
++import io.kotest.matchers.types.shouldBeInstanceOf
++
++class BeforeAfterSpecCallbacksInterceptorTest : FunSpec() {
++   init {
++
++      test("a failure returned by next should be reported alongside an afterSpec failure") {
++
++         val downstream = RuntimeException("downstream")
++         val next = NextSpecInterceptor { Result.failure<Map<TestCase, TestResult>>(downstream) }
++
++         val spec = CallbackSpec()
++         val result = BeforeAfterSpecCallbacksInterceptor(specExtensions).intercept(
++            spec,
++            SpecRef.Reference(spec::class, spec::class.java.name),
++            next,
++         )
++
++         val error = result.exceptionOrNull()
++         error.shouldBeInstanceOf<MultipleExceptions>()
++         error.causes.first() shouldBe downstream
++         error.causes[1].shouldBeInstanceOf<ExtensionException.AfterSpecException>()
++      }
++   }
++}
++
++private val specExtensions = SpecExtensions(
++   SpecConfigResolver(object : AbstractProjectConfig() {
++      override val extensions = listOf(FailingAfterSpecListener)
++   }),
++   ProjectConfigResolver(),
++)
++
++private object FailingAfterSpecListener : AfterSpecListener {
++   override suspend fun afterSpec(spec: Spec) {
++      error("bang")
++   }
++}
++
++private class CallbackSpec : FunSpec()
 ```
 
 ---
 
-### Incident Patch 3: `1bdf1431` (2026-11-20)
-**Commit Message**: Fix odd matchers for negative integers (#6290)
+### Incident Patch 3: `1a370fe9` (2026-11-28)
+**Commit Message**: fix(gradle-plugin): support Gradle isolated projects (#6299)
 
-`(-3).shouldBeOdd()` currently fails, while `(-3).shouldNotBeOdd()`
-passes. Both the Int and Long matchers check for a remainder of 1, but
-Kotlin gives -1 for `-3 % 2`.
+Fixes #6297
 
-Check for a nonzero remainder instead. The regression tests exercise
-both assertions with negative and positive values, zero, and the integer
-bounds.
+## What was wrong
 
-Ran the assertions-core JVM tests and `apiCheck`.
+With Gradle isolated projects enabled, a subproject applying the plugin
+fails to configure:
 
----------
+- `Project ':app' cannot access 'Project.layout' functionality on
+another project ':'`: the root reports dir was read from
+`rootProject.layout.buildDirectory`
+- `Project ':app' cannot dynamically look up a property in the parent
+project ':'`: `kotest.include` was read with `Project.findProperty`
 
-Co-authored-by: Alfonso Ristorato <[REDACTED_EMAIL]>
+## What changed
 
-**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/ints/int.kt` (modified, +1/-1)
+- The root reports dir is now `<rootDir>/build`
+(`Project.DEFAULT_BUILD_DIR_NAME`). A build that relocates the root
+`buildDirectory` now gets root reports under `<rootDir>/build` (covered
+by a test).
+- `kotest.include` is read with `providers.gradleProperty`. `-P` and
+`gradle.properties` keep working (`-P` is covered by a test), and `ext`
+entries are no longer picked up. On Gradle 9.4.1, `-D` system properties
+were not picked up by `findProperty` either.
+
+## How to verify
+
+`KotestPluginIsolatedProjectsTest` (Gradle TestKit) configures a sample
+multi-project build with `org.gradle.unsafe.isolated-projects=true` and
+checks three things: `:app:tasks --all` configures (this fails on master
+wit
+
+**File**: `kotest-framework/kotest-framework-plugin-gradle/build.gradle.kts` (modified, +14/-0)
 ```diff
-@@ -92,7 +92,7 @@ fun Int.shouldNotBeOdd(): Int {
- fun beOdd() = object : Matcher<Int> {
-    override fun test(value: Int): MatcherResult =
-       MatcherResult(
--         value % 2 == 1,
-+         value % 2 != 0,
-          { "$value should be odd" },
-          { "$value should be even" })
+@@ -1,3 +1,5 @@
++import org.gradle.api.artifacts.Configuration
++import org.gradle.plugin.devel.tasks.PluginUnderTestMetadata
+ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+ import java.nio.file.Files
+@@ -12,21 +14,33 @@ plugins {
+ group = "io.kotest"
+ version = Ci.gradleRelease
+ 
++// plugins applied by the sample project of the functional tests; the Kotlin Gradle plugin is only a
++// compileOnly dependency of this plugin, so it must be added to the TestKit plugin classpath explicitly
++val functionalTestPlugins: Configuration = configurations.create("functionalTestPlugins") {
++   isCanBeConsumed = false
++}
++
+ dependencies {
+    compileOnly(libs.kotlin.gradle.plugin)
+    compileOnly(projects.kotestFramework.kotestFrameworkEngine)
+    implementation(libs.power.assert.plugin)
+    implementation(libs.asm) // used to poke into classes to see if they are specs when running JVM tests
+    testImplementation(libs.kotlin.gradle.plugin)
++   testImplementation(gradleTestKit())
+    testImplementation(projects.kotestRunner.kotestRunnerJunit5)
+    testImplementation(projects.kotestAssertions.kotestAssertionsCore)
++   add("functionalTestPlugins", libs.kotlin.gradle.plugin)
+ }
+ 
+ tasks.test {
+    useJUnitPlatform()
+    systemProperty("kotestVersion", version)
+ }
+ 
++tasks.withType<PluginUnderTestMetadata>().configureEach {
++   pluginClasspath.from(functionalTestPlugins)
++}
++
+ //tasks.withType<Test>().configureEach {
+ //   enabled = !project.hasProperty(Ci.JVM_ONLY)
+ 
+```
+
+**File**: `kotest-framework/kotest-framework-plugin-gradle/src/main/kotlin/io/kotest/framework/gradle/KotestPlugin.kt` (modified, +7/-4)
+```diff
+@@ -308,7 +308,7 @@ abstract class KotestPlugin : Plugin<Project> {
+ 
+          // we can execute check or test tasks with -Pkotest.include and this will then be
+          // passed to the kotest runtime as an environment variable to filter specs and tests
+-         project.findProperty(KOTEST_INCLUDE_PROPERTY)?.let { include.set(it.toString()) }
++         project.providers.gradleProperty(KOTEST_INCLUDE_PROPERTY).orNull?.let { include.set(it) }
+ 
+          // these are the JVM compile tasks that produce the classes we want to test
+          inputs.files(project.tasks.withType<KotlinCompile>().map { it.outputs.files })
+@@ -495,7 +495,7 @@ abstract class KotestPlugin : Plugin<Project> {
+ 
+             // we can execute check or test tasks with -Pkotest.include and this will then be
+             // passed to the kotest runtime as an environment variable to filter specs and tests
+-            project.findProperty(KOTEST_INCLUDE_PROPERTY)?.let { include.set(it.toString()) }
++            project.providers.gradleProperty(KOTEST_INCLUDE_PROPERTY).orNull?.let { include.set(it) }
+ 
+             // we depend on the standard android host test task to ensure compilation has happened
+             dependsOn(ANDROID_HOST_TEST_TASK_NAME)
+@@ -589,7 +589,7 @@ abstract class KotestPlugin : Plugin<Project> {
+ 
+                // we can execute check or test tasks with -Pkotest.include and this will then be
+                // passed to the kotest runtime as an environment variable to filter specs and tests
+-               project.findProperty(KOTEST_INCLUDE_PROPERTY)?.let { include.set(it.toString()) }
++               project.providers.gradleProperty(KOTEST_INCLUDE_PROPERTY).orNull?.let { include.set(it) }
+ 
+                // we depend on the standard android test task to ensure compilation has happened
+                dependsOn(androidTestTaskName(compilation))
+@@ -678,7 +678,10 @@ abstract class KotestPlugin : Plugin<Project> {
+    }
+ 
+    private fun getRootTestReportsDir(project: Project, taskName: String): Provider<Directory> {
+-      val baseDirectory = project.rootProject.layout.buildDirectory
++      // reading the layout of the root project is not allowed with Gradle isolated projects,
++      // so the default build directory of the root project is used instead
++      val rootBuildDirectory = project.rootDir.resolve(Project.DEFAULT_BUILD_DIR_NAME)
++      val baseDirectory = project.objects.directoryProperty().fileValue(rootBuildDirectory)
+       return baseDirectory.dir("$TESTS_DIR_NAME/$taskName")
+    }
  }
 ```
 
-**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/longs/long.kt` (modified, +1/-1)
+**File**: `kotest-framework/kotest-framework-plugin-gradle/src/test/kotlin/io/kotest/framework/gradle/KotestPluginIsolatedProjectsTest.kt` (added, +100/-0)
 ```diff
-@@ -94,7 +94,7 @@ fun Long.shouldNotBeOdd(): Long {
- fun lbeOdd() = object : Matcher<Long> {
-    override fun test(value: Long): MatcherResult =
-       MatcherResult(
--         value % 2 == 1L,
-+         value % 2 != 0L,
-          { "$value should be odd" },
-          { "$value should be even" })
- }
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/numerics/IntMatchersTest.kt` (modified, +12/-0)
-```diff
-@@ -11,6 +11,8 @@ import io.kotest.matchers.ints.shouldBeNegative
- import io.kotest.matchers.ints.shouldBePositive
- import io.kotest.matchers.ints.shouldBeZero
- import io.kotest.matchers.ints.shouldNotBeZero
-+import io.kotest.matchers.ints.shouldBeOdd
-+import io.kotest.matchers.ints.shouldNotBeOdd
- import io.kotest.core.spec.style.StringSpec
- import io.kotest.matchers.should
- import io.kotest.matchers.shouldBe
-@@ -78,6 +80,16 @@ class IntMatchersTest : StringSpec() {
-       "isOdd" {
-          3 shouldBe beOdd()
-          4 shouldNotBe beOdd()
+@@ -0,0 +1,100 @@
++package io.kotest.framework.gradle
 +
-+         listOf(1, 3, -1, -3, Int.MIN_VALUE + 1, Int.MAX_VALUE).forEach { value ->
-+            value.shouldBeOdd()
-+            shouldThrow<AssertionError> { value.shouldNotBeOdd() }
++import io.kotest.core.spec.style.FunSpec
++import io.kotest.matchers.shouldBe
++import io.kotest.matchers.string.shouldContain
++import org.gradle.testkit.runner.BuildResult
++import org.gradle.testkit.runner.GradleRunner
++import java.io.File
++import java.nio.file.Files
++import java.util.concurrent.CopyOnWriteArrayList
++
++class KotestPluginIsolatedProjectsTest : FunSpec({
++
++   // the sample projects are deleted when the spec is done
++   afterSpec {
++      tempDirs.forEach { it.deleteRecursively() }
++      tempDirs.clear()
++   }
++
++   // a multi-project build with Gradle isolated projects enabled, the plugin is applied by the :app subproject
++   fun sample(): File {
++      val projectDir = Files.createTempDirectory("kotest-isolated-projects").toFile()
++      tempDirs.add(projectDir)
++      projectDir.resolve("settings.gradle.kts").writeText(
++         """
++         rootProject.name = "sample"
++         include("app")
++         """.trimIndent()
++      )
++      projectDir.resolve("gradle.properties").writeText("org.gradle.unsafe.isolated-projects=true\n")
++      projectDir.resolve("app").mkdirs()
++      // the last block prints what the plugin configured, so that the tests can assert on it
++      projectDir.resolve("app/build.gradle.kts").writeText(
++         """
++         plugins {
++            kotlin("jvm")
++            id("io.kotest")
 +         }
 +
-+         listOf(0, 2, -2, Int.MIN_VALUE).forEach { value ->
-+            shouldThrow<AssertionError> { value.shouldBeOdd() }
-+            value.shouldNotBeOdd()
++         afterEvaluate {
++            val task = tasks.named<io.kotest.framework.gradle.tasks.KotestJvmTask>("jvmKotest").get()
++            println("$INCLUDE_PREFIX" + task.include.orNull)
++            println("$ROOT_REPORTS_PREFIX" + task.rootTestReportsDir.get().asFile.canonicalPath)
 +         }
-       }
- 
-       "inRange" {
-```
-
-**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/numerics/LongMatchersTest.kt` (modified, +14/-0)
-```diff
-@@ -7,6 +7,8 @@ import io.kotest.matchers.comparables.beLessThan
- import io.kotest.matchers.comparables.beLessThanOrEqualTo
- import io.kotest.matchers.longs.shouldBeNegative
- import io.kotest.matchers.longs.shouldBePositive
-+import io.kotest.matchers.longs.shouldBeOdd
-+import io.kotest.matchers.longs.shouldNotBeOdd
- import io.kotest.matchers.longs.shouldBeZero
- import io.kotest.matchers.longs.shouldNotBeZero
- import io.kotest.core.spec.style.StringSpec
-@@ -27,6 +29,18 @@ import io.kotest.matchers.longs.shouldNotBeAtMost
- class LongMatchersTest : StringSpec() {
-   init {
- 
-+    "isOdd" {
-+      listOf(1L, 3L, -1L, -3L, Long.MIN_VALUE + 1L, Long.MAX_VALUE).forEach { value ->
-+        value.shouldBeOdd()
-+        shouldThrow<AssertionError> { value.shouldNotBeOdd() }
-+      }
++         """.trimIndent()
++      )
++      return projectDir
++   }
 +
-+      listOf(0L, 2L, -2L, Long.MIN_VALUE).forEach { value ->
-+        shouldThrow<AssertionError> { value.shouldBeOdd() }
-+        value.shouldNotBeOdd()
-+      }
-+    }
++   // listing the tasks configures every task, including the ones the plugin registers lazily
++   fun configure(projectDir: File, vararg arguments: String): BuildResult = GradleRunner.create()
++      .withProjectDir(projectDir)
++      .withPluginClasspath()
++      .withArguments(*arguments, ":app:tasks", "--all")
++      .build()
 +
-     "be positive" {
-       1L.shouldBePositive()
- 
-```
-
-**File**: `skills/kotest/references/ASSERTIONS-REFERENCE.md` (modified, +1/-1)
-```diff
-@@ -166,7 +166,7 @@ c.shouldBeBetween(lower, upper)        // inclusive
- 
- n.shouldBeBetween(1, 10)
- n.shouldBeInRange(1..100)
--n.shouldBeEven(); n.shouldBeOdd(); n.shouldBeZero()
-+n.shouldBeEven(); n.shouldBeOdd(); n.shouldBeZero()  // In 6.2.7, Int/Long.shouldBeOdd() rejects negative odd values
- n.shouldBePositive(); n.shouldBeNegative()
- d shouldBe (3.14 plusOrMinus 0.01)     // floating-point tolerance
- d.shouldBeNaN(); d.shouldBePositiveInfinity()
++   // see https://github.com/kotest/kotest/issues/6297
++   test("the plugin is compatible with Gradle isolated projects") {
++      val result = configure(sample())
++
++      // isolated projects turn the configuration cache on, so fail loudly if Gradle ignores the property
++      result.output shouldContain "Configuration cache entry stored."
++   }
++
++   // the plugin cannot read the build directory of the root project with isolated projects,
++   // so the root reports always go to the default build directory of the root project
++   test("root reports stay under <rootDir>/build when the root project relocates its build directory") {
++      val projectDir = sample()
++      projectDir.resolve("build.gradle.kts").writeText(
++         """
++         layout.buildDirectory.set(layout.projectDirectory.dir("relocated"))
++         """.trimIndent()
++      )
++
++      val result = configure(projectDir)
++
++      val expectedRootReports = File(projectDir, "build").resolve("test-results/jvmKotest").canonicalPath
++      result.output.lineSequence().filter { it.startsWith(ROOT_REPORTS_PREFIX) }.toList() shouldBe listOf(
++         "$ROOT_REPORTS_PREFIX$expectedRootReports"
++      )
++   }
++
++   test("kotest.include passed as a Gradle property is honoured with isolated projects") {
++      val include = "com.example.SampleSpec"
++
++      val result = configure(sample(), "-P${KotestPlugin.KOTEST_INCLUDE_PROPERTY}=$include")
++
++      result.output.lineSequence().filter { it.startsWith(INCLUDE_PREFIX) }.toList() shouldBe listOf(
++         "$INCLUDE_PREFIX$include"
++      )
++   }
++}) {
++   companion object {
++      private const val INCLUDE_PREFIX = "kotestTaskInclude="
++      private const val ROOT_REPORTS_PREFIX = "kotestTaskRootReports="
++
++      // shared across the spec instances, one per test
++      private val tempDirs = CopyOnWriteArrayList<File>()
++   }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6299** (2026-11-28): fix(gradle-plugin): support Gradle isolated projects (@Inf1mum)
+- **PR #6298** (2026-11-28): fix(engine): invoke afterSpec callbacks when beforeSpec fails (#6208) (@Inf1mum)
+- **PR #6296** (2026-11-29): Capture test output per test and report it on failure, including under concurrent specs (@mdedetrich)
+- **PR #6294** (2026-11-28): fix(engine): reset the pinned spec listener when downstream notification throws (@Inf1mum)
 - **PR #6292** (2026-11-19): use our gradle wrapper over the default gradle when the plugin is in use (@alfonsoristorato)
 - **PR #6291** (2026-11-20): Fix case-insensitive substring matching for Unicode strings (@GiHoon1123)
-- **PR #6290** (2026-11-20): Fix odd matchers for negative integers (@GiHoon1123)
-- **PR #6289** (2026-11-19): docs(assertions): fix date/time KDoc examples referencing nonexistent overloads (@Inf1mum)
-- **PR #6288** (2026-11-17): fix(matchers): report honest failure messages from matchInOrder/matchInOrderSubset on edge inputs (@Inf1mum)
-- **PR #6285** (2026-11-19): docs(assertions): correct self-contradicting shouldHaveNano KDoc example (@Inf1mum)
 
 ---
 
@@ -1212,35 +1582,51 @@ Co-authored-by: Alfonso Ristorato <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. assertions): correct empty-collection KDoc on shouldNotContainExactCopies
+## X. engine): reset the pinned spec listener when downstream notification throws
 
 **RULE**:
-When implementing operations in `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/collections/ContainExactCopies.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/listener/PinnedSpecTestEngineListener.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c74cc918`: assertions): correct empty-collection KDoc on shouldNotContainExactCopies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64e971d0`: engine): reset the pinned spec listener when downstream notification throws. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/collections/ContainExactCopies.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-framework/kotest-framework-engine/src/commonMain/kotlin/io/kotest/engine/listener/PinnedSpecTestEngineListener.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
- * An empty collection will always pass (vacuous truth).
- * See: https://en.wikipedia.org/wiki/Vacuous_truth
- * An empty collection will always pass (vacuous truth).
- * See: https://en.wikipedia.org/wiki/Vacuous_truth
+         try {
+            listener.specStarted(ref)
+         } catch (t: Throwable) {
+            // the downstream listener failed to process the start event, and since the
+            // executor will not invoke specFinished for a spec that failed to start, we
+            // must release the pin here or every subsequent spec would be queued forever
+            runningSpec = null
+            replay()
+            throw t
+         }
+         try {
+            listener.specFinished(ref, result)
+         } finally {
+            // if the downstream listener throws, we must still release the pin and replay
+            // the queued callbacks, otherwise every subsequent spec is queued and never reported
+            runningSpec = null
+            replay()
+         }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
- * An empty collection will always fail.
- * An empty collection will always fail.
+         listener.specStarted(ref)
+         listener.specFinished(ref, result)
+         runningSpec = null
+         replay()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c74cc918` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64e971d0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

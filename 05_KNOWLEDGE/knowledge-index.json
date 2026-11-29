@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T18:21:27.521Z",
+  "last_updated": "2026-11-29T18:30:26.589Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27585,
+  "total_items": 27593,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225443,8 +225443,8 @@
       "slug": "higress-group-higress",
       "platform": "github",
       "source_url": "https://github.com/higress-group/higress",
-      "source_version": "e41d82d2",
-      "content_hash": "b674df434c1414453f481b3fa6745b40a05347c203bc0315c009b08c5ecbcfdb",
+      "source_version": "7dfd8708",
+      "content_hash": "bba49db26291815252a1a21e91142d7b0cf6da7e336e5172f3a5bea85c2f9ca4",
       "dossier_path": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "promoted_rules": [
@@ -225487,6 +225487,11 @@
           "number": 11137,
           "title": "prepare plugin snapshot 2.2.7",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11263,
+          "title": "release v2.2.7",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225494,7 +225499,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:05:40.869Z",
+      "verified_at": "2026-11-29T18:30:18.987Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225548,10 +225553,10 @@
       "relative_path": "08_VERIFICATION/higress-group-higress-verification-protocol-empirical-defect-shield-for-higress-.md",
       "title": "Verification Protocol: Empirical Defect Shield for higress-group/higress",
       "repository": "higress-group/higress",
-      "source_version": "e41d82d2",
-      "content_hash": "0e86bc02ebb598d3c327a3062c2905c859855927a030ac8219e8bfad91c4d4ee",
+      "source_version": "7dfd8708",
+      "content_hash": "e958e54df41273e38969e9ca40776b3f781a9afc58cc55e5748737055eccf077",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:05:41.732Z"
+      "persisted_at": "2026-11-29T18:30:19.949Z"
     },
     "learn-github-mitmproxy-mitmproxy": {
       "learning_id": "learn-github-mitmproxy-mitmproxy",
@@ -237822,8 +237827,8 @@
       "slug": "pola-rs-polars",
       "platform": "github",
       "source_url": "https://github.com/pola-rs/polars",
-      "source_version": "4ba28fb5",
-      "content_hash": "f2d06e619a7168cc840c9abb60fb95b7398e47443ca3b13afb52d78d64bd460f",
+      "source_version": "556a6415",
+      "content_hash": "e5af2f642b0d3bdc14f9311aebf627a80c2fd32d8522f993818a27291225016a",
       "dossier_path": "07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
       "promoted_rules": [
@@ -237881,6 +237886,11 @@
           "number": 11098,
           "title": "Raise `DuplicateError` instead of panicking on duplicate field names in `list.to",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11261,
+          "title": "Raise `IndexError` for out-of-range `Categories` lookups",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237888,7 +237898,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T12:09:25.733Z",
+      "verified_at": "2026-11-29T18:30:11.226Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237930,10 +237940,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "repository": "pola-rs/polars",
-      "source_version": "4ba28fb5",
-      "content_hash": "bcf67ea8dd4ee350028a1678fa6ca0065d85872831335f4673f3153027a1989d",
+      "source_version": "556a6415",
+      "content_hash": "7e0f1ce8f858c1e0fe54a4dcc8bd8aab14e86044e0d2e218981c9c9eb2dc92e8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T12:09:26.678Z"
+      "persisted_at": "2026-11-29T18:30:11.992Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars",
@@ -237942,10 +237952,10 @@
       "relative_path": "08_VERIFICATION/pola-rs-polars-verification-protocol-empirical-defect-shield-for-pola-rs-polars.md",
       "title": "Verification Protocol: Empirical Defect Shield for pola-rs/polars",
       "repository": "pola-rs/polars",
-      "source_version": "4ba28fb5",
-      "content_hash": "39abe33f4e2e092c0d774a0464c9a3dacb57fbced6f8e790497eb004e8d5f7f3",
+      "source_version": "556a6415",
+      "content_hash": "b43dfd3132e05a750fc9111965c820944ef4e7596da5d86333d303854262ed4f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T12:09:26.916Z"
+      "persisted_at": "2026-11-29T18:30:12.207Z"
     },
     "learn-github-yugabyte-yugabyte-db": {
       "learning_id": "learn-github-yugabyte-yugabyte-db",
@@ -238115,9 +238125,9 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "repository": "pola-rs-polars-learnings",
       "source_version": "HEAD",
-      "content_hash": "1998a90f85c59621a803398df87ff66e26bf4bbb3ba4611db8f15515d6e2f88f",
+      "content_hash": "1b6d1090ee0a51bf738f40d164e9f35e5bd1624e1864a5a66ae4cddf234fb0d3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T12:09:34.994Z"
+      "persisted_at": "2026-11-29T18:30:23.416Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pola-rs-polars-learnings",
@@ -238127,9 +238137,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pola-rs-polars-learnings",
       "repository": "pola-rs-polars-learnings",
       "source_version": "HEAD",
-      "content_hash": "97b2946fdf93d2dc1bee65619172006a9e85dff3a8363ac095dbd8b77861a030",
+      "content_hash": "74392f76b160e9c6c8cad51334f15d94dd39db5147f3cacd70e20dab9ecfc346",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T12:09:35.226Z"
+      "persisted_at": "2026-11-29T18:30:23.640Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core-inv",
@@ -241782,8 +241792,8 @@
       "slug": "kotest-kotest",
       "platform": "github",
       "source_url": "https://github.com/kotest/kotest",
-      "source_version": "1185d7cf",
-      "content_hash": "6e5be600d9b802b26c12a7645da4a943507d8b914bb29721a4cf6eea5c4f8c4a",
+      "source_version": "5c90b2af",
+      "content_hash": "8b0aa628337f5ff96f657308c072da5d768974c6d086cd588caf632f392c7bd4",
       "dossier_path": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "promoted_rules": [
@@ -241806,6 +241816,11 @@
           "number": 10371,
           "title": "enable concurrent launching of tests and specs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11262,
+          "title": "reset the pinned spec listener when downstream notification throws",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241813,7 +241828,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T22:30:11.404Z",
+      "verified_at": "2026-11-29T18:30:16.977Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241867,10 +241882,10 @@
       "relative_path": "08_VERIFICATION/kotest-kotest-verification-protocol-empirical-defect-shield-for-kotest-kotest.md",
       "title": "Verification Protocol: Empirical Defect Shield for kotest/kotest",
       "repository": "kotest/kotest",
-      "source_version": "1185d7cf",
-      "content_hash": "85fcfd8070ccf9f504fd4ded7d64237843842fcf71d2300e4fb38525cf5dfac8",
+      "source_version": "5c90b2af",
+      "content_hash": "2dcc4f694139bf7c7ecad3961eb830005d695f75d1f12d1f130b45eccf1abcef",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T22:30:12.520Z"
+      "persisted_at": "2026-11-29T18:30:17.988Z"
     },
     "rule-8536": {
       "learning_id": "rule-8536",
@@ -242089,9 +242104,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kotest-kotest-learnings",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "470d941171ddaae5719a8d07df7282b85825671115ac2c7bb3f9f346ca17deb1",
+      "content_hash": "90610627c2a2f3678b3d52ad9eca8357fa77dbfdab3e603ee38aacdd963e8651",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T22:30:18.895Z"
+      "persisted_at": "2026-11-29T18:30:26.589Z"
     },
     "learn-huggingface-microsoft-frognano-4b-2609": {
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
@@ -244020,7 +244035,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
       "source_version": "hf-conceptcountry-qwen-concept-27b",
-      "content_hash": "69b044a0894cb21bb4ce25d53319b044c350f50a22434c308111078e80707206",
+      "content_hash": "b5ad3bd0ca02107bd7fea5b8d4439c6d3225df09b705d57ccb68e5182a0e1751",
       "dossier_path": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
       "promoted_rules": [],
@@ -244029,7 +244044,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T05:48:34.445Z",
+      "verified_at": "2026-11-29T18:30:09.189Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244046,9 +244061,9 @@
       "title": "Research & Knowledge Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
       "repository": "ConceptCountry/qwen-concept-27b",
       "source_version": "hf-conceptcountry-qwen-concept-27b",
-      "content_hash": "fbd7488d8184b4547087c3497655a6f5646203ac4a0df164266daca37ec08b47",
+      "content_hash": "ba2d63a87a67041df0775896f76ff4dcb62c83129f661987fc3f273f7cda4c9b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T05:48:35.056Z"
+      "persisted_at": "2026-11-29T18:30:09.725Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conceptcountry-qwen-concept-27b-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conceptcountry-qwen-concept-27b-learnings-cor",
@@ -244058,9 +244073,9 @@
       "title": "Research & Knowledge Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
       "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "5475baae1cdf0fb82bd93f304a131a2d3d3e4f0b5fe6ad41be30161bd77e6653",
+      "content_hash": "f1f675484b5c5420acfad3fcc0cac5de460e1ef3f00850c222ecee257b48ac64",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T05:48:49.991Z"
+      "persisted_at": "2026-11-29T18:30:24.117Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-35b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-35b-learnings-core-invariants",
@@ -290642,10 +290657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "repository": "kotest/kotest",
-      "source_version": "1bdf1431",
-      "content_hash": "fc3651653c59894dd5ca34bf13566d81cff5401e28558eb2067c1a9a6c61243a",
+      "source_version": "5c90b2af",
+      "content_hash": "7d1330edb85dc4fce8e1f69cb91da200a08bcdca89c886cfc4b3f68f8ebbd52f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T07:37:10.917Z"
+      "persisted_at": "2026-11-29T18:30:17.748Z"
     },
     "rule-9124": {
       "learning_id": "rule-9124",
@@ -290782,9 +290797,9 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c7a4ca1c21b93b6462d930599e64ebb25fe5daf1da10014a403fb0e744ccb87",
+      "content_hash": "d3d92a9592073831b38dd9fbbf99f2f159298fe2cb61b738e5d1e4fd260edb79",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T07:37:24.059Z"
+      "persisted_at": "2026-11-29T18:30:26.370Z"
     },
     "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b": {
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
@@ -375298,10 +375313,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-higress-group-higress-design-intelligence-higress-group-higress-core-invariants.md",
       "title": "Design Intelligence: higress-group/higress Core Invariants",
       "repository": "higress-group/higress",
-      "source_version": "e41d82d2",
-      "content_hash": "f6c92b9cbd10459bcf8b4b4fbc09dcae077f39156acb5fd2b6b6600225c5dbc7",
+      "source_version": "7dfd8708",
+      "content_hash": "7899f6f912e61f99bc70df392263a6e14e6375fd6613c89ed1bad275beabd19d",
       "domain_letter": "F",
-      "persisted_at": "2026-11-28T20:05:41.546Z"
+      "persisted_at": "2026-11-29T18:30:19.734Z"
     },
     "rule-11138": {
       "learning_id": "rule-11138",
@@ -379675,6 +379690,108 @@
       "content_hash": "ccd3ece4a7b718083c4cb8986e9b7ba8ae1b2bd83077a144f8a8c3f55291e133",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T18:11:11.733Z"
+    },
+    "rule-11261": {
+      "learning_id": "rule-11261",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11261,
+      "title": "Raise `IndexError` for out-of-range `Categories` lookups",
+      "source_url": "https://github.com/pola-rs/polars",
+      "source_version": "556a6415",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T18:30:11.226Z"
+    },
+    "candidate_directive-raise-indexerror-for-out-of-range-categories-lookups": {
+      "item_id": "candidate_directive-raise-indexerror-for-out-of-range-categories-lookups",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CBAM-raise-indexerror-for-out-of-range-categories-lookups.md",
+      "title": "Raise `IndexError` for out-of-range `Categories` lookups",
+      "repository": "pola-rs/polars",
+      "source_version": "556a6415",
+      "content_hash": "b0a9e9275cc761d72c158228a367585341a9bf0aca4bda9f8eb51a5afcc186fa",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T18:30:11.759Z"
+    },
+    "rule-11262": {
+      "learning_id": "rule-11262",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11262,
+      "title": "reset the pinned spec listener when downstream notification throws",
+      "source_url": "https://github.com/kotest/kotest",
+      "source_version": "5c90b2af",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T18:30:16.977Z"
+    },
+    "candidate_directive-reset-the-pinned-spec-listener-when-downstream-notification-throws": {
+      "item_id": "candidate_directive-reset-the-pinned-spec-listener-when-downstream-notification-throws",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CFQ7-reset-the-pinned-spec-listener-when-downstream-notification-throws.md",
+      "title": "reset the pinned spec listener when downstream notification throws",
+      "repository": "kotest/kotest",
+      "source_version": "5c90b2af",
+      "content_hash": "544130d69851f06660384149c5682e3e02045d3ac1c31a9ac8fcafb5e98d65f2",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T18:30:17.507Z"
+    },
+    "rule-11263": {
+      "learning_id": "rule-11263",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11263,
+      "title": "release v2.2.7",
+      "source_url": "https://github.com/higress-group/higress",
+      "source_version": "7dfd8708",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T18:30:18.987Z"
+    },
+    "candidate_directive-release-v2-2-7": {
+      "item_id": "candidate_directive-release-v2-2-7",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CHA1-release-v2-2-7.md",
+      "title": "release v2.2.7",
+      "repository": "higress-group/higress",
+      "source_version": "7dfd8708",
+      "content_hash": "ca6b67bc4c4254c2fe3fef595f1690ddec46b761a60e7e15a1fffce73620a586",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T18:30:19.514Z"
+    },
+    "candidate_directive-python-raise-indexerror-for-out-of-range-categories-lookups": {
+      "item_id": "candidate_directive-python-raise-indexerror-for-out-of-range-categories-lookups",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CK4F-python-raise-indexerror-for-out-of-range-categories-lookups.md",
+      "title": "python): Raise `IndexError` for out-of-range `Categories` lookups",
+      "repository": "pola-rs-polars-learnings",
+      "source_version": "HEAD",
+      "content_hash": "247f475cd019834cac6e16801ea1304dfeae826faeebc6a6ce57f825a90a1e9b",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T18:30:23.200Z"
+    },
+    "candidate_directive-engine-reset-the-pinned-spec-listener-when-downstream-notification-throws": {
+      "item_id": "candidate_directive-engine-reset-the-pinned-spec-listener-when-downstream-notification-throws",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CMEF-engine-reset-the-pinned-spec-listener-when-downstream-notification-throws.md",
+      "title": "engine): reset the pinned spec listener when downstream notification throws",
+      "repository": "kotest-kotest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5884dc7c0903243b240bc04445ec82c901e1cec31e5a28f0f350ee0e630c60c6",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T18:30:26.154Z"
     }
   },
   "ai-builder-brain": {

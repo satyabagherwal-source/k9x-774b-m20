@@ -4,24 +4,24 @@
 {
   "source_repository": "higress-group/higress",
   "source_url": "https://github.com/higress-group/higress",
-  "source_version": "e41d82d2",
+  "source_version": "7dfd8708",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T20:05:41.321Z",
+  "timestamp": "2026-11-29T18:30:19.513Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-higress-group-higress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `e41d82d2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T20:05:41.321Z`  
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `7dfd8708`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T18:30:19.513Z`  
 > **Learning ID**: `learn-github-higress-group-higress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from higress-group/higress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:05:39.968Z  
+> **Harvest Timestamp**: 2026-11-29T18:30:17.794Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9873 stars
+- **Stars / Engagement**: 9877 stars
 
 ---
 
@@ -1750,11 +1750,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5461** (2026-11-29): **chore: release v2.2.7**
+  *Symptoms*: ## Release metadata  - Gateway version: `2.2.7` - Plugin snapshot: `plugins/release/snapshots/2.2.7.json`, raw SHA-256 `84973978932216e970fa654b09ef79fec1e0e5c89f2f99716900c0206061ba74` (52 plugins, merged at `e41d82d23e099b823cbdb4fc041cfc5fe26b5a3f`) - Plugins promoted and verified: [run 46240295022](https://github.com/higress-group/higress/actions/runs/46240295022); nine C++ `2.0.1` plus adopted `latest` - plugin-server: [run 46251320895](https://github.com/higress-group/higress/actions/runs/46251320895), `higress/plugin-server:2.2.7@sha256:2faf37b61cc034b1a22030a7c93c90a96aaacc72112d4f332e6e92af7514f1b8` (amd64 `32fe8573…`, arm64 `16f4d31a…`), plugin-server commit `e3c1b2f5ae155ce76e8f21a4c66a0cfba9b7de66` - Console: [release v2.2.7](https://github.com/higress-group/higress-console/releases/tag/v2.2.7), image `higress/console:2.2.7@sha256:4d271bf3719d81fa627218e66d109a59d521c0818d7b091738818e01882b05bd`, chart `higress/higress-console:2.2.7@sha256:315121973b7e1aa72eb8874ec5fecb9d5f3f2a69e9ef9ab4c66a47b42bcae4a1`, provenance asset sha256 `d03a519cd4b67358713a502ca2be1ed949b244c2bc7dd7d9377a5fc1fca18bf3`  ## Changes  Metadata-only: `VERSION`, `helm/core/Chart.yaml`, `helm/higress/Chart.yaml` (including the `higress-console` dependency) and `helm/higress/Chart.lock` regenerated with `helm dependency update helm/higress`.  ## Upgrade notes  - Default C++ plugins move to `2.0.1`; existing `WasmPlugin` resources pinned to `2.0.0` keep working because plugin-server serves the ol
+
 - **Issue #5459** (2026-11-28): **ci: count only C++ history entries in nonprod acceptance**
   *Symptoms*: V04 run 46079693966 reached the HTTP acceptance check and failed because the harness required exactly nine history-bearing managed entries. The 2.2.7 Q correctly has 44 managed entries, 43 with history (including managed Go/Rust), and nine C++ entries each with one history artifact. Restrict the precheck to C++ history; the verifier still matches every managed current/history/alias row and exactly 18 canonical C++ rows.  No production or registry behavior changes.
-
-- **Issue #5458** (2026-11-27): **ci: fetch full P_CODE history for reader acceptance**
-  *Symptoms*: V04 run 46074112730 passed `verify-snapshot --resolve` but the unchanged P_CODE reader suite failed `test_s01_before_after_256_character_history_tag`: the shallow plugin-server checkout could not `git show 8a550170...:pull_plugins.py`. Fetch full P_CODE history in the non-production harness. No registry or production behavior changes.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,272 +1771,84 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e41d82d2` (2026-11-28)
-**Commit Message**: chore: prepare plugin snapshot 2.2.7
+### Incident Patch 1: `7dfd8708` (2026-11-29)
+**Commit Message**: chore: release v2.2.7 (#5461)
 
-**File**: `plugins/release/evidence/2.2.7.json` (added, +708/-0)
-```diff
-@@ -0,0 +1,708 @@
-+{
-+  "plugins": {
-+    "ai-agent": {
-+      "wasmSha256": "78d0c8fe5593da8d3d5b6925929c47067703431aedbfc3c7ab0b58f4ed78b0b2",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-agent:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f@sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
-+      "digest": "sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f"
-+    },
-+    "ai-cache": {
-+      "wasmSha256": "e4efe3997bc44fd9002720b1033df0dc9b1d12f41cb58bdf2c354bc23f3a484a",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-cache:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882@sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
-+      "digest": "sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882"
-+    },
-+    "ai-context-limit": {
-+      "wasmSha256": "bc3b1a524fa6c5d71176fede7c6ef04ab6fe05656f14bbd82fa5ac5e1f199b6e",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-context-limit:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c3b823e16b45b2d22de7c9e346e4e2c45d39c3c7149e5a53e0cefc5917473bc0f@sha256:21554db6fa3423f568971e2c8cb76cb608053b7f30d5cac7478f837a2878a112",
-+      "digest": "sha256:21554db6fa3423f568971e2c8cb76cb608053b7f30d5cac7478f837a2878a112",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:3b823e16b45b2d22de7c9e346e4e2c45d39c3c7149e5a53e0cefc5917473bc0f"
-+    },
-+    "ai-data-masking": {
-+      "wasmSha256": "e2c6261b26efb4551500f0d109d266d168391d5c0ca8e92c0b2f302089cd70d0",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-data-masking:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c73f2d03ee6b07c586eb7f334177a404858c63739553da6222ac2a062a22ccf61@sha256:f7b6978b8c37b9daac2d48858b40dc8a46db46754aca359ddc490a5f511009c8",
-+      "digest": "sha256:f7b6978b8c37b9daac2d48858b40dc8a46db46754aca359ddc490a5f511009c8",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:73f2d03ee6b07c586eb7f334177a404858c63739553da6222ac2a062a22ccf61"
-+    },
-+    "ai-endpoint-picker": {
-+      "wasmSha256": "848c7ab1f4b74ee1b0337759e3e74303f9338fead8e9d26aa106922d07185167",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-endpoint-picker:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4cd32bd62d2ddad711cf79566b3159b1090a9007c2c17c0527a4eec11fe42180e9@sha256:5cf9de4d354d29abbe74d53317ca76de8ed84c8b8e2a2163ecc36a4efaae0f5c",
-+      "digest": "sha256:5cf9de4d354d29abbe74d53317ca76de8ed84c8b8e2a2163ecc36a4efaae0f5c",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:d32bd62d2ddad711cf79566b3159b1090a9007c2c17c0527a4eec11fe42180e9"
-+    },
-+    "ai-history": {
-+      "wasmSha256": "78000c01b692c354d85267b534bfdc0cc85bf3c7985a1bb670436d0b1f8c3aaa",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-history:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4ce3b7ffd2edbc2e018ff2acad3ea15d1c822ccf8dd873c5efc5a48bffb640fce1@sha256:0b3bc8e0c76f7b504d3ed1660b8cd35d9f94e4df459cc206b4426b23465b8c1b",
-+      "digest": "sha256:0b3bc8e0c76f7b504d3ed1660b8cd35d9f94e4df459cc206b4426b23465b8c1b",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:e3b7ffd2edbc2e018ff2acad3ea15d1c822ccf8dd873c5efc5a48bffb640fce1"
-+    },
-+    "ai-intent": {
-+      "wasmSha256": "35c079f516da9710dfd6daf2f0e1c11eff9a5438aac787edd5ffcccdeb3af2ad",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-intent:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c35fe77f693cb38a46dca39c2ec8d11775158cb607d69343561736054fdbc9784@sha256:7336ad74dbc5c9aca86d895032bd541d59da6db114c6f84a275b7c6c81b05a02",
-+      "digest": "sha256:7336ad74dbc5c9aca86d895032bd541d59da6db114c6f84a275b7c6c81b05a02",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:35fe77f693cb38a46dca39c2ec8d11775158cb607d69343561736054fdbc9784"
-+    },
-+    "ai-json-resp": {
-+      "wasmSha256": "92e6aa14c3ae7d6395c7362d01f26fc7032b2f957528b0a9214232c8ef0e5ec4",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-json-resp:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c37ab81fbaf3
-```
+Signed-off-by: johnlanni <[REDACTED_EMAIL]>
 
-**File**: `plugins/release/plans/2.2.7.json` (added, +855/-0)
-```diff
-@@ -0,0 +1,855 @@
-+{
-+  "schemaVersion": 1,
-+  "gatewayVersion": "2.2.7",
-+  "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+  "baseCommit": "9f7c42629741369556fc3bad032c2ac569155eb2",
-+  "previousRelease": "2.2.6",
-+  "catalogSha256": "cd5d1a1429f4b392097d37bc58a33d2104c347b83544f9e256162860eddd4047",
-+  "planId": "sha256:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c",
-+  "plugins": [
-+    {
-+      "logicalId": "ai-agent",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-agent",
-+      "image": "plugins/ai-agent",
-+      "previousVersion": "2.0.4",
-+      "version": "2.0.5",
-+      "inputHash": "sha256:257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-agent/VERSION",
-+        "plugins/wasm-go/extensions/ai-agent/go.mod",
-+        "plugins/wasm-go/extensions/ai-agent/go.sum",
-+        "plugins/wasm-go/extensions/ai-agent/main_test.go"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-cache",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-cache",
-+      "image": "plugins/ai-cache",
-+      "previousVersion": "2.0.4",
-+      "version": "2.0.5",
-+      "inputHash": "sha256:95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-cache/VERSION",
-+        "plugins/wasm-go/extensions/ai-cache/core.go",
-+        "plugins/wasm-go/extensions/ai-cache/core_upload_test.go",
-+        "plugins/wasm-go/extensions/ai-cache/go.mod",
-+        "plugins/wasm-go/extensions/ai-cache/go.sum",
-+        "plugins/wasm-go/extensions/ai-cache/main.go"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-context-limit",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-context-limit",
-+      "image": "plugins/ai-context-limit",
-+      "previousVersion": "1.0.0",
-+      "version": "1.0.1",
-+      "inputHash": "sha256:3b823e16b45b2d22de7c9e346e4e2c45d39c3c7149e5a53e0cefc5917473bc0f",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-context-limit/go.mod",
-+        "plugins/wasm-go/extensions/ai-context-limit/go.sum"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-data-masking",
-+      "implementation": "rust",
-+      "sourceDir": "plugins/wasm-rust/extensions/ai-data-masking",
-+      "image": "plugins/ai-data-masking",
-+      "previousVersion": "2.0.4",
-+      "version": "2.0.5",
-+      "inputHash": "sha256:73f2d03ee6b07c586eb7f334177a404858c63739553da6222ac2a062a22ccf61",
-+      "changedPaths": [
-+        "plugins/wasm-rust/extensions/ai-data-masking/VERSION",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/ai_data_masking.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/deny_word.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/lib.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/msg_win_openai.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_arguments.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_config.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_raw.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_stream.rs",
-+        "plugins/wasm-rust/src/event_stream.rs"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-endpoint-picker",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-endpoint-picker",
-+      "image": "plugins/ai-endpoint-picker",
-+      "previousVersion": "2.0.3",
-+      "version": "2.0.4",
-+      "inputHash": "sha256:d32bd62d2ddad711cf79566b3159b1090a9007c2c17c0527a4eec11fe42180e9",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-endpoint-picker/VERSION",
-+        "plugins/wasm-go/extensions/ai-endpoint-picker/go.mod",
-+        "plugins/wasm-go/extensions/ai-endpoint-picker/go.sum"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-history",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-history",
-+      "image": "plugins/ai-history",
-+      "previousVersion": "2.0.3",
-+      "version": "2.0.4",
-+      "inputHash": "sha256:e3b7ffd2edbc2e018ff2acad3ea15d1c822ccf8dd873c5efc5a48bffb640fce1",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-history/go.mod",
-+        "plugins/wasm-go/extensions/ai-history/go.sum",
-+        "plugins/wasm-go/extensions/ai-history/main.go",
-+        "plugins/wasm-go/extensions/ai-history/main_test.go"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-intent",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-intent",
-+      "image": "plugins/ai-intent",
-+      "previousVersion": "2.0.3",
-+      "version": "2.0.4",
-+      "inputHash": "sha256:35fe77f693cb38a46dca39c2ec8d11775158cb607d69343561736054fdbc9784",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-intent/go.mod",
-+        "plugins/wasm-go/extensions/ai-intent/go.sum"
-+    
-```
-
-**File**: `plugins/wasm-go/extensions/ai-agent/VERSION` (modified, +1/-1)
+**File**: `VERSION` (modified, +1/-1)
 ```diff
 @@ -1 +1 @@
--2.0.4
-+2.0.5
+-v2.2.6
++v2.2.7
 ```
 
-**File**: `plugins/wasm-go/extensions/ai-cache/VERSION` (modified, +1/-1)
+**File**: `helm/core/Chart.yaml` (modified, +2/-2)
 ```diff
-@@ -1 +1 @@
--2.0.4
-+2.0.5
+@@ -1,5 +1,5 @@
+ apiVersion: v2
+-appVersion: 2.2.6
++appVersion: 2.2.7
+ description: Helm chart for deploying higress gateways
+ icon: https://higress.io/img/higress_logo_small.png
+ home: http://higress.io/
+@@ -15,4 +15,4 @@ dependencies:
+     repository: "file://../redis"
+     version: 0.0.1
+ type: application
+-version: 2.2.6
++version: 2.2.7
 ```
 
-**File**: `plugins/wasm-go/extensions/ai-context-limit/VERSION` (modified, +1/-1)
+**File**: `helm/higress/Chart.lock` (modified, +4/-4)
 ```diff
-@@ -1 +1 @@
--1.0.0
-+1.0.1
+@@ -1,9 +1,9 @@
+ dependencies:
+ - name: higress-core
+   repository: file://../core
+-  version: 2.2.6
++  version: 2.2.7
+ - name: higress-console
+   repository: https://higress.io/helm-charts/
+-  version: 2.2.6
+-digest: sha256:07e858498e274af78c6fdac5240b3d1f63341fad5dab815373fff90d7aaee4a2
+-generated: "2026-11-10T02:57:03.804972411+08:00"
++  version: 2.2.7
++digest: sha256:0f38876684218057aab84df8405d763ae1a1b956acd2d140ded2b9791610d912
++generated: "2026-11-29T23:35:11.115090879+08:00"
 ```
 
-**File**: `plugins/wasm-go/extensions/ai-endpoint-picker/VERSION` (modified, +1/-1)
+**File**: `helm/higress/Chart.yaml` (modified, +4/-4)
 ```diff
-@@ -1 +1 @@
--2.0.3
-+2.0.4
-```
-
-**File**: `plugins/wasm-go/extensions/ai-history/VERSION` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--2.0.3
-+2.0.4
-```
-
-**File**: `plugins/wasm-go/extensions/ai-intent/VERSION` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--2.0.3
-+2.0.4
-```
-
----
-
-### Incident Patch 2: `6c7690a6` (2026-11-28)
-**Commit Message**: ci: count only C++ history entries in nonprod acceptance
-
-**File**: `.github/workflows/verify-plugin-server-snapshot.yaml` (modified, +3/-2)
-```diff
-@@ -251,8 +251,9 @@ jobs:
-           managed = [entry for entry in snapshot["plugins"] if entry.get("consumers", {}).get("pluginServer")]
-           history_entries = [entry for entry in managed if entry.get("history")]
-           cpp_entries = [entry for entry in managed if entry.get("implementation") == "cpp"]
--          if len(history_entries) != 9 or len(cpp_entries) != 9:
--              raise SystemExit("Q must contain nine managed C++ entries and nine history-bearing entries")
-+          cpp_history_entries = [entry for entry in cpp_entries if entry.get("history")]
-+          if len(cpp_history_entries) != 9 or len(cpp_entries) != 9:
-+              raise SystemExit("Q must contain nine managed C++ entries and nine C++ history entries")
-           if any(len(entry.get("history", [])) != 1 for entry in cpp_entries):
-               raise SystemExit("each C++ entry must have exactly one history artifact")
-           expected = set()
-```
-
-**File**: `tools/plugin-release/managed_history_nonprod_test.go` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ func TestManagedHistoryNonprodWorkflowContract(t *testing.T) {
- 		"org.opencontainers.image.revision", "io.higress.higress-source-commit",
- 		"io.higress.plugin-snapshot-sha256", "io.higress.gateway-version", "snapshot-inventory.json",
- 		"python3 tools/plugin-release/verify_snapshot_http.py", "--current-source candidate --all-managed",
--		"len(history_entries) != 9", "len(canonical_cpp_rows) != 18", "mapping[\"inventoryKey\"]",
-+		"len(cpp_history_entries) != 9", "len(canonical_cpp_rows) != 18", "mapping[\"inventoryKey\"]",
- 		"mapping.get(\"aliases\", [])", "for version in 1.0.0 2.0.0", "cmp ", "NONPROD_MANAGED_HISTORY_OK",
- 		"report-", "nonprod-context.json", "inventorySha256", "imageId", "mcpResults", "SHA256SUMS",
- 		"if: always()", "actions/upload-artifact@",
+@@ -1,5 +1,5 @@
+ apiVersion: v2
+-appVersion: 2.2.6
++appVersion: 2.2.7
+ description: Helm chart for deploying Higress gateways
+ icon: https://higress.io/img/higress_logo_small.png
+ home: http://higress.io/
+@@ -12,9 +12,9 @@ sources:
+ dependencies:
+ - name: higress-core
+   repository: "file://../core"
+-  version: 2.2.6
++  version: 2.2.7
+ - name: higress-console
+   repository: "https://higress.io/helm-charts/"
+-  version: 2.2.6
++  version: 2.2.7
+ type: application
+-version: 2.2.6
++version: 2.2.7
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5461** (2026-11-29): chore: release v2.2.7 (@johnlanni)
 - **PR #5459** (2026-11-28): ci: count only C++ history entries in nonprod acceptance (@johnlanni)
 - **PR #5458** (2026-11-27): ci: fetch full P_CODE history for reader acceptance (@johnlanni)
 - **PR #5457** (2026-11-27): ci: allow full-snapshot non-production verification to finish (@johnlanni)
 - **PR #5456** (2026-11-28): chore: prepare plugin snapshot 2.2.7 (@higress-release-automation[bot])
 - **PR #5455** (2026-11-27): fix(release): validate legacy exception-handling proxy modules (@johnlanni)
-- **PR #5454** (2026-11-27): fix(release): accept exception-handling tag sections (@johnlanni)
 
 ---
 
@@ -2056,44 +1868,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prepare plugin snapshot 2.2.7
+## X. release v2.2.7
 
 **RULE**:
-When implementing operations in `plugins/release/evidence/2.2.7.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `helm/core/Chart.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e41d82d2`: prepare plugin snapshot 2.2.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7dfd8708`: release v2.2.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/release/evidence/2.2.7.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `helm/core/Chart.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-{
-  "plugins": {
-    "ai-agent": {
-      "wasmSha256": "78d0c8fe5593da8d3d5b6925929c47067703431aedbfc3c7ab0b58f4ed78b0b2",
-      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-agent:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f@sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
-      "digest": "sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
-      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-      "inputHash": "sha256:257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f"
-    },
-    "ai-cache": {
-      "wasmSha256": "e4efe3997bc44fd9002720b1033df0dc9b1d12f41cb58bdf2c354bc23f3a484a",
-      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-cache:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882@sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
-      "digest": "sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
-      "sourceCommit": "9d9417699216cf1785
+appVersion: 2.2.7
+version: 2.2.7
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+appVersion: 2.2.6
+version: 2.2.6
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e41d82d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7dfd8708` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

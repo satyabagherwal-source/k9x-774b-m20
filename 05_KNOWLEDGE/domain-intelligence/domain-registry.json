@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T18:21:27.170Z",
+  "last_updated": "2026-11-29T18:30:26.370Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -17849,8 +17849,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "bcf67ea8dd4ee350028a1678fa6ca0065d85872831335f4673f3153027a1989d",
-      "created_at": "2026-11-28T12:09:26.678Z"
+      "content_hash": "7e0f1ce8f858c1e0fe54a4dcc8bd8aab14e86044e0d2e218981c9c9eb2dc92e8",
+      "created_at": "2026-11-29T18:30:11.992Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -17867,8 +17867,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "1998a90f85c59621a803398df87ff66e26bf4bbb3ba4611db8f15515d6e2f88f",
-      "created_at": "2026-11-28T12:09:34.994Z"
+      "content_hash": "1b6d1090ee0a51bf738f40d164e9f35e5bd1624e1864a5a66ae4cddf234fb0d3",
+      "created_at": "2026-11-29T18:30:23.416Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -19413,8 +19413,8 @@
       "title": "Research & Knowledge Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-research-knowledge-intelligence-conceptcountr.md",
       "repository": "ConceptCountry/qwen-concept-27b",
-      "content_hash": "fbd7488d8184b4547087c3497655a6f5646203ac4a0df164266daca37ec08b47",
-      "created_at": "2026-11-26T05:48:35.056Z"
+      "content_hash": "ba2d63a87a67041df0775896f76ff4dcb62c83129f661987fc3f273f7cda4c9b",
+      "created_at": "2026-11-29T18:30:09.725Z"
     },
     "DOM-E-5B37AC18": {
       "record_id": "DOM-E-5B37AC18",
@@ -19470,8 +19470,8 @@
       "title": "Research & Knowledge Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
-      "content_hash": "5475baae1cdf0fb82bd93f304a131a2d3d3e4f0b5fe6ad41be30161bd77e6653",
-      "created_at": "2026-11-26T05:48:49.991Z"
+      "content_hash": "f1f675484b5c5420acfad3fcc0cac5de460e1ef3f00850c222ecee257b48ac64",
+      "created_at": "2026-11-29T18:30:24.117Z"
     },
     "DOM-D-CE38AA18": {
       "record_id": "DOM-D-CE38AA18",
@@ -30637,8 +30637,8 @@
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "repository": "kotest/kotest",
-      "content_hash": "fc3651653c59894dd5ca34bf13566d81cff5401e28558eb2067c1a9a6c61243a",
-      "created_at": "2026-11-22T07:37:10.917Z"
+      "content_hash": "7d1330edb85dc4fce8e1f69cb91da200a08bcdca89c886cfc4b3f68f8ebbd52f",
+      "created_at": "2026-11-29T18:30:17.748Z"
     },
     "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants",
@@ -30655,8 +30655,8 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-learnings-quality-verification-intelligence-kotest-kotest-learning.md",
       "repository": "kotest-kotest-learnings",
-      "content_hash": "3c7a4ca1c21b93b6462d930599e64ebb25fe5daf1da10014a403fb0e744ccb87",
-      "created_at": "2026-11-22T07:37:24.059Z"
+      "content_hash": "d3d92a9592073831b38dd9fbbf99f2f159298fe2cb61b738e5d1e4fd260edb79",
+      "created_at": "2026-11-29T18:30:26.370Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants",
@@ -49722,8 +49722,8 @@
       "title": "Design Intelligence: higress-group/higress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-higress-group-higress-design-intelligence-higress-group-higress-core-invariants.md",
       "repository": "higress-group/higress",
-      "content_hash": "f6c92b9cbd10459bcf8b4b4fbc09dcae077f39156acb5fd2b6b6600225c5dbc7",
-      "created_at": "2026-11-28T20:05:41.546Z"
+      "content_hash": "7899f6f912e61f99bc70df392263a6e14e6375fd6613c89ed1bad275beabd19d",
+      "created_at": "2026-11-29T18:30:19.734Z"
     },
     "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants",

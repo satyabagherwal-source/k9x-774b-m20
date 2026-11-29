@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T12:09:34.557Z",
+  "timestamp": "2026-11-29T18:30:23.061Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pola-rs-polars-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pola-rs-polars-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T12:09:34.557Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T18:30:23.061Z`  
 > **Learning ID**: `LEARN-EVO-pola-rs-polars-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `4ba28fb5`  
+> **Source Version**: `556a6415`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T12:09:24.709Z  
+> **Timestamp**: 2026-11-29T18:30:10.192Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T12:09:24.528Z  
+> **Harvest Timestamp**: 2026-11-29T18:30:10.187Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40561 stars
+- **Stars / Engagement**: 40581 stars
 
 ---
 
@@ -1743,770 +1743,59 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1e27278b` (2026-11-27)
-**Commit Message**: fix: Raise `DuplicateError` instead of panicking on duplicate field names in `list.to_struct` and `arr.to_struct` (#31159)
+### Incident Patch 1: `556a6415` (2026-11-29)
+**Commit Message**: fix(python): Raise `IndexError` for out-of-range `Categories` lookups (#31119)
 
-**File**: `crates/polars-plan/src/plans/conversion/dsl_to_ir/functions.rs` (modified, +18/-1)
+**File**: `py-polars/src/polars/datatypes/classes.py` (modified, +6/-2)
 ```diff
-@@ -82,6 +82,7 @@ pub(super) fn convert_functions(
-                             "arr.to_struct() number of field names provided ({fields_len})
-                             does not match width of input ({width})."
-                         );
-+                        ensure_unique_field_names(&fields)?;
+@@ -835,13 +835,17 @@ def is_global(self) -> bool:
+         """Returns whether this refers to the global categories."""
+         return self._categories.is_global()
  
-                         fields
-                     } else {
-@@ -241,7 +242,10 @@ pub(super) fn convert_functions(
-                 #[cfg(feature = "dtype-array")]
-                 L::ToArray(v) => IL::ToArray(v),
-                 #[cfg(feature = "list_to_struct")]
--                L::ToStruct(list_to_struct_args) => IL::ToStruct(list_to_struct_args),
-+                L::ToStruct(names) => {
-+                    ensure_unique_field_names(&names)?;
-+                    IL::ToStruct(names)
-+                },
-                 #[cfg(feature = "dtype-map")]
-                 L::ToMap => IL::ToMap,
-             })
-@@ -1426,6 +1430,19 @@ pub(super) fn convert_functions(
-     Ok((ctx.arena.add(ae_function), output_name))
- }
- 
-+/// Errors if two of the struct field names in `names` are equal.
-+#[cfg(any(
-+    feature = "list_to_struct",
-+    all(feature = "dtype-array", feature = "array_to_struct")
-+))]
-+fn ensure_unique_field_names(names: &[PlSmallStr]) -> PolarsResult<()> {
-+    let mut seen = PlIndexSet::with_capacity(names.len());
-+    for name in names {
-+        polars_ensure!(seen.insert(name), duplicate_field = name);
-+    }
-+    Ok(())
-+}
++    def _cat_to_str(self, cat: int) -> str | None:
++        # category ids are u32; anything outside that range cannot be one
++        return self._categories.cat_to_str(cat) if 0 <= cat < 2**32 else None
 +
- /// Checks the fraction given to `quantile` or `approx_quantile`, and returns its non-null values if
- /// it is a literal. `allowed` gives the dtypes the fraction may have. Checking here makes every
- /// engine raise on a bad fraction, even on empty input.
-```
-
-**File**: `py-polars/tests/unit/operations/namespaces/test_struct.py` (modified, +16/-0)
-```diff
-@@ -8,6 +8,7 @@
- import polars as pl
- from polars.exceptions import (
-     ColumnNotFoundError,
-+    DuplicateError,
-     InvalidOperationError,
-     StructFieldNotFoundError,
- )
-@@ -43,6 +44,21 @@ def test_rename_fields() -> None:
-     assert s.struct.fields == ["a", "b", "c"]
- 
- 
-+@pytest.mark.parametrize(
-+    ("dtype", "expr"),
-+    [
-+        (pl.List(pl.Int64), pl.col("a").list.to_struct(["y", "y"])),
-+        (pl.Array(pl.Int64, 2), pl.col("a").arr.to_struct(["y", "y"])),
-+    ],
-+)
-+def test_duplicate_field_names_raise_31152(dtype: pl.DataType, expr: pl.Expr) -> None:
-+    df = pl.DataFrame({"a": [[1, 2]]}, schema={"a": dtype})
-+    with pytest.raises(DuplicateError, match="multiple fields with name 'y' found"):
-+        df.select(expr)
-+    with pytest.raises(DuplicateError, match="multiple fields with name 'y' found"):
-+        df.lazy().select(expr).collect_schema()
-+
-+
- def test_drop() -> None:
-     df = pl.DataFrame({"int": [1, 2], "str": ["a", "b"], "bool": [True, None]})
-     s = df.to_struct("my_struct").struct.drop(["str"])
-```
-
----
-
-### Incident Patch 2: `b54171bd` (2026-11-27)
-**Commit Message**: fix: Check the input dtype of rolling functions at planning, and return Float16 for Float16 (#31047)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/polars-core/src/series/mod.rs` (modified, +5/-2)
-```diff
-@@ -647,11 +647,14 @@ impl Series {
-         ext.into_series()
-     }
- 
--    /// Cast numerical types to f64, and keep floats as is.
-+    /// Cast numeric, Boolean, Decimal and null Series to f64, and keep f32 and f64 as is.
-     pub fn to_float(&self) -> PolarsResult<Series> {
-         match self.dtype() {
-             DataType::Float32 | DataType::Float64 => Ok(self.clone()),
--            _ => self.cast_with_options(&DataType::Float64, CastOptions::Overflowing),
-+            dt if dt.is_numeric() || dt.is_bool() || dt.is_null() => {
-+                self.cast_with_options(&DataType::Float64, CastOptions::Overflowing)
-+            },
-+            dt => polars_bail!(InvalidOperation: "cannot convert dtype `{dt}` to a float"),
-         }
-     }
+     def __getitem__(self, key: str | int) -> str | int:
+         if isinstance(key, str):
+             if (cat := self._categories.get_cat(key)) is None:
+                 raise KeyError(key)
+             return cat
+         elif isinstance(key, int):
+-            if (s := self._categories.cat_to_str(key)) is None:
++            if (s := self._cat_to_str(key)) is None:
+                 msg = f"category index out of range: {key}"
+                 raise IndexError(msg)
+             return s
+@@ -853,7 +857,7 @@ def __contains__(self, item: str | int) -> bool:
+         if isinstance(item, str):
+             return self._categories.get_cat(item) is not None
+         elif isinstance(item, int):
+-            return self._categories.cat_to_str(item) is not None
++            return self._cat_to_str(item) is not None
+         else:
+             return False
  
 ```
 
-**File**: `crates/polars-expr/src/dispatch/rolling.rs` (modified, +9/-30)
+**File**: `py-polars/tests/unit/datatypes/test_categories.py` (modified, +9/-0)
 ```diff
-@@ -1,40 +1,13 @@
--use polars_arrow::temporal_conversions::MICROSECONDS_IN_DAY as US_IN_DAY;
- use polars_core::error::PolarsResult;
- #[cfg(feature = "cov")]
- use polars_core::error::{polars_bail, polars_ensure};
--use polars_core::prelude::{Column, DataType, IntoColumn, RollingOptionsFixedWindow, TimeUnit};
-+use polars_core::prelude::{Column, DataType, RollingOptionsFixedWindow};
- use polars_core::series::Series;
- #[cfg(feature = "cov")]
- use polars_plan::dsl::RollingCovOptions;
- use polars_plan::prelude::PlanCallback;
- use polars_time::prelude::SeriesOpsTime;
- 
--fn roll_with_temporal_conversion<F: FnOnce(&Series) -> PolarsResult<Series>>(
--    s: &Column,
--    op: F,
--) -> PolarsResult<Column> {
--    let dt = s.dtype();
--    let s = if dt.is_temporal() {
--        &s.to_physical_repr()
--    } else {
--        s
--    };
--
--    // @scalar-opt
--    let out = op(s.as_materialized_series())?;
--
--    Ok(match dt {
--        DataType::Date => (out * US_IN_DAY as f64)
--            .cast(&DataType::Int64)?
--            .into_datetime(TimeUnit::Microseconds, None),
--        DataType::Datetime(tu, tz) => out.cast(&DataType::Int64)?.into_datetime(*tu, tz.clone()),
--        DataType::Duration(tu) => out.cast(&DataType::Int64)?.into_duration(*tu),
--        DataType::Time => out.cast(&DataType::Int64)?.into_time(),
--        _ => out,
--    }
--    .into_column())
--}
--
- pub(super) fn rolling_min(s: &Column, options: RollingOptionsFixedWindow) -> PolarsResult<Column> {
-     // @scalar-opt
-     s.as_materialized_series()
-@@ -50,7 +23,10 @@ pub(super) fn rolling_max(s: &Column, options: RollingOptionsFixedWindow) -> Pol
- }
- 
- pub(super) fn rolling_mean(s: &Column, options: RollingOptionsFixedWindow) -> PolarsResult<Column> {
--    roll_with_temporal_conversion(s, |s| s.rolling_mean(options))
-+    // @scalar-opt
-+    s.as_materialized_series()
-+        .rolling_mean(options)
-+        .map(Column::from)
- }
- 
- pub(super) fn rolling_sum(s: &Column, options: RollingOptionsFixedWindow) -> PolarsResult<Column> {
-@@ -64,7 +40,10 @@ pub(super) fn rolling_quantile(
-     s: &Column,
-     options: RollingOptionsFixedWindow,
- ) -> PolarsResult<Column> {
--    roll_with_temporal_conversion(s, |s| s.rolling_quantile(options))
-+    // @scalar-opt
-+    s.as_materialized_series()
-+        .rolling_quantile(options)
-+        .map(Column::from)
- }
- 
- pub(super) fn rolling_var(s: &Column, options: RollingOptionsFixedWindow) -> PolarsResult<Column> {
-```
-
-**File**: `crates/polars-expr/src/dispatch/rolling_by.rs` (modified, +9/-32)
-```diff
-@@ -1,37 +1,8 @@
--use polars_arrow::temporal_conversions::MICROSECONDS_IN_DAY as US_IN_DAY;
- use polars_core::error::PolarsResult;
--use polars_core::prelude::{Column, DataType, IntoColumn, TimeUnit};
--use polars_core::series::Series;
-+use polars_core::prelude::Column;
- use polars_defs::time::rolling::RollingOptionsDynamicWindow;
- use polars_time::prelude::SeriesOpsTime;
- 
--fn roll_by_with_temporal_conversion<F: FnOnce(&Series, &Series) -> PolarsResult<Series>>(
--    s: &[Column],
--    op: F,
--) -> PolarsResult<Column> {
--    let by = &s[1];
--    let dt = &s[0].dtype();
--    let s = if dt.is_temporal() {
--        &s[0].to_physical_repr()
--    } else {
--        &s[0]
--    };
--
--    // @scalar-opt
--    let out = op(s.as_materialized_series(), by.as_materialized_series())?;
--
--    Ok(match dt {
--        DataType::Date => (out * US_IN_DAY as f64)
--            .cast(&DataType::Int64)?
--            .into_datetime(TimeUnit::Microseconds, None),
--        DataType::Datetime(tu, tz) => out.cast(&DataType::Int64)?.into_datetime(*tu, tz.clone()),
--        DataType::Duration(tu) => out.cast(&DataType::Int64)?.into_duration(*tu),
--        DataType::Time => out.cast(&DataType::Int64)?.into_time(),
--        _ => out,
--    }
--    .into_column())
--}
--
- pub(super) fn rolling_min_by(
-     s: &[Column],
-     options: RollingOptionsDynamicWindow,
-@@ -56,7 +27,10 @@ pub(super) fn rolling_mean_by(
-     s: &[Column],
-     options: RollingOptionsDynamicWindow,
- ) -> PolarsResult<Column> {
--    roll_by_with_temporal_conversion(s, |s, by| s.rolling_mean_by(by, options))
-+    // @scalar-opt
-+    s[0].as_materialized_series()
-+        .rolling_mean_by(s[1].as_materialized_series(), options)
-+        .map(Column::from)
- }
- 
- pub(super) fn rolling_sum_by(
-@@ -73,7 +47,10 @@ pub(super) fn rolling_quantile_by(
-     s: &[Column],
-     options: RollingOptionsDynamicWindow,
- ) -> PolarsResult<Column> {
--    roll_by_with_temporal_conversion(s, |s, by| s.rolling_quantile_by(by, options))
-+    // @scalar-opt
-+    s[0].as_materialized_series()
-+        .rolling_quantile_by(s[1].as_materialized_series(), options)
-+        .map(Column::from)
- }
- 
- pub(super) fn rolling_var_by(
-```
-
-**File**: `crates/polars-plan/src/dsl/function_expr/rolling.rs` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ impl Display for RollingFunction {
-             Min => "min",
-             Max => "max",
-             Mean => "mean",
--            Sum => "rsum",
-+            Sum => "sum",
-             Quantile => "quantile",
-             Var => "var",
-             Std => "std",
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/function_expr/rolling.rs` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ impl Display for IRRollingFunction {
-             Min => "min",
-             Max => "max",
-             Mean => "mean",
--            Sum => "rsum",
-+            Sum => "sum",
-             Quantile => "quantile",
-             Var => "var",
-             Std => "std",
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/function_expr/schema.rs` (modified, +63/-34)
-```diff
-@@ -86,12 +86,31 @@ impl IRFunctionExpr {
-             #[cfg(feature = "rolling_window")]
-             RollingExpr { function, options } => {
-                 use IRRollingFunction::*;
-+                let op = function;
-                 match function {
--                    Min | Max => mapper.with_same_dtype(),
--                    Mean | Quantile => mapper.moment_dtype(),
--                    Std => mapper.var_dtype("std"),
--                    Var => mapper.var_dtype("var"),
--                    Sum => mapper.sum_dtype(),
-+                    // Weighted windows compute in floats.
-+                    Min | Max | Sum if options.weights.is_some() => {
-+                        mapper.ensure_input(op, |dt| dt.is_numeric() || dt.is_bool())?;
-+                        mapper.map_to_float_dtype()
-+                    },
-+                    Min | Max => {
-+                        mapper.ensure_input(op, |dt| {
-+                            dt.is_primitive_numeric() || dt.is_bool() || dt.is_temporal()
-+                        })?;
-+                        mapper.with_same_dtype()
-+                    },
-+                    Sum => {
-+                        mapper.ensure_input(op, |dt| dt.is_primitive_numeric() || dt.is_bool())?;
-+                        mapper.sum_dtype()
-+                    },
-+                    Mean | Quantile => {
-+                        mapper.ensure_moment_input(op, true)?;
-+                        mapper.moment_dtype()
-+                    },
-+                    Std | Var => {
-+                        mapper.ensure_moment_input(op, false)?;
-+                        mapper.moment_dtype()
-+                    },
-                     Rank => match options.fn_params {
-                         Some(RollingFnParams::Rank {
-                             method: RollingRankMethod::Average,
-@@ -108,20 +127,12 @@ impl IRFunctionExpr {
-                         })
-                     }),
-                     #[cfg(feature = "moment")]
--                    Skew | Kurtosis => mapper.map_to_float_dtype(),
--                    Map(_) => mapper.try_map_field(|field| {
--                        if options.weights.is_some() {
--                            let dtype = match field.dtype() {
--                                #[cfg(feature = "dtype-f16")]
--                                DataType::Float16 => DataType::Float16,
--                                DataType::Float32 => DataType::Float32,
--                                _ => DataType::Float64,
--                            };
--                            Ok(Field::new(field.name().clone(), dtype))
--                        } else {
--                            Ok(field.clone())
--                        }
--                    }),
-+                    Skew | Kurtosis => {
-+                        mapper.ensure_input(op, |dt| dt.is_primitive_numeric())?;
-+                        mapper.map_to_float_dtype()
-+                    },
-+                    Map(_) if options.weights.is_some() => mapper.map_to_float_dtype(),
-+                    Map(_) => mapper.with_same_dtype(),
-                 }
-             },
-             #[cfg(feature = "rolling_window_by")]
-@@ -131,12 +142,26 @@ impl IRFunctionExpr {
-                 ..
-             } => {
-                 use IRRollingFunctionBy::*;
-+                let op = function_by;
-                 match function_by {
--                    MinBy | MaxBy => mapper.with_same_dtype(),
--                    MeanBy | QuantileBy => mapper.moment_dtype(),
--                    StdBy => mapper.var_dtype("std"),
--                    VarBy => mapper.var_dtype("var"),
--                    SumBy => mapper.sum_dtype(),
-+                    MinBy | MaxBy => {
-+                        mapper.ensure_input(op, |dt| {
-+                            dt.is_primitive_numeric() || dt.is_bool() || dt.is_temporal()
-+                        })?;
-+                        mapper.with_same_dtype()
-+                    },
-+                    MeanBy | QuantileBy => {
-+                        mapper.ensure_moment_input(op, true)?;
-+                        mapper.moment_dtype()
-+                    },
-+                    StdBy | VarBy => {
-+                        mapper.ensure_moment_input(op, false)?;
-+                        mapper.moment_dtype()
-+                    },
-+                    SumBy => {
-+                        mapper.ensure_input(op, |dt| dt.is_primitive_numeric() || dt.is_bool())?;
-+                        mapper.sum_dtype()
-+                    },
-                     RankBy => match options.fn_params {
-                         Some(RollingFnParams::Rank {
-                             method: RollingRankMethod::Average,
-@@ -706,18 +731,22 @@ impl<'a> FieldsMapper<'a> {
-     /// Returns an error if the operation `op` (e.g. "median") doesn't support the input dtype.
-     /// It supports null, Boolean, numeric and Decimal input, and temporal input if
-     /// `allow_temporal`. An unknown dtype passes, since it can't be checked ye
-```
-
-**File**: `crates/polars-time/src/chunkedarray/rolling_window/dispatch.rs` (modified, +124/-77)
-```diff
-@@ -2,6 +2,7 @@ use std::borrow::Cow;
- 
- #[cfg(feature = "dtype-f16")]
- use num_traits::real::Real;
-+use polars_arrow::temporal_conversions::MICROSECONDS_IN_DAY;
- use polars_arrow::types::NativeType;
- use polars_compute::rolling::no_nulls::RollingAggWindowNoNulls;
- use polars_compute::rolling::nulls::RollingAggWindowNulls;
-@@ -27,6 +28,53 @@ fn check_rolling_quantile(params: Option<&RollingFnParams>) -> PolarsResult<()>
-     Ok(())
- }
- 
-+/// Runs `f` on `s` cast to Float32 or Float64. Float16 is computed in Float64, and the result
-+/// narrowed back.
-+fn with_float(s: &Series, f: impl FnOnce(&Series) -> PolarsResult<Series>) -> PolarsResult<Series> {
-+    let out = f(&s.to_float()?)?;
-+    match s.dtype() {
-+        DataType::Float16 => out.cast(&DataType::Float16),
-+        _ => Ok(out),
-+    }
-+}
-+
-+/// Runs `f` on the physical values of a temporal `s`, and casts its float result back to the
-+/// temporal dtype. A Date becomes a Datetime, since the result can fall between days.
-+fn with_temporal(
-+    s: &Series,
-+    f: impl FnOnce(&Series) -> PolarsResult<Series>,
-+) -> PolarsResult<Series> {
-+    let dtype = s.dtype();
-+    if !dtype.is_temporal() {
-+        return f(s);
-+    }
-+    let out = f(&s.to_physical_repr())?;
-+    match dtype {
-+        DataType::Date => (out * MICROSECONDS_IN_DAY as f64)
-+            .cast(&DataType::Int64)?
-+            .cast(&DataType::Datetime(TimeUnit::Microseconds, None)),
-+        // Not `cast`, which drops the time zone without the `timezones` feature.
-+        DataType::Datetime(tu, tz) => {
-+            Ok(out.cast(&DataType::Int64)?.into_datetime(*tu, tz.clone()))
-+        },
-+        dt => out.cast(&DataType::Int64)?.cast(dt),
-+    }
-+}
-+
-+/// Whether a weighted rolling window over `s` has to cast it to a float first.
-+#[cfg(feature = "rolling_window")]
-+fn needs_weighted_float(s: &Series, options: &RollingOptionsFixedWindow) -> bool {
-+    options.weights.is_some() && !matches!(s.dtype(), DataType::Float32 | DataType::Float64)
-+}
-+
-+fn sqrt_float(mut s: Series) -> Series {
-+    with_match_physical_float_polars_type!(s.dtype(), |$T| {
-+        let ca: &mut ChunkedArray<$T> = s._get_inner_mut().as_mut();
-+        ca.apply_mut(|v| v.sqrt());
-+    });
-+    s
-+}
-+
- #[cfg(feature = "rolling_window")]
- #[allow(clippy::type_complexity)]
- fn rolling_agg<T>(
-@@ -302,26 +350,32 @@ pub trait SeriesOpsTime: AsSeries {
-         by: &Series,
-         options: RollingOptionsDynamicWindow,
-     ) -> PolarsResult<Series> {
--        let s = self.as_series().to_float()?;
--        with_match_physical_float_polars_type!(s.dtype(), |$T| {
--            let ca: &ChunkedArray<$T> = s.as_ref().as_ref().as_ref();
--            rolling_agg_by::<$T, _, MeanWindow<_>, MeanWindow<_>>(ca, by, options)
-+        with_temporal(self.as_series(), |s| {
-+            with_float(s, |s| {
-+                with_match_physical_float_polars_type!(s.dtype(), |$T| {
-+                    let ca: &ChunkedArray<$T> = s.as_ref().as_ref().as_ref();
-+                    rolling_agg_by::<$T, _, MeanWindow<_>, MeanWindow<_>>(ca, by, options)
-+                })
-+            })
-         })
-     }
-     /// Apply a rolling mean to a Series.
-     ///
-     /// See: [`RollingAgg::rolling_mean`]
-     #[cfg(feature = "rolling_window")]
-     fn rolling_mean(&self, options: RollingOptionsFixedWindow) -> PolarsResult<Series> {
--        let s = self.as_series().to_float()?;
--        with_match_physical_float_polars_type!(s.dtype(), |$T| {
--            let ca: &ChunkedArray<$T> = s.as_ref().as_ref().as_ref();
--            rolling_agg(
--                ca,
--                options,
--                &rolling::no_nulls::rolling_mean,
--                &rolling::nulls::rolling_mean,
--            )
-+        with_temporal(self.as_series(), |s| {
-+            with_float(s, |s| {
-+                with_match_physical_float_polars_type!(s.dtype(), |$T| {
-+                    let ca: &ChunkedArray<$T> = s.as_ref().as_ref().as_ref();
-+                    rolling_agg(
-+                        ca,
-+                        options,
-+                        &rolling::no_nulls::rolling_mean,
-+                        &rolling::nulls::rolling_mean,
-+                    )
-+                })
-+            })
-         })
-     }
-     /// Apply a rolling sum to a Series based on another Series.
-@@ -359,10 +413,11 @@ pub trait SeriesOpsTime: AsSeries {
-     /// Apply a rolling sum to a Series.
-     #[cfg(feature = "rolling_window")]
-     fn rolling_sum(&self, options: RollingOptionsFixedWindow) -> PolarsResult<Series> {
-+        if needs_weighted_float(self.as_series(), &options) {
-+            return with_float(self.as_series(), |s| s.rolling_sum(options));
-+        }
-         let mut s = self.as_series().clone();
--        if options.weights.is_some() {
--            s = s.to_float()?;
--        } else if s.dtype() == &DataType::Boolean {
-+        if s.dtype() == &DataType::Boolean {
-             s = s.cast(&DataType::IDX_DTYPE).unwrap();
-         } else if
-```
-
-**File**: `py-polars/tests/unit/operations/test_rolling.py` (modified, +91/-0)
-```diff
-@@ -653,6 +653,97 @@ def test_rolling_unsupported_22065() -> None:
-         pl.Series("a", [[None]], pl.List(pl.Null)).rolling_sum(10)
+@@ -98,6 +98,15 @@ def test_categories_lookup_raises(cats: pl.Categories) -> None:
+         cats[None]  # type: ignore[index]
  
  
-+@pytest.mark.parametrize(
-+    ("values", "expr"),
-+    [
-+        (["1", "2"], pl.col("x").rolling_mean(2)),
-+        (["1", "2"], pl.col("x").rolling_quantile(0.5, window_size=2)),
-+        (["1", "2"], pl.col("x").rolling_std(2)),
-+        (["1", "2"], pl.col("x").rolling_mean_by("t", window_size="2i")),
-+        (["1", "2"], pl.col("x").rolling_sum(2, weights=[1.0, 1.0])),
-+        ([[1], [2]], pl.col("x").rolling_std(2)),
-+        ([[1], [2]], pl.col("x").rolling_mean(2)),
-+        ([date(2020, 1, 1), date(2020, 1, 2)], pl.col("x").rolling_var(2)),
-+        ([date(2020, 1, 1), date(2020, 1, 2)], pl.col("x").rolling_std(2)),
-+        (
-+            [datetime(2020, 1, 1), datetime(2020, 1, 2)],
-+            pl.col("x").rolling_std_by("t", window_size="2i"),
-+        ),
-+        (
-+            [date(2020, 1, 1), date(2020, 1, 2)],
-+            pl.col("x").rolling_min(2, weights=[1.0, 1.0]),
-+        ),
-+        (
-+            [timedelta(1), timedelta(2)],
-+            pl.col("x").rolling_sum(2, weights=[1.0, 1.0]),
-+        ),
-+        (pl.Series([1, 2], dtype=pl.Decimal(10, 2)), pl.col("x").rolling_sum(2)),
-+        (pl.Series([1, 2], dtype=pl.Decimal(10, 2)), pl.col("x").rolling_max(2)),
-+        ([True, False], pl.col("x").rolling_skew(2)),
-+    ],
-+)
-+def test_rolling_unsupported_dtype_raises_at_planning(
-+    values: Any, expr: pl.Expr
-+) -> None:
-+    lf = pl.LazyFrame({"x": values, "t": [0, 1]}).select(expr)
-+    with pytest.raises(InvalidOperationError, match="operation not supported"):
-+        lf.collect_schema()
-+    with pytest.raises(InvalidOperationError, match="operation not supported"):
-+        lf.collect()
++@pytest.mark.parametrize("cats", CATS)
++@pytest.mark.parametrize("key", [-1, -(2**63), 2**32 - 1, 2**32, 2**63, 2**64])
++def test_categories_lookup_out_of_range(cats: pl.Categories, key: int) -> None:
++    msg = f"category index out of range: {key}"
++    with pytest.raises(IndexError, match=re.escape(msg)):
++        cats[key]
++    assert key not in cats
 +
 +
-+@pytest.mark.parametrize(
-+    "expr",
-+    [
-+        pl.col("x").rolling_mean(2),
-+        pl.col("x").rolling_median(2),
-+        pl.col("x").rolling_var(2),
-+        pl.col("x").rolling_std(2),
-+        pl.col("x").rolling_mean_by("t", window_size="2i"),
-+        pl.col("x").rolling_quantile_by("t", window_size="2i", quantile=0.5),
-+        pl.col("x").rolling_var_by("t", window_size="2i"),
-+        pl.col("x").rolling_std_by("t", window_size="2i"),
-+        pl.col("x").rolling_mean(2, weights=[1.0, 2.0]),
-+        pl.col("x").rolling_std(2, weights=[1.0, 2.0]),
-+        pl.col("x").rolling_sum(2, weights=[1.0, 2.0]),
-+        pl.col("x").rolling_min(2, weights=[1.0, 2.0]),
-+        pl.col("x").rolling_max(2, weights=[1.0, 2.0]),
-+    ],
-+)
-+@pytest.mark.parametrize(
-+    "dtype", [pl.Float16, pl.Float32, pl.Int64, pl.Boolean, pl.Decimal(10, 2)]
-+)
-+def test_rolling_dtype_matches_schema(expr: pl.Expr, dtype: pl.DataType) -> None:
-+    values = [True, False, True] if dtype == pl.Boolean else [1, 2, 4]
-+    lf = pl.LazyFrame({"x": pl.Series(values, dtype=dtype), "t": [0, 1, 2]})
-+    lf = lf.select(expr)
-+    out = lf.collect()
-+    assert lf.collect_schema() == out.schema
-+    expected = dtype if dtype in (pl.Float16, pl.Float32) else pl.Float64
-+    assert out.schema["x"] == expected
-+
-+
-+@pytest.mark.parametrize(
-+    ("values", "expr", "expected"),
-+    [
-+        # The variance 65536 is out of Float16 range, the standard deviation isn't.
-+        ([0, 512], pl.col("x").rolling_std(2, ddof=0), 256.0),
-+        ([0, 512], pl.col("x").rolling_std(2, ddof=0, weights=[1.0, 1.0]), 256.0),
-+        ([0, 512], pl.col("x").rolling_std_by("t", window_size="2i", ddof=0), 256.0),
-+        # The sum 120000 is out of Float16 range, the mean isn't.
-+        ([60000, 60000], pl.col("x").rolling_mean(2), 60000.0),
-+        ([60000, 60000], pl.col("x").rolling_mean_by("t", window_size="2i"), 60000.0),
-+    ],
-+)
-+def test_rolling_float16_intermediate_out_of_range(
-+    values: list[int], expr: pl.Expr, expected: float
-+) -> None:
-+    lf = pl.LazyFrame({"x": pl.Series(values, dtype=pl.Float16), "t": [0, 1]})
-+    out = lf.select(expr).collect().to_series()
-+    assert out.dtype == pl.Float16
-+    assert out[-1] == expected
-+
-+
- def test_rolling_mean_f32_22936() -> None:
-     arr = np.array(
-         [
-```
-
----
-
-### Incident Patch 3: `7cfc2bbd` (2026-11-27)
-**Commit Message**: fix: Count blank and unterminated lines in NDJSON slice offsets (#31157)
-
-**File**: `crates/polars-stream/src/nodes/io_sources/ndjson/line_batch_distributor.rs` (modified, +27/-33)
-```diff
-@@ -331,9 +331,10 @@ impl RowSkipper {
-     /// Takes `chunk` which contains N lines and consumes min(N, M) lines, where M is the number of
-     /// lines that have not yet been skipped.
-     ///
--    /// `chunk` is expected in the form "line_a\nline_b\nline_c(\n)?" regardless of `reverse`.
-+    /// `chunk` is expected in the form "line_a\nline_b\nline_c(\n)?" regardless of `reverse`. The
-+    /// returned bytes are the remaining whole lines.
-     fn skip_rows(&mut self, chunk: Buffer<u8>) -> Buffer<u8> {
--        if self.n_rows_skipped >= self.cfg_n_rows_to_skip {
-+        if self.n_rows_skipped >= self.cfg_n_rows_to_skip || chunk.is_empty() {
-             return chunk;
-         }
- 
-@@ -346,49 +347,42 @@ impl RowSkipper {
- 
-     fn _skip_rows_forward(&mut self, chunk: Buffer<u8>) -> Buffer<u8> {
-         let len = chunk.len();
--        let mut offset = 0;
-+        // The last line of the input may have no `\n`.
-+        let unterminated_end = (chunk.last() != Some(&LF)).then_some(len);
-+        let mut start = 0;
- 
--        while let Some(pos) = memchr::memchr(LF, &chunk[offset..]) {
--            let prev_offset = offset;
--            offset = cmp::min(offset + pos + 1, len);
-+        for end in memchr::memchr_iter(LF, &chunk).chain(unterminated_end) {
-+            if (self.is_line)(&chunk[start..end]) {
-+                self.n_rows_skipped += 1;
- 
--            if !(self.is_line)(&chunk[prev_offset..offset]) {
--                continue;
--            }
--
--            self.n_rows_skipped += 1;
--
--            if self.n_rows_skipped >= self.cfg_n_rows_to_skip {
--                return chunk.sliced(offset..len);
-+                if self.n_rows_skipped >= self.cfg_n_rows_to_skip {
-+                    return chunk.sliced(cmp::min(end + 1, len)..);
-+                }
-             }
-+            start = end + 1;
-         }
- 
-         Buffer::new()
-     }
- 
-     fn _skip_rows_backward(&mut self, chunk: Buffer<u8>) -> Buffer<u8> {
--        let len = chunk.len();
--        let mut offset = len.saturating_sub((chunk.last().copied() == Some(LF)) as usize);
--
--        while let Some(pos) = memchr::memrchr(LF, &chunk[..offset]) {
--            let prev_offset = offset;
--            offset = pos;
--
--            if !(self.is_line)(&chunk[offset..prev_offset]) {
--                continue;
--            }
--
--            self.n_rows_skipped += 1;
--
--            if self.n_rows_skipped >= self.cfg_n_rows_to_skip {
--                return chunk.sliced(0..offset);
-+        // A final `\n` ends the last line.
-+        let mut end = chunk.len() - (chunk.last() == Some(&LF)) as usize;
-+
-+        for start in memchr::memrchr_iter(LF, &chunk[..end])
-+            .map(|i| i + 1)
-+            .chain([0])
-+        {
-+            if (self.is_line)(&chunk[start..end]) {
-+                self.n_rows_skipped += 1;
-+
-+                if self.n_rows_skipped >= self.cfg_n_rows_to_skip {
-+                    return chunk.sliced(0..start);
-+                }
-             }
--
--            offset = offset.saturating_sub(1);
-+            end = start.saturating_sub(1);
-         }
- 
--        self.n_rows_skipped += !chunk.is_empty() as usize;
--
-         Buffer::new()
-     }
- }
-```
-
-**File**: `py-polars/tests/unit/io/test_lazy_json.py` (modified, +14/-0)
-```diff
-@@ -1,5 +1,6 @@
- from __future__ import annotations
- 
-+import io
- import re
- from typing import TYPE_CHECKING
- 
-@@ -10,6 +11,7 @@
- 
- if TYPE_CHECKING:
-     from pathlib import Path
-+    from typing import IO
- 
-     from polars._typing import NdjsonCompression, PolarsDataType
-     from tests.conftest import PlMonkeyPatch
-@@ -219,6 +221,18 @@ def test_scan_ndjson_slicing(
-         )
- 
- 
-+def test_scan_ndjson_slice_counts_skipped_rows() -> None:
-+    # Blank lines aren't rows; a last line without a newline is one.
-+    sources: list[IO[bytes]] = [
-+        io.BytesIO(b'{"a": 0}\n{"a": 1}\n{"a": 2}'),
-+        io.BytesIO(b'{"a": 3}\n{"a": 4}\n'),
-+    ]
-+    assert pl.scan_ndjson(sources).slice(3, 1).collect()["a"].to_list() == [3]
-+    lf = pl.scan_ndjson(b'{"a": 0}\n\n{"a": 1}\n{"a": 2}\n\n\n')
-+    assert lf.slice(2, 1).collect()["a"].to_list() == [2]
-+    assert lf.slice(-2, 1).collect()["a"].to_list() == [1]
-+
-+
- @pytest.mark.parametrize(
-     "dtype",
-     [
-```
-
-**File**: `py-polars/tests/unit/io/test_scan_lines.py` (modified, +10/-1)
-```diff
-@@ -1,6 +1,7 @@
- from __future__ import annotations
- 
--from typing import TYPE_CHECKING, Any
-+import io
-+from typing import IO, TYPE_CHECKING, Any
- 
- import pytest
- 
-@@ -214,6 +215,14 @@ def test_scan_lines_negative_slice_reversed_read(
-     assert q.select(pl.len()).collect().item() == 5000
- 
- 
-+def test_scan_lines_slice_counts_skipped_rows() -> None:
-+    # A last line without a newline is a row, and so is an empty line.
-+    sources: list[IO[bytes]] = [io.BytesIO(b"a\nb\nc"), io.BytesIO(b"d\ne\n")]
-+    assert pl.scan_lines(sources).slice(3, 1).collect().to_series().to_list() == ["d"]
-+    lf = pl.scan_lines(b"a\n\nb\n")
-+    assert lf.slice(-2, 1).collect().to_series().to_list() == [""]
-+
-+
- def test_scan_source_shorter_than_compression_magic(tmp_path: Path) -> None:
-     path = tmp_path / "a.txt"
-     path.write_bytes(b"\n")
+ def test_concat_cat_mismatch() -> None:
+     dt1 = pl.Categorical(pl.Categories.random())
+     dt2 = pl.Categorical(pl.Categories.random())
 ```
 
 #### Recent Merged Pull Requests:
@@ -2535,48 +1824,37 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Raise `DuplicateError` instead of panicking on duplicate field names in `list.to
+## X. python): Raise `IndexError` for out-of-range `Categories` lookups
 
 **RULE**:
-When implementing operations in `crates/polars-plan/src/plans/conversion/dsl_to_ir/functions.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `py-polars/src/polars/datatypes/classes.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1e27278b`: Raise `DuplicateError` instead of panicking on duplicate field names in `list.to_struct` and `arr.to_struct`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `556a6415`: python): Raise `IndexError` for out-of-range `Categories` lookups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-plan/src/plans/conversion/dsl_to_ir/functions.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `py-polars/src/polars/datatypes/classes.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                        ensure_unique_field_names(&fields)?;
-                L::ToStruct(names) => {
-                    ensure_unique_field_names(&names)?;
-                    IL::ToStruct(names)
-                },
-/// Errors if two of the struct field names in `names` are equal.
-#[cfg(any(
-    feature = "list_to_struct",
-    all(feature = "dtype-array", feature = "array_to_struct")
-))]
-fn ensure_unique_field_names(names: &[PlSmallStr]) -> PolarsResult<()> {
-    let mut seen = PlIndexSet::with_capacity(names.len());
-    for name in names {
-        polars_ensure!(seen.insert(name), duplicate_field = name);
-    }
-    Ok(())
-}
+    def _cat_to_str(self, cat: int) -> str | None:
+        # category ids are u32; anything outside that range cannot be one
+        return self._categories.cat_to_str(cat) if 0 <= cat < 2**32 else None
 
+            if (s := self._cat_to_str(key)) is None:
+            return self._cat_to_str(item) is not None
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                L::ToStruct(list_to_struct_args) => IL::ToStruct(list_to_struct_args),
+            if (s := self._categories.cat_to_str(key)) is None:
+            return self._categories.cat_to_str(item) is not None
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1e27278b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `556a6415` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

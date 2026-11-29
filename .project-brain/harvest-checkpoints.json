@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T18:21:12.457Z",
+  "last_updated": "2026-11-29T18:30:19.266Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3441,14 +3441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-higress-group-higress",
-      "content_hash": "b674df434c1414453f481b3fa6745b40a05347c203bc0315c009b08c5ecbcfdb",
-      "verified_at": "2026-11-28T20:05:41.099Z",
+      "content_hash": "bba49db26291815252a1a21e91142d7b0cf6da7e336e5172f3a5bea85c2f9ca4",
+      "verified_at": "2026-11-29T18:30:19.265Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:05:41.099Z"
+      "last_updated": "2026-11-29T18:30:19.265Z"
     },
     "openziti/zrok": {
       "repository": "openziti/zrok",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "6e5be600d9b802b26c12a7645da4a943507d8b914bb29721a4cf6eea5c4f8c4a",
-      "verified_at": "2026-11-24T22:30:11.709Z",
+      "content_hash": "8b0aa628337f5ff96f657308c072da5d768974c6d086cd588caf632f392c7bd4",
+      "verified_at": "2026-11-29T18:30:17.253Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T22:30:11.709Z"
+      "last_updated": "2026-11-29T18:30:17.253Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "f2d06e619a7168cc840c9abb60fb95b7398e47443ca3b13afb52d78d64bd460f",
-      "verified_at": "2026-11-28T12:09:26.034Z",
+      "content_hash": "e5af2f642b0d3bdc14f9311aebf627a80c2fd32d8522f993818a27291225016a",
+      "verified_at": "2026-11-29T18:30:11.503Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T12:09:26.034Z"
+      "last_updated": "2026-11-29T18:30:11.503Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -18981,14 +18981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
-      "content_hash": "69b044a0894cb21bb4ce25d53319b044c350f50a22434c308111078e80707206",
-      "verified_at": "2026-11-26T05:48:34.765Z",
+      "content_hash": "b5ad3bd0ca02107bd7fea5b8d4439c6d3225df09b705d57ccb68e5182a0e1751",
+      "verified_at": "2026-11-29T18:30:09.487Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T05:48:34.765Z"
+      "last_updated": "2026-11-29T18:30:09.487Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B-NVFP4": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
