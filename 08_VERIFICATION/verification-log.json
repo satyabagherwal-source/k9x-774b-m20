@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-A5GO",
-    "timestamp": "2026-11-27T12:21:15.432Z",
-    "repository": "SimonSchubert/LinuxCommandLibrary",
-    "learningId": "learn-github-simonschubert-linuxcommandlibrary",
-    "contentHash": "2de16b4c884d9986d6b21f9ebc90c2dab30e643132bb9b1ba2620eb76392ea4d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-ABHR",
-    "timestamp": "2026-11-27T12:21:23.247Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "58369d3145a0f127dbcf448c65f2e7afef2f3bdc17117d38d9b0100ed77e8a38",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-OQNF",
     "timestamp": "2026-11-27T12:32:36.075Z",
     "repository": "tuist/tuist",
@@ -7492,6 +7462,36 @@
     "contentHash": "0643b5f301e3ff32169a4ee47acc8a64cb48e5456bed99961015501f655cfa05",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-8ULU",
+    "timestamp": "2026-11-29T13:47:34.002Z",
+    "repository": "Comfy-Org/MiniMax-H3-Image",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+    "contentHash": "5dc6b2134955c83b9dc836c01a9c0b61eae0c870e4ac90fd46fd74adaaa18d11",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-95JA",
+    "timestamp": "2026-11-29T13:47:48.166Z",
+    "repository": "xerj-org/xerj",
+    "learningId": "learn-github-xerj-org-xerj",
+    "contentHash": "361d330e641a7a8c5e0b836f25395eea74aeca5deabe5dec296c4861d016b95b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T13:24:59.678Z",
+  "updated_at": "2026-11-29T13:47:54.029Z",
   "stats": {
-    "total_discovered": 11259,
-    "approved_pending_harvest": 10685,
+    "total_discovered": 11265,
+    "approved_pending_harvest": 10691,
     "harvested_count": 0,
     "rejected_count": 574,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10710,
+      "COMMUNITY_AND_EXPERT": 10716,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
@@ -243709,6 +243709,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-FAAEB18EA76C": {
+      "id": "SRC-FAAEB18EA76C",
+      "url": "https://github.com/xerj-org/xerj/issues/3195",
+      "title": "https://github.com/xerj-org/xerj/issues/3195",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:47:53.461Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-8937E175BF89": {
+      "id": "SRC-8937E175BF89",
+      "url": "https://github.com/xerj-org/xerj/issues/3157",
+      "title": "https://github.com/xerj-org/xerj/issues/3157",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:47:53.571Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-0170C48099F5": {
+      "id": "SRC-0170C48099F5",
+      "url": "https://github.com/xerj-org/xerj/issues/3211",
+      "title": "https://github.com/xerj-org/xerj/issues/3211",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:47:53.711Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-7C680E47962F": {
+      "id": "SRC-7C680E47962F",
+      "url": "https://github.com/xerj-org/xerj/issues/3077",
+      "title": "https://github.com/xerj-org/xerj/issues/3077",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:47:53.814Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-9337CBA1A270": {
+      "id": "SRC-9337CBA1A270",
+      "url": "https://github.com/xerj-org/xerj/pull/991",
+      "title": "https://github.com/xerj-org/xerj/pull/991",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:47:53.919Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-D0220B7B08CB": {
+      "id": "SRC-D0220B7B08CB",
+      "url": "https://github.com/xerj-org/xerj/issues/3308",
+      "title": "https://github.com/xerj-org/xerj/issues/3308",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:47:54.029Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
       }
     }
   }

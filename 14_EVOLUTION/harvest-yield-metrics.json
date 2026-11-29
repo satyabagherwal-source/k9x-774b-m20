@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T13:24:55.485Z",
-  "total_cycles_completed": 13582,
-  "total_learnings_persisted": 13582,
-  "total_rules_promoted": 12174,
+  "last_updated": "2026-11-29T13:47:48.178Z",
+  "total_cycles_completed": 13584,
+  "total_learnings_persisted": 13584,
+  "total_rules_promoted": 12175,
   "history": [
-    {
-      "timestamp": "2026-11-28T20:05:28.019Z",
-      "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
-      "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T20:05:30.738Z",
-      "repository": "unhappychoice/gitlogue",
-      "learningId": "learn-github-unhappychoice-gitlogue",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T20:05:41.097Z",
       "repository": "higress-group/higress",
@@ -1403,6 +1389,20 @@
       "repository": "MiniMaxAI/MiniMax-H3-Image",
       "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T13:47:34.015Z",
+      "repository": "Comfy-Org/MiniMax-H3-Image",
+      "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T13:47:48.178Z",
+      "repository": "xerj-org/xerj",
+      "learningId": "learn-github-xerj-org-xerj",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

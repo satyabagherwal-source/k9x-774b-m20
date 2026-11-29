@@ -4,24 +4,24 @@
 {
   "source_repository": "xerj-org/xerj",
   "source_url": "https://github.com/xerj-org/xerj",
-  "source_version": "4b90a220",
+  "source_version": "95751de9",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-20T23:39:56.597Z",
+  "timestamp": "2026-11-29T13:47:48.527Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xerj-org-xerj",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `4b90a220`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-20T23:39:56.597Z`  
+> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `95751de9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T13:47:48.527Z`  
 > **Learning ID**: `learn-github-xerj-org-xerj`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xerj-org/xerj:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xerj-org-xerj-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xerj-org/xerj](https://github.com/xerj-org/xerj))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T23:39:55.095Z  
+> **Harvest Timestamp**: 2026-11-29T13:47:46.582Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 19082 stars
+- **Stars / Engagement**: 22697 stars
 
 ---
 
@@ -141,6 +141,21 @@ if rows:
     json.dump(rows, open(os.path.join(HERE, "out", "summary.json"), "w"), indent=1)
 for r in rows:
     print(f'{r["system"]:<22}{r["config"]:<22} h@1 {r["hit_at_1_pct"]:>5}  h@5 {r["hit_at_5_pct"]:>5}  ex {r["exact_hit5_pct"]:>5} para {r["paraphrase_hit5_pct"]:>5} upd-new {r["update_newest_wins_pct"]:>5} dis {r["distractor_correct_first_pct"]:>5}  w50 {r["write_ms_p50"]:>8} q50 {r["query_ms_p50"]:>8} q95 {r["query_ms_p95"]:>8}')
+
+```
+
+### Core Architecture Module: `benchmarks/agent-search-ranking-2026-11/fixtures/pos/core/src/position.rs`
+```
+pub struct Position {
+    pub symbol: String,
+    pub qty: i64,
+    pub open_price: f64,
+    pub avg_price: f64,
+}
+
+impl Position {
+    pub fn pnl(&self, last: f64) -> f64 { (last - self.avg_price) * self.qty as f64 }
+}
 
 ```
 
@@ -1464,297 +1479,17 @@ impl DecideModel {
             let seq_len = ro
 ```
 
-### Core Architecture Module: `engine/crates/xerj-ai/src/embed.rs`
-```
-//! Embedding proxy — async HTTP client for OpenAI-compatible embedding APIs.
-//!
-//! Supports:
-//! - Batch embedding with configurable model
-//! - Rate limiting (token bucket)
-//! - Retry with exponential backoff
-//! - Configurable timeout
-
-use serde::{Deserialize, Serialize};
-use std::sync::Arc;
-use std::time::Duration;
-use tokio::sync::Semaphore;
-use tokio::time::sleep;
-use tracing::{debug, warn};
-use xerj_common::XerjError;
-
-/// Result alias.
-pub type Result<T> = std::result::Result<T, XerjError>;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Config
-// ─────────────────────────────────────────────────────────────────────────────
-
-/// Configuration for the embedding proxy.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct EmbeddingProxyConfig {
-    /// API endpoint URL.
-    ///
-    /// Before [`EmbeddingProxy::new`], this is the configured value
-    /// (`embedding.default_endpoint`). `new` rewrites it to the URL that is
-    /// actually POSTed (#2355). Accepted forms, trailing slash optional:
-    ///
-    /// * a base whose path ends in `/v1` — `/embeddings` is appended
-    ///   (`http://localhost:8000/v1` → `http://localhost:8000/v1/embeddings`)
-    /// * a bare origin (`http://host:port` or `http://host:port/`) —
-    ///   `/embeddings` is appended
-    /// * a path that already ends in `/embeddings` — used unchanged, aside
-    ///   from dropping a trailing slash
-    ///
-    /// Any other path is refused here, before a request is sent. The error
-    /// names the configured URL and suggests `{origin}/v1/embeddings`.
-    pub endpoint: String,
-    /// API key (sent as `Authorization: Bearer <key>`).
-    pub api_key: Option<String>,
-    /// Default embedding model name.
-    pub model: String,
-    /// Request timeout in milliseconds, per HTTP attempt.
-    ///
-    /// Milliseconds, because `embedding.timeout_ms` is: this field used to be
-    /// whole seconds, filled with `timeout_ms / 1000`, so 1500 became a 1 s
-    /// timeout and anything under 1000 became 0 s, which fails every request.
-    #[serde(default = "default_timeout_ms")]
-    pub timeout_ms: u64,
-    /// Maximum concurrent in-flight requests.
-    #[serde(default = "default_max_concurrent")]
-    pub max_concurrent: usize,
-    /// Maximum number of retries on transient failures.
-    #[serde(default = "default_max_retries")]
-    pub max_retries: u32,
-    /// Maximum input texts per request (#1190). Providers cap
-    /// `input` array length (OpenAI: 2048, many self-hosted ones far lower);
-    /// one `_bulk` of N docs used to leave here as a single N-input request.
-    /// Default 64 mirrors `embedding.batch_size`.
-    #[serde(default = "default_batch_size")]
-    pub batch_size: usize,
-}
-
-fn default_timeout_ms() -> u64 {
-    30_000
-}
-fn default_max_concurrent() -> usize {
-    4
-}
-fn default_max_retries() -> u32 {
-    3
-}
-fn default_batch_size() -> usize {
-    64
-}
-
-impl EmbeddingProxyConfig {
-    pub fn new(endpoint: impl Into<String>, model: impl Into<String>) -> Self {
-        Self {
-            endpoint: endpoint.into(),
-            api_key: None,
-            model: model.into(),
-            timeout_ms: default_timeout_ms(),
-            max_concurrent: default_max_concurrent(),
-            max_retries: default_max_retries(),
-            batch_size: default_batch_size(),
-        }
-    }
-
-    pub fn with_api_key(mut self, key: impl Into<String>) -> Self {
-        self.api_key = Some(key.into());
-        self
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Wire types
-// ─────────────────────────────────────────────────────────────────────────────
-
-#[derive(Debug, Serialize)]
-struct EmbedRequest<'a> {
-    input: &'a [String],
-    model: &'a str,
-}
-
-#[derive(Debug, Deserialize)]
-struct EmbedResponse {
-    data: Vec<EmbedDatum>,
-}
-
-#[derive(Debug, Deserialize)]
-struct EmbedDatum {
-    embedding: Vec<f32>,
-    /// Position of this vector in the request's `input`. OpenAI always sends
-    /// it; some OpenAI-compatible routes omit it and return the vectors in
-    /// request order, so a missing `index` falls back to the position.
-    #[serde(default)]
-    index: Option<usize>,
-}
-
-/// Put the vectors back in request order. Every datum carries an `index`
-/// (sorted by it) or none does (kept in the order received); a mix of the two,
-/// or a count that does not match the request, is a contract violation.
-fn order_embeddings(
-    mut data: Vec<EmbedDatum>,
-    expected: usize,
-) -> std::result::Result<Vec<Vec<f32>>, String> {
-    let with_index = data.iter().filter(|d| d.index.is_some()).count();
-    if with_index != 0 && with_index != data.len() {
-        return Err(format!(
-            "{with_index} of {} embeddings carry an index; expected all or none",
-            data.len()
-        ));
-    }
-    if with_index == data.len() {
-        data.sort_by_key(|d| d.index);
-    }
-    if data.len() != expected {
-        return Err(format!(
-            "expected {expected} embeddings, got {}",
-            data.len()
-        ));
-    }
-    Ok(data.into_iter().map(|d| d.embedding).collect())
-}
-
-/// A single embedding attempt's failure, tagged with whether a retry could
-/// plausibly succeed (item 9). Only `retryable` failures are re-attempted by
-/// [`EmbeddingProxy::send_with_retry`]; a permanent failure (4xx client error,
-/// contract violation) returns immediately instead of stalling ~2 min/doc.
-struct EmbedFailure {
-    err: XerjError,
-    retryable: bool,
-}
-
-impl EmbedFailure {
-    fn transient(err: XerjError) -> Self {
-        Self {
-            err,
-            retryable: true,
-        }
-    }
-    fn permanent(err: XerjError) -> Self {
-        Self {
-            err,
-            retryable: false,
-        }
-    }
-}
-
-/// Whether an upstream HTTP status warrants a retry (item 9). Server errors
-/// (5xx), rate-limit (429), and request-timeout (408) are transient; all
-/// other 4xx client errors are permanent (fail fast).
-fn status_is_retryable(code: u16) -> bool {
-    code >= 500 || code == 429 || code == 408
-}
-
-/// `scheme://host[:port]` for `url`, with brackets around an IPv6 host.
-fn endpoint_origin(url: &reqwest::Url) -> String {
-    let host = url.host_str().unwrap_or("");
-    let host = if host.contains(':') {
-        format!("[{host}]")
-    } else {
-        host.to_string()
-    };
-    match url.port() {
-        Some(port) => format!("{}://{host}:{port}", url.scheme()),
-        None => format!("{}://{host}", url.scheme()),
-    }
-}
-
-/// Request URL for one OpenAI-compatible embeddings call (#2355).
-///
-/// `default_endpoint` used to be POSTed verbatim, so the usual client base
-/// `http://host:port/v1` 404'd. A base ending in `/v1` (trailing slash
-/// optional) and a bare origin have `/embeddings` appended. A path that
-/// already ends in `/embeddings` is kept, with a trailing slash removed so
-/// `/v1/embeddings/` and `/v1/embeddings` hit the same route. Query strings
-/// stay. Any other path is refused: appending would guess a route and send
-/// document text there. The error names the configured URL and the full
-/// `{origin}/v1/embeddings` path to set instead.
-fn resolve_embeddings_endpoint(raw: &str) -> Result<String> {
-    let configured = raw.trim();
-    let mut url = reqwest::Url::parse(configured)
-        .map_err(|e| XerjError::embedding(format!("invalid embedding endpoint: {e}")))?;
-    if !matches!(url.scheme(), "http" | "https") {
-        return Err(XerjError::embedding(
-            "embedding endpoint must use http or https",
-        ));
-    }
-    if url.host_str().is_none() {
-        let suggestion = format!("{configured}/v1/embeddings");
-        return Err(XerjError::embedding(format!(
-            "embedding endpoint `{configured}` has no host, so it was not called. \
-             Set embedding.default_endpoint to `{suggestion}`."
-        )));
-    }
-
-    let trimmed = url.path().trim_end_matches('/');
-    let path = if trimmed.is_empty() { "/" } else { trimmed };
-    let resolved = if path == "/" {
-        "/embeddings".to_string()
-    } else if path.ends_with("/embeddings") {
-        path.to_string()
-    } else if path.ends_with("/v1") {
-        format!("{path}/embeddings")
-    } else {
-        let origin = endpoint_origin(&url);
-        let suggestion = format!("{origin}/v1/embeddings");
-        return Err(XerjError::embedding(format!(
-            "embedding endpoint `{configured}` is not an embeddings URL, so it was not called. \
-             A base URL ending in `/v1` or `/v1/` has `/embeddings` appended, and so does a bare \
-             host (`{origin}` or `{origin}/`). Any other path must already end in `/embeddings`. \
-             Set embedding.default_endpoint to `{suggestion}`."
-        )));
-    };
-    url.set_path(&resolved);
-    Ok(url.as_str().to_string())
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// EmbeddingProxy
-// ─────────────────────────────────────────────────────────────────────────────
-
-/// Async HTTP embedding proxy.
-///
-/// Thread-safe — clone-share freely between tasks.
-#[derive(Clone)]
-pub struct EmbeddingProxy {
-    config: EmbeddingProxyConfig,
-    client: reqwest::Client,
-    /// Concurrency limiter.
-    semaphore: Arc<Semaphore>,
-}
-
-impl EmbeddingProxy {
-    /// Create a new proxy with the given config.
-    ///
-    /// Resolves [`EmbeddingProxyConfig::endpoint`] before the client is
-    /// built, so a `/v1` base is completed and an unrecognized path fails
-    /// here — at startup, when `mode = "proxy"` — rather than as a 404 on
-    /// the first document.
-    pub fn new(mut config: EmbeddingProxyConfig) -> Result<Self> {
-        config.endpoint = resolve_embeddings_endpoint(&config.endpoint)?;
-        let client = reqwest::Client::builder()
-            .timeout(Duration::from_millis(config.timeout_ms))
-            .build()
-            .map_err(|e| XerjError::embedding(format!("HTTP client init: {e}")))?;
-
-        let semaphore = Arc::new(Semaphore::new(config.max_concurrent));
-
- 
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3323** (2026-11-20): **server: a connection mid-request at startup hand-over answers 503 node_starting_exception after the node is ready**
-  *Symptoms*: ## What happens  While the engine opens its data dir, the ES-compat and REST ports answer `503 node_starting_exception` (#2575, `StartingResponder` in `engine/crates/xerj-server/src/main.rs`). A connection that is still sending its request when the engine finishes opening keeps answering that 503 **after** the node is ready and the real router is serving other connections.  ## Repro (on `main`, `cc6aee8f7`)  Data dir with 356 indices (so `Engine::new` takes a few seconds), private port, `--insecure`. A client:  1. polls `GET /_cluster/health` until it gets the starting 503; 2. opens 4 raw TCP connections and sends `GET /_cluster/health HTTP/1.1\r\nHost: x\r\n` without the final blank line; 3. waits for `GET /health/ready` = 200 on a new connection, then 3 more seconds; 4. sends the final `\r\n` on the 4 connections.  Result: **4/4 answered `HTTP/1.1 503 Service Unavailable` with `node_starting_exception`**, 3 s after `/health/ready` returned 200.  What did *not* reproduce (same build, same data dir):  - 16 and 32 keep-alive threads hammering `/_cluster/health`, `/hx/_search`, `/health/ready` and `/` across the ready transition: 0 starting 503s after the first 200 (80k and 165k requests). Each run got 16 and 32 `RemoteDisconnected` at the hand-over: a keep-alive connection from the starting phase is closed under the client. - 32 keep-alive connections that got the starting 503, sat idle, and were reused 3 s after ready: 32/32 `RemoteDisconnected`, no 503.  ## Root cause  `Star
+- **Issue #3640** (2026-11-29): **keyword normalizer residuals after #3565: fields/docvalue_fields/sort values, query_string terms, nested template paths**
+  *Symptoms*: Left out of #3565 (#3529) and listed in its body:  1. `fields` / `docvalue_fields` output and sort values can show the original value. ES shows the normalized one. 2. Terms in `query_string` and `simple_query_string` on a normalized keyword are not normalized. 3. Dynamic templates are applied only when a new top-level string maps to a normalized keyword. Object leaves, other mappings and `path_match` on nested paths are not applied. 4. Race: if a flush is draining the first document a template maps at the moment the schema gains the field, that segment can be written unnormalized. 5. Cost: `resolve_keyword_query` rebuilds `KeywordNormalizers::from_schema` on every query. It could be cached with the schema version.  Expected: ES answers for 1-3, before and after `_flush`, with YAML cases beside `search/640_keyword_normalizer.yml`; 4 closed by building the normalizers under the same lock as the drain.
 
-- **Issue #3322** (2026-11-20): **highlight: CJK match_phrase / match hits return no highlight fragments**
-  *Symptoms*: ## What happens  A CJK `match_phrase` (or `match`) hit comes back with no `highlight` key, while an English term in the same field is highlighted. Seen on rc.104 and on `main` (`cc6aee8f7`).  ## Repro  ```sh curl -s -XPUT localhost:9200/cjkh -H 'content-type: application/json' \   -d '{"mappings":{"properties":{"body":{"type":"text"},"bcjk":{"type":"text","analyzer":"cjk"}}}}' curl -s -XPOST 'localhost:9200/cjkh/_bulk?refresh=true' -H 'content-type: application/x-ndjson' --data-binary $' {"index":{"_id":"1"}} {"body":"我喜欢北京的天气 and the weather in Beijing","bcjk":"我喜欢北京的天气"} {"index":{"_id":"2"}} {"body":"東京都に住んでいます","bcjk":"東京都に住んでいます"} ' curl -s localhost:9200/cjkh/_search -H 'content-type: application/json' \   -d '{"query":{"match_phrase":{"body":"北京"}},"highlight":{"fields":{"body":{}}}}' ```  Measured on `main` (private port, throwaway data dir):  | query | hits | highlight | |---|---|---| | `match_phrase body 北京` | 1 | none | | `match_phrase bcjk 北京` (cjk analyzer) | 1 | none | | `match body 北京天气` | 2 | none | | `match_phrase body 東京` | 1 | none | | `match_phrase body weather` | 1 | `... the <em>weather</em> in Beijing` |  ## Root cause  The highlighter in `engine/crates/xerj-engine/src/index.rs` (`next_term_match`, added by #1948/#1949 to stop `or` matching inside `for`) only accepts a match whose neighbours are not word characters, and it counts any `char::is_alphanumeric` as a word character. Han, kana and Hangul are alphanumeric, so `北京` inside the unspaced run `我喜欢北
+- **Issue #3496** (2026-11-23): **cluster_metadata_replicates: election/backfill wall-clock waits still fail at load ~150 (after #3494)**
+  *Symptoms*: Residual of #3489 after PR #3494. That PR moves the metadata waits in `engine/crates/xerj-api/tests/cluster_metadata_replicates.rs` onto the raft applied index. At 12 runs at a time and load 53 -> 154, the whole file still failed 18 of 120 runs, all on wall-clock waits the applied index does not cover:  | wait | deadline | failures | |---|---|---| | `wait_leader` ("timed out waiting for one raft leader") | 10 s | 10 | | `wait_replica_title` (late member backfill) | 10 s | 9 | | `wait_refilled` (restarted replica refill) | 15 s | 5 | | async `_update_by_query` task poll (`update_by_query_from_a_non_owner_…`) | 5 s | 5 |  At 10 runs at a time (load 96 -> 117) the file passed 80 of 80.  Elections run on wall-clock timers, and backfill and refill run as async tasks off the raft step, so neither has a raft index to wait on. A deterministic fix needs an observable completion signal for each of them, for example a backfill or refill generation counter on the engine or handle that a test can wait on. Bumping these deadlines would only be a timeout bump. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,581 +1506,1079 @@ impl EmbeddingProxy {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70e75d4f` (2026-11-20)
-**Commit Message**: fix(server): no "starting" 503 after the node is ready (#3323)
+### Incident Patch 1: `5808574a` (2026-11-29)
+**Commit Message**: fix(autoindex): verify TLS certificates on non-loopback node URLs (#3196)
 
-While `Engine::new` opens the data dir, the ES-compat and REST ports
-answer 503 `node_starting_exception` (#2575). A connection still
-sending its request at the hand-over kept answering that 503 after
-`/health/ready` was 200 and the real router was serving.
+* fix(autoindex): verify TLS certificates on non-loopback node URLs
 
-Root cause: `StartingResponder` served with
-`axum::serve(...).with_graceful_shutdown(...)`. axum 0.7 spawns every
-connection as a detached `tokio::spawn` task. `stop()` waited 2 s for
-the serve future and then aborted it, but aborting the accept loop does
-not reach the detached connections. hyper closes a connection on
-graceful shutdown only when it is idle, and a fresh connection that has
-not finished its first request is not. That connection stayed on the
-starting router, answered 503 once the request completed, and held
-`stop()` for the full 2 s, delaying the real routers.
+The three autoindex node clients accepted any TLS certificate:
+Es::with_bulk_policy (esclient.rs), CatalogClient::new (staleness.rs)
+and fetch_catalog_run_prefixes (xc.rs) all set
+danger_accept_invalid_certs(true) unconditionally. The bulk client sends
+the admin API key on every request, so a man in the middle on a
+non-loopback node URL could read the key and every indexed document.
 
-Fix (engine/crates/xerj-server/src/main.rs):
-- `serve_starting`: own accept loop on hyper-util's auto builder with
-  every connection in a `JoinSet`. On stop it stops accepting, gives
-  connections `STARTING_GRACE` (500 ms; a starting answer is static) and
-  then drops the rest, so no connect
+The bypass exists because a loopback node mints a self-signed certificate
+on first start, and the default node URL is loopback. The fix applies the
+same gate the proxy bypass already uses: accept invalid certificates
+only when xerj_common::localauth::url_is_loopback(url) holds, and verify
+normally everywhere else. Non-loopback nodes with self-signed certificates
+now fail closed until they present a certificate the system roots trust.
+The two main.rs sites are test-only and untouched.
 
-**File**: `engine/Cargo.lock` (modified, +1/-0)
+Regression tests in esclient.rs: the gate predicate is pinned for
+loopback hosts, LAN addresses, public hosts and userinfo spoofs, and a
+live test against a self-signed TLS server
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -7853,6 +7853,7 @@ dependencies = [
-  "chrono",
-  "flate2",
-  "h2",
-+ "hyper-util",
-  "jemalloc_pprof",
-  "libc",
-  "memchr",
+@@ -1099,6 +1099,7 @@ The model, its bundle and its serve rule are those of rc.102.
+   setting above it does not raise that cap. `_async_search`,
+   `_search/template` and `_msearch/template` do not read the setting yet.
+ - The CSV extractor now caps one record at 16 MiB of decoded bytes (issue [#3201](https://github.com/xerj-org/xerj/issues/3201)). A quoted field may span newlines, so a single record could previously be as large as the whole input stream: the parser buffered it all before returning it. An oversize record is now counted as junk and extraction stops there, with the records before it still indexed; an oversize header row junks the file instead of failing it, so one hostile file cannot abort the whole autoindex run.
++- Autoindex clients no longer accept any TLS certificate on non-loopback node URLs: the certificate bypass now applies only to loopback nodes, which mint a self-signed certificate on first start, and a non-loopback node must present a certificate the system roots trust. Before this, the bulk client sent the admin API key over a connection that accepted any certificate, so a man in the middle on a non-loopback node URL could read the key and every indexed document. This covers every autoindex-family node client (index, map, status, remove, `xerj search`, `status`, `def`, `eval`, `gain`, `memory`, `budget`, `xc`, feedback and the catalog side reads), so a non-loopback node that serves the self-signed certificate it minted on first start now needs `XERJ_CA_CERT=<file>` (or `--ca-cert <file>` on `autoindex` index, map, status and remove). The node presenting exactly that certificate is accepted at any address; any other certificate must chain to it and be valid for the URL's host, so passing an organisation CA does not let other holders of its certificates impersonate the node. (issue [#3195](https://github.com/xerj-org/xerj/issues/3195))
+ - An alias filter declared on one member no longer applies to every member:
+   `_search`, `_count`, `_msearch`, `_delete_by_query`, `_update_by_query`,
+   EQL and `_cat/count` now pair each member's filter with its own index, so
 ```
 
-**File**: `engine/crates/xerj-server/Cargo.toml` (modified, +3/-0)
+**File**: `engine/Cargo.lock` (modified, +3/-0)
 ```diff
-@@ -41,6 +41,9 @@ axum.workspace = true
- # and cross-compile friendly.
- axum-server = { version = "0.7", default-features = false, features = ["tls-rustls-no-provider"] }
- rustls = { version = "0.23", default-features = false, features = ["ring"] }
-+# The "starting" responder owns its connections so the hand-over can close
-+# them (#2575 follow-up). Same version and features axum-server already uses.
-+hyper-util = { version = "0.1.20", features = ["server-auto", "service", "tokio"] }
- tracing.workspace = true
- tracing-subscriber.workspace = true
- serde.workspace = true
+@@ -7509,10 +7509,12 @@ dependencies = [
+  "pdf_oxide",
+  "quick-xml 0.41.0",
+  "rayon",
++ "rcgen",
+  "regex",
+  "reqwest",
+  "ring",
+  "rusqlite",
++ "rustls",
+  "serde",
+  "serde_json",
+  "serde_yaml",
+@@ -7522,6 +7524,7 @@ dependencies = [
+  "tar",
+  "tempfile",
+  "tokio",
++ "tokio-rustls",
+  "toml",
+  "tree-sitter",
+  "tree-sitter-bash",
 ```
 
-**File**: `engine/crates/xerj-server/src/main.rs` (modified, +143/-18)
+**File**: `engine/crates/xerj-api/tests/autoindex_changed_file_drops_stale_symbols.rs` (modified, +1/-0)
 ```diff
-@@ -1723,6 +1723,63 @@ mod starting_responder_tests {
-         assert!(after.ends_with("real"), "{after}");
-         server.abort();
-     }
-+
-+    /// A connection still sending its request at the hand-over used to
-+    /// outlive `stop` (axum spawns connections detached) and answer
-+    /// "starting" after the real router was serving. It is closed now, and
-+    /// a "starting" answer tells keep-alive clients to reconnect.
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+    async fn no_starting_answer_after_the_hand_over() {
-+        let listener =
-+            xerj_common::loopback_test::expect_loopback(std::net::TcpListener::bind("127.0.0.1:0"));
-+        listener.set_nonblocking(true).unwrap();
-+        let addr = listener.local_addr().unwrap();
-+        let starting = StartingResponder::start(&[(&listener, "ES-compat")]);
-+
-+        let answer = get(addr, "/_cluster/health").await.to_ascii_lowercase();
-+        assert!(answer.contains("connection: close"), "{answer}");
-+
-+        let mut partial = tokio::net::TcpStream::connect(addr).await.unwrap();
-+        partial
-+            .write_all(b"GET /_cluster/health HTTP/1.1\r\nHost: x\r\n")
-+            .await
-+            .unwrap();
-+        // Let the responder read the partial head, so the connection is
-+        // past version detection and mid-request.
-+        tokio::time::sleep(std::time::Duration::from_millis(200)).await;
-+
-+        let begun = std::time::Instant::now();
-+        starting.stop().await;
-+        let stop_took = begun.elapsed();
-+        assert!(
-+            stop_took < STARTING_GRACE * 3,
-+            "stop took {stop_took:?} with a stalled client"
-+        );
-+
-+        let real =
-+            Router::new().route("/_cluster/health", axum::routing::get(|| async { "green" }));
-+        let server = tokio::spawn(async move {
-+            axum::serve(TcpListener::from_std(listener).unwrap(), real)
-+                .await
-+                .unwrap();
-+        });
-+        assert!(get(addr, "/_cluster/health").await.ends_with("green"));
-+
-+        let _ = partial.write_all(b"\r\n").await;
-+        let mut late = Vec::new();
-+        let _ = tokio::time::timeout(
-+            std::time::Duration::from_secs(5),
-+            partial.read_to_end(&mut late),
-+        )
-+        .await
-+        .expect("the stalled connection is closed, not left open");
-+        let late = String::from_utf8_lossy(&late);
-+        assert!(
-+            !late.contains("503"),
-+            "starting answer after hand-over: {late}"
-+        );
-+        server.abort();
-+    }
- }
+@@ -97,6 +97,7 @@ fn index_cfg(
+         stub_globs: Vec::new(),
+         default_stubs: true,
+         url: url.to_owned(),
++        ca_cert: None,
+         api_key: None,
+         api_key_file: None,
+         workers: 1,
+```
+
+**File**: `engine/crates/xerj-api/tests/autoindex_html_inline_script.rs` (modified, +1/-0)
+```diff
+@@ -107,6 +107,7 @@ fn index_cfg(root: &Path, state_dir: &Path, url: &str, prefix: &str) -> IndexCfg
+         stub_globs: Vec::new(),
+         default_stubs: true,
+         url: url.to_owned(),
++        ca_cert: None,
+         api_key: None,
+         api_key_file: None,
+         workers: 1,
+```
+
+**File**: `engine/crates/xerj-api/tests/autoindex_legacy_journal_migrates.rs` (modified, +1/-0)
+```diff
+@@ -67,6 +67,7 @@ fn index_cfg(root: &Path, state_dir: &Path, url: &str, no_graph: bool) -> IndexC
+         stub_globs: Vec::new(),
+         default_stubs: true,
+         url: url.to_owned(),
++        ca_cert: None,
+         api_key: None,
+         api_key_file: None,
+         workers: 1,
+```
+
+**File**: `engine/crates/xerj-api/tests/memtable_budget_autoindex.rs` (modified, +1/-0)
+```diff
+@@ -49,6 +49,7 @@ fn index_cfg(root: &Path, state_dir: &Path, url: &str) -> IndexCfg {
+         stub_globs: Vec::new(),
+         default_stubs: true,
+         url: url.to_owned(),
++        ca_cert: None,
+         api_key: None,
+         api_key_file: None,
+         workers: 2,
+```
+
+**File**: `engine/crates/xerj-api/tests/proxy_semantic_autoindex_resumes.rs` (modified, +1/-0)
+```diff
+@@ -154,6 +154,7 @@ fn index_cfg(root: &Path, state_dir: &Path, url: &str, prefix: &str, no_graph: b
+         stub_globs: Vec::new(),
+         default_stubs: true,
+         url: url.to_owned(),
++        ca_cert: None,
+         api_key: None,
+         api_key_file: None,
+         workers: 1,
+```
+
+**File**: `engine/crates/xerj-autoindex/Cargo.toml` (modified, +17/-0)
+```diff
+@@ -76,6 +76,12 @@ hmac = "0.12"
+ # no new native build; here it is only a direct dependency of the corpus-pack
+ # publish/verify path.
+ ring.workspace = true
++# `--ca-cert` pinning (`esclient::with_node_tls_policy`): a custom server
++# certificate verifier handed to reqwest via `use_preconfigured_tls`, which
++# downcasts to the rustls 0.23 `ClientConfig` reqwest itself links. Same
++# version and feature set as xerj-sources (ring provider, no aws-lc-rs), so
++# this adds no new package to the tree.
++rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
  
- #[cfg(test)]
-@@ -1910,7 +1967,14 @@ const AUTO_PORT_SCAN: u16 = 1000;
- /// opens the data dir (#2575). Every path returns 503 with an ES-shaped
- /// `node_starting_exception` and `Retry-After: 1`, except `/health/live`,
- /// which returns 200 because the process is alive. `/health/ready` gets the
--/// 503 like everything else.
-+/// 503 like everything else. Every answer carries `Connection: close`, so a
-+/// keep-alive client opens a fresh connection for its retry and that one
-+/// lands on the real router.
-+///
-+/// The responder owns its connections. It used `axum::serve`, which spawns
-+/// each connection as a detached task: `stop` aborted the accept loop after
-+/// its grace, but a connection still mid-request kept running and answered
-+/// "starting" after the node was ready.
- struct StartingResponder {
-     stop: tokio::sync::watch::Sender<bool>,
-     tasks: Vec<tokio::task::JoinHandle<()>>,
-@@ -1920,6 +1984,12 @@ const STARTING_REASON: &str = "XERJ is starting: the node is opening the indices
-      directory and will serve requests when that finishes. Retry shortly; GET /health/ready \
-      returns 200 once the node is ready.";
  
-+/// How long `StartingResponder::stop` lets open connections finish. A
-+/// "starting" answer is static and leaves in microseconds; what is still
-+/// open after this is a client that has not finished sending its request,
-+/// and it would hold the real routers off the port.
-+const STARTING_GRACE: std::time::Duration = std::time::Duration::from_millis(500);
-+
- fn starting_router() -> Router {
-     use axum::http::{header, StatusCode};
-     use axum::routing::get;
-@@ -1929,14 +1999,15 @@ fn starting_router() -> Router {
-             get(|| async {
-                 (
-                     StatusCode::OK,
-+                    [(header::CONNECTION, "close")],
-                     axum::Json(serde_json::json!({"status": "starting"})),
-                 )
-             }),
-         )
-         .fallback(|| async {
-             (
-                 StatusCode::SERVICE_UNAVAILABLE,
--                [(header::RETRY_AFTER, "1")],
-+                [(header::RETRY_AFTER, "1"), (header::CONNECTION, "close")],
-                 axum::Json(serde_json::json!({
-                     "error": {"type": "node_starting_exception", "reason": STARTING_REASON},
-                     "status": 503,
-@@ -1960,33 +2031,27 @@ impl StartingResponder {
-                   
+ # --- AST code extraction (tree-sitter). Grammars expose a tree-sitter-language
+@@ -193,3 +199,14 @@ tokio = { workspace = true }
+ 
+ [dev-dependencies]
+ base64 = "0.23.1"
++# TLS regression test: a self-signed server the clients must accept only on
++# loopback. Both are already in the workspace lockfile (rcgen as a workspace
++# dep, tokio-rustls via reqwest/axum-server), so this adds no new package to
++# the tree. Default features are off on purpose: tokio-rustls defaults to the
++# aws-lc-rs provider, the C/asm backend this workspace keeps out of the
++# cross-compile matrix; `ring` is the provider the rest of the tree already
++# uses. The test reaches rustls through tokio-rustls' re-export
++# (`tokio_rustls::rustls`) rather than a direct dep, so no default-features
++# handling is involved at all.
++rcgen = { workspace = true }
++tokio-rustls = { version = "0.26", default-features = false, features = ["logging", "ring", "tls12"] }
 ```
 
 ---
 
-### Incident Patch 2: `c73bb982` (2026-11-20)
-**Commit Message**: fix(api): refuse a collapse inner_hits block without a name
+### Incident Patch 2: `5c9bdfd1` (2026-11-29)
+**Commit Message**: fix(autoindex): bound YAML node expansion before materialising Value (#3159)
 
-Motivation
-Elasticsearch 8.13 refuses a search whose collapse.inner_hits object, or
-any entry of an inner_hits array, has no name: a 400
-x_content_parse_exception, "[collapse] failed to parse field
-[inner_hits]", caused by an illegal_argument_exception, "inner_hits must
-have a [name]; set the [name] field in the inner_hits definition". It
-does so while parsing the body, so _msearch, which parses every item body
-before it runs any, refuses the whole request. XERJ answered 200 and
-rendered the group under a made-up "inner_hits" key.
+* fix(autoindex): bound YAML node expansion before materialising Value
 
-Root cause
-Nothing checked the name. The inner hits renderer falls back to
-"inner_hits" when the key is missing, and no parse step looked at
-collapse.inner_hits.
+Motivation: parses_as_yaml_stream materialised untrusted YAML into
+serde_yaml::Value with no node or alias budget, so a 7,351 byte alias
+bomb expands to 17.85 GiB RSS (issue #3157, vendor red-team transcript
+finding B1). The sniff tier runs on every crawled file before any size
+gate, so a handful of such files OOM-kills the indexer.
 
-Fix
-- collapse_has_unnamed_inner_hits: true when the inner_hits object, or
-  any object entry of an inner_hits array, has no "name" key. Only the
-  key's absence counts; an empty name passes, as in ES.
-- The _search body extractor (EsSearchJson) refuses such a body with a
-  new rejection, UnnamedInnerHits, after the typed parse. It runs before
-  the cluster fan-out and the URL-parameter checks, so single-node and
-  cluster _search giv
+Root cause: serde_yaml 0.9.34 materialises every alias as a full deep
+copy (jump replays the anchored event subtree into a fresh Value), and
+its only guards are nesting depth 128 and jumpcount above 100 times the
+event count. The jump guard bounds alias jumps, not expanded nodes: each
+jump replays a whole anchored subtree.
 
-**File**: `CHANGELOG.md` (modified, +9/-0)
+Fix: a new yaml_budget module counts expanded nodes with a visitor that
+aborts past 100,000 nodes, before any Value is built. Aliases count as
+the nodes they expand to, because serde_yaml replays anchored events
+through the visitor on every reference. Each call site treats an
+over-budget stream the way it already treats a parse error: not YAML in
+the sniffer, junk-filed in the YAML and
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ## [Unreleased]
- 
-+### Fixed
-+
-+- **A collapsed `_search` or `_msearch` whose `collapse.inner_hits` block has
-+  no `name` is refused with a 400**, as Elasticsearch 8.13 refuses it
-+  (`x_content_parse_exception` caused by `illegal_argument_exception`
-+  "inner_hits must have a [name]..."). XERJ ran the search and listed the
-+  group's hits under a made-up `inner_hits` key. Every entry of an
-+  `inner_hits` array is checked; one unnamed block fails a whole `_msearch`.
-+
- ## [1.0.0-rc.104] - 2026-11-18
- 
- **rc.104: rc.103 on every platform.** rc.104 is the rc.103 code with the
+@@ -1099,6 +1099,7 @@ The model, its bundle and its serve rule are those of rc.102.
+   setting above it does not raise that cap. `_async_search`,
+   `_search/template` and `_msearch/template` do not read the setting yet.
+ - The CSV extractor now caps one record at 16 MiB of decoded bytes (issue [#3201](https://github.com/xerj-org/xerj/issues/3201)). A quoted field may span newlines, so a single record could previously be as large as the whole input stream: the parser buffered it all before returning it. An oversize record is now counted as junk and extraction stops there, with the records before it still indexed; an oversize header row junks the file instead of failing it, so one hostile file cannot abort the whole autoindex run.
++- A YAML alias bomb no longer OOMs autoindex: YAML parsed from untrusted files is now counted against a node budget that scales with the input (at least 100,000 expanded nodes, or one node per two input bytes) before any `Value` is materialised, and an over-budget stream is junk-filed instead of expanding. A 7,351 byte input that expanded to 17.85 GiB RSS is now rejected, while a large ordinary record file (20k items, about 1 MB) still extracts. (issue [#3157](https://github.com/xerj-org/xerj/issues/3157))
+ - The SQL dump, XML, log and plain-text extractors now cap per-unit allocations (issue [#3211](https://github.com/xerj-org/xerj/issues/3211)). One tuple with more values than the 512-field per-record cap keeps only the first 512, and one quoted SQL string value is truncated at the 1 MiB head cap; XML elements nested past 128 deep have their subtree skipped instead of growing record keys quadratically; log `key=value` lifting stops at the 512-field cap; plain-text lines stored in the chunk window are truncated to the 8 KiB chunk cap, so the window can no longer reach 640 MiB. In every case the rest of the file still extracts.
+ - `xerj brain` no longer reports "nothing indexable" when the brain meta document is absent or predates `nodes_index`: an unanswerable live-node count is now reported as unverified instead of being read as zero, while a confirmed zero still takes the empty-corpus exit. (issue [#3077](https://github.com/xerj-org/xerj/issues/3077))
+ - Autoindex clients no longer accept any TLS certificate on non-loopback node URLs: the certificate bypass now applies only to loopback nodes, which mint a self-signed certificate on first start, and a non-loopback node must present a certificate the system roots trust. Before this, the bulk client sent the admin API key over a connection that accepted any certificate, so a man in the middle on a non-loopback node URL could read the key and every indexed document. This covers every autoindex-family node client (index, map, status, remove, `xerj search`, `status`, `def`, `eval`, `gain`, `memory`, `budget`, `xc`, feedback and the catalog side reads), so a non-loopback node that serves the self-signed certificate it minted on first start now needs `XERJ_CA_CERT=<file>` (or `--ca-cert <file>` on `autoindex` index, map, status and remove). The node presenting exactly that certificate is accepted at any address; any other certificate must chain to it and be valid for the URL's host, so passing an organisation CA does not let other holders of its certificates impersonate the node. (issue [#3195](https://github.com/xerj-org/xerj/issues/3195))
 ```
 
-**File**: `engine/crates/xerj-api/src/es_compat.rs` (modified, +35/-0)
+**File**: `engine/crates/xerj-autoindex/src/extract/txt.rs` (modified, +25/-4)
 ```diff
-@@ -5677,6 +5677,31 @@ fn search_context_missing(scroll_id: &str) -> Response {
-         .into_response()
- }
- 
-+/// ES 8.13 refuses a `collapse.inner_hits` object, or any entry of an
-+/// `inner_hits` array, that has no `name` while it parses the body. Only the
-+/// key's absence counts: an empty name passes, as in ES.
-+fn collapse_has_unnamed_inner_hits(collapse: Option<&Value>) -> bool {
-+    let unnamed = |spec: &Value| spec.as_object().is_some_and(|o| !o.contains_key("name"));
-+    match collapse.and_then(|c| c.get("inner_hits")) {
-+        Some(Value::Array(specs)) => specs.iter().any(unnamed),
-+        Some(spec) => unnamed(spec),
-+        None => false,
+@@ -139,6 +139,17 @@ fn split_frontmatter(text: &str) -> Option<(Option<String>, &str)> {
+ /// prose between two `---` rules is not frontmatter.
+ fn frontmatter(text: &str) -> Option<(serde_yaml::Mapping, &str)> {
+     let (block, rest) = frontmatter_block(text)?;
++    // #3157: an over-budget block is not frontmatter, same as a block
++    // strict YAML refuses.
++    if matches!(
++        crate::yaml_budget::check_yaml_node_budget(
++            block,
++            crate::yaml_budget::yaml_node_budget(block)
++        ),
++        crate::yaml_budget::YamlBudgetOutcome::OverBudget
++    ) {
++        return None;
 +    }
-+}
-+
-+/// The 400 for [`collapse_has_unnamed_inner_hits`]: ES wraps the name
-+/// refusal in the parse error of the `collapse` object.
-+fn unnamed_inner_hits_refusal() -> Response {
-+    es_bad_request(
-+        "x_content_parse_exception",
-+        "[collapse] failed to parse field [inner_hits]",
-+        Some((
-+            "illegal_argument_exception",
-+            "inner_hits must have a [name]; set the [name] field in the inner_hits definition",
-+        )),
-+    )
-+}
-+
- /// Body extractor for `_search` that layers ES 8.13.4's deny-unknown-key
- /// behaviour on top of `OptionalJson<EsSearchBody>` (item 4a): a bogus
- /// top-level key is rejected with the exact ES `parsing_exception` instead of
-@@ -5704,6 +5729,7 @@ pub enum EsSearchJsonRejection {
-         col: usize,
-     },
-     IllegalArgument(String),
-+    UnnamedInnerHits,
- }
- 
- impl IntoResponse for EsSearchJsonRejection {
-@@ -5717,6 +5743,7 @@ impl IntoResponse for EsSearchJsonRejection {
-                 col,
-             } => unknown_search_key_error(&key, token, line, col),
-             EsSearchJsonRejection::IllegalArgument(reason) => illegal_argument(&reason),
-+            EsSearchJsonRejection::UnnamedInnerHits => unnamed_inner_hits_refusal(),
-         }
-     }
- }
-@@ -5789,6 +5816,11 @@ impl<S: Send + Sync> FromRequest<S> for EsSearchJson {
-                 });
-             }
-         };
-+        // Refused here, at parse time as in ES, so the cluster fan-out and
-+        // every URL-parameter check after the extractor never see the body.
-+        if collapse_has_unnamed_inner_hits(value.collapse.as_ref()) {
-+            return Err(EsSearchJsonRejection::UnnamedInnerHits);
+     let serde_yaml::Value::Mapping(map) = serde_yaml::from_str(block).ok()? else {
+         return None;
+     };
+@@ -268,13 +279,23 @@ impl SkillCard {
+ fn skill_card(text: &str) -> Option<SkillCard> {
+     let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+     let (block, _) = frontmatter_block(text)?;
+-    let card = match serde_yaml::from_str(block) {
+-        Ok(serde_yaml::Value::Mapping(map)) => SkillCard {
++    // #3157: an over-budget block is treated exactly like one strict YAML
++    // refuses, so the two keys are read from their own lines.
++    let over_budget = matches!(
++        crate::yaml_budget::check_yaml_node_budget(
++            block,
++            crate::yaml_budget::yaml_node_budget(block)
++        ),
++        crate::yaml_budget::YamlBudgetOutcome::OverBudget
++    );
++    let parsed = (!over_budget).then(|| serde_yaml::from_str(block));
++    let card = match parsed {
++        Some(Ok(serde_yaml::Value::Mapping(map))) => SkillCard {
+             name: frontmatter_line(&map, "name"),
+             description: frontmatter_line(&map, "description"),
+         },
+-        Ok(_) => return None,
+-        Err(_) => SkillCard {
++        Some(Ok(_)) => return None,
++        _ => SkillCard {
+             name: loose_line(block, "name"),
+             description: loose_line(block, "description"),
+         },
+```
+
+**File**: `engine/crates/xerj-autoindex/src/extract/unity.rs` (modified, +25/-0)
+```diff
+@@ -161,6 +161,19 @@ fn emit_doc(
+     sink: Sink,
+ ) -> bool {
+     let text = String::from_utf8_lossy(body);
++    // #3157: an over-budget body is junk, same as one that does not parse.
++    if matches!(
++        crate::yaml_budget::check_yaml_node_budget(
++            &text,
++            crate::yaml_budget::yaml_node_budget(&text)
++        ),
++        crate::yaml_budget::YamlBudgetOutcome::OverBudget
++    ) {
++        if !truncated_by_sampling {
++            stats.junk += 1;
 +        }
-         Ok(EsSearchJson(Some(value)))
-     }
- }
-@@ -32966,6 +32998,9 @@ async fn msearch_impl(
-             if let Some(reason) = xerj_query::track_total_hits_refusal(&item) {
-                 return es_bad_request("illegal_argument_exception", &reason, None);
-             }
-+            if collapse_has_unnamed_inner_hits(item.get("collapse")) {
-+                return unnamed_inner_hits_refusal();
-+            }
-         }
-     }
- 
++        return true;
++    }
+     let parsed: serde_yaml::Value = match serde_yaml::from_str(&text) {
+         Ok(v) => v,
+         Err(_) => {
+@@ -277,6 +290,18 @@ pub fn extract_meta(path: &Path, gzip: bool, sink: Sink) -> Result<ExtractStats>
+     };
+     let (text, _) = crate::sniff::decode_text(&bytes);
+     let text = text.trim_start_matches('\u{feff}');
++    // #3157: an over-budget .meta file is junk, same as one that does not
++    // parse.
++    if matches!(
++        crate::yaml_budget::check_yaml_node_budget(
++            text,
++            crate::yaml_budget::yaml_node_budget(text)
++        ),
++        crate::yaml_budget::YamlBudgetOutcome::OverBudget
++    ) {
++        stats.junk += 1;
++        return Ok(stats);
++    }
+     let parsed: serde_yaml::Value = match serde_yaml::from_str(text) {
+         Ok(v) => v,
+         Err(_) => {
 ```
 
-**File**: `engine/tests/es-compat-yaml/catch-lenient.txt` (modified, +0/-2)
+**File**: `engine/crates/xerj-autoindex/src/extract/yaml_x.rs` (modified, +59/-0)
 ```diff
-@@ -27,8 +27,6 @@ aggregations/sig_terms.yml · Misspelled fields get "did you mean"
- aggregations/stats_metric_fail_formatting.yml · fail formatting
- aggregations/top_hits.yml · having
- search/110_field_collapsing.yml · field collapsing and scroll
--search/110_field_collapsing.yml · Test collapse with inner_hits and missing name fails
--search/115_multiple_field_collapsing.yml · two levels fields collapsing
- search/150_rewrite_on_coordinator.yml · Ensure that we fetch the document only once
- search/350_point_in_time.yml · msearch
- search/500_date_range.yml · test bad dates in range - future
-```
-
----
-
-### Incident Patch 3: `6fe3335f` (2026-11-20)
-**Commit Message**: fix(read-budget): admit whole-segment stored-values decodes and vector columns (#2427)
-
-Motivation
-#2427 is still open for read paths in index.rs that skip budget admission.
-Two of them allocate sizes set by the segment, not by the request:
-
-- the cold stored-values load (`stored_values_for_async`): decompresses the
-  whole stored section and parses every document into a `Value` tree. It
-  serves every exact kNN scan, nested kNN, kNN hydration fallback and
-  corpus assembly for aggregations.
-- the per-query vector column of the exact kNN scan: built from those
-  documents (or from the typed projection) and, when the hydration cache
-  refuses it (always for a column cut short at the deadline), kept by the
-  query with no reservation.
-
-Neither took a `transient_read_permit`, so concurrent cold kNN queries stacked
-whole decoded segments that no budget saw. On a node already near its limit,
-nothing stopped the next one from pushing RSS into the OOM killer.
-
-Root cause
-The stored-slices, doc-values and FTS-reader builds already reserve in the
-read budget (#3266 and earlier). These two paths were written before that and
-were never moved over. A refused load also had no error path: it cam
-
-**File**: `engine/crates/xerj-engine/src/governor.rs` (modified, +55/-0)
-```diff
-@@ -1522,6 +1522,29 @@ impl ResourceGovernor {
-         self.memory_limit_bytes.max(watermark)
+@@ -15,6 +15,19 @@ pub fn extract(path: &Path, gzip: bool, sink: Sink) -> Result<ExtractStats> {
+         return Ok(stats);
+     };
+     let (text, _) = crate::sniff::decode_text(&bytes);
++    // #3157: an over-budget stream is junk-filed whole, before any `Value`
++    // is built. A stream that does not parse keeps the per-document path
++    // below, so the good documents before a bad one still extract.
++    if matches!(
++        crate::yaml_budget::check_yaml_node_budget(
++            &text,
++            crate::yaml_budget::yaml_node_budget(&text)
++        ),
++        crate::yaml_budget::YamlBudgetOutcome::OverBudget
++    ) {
++        stats.junk += 1;
++        return Ok(stats);
++    }
+     let mut any = false;
+     for (d, de) in serde_yaml::Deserializer::from_str(&text).enumerate() {
+         let yv: serde_yaml::Value = match serde_yaml::Value::deserialize(de) {
+@@ -125,4 +138,50 @@ mod tests {
+         assert_eq!(stats.records, 2);
+         assert_eq!(stats.junk, 0);
      }
- 
-+    /// #2427: admission for one query-time transient the hydration cache
-+    /// refused (a whole-segment stored-values decode, a per-query vector
-+    /// column). The search was admitted under the hard limit, but such a
-+    /// value is sized by the segment, not the request: on a node near its
-+    /// limit it is what carries RSS into the OOM killer. A transient that
-+    /// would cross the limit gets a 429 `circuit_breaking_exception` instead.
-+    /// No-op when no limit is known.
-+    pub fn check_read_transient(&self, bytes: u64, label: &str) -> Result<(), XerjError> {
-+        let limit = self.search_hard_limit_bytes();
-+        let rss = self.search_admission_rss();
-+        if limit != 0 && rss.saturating_add(bytes) > limit {
-+            return Err(XerjError::circuit_breaking(format!(
-+                "[parent] Data too large: data for [{label}] would be [{}/{}], which is larger than the memory limit of [{limit}/{}] (process memory [{rss}/{}], transient read [{bytes}/{}]); search rejected",
-+                rss.saturating_add(bytes),
-+                human_bytes(rss.saturating_add(bytes)),
-+                human_bytes(limit),
-+                human_bytes(rss),
-+                human_bytes(bytes),
-+            )));
++
++    /// #3157: the alias-bomb shape must be junk-filed, never materialised.
++    /// Before the node-budget gate this test OOM-killed the runner (7,351
++    /// bytes expanding to 17.85 GiB RSS through `Value::deserialize`).
++    #[test]
++    fn yaml_alias_bomb_is_junked_not_materialised() {
++        let mut s = String::from("---\nt: t\n---\n");
++        for _ in 0..12 {
++            s.push_str("# c\n");
 +        }
-+        Ok(())
++        s.push_str("a0: &a0 [");
++        s.push_str(&vec!["lol"; 1000].join(","));
++        s.push_str("]\n");
++        for i in 1..=8usize {
++            s.push_str(&format!("a{i}: &a{i} ["));
++            s.push_str(&vec![format!("*a{}", i - 1); 100].join(","));
++            s.push_str("]\n");
++        }
++        assert_eq!(s.len(), 7351, "fixture must match the reported repro size");
++        let (stats, n) = extract_str(&s);
++        assert_eq!(n, 0, "an alias bomb must not fabricate records");
++        assert!(stats.junk >= 1, "the over-budget stream is junk-filed");
 +    }
 +
-     fn check_search_hard_limit(&self) -> Result<(), XerjError> {
-         let limit = self.search_hard_limit_bytes();
-         let rss = self.search_admission_rss();
-@@ -3019,6 +3042,20 @@ impl ResourceGovernor {
-         self.rss_bytes.store(live, Ordering::Relaxed);
-     }
++    /// Review follow-up on #3159: a large ordinary record file must still
++    /// extract. 20k list items with 4 fields each (about 1 MB, roughly
++    /// 180k nodes) was junked whole by the flat 100,000 node budget; the
++    /// budget now scales with the input, so all 20,000 records extract.
++    #[test]
++    fn large_ordinary_record_file_still_extracts() {
++        let mut s = String::with_capacity(1_150_000);
++        for i in 0..20_000usize {
++            s.push_str(&format!(
++                "- id: {i}\n  name: item{i}\n  flag: true\n  score: 1.5\n"
++            ));
++        }
++        assert!(
++            (1_000_000..1_500_000).contains(&s.len()),
++            "fixture must be about 1 MB, got {} bytes",
++            s.len()
++        );
++        let (stats, n) = extract_str(&s);
++        assert_eq!(n, 20_000, "all 20,000 records must extract");
++        assert_eq!(stats.records, 20_000);
++        assert_eq!(stats.junk, 0, "a large ordinary file must not be junked");
++    }
+ }
+```
+
+**File**: `engine/crates/xerj-autoindex/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -82,6 +82,7 @@ pub mod walk;
+ pub mod watch;
+ pub mod worktree;
+ pub mod xc;
++pub mod yaml_budget;
+ pub mod zero_hits;
  
-+    /// A standalone governor whose hard search limit is `limit` and whose
-+    /// last RSS sample is `rss` (#2427 read-transient admission tests).
-+    pub(crate) fn with_rss_and_limit_for_test(rss: u64, limit: u64) -> Arc<Self> {
-+        let mut cfg = Config::default();
-+        cfg.limits.max_total_memtable_mb = 0;
-+        let mut governor = build(&cfg);
-+        governor.memory_limit_bytes = limit;
-+        governor
-+            .memory_watermark_bytes
-+            .store(limit, Ordering::Relaxed);
-+        governor.rss_bytes.store(rss, Ordering::Relaxed);
-+        Arc::new(governor)
+ use anyhow::{Context, Result};
+```
+
+**File**: `engine/crates/xerj-autoindex/src/sniff.rs` (modified, +56/-0)
+```diff
+@@ -2462,6 +2462,20 @@ fn markdown_signature(nonblank: &[&str]) -> bool {
+ /// consecutive paragraphs does.
+ fn parses_as_yaml_stream(text: &str) -> bool {
+     use serde::Deserialize as _;
++    // #3157: count expanded nodes first. `Value` materialises every alias
++    // as a deep copy, so an alias bomb expands past any memory the process
++    // has; the budget aborts the count long before that. An over-budget
++    // stream is not YAML. An unparseable stream keeps the existing path
++    // below, which returns false on the first error.
++    if matches!(
++        crate::yaml_budget::check_yaml_node_budget(
++            text,
++            crate::yaml_budget::yaml_node_budget(text)
++        ),
++        crate::yaml_budget::YamlBudgetOutcome::OverBudget
++    ) {
++        return false;
 +    }
-+
-     /// Bytes currently held by analyze reservations.
-     pub(crate) fn analyze_reserved_for_test(&self) -> u64 {
-         self.analyze_reserved.load(Ordering::Acquire)
-@@ -3945,6 +3982,24 @@ mod tests {
+     let mut structured = 0usize;
+     for de in serde_yaml::Deserializer::from_str(text) {
+         match serde_yaml::Value::deserialize(de) {
+@@ -5286,6 +5300,48 @@ mod text_family_tests {
          );
      }
  
-+    /// #2427: a refused read transient that would carry RSS past the hard
-+    /// limit is a 429, not an allocation; one that fits passes; no known
-+    /// limit never rejects.
-+    #[test]
-+    fn read_transient_over_the_hard_limit_is_a_429_2427() {
-+        const MIB: u64 = 1024 * 1024;
-+        let g = ResourceGovernor::with_rss_and_limit_for_test(900 * MIB, 1000 * MIB);
-+        assert!(g.check_read_transient(100 * MIB, "stored-values").is_ok());
-+        let err = g
-+            .check_read_transient(100 * MIB + 1, "stored-values")
-+            .unwrap_err();
-+        assert_eq!(err.http_status(), 429);
-+        assert!(matches!(err, XerjError::CircuitBreaking { .. }));
-+        assert!(format!("{err}").contains("[stored-values]"), "{err}");
-+        let unlimited = ResourceGovernor::with_rss_and_limit_for_test(900 * MIB, 0);
-+        assert!(unlimited.check_read_transient(u64::MAX, "x").is_ok());
++    /// The alias-bomb shape from #3157: 9 anchors, `a0` a flow sequence of
++    /// 1000 plain scalars, each later anchor 100 references to the previous
++    /// one, 12 comment lines so the frontmatter gate passes. 7,351 bytes,
++    /// expanding to 17.85 GiB RSS through the unguarded `Value` parse.
++    fn yaml_alias_bomb() -> String {
++        let mut s = String::from("---\nt: t\n---\n");
++        for _ in 0..12 {
++            s.push_str("# c\n");
++        }
++        s.push_str("a0: &a0 [");
++        s.push_str(&vec!["lol"; 1000].join(","));
++        s.push_str("]\n");
++        for i in 1..=8usize {
++            s.push_str(&format!("a{i}: &a{i} ["));
++            s.push_str(&vec![format!("*a{}", i - 1); 100].join(","));
++            s.push_str("]\n");
++        }
++        s
 +    }
 +
-     #[test]
-     fn memtable_budget_trips_on_refresh() {
-         let mut cfg = Config::default();
++    /// #3157: an alias bomb must not be called YAML, and must not be
++    /// materialised. Before the node-budget gate this test OOM-killed the
++    /// runner (7,351 bytes expanding to 17.85 GiB RSS).
++    #[test]
++    fn yaml_alias_bomb_is_not_yaml() {
++        let bomb = yaml_alias_bomb();
++        assert_eq!(
++            bomb.len(),
++            7351,
++            "fixture must match the reported repro size"
++        );
++        assert!(
++            !parses_as_yaml_stream(&bomb),
++            "an alias bomb must fail the parse tier, not expand into a Value (#3157)"
++        );
++        assert_ne!(
++            classify_full(&bomb),
++            Family::Yaml,
++            "an alias bomb must fail closed to text, never reach the YAML extractor (#3157)"
++        );
++    }
++
+     /// #587 (item 3): the lookahead required `body.len() >= 2`, so a
+     /// frontmatter file whose body is a single non-blank line still went to
+     /// the YAML extractor, which keeps the frontmatter mapping and discards
 ```
 
-**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +429/-29)
+**File**: `engine/crates/xerj-autoindex/src/yaml_budget.rs` (added, +562/-0)
 ```diff
-@@ -78,6 +78,74 @@ fn transient_read_permit(
+@@ -0,0 +1,562 @@
++//! A node budget for YAML parsed from untrusted files.
++//!
++//! `serde_yaml::Value` materialises every alias as a full deep copy, and
++//! the only guards serde_yaml 0.9.34 ships are nesting depth 128 and a
++//! jump count of 100 times the event count. The jump guard bounds alias
++//! jumps, not expanded nodes: each jump replays a whole anchored subtree,
++//! so a 7,351 byte alias bomb expands to 17.85 GiB RSS (#3157). Count the
++//! expanded nodes with a visitor that aborts past a budget, before any
++//! `Value` is built, and treat an over-budget stream the way each call
++//! site already treats a parse error. The budget scales with the input
++//! size (see [`yaml_node_budget`]): a large ordinary file gets headroom,
++//! a small input that expands hugely does not. Node count alone does not
++//! bound memory (a few aliases of one long string are few nodes but many
++//! owned copies), so scalar, key and tag bytes are charged against a
++//! byte budget that also scales with the input (see
++//! [`yaml_scalar_byte_budget`]).
++
++use serde::de::{DeserializeSeed, EnumAccess, MapAccess, SeqAccess, VariantAccess, Visitor};
++use std::cell::Cell;
++use std::fmt;
++use std::rc::Rc;
++
++/// Floor for the node budget: the smallest budget any stream gets, so a
++/// small input that expands hugely is still rejected at the same place.
++/// A 7,351 byte alias bomb expands past this long before the counting
++/// visitor has done any real work, and the count aborts before any
++/// `Value` is built.
++pub const YAML_NODE_BUDGET: usize = 100_000;
++
++/// One expanded node per this many input bytes. Ordinary YAML carries at
++/// most about one node per 2 bytes (a node needs at least a key or scalar
++/// plus its punctuation, and the record-style files the extractor sees
++/// run closer to one node per 5 bytes), so a stream that needs more nodes
++/// than half its bytes is almost always expanding aliases. A few legal
++/// but unusual shapes are denser: a flow mapping of bare keys with
++/// implicit null values (`{a,b,c}` is 7 bytes and 7 nodes) or a local
++/// tag on every scalar (`!t 0,` is 5 bytes and 3 nodes). Past the floor
++/// such a file is junked like a bomb; that is a deliberate trade-off.
++/// Kept as a divisor so the budget stays in integer arithmetic.
++const YAML_NODE_BUDGET_BYTES_PER_NODE: usize = 2;
++
++/// Nodes added on top of the per-byte share, so a stream exactly at the
++/// one-node-per-two-bytes density still fits: its enclosing collection
++/// and document nodes come on top of the per-scalar share, and the
++/// integer division rounds down. `[0,1,...]` with n elements and no
++/// trailing newline is 2n+1 bytes and n+1 nodes, one more than len/2.
++const YAML_NODE_BUDGET_SLACK: usize = 64;
++
++/// Budget for one stream of `text`: the floor, or one node per
++/// [`YAML_NODE_BUDGET_BYTES_PER_NODE`] input bytes plus
++/// [`YAML_NODE_BUDGET_SLACK`], whichever is larger.
++/// A large but ordinary file scales up with its size instead of being
++/// junked whole: 20k list items with 4 fields each (about 1 MB, roughly
++/// 180k nodes) gets a budget of about 500k, while the 7,351 byte alias
++/// bomb still gets the 100,000 floor and is rejected.
++///
++/// The trade-off is explicit: the largest YAML the extractor reads
++/// (16 MiB) now budgets about 8.4M nodes, so a file that genuinely holds
++/// that many nodes may transiently materialise roughly 400 MB to 1.3 GB
++/// (50 to 150 bytes per `Value` node) instead of the 10 to 20 MB the flat
++/// budget capped. What the scaling still stops is the bomb shape: a large
++/// expansion from a small input, which is what an alias bomb is.
++pub fn yaml_node_budget(text: &str) -> usize {
++    YAML_NODE_BUDGET.max(text.len() / YAML_NODE_BUDGET_BYTES_PER_NODE + YAML_NODE_BUDGET_SLACK)
++}
++
++/// Floor for the scalar byte budget (see [`yaml_scalar_byte_budget`]).
++pub const YAML_SCALAR_BYTE_BUDGET: usize = 4 << 20;
++
++/// Materialised scalar bytes allowed per input byte. Without aliases a
++/// scalar's decoded text is never much longer than its source: escapes
++/// shrink or grow from 2 to at most 3 bytes (`\L` is U+2028). 4x leaves
++/// headroom; what can multiply materialised bytes is replay, by alias
++/// copies or by a `%TAG` handle resolving to a long local prefix on every
++/// use, and both are charged here.
++const YAML_SCALAR_BYTES_PER_INPUT_BYTE: usize = 4;
++
++/// Scalar byte budget for one stream of `text`: the floor, or
++/// [`YAML_SCALAR_BYTES_PER_INPUT_BYTE`] per input byte, whichever is
++/// larger. The node budget alone does not bound memory: one long anchored
++/// scalar referenced through a few hundred aliases is a few thousand nodes
++/// but as many owned `String` copies of the scalar once materialised, so a
++/// 104 KB input could need about 4 GB. Every string a scalar, key or tag
++/// materialises is charged here by its length.
++pub fn yaml_scalar_byte_budget(text: &str) -> usize {
++    YAML_SCALAR_BYTE_BUDGET.max(text.len().saturating_mul(YAML_SCALAR_BY
+```
+
+---
+
+### Incident Patch 3: `95751de9` (2026-11-29)
+**Commit Message**: fix(engine): honour per-field analyzer on text fields (#3308) (#3316)
+
+* fix(engine): honour per-field analyzer on text fields (#3308)
+
+A per-field `analyzer` on a text field was accepted, echoed back by
+`_mapping`, and never applied: `build_fts_field_configs` gave every Text
+field the index default or standard, and the memtable ignored it too.
+Unknown analyzer names were accepted silently at mapping time.
+
+Honour the field's declared analyzer (then index default, then standard)
+in the memtable, at flush, at merge, in segment query projection, and in
+the stored-doc scan. The effective per-field analyzer for segment paths is
+decided once at open/create/mapping change and recorded in
+`analysis-binding.json`; a pre-fix index whose segments predate the
+declaration keeps the index default until reindex. Unknown analyzer names
+are rejected at mapping time with a 400 (`mapper_parsing_exception`).
+Also registers the missing builtin `stop` analyzer, which the ES-YAML
+suite already declares.
+
+Tests watched fail on unmodified main and pass with the fix:
+`per_field_english_analyzer_survives_flush`,
+`per_field_unknown_analyzer_rejected_at_create`,
+`per_field_unknown_analyzer_rejected_on_put_map
+
+**File**: `docs/ZERO_TOKEN_DIRECTION.md` (modified, +5/-1)
+```diff
+@@ -280,7 +280,11 @@ The descriptions below are the defects as found and measured.
+   is accepted. At the time, this is why stemming could not be turned on. Fixed
+   by PR [#991](https://github.com/xerj-org/xerj/pull/991): the declared
+   default analyzer is honoured at flush, at segment query and at merge, and
+-  stemming can be turned on. As of #1059 `xerj autoindex` turns it on by
++  stemming can be turned on. The per-field half was fixed separately by the
++  PR for [#3308](https://github.com/xerj-org/xerj/issues/3308): a text
++  field's own `analyzer` is honoured in the memtable, at flush, at merge,
++  in segment query projection and in the stored-doc scan, and an unknown
++  analyzer name is rejected at mapping time with a 400. As of #1059 `xerj autoindex` turns it on by
+   default: every dataset index it CREATES for profiler-marked semantic prose
+   (the measured `word_ratio`/`mean_tokens` election) declares the built-in
+   Snowball `stemmer` analyzer as `analysis.analyzer.default`; indexes created
+```
+
+**File**: `engine/crates/xerj-api/src/es_compat.rs` (modified, +289/-0)
+```diff
+@@ -2551,6 +2551,194 @@ mod runtime_field_type_tests {
+         );
+     }
+ 
++    // #3308: an unknown per-field analyzer is refused at mapping time
++    // with a 400, not accepted and silently ignored.
++    #[tokio::test]
++    async fn create_index_rejects_unknown_per_field_analyzer_over_http() {
++        let router = crate::router::build_es_compat_router(test_state());
++        let response = router
++            .oneshot(
++                Request::put("/pf-unknown-analyzer")
++                    .header("content-type", "application/json")
++                    .body(Body::from(
++                        json!({"mappings": {"properties": {
++                            "title": {"type": "text", "analyzer": "nope"}
++                        }}})
++                        .to_string(),
++                    ))
++                    .expect("request"),
++            )
++            .await
++            .expect("create response");
++        let status = response.status();
++        let bytes = to_bytes(response.into_body(), usize::MAX)
++            .await
++            .expect("response bytes");
++        let body: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
++        assert_eq!(
++            status,
++            StatusCode::BAD_REQUEST,
++            "unknown per-field analyzer is rejected at mapping time; got {status} {body}"
++        );
++        assert_eq!(body["error"]["type"], "mapper_parsing_exception", "{body}");
++        assert!(
++            body["error"]["reason"]
++                .as_str()
++                .unwrap_or("")
++                .contains("unknown analyzer [nope]"),
++            "{body}"
++        );
++    }
++
++    async fn send_json(
++        router: &axum::Router,
++        method: &str,
++        path: &str,
++        body: Value,
++    ) -> (StatusCode, Value) {
++        let response = router
++            .clone()
++            .oneshot(
++                Request::builder()
++                    .method(method)
++                    .uri(path)
++                    .header("content-type", "application/json")
++                    .body(Body::from(body.to_string()))
++                    .expect("request"),
++            )
++            .await
++            .expect("response");
++        let status = response.status();
++        let bytes = to_bytes(response.into_body(), usize::MAX)
++            .await
++            .expect("response bytes");
++        (
++            status,
++            serde_json::from_slice(&bytes).unwrap_or(Value::Null),
++        )
++    }
++
++    // #3316 review: adding or changing `analyzer` on an EXISTING text field
++    // through `PUT _mapping` was answered 200, echoed by `GET _mapping`, and
++    // never applied (the handler skips existing fields). ES refuses it with
++    // 400; resending the current value stays a no-op.
++    #[tokio::test]
++    async fn put_mapping_refuses_analyzer_change_on_existing_field() {
++        let router = crate::router::build_es_compat_router(test_state());
++        let (status, body) = send_json(
++            &router,
++            "PUT",
++            "/pf-analyzer-change",
++            json!({"mappings": {"properties": {"title": {"type": "text"}}}}),
++        )
++        .await;
++        assert_eq!(status, StatusCode::OK, "{body}");
++        let (status, body) = send_json(
++            &router,
++            "PUT",
++            "/pf-analyzer-change/_mapping",
++            json!({"properties": {"title": {"type": "text", "analyzer": "english"}}}),
++        )
++        .await;
++        assert_eq!(
++            status,
++            StatusCode::BAD_REQUEST,
++            "changing an existing field's analyzer must be refused; got {status} {body}"
++        );
++        assert!(
++            body["error"]["reason"]
++                .as_str()
++                .unwrap_or("")
++                .contains("Cannot update parameter [analyzer] from [default] to [english]"),
++            "{body}"
++        );
++        let (status, body) =
++            send_json(&router, "GET", "/pf-analyzer-change/_mapping", Value::Null).await;
++        assert_eq!(status, StatusCode::OK, "{body}");
++        assert!(
++            body["pf-analyzer-change"]["mappings"]["properties"]["title"]
++                .get("analyzer")
++                .is_none(),
++            "the refused analyzer must not be echoed by GET _mapping: {body}"
++        );
++        // Resending the field unchanged is still accepted.
++        let (status, body) = send_json(
++            &router,
++            "PUT",
++            "/pf-analyzer-change/_mapping",
++            json!({"properties": {"title": {"type": "text"}}}),
++        )
++        .await;
++        assert_eq!(status, StatusCode::OK, "{body}");
++    }
++
++    // #3316 round-2 review: an index created before #3308 has
++    // `options.analyzer == None` in its persisted schema while its stored
++    // `es_mapping.json` (what GET _mapping returns) still says `english`.
++    // Clients that sync their mapping at startup (elasticsearch-dsl
++    // `Index.save()`, Sprin
+```
+
+**File**: `engine/crates/xerj-api/tests/cluster_metadata_replicates.rs` (modified, +50/-0)
+```diff
+@@ -476,6 +476,56 @@ async fn index_metadata_propagates_and_a_new_leader_still_commits() {
      }
  }
  
-+/// #2427: [`transient_read_permit`] for a value sized by its segment rather
-+/// than by the request, where a refusal can be reported: when the cache
-+/// cannot keep it, the parent breaker (`governor`) first refuses with a 429 a
-+/// value that would carry the process past its hard memory limit, then the
-+/// read budget reserves it.
-+fn admit_transient_read(
-+    hydration: &SegmentHydrationBudget,
-+    read_budget: &Arc<ReadTransientBudget>,
-+    governor: Option<&crate::governor::ResourceGovernor>,
-+    bytes: u64,
-+    label: &str,
-+) -> std::result::Result<Option<ReadPermit>, xerj_common::XerjError> {
-+    if hydration.has_headroom(bytes) {
-+        return Ok(None);
-+    }
-+    if let Some(governor) = governor {
-+        governor.check_read_transient(bytes, label)?;
-+    }
-+    Ok(Some(read_budget.acquire(bytes)))
-+}
-+
-+/// The budgets one read-side transient is admitted against (#2427). Search
-+/// paths use the process-wide ones; tests pin their own.
-+#[derive(Clone)]
-+struct ReadAdmission {
-+    hydration: Arc<SegmentHydrationBudget>,
-+    read_budget: Arc<ReadTransientBudget>,
-+    governor: Option<Arc<crate::governor::ResourceGovernor>>,
-+}
-+
-+impl ReadAdmission {
-+    fn admit(
-+        &self,
-+        bytes: u64,
-+        label: &str,
-+    ) -> std::result::Result<Option<ReadPermit>, xerj_common::XerjError> {
-+        admit_transient_read(
-+            &self.hydration,
-+            &self.read_budget,
-+            self.governor.as_deref(),
-+            bytes,
-+            label,
-+        )
-+    }
-+}
-+
-+/// Peak of a whole-segment stored-values load over its decompressed size:
-+/// the decompressed bytes and the parsed `Value` tree (a number-heavy row
-+/// parses to ~3.5x its JSON text) are alive together during the parse.
-+const STORED_VALUES_PEAK_FACTOR: u64 = 4;
-+
-+/// Pre-build size of a per-segment vector column (#2427): `docs` pooled
-+/// vectors of `dims` `f32`s plus each document's entry, slot and identity.
-+/// Passage-chunked documents hold more; the reservation is trued up to the
-+/// built column's measured size.
-+fn vector_column_estimate(docs: usize, dims: usize) -> u64 {
-+    const PER_DOC_OVERHEAD: u64 = 112;
-+    (docs as u64).saturating_mul(
-+        (dims as u64)
-+            .saturating_mul(std::mem::size_of::<f32>() as u64)
-+            .saturating_add(PER_DOC_OVERHEAD),
++/// #3316 review: an unknown per-field analyzer in `PUT _mapping` was
++/// checked only by `Index::add_fields`, which in cluster mode runs when each
++/// member APPLIES the already-committed mapping command. The client got a
++/// 500 internal error instead of the 400 `mapper_parsing_exception`, and the
++/// failing command stayed in the log. The handler's plan phase must refuse
++/// it before anything is proposed.
++#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
++async fn put_mapping_with_an_unknown_analyzer_is_a_400_before_it_is_proposed() {
++    let members = ring(true).await;
++    let dead = [false, false, false];
++    let leader = wait_leader(&members, &dead).await;
++    let follower = (0..3).find(|i| *i != leader).expect("a follower");
++    let (status, body) = put_json(
++        &members[follower].app,
++        "/pf_unknown",
++        json!({ "mappings": { "properties": { "title": { "type": "text" } } } }),
 +    )
++    .await;
++    assert!(status.is_success(), "create: {status} {body}");
++    for member in &members {
++        wait_status(&members, member, "/pf_unknown", StatusCode::OK).await;
++    }
++    let (status, body) = put_json(
++        &members[follower].app,
++        "/pf_unknown/_mapping",
++        json!({ "properties": { "body": { "type": "text", "analyzer": "nope" } } }),
++    )
++    .await;
++    assert_eq!(
++        status,
++        StatusCode::BAD_REQUEST,
++        "unknown analyzer must be refused with 400: {body}"
++    );
++    assert_eq!(body["error"]["type"], "mapper_parsing_exception", "{body}");
++    assert!(
++        body.to_string().contains("unknown analyzer [nope]"),
++        "{body}"
++    );
++    for member in &members {
++        let (_, mapping) = get(&member.app, "/pf_unknown/_mapping").await;
++        assert!(
++            !mapping.to_string().contains("nope"),
++            "the refused field must not reach any member: {mapping}"
++        );
++    }
++    for member in &members {
++        let _ = member.shutdown.send(true);
++    }
 +}
 +
-+/// A cold stored-values load as its single-flight followers see it: the
-+/// parsed section, or the 429 that refused the decode (#2427).
-+type StoredValuesLoad = std::result::Result<Resident<Vec<Value>>, Arc<str>>;
-+
- /// How long a rayon worker polls a segment's stored-decode flight lock
- /// before decoding on its own (#2427).
- const STORED_FLIGHT_WORKER_WAIT: std::time::Duration = std::time::Duration::from_millis(200);
-@@ -2696,6 +2764,203 @@ mod flush_publication_recovery_tests {
-         drop(cached);
-     }
- 
-+    async fn vector_index_2427(engine: &crate::Engine, name: &str, docs: u64) -> Arc<Index> {
-+        engine.create_index(name, Schema::empty()).unwrap();
-+        let idx = engine.get_index(name).unwrap();
-+        idx.abort_background_tasks();
-+        for i in 0..docs {
-+            let x = (i as f32 + 1.0) / docs as f32;
-+            idx.index_document(
-+                Some(format!("doc-{i}")),
-+                json!({"title": format!("title {i}"), "embedding": [x, 1.0 - x, 0.5, 0.25]}),
-+            )
-+            .await
-+            .unwrap();
-+        }
-+        idx.flush().await.unwrap();
-+        idx.release_memory();
-+        idx.stored_value_cache.clear();
-+        idx.vector_column_cache.clear();
-+        idx
-+    }
-+
-+    fn pinned_admission_2427(
-+        hydration: u64,
-+        governor: Option<Arc<crate::governor::ResourceGovernor>>,
-+    ) -> ReadAdmission {
-+        ReadAdmission {
-+            hydration: SegmentHydrationBudget::new(hydration),
-+            read_budget: ReadTransientBudget::new(1 << 30, std::time::Duration::from_secs(5)),
-+            governor,
-+        }
-+    }
-+
-+    /// #2427: a whole-segment stored-values decode the hydration cache
-+    /// refuses reserves its size in the read budget before decoding and holds
-+    /// it until the last reader drops the value; one the cache keeps
-+    /// reserves nothing.
-+    ///
-+    /// Fails before the fix: the cold load decoded and parsed the section
-+    /// with no reservation, so the read budget saw 0 bytes and 0 admissions.
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+    async fn transient_stored_values_hold_a_read_reservation_until_dropped_2427() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let engine = crate::Engine::new(topk_projection_config(dir.path())).unwrap();
-+        let idx = vector_index_2427(&engine, "sv-read-budget", 256).await;
-+        let seg = idx.store.snapshot().segments[0].clone();
-+
-+        let full = pinned_admission_2427(0, None);
-+        let docs = idx
-+            .stored_value
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn a_ring_with_no_leader_does_not_create_the_index() {
+     let members = ring(false).await;
 ```
 
-**File**: `engine/crates/xerj-engine/src/read_budget.rs` (modified, +17/-0)
+**File**: `engine/crates/xerj-engine/examples/alloc_count.rs` (modified, +1/-2)
 ```diff
-@@ -126,6 +126,23 @@ impl ReadTransientBudget {
+@@ -49,7 +49,6 @@ fn main() {
+     // Build inputs OUTSIDE the measured region: parse + analyze every doc,
+     // and synthesize turbo-style auto ids (20-char, like the bulk path).
+     let reg = AnalyzerRegistry::default();
+-    let analyzer = reg.get_analyzer("standard").unwrap();
+     let schema = Schema::default();
+     type DocInput = (
+         String,
+@@ -60,7 +59,7 @@ fn main() {
+     for i in 0..n_docs {
+         let line = &raw[i % raw.len()];
+         let v: Value = serde_json::from_str(line).unwrap();
+-        let analyzed = analyze_doc(&v, &schema, &analyzer);
++        let analyzed = analyze_doc(&v, &schema, &reg);
+         // Auto-id shape: 20 base62-ish chars, unique per doc.
+         let id = format!("{:020x}", 0xdead_0000_0000u64 + i as u64);
+         inputs.push((id, Arc::new(v), analyzed));
+```
+
+**File**: `engine/crates/xerj-engine/src/filter_should_fast_path_tests.rs` (modified, +1/-1)
+```diff
+@@ -426,7 +426,7 @@ fn filter_range_beside_should_projects_3518() {
+             &text,
+             &exact,
+             &exact,
+-            SegmentAnalyzerBinding::Standard,
++            SegmentAnalyzerBinding::Standard(&EMPTY_FIELD_ANALYZERS),
+             None,
+             DateDocs::Probe(&fields),
+         )
+```
+
+**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +1072/-158)
+```diff
+@@ -12629,6 +12629,24 @@ pub struct Index {
+     /// (pre-existing, split) behaviour rather than silently changing how
+     /// its unflushed documents match.
+     segment_default_analyzer_honored: bool,
++    /// #3308: the analyzer name the SEGMENT paths use for each text field
++    /// that declares a per-field analyzer, decided per field at open (or
++    /// create, or mapping change) and stable for the life of the index.
++    /// A field is present here only when its mapping declares an analyzer;
++    /// the value is the declared name when the index's segments were
++    /// written with it, else the index text analyzer
++    /// ([`Self::segment_text_analyzer`]), the same conservative posture
++    /// #937 took for the index default: a pre-fix index whose segments
++    /// were written with the index default keeps them, the decision is
++    /// recorded in `analysis-binding.json` so it cannot flip later, and
++    /// reindex is the only repair. The memtable is NOT bound by this map
++    /// (see `analyzer_for_field`): it always honours the declared
++    /// analyzer for unflushed documents.
++    ///
++    /// Guarded by a plain (std) lock: decisions change only on mapping
++    /// updates, and every reader already holds the schema or is on a
++    /// cold path (open / flush / search setup).
++    segment_field_analyzers: std::sync::RwLock<HashMap<String, String>>,
+     /// #1092 — which `analysis` spelling built [`Self::registry`]
+     /// (`Canonical` for every index this build creates; possibly
+     /// `LegacyShorthandOnly` for a pre-#204 index reopened with documents).
+@@ -13449,6 +13467,19 @@ impl Index {
+             )));
          }
+ 
++        // #3308: refuse a per-field analyzer the registry cannot resolve,
++        // checked BEFORE the index directory is created so a rejected create
++        // leaves nothing behind. The probe registry is built from the same
++        // settings the real registry below uses.
++        {
++            let probe_registry = build_registry_from_settings(&settings);
++            if let Err(reason) = validate_field_analyzers(&schema.fields, &probe_registry) {
++                return Err(EngineError::Common(
++                    xerj_common::XerjError::invalid_mapping(reason),
++                ));
++            }
++        }
++
+         let index_dir = data_dir.join(name.as_str());
+         // Defense-in-depth: IndexName::validate rejects '.', '..', separators,
+         // and '..' substrings, so join cannot escape data_dir. The debug_assert
+@@ -13535,6 +13566,33 @@ impl Index {
+         publish_index_meta_objects(&store, &index_dir, name.as_str());
+         let registry = Arc::new(build_registry_from_settings(&settings));
+ 
++        // #3308: a new index honours every declared per-field analyzer
++        // from birth (it is empty: no segments can disagree). Record the
++        // decisions so the first reopen cannot mistake it for a pre-fix
++        // index.
++        let segment_text_analyzer_name: &str = if registry.get_analyzer("default").is_some() {
++            "default"
++        } else {
++            "standard"
++        };
++        let segment_field_analyzers: HashMap<String, String> = managed
++            .schema
++            .fields
++            .iter()
++            .filter(|f| f.field_type == FieldType::Text)
++            .filter_map(|f| {
++                f.options.analyzer.as_deref().map(|declared| {
++                    let effective = if declared == "default" {
++                        segment_text_analyzer_name.to_string()
++                    } else {
++                        declared.to_string()
++                    };
++                    (f.name.clone(), effective)
++                })
++            })
++            .collect();
++        write_analysis_binding_field_analyzers(&index_dir, &segment_field_analyzers);
++
+         info!(name = name.as_str(), "index created");
+         let has_dates = managed
+             .fields()
+@@ -13612,6 +13670,7 @@ impl Index {
+             query_cache_misses: Arc::new(AtomicU64::new(0)),
+             registry,
+             segment_default_analyzer_honored: true,
++            segment_field_analyzers: std::sync::RwLock::new(segment_field_analyzers),
+             analysis_binding: AnalysisBinding::Canonical,
+             data_dir: index_dir,
+             flush_doc_threshold,
+@@ -13881,6 +13940,29 @@ impl Index {
+             &registry,
+             segment_doc_count > 0 || store.version_map.live_count() > 0,
+         );
++        // #3308: per-field segment analyzers, decided once at open (see
++        // `field_analyzer_bindings_for_open`). The name mirrors
++        // `segment_text_analyzer()` exactly: the method cannot run yet,
++        // no `Index` exists.
++        let segment_text_analyzer_name: &str =
++            if segment_default_analyzer_honored && registry.get_analyzer("default").is_some() {
++                "default"
++            } else {
++                "standard"
++            };
++        let segment_field_analyz
+```
+
+**File**: `engine/crates/xerj-engine/src/memtable.rs` (modified, +287/-106)
+```diff
+@@ -13,7 +13,7 @@ use std::sync::OnceLock;
+ use rustc_hash::{FxHashMap, FxHashSet};
+ use serde_json::Value;
+ use xerj_common::normalizer::KeywordNormalizers;
+-use xerj_common::types::{FieldType, Schema};
++use xerj_common::types::{FieldConfig, FieldType, Schema};
+ use xerj_compress::field_codec::{FieldAnalyzer, FieldEncoding};
+ use xerj_fts::analyzer::{AnalyzerPipeline, AnalyzerRegistry, Token};
+ use xerj_fts::bm25::Bm25Scorer;
+@@ -1372,8 +1372,8 @@ impl ShardedFtsMemtable {
+     /// registry's "default" pipeline when one was configured via index
+     /// settings, else "standard".  Every shard shares the same registry
+     /// (see `with_registry_and_shards`), so shard 0 is representative.
+-    /// Used by the bulk turbo path to pre-analyze docs OUTSIDE the
+-    /// shard write locks via [`analyze_doc`].
++    /// Retained for direct callers that need the index-default pipeline
++    /// (the insert and query paths resolve per field instead, #3308).
+     pub fn default_analyzer(&self) -> Option<Arc<AnalyzerPipeline>> {
+         let g = self.shards[0].read();
+         g.active
+@@ -1864,26 +1864,56 @@ impl ShardedFtsMemtable {
+     pub fn search_text(&self, query: &str, fields: &[&str], limit: usize) -> Vec<MemtableHit> {
+         static NO_BOOSTS: std::sync::OnceLock<std::collections::HashMap<String, f32>> =
+             std::sync::OnceLock::new();
+-        self.search_text_boosted(
++        // Historical contract: the index default (else `standard`) for every
++        // field. Callers that know the schema pass the per-field resolver
++        // through `search_text_boosted` instead.
++        let default_analyzer = |_: &str| {
++            self.shards
++                .iter()
++                .find_map(|s| {
++                    let g = s.read();
++                    g.active
++                        .registry
++                        .get_analyzer("default")
++                        .or_else(|| g.active.registry.get_analyzer("standard"))
++                })
++                .expect("standard analyzer always present")
++        };
++        self.search_text_boosted_inner(
+             query,
+             fields,
+             limit,
++            limit,
+             NO_BOOSTS.get_or_init(std::collections::HashMap::new),
++            None,
++            &default_analyzer,
+         )
++        .0
      }
  
-+    /// Account `bytes` of a transient value that is already built (#2427),
-+    /// without waiting: the memory is allocated, so a wait would only delay
-+    /// its release. Later reservations see it until the permit drops.
-+    pub fn reserve_built(self: &Arc<Self>, bytes: u64) -> ReadPermit {
-+        let mut used = self.used.lock().unwrap_or_else(|p| p.into_inner());
-+        *used = used.saturating_add(bytes);
-+        self.peak.fetch_max(*used, Ordering::Relaxed);
-+        self.admitted.fetch_add(1, Ordering::Relaxed);
-+        drop(used);
-+        HELD_ON_THREAD.with(|held| held.set(held.get().saturating_add(1)));
-+        ReadPermit {
-+            budget: Arc::clone(self),
-+            bytes,
-+            thread: std::thread::current().id(),
-+        }
-+    }
-+
-     pub fn snapshot(&self) -> ReadTransientBudgetSnapshot {
-         let current = *self.used.lock().unwrap_or_else(|p| p.into_inner());
-         ReadTransientBudgetSnapshot {
+     /// `search_text` with per-field boost multipliers from the query tree
+     /// (ES `boost` on match clauses / `field^N` on multi_match). Fields
+     /// absent from the map score with boost 1.0.
++    ///
++    /// #3308: `field_analyzer` resolves the pipeline for one field.
+     pub fn search_text_boosted(
+         &self,
+         query: &str,
+         fields: &[&str],
+         limit: usize,
+         field_boosts: &std::collections::HashMap<String, f32>,
++        field_analyzer: &dyn Fn(&str) -> Arc<AnalyzerPipeline>,
+     ) -> Vec<MemtableHit> {
+-        self.search_text_boosted_inner(query, fields, limit, limit, field_boosts, None)
+-            .0
++        self.search_text_boosted_inner(
++            query,
++            fields,
++            limit,
++            limit,
++            field_boosts,
++            None,
++            field_analyzer,
++        )
++        .0
+     }
+ 
+     /// `search_text_boosted` with counting DECOUPLED from materialisation:
+@@ -1901,8 +1931,17 @@ impl ShardedFtsMemtable {
+         fields: &[&str],
+         limit: usize,
+         field_boosts: &std::collections::HashMap<String, f32>,
++        field_analyzer: &dyn Fn(&str) -> Arc<AnalyzerPipeline>,
+     ) -> (Vec<MemtableHit>, u64) {
+-        self.search_text_boosted_inner(query, fields, limit, usize::MAX, field_boosts, None)
++        self.search_text_boosted_inner(
++            query,
++            fields,
++            limit,
++            usize::MAX,
++            field_boosts,
++            None,
++            field_analyzer,
++        )
+     }
+ 
+     /// `search_text_boosted_with_total` scored against INDEX-WIDE BM25
+@@ -1924,8 +1963,17 @@ impl ShardedFtsMemtable {
+         limit: usize,
+         field_boosts: &std::collections::HashMap<String, f32>,
+         stats: Option<&xerj_fts::CollectionStats>,
++        field_analyzer: &dyn Fn(&str) -> Arc<AnalyzerPipeline>,
+     ) -> (Vec<MemtableHit>, u64) {
+-        self.search_text_boosted_inner(query, fields, limit, usize::MAX, field_boosts, stats)
++        self.search_text_boosted_inner(
++            query,
++            fields,
++            limit,
++            usize::MAX,
++            field_boosts,
++            stats,
++            field_analyzer,
++        )
+     }
+ 
+     /// `dis_max` over single-field text subs, each scored through the SAME
+@@ -1944,8 +1992,16 @@ impl ShardedFtsMemtable {
+         tie_breaker: f32,
+         limit: usize,
+         stats: Option<&xerj_fts::CollectionStats>,
++        field_analyzer: &dyn Fn(&str) -> Arc<AnalyzerPipeline>,
+     ) -> (Vec<MemtableHit>, u64) {
+-        self.search_dis_max_gated_with_total_using(subs, tie_breaker, limit, stats, &|_, _| true)
++      
+```
+
+**File**: `engine/crates/xerj-engine/tests/analyze_reservation_matches_usage.rs` (modified, +1/-2)
+```diff
+@@ -128,7 +128,6 @@ fn packed_vector_doc(rng: &mut Rng) -> String {
+ /// way the raw bulk path holds them.
+ fn measured_peak(docs: &[String]) -> u64 {
+     let registry = AnalyzerRegistry::default();
+-    let analyzer = registry.get_analyzer("standard").unwrap();
+     let schema = Schema::default();
+     let base = LIVE.load(Ordering::Relaxed);
+     PEAK.store(base, Ordering::Relaxed);
+@@ -138,7 +137,7 @@ fn measured_peak(docs: &[String]) -> u64 {
+         .collect();
+     let analyzed: Vec<_> = parsed
+         .iter()
+-        .map(|v| analyze_doc(v, &schema, &analyzer))
++        .map(|v| analyze_doc(v, &schema, &registry))
+         .collect();
+     let peak = (PEAK.load(Ordering::Relaxed) - base).max(0) as u64;
+     drop(analyzed);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3328** (2026-11-20): fix(read-budget): admit whole-segment stored-values decodes and kNN vector columns (#2427) (@xerj-team)
-- **PR #3327** (2026-11-20): fix(api,mcp): bound a whole _msearch batch and report timed-out items (#2497) (@xerj-team)
-- **PR #3326** (2026-11-20): fix: CJK highlight fragments (#3322) and no starting 503 after ready (#3323) (@xerj-team)
-- **PR #3325** (2026-11-20): test health: fix red homepage-prompt test, bar-count flake, ES-YAML runner hiding setup failures as skips (@xerj-team)
-- **PR #3321** (2026-11-20): fix(api): refuse a collapse inner_hits block without a name (@jelbirt)
-- **PR #3319** (2026-11-20): fix(seo): preserve page dates when Git follows renames (@Prathamesh51-debug)
+- **PR #3775** (2026-11-29): hub: author-approved contribution candidates (14511 repos) (@xerj-team)
+- **PR #3773** (2026-11-29): hub: author-approved contribution candidates (14511 repos) (@xerj-team)
+- **PR #3771** (2026-11-29): hub: author-approved contribution candidates (14511 repos) (@xerj-team)
+- **PR #3769** (2026-11-29): hub: author-approved contribution candidates (14508 repos) (@xerj-team)
+- **PR #3766** (closed): feat(cluster): promote an in-sync replica when a primary's node goes silent (#3760) (@drk-ram)
+- **PR #3765** (2026-11-29): hub: author-approved contribution candidates (14509 repos) (@xerj-team)
 
 ---
 
@@ -2365,21 +2598,21 @@ were never moved over. A refused load also had no error path: it cam
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): no "starting" 503 after the node is ready
+## X. autoindex): verify TLS certificates on non-loopback node URLs
 
 **RULE**:
-When implementing operations in `engine/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70e75d4f`: server): no "starting" 503 after the node is ready. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5808574a`: autoindex): verify TLS certificates on non-loopback node URLs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `engine/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "hyper-util",
+- Autoindex clients no longer accept any TLS certificate on non-loopback node URLs: the certificate bypass now applies only to loopback nodes, which mint a self-signed certificate on first start, and a non-loopback node must present a certificate the system roots trust. Before this, the bulk client sent the admin API key over a connection that accepted any certificate, so a man in the middle on a non-loopback node URL could read the key and every indexed document. This covers every autoindex-family node client (index, map, status, remove, `xerj search`, `status`, `def`, `eval`, `gain`, `memory`, `budget`, `xc`, feedback and the catalog side reads), so a non-loopback node that serves the self-signed certificate it minted on first start now needs `XERJ_CA_CERT=<file>` (or `--ca-cert <file>` on `autoindex` index, map, status and remove). The node presenting exactly that certificate is accepted at any address; any other certificate must chain to it and be valid for the URL's host, so passing an organisation CA does not let other holders of its certificates impersonate the node. (issue [#3195](https://github.com/xerj-org/xerj/issues/3195))
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2389,7 +2622,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70e75d4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5808574a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

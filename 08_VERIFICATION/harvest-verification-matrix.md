@@ -14328,3 +14328,5 @@
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T13:05:15.331Z` | `pingcap-autoflow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-7F6CA261` [Domain K] | Yes (`33bd3cb2...`) |
 | `CYCLE-20261129-9NJ4` | `2026-11-29T13:20:11.872Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11237` | Yes (`0daaaa0c...`) |
 | `CYCLE-20261129-FQCZ` | `2026-11-29T13:24:55.475Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`0643b5f3...`) |
+| `CYCLE-20261129-8ULU` | `2026-11-29T13:47:34.002Z` | `Comfy-Org/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md` | Yes (`5dc6b213...`) |
+| `CYCLE-20261129-95JA` | `2026-11-29T13:47:48.166Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11238` | Yes (`361d330e...`) |

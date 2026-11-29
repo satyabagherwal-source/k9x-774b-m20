@@ -2763,10 +2763,10 @@
     "repository": "xerj-org/xerj",
     "platform": "github",
     "sourceUrl": "https://github.com/xerj-org/xerj",
-    "sourceVersion": "35ccd192",
+    "sourceVersion": "95751de9",
     "license": "Apache-2.0",
-    "contentHash": "a3712fa62289633276eb9cdce4fdb0ecdefa7418011dede608409ef9260fd1a1",
-    "lastHarvestedAt": "2026-11-26T02:55:20.024Z",
+    "contentHash": "361d330e641a7a8c5e0b836f25395eea74aeca5deabe5dec296c4861d016b95b",
+    "lastHarvestedAt": "2026-11-29T13:47:48.171Z",
     "learningId": "learn-github-xerj-org-xerj"
   },
   "markmead-hyperui": {
@@ -12285,8 +12285,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
     "sourceVersion": "hf-comfy-org-minimax-h3-image",
     "license": "Open-Source",
-    "contentHash": "480b71ed35bddc7edf04e8f3f972a99b1d040c7bf54f765380505ca97c366cc7",
-    "lastHarvestedAt": "2026-11-26T02:55:04.735Z",
+    "contentHash": "5dc6b2134955c83b9dc836c01a9c0b61eae0c870e4ac90fd46fd74adaaa18d11",
+    "lastHarvestedAt": "2026-11-29T13:47:34.008Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3-image"
   },
   "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf": {

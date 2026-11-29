@@ -14361,3 +14361,5 @@ Every entry in this ledger must capture:
 | `learn-dom-k-7f6ca261` | `project://pingcap-autoflow` | `eb5c9353` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md` | 2026-11-29T13:05:15.331Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f8ca5192` | Multi-dimensional audit evidence | 2026-11-29T13:20:11.876Z |
 | `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-11-29T13:24:55.479Z |
+| `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-29T13:47:34.008Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `95751de9` | Multi-dimensional audit evidence | 2026-11-29T13:47:48.171Z |
