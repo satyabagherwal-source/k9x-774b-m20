@@ -14463,3 +14463,7 @@ Every entry in this ledger must capture:
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `6cbc863c` | Multi-dimensional audit evidence | 2026-11-29T22:08:53.470Z |
 | `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-11-29T22:18:27.440Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `c47644f0` | Multi-dimensional audit evidence | 2026-11-29T22:18:28.063Z |
+| `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-11-29T22:27:23.046Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `a811d41b` | Multi-dimensional audit evidence | 2026-11-29T22:27:30.431Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `a9d576cc` | Multi-dimensional audit evidence | 2026-11-29T22:27:32.644Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `f77c037a` | Multi-dimensional audit evidence | 2026-11-29T22:27:38.508Z |

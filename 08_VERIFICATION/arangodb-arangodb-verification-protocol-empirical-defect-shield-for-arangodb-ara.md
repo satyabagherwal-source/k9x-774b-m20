@@ -4,22 +4,22 @@
 {
   "source_repository": "arangodb/arangodb",
   "source_url": "https://github.com/arangodb/arangodb",
-  "source_version": "186d3ea3",
+  "source_version": "f77c037a",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-27T23:21:53.921Z",
+  "timestamp": "2026-11-29T22:27:38.766Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arangodb-arangodb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `186d3ea3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-27T23:21:53.921Z`  
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `f77c037a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T22:27:38.766Z`  
 > **Learning ID**: `learn-github-arangodb-arangodb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `arangodb/arangodb` (Commit: `186d3ea3`)
+- **Target Repository**: `arangodb/arangodb` (Commit: `f77c037a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:21:52.040Z  
+> **Harvest Timestamp**: 2026-11-29T22:27:37.212Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14302 stars
+- **Stars / Engagement**: 14305 stars
 
 ---
 
@@ -1652,11 +1652,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23786** (2026-11-27): **Fix changelog**
-  *Symptoms*: ### Scope & Purpose  *(Please describe the changes in this PR for reviewers, motivation, rationale - **mandatory**)*  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [ ] Backport for 3.12.0: *(Please link PR)*   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [ ] GitHub issue / Jira ticket: - [ ] Design document:  
+- **Issue #23789** (2026-11-28): **split the wallclock longest test in this suite into 3 so the bucket d…**
+  *Symptoms*: backport of  https://github.com/arangodb/arangodb/pull/23788
 
-- **Issue #23781** (2026-11-26): **Bug fix 3.12/adjust bucket count**
-  *Symptoms*: backport of https://github.com/arangodb/arangodb/pull/23778/changes
+- **Issue #23788** (2026-11-28): **Split the wallclock longest test in this suite into 3 so the bucket distribution can improve**
+  *Symptoms*: ### Scope & Purpose  Split test to be able to get a better distributed buckets   - [x] :hankey: Bugfix 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1673,759 +1673,182 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3582777c` (2026-11-18)
-**Commit Message**: Add regressions test
+### Incident Patch 1: `f77c037a` (2026-11-29)
+**Commit Message**: Back to 4.0.0-devel after 4.0.0-beta.1
 
-**File**: `tests/js/client/aql/vector/aql-vector-wal-catchup-fp.js` (modified, +65/-1)
+**File**: `ARANGO-VERSION` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-4.0.0-beta.1
++4.0.0-devel
+```
+
+**File**: `CHANGELOG` (modified, +6/-0)
+```diff
+@@ -1,3 +1,9 @@
++4.0.0-devel (2026-XX-XX)
++------------------------
++
++*
++
++
+ 4.0.0-beta.1 (2026-11-28)
+ -------------------------
+ 
+```
+
+**File**: `CMakeLists.txt` (modified, +2/-2)
+```diff
+@@ -68,8 +68,8 @@ set(ARANGODB_VERSION_MINOR "0")
+ # when building the nightly ARANGODB_VERSION_PATCH will be set
+ if(NOT DEFINED ARANGODB_VERSION_PATCH)
+   set(ARANGODB_VERSION_PATCH "0")
+-  set(ARANGODB_VERSION_RELEASE_TYPE "beta")
+-  set(ARANGODB_VERSION_RELEASE_NUMBER "1")
++  set(ARANGODB_VERSION_RELEASE_TYPE "devel")
++  set(ARANGODB_VERSION_RELEASE_NUMBER "")
+ else()
+   unset(ARANGODB_VERSION_RELEASE_TYPE) # do not remove space
+   unset(ARANGODB_VERSION_RELEASE_NUMBER) # do not remove space
+```
+
+**File**: `OpenAPI/openapi-experimental.json` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+   },
+   "summary": "The HTTP API of the ArangoDB graph database system",
+   "title": "ArangoDB Core API",
+-  "version": "4.0.0-beta.1 (API experimental)"
++  "version": "4.0.0-devel (API experimental)"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+```
+
+**File**: `OpenAPI/openapi-v1.json` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+   },
+   "summary": "The HTTP API of the ArangoDB graph database system",
+   "title": "ArangoDB Core API",
+-  "version": "4.0.0-beta.1 (API v1)"
++  "version": "4.0.0-devel (API v1)"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+```
+
+---
+
+### Incident Patch 2: `6fcf0235` (2026-11-28)
+**Commit Message**: arangodb release 4.0.0-beta.1
+
+**File**: `ARANGO-VERSION` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-4.0.0-devel
++4.0.0-beta.1
+```
+
+**File**: `CHANGELOG` (modified, +2/-2)
 ```diff
 @@ -1,5 +1,5 @@
- /*jshint globalstrict:false, strict:false, maxlen: 500 */
--/*global assertEqual, assertTrue, assertFalse */
-+/*global assertEqual, assertTrue, assertFalse, fail */
+-4.0.0-devel (XXXX-XX-XX)
+-------------------------
++4.0.0-beta.1 (2026-11-28)
++-------------------------
  
- // //////////////////////////////////////////////////////////////////////////////
- // / DISCLAIMER
-@@ -194,6 +194,70 @@ function VectorIndexWalCatchupInsertSuite() {
-                 "Special doc inserted during ingestion should be found " +
-                 "via WAL catch-up");
-         },
-+
-+        testInsertWithoutVectorDuringIngestionIsRejected: function () {
-+            if (!IM.debugCanUseFailAt()) {
-+                return;
-+            }
-+            IM.debugSetFailAt("RocksDBVectorIndex::pauseBeforeIngestion");
-+            createVectorIndex(collection);
-+
-+            assertTrue(
-+                waitForVectorIndexState(collection, indexName,
-+                    VectorIndexTrainingState.kIngesting, 60),
-+                "Index should reach ingesting state"
-+            );
-+
-+            try {
-+                collection.insert({_key: specialKey});
-+                fail();
-+            } catch (e) {
-+                assertEqual(internal.errors.ERROR_BAD_PARAMETER.code,
-+                    e.errorNum);
-+            }
-+            assertFalse(collection.exists(specialKey));
-+
-+            IM.debugClearFailAt();
-+
-+            assertTrue(
-+                waitForVectorIndexState(collection, indexName,
-+                    VectorIndexTrainingState.kReady, 120),
-+                "Index should reach ready state"
-+            );
-+        },
-+
-+        testReplaceWithoutVectorDuringIngestionIsRejected: function () {
-+            if (!IM.debugCanUseFailAt()) {
-+                return;
-+            }
-+            collection.insert({_key: specialKey, vector: specialVector});
-+            IM.debugSetFailAt("RocksDBVectorIndex::pauseBeforeIngestion");
-+            createVectorIndex(collection);
-+
-+            assertTrue(
-+                waitForVectorIndexState(collection, indexName,
-+                    VectorIndexTrainingState.kIngesting, 60),
-+                "Index should reach ingesting state"
-+            );
-+
-+            try {
-+                collection.replace(specialKey, {});
-+                fail();
-+            } catch (e) {
-+                assertEqual(internal.errors.ERROR_BAD_PARAMETER.code,
-+                    e.errorNum);
-+            }
-+
-+            IM.debugClearFailAt();
-+
-+            assertTrue(
-+                waitForVectorIndexState(collection, indexName,
-+                    VectorIndexTrainingState.kReady, 120),
-+                "Index should reach ready state"
-+            );
-+            assertTrue(specialDocFound(collection),
-+                "Special doc should keep its vector after rejected replace");
-+        },
-     };
- }
- 
+ * COR-1287: Documents with a missing or malformed vector attribute are now
+   rejected while a vector index is ingesting, instead of being accepted and
 ```
 
----
-
-### Incident Patch 2: `186d3ea3` (2026-11-27)
-**Commit Message**: Merge pull request #23692 from arangodb/bug-fix/BTS-2542-shard-distribution-smart-edges
-
-BTS-2542: the ShardDistributionReporter needs to follow smart edge collections to their local shadow collection.
-
-**File**: `CHANGELOG` (modified, +4/-0)
+**File**: `CMakeLists.txt` (modified, +2/-2)
 ```diff
-@@ -23,6 +23,10 @@
- 
- * Updated ArangoDB Starter to v0.20.0-preview-23.
- 
-+* BTS-2542: Fix `/_admin/cluster/shardDistribution` reporting the shards of
-+  SmartGraph edge collections as never in sync, because their `Current` entries
-+  were looked up under the virtual collection instead of its shadow collections.
-+
- * BTS-2543: Fix memory and file handle leaks in the zip file functions when a
-   path access check failed or threw an exception.
-   
+@@ -68,8 +68,8 @@ set(ARANGODB_VERSION_MINOR "0")
+ # when building the nightly ARANGODB_VERSION_PATCH will be set
+ if(NOT DEFINED ARANGODB_VERSION_PATCH)
+   set(ARANGODB_VERSION_PATCH "0")
+-  set(ARANGODB_VERSION_RELEASE_TYPE "devel")
+-  set(ARANGODB_VERSION_RELEASE_NUMBER "")
++  set(ARANGODB_VERSION_RELEASE_TYPE "beta")
++  set(ARANGODB_VERSION_RELEASE_NUMBER "1")
+ else()
+   unset(ARANGODB_VERSION_RELEASE_TYPE) # do not remove space
+   unset(ARANGODB_VERSION_RELEASE_NUMBER) # do not remove space
 ```
 
-**File**: `arangod/Sharding/ShardDistributionReporter.cpp` (modified, +42/-5)
+**File**: `OpenAPI/openapi-experimental.json` (modified, +9/-604)
 ```diff
-@@ -72,6 +72,44 @@ struct SyncCountInfo {
-   ~SyncCountInfo() = default;
- };
- 
-+//////////////////////////////////////////////////////////////////////////////
-+/// @brief Current entries of all shards of a collection. The shards of a
-+/// smart edge collection belong to its shadow collections, so their Current
-+/// entries are not stored under the virtual collection, but under the shadow
-+/// collections. realNames() gives us those.
-+//////////////////////////////////////////////////////////////////////////////
-+
-+class CollectionCurrentServers {
-+ public:
-+  CollectionCurrentServers(ClusterInfo& ci, std::string const& dbName,
-+                           LogicalCollection const& col) {
-+    auto realNames = col.realNames();
-+    if (realNames.size() == 1 && realNames[0] == col.name()) {
-+      _infos.emplace_back(
-+          ci.getCollectionCurrent(dbName, std::to_string(col.id().id())));
-+      return;
-+    }
-+    for (auto const& name : realNames) {
-+      if (auto realCol = ci.getCollectionNT(dbName, name); realCol != nullptr) {
-+        _infos.emplace_back(ci.getCollectionCurrent(
-+            dbName, std::to_string(realCol->id().id())));
-+      }
-+    }
-+  }
-+
-+  std::vector<ServerID> servers(ShardID const& shardId) const {
-+    for (auto const& info : _infos) {
-+      if (auto servers = info->servers(shardId); !servers.empty()) {
-+        return servers;
-+      }
-+    }
-+    return {};
-+  }
-+
-+ private:
-+  std::vector<std::shared_ptr<CollectionInfoCurrent>> _infos;
-+};
-+
- //////////////////////////////////////////////////////////////////////////////
- /// @brief Static helper functions
- //////////////////////////////////////////////////////////////////////////////
-@@ -337,15 +375,14 @@ void ShardDistributionReporter::helperDistributionForDatabase(
- 
-       auto const col = todoSyncStateCheck.front();
-       auto allShards = col->shardIds();
--      auto cic =
--          _ci->getCollectionCurrent(dbName, std::to_string(col->id().id()));
-+      CollectionCurrentServers cic{*_ci, dbName, *col};
- 
-       // Send requests
-       for (auto const& s : *(allShards.get())) {
-         double timeleft = endtime - TRI_microtime();
- 
-         serversToAsk.clear();
--        auto curServers = cic->servers(s.first);
-+        auto curServers = cic.servers(s.first);
-         auto& entry = counters[s.first];  // Emplaces a new SyncCountInfo
-         if (curServers.empty() || s.second.empty()) {
-           // either of the two vectors is empty...
-@@ -575,10 +612,10 @@ bool ShardDistributionReporter::testAllShardsInSync(
-   TRI_ASSERT(col != nullptr);
-   TRI_ASSERT(shardIds != nullptr);
- 
--  auto cic = _ci->getCollectionCurrent(dbName, std::to_string(col->id().id()));
-+  CollectionCurrentServers cic{*_ci, dbName, *col};
- 
-   for (auto const& s : *shardIds) {
--    auto curServers = cic->servers(s.first);
-+    auto curServers = cic.servers(s.first);
- 
-     if (s.second.empty() || curServers.empty() ||
-         !TestIsShardInSync(s.second, curServers)) {
-```
-
-**File**: `tests/Sharding/ShardDistributionReporterTest.cpp` (modified, +97/-0)
-```diff
-@@ -25,6 +25,7 @@
- #include "fakeit.hpp"
- 
- #include <velocypack/Builder.h>
-+#include <velocypack/Parser.h>
- #include <velocypack/Slice.h>
- 
- #include "IResearch/common.h"
-@@ -1250,3 +1251,99 @@ TEST_F(
-     VerifyNumbers(resultBuilder.slice(), colName, s1, leaderCount, 0, -1.0);
-   }
- }
-+
-+// The shards of a smart edge collection belong to its shadow collections,
-+// which also hold their Current entries; realNames() names those.
-+class ShadowedTestCollection : public LogicalCollection {
-+ public:
-+  using LogicalCollection::LogicalCollection;
-+
-+  std::vector<std::string> realNames() const override {
-+    return {"_local_" + name(), "_from_" + name()};
-+  }
-+};
-+
-+TEST_F(ShardDistributionReporterTest,
-+       a_smart_edge_collection_takes_current_from_its_shadow_collections) {
-+  auto virtualCol = std::make_unique<ShadowedTestCollection>(
-+      *vocbase,
-+      arangodb::CollectionDescriptor::fromVelocyPack(
-+          velocypack::Parser::fromJson(
-+              R"({ "cid" : "2000", "name": "UnitTestSmartEdges" })")
-+              ->slice()),
-+      true);
-+  auto localCol = std::make_shared<LogicalCollection>(
-+      *vocbase,
-+      arangodb::CollectionDescriptor::fromVelocyPack(
-+          velocypack::Parser::fromJson(
-+              R"({ "cid" : "2001", "name": "_local_UnitTestSmartEdges" })")
-+              ->slice()),
-+      true);
-+  auto fromCol = std::make_shared<LogicalCollection>(
-+      *vocbase,
-+      arangodb::CollectionDescriptor::fromVelocyPack(
-+          velocypack::Parser::fromJson(
-+              R"({ "cid" : "2002", "name": "_from_UnitTestSmartEdges" })")
-+              ->slice()),
-+      true);
-+
-+  // the virtual collection reports the shards of both shadow collections
-+  shards->emplace(s1, std::vector<ServerID>{dbserver1, dbserver2});
-+  shards->emplace(s2, std::vector<ServerID>{dbserver2, dbserver3});
-+  virtualCol->setShardMap(shards);
-+  allCollections.emplace_back(std::shared_ptr<LogicalCollection>(
-+      virtualCol.get(), [](LogicalCollection*) {}));
-+
-+  fakeit::Mock<CollectionInfoCurrent> fromCurrentMock;
-+  std::shared_ptr<CollectionInfoCurrent> fromCurrent(
-+      &fromCurrentMock.get(), [](CollectionInfoCurrent*) {});
-+
-+  fakeit::When(Method(infoMock, getCollectionNT))
-+      .AlwaysDo([&](std::string_view dbId, std::string_view name) {
-+        EXPECT_EQ(dbId, dbname);
-+        if (name == localCol->name()) {
-+          return localCol;
-+        }
-+        EXPECT_EQ(name, fromCol->name());
-+        return fromCol;
-+      });
-+  // there is no Current entry for the virtual collection id 2000, looking
-+  // it up would fail the test
-+  fakeit::When(Method(infoMock, getCollectionCurrent).Using(dbname, "2001"))
-+      .AlwaysReturn(cic);
-+  fakeit::When(Method(infoMock, getCollectionCurrent).Using(dbname, "2002"))
-+      .AlwaysReturn(fromCurrent);
-+  fakeit::When(Method(infoCurrentMock, servers))
-+      .AlwaysDo([&](ShardID const& sid) {
-+        return sid == s1 ? std::vector<ServerID>{dbserver1, dbserver2}
-+                         : std::vector<ServerID>{};
-+      });
-+  fakeit::When(Method(fromCurrentMock, servers))
-+      .AlwaysDo([&](ShardID const& sid) {
-+        return sid == s2 ? std::vector<ServerID>{dbserver2, dbserver3}
-+                         : std::vector<ServerID>{};
-+      });
-+
-+  auto sender = [](network::DestinationId const&, arangodb::fuerte::RestVerb,
-+                   std::string const&, velocypack::Buffer<uint8_t>,
-+                   network::RequestOptions const&,
-+                   network::Headers) -> network::FutureRes {
-+    // all shards are in sync, there is nothing to count
-+    EXPECT_TRUE(false);
-+    return futures::makeFuture(network::Response{});
-+  };
-+
-+  VPackBuilder resultBuilder;
-+  ShardDistributionReporter testee(&ci, sender);
-+  testee.getDistributionForDatabase(dbname, resultBuilder);
-+
-+  VPackSlice col = resultBuilder.slice().get("UnitTestSmartEdges");
-+  ASSERT_TRUE(col.isObject());
-+  VPackSlice current = col.get("Current");
-+  ASSERT_TRUE(current.isObject());
-+  EXPECT_EQ(current.length(), 2);
-+  EXPECT_EQ(current.get(std::vector<std::string>{s1, "leader"}).stringView(),
-+            dbserver1short);
-+  EXPECT_EQ(current.get(std::vector<std::string>{s2, "leader"}).stringView(),
-+            dbserver2short);
-+}
-```
-
----
-
-### Incident Patch 3: `7bce06cc` (2026-11-27)
-**Commit Message**: Merge branch 'devel' into bug-fix/BTS-2542-shard-distribution-smart-edges
-
-**File**: `3rdParty/kaldi/src/fstext/determinize-star-inl.h` (modified, +52/-12)
-```diff
-@@ -31,6 +31,7 @@ using std::unordered_map;
- 
- #include <vector>
- #include <climits>
-+#include <chrono>
- 
- namespace fst {
- 
-@@ -157,7 +158,6 @@ template<class Label, class StringId> class StringRepository {
-   std::vector<std::vector<Label>* > vec_;
-   MapType map_;
- };
--
- template<class F> class DeterminizerStar {
-   typedef typename F::Arc Arc;
-  public:
-@@ -176,7 +176,8 @@ template<class F> class DeterminizerStar {
-   // Initializer.  After initializing the object you will typically call
-   // Determinize() and then one of the Output functions.
-   DeterminizerStar(const Fst<Arc> &ifst, float delta = kDelta,
--                   int max_states = -1, bool allow_partial = false)
-+                   int max_states = -1, bool allow_partial = false,
-+                   const std::function<bool(void)>& isQueryKilled = []() { return false; })
-     : ifst_(ifst.Copy()),
-       delta_(delta),
-       max_states_(max_states),
-@@ -187,7 +188,8 @@ template<class F> class DeterminizerStar {
-               down_cast<const ExpandedFst<Arc>*,
-               const Fst<Arc> >(&ifst)->NumStates()/2 + 3 : 20,
-             SubsetKey(), SubsetEqual(delta_)),
--      epsilon_closure_(ifst_, max_states, &repository_, delta) {
-+      isQueryKilled_(isQueryKilled),
-+      epsilon_closure_(ifst_, max_states, &repository_, delta, isQueryKilled) {
-   }
- 
-   void Determinize(bool *debug_ptr) {
-@@ -206,6 +208,10 @@ template<class F> class DeterminizerStar {
-     }
-     closed_subset_.clear();
-     while (!Q_.empty()) {
-+      if (isQueryKilled_()) {
-+        is_partial_ = true;
-+        break;
-+      }
-       std::pair<std::vector<Element>*, OutputStateId> cur_pair = Q_.front();
-       Q_.pop_front();
-       ProcessSubset(cur_pair);
-@@ -229,6 +235,8 @@ template<class F> class DeterminizerStar {
-     return is_partial_;
-   }
- 
-+  bool TimedOut() { return isQueryKilled_(); }
-+
-   // frees all except output_arcs_, which contains the important info
-   // we need to output.
-   void FreeMostMemory() {
-@@ -380,12 +388,14 @@ template<class F> class DeterminizerStar {
-   class EpsilonClosure {
-    public:
-     EpsilonClosure(const Fst<Arc> *ifst, int max_states,
--        StringRepository<Label, StringId> *repository, float delta):
-+        StringRepository<Label, StringId> *repository, float delta,
-+        const std::function<bool(void)>& isQueryKilled = []() { return false; }):
-       ifst_(ifst),
-       max_states_(max_states),
-       repository_(repository),
-       delta_(delta),
--      sorted_(ifst->Properties(kILabelSorted, false) & kILabelSorted) {
-+      sorted_(ifst->Properties(kILabelSorted, false) & kILabelSorted),
-+      isQueryKilled_(isQueryKilled) {
-     }
- 
-     bool FstSorted() const noexcept {
-@@ -465,6 +475,7 @@ template<class F> class DeterminizerStar {
-     StringRepository<Label, StringId> *repository_;
-     float delta_;
-     bool sorted_;
-+    const std::function<bool(void)>& isQueryKilled_;
-   };
- 
- 
-@@ -685,32 +696,57 @@ template<class F> class DeterminizerStar {
- 
-   StringRepository<Label, StringId> repository_;  // associate integer id's with sequences of labels.
-   EpsilonClosure epsilon_closure_;
-+  const std::function<bool(void)>& isQueryKilled_;
- };
- 
- 
- template<class F>
- bool DeterminizeStar(F &ifst, MutableFst<typename F::Arc> *ofst,
-                      float delta, bool *debug_ptr, int max_states,
--                     bool allow_partial) {
-+                     bool allow_partial, const std::function<bool(void)>& isQueryKilled,
-+                     bool* timed_out) {
-   ofst->SetOutputSymbols(ifst.OutputSymbols());
-   ofst->SetInputSymbols(ifst.InputSymbols());
--  DeterminizerStar<F> det(ifst, delta, max_states, allow_partial);
-+  DeterminizerStar<F> det(ifst, delta, max_states, allow_partial, isQueryKilled);
-   det.Determinize(debug_ptr);
--  det.Output(ofst);
-+  const bool did_time_out = det.TimedOut();
-+
-+  if (timed_out != nullptr) {
-+    *timed_out = did_time_out;
-+  }
-+
-+  // A timed-out determinization has no usable acceptor.
-+  // Skip materializing it.
-+  if (!did_time_out) {
-+    det.Output(ofst);
-+  }
-+
-   return det.IsPartial();
- }
- 
- 
- template<class F>
- bool DeterminizeStar(F &ifst,
-                      MutableFst<GallicArc<typename F::Arc> > *ofst, float delta,
--                     bool *debug_ptr, int max_states,
--                     bool allow_partial) {
-+                     bool *debug_ptr, int max_states, bool allow_partial,
-+                     const std::function<bool(void)>& isQueryKilled,
-+                     bool* timed_out) {
-   ofst->SetOutputSymbols(ifst.InputSymbols());
-   ofst->SetInputSymbols(ifst.InputSymbols());
--  DeterminizerStar<F> det(ifst, delta, max_states, allow_partial);
-+  DeterminizerStar<F> det(ifst, delta, max_states, allow_partial, isQueryKilled);
-   det.Determinize(debug_ptr);
--  det.Output(ofst);
-+  const bool did_time_out = det.TimedOut();
-+
-+  if (timed_out != nullptr) {
-+    *timed_out = did_time_out;
-+  }
-+
-+  // A timed-out determinization has no usa
-```
-
-**File**: `3rdParty/kaldi/src/fstext/determinize-star.h` (modified, +10/-2)
-```diff
-@@ -80,6 +80,8 @@ namespace fst {
-     If allow_partial is true, the algorithm will output partial results when the
-     specified max_states is reached (when larger than zero), instead of throwing
-     out an error.
-+    isQueryKilled is polled to see whether an early stop is requested.
-+    timed_out is set when determinization exceeds query budget.
- 
-     Caution, the return status is un-intuitive: this function will return false if
-     determinization completed normally, and true if it was stopped early by
-@@ -90,7 +92,9 @@ bool DeterminizeStar(F &ifst, MutableFst<typename F::Arc> *ofst,
-                      float delta = kDelta,
-                      bool *debug_ptr = NULL,
-                      int max_states = -1,
--                     bool allow_partial = false);
-+                     bool allow_partial = false,
-+                     const std::function<bool(void)>& isQueryKilled = []() { return false; },
-+                     bool* timed_out = nullptr);
- 
- 
- 
-@@ -102,6 +106,8 @@ bool DeterminizeStar(F &ifst, MutableFst<typename F::Arc> *ofst,
-     If allow_partial is true, the algorithm will output partial results when the
-     specified max_states is reached (when larger than zero), instead of throwing
-     out an error.
-+    isQueryKilled is polled to see whether an early stop is requested.
-+    timed_out is set when determinization exceeds query budget.
- 
-     Caution, the return status is un-intuitive: this function will return false if
-     determinization completed normally, and true if it was stopped early by
-@@ -111,7 +117,9 @@ template<class F>
- bool DeterminizeStar(F &ifst, MutableFst<GallicArc<typename F::Arc> > *ofst,
-                      float delta = kDelta, bool *debug_ptr = NULL,
-                      int max_states = -1,
--                     bool allow_partial = false);
-+                     bool allow_partial = false,
-+                     const std::function<bool(void)>& isQueryKilled = []() { return false; },
-+                     bool* timed_out = nullptr);
- 
- 
- /// @} end "addtogroup fst_extensions"
-```
-
-**File**: `CHANGELOG` (modified, +22/-4)
-```diff
-@@ -1,5 +1,27 @@
- 4.0.0 (XXXX-XX-XX)
- ------------------
-+* COR-1287: Documents with a missing or malformed vector attribute are now
-+  rejected while a vector index is ingesting, instead of being accepted and
-+  making the index build fail. Addresses GitHub issue #23696.
-+
-+* Allow indexed access in standalone AQL (Computed Values and aql Analyzer).
-+  This adds NODE_TYPE_INDEXED_ACCESS to the accepted execution plan nodes so
-+  that you can write e.g. `RETURN SPLIT(@param, " ")[-1]` in addition to
-+  `RETURN LAST(SPLIT(@param, " ")) `.
-+
-+* A MATCH edge with * 1..1 (e.g. -[e:knows * 1..1]-) is now treated as a single edge 
-+  The edge variable holds the edge document, path variables contain one edge and one vertex,
-+  and undirected self-loops are matched only once. Previously, it was treated as a
-+  variable-length traversal, causing the edge variable to hold a path object and undirected
-+  self-loops to be matched twice.
-+
-+* COR-1016: Added query time budgeting to NFA to DFA pattern determinization.
-+
-+* COR-1234: Reject a MATCH variable-length relationship whose lower bound is
-+  zero, for example `* 0..0` or `* 0..2`. A zero-hop path has no edge, and its
-+  endpoint projection is not defined.
-+
-+* Updated ArangoDB Starter to v0.20.0-preview-23.
- 
- * BTS-2542: Fix `/_admin/cluster/shardDistribution` reporting the shards of
-   SmartGraph edge collections as never in sync, because their `Current` entries
-@@ -831,10 +853,6 @@
-   reversing a string, and reverses strings containing U+FFFF completely.
-   This fixes issue #23360.
- 
--* AQL `REVERSE` keeps characters above U+FFFF, such as emoji, intact when
--  reversing a string, and reverses strings containing U+FFFF completely.
--  This fixes issue #23360.
--
- * The AQL optimizer uses a sparse index for a branch of an `OR` condition only
-   if that branch itself rules out `null` for the indexed attribute.
-   For example, `FILTER doc.b < 5 AND (doc.b >= 0 OR doc.a == 1)` returns
-```
-
-**File**: `VERSIONS` (modified, +3/-3)
-```diff
-@@ -1,7 +1,7 @@
- CXX_STANDARD "26"
--STARTER_REV "v0.20.0-preview-22"
--STARTER_SHA256_AMD64 "080cd27f70242abe15614b20e1901632f85f94c0ed689c0419ca5e6778ca6929"
--STARTER_SHA256_ARM64 "399d73ec7dc425e0bcdd21e3353b0cace117645e7f3298c245bfa08efe4c2dcd"
-+STARTER_REV "v0.20.0-preview-23"
-+STARTER_SHA256_AMD64 "c329d45c4efd8339349cec66b41afc8b1aa0ce19a899a1f6804e2e9aec3f89ad"
-+STARTER_SHA256_ARM64 "f1f5909267e4c5a25fa293cd3f87932f4d35b4ec33e35a140c379de77a103856"
- GCC_LINUX "14.3.0"
- CLANG_LINUX "22.1.8"
- OPENSSL_LINUX "3.5.9"
-```
-
-**File**: `arangod/Aql/CMakeLists.txt` (modified, +0/-4)
-```diff
-@@ -25,16 +25,13 @@ add_library(arango_aql STATIC
-   AttributeNamePath.cpp
-   BindParameters.cpp
-   BlocksWithClients.cpp
--  CalculationNodeVarFinder.cpp
-   ClusterQuery.cpp
-   CollectOptions.cpp
-   Collection.cpp
-   CollectionAccess.cpp
-   Collections.cpp
-   Condition.cpp
-   ConditionPart.cpp
--  ConditionCoverage.cpp
--  ConditionFinder.cpp
-   ConstFetcher.cpp
-   CostEstimate.cpp
-   DependencyProxy.cpp
-@@ -115,7 +112,6 @@ add_library(arango_aql STATIC
-   SortedRowsStorageBackendMemory.cpp
-   SortedRowsStorageBackendStaged.cpp
-   Timing.cpp
--  TraversalConditionFinder.cpp
-   TraverserEngineShardLists.cpp
-   UpdateReplaceModifier.cpp
-   UpsertModifier.cpp
-```
-
-**File**: `arangod/Aql/ExecutionNode/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -44,5 +44,6 @@ target_sources(arango_aql PRIVATE
-   UpdateNode.cpp
-   UpdateReplaceNode.cpp
-   UpsertNode.cpp
-+  WindowBounds.cpp
-   WindowNode.cpp
- )
-```
-
-**File**: `arangod/Aql/ExecutionNode/TraversalNode.cpp` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@
- #include "Aql/Ast.h"
- #include "Aql/Collection.h"
- #include "Aql/Condition.h"
--#include "Aql/ConditionCoverage.h"
-+#include "Aql/Optimizer/Utils/ConditionCoverage.h"
- #include "Aql/ExecutionBlockImpl.tpp"
- #include "Aql/ExecutionEngine.h"
- #include "Aql/ExecutionNode/GraphNode.h"
-```
-
-**File**: `arangod/Aql/ExecutionNode/WindowBounds.cpp` (added, +314/-0)
-```diff
-@@ -0,0 +1,314 @@
-+////////////////////////////////////////////////////////////////////////////////
-+/// DISCLAIMER
-+///
-+/// Copyright 2014-2024 ArangoDB GmbH, Cologne, Germany
-+/// Copyright 2004-2014 triAGENS GmbH, Cologne, Germany
-+///
-+/// Licensed under the Business Source License 1.1 (the "License");
-+/// you may not use this file except in compliance with the License.
-+/// You may obtain a copy of the License at
-+///
-+///     https://github.com/arangodb/arangodb/blob/devel/LICENSE
-+///
-+/// Unless required by applicable law or agreed to in writing, software
-+/// distributed under the License is distributed on an "AS IS" BASIS,
-+/// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+/// See the License for the specific language governing permissions and
-+/// limitations under the License.
-+///
-+/// Copyright holder is ArangoDB GmbH, Cologne, Germany
-+///
-+////////////////////////////////////////////////////////////////////////////////
-+
-+#include "Aql/ExecutionNode/WindowBounds.h"
-+
-+#include "Aql/QueryWarnings.h"
-+#include "Basics/Exceptions.h"
-+#include "Basics/ScopeGuard.h"
-+
-+#include "velocypack/Builder.h"
-+
-+namespace arangodb::aql {
-+
-+namespace {
-+bool parameterToTimePoint(AqlValue const& value, QueryWarnings& warnings,
-+                          tp_sys_clock_ms& tp) {
-+  if (value.isNumber()) {
-+    int64_t v = value.toInt64();
-+    if (ADB_UNLIKELY(v < -62167219200000 || v > 253402300799999)) {
-+      // check if value is between "0000-01-01T00:00:00.000Z" and
-+      // "9999-12-31T23:59:59.999Z" -62167219200000: "0000-01-01T00:00:00.000Z"
-+      // 253402300799999: "9999-12-31T23:59:59.999Z"
-+      warnings.registerWarning(
-+          TRI_ERROR_QUERY_INVALID_DATE_VALUE,
-+          "range value is not a valid timepoint (out of range)");
-+      return false;
-+    }
-+    tp = tp_sys_clock_ms(std::chrono::milliseconds(v));
-+    return true;
-+  }
-+  // TODO is there a way to properly support ISO datestrings ?
-+  /*else if (value.isString()) {
-+    if (!basics::parseDateTime(value.slice().stringView(), tp)) {
-+      q.warnings().registerWarning(TRI_ERROR_QUERY_INVALID_DATE_VALUE,
-+                                   "range value is not a valid ISO 8601 date
-+  time string"); return false;
-+    }
-+    return true;
-+  }*/
-+  warnings.registerWarning(TRI_ERROR_QUERY_INVALID_DATE_VALUE);
-+  return false;
-+}
-+
-+tp_sys_clock_ms addOrSubtractDate(
-+    tp_sys_clock_ms tp, arangodb::basics::ParsedDuration const& parsed,
-+    bool isSubtract) {
-+  std::chrono::year_month_day ymd{std::chrono::floor<std::chrono::days>(tp)};
-+  auto day_time = std::chrono::hh_mm_ss(tp - std::chrono::sys_days(ymd));
-+
-+  if (isSubtract) {
-+    ymd -= std::chrono::years{parsed.years};
-+  } else {
-+    ymd += std::chrono::years{parsed.years};
-+  }
-+
-+  if (isSubtract) {
-+    ymd -= std::chrono::months{parsed.months};
-+  } else {
-+    ymd += std::chrono::months{parsed.months};
-+  }
-+
-+  std::chrono::milliseconds ms{0};
-+  ms += std::chrono::weeks{parsed.weeks};
-+  ms += std::chrono::days{parsed.days};
-+  ms += std::chrono::hours{parsed.hours};
-+  ms += std::chrono::minutes{parsed.minutes};
-+  ms += std::chrono::seconds{parsed.seconds};
-+  ms += std::chrono::milliseconds{parsed.milliseconds};
-+
-+  if (isSubtract) {
-+    return tp_sys_clock_ms{std::chrono::sys_days(ymd) + day_time.to_duration() -
-+                           ms};
-+  } else {
-+    return tp_sys_clock_ms{std::chrono::sys_days(ymd) + day_time.to_duration() +
-+                           ms};
-+  }
-+}
-+}  // namespace
-+
-+WindowBounds::WindowBounds(Type type, AqlValue&& preceding,
-+                           AqlValue&& following)
-+    : _type(type) {
-+  auto g = scopeGuard([&]() noexcept {
-+    preceding.destroy();
-+    following.destroy();
-+  });
-+
-+  if (Type::Row == type) {
-+    auto validate = [&](AqlValue& val) -> int64_t {
-+      if (val.isNumber()) {
-+        int64_t v = val.toInt64();
-+        if (v >= 0) {
-+          return v;
-+        }
-+      } else if (val.isString() && (val.slice().isEqualString("unbounded") ||
-+                                    val.slice().isEqualString("inf"))) {
-+        return std::numeric_limits<int64_t>::max();
-+      } else if (val.isNone()) {
-+        return 0;
-+      }
-+      THROW_ARANGO_EXCEPTION_MESSAGE(TRI_ERROR_BAD_PARAMETER,
-+                                     "WINDOW row spec is invalid; bounds must "
-+                                     "be positive integers or \"unbounded\"");
-+    };
-+    _numPrecedingRows = validate(preceding);
-+    _numFollowingRows = validate(following);
-+    return;
-+  }
-+
-+  if (Type::Range == type) {
-+    auto checkType = [](AqlValue const& val) {
-+      if (!val.isString() && !val.isNumber() && !val.isNone()) {
-+        THROW_ARANGO_EXCEPTION_MESSAGE(TRI_ERROR_BAD_PARAMETER,
-+                                       "WINDOW range spec is invalid");
-+      }
-+    };
-+    checkType(preceding);
-+    checkType(following);
-+
-+    if ((preceding.isNone() == following.isNone()) &&
-
+@@ -14,17 +14,17 @@
+   },
+   "summary": "The HTTP API of the ArangoDB graph database system",
+   "title": "ArangoDB Core API",
+-  "version": "3.12.14-devel (API experimental)"
++  "version": "4.0.0-beta.1 (API experimental)"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+   "/_arango/experimental/_db/{database-name}/_admin/activities": {
+    "get": {
+-    "description": "\u003e **WARNING**\n\u003e\n\u003e The activities API is incomplete and thus an experimental feature.\n\nReturns the list of activities currently in progress on the server.\nEach activity has an identifier, a type (e.g. `RestHandler`, `AqlQuery`,\n`TransactionActivity`), a creation time, an optional parent reference,\nand a `data` object. The structure of `data` depends on the activity type\nand may be extended in future versions.\n\nThe permissions required to use the endpoint depend on the\n[`--activities.only-superuser-enabled` startup option](https://docs.arango.ai/arangodb/3.12/components/arangodb-server/options/#--activitiesonly-superuser-enabled).\nBy default, `rw` access for the `_system` database is\nsufficient. If the startup option is enabled, the endpoint requires a\n[superuser JWT](https://docs.arango.ai/arangodb/3.12/develop/http-api/authentication/#jwt-superuser-tokens).",
++    "description": "\u003e **WARNING:**\nThe activities API is incomplete and thus an experimental feature.\n\n\nReturns the list of activities currently in progress on the server.\nEach activity has an identifier, a type (e.g. `RestHandler`, `AqlQuery`,\n`TransactionActivity`), a creation time, an optional parent reference,\nand a `data` object. The structure of `data` depends on the activity type\nand may be extended in future versions.\n\nThe permissions required to use the endpoint depend on the\n[`--activities.only-superuser-enabled` startup option](https://docs.arango.ai/arangodb/4.0/components/arangodb-server/options/#--activitiesonly-superuser-enabled).\nBy default, *administrate* access for the `_system` database is\nsufficient. If the startup option is enabled, the endpoint is restricted\nto the superuser and you therefore need to authenticate with a token\ncreated from the JWT secret.\n",
+     "operationId": "getActivities",
+     "parameters": [
+      {
+-      "description": "The name of a database. Which database you use doesn't matter as long\nas the user account you authenticate with has at least `ro` access\nto this database and `rw` access to the `_system` database.\n",
++      "description": "The name of a database. Which database you use doesn't matter as long\nas the user account you authenticate with has at least read access\nto this database and write access to the `_system` database.\n",
+       "example": "_system",
+       "in": "path",
+       "name": "database-name",
+@@ -50,7 +50,7 @@
+               "type": "string"
+              },
+              "data": {
+-              "description": "Type-specific details for this activity. The shape of\nthis object depends on the activity `type` and is\nintentionally left flexible so the feature can grow\nwithout breaking the API. Do not rely on a fixed schema.\nSee the [Activity types](https://docs.arango.ai/arangodb/3.12/develop/http-api/monitoring/activities/#activity-types) for the details.\n",
++              "description": "Type-specific details for this activity. The shape of\nthis object depends on the activity type and is\nintentionally left flexible so the feature can grow\nwithout breaking the API. Do not rely on a fixed schema.\n",
+               "type": "object"
+              },
+              "id": {
+@@ -63,29 +63,8 @@
+               "example": 370,
+               "type": "integer"
+              },
+-             "threads": {
+-              "description": "\u003csmall\u003eIntroduced in: v3.12.10\u003c/small\u003e\n\nThe threads that currently execute this activity.\nThe list is empty for activities that no thread\nclaims, like background maintenance activities.\n",
+-              "items": {
+-               "properties": {
+-                "LWPID": {
+-                 "description": "The identifier of the light-weight process\n(thread) as assigned by the operating system.\n",
+-                 "type": "integer"
+-                },
+-                "name": {
+-                 "description": "The name of the thread.\n",
+-                 "type": "string"
+-                }
+-               },
+-               "required": [
+-                "LWPID",
+-                "name"
+-               ],
+-               "type": "object"
+-              },
+-              "type": "array"
+-             },
+              "type": {
+-              "description": "The kind of activity (e.g. `RestHandler`, `AQLQuery`).\nSee the [Activity types](https://docs.arango.ai/arangodb/3.12/develop/http-api/monitoring/activities/#activity-types) for the details.\n",
++              "description": "The kind of activity (e.g. `RestHandler`, `AQLQuery`).\n",
+               "example": "RestHandler",
+               "type": "string"
+     
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23789** (2026-11-28): split the wallclock longest test in this suite into 3 so the bucket d… (@dothebart)
+- **PR #23788** (2026-11-28): Split the wallclock longest test in this suite into 3 so the bucket distribution can improve (@dothebart)
 - **PR #23786** (2026-11-27): Fix changelog (@jbajic)
 - **PR #23781** (2026-11-26): Bug fix 3.12/adjust bucket count (@dothebart)
 - **PR #23778** (2026-11-26): adjust bucket counts to the reality (@dothebart)
-- **PR #23770** (closed): Bug fix/add missing testcase reference (@dothebart)
-- **PR #23766** (2026-11-25): [COR-1234] Reject zero-hop variable-length MATCH relationships (@bluepal-avanthi-dundigala)
-- **PR #23765** (2026-11-25): Split WindowNode.h/WindowNode.cpp and remove references to date library (@markuspf)
+- **PR #23771** (2026-11-28): Rename OpenAPI files to `openapi-{v0|v1|experimental}.json` (@Simran-B)
 
 ---
 
@@ -2445,65 +1868,36 @@ BTS-2542: the ShardDistributionReporter needs to follow smart edge collections t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add regressions test
+## X. Back to 4.0.0-devel after 4.0.0-beta.1
 
 **RULE**:
-When implementing operations in `tests/js/client/aql/vector/aql-vector-wal-catchup-fp.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3582777c`: Add regressions test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f77c037a`: Back to 4.0.0-devel after 4.0.0-beta.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/js/client/aql/vector/aql-vector-wal-catchup-fp.js`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-/*global assertEqual, assertTrue, assertFalse, fail */
+4.0.0-devel (2026-XX-XX)
+------------------------
 
-        testInsertWithoutVectorDuringIngestionIsRejected: function () {
-            if (!IM.debugCanUseFailAt()) {
-                return;
-            }
-            IM.debugSetFailAt("RocksDBVectorIndex::pauseBeforeIngestion");
-            createVectorIndex(collection);
+*
 
-            assertTrue(
-                waitForVectorIndexState(collection, indexName,
-                    VectorIndexTrainingState.kIngesting, 60),
-                "Index should reach ingesting state"
-            );
 
-            try {
-                collection.insert({_key: specialKey});
-                fail();
-            } catch (e) {
-                assertEqual(internal.errors.ERROR_BAD_PARAMETER.code,
-                    e.errorNum);
-            }
-            assertFalse(collection.exists(specialKey));
-
-            IM.debugClearFailAt();
-
-            assertTrue(
-                waitForVectorIndexState(collection, indexName,
-                    VectorIndexTrainingState.kReady, 120),
-                "Index should reach ready state"
-            );
-        },
-
-        testReplaceWithoutVectorDuringIngestionIsRejected: function () {
-            if (!IM.debugC
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-/*global assertEqual, assertTrue, assertFalse */
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3582777c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f77c037a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

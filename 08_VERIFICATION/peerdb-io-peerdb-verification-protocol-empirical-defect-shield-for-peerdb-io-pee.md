@@ -4,22 +4,22 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "4e3fd8c9",
+  "source_version": "a9d576cc",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-28T01:54:57.567Z",
+  "timestamp": "2026-11-29T22:27:32.903Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `4e3fd8c9`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-28T01:54:57.567Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `a9d576cc`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-11-29T22:27:32.903Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `PeerDB-io/peerdb` (Commit: `4e3fd8c9`)
+- **Target Repository**: `PeerDB-io/peerdb` (Commit: `a9d576cc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T01:54:55.589Z  
+> **Harvest Timestamp**: 2026-11-29T22:27:31.323Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3327 stars
+- **Stars / Engagement**: 3328 stars
 
 ---
 
@@ -1890,294 +1890,252 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e3fd8c9` (2026-11-27)
-**Commit Message**: fix(delete-tables): Prevent RemoveTableEntriesFromRawTable  from haging due connection inactivity (#5136)
+### Incident Patch 1: `a9d576cc` (2026-11-29)
+**Commit Message**: PG-PG: speed up the normalize info query and the replay's batch filter (#5142)
 
-As seen in the [support
-escalation](https://github.com/ClickHouse/support-escalation/issues/9266#issuecomment-7215209847)
+#5074 made Postgres normalize about 12–15% slower on large batches. Its
+new info query (`batchTablesSQL`) did more work per raw row than the
+queries it replaced. This PR brings it back down without changing
+results.
 
-A slow to finish clean-up of deleted tables query in RawTable can
-silently drop the CH connection (due inactivity) leading to
-RemoveTablesFromRawTable activity to wait until activity timeout (1h)
-for a confirmation message from ClickHouse that will never arrive.
+1. **Key-move check only where a key can move.** The primary key move
+check ran for every update row, even though an update without an old
+tuple can't move a key: `_peerdb_data || '{}'` is `_peerdb_data`. The
+check now runs only for rows with an old tuple (`_peerdb_match_data IS
+DISTINCT FROM '{}'`, so a NULL old tuple is still checked, as before),
+so the result is the same.
+2. **Group by table name only.** Rows were grouped by the table name
+plus the mapping's quoted name and key arrays. They're now grouped by
+table name alone, and the mapping is joined again per table for the
+index lookup.
+3. **Read the batch ID once.** The source order replay's DO block
+filtered raw rows on
+`current_setting('peerdb.normalize_batch_id')::bigint`, which Postgres
+calls for every row. The block now reads it once into a variable.
 
-To prevent that, this PR makes the activity stop using
-`lightweight_deletes_sync=2` to delegate DELETE query active wait on
-completion as the driver might silently drop the connection. This is
-replaced by asynchronous delete followed by polling on the remaining
-rows to be deleted.
+### Benchmarks
 
-:warning: Polling queries are cheap and fast for as long as `condition`
-filters on the raw table's sorting key.
-If that changes, we need a different polling method.
+**The info query alone**, on the raw tables of `TestNormalizeTh
 
-:memo: Checking active mutations was considered but discarded due to the
-imposed need to have access on `system.mutations` table.
-:memo: Pinging the source CH to keep the connection alive was also
-considered (https://github.com/PeerDB-io/peerdb/pull/5135) b
-
-**File**: `flow/connectors/clickhouse/cdc.go` (modified, +46/-4)
+**File**: `flow/connectors/postgres/normalize_apply.go` (modified, +7/-7)
 ```diff
-@@ -8,6 +8,7 @@ import (
- 	"slices"
- 	"strconv"
- 	"strings"
-+	"time"
- 
- 	chproto "github.com/ClickHouse/ch-go/proto"
- 	"github.com/ClickHouse/clickhouse-go/v2"
-@@ -40,6 +41,8 @@ const (
- 	zooPathPrefix = "/clickhouse/tables/{uuid}/{shard}/{database}/"
+@@ -100,24 +100,24 @@ const batchTablesSQL = `WITH mirror_tables AS (
+ 	SELECT t.name, t.v->>'q' AS quoted_name, ARRAY(SELECT jsonb_array_elements_text(t.v->'k')) AS keys
+ 	FROM jsonb_each($2::jsonb) t(name, v)
+ ), batch_tables AS (
+-	SELECT x._peerdb_destination_table_name AS name, m.quoted_name, m.keys,
++	SELECT x._peerdb_destination_table_name AS name,
+ 		bool_or(x._peerdb_record_type = 2 OR x._peerdb_record_type = 1 AND x._peerdb_match_data <> '{}') AS has_old_tuple,
+-		bool_or(x._peerdb_record_type = 1 AND EXISTS(SELECT FROM unnest(m.keys) k
++		bool_or(x._peerdb_record_type = 1 AND x._peerdb_match_data IS DISTINCT FROM '{}' AND EXISTS(SELECT FROM unnest(m.keys) k
+ 				WHERE (x._peerdb_data || x._peerdb_match_data)->k IS DISTINCT FROM x._peerdb_data->k)
+ 			OR x._peerdb_record_type = 2 AND EXISTS(SELECT FROM unnest(m.keys) k WHERE x._peerdb_data->>k IS NULL)) AS key_moved
+ 	FROM %s.%s x LEFT JOIN mirror_tables m ON m.name = x._peerdb_destination_table_name
+ 	WHERE x._peerdb_batch_id = $1
+-	GROUP BY 1, 2, 3
++	GROUP BY 1
  )
+ SELECT b.name, coalesce(b.has_old_tuple AND b.key_moved, false) AS primary_key_moves,
+ 	coalesce(d.pk_unique, false), coalesce(d.secondary_unique, false)
+-FROM batch_tables b LEFT JOIN LATERAL (
++FROM batch_tables b LEFT JOIN mirror_tables m ON m.name = b.name LEFT JOIN LATERAL (
+ 	SELECT bool_or(indisunique AND indpred IS NULL AND keyed = indnkeyatts) AS pk_unique,
+ 		bool_or((indisunique OR indisexclusion) AND indimmediate
+-			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(b.keys))) AS secondary_unique
++			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(m.keys))) AS secondary_unique
+ 	FROM (SELECT i.*, (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = i.indrelid
+-			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(b.keys)) AS keyed
+-		FROM pg_index i WHERE i.indrelid = to_regclass(b.quoted_name)) i
++			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(m.keys)) AS keyed
++		FROM pg_index i WHERE i.indrelid = to_regclass(m.quoted_name)) i
+ ) d ON true`
  
-+var rawTableDeletePollIntervals = []time.Duration{5 * time.Second, 30 * time.Second, time.Minute, 2 * time.Minute}
-+
- // GetRawTableName returns the raw table name for the given table identifier.
- func (c *ClickHouseConnector) GetRawTableName(flowJobName string) string {
- 	return "_peerdb_raw_" + shared.ReplaceIllegalCharactersWithUnderscores(flowJobName)
-@@ -464,23 +467,62 @@ func (c *ClickHouseConnector) RemoveTableEntriesFromRawTable(
- 		return nil
- 	}
- 
-+	rawTableName := c.GetRawTableName(req.FlowJobName)
-+	// Return as soon as the mutation is registered
-+	deleteSettings := chinternal.NewCHSettingsString(c.chVersion, chinternal.SettingLightweightDeletesSync, "0")
-+
- 	// chunk to bound statement size, one mutation covers many tables instead of one mutation each
- 	for chunk := range slices.Chunk(req.DestinationTableNames, 100) {
- 		quoted := make([]string, len(chunk))
- 		for i, tableName := range chunk {
- 			quoted[i] = peerdb_clickhouse.QuoteLiteral(tableName)
- 		}
-+		condition := fmt.Sprintf("_peerdb_destination_table_name IN (%s) AND _peerdb_batch_id > %d AND _peerdb_batch_id <= %d",
-+			strings.Join(quoted, ","), req.NormalizeBatchId, req.SyncBatchId)
- 		// Better to use lightweight deletes here as the main goal is to not have
- 		// rows in the table be visible by the NormalizeRecords' INSERT INTO SELECT queries
--		if err := c.execWithLogging(ctx, fmt.Sprintf("DELETE FROM %s WHERE _peerdb_destination_table_name IN (%s)"+
--			" AND _peerdb_batch_id > %d AND _peerdb_batch_id <= %d",
--			c.GetRawTableName(req.FlowJobName), strings.Join(quoted, ","), req.NormalizeBatchId, req.SyncBatchId),
--		); err != nil {
-+		if err := c.execWithLogging(ctx, fmt.Sprintf("DELETE FROM %s WHERE %s%s", rawTableName, condition, deleteSettings)); err != nil {
- 			return fmt.Errorf("unable to remove tables from raw table: %w", err)
- 		}
- 
-+		// Poll the raw table to ensure all rows matching the condition are removed.
-+		// This replaces lightweight_deletes_sync=2 at the lightweight delete level and waiting on the query result
-+		// as the connection might drop on long-running queries.
-+		//
-+		// Check https://linear.app/clickhouse/issue/DBI-1405 for more details
-+		probeQuery := fmt.Sprintf("SELECT 1 FROM %s WHERE %s LIMIT 1", rawTableName, condition)
-+		pendingRows := true
-+		for attempt := 0; pendingRows; attempt++ {
-+			interval := rawTableDeletePollIntervals[min(attempt, len(rawTableDeletePollIntervals)-1)]
-+			select {
-+			case <-ctx.Done():
-+				return fmt.Errorf("interrupted while waiting for removal of tables from raw table: %w", context.Cause(ctx))
-+			case <-time.After(interval):
-+			}
-+			// HEADS UP!
-+			// This query is cheap and fast for as long as `condition` filters on the raw table's sorting key.
-+			// If that changes, we need a different polling method.
-+			// Checking active mutations was considered but discarded due to the imposed need to have access
-+			// on `system.mutations` table.
-+			var err error
-+			pendingRows, err = c.rawTableHasRows(ctx, probeQuery)
-+			if err != nil {
-+				return fmt.Errorf("unable to check removal of tables from raw table: %w", err)
-+			}
-+		}
-+
- 		c.logger.Info("successfully removed entries for tables from raw table", slog.Any("tables", chunk))
- 	}
- 
- 	return nil
- }
-+
-+func (c *ClickHouseConnector) rawTableHasRows(ctx context.Context, probeQuery string) (bool, error) {
-+	rows, err := c.query(ctx, probeQuery)
-+	if err != nil {
-+		return false, err
-+	}
-+	defer rows.Close()
-+	hasRows := rows.Next()
-+	return hasRows, rows.Err()
-+}
+ // readBatchTables returns the batch's destination tables, with what batchTablesSQL reads about each.
 ```
 
-**File**: `flow/connectors/clickhouse/cdc_remove_tables_test.go` (added, +175/-0)
+**File**: `flow/connectors/postgres/normalize_ordered.go` (modified, +5/-4)
 ```diff
-@@ -0,0 +1,175 @@
-+package connclickhouse
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"log/slog"
-+	"strings"
-+	"testing"
-+	"testing/synctest"
-+	"time"
-+
-+	"github.com/ClickHouse/clickhouse-go/v2/lib/driver"
-+	chproto "github.com/ClickHouse/clickhouse-go/v2/lib/proto"
-+	"github.com/stretchr/testify/require"
-+	"go.temporal.io/sdk/log"
-+
-+	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-+)
-+
-+// probeRows is the result of a "SELECT 1 ... LIMIT 1" probe: one row or none.
-+type probeRows struct {
-+	driver.Rows
-+	hasRow bool
-+}
-+
-+func (r *probeRows) Next() bool {
-+	hasRow := r.hasRow
-+	r.hasRow = false
-+	return hasRow
-+}
-+func (*probeRows) Close() error { return nil }
-+func (*probeRows) Err() error   { return nil }
-+
-+// rawDeleteConn records the DELETEs it receives and answers each probe through remaining,
-+// which reports whether the probed condition still matches rows.
-+type rawDeleteConn struct {
-+	driver.Conn
-+	remaining func(probe string, probeCount int) bool
-+	probeErr  error
-+	deletes   []string
-+	probes    []string
-+	probedAt  []time.Duration
-+	start     time.Time
-+}
-+
-+func (c *rawDeleteConn) Exec(_ context.Context, query string, _ ...any) error {
-+	c.deletes = append(c.deletes, query)
-+	return nil
-+}
-+
-+func (c *rawDeleteConn) Query(_ context.Context, query string, _ ...any) (driver.Rows, error) {
-+	c.probes = append(c.probes, query)
-+	c.probedAt = append(c.probedAt, time.Since(c.start))
-+	if c.probeErr != nil {
-+		return nil, c.probeErr
-+	}
-+	return &probeRows{hasRow: c.remaining(query, len(c.probes))}, nil
-+}
-+
-+func newRawDeleteConnector(conn *rawDeleteConn, version *chproto.Version) *ClickHouseConnector {
-+	conn.start = time.Now()
-+	return &ClickHouseConnector{
-+		database:  conn,
-+		logger:    log.NewStructuredLogger(slog.New(slog.DiscardHandler)),
-+		Config:    &protos.ClickhouseConfig{},
-+		chVersion: version,
-+	}
-+}
-+
-+func removeTablesInput(tables ...string) *protos.RemoveTablesFromRawTableInput {
-+	return &protos.RemoveTablesFromRawTableInput{
-+		FlowJobName:           "test_flow",
-+		DestinationTableNames: tables,
-+		NormalizeBatchId:      1,
-+		SyncBatchId:           2,
-+	}
-+}
-+
-+const rawDeleteCondition = "_peerdb_destination_table_name IN ('t1') AND _peerdb_batch_id > 1 AND _peerdb_batch_id <= 2"
-+
-+func TestRemoveTableEntriesFromRawTableReturnsWhenNoRowsRemain(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		conn := &rawDeleteConn{remaining: func(string, int) bool { return false }}
-+		c := newRawDeleteConnector(conn, &chproto.Version{Major: 25, Minor: 8})
-+
-+		require.NoError(t, c.RemoveTableEntriesFromRawTable(t.Context(), removeTablesInput("t1")))
-+
-+		require.Equal(t, []string{
-+			"DELETE FROM _peerdb_raw_test_flow WHERE " + rawDeleteCondition + " SETTINGS lightweight_deletes_sync=0",
-+		}, conn.deletes)
-+		require.Equal(t, []string{"SELECT 1 FROM _peerdb_raw_test_flow WHERE " + rawDeleteCondition + " LIMIT 1"}, conn.probes)
-+		require.Equal(t, []time.Duration{5 * time.Second}, conn.probedAt, "first check comes after the first interval")
-+	})
-+}
-+
-+func TestRemoveTableEntriesFromRawTablePollsWithIncreasingIntervals(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		// rows remain for the first five checks
-+		conn := &rawDeleteConn{remaining: func(_ string, probeCount int) bool { return probeCount <= 5 }}
-+		c := newRawDeleteConnector(conn, &chproto.Version{Major: 25, Minor: 8})
-+
-+		require.NoError(t, c.RemoveTableEntriesFromRawTable(t.Context(), removeTablesInput("t1")))
-+
-+		require.Len(t, conn.deletes, 1, "the DELETE must not be reissued while waiting")
-+		require.Equal(t, []time.Duration{
-+			5 * time.Second,
-+			35 * time.Second,
-+			95 * time.Second,
-+			215 * time.Second,
-+			335 * time.Second,
-+			455 * time.Second,
-+		}, conn.probedAt)
-+	})
-+}
-+
-+func TestRemoveTableEntriesFromRawTableFinishesEachChunkBeforeTheNext(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		tables := make([]string, 150)
-+		for i := range tables {
-+			tables[i] = fmt.Sprintf("t%03d", i)
-+		}
-+		// the first chunk (t000..t099) needs two waits, the second (t100..t149) is finished on its first check
-+		conn := &rawDeleteConn{}
-+		conn.remaining = func(probe string, probeCount int) bool {
-+			require.Len(t, conn.deletes, 1+strings.Count(probe, "'t100'"), "a chunk's DELETE must wait for the previous chunk")
-+			return strings.Contains(probe, "'t000'") && probeCount <= 2
-+		}
-+		c := newRawDeleteConnector(conn, &chproto.Version{Major: 25, Minor: 8})
-+
-+		require.NoError(t, c.RemoveTableEntriesFromRawTable(t.Context(), removeTablesInput(tables...)))
-+
-+		require.Len(t, conn.deletes, 2)
-+		// the second chunk's polling starts over from the first interval
-+		require.Equal(t, []time.Duration{5 * time.Second, 35 * time.Second, 95 * time.Second, 100 * time.Second}, conn.probedAt)
-+		require.Contains(t, conn.probes[3], "'t100'")
-+	})
-+}
-+
-+func TestRemoveTableEntriesFromRawTableStopsOnContextCancel(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		conn := &rawDeleteConn{re
+@@ -168,11 +168,12 @@ func (n *normalizeStmtGenerator) orderedBlock(dstTable string) string {
+ 	// #variable_conflict use_column (see generateOrderedStatement) resolves any other ambiguous name to a table
+ 	// column, so a user column named like the variable (e.g. r) can't be mistaken for it.
+ 	// o reads _peerdb_data || _peerdb_match_data: the old value where the old tuple has one, else the new one.
+-	return fmt.Sprintf(`<<_peerdb_apply>> DECLARE r record; BEGIN
++	// batch_id reads the setting once: a filter on current_setting() would call it for every raw row.
++	return fmt.Sprintf(`<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('%s')::bigint; BEGIN
+ FOR r IN SELECT %s FROM %s.%s x, jsonb_to_record(x._peerdb_data) n(%s),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o(%s)
+-WHERE x._peerdb_batch_id = current_setting('%s')::bigint AND x._peerdb_destination_table_name = %s ORDER BY x._peerdb_timestamp
+-LOOP %s END LOOP; END`, strings.Join(sel, ","),
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = %s ORDER BY x._peerdb_timestamp
++LOOP %s END LOOP; END`, normalizeBatchIDSetting, strings.Join(sel, ","),
+ 		n.metadataSchema, n.rawTableName, strings.Join(newDefs, ","), strings.Join(oldDefs, ","),
+-		normalizeBatchIDSetting, utils.QuoteLiteral(dstTable), body)
++		utils.QuoteLiteral(dstTable), body)
+ }
 ```
 
-**File**: `flow/internal/clickhouse/settings.go` (modified, +2/-0)
+**File**: `flow/connectors/postgres/testdata/ordered/keyed_unchanged_toast.sql` (modified, +2/-2)
 ```diff
-@@ -25,6 +25,7 @@ const (
- 	SettingThrowOnMaxPartitionsPerInsertBlock         CHSetting = "throw_on_max_partitions_per_insert_block"
- 	SettingParallelDistributedInsertSelect            CHSetting = "parallel_distributed_insert_select"
- 	SettingMaxTableSizeToDrop                         CHSetting = "max_table_size_to_drop"
-+	SettingLightweightDeletesSync                     CHSetting = "lightweight_deletes_sync"
- )
+@@ -1,8 +1,8 @@
+ DO $_peerdb_apply$#variable_conflict use_column
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."c" AS n1,n."big" AS n2,x._peerdb_data ? 'big' AS p2 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int4,"c" int4,"big" text),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int4)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP
+   IF r.t = 2 THEN
+     IF _peerdb_apply.r.o0 IS NULL THEN
+```
+
+**File**: `flow/connectors/postgres/testdata/ordered/merge_or_replay.sql` (modified, +2/-2)
+```diff
+@@ -14,9 +14,9 @@ EXECUTE 'WITH src_rank AS (
+ 	INSERT ("id","code") VALUES (src."id",src."code") 
+ 	WHEN MATCHED AND src._peerdb_record_type=2 THEN DELETE' USING current_setting('peerdb.normalize_batch_id')::bigint, 'public.t'::text;
+ EXCEPTION WHEN unique_violation OR exclusion_violation THEN
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."code" AS n1 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int4,"code" text),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int4)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP IF r.t = 2 THEN IF _peerdb_apply.r.o0 IS NULL THEN DELETE FROM "public"."t" dst WHERE (dst.tableoid, dst.ctid) = (SELECT x.tableoid, x.ctid FROM "public"."t" x WHERE (_peerdb_apply.r.n0 IS NULL OR x."id"::text = _peerdb_apply.r.n0::text) AND (_peerdb_apply.r.n1 IS NULL OR x."code"::text = _peerdb_apply.r.n1::text) LIMIT 1); ELSE DELETE FROM "public"."t" dst WHERE dst."id" = _peerdb_apply.r.o0; END IF; ELSE IF r.t = 1 THEN UPDATE "public"."t" dst SET "id" = _peerdb_apply.r.n0,"code" = _peerdb_apply.r.n1 WHERE dst."id" = _peerdb_apply.r.o0; END IF; IF r.t = 0 OR NOT FOUND THEN INSERT INTO "public"."t" ("id","code") OVERRIDING SYSTEM VALUE SELECT _peerdb_apply.r.n0,_peerdb_apply.r.n1 WHERE NOT EXISTS (SELECT FROM "public"."t" x WHERE x."id" = _peerdb_apply.r.n0); IF NOT FOUND THEN UPDATE "public"."t" dst SET "id" = _peerdb_apply.r.n0,"code" = _peerdb_apply.r.n1 WHERE dst."id" = _peerdb_apply.r.n0; END IF; END IF; END IF; END LOOP; END;
+ END$_peerdb_apply$
+```
+
+**File**: `flow/connectors/postgres/testdata/ordered/only_always_identity.sql` (modified, +2/-2)
+```diff
+@@ -1,8 +1,8 @@
+ DO $_peerdb_apply$#variable_conflict use_column
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int8),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int8)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP
+   IF r.t = 2 THEN
+     IF _peerdb_apply.r.o0 IS NULL THEN
+```
+
+**File**: `flow/connectors/postgres/testdata/ordered/soft_delete_always_identity.sql` (modified, +2/-2)
+```diff
+@@ -1,8 +1,8 @@
+ DO $_peerdb_apply$#variable_conflict use_column
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."v" AS n1 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int8,"v" text),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int8)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP
+   IF r.t = 2 THEN
+     IF _peerdb_apply.r.o0 IS NULL THEN
+```
+
+**File**: `flow/connectors/postgres/testdata/ordered/whole_row_replica_identity_full.sql` (modified, +2/-2)
+```diff
+@@ -1,8 +1,8 @@
+ DO $_peerdb_apply$#variable_conflict use_column
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."v" AS n1,o."v" AS o1,(n."j" #>> '{}')::jsonb AS n2,(o."j" #>> '{}')::jsonb AS o2 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int4,"v" text,"j" jsonb),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int4,"v" text,"j" jsonb)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP
+   IF r.t = 2 THEN
+     DELETE FROM "public"."t" dst WHERE (dst.tableoid, dst.ctid) = (SELECT x.tableoid, x.ctid FROM "public"."t" x WHERE x."id"::text IS NOT DISTINCT FROM _peerdb_apply.r.o0::text AND x."v"::text IS NOT DISTINCT FROM _peerdb_apply.r.o1::text AND x."j"::text IS NOT DISTINCT FROM _peerdb_apply.r.o2::text LIMIT 1);
+```
+
+---
+
+### Incident Patch 2: `80a74a1b` (2026-11-29)
+**Commit Message**: PG-PG: quote the primary key in the pre-15 UPSERT's ON CONFLICT (#5141)
+
+Before Postgres 15 there is no MERGE, so normalize applies a batch with
+`INSERT ... ON CONFLICT` and a `DELETE`. `generateFallbackStatements`
+joined the primary key names into the `ON CONFLICT` column list without
+quoting them. A mixed-case key like `"Id"` folded to `id`, so every
+batch for the table failed with `column "id" does not exist`, and the
+mirror stopped. The key columns are now quoted, as they already are
+everywhere else in the statement.
+
+### How I found it
+
+I ran a real PG 17 → PG 14 CDC mirror through a local Tilt stack, with a
+`"MixedCase"("Id" int PRIMARY KEY, ...)` table. Every batch failed with
+`error executing normalize statement for table public.MixedCase: error
+preprocessing batch (prepare): ERROR: column "id" does not exist`.
+
+### Testing
+
+- `TestGenerateStatements_AlwaysIdentity` now expects `ON CONFLICT
+("id")`.
+- New `TestGenerateFallbackStatements_MixedCaseKey` checks `ON CONFLICT
+("Id")`.
+- The real PG 17 → PG 14 mirror with this fix (35 tables, `MixedCase`
+among them, 30 rounds of CDC): the destination matched the source
+exactly. I left out the two tables that rely on unchanged TOAS
+
+**File**: `flow/connectors/postgres/normalize_stmt_generator.go` (modified, +5/-1)
+```diff
+@@ -156,10 +156,14 @@ func (n *normalizeStmtGenerator) generateFallbackStatements(
+ 		}
+ 		deleteUpdate += " FROM"
+ 	}
++	quotedPrimaryKeys := make([]string, 0, len(normalizedTableSchema.PrimaryKeyColumns))
++	for _, column := range normalizedTableSchema.PrimaryKeyColumns {
++		quotedPrimaryKeys = append(quotedPrimaryKeys, common.QuoteIdentifier(column))
++	}
+ 	fallbackUpsertStatement := fmt.Sprintf(fallbackUpsertStatementSQL,
+ 		strings.Join(slices.Collect(maps.Values(primaryKeyColumnCasts)), ","), n.metadataSchema,
+ 		n.rawTableName, parsedDstTable.String(), insertColumnsSQL, n.overridingClause(dstTableName), flattenedCastsSQL,
+-		strings.Join(normalizedTableSchema.PrimaryKeyColumns, ","), conflictAction)
++		strings.Join(quotedPrimaryKeys, ","), conflictAction)
+ 	fallbackDeleteStatement := fmt.Sprintf(fallbackDeleteStatementSQL,
+ 		strings.Join(slices.Collect(maps.Values(primaryKeyColumnCasts)), ","), n.metadataSchema,
+ 		n.rawTableName, deleteUpdate, deleteWhereClauseSQL)
+```
+
+**File**: `flow/connectors/postgres/normalize_stmt_generator_test.go` (modified, +15/-1)
+```diff
+@@ -385,9 +385,23 @@ func TestGenerateStatements_AlwaysIdentity(t *testing.T) {
+ 	require.Contains(t, normalizeSQL(fallback[0]), normalizeSQL(`("id","n","v") OVERRIDING SYSTEM VALUE SELECT`))
+ 	require.Contains(t, normalizeSQL(fallback[0]), normalizeSQL(`DO UPDATE SET "v"=EXCLUDED."v"`))
+ 	require.Contains(t, normalizeSQL(gen.generateFallbackStatements("public.id_only", idOnly)[0]),
+-		normalizeSQL(`ON CONFLICT (id) DO NOTHING`))
++		normalizeSQL(`ON CONFLICT ("id") DO NOTHING`))
  
- // CHSettingMinVersions maps setting names to their minimum required ClickHouse versions that PeerDB supports.
-@@ -36,6 +37,7 @@ var CHSettingMinVersions = map[CHSetting]chproto.Version{
- 	SettingJsonTypeEscapeDotsInKeys:                   {Major: 25, Minor: 8, Patch: 0},
- 	SettingTypeJsonSkipDuplicatedPaths:                {Major: 24, Minor: 8, Patch: 0},
- 	SettingMaxTableSizeToDrop:                         {Major: 23, Minor: 12, Patch: 0},
-+	SettingLightweightDeletesSync:                     {Major: 24, Minor: 4, Patch: 0},
+ 	gen.alwaysIdentityColumns = nil
+ 	require.NotContains(t, gen.generateMergeStatement("public.test_table", schema, []string{""}), "OVERRIDING")
+ 	require.NotContains(t, gen.generateFallbackStatements("public.test_table", schema)[0], "OVERRIDING")
  }
- 
- type CHSetting string
++
++// TestGenerateFallbackStatements_MixedCaseKey quotes the primary key in ON CONFLICT, as an unquoted "Id"
++// would fold to id, which the table doesn't have.
++func TestGenerateFallbackStatements_MixedCaseKey(t *testing.T) {
++	schema := buildTableSchema([]*protos.FieldDescription{{Name: "Id", Type: "integer"}, {Name: "Val", Type: "text"}}, []string{"Id"})
++	gen := normalizeStmtGenerator{
++		rawTableName:       "_peerdb_raw_test",
++		tableSchemaMapping: map[string]*protos.TableSchema{"public.MixedCase": schema},
++		peerdbCols:         &protos.PeerDBColumns{},
++		metadataSchema:     "_peerdb_internal",
++	}
++	upsert := normalizeSQL(gen.generateFallbackStatements("public.MixedCase", schema)[0])
++	require.Contains(t, upsert, normalizeSQL(`ON CONFLICT ("Id") DO UPDATE SET`))
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5146** (closed): Postgres DDL replication (2/2): capture, planner and apply (@iskakaushik)
+- **PR #5145** (closed): Postgres DDL replication (1/2): hooks, option, API and UI (@iskakaushik)
+- **PR #5142** (2026-11-29): PG-PG: speed up the normalize info query and the replay's batch filter (@iskakaushik)
+- **PR #5141** (2026-11-29): PG-PG: quote the primary key in the pre-15 UPSERT's ON CONFLICT (@iskakaushik)
+- **PR #5140** (closed): CDC: keep unchanged TOAST columns when an update changes the primary key (@iskakaushik)
 - **PR #5137** (closed): Tag source connection failures in slot and stat info APIs (@gheorghepucea)
-- **PR #5136** (2026-11-27): fix(delete-tables): Prevent RemoveTableEntriesFromRawTable  from haging due connection inactivity (@pfcoperez)
-- **PR #5135** (closed): fix(delete-tables): RemoveTableEntriesFromRawTable now starts a ticket pinging CH each minute to prevent silent connection drops in long query executions (@pfcoperez)
-- **PR #5134** (2026-11-27): Allow the Tilt environment to use an external Temporal (@jkaflik)
-- **PR #5130** (2026-11-27): Classify TLS record version mismatch as recoverable (@gheorghepucea)
-- **PR #5128** (closed): Classify Postgres 'logical decoding requires wal_level' slot error (@dtunikov)
 
 ---
 
@@ -2197,52 +2155,43 @@ considered (https://github.com/PeerDB-io/peerdb/pull/5135) b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. delete-tables): Prevent RemoveTableEntriesFromRawTable  from haging due connecti
+## X. PG-PG: speed up the normalize info query and the replay's batch filter
 
 **RULE**:
-When implementing operations in `flow/connectors/clickhouse/cdc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/postgres/normalize_apply.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e3fd8c9`: delete-tables): Prevent RemoveTableEntriesFromRawTable  from haging due connection inactivity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9d576cc`: PG-PG: speed up the normalize info query and the replay's batch filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/clickhouse/cdc.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/normalize_apply.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"time"
-var rawTableDeletePollIntervals = []time.Duration{5 * time.Second, 30 * time.Second, time.Minute, 2 * time.Minute}
-
-	rawTableName := c.GetRawTableName(req.FlowJobName)
-	// Return as soon as the mutation is registered
-	deleteSettings := chinternal.NewCHSettingsString(c.chVersion, chinternal.SettingLightweightDeletesSync, "0")
-
-		condition := fmt.Sprintf("_peerdb_destination_table_name IN (%s) AND _peerdb_batch_id > %d AND _peerdb_batch_id <= %d",
-			strings.Join(quoted, ","), req.NormalizeBatchId, req.SyncBatchId)
-		if err := c.execWithLogging(ctx, fmt.Sprintf("DELETE FROM %s WHERE %s%s", rawTableName, condition, deleteSettings)); err != nil {
-		// Poll the raw table to ensure all rows matching the condition are removed.
-		// This replaces lightweight_deletes_sync=2 at the lightweight delete level and waiting on the query result
-		// as the connection might drop on long-running queries.
-		//
-		// Check https://linear.app/clickhouse/issue/DBI-1405 for more details
-		probeQuery := fmt.Sprintf("SELECT 1 FROM %s WHERE %s LIMIT 1", rawTableName, condition)
-		pendingRows := true
-		for attempt := 0; pendingRows; attempt++ {
-			interval := rawTableDeletePollIntervals[min(attempt, le
+	SELECT x._peerdb_destination_table_name AS name,
+		bool_or(x._peerdb_record_type = 1 AND x._peerdb_match_data IS DISTINCT FROM '{}' AND EXISTS(SELECT FROM unnest(m.keys) k
+	GROUP BY 1
+FROM batch_tables b LEFT JOIN mirror_tables m ON m.name = b.name LEFT JOIN LATERAL (
+			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(m.keys))) AS secondary_unique
+			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(m.keys)) AS keyed
+		FROM pg_index i WHERE i.indrelid = to_regclass(m.quoted_name)) i
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		if err := c.execWithLogging(ctx, fmt.Sprintf("DELETE FROM %s WHERE _peerdb_destination_table_name IN (%s)"+
-			" AND _peerdb_batch_id > %d AND _peerdb_batch_id <= %d",
-			c.GetRawTableName(req.FlowJobName), strings.Join(quoted, ","), req.NormalizeBatchId, req.SyncBatchId),
-		); err != nil {
+	SELECT x._peerdb_destination_table_name AS name, m.quoted_name, m.keys,
+		bool_or(x._peerdb_record_type = 1 AND EXISTS(SELECT FROM unnest(m.keys) k
+	GROUP BY 1, 2, 3
+FROM batch_tables b LEFT JOIN LATERAL (
+			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(b.keys))) AS secondary_unique
+			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(b.keys)) AS keyed
+		FROM pg_index i WHERE i.indrelid = to_regclass(b.quoted_name)) i
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e3fd8c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9d576cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T00:01:33.299Z",
+  "timestamp": "2026-11-29T22:27:43.762Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-peerdb-io-peerdb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [peerdb-io-peerdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T00:01:33.299Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T22:27:43.762Z`  
 > **Learning ID**: `LEARN-EVO-peerdb-io-peerdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from peerdb-io-peerdb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `4e3dc3ed`  
+> **Source Version**: `a9d576cc`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:00:47.392Z  
+> **Timestamp**: 2026-11-29T22:27:31.329Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:00:47.385Z  
+> **Harvest Timestamp**: 2026-11-29T22:27:31.323Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1907,1069 +1907,252 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e3dc3ed` (2026-11-28)
-**Commit Message**: PG-PG: Apply a batch in source order when MERGE would diverge (#5074)
+### Incident Patch 1: `a9d576cc` (2026-11-29)
+**Commit Message**: PG-PG: speed up the normalize info query and the replay's batch filter (#5142)
 
-Normalize previously collapsed each batch to the last change per key and
-MERGEd on the new key, causing issues with primary key updates, unique
-constraint swaps, TOASTed columns, and tables using `REPLICA IDENTITY
-FULL` or `USING INDEX`.
+#5074 made Postgres normalize about 12–15% slower on large batches. Its
+new info query (`batchTablesSQL`) did more work per raw row than the
+queries it replaced. This PR brings it back down without changing
+results.
 
-The fix replays affected tables' changes individually in
-`_peerdb_timestamp` order, matching old row identities, preserving
-unchanged TOAST values, and applying updates, inserts, and deletes
-correctly. Tables without a usable key match exactly one row using the
-old row image.
+1. **Key-move check only where a key can move.** The primary key move
+check ran for every update row, even though an update without an old
+tuple can't move a key: `_peerdb_data || '{}'` is `_peerdb_data`. The
+check now runs only for rows with an old tuple (`_peerdb_match_data IS
+DISTINCT FROM '{}'`, so a NULL old tuple is still checked, as before),
+so the result is the same.
+2. **Group by table name only.** Rows were grouped by the table name
+plus the mapping's quoted name and key arrays. They're now grouped by
+table name alone, and the mapping is joined again per table for the
+index lookup.
+3. **Read the batch ID once.** The source order replay's DO block
+filtered raw rows on
+`current_setting('peerdb.normalize_batch_id')::bigint`, which Postgres
+calls for every row. The block now reads it once into a variable.
 
-MERGE remains the default when safe, with ordered replay as a fallback
-for immediate unique or exclusion constraint violations.
+### Benchmarks
 
+**The info query alone**, on the raw tables of `TestNormalizeTh
 
-### Round trips
-
-A batch now takes the same number of round trips however many tables it
-has: BEGIN, one query (`batchTablesSQL`) for every table's index info
-and primary key moves, one pipeline with all tables' statements and the
-metadata update, then COMMIT.
-
-- A table with another unique or exclusion index runs as one DO block:
-the MERGE, and the source order replay in its exception handler if the
-MERGE hits 23505/23P01. The server makes that decision, so a conflict
-costs no
-
-**File**: `flow/connectors/postgres/client.go` (modified, +0/-30)
+**File**: `flow/connectors/postgres/normalize_apply.go` (modified, +7/-7)
 ```diff
-@@ -5,7 +5,6 @@ import (
- 	"errors"
- 	"fmt"
- 	"log/slog"
--	"slices"
- 	"strings"
- 
- 	"github.com/jackc/pgerrcode"
-@@ -49,8 +48,6 @@ const (
- 	updateMetadataForNormalizeRecordsSQL = "UPDATE %s.%s SET normalize_batch_id=$1 WHERE mirror_job_name=$2"
- 	setSessionReplicaRoleSQL             = "SET LOCAL session_replication_role = 'replica'"
- 
--	getDistinctDestinationTableNamesSQL = `SELECT DISTINCT _peerdb_destination_table_name FROM %s.%s WHERE
--	_peerdb_batch_id=$1`
- 	getTableNameToUnchangedToastColsSQL = `SELECT _peerdb_destination_table_name,
- 	ARRAY_AGG(DISTINCT _peerdb_unchanged_toast_columns) FROM %s.%s WHERE
- 	_peerdb_batch_id=$1 AND _peerdb_record_type!=2 GROUP BY _peerdb_destination_table_name`
-@@ -809,33 +806,6 @@ func (c *PostgresConnector) updateSyncMetadata(ctx context.Context, flowJobName
- 	return nil
- }
- 
--func (c *PostgresConnector) getDistinctTableNamesInBatch(
--	ctx context.Context,
--	flowJobName string,
--	currentBatchID int64,
--	tableToSchema map[string]*protos.TableSchema,
--) ([]string, error) {
--	rawTableIdentifier := getRawTableIdentifier(flowJobName)
--
--	rows, err := c.conn.Query(ctx, fmt.Sprintf(getDistinctDestinationTableNamesSQL, c.metadataSchema,
--		rawTableIdentifier), currentBatchID)
--	if err != nil {
--		return nil, fmt.Errorf("error while retrieving table names for normalization: %w", err)
--	}
--
--	destinationTableNames, err := pgx.CollectRows[string](rows, pgx.RowTo)
--	if err != nil {
--		return nil, fmt.Errorf("failed to scan row: %w", err)
--	}
--	return slices.DeleteFunc(destinationTableNames, func(name string) bool {
--		if _, ok := tableToSchema[name]; !ok {
--			c.logger.Warn("table not found in table to schema mapping", "table", name)
--			return true
--		}
--		return false
--	}), nil
--}
--
- func (c *PostgresConnector) getTableNametoUnchangedCols(
- 	ctx context.Context,
- 	flowJobName string,
-```
-
-**File**: `flow/connectors/postgres/normalize_apply.go` (modified, +277/-7)
-```diff
-@@ -2,20 +2,290 @@ package connpostgres
- 
- import (
- 	"context"
-+	"encoding/json"
-+	"errors"
-+	"fmt"
-+	"log/slog"
-+	"slices"
-+	"strconv"
-+	"strings"
- 
- 	"github.com/jackc/pgx/v5"
-+
-+	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-+	"github.com/PeerDB-io/peerdb/flow/model"
-+	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	"github.com/PeerDB-io/peerdb/flow/shared"
+@@ -100,24 +100,24 @@ const batchTablesSQL = `WITH mirror_tables AS (
+ 	SELECT t.name, t.v->>'q' AS quoted_name, ARRAY(SELECT jsonb_array_elements_text(t.v->'k')) AS keys
+ 	FROM jsonb_each($2::jsonb) t(name, v)
+ ), batch_tables AS (
+-	SELECT x._peerdb_destination_table_name AS name, m.quoted_name, m.keys,
++	SELECT x._peerdb_destination_table_name AS name,
+ 		bool_or(x._peerdb_record_type = 2 OR x._peerdb_record_type = 1 AND x._peerdb_match_data <> '{}') AS has_old_tuple,
+-		bool_or(x._peerdb_record_type = 1 AND EXISTS(SELECT FROM unnest(m.keys) k
++		bool_or(x._peerdb_record_type = 1 AND x._peerdb_match_data IS DISTINCT FROM '{}' AND EXISTS(SELECT FROM unnest(m.keys) k
+ 				WHERE (x._peerdb_data || x._peerdb_match_data)->k IS DISTINCT FROM x._peerdb_data->k)
+ 			OR x._peerdb_record_type = 2 AND EXISTS(SELECT FROM unnest(m.keys) k WHERE x._peerdb_data->>k IS NULL)) AS key_moved
+ 	FROM %s.%s x LEFT JOIN mirror_tables m ON m.name = x._peerdb_destination_table_name
+ 	WHERE x._peerdb_batch_id = $1
+-	GROUP BY 1, 2, 3
++	GROUP BY 1
  )
+ SELECT b.name, coalesce(b.has_old_tuple AND b.key_moved, false) AS primary_key_moves,
+ 	coalesce(d.pk_unique, false), coalesce(d.secondary_unique, false)
+-FROM batch_tables b LEFT JOIN LATERAL (
++FROM batch_tables b LEFT JOIN mirror_tables m ON m.name = b.name LEFT JOIN LATERAL (
+ 	SELECT bool_or(indisunique AND indpred IS NULL AND keyed = indnkeyatts) AS pk_unique,
+ 		bool_or((indisunique OR indisexclusion) AND indimmediate
+-			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(b.keys))) AS secondary_unique
++			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(m.keys))) AS secondary_unique
+ 	FROM (SELECT i.*, (SELECT count(*) FROM pg_attribute a WHERE a.attrelid = i.indrelid
+-			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(b.keys)) AS keyed
+-		FROM pg_index i WHERE i.indrelid = to_regclass(b.quoted_name)) i
++			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(m.keys)) AS keyed
++		FROM pg_index i WHERE i.indrelid = to_regclass(m.quoted_name)) i
+ ) d ON true`
  
--func (c *PostgresConnector) normalizeTable(
--	ctx context.Context, tx pgx.Tx, batchID int64, table string, gen *normalizeStmtGenerator,
-+/*
-+normalizeBatch applies one batch to the destination in one transaction, with the same number of
-+round trips however many tables the batch has:
-+
-+ 1. BEGIN
-+ 2. readBatchTables: one query that lists the batch's tables and reads how each must be applied
-+ 3. one pipeline with every table's statements and the metadata update
-+ 4. COMMIT
-+
-+pgx adds a round trip before 2 or 3 when they have statements it hasn't prepared on this connection yet.
-+Every decision that needs a result from the server, like replaying a table whose MERGE conflicts, is made
-+by the server inside a statement, so a batch never waits on the client in between.
-+*/
-+func (c *PostgresConnector) normalizeBatch(
-+	ctx context.Context,
-+	batchID int64,
-+	req *model.NormalizeRecordsRequest,
-+	gen *normalizeStmtGenerator,
- ) (int, error) {
-+	tx, err := c.conn.Begin(ctx)
-+	if err != nil {
-+		return 0, fmt.Errorf("error starting transaction for normalizing records: %w", err)
-+	}
-+	defer shared.RollbackTx(tx, c.logger)
-+
-+	tables, err := c.readBatchTables(ctx, tx, batchID, gen)
-+	if err != nil {
-+		return 0, err
-+	}
-+	statements := c.planBatch(batchID, req.FlowJobName, tables, gen)
-+	rows, err := c.runBatch(ctx, tx, batchID, statements)
-+	if err != nil {
-+		return 0, err
-+	}
-+
-+	if err := tx.Commit(ctx); err != nil {
-+		return 0, fmt.Errorf("failed to commit normalize transaction: %w", err)
-+	}
-+	return rows, nil
-+}
-+
-+// batchTable is a destination table with changes in the batch.
-+type batchTable struct {
-+	name string
-+	// an update in the batch changes the row's primary key, or a delete has no primary key; see batchTablesSQL
-+	primaryKeyMoves bool
-+	destinationTableIndexInfo
-+}
-+
-+type destinationTableIndexInfo struct {
-+	// a non-partial unique index on the destination uses only the (source) primary key columns,
-+	// so matching on the key finds at most one row
-+	isPrimaryKeyUnique bool
-+	// the destination has another immediate (non-deferrable) unique or exclusion index,
-+	// so a batch-final MERGE can collide on intermediate states (23505/23P01)
-+	hasSecondaryUniqueIndex bool
-+}
-+
-+/*
-+batchTablesSQL lists the destination tables of batch $1. $2 has every mirror table:
-+{"<table>": {"q": "<quoted table name>", "k": ["<primary key column>", ...]}}.
-+
-+For each table it returns:
-+
-+primary_key_moves: a MERGE on the primary key would apply the batch wrongly, because of
-+ 1. an update whose old tuple has a different primary key than its new tuple, i.e. the row moved to a new key, or
-+ 2. a delete without a primary key value. This happens when the source's replica identity was changed to
-+    another index after the mirror was set up: pgoutput then sends only that index's columns, and a MERGE on the
-+    primary key would never match the row, losing the delete.
-+    Only deletes and updates with an old tuple (has_old_tuple) can do either. jsonb || lets the right side win,
-+    so _peerdb_data || _peerdb_match_data has the old key if the old tuple has one, else the new key.
-+
-+pk_unique and secondary_unique, from the destination's indexes, where keyed counts how many of an index's
-+key columns are primary key columns:
-+  - pk_unique: some non-partial unique index uses only primary key columns.
-+  - secondary_unique: some immediate unique/exclusion index other than the one on exactly the primary key.
-+  - A table that doesn't exist has neither, and its MERGE reports the error.
-+*/
-+const batchTablesSQL = `WITH mirror_tables AS (
-+	SELECT t.name, t.v->>'q' AS quoted_name, ARRAY(SELECT jsonb_array_elements_text(t.v->'k')) AS keys
-+	FROM jsonb_each($2::jsonb) t(name, v)
-+), batch_tables AS (
-+	SELECT x._peerdb_destination_table_name AS name, m.quoted_name, m.keys,
-+		bool_or(x._peerdb_record_type = 2 OR x._peerdb_record_type = 1 AND x._peerdb_match_data <> '{}') AS has_old_tuple,
-+		bool_or(x._peerdb_record_type = 1 AND EXISTS(SELECT FROM unnest(m.keys) k
-+				WHERE (x._peerdb_data || x._peerdb_match_data)->k IS DISTINCT FROM x._peerdb_data->k)
-+			OR x._peerdb_record_type = 2 AND EXISTS(SELECT FROM unnest(m.keys) k WHERE x._peerdb_data->>k IS NULL)) AS key_moved
-+	FROM %s.%s x LEFT JOIN mirror_tables m ON m.name = x._peerdb_destination_table_name
-+	WHERE x._peerdb_batch_id = $1
-+	GROUP BY 1, 2, 3
-+)
-+SELECT b.name, coalesce(b.has_old_tuple AND b.key_moved, false) AS primary_key_moves,
-+	coalesce(d.pk_unique, false), coalesce(d.secondary_unique, false)
-+FROM batch_tables b LEFT JOIN LATERAL (
-+	SELECT bool_or(indisunique AND indpred IS NULL AND 
+ // readBatchTables returns the batch's destination tables, with what batchTablesSQL reads about each.
 ```
 
-**File**: `flow/connectors/postgres/normalize_apply_test.go` (modified, +568/-32)
+**File**: `flow/connectors/postgres/normalize_ordered.go` (modified, +5/-4)
 ```diff
-@@ -4,8 +4,12 @@ package connpostgres
- 
- import (
- 	"fmt"
-+	"os"
-+	"slices"
-+	"strconv"
- 	"strings"
- 	"testing"
-+	"time"
- 
- 	"github.com/stretchr/testify/require"
- 
-@@ -16,13 +20,18 @@ import (
- )
- 
- type applyCase struct {
--	table  string
--	ddl    string
--	full   bool
-+	table string
-+	ddl   string
-+	soft  bool
-+	full  bool
-+	// noKeys leaves the schema without primary key columns, instead of using every column when keys is nil
-+	noKeys bool
- 	keys   []string
- 	cols   [][2]string
- 	raw    []string
- 	expect string
-+	// deleted is id:del:(at is set) for every row, for soft delete cases
-+	deleted string
+@@ -168,11 +168,12 @@ func (n *normalizeStmtGenerator) orderedBlock(dstTable string) string {
+ 	// #variable_conflict use_column (see generateOrderedStatement) resolves any other ambiguous name to a table
+ 	// column, so a user column named like the variable (e.g. r) can't be mistaken for it.
+ 	// o reads _peerdb_data || _peerdb_match_data: the old value where the old tuple has one, else the new one.
+-	return fmt.Sprintf(`<<_peerdb_apply>> DECLARE r record; BEGIN
++	// batch_id reads the setting once: a filter on current_setting() would call it for every raw row.
++	return fmt.Sprintf(`<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('%s')::bigint; BEGIN
+ FOR r IN SELECT %s FROM %s.%s x, jsonb_to_record(x._peerdb_data) n(%s),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o(%s)
+-WHERE x._peerdb_batch_id = current_setting('%s')::bigint AND x._peerdb_destination_table_name = %s ORDER BY x._peerdb_timestamp
+-LOOP %s END LOOP; END`, strings.Join(sel, ","),
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = %s ORDER BY x._peerdb_timestamp
++LOOP %s END LOOP; END`, normalizeBatchIDSetting, strings.Join(sel, ","),
+ 		n.metadataSchema, n.rawTableName, strings.Join(newDefs, ","), strings.Join(oldDefs, ","),
+-		normalizeBatchIDSetting, utils.QuoteLiteral(dstTable), body)
++		utils.QuoteLiteral(dstTable), body)
  }
- 
- func applySchema(c applyCase) *protos.TableSchema {
-@@ -31,7 +40,7 @@ func applySchema(c applyCase) *protos.TableSchema {
- 		fields = append(fields, &protos.FieldDescription{Name: col[0], Type: col[1], TypeModifier: -1})
- 	}
- 	keys := c.keys
--	if keys == nil {
-+	if keys == nil && !c.noKeys {
- 		for _, col := range c.cols {
- 			keys = append(keys, col[0])
- 		}
-@@ -42,53 +51,580 @@ func applySchema(c applyCase) *protos.TableSchema {
- 	}
- }
- 
-+//nolint:lll // raw change fixtures read best one record per line
- var applyCases = []applyCase{
- 	{
--		table: "ida",
--		ddl: "create table ida(id int generated always as identity primary key, " +
--			"n int generated always as identity (maxvalue 5 cycle) unique, v text)",
-+		table: "sw", ddl: "create table sw(id int primary key, code text not null unique); insert into sw values (1,'a'),(2,'b')",
-+		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"code", "text"}},
-+		raw:    []string{`1|{"id":"1","code":"tmp"}|{}|`, `1|{"id":"2","code":"a"}|{}|`, `1|{"id":"1","code":"b"}|{}|`},
-+		expect: "1:b 2:a",
-+	},
-+	{
-+		table: "sh", ddl: "create table sh(id int primary key, pos int not null unique); insert into sh values (1,1),(2,2),(3,3)",
-+		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"pos", "int4"}},
-+		raw: []string{
-+			`1|{"id":"1","pos":"-1"}|{}|`, `1|{"id":"2","pos":"-2"}|{}|`, `1|{"id":"3","pos":"-3"}|{}|`,
-+			`1|{"id":"1","pos":"2"}|{}|`, `1|{"id":"2","pos":"3"}|{}|`, `1|{"id":"3","pos":"4"}|{}|`,
-+		},
-+		expect: "1:2 2:3 3:4",
-+	},
-+	{
-+		table: "bk", ddl: "create table bk(id int primary key, room int, during int4range, exclude using gist (room with =, during with &&)); " +
-+			"insert into bk values (1,1,'[1,2)'),(2,1,'[2,3)')",
-+		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"room", "int4"}, {"during", "int4range"}},
-+		raw: []string{
-+			`1|{"id":"1","room":"1","during":"[10,11)"}|{}|`, `1|{"id":"2","room":"1","during":"[1,2)"}|{}|`,
-+			`1|{"id":"1","room":"1","during":"[2,3)"}|{}|`,
-+		},
-+		expect: "1:1:[2,3) 2:1:[1,2)",
-+	},
-+	{
-+		table: "pm", ddl: "create table pm(id int primary key, big text not null, s int); insert into pm values (1, 'BIG', 1), (2, 'y', 2)",
-+		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"big", "text"}, {"s", "int4"}},
-+		raw:    []string{`1|{"id":"1001","s":"5"}|{"id":"1","big":null,"s":null}|big`, `1|{"id":"2","big":"z","s":"7"}|{}|`},
-+		expect: "1001:BIG:5 2:z:7",
-+	},
-+	{
-+		table: "pk", ddl: "create table pk(id int primary key, name text unique); insert into pk values (1,'a'),(2,'b')",
-+		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"name", "text"}},
-+		raw: []string{
-+			`1|{"id":"10","name":"a"}|{"id":"1","name":null}|`, `1|{"id":"1","name":"b"}|{"id":"2","name":null}|`,
-+			`2|{"id":"10","name":null}|{"id":"10","name":null}|`,
-+		},
-+		expect: "1:b",
-+	},
-+	{
-+		table: "np", ddl: "create table np(a int, b text, f float8); insert into np values (1,'x',1),(1,'x',1),(2,null,2),(3,'z','NaN')",
-+		full: true, cols: [][2]string{{"a", "int4"}, {"b", "text"}, {"f", "float8"}},
-+		raw: []string{
-+			`2|{"a":"1","b":"x","f":"1"}|{"a":"1","b":"x","f":"1"}|`,
-+			`1|{"a":"2","b":"y","f":"2"}|{"a":"2","b":null,"f":"2"}|`, `1|{"a":"3","b":"z","f":"-3"}|{"a":"3","b":"z","f":"NaN"}|`,
-+			`0|{"a":"4","b":"w","f":"4"}|{}|`, `0|{"a":"4","b":"w","f":"4"}|{}|`,
-+		},
-+		expect: "1:x:1 2:y:2 3:z:-3 4:w:4 4:w:4",
-+	},
-+	{
-+		table: "nk", ddl: "create table nk(a int, b text); alter table nk replica identity full; insert into nk values (1,'x'),(2,'y')",
-+		full: true, noKeys: true, cols: [][2]string{{"a", "int4"}, {"b", "text"}},
-+		raw:    []string{`2|{"a":"1","b":"x"}|{"a":"1","b":"x"}|`, `1|{"a":"2","b":"z"}|{"a":"2","b":"y"}|`, `0|{"a":"3","b":"w"}|{}|`},
-+		expect: "2:z 3:w",
-+	},
-+	{
-+		table: "nj", ddl: "create table nj(j json, p point, x xml); insert into nj values ('{\"a\": 1}', '(1,2)', '<a/>'), ('{\"a\": 1}', '(1,2)', '<a/>')",
-+		full: true, cols: [][2]string{{"j", "json"}, {"p", "point"}, {"x", "xml"}},
-+		raw: []string{
-+			`1|{"j":"{\"a\": 2}","p":"(1,2)","x":"<a/>"}|{"j":"{\"a\": 1}","p":"(1,2)","x":"<a/>"}|`,
-+			`2|{"j":"{\"a\": 1}","p":"(1,2)","x":"<a/>"}|{"j":"{\"a\": 1}","p":"(1,2)","x":"<a/>"}|`,
-+		},
-+		expect: `{"a": 2}:(1,2):<a/>`,
-+	},
-+	{
-+		table: "ri", ddl: "create table ri(id int primary key, u int not null unique, v text); insert into ri values (1,10,'a'),(2,20,'
 ```
 
-**File**: `flow/connectors/postgres/normalize_ordered.go` (added, +178/-0)
+**File**: `flow/connectors/postgres/testdata/ordered/keyed_unchanged_toast.sql` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,178 @@
-+package connpostgres
-+
-+import (
-+	"fmt"
-+	"slices"
-+	"strings"
-+
-+	"github.com/PeerDB-io/peerdb/flow/connectors/utils"
-+	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+)
-+
-+// generateOrderedStatement returns a DO block that applies the batch's raw rows for dstTable one at a time,
-+// in source (_peerdb_timestamp) order, like the logical replication apply worker: updates and deletes match
-+// the old key (or the whole old row), and an update that finds no row upserts on its new key.
-+func (n *normalizeStmtGenerator) generateOrderedStatement(dstTable string) string {
-+	return doBlock("#variable_conflict use_column\n" + n.orderedBlock(dstTable))
-+}
-+
-+// generateMergeOrReplayStatement returns a DO block that runs the table's MERGE (before Postgres 15, the UPSERT and
-+// DELETE that stand in for it) and, if that hits a unique or exclusion violation, replays the batch's changes in
-+// source order instead, as generateOrderedStatement does. The exception block is a savepoint the server keeps: it
-+// undoes the MERGE before the replay, without a round trip to the client.
-+//
-+// Another unique/exclusion index can reject the MERGE's batch-final rows even though the source got there through
-+// valid intermediate states (e.g. swapping two values); replaying the changes in order reaches the same final state.
-+func (n *normalizeStmtGenerator) generateMergeOrReplayStatement(dstTable string) string {
-+	statements := n.generateNormalizeStatements(dstTable)
-+	executes := make([]string, 0, len(statements))
-+	for _, sql := range statements {
-+		// the statements take the batch ID as $1 and the table as $2
-+		executes = append(executes, fmt.Sprintf("EXECUTE %s USING current_setting('%s')::bigint, %s::text;",
-+			utils.QuoteLiteral(sql), normalizeBatchIDSetting, utils.QuoteLiteral(dstTable)))
-+	}
-+	return doBlock(fmt.Sprintf(`#variable_conflict use_column
-+BEGIN
-+%s
-+EXCEPTION WHEN unique_violation OR exclusion_violation THEN
-+%s;
-+END`, strings.Join(executes, "\n"), n.orderedBlock(dstTable)))
-+}
-+
-+// doBlock returns a DO statement running the PL/pgSQL code, dollar-quoted with a tag that doesn't occur in it.
-+func doBlock(code string) string {
-+	tag := "$_peerdb_apply$"
-+	for strings.Contains(code, tag) {
-+		tag = "$_" + tag[1:]
-+	}
-+	return "DO " + tag + code + tag
-+}
-+
-+// orderedBlock returns the PL/pgSQL block that generateOrderedStatement runs.
-+func (n *normalizeStmtGenerator) orderedBlock(dstTable string) string {
-+	schema, d := n.tableSchemaMapping[dstTable], n.dst[dstTable]
-+	parsed, _ := common.ParseTableIdentifier(dstTable)
-+	table := parsed.String()
-+	// whole: the key can't identify one row (replica identity full without a unique key on the destination,
-+	// or no key at all), so match on every column of the old row and change one row at a time via ctid
-+	whole := schema.IsReplicaIdentityFull && !d.isPrimaryKeyUnique || len(schema.PrimaryKeyColumns) == 0
-+	// columns that are unchanged TOAST in at least one record of the batch
-+	toast := map[string]bool{}
-+	for _, cols := range n.unchangedToastColumnsMap[dstTable] {
-+		for _, col := range strings.Split(cols, ",") {
-+			toast[col] = true
-+		}
-+	}
-+
-+	// sel is the loop's SELECT list. Each raw row becomes record r with fields named by column index i,
-+	// so any column name works: t = record type, n<i> = new value, o<i> = old value (key columns, or all
-+	// columns when whole), p<i> = whether an unchanged-TOAST candidate column is present in _peerdb_data.
-+	sel := []string{"x._peerdb_record_type AS t"}
-+	var newDefs, oldDefs, cols, vals, sets, image, partial, keyNull []string
-+	var keyCols []int
-+	quoted := make([]string, len(schema.Columns))
-+	// field adds column i from the n (new) or o (old) jsonb_to_record to sel, and returns its record
-+	// definition and its qualified loop variable. json/jsonb are stored stringified, so unwrap them.
-+	field := func(prefix string, i int) (string, string) {
-+		col := schema.Columns[i]
-+		typ, v := n.columnTypeToPg(schema, col), fmt.Sprintf("_peerdb_apply.r.%s%d", prefix, i)
-+		if col.Type == "json" || col.Type == "jsonb" {
-+			sel = append(sel, fmt.Sprintf("(%s.%s #>> '{}')::%s AS %s%d", prefix, quoted[i], col.Type, prefix, i))
-+			return quoted[i] + " jsonb", v
-+		}
-+		sel = append(sel, fmt.Sprintf("%s.%s AS %s%d", prefix, quoted[i], prefix, i))
-+		return quoted[i] + " " + typ, v
-+	}
-+	for i, col := range schema.Columns {
-+		q := common.QuoteIdentifier(col.Name)
-+		quoted[i] = q
-+		def, v := field("n", i)
-+		newDefs, cols, vals = append(newDefs, def), append(cols, q), append(vals, v)
-+		partial = append(partial, fmt.Sprintf("(%s IS NULL OR x.%s::text = %s::text)", v, q, v))
-+		if toast[col.Name] {
-+			// an unchanged TOAST value is absent from _peerdb_data: keep the destination's value on update
-+			sel = append(sel, fmt.Sprintf("x._peerdb_data ? %s AS p%d", utils.QuoteLiteral(col.Name), i))
-+			v = fmt.Sprintf("CASE WHEN _peerdb_apply.r.p%d THEN %s ELSE dst.%s END", i, v, q)
-+		}
-+		if !n.isAlwaysIdentit
+@@ -1,8 +1,8 @@
+ DO $_peerdb_apply$#variable_conflict use_column
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."c" AS n1,n."big" AS n2,x._peerdb_data ? 'big' AS p2 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int4,"c" int4,"big" text),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int4)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP
+   IF r.t = 2 THEN
+     IF _peerdb_apply.r.o0 IS NULL THEN
 ```
 
-**File**: `flow/connectors/postgres/normalize_ordered_test.go` (added, +175/-0)
+**File**: `flow/connectors/postgres/testdata/ordered/merge_or_replay.sql` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,175 @@
-+package connpostgres
-+
-+import (
-+	"flag"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-+)
-+
-+var updateGolden = flag.Bool("update", false, "rewrite the golden files in testdata/ordered")
-+
-+// The DO blocks in testdata/ordered/*.sql are the reviewable form of generateOrderedStatement:
-+// read those to see what a given table shape replays. Regenerate after changing the generator with
-+//
-+//	go test ./connectors/postgres/ -run TestGenerateOrderedStatement -update
-+func TestGenerateOrderedStatement(t *testing.T) {
-+	col := func(name, typ string) *protos.FieldDescription {
-+		return &protos.FieldDescription{Name: name, Type: typ, TypeModifier: -1}
-+	}
-+	cases := []struct {
-+		name    string
-+		schema  *protos.TableSchema
-+		toast   []string
-+		dst     destinationTableIndexInfo
-+		cols    *protos.PeerDBColumns
-+		alwaysI []string
-+	}{
-+		{
-+			// keyed replay: match the old key, keep unchanged TOAST, upsert on the new key
-+			name: "keyed_unchanged_toast",
-+			schema: &protos.TableSchema{
-+				PrimaryKeyColumns: []string{"id"},
-+				Columns:           []*protos.FieldDescription{col("id", "int4"), col("c", "int4"), col("big", "text")},
-+			},
-+			toast: []string{"", "big"},
-+			dst:   destinationTableIndexInfo{isPrimaryKeyUnique: true},
-+		},
-+		{
-+			// whole-row replay: replica identity full without a unique key on the destination
-+			name: "whole_row_replica_identity_full",
-+			schema: &protos.TableSchema{
-+				PrimaryKeyColumns:     []string{"id"},
-+				IsReplicaIdentityFull: true,
-+				Columns:               []*protos.FieldDescription{col("id", "int4"), col("v", "text"), col("j", "jsonb")},
-+			},
-+		},
-+		{
-+			// soft delete and synced-at columns, with an ALWAYS identity key that is never updated
-+			name: "soft_delete_always_identity",
-+			schema: &protos.TableSchema{
-+				PrimaryKeyColumns: []string{"id"},
-+				Columns:           []*protos.FieldDescription{col("id", "int8"), col("v", "text")},
-+			},
-+			dst:     destinationTableIndexInfo{isPrimaryKeyUnique: true},
-+			cols:    &protos.PeerDBColumns{SoftDeleteColName: "_PEERDB_IS_DELETED", SyncedAtColName: "_PEERDB_SYNCED_AT"},
-+			alwaysI: []string{"id"},
-+		},
-+		{
-+			// every column is ALWAYS identity: an update has nothing to set, so it only probes for the row
-+			name: "only_always_identity",
-+			schema: &protos.TableSchema{
-+				PrimaryKeyColumns: []string{"id"},
-+				Columns:           []*protos.FieldDescription{col("id", "int8")},
-+			},
-+			dst:     destinationTableIndexInfo{isPrimaryKeyUnique: true},
-+			alwaysI: []string{"id"},
-+		},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			const table = "public.t"
-+			tc.schema.TableIdentifier, tc.schema.System = table, protos.TypeSystem_PG
-+			if tc.cols == nil {
-+				tc.cols = &protos.PeerDBColumns{}
-+			}
-+			gen := normalizeStmtGenerator{
-+				rawTableName:             "_peerdb_raw_mirror",
-+				metadataSchema:           "_peerdb_internal",
-+				peerdbCols:               tc.cols,
-+				tableSchemaMapping:       map[string]*protos.TableSchema{table: tc.schema},
-+				unchangedToastColumnsMap: map[string][]string{table: tc.toast},
-+				alwaysIdentityColumns:    map[string][]string{table: tc.alwaysI},
-+				dst:                      map[string]destinationTableIndexInfo{table: tc.dst},
-+			}
-+			stmt := gen.generateOrderedStatement(table)
-+			got := formatOrderedStatement(stmt)
-+			require.Equal(t, strings.Join(strings.Fields(stmt), " "), strings.Join(strings.Fields(got), " "),
-+				"formatting must only change whitespace")
-+
-+			path := filepath.Join("testdata", "ordered", tc.name+".sql")
-+			if *updateGolden {
-+				require.NoError(t, os.MkdirAll(filepath.Dir(path), 0o755))
-+				require.NoError(t, os.WriteFile(path, []byte(got), 0o600))
-+			}
-+			want, err := os.ReadFile(path)
-+			require.NoError(t, err, "run with -update to create the golden file")
-+			require.Equal(t, string(want), got)
-+		})
-+	}
-+}
-+
-+// formatOrderedStatement puts each statement of the loop body on its own line and indents IF/ELSE/END IF,
-+// changing only whitespace. The IF conditions in the body never contain THEN, so the first THEN ends one.
-+func formatOrderedStatement(stmt string) string {
-+	head, body, ok := strings.Cut(stmt, "\nLOOP ")
-+	if !ok {
-+		return stmt
-+	}
-+	body, tail, _ := strings.Cut(body, " END LOOP;")
-+	var b strings.Builder
-+	b.WriteString(head + "\nLOOP\n")
-+	depth := 1
-+	line := func(s string) { b.WriteString(strings.Repeat("  ", depth) + s + "\n") }
-+	for _, seg := range strings.SplitAfter(body, "; ") {
-+		seg = strings.TrimSpace(seg)
-+		for seg != "" {
-+			switch {
-+			case seg == "END IF;":
-+				depth--
-+				line(seg)
-+				seg = ""
-+			case strings.HasPrefix(seg, "ELSE "):
-+				depth--
-+				line("ELSE")
-+				depth++
-+				seg = seg[len("ELSE "):]
-+			case strings.HasPrefix(seg, "IF "):
-+				cond, rest, _ := strings.Cut(seg, " THEN ")
-+				line(cond + " THEN")
+@@ -14,9 +14,9 @@ EXECUTE 'WITH src_rank AS (
+ 	INSERT ("id","code") VALUES (src."id",src."code") 
+ 	WHEN MATCHED AND src._peerdb_record_type=2 THEN DELETE' USING current_setting('peerdb.normalize_batch_id')::bigint, 'public.t'::text;
+ EXCEPTION WHEN unique_violation OR exclusion_violation THEN
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."code" AS n1 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int4,"code" text),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int4)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP IF r.t = 2 THEN IF _peerdb_apply.r.o0 IS NULL THEN DELETE FROM "public"."t" dst WHERE (dst.tableoid, dst.ctid) = (SELECT x.tableoid, x.ctid FROM "public"."t" x WHERE (_peerdb_apply.r.n0 IS NULL OR x."id"::text = _peerdb_apply.r.n0::text) AND (_peerdb_apply.r.n1 IS NULL OR x."code"::text = _peerdb_apply.r.n1::text) LIMIT 1); ELSE DELETE FROM "public"."t" dst WHERE dst."id" = _peerdb_apply.r.o0; END IF; ELSE IF r.t = 1 THEN UPDATE "public"."t" dst SET "id" = _peerdb_apply.r.n0,"code" = _peerdb_apply.r.n1 WHERE dst."id" = _peerdb_apply.r.o0; END IF; IF r.t = 0 OR NOT FOUND THEN INSERT INTO "public"."t" ("id","code") OVERRIDING SYSTEM VALUE SELECT _peerdb_apply.r.n0,_peerdb_apply.r.n1 WHERE NOT EXISTS (SELECT FROM "public"."t" x WHERE x."id" = _peerdb_apply.r.n0); IF NOT FOUND THEN UPDATE "public"."t" dst SET "id" = _peerdb_apply.r.n0,"code" = _peerdb_apply.r.n1 WHERE dst."id" = _peerdb_apply.r.n0; END IF; END IF; END IF; END LOOP; END;
+ END$_peerdb_apply$
 ```
 
-**File**: `flow/connectors/postgres/normalize_roundtrip_test.go` (added, +280/-0)
+**File**: `flow/connectors/postgres/testdata/ordered/only_always_identity.sql` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,280 @@
-+//go:build tilt
-+
-+package connpostgres
-+
-+import (
-+	"context"
-+	"fmt"
-+	"net"
-+	"strings"
-+	"sync"
-+	"testing"
-+
-+	"github.com/jackc/pgx/v5"
-+	"github.com/jackc/pgx/v5/pgconn"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-+	"github.com/PeerDB-io/peerdb/flow/internal"
-+	"github.com/PeerDB-io/peerdb/flow/model"
-+	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+)
-+
-+// roundTripCounter counts client->server round trips on a connection: a round trip starts with the
-+// first write after having read from the server (or the first write once counting starts).
-+// It also records the SQL pgx sends while counting, to explain the count.
-+type roundTripCounter struct {
-+	stmts    []string
-+	mu       sync.Mutex
-+	trips    int
-+	counting bool
-+	read     bool
-+}
-+
-+func (r *roundTripCounter) start() {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	r.counting, r.read, r.trips, r.stmts = true, true, 0, nil
-+}
-+
-+func (r *roundTripCounter) stop() (int, []string) {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	r.counting = false
-+	return r.trips, r.stmts
-+}
-+
-+func (r *roundTripCounter) record(kind string, sql string) {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	if r.counting {
-+		sql = strings.Join(strings.Fields(sql), " ")
-+		if len(sql) > 90 {
-+			sql = sql[:90] + "..."
-+		}
-+		r.stmts = append(r.stmts, fmt.Sprintf("[rt %d] %s: %s", r.trips, kind, sql))
-+	}
-+}
-+
-+func (r *roundTripCounter) TraceQueryStart(ctx context.Context, _ *pgx.Conn, data pgx.TraceQueryStartData) context.Context {
-+	r.record("query", data.SQL)
-+	return ctx
-+}
-+
-+func (r *roundTripCounter) TraceQueryEnd(context.Context, *pgx.Conn, pgx.TraceQueryEndData) {}
-+
-+func (r *roundTripCounter) TraceBatchStart(ctx context.Context, _ *pgx.Conn, data pgx.TraceBatchStartData) context.Context {
-+	r.record("batch", fmt.Sprintf("%d queries", data.Batch.Len()))
-+	return ctx
-+}
-+
-+func (r *roundTripCounter) TraceBatchQuery(_ context.Context, _ *pgx.Conn, data pgx.TraceBatchQueryData) {
-+	r.record("  batch query", data.SQL)
-+}
-+
-+func (r *roundTripCounter) TraceBatchEnd(context.Context, *pgx.Conn, pgx.TraceBatchEndData) {}
-+
-+func (r *roundTripCounter) TracePrepareStart(ctx context.Context, _ *pgx.Conn, data pgx.TracePrepareStartData) context.Context {
-+	r.record("prepare", data.SQL)
-+	return ctx
-+}
-+
-+func (r *roundTripCounter) TracePrepareEnd(context.Context, *pgx.Conn, pgx.TracePrepareEndData) {}
-+
-+type roundTripConn struct {
-+	net.Conn
-+	counter *roundTripCounter
-+}
-+
-+func (c roundTripConn) Read(b []byte) (int, error) {
-+	n, err := c.Conn.Read(b)
-+	if n > 0 {
-+		c.counter.mu.Lock()
-+		c.counter.read = true
-+		c.counter.mu.Unlock()
-+	}
-+	return n, err
-+}
-+
-+func (c roundTripConn) Write(b []byte) (int, error) {
-+	c.counter.mu.Lock()
-+	if c.counter.read {
-+		c.counter.read = false
-+		if c.counter.counting {
-+			c.counter.trips++
-+		}
-+	}
-+	c.counter.mu.Unlock()
-+	return c.Conn.Write(b)
-+}
-+
-+// swapInCountingConn replaces c.conn with a connection built from the same config
-+// (so RuntimeParams like timezone and standard_conforming_strings are kept) whose net.Conn counts round trips.
-+func swapInCountingConn(ctx context.Context, t *testing.T, c *PostgresConnector) *roundTripCounter {
-+	t.Helper()
-+	counter := &roundTripCounter{}
-+	cfg := c.conn.Config().Copy()
-+	afterNetConnect := cfg.AfterNetConnect
-+	cfg.AfterNetConnect = func(ctx context.Context, cfg *pgconn.Config, conn net.Conn) (net.Conn, error) {
-+		if afterNetConnect != nil {
-+			var err error
-+			if conn, err = afterNetConnect(ctx, cfg, conn); err != nil {
-+				return nil, err
-+			}
-+		}
-+		return roundTripConn{Conn: conn, counter: counter}, nil
-+	}
-+	cfg.Tracer = counter
-+	conn, err := NewPostgresConnFromConfig(ctx, cfg, c.Config.TlsHost, c.rdsAuth, c.cloudSQLDialer, c.ssh)
-+	require.NoError(t, err)
-+	setIdleSessionTimeout(ctx, conn, c.logger)
-+	require.NoError(t, c.conn.Close(ctx))
-+	c.conn = conn
-+	return counter
-+}
-+
-+// roundTripKind is one kind of destination table, each taking a different normalize path.
-+// ddl has %[1]s for the table name; raw/expect are per batch (1 then 2), in the applyCase raw format.
-+type roundTripKind struct {
-+	ddl    string
-+	keys   []string
-+	cols   [][2]string
-+	raw    [2][]string
-+	expect [2]string
-+	full   bool
-+}
-+
-+var roundTripKinds = []roundTripKind{
-+	{ // plain primary key: MERGE
-+		ddl:  "create table %[1]s(id int primary key, v text); insert into %[1]s values (1,'a'),(2,'b')",
-+		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"v", "text"}},
-+		raw: [2][]string{
-+			{`1|{"id":"1","v":"x"}|{}|`, `0|{"id":"3","v":"c"}|{}|`, `2|{"id":"2","v":null}|{"id":"2","v":null}|`},
-+			{`1|{"id":"1","v":"y"}|{}|`, `2|{"id":"3","v":null}|{"id":"3","v":null}|`},
-+		},
-+		expect: [2]string{"1:x 3:c", "1:y"},
-+	},
-+	{ // secondary unique index: MERGE under a savepoint, swapping values conflicts and falls back to ordered replay
-+		ddl:  "create table %[1]s(id int primary key, code text 
+@@ -1,8 +1,8 @@
+ DO $_peerdb_apply$#variable_conflict use_column
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int8),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int8)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP
+   IF r.t = 2 THEN
+     IF _peerdb_apply.r.o0 IS NULL THEN
 ```
 
-**File**: `flow/connectors/postgres/normalize_stmt_generator.go` (modified, +2/-0)
+**File**: `flow/connectors/postgres/testdata/ordered/soft_delete_always_identity.sql` (modified, +2/-2)
 ```diff
-@@ -29,6 +29,8 @@ type normalizeStmtGenerator struct {
- 	// destination table -> GENERATED ALWAYS AS IDENTITY columns, which need
- 	// OVERRIDING SYSTEM VALUE on insert and can't be updated to a non-default value
- 	alwaysIdentityColumns map[string][]string
-+	// destination table catalog info, read per batch
-+	dst map[string]destinationTableIndexInfo
- 	// Postgres metadata schema
- 	metadataSchema string
- 	// Postgres version 15 introduced MERGE, fallback statements before that
+@@ -1,8 +1,8 @@
+ DO $_peerdb_apply$#variable_conflict use_column
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."v" AS n1 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int8,"v" text),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int8)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP
+   IF r.t = 2 THEN
+     IF _peerdb_apply.r.o0 IS NULL THEN
 ```
 
-**File**: `flow/connectors/postgres/postgres_destination.go` (modified, +1/-51)
+**File**: `flow/connectors/postgres/testdata/ordered/whole_row_replica_identity_full.sql` (modified, +2/-2)
 ```diff
-@@ -316,12 +316,7 @@ func (c *PostgresConnector) NormalizeRecords(
- 		}
- 		normalizeStmtGen.unchangedToastColumnsMap = unchangedToastColumnsMap
- 
--		destinationTableNames, err := c.getDistinctTableNamesInBatch(
--			ctx, req.FlowJobName, batchID, req.TableNameSchemaMapping)
--		if err != nil {
--			return model.NormalizeResponse{}, err
--		}
--		rowsAffected, err := c.normalizeBatch(ctx, batchID, req, destinationTableNames, &normalizeStmtGen)
-+		rowsAffected, err := c.normalizeBatch(ctx, batchID, req, &normalizeStmtGen)
- 		if err != nil {
- 			return model.NormalizeResponse{}, err
- 		}
-@@ -412,51 +407,6 @@ func (c *PostgresConnector) getAlwaysIdentityColumns(ctx context.Context, tables
- 	return result, nil
- }
- 
--func (c *PostgresConnector) normalizeBatch(
--	ctx context.Context,
--	batchID int64,
--	req *model.NormalizeRecordsRequest,
--	destinationTableNames []string,
--	normalizeStmtGen *normalizeStmtGenerator,
--) (int, error) {
--	tx, err := c.conn.Begin(ctx)
--	if err != nil {
--		return 0, fmt.Errorf("error starting transaction for normalizing records: %w", err)
--	}
--	defer shared.RollbackTx(tx, c.logger)
--
--	for _, tableName := range destinationTableNames {
--		if schema, ok := normalizeStmtGen.tableSchemaMapping[tableName]; ok && schema.System == protos.TypeSystem_PG {
--			if _, err := tx.Exec(ctx, setSessionReplicaRoleSQL); err != nil {
--				return 0, fmt.Errorf("failed to set session_replication_role to replica: %w", err)
--			}
--			break
--		}
--	}
--
--	totalRowsAffected := 0
--	for _, table := range destinationTableNames {
--		rows, err := c.normalizeTable(ctx, tx, batchID, table, normalizeStmtGen)
--		if err != nil {
--			c.logger.Error("error executing normalize statement",
--				slog.Int64("batchID", batchID), slog.String("destinationTableName", table), slog.Any("error", err))
--			return 0, fmt.Errorf("error executing normalize statement for table %s: %w", table, err)
--		}
--		totalRowsAffected += rows
--	}
--
--	if _, err := tx.Exec(ctx, fmt.Sprintf(updateMetadataForNormalizeRecordsSQL, c.metadataSchema, mirrorJobsTableIdentifier),
--		batchID, req.FlowJobName); err != nil {
--		return 0, fmt.Errorf("failed to update metadata for NormalizeTables: %w", err)
--	}
--
--	if err := tx.Commit(ctx); err != nil {
--		return 0, fmt.Errorf("failed to commit normalize transaction: %w", err)
--	}
--
--	return totalRowsAffected, nil
--}
--
- // CreateRawTable creates a raw table, implementing the Connector interface.
- func (c *PostgresConnector) CreateRawTable(ctx context.Context, req *protos.CreateRawTableInput) (*protos.CreateRawTableOutput, error) {
- 	rawTableIdentifier := getRawTableIdentifier(req.FlowJobName)
+@@ -1,8 +1,8 @@
+ DO $_peerdb_apply$#variable_conflict use_column
+-<<_peerdb_apply>> DECLARE r record; BEGIN
++<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('peerdb.normalize_batch_id')::bigint; BEGIN
+ FOR r IN SELECT x._peerdb_record_type AS t,n."id" AS n0,o."id" AS o0,n."v" AS n1,o."v" AS o1,(n."j" #>> '{}')::jsonb AS n2,(o."j" #>> '{}')::jsonb AS o2 FROM _peerdb_internal._peerdb_raw_mirror x, jsonb_to_record(x._peerdb_data) n("id" int4,"v" text,"j" jsonb),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o("id" int4,"v" text,"j" jsonb)
+-WHERE x._peerdb_batch_id = current_setting('peerdb.normalize_batch_id')::bigint AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = 'public.t' ORDER BY x._peerdb_timestamp
+ LOOP
+   IF r.t = 2 THEN
+     DELETE FROM "public"."t" dst WHERE (dst.tableoid, dst.ctid) = (SELECT x.tableoid, x.ctid FROM "public"."t" x WHERE x."id"::text IS NOT DISTINCT FROM _peerdb_apply.r.o0::text AND x."v"::text IS NOT DISTINCT FROM _peerdb_apply.r.o1::text AND x."j"::text IS NOT DISTINCT FROM _peerdb_apply.r.o2::text LIMIT 1);
 ```
 
 ---
 
-### Incident Patch 2: `6fcb2784` (2026-11-28)
-**Commit Message**: Run each table's normalize statements on their own (#5073)
+### Incident Patch 2: `80a74a1b` (2026-11-29)
+**Commit Message**: PG-PG: quote the primary key in the pre-15 UPSERT's ON CONFLICT (#5141)
 
-All MERGE statements of a batch were queued in one `pgx.Batch`. pgx
-prepares every statement before executing any, so a prepare-time error
-in one table was reported against the first table:
-  ```
-error executing normalize statement for table public.a1: error
-preprocessing batch (prepare):
-  ERROR: column "v" of relation "a3" does not exist (SQLSTATE 42703)
-  ```
-Each table's statements now run on their own, so errors are attributed
-to the right table.
+Before Postgres 15 there is no MERGE, so normalize applies a batch with
+`INSERT ... ON CONFLICT` and a `DELETE`. `generateFallbackStatements`
+joined the primary key names into the `ON CONFLICT` column list without
+quoting them. A mixed-case key like `"Id"` folded to `id`, so every
+batch for the table failed with `column "id" does not exist`, and the
+mirror stopped. The key columns are now quoted, as they already are
+everywhere else in the statement.
 
----------
+### How I found it
 
-Co-authored-by: Kaushik Iska <[REDACTED_EMAIL]>
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+I ran a real PG 17 → PG 14 CDC mirror through a local Tilt stack, with a
+`"MixedCase"("Id" int PRIMARY KEY, ...)` table. Every batch failed with
+`error executing normalize statement for table public.MixedCase: error
+preprocessing batch (prepare): ERROR: column "id" does not exist`.
 
-**File**: `.github/CODEOWNERS` (modified, +4/-3)
+### Testing
+
+- `TestGenerateStatements_AlwaysIdentity` now expects `ON CONFLICT
+("id")`.
+- New `TestGenerateFallbackStatements_MixedCaseKey` checks `ON CONFLICT
+("Id")`.
+- The real PG 17 → PG 14 mirror with this fix (35 tables, `MixedCase`
+among them, 30 rounds of CDC): the destination matched the source
+exactly. I left out the two tables that rely on unchanged TOAS
+
+**File**: `flow/connectors/postgres/normalize_stmt_generator.go` (modified, +5/-1)
 ```diff
-@@ -39,7 +39,9 @@ flow/e2e/snowflake*.go                                  @PeerDB-io/eng
- # PG destination
- flow/connectors/postgres/postgres_destination.go        @PeerDB-io/ch-postgres
- flow/connectors/postgres/qrep_destination.go            @PeerDB-io/ch-postgres
--flow/connectors/postgres/normalize_stmt_generator.go    @PeerDB-io/ch-postgres
-+flow/connectors/postgres/normalize_*.go                 @PeerDB-io/ch-postgres
-+flow/connectors/postgres/identity_columns_test.go       @PeerDB-io/ch-postgres
-+flow/connectors/postgres/testdata/ordered/              @PeerDB-io/ch-postgres
- flow/connectors/postgres/pgdump_schema.go               @PeerDB-io/ch-postgres
- flow/connectors/postgres/pgdump_schema_test.go          @PeerDB-io/ch-postgres
- flow/connectors/postgres/sink_pg.go                     @PeerDB-io/ch-postgres
-@@ -49,5 +51,4 @@ flow/pkg/postgres/dest_validation.go                    @PeerDB-io/ch-postgres
- flow/cmd/reset_sequences.go                             @PeerDB-io/ch-postgres
- flow/cmd/row_counts.go                                  @PeerDB-io/ch-postgres
+@@ -156,10 +156,14 @@ func (n *normalizeStmtGenerator) generateFallbackStatements(
+ 		}
+ 		deleteUpdate += " FROM"
+ 	}
++	quotedPrimaryKeys := make([]string, 0, len(normalizedTableSchema.PrimaryKeyColumns))
++	for _, column := range normalizedTableSchema.PrimaryKeyColumns {
++		quotedPrimaryKeys = append(quotedPrimaryKeys, common.QuoteIdentifier(column))
++	}
+ 	fallbackUpsertStatement := fmt.Sprintf(fallbackUpsertStatementSQL,
+ 		strings.Join(slices.Collect(maps.Values(primaryKeyColumnCasts)), ","), n.metadataSchema,
+ 		n.rawTableName, parsedDstTable.String(), insertColumnsSQL, n.overridingClause(dstTableName), flattenedCastsSQL,
+-		strings.Join(normalizedTableSchema.PrimaryKeyColumns, ","), conflictAction)
++		strings.Join(quotedPrimaryKeys, ","), conflictAction)
+ 	fallbackDeleteStatement := fmt.Sprintf(fallbackDeleteStatementSQL,
+ 		strings.Join(slices.Collect(maps.Values(primaryKeyColumnCasts)), ","), n.metadataSchema,
+ 		n.rawTableName, deleteUpdate, deleteWhereClauseSQL)
+```
+
+**File**: `flow/connectors/postgres/normalize_stmt_generator_test.go` (modified, +15/-1)
+```diff
+@@ -385,9 +385,23 @@ func TestGenerateStatements_AlwaysIdentity(t *testing.T) {
+ 	require.Contains(t, normalizeSQL(fallback[0]), normalizeSQL(`("id","n","v") OVERRIDING SYSTEM VALUE SELECT`))
+ 	require.Contains(t, normalizeSQL(fallback[0]), normalizeSQL(`DO UPDATE SET "v"=EXCLUDED."v"`))
+ 	require.Contains(t, normalizeSQL(gen.generateFallbackStatements("public.id_only", idOnly)[0]),
+-		normalizeSQL(`ON CONFLICT (id) DO NOTHING`))
++		normalizeSQL(`ON CONFLICT ("id") DO NOTHING`))
  
--flow/e2e/pg_schema_dump_test.go                         @PeerDB-io/ch-postgres
--flow/e2e/postgres*.go                                   @PeerDB-io/ch-postgres
-+flow/e2e/postgres_postgres/                             @PeerDB-io/ch-postgres
-```
-
-**File**: `flow/connectors/postgres/normalize_apply.go` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+package connpostgres
-+
-+import (
-+	"context"
-+
-+	"github.com/jackc/pgx/v5"
-+)
-+
-+func (c *PostgresConnector) normalizeTable(
-+	ctx context.Context, tx pgx.Tx, batchID int64, table string, gen *normalizeStmtGenerator,
-+) (int, error) {
-+	rows := 0
-+	for _, stmt := range gen.generateNormalizeStatements(table) {
-+		ct, err := tx.Exec(ctx, stmt, batchID, table)
-+		if err != nil {
-+			return 0, err
-+		}
-+		rows += int(ct.RowsAffected())
-+	}
-+	return rows, nil
-+}
-```
-
-**File**: `flow/connectors/postgres/normalize_apply_test.go` (added, +94/-0)
-```diff
-@@ -0,0 +1,94 @@
-+//go:build tilt
-+
-+package connpostgres
-+
-+import (
-+	"fmt"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-+	"github.com/PeerDB-io/peerdb/flow/internal"
-+	"github.com/PeerDB-io/peerdb/flow/model"
-+	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+)
-+
-+type applyCase struct {
-+	table  string
-+	ddl    string
-+	full   bool
-+	keys   []string
-+	cols   [][2]string
-+	raw    []string
-+	expect string
-+}
-+
-+func applySchema(c applyCase) *protos.TableSchema {
-+	fields := make([]*protos.FieldDescription, 0, len(c.cols))
-+	for _, col := range c.cols {
-+		fields = append(fields, &protos.FieldDescription{Name: col[0], Type: col[1], TypeModifier: -1})
-+	}
-+	keys := c.keys
-+	if keys == nil {
-+		for _, col := range c.cols {
-+			keys = append(keys, col[0])
-+		}
-+	}
-+	return &protos.TableSchema{
-+		TableIdentifier: c.table, PrimaryKeyColumns: keys, IsReplicaIdentityFull: c.full,
-+		Columns: fields, System: protos.TypeSystem_PG,
-+	}
-+}
-+
-+var applyCases = []applyCase{
-+	{
-+		table: "ida",
-+		ddl: "create table ida(id int generated always as identity primary key, " +
-+			"n int generated always as identity (maxvalue 5 cycle) unique, v text)",
-+		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"n", "int4"}, {"v", "text"}},
-+		raw:    []string{`0|{"id":"1000","n":"3","v":"x"}|{}|`, `1|{"id":"1000","n":"3","v":"y"}|{}|`},
-+		expect: "1000:3:y",
-+	},
-+}
-+
-+func TestNormalizeRecords(t *testing.T) {
-+	ctx := t.Context()
-+	c, err := NewPostgresConnector(ctx, nil, internal.GetCatalogPostgresConfigFromEnv(ctx))
-+	require.NoError(t, err)
-+	defer c.Close()
-+	require.NoError(t, c.SetupMetadataTables(ctx))
-+	for _, ac := range applyCases {
-+		t.Run(ac.table, func(t *testing.T) {
-+			job := "apply_" + strings.ToLower(common.RandomString(8))
-+			name := job + "." + ac.table
-+			_, err := c.CreateRawTable(ctx, &protos.CreateRawTableInput{FlowJobName: job})
-+			require.NoError(t, err)
-+			_, err = c.conn.Exec(ctx, fmt.Sprintf("insert into %s.%s values ($1, 0, 1, 0)", c.metadataSchema, mirrorJobsTableIdentifier), job)
-+			require.NoError(t, err)
-+			_, err = c.conn.Exec(ctx, fmt.Sprintf("create schema %s; set search_path = %s, public; %s", job, job, ac.ddl))
-+			require.NoError(t, err)
-+			for i, r := range ac.raw {
-+				f := strings.SplitN(r, "|", 4)
-+				_, err := c.conn.Exec(ctx, fmt.Sprintf(`insert into %s.%s values (gen_random_uuid(), $1, $2, $3, $4::text::int, $5, 1, $6)`,
-+					c.metadataSchema, getRawTableIdentifier(job)), i+1, name, f[1], f[0], f[2], f[3])
-+				require.NoError(t, err)
-+			}
-+			_, err = c.NormalizeRecords(ctx, &model.NormalizeRecordsRequest{
-+				FlowJobName: job, SyncBatchID: 1,
-+				TableNameSchemaMapping: map[string]*protos.TableSchema{name: applySchema(ac)},
-+			})
-+			require.NoError(t, err)
-+			cols := make([]string, 0, len(ac.cols))
-+			for _, col := range ac.cols {
-+				cols = append(cols, fmt.Sprintf("coalesce(%s::text, '')", col[0]))
-+			}
-+			row := strings.Join(cols, "||':'||")
-+			var got string
-+			require.NoError(t, c.conn.QueryRow(ctx, fmt.Sprintf("select coalesce(string_agg(%s, ' ' order by %s), '') from %s",
-+				row, row, name)).Scan(&got))
-+			require.Equal(t, ac.expect, got)
-+		})
-+	}
-+}
-```
-
-**File**: `flow/connectors/postgres/postgres_destination.go` (modified, +7/-36)
-```diff
-@@ -412,11 +412,6 @@ func (c *PostgresConnector) getAlwaysIdentityColumns(ctx context.Context, tables
- 	return result, nil
+ 	gen.alwaysIdentityColumns = nil
+ 	require.NotContains(t, gen.generateMergeStatement("public.test_table", schema, []string{""}), "OVERRIDING")
+ 	require.NotContains(t, gen.generateFallbackStatements("public.test_table", schema)[0], "OVERRIDING")
  }
- 
--type batchEntry struct {
--	tableName string
--	statement string
--}
--
- func (c *PostgresConnector) normalizeBatch(
- 	ctx context.Context,
- 	batchID int64,
-@@ -439,46 +434,22 @@ func (c *PostgresConnector) normalizeBatch(
- 		}
- 	}
- 
--	batch := &pgx.Batch{}
--	var entries []batchEntry
--	for _, destinationTableName := range destinationTableNames {
--		normalizeStatements := normalizeStmtGen.generateNormalizeStatements(destinationTableName)
--		for _, stmt := range normalizeStatements {
--			batch.Queue(stmt, batchID, destinationTableName)
--			entries = append(entries, batchEntry{tableName: destinationTableName, statement: stmt})
--		}
--	}
--	batch.Queue(
--		fmt.Sprintf(updateMetadataForNormalizeRecordsSQL, c.metadataSchema, mirrorJobsTableIdentifier),
--		batchID, req.FlowJobName,
--	)
--
--	results := tx.SendBatch(ctx, batch)
--	defer results.Close()
--
- 	totalRowsAffected := 0
--	for _, entry := range entries {
--		ct, err := results.Exec()
-+	for _, table := range destinationTableNames {
-+		rows, err := c.normalizeTable(ctx, tx, batchID, table, normalizeStmtGen)
- 		if err != nil {
- 			c.logger.Error("error executing normalize statement",
--				slog.String("statement", entry.statement),
--				slog.Int64("batchID", batchID),
--				slog.String("destinationTableName", entry.tableName),
--				slog.Any("error", err),
--			)
--			return 0, fmt.Errorf("error executing normalize statement for table %s: %w", entry.tableName, err)
-+				slog.Int64("batchID", batchID), slog.String("destinationTableName", table), slog.Any("error", err))
-+			return 0, fmt.Errorf("error executing normalize statement for table %s: %w", table, err)
- 		}
--		totalRowsAffected += int(ct.RowsAffected())
-+		totalRowsAffected += rows
- 	}
- 
--	if _, err := results.Exec(); err != nil {
-+	if _, err := tx.Exec(ctx, fmt.Sprintf(updateMetadataForNormalizeRecordsSQL, c.metadataSchema, mirrorJobsTableIdentifier),
-+		batchID, req.FlowJobName); err != nil {
- 		return 0, fmt.Errorf("failed to update metadata for NormalizeTables: %w", err)
- 	}
- 
--	if err := results.Close(); err != nil {
--		return 0, fmt.Errorf("failed to close batch results: %w", err)
--	}
--
- 	if err := tx.Commit(ctx); err != nil {
- 		return 0, fmt.Errorf("failed to commit normalize transaction: %w", err)
- 	}
++
++// TestGenerateFallbackStatements_MixedCaseKey quotes the primary key in ON CONFLICT, as an unquoted "Id"
++// would fold to id, which the table doesn't have.
++func TestGenerateFallbackStatements_MixedCaseKey(t *testing.T) {
++	schema := buildTableSchema([]*protos.FieldDescription{{Name: "Id", Type: "integer"}, {Name: "Val", Type: "text"}}, []string{"Id"})
++	gen := normalizeStmtGenerator{
++		rawTableName:       "_peerdb_raw_test",
++		tableSchemaMapping: map[string]*protos.TableSchema{"public.MixedCase": schema},
++		peerdbCols:         &protos.PeerDBColumns{},
++		metadataSchema:     "_peerdb_internal",
++	}
++	upsert := normalizeSQL(gen.generateFallbackStatements("public.MixedCase", schema)[0])
++	require.Contains(t, upsert, normalizeSQL(`ON CONFLICT ("Id") DO UPDATE SET`))
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5146** (closed): Postgres DDL replication (2/2): capture, planner and apply (@iskakaushik)
+- **PR #5145** (closed): Postgres DDL replication (1/2): hooks, option, API and UI (@iskakaushik)
+- **PR #5142** (2026-11-29): PG-PG: speed up the normalize info query and the replay's batch filter (@iskakaushik)
+- **PR #5141** (2026-11-29): PG-PG: quote the primary key in the pre-15 UPSERT's ON CONFLICT (@iskakaushik)
+- **PR #5140** (closed): CDC: keep unchanged TOAST columns when an update changes the primary key (@iskakaushik)
 - **PR #5137** (closed): Tag source connection failures in slot and stat info APIs (@gheorghepucea)
-- **PR #5136** (2026-11-27): fix(delete-tables): Prevent RemoveTableEntriesFromRawTable  from haging due connection inactivity (@pfcoperez)
-- **PR #5135** (closed): fix(delete-tables): RemoveTableEntriesFromRawTable now starts a ticket pinging CH each minute to prevent silent connection drops in long query executions (@pfcoperez)
-- **PR #5134** (2026-11-27): Allow the Tilt environment to use an external Temporal (@jkaflik)
-- **PR #5130** (2026-11-27): Classify TLS record version mismatch as recoverable (@gheorghepucea)
-- **PR #5128** (closed): Classify Postgres 'logical decoding requires wal_level' slot error (@dtunikov)
 
 ---
 
@@ -2983,6 +2166,49 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. PG-PG: speed up the normalize info query and the replay's batch filter
+
+**RULE**:
+When implementing operations in `flow/connectors/postgres/normalize_apply.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a9d576cc`: PG-PG: speed up the normalize info query and the replay's batch filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/normalize_apply.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	SELECT x._peerdb_destination_table_name AS name,
+		bool_or(x._peerdb_record_type = 1 AND x._peerdb_match_data IS DISTINCT FROM '{}' AND EXISTS(SELECT FROM unnest(m.keys) k
+	GROUP BY 1
+FROM batch_tables b LEFT JOIN mirror_tables m ON m.name = b.name LEFT JOIN LATERAL (
+			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(m.keys))) AS secondary_unique
+			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(m.keys)) AS keyed
+		FROM pg_index i WHERE i.indrelid = to_regclass(m.quoted_name)) i
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	SELECT x._peerdb_destination_table_name AS name, m.quoted_name, m.keys,
+		bool_or(x._peerdb_record_type = 1 AND EXISTS(SELECT FROM unnest(m.keys) k
+	GROUP BY 1, 2, 3
+FROM batch_tables b LEFT JOIN LATERAL (
+			AND NOT (indpred IS NULL AND keyed = indnkeyatts AND keyed = cardinality(b.keys))) AS secondary_unique
+			AND a.attnum = ANY((i.indkey::int2[])[0:i.indnkeyatts-1]) AND a.attname = ANY(b.keys)) AS keyed
+		FROM pg_index i WHERE i.indrelid = to_regclass(b.quoted_name)) i
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a9d576cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

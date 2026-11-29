@@ -14430,3 +14430,7 @@
 | `CYCLE-20261129-5K2H` | `2026-11-29T22:08:53.465Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11286` | Yes (`59e70cd7...`) |
 | `CYCLE-20261129-HUY3` | `2026-11-29T22:18:27.435Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`814a52a6...`) |
 | `CYCLE-20261129-HVFE` | `2026-11-29T22:18:28.058Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`ac13dd70...`) |
+| `CYCLE-20261129-TC82` | `2026-11-29T22:27:23.042Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`03d46ef6...`) |
+| `CYCLE-20261129-THX6` | `2026-11-29T22:27:30.426Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11287` | Yes (`d97aec5a...`) |
+| `CYCLE-20261129-TJMN` | `2026-11-29T22:27:32.639Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11288` | Yes (`bdee739a...`) |
+| `CYCLE-20261129-TO5K` | `2026-11-29T22:27:38.504Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11289` | Yes (`605cd603...`) |

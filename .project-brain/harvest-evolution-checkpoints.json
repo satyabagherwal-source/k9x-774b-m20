@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T22:18:42.022Z",
+  "last_updated": "2026-11-29T22:27:44.535Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T22:18:40.855Z",
@@ -453,7 +453,7 @@
       "staged_for_review": 1
     },
     "crosspaste-crosspaste-desktop-learnings.md": {
-      "processed_at": "2026-11-27T10:52:03.143Z",
+      "processed_at": "2026-11-29T22:27:42.599Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -763,9 +763,9 @@
       "staged_for_review": 1
     },
     "peerdb-io-peerdb-learnings.md": {
-      "processed_at": "2026-11-29T00:01:32.988Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-11-29T22:27:43.552Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "apache-zookeeper-learnings.md": {
       "processed_at": "2026-11-25T08:44:16.464Z",
@@ -1733,7 +1733,7 @@
       "staged_for_review": 0
     },
     "hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md": {
-      "processed_at": "2026-11-26T09:52:55.326Z",
+      "processed_at": "2026-11-29T22:27:42.076Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4098,7 +4098,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5823,
+  "total_dossiers_evaluated": 5826,
   "total_canonical_promoted": 625,
-  "total_staged_for_review": 4403
+  "total_staged_for_review": 4405
 }

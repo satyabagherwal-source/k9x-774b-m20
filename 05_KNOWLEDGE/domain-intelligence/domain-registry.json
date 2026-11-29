@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T22:18:41.609Z",
-  "total_records": 2974,
+  "last_updated": "2026-11-29T22:27:44.123Z",
+  "total_records": 2976,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1075,
+      "total": 1077,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1155,7 +1155,9 @@
         "DOM-D-1D25D05E",
         "domain_intelligence-research-knowledge-intelligence-loyalai-underdog-woof-core-invariants",
         "DOM-D-54846C0D",
-        "DOM-D-7C937564"
+        "DOM-D-7C937564",
+        "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-learnings-core-inv"
       ]
     },
     "E": {
@@ -17127,8 +17129,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "4b6b3307d8ab4257d127569b8fffd0ad09ee7381db29840ca14d6e3502e90416",
-      "created_at": "2026-11-28T22:36:41.421Z"
+      "content_hash": "f5332c13a2f6314306f4ca0cc21dbb13a815cc72391f63516d8feaf1af5aef07",
+      "created_at": "2026-11-29T22:27:38.995Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -29750,8 +29752,8 @@
       "title": "Research & Knowledge Intelligence: cross-encoder/ms-marco-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cross-encoder-ms-marco-minilm-l6-v2-research-knowledge-intelligence-cross-enc.md",
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
-      "content_hash": "a397f393c447cf67c9b223d3d442b7ecf9b05f0ca89fe43d4e64e85aa8e1a1f8",
-      "created_at": "2026-11-26T09:52:50.641Z"
+      "content_hash": "f9e353ec84a9ce77df882376e8e7245bc8615b874a1360d5efabae2fef0b00ef",
+      "created_at": "2026-11-29T22:27:23.293Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
@@ -29759,8 +29761,8 @@
       "title": "Research & Knowledge Intelligence: hf-cross-encoder-ms-marco-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-research-knowledge-intelligence.md",
       "repository": "hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
-      "content_hash": "f971f9ade0f62da7a0da290578a63b4efe33274e529a44540a1483334c475087",
-      "created_at": "2026-11-26T09:52:55.661Z"
+      "content_hash": "812af90b81487e6ce558423c2f22ee580f62fd8dad2380f51b54a35a8f23b783",
+      "created_at": "2026-11-29T22:27:42.344Z"
     },
     "DOM-D-6018CADD": {
       "record_id": "DOM-D-6018CADD",
@@ -30512,8 +30514,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "1ce85137603a76b3f6cb92b39bef6265cf4c94274beef7d1ef047814e646279c",
-      "created_at": "2026-11-29T00:00:48.518Z"
+      "content_hash": "11537b9a2f8db56013735dd7e95cc647d8ea4e4c202283d827640bbbd57d9412",
+      "created_at": "2026-11-29T22:27:33.115Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -30521,8 +30523,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "9982fd0a94a2b467c89dd754e23ab3237bad16aae44cb4b8f0a1aa40384a4000",
-      "created_at": "2026-11-29T00:01:33.458Z"
+      "content_hash": "ff9cda47b2020cf8303a5b2fcb9d702d0fc78092d4a56a713388d1c5456a8e63",
+      "created_at": "2026-11-29T22:27:44.123Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -50768,6 +50770,24 @@
       "repository": "nativescript-nativescript-learnings",
       "content_hash": "11503a195b5858c8572474a76879af0da5503172a5e40cda6c0896cf7944f25a",
       "created_at": "2026-11-29T21:49:29.251Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-crosspaste-crosspaste-desktop-research-knowledge-intelligence-crosspaste-crosspa.md",
+      "repository": "CrossPaste/crosspaste-desktop",
+      "content_hash": "242d6a1cf99c592910ddaaf1fb17194fc35244554b8db781744ec43e90d1298a",
+      "created_at": "2026-11-29T22:27:30.921Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-learnings-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-learnings-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-crosspaste-crosspaste-desktop-learnings-research-knowledge-intelligence-crosspas.md",
+      "repository": "crosspaste-crosspaste-desktop-learnings",
+      "content_hash": "3e790d4b3b1a7373f2e4298cb2dba852489fa24a0023f154d3871cf265b18f2c",
+      "created_at": "2026-11-29T22:27:43.105Z"
     }
   }
 }

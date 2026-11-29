@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T22:18:28.072Z",
+  "last_updated": "2026-11-29T22:27:38.517Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -96,14 +96,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "0c177cc789d267f459fd34251752ed2d5334477bcd5a6e9d842d8ad2d6da5727",
-      "verified_at": "2026-11-26T09:52:50.319Z",
+      "content_hash": "03d46ef62861ee245ebe8956df70ef034396b2d4ffba47da68462b97a881407d",
+      "verified_at": "2026-11-29T22:27:23.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T09:52:50.319Z"
+      "last_updated": "2026-11-29T22:27:23.054Z"
     },
     "epicweb-dev/advanced-react-patterns": {
       "repository": "epicweb-dev/advanced-react-patterns",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "a012ac7f9304c7886647155edf652a33269e7d5e5a5292c5ba685b24c0fc2b3c",
-      "verified_at": "2026-11-29T00:00:48.207Z",
+      "content_hash": "bdee739ad5c5313c3c5c83c57394919829cb39f3132b52b62cf91fd48837c2a5",
+      "verified_at": "2026-11-29T22:27:32.652Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:00:48.207Z"
+      "last_updated": "2026-11-29T22:27:32.652Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "7de6a10ada522ca1a7adaedd6cfc81d80c0d56b58773721062f6997800acafe6",
-      "verified_at": "2026-11-28T22:36:41.080Z",
+      "content_hash": "605cd6031e42293fdcad9068489d9bfb83fd760f48c615e54b4c691d667bce94",
+      "verified_at": "2026-11-29T22:27:38.517Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:36:41.080Z"
+      "last_updated": "2026-11-29T22:27:38.517Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -11451,14 +11451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
-      "content_hash": "d58328dee28e6e8007160050bafc9cff47cee18885e03fe937925bddb0980afb",
-      "verified_at": "2026-11-27T10:51:56.646Z",
+      "content_hash": "d97aec5a3ba20a0ce5d798c296a2daec6f8c607befbd07fcf308dea2e4487e87",
+      "verified_at": "2026-11-29T22:27:30.439Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T10:51:56.646Z"
+      "last_updated": "2026-11-29T22:27:30.439Z"
     },
     "infiniflow/infinity": {
       "repository": "infiniflow/infinity",
