@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "e7b98db1",
+    "sourceVersion": "2fd4ba5d",
     "license": "Apache-2.0",
-    "contentHash": "8e626c54e1969094de1cc8641ef4656f1a5a4b23a9366397906112c1fc841bab",
-    "lastHarvestedAt": "2026-11-28T17:34:10.032Z",
+    "contentHash": "cd1be538c3308b11c3e0acba43fce43fcbcc9446756819d40a7fef87f841ae43",
+    "lastHarvestedAt": "2026-11-29T21:48:48.164Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "5371c772",
+    "sourceVersion": "5911fbe4",
     "license": "MIT",
-    "contentHash": "2b731e981673a018139d3b83ae11c601e5cabcc006378801fb364568f560dfaf",
-    "lastHarvestedAt": "2026-11-27T10:16:50.575Z",
+    "contentHash": "c19821ee359225aaac988556a1374a80f4cb17f7bce3f3a8d2624268bf6ece78",
+    "lastHarvestedAt": "2026-11-29T21:48:55.461Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {
@@ -13515,8 +13515,8 @@
     "sourceUrl": "https://huggingface.co/sand-ai/MAGI-2-preview",
     "sourceVersion": "hf-sand-ai-magi-2-preview",
     "license": "Open-Source",
-    "contentHash": "f9a901171a071639dd086322732769283383812c6478099d27e6411be8b70b4c",
-    "lastHarvestedAt": "2026-11-26T09:12:19.785Z",
+    "contentHash": "55252d75fe1af76b35070d57077d296a14bd5fc8b6d8464653101325a28ca6a8",
+    "lastHarvestedAt": "2026-11-29T21:48:46.216Z",
     "learningId": "learn-huggingface-sand-ai-magi-2-preview"
   },
   "kividbio-kividb": {

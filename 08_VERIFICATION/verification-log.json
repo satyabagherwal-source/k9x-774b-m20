@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-7LXH",
-    "timestamp": "2026-11-27T21:39:09.125Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "fd5c67d74181ffa86fecd8ab1f1d016c713126446d3dc30f65ec032a92079550",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-ITCE",
-    "timestamp": "2026-11-27T21:47:51.950Z",
-    "repository": "loft-sh/vcluster",
-    "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "7ea87ea70ed02ee8d8db0000a01d070694ca124867769e331e7ac07f23a757d3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-IWPC",
-    "timestamp": "2026-11-27T21:47:56.304Z",
-    "repository": "gluesql/gluesql",
-    "learningId": "learn-github-gluesql-gluesql",
-    "contentHash": "7de45d4c17f5cc6179fc2cdef9d86b99fe1c53b5948f66ef136119c40a72100f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-TZRS",
     "timestamp": "2026-11-27T21:56:33.496Z",
     "repository": "pimalaya/himalaya",
@@ -7490,6 +7445,51 @@
     "repository": "etcd-io/etcd",
     "learningId": "learn-github-etcd-io-etcd",
     "contentHash": "40023d78c56eac8261c69480a8ee399673ffe3a80a4e4dd5fbaaf79c11d82197",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-FOJO",
+    "timestamp": "2026-11-29T21:48:46.212Z",
+    "repository": "sand-ai/MAGI-2-preview",
+    "learningId": "learn-huggingface-sand-ai-magi-2-preview",
+    "contentHash": "55252d75fe1af76b35070d57077d296a14bd5fc8b6d8464653101325a28ca6a8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-FQ1R",
+    "timestamp": "2026-11-29T21:48:48.159Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "cd1be538c3308b11c3e0acba43fce43fcbcc9446756819d40a7fef87f841ae43",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-FVOG",
+    "timestamp": "2026-11-29T21:48:55.456Z",
+    "repository": "NativeScript/NativeScript",
+    "learningId": "learn-github-nativescript-nativescript",
+    "contentHash": "c19821ee359225aaac988556a1374a80f4cb17f7bce3f3a8d2624268bf6ece78",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

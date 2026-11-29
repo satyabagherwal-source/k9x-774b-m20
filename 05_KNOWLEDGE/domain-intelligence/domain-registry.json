@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T21:40:04.824Z",
-  "total_records": 2971,
+  "last_updated": "2026-11-29T21:49:29.251Z",
+  "total_records": 2974,
   "domains": {
     "A": {
       "total": 29,
@@ -1167,7 +1167,7 @@
       ]
     },
     "F": {
-      "total": 129,
+      "total": 131,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1297,7 +1297,9 @@
         "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants",
         "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants",
         "domain_intelligence-design-intelligence-kucherenko-jscpd-learnings-core-invariants",
-        "DOM-F-FB431A41"
+        "DOM-F-FB431A41",
+        "domain_intelligence-design-intelligence-nativescript-nativescript-core-invariants",
+        "domain_intelligence-design-intelligence-nativescript-nativescript-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2793,7 +2795,7 @@
       ]
     },
     "K": {
-      "total": 200,
+      "total": 201,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -2994,7 +2996,8 @@
         "DOM-K-7F6CA261",
         "DOM-K-E8AAC15D",
         "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-tw93-mole-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-tw93-mole-learnings-core-invariants",
+        "DOM-K-22F4E7F8"
       ]
     },
     "L": {
@@ -18928,8 +18931,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "3584ae0316e6aed0d6fa55d6844c6885cf85eac7e90537bb068331b5e3615981",
-      "created_at": "2026-11-28T17:34:10.502Z"
+      "content_hash": "a3c28112109b4e6fff7e7a6483773d0feeeb21df201571f22b08086004f0cf0e",
+      "created_at": "2026-11-29T21:48:48.614Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -18937,8 +18940,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "0e6ad9d2b5da8af6c7745bf721799782e5a3b3e89366545f93a61eeb65c7c2fd",
-      "created_at": "2026-11-28T17:34:19.980Z"
+      "content_hash": "a0ff147d235a5539d8f5fd00a012177ca91324a283a1dee631713f209ba1752f",
+      "created_at": "2026-11-29T21:49:26.886Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -46267,8 +46270,8 @@
       "title": "Research & Knowledge Intelligence: sand-ai/MAGI-2-preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-research-knowledge-intelligence-sand-ai-magi-2-preview.md",
       "repository": "sand-ai/MAGI-2-preview",
-      "content_hash": "632ef36a3adf8fbbb6143d6cdcea297abd46b79bf0b8e915bb598260f514a1d2",
-      "created_at": "2026-11-26T09:12:20.088Z"
+      "content_hash": "97502bacc8d3e7ffcca3f3d0a3e64a9ec58d19931782c28cfd81e231adf8940a",
+      "created_at": "2026-11-29T21:48:46.453Z"
     },
     "DOM-D-B8D29B23": {
       "record_id": "DOM-D-B8D29B23",
@@ -46318,8 +46321,8 @@
       "title": "Research & Knowledge Intelligence: hf-sand-ai-magi-2-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-learnings-research-knowledge-intelligence-hf-sand-ai-m.md",
       "repository": "hf-sand-ai-magi-2-preview-learnings",
-      "content_hash": "24134c8e4f2a43f32fa67f32e2ac2391b24860010fc8e665802ff99a3a784a23",
-      "created_at": "2026-11-26T09:13:05.800Z"
+      "content_hash": "6e0b2081816ced0f53ae8e7a7cc15e5493343fe6211ddd542165b045a94bbb24",
+      "created_at": "2026-11-29T21:49:27.682Z"
     },
     "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-",
@@ -50705,6 +50708,66 @@
       "repository": "tw93-mole-learnings",
       "content_hash": "163f9679e9b0aaef150cf52fe4ad696b12cbdfa7e8ec838b2700702c1d806e1e",
       "created_at": "2026-11-29T21:31:44.629Z"
+    },
+    "domain_intelligence-design-intelligence-nativescript-nativescript-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-nativescript-nativescript-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: NativeScript/NativeScript Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nativescript-nativescript-design-intelligence-nativescript-nativescript-core-inv.md",
+      "repository": "NativeScript/NativeScript",
+      "content_hash": "498e742488ed8da39841bc38282379017de32c9b650f4cdae7a655cda964b67e",
+      "created_at": "2026-11-29T21:48:55.952Z"
+    },
+    "DOM-K-22F4E7F8": {
+      "record_id": "DOM-K-22F4E7F8",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test(custom): make the global -C cwd test fail when the child ignores -C",
+      "content": "When implementing operations in `tests/integration_tests/custom.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "09046aaadbcee060bfb25da7b41de7ae794d38c19ce81d77c278888d3b9fb129",
+      "summary": "Prevents defects observed in production commit `2fd4ba5d`: test(custom): make the global -C cwd test fail when the child ignores -C. Unvalid -> When implementing operations in `tests/integration_tests/custom.rs`, engineers MUST enforce rigorous boundary validation, safe state transit",
+      "provenance": {
+        "source_uri": "project://max-sixty-worktrunk/max-sixty-worktrunk-learnings.md",
+        "source_version": "2fd4ba5d",
+        "observed_at": "2026-11-29T21:48:46.941Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (max-sixty-worktrunk)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of max-sixty-worktrunk"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T21:49:25.903Z"
+    },
+    "domain_intelligence-design-intelligence-nativescript-nativescript-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-nativescript-nativescript-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: nativescript-nativescript-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nativescript-nativescript-learnings-design-intelligence-nativescript-nativescrip.md",
+      "repository": "nativescript-nativescript-learnings",
+      "content_hash": "11503a195b5858c8572474a76879af0da5503172a5e40cda6c0896cf7944f25a",
+      "created_at": "2026-11-29T21:49:29.251Z"
     }
   }
 }

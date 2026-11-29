@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T21:40:05.028Z",
+  "last_updated": "2026-11-29T21:49:29.465Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27642,
+  "total_items": 27649,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -242185,8 +242185,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "e7b98db1",
-      "content_hash": "8e626c54e1969094de1cc8641ef4656f1a5a4b23a9366397906112c1fc841bab",
+      "source_version": "2fd4ba5d",
+      "content_hash": "cd1be538c3308b11c3e0acba43fce43fcbcc9446756819d40a7fef87f841ae43",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -242249,6 +242249,11 @@
           "number": 11128,
           "title": "store switch history outside the shared git config",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11282,
+          "title": "test(custom): make the global -C cwd test fail when the child ignores -C",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242256,7 +242261,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T17:34:09.778Z",
+      "verified_at": "2026-11-29T21:48:47.907Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242298,10 +242303,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "e7b98db1",
-      "content_hash": "3584ae0316e6aed0d6fa55d6844c6885cf85eac7e90537bb068331b5e3615981",
+      "source_version": "2fd4ba5d",
+      "content_hash": "a3c28112109b4e6fff7e7a6483773d0feeeb21df201571f22b08086004f0cf0e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T17:34:10.502Z"
+      "persisted_at": "2026-11-29T21:48:48.614Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -242310,10 +242315,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "e7b98db1",
-      "content_hash": "d403b256f067205b34d4ae24bc14ec9798c2b6ecdf74e673bd1b2b1ff3ac3949",
+      "source_version": "2fd4ba5d",
+      "content_hash": "339188fb71e79c356a85a88cf443686df22329c5e404c8905c8a8a372e235591",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:34:10.699Z"
+      "persisted_at": "2026-11-29T21:48:48.807Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -242335,9 +242340,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e6ad9d2b5da8af6c7745bf721799782e5a3b3e89366545f93a61eeb65c7c2fd",
+      "content_hash": "a0ff147d235a5539d8f5fd00a012177ca91324a283a1dee631713f209ba1752f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T17:34:19.980Z"
+      "persisted_at": "2026-11-29T21:49:26.886Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -242347,9 +242352,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e37775208574f9fd378723c3db7772aea5c6117ed0059ca37a03ebdf1effa3d",
+      "content_hash": "e2793506f0aee8989bcff2df25637a5347149b2c9223889c6f1b1d7ba0559a89",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:34:20.181Z"
+      "persisted_at": "2026-11-29T21:49:27.133Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -247144,8 +247149,8 @@
       "slug": "nativescript-nativescript",
       "platform": "github",
       "source_url": "https://github.com/NativeScript/NativeScript",
-      "source_version": "5371c772",
-      "content_hash": "2b731e981673a018139d3b83ae11c601e5cabcc006378801fb364568f560dfaf",
+      "source_version": "5911fbe4",
+      "content_hash": "c19821ee359225aaac988556a1374a80f4cb17f7bce3f3a8d2624268bf6ece78",
       "dossier_path": "07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
       "promoted_rules": [
@@ -247168,6 +247173,11 @@
           "number": 10876,
           "title": "keep a newline before downleveled native classes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11283,
+          "title": "stronger types, iOS fixes, and opt-in hooks for cli extensions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247175,7 +247185,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T10:16:50.318Z",
+      "verified_at": "2026-11-29T21:48:55.203Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247229,10 +247239,10 @@
       "relative_path": "08_VERIFICATION/nativescript-nativescript-verification-protocol-empirical-defect-shield-for-nati.md",
       "title": "Verification Protocol: Empirical Defect Shield for NativeScript/NativeScript",
       "repository": "NativeScript/NativeScript",
-      "source_version": "5371c772",
-      "content_hash": "2e3a93bbeb4608bf716baf426924fe4d5a3b9fe3249b35e35d46e2c5cae526be",
+      "source_version": "5911fbe4",
+      "content_hash": "5203d4d9c4aadc8eae1970368a8db5184c625e46594799723116d77effe397a9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T10:16:51.194Z"
+      "persisted_at": "2026-11-29T21:48:56.160Z"
     },
     "rule-8574": {
       "learning_id": "rule-8574",
@@ -247304,9 +247314,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nativescript-nativescript-learnings",
       "repository": "nativescript-nativescript-learnings",
       "source_version": "HEAD",
-      "content_hash": "b091a1b1ef686738608848fd827641ebc9a116f45ef5a0c80d54f6e95f7bf31c",
+      "content_hash": "ce47fd234ca774f095bc03c637987c8e31a6e042af2a549d8d42b12296ba4e6f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T10:16:56.347Z"
+      "persisted_at": "2026-11-29T21:49:29.465Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants",
@@ -356175,7 +356185,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sand-ai/MAGI-2-preview",
       "source_version": "hf-sand-ai-magi-2-preview",
-      "content_hash": "f9a901171a071639dd086322732769283383812c6478099d27e6411be8b70b4c",
+      "content_hash": "55252d75fe1af76b35070d57077d296a14bd5fc8b6d8464653101325a28ca6a8",
       "dossier_path": "07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md",
       "promoted_rules": [],
@@ -356184,7 +356194,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T09:12:19.422Z",
+      "verified_at": "2026-11-29T21:48:45.955Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -356201,9 +356211,9 @@
       "title": "Research & Knowledge Intelligence: sand-ai/MAGI-2-preview Core Invariants",
       "repository": "sand-ai/MAGI-2-preview",
       "source_version": "hf-sand-ai-magi-2-preview",
-      "content_hash": "632ef36a3adf8fbbb6143d6cdcea297abd46b79bf0b8e915bb598260f514a1d2",
+      "content_hash": "97502bacc8d3e7ffcca3f3d0a3e64a9ec58d19931782c28cfd81e231adf8940a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T09:12:20.088Z"
+      "persisted_at": "2026-11-29T21:48:46.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-preview-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-preview-learnings-core-invaria",
@@ -356213,9 +356223,9 @@
       "title": "Research & Knowledge Intelligence: hf-sand-ai-magi-2-preview-learnings Core Invariants",
       "repository": "hf-sand-ai-magi-2-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "24134c8e4f2a43f32fa67f32e2ac2391b24860010fc8e665802ff99a3a784a23",
+      "content_hash": "6e0b2081816ced0f53ae8e7a7cc15e5493343fe6211ddd542165b045a94bbb24",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T09:13:05.800Z"
+      "persisted_at": "2026-11-29T21:49:27.682Z"
     },
     "rule-10637": {
       "learning_id": "rule-10637",
@@ -380506,6 +380516,94 @@
       "content_hash": "5ad0b4803758c5d4ec055b6982fcd3e77026175f6c80e8c9e4e9a6f605cc6d84",
       "domain_letter": "D",
       "persisted_at": "2026-11-29T21:40:03.752Z"
+    },
+    "rule-11282": {
+      "learning_id": "rule-11282",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11282,
+      "title": "test(custom): make the global -C cwd test fail when the child ignores -C",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "2fd4ba5d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T21:48:47.907Z"
+    },
+    "candidate_directive-test-custom-make-the-global-c-cwd-test-fail-when-the-child-ignores-c": {
+      "item_id": "candidate_directive-test-custom-make-the-global-c-cwd-test-fail-when-the-child-ignores-c",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GJQJ-test-custom-make-the-global-c-cwd-test-fail-when-the-child-ignores-c.md",
+      "title": "test(custom): make the global -C cwd test fail when the child ignores -C",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8688d70583c616a55e752f9af6f14d73d6ff5a9aadff34e561cce40e00e5d90c",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T21:49:26.648Z"
+    },
+    "rule-11283": {
+      "learning_id": "rule-11283",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11283,
+      "title": "stronger types, iOS fixes, and opt-in hooks for cli extensions",
+      "source_url": "https://github.com/NativeScript/NativeScript",
+      "source_version": "5911fbe4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T21:48:55.203Z"
+    },
+    "candidate_directive-stronger-types-ios-fixes-and-opt-in-hooks-for-cli-extensions": {
+      "item_id": "candidate_directive-stronger-types-ios-fixes-and-opt-in-hooks-for-cli-extensions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FVVJ-stronger-types-ios-fixes-and-opt-in-hooks-for-cli-extensions.md",
+      "title": "stronger types, iOS fixes, and opt-in hooks for cli extensions",
+      "repository": "NativeScript/NativeScript",
+      "source_version": "5911fbe4",
+      "content_hash": "b119ba17161068cb9ec8f846b0d34a9ad28ca297c33f8533df573263ffe54f8d",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T21:48:55.715Z"
+    },
+    "domain_intelligence-design-intelligence-nativescript-nativescript-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-nativescript-nativescript-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nativescript-nativescript-design-intelligence-nativescript-nativescript-core-inv.md",
+      "title": "Design Intelligence: NativeScript/NativeScript Core Invariants",
+      "repository": "NativeScript/NativeScript",
+      "source_version": "5911fbe4",
+      "content_hash": "498e742488ed8da39841bc38282379017de32c9b650f4cdae7a655cda964b67e",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T21:48:55.952Z"
+    },
+    "candidate_directive-core-stronger-types-ios-fixes-and-opt-in-hooks-for-cli-extensions": {
+      "item_id": "candidate_directive-core-stronger-types-ios-fixes-and-opt-in-hooks-for-cli-extensions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GLL7-core-stronger-types-ios-fixes-and-opt-in-hooks-for-cli-extensions.md",
+      "title": "core): stronger types, iOS fixes, and opt-in hooks for cli extensions",
+      "repository": "nativescript-nativescript-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b77e1dcb282a88118f6a0593b2b0c7ad719fb779611f0c4cad78a600bb7ee7e",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T21:49:29.042Z"
+    },
+    "domain_intelligence-design-intelligence-nativescript-nativescript-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-nativescript-nativescript-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nativescript-nativescript-learnings-design-intelligence-nativescript-nativescrip.md",
+      "title": "Design Intelligence: nativescript-nativescript-learnings Core Invariants",
+      "repository": "nativescript-nativescript-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11503a195b5858c8572474a76879af0da5503172a5e40cda6c0896cf7944f25a",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T21:49:29.251Z"
     }
   },
   "ai-builder-brain": {

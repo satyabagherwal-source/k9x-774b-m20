@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T21:31:46.800Z",
+  "updated_at": "2026-11-29T21:49:28.736Z",
   "stats": {
-    "total_discovered": 11420,
-    "approved_pending_harvest": 10829,
+    "total_discovered": 11429,
+    "approved_pending_harvest": 10838,
     "harvested_count": 0,
     "rejected_count": 591,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10869,
+      "COMMUNITY_AND_EXPERT": 10878,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -247132,6 +247132,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
         "fileName": "sqlpage-sqlpage-learnings.md"
+      }
+    },
+    "SRC-2E38D110B255": {
+      "id": "SRC-2E38D110B255",
+      "url": "https://github.com/max-sixty/worktrunk/blob/e7b98db1dce2e8dc32bc927e7da518a615fbc790/src/commands/custom.rs",
+      "title": "https://github.com/max-sixty/worktrunk/blob/e7b98db1dce2e8dc32bc927e7da518a615fbc790/src/commands/custom.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T21:49:26.201Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-176568C48E48": {
+      "id": "SRC-176568C48E48",
+      "url": "https://github.com/actions/runner-images",
+      "title": "https://github.com/actions/runner-images",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T21:49:26.296Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-F54F521D8B24": {
+      "id": "SRC-F54F521D8B24",
+      "url": "https://github.com/user-attachments/files/35291914/app.tsx",
+      "title": "https://github.com/user-attachments/files/35291914/app.tsx",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T21:49:28.198Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-E1252B20075C": {
+      "id": "SRC-E1252B20075C",
+      "url": "https://github.com/NativeScript/NativeScript/issues",
+      "title": "https://github.com/NativeScript/NativeScript/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T21:49:28.288Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-B6ACC2EE1408": {
+      "id": "SRC-B6ACC2EE1408",
+      "url": "https://stackoverflow.com/questions/tagged/nativescript",
+      "title": "https://stackoverflow.com/questions/tagged/nativescript",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T21:49:28.375Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-C8A2D650661B": {
+      "id": "SRC-C8A2D650661B",
+      "url": "https://github.com/NativeScript/NativeScript/blob/master/tools/notes/CONTRIBUTING.md",
+      "title": "https://github.com/NativeScript/NativeScript/blob/master/tools/notes/CONTRIBUTING.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T21:49:28.464Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-E44325788B2F": {
+      "id": "SRC-E44325788B2F",
+      "url": "https://github.com/SudoMaker/nativescript-dom-ng/pull/13",
+      "title": "https://github.com/SudoMaker/nativescript-dom-ng/pull/13",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T21:49:28.556Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-33BAE13FFBBF": {
+      "id": "SRC-33BAE13FFBBF",
+      "url": "https://github.com/github/fetch",
+      "title": "https://github.com/github/fetch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T21:49:28.647Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-7C60B1FE7252": {
+      "id": "SRC-7C60B1FE7252",
+      "url": "https://developer.apple.com/forums/thread/777999",
+      "title": "https://developer.apple.com/forums/thread/777999",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T21:49:28.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
       }
     }
   }

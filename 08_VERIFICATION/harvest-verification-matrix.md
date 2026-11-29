@@ -14419,3 +14419,7 @@
 | `CYCLE-20261129-TO05` | `2026-11-29T21:31:39.077Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11280` | Yes (`92214b32...`) |
 | `CYCLE-20261129-41LL` | `2026-11-29T21:39:43.257Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`a265dc31...`) |
 | `CYCLE-20261129-4DSS` | `2026-11-29T21:39:59.068Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11281` | Yes (`40023d78...`) |
+| `CYCLE-20261129-FOJO` | `2026-11-29T21:48:46.212Z` | `sand-ai/MAGI-2-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md` | Yes (`55252d75...`) |
+| `CYCLE-20261129-FQ1R` | `2026-11-29T21:48:48.159Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11282` | Yes (`cd1be538...`) |
+| `CYCLE-20261129-FVOG` | `2026-11-29T21:48:55.456Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11283` | Yes (`c19821ee...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T21:49:25.943Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-22F4E7F8` [Domain K] | Yes (`09046aaa...`) |

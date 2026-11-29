@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T21:40:05.193Z",
+  "last_updated": "2026-11-29T21:49:29.661Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T21:07:46.859Z",
@@ -293,9 +293,9 @@
       "staged_for_review": 1
     },
     "max-sixty-worktrunk-learnings.md": {
-      "processed_at": "2026-11-28T17:34:18.694Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-11-29T21:49:25.943Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-baidu-ernie-5.5-flash-base-learnings.md": {
       "processed_at": "2026-11-26T01:08:16.349Z",
@@ -408,7 +408,7 @@
       "staged_for_review": 1
     },
     "nativescript-nativescript-learnings.md": {
-      "processed_at": "2026-11-27T10:16:55.632Z",
+      "processed_at": "2026-11-29T21:49:27.954Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3958,8 +3958,8 @@
       "staged_for_review": 1
     },
     "hf-sand-ai-magi-2-preview-learnings.md": {
-      "processed_at": "2026-11-26T09:13:05.394Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-11-29T21:49:27.371Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "kividbio-kividb-learnings.md": {
@@ -4098,7 +4098,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5811,
-  "total_canonical_promoted": 624,
-  "total_staged_for_review": 4396
+  "total_dossiers_evaluated": 5814,
+  "total_canonical_promoted": 625,
+  "total_staged_for_review": 4397
 }

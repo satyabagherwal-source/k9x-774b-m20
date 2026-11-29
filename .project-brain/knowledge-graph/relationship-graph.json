@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-29T19:56:35.234Z",
+  "updated_at": "2026-11-29T21:49:25.934Z",
   "statistics": {
-    "total_nodes": 628,
+    "total_nodes": 629,
     "total_edges": 243,
     "domain_distribution": {
       "D": 366,
       "M": 1,
       "H": 130,
       "J": 23,
-      "K": 41,
+      "K": 42,
       "L": 9,
       "G": 1,
       "F": 34,
@@ -14005,6 +14005,28 @@
       ],
       "created_at": "2026-11-29T19:56:35.234Z",
       "updated_at": "2026-11-29T19:56:35.234Z"
+    },
+    "DOM-K-22F4E7F8": {
+      "id": "DOM-K-22F4E7F8",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(custom): make the global -C cwd test fail when the child ignores -C",
+      "summary": "Prevents defects observed in production commit `2fd4ba5d`: test(custom): make the global -C cwd test fail when the child ignores -C. Unvalid -> When implementing operations in `tests/integration_tests/custom.rs`, engineers MUST enforce rigorous boundary validation, safe state transit",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://max-sixty-worktrunk/max-sixty-worktrunk-learnings.md",
+        "source_version": "2fd4ba5d",
+        "observed_at": "2026-11-29T21:48:46.941Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (max-sixty-worktrunk)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-11-29T21:49:25.934Z",
+      "updated_at": "2026-11-29T21:49:25.934Z"
     }
   },
   "edges": [

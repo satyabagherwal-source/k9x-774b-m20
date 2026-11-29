@@ -4,24 +4,24 @@
 {
   "source_repository": "max-sixty/worktrunk",
   "source_url": "https://github.com/max-sixty/worktrunk",
-  "source_version": "e7b98db1",
+  "source_version": "2fd4ba5d",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T17:34:10.266Z",
+  "timestamp": "2026-11-29T21:48:48.410Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-max-sixty-worktrunk",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `e7b98db1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T17:34:10.266Z`  
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `2fd4ba5d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T21:48:48.410Z`  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from max-sixty/worktrunk:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:34:08.731Z  
+> **Harvest Timestamp**: 2026-11-29T21:48:46.936Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12814 stars
+- **Stars / Engagement**: 12828 stars
 
 ---
 
@@ -2030,657 +2030,479 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e97b6cd1` (2026-11-28)
-**Commit Message**: fix: store switch history outside the shared git config (#4928)
+### Incident Patch 1: `2fd4ba5d` (2026-11-29)
+**Commit Message**: test(custom): make the global -C cwd test fail when the child ignores -C (#4938)
 
-`wt switch` recorded the worktree it left in `worktrunk.history` and
-`worktrunk.history-path` in the repository's shared `.git/config`. #4866
-skipped unchanged writes, but every changed value still took
-`config.lock`, so switches in parallel worktrees could fail concurrent
-config writers elsewhere.
+`custom_subcommand_respects_global_dash_c_flag` could not fail. Its mock
+child printed a fixed `ok`, so the test passed even if `wt -C <dir>
+<custom>` ran the child in the parent's directory. The only thing
+carrying `-C` to a custom subcommand is `cmd.current_dir(dir)` in
+[`run_custom`](https://github.com/max-sixty/worktrunk/blob/e7b98db1dce2e8dc32bc927e7da518a615fbc790/src/commands/custom.rs#L139),
+and no other test checks the child's cwd. The directives test passes
+`-C` too, but only asserts `WORKTRUNK_SHELL_CWD`.
 
-Switch history now lives in `.git/wt/switch-history.json`, replaced
-atomically through `utils::write_atomically` without any lock. Branch
-and path are written together, so they can no longer disagree. The
-`Repository` API (`record_switch_source`, `set_switch_previous`,
-`clear_switch_previous`, `switch_previous`, `switch_previous_worktree`)
-keeps its signatures, so callers are unchanged.
+The test still uses the cross-platform mock, so it runs on Unix and
+Windows. The mock now gets `WORKTRUNK_TEST_MOCK_CONFIG_DIR=.`, so it
+reads its config from its own cwd. Only the `-C` target directory holds
+that config and a `sentinel.txt` the mock prints. `wt` starts from a
+different tempdir, and the test asserts stdout is exactly the sentinel.
+I checked it both ways: it passes as written, and with the `current_dir`
+line removed it fails. In that case the child finds no config in the
+parent's cwd and runs as plain `wt`, which prints its usage instead of
+the sentinel.
 
-Values recorded in git config by older versions are no longer read: the
-first `wt switch -` after upgrading finds no history, and the next
-switch records it again.
+---------
 
-Tests: the three `config.lock` unit tests from #4866 are replaced by one
-that holds `config.lock` while recording, reading and clearing history,
-and asserts `.git/config` is byte-identical afterwards. Integration
-tests that seeded history with `git config worktrunk.history` now
+Co-aut
 
-**File**: `docs/src/content/docs/faq.md` (modified, +2/-1)
+**File**: `tests/integration_tests/custom.rs` (modified, +19/-20)
 ```diff
-@@ -136,7 +136,8 @@ Worktrunk stores repository state, caches, and logs under `.git/`:
+@@ -438,36 +438,35 @@ fn custom_subcommand_propagates_exit_code() {
  
- | Location | Purpose | Created by |
- |----------|---------|------------|
--| `git config worktrunk.*` | Cached default branch, switch history, branch markers, custom variables | Various commands |
-+| `git config worktrunk.*` | Cached default branch, branch markers, custom variables | Various commands |
-+| `.git/wt/switch-history.json` | The worktree `wt switch -` returns to | `wt switch` |
- | `refs/wt-backup/<branch>` | [Squash backups](/step/#wt-step-squash--recovering-staged-changes) and backups of changes discarded by `wt remove --force`; preserved by state clearing | `wt step squash`, `wt merge`, `wt remove --force` |
- | `.git/wt/cache/{kind}/*.json` | Cached CI status, the largest PR/MR number seen (sizes the `wt list` CI column), and git command results (merge-tree, integration probes, diff stats, ancestry checks, ahead/behind counts, merge bases) | `wt list`, `wt merge`, `wt remove` |
- | `.git/wt/cache/summary/{branch}/{hash}.json` | Cached LLM branch summaries, content-addressed by diff hash | `wt list --full`, `wt switch` (when `[list] summary = true`) |
-```
-
-**File**: `plugins/worktrunk/skills/worktrunk/reference/faq.md` (modified, +2/-1)
-```diff
-@@ -132,7 +132,8 @@ Worktrunk stores repository state, caches, and logs under `.git/`:
+ #[test]
+ fn custom_subcommand_respects_global_dash_c_flag() {
+-    // `wt -C <dir> foo` should run `wt-foo` with `<dir>` as its cwd. We verify
+-    // by reading argv, not cwd, because MockResponse doesn't reflect cwd —
+-    // instead we run `pwd` via a shell wrapper using the `file` response. Too
+-    // fiddly; simpler: use a unique temp dir as cwd and have the mock emit
+-    // `$PWD` via its stderr field. Alas, MockResponse just emits literals.
+-    //
+-    // Instead: point `-C` at a sentinel dir, and have the mock exit 0. The
+-    // assertion is indirect — if wt fails to chdir to the dir (because it
+-    // doesn't exist from the parent's cwd), the child will still run because
+-    // we pass an absolute path. So we verify by confirming the child ran and
+-    // exited cleanly even though the parent's cwd is unrelated.
++    // `wt -C <dir> foo` runs `wt-foo` with `<dir>` as its cwd. The mock reads
++    // its config from `.`, and only the `-C` directory holds that config and
++    // the sentinel it prints, so a child started anywhere else can't print it.
++    let name = "wt-wt-test-extcmd-cwd";
++    let bin_dir = mock_bin_dir(name, MockResponse::file("sentinel.txt"));
+     let target_dir = worktrunk::testing::tempdir().unwrap();
+-    let dir = mock_bin_dir("wt-wt-test-extcmd-cwd", MockResponse::output("ok\n"));
++    std::fs::copy(
++        bin_dir.path().join(format!("{name}.json")),
++        target_dir.path().join(format!("{name}.json")),
++    )
++    .unwrap();
++    std::fs::write(target_dir.path().join("sentinel.txt"), "target-sentinel\n").unwrap();
++    let parent_dir = worktrunk::testing::tempdir().unwrap();
  
- | Location | Purpose | Created by |
- |----------|---------|------------|
--| `git config worktrunk.*` | Cached default branch, switch history, branch markers, custom variables | Various commands |
-+| `git config worktrunk.*` | Cached default branch, branch markers, custom variables | Various commands |
-+| `.git/wt/switch-history.json` | The worktree `wt switch -` returns to | `wt switch` |
- | `refs/wt-backup/<branch>` | [Squash backups](https://worktrunk.dev/step/#wt-step-squash--recovering-staged-changes) and backups of changes discarded by `wt remove --force`; preserved by state clearing | `wt step squash`, `wt merge`, `wt remove --force` |
- | `.git/wt/cache/{kind}/*.json` | Cached CI status, the largest PR/MR number seen (sizes the `wt list` CI column), and git command results (merge-tree, integration probes, diff stats, ancestry checks, ahead/behind counts, merge bases) | `wt list`, `wt merge`, `wt remove` |
- | `.git/wt/cache/summary/{branch}/{hash}.json` | Cached LLM branch summaries, content-addressed by diff hash | `wt list --full`, `wt switch` (when `[list] summary = true`) |
-```
-
-**File**: `skills/worktrunk/reference/faq.md` (modified, +2/-1)
-```diff
-@@ -132,7 +132,8 @@ Worktrunk stores repository state, caches, and logs under `.git/`:
+     let mut cmd = wt_command();
+-    prepend_path(&mut cmd, dir.path());
+-    cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", dir.path());
+-    cmd.current_dir(std::env::temp_dir());
+-    cmd.args([
+-        "-C",
+-        target_dir.path().to_str().unwrap(),
+-        "wt-test-extcmd-cwd",
+-    ]);
++    prepend_path(&mut cmd, bin_dir.path());
++    cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", ".")
++        .current_dir(parent_dir.path())
++        .arg("-C")
++        .arg(target_dir.path())
++        .arg("wt-test-extcmd-cwd");
  
- | Location | Purpose | Created by |
- |----------|---------|------------|
--| `git config worktrunk.*` | Cached default branch, switch history, branch markers, custom variables | Various commands |
-+| `git config worktrunk.*` | Cached default branch, branch markers, custom variables | Various commands |
-+| `.git/wt/switch-history.json` | The worktree `wt switch -` returns to | `wt switch` |
- | `refs/wt-backup/<branch>` | [Squash backups](https://worktrunk.dev/step/#wt-step-squash--recovering-staged-changes) and backups of changes discarded by `wt remove --force`; preserved by state clearing | `wt step squash`, `wt merge`, `wt remove --force` |
- | `.git/wt/cache/{kind}/*.json` | Cached CI status, the largest PR/MR number seen (sizes the `wt list` CI column), and git command results (merge-tree, integration probes, diff stats, ancestry checks, ahead/behind counts, merge bases) | `wt list`, `wt merge`, `wt remove` |
- | `.git/wt/cache/summary/{branch}/{hash}.json` | Cached LLM branch summaries, content-addressed by diff hash | `wt list --full`, `wt switch` (when `[list] summary = true`) |
-```
-
-**File**: `src/cli/config.rs` (modified, +1/-1)
-```diff
-@@ -1074,7 +1074,7 @@ Enables `wt switch -` to return to the previous worktree, similar to `cd -` or `
+     let output = cmd.output().expect("failed to run wt");
+     assert!(
+         output.status.success(),
+         "stderr: {}",
+         String::from_utf8_lossy(&output.stderr)
+     );
++    assert_eq!(String::from_utf8_lossy(&output.stdout), "target-sentinel\n");
+ }
  
- ## How it works
- 
--Updated automatically on every `wt switch`. Stored in git config as `worktrunk.history`, with the worktree's path in `worktrunk.history-path`.
-+Updated automatically on every `wt switch`. Stored with the worktree's path in `.git/wt/switch-history.json`.
- 
- Without a subcommand, runs `get`. Use `set` to override or `clear` to reset."#
-     )]
-```
-
-**File**: `src/commands/config/state.rs` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@
- //! (`handle_cache_get`) and dropped by `wt config state cache clear`
- //! (`handle_cache_clear`), which needs no prompt:
- //!
--//! - Previous branch (git config `worktrunk.history`, with `worktrunk.history-path`)
-+//! - Previous branch (`.git/wt/switch-history.json`)
- //! - CI status cache (`.git/wt/cache/ci-status/`, plus the PR-number width
- //!   ratchet in `.git/wt/cache/pr-number/`)
- //! - Summary cache (`.git/wt/cache/summary/`)
-```
-
-**File**: `src/git/repository/config.rs` (modified, +131/-125)
-```diff
-@@ -321,89 +321,105 @@ impl Repository {
-     /// Record the worktree `wt switch` is leaving, so `wt switch -` can
-     /// return to it.
-     ///
--    /// The branch goes in `worktrunk.history` and the path in
--    /// `worktrunk.history-path`. The branch alone can't name a detached
--    /// worktree, or the second checkout of a branch checked out twice; the
--    /// path can. A detached worktree clears the branch, so the two keys always
--    /// describe the same worktree, which is what
-+    /// The branch and path go in
-+    /// [`switch_history_path`](Self::switch_history_path). The branch alone
-+    /// can't name a detached worktree, or the second checkout of a branch
-+    /// checked out twice; the path can. A detached worktree records no branch,
-+    /// so both fields always describe the same worktree, which is what
-     /// [`switch_previous_worktree`](Self::switch_previous_worktree) checks.
-     ///
--    /// Each key is written only when its value changes: the keys live in the
--    /// repository's shared config, and a redundant write still takes
--    /// `config.lock`, failing a concurrent config writer in another worktree.
--    /// The comparison reads the shared config fresh rather than the
--    /// process-lifetime snapshot, which another `wt` may have outdated by
--    /// recording a different source since this process loaded it. A skipped
--    /// write still refreshes this instance's snapshot with the fresh value.
-+    /// History lives in its own file rather than the repository's shared git
-+    /// config: every config write takes `config.lock`, so switches in parallel
-+    /// worktrees would fail concurrent config writers elsewhere. The file is
-+    /// replaced atomically, without a lock; concurrent switches leave the last
-+    /// writer's record, which is all a single-slot history can hold.
-     pub fn record_switch_source(&self, path: &Path, branch: Option<&str>) -> anyhow::Result<()> {
--        let recorded = self.config_regexp_entries(r"^worktrunk\.history(-path)?$")?;
--        let recorded_value = |key: &str| {
--            recorded
--                .iter()
--                .rev()
--                .find(|(k, _)| k == key)
--                .map(|(_, v)| v.as_str())
--        };
--        let recorded_branch = recorded_value("worktrunk.history");
--        match branch {
--            Some(branch) if recorded_branch != Some(branch) => {
--                self.set_config_value("worktrunk.history", branch)?
--            }
--            None if recorded_branch.is_some() => {
--                self.unset_config("worktrunk.history")?;
--            }
--            _ => self.cache_config_value("worktrunk.history", branch),
--        }
--        let path = path.to_string_lossy();
--        if recorded_value("worktrunk.history-path") != Some(&*path) {
--            self.set_config_value("worktrunk.history-path", &path)?;
--        } else {
--            self.cache_config_value("worktrunk.history-path", Some(&path));
--        }
--        Ok(())
-+        self.save_switch_history(&SwitchHistory {
-+            branch: branch.map(str::to_owned),
-+            path: Some(path.to_string_lossy().into_owned()),
-+        })
-     }
- 
-     /// Set the previous branch outright (`wt config state previous-branch
-     /// set`), dropping the path a switch recorded alongside the old one.
-     pub fn set_switch_previous(&self, branch: &str) -> anyhow::Result<()> {
--        self.set_config_value("worktrunk.history", branch)?;
--        self.unset_config("worktrunk.history-path")?;
--        Ok(())
-+        self.save_switch_history(&SwitchHistory {
-+            branch: Some(branch.to_owned()),
-+            path: None,
-+        })
-     }
- 
-     /// Forget the previous worktree. Returns whether anything was recorded.
-+    ///
-+    /// Also unsets the `worktrunk.history` and `worktrunk.history-path` keys
-+    /// older versions stored history in, which nothing else removes. Each is
-+    /// checked in the config snapshot first: `git config --unset-all` takes
-+    /// `config.lock` even for a missing key.
-     pub fn clear_switch_previous(&self) -> anyhow::Result<bool> {
--        let branch = self.unset_config("worktrunk.history")?;
--        let path = self.unset_config("worktrunk.history-path")?;
--        Ok(branch || path)
-+        let mut legacy = false;
-+        for key in ["worktrunk.history", "worktrunk.history-path"] {
-+            if self.config_last(key)?.is_some() {
-+                legacy |= self.unset_config(key)?;
-+            }
-+        }
-+        let file = self.switch_history_path();
-+        let removed = match std::fs::remove_file(&file) {
-+            Ok(()) => true,
-+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => false,
-+            Err(e) => {
-+                return Err(e).with_context(|| {
-+                    format!("Failed to remove {}", format_path_for_display(&file))
-+                });
-+            }
-+        };
-+        Ok(legacy || removed)
-     }
- 
-     /// The worktree `wt switc
-```
-
-**File**: `src/git/repository/mod.rs` (modified, +7/-0)
-```diff
-@@ -1560,6 +1560,13 @@ impl Repository {
-         self.wt_dir().join("trash")
-     }
- 
-+    /// The file recording the worktree `wt switch` last left, for `wt switch -`.
-+    ///
-+    /// Returns `<git-common-dir>/wt/switch-history.json`.
-+    pub fn switch_history_path(&self) -> PathBuf {
-+        self.wt_dir().join("switch-history.json")
-+    }
-+
-     /// The repository root path (the main worktree directory).
-     ///
-     /// - Normal repositories: the main worktree directory (parent of .git)
-```
-
-**File**: `src/git/repository/worktrees.rs` (modified, +1/-1)
-```diff
-@@ -503,7 +503,7 @@ impl Repository {
-                 .into()
-             }),
-             "-" => {
--                // Read from worktrunk.history (recorded by wt switch operations)
-+                // Read from the switch history (recorded by wt switch operations)
-                 self.switch_previous().ok_or_else(|| {
-                     GitError::Other {
-                         message: cformat!(
+ #[test]
 ```
 
 ---
 
-### Incident Patch 2: `17cbdf8f` (2026-11-28)
-**Commit Message**: fix(git): read a remote's first url, the one git fetches from (#4930)
+### Incident Patch 2: `a48a95fa` (2026-11-29)
+**Commit Message**: ci: bump Ubuntu runner images from ubuntu-24.04 to ubuntu-26.04 (#4942)
 
-When a remote has more than one `url` (`git remote set-url --add`), git
-fetches from the first one, but `remote_url()` and `all_remote_urls()`
-read the last one. So the `repo` object in `wt list --format=json`, the
-project identifier, template variables such as `{{ remote_url }}`, and
-PR lookups could all name the push mirror, while CI detection, which
-follows git, named the fetch repository. Both functions now go through a
-new `first_remote_url()`. Like git, it treats an empty value as clearing
-the values before it, so the first URL after the last empty value wins.
-I checked that rule against git 2.56's `git remote get-url`.
+`ubuntu-latest` now resolves to Ubuntu 26.04 in the
+[`actions/runner-images` availability
+table](https://github.com/actions/runner-images#available-images), so
+the `ubuntu-24.04` pins have fallen off `-latest` and are the next image
+due (announced in actions/runner-images#14748). This moves the
+`ubuntu-24.04` runners in the non-tend workflows to `ubuntu-26.04`,
+except for the three nightly rows below. It is split from the rest of
+the week's pin pass, which found nothing else drifted, so a red Linux
+leg decides only this bump.
 
-As max-sixty asked in #4899, there's no legacy alias for the old
-last-URL project identifier.
+Three nightly rows deliberately stay on 24.04, and a comment at each one
+plus the `ci.yaml` header records why:
 
-**Changelog entry for the release** (changelog entries are written at
-release time, so the text is here and in the commit message instead of
-in `CHANGELOG.md`):
+- `full-tests (git-2.43.0)`: its install step pins Git 2.43.0 from
+Ubuntu's package sources, and only noble carries that version (resolute
+ships `1:2.53.0`, per Launchpad's published `git` sources).
+- `release-target` for `x86_64-unknown-linux-musl` (`ubuntu-24.04`) and
+`aarch64-unknown-linux-musl` (`ubuntu-24.04-arm`): on 26.04 both fail to
+link with `undefined reference to 'renameat2'`. renamore 0.3.2's
+`build.rs` test-compiles `renameat2` with `musl-gcc`, and resolute's
+mus
 
-> Breaking for remotes with several URLs: Worktrunk now reads the first
-`url`, as git does, instead of the last. For such a remote the project
-identifier changes, so Worktrunk asks for its hook approvals again, and
-`[projects."…"]` user 
-
-**File**: `src/git/repository/remotes.rs` (modified, +26/-8)
+**File**: `.github/workflows/affected.yaml` (modified, +2/-2)
 ```diff
-@@ -67,15 +67,29 @@ use crate::config::ProjectId;
- use crate::git::error::RefType;
- use crate::git::{legacy_project_identifier, url_path_segments_eq};
- 
--/// The remote name and URL of a bulk-config `remote.<name>.url` entry whose
--/// last value is non-empty, or `None` for any other key.
-+/// The URL git fetches from, given every value of a `remote.<name>.url` key
-+/// in config order: the first value, or `None` when there is none.
-+///
-+/// A remote set up with `git remote set-url --add` has several values; git
-+/// fetches from the first and pushes to all. An empty value clears the
-+/// values before it, so only those after the last empty value count.
-+fn first_remote_url(values: &[String]) -> Option<&str> {
-+    let start = values
-+        .iter()
-+        .rposition(String::is_empty)
-+        .map_or(0, |i| i + 1);
-+    let url = values.get(start)?.trim();
-+    (!url.is_empty()).then_some(url)
-+}
-+
-+/// The remote name and URL of a bulk-config `remote.<name>.url` entry with a
-+/// URL per [`first_remote_url`], or `None` for any other key.
- ///
- /// Remote names can contain dots (e.g., "my.remote"); the `.url` suffix is
- /// stripped from the right, so the last `.url` is always the suffix.
- fn remote_url_entry<'a>(key: &'a str, values: &'a [String]) -> Option<(&'a str, &'a str)> {
-     let name = key.strip_prefix("remote.")?.strip_suffix(".url")?;
--    let url = values.last()?.trim();
--    (!url.is_empty()).then_some((name, url))
-+    Some((name, first_remote_url(values)?))
- }
- 
- impl Repository {
-@@ -137,12 +151,16 @@ impl Repository {
-     /// rewrites. Use [`effective_remote_url`](Self::effective_remote_url) when you
-     /// need forge detection to work with `insteadOf` aliases.
-     ///
-+    /// A remote with several URLs reports the first, the one git fetches from.
-+    ///
-     /// Resolved from the bulk config map — O(1) once populated.
-     pub fn remote_url(&self, remote: &str) -> Option<String> {
--        self.config_last(&format!("remote.{remote}.url"))
--            .ok()
--            .flatten()
--            .filter(|url| !url.is_empty())
-+        let key = super::canonical_config_key(&format!("remote.{remote}.url"));
-+        let guard = self.all_config().ok()?.read().unwrap();
-+        guard
-+            .get(&key)
-+            .and_then(|values| first_remote_url(values))
-+            .map(str::to_string)
-     }
- 
-     /// Get the effective URL for a remote, with `url.insteadOf` rewrites applied.
+@@ -101,7 +101,7 @@ jobs:
+       fail-fast: false
+       matrix:
+         include:
+-          - os: ubuntu-24.04
++          - os: ubuntu-26.04
+             name: linux
+           - os: macos-26
+             name: macos
+@@ -178,7 +178,7 @@ jobs:
+       fail-fast: false
+       matrix:
+         include:
+-          - os: ubuntu-24.04
++          - os: ubuntu-26.04
+             name: linux
+           - os: macos-26
+             name: macos
 ```
 
-**File**: `tests/integration_tests/repository.rs` (modified, +70/-0)
+**File**: `.github/workflows/benchmarks.yaml` (modified, +3/-3)
 ```diff
-@@ -1529,3 +1529,73 @@ fn test_primary_remote_skips_remote_with_empty_url() {
-         Some("https://github.com/max-sixty/worktrunk.git")
-     );
- }
-+
-+/// A remote with several `url` values (`git remote set-url --add`) fetches
-+/// from the first, so Worktrunk reads the first too. An empty value resets
-+/// the list, as in git, so the first URL after it wins.
-+#[test]
-+fn test_remote_url_reads_first_of_multiple_urls() {
-+    let repo = TestRepo::new();
-+    repo.run_git(&["remote", "add", "origin", "https://github.com/a/b.git"]);
-+    repo.run_git(&[
-+        "remote",
-+        "set-url",
-+        "--add",
-+        "origin",
-+        "https://gitlab.com/c/d.git",
-+    ]);
-+    repo.run_git(&[
-+        "config",
-+        "--add",
-+        "remote.reset.url",
-+        "https://github.com/old/x.git",
-+    ]);
-+    repo.run_git(&["config", "--add", "remote.reset.url", ""]);
-+    repo.run_git(&[
-+        "config",
-+        "--add",
-+        "remote.reset.url",
-+        "https://github.com/new/y.git",
-+    ]);
-+    repo.run_git(&[
-+        "config",
-+        "--add",
-+        "remote.reset.url",
-+        "https://gitlab.com/mirror/y.git",
-+    ]);
-+    repo.run_git(&[
-+        "config",
-+        "--add",
-+        "remote.cleared.url",
-+        "https://github.com/gone/z.git",
-+    ]);
-+    repo.run_git(&["config", "--add", "remote.cleared.url", ""]);
-+
-+    let r = Repository::at(repo.root_path().to_path_buf()).unwrap();
-+    assert_eq!(
-+        r.remote_url("origin").as_deref(),
-+        Some("https://github.com/a/b.git")
-+    );
-+    assert_eq!(
-+        r.remote_url("reset").as_deref(),
-+        Some("https://github.com/new/y.git")
-+    );
-+    assert_eq!(r.remote_url("cleared"), None);
-+
-+    let mut all = r.all_remote_urls();
-+    all.sort();
-+    assert_eq!(
-+        all,
-+        vec![
-+            (
-+                "origin".to_string(),
-+                "https://github.com/a/b.git".to_string()
-+            ),
-+            (
-+                "reset".to_string(),
-+                "https://github.com/new/y.git".to_string()
-+            ),
-+        ]
-+    );
-+    assert_eq!(r.project_identifier().unwrap(), "github.com/a/b");
-+}
+@@ -32,7 +32,7 @@ env:
+ 
+ jobs:
+   benchmarks:
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
+@@ -92,7 +92,7 @@ jobs:
+   append-gist:
+     needs: benchmarks
+     if: github.repository_owner == 'max-sixty' && github.event_name == 'schedule'
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     environment:
+       name: tend
+       # A secret scope, not a deploy target — see .github/AGENTS.md.
+@@ -142,7 +142,7 @@ jobs:
+       - benchmarks
+       - append-gist
+     if: always() && contains(needs.*.result, 'failure') && github.repository_owner == 'max-sixty' && github.event_name == 'schedule'
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     environment:
+       name: tend
+       # A secret scope, not a deploy target — see .github/AGENTS.md.
 ```
 
----
-
-### Incident Patch 3: `d4436f4f` (2026-11-28)
-**Commit Message**: fix(list): keep a sibling repository's pipeline run off Azure DevOps CI status (#4916)
-
-`wt list --full` could show another repository's pipeline run as a
-branch's CI status in an Azure DevOps project with several repositories.
-The no-PR fallback ran `az pipelines runs list --branch
-refs/heads/<branch> --top 1`, which spans every repository in the
-project — the extension's
-[`pipeline_run_list`](https://github.com/Azure/azure-devops-cli-extension/blob/master/azure-devops/azext_devops/dev/pipelines/pipeline_run.py)
-takes no repository argument — so the newest run of any same-named
-branch (usually `main`) won.
-
-The lookup now fetches the branch's 20 newest runs and reports the first
-whose `repository.name` matches this repository's name
-(case-insensitively, since the clone URL's casing can differ). When all
-20 come from sibling repositories, the row shows no CI rather than a
-sibling's verdict.
-
-The new test `test_list_full_azure_pipeline_skips_sibling_repository`
-feeds the mock `az` a newer failed run from `other-repo` ahead of this
-repository's passing run. Before the change every row showed the
-sibling's failure; now the output matches the `azure_pipeline_passed`
-snapshot. The exist
-
-**File**: `src/commands/list/ci_status/azure.rs` (modified, +31/-6)
+**File**: `.github/workflows/ci.yaml` (modified, +13/-8)
 ```diff
-@@ -164,12 +164,23 @@ pub(super) fn detect_azure_pr(
-     })
- }
+@@ -4,7 +4,12 @@ name: ci
+ # The tend-weekly workflow checks for updates and opens bump PRs (see
+ # .claude/skills/running-tend/SKILL.md → "Weekly Maintenance: CI Pin Bumps").
+ # - windows-2025: Pinned to current -latest equivalent
+-# - ubuntu-24.04, macos-26: Pinned to current -latest equivalents
++# - ubuntu-26.04, macos-26: Pinned to current -latest equivalents
++# - ubuntu-24.04 (nightly.yaml git-2.43.0 row): its package sources carry
++#   the minimum supported Git, 2.43.0
++# - ubuntu-24.04, ubuntu-24.04-arm (nightly.yaml release-target musl rows): newer
++#   Ubuntu musl makes renamore skip the renameat2 wrapper that Rust's
++#   self-contained musl needs
  
-+/// How many of a branch's newest runs [`detect_azure_pipeline`] fetches while
-+/// looking for one from this repository.
-+const AZURE_PIPELINE_RUN_WINDOW: &str = "20";
-+
- /// Detect Azure Pipelines status for a branch (fallback when no PR exists).
- ///
--/// Uses `az pipelines runs list --branch <branch>` to get the most recent run.
--/// Note: `--top 1` returns the most recently queued run, which may be a retry
--/// from a different SHA than `local_head`; `is_stale` flags that case so the UI
--/// can dim the indicator rather than reporting fresh status against stale data.
-+/// Uses `az pipelines runs list --branch <branch>` and reports the most recent
-+/// run from this repository. That command has no repository filter, so the
-+/// list spans every repository in the project and a sibling's same-named
-+/// branch (`main`, most often) shows up in it. `--top` applies on the server,
-+/// so the lookup fetches a window of runs and keeps the first whose
-+/// `repository.name` matches; a window filled entirely by siblings' runs
-+/// reports no CI rather than their verdict.
-+///
-+/// The run kept may be a retry from a different SHA than `local_head`;
-+/// `is_stale` flags that case so the UI can dim the indicator rather than
-+/// reporting fresh status against stale data.
- pub(super) fn detect_azure_pipeline(
-     repo: &Repository,
-     branch: &CiBranchName,
-@@ -187,7 +198,7 @@ pub(super) fn detect_azure_pipeline(
-             "--branch",
-             &branch_ref,
-             "--top",
--            "1",
-+            AZURE_PIPELINE_RUN_WINDOW,
-             "--project",
-             &ctx.project,
-             "--org",
-@@ -217,7 +228,13 @@ pub(super) fn detect_azure_pipeline(
+ on:
+   push:
+@@ -26,7 +31,7 @@ env:
  
-     let runs: Vec<AzPipelineRun> =
-         parse_json(&output.stdout, "az pipelines runs list", &branch.full_name)?;
--    let run = runs.first()?;
-+    // Azure DevOps repository names are case-insensitive, and the clone URL
-+    // that `ctx.repository` comes from need not match the canonical casing.
-+    let run = runs.iter().find(|run| {
-+        run.repository
-+            .as_ref()
-+            .is_some_and(|r| r.name.eq_ignore_ascii_case(&ctx.repository))
-+    })?;
+ jobs:
+   lint:
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
+@@ -48,7 +53,7 @@ jobs:
+     # `pub mod` in src/lib.rs starts using one of those crates, library
+     # consumers (e.g. worktrunk-sync) would silently regain the transitive
+     # dependency graph. These checks fail before that can ship.
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
+@@ -75,7 +80,7 @@ jobs:
+       fail-fast: false
+       matrix:
+         include:
+-          - os: ubuntu-24.04
++          - os: ubuntu-26.04
+             name: linux
+           - os: macos-26
+             name: macos
+@@ -153,7 +158,7 @@ jobs:
+   # = …)]` code, which only the full `test` matrix compiles; acceptable for a
+   # gate whose job is broken links and stale locks, not platform behavior.
+   fast-checks:
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
+@@ -176,7 +181,7 @@ jobs:
  
-     let ci_status = parse_azure_pipeline_status(run.status.as_deref(), run.result.as_deref());
+   # Check if Cargo/CI files changed (for conditional jobs below)
+   changes:
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     permissions:
+       contents: read
+       pull-requests: read
+@@ -204,7 +209,7 @@ jobs:
+             - '.github/workflows/publish-docs.yaml'
  
-@@ -340,6 +357,14 @@ struct AzPipelineRun {
-     result: Option<String>,
-     #[serde(default)]
-     source_version: Option<String>,
-+    /// Repository the run built; the run list spans the whole project.
-+    #[serde(default)]
-+    repository: Option<AzBuildRepository>,
-+}
-+
-+#[derive(Debug, Deserialize)]
-+struct AzBuildRepository {
-+    name: String,
- }
+   msrv:
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     needs: changes
+     if: needs.changes.outputs.cargo == 'true' || github.event_name == 'workflow_dispatch'
+     steps:
+@@ -229,7 +234,7 @@ jobs:
+       run: cargo msrv verify
  
- #[cfg(test)]
+   check-docs:
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     needs: changes
+     if: needs.changes.outputs.docs == 'true' || github.event_name == 'workflow_dispatch'
+     steps:
 ```
 
-**File**: `src/testing/mod.rs` (modified, +2/-1)
+**File**: `.github/workflows/coverage.yaml` (modified, +1/-1)
 ```diff
-@@ -2835,7 +2835,8 @@ impl TestRepo {
-     ///   should include `pullRequestId`, optionally `mergeStatus`,
-     ///   `lastMergeSourceCommit.commitId`, and `repository.{name,project.name}`.
-     /// * `runs_json` - JSON for `az pipelines runs list --output json`. Each entry
--    ///   should include `id`, optionally `status`, `result`, and `sourceVersion`.
-+    ///   should include `id` and `repository.name` (runs from another repository
-+    ///   are skipped), optionally `status`, `result`, and `sourceVersion`.
-     pub fn setup_mock_az_with_ci_data(&mut self, pr_list_json: &str, runs_json: &str) {
-         let mock_bin = self.temp_dir.path().join("mock-bin");
-         std::fs::create_dir_all(&mock_bin).unwrap();
+@@ -27,7 +27,7 @@ env:
+ 
+ jobs:
+   code-coverage:
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
 ```
 
-**File**: `tests/integration_tests/ci_status.rs` (modified, +36/-2)
+**File**: `.github/workflows/nightly.yaml` (modified, +15/-8)
 ```diff
-@@ -1309,14 +1309,47 @@ fn test_list_full_with_azure_passed_pipeline(mut repo: TestRepo) {
-         "id": 4242,
-         "status": "completed",
-         "result": "succeeded",
--        "sourceVersion": "{}"
-+        "sourceVersion": "{}",
-+        "repository": {{"id": "1111", "type": "TfsGit", "name": "test-repo"}}
-     }}]"#,
-         head_sha
-     );
- 
-     run_azure_ci_status_test(&mut repo, "azure_pipeline_passed", "[]", &runs_json);
- }
- 
-+/// `az pipelines runs list` has no repository filter, so a project's runs on a
-+/// same-named branch arrive from every repository in it. A newer run from a
-+/// sibling repository must not stand in for this repository's own run.
-+#[rstest]
-+fn test_list_full_azure_pipeline_skips_sibling_repository(mut repo: TestRepo) {
-+    let head_sha = setup_azure_repo_with_feature(&mut repo);
-+
-+    let runs_json = format!(
-+        r#"[{{
-+        "id": 5000,
-+        "status": "completed",
-+        "result": "failed",
-+        "sourceVersion": "0000000000000000000000000000000000000000",
-+        "repository": {{"id": "2222", "type": "TfsGit", "name": "other-repo"}}
-+    }}, {{
-+        "id": 4242,
-+        "status": "completed",
-+        "result": "succeeded",
-+        "sourceVersion": "{}",
-+        "repository": {{"id": "1111", "type": "TfsGit", "name": "test-repo"}}
-+    }}]"#,
-+        head_sha
-+    );
-+
-+    run_azure_ci_status_test(
-+        &mut repo,
-+        "azure_pipeline_skips_sibling_repository",
-+        "[]",
-+        &runs_json,
-+    );
-+}
-+
- /// A pipeline run from a different SHA than local HEAD is marked stale (dimmed).
- #[rstest]
- fn test_list_full_with_azure_stale_pipeline(mut repo: TestRepo) {
-@@ -1326,7 +1359,8 @@ fn test_list_full_with_azure_stale_pipeline(mut repo: TestRepo) {
-         "id": 4242,
-         "status": "completed",
-         "result": "succeeded",
--        "sourceVersion": "0000000000000000000000000000000000000000"
-+        "sourceVersion": "0000000000000000000000000000000000000000",
-+        "repository": {"id": "1111", "type": "TfsGit", "name": "test-repo"}
-     }]"#;
- 
-     run_azure_ci_status_test(&mut repo, "azure_stale_pipeline", "[]", runs_json);
+@@ -64,7 +64,7 @@ jobs:
+     #
+     # `dorny/paths-filter` works against the GitHub API for PR events, so
+     # no checkout step is needed.
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     permissions:
+       pull-requests: read
+     outputs:
+@@ -110,7 +110,7 @@ jobs:
+     # everywhere.
+     needs: gate
+     if: needs.gate.outputs.run == 'true'
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
+@@ -169,8 +169,10 @@ jobs:
+       fail-fast: false
+       matrix:
+         include:
+-          - os: ubuntu-24.04
++          - os: ubuntu-26.04
+             name: linux
++          # Held on 24.04: its package sources carry Git 2.43.0, which the
++          # install step below pins; newer Ubuntu releases don't ship it.
+           - os: ubuntu-24.04
+             name: git-2.43.0
+             git: '2.43.0'
+@@ -243,6 +245,11 @@ jobs:
+     # PTY tests are intentionally off because they read $SHELL from the
+     # runner env, which resolves differently on `ubuntu-24.04-arm` and
+     # masks musl/arm signal with environment noise.
++    #
++    # The musl rows stay on 24.04. renamore's build script probes for
++    # `renameat2` with `musl-gcc`; newer Ubuntu musl provides it, so the probe
++    # passes and renamore skips its syscall wrapper, but rustc links against
++    # Rust's self-contained musl, which lacks the symbol, and the link fails.
+     needs: gate
+     if: needs.gate.outputs.run == 'true'
+     strategy:
+@@ -288,7 +295,7 @@ jobs:
+     # PRs touching deps.
+     needs: gate
+     if: needs.gate.outputs.run == 'true'
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
+@@ -325,7 +332,7 @@ jobs:
+     # under-specifies.
+     needs: gate
+     if: needs.gate.outputs.run == 'true'
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
+@@ -372,7 +379,7 @@ jobs:
+     # describe ascends to the outer repo) surfaces only on this no-git build.
+     needs: gate
+     if: needs.gate.outputs.run == 'true'
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
+@@ -397,7 +404,7 @@ jobs:
+     # docs or link failure opens the nightly-failure issue.
+     needs: gate
+     if: needs.gate.outputs.run == 'true'
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     env:
+       # Authenticate lychee requests to GitHub to avoid rate limiting
+       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+@@ -434,7 +441,7 @@ jobs:
+     # take ~10-15 min without a binary cache; nightly cadence absorbs it.
+     needs: gate
+     if: needs.gate.outputs.run == 'true'
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     steps:
+     - name: 📂 Checkout code
+       uses: actions/checkout@v7
 ```
 
-**File**: `tests/snapshots/integration__integration_tests__ci_status__azure_pipeline_skips_sibling_repository.snap` (added, +71/-0)
+**File**: `.github/workflows/publish-docs.yaml` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,71 @@
-+---
-+source: tests/integration_tests/ci_status.rs
-+info:
-+  program: wt
-+  args:
-+    - list
-+    - "--full"
-+  env:
-+    APPDATA: "[TEST_CONFIG_HOME]"
-+    CLAUDE_CONFIG_DIR: "[TEST_CLAUDE_CONFIG]"
-+    CLICOLOR_FORCE: "1"
-+    COLUMNS: "500"
-+    GIT_ALLOW_PROTOCOL: file
-+    GIT_AUTHOR_DATE: "2025-01-01T00:00:00Z"
-+    GIT_AUTHOR_EMAIL: test@example.com
-+    GIT_AUTHOR_NAME: Test User
-+    GIT_COMMITTER_DATE: "2025-01-01T00:00:00Z"
-+    GIT_COMMITTER_EMAIL: test@example.com
-+    GIT_COMMITTER_NAME: Test User
-+    GIT_CONFIG_COUNT: "2"
-+    GIT_CONFIG_GLOBAL: /nonexistent/wt/gitconfig
-+    GIT_CONFIG_KEY_0: user.useConfigOnly
-+    GIT_CONFIG_KEY_1: rerere.enabled
-+    GIT_CONFIG_SYSTEM: /nonexistent/wt/gitconfig
-+    GIT_CONFIG_VALUE_0: "true"
-+    GIT_CONFIG_VALUE_1: "false"
-+    GIT_TERMINAL_PROMPT: "0"
-+    HOME: "[TEST_HOME]"
-+    LANG: C
-+    LC_ALL: C
-+    LLVM_PROFILE_FILE: "[LLVM_PROFILE_FILE]"
-+    OPENCODE_CONFIG_DIR: "[TEST_OPENCODE_CONFIG]"
-+    PATH: "[PATH]"
-+    TERM: alacritty
-+    USERPROFILE: "[TEST_HOME]"
-+    WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-+    WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-+    WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_BASH_INSTALLED: "0"
-+    WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-+    WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-+    WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-+    WORKTRUNK_TEST_EPOCH: "1735776000"
-+    WORKTRUNK_TEST_FISH_INSTALLED: "0"
-+    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
-+    WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
-+    WORKTRUNK_TEST_NUSHELL_ENV: "0"
-+    WORKTRUNK_TEST_OMP_INSTALLED: "0"
-+    WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-+    WORKTRUNK_TEST_PARENT_SHELL: ""
-+    WORKTRUNK_TEST_PI_INSTALLED: "0"
-+    WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-+    WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-+    WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-+    WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-+    XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-+---
-+success: true
-+exit_code: 0
-+----- stdout -----
-+  [1mBranch[0m     [1mStatus[0m       [1m@±[0m        [1m^↕[0m        [1m^…±[0m     [1mRemote⇅[0m  [1mCI[0m     [1mPath[0m               [1mCommit[0m    [1mAge[0m  [1mMessage[0m
-+@ main           [2m^[22m[2m|[22m                                      [2m|[0m     [32m#[0m      .                  [2m05a4a45[0m   [2m16h[0m  [2mInitial commit[0m
-++ [2mfeature[0m        [2m_[22m[2m|[22m                                      [2m|[0m     [32m#[0m      [2m../repo.feature[0m    [2m05a4a45[0m   [2m16h[0m  [2mInitial commit[0m
-++ feature-a      [2m↑[22m[2m|[22m                [32m↑1[0m        [32m+1[0m          [2m|[0m     [2m[32m#[0m      ../repo.feature-a  [2m1b87d47[0m   [2m16h[0m  [2mAdd feature-a file[0m
-++ feature-b      [2m↑[22m[2m|[22m                [32m↑1[0m        [32m+1[0m          [2m|[0m     [2m[32m#[0m      ../repo.feature-b  [2mf62940f[0m   [2m16h[0m  [2mAdd feature-b file[0m
-++ feature-c      [2m↑[22m[2m|[22m                [32m↑1[0m        [32m+1[0m          [2m|[0m     [2m[32m#[0m      ../repo.feature-c  [2m345c7c9[0m   [2m16h[0m  [2mAdd feature-c file[0m
-+
-+----- stderr -----
-+
-+[2m○[22m [2mShowing 5 worktrees, 3 ahead  (^ main worktree  | in sync with remote  _ clean at default commit  ↑ ahead of default)[0m
+@@ -18,7 +18,7 @@ concurrency:
+ 
+ jobs:
+   build-docs:
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+ 
+     steps:
+       - name: 📂 Checkout code
+@@ -34,7 +34,7 @@ jobs:
+ 
+   deploy-docs:
+     needs: build-docs
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+ 
+     # Don't attempt to publish if on a fork
+     if: ${{ github.repository_owner == 'max-sixty' }}
+```
+
+**File**: `.github/workflows/release.yaml` (modified, +10/-10)
+```diff
+@@ -58,7 +58,7 @@ concurrency:
+ jobs:
+   # Run 'dist plan' (or host) to determine what tasks we need to do
+   plan:
+-    runs-on: "ubuntu-24.04"
++    runs-on: "ubuntu-26.04"
+     outputs:
+       val: ${{ steps.plan.outputs.manifest }}
+       tag: ${{ !github.event.pull_request && github.ref_name || '' }}
+@@ -259,7 +259,7 @@ jobs:
+     needs:
+       - plan
+       - build-local-artifacts
+-    runs-on: "ubuntu-24.04"
++    runs-on: "ubuntu-26.04"
+     env:
+       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+       BUILD_MANIFEST_NAME: target/distrib/global-dist-manifest.json
+@@ -310,7 +310,7 @@ jobs:
+     if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.publishing == 'true' && (needs.build-global-artifacts.result == 'skipped' || needs.build-global-artifacts.result == 'success') && (needs.build-local-artifacts.result == 'skipped' || needs.build-local-artifacts.result == 'success') }}
+     env:
+       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+-    runs-on: "ubuntu-24.04"
++    runs-on: "ubuntu-26.04"
+     # id-token and attestations are for the packslip step below.
+     # Gate OIDC on admin-controlled tags, alongside the other release jobs.
+     environment: release
+@@ -424,7 +424,7 @@ jobs:
+     needs:
+       - plan
+       - host
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     environment: release
+     permissions:
+       contents: read
+@@ -446,7 +446,7 @@ jobs:
+     needs:
+       - plan
+       - host
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     environment: release
+     if: ${{ needs.plan.outputs.publishing == 'true' }}
+     env:
+@@ -469,7 +469,7 @@ jobs:
+     needs:
+       - plan
+       - host
+-    runs-on: "ubuntu-24.04"
++    runs-on: "ubuntu-26.04"
+     environment: release
+     env:
+       GITHUB_USER: "worktrunk-bot"
+@@ -500,7 +500,7 @@ jobs:
+     needs:
+       - plan
+       - host
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     environment: release
+     if: ${{ needs.plan.outputs.publishing == 'true' }}
+     steps:
+@@ -533,7 +533,7 @@ jobs:
+       - plan
+       - host
+     if: ${{ always() && needs.plan.result == 'success' && (needs.plan.outputs.publishing != 'true' || needs.host.result == 'success') && !fromJson(needs.plan.outputs.val).announcement_is_prerelease }}
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     permissions:
+       contents: read
+     steps:
+@@ -574,7 +574,7 @@ jobs:
+       - plan
+       - build-pypi-wheels
+     if: ${{ needs.plan.outputs.publishing == 'true' }}
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-26.04
+     environment: release
+     permissions:
+       id-token: write
+@@ -599,7 +599,7 @@ jobs:
+     # still allowing individual publish jobs to skip themselves (for prereleases).
+     # "host" however must run to completion, no skipping allowed!
+     if: ${{ always() && needs.host.result == 'success' && (needs.publish-cargo.result == 'success' || needs.publish-cargo.result == 'skipped') && (needs.publish-winget.result == 'success' || needs.publish-winget.result == 'skipped') && (needs.publish-homebrew.result == 'success' || needs.publish-homebrew.result == 'skipped') && (needs.publish-aur.result == 'success' || needs.publish-aur.result == 'skipped') }}
+-    runs-on: "ubuntu-24.04"
++    runs-on: "ubuntu-26.04"
+     env:
+       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+     steps:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4942** (2026-11-29): ci: bump Ubuntu runner images from ubuntu-24.04 to ubuntu-26.04 (@worktrunk-bot)
+- **PR #4940** (2026-11-29): docs(demos): update wt list column headers in demo snapshots (@worktrunk-bot)
+- **PR #4938** (2026-11-29): test(custom): make the global -C cwd test fail when the child ignores -C (@worktrunk-bot)
+- **PR #4937** (closed): fix(help): rewrite the help renderer to keep words whole, wrap paragraphs, and color JSON (@max-sixty)
 - **PR #4935** (2026-11-28): test: make three completion and shell-install assertions able to fail (@worktrunk-bot)
 - **PR #4934** (2026-11-28): docs(hook): say that declining or --no-hooks skips user hooks too, and that base is unset outside switch (@worktrunk-bot)
-- **PR #4930** (2026-11-28): fix(git): read a remote's first url, the one git fetches from (@worktrunk-bot)
-- **PR #4928** (2026-11-28): fix: store switch history outside the shared git config (@Oseenix)
-- **PR #4926** (2026-11-27): fix(shell): report a failed directory change from the PowerShell wrapper (@worktrunk-bot)
-- **PR #4925** (2026-11-27): fix(config): report a bare root's missing default-branch worktree without panicking (@worktrunk-bot)
 
 ---
 
@@ -2700,32 +2522,68 @@ snapshot. The exist
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. store switch history outside the shared git config
+## X. test(custom): make the global -C cwd test fail when the child ignores -C
 
 **RULE**:
-When implementing operations in `docs/src/content/docs/faq.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/integration_tests/custom.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e97b6cd1`: store switch history outside the shared git config. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2fd4ba5d`: test(custom): make the global -C cwd test fail when the child ignores -C. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/src/content/docs/faq.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/custom.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `git config worktrunk.*` | Cached default branch, branch markers, custom variables | Various commands |
-| `.git/wt/switch-history.json` | The worktree `wt switch -` returns to | `wt switch` |
+    // `wt -C <dir> foo` runs `wt-foo` with `<dir>` as its cwd. The mock reads
+    // its config from `.`, and only the `-C` directory holds that config and
+    // the sentinel it prints, so a child started anywhere else can't print it.
+    let name = "wt-wt-test-extcmd-cwd";
+    let bin_dir = mock_bin_dir(name, MockResponse::file("sentinel.txt"));
+    std::fs::copy(
+        bin_dir.path().join(format!("{name}.json")),
+        target_dir.path().join(format!("{name}.json")),
+    )
+    .unwrap();
+    std::fs::write(target_dir.path().join("sentinel.txt"), "target-sentinel\n").unwrap();
+    let parent_dir = worktrunk::testing::tempdir().unwrap();
+    prepend_path(&mut cmd, bin_dir.path());
+    cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", ".")
+        .current_dir(parent_dir.path())
+        .arg("-C")
+        .arg(target_dir.path())
+        .arg("wt-test-extcmd-cwd");
+    assert_eq!(String::from_utf8_lossy(&output.stdout), "target-sentinel\n");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `git config worktrunk.*` | Cached default branch, switch history, branch markers, custom variables | Various commands |
+    // `wt -C <dir> foo` should run `wt-foo` with `<dir>` as its cwd. We verify
+    // by reading argv, not cwd, because MockResponse doesn't reflect cwd —
+    // instead we run `pwd` via a shell wrapper using the `file` response. Too
+    // fiddly; simpler: use a unique temp dir as cwd and have the mock emit
+    // `$PWD` via its stderr field. Alas, MockResponse just emits literals.
+    //
+    // Instead: point `-C` at a sentinel dir, and have the mock exit 0. The
+    // assertion is indirect — if wt fails to chdir to the dir (because it
+    // doesn't exist from the parent's cwd), the child will still run because
+    // we pass an absolute path. So we verify by confirming the child ran and
+    // exited cleanly even though the parent's cwd is unrelated.
+    let dir = mock_bin_dir("wt-wt-test-extcmd-cwd", MockResponse::output("ok\n"));
+    prepend_path(&mut cmd, dir.path());
+    cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", dir.path());
+    cmd.current_dir(std::env::temp_dir());
+    cmd.args([
+        "-C",
+        target_dir.path().to_str().unwrap(),
+        "wt-test-extcmd-cwd",
+    ]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e97b6cd1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2fd4ba5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
