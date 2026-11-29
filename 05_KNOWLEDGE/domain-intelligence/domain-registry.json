@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T23:20:50.923Z",
+  "last_updated": "2026-11-29T23:31:04.955Z",
   "total_records": 2982,
   "domains": {
     "A": {
@@ -15773,8 +15773,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "ee456b37687904e8536a77bf9a209331201ad5b3fc667e9a0edbe328b88f8781",
-      "created_at": "2026-11-29T20:05:44.561Z"
+      "content_hash": "73c04e7787ade92bd8fabfd9e093d3302242f986c8357991facc4153ea582bcc",
+      "created_at": "2026-11-29T23:31:04.955Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -31892,8 +31892,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-xl-base-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-research-knowledge-intelligence-stab.md",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-      "content_hash": "06be1bb4efacbc73f8fb2f2d827842cdc86cd04c379c20a373dfa2acb3134c04",
-      "created_at": "2026-11-26T11:03:39.168Z"
+      "content_hash": "038f93343b0e788cb346cba5002243094a70272ae7a5e51b0f16f7562ccfd2fa",
+      "created_at": "2026-11-29T23:30:44.296Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants",
@@ -31919,8 +31919,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-xl-base-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-learnings-research-knowledge-intelli.md",
       "repository": "hf-stabilityai-stable-diffusion-xl-base-1.0-learnings",
-      "content_hash": "7a90766669cd3ee2e251efc9716d27551a61a069b3b6495f485b400ae3b25fb2",
-      "created_at": "2026-11-26T11:03:55.545Z"
+      "content_hash": "a0fe438bc9fde56b6a2375f6b5981d8db4f35d8a2cc1fff1a497771f1d5e313e",
+      "created_at": "2026-11-29T23:31:02.863Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -47529,8 +47529,8 @@
       "title": "Quality & Verification Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-quality-verification-intelligence-kividbio-kividb-core-invariant.md",
       "repository": "kividbio/kividb",
-      "content_hash": "f6a32423fef2e547380ec301c5b0646443e3db38b7262705821afec2e0084c74",
-      "created_at": "2026-11-27T05:11:29.459Z"
+      "content_hash": "360f16dec322b2a8bb6751991259ede2d772a50cc60796dbc3855a3784323fd3",
+      "created_at": "2026-11-29T23:30:59.546Z"
     },
     "DOM-D-D749CB6F": {
       "record_id": "DOM-D-D749CB6F",
@@ -47622,8 +47622,8 @@
       "title": "Quality & Verification Intelligence: kividbio-kividb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-learnings-quality-verification-intelligence-kividbio-kividb-lear.md",
       "repository": "kividbio-kividb-learnings",
-      "content_hash": "e46eb90a8e9551c381f161288bb5bc632b54db61d90fecdf9e75a188e826567a",
-      "created_at": "2026-11-27T05:12:44.441Z"
+      "content_hash": "1f3b012f215840a54bf4622eb3f53bc91ceca5c19d193ee7bb6fba02dad74f2c",
+      "created_at": "2026-11-29T23:31:03.727Z"
     },
     "domain_intelligence-architecture-intelligence-litmuschaos-litmus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-litmuschaos-litmus-core-invariants",

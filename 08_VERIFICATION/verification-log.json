@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-UGKP",
-    "timestamp": "2026-11-27T23:48:53.737Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "cbc55e53c6dbae6d6bc39b5fdbd1a312e4e51cab0bca09ed9b5b643c80210ced",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-5L6C",
-    "timestamp": "2026-11-27T23:57:32.916Z",
-    "repository": "prof18/feed-flow",
-    "learningId": "learn-github-prof18-feed-flow",
-    "contentHash": "4bd44083c9ce2e13d8fa6ed162b8ff5ffcc9489aa16a02088e80b74dfef959a2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-5S3X",
     "timestamp": "2026-11-27T23:57:41.901Z",
     "repository": "StarRocks/starrocks",
@@ -7492,6 +7462,36 @@
     "contentHash": "61104cfba8bf0684012b7bab8fbe234fb0e53b51c667aa56e8a427370fa46fc9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-2T26",
+    "timestamp": "2026-11-29T23:30:43.998Z",
+    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "7ea800920f269c81d08dde1b7b2723adfcf4e08176e819bbbc83ec02c043a95f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-34SX",
+    "timestamp": "2026-11-29T23:30:59.217Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "4c6ee72b9624c6227ac44b0b8f1cd0b74b67852f9b0e48326e790c6bcd53b64b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

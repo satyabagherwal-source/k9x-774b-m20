@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T22:50:54.307Z",
+  "updated_at": "2026-11-29T23:31:03.381Z",
   "stats": {
-    "total_discovered": 11435,
-    "approved_pending_harvest": 10842,
+    "total_discovered": 11437,
+    "approved_pending_harvest": 10844,
     "harvested_count": 0,
     "rejected_count": 593,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10884,
+      "COMMUNITY_AND_EXPERT": 10886,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 168,
       "ENGINEERING_BLOGS": 7,
@@ -247448,6 +247448,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md",
         "fileName": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md"
+      }
+    },
+    "SRC-AC1D3BA6A81C": {
+      "id": "SRC-AC1D3BA6A81C",
+      "url": "https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/stream_extra.rs",
+      "title": "https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/stream_extra.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T23:31:03.279Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
+        "fileName": "kividbio-kividb-learnings.md"
+      }
+    },
+    "SRC-BDD52C4DEB77": {
+      "id": "SRC-BDD52C4DEB77",
+      "url": "https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/streams.rs",
+      "title": "https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/streams.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T23:31:03.381Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
+        "fileName": "kividbio-kividb-learnings.md"
       }
     }
   }

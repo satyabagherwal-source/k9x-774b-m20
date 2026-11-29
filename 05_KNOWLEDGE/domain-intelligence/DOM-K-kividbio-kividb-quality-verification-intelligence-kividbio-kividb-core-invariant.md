@@ -4,24 +4,24 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "3405fdb6",
+  "source_version": "a1952a85",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-27T05:11:29.247Z",
+  "timestamp": "2026-11-29T23:30:59.540Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `3405fdb6`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-27T05:11:29.247Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `a1952a85`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-11-29T23:30:59.540Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kividbio/kividb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T05:11:27.761Z  
+> **Harvest Timestamp**: 2026-11-29T23:30:58.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1578 stars
+- **Stars / Engagement**: 1608 stars
 
 ---
 
@@ -1523,11 +1523,11 @@ for size in SIZES:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1016** (2026-11-25): **Large-string SETBIT, BITFIELD, SETRANGE and APPEND copy the entire value on small writes**
-  *Symptoms*: ### Summary  While testing i noticed that small updates to large strings copy the entire buffer. This also affects read-only and no-op bitmap operations, making the cost depend on the string size rather than the actual change.  ### Benchmark results  Tested on Apple M3 Pro with KiviDB (release/fat LTO) and Redis 8.10.3 using a 64 MiB string. Each scenario was repeated three times, with replies and final values verified.  | Command | KiviDB | Redis | |---|---:|---:| | SETBIT (unchanged) | 1,423 µs | ≤0.6 µs | | SETBIT (changed) | 2,847 µs | ≤0.6 µs | | BITFIELD INCRBY | 5,033 µs | ≤0.8 µs | | BITFIELD GET | 2,835 µs | ≤0.6 µs | | SETRANGE (3 bytes) | 2,837 µs | ≤0.8 µs | | APPEND (3 bytes) | 1,402 µs | ≤0.3 µs |  With four pipelined clients, KiviDB handled 370–375 SETBIT/s compared to at least 475,000 SETBIT/s on Redis (client-limited).  Peak RSS increased from 202 MiB to 266 MiB during SETBIT and 330 MiB during BITFIELD.  Only a scratch macOS build fix was applied; no string or bitmap logic was changed.  ### Source findings  - `bitmap.rs:118,153` — SETBIT copies the entire value, even for unchanged bits, and copies it again when storing changes. - `bitmap.rs:599,608,724,729` — BITFIELD copies, clones and compares the entire buffer. - `strings.rs:685,1232` — APPEND and SETRANGE fall back to full-buffer copies for non-inline strings.  ### Possible improvement  - Avoid allocations for unchanged SETBIT and read-only BITFIELD operations. - Update only affected bytes when the buffe
+- **Issue #1089** (2026-11-29): **FT.CREATE ... FILTER <expression> is not supported**
+  *Symptoms*: **What happened**  `FT.CREATE` rejects the `FILTER` option with:  `ERR FILTER is not supported by FT.CREATE`  In `src/commands/search.rs`, `"FILTER"` returns an error instead of parsing the index-time filter expression and restricting indexed documents to those matching it.  **How to reproduce**  1. Create a hash document:    `HSET doc:1 title "rust guide" status "published" views 100`    `HSET doc:2 title "rust draft" status "draft" views 200` 2. Create an index with `FILTER`:    `FT.CREATE idx ON HASH PREFIX 1 doc: FILTER "@status == \"published\" && @views >= 50" SCHEMA title TEXT views NUMERIC` 3. Observe the error response: `ERR FILTER is not supported by FT.CREATE`.  **What you expected**  `FT.CREATE` should accept `FILTER <expression>`, evaluate it at index time (during initial backfill, live writes/updates/deletes, and `FT.ALTER`) so only matching documents are included in the index, and report `filter` under `index_definition` in `FT.INFO` (matching Redis / RediSearch behavior).  **Environment**  - KiviDB version (`kividb --version`): `1.2.1` (branch `master` prior to `feat/ft-create-filter`) - Build variant (`default`, `lua`, `tls` or `full`): `default` - Installed from (binary, .deb/.rpm, Docker image, built from source): built from source - OS and architecture: Linux `x86_64` - I/O model, if on Linux (`--io-model`, or the `I/O model` line in the startup log): default - Client library and version, if relevant: N/A (reproduced directly via RESP commands / integratio
 
-- **Issue #949** (2026-11-19): **DEBUG commands remain enabled even when `enable-debug-command` is set to `no`**
-  *Symptoms*: ### Summary  KiviDB accepts the Redis setting `enable-debug-command`, but doesn't enforce it. DEBUG commands still work for users with the required ACL permissions, even when the setting is `no`.  Redis 7+ disables DEBUG by default and supports three modes: `no`, `yes`, and `local`.  ### How to reproduce  ```text CONFIG GET enable-debug-command (empty array)  CONFIG SET enable-debug-command no OK  DEBUG SLEEP 0 OK ```  I also tested ACL permissions. A user with `+@all` can run DEBUG, while a restricted user without DEBUG permission gets `NOPERM`. So ACL checks appear to be working.  ### Expected behavior  - Default `enable-debug-command` to `no`. - Support `no`, `yes`, and `local`, like Redis. - With `no`, reject DEBUG commands. - With `yes`, allow DEBUG if the user has ACL permission. - With `local`, allow DEBUG only through loopback or Unix-socket connections, with ACL permission. - Reject runtime changes through `CONFIG SET`, as Redis treats this as a protected setting. - Return the configured value through `CONFIG GET`.  ### Suggested changes  - Remove `enable-debug-command` from the ignored Redis settings. - Parse and store the setting in server configuration. - Check the setting before running DEBUG commands. - Update tests that use DEBUG to enable it explicitly. - Add tests for all three modes and ACL permissions.  ### Scope  This is a security-hardening and Redis compatibility issue, not an ACL bypass. Existing DEBUG subcommands don't need to change, only when they're
+- **Issue #1086** (2026-11-29): **XINFO STREAM performs quadratic node counting and delays concurrent writes**
+  *Symptoms*: While benchmarking KiviDB streams i noticed that `XINFO STREAM` becomes significantly slower as the stream grows.  ### Benchmark results  | Stream entries | Average latency | p99 | |---|---:|---:| | 100K | 0.586 ms | 1.031 ms | | 300K | 2.619 ms | 3.607 ms | | 1M | 25.609 ms | 30.191 ms |  With four worker threads, running `XINFO STREAM` concurrently with `XADD` on a fresh 1M-entry stream resulted in `XADD` averaging 5.133 ms, with a p99 of 25.439 ms.  ### Root cause  While looked the implementation i found that `node_count()` repeatedly calls `node_len()` to calculate the number of nodes.  https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/stream_extra.rs#L637-L647  Each call to `node_len()` scans `node_starts` from the beginning using `.iter().find()`.  https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/stream_extra.rs#L588-L602  This results in O(K²) complexity where K is the number of recorded node boundaries.  Normal `XINFO STREAM` also calculates the node count twice while holding read locks.  https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/streams.rs#L2952-L2957  This is consistent with the observed concurrent write delays.  After saving and restarting the server average latency dropped from approximately 25.7 ms to 0.197 ms. Since `node_starts` is not persisted in the snapshot, node counting falls back to fixed-size arithmetic.  This sugg
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1544,221 +1544,258 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d3497e5` (2026-11-26)
-**Commit Message**: Regressions: suite 53 recorded with the SETRANGE cases (D4s_v5)
+### Incident Patch 1: `a1952a85` (2026-11-29)
+**Commit Message**: Regression suite 49: tokio-loop configurations, recorded on master (#1098)
 
-**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +1/-1)
+tokio4 and tokio8 configurations for suite 49, with three recorded runs on master 6b8f59cd (Standard_D8s_v5) and their baseline entries.
+
+**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +34/-2)
 ```diff
-@@ -69,7 +69,7 @@ and why.
- | `50-keys-wildcard` | #1018 | Plane's cache invalidation, `KEYS */api/workspaces/acme/labels/*` (django-redis `cache.keys(f"*{key}*")`), over 500,000 keys of 2 KB (`:1:/api/workspaces/other-ws/labels/:user-N`) and 5 that match: one `KEYS` alone (client wall time, median of 20), then GETs of random keys from 500 connections (this suite's own client, one asyncio process a client CPU, each connection one GET at a time) for 10 s, without and with another connection sending the `KEYS` every 250 ms: GETs a second, p99, p99.9 and the slowest GET. `--threads 4` (Redis `--io-threads 4`) on the first half of the CPUs, the clients on the other. Gates in the same session: `KEYS` at most 0.2x v1.2.2's and 0.2x Redis's; the GET p99.9 and the slowest GET with scans at most 0.25x v1.2.2's and 0.25x Redis's; GETs a second with scans within 10 % of recorded; the rest shown. `min_cpus=8`, recorded on a `Standard_D8s_v5` (see [the run](#recorded-run-suite-50)) |
- | `51-filtered-flat-knn` | #1020 | KNN 5 on a FLAT FLOAT32 COSINE index of 100,000 1536-d HASH documents (numpy seed 1020) with #1020's TAG filter, `(@user_id:{user\-<u>|__shared__})`, about 10,090 matching documents (`big`), a second TAG field matching 100 (`small`) and no filter (`none`), one random user of 1,000 and query of 256 each time, `RETURN 1 vector_distance`: lookups a second and p99 from a closed loop of 8 and 64 connections (threads of 4 client processes on the client's CPUs), median of 3 rounds of 10 s; `--threads 4` (Redis `--io-threads 4 --search-workers 4`) on the first half of the CPUs; the exact top 5 of 10 queries of each layout checked against numpy (`wrong_top5`, exactly 0); `used_memory` a document and the load rate. Gates: `big` at 8 and 64 connections at least 1.25x v1.2.2's and 1.15x Redis's in the same session and within 10 % of recorded; `used_memory` a document 5 %; `small` (the Python client is the limit there), `none`, p99s and the load shown. Needs `REGRESS_REDISEARCH_SO` for Redis (as `28`); `min_cpus=8`, recorded on a `Standard_D8s_v5` (see [the run](#recorded-run-suite-51)) |
- | `52-small-lists-memory` | #1022 | Misskey's home timelines: 10,000 lists of 300 ten-byte ids (`load`: `RPUSH`, one element a command through a raw pipelined socket as `redis-cli --pipe` sends them; `load-batch`: one `RPUSH` of 300 a list), then every list taken through 3,000 `LPUSH` + `LTRIM key 0 299` pairs (`timeline`: chunks filled at the front, trimmed at the back and given up), the same lists of 32- and 64-byte elements (`size32`, `size64`) and 10,000 lists of 30 elements (`tiny`): `used_memory` and RSS a list element and `MEMORY USAGE` of the first list, `LLEN` of it (300, 30). Gates: `used_per_element` within 5 % (or 1 B) of recorded, at most 1.3x Redis's in the same session and at most 0.8x v1.2.2's; `rss_per_element` within 10 % (or 1 B) of recorded, at most 1.5x Redis's (1.4x for `timeline`, whose chunks come and go in slab blocks: 1.17x measured) and at most 0.8x v1.2.2's (0.5x for `timeline`); `list_len` as recorded; the RSS of `tiny` (4.5 MB in all) is shown, not gated. Recorded through `run-all.sh --candidate <default build> --only 52 --record` on a `Standard_D4s_v5` with the default-features (glibc) candidate, the v1.2.2 release tarball's binary and the source-built Redis 8.10.2 (`results/pr-1022-52-d4s_v5`) |
--| `53-large-string-writes` | #1027, #1031, #1016, #1065 | one string of 64 MiB a case (`SETRANGE k 67108863 a`), one connection, one call at a time (2,000 calls a round; v1.2.2, which copies the string on every call: 10), 3 rounds: a `SETBIT` that leaves the bit as it is and a `BITFIELD ... GET u8` (#1027), a `SETBIT` that changes a bit, by turns set and cleared (#1031), `APPEND` of 3 bytes and of 1 KiB (#1016), and `SETRANGE` of 3 bytes at the string's end and 1 KiB past it (#1065): the server's own microseconds a call (`INFO commandstats`) and the client's wall time a call, median of the rounds; `bad_replies` and the lengths the appends and `SETRANGE`s end at. Gates in the same session, with fixed margins: every server time at most 0.01x v1.2.2's (100x faster: v1.2.2 takes 30-130 ms a call, the candidate one or two microseconds), every wall time at most 0.05x v1.2.2's and at most 2x Redis's; no gate on the server times against Redis's (both about a microsecond, on a clock of whole microseconds); `bad_replies` exactly 0 and the lengths as recorded. Recorded through `run-all.sh --candidate <default build> --only 53 --record` on a `Standard_D4s_v5` (`results/pr-append-53-record`); the `SETRANGE` cases are not recorded yet |
-+| `53-large-string-writes` | #1027, #1031, #1016, #1065 | one string of 64 MiB a case (`SETRANGE k 67108863 a`), one connection, one call at a time (2,000 calls a round; v1.2.2, which copies the string on every call: 10), 3 rounds: a `SETBIT` that leaves the bit as it is and a `BITFIELD ... GET u8` (#1027), a `SETBIT` that changes a bit, by turns set and cleared (#1031), `APPEND` of 3 byte
+@@ -65,7 +65,7 @@ and why.
+ | `46-values-near-slab-limits` | #240 | string values on both sides of each size where their memory changes kind, each size's keys in a server of their own: 1,900 to 2,200 B with 2,016 / 2,028 (an entry in a 64 KiB slab, then a 1 MiB one); 3,500 to 4,500 B with 4,064 / 4,072 (inline, then a block of its own), 4,088 / 4,100 and, shown, 4,048 / 4,056 (the request crosses 4,096 bytes); 24,000 to 28,000 B with 26,192 / 26,208 (the largest slab block, then the system allocator's). VmRSS and `used_memory` per key, SETs a second (8 pipelining clients overwriting random keys, 3 s, median of 7 trials) and server CPU a SET at each size; gates: RSS per key within 3 % of the value plus the smallest overhead, each boundary's SET rate within 3 % (4,064 / 4,072: within 3 % of its recorded value) (`min_cpus=8`) |
+ | `47-bgsave-collections` | #825 | `BGSAVE` of large collections under writes: `zset` is #825's 20,000 Mastodon home feeds (sorted sets of 800 18-digit status ids; the writer adds a status to a random feed and trims it to 800), `hash` 20,000 hashes of 800 fields (the writer sets a field anew); one writer, pipelines of 40, from 2 s before `BGSAVE` to 1 s after it. The memory before, the peak from `BGSAVE` to its end and the growth (`Pss` summed over the server and the processes it forked, every 50 ms, as suite 39), the slowest `SET` of a probe process sending one every 1 ms during the save (writes are held for the capture), the growth of the server cgroup's `memory.current` and the peak of `Dirty:` in `/proc/meminfo` (the page cache of the spill files and the dump, shown), the dump's size and the save's time. Gates: growth at most 128 MiB (a capture thread hands what it lays out to a spill writer in 1 MiB buffers, 8 MiB of them a thread, #825) and within 25 % or 16 MiB of recorded, peak over idle 5 %, the slowest `SET` within 50 % or 10 ms of recorded and, in both configurations, at most 1.3x v1.2.2's this session; the save must succeed. v1.2.2 (grows by about the dump: +0.45 GiB for `zset`) and Redis shown. Server on the first half of the CPUs, clients on the other; `min_cpus=4`, recorded on a `Standard_D4s_v5` (`results/pr-1009-47-d4s_v5`, Xeon Platinum 8370C, with the `zset` rows; the `hash` rows in `results/hash-capture-47-d4s_v5`, Xeon Platinum 8473C, where the same suite gives `zset` a slowest write of 413.5 ms, v1.2.2 448.8 ms) |
+ | `48-zset-rank-range` | #875 | one sorted set of 1,000, 100,000 and 1,000,000 members (`membr:<i>`, score i, `--threads 2`): `ZRANK` and `ZREVRANK` of a member in the middle half, `ZRANGE` of 10 from such a rank, `ZRANGEBYSCORE -inf +inf LIMIT <rank> 10`, `ZCOUNT` over a quarter of the set, `ZRANGEBYSCORE <score> +inf LIMIT 0 10`, and the writes `ZADD` of a new member at a random score with its `ZREM`, and a `ZINCRBY` that moves a member past the highest score and back: the server's own microseconds a call (`INFO commandstats`) and the client's wall time (reads), median of 3 rounds (writes: 2,000 pairs a round, 7 rounds: the server counts each call in whole microseconds, and a write takes one or two); replies checked in the timed rounds (a rank, a count, a range's first member) and, outside the timing, the first 100 calls of each case compared whole with replies worked out from the dataset (every member and score of a range, each write's reply) (`bad_replies` exactly 0). Gates: `bad_replies` exactly 0; `ZRANK`, `ZREVRANK`, `ZRANGE` from a rank, `ZCOUNT` and `ZRANGEBYSCORE ... LIMIT <rank> 10` at 100,000 and 1,000,000 members on the client's wall time a call against v1.2.2's in the same session, with a fixed floor of how many times faster (no recorded value): 1x (not slower) at 100,000 for `ZRANK`, `ZREVRANK`, `ZRANGE` and `ZCOUNT`, 3x for the `LIMIT` range; at 1,000,000 7x for `ZRANK`, `ZREVRANK` and `ZRANGE`, 3x for `ZCOUNT`, 40x for the `LIMIT` range (a third of the smallest gain seen in three runs, rounded down: a call's wall time carries about 45 us of round trip). Shown, not gated: every server-time row (the candidate's calls take under 5 us against a server clock in whole microseconds), every row at 1,000 members, `ZRANGEBYSCORE <score> +inf LIMIT 0 10` and the writes; their cost is held by the instruction-count rows of `scripts/perf`. Recorded on a D4s_v5 (`results/pr-875-d4s_v5`) |
+-| `49-request-response` | #1015 | @keyv/redis's benchmark shape: 200,000 keys of 1 KB with a TTL, each connection one `SET ... PX` of a key of its share then nine `GET`s, every reply awaited and checked, from this suite's own client (one Python asyncio process a client CPU, at most 4), which is itself the limit, as Node's is in the issue; 1, 4, 16, 48 and 500 connections, `--threads 4` (Redis `--io-threads 4`) on the first half of the CPUs, the client on the other: operations a second, p50 and p99, the server's and the client's CPUs, median of 3 rounds. Gates at 48 connections: at most 1.03x worse than Redis and at least 1.01x better than v1.2.2 in the same session,
 ```
 
-**File**: `benchmarks/1.3.0/regressions/baseline.json` (modified, +227/-69)
+**File**: `benchmarks/1.3.0/regressions/baseline.json` (modified, +1220/-0)
 ```diff
-@@ -35994,14 +35994,14 @@
-       "unit": "us",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 37871.0,
--        "candidate": 0.5455,
--        "redis": 0.813,
-+        "v1_2_2": 38332.4,
-+        "candidate": 1.094,
-+        "redis": 1.549,
-         "vm": "Standard_D4s_v5",
-         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
--        "date": "2026-11-24",
--        "commit": "f3479b36",
--        "label": "pr-append-53-record",
-+        "date": "2026-11-26",
-+        "commit": "3e50cc57",
-+        "label": "pr-1065-53-record",
-         "rustc": "1.100.0",
-         "nproc": 4
-       },
-@@ -36024,9 +36024,9 @@
-         "redis": 73255936.0,
-         "vm": "Standard_D4s_v5",
-         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
--        "date": "2026-11-24",
--        "commit": "f3479b36",
--        "label": "pr-append-53-record",
-+        "date": "2026-11-26",
-+        "commit": "3e50cc57",
-+        "label": "pr-1065-53-record",
-         "rustc": "1.100.0",
-         "nproc": 4
-       },
-@@ -36044,14 +36044,14 @@
-       "unit": "us",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 38110.8891,
--        "candidate": 48.8234,
--        "redis": 47.7974,
-+        "v1_2_2": 38562.7343,
-+        "candidate": 56.9547,
-+        "redis": 57.8328,
-         "vm": "Standard_D4s_v5",
-         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
--        "date": "2026-11-24",
--        "commit": "f3479b36",
--        "label": "pr-append-53-record",
-+        "date": "2026-11-26",
-+        "commit": "3e50cc57",
-+        "label": "pr-1065-53-record",
-         "rustc": "1.100.0",
-         "nproc": 4
-       },
-@@ -36073,14 +36073,14 @@
-       "unit": "us",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 38109.5,
--        "candidate": 0.0195,
--        "redis": 0.2865,
-+        "v1_2_2": 38914.1,
-+        "candidate": 0.048,
-+        "redis": 0.756,
-         "vm": "Standard_D4s_v5",
-         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
--        "date": "2026-11-24",
--        "commit": "f3479b36",
--        "label": "pr-append-53-record",
-+        "date": "2026-11-26",
-+        "commit": "3e50cc57",
-+        "label": "pr-1065-53-record",
-         "rustc": "1.100.0",
-         "nproc": 4
-       },
-@@ -36103,9 +36103,9 @@
-         "redis": 67126873.0,
-         "vm": "Standard_D4s_v5",
-         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
--        "date": "2026-11-24",
--        "commit": "f3479b36",
--        "label": "pr-append-53-record",
-+        "date": "2026-11-26",
-+        "commit": "3e50cc57",
-+        "label": "pr-1065-53-record",
-         "rustc": "1.100.0",
-         "nproc": 4
-       },
-@@ -36123,14 +36123,14 @@
-       "unit": "us",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 38330.6783,
--        "candidate": 47.7555,
--        "redis": 46.4863,
-+        "v1_2_2": 39234.7752,
-+        "candidate": 48.975,
-+        "redis": 55.7706,
-         "vm": "Standard_D4s_v5",
-         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
--        "date": "2026-11-24",
--        "commit": "f3479b36",
--        "label": "pr-append-53-record",
-+        "date": "2026-11-26",
-+        "commit": "3e50cc57",
-+        "label": "pr-1065-53-record",
-         "rustc": "1.100.0",
-         "nproc": 4
-       },
-@@ -36157,9 +36157,9 @@
-         "redis": 0.0,
-         "vm": "Standard_D4s_v5",
-         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
--        "date": "2026-11-24",
--        "commit": "f3479b36",
--        "label": "pr-append-53-record",
-+        "date": "2026-11-26",
-+        "commit": "3e50cc57",
-+        "label": "pr-1065-53-record",
-         "rustc": "1.100.0",
-         "nproc": 4
-       },
-@@ -36177,14 +36177,14 @@
-       "unit": "us",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 75192.4,
--        "candidate": 0.026,
--        "redis": 0.3755,
-+        "v1_2_2": 77233.0,
-+        "candidate": 0.7595,
-+        "redis": 0.3555,
-         "vm": "Standard_D4s_v5",
-         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
--        "date": "2026-11-24",
--        "commit": "f3479b36",
--        "label": "pr-append-53-record",
-+        "date": "2026-11-26",
-+        "commit": "3e50cc57",
-+        "label": "pr-1065-53-record",
-         "rustc": "1.100.0",
-         "nproc": 4
-       },
-@@ -36202,14 +36202,14 @@
-       "unit": "us",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 75442.9157,
--        "candidate": 52.1259,
--        "redis": 50.8643,
-+        "v1_2_2": 77622.2025,
-+        "candidate": 56.01,
-+        "redis": 53.8136,
-         "vm": "Standard_D4s_v5",
-         "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
--        "date": "2026-11-24",
--        "commit": "f3479b36",
--        "label": "pr-append-53-record",
-+        "date": "2026-11-26",
-+        "commit": "3e50cc57",
-+        "label": "pr-1065-53-record",
-         "rustc": "1.100.0",
-         "nproc": 4
-    
+@@ -34736,6 +34736,1226 @@
+         }
+       ]
+     },
++    "49-request-response/tokio4/c16_client_cpus": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_client_cpus",
++      "unit": "cpus",
++      "better": "higher",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 4.0019,
++        "redis": 3.9961,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c16_ops_per_s": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_ops_per_s",
++      "unit": "ops/s",
++      "better": "higher",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 117093.75,
++        "redis": 112638.75,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c16_p50_us": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_p50_us",
++      "unit": "us",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 131.0,
++        "redis": 137.0,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c16_p99_us": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_p99_us",
++      "unit": "us",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 160.0,
++        "redis": 171.0,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c16_server_cpus": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_server_cpus",
++      "unit": "cpus",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 1.7154,
++        "redis": 2.1885,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c1_client_cpus": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c1_client_cpus",
++      "unit": "cpus",
++      "better": "higher",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 0.685,
++        "redis": 0.4502,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c1_ops_per_s": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c1_ops_per_s",
++      "unit": "ops/s",
++      "better": "higher",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 22412.5,
++        "redis": 14588.75,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c1_p50_us": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c1_p50_us",
++      "unit": "us",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 41.0,
++        "redis": 63.0,
++        "vm": "Standard_D8s_v5",
++
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/pr-1065-53-record/env.json` (added, +73/-0)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r1/env.json` (added, +92/-0)
 ```diff
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,92 @@
 +{
-+ "label": "pr-1065-53-record",
-+ "date": "2026-11-26",
-+ "vm": "Standard_D4s_v5",
++ "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++ "date": "2026-11-29",
++ "vm": "Standard_D8s_v5",
 + "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+ "nproc": 4,
-+ "cpu_count": 4,
-+ "calib_ms": 95.0,
++ "nproc": 8,
++ "cpu_count": 8,
++ "calib_ms": 92.7,
 + "kernel": "7.0.0-1017-azure",
 + "glibc": "2.39",
 + "python": "3.12.3",
 + "redis_py": "5.2.1",
-+ "candidate_commit": "3e50cc57",
++ "candidate_commit": "6b8f59cd",
 + "candidate_allocator": "glibc",
 + "suite_seconds": {
-+  "53-large-string-writes": 21
++  "49-request-response": 1039
 + },
 + "scale": "1",
 + "full": "0",
-+ "only": "53",
++ "only": "49",
 + "engines_selected": [
-+  "v1_2_2",
 +  "candidate",
 +  "redis"
 + ],
 + "failures": [],
 + "expected": [
 +  {
-+   "suite": "53-large-string-writes",
-+   "config": "s64m",
++   "suite": "49-request-response",
++   "config": "uring4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "49-request-response",
++   "config": "tokio4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "49-request-response",
++   "config": "tokio8",
 +   "engines": [
 +    "v1_2_2",
 +    "candidate",
@@ -1774,8 +1811,8 @@ Observed empirical fixes and code patches:
 +   "rustc": "1.100.0"
 +  },
 +  "candidate": {
-+   "path": "/home/azureuser/kividb/target/release/kividb",
-+   "sha256": "36a88ac8dd53cba32bcb717e4d706029eb348421bf017d3f943220e7c891ce75",
++   "path": "/home/azureuser/kividb-master",
++   "sha256": "693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca",
 +   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
 +   "rustc": "1.100.0"
 +  },
@@ -1798,512 +1835,268 @@ Observed empirical fixes and code patches:
 + "redis_source_sha256": null,
 + "needs_more_cpus": {},
 + "ran_below_min_cpus": {},
-+ "suite_min_cpus": {},
++ "suite_min_cpus": {
++  "49-request-response": 8
++ },
 + "min_cpus_only": false,
 + "run_failed": false
 +}
 \ No newline at end of file
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/pr-1065-53-record/summary.json` (added, +1/-0)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r1/summary.json` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+{"label":"pr-1065-53-record","env":{"label":"pr-1065-53-record","date":"2026-11-26","vm":"Standard_D4s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":4,"cpu_count":4,"calib_ms":95.0,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"3e50cc57","candidate_allocator":"glibc","suite_seconds":{"53-large-string-writes":21},"scale":"1","full":"0","only":"53","engines_selected":["v1_2_2","candidate","redis"],"failures":[],"expected":[{"suite":"53-large-string-writes","config":"s64m","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb/target/release/kividb","sha256":"36a88ac8dd53cba32bcb717e4d706029eb348421bf017d3f943220e7c891ce75","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"53-large-string-writes/s64m/append_1k_srv_us","suite":"53-large-string-writes","config":"s64m","metric":"append_1k_srv_us","unit":"us","better":"lower","values":{"v1_2_2":38332.4,"candidate":1.094,"redis":1.549},"samples":{"v1_2_2":[38477.6,37988.9,38332.4],"candidate":[1.8475,0.5795,1.094],"redis":[1.6135,1.549,1.4785]},"recorded_candidate":0.5455,"host":null,"gates":[{"gate":{"kind":"vs_v1_2_2","max_x":0.01},"status":"pass","limit":"0.00x v1.2.2 <= 0.01x"}],"status":"pass"},{"key":"53-large-string-writes/s64m/append_1k_strlen","suite":"53-large-string-writes","config":"s64m","metric":"append_1k_strlen","unit":"bytes","better":"higher","values":{"v1_2_2":67142656.0,"candidate":73255936.0,"redis":73255936.0},"samples":{},"recorded_candidate":73255936.0,"host":null,"gates":[{"gate":{"kind":"bound","eq":"recorded"},"status":"pass","limit":"== 73,255,936"}],"status":"pass"},{"key":"53-large-string-writes/s64m/append_1k_us","suite":"53-large-string-writes","config":"s64m","metric":"append_1k_us","unit":"us","better":"lower","values":{"v1_2_2":38562.7343,"candidate":56.9547,"redis":57.8328},"samples":{"v1_2_2":[38756.7199,38212.255,38562.7343],"candidate":[57.5904,51.7928,56.9547],"redis":[57.8328,57.6071,60.6008]},"recorded_candidate":48.8234,"host":null,"gates":[{"gate":{"kind":"vs_v1_2_2","max_x":0.05},"status":"pass","limit":"0.00x v1.2.2 <= 0.05x"},{"gate":{"kind":"vs_redis","max_x":2.0},"status":"pass","limit":"0.98x Redis <= 2x"}],"status":"pass"},{"key":"53-large-string-writes/s64m/append_3b_srv_us","suite":"53-large-string-writes","config":"s64m","metric":"append_3b_srv_us","unit":"us","better":"lower","values":{"v1_2_2":38914.1,"candidate":0.048,"redis":0.756},"samples":{"v1_2_2":[38948.4,38914.1,38897.7],"candidate":[0.048,0.032,0.768],"redis":[0.756,0.744,0.7605]},"recorded_candidate":0.0195,"host":null,"gates":[{"gate":{"kind":"vs_v1_2_2","max_x":0.01},"status":"pass","limit":"0.00x v1.2.2 <= 0.01x"}],"status":"pass"},{"key":"53-large-string-writes/s64m/append_3b_strlen","suite":"53-large-string-writes","config":"s64m","metric":"append_3b_strlen","unit":"bytes","better":"higher","values":{"v1_2_2":67108963.0,"candidate":67126873.0,"redis":67126873.0},"samples":{},"recorded_candidate":67126873.0,"host":null,"gates":[{"gate":{"kind":"bound","eq":"recorded"},"status":"pass","limit":"== 67,126,873"}],"status":"pass"},{"key":"53-large-string-writes/s64m/append_3b_us","suite":"53-large-string-writes","config":"s64m","metric":"append_3b_us","unit":"us","better":"lower","values":{"v1_2_2":39234.7752,"candidate":48.975,"redis":55.7706},"samples":{"v1_2_2":[39306.7945,39234.7752,39199.4723],"candidate":[48.9124,48.975,60.7373],"redis":[58.8806,55.6658,55.7706]},"recorded_candidate":47.7555,"host":null,"gates":[{"gate":{"kind":"vs_v1_2_2","max_x":0.05},"status":"pass","limit":"0.00x v1.2.2 <= 0.05x"},{"gate":{"kind":"vs_redis","max_x":2.0},"status":"pass","limit":"0.88x Redis <= 2x"}],"status":"pass"},{"key":"53-large-string-writes/s64m/bad_replies","suite":"53-large-string-writes","config":"s64m","metric":"bad_replies","unit":"replies","better":"lower","values":{"v1_2_2":0.0,"candidate":0.0,"redis":0.0},"samples":{},"recorded_candidate":0.0,"host":null,"gates":[{"gate":{"kind":"bound","eq":"recorded"},"status":"pass","limit":
++{"label":"master-6b8f59cd-49-tokio-d8s_v5-r1","env":{"label":"master-6b8f59cd-49-tokio-d8s_v5-r1","date":"2026-11-29","vm":"Standard_D8s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":8,"cpu_count":8,"calib_ms":92.7,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"6b8f59cd","candidate_allocator":"glibc","suite_seconds":{"49-request-response":1039},"scale":"1","full":"0","only":"49","engines_selected":["candidate","redis"],"failures":[],"expected":[{"suite":"49-request-response","config":"uring4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio8","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb-master","sha256":"693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{"49-request-response":8},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"49-request-response/tokio4/c16_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_client_cpus","unit":"cpus","better":"higher","values":{"candidate":4.0019,"redis":3.9961},"samples":{},"recorded_candidate":4.0019,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c16_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":117093.75,"redis":112638.75},"samples":{"candidate":[116858.75,117093.75,117276.25],"redis":[112932.5,112638.75,112626.25]},"recorded_candidate":117093.75,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p50_us","suite":"49-request-response","config":"tokio4","metric":"c16_p50_us","unit":"us","better":"lower","values":{"candidate":131.0,"redis":137.0},"samples":{},"recorded_candidate":131.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p99_us","suite":"49-request-response","config":"tokio4","metric":"c16_p99_us","unit":"us","better":"lower","values":{"candidate":160.0,"redis":171.0},"samples":{},"recorded_candidate":160.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_server_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_server_cpus","unit":"cpus","better":"lower","values":{"candidate":1.7154,"redis":2.1885},"samples":{},"recorded_candidate":1.7154,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c1_client_cpus","unit":"cpus","better":"higher","values":{"candidate":0.685,"redis":0.4502},"samples":{},"recorded_candidate":0.685,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c1_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":22412.5,"redis":14588.75},"samples":{"candidate":[22465.0,22330.0,22412.5],"redis":[14588.75,14415.0,14953.75]},"recorded_candidate":22412.5,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p50_us","suite":"49-request-response","config":"tokio4","metric":"c1_p50_us","unit":"us","better":"lower","values":{"candidate":41.0,"redis":63.0},"samples":{},"recorded_candidate":41.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p99_us","suite":"49-request-response","config":"tokio4","metric":"c1_p99_us","unit":"us","better":"lower","values":{"candidate":52.0,"redis":89.0},"samples":{},"recorded_candidate":52.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","li
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/pr-1065-53-record/summary.md` (added, +48/-0)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r1/summary.md` (added, +102/-0)
 ```diff
-@@ -0,0 +1,48 @@
-+# Regression suite: pr-1065-53-record
+@@ -0,0 +1,102 @@
++# Regression suite: master-6b8f59cd-49-tokio-d8s_v5-r1
 +
 +Verdict: **ok**
 +
-+- Machine: Standard_D4s_v5, 4 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
++NOTE: v1.2.2 has no usable value for the speed metrics of 6 gate(s): speed gates were compared absolutely against the recorded values (49-request-response/tokio4/c48_ops_per_s, 49-request-response/tokio4/c500_ops_per_s, 49-request-response/tokio8/c48_ops_per_s, 49-request-response/tokio8/c500_ops_per_s, 49-request-response/uring4/c48_ops_per_s, ...).
++
++- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
 +- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
-+- calibration (indicative only): 95.0 ms for a fixed sha256 loop, 4 cores
++- calibration (indicative only): 92.7 ms for a fixed sha256 loop, 8 cores
 +- Client: Python 3.12.3, redis-py 5.2.1
 +- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
-+- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `36a88ac8dd53cba32bcb717e4d706029eb348421bf017d3f943220e7c891ce75`, rustc 1.100.0
++- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca`, rustc 1.100.0
 +- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00`, sha256 `b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c`
 +- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
-+- candidate commit: `3e50cc57`
-+- date: 2026-11-26; FULL=0, SCALE=1
-+- run time: 53-large-string-writes 21s
++- candidate commit: `6b8f59cd`
++- date: 2026-11-29; FULL=0, SCALE=1
++- run time: 49-request-response 1039s
 +
-+Host speed (this host vs the recorded one; 1.00 = same, below 1 = slower), from v1.2.2 measured in both sessions: global 0.98x over 10 metrics
-+- 53-large-string-writes/s64m: 0.98x (10 metrics)
-+- recorded on Standard_D4s_v5 / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz: 0.98x (10 metrics)
-+
-+## 53-large-string-writes
++## 49-request-response
 +
 +| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
 +|---|---|---|---:|---:|---:|---:|---|---|
-+| s64m | append_1k_srv_us | us | 38,332 | 1.09 | 1.55 | 0.545 | vs_v1_2_2: 0.00x v1.2.2 <= 0.01x | pass |
-+| s64m | append_1k_strlen | bytes | 67,142,656 | 73,255,936 | 73,255,936 | 73,255,936 | bound: == 73,255,936 | pass |
-+| s64m | append_1k_us | us | 38,563 | 56.95 | 57.83 | 48.82 | vs_v1_2_2: 0.00x v1.2.2 <= 0.05x<br>vs_redis: 0.98x Redis <= 2x | pass<br>pass |
-+| s64m | append_3b_srv_us | us | 38,914 | 0.048 | 0.756 | 0.0195 | vs_v1_2_2: 0.00x v1.2.2 <= 0.01x | pass |
-+| s64m | append_3b_strlen | bytes | 67,108,963 | 67,126,873 | 67,126,873 | 67,126,873 | bound: == 67,126,873 | pass |
-+| s64m | append_3b_us | us | 39,235 | 48.98 | 55.77 | 47.76 | vs_v1_2_2: 0.00x v1.2.2 <= 0.05x<br>vs_redis: 0.88x Redis <= 2x | pass<br>pass |
-+| s64m | bad_replies | replies | 0 | 0 | 0 | 0 | bound: == 0 | pass |
-+| s64m | bitfield_get_srv_us | us | 77,233 | 0.759 | 0.355 | 0.026 | vs_v1_2_2: 0.00x v1.2.2 <= 0.01x | pass |
-+| s64m | bitfield_get_us | us | 77,622 | 56.01 | 53.81 | 52.13 | vs_v1_2_2: 0.00x v1.2.2 <= 0.05x<br>vs_redis: 1.04x Redis <= 2x | pass<br>pass |
-+| s64m | setbit_change_srv_us | us | 77,682 | 1.77 | 0.368 | 1.01 | vs_v1_2_2: 0.00x v1.2.2 <= 0.01x | pass |
-+| s64m | setbit_change_us | us | 78,073 | 55.04 | 53.48 | 49.72 | vs_v1_2_2: 0.00x v1.2.2 <= 0.05x<br>vs_redis: 1.03x Redis <= 2x | pass<br>pass |
-+| s64m | setbit_noop_srv_us | us | 38,900 | 0.206 | 0.274 | 0.286 | vs_v1_2_2: 0.00x v1.2.2 <= 0.01x | pass |
-+| s64m | setbit_noop_us | us | 39,232 | 51.28 | 53.46 | 50.39 | vs_v1_2_2: 0.00x v1.2.2 <= 0.05x<br>vs_redis: 0.96x Redis <= 2x | pass<br>pass |
-+| s64m | setrange_gap_srv_us | us | 75,901 | 0.677 | 1.71 | - | vs_v1_2_2: 0.00x v1.2.2 <= 0.01x | pass |
-+| s64m | setrange_gap_strlen | bytes | 67,142,755 | 73,273,945 | 73,273,945 | - | bound: eq: nothing recorded | new |
-+| s64m | setrange_gap_us | us | 76,140 | 54.55 | 58.86 | - | vs_v1_2_2: 0.00x v1.2.2 <= 0.05x<br>vs_redis: 0.93x Redis <= 2x | pass<br>pass |
-+| s64m | setrange_grow_srv_us | us | 76,557 | 2.01 | 0.867 | - | vs_v1_2_2: 0.00x v1.2.2 <= 0.01x | pass |
-+| s64m | setrange_grow_strlen | bytes | 67,108,963 | 67,126,873 | 67,126,873 | - | bound: eq: nothing recorded | new |
-+| s64m | setrange_grow_us | us | 76,800 | 69.51 | 57.86 | - | vs_v1_2_2: 0.00x v1.2.2 <= 0.05x<br>vs_redis: 1.20x Redis <= 2x | pass<br>pass |
-+
-+## Not run this time
-+
-+`01-scan-match/default/dbsize`, `01-scan-match/default/hscan_match_c1000_calls`, `01-scan-match/default/hscan_match_c1000_distinct`, `01-scan-match/default/hscan_match_c1000_ms`, `01-scan-match/default/keys_schedule_ms`, `01-scan-match/default/keys_schedule_returned`, `01-scan-match/default/scan_all_c1000_calls`, `01-scan-match/default/scan_all_c1000_distinct`, `01-scan-match/default/scan_all_c1000_ms`, `01-scan-match/default/scan_infix_c1000_calls`, `01-scan-match/default/scan_infix_c1000_distinct`, `01-scan-match/default/scan_infix_c1000_ms`, `01-scan-match/default/scan_match_c10000_calls`, `01-scan-match/default/scan_match_c10000_distinct`, `01-scan-match/default/scan_match_c10000_ms`, `01-scan-match/default/scan_match_c1000_calls`, `01-scan-match/default/scan_match_c1000_distinct`, `01-scan-match/default/scan_match_c1000_ms`, `01-scan-match/default/sscan_match_c1000_calls`, `01-scan-match/default/sscan_match_c1000_distinct`, `01-scan-match/default/sscan_match_c1000_ms`, `01-scan-match/default/zscan_
++| tokio4 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio4 | c16_ops_per_s | ops/s | - | 117,094 | 112,639 | 117,094 | info | info |
++| tokio4 | c16_p50_us | us | - | 131.0 | 137.0 | 131.0 | info | info |
++| tokio4 | c16_p99_us | us | - | 160.0 | 171.0 | 160.0 | info | info |
++| tokio4 | c16_server_cpus | cpus | - | 1.72 | 2.19 | 1.72 | info | info |
++| tokio4 | c1_client_cpus | cpus | - | 0.685 | 0.45 | 0.685 | info | info |
++| tokio4 | c1_ops_per_s | ops/s | - | 22,412 | 14,589 | 22,412 | info | info |
++| tokio4 | c1_p50_us | us | - | 41.00 | 63.00 | 41.00 | info | info |
++| tokio4 | c1_p99_us | us | - | 52.00 | 89.00 | 52.00 | info | info |
++| tokio4 | c1_server_cpus | cpus | - | 0.301 | 0.457 | 0.301 | info | info |
++| tokio4 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio4 | c48_ops_per_s | ops/s | - | 129,316 | 126,198 | 129,316 | vs_redis: 0.98x Redis <= 1.03x<br>rel: >= 116,385 (10% under 129,316, host speed 1.00x (none)) | pass<br>pass |
++| tokio4 | c48_p50_us | us | - | 366.0 | 373.0 | 366.0 | info | info |
++| tokio4 | c48_p99_us | us | - | 403.0 | 440.0 | 403.0 | info | info |
++| tokio4 | c48_server_cpus | cpus | - | 1.89 | 2.33 | 1.89 | info | info |
++| tokio4 | c4_client_cpus | cpus | - | 2.78 | 2.12 | 2.78 | info | info |
++| tokio4 | c4_ops_per_s | ops/s | - | 61,406 | 46,609 | 61,406 | info | info |
++| tokio4 | c4_p50_us | us | - | 58.00 | 79.00 | 58.00 | info | info |
++| tokio4 | c4_p99_us | us | - | 88.00 | 109.0 | 88.00 | info | info |
++| tokio4 | c4_server_cpus | cpus | - | 1.1 | 1.4 | 1.1 | info | info |
++| tokio4 | c500_client_cpus | cpus | - | 4.01 | 4.01 | 4.01 | info | info |
++| tokio4 | c500_ops_per_s | ops/s | - | 139,375 | 137,034 | 139,375 | vs_redis: 0.98x Redis <= 1.08x<br>rel: >= 125,438 (10% under 139,375, host speed 1.00x (none)) | pass<br>pass |
++| tokio4 | c500_p50_us | us | - | 3,596 | 3,630 | 3,596 | info | info |
++| tokio4 | c500_p99_us | us | - | 4,062 | 4,156 | 4,062 | info | info |
++| tokio4 | c500_server_cpus | cpus | - | 2.05 | 2.36 | 2.05 | info | info |
++| tokio8 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio8 | c16_ops_per_s | ops/s | - | 116,854 | 113,035 | 116,854 | info | info |
++| tokio8 | c16_p50_us | us | - | 131.0 | 137.0 | 131.0 | info | info |
++| tokio8 | c16_p99_us | us | - | 161.0 | 169.0 | 161.0 | info | info |
++| tokio8 | c16_server_cpus | cpus | - | 1.71 | 2.2 | 1.71 | info | info |
++| tokio8 | c1_client_cpus | cpus | - | 0.687 | 0.44 | 0.687 | info | info |
++| tokio8 | c1_ops_per_s | ops/s | - | 22,245 | 14,275 | 22,245 | info | info |
++| tokio8 | c1_p50_us | us | - | 41.00 | 65.00 | 41.00 | info | info |
++| tokio8 | c1_p99_us | us | - | 57.00 | 90.00 | 57.00 | info | info |
++| tokio8 | c1_server_cpus | cpus | - | 0.301 | 0.477 | 0.301 | info | info |
++| tokio8 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio8 | c48_ops_per_s | ops/s | - | 129,704 | 125,342 | 129,704 | vs_redis: 0.97x Redis <= 1.03x<br>rel: >= 116,733 (10% under 129,704, host speed 1.00x (none)) | pass<br>pass |
++| tokio8 | c48_p50_us | us | - | 365.0 | 375.0 | 365.0 | info | info |
++| tokio8 | c48_p99_us | us | - | 401.0 | 444.0 | 401.0 | info | info |
++| tokio8 | c48_server_cpus | cpus | - | 1.91 | 2.33 | 1.91 | info | info |
++| tokio8 | c4_c
 ```
 
----
-
-### Incident Patch 2: `3e50cc57` (2026-11-26)
-**Commit Message**: Add SETRANGE growth regression benchmarks
-
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r2/env.json` (added, +92/-0)
 ```diff
-@@ -998,7 +998,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-   allocator may do by moving it, and a string held elsewhere is copied
-   once, each into a block with room for a quarter more, at most 16 MiB.
-   Before this change such a `SETRANGE` copied a string of more than
--  26,208 bytes whole on every call. A key `SETRANGE` makes is made at its
-+  26,208 bytes whole on every call. A missing key is made at its
-   length, and a value that starts inside the string is written as
-   before. The room is allocated memory: `used_memory`, `maxmemory` and
-   `MEMORY USAGE` count it. Replies, time to live, `WATCH`, keyspace
-```
-
-**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +1/-1)
-```diff
-@@ -69,7 +69,7 @@ and why.
- | `50-keys-wildcard` | #1018 | Plane's cache invalidation, `KEYS */api/workspaces/acme/labels/*` (django-redis `cache.keys(f"*{key}*")`), over 500,000 keys of 2 KB (`:1:/api/workspaces/other-ws/labels/:user-N`) and 5 that match: one `KEYS` alone (client wall time, median of 20), then GETs of random keys from 500 connections (this suite's own client, one asyncio process a client CPU, each connection one GET at a time) for 10 s, without and with another connection sending the `KEYS` every 250 ms: GETs a second, p99, p99.9 and the slowest GET. `--threads 4` (Redis `--io-threads 4`) on the first half of the CPUs, the clients on the other. Gates in the same session: `KEYS` at most 0.2x v1.2.2's and 0.2x Redis's; the GET p99.9 and the slowest GET with scans at most 0.25x v1.2.2's and 0.25x Redis's; GETs a second with scans within 10 % of recorded; the rest shown. `min_cpus=8`, recorded on a `Standard_D8s_v5` (see [the run](#recorded-run-suite-50)) |
- | `51-filtered-flat-knn` | #1020 | KNN 5 on a FLAT FLOAT32 COSINE index of 100,000 1536-d HASH documents (numpy seed 1020) with #1020's TAG filter, `(@user_id:{user\-<u>|__shared__})`, about 10,090 matching documents (`big`), a second TAG field matching 100 (`small`) and no filter (`none`), one random user of 1,000 and query of 256 each time, `RETURN 1 vector_distance`: lookups a second and p99 from a closed loop of 8 and 64 connections (threads of 4 client processes on the client's CPUs), median of 3 rounds of 10 s; `--threads 4` (Redis `--io-threads 4 --search-workers 4`) on the first half of the CPUs; the exact top 5 of 10 queries of each layout checked against numpy (`wrong_top5`, exactly 0); `used_memory` a document and the load rate. Gates: `big` at 8 and 64 connections at least 1.25x v1.2.2's and 1.15x Redis's in the same session and within 10 % of recorded; `used_memory` a document 5 %; `small` (the Python client is the limit there), `none`, p99s and the load shown. Needs `REGRESS_REDISEARCH_SO` for Redis (as `28`); `min_cpus=8`, recorded on a `Standard_D8s_v5` (see [the run](#recorded-run-suite-51)) |
- | `52-small-lists-memory` | #1022 | Misskey's home timelines: 10,000 lists of 300 ten-byte ids (`load`: `RPUSH`, one element a command through a raw pipelined socket as `redis-cli --pipe` sends them; `load-batch`: one `RPUSH` of 300 a list), then every list taken through 3,000 `LPUSH` + `LTRIM key 0 299` pairs (`timeline`: chunks filled at the front, trimmed at the back and given up), the same lists of 32- and 64-byte elements (`size32`, `size64`) and 10,000 lists of 30 elements (`tiny`): `used_memory` and RSS a list element and `MEMORY USAGE` of the first list, `LLEN` of it (300, 30). Gates: `used_per_element` within 5 % (or 1 B) of recorded, at most 1.3x Redis's in the same session and at most 0.8x v1.2.2's; `rss_per_element` within 10 % (or 1 B) of recorded, at most 1.5x Redis's (1.4x for `timeline`, whose chunks come and go in slab blocks: 1.17x measured) and at most 0.8x v1.2.2's (0.5x for `timeline`); `list_len` as recorded; the RSS of `tiny` (4.5 MB in all) is shown, not gated. Recorded through `run-all.sh --candidate <default build> --only 52 --record` on a `Standard_D4s_v5` with the default-features (glibc) candidate, the v1.2.2 release tarball's binary and the source-built Redis 8.10.2 (`results/pr-1022-52-d4s_v5`) |
--| `53-large-string-writes` | #1027, #1031, #1016 | one string of 64 MiB a case (`SETRANGE k 67108863 a`), one connection, one call at a time (2,000 calls a round; v1.2.2, which copies the string on every call: 10), 3 rounds: a `SETBIT` that leaves the bit as it is and a `BITFIELD ... GET u8` (#1027), a `SETBIT` that changes a bit, by turns set and cleared (#1031), and `APPEND` of 3 bytes and of 1 KiB (#1016): the server's own microseconds a call (`INFO commandstats`) and the client's wall time a call, median of the rounds; `bad_replies` and the lengths the appends end at. Gates in the same session, with fixed margins: every server time at most 0.01x v1.2.2's (100x faster: v1.2.2 takes 30-130 ms a call, the candidate one or two microseconds), every wall time at most 0.05x v1.2.2's and at most 2x Redis's; no gate on the server times against Redis's (both about a microsecond, on a clock of whole microseconds); `bad_replies` exactly 0 and the lengths as recorded. Recorded through `run-all.sh --candidate <default build> --only 53 --record` on a `Standard_D4s_v5` (`results/pr-append-53-record`) |
-+| `53-large-string-writes` | #1027, #1031, #1016, #1065 | one string of 64 MiB a case (`SETRANGE k 67108863 a`), one connection, one call at a time (2,000 calls a round; v1.2.2, which copies the string on every call: 10), 3 rounds: a `SETBIT` that leaves the bit as it is and a `BITFIELD ... GET u8` (#1027), a `SETBIT` that changes a bit, by turns set and cleared (#1031), `APPEND` of 3 bytes and of 1 KiB (#1016), and `SETRANGE` of 3 bytes at the string's end and 1 KiB past it (#1065): the server's own microseconds a call (
-```
-
-**File**: `benchmarks/1.3.0/regressions/suites/53-large-string-writes.py` (modified, +22/-9)
-```diff
-@@ -1,15 +1,16 @@
- #!/usr/bin/env python3
- """#1016: writes to a large string cost the same whatever its length.
- 
--Three changes of 1.3.0 make a command on a long string cost what the bytes
-+Four changes of 1.3.0 make a command on a long string cost what the bytes
- it touches cost, not what the string's length does: #1027 reads a bit or a
- field where the string is kept (a `SETBIT` that leaves the bit as it is, a
- `BITFIELD` with only `GET`s), #1031 writes a `SETBIT` that changes a bit in
--place when nothing but its key holds the string, and #1016's `APPEND`
-+place when nothing but its key holds the string, #1016's `APPEND`
- writes in place too, a long string keeping room for the next appends
- (a quarter of its length, at most 16 MiB) and growing by `realloc` when it
--has none left. In v1.2.2 each of these copied the whole string, twice for
--a `SETBIT` that changed a bit.
-+has none left, and #1065 grows a string a `SETRANGE` writes at or past its
-+end as an `APPEND` does. In v1.2.2 each of these copied the whole string,
-+twice for a `SETBIT` that changed a bit.
- 
- Dataset, one server, one key per case: a string of 64 MiB (`SETRANGE k
- 67108863 a`: zero bytes and an `a`), made afresh for each case.
-@@ -23,13 +24,17 @@
-   setbit_change   SETBIT k <bit> 1, then SETBIT k <bit> 0, by turns
-   append_3b       APPEND k abc
-   append_1k       APPEND k <1,024 bytes>
-+  setrange_grow   SETRANGE k <length> abc (at the string's end)
-+  setrange_gap    SETRANGE k <length + 1,024> abc (1,024 zero bytes before it)
- 
- Each emits `<case>_srv_us`, the server's own microseconds a call (`INFO
- commandstats`, reset before each round), and `<case>_us`, the client's wall
- time a call, round trip included. `bad_replies` counts replies that are not
- what the case makes them (0 for the no-op `SETBIT`, `[0]` for the field,
--the old bit, the new length); `append_3b_strlen` and `append_1k_strlen` are
--the lengths the appends end at.
-+the old bit, the new length); `append_3b_strlen`, `append_1k_strlen`,
-+`setrange_grow_strlen` and `setrange_gap_strlen` are the lengths the strings
-+end at. Every `SETRANGE` writes from the end its key's string has then, so
-+each call grows it, and none makes the key or writes inside the string.
- 
- Gates, all in the same session, with large fixed margins rather than
- recorded values: every `<case>_srv_us` at most 0.01x v1.2.2's (at least
-@@ -38,7 +43,7 @@
- at most 0.05x v1.2.2's (the round trip, about 50 us from Python, bounds
- what can be seen) and at most 2x Redis's. The server times are not gated
- against Redis's: both are around a microsecond, and the server clock counts
--whole microseconds. `bad_replies` exactly 0, and the two lengths as
-+whole microseconds. `bad_replies` exactly 0, and the four lengths as
- recorded (they follow from the call counts).
- """
- import os
-@@ -54,8 +59,10 @@
- LEN = 64 << 20
- ROUNDS = 3
- WARM = 3
--CASES = ["setbit_noop", "bitfield_get", "setbit_change", "append_3b", "append_1k"]
-+CASES = ["setbit_noop", "bitfield_get", "setbit_change", "append_3b", "append_1k",
-+         "setrange_grow", "setrange_gap"]
- KILO = b"x" * 1024
-+GAP = 1024
- 
- 
- def calls_for(ctx):
-@@ -84,6 +91,12 @@ def plan(case, key, length):
-         return (lambda i: (["BITFIELD", key, "GET", "u8", LEN // 2], [0])), "bitfield"
-     if case == "setbit_change":
-         return (lambda i: (["SETBIT", key, bit, 1 - i % 2], i % 2)), "setbit"
-+    if case.startswith("setrange"):
-+        # Call i writes at the end calls 0..i-1 left, after the gap.
-+        gap = GAP if case == "setrange_gap" else 0
-+        step = gap + 3
-+        return (lambda i: (["SETRANGE", key, length + step * i + gap, "abc"],
-+                           length + step * (i + 1))), "setrange"
-     step = 3 if case == "append_3b" else 1024
-     extra = b"abc" if case == "append_3b" else KILO
-     return (lambda i: (["APPEND", key, extra], length + step * (i + 1))), "append"
-@@ -122,7 +135,7 @@ def run(ctx):
-         ctx.raw["cases"][case] = {"wall_us": wall, "server_us": server, "strlen": c.strlen(key)}
-         ctx.emit(case + "_srv_us", median(server), "us", "lower", gate=vs_v1_2_2(0.01), samples=server)
-         ctx.emit(case + "_us", median(wall), "us", "lower", gate=gate_wall, samples=wall)
--        if case.startswith("append"):
-+        if case.startswith(("append", "setrange")):
-             ctx.emit(case + "_strlen", c.strlen(key), "bytes", "higher", gate=EXACT)
-         c.delete(key)
-     ctx.emit("bad_replies", bad, "replies", "lower", gate=EXACT)
-```
-
----
-
-### Incident Patch 3: `86d2a651` (2026-11-26)
-**Commit Message**: Merge pull request #1058 from lofoneh/fix/1054-error-values
-
-Scripts: what error() raises is placed as Redis places it (#1054)
-
-**File**: `CHANGELOG.md` (modified, +30/-8)
-```diff
-@@ -675,10 +675,28 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-   arithmetic on a nil value` was not counted at all.
- 
- - **`error` reads a number as Lua 5.1 does (#1054).** Raised with a level,
--  a number gets the place before it, as a string does: `error(42)` on
--  line 2 is `user_script:2: 42`. What a script catches is what it would
--  catch in Redis: `pcall(error, 42)` gives the string `"42"`, where it gave
--  the number; `pcall(error, 42, 0)` still gives the number.
-+  a number gets the place before it, as a string does, and is written
-+  `%.14g`, as Redis's Lua writes it: `error(42)` on line 2 is
-+  `user_script:2: 42`, and `error(10/2)` is `user_script:2: 5`, not `5.0`;
-+  `error(10/2, 0)` replies `ERR 5`. What a script catches is what it would catch in Redis: `pcall(error, 42)`
-+  gives the string `"42"`, where it gave the number; `pcall(error, 42, 0)`
-+  still gives the number.
-+
-+- **`error` of a value that is not a string replies it with no place of its
-+  own (#1054).** `error(nil)`, `error(true)`, `error(false)`, `error()` and
-+  `error(42, 0)` reply `ERR nil`, `ERR true`, `ERR false`, `ERR nil` and
-+  `ERR 42`, then `script: <sha>, on @user_script:N.` with the line they
-+  were raised on, as in Redis; they replied `ERR user_script:1: nil …`
-+  whatever the line. Inside `coroutine.wrap`, `N` is the line in the
-+  coroutine, where Redis names the line of the call: Lua 5.4's `wrap`
-+  places a string only and raises anything else as it is (Redis's, Lua
-+  5.1's, places a number too, so that `error(42, 0)` there replies
-+  `ERR user_script:4: 42 …`).
-+
-+- **A nil index error reads `attempt to index a nil value` however it is
-+  raised (#1054).** Caught and raised again with `error(e, 0)`, it replied
-+  the whole of Lua 5.4's message (`attempt to index a nil value (local
-+  't')`); it is cut now as the one raised where it happened is.
- 
- - **A function library's lines are counted from its `#!lua` line, under
-   Redis's name `user_function` (#1054).** A `FUNCTION LOAD` error says
-@@ -2557,10 +2575,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- - **A script's error says where in the script it happened, as in Redis
-   (#1054).** A runtime error keeps the `user_script:N:` Lua gives it, and
-   its reply ends `script: <sha>, on @user_script:N.`, `N` being the line
--  it left the script from. An `EVAL`'d script that does not compile is
--  reported as `SCRIPT LOAD` reports it, `Error compiling script (new
--  function): user_script:N: …`, where it said `user_script:1` whatever the
--  line. `FCALL` names `user_function` and the function.
-+  it left the script from (`=[C]:-1` when `error` was called by a C
-+  function, as with `string.gsub(s, p, error)`, as Redis has it). An
-+  `EVAL`'d script that does not compile is reported as `SCRIPT LOAD`
-+  reports it, `Error compiling script (new function): user_script:N: …`,
-+  where it said `user_script:1` whatever the line. `error(nil)`,
-+  `error(true)`, `error(false)`, `error()` and `error(42, 0)` name the line
-+  they were raised on.
-+  `FCALL` names `user_function` and the function, a table error too.
- 
- - **`CONFIG REWRITE` writes every setting the server runs with, and no
-   `replicaof` after `REPLICAOF NO ONE`.** It writes each setting
-```
-
-**File**: `src/commands/lua.rs` (modified, +204/-129)
-```diff
-@@ -747,20 +747,14 @@ fn lua_error_message(error: &LuaError) -> String {
-         LuaError::SyntaxError { message, .. } => message.clone(),
-         other => other.to_string(),
-     };
--    if let Some((_, msg)) = marked_table_error(&message) {
--        return msg.to_string();
--    }
--    // A string `error` raised, kept with its place (`remember_error_place`):
--    // its message. `error` is not there while a library loads, as in Redis,
--    // but nothing marked is let out if that changes.
--    if let Some(at) = message.find(PLACE_ERROR_MARK) {
--        let marked = &message[at + PLACE_ERROR_MARK.len()..];
--        let marked = &marked[..marked.find('\n').unwrap_or(marked.len())];
--        return marked
--            .splitn(3, '\u{1}')
--            .nth(2)
--            .unwrap_or(marked)
--            .to_string();
-+    // A table's `err`, or what `error` raised kept with its place
-+    // (`remember_error_place`): its message. `error` is not there while a
-+    // library loads, as in Redis, but nothing marked is let out if that
-+    // changes.
-+    for mark in [TABLE_ERROR_MARK, PLACE_ERROR_MARK] {
-+        if let Some((_, _, msg)) = marked_error(&message, mark) {
-+            return msg.to_string();
-+        }
-     }
-     message
-         .lines()
-@@ -4362,27 +4356,48 @@ fn normalize_redis_eval_nil_index_error(s: String) -> String {
- /// message: as `SCRIPT LOAD` says it ([`script_compiles`]).
- const SCRIPT_COMPILE_ERROR: &str = "ERR Error compiling script (new function): ";
- 
--/// A Lua error that says where in the script it happened (`user_script:3:
--/// …`, `user_function:7: …`), kept with that place for the reply's tail,
--/// the message as Lua gives it (#1054). `attempt to index a nil value` drops
--/// what Lua 5.4 adds after it, as [`normalize_redis_eval_nil_index_error`]
--/// has it, so that the reply reads `… nil value script: …` as Redis's does.
--fn placed_error(message: &str) -> Option<String> {
--    let (chunk, rest) = ["user_script", "user_function"]
-+/// The place Lua puts before a message from a script's code
-+/// (`user_script:3: `, `user_function:7: `): the chunk, the line and what
-+/// follows.
-+fn place_prefix(message: &str) -> Option<(&'static str, &str, &str)> {
-+    ["user_script", "user_function"]
-         .into_iter()
--        .find_map(|chunk| Some((chunk, message.strip_prefix(chunk)?.strip_prefix(':')?)))?;
--    let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
--    let (line, what) = (&rest[..digits], rest[digits..].strip_prefix(": ")?);
--    if line.is_empty() {
--        return None;
-+        .find_map(|chunk| {
-+            let rest = message.strip_prefix(chunk)?.strip_prefix(':')?;
-+            let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
-+            if digits == 0 {
-+                return None;
-+            }
-+            Some((chunk, &rest[..digits], rest[digits..].strip_prefix(": ")?))
-+        })
+@@ -0,0 +1,92 @@
++{
++ "label": "master-6b8f59cd-49-tokio-d8s_v5-r2",
++ "date": "2026-11-29",
++ "vm": "Standard_D8s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 8,
++ "cpu_count": 8,
++ "calib_ms": 92.3,
++ "kernel": "7.0.0-1017-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "6b8f59cd",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "49-request-response": 1040
++ },
++ "scale": "1",
++ "full": "0",
++ "only": "49",
++ "engines_selected": [
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "49-request-response",
++   "config": "uring4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "49-request-response",
++   "config": "tokio4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "49-request-response",
++   "config": "tokio8",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/azureuser/kividb-master",
++   "sha256": "693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca",
++   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
++   "rustc": "1.100.0"
++  },
++  "redis": {
++   "path": "/opt/redis-8.10.2/src/redis-server",
++   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": null,
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {
++  "49-request-response": 8
++ },
++ "min_cpus_only": false,
++ "run_failed": false
 +}
-+
-+/// `attempt to index a nil value`, behind whatever places come before it,
-+/// without what Lua 5.4 adds after it (`(local 't')`, `(field 'x')`), as
-+/// [`normalize_redis_eval_nil_index_error`] has it: Redis's suite matches
-+/// `*attempt to index a nil value script*`. The same error reads the same,
-+/// raised where it happened or caught and raised again (#1055 review).
-+fn index_nil_trimmed(message: &str) -> &str {
-+    const NIL_INDEX: &str = "attempt to index a nil value";
-+    let mut rest = message;
-+    while let Some((_, _, after)) = place_prefix(rest) {
-+        rest = after;
-     }
--    let what = if what.starts_with("attempt to index a nil value") {
--        "attempt to index a nil value"
-+    if rest.starts_with(NIL_INDEX) {
-+        &message[..message.len() - rest.len() + NIL_INDEX.len()]
-     } else {
--        what
--    };
-+        message
-+    }
-+}
-+
-+/// A Lua error that says where in the script it happened (`user_script:3:
-+/// …`, `user_function:7: …`), kept with that place for the reply's tail,
-+/// the message as Lua gives it ([`index_nil_trimmed`]) (#1054).
-+fn placed_error(message: &str) -> Option<String> {
-+    let (chunk, line, _) = place_prefix(message)?;
-     Some(format!(
--        "{PLACE_ERROR_MARK}{chunk}\u{1}{line}\u{1}{chunk}:{line}: {what}"
-+        "{PLACE_ERROR_MARK}@{chunk}\u{1}{line}\u{1}{}",
-+        index_nil_trimmed(message)
-     ))
- }
- 
-@@ -4411,8 +4426,10 @@ fn redis_simple_error_has_category_prefix(s: &str) -> bool {
-             .all(|c| c.is_ascii_uppercase() || c == '_' || c == '-')
- }
- 
--/// What [`remember_error_table`] puts before a table's `err`, then the line
--/// and a `\u{1}`. Not NUL: mlua reads an error's message as a C string.
-+/// What [`remember_error_table`] puts before a table's `err`, then the
-+/// source as Redis names it (`@user_script`, `@user_function`, `=[C]`) and
-+/// the line, each followed by a `\u{1}`. Not NUL: mlua reads an error's
-+/// message as a C string.
- const TABLE_ERROR_MARK: &str = "\u{1}kividb-error\u{1}";
- 
- thread_local! {
-@@ -4429,16 +4446,21 @@ threa
+\ No newline at end of file
 ```
 
-**File**: `tests/luascripting.rs` (modified, +423/-0)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r2/summary.json` (added, +1/-0)
 ```diff
-@@ -3806,3 +3806,426 @@ fn a_number_error_caught_is_what_redis_s_lua_gives() {
-         }
-     }
- }
+@@ -0,0 +1 @@
++{"label":"master-6b8f59cd-49-tokio-d8s_v5-r2","env":{"label":"master-6b8f59cd-49-tokio-d8s_v5-r2","date":"2026-11-29","vm":"Standard_D8s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":8,"cpu_count":8,"calib_ms":92.3,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"6b8f59cd","candidate_allocator":"glibc","suite_seconds":{"49-request-response":1040},"scale":"1","full":"0","only":"49","engines_selected":["candidate","redis"],"failures":[],"expected":[{"suite":"49-request-response","config":"uring4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio8","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb-master","sha256":"693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{"49-request-response":8},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"49-request-response/tokio4/c16_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_client_cpus","unit":"cpus","better":"higher","values":{"candidate":4.001,"redis":3.9958},"samples":{},"recorded_candidate":4.0019,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c16_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":116890.0,"redis":112963.75},"samples":{"candidate":[116695.0,116890.0,117351.25],"redis":[112938.75,113141.25,112963.75]},"recorded_candidate":117093.75,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p50_us","suite":"49-request-response","config":"tokio4","metric":"c16_p50_us","unit":"us","better":"lower","values":{"candidate":131.0,"redis":137.0},"samples":{},"recorded_candidate":131.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p99_us","suite":"49-request-response","config":"tokio4","metric":"c16_p99_us","unit":"us","better":"lower","values":{"candidate":160.0,"redis":169.0},"samples":{},"recorded_candidate":160.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_server_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_server_cpus","unit":"cpus","better":"lower","values":{"candidate":1.7119,"redis":2.2325},"samples":{},"recorded_candidate":1.7154,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c1_client_cpus","unit":"cpus","better":"higher","values":{"candidate":0.6823,"redis":0.4467},"samples":{},"recorded_candidate":0.685,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c1_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":22266.25,"redis":14330.0},"samples":{"candidate":[22217.5,22338.75,22266.25],"redis":[14187.5,14747.5,14330.0]},"recorded_candidate":22412.5,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p50_us","suite":"49-request-response","config":"tokio4","metric":"c1_p50_us","unit":"us","better":"lower","values":{"candidate":41.0,"redis":65.0},"samples":{},"recorded_candidate":41.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p99_us","suite":"49-request-response","config":"tokio4","metric":"c1_p99_us","unit":"us","better":"lower","values":{"candidate":55.0,"redis":90.0},"samples":{},"recorded_candidate":52.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limi
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r2/summary.md` (added, +102/-0)
+```diff
+@@ -0,0 +1,102 @@
++# Regression suite: master-6b8f59cd-49-tokio-d8s_v5-r2
 +
-+// ── #1055 review, second part: values, numbers and frames as Redis has them ──
++Verdict: **ok**
 +
-+/// `error` reads a number as Lua 5.1 does: as a string with the place
-+/// before it, written `%.14g` (`10/2` is `5`, not 5.4's `5.0`); at level 0
-+/// the reply writes it so too. What a script catches is what it would
-+/// catch in Redis.
-+#[test]
-+fn error_reads_a_number_as_lua_51_does() {
-+    let _serial = LUA_SCRIPTING_SERIAL.lock().unwrap();
-+    let port = free_port();
-+    start_server(port);
-+    let mut c = Conn::connect(port);
++NOTE: v1.2.2 has no usable value for the speed metrics of 6 gate(s): speed gates were compared absolutely against the recorded values (49-request-response/tokio4/c48_ops_per_s, 49-request-response/tokio4/c500_ops_per_s, 49-request-response/tokio8/c48_ops_per_s, 49-request-response/tokio8/c500_ops_per_s, 49-request-response/uring4/c48_ops_per_s, ...).
 +
-+    // Caught with a level: the string 5.1 makes of it.
-+    match c.cmds(&[
-+        "EVAL",
-+        "local ok, e = pcall(error, 10/2) return {type(e), e}",
-+        "0",
-+    ]) {
-+        RespValue::Array(items) => {
-+            assert_eq!(items[0].as_str(), "string");
-+            assert_eq!(items[1].as_str(), "5");
-+        }
-+        other => panic!("{other:?}"),
-+    }
++- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
++- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
++- calibration (indicative only): 92.3 ms for a fixed sha256 loop, 8 cores
++- Client: Python 3.12.3, redis-py 5.2.1
++- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
++- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca`, rustc 1.100.0
++- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00`, sha256 `b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c`
++- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
++- candidate commit: `6b8f59cd`
++- date: 2026-11-29; FULL=0, SCALE=1
++- run time: 49-request-response 1040s
 +
-+    for (script, expected) in [
-+        (
-+            "local x = 1\nerror(10/2)",
-+            "ERR user_script:2: 5 script: {sha}, on @user_script:2.",
-+        ),
-+        (
-+            "local x = 1\nerror(10/2, 0)",
-+            "ERR 5 script: {sha}, on @user_script:2.",
-+        ),
-+        (
-+            "error(-0.0)",
-+            "ERR user_script:1: -0 script: {sha}, on @user_script:1.",
-+        ),
-+        (
-+            "error(1e20)",
-+            "ERR user_script:1: 1e+20 script: {sha}, on @user_script:1.",
-+        ),
-+        (
-+            "error(0.1)",
-+            "ERR user_script:1: 0.1 script: {sha}, on @user_script:1.",
-+        ),
-+    ] {
-+        assert_script_error(&mut c, script, &["0"], expected);
-+    }
-+}
++## 49-request-response
 +
-+/// `error` given something that is not a string (or given nothing): what
-+/// Redis's `tostring` says of it, and the line it was raised on.
-+#[test]
-+fn error_with_a_value_that_is_not_a_string_names_where_it_was_raised() {
-+    let _serial = LUA_SCRIPTING_SERIAL.lock().unwrap();
-+    let port = free_port();
-+    start_server(port);
-+    let mut c = Conn::connect(port);
-+    c.cmds(&["SET", "notint", "abc"]);
-+
-+    for (raise, said) in [
-+        ("error(42, 0)", "42"),
-+        ("error(nil)", "nil"),
-+        ("error(true)", "true"),
-+        ("error(false)", "false"),
-+        ("error()", "nil"),
-+    ] {
-+        assert_script_error(
-+            &mut c,
-+            &format!("local x = 1\n{raise}"),
-+            &["0"],
-+            &format!("ERR {said} script: {{sha}}, on @user_script:2."),
-+        );
-+    }
-+    // A field of what `pcall` caught that is not there.
-+    assert_script_error(
-+        &mut c,
-+        "local ok, e = pcall(redis.call, 'INCR', KEYS[1])\nerror(e.err, 0)",
-+        &["1", "notint"],
-+        "ERR nil script: {sha}, on @user_script:2.",
-+    );
-+}
-+
-+/// Where Redis's message handler finds an error raised through other
-+/// functions: one frame past `error`, which is `=[C]:-1` when `error` was
-+/// called by a C function (`string.gsub(s, p, error)`), and the line a
-+/// coroutine or a `pcall`/`xpcall` that caught the error raises it again on.
-+#[test]
-+fn an_error_raised_through_other_functions_is_placed_as_in_redis() {
-+    let _serial = LUA_SCRIPTING_SERIAL.lock().unwrap();
-+    let port = free_port();
-+    start_server(port);
-+    let mut c = Conn::connect(port);
-+
-+    let caught = "local ok, e = xpcall(function()\n  local x\n  return x + 1\nend, function(m) return m end)\n";
-+    for (script, expected) in [
-+        (
-+            "local x = 1\nreturn string.gsub('abc', 'b', error)".to_string(),
-+            "ERR b script: {sha}, on =[C]:-1.",
-+        ),
-+        (
-+            "local t = {3, 1, 2}\ntable.sort(t, function(a, b) error('sboom') end)".to_string(),
-+            "ERR user_script:2: sboom script: {sha}, on @user_script:2.",
-+        ),
-+        (
-+            "local f = coroutine.wrap(function()\n  error('cboom')\nend)\nf()".to_string(),
-+            "ERR user_script:4: user_script:2: cboom script: {sha}, on @user_script:4.",
-+        ),
-+        (
-+            "local f = coroutine.wrap(function()\n  local b\n  return 1 + b\nend)\nf()".to_string(),
-+            "ERR user_script:5: user_script:3: attempt to perform arithmetic on a nil value \
-+             (local 'b') script: {sha}, on @user_script:5.",
-+        ),
-+        (
-+            format!("{caught}error(e)"),
-+            "ERR user_script:5: user_script:3: attempt to perform arithmetic on a nil value \
-+             (local 'x') script: {sha}, on @user_script:5.",
-+        ),
-+        (
-+            format!("{caught}error(e, 0)"),
-+            "ERR user_script:3: attempt to perform arithmetic on a nil value (local 'x') \
-+             script: {sha}, on @user_script:5.",
-+        ),
-+    ] {
-+        assert_script_error(&mut c, &script, &["0"], expected);
-+    }
-+}
-+
-+/// A message's line breaks are spaces in the reply, which is one line.
-+#[test]
-+fn an_error_message_is_
++| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
++|---|---|---|---:|---:|---:|---:|---|---|
++| tokio4 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio4 | c16_ops_per_s | ops/s | - | 116,890 | 112,964 | 117,094 | info | info |
++| tokio4 | c16_p50_us | us | - | 131.0 | 137.0 | 131.0 | info | info |
++| tokio4 | c16_p99_us | us | - | 160.0 | 169.0 | 160.0 | info | info |
++| tokio4 | c16_server_cpus | cpus | - | 1.71 | 2.23 | 1.72 | info | info |
++| tokio4 | c1_client_cpus | cpus | - | 0.682 | 0.447 | 0.685 | info | info |
++| tokio4 | c1_ops_per_s | ops/s | - | 22,266 | 14,330 | 22,412 | info | info |
++| tokio4 | c1_p50_us | us | - | 41.00 | 65.00 | 41.00 | info | info |
++| tokio4 | c1_p99_us | us | - | 55.00 | 90.00 | 52.00 | info | info |
++| tokio4 | c1_server_cpus | cpus | - | 0.302 | 0.471 | 0.301 | info | info |
++| tokio4 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio4 | c48_ops_per_s | ops/s | - | 129,280 | 126,139 | 129,316 | vs_redis: 0.98x Redis <= 1.03x<br>rel: >= 116,385 (10% under 129,316, host speed 1.00x (none)) | pass<br>pass |
++| tokio4 | c48_p50_us | us | - | 367.0 | 373.0 | 366.0 | info | info |
++| tokio4 | c48_p99_us | us | - | 401.0 | 439.0 | 403.0 | info | info |
++| tokio4 | c48_server_cpus | cpus | - | 1.89 | 2.34 | 1.89 | info | info |
++| tokio4 | c4_client_cpus | cpus | - | 2.8 | 2.15 | 2.78 | info | info |
++| tokio4 | c4_ops_per_s | ops/s | - | 60,792 | 47,111 | 61,406 | info | info |
++| tokio4 | c4_p50_us | us | - | 59.00 | 80.00 | 58.00 | info | info |
++| tokio4 | c4_p99_us | us | - | 90.00 | 104.0 | 88.00 | info | info |
++| tokio4 | c4_server_cpus | cpus | - | 1.09 | 1.4 | 1.1 | info | info |
++| tokio4 | c500_client_cpus | cpus | - | 4.02 | 4.01 | 4.01 | info | info |
++| tokio4 | c500_ops_per_s | ops/s | - | 137,812 | 137,188 | 139,375 | vs_redis: 1.00x Redis <= 1.08x<br>rel: >= 125,438 (10% under 139,375, host speed 1.00x (none)) | pass<br>pass |
++| tokio4 | c500_p50_us | us | - | 3,634 | 3,637 | 3,596 | info | info |
++| tokio4 | c500_p99_us | us | - | 4,152 | 4,180 | 4,062 | info | info |
++| tokio4 | c500_server_cpus | cpus | - | 2.05 | 2.37 | 2.05 | info | info |
++| tokio8 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio8 | c16_ops_per_s | ops/s | - | 116,904 | 112,256 | 116,854 | info | info |
++| tokio8 | c16_p50_us | us | - | 131.0 | 138.0 | 131.0 | info | info |
++| tokio8 | c16_p99_us | us | - | 161.0 | 172.0 | 161.0 | info | info |
++| tokio8 | c16_server_cpus | cpus | - | 1.72 | 2.2 | 1.71 | info | info |
++| tokio8 | c1_client_cpus | cpus | - | 0.681 | 0.454 | 0.687 | info | info |
++| tokio8 | c1_ops_per_s | ops/s | - | 22,130 | 14,670 | 22,245 | info | info |
++| tokio8 | c1_p50_us | us | - | 41.00 | 63.00 | 41.00 | info | info |
++| tokio8 | c1_p99_us | us | - | 58.00 | 88.00 | 57.00 | info | info |
++| tokio8 | c1_server_cpus | cpus | - | 0.307 | 0.455 | 0.301 | info | info |
++| tokio8 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio8 | c48_ops_per_s | ops/s | - | 129,900 | 125,661 | 129,704 | vs_redis: 0.97x Redis <= 1.03x<br>rel: >= 116,733 (10% under 129,704, host speed 1.00x (none)) | pass<br>pass |
++| tokio8 | c48_p50_us | us | - | 364.0 | 374.0 | 365.0 | info | info |
++| tokio8 | c48_p99_us | us | - | 402.0 | 440.0 | 401.0 | info | info |
++| tokio8 | c48_server_cpus | cpus | - | 1.92 | 2.33 | 1.91 | info | info |
++| tokio8 | c4
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1067** (2026-11-27): Allocate collection group arrays from chunk slabs (@BLVCK-MAMBA-6)
-- **PR #1066** (2026-11-26): Scripts: a script's own nil index message, a number err, and a finalizer's coroutine (#1054) (@lofoneh)
-- **PR #1065** (2026-11-26): Grow SETRANGE from the end using append capacity (@Parikalp-Bhardwaj)
-- **PR #1063** (2026-11-26): List ranges read integer arguments as Redis does (@Seyamalam)
-- **PR #1062** (2026-11-26): HRANDFIELD reads its count as Redis does (@Seyamalam)
-- **PR #1060** (2026-11-26): String ranges read integer arguments as Redis does (@Seyamalam)
+- **PR #1098** (2026-11-29): Regression suite 49: tokio-loop configurations, recorded on master (@murtazayusuf)
+- **PR #1095** (closed): Tokio loop: each plaintext connection on a worker runtime of its own (#1015) (@murtazayusuf)
+- **PR #1094** (2026-11-29): Fix/xinfo stream node count (@Parikalp-Bhardwaj)
+- **PR #1093** (2026-11-29): Integer arguments are read as Redis reads them, across the remaining commands (@murtazayusuf)
+- **PR #1091** (2026-11-28): FT._LIST and FT.TAGVALS answer a set, and FT.SYNDUMP a map, over RESP3, as Redis does (@azeemshaik025)
+- **PR #1090** (2026-11-29): Implement FT.CREATE ... FILTER index filter expressions (@JituRewar)
 
 ---
 
@@ -2317,37 +2110,6 @@ Scripts: what error() raises is placed as Redis places it (#1054)
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Regressions: suite 53 recorded with the SETRANGE cases (D4s_v5)
-
-**RULE**:
-When implementing operations in `benchmarks/1.3.0/regressions/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `6d3497e5`: Regressions: suite 53 recorded with the SETRANGE cases (D4s_v5). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/1.3.0/regressions/README.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-| `53-large-string-writes` | #1027, #1031, #1016, #1065 | one string of 64 MiB a case (`SETRANGE k 67108863 a`), one connection, one call at a time (2,000 calls a round; v1.2.2, which copies the string on every call: 10), 3 rounds: a `SETBIT` that leaves the bit as it is and a `BITFIELD ... GET u8` (#1027), a `SETBIT` that changes a bit, by turns set and cleared (#1031), `APPEND` of 3 byte
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-| `53-large-string-writes` | #1027, #1031, #1016, #1065 | one string of 64 MiB a case (`SETRANGE k 67108863 a`), one connection, one call at a time (2,000 calls a round; v1.2.2, which copies the string on every call: 10), 3 rounds: a `SETBIT` that leaves the bit as it is and a `BITFIELD ... GET u8` (#1027), a `SETBIT` that changes a bit, by turns set and cleared (#1031), `APPEND` of 3 bytes and of 1 KiB (#1016), and `SETRANGE` of 3 bytes at the string's end and 1 KiB past it (#1065): the server's own microseconds a call (`INFO commandstats`) and the client's wall time a call, median of the rounds; `bad_replies` and the lengths the appends and `SETRANGE`s end at. Gates in the same session, with fixed margins: every server time at most 0.01x v1.2.2's (100x faster: v1.2.2 takes 30-130 ms a call, the candidate one or two microseconds), every wall time at most 0.05x v1.2.2's and at most 2x Redis's; no gate on the server times against Redis's (both about a microsecond, on a clock of whole microseconds); `bad_replies` exactly 0 and the lengths as recorded. Recorded through `run-all.sh --candidate <default build> --only 53 --record` on a `Standard_D4s_v5` (`results/pr-append-53-record`); t
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d3497e5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

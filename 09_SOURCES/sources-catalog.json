@@ -285,8 +285,8 @@
     "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
     "sourceVersion": "hf-stabilityai-stable-diffusion-xl-base-1.0",
     "license": "Open-Source",
-    "contentHash": "e9796a17c89773293efcb18f9230e26c1578b6b93571c0a66b3b345491675716",
-    "lastHarvestedAt": "2026-11-26T11:03:38.849Z",
+    "contentHash": "7ea800920f269c81d08dde1b7b2723adfcf4e08176e819bbbc83ec02c043a95f",
+    "lastHarvestedAt": "2026-11-29T23:30:44.003Z",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0"
   },
   "hf-meta-llama-llama-3.1-8b-instruct": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "cbc54a4e",
+    "sourceVersion": "a1952a85",
     "license": "AGPL-3.0",
-    "contentHash": "81fc1d4898f1d90bd00152804601d1434b79298a16d2f1d765c627acadcc912d",
-    "lastHarvestedAt": "2026-11-28T23:38:21.469Z",
+    "contentHash": "4c6ee72b9624c6227ac44b0b8f1cd0b74b67852f9b0e48326e790c6bcd53b64b",
+    "lastHarvestedAt": "2026-11-29T23:30:59.222Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

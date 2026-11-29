@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `cbc54a4e`  
+> **Source Version**: `a1952a85`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:38:20.209Z  
+> **Timestamp**: 2026-11-29T23:30:58.482Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:38:20.203Z  
+> **Harvest Timestamp**: 2026-11-29T23:30:58.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1567 stars
+- **Stars / Engagement**: 1608 stars
 
 ---
 
@@ -1509,11 +1509,11 @@ for size in SIZES:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1079** (2026-11-28): **VRANGE returns all elements instead of an empty array when given reversed infinity bounds (`+ -`)**
-  *Symptoms*: <!-- Security vulnerabilities: do NOT report them here. See SECURITY.md for how to report one privately. -->  **What happened**  `VRANGE key + -` (and `VRANGE key + +` or `VRANGE key - -`) returns all elements of the vector set instead of an empty array.  In `src/commands/vset.rs`, `parse_lex_bound` previously mapped both `b"-"` and `b"+"` to `(None, true)` regardless of whether the bound was `start` or `end`, causing `+` as `start` and `-` as `end` to be treated as unbounded.  **How to reproduce**  1. Add elements to a vector set:    ```    VADD vs VALUES 2 1 0 a    VADD vs VALUES 2 1 0 b    VADD vs VALUES 2 1 0 c    VADD vs VALUES 2 1 0 d    ``` 2. Run `VRANGE` with reversed infinity bounds:    ```    VRANGE vs + -    ``` 3. Observe that `["a", "b", "c", "d"]` is returned instead of `[]`.  **What you expected**  `VRANGE vs + -` (as well as `+` as `start` or `-` as `end`) should return an empty array `[]`, matching Redis `VRANGE` / `ZRANGEBYLEX` semantics where `+` is positive infinity and `-` is negative infinity.  **Environment**  - KiviDB version (`kividb --version`): `1.2.1` (from source, `master` at `e55b4404` / `upstream/master` at `53cae707`) - Build variant (`default`, `lua`, `tls` or `full`): `default` - Installed from (binary, .deb/.rpm, Docker image, built from source): Built from source (`cargo test --test vset`) - OS and architecture: Linux `x86_64` - I/O model, if on Linux (`--io-model`, or the `I/O model` line in the startup log): `tokio` - Client library and 
+- **Issue #1089** (2026-11-29): **FT.CREATE ... FILTER <expression> is not supported**
+  *Symptoms*: **What happened**  `FT.CREATE` rejects the `FILTER` option with:  `ERR FILTER is not supported by FT.CREATE`  In `src/commands/search.rs`, `"FILTER"` returns an error instead of parsing the index-time filter expression and restricting indexed documents to those matching it.  **How to reproduce**  1. Create a hash document:    `HSET doc:1 title "rust guide" status "published" views 100`    `HSET doc:2 title "rust draft" status "draft" views 200` 2. Create an index with `FILTER`:    `FT.CREATE idx ON HASH PREFIX 1 doc: FILTER "@status == \"published\" && @views >= 50" SCHEMA title TEXT views NUMERIC` 3. Observe the error response: `ERR FILTER is not supported by FT.CREATE`.  **What you expected**  `FT.CREATE` should accept `FILTER <expression>`, evaluate it at index time (during initial backfill, live writes/updates/deletes, and `FT.ALTER`) so only matching documents are included in the index, and report `filter` under `index_definition` in `FT.INFO` (matching Redis / RediSearch behavior).  **Environment**  - KiviDB version (`kividb --version`): `1.2.1` (branch `master` prior to `feat/ft-create-filter`) - Build variant (`default`, `lua`, `tls` or `full`): `default` - Installed from (binary, .deb/.rpm, Docker image, built from source): built from source - OS and architecture: Linux `x86_64` - I/O model, if on Linux (`--io-model`, or the `I/O model` line in the startup log): default - Client library and version, if relevant: N/A (reproduced directly via RESP commands / integratio
 
-- **Issue #1075** (2026-11-27): **Config: warn on daemonize yes instead of failing at startup**
-  *Symptoms*: <!-- Security vulnerabilities: do NOT report them here. See SECURITY.md for how to report one privately. -->  **What happened**  Starting KiviDB with a Redis-style configuration file that includes `daemonize yes` fails at startup with a hard error:  `'daemonize yes' is not supported: KiviDB runs in the foreground`  Users migrating from Redis who carry over settings from `redis.conf` hit a startup failure instead of a non-fatal warning like other unsupported/no-op Redis directives (`save`, `hz`, `tcp-keepalive`, `pidfile`, `unixsocket`).  **How to reproduce**  1. Create a config file `kividb.conf` containing `daemonize yes`. 2. Start KiviDB with `--configfile kividb.conf`. 3. KiviDB exits with `line 1: 'daemonize yes' is not supported: KiviDB runs in the foreground`.  **What you expected**  KiviDB should accept `daemonize yes` with a warning (e.g. `'daemonize' is accepted but has no effect: KiviDB runs in the foreground`) and continue starting in the foreground, matching how `save` and similar Redis directives are handled, and document this behavior in `docs/MIGRATING_FROM_REDIS.md`.  In Redis, `daemonize yes` forks into the background. KiviDB always runs in the foreground (managed by systemd, Docker, or a process supervisor).  **Environment**  - KiviDB version (`kividb --version`): `1.2.1` (`upstream/master` at `e55b4404`) - Build variant (`default`, `lua`, `tls` or `full`): `default` - Installed from (binary, .deb/.rpm, Docker image, built from source): built from source - O
+- **Issue #1086** (2026-11-29): **XINFO STREAM performs quadratic node counting and delays concurrent writes**
+  *Symptoms*: While benchmarking KiviDB streams i noticed that `XINFO STREAM` becomes significantly slower as the stream grows.  ### Benchmark results  | Stream entries | Average latency | p99 | |---|---:|---:| | 100K | 0.586 ms | 1.031 ms | | 300K | 2.619 ms | 3.607 ms | | 1M | 25.609 ms | 30.191 ms |  With four worker threads, running `XINFO STREAM` concurrently with `XADD` on a fresh 1M-entry stream resulted in `XADD` averaging 5.133 ms, with a p99 of 25.439 ms.  ### Root cause  While looked the implementation i found that `node_count()` repeatedly calls `node_len()` to calculate the number of nodes.  https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/stream_extra.rs#L637-L647  Each call to `node_len()` scans `node_starts` from the beginning using `.iter().find()`.  https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/stream_extra.rs#L588-L602  This results in O(K²) complexity where K is the number of recorded node boundaries.  Normal `XINFO STREAM` also calculates the node count twice while holding read locks.  https://github.com/kividbio/kividb/blob/382cecb90bf075b0ceb29e093520a30fe11f7210/src/commands/streams.rs#L2952-L2957  This is consistent with the observed concurrent write delays.  After saving and restarting the server average latency dropped from approximately 25.7 ms to 0.197 ms. Since `node_starts` is not persisted in the snapshot, node counting falls back to fixed-size arithmetic.  This sugg
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1530,672 +1530,559 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6693d92e` (2026-11-28)
-**Commit Message**: compat: BullMQ's own test suite in compat.yml (#1084)
+### Incident Patch 1: `a1952a85` (2026-11-29)
+**Commit Message**: Regression suite 49: tokio-loop configurations, recorded on master (#1098)
 
-benchmarks/bullmq-compat runs BullMQ 6.7.10's vitest suite (default config) against Redis and KiviDB as a step in compat.yml; scripts/client_compat takes the same pin. Closes #1072.
+tokio4 and tokio8 configurations for suite 49, with three recorded runs on master 6b8f59cd (Standard_D8s_v5) and their baseline entries.
 
-**File**: `.github/workflows/compat.yml` (modified, +8/-1)
+**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +34/-2)
 ```diff
-@@ -26,7 +26,7 @@ permissions:
- jobs:
-   compat:
-     runs-on: ubuntu-latest
--    timeout-minutes: 75
-+    timeout-minutes: 100
-     env:
-       REDIS_IMAGE: redis:8.10.3@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
-       OUT: ${{ github.workspace }}/compat-results
-@@ -119,6 +119,13 @@ jobs:
-         timeout-minutes: 15
-         run: benchmarks/ci/run-harness.sh sidekiq-mastodon
- 
-+      # BullMQ's own vitest suite in its default config, in a pinned Node image (it also connects to
-+      # localhost:6379); the tests it does not compare, and why, are in its not-compared.txt.
-+      - name: bullmq
-+        if: ${{ !cancelled() }}
-+        timeout-minutes: 25
-+        run: benchmarks/ci/run-harness.sh bullmq
+@@ -65,7 +65,7 @@ and why.
+ | `46-values-near-slab-limits` | #240 | string values on both sides of each size where their memory changes kind, each size's keys in a server of their own: 1,900 to 2,200 B with 2,016 / 2,028 (an entry in a 64 KiB slab, then a 1 MiB one); 3,500 to 4,500 B with 4,064 / 4,072 (inline, then a block of its own), 4,088 / 4,100 and, shown, 4,048 / 4,056 (the request crosses 4,096 bytes); 24,000 to 28,000 B with 26,192 / 26,208 (the largest slab block, then the system allocator's). VmRSS and `used_memory` per key, SETs a second (8 pipelining clients overwriting random keys, 3 s, median of 7 trials) and server CPU a SET at each size; gates: RSS per key within 3 % of the value plus the smallest overhead, each boundary's SET rate within 3 % (4,064 / 4,072: within 3 % of its recorded value) (`min_cpus=8`) |
+ | `47-bgsave-collections` | #825 | `BGSAVE` of large collections under writes: `zset` is #825's 20,000 Mastodon home feeds (sorted sets of 800 18-digit status ids; the writer adds a status to a random feed and trims it to 800), `hash` 20,000 hashes of 800 fields (the writer sets a field anew); one writer, pipelines of 40, from 2 s before `BGSAVE` to 1 s after it. The memory before, the peak from `BGSAVE` to its end and the growth (`Pss` summed over the server and the processes it forked, every 50 ms, as suite 39), the slowest `SET` of a probe process sending one every 1 ms during the save (writes are held for the capture), the growth of the server cgroup's `memory.current` and the peak of `Dirty:` in `/proc/meminfo` (the page cache of the spill files and the dump, shown), the dump's size and the save's time. Gates: growth at most 128 MiB (a capture thread hands what it lays out to a spill writer in 1 MiB buffers, 8 MiB of them a thread, #825) and within 25 % or 16 MiB of recorded, peak over idle 5 %, the slowest `SET` within 50 % or 10 ms of recorded and, in both configurations, at most 1.3x v1.2.2's this session; the save must succeed. v1.2.2 (grows by about the dump: +0.45 GiB for `zset`) and Redis shown. Server on the first half of the CPUs, clients on the other; `min_cpus=4`, recorded on a `Standard_D4s_v5` (`results/pr-1009-47-d4s_v5`, Xeon Platinum 8370C, with the `zset` rows; the `hash` rows in `results/hash-capture-47-d4s_v5`, Xeon Platinum 8473C, where the same suite gives `zset` a slowest write of 413.5 ms, v1.2.2 448.8 ms) |
+ | `48-zset-rank-range` | #875 | one sorted set of 1,000, 100,000 and 1,000,000 members (`membr:<i>`, score i, `--threads 2`): `ZRANK` and `ZREVRANK` of a member in the middle half, `ZRANGE` of 10 from such a rank, `ZRANGEBYSCORE -inf +inf LIMIT <rank> 10`, `ZCOUNT` over a quarter of the set, `ZRANGEBYSCORE <score> +inf LIMIT 0 10`, and the writes `ZADD` of a new member at a random score with its `ZREM`, and a `ZINCRBY` that moves a member past the highest score and back: the server's own microseconds a call (`INFO commandstats`) and the client's wall time (reads), median of 3 rounds (writes: 2,000 pairs a round, 7 rounds: the server counts each call in whole microseconds, and a write takes one or two); replies checked in the timed rounds (a rank, a count, a range's first member) and, outside the timing, the first 100 calls of each case compared whole with replies worked out from the dataset (every member and score of a range, each write's reply) (`bad_replies` exactly 0). Gates: `bad_replies` exactly 0; `ZRANK`, `ZREVRANK`, `ZRANGE` from a rank, `ZCOUNT` and `ZRANGEBYSCORE ... LIMIT <rank> 10` at 100,000 and 1,000,000 members on the client's wall time a call against v1.2.2's in the same session, with a fixed floor of how many times faster (no recorded value): 1x (not slower) at 100,000 for `ZRANK`, `ZREVRANK`, `ZRANGE` and `ZCOUNT`, 3x for the `LIMIT` range; at 1,000,000 7x for `ZRANK`, `ZREVRANK` and `ZRANGE`, 3x for `ZCOUNT`, 40x for the `LIMIT` range (a third of the smallest gain seen in three runs, rounded down: a call's wall time carries about 45 us of round trip). Shown, not gated: every server-time row (the candidate's calls take under 5 us against a server clock in whole microseconds), every row at 1,000 members, `ZRANGEBYSCORE <score> +inf LIMIT 0 10` and the writes; their cost is held by the instruction-count rows of `scripts/perf`. Recorded on a D4s_v5 (`results/pr-875-d4s_v5`) |
+-| `49-request-response` | #1015 | @keyv/redis's benchmark shape: 200,000 keys of 1 KB with a TTL, each connection one `SET ... PX` of a key of its share then nine `GET`s, every reply awaited and checked, from this suite's own client (one Python asyncio process a client CPU, at most 4), which is itself the limit, as Node's is in the issue; 1, 4, 16, 48 and 500 connections, `--threads 4` (Redis `--io-threads 4`) on the first half of the CPUs, the client on the other: operations a second, p50 and p99, the server's and the client's CPUs, median of 3 rounds. Gates at 48 connections: at most 1.03x worse than Redis and at least 1.01x better than v1.2.2 in the same session,
+```
+
+**File**: `benchmarks/1.3.0/regressions/baseline.json` (modified, +1220/-0)
+```diff
+@@ -34736,6 +34736,1226 @@
+         }
+       ]
+     },
++    "49-request-response/tokio4/c16_client_cpus": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_client_cpus",
++      "unit": "cpus",
++      "better": "higher",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 4.0019,
++        "redis": 3.9961,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c16_ops_per_s": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_ops_per_s",
++      "unit": "ops/s",
++      "better": "higher",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 117093.75,
++        "redis": 112638.75,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c16_p50_us": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_p50_us",
++      "unit": "us",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 131.0,
++        "redis": 137.0,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c16_p99_us": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_p99_us",
++      "unit": "us",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 160.0,
++        "redis": 171.0,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c16_server_cpus": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c16_server_cpus",
++      "unit": "cpus",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 1.7154,
++        "redis": 2.1885,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c1_client_cpus": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c1_client_cpus",
++      "unit": "cpus",
++      "better": "higher",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 0.685,
++        "redis": 0.4502,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c1_ops_per_s": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c1_ops_per_s",
++      "unit": "ops/s",
++      "better": "higher",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 22412.5,
++        "redis": 14588.75,
++        "vm": "Standard_D8s_v5",
++        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++        "date": "2026-11-29",
++        "commit": "6b8f59cd",
++        "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++        "rustc": "1.100.0",
++        "nproc": 8
++      },
++      "gate": [
++        {
++          "kind": "info"
++        }
++      ]
++    },
++    "49-request-response/tokio4/c1_p50_us": {
++      "suite": "49-request-response",
++      "config": "tokio4",
++      "metric": "c1_p50_us",
++      "unit": "us",
++      "better": "lower",
++      "recorded": {
++        "v1_2_2": null,
++        "candidate": 41.0,
++        "redis": 63.0,
++        "vm": "Standard_D8s_v5",
 +
-       - name: sentry-spans
-         if: ${{ !cancelled() }}
-         timeout-minutes: 5
 ```
 
-**File**: `.gitignore` (modified, +1/-0)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r1/env.json` (added, +92/-0)
 ```diff
-@@ -12,6 +12,7 @@
- !scripts/sentinel/requirements.txt
- !benchmarks/redis-exporter-compat/expected-metrics.txt
- !benchmarks/redis-exporter-compat/known-gaps.txt
-+!benchmarks/bullmq-compat/not-compared.txt
- !scripts/client_smoke/requirements.txt
- ./*.py
- *.kdb
-```
-
-**File**: `benchmarks/README.md` (modified, +1/-0)
-```diff
-@@ -63,6 +63,7 @@ add a step for it to `compat.yml` with its own `timeout-minutes`.
- | `sidekiq-unique-jobs` | sidekiq-unique-jobs 8.1.0, its whole rspec suite (1,069 examples; 1 fails on Redis and on KiviDB); `lua` variant | under 1 min per server |
- | `sidekiq-scheduler` | sidekiq-scheduler 6.0.2 with Sidekiq 8, its whole rspec suite (274 examples; the same 5 environment failures on Redis and on KiviDB); `lua` variant | about 30 s per server |
- | `sidekiq-mastodon` | Sidekiq 8.1.7 with Mastodon v4.7.6's `config/sidekiq.yml` queues, 10,000 jobs at 25, 100, 500 and 1,000 threads, every job run once, a scheduled job and a retry (26 checks); `lua` variant | under 1 min per server |
-+| `bullmq` | BullMQ 6.7.10 (pinned by commit), its own vitest suite in its default config (1,133 tests; the ones it does not compare, and why, are in its `not-compared.txt`), in a pinned Node image; `lua` variant | about 6 min per server, after an install and build of about 1 min |
- | `sentry-spans` | getsentry/sentry's span buffer script `add-buffer.lua` (pinned commit), run as Sentry runs it, with real keys (13 checks); `lua` variant | seconds |
- | `client-tracking` | `CLIENT TRACKING ON REDIRECT <id> NOLOOP` with invalidations on `__redis__:invalidate`, the way Frappe uses it (17 checks); default image | seconds |
- | `open-webui-valkey` | Open WebUI's `ValkeyClient` (valkey.py at a pinned commit, valkey-glide-sync 2.5.2) as shipped, 17 checks; default image. Redis fails every check (it is not Valkey), so the job holds KiviDB to `kividb-passes.txt`, and `control.sh` runs the same checks against valkey/valkey-bundle 9.2.0 | seconds |
-```
-
-**File**: `benchmarks/bullmq-compat/ci.sh` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+#!/usr/bin/env bash
-+# CI entry point for this harness (the contract is in benchmarks/README.md).
-+#   ci.sh setup DIR              fetch taskforcesh/bullmq at the commit in version.sh, install it from
-+#                                its own yarn.lock and build it, in the pinned Node image
-+#   ci.sh run DIR PORT OUT.xml   its vitest suite against 127.0.0.1:6379, as JUnit XML
-+# BullMQ's own suite in its default config (vitest.config.ts): the adapter-agnostic tests on
-+# ioredis, about 1,130 of them, which is also all that BullMQ's Valkey CI job runs. The
-+# ioredis-only config (vitest.ioredis.config.ts) is left out: one of its files needs a cluster,
-+# and its relay test expects a version check BullMQ makes only for servers it reads as Redis,
-+# which since #1039 KiviDB's INFO is not (BullMQ reads valkey_version, 9.0.1). Node is the LTS
-+# BullMQ's CI uses. The suite connects to localhost:6379 in places, so it runs with host
-+# networking on port 6379. Needs Docker, git and python3.
-+# postprocess.py reports the tests not-compared.txt lists as skipped on both servers, with its
-+# reason, and numbers the tests BullMQ gives the same name; the JUnit as vitest wrote it is kept
-+# next to OUT.xml as OUT.raw.xml.
-+set -euo pipefail
-+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+# shellcheck source=version.sh
-+. "$here/version.sh"
-+NODE_IMAGE=${NODE_IMAGE:-node:26.13.1-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5}
-+# BullMQ's packageManager. The Node 26 image has no yarn (nor corepack), so setup fetches its
-+# tarball from npm, checks it against the sha512 npm publishes for it (`dist.integrity`), and
-+# runs yarn from the unpacked copy in DIR/tools.
-+YARN_VERSION=1.22.22
-+YARN_INTEGRITY=sha512-prL3kGtyG7o9Z9Sv8IPfBNrWTDmXB4Qbes8A9rEzt6wkJV8mUvoirjU0Mp3GGAU06Y0XQyA3/2/RQFVuK7MTfg==
-+
-+_node() {
-+  local dir=$1
-+  shift
-+  docker run --rm --network host --user "$(id -u):$(id -g)" \
-+    -e HOME=/tmp -e CI=true -e HUSKY=0 -e YARN_CACHE_FOLDER=/work/yarn-cache \
-+    -v "$dir":/work -w /work/src "$NODE_IMAGE" "$@"
+@@ -0,0 +1,92 @@
++{
++ "label": "master-6b8f59cd-49-tokio-d8s_v5-r1",
++ "date": "2026-11-29",
++ "vm": "Standard_D8s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 8,
++ "cpu_count": 8,
++ "calib_ms": 92.7,
++ "kernel": "7.0.0-1017-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "6b8f59cd",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "49-request-response": 1039
++ },
++ "scale": "1",
++ "full": "0",
++ "only": "49",
++ "engines_selected": [
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "49-request-response",
++   "config": "uring4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "49-request-response",
++   "config": "tokio4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "49-request-response",
++   "config": "tokio8",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/azureuser/kividb-master",
++   "sha256": "693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca",
++   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
++   "rustc": "1.100.0"
++  },
++  "redis": {
++   "path": "/opt/redis-8.10.2/src/redis-server",
++   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": null,
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {
++  "49-request-response": 8
++ },
++ "min_cpus_only": false,
++ "run_failed": false
 +}
-+
-+setup() {
-+  local dir=$1
-+  rm -rf "$dir/src" "$dir/tools" "$dir/yarn-cache"
-+  mkdir -p "$dir/src"
-+  git -C "$dir/src" init -q
-+  git -C "$dir/src" fetch -q --depth 1 https://github.com/taskforcesh/bullmq.git "$BULLMQ_COMMIT"
-+  git -C "$dir/src" -c advice.detachedHead=false checkout -q FETCH_HEAD
-+  [ "$(git -C "$dir/src" rev-parse HEAD)" = "$BULLMQ_COMMIT" ] || return 1
-+  docker pull -q "$NODE_IMAGE" >/dev/null
-+  mkdir -p "$dir/tools"
-+  curl -fsSL -o "$dir/tools/yarn.tgz" "https://registry.npmjs.org/yarn/-/yarn-$YARN_VERSION.tgz"
-+  local got
-+  got=sha512-$(python3 -c 'import base64, hashlib, sys; print(base64.b64encode(hashlib.sha512(open(sys.argv[1], "rb").read()).digest()).decode())' "$dir/tools/yarn.tgz")
-+  if [ "$got" != "$YARN_INTEGRITY" ]; then
-+    echo "yarn $YARN_VERSION's tarball does not match its published sha512" >&2
-+    return 1
-+  fi
-+  tar -xzf "$dir/tools/yarn.tgz" -C "$dir/tools"
-+  _node "$dir" node /work/tools/package/bin/yarn.js install --frozen-lockfile --non-interactive
-+  # The build generates the script modules the tests load (`yarn test` would regenerate them for
-+  # each server), and the child-pool tests run the built dist/ in child processes.
-+  _node "$dir" node /work/tools/package/bin/yarn.js build
-+}
-+
-+# run DIR PORT OUT: the suite hardcodes port 6379 in places.
-+run() {
-+  local dir=$1 port=$2 out=$3
-+  if [ "$port" != 6379 ]; then
-+    echo "the suite expects the server on port 6379, not $port" >&2
-+    return 2
-+  fi
-+  rm -f "$dir/junit.xml" "$out" "${out%.xml}.raw.xml"
-+  _node "$dir" node_modules/.bin/vitest run --no-file-parallelism \
-+    --reporter=dot --reporter=junit --outputFile.junit=/work/junit.xml || true
-+  test -s "$dir/junit.xml" || return 1
-+  cp "$dir/junit.xml" "${out%.xml}.raw.xml"
-+  python3 "$here/postprocess.py" "$here/not-compared.txt" "$dir/junit.xml" "$out"
-+}
-+
-+cmd=${1:-}
-+case $cmd in
-+  setup) setup "$2" ;;
-+  run) run "$2" "$3" "$4" ;;
-+  *) echo "usage: ci.sh setup DIR | ci.sh run DIR PORT OUT.xml" >&2; exit 2 ;;
-+esac
+\ No newline at end of file
 ```
 
-**File**: `benchmarks/bullmq-compat/kividb-variant` (added, +1/-0)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r1/summary.json` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+lua
++{"label":"master-6b8f59cd-49-tokio-d8s_v5-r1","env":{"label":"master-6b8f59cd-49-tokio-d8s_v5-r1","date":"2026-11-29","vm":"Standard_D8s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":8,"cpu_count":8,"calib_ms":92.7,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"6b8f59cd","candidate_allocator":"glibc","suite_seconds":{"49-request-response":1039},"scale":"1","full":"0","only":"49","engines_selected":["candidate","redis"],"failures":[],"expected":[{"suite":"49-request-response","config":"uring4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio8","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb-master","sha256":"693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{"49-request-response":8},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"49-request-response/tokio4/c16_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_client_cpus","unit":"cpus","better":"higher","values":{"candidate":4.0019,"redis":3.9961},"samples":{},"recorded_candidate":4.0019,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c16_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":117093.75,"redis":112638.75},"samples":{"candidate":[116858.75,117093.75,117276.25],"redis":[112932.5,112638.75,112626.25]},"recorded_candidate":117093.75,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p50_us","suite":"49-request-response","config":"tokio4","metric":"c16_p50_us","unit":"us","better":"lower","values":{"candidate":131.0,"redis":137.0},"samples":{},"recorded_candidate":131.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p99_us","suite":"49-request-response","config":"tokio4","metric":"c16_p99_us","unit":"us","better":"lower","values":{"candidate":160.0,"redis":171.0},"samples":{},"recorded_candidate":160.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_server_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_server_cpus","unit":"cpus","better":"lower","values":{"candidate":1.7154,"redis":2.1885},"samples":{},"recorded_candidate":1.7154,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c1_client_cpus","unit":"cpus","better":"higher","values":{"candidate":0.685,"redis":0.4502},"samples":{},"recorded_candidate":0.685,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c1_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":22412.5,"redis":14588.75},"samples":{"candidate":[22465.0,22330.0,22412.5],"redis":[14588.75,14415.0,14953.75]},"recorded_candidate":22412.5,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p50_us","suite":"49-request-response","config":"tokio4","metric":"c1_p50_us","unit":"us","better":"lower","values":{"candidate":41.0,"redis":63.0},"samples":{},"recorded_candidate":41.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p99_us","suite":"49-request-response","config":"tokio4","metric":"c1_p99_us","unit":"us","better":"lower","values":{"candidate":52.0,"redis":89.0},"samples":{},"recorded_candidate":52.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","li
 ```
 
-**File**: `benchmarks/bullmq-compat/not-compared.txt` (added, +11/-0)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r1/summary.md` (added, +102/-0)
 ```diff
-@@ -0,0 +1,11 @@
-+# Tests of BullMQ's suite this harness does not compare (postprocess.py): each is reported as
-+# skipped on both servers. One check a line, classname::name as in the JUnit vitest writes,
-+# under a one-line `# reason` that holds until the next blank line.
+@@ -0,0 +1,102 @@
++# Regression suite: master-6b8f59cd-49-tokio-d8s_v5-r1
 +
-+# BullMQ skips it itself (it.skip), on every server.
-+tests/job_scheduler_stress.test.ts::Job Scheduler Stress > should upsert many times with different settings respecting the guarantees
-+tests/script_loader.test.ts::scriptLoader > when using path mappings > mappings can be absolute based on project root
-+tests/script_loader.test.ts::scriptLoader > when using path mappings > substitutes ~ with the project root
++Verdict: **ok**
 +
-+# Fails on KiviDB only (about 1 run in 6) until it listens on IPv6 as well as IPv4 (#1085): ioredis's connect falls back from ::1 to 127.0.0.1, and the test's teardown can land in between (write EPIPE).
-+tests/metrics.test.ts::metrics > should only keep metrics for "maxDataPoints"
++NOTE: v1.2.2 has no usable value for the speed metrics of 6 gate(s): speed gates were compared absolutely against the recorded values (49-request-response/tokio4/c48_ops_per_s, 49-request-response/tokio4/c500_ops_per_s, 49-request-response/tokio8/c48_ops_per_s, 49-request-response/tokio8/c500_ops_per_s, 49-request-response/uring4/c48_ops_per_s, ...).
++
++- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
++- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
++- calibration (indicative only): 92.7 ms for a fixed sha256 loop, 8 cores
++- Client: Python 3.12.3, redis-py 5.2.1
++- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
++- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca`, rustc 1.100.0
++- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00`, sha256 `b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c`
++- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
++- candidate commit: `6b8f59cd`
++- date: 2026-11-29; FULL=0, SCALE=1
++- run time: 49-request-response 1039s
++
++## 49-request-response
++
++| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
++|---|---|---|---:|---:|---:|---:|---|---|
++| tokio4 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio4 | c16_ops_per_s | ops/s | - | 117,094 | 112,639 | 117,094 | info | info |
++| tokio4 | c16_p50_us | us | - | 131.0 | 137.0 | 131.0 | info | info |
++| tokio4 | c16_p99_us | us | - | 160.0 | 171.0 | 160.0 | info | info |
++| tokio4 | c16_server_cpus | cpus | - | 1.72 | 2.19 | 1.72 | info | info |
++| tokio4 | c1_client_cpus | cpus | - | 0.685 | 0.45 | 0.685 | info | info |
++| tokio4 | c1_ops_per_s | ops/s | - | 22,412 | 14,589 | 22,412 | info | info |
++| tokio4 | c1_p50_us | us | - | 41.00 | 63.00 | 41.00 | info | info |
++| tokio4 | c1_p99_us | us | - | 52.00 | 89.00 | 52.00 | info | info |
++| tokio4 | c1_server_cpus | cpus | - | 0.301 | 0.457 | 0.301 | info | info |
++| tokio4 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio4 | c48_ops_per_s | ops/s | - | 129,316 | 126,198 | 129,316 | vs_redis: 0.98x Redis <= 1.03x<br>rel: >= 116,385 (10% under 129,316, host speed 1.00x (none)) | pass<br>pass |
++| tokio4 | c48_p50_us | us | - | 366.0 | 373.0 | 366.0 | info | info |
++| tokio4 | c48_p99_us | us | - | 403.0 | 440.0 | 403.0 | info | info |
++| tokio4 | c48_server_cpus | cpus | - | 1.89 | 2.33 | 1.89 | info | info |
++| tokio4 | c4_client_cpus | cpus | - | 2.78 | 2.12 | 2.78 | info | info |
++| tokio4 | c4_ops_per_s | ops/s | - | 61,406 | 46,609 | 61,406 | info | info |
++| tokio4 | c4_p50_us | us | - | 58.00 | 79.00 | 58.00 | info | info |
++| tokio4 | c4_p99_us | us | - | 88.00 | 109.0 | 88.00 | info | info |
++| tokio4 | c4_server_cpus | cpus | - | 1.1 | 1.4 | 1.1 | info | info |
++| tokio4 | c500_client_cpus | cpus | - | 4.01 | 4.01 | 4.01 | info | info |
++| tokio4 | c500_ops_per_s | ops/s | - | 139,375 | 137,034 | 139,375 | vs_redis: 0.98x Redis <= 1.08x<br>rel: >= 125,438 (10% under 139,375, host speed 1.00x (none)) | pass<br>pass |
++| tokio4 | c500_p50_us | us | - | 3,596 | 3,630 | 3,596 | info | info |
++| tokio4 | c500_p99_us | us | - | 4,062 | 4,156 | 4,062 | info | info |
++| tokio4 | c500_server_cpus | cpus | - | 2.05 | 2.36 | 2.05 | info | info |
++| tokio8 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio8 | c16_ops_per_s | ops/s | - | 116,854 | 113,035 | 116,854 | info | info |
++| tokio8 | c16_p50_us | us | - | 131.0 | 137.0 | 131.0 | info | info |
++| tokio8 | c16_p99_us | us | - | 161.0 | 169.0 | 161.0 | info | info |
++| tokio8 | c16_server_cpus | cpus | - | 1.71 | 2.2 | 1.71 | info | info |
++| tokio8 | c1_client_cpus | cpus | - | 0.687 | 0.44 | 0.687 | info | info |
++| tokio8 | c1_ops_per_s | ops/s | - | 22,245 | 14,275 | 22,245 | info | info |
++| tokio8 | c1_p50_us | us | - | 41.00 | 65.00 | 41.00 | info | info |
++| tokio8 | c1_p99_us | us | - | 57.00 | 90.00 | 57.00 | info | info |
++| tokio8 | c1_server_cpus | cpus | - | 0.301 | 0.477 | 0.301 | info | info |
++| tokio8 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio8 | c48_ops_per_s | ops/s | - | 129,704 | 125,342 | 129,704 | vs_redis: 0.97x Redis <= 1.03x<br>rel: >= 116,733 (10% under 129,704, host speed 1.00x (none)) | pass<br>pass |
++| tokio8 | c48_p50_us | us | - | 365.0 | 375.0 | 365.0 | info | info |
++| tokio8 | c48_p99_us | us | - | 401.0 | 444.0 | 401.0 | info | info |
++| tokio8 | c48_server_cpus | cpus | - | 1.91 | 2.33 | 1.91 | info | info |
++| tokio8 | c4_c
 ```
 
-**File**: `benchmarks/bullmq-compat/postprocess.py` (added, +71/-0)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r2/env.json` (added, +92/-0)
 ```diff
-@@ -0,0 +1,71 @@
-+#!/usr/bin/env python3
-+"""Prepare the JUnit vitest wrote for compare.py: number repeated names, apply not-compared.txt.
-+
-+usage: postprocess.py NOT-COMPARED.txt IN.xml OUT.xml
-+
-+compare.py keys a check by classname::name and keeps the last result for a key, so a test whose
-+name BullMQ repeats (a test copied within a describe, or vitest's "unhandled errors" entries)
-+could hide a failure behind a later pass. The second and later testcases with a name get " (2)",
-+" (3)" and so on, in the order vitest ran them, which is fixed (no file parallelism, tests in
-+sequence).
-+
-+NOT-COMPARED.txt lists one check a line, classname::name, under a `# reason` comment line; the
-+reason holds for the lines under it until a blank line. A listed test whose result was a pass, a
-+fail or a skip becomes a <skipped> with the reason, on both servers, so compare.py does not
-+compare it. A listed test that IN.xml does not have (renamed or gone after a version bump) is
-+printed, so the list does not quietly go stale.
-+"""
-+import collections
-+import sys
-+import xml.etree.ElementTree as ET
-+
-+
-+def listed(path):
-+    """{check: reason}, in the file's order."""
-+    out, reason = {}, None
-+    with open(path, encoding="utf-8") as f:
-+        for line in f:
-+            line = line.strip()
-+            if not line:
-+                reason = None
-+            elif line.startswith("#"):
-+                reason = line.lstrip("#").strip()
-+            elif reason:
-+                out[line] = reason
-+            else:
-+                sys.exit(f"{path}: no reason above {line!r}")
-+    return out
-+
-+
-+def main(list_path, in_path, out_path):
-+    reasons = listed(list_path)
-+    tree = ET.parse(in_path)
-+    seen = collections.Counter()
-+    renamed = 0
-+    marked = set()
-+    for tc in tree.getroot().iter("testcase"):
-+        key = f"{tc.get('classname', '')}::{tc.get('name', '')}"
-+        seen[key] += 1
-+        if seen[key] > 1:
-+            tc.set("name", f"{tc.get('name', '')} ({seen[key]})")
-+            key = f"{tc.get('classname', '')}::{tc.get('name')}"
-+            renamed += 1
-+        if key not in reasons:
-+            continue
-+        marked.add(key)
-+        for child in list(tc):
-+            if child.tag in ("failure", "error", "skipped"):
-+                tc.remove(child)
-+        ET.SubElement(tc, "skipped", message=f"not compared: {reasons[key]}")
-+    tree.write(out_path, encoding="utf-8", xml_declaration=True)
-+    print(f"{renamed} repeated test names numbered; "
-+          f"not compared: {len(marked)} of the {len(reasons)} tests not-compared.txt lists")
-+    for key in reasons:
-+        if key not in marked:
-+            print(f"  not in this run: {key}")
-+
-+
-+if __name__ == "__main__":
-+    if len(sys.argv) != 4:
-+        sys.exit(__doc__)
-+    main(*sys.argv[1:])
-```
-
-**File**: `benchmarks/bullmq-compat/version.sh` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+# The BullMQ release this harness tests, by tag and by commit. scripts/client_compat reads it
-+# too, so the tree pins one version of BullMQ. Sourced, not run.
-+BULLMQ_TAG=v6.7.10
-+BULLMQ_COMMIT=7479e8d73e1740dccd2d0da8053a44b0fb7ada9b
-```
-
----
-
-### Incident Patch 2: `382cecb9` (2026-11-28)
-**Commit Message**: Client smoke suite: the server is built from the branch unless an image is named (#1081)
-
-**File**: `.github/workflows/client-smoke.yml` (modified, +16/-5)
-```diff
-@@ -14,7 +14,7 @@ on:
-   workflow_dispatch:
-     inputs:
-       image:
--        description: "KiviDB image to test (default: docker.io/kividb/kividb at the latest release). It is started empty: the suite begins with FLUSHALL"
-+        description: "KiviDB image to test (default: none, the server is built from the branch the run is started on). It is started empty: the suite begins with FLUSHALL"
-         required: false
-         default: ""
-       clients:
-@@ -48,17 +48,28 @@ jobs:
-         with:
-           dotnet-version: 8.0.x
- 
-+      # No image named: the server is this checkout, built here.
-+      - uses: dtolnay/rust-toolchain@stable
-+        if: ${{ inputs.image == '' }}
-+      - uses: Swatinem/rust-cache@v2
-+        if: ${{ inputs.image == '' }}
-+      - name: Build KiviDB
-+        if: ${{ inputs.image == '' }}
-+        run: cargo build --release --bin kividb
-+
-       - name: Start Redis and KiviDB
-         env:
--          GH_TOKEN: ${{ github.token }}
-           INPUT_IMAGE: ${{ inputs.image }}
-         run: |
-           image=$INPUT_IMAGE
-+          docker run -d --name redis --network host "$REDIS_IMAGE" --port 6379 --save "" --appendonly no
-           if [ -z "$image" ]; then
--            image=docker.io/kividb/kividb:$(gh api repos/kividbio/kividb/releases/latest --jq .tag_name)
-+            image="built from $GITHUB_REF_NAME at ${GITHUB_SHA::8}"
-+            mkdir -p "$RUNNER_TEMP/kividb-data"
-+            nohup target/release/kividb --port 6380 --protected-mode no --dir "$RUNNER_TEMP/kividb-data"               > "$RUNNER_TEMP/kividb.log" 2>&1 &
-+          else
-+            docker run -d --name kividb --network host "$image" --port 6380 --protected-mode no
-           fi
--          docker run -d --name redis --network host "$REDIS_IMAGE" --port 6379 --save "" --appendonly no
--          docker run -d --name kividb --network host "$image" --port 6380 --protected-mode no
-           for port in 6379 6380; do
-             for _ in $(seq 1 30); do
-               (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && break
-```
-
-**File**: `docs/COMPATIBILITY.md` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ other files:
-   KiviDB, and must get the same replies back, of the same kinds (a map, a set, a double), except for
-   the cases listed in `scripts/client_smoke/reported.json`: valkey-glide 2.6 cannot read Redis 8's
-   RESP3 search replies, and reads KiviDB's (`search-resp3-reply auto`). The Client smoke suite
--  workflow runs it by hand, against the latest release's image unless it is given another; the
-+  workflow runs it by hand, against a server built from the branch it is started on unless it is given an image; the
-   clients are pinned to exact versions.
- - BullMQ's and Sidekiq's own test suites, and kill-and-restart soaks
-   (`scripts/client_compat/`).
-```
-
----
-
-### Incident Patch 3: `14a62348` (2026-11-28)
-**Commit Message**: A smoke suite across nine Redis clients, run by hand (#1070)
-
-scripts/client_smoke: 99 cases through nine client libraries over RESP2 and RESP3, against Redis and KiviDB, compared reply for reply. The workflow is started by hand. Closes #1069.
-
-**File**: `.github/workflows/client-smoke.yml` (added, +83/-0)
-```diff
-@@ -0,0 +1,83 @@
-+name: Client smoke suite
-+# scripts/client_smoke: the same 99 commands through nine Redis clients (redis-py, valkey-glide,
-+# ioredis, node-redis, Jedis, Lettuce, go-redis, StackExchange.Redis, redis-rs), over RESP2 and RESP3,
-+# against Redis 8.10.3 and against KiviDB. It fails when a client gets another answer from KiviDB
-+# than from Redis, outside the cases listed in scripts/client_smoke/reported.json. The matrix is in
-+# the job summary. The suite begins with FLUSHALL; here both servers are fresh containers.
-+#
-+# By hand only: Actions minutes cost money, and the clients change on their own schedule, not with
-+# each pull request. Each client and what it pulls in is pinned: requirements.txt (hashed),
-+# package-lock.json, go.sum, packages.lock.json and Cargo.lock with their checksums, pom.xml to exact
-+# versions.
-+
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      image:
-+        description: "KiviDB image to test (default: docker.io/kividb/kividb at the latest release). It is started empty: the suite begins with FLUSHALL"
-+        required: false
-+        default: ""
-+      clients:
-+        description: "Clients to run, comma-separated (default: all nine)"
-+        required: false
-+        default: ""
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  smoke:
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 30
-+    env:
-+      REDIS_IMAGE: redis:8.10.3@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
-+    steps:
-+      - uses: actions/checkout@v4
-+      - uses: actions/setup-node@v4
-+        with:
-+          node-version: 22
-+      - uses: actions/setup-java@v4
-+        with:
-+          distribution: temurin
-+          java-version: 21
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version-file: scripts/client_smoke/go/go.mod
-+          cache-dependency-path: scripts/client_smoke/go/go.sum
-+      - uses: actions/setup-dotnet@v4
-+        with:
-+          dotnet-version: 8.0.x
-+
-+      - name: Start Redis and KiviDB
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          INPUT_IMAGE: ${{ inputs.image }}
-+        run: |
-+          image=$INPUT_IMAGE
-+          if [ -z "$image" ]; then
-+            image=docker.io/kividb/kividb:$(gh api repos/kividbio/kividb/releases/latest --jq .tag_name)
-+          fi
-+          docker run -d --name redis --network host "$REDIS_IMAGE" --port 6379 --save "" --appendonly no
-+          docker run -d --name kividb --network host "$image" --port 6380 --protected-mode no
-+          for port in 6379 6380; do
-+            for _ in $(seq 1 30); do
-+              (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && break
-+              sleep 1
-+            done
-+          done
-+          echo "KiviDB \`$image\` against Redis \`$REDIS_IMAGE\`" >> "$GITHUB_STEP_SUMMARY"
-+
-+      - name: Run the suite
-+        env:
-+          CLIENTS: ${{ inputs.clients }}
-+        run: |
-+          python3 scripts/client_smoke/run.py --redis 127.0.0.1:6379 --kividb 127.0.0.1:6380 \
-+            --clients "$CLIENTS" --work "$RUNNER_TEMP/client-smoke" --out client-smoke-results
-+
-+      - name: Keep the results
-+        if: ${{ !cancelled() }}
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: client-smoke-results
-+          path: client-smoke-results/
-+          retention-days: 14
-```
-
-**File**: `.gitignore` (modified, +1/-0)
-```diff
-@@ -12,6 +12,7 @@
- !scripts/sentinel/requirements.txt
- !benchmarks/redis-exporter-compat/expected-metrics.txt
- !benchmarks/redis-exporter-compat/known-gaps.txt
-+!scripts/client_smoke/requirements.txt
- ./*.py
- *.kdb
- # Test fixtures are committed.
-```
-
-**File**: `CHANGELOG.md` (modified, +11/-0)
-```diff
-@@ -265,6 +265,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-   copy adds about a quarter of the FLOAT32 vectors' memory. `FT.INFO` shows it under
-   `flat_int8_indexes`. x86_64 only.
- 
-+- **A smoke suite across nine client libraries (`scripts/client_smoke`,
-+  the Client smoke suite workflow).** redis-py, valkey-glide, ioredis,
-+  node-redis, Jedis, Lettuce, go-redis, StackExchange.Redis and redis-rs
-+  each send the 99 commands of `cases.json` through their own command API,
-+  over RESP2 and RESP3, to Redis 8.10.3 and to KiviDB. A client's replies
-+  from KiviDB are compared with its replies from Redis, kinds included (a
-+  map against an array, `true` against `1`), so a case needs no expected
-+  value. The cases a client reads from KiviDB only are listed in
-+  `reported.json`; any other difference fails. The job summary is a matrix
-+  of clients and protocols. The workflow runs by hand only.
-+
- - **`search-resp3-reply`: the shape of the search commands' RESP3 replies (#1021).**
-   `auto` (the default) answers `FT.SEARCH`, `FT.AGGREGATE` (and its cursor), `FT.HYBRID`,
-   `FT.INFO` and `FT._LIST` over RESP3 as Redis 8 does, a map, and a valkey-glide client
-```
-
-**File**: `docs/COMPATIBILITY.md` (modified, +7/-0)
-```diff
-@@ -30,6 +30,13 @@ other files:
- ## Tested with
- 
- - Redis's own test suite: [REDIS_TEST_SUITE.md](REDIS_TEST_SUITE.md).
-+- Nine client libraries, over RESP2 and RESP3: redis-py, valkey-glide, ioredis, node-redis, Jedis,
-+  Lettuce, go-redis, StackExchange.Redis and redis-rs send the same 99 commands to Redis 8.10 and to
-+  KiviDB, and must get the same replies back, of the same kinds (a map, a set, a double), except for
-+  the cases listed in `scripts/client_smoke/reported.json`: valkey-glide 2.6 cannot read Redis 8's
-+  RESP3 search replies, and reads KiviDB's (`search-resp3-reply auto`). The Client smoke suite
-+  workflow runs it by hand, against the latest release's image unless it is given another; the
-+  clients are pinned to exact versions.
- - BullMQ's and Sidekiq's own test suites, and kill-and-restart soaks
-   (`scripts/client_compat/`).
- - LiteLLM's caches (exact and semantic), router counters and proxy rate limiter (the `lua` build for the
-```
-
-**File**: `scripts/client_smoke/.gitignore` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+node/node_modules/
-+java/target/
-+rust/target/
-+dotnet/bin/
-+dotnet/obj/
-+dotnet/out/
-+.work/
-```
-
-**File**: `scripts/client_smoke/cases.json` (added, +112/-0)
-```diff
-@@ -0,0 +1,112 @@
-+[
-+  {"name": "flushall", "cmd": ["FLUSHALL"]},
-+  {"name": "ping", "cmd": ["PING"]},
-+  {"name": "echo", "cmd": ["ECHO", "hello"]},
-+  {"name": "client setname", "cmd": ["CLIENT", "SETNAME", "smoke"]},
-+  {"name": "client getname", "cmd": ["CLIENT", "GETNAME"]},
-+
-+  {"name": "set", "cmd": ["SET", "s:1", "one"]},
-+  {"name": "get", "cmd": ["GET", "s:1"]},
-+  {"name": "get missing", "cmd": ["GET", "s:missing"]},
-+  {"name": "set nx on existing", "cmd": ["SET", "s:1", "x", "NX"]},
-+  {"name": "set get", "cmd": ["SET", "s:1", "uno", "GET"]},
-+  {"name": "mset", "cmd": ["MSET", "s:2", "two", "s:3", "three"]},
-+  {"name": "mget with a missing key", "cmd": ["MGET", "s:1", "s:missing", "s:3"]},
-+  {"name": "append", "cmd": ["APPEND", "s:2", "-more"]},
-+  {"name": "getrange", "cmd": ["GETRANGE", "s:2", "1", "4"]},
-+  {"name": "strlen", "cmd": ["STRLEN", "s:2"]},
-+  {"name": "value with a NUL and UTF-8", "cmd": ["SET", "s:bin", "a\u0000b é ✓"]},
-+  {"name": "get value with a NUL and UTF-8", "cmd": ["GET", "s:bin"]},
-+  {"name": "incr", "cmd": ["INCR", "n:1"]},
-+  {"name": "incrby negative", "cmd": ["INCRBY", "n:1", "-10"]},
-+  {"name": "incrbyfloat", "cmd": ["INCRBYFLOAT", "n:f", "1.5"]},
-+  {"name": "incrbyfloat to a whole number", "cmd": ["INCRBYFLOAT", "n:f", "0.5"]},
-+  {"name": "incr on a string: error", "cmd": ["INCR", "s:1"]},
-+  {"name": "getdel", "cmd": ["GETDEL", "s:3"]},
-+  {"name": "exists", "cmd": ["EXISTS", "s:1", "s:3", "n:1"]},
-+
-+  {"name": "expire", "cmd": ["EXPIRE", "s:1", "1000"]},
-+  {"name": "expire nx when it has one", "cmd": ["EXPIRE", "s:1", "1000", "NX"]},
-+  {"name": "persist", "cmd": ["PERSIST", "s:1"]},
-+  {"name": "ttl without one", "cmd": ["TTL", "s:1"]},
-+  {"name": "ttl missing key", "cmd": ["TTL", "s:missing"]},
-+  {"name": "type", "cmd": ["TYPE", "s:1"]},
-+
-+  {"name": "hset", "cmd": ["HSET", "h:1", "a", "1", "b", "2", "c", "3"]},
-+  {"name": "hget", "cmd": ["HGET", "h:1", "b"]},
-+  {"name": "hmget", "cmd": ["HMGET", "h:1", "a", "missing", "c"]},
-+  {"name": "hgetall", "cmd": ["HGETALL", "h:1"], "sort": "pairs"},
-+  {"name": "hgetall missing key", "cmd": ["HGETALL", "h:missing"]},
-+  {"name": "hincrbyfloat", "cmd": ["HINCRBYFLOAT", "h:1", "a", "0.25"]},
-+  {"name": "hexists", "cmd": ["HEXISTS", "h:1", "z"]},
-+  {"name": "hkeys", "cmd": ["HKEYS", "h:1"], "sort": "items"},
-+  {"name": "hexpire", "cmd": ["HEXPIRE", "h:1", "1000", "FIELDS", "2", "a", "missing"]},
-+  {"name": "hpersist", "cmd": ["HPERSIST", "h:1", "FIELDS", "1", "a"]},
-+  {"name": "get on a hash: WRONGTYPE", "cmd": ["GET", "h:1"]},
-+
-+  {"name": "rpush", "cmd": ["RPUSH", "l:1", "a", "b", "c", "d"]},
-+  {"name": "lpush", "cmd": ["LPUSH", "l:1", "z"]},
-+  {"name": "lrange", "cmd": ["LRANGE", "l:1", "0", "-1"]},
-+  {"name": "lpop with a count", "cmd": ["LPOP", "l:1", "2"]},
-+  {"name": "lpos", "cmd": ["LPOS", "l:1", "c"]},
-+  {"name": "blpop with data", "cmd": ["BLPOP", "l:1", "1"]},
-+  {"name": "lmpop", "cmd": ["LMPOP", "2", "l:missing", "l:1", "RIGHT", "COUNT", "1"]},
-+  {"name": "lpop missing key", "cmd": ["LPOP", "l:missing"]},
-+
-+  {"name": "sadd", "cmd": ["SADD", "set:1", "a", "b", "c"]},
-+  {"name": "smembers", "cmd": ["SMEMBERS", "set:1"], "sort": "items"},
-+  {"name": "sismember", "cmd": ["SISMEMBER", "set:1", "b"]},
-+  {"name": "smismember", "cmd": ["SMISMEMBER", "set:1", "a", "x"]},
-+  {"name": "sinter", "cmd": ["SINTER", "set:1", "set:missing"]},
-+  {"name": "scard", "cmd": ["SCARD", "set:1"]},
-+
-+  {"name": "zadd", "cmd": ["ZADD", "z:1", "1", "a", "2.5", "b", "3", "c"]},
-+  {"name": "zscore", "cmd": ["ZSCORE", "z:1", "b"]},
-+  {"name": "zscore missing member", "cmd": ["ZSCORE", "z:1", "x"]},
-+  {"name": "zmscore", "cmd": ["ZMSCORE", "z:1", "a", "x"]},
-+  {"name": "zrange withscores", "cmd": ["ZRANGE", "z:1", "0", "-1", "WITHSCORES"]},
-+  {"name": "zrange byscore rev limit", "cmd": ["ZRANGE", "z:1", "+inf", "(1", "BYSCORE", "REV", "LIMIT", "0", "1"]},
-+  {"name": "zincrby", "cmd": ["ZINCRBY", "z:1", "0.5", "a"]},
-+  {"name": "zrank withscore", "cmd": ["ZRANK", "z:1", "c", "WITHSCORE"]},
-+  {"name": "zpopmin", "cmd": ["ZPOPMIN", "z:1"]},
-+  {"name": "zadd incr", "cmd": ["ZADD", "z:1", "INCR", "10", "c"]},
-+  {"name": "zrange the first with its score", "cmd": ["ZRANGE", "z:1", "0", "0", "WITHSCORES"]},
-+
-+  {"name": "xadd", "cmd": ["XADD", "x:1", "1-1", "f", "v"]},
-+  {"name": "xadd second", "cmd": ["XADD", "x:1", "2-1", "f", "w", "g", "u"]},
-+  {"name": "xlen", "cmd": ["XLEN", "x:1"]},
-+  {"name": "xrange", "cmd": ["XRANGE", "x:1", "-", "+"]},
-+  {"name": "xread", "cmd": ["XREAD", "COUNT", "1", "STREAMS", "x:1", "0"]},
-+  {"name": "xgroup create", "cmd": ["XGROUP", "CREATE", "x:1", "g1", "0"]},
-+  {"name": "xreadgroup", "cmd": ["XREADGROUP", "GROUP", "g1", "c1", "COUNT", "2", "STREAMS", "x:1", ">"]},
-+  {"name": "xpending summary", "cmd": ["XPENDING", "x:1", "g1"]},
-+  {"name": "xack", "cmd": ["XACK", "x:1", "g1", "1-1"]},
-+
-+  {"name": "setbit", "cmd": ["SETBIT", "b:1", "7", "1"]},
-+  {"name
-```
-
-**File**: `scripts/client_smoke/dotnet/Program.cs` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+// StackExchange.Redis runner: run.py's contract (host port protocol cases.json).
-+using System.Text.Json;
-+using System.Text.Json.Nodes;
-+using StackExchange.Redis;
-+
-+var options = new ConfigurationOptions
+@@ -0,0 +1,92 @@
 +{
-+    EndPoints = { { args[0], int.Parse(args[1]) } },
-+    Protocol = args[2] == "3" ? RedisProtocol.Resp3 : RedisProtocol.Resp2,
-+    AllowAdmin = true, // FLUSHALL
-+    AbortOnConnectFail = true,
-+    SyncTimeout = 10000,
-+};
-+using var mux = ConnectionMultiplexer.Connect(options);
-+var db = mux.GetDatabase();
-+var cases = JsonNode.Parse(File.ReadAllText(args[3]))!.AsArray();
-+var version = typeof(ConnectionMultiplexer).Assembly
-+    .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
-+    .OfType<System.Reflection.AssemblyInformationalVersionAttribute>().FirstOrDefault()?.InformationalVersion.Split('+')[0] ?? "?";
-+Console.WriteLine(new JsonObject { ["client"] = "StackExchange.Redis", ["version"] = version }.ToJsonString());
-+
-+// A reply as JSON: a map as {"map": [key, value] pairs}, a set as {"set": sorted items}, and a simple
-+// string, a verbatim string and a big number each tagged with its kind; a bulk string is a string.
-+static JsonNode? Norm(RedisResult r)
-+{
-+    if (r.IsNull) return null;
-+    switch (r.Resp3Type)
-+    {
-+        case ResultType.Array:
-+        case ResultType.Push:
-+            return new JsonArray(((RedisResult[])r!).Select(Norm).ToArray());
-+        case ResultType.Set:
-+            return new JsonObject { ["set"] = new JsonArray(((RedisResult[])r!).Select(Norm).OrderBy(n => n?.ToJsonString(), StringComparer.Ordinal).ToArray()) };
-+        case ResultType.Map:
-+            var items = (RedisResult[])r!;
-+            var pairs = new JsonArray();
-+            for (var i = 0; i + 1 < items.Length; i += 2) pairs.Add(new JsonArray(Norm(items[i]), Norm(items[i + 1])));
-+            return new JsonObject { ["map"] = pairs };
-+        case ResultType.Integer:
-+            return JsonValue.Create((long)r);
-+        case ResultType.Double:
-+            var d = (double)r;
-+            return double.IsFinite(d) ? JsonValue.Create(d) : JsonValue.Create(d.ToString());
-+        case ResultType.Boolean:
-+            return JsonValue.Create((bool)r);
-+        case ResultType.SimpleString:
-+            return new JsonObject { ["simple"] = r.ToString() };
-+        case ResultType.VerbatimString:
-+            return new JsonObject { ["verbatim"] = r.ToString() };
-+        case ResultType.BigInteger:
-+            return new JsonObject { ["bignum"] = r.ToString() };
-+        default:
-+            return JsonValue.Create(r.ToString());
-+    }
++ "label": "master-6b8f59cd-49-tokio-d8s_v5-r2",
++ "date": "2026-11-29",
++ "vm": "Standard_D8s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 8,
++ "cpu_count": 8,
++ "calib_ms": 92.3,
++ "kernel": "7.0.0-1017-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "6b8f59cd",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "49-request-response": 1040
++ },
++ "scale": "1",
++ "full": "0",
++ "only": "49",
++ "engines_selected": [
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "49-request-response",
++   "config": "uring4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "49-request-response",
++   "config": "tokio4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "49-request-response",
++   "config": "tokio8",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/azureuser/kividb-master",
++   "sha256": "693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca",
++   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
++   "rustc": "1.100.0"
++  },
++  "redis": {
++   "path": "/opt/redis-8.10.2/src/redis-server",
++   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": null,
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {
++  "49-request-response": 8
++ },
++ "min_cpus_only": false,
++ "run_failed": false
 +}
-+
-+foreach (var c in cases)
-+{
-+    var cmd = c!["cmd"]!.AsArray().Select(a => (object)a!.GetValue<string>()).ToArray();
-+    var line = new JsonObject { ["case"] = c["name"]!.GetValue<string>() };
-+    try
-+    {
-+        line["reply"] = Norm(db.Execute((string)cmd[0], cmd.Skip(1).ToArray()));
-+    }
-+    catch (RedisServerException e)
-+    {
-+        line["error"] = e.Message.Split(' ')[0];
-+    }
-+    catch (Exception e) when (e is ArgumentException or RedisCommandException)
-+    {
-+        line["error"] = "client refused the command";
-+    }
-+    Console.WriteLine(line.ToJsonString(new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
-+}
+\ No newline at end of file
 ```
 
-**File**: `scripts/client_smoke/dotnet/SmokeSE.csproj` (added, +14/-0)
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r2/summary.json` (added, +1/-0)
 ```diff
-@@ -0,0 +1,14 @@
-+<!-- The StackExchange.Redis runner of scripts/client_smoke (run.py's contract). -->
-+<Project Sdk="Microsoft.NET.Sdk">
-+  <PropertyGroup>
-+    <OutputType>Exe</OutputType>
-+    <TargetFramework>net8.0</TargetFramework>
-+    <Nullable>enable</Nullable>
-+    <ImplicitUsings>enable</ImplicitUsings>
-+    <!-- packages.lock.json: every package and its hash; run.py restores in locked mode. -->
-+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-+  </PropertyGroup>
-+  <ItemGroup>
-+    <PackageReference Include="StackExchange.Redis" Version="[3.4.35]" />
-+  </ItemGroup>
-+</Project>
+@@ -0,0 +1 @@
++{"label":"master-6b8f59cd-49-tokio-d8s_v5-r2","env":{"label":"master-6b8f59cd-49-tokio-d8s_v5-r2","date":"2026-11-29","vm":"Standard_D8s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":8,"cpu_count":8,"calib_ms":92.3,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"6b8f59cd","candidate_allocator":"glibc","suite_seconds":{"49-request-response":1040},"scale":"1","full":"0","only":"49","engines_selected":["candidate","redis"],"failures":[],"expected":[{"suite":"49-request-response","config":"uring4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio4","engines":["v1_2_2","candidate","redis"]},{"suite":"49-request-response","config":"tokio8","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb-master","sha256":"693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{"49-request-response":8},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"49-request-response/tokio4/c16_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_client_cpus","unit":"cpus","better":"higher","values":{"candidate":4.001,"redis":3.9958},"samples":{},"recorded_candidate":4.0019,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c16_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":116890.0,"redis":112963.75},"samples":{"candidate":[116695.0,116890.0,117351.25],"redis":[112938.75,113141.25,112963.75]},"recorded_candidate":117093.75,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p50_us","suite":"49-request-response","config":"tokio4","metric":"c16_p50_us","unit":"us","better":"lower","values":{"candidate":131.0,"redis":137.0},"samples":{},"recorded_candidate":131.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_p99_us","suite":"49-request-response","config":"tokio4","metric":"c16_p99_us","unit":"us","better":"lower","values":{"candidate":160.0,"redis":169.0},"samples":{},"recorded_candidate":160.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c16_server_cpus","suite":"49-request-response","config":"tokio4","metric":"c16_server_cpus","unit":"cpus","better":"lower","values":{"candidate":1.7119,"redis":2.2325},"samples":{},"recorded_candidate":1.7154,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_client_cpus","suite":"49-request-response","config":"tokio4","metric":"c1_client_cpus","unit":"cpus","better":"higher","values":{"candidate":0.6823,"redis":0.4467},"samples":{},"recorded_candidate":0.685,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_ops_per_s","suite":"49-request-response","config":"tokio4","metric":"c1_ops_per_s","unit":"ops/s","better":"higher","values":{"candidate":22266.25,"redis":14330.0},"samples":{"candidate":[22217.5,22338.75,22266.25],"redis":[14187.5,14747.5,14330.0]},"recorded_candidate":22412.5,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p50_us","suite":"49-request-response","config":"tokio4","metric":"c1_p50_us","unit":"us","better":"lower","values":{"candidate":41.0,"redis":65.0},"samples":{},"recorded_candidate":41.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"49-request-response/tokio4/c1_p99_us","suite":"49-request-response","config":"tokio4","metric":"c1_p99_us","unit":"us","better":"lower","values":{"candidate":55.0,"redis":90.0},"samples":{},"recorded_candidate":52.0,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limi
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/master-6b8f59cd-49-tokio-d8s_v5-r2/summary.md` (added, +102/-0)
+```diff
+@@ -0,0 +1,102 @@
++# Regression suite: master-6b8f59cd-49-tokio-d8s_v5-r2
++
++Verdict: **ok**
++
++NOTE: v1.2.2 has no usable value for the speed metrics of 6 gate(s): speed gates were compared absolutely against the recorded values (49-request-response/tokio4/c48_ops_per_s, 49-request-response/tokio4/c500_ops_per_s, 49-request-response/tokio8/c48_ops_per_s, 49-request-response/tokio8/c500_ops_per_s, 49-request-response/uring4/c48_ops_per_s, ...).
++
++- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
++- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
++- calibration (indicative only): 92.3 ms for a fixed sha256 loop, 8 cores
++- Client: Python 3.12.3, redis-py 5.2.1
++- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
++- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `693ef444f0ccbf39130c5d0743b9829a4d4a21211d78a86fab10454e69354cca`, rustc 1.100.0
++- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00`, sha256 `b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c`
++- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
++- candidate commit: `6b8f59cd`
++- date: 2026-11-29; FULL=0, SCALE=1
++- run time: 49-request-response 1040s
++
++## 49-request-response
++
++| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
++|---|---|---|---:|---:|---:|---:|---|---|
++| tokio4 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio4 | c16_ops_per_s | ops/s | - | 116,890 | 112,964 | 117,094 | info | info |
++| tokio4 | c16_p50_us | us | - | 131.0 | 137.0 | 131.0 | info | info |
++| tokio4 | c16_p99_us | us | - | 160.0 | 169.0 | 160.0 | info | info |
++| tokio4 | c16_server_cpus | cpus | - | 1.71 | 2.23 | 1.72 | info | info |
++| tokio4 | c1_client_cpus | cpus | - | 0.682 | 0.447 | 0.685 | info | info |
++| tokio4 | c1_ops_per_s | ops/s | - | 22,266 | 14,330 | 22,412 | info | info |
++| tokio4 | c1_p50_us | us | - | 41.00 | 65.00 | 41.00 | info | info |
++| tokio4 | c1_p99_us | us | - | 55.00 | 90.00 | 52.00 | info | info |
++| tokio4 | c1_server_cpus | cpus | - | 0.302 | 0.471 | 0.301 | info | info |
++| tokio4 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio4 | c48_ops_per_s | ops/s | - | 129,280 | 126,139 | 129,316 | vs_redis: 0.98x Redis <= 1.03x<br>rel: >= 116,385 (10% under 129,316, host speed 1.00x (none)) | pass<br>pass |
++| tokio4 | c48_p50_us | us | - | 367.0 | 373.0 | 366.0 | info | info |
++| tokio4 | c48_p99_us | us | - | 401.0 | 439.0 | 403.0 | info | info |
++| tokio4 | c48_server_cpus | cpus | - | 1.89 | 2.34 | 1.89 | info | info |
++| tokio4 | c4_client_cpus | cpus | - | 2.8 | 2.15 | 2.78 | info | info |
++| tokio4 | c4_ops_per_s | ops/s | - | 60,792 | 47,111 | 61,406 | info | info |
++| tokio4 | c4_p50_us | us | - | 59.00 | 80.00 | 58.00 | info | info |
++| tokio4 | c4_p99_us | us | - | 90.00 | 104.0 | 88.00 | info | info |
++| tokio4 | c4_server_cpus | cpus | - | 1.09 | 1.4 | 1.1 | info | info |
++| tokio4 | c500_client_cpus | cpus | - | 4.02 | 4.01 | 4.01 | info | info |
++| tokio4 | c500_ops_per_s | ops/s | - | 137,812 | 137,188 | 139,375 | vs_redis: 1.00x Redis <= 1.08x<br>rel: >= 125,438 (10% under 139,375, host speed 1.00x (none)) | pass<br>pass |
++| tokio4 | c500_p50_us | us | - | 3,634 | 3,637 | 3,596 | info | info |
++| tokio4 | c500_p99_us | us | - | 4,152 | 4,180 | 4,062 | info | info |
++| tokio4 | c500_server_cpus | cpus | - | 2.05 | 2.37 | 2.05 | info | info |
++| tokio8 | c16_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio8 | c16_ops_per_s | ops/s | - | 116,904 | 112,256 | 116,854 | info | info |
++| tokio8 | c16_p50_us | us | - | 131.0 | 138.0 | 131.0 | info | info |
++| tokio8 | c16_p99_us | us | - | 161.0 | 172.0 | 161.0 | info | info |
++| tokio8 | c16_server_cpus | cpus | - | 1.72 | 2.2 | 1.71 | info | info |
++| tokio8 | c1_client_cpus | cpus | - | 0.681 | 0.454 | 0.687 | info | info |
++| tokio8 | c1_ops_per_s | ops/s | - | 22,130 | 14,670 | 22,245 | info | info |
++| tokio8 | c1_p50_us | us | - | 41.00 | 63.00 | 41.00 | info | info |
++| tokio8 | c1_p99_us | us | - | 58.00 | 88.00 | 57.00 | info | info |
++| tokio8 | c1_server_cpus | cpus | - | 0.307 | 0.455 | 0.301 | info | info |
++| tokio8 | c48_client_cpus | cpus | - | 4 | 4 | 4 | info | info |
++| tokio8 | c48_ops_per_s | ops/s | - | 129,900 | 125,661 | 129,704 | vs_redis: 0.97x Redis <= 1.03x<br>rel: >= 116,733 (10% under 129,704, host speed 1.00x (none)) | pass<br>pass |
++| tokio8 | c48_p50_us | us | - | 364.0 | 374.0 | 365.0 | info | info |
++| tokio8 | c48_p99_us | us | - | 402.0 | 440.0 | 401.0 | info | info |
++| tokio8 | c48_server_cpus | cpus | - | 1.92 | 2.33 | 1.91 | info | info |
++| tokio8 | c4
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1098** (2026-11-29): Regression suite 49: tokio-loop configurations, recorded on master (@murtazayusuf)
+- **PR #1095** (closed): Tokio loop: each plaintext connection on a worker runtime of its own (#1015) (@murtazayusuf)
+- **PR #1094** (2026-11-29): Fix/xinfo stream node count (@Parikalp-Bhardwaj)
+- **PR #1093** (2026-11-29): Integer arguments are read as Redis reads them, across the remaining commands (@murtazayusuf)
 - **PR #1091** (2026-11-28): FT._LIST and FT.TAGVALS answer a set, and FT.SYNDUMP a map, over RESP3, as Redis does (@azeemshaik025)
-- **PR #1088** (2026-11-28): Listen on IPv4 and IPv6 by default; bind takes a list, as in Redis (@murtazayusuf)
-- **PR #1087** (2026-11-28): compat: a check that fails on KiviDB and is not in Redis's results fails the job (@murtazayusuf)
-- **PR #1084** (2026-11-28): compat: BullMQ's own test suite in compat.yml (#1072) (@lofoneh)
-- **PR #1083** (2026-11-28): RESP3 search replies send their names as simple strings, as Redis does (@murtazayusuf)
-- **PR #1081** (2026-11-28): Client smoke suite: the server is built from the branch unless an image is named (@murtazayusuf)
+- **PR #1090** (2026-11-29): Implement FT.CREATE ... FILTER index filter expressions (@JituRewar)
 
 ---
 
@@ -2209,41 +2096,3 @@ scripts/client_smoke: 99 cases through nine client libraries over RESP2 and RESP
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. compat: BullMQ's own test suite in compat.yml
-
-**RULE**:
-When implementing operations in `.github/workflows/compat.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `6693d92e`: compat: BullMQ's own test suite in compat.yml. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/compat.yml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-    timeout-minutes: 100
-      # BullMQ's own vitest suite in its default config, in a pinned Node image (it also connects to
-      # localhost:6379); the tests it does not compare, and why, are in its not-compared.txt.
-      - name: bullmq
-        if: ${{ !cancelled() }}
-        timeout-minutes: 25
-        run: benchmarks/ci/run-harness.sh bullmq
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-    timeout-minutes: 75
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6693d92e` are properly handled with clean fallback behavior.

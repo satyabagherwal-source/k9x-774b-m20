@@ -14449,3 +14449,5 @@
 | `CYCLE-20261129-E46E` | `2026-11-29T23:11:32.006Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11293` | Yes (`35cc3611...`) |
 | `CYCLE-20261129-PQFW` | `2026-11-29T23:20:34.076Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`1164e4da...`) |
 | `CYCLE-20261129-PXZR` | `2026-11-29T23:20:43.863Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11294` | Yes (`61104cfb...`) |
+| `CYCLE-20261129-2T26` | `2026-11-29T23:30:43.998Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`7ea80092...`) |
+| `CYCLE-20261129-34SX` | `2026-11-29T23:30:59.217Z` | `kividbio/kividb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | Yes (`4c6ee72b...`) |

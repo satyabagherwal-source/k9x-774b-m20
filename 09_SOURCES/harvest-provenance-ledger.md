@@ -14482,3 +14482,5 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `16ffe73e` | Multi-dimensional audit evidence | 2026-11-29T23:11:32.010Z |
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-11-29T23:20:34.080Z |
 | `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `125e9129` | Multi-dimensional audit evidence | 2026-11-29T23:20:43.867Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-11-29T23:30:44.003Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `a1952a85` | Multi-dimensional audit evidence | 2026-11-29T23:30:59.222Z |

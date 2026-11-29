@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T23:20:43.878Z",
+  "last_updated": "2026-11-29T23:30:59.233Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -320,14 +320,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-      "content_hash": "e9796a17c89773293efcb18f9230e26c1578b6b93571c0a66b3b345491675716",
-      "verified_at": "2026-11-26T11:03:38.869Z",
+      "content_hash": "7ea800920f269c81d08dde1b7b2723adfcf4e08176e819bbbc83ec02c043a95f",
+      "verified_at": "2026-11-29T23:30:44.013Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T11:03:38.869Z"
+      "last_updated": "2026-11-29T23:30:44.013Z"
     },
     "meta-llama/Llama-3.1-8B-Instruct": {
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "81fc1d4898f1d90bd00152804601d1434b79298a16d2f1d765c627acadcc912d",
-      "verified_at": "2026-11-28T23:38:21.477Z",
+      "content_hash": "4c6ee72b9624c6227ac44b0b8f1cd0b74b67852f9b0e48326e790c6bcd53b64b",
+      "verified_at": "2026-11-29T23:30:59.232Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T23:38:21.477Z"
+      "last_updated": "2026-11-29T23:30:59.232Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

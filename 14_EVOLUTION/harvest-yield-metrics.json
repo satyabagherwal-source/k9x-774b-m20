@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T23:20:43.873Z",
-  "total_cycles_completed": 13696,
-  "total_learnings_persisted": 13696,
+  "last_updated": "2026-11-29T23:30:59.229Z",
+  "total_cycles_completed": 13698,
+  "total_learnings_persisted": 13698,
   "total_rules_promoted": 12235,
   "history": [
-    {
-      "timestamp": "2026-11-29T03:14:48.035Z",
-      "repository": "speridlabs/idol",
-      "learningId": "learn-huggingface-speridlabs-idol",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T03:14:49.174Z",
-      "repository": "embassy-rs/embassy",
-      "learningId": "learn-github-embassy-rs-embassy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T03:14:55.271Z",
       "repository": "software-mansion/react-native-reanimated",
@@ -1403,6 +1389,20 @@
       "repository": "liftbridge-io/liftbridge",
       "learningId": "learn-github-liftbridge-io-liftbridge",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T23:30:44.010Z",
+      "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+      "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T23:30:59.229Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
