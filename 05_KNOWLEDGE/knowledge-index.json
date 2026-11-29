@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T21:59:50.840Z",
+  "last_updated": "2026-11-29T22:08:59.631Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27653,
+  "total_items": 27655,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef41939a288774a9f21eeb5e2729b54d3c35e00e40df165e263c01285e212ec9",
+      "content_hash": "58904c4e8fdd7fe76433a4d32b8a94c3a067030ae25872356bd53a7058bd73be",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T20:28:54.414Z"
+      "persisted_at": "2026-11-29T22:08:59.412Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "29ad66ee9f250abadc6333bb96ada0fa991b25a3c37c1efe612a816eafd0ba57",
+      "content_hash": "d40cf75b44e463d19e87e0d80b0d37e3c10d86daedf97bf15bc971e79a585bda",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:28:54.706Z"
+      "persisted_at": "2026-11-29T22:08:59.631Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -234591,8 +234591,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "926952a8",
-      "content_hash": "5a87ef3f46e8a715bb798a7039b0bac5de3c90e92c6e2150f130ec3971be9877",
+      "source_version": "6cbc863c",
+      "content_hash": "59e70cd7a61fd688d1cf9b19093f8600928e813572dfad89e2f2633a8f2cc96c",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -234640,6 +234640,11 @@
           "number": 10822,
           "title": "set PR number for /debug/vars change",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11286,
+          "title": "Revert to rqlite gosqlite3 fork 1.54",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234647,7 +234652,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:18:00.330Z",
+      "verified_at": "2026-11-29T22:08:53.189Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234689,10 +234694,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "926952a8",
-      "content_hash": "374dd39ad7c65a1b43dfa03abd5f1f3b311b3c8a64fed4164f5319e09a26ee51",
+      "source_version": "6cbc863c",
+      "content_hash": "e087ef4c9499be4f7d342876d0b0ed4bc737ff812f489047a3783db6f906d718",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T22:18:01.248Z"
+      "persisted_at": "2026-11-29T22:08:53.962Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -234701,10 +234706,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "926952a8",
-      "content_hash": "a01a3d2f64fafc47338ef67e6e8d833f4a6a996f99972f4cfa43d2ca5535ff56",
+      "source_version": "6cbc863c",
+      "content_hash": "f330523085b215b12e318e6470bd56c4768f87c0c82f7505b83b3f3f5ec24928",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:18:01.531Z"
+      "persisted_at": "2026-11-29T22:08:54.183Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -243863,13 +243868,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
-      "content_hash": "c422f15cabd7e4e7ed6f00ec48ae9e06ff9e34faac698c77d194140dc3656343",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
+      "content_hash": "a75db571e0def7491858c5df4472ddc9b2a3c191d2733084209b3eb5cbdddef8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T05:54:22.136Z"
+      "persisted_at": "2026-11-29T22:08:39.788Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -258066,9 +258071,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "beab2995d584b2a85a509da20c5a3b2d563029748c5c7d2e496f2ea8d5eef210",
+      "content_hash": "fc82eb8bdba52cc6029156c2074d5a4f1ea1bc8b10b64744b4adda6b1faa1a96",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T22:18:07.826Z"
+      "persisted_at": "2026-11-29T22:08:58.377Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -258078,9 +258083,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "0193393b4504c93b8750390fd938d51357459307913c1d644e71c5d0048fb89a",
+      "content_hash": "5641cf03dbd7e55c96b76d0354c750affb254855c351483b2e3bd28444886406",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:18:08.061Z"
+      "persisted_at": "2026-11-29T22:08:58.593Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -286710,7 +286715,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "f35692458ae5ba4fff5392175810898f75beba93380f930eb81a869c69f5af65",
+      "content_hash": "febc7d5e66443f0bceb0ec59f5dc081f0c06d220a50e100327df46d24e7a038c",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -286719,7 +286724,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T09:21:58.403Z",
+      "verified_at": "2026-11-29T22:08:39.229Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286788,9 +286793,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1acf42f39040478802e893b28115501f3b0fd5d182258621d60bcce5effc0b5f",
+      "content_hash": "fdea4d41db30b1c982de148703c0095e0ff7162ffbe28138bda1c75cd93a337a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T09:22:14.475Z"
+      "persisted_at": "2026-11-29T22:08:57.370Z"
     },
     "rule-9062": {
       "learning_id": "rule-9062",
@@ -363067,13 +363072,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KYYB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5OH1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c096f04c2259d8155e2b992e8e2572b4016668e9a5205eaee08785f8115b0992",
+      "content_hash": "dcdf1a754c68827efcf8a7b453f16fccd6f034a0465781d1b95ecd5963a323ce",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T20:28:54.137Z"
+      "persisted_at": "2026-11-29T22:08:59.176Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -380666,6 +380671,32 @@
       "content_hash": "debea35428a7ef8cfe5c23a75b50b440ee2ef24ae8027b39ff67bb70c8492531",
       "domain_letter": "D",
       "persisted_at": "2026-11-29T21:59:50.247Z"
+    },
+    "rule-11286": {
+      "learning_id": "rule-11286",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11286,
+      "title": "Revert to rqlite gosqlite3 fork 1.54",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "6cbc863c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T22:08:53.189Z"
+    },
+    "candidate_directive-revert-to-rqlite-gosqlite3-fork-1-54": {
+      "item_id": "candidate_directive-revert-to-rqlite-gosqlite3-fork-1-54",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5NO7-revert-to-rqlite-gosqlite3-fork-1-54.md",
+      "title": "Revert to rqlite gosqlite3 fork 1.54",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bcf6af5748636398d2abe8fc5df3495d0912faeee2aff3be27dfbcd17ecba1de",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T22:08:58.138Z"
     }
   },
   "ai-builder-brain": {

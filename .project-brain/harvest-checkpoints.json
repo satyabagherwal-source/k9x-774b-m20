@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T21:59:43.423Z",
+  "last_updated": "2026-11-29T22:08:53.478Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "5a87ef3f46e8a715bb798a7039b0bac5de3c90e92c6e2150f130ec3971be9877",
-      "verified_at": "2026-11-28T22:18:00.718Z",
+      "content_hash": "59e70cd7a61fd688d1cf9b19093f8600928e813572dfad89e2f2633a8f2cc96c",
+      "verified_at": "2026-11-29T22:08:53.478Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:18:00.718Z"
+      "last_updated": "2026-11-29T22:08:53.478Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -17810,15 +17810,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-      "content_hash": "75ff925fed3a8bda90a5a94b311c30d591f009f43b9307bcbd9c069b21c138a6",
-      "verified_at": "2026-11-29T05:54:21.909Z",
+      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+      "content_hash": "febc7d5e66443f0bceb0ec59f5dc081f0c06d220a50e100327df46d24e7a038c",
+      "verified_at": "2026-11-29T22:08:39.539Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T05:54:21.909Z"
+      "last_updated": "2026-11-29T22:08:39.539Z"
     },
     "agentlas-ai/Agentlas-OS": {
       "repository": "agentlas-ai/Agentlas-OS",

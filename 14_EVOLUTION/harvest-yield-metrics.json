@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T21:59:43.419Z",
-  "total_cycles_completed": 13675,
-  "total_learnings_persisted": 13675,
-  "total_rules_promoted": 12225,
+  "last_updated": "2026-11-29T22:08:53.475Z",
+  "total_cycles_completed": 13677,
+  "total_learnings_persisted": 13677,
+  "total_rules_promoted": 12226,
   "history": [
-    {
-      "timestamp": "2026-11-29T01:24:31.100Z",
-      "repository": "pimalaya/himalaya",
-      "learningId": "learn-github-pimalaya-himalaya",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T01:34:22.286Z",
-      "repository": "thinkingmachines/TML-d24-varloop-research",
-      "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T01:44:06.258Z",
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T21:59:43.419Z",
       "repository": "apache/shardingsphere",
       "learningId": "learn-github-apache-shardingsphere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:08:39.536Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:08:53.475Z",
+      "repository": "rqlite/rqlite",
+      "learningId": "learn-github-rqlite-rqlite",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

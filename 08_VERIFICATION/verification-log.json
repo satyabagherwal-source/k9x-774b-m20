@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-57XF",
-    "timestamp": "2026-11-27T22:05:17.283Z",
-    "repository": "moby/buildkit",
-    "learningId": "learn-github-moby-buildkit",
-    "contentHash": "5d0f3a63160ecca1f561be54946e33faeaeb806dff1b2f9d40d120781547e91c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-GHEQ",
-    "timestamp": "2026-11-27T22:14:02.786Z",
-    "repository": "tencent/Hy4",
-    "learningId": "learn-huggingface-tencent-hy4",
-    "contentHash": "3d0884494fdb1c3a67d3e7ad99671e8aa2ebdc28643935951934da542aca6f9a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-GP7V",
     "timestamp": "2026-11-27T22:14:12.907Z",
     "repository": "higress-group/higress",
@@ -7490,6 +7460,36 @@
     "repository": "apache/shardingsphere",
     "learningId": "learn-github-apache-shardingsphere",
     "contentHash": "e034d49f1eabf0641f2a68f2d7f8f7d8244584941b8d119bb1be1d769661be40",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-59B9",
+    "timestamp": "2026-11-29T22:08:39.525Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+    "contentHash": "febc7d5e66443f0bceb0ec59f5dc081f0c06d220a50e100327df46d24e7a038c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-5K2H",
+    "timestamp": "2026-11-29T22:08:53.465Z",
+    "repository": "rqlite/rqlite",
+    "learningId": "learn-github-rqlite-rqlite",
+    "contentHash": "59e70cd7a61fd688d1cf9b19093f8600928e813572dfad89e2f2633a8f2cc96c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

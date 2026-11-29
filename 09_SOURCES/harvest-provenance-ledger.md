@@ -14459,3 +14459,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-11-29T21:59:27.649Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `2222d966` | Multi-dimensional audit evidence | 2026-11-29T21:59:38.067Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ed912d80` | Multi-dimensional audit evidence | 2026-11-29T21:59:43.412Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-11-29T22:08:39.531Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `6cbc863c` | Multi-dimensional audit evidence | 2026-11-29T22:08:53.470Z |

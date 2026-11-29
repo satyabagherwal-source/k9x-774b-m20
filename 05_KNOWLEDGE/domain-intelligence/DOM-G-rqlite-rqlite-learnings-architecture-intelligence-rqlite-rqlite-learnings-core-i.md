@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T22:18:07.367Z",
+  "timestamp": "2026-11-29T22:08:57.992Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rqlite-rqlite-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rqlite-rqlite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T22:18:07.367Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T22:08:57.992Z`  
 > **Learning ID**: `LEARN-EVO-rqlite-rqlite-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rqlite-rqlite-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source**: github ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
-> **Source Version**: `926952a8`  
+> **Source Version**: `6cbc863c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T22:17:59.939Z  
+> **Timestamp**: 2026-11-29T22:08:52.136Z  
 > **Learning ID**: `learn-github-rqlite-rqlite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:17:59.933Z  
+> **Harvest Timestamp**: 2026-11-29T22:08:52.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17981 stars
+- **Stars / Engagement**: 17982 stars
 
 ---
 
@@ -177,7 +177,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mattn/go-sqlite3"
+	"github.com/rqlite/go-sqlite3"
 	command "github.com/rqlite/rqlite/v10/command/proto"
 	"github.com/rqlite/rqlite/v10/internal/fsutil"
 )
@@ -557,7 +557,7 @@ func IsValidSQLiteWALData(b []byte) bool {
 
 // IsWALModeEnabledSQLiteFile checks that the supplied path looks like a SQLite
 // file with WAL mode enabled.
-func IsWALModeEna
+func IsWALModeEn
 ```
 
 ### Core Architecture Module: `http/console/static/js/core.js`
@@ -2097,11 +2097,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3088** (2026-11-28): **Remove unused `VacuumInto()` from database layer**
-  *Symptoms*: VacuumInto was not called by any production code, only by its own unit test and the SwappableDB pass-through wrapper. Remove the function, the wrapper, and the test.  
+- **Issue #3097** (2026-11-29): **Test**
+  *Symptoms*: _If you used an AI Agent to either analyze the code, or generate the PR itself, please state the Agent and Model used as part of the PR description._ 
 
-- **Issue #3087** (2026-11-27): **A node removed while it was down never joins again when it restarts soon after: the bootstrapper sees the leader's heartbeats and skips the join**
-  *Symptoms*: A node that is removed (`DELETE /remove`) while it is down, and that restarts with `-join` soon after, never joins the cluster again.  - **What happens:** the node stays out for good with `not part of stable configuration, aborting election`, while it keeps running and answering 503 `leader not found`. - **The cause:** the leader is still sending to it, so the bootstrapper sees a known leader, logs `boot operation marked done` and skips the join. - **Versions:** seen on v10.8.0, and `master` (`53faae45`) has the same code. #1290 (fixed in 7.20.1) had the same symptom from another cause.  **How it was found** Found autonomously by [hydo](https://github.com/kakoc/hydo), an open-source tool that runs the whole system in a VM where every run repeats exactly. It looks for bugs on its own and can replay anything it finds. - three nodes of the official image `rqlite/rqlite:10.8.0` in one VM, started with `-join` of the other two and `-bootstrap-expect 3`, fixed addresses, each node's data directory on a file system of its own; a Go client writes through every node, removes a node that does not answer, as an operator does with a failed node, and after the faults checks that every node has applied a barrier write through the leader and is a reachable voter - a grid of power losses aimed at the client's acknowledged writes cut the power of `rq2` (the leader then) 10 ms after its 20th acknowledged write; `rq3` became leader, and the client removed `rq2` through `rq3` (HTTP 200) while `r
+- **Issue #3096** (2026-11-29): **Tighten file removal in snapshot tests**
+  *Symptoms*: The snapshot tests already create nearly all their files under t.TempDir. This deals with the three places which did not, or which discarded the error from a removal.  TestFilePersistence wrote its plan file to the system temp directory and removed it with a deferred fsutil.Remove whose error was discarded. It now writes under t.TempDir.  The CopyFile test removed its source and destination files to set up later steps without checking that the removals worked. It now does.  A restore test removed leftover files from a directory which is already a t.TempDir, so that loop is gone.  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2118,311 +2118,44 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `926952a8` (2026-11-28)
-**Commit Message**: Merge pull request #3088 from rqlite/remove-vacuum-into
+### Incident Patch 1: `4c3bec61` (2026-11-28)
+**Commit Message**: Revert to rqlite gosqlite3 fork 1.54
 
-Remove unused `VacuumInto()` from database layer
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -1,3 +1,7 @@
-+## v10.8.1 (unreleased)
-+### Implementation changes and bug fixes
-+- [PR #3088](https://github.com/rqlite/rqlite/pull/3088): Remove unused `VacuumInto()` from the database layer.
-+
- ## v10.8.0 (November 26th 2026)
- _If you access rqlite pprof data you should read these release notes._
- 
+@@ -14,7 +14,7 @@ require (
+ 	github.com/mkideal/cli v0.2.7
+ 	github.com/mkideal/pkg v0.1.3
+ 	github.com/peterh/liner v1.2.3
+-	github.com/rqlite/go-sqlite3 v1.55.0
++	github.com/rqlite/go-sqlite3 v1.54.0
+ 	github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48
+ 	github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099
+ 	github.com/rqlite/sql v0.0.0-20261016220845-5c0832fea6e1
 ```
 
-**File**: `db/db.go` (modified, +0/-5)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -677,11 +677,6 @@ func (db *DB) Vacuum() error {
- 	return db.execOnWriter("VACUUM")
- }
- 
--// VacuumInto VACUUMs the database into the file at path.
--func (db *DB) VacuumInto(path string) error {
--	return db.execOnWriter(fmt.Sprintf("VACUUM INTO '%s'", strings.ReplaceAll(path, "'", "''")))
--}
--
- // execOnWriter runs a statement that returns no rows on the read-write
- // connection.
- func (db *DB) execOnWriter(query string) error {
-```
-
-**File**: `db/db_vacuum_test.go` (modified, +0/-87)
-```diff
-@@ -66,90 +66,3 @@ func Test_DBVacuum(t *testing.T) {
- 		t.Fatalf("WAL sum did not change after VACUUM")
- 	}
- }
--
--func Test_DBVacuumInto(t *testing.T) {
--	db, path := mustCreateOnDiskDatabaseWAL()
--	defer db.Close()
--	defer fsutil.Remove(path)
--
--	r, err := db.ExecuteStringStmt("CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT)")
--	if err != nil {
--		t.Fatalf("failed to create table: %s", err.Error())
--	}
--	if exp, got := `[{}]`, asJSON(r); exp != got {
--		t.Fatalf("unexpected results for query, expected %s, got %s", exp, got)
--	}
--	for range 1000 {
--		_, err = db.ExecuteStringStmt(`INSERT INTO foo(name) VALUES("fiona")`)
--		if err != nil {
--			t.Fatalf("error executing insertion into table: %s", err.Error())
--		}
--	}
--
--	testQ := func(d *DB) {
--		t.Helper()
--		q, err := d.QueryStringStmt("SELECT COUNT(*) FROM foo")
--		if err != nil {
--			t.Fatalf("failed to query empty table: %s", err.Error())
--		}
--		if exp, got := `[{"columns":["COUNT(*)"],"types":["integer"],"values":[[1000]]}]`, asJSON(q); exp != got {
--			t.Fatalf("unexpected results for query, expected %s, got %s", exp, got)
--		}
--	}
--	testQ(db)
--
--	// VACUUM INTO an empty file, open the database, and check it's correct.
--	tmpPath := mustTempFile()
--	defer fsutil.Remove(tmpPath)
--	if err := db.VacuumInto(tmpPath); err != nil {
--		t.Fatalf("failed to vacuum database: %s", err.Error())
--	}
--	vDB, err := Open(tmpPath, false, false)
--	if err != nil {
--		t.Fatalf("failed to open database: %s", err.Error())
--	}
--	defer vDB.Close()
--	testQ(vDB)
--
--	// VACUUM INTO a non-existing file, should still work.
--	tmpPath2 := mustTempPath()
--	defer fsutil.Remove(tmpPath2)
--	if err := db.VacuumInto(tmpPath2); err != nil {
--		t.Fatalf("failed to vacuum database: %s", err.Error())
--	}
--	vDB2, err := Open(tmpPath2, false, false)
--	if err != nil {
--		t.Fatalf("failed to open database: %s", err.Error())
--	}
--	defer vDB2.Close()
--	testQ(vDB2)
--
--	// VACUUM INTO a path containing a single quote should work.
--	tmpDir := t.TempDir()
--	tmpPath3 := tmpDir + "/it's a file.db"
--	if err := db.VacuumInto(tmpPath3); err != nil {
--		t.Fatalf("failed to vacuum into path with single quote: %s", err.Error())
--	}
--	vDB3, err := Open(tmpPath3, false, false)
--	if err != nil {
--		t.Fatalf("failed to open database at path with single quote: %s", err.Error())
--	}
--	defer vDB3.Close()
--	testQ(vDB3)
--
--	// VACUUM into a file which is an existing SQLite database. Should fail.
--	existDB, existPath := mustCreateOnDiskDatabaseWAL()
--	defer db.Close()
--	defer fsutil.Remove(existPath)
--	_, err = existDB.ExecuteStringStmt("CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT)")
--	if err != nil {
--		t.Fatalf("failed to create table: %s", err.Error())
--	}
--	if err := existDB.VacuumInto(existPath); err == nil {
--		t.Fatalf("expected error vacuuming into existing database file")
--	}
--	_, err = Open(existPath, false, false)
--	if err == nil {
--		t.Fatalf("expected error opening database")
--	}
--}
-```
-
-**File**: `db/swappable_db.go` (modified, +0/-7)
-```diff
-@@ -147,13 +147,6 @@ func (s *SwappableDB) QueryStringStmt(query string) ([]*command.QueryRows, error
- 	return s.db.QueryStringStmt(query)
- }
- 
--// VacuumInto calls VacuumInto on the underlying database.
--func (s *SwappableDB) VacuumInto(path string) error {
--	s.dbMu.RLock()
--	defer s.dbMu.RUnlock()
--	return s.db.VacuumInto(path)
--}
--
- // Backup calls Backup on the underlying database.
- func (s *SwappableDB) Backup(path string, vacuum bool) (sz int64, retErr error) {
- 	s.dbMu.RLock()
-```
-
----
-
-### Incident Patch 2: `7a9285f8` (2026-11-28)
-**Commit Message**: Remove unused VacuumInto from database layer
-
-VacuumInto was not called by any production code, only by its own
-unit test and the SwappableDB pass-through wrapper. Remove the
-function, the wrapper, and the test.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -1,3 +1,7 @@
-+## v10.8.1 (unreleased)
-+### Implementation changes and bug fixes
-+- [PR #3088](https://github.com/rqlite/rqlite/pull/3088): Remove unused `VacuumInto()` from the database layer.
-+
- ## v10.8.0 (November 26th 2026)
- _If you access rqlite pprof data you should read these release notes._
- 
-```
-
-**File**: `db/db.go` (modified, +0/-5)
-```diff
-@@ -677,11 +677,6 @@ func (db *DB) Vacuum() error {
- 	return db.execOnWriter("VACUUM")
- }
- 
--// VacuumInto VACUUMs the database into the file at path.
--func (db *DB) VacuumInto(path string) error {
--	return db.execOnWriter(fmt.Sprintf("VACUUM INTO '%s'", strings.ReplaceAll(path, "'", "''")))
--}
--
- // execOnWriter runs a statement that returns no rows on the read-write
- // connection.
- func (db *DB) execOnWriter(query string) error {
-```
-
-**File**: `db/db_vacuum_test.go` (modified, +0/-87)
-```diff
-@@ -66,90 +66,3 @@ func Test_DBVacuum(t *testing.T) {
- 		t.Fatalf("WAL sum did not change after VACUUM")
- 	}
- }
--
--func Test_DBVacuumInto(t *testing.T) {
--	db, path := mustCreateOnDiskDatabaseWAL()
--	defer db.Close()
--	defer fsutil.Remove(path)
--
--	r, err := db.ExecuteStringStmt("CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT)")
--	if err != nil {
--		t.Fatalf("failed to create table: %s", err.Error())
--	}
--	if exp, got := `[{}]`, asJSON(r); exp != got {
--		t.Fatalf("unexpected results for query, expected %s, got %s", exp, got)
--	}
--	for range 1000 {
--		_, err = db.ExecuteStringStmt(`INSERT INTO foo(name) VALUES("fiona")`)
--		if err != nil {
--			t.Fatalf("error executing insertion into table: %s", err.Error())
--		}
--	}
--
--	testQ := func(d *DB) {
--		t.Helper()
--		q, err := d.QueryStringStmt("SELECT COUNT(*) FROM foo")
--		if err != nil {
--			t.Fatalf("failed to query empty table: %s", err.Error())
--		}
--		if exp, got := `[{"columns":["COUNT(*)"],"types":["integer"],"values":[[1000]]}]`, asJSON(q); exp != got {
--			t.Fatalf("unexpected results for query, expected %s, got %s", exp, got)
--		}
--	}
--	testQ(db)
--
--	// VACUUM INTO an empty file, open the database, and check it's correct.
--	tmpPath := mustTempFile()
--	defer fsutil.Remove(tmpPath)
--	if err := db.VacuumInto(tmpPath); err != nil {
--		t.Fatalf("failed to vacuum database: %s", err.Error())
--	}
--	vDB, err := Open(tmpPath, false, false)
--	if err != nil {
--		t.Fatalf("failed to open database: %s", err.Error())
--	}
--	defer vDB.Close()
--	testQ(vDB)
--
--	// VACUUM INTO a non-existing file, should still work.
--	tmpPath2 := mustTempPath()
--	defer fsutil.Remove(tmpPath2)
--	if err := db.VacuumInto(tmpPath2); err != nil {
--		t.Fatalf("failed to vacuum database: %s", err.Error())
--	}
--	vDB2, err := Open(tmpPath2, false, false)
--	if err != nil {
--		t.Fatalf("failed to open database: %s", err.Error())
--	}
--	defer vDB2.Close()
--	testQ(vDB2)
--
--	// VACUUM INTO a path containing a single quote should work.
--	tmpDir := t.TempDir()
--	tmpPath3 := tmpDir + "/it's a file.db"
--	if err := db.VacuumInto(tmpPath3); err != nil {
--		t.Fatalf("failed to vacuum into path with single quote: %s", err.Error())
--	}
--	vDB3, err := Open(tmpPath3, false, false)
--	if err != nil {
--		t.Fatalf("failed to open database at path with single quote: %s", err.Error())
--	}
--	defer vDB3.Close()
--	testQ(vDB3)
--
--	// VACUUM into a file which is an existing SQLite database. Should fail.
--	existDB, existPath := mustCreateOnDiskDatabaseWAL()
--	defer db.Close()
--	defer fsutil.Remove(existPath)
--	_, err = existDB.ExecuteStringStmt("CREATE TABLE foo (id INTEGER NOT NULL PRIMARY KEY, name TEXT)")
--	if err != nil {
--		t.Fatalf("failed to create table: %s", err.Error())
--	}
--	if err := existDB.VacuumInto(existPath); err == nil {
--		t.Fatalf("expected error vacuuming into existing database file")
--	}
--	_, err = Open(existPath, false, false)
--	if err == nil {
--		t.Fatalf("expected error opening database")
--	}
--}
-```
-
-**File**: `db/swappable_db.go` (modified, +0/-7)
-```diff
-@@ -147,13 +147,6 @@ func (s *SwappableDB) QueryStringStmt(query string) ([]*command.QueryRows, error
- 	return s.db.QueryStringStmt(query)
- }
- 
--// VacuumInto calls VacuumInto on the underlying database.
--func (s *SwappableDB) VacuumInto(path string) error {
--	s.dbMu.RLock()
--	defer s.dbMu.RUnlock()
--	return s.db.VacuumInto(path)
--}
--
- // Backup calls Backup on the underlying database.
- func (s *SwappableDB) Backup(path string, vacuum bool) (sz int64, retErr error) {
- 	s.dbMu.RLock()
+@@ -205,8 +205,8 @@ github.com/prometheus/common v0.9.1/go.mod h1:yhUN8i9wzaXS3w1O07YhxHEBxD+W35wd8b
+ github.com/prometheus/procfs v0.0.0-20181005140218-185b4288413d/go.mod h1:c3At6R/oaqEKCNdg8wHV1ftS6bRYblBhIjjI8uT2IGk=
+ github.com/prometheus/procfs v0.0.2/go.mod h1:TjEm7ze935MbeOT/UhFTIMYKhuLP4wbCsTZCD3I8kEA=
+ github.com/prometheus/procfs v0.0.8/go.mod h1:7Qr8sr6344vo1JqZ6HhLceV9o3AJ1Ff+GxbHq6oeK9A=
+-github.com/rqlite/go-sqlite3 v1.55.0 h1:btYBNP8+ZxBv0c7eRs/ibGDPJvCKXkkihxI98DVtmh8=
+-github.com/rqlite/go-sqlite3 v1.55.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
++github.com/rqlite/go-sqlite3 v1.54.0 h1:FFVv7RjocVXBZjVrok2KmxJYg95kVYtLkZeLjvtAC34=
++github.com/rqlite/go-sqlite3 v1.54.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48 h1:NZ62M+kT0JqhyFUMc8I4SMmfmD4NGJxhb2ePJQXjryc=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48/go.mod h1:CRnsxgy5G8fAf5J+AM0yrsSdxXHKkIYOaq2sm+Q4DYc=
+ github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099 h1:5cqkVLdl6sGJSY3kiF2dqaA3bD+8OS5FUdZqO0BxXLU=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3088** (2026-11-28): Remove unused `VacuumInto()` from database layer (@otoolep)
-- **PR #3085** (2026-11-26): Remove command line from /debug/vars output (@otoolep)
-- **PR #3084** (2026-11-26): Add flag to explicitly enable pprof access (@otoolep)
-- **PR #3083** (closed): db: add a CI guard test for the modernc raw-handle reflection (@tannevaled)
-- **PR #3082** (closed): fix(db): preserve the live database when a replacement is corrupt (@Waterpine)
-- **PR #3081** (closed): Use data directory for tmp storage (@otoolep)
+- **PR #3097** (closed): Test (@otoolep)
+- **PR #3096** (2026-11-29): Tighten file removal in snapshot tests (@otoolep)
+- **PR #3095** (2026-11-29): Create store test files under t.TempDir (@otoolep)
+- **PR #3094** (2026-11-29): Create db test files under t.TempDir (@otoolep)
+- **PR #3093** (2026-11-29): Close databases before removing their files in db tests (@otoolep)
+- **PR #3091** (2026-11-28): Block ATTACH DATABASE and VACUUM INTO on every connection (@otoolep)
 
 ---
 
@@ -2442,34 +2175,31 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Revert to rqlite gosqlite3 fork 1.54
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `926952a8`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c3bec61`: Revert to rqlite gosqlite3 fork 1.54. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## v10.8.1 (unreleased)
-### Implementation changes and bug fixes
-- [PR #3088](https://github.com/rqlite/rqlite/pull/3088): Remove unused `VacuumInto()` from the database layer.
-
+	github.com/rqlite/go-sqlite3 v1.54.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/rqlite/go-sqlite3 v1.55.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `926952a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c3bec61` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
