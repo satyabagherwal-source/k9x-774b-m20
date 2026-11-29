@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T11:26:09.583Z",
+  "last_updated": "2026-11-29T11:47:15.350Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T10:04:29.763Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-11-29T11:26:07.259Z",
+      "processed_at": "2026-11-29T11:47:14.020Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2748,7 +2748,7 @@
       "staged_for_review": 0
     },
     "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md": {
-      "processed_at": "2026-11-26T02:18:45.447Z",
+      "processed_at": "2026-11-29T11:47:13.549Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3343,7 +3343,7 @@
       "staged_for_review": 1
     },
     "arxanas-git-branchless-learnings.md": {
-      "processed_at": "2026-11-28T06:04:33.905Z",
+      "processed_at": "2026-11-29T11:47:12.196Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4093,7 +4093,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 5685,
+  "total_dossiers_evaluated": 5688,
   "total_canonical_promoted": 619,
-  "total_staged_for_review": 4309
+  "total_staged_for_review": 4311
 }

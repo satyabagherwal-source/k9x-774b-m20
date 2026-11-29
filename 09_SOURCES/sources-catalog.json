@@ -7093,10 +7093,10 @@
     "repository": "arxanas/git-branchless",
     "platform": "github",
     "sourceUrl": "https://github.com/arxanas/git-branchless",
-    "sourceVersion": "0e29ffcf",
+    "sourceVersion": "de489187",
     "license": "Apache-2.0",
-    "contentHash": "a63859478b16a830ce143f67aec512a5b03f400c7692ef5cc9e89b66241dbf3d",
-    "lastHarvestedAt": "2026-11-28T06:04:15.127Z",
+    "contentHash": "103abef4927fb68ca2e182cf882468d55b818c118111da1d1f89ef9eb720fdea",
+    "lastHarvestedAt": "2026-11-29T11:47:02.677Z",
     "learningId": "learn-github-arxanas-git-branchless"
   },
   "pingcap-tidb": {
@@ -12245,8 +12245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
     "sourceVersion": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
     "license": "Open-Source",
-    "contentHash": "10dbb74fd38de60255847b4d161b43ea025c6d53bf8711ad4233e3aa37796c23",
-    "lastHarvestedAt": "2026-11-26T02:18:33.440Z",
+    "contentHash": "ec149f5b97f06a30ad87069a3576cc7498eb2c99f7120120e8386b2a32717abe",
+    "lastHarvestedAt": "2026-11-29T11:47:00.529Z",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2"
   },
   "sceneview-sceneview": {

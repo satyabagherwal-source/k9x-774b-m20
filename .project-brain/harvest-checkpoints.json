@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T11:25:56.593Z",
+  "last_updated": "2026-11-29T11:47:02.685Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10686,14 +10686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arxanas-git-branchless",
-      "content_hash": "a63859478b16a830ce143f67aec512a5b03f400c7692ef5cc9e89b66241dbf3d",
-      "verified_at": "2026-11-28T06:04:15.135Z",
+      "content_hash": "103abef4927fb68ca2e182cf882468d55b818c118111da1d1f89ef9eb720fdea",
+      "verified_at": "2026-11-29T11:47:02.685Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T06:04:15.135Z"
+      "last_updated": "2026-11-29T11:47:02.685Z"
     },
     "pingcap/tidb": {
       "repository": "pingcap/tidb",
@@ -18426,14 +18426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-      "content_hash": "10dbb74fd38de60255847b4d161b43ea025c6d53bf8711ad4233e3aa37796c23",
-      "verified_at": "2026-11-26T02:18:33.455Z",
+      "content_hash": "ec149f5b97f06a30ad87069a3576cc7498eb2c99f7120120e8386b2a32717abe",
+      "verified_at": "2026-11-29T11:47:00.536Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T02:18:33.455Z"
+      "last_updated": "2026-11-29T11:47:00.536Z"
     },
     "sceneview/sceneview": {
       "repository": "sceneview/sceneview",

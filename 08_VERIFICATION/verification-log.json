@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-NFUS",
-    "timestamp": "2026-11-27T12:03:35.812Z",
-    "repository": "serpapi/google-search-results-python",
-    "learningId": "learn-github-serpapi-google-search-results-python",
-    "contentHash": "c39aeb66f76f320e10cc0ee7ee2a648c7c3c8f49e1f2fc7981fe09990004fed2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-NIYN",
-    "timestamp": "2026-11-27T12:03:39.839Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "d4e93ad8bd6957ca297b6466c8c3d037547a5a87c921e74ac00bad4a7f642952",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-NMCA",
     "timestamp": "2026-11-27T12:03:44.218Z",
     "repository": "cilium/cilium",
@@ -7492,6 +7462,36 @@
     "contentHash": "086a2758ceaf0774a379e2f391dce16850a2e9172c7b70c9e0b09c288ce133db",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-XT7V",
+    "timestamp": "2026-11-29T11:47:00.523Z",
+    "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
+    "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
+    "contentHash": "ec149f5b97f06a30ad87069a3576cc7498eb2c99f7120120e8386b2a32717abe",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-XUVM",
+    "timestamp": "2026-11-29T11:47:02.674Z",
+    "repository": "arxanas/git-branchless",
+    "learningId": "learn-github-arxanas-git-branchless",
+    "contentHash": "103abef4927fb68ca2e182cf882468d55b818c118111da1d1f89ef9eb720fdea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

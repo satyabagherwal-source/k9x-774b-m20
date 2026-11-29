@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T11:26:08.967Z",
+  "last_updated": "2026-11-29T11:47:14.011Z",
   "directives": [
     {
       "id": "CD-001",
@@ -80117,6 +80117,37 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4BF1C7-bump-version-number.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-XV27",
+      "directive_title": "bump time from 0.3.37 to 0.3.55",
+      "source_repo": "arxanas/git-branchless",
+      "source_commit": "de489187",
+      "staged_file": "11_INBOX/candidate-directives/CD-XV27-bump-time-from-0-3-37-to-0-3-55.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-Y2RX",
+      "directive_title": "build: bump time from 0.3.37 to 0.3.55",
+      "source_repo": "arxanas-git-branchless-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y2RX-build-bump-time-from-0-3-37-to-0-3-55.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-D8EF7A",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D8EF7A-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-11-29"
     }
   ]

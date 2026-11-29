@@ -14319,3 +14319,5 @@
 | `CYCLE-20261129-YK46` | `2026-11-29T10:51:36.150Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11234` | Yes (`3a09b6ad...`) |
 | `CYCLE-20261129-4OA7` | `2026-11-29T10:56:21.487Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`2d0c09c4...`) |
 | `CYCLE-20261129-6PYD` | `2026-11-29T11:25:56.581Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`086a2758...`) |
+| `CYCLE-20261129-XT7V` | `2026-11-29T11:47:00.523Z` | `autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md` | Yes (`ec149f5b...`) |
+| `CYCLE-20261129-XUVM` | `2026-11-29T11:47:02.674Z` | `arxanas/git-branchless` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11235` | Yes (`103abef4...`) |

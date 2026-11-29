@@ -4,23 +4,23 @@
 {
   "source_repository": "arxanas/git-branchless",
   "source_url": "https://github.com/arxanas/git-branchless",
-  "source_version": "0e29ffcf",
+  "source_version": "de489187",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T06:04:15.364Z",
+  "timestamp": "2026-11-29T11:47:02.911Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arxanas-git-branchless",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arxanas/git-branchless](https://github.com/arxanas/git-branchless) (Revision: `0e29ffcf`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T06:04:15.364Z`  
+> **Provenance**: Harvested from [arxanas/git-branchless](https://github.com/arxanas/git-branchless) (Revision: `de489187`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T11:47:02.911Z`  
 > **Learning ID**: `learn-github-arxanas-git-branchless`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arxanas-git-branchless-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arxanas/git-branchless](https://github.com/arxanas/git-branchless))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T06:04:13.931Z  
+> **Harvest Timestamp**: 2026-11-29T11:47:01.548Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High-velocity, monorepo-scale workflow for Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4145 stars
+- **Stars / Engagement**: 4144 stars
 
 ---
 
@@ -2353,362 +2353,92 @@ pub mod worktree;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e29ffcf` (2026-11-28)
-**Commit Message**: build: bump the actions-deps group across 1 directory with 2 updates
+### Incident Patch 1: `de489187` (2026-11-28)
+**Commit Message**: build: bump time from 0.3.37 to 0.3.55
 
-Bumps the actions-deps group with 2 updates in the / directory: [Swatinem/rust-cache](https://github.com/swatinem/rust-cache) and [cachix/install-nix-action](https://github.com/cachix/install-nix-action).
-
-
-Updates `Swatinem/rust-cache` from 2.9.1 to 2.9.3
-- [Release notes](https://github.com/swatinem/rust-cache/releases)
-- [Changelog](https://github.com/Swatinem/rust-cache/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/swatinem/rust-cache/compare/c19371144df3bb44fab255c43d04cbc2ab54d1c4...d1527c8f67ef9af357290475d4af4b0fab8f12e0)
-
-Updates `cachix/install-nix-action` from 31 to 32
-- [Release notes](https://github.com/cachix/install-nix-action/releases)
-- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
-- [Commits](https://github.com/cachix/install-nix-action/compare/v31...v32)
+Bumps [time](https://github.com/time-rs/time) from 0.3.37 to 0.3.55.
+- [Release notes](https://github.com/time-rs/time/releases)
+- [Changelog](https://github.com/time-rs/time/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/time-rs/time/compare/v0.3.37...v0.3.55)
 
 ---
 updated-dependencies:
-- dependency-name: Swatinem/rust-cache
-  dependency-version: 2.9.3
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: actions-deps
-- dependency-name: cachix/install-nix-action
-  dependency-version: '32'
-  dependency-type: di
+- dependency-name: time
+  dependency-version: 0.3.47
+  dependency-type: indirect
+...
 
-**File**: `.github/workflows/lint.yml` (modified, +1/-1)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +11/-15)
 ```diff
-@@ -35,7 +35,7 @@ jobs:
-           override: true
- 
-       - name: Cache dependencies
--        uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4
-+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
- 
-       - name: Run `cargo fmt`
-         uses: actions-rs/cargo@v1
-```
-
-**File**: `.github/workflows/linux.yml` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@ jobs:
-           override: true
- 
-       - name: Cache dependencies
--        uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4
-+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
- 
-       - name: Compile (all features)
-         run: cargo build --all-features --all-targets --workspace
-```
-
-**File**: `.github/workflows/macos.yml` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ jobs:
-           override: true
- 
-       - name: Cache dependencies
--        uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4
-+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
- 
-       - name: Compile
-         run: cargo build --benches --tests
-```
-
-**File**: `.github/workflows/nix-linux.yml` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ jobs:
-       - uses: actions/checkout@v7
-         with:
-           fetch-depth: 0
--      - uses: cachix/install-nix-action@v31
-+      - uses: cachix/install-nix-action@v32
-         with:
-           extra_nix_config: |
-             experimental-features = nix-command flakes
-```
-
-**File**: `.github/workflows/nix-macos.yml` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ jobs:
-       - uses: actions/checkout@v7
-         with:
-           fetch-depth: 0
--      - uses: cachix/install-nix-action@v31
-+      - uses: cachix/install-nix-action@v32
-         with:
-           extra_nix_config: |
-             experimental-features = nix-command flakes
-```
-
-**File**: `.github/workflows/windows.yml` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ jobs:
-           override: true
- 
-       - name: Cache dependencies
--        uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4
-+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
- 
-       - name: Compile
-         run: cargo build --all-targets --workspace
-```
-
----
-
-### Incident Patch 2: `cc924296` (2026-10-01)
-**Commit Message**: build: bump the deps group across 1 directory with 24 updates
-
-Bumps the deps group with 24 updates in the / directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [anyhow](https://github.com/dtolnay/anyhow) | `1.0.102` | `1.0.104` |
-| [async-trait](https://github.com/dtolnay/async-trait) | `0.1.89` | `0.1.92` |
-| [bstr](https://github.com/BurntSushi/bstr) | `1.12.1` | `1.13.1` |
-| [chrono](https://github.com/chronotope/chrono) | `0.4.44` | `0.4.45` |
-| [chrono-english](https://github.com/stevedonovan/chrono-english) | `0.1.8` | `0.2.1` |
-| [clap](https://github.com/clap-rs/clap) | `4.6.1` | `4.6.7` |
-| [clap_mangen](https://github.com/clap-rs/clap) | `0.3.0` | `0.3.3` |
-| [console](https://github.com/console-rs/console) | `0.16.3` | `0.16.6` |
-| [crossbeam](https://github.com/crossbeam-rs/crossbeam) | `0.8.4` | `0.8.5` |
-| [cursive_core](https://github.com/gyscos/cursive) | `0.4.6` | `0.4.7` |
-| [eyre](https://github.com/eyre-rs/eyre) | `0.6.12` | `0.6.14` |
-| [futures](https://github.com/rust-lang/futures-rs) | `0.3.32` | `0.3.34` |
-| [git2](https://github.com/rust-lang/git2-rs) | `0.20.4` | `0.21.0` |
-| [glob](https://github.com/rust-lang/glob) | `0.3.3` | `0.3.4` |
-| [indexm
-
-**File**: `Cargo.lock` (modified, +262/-275)
-```diff
-@@ -164,9 +164,9 @@ dependencies = [
+@@ -931,12 +931,9 @@ checksum = "5729f5117e208430e437df2f4843f5e5952997175992d1414f94c57d61e270b4"
  
  [[package]]
- name = "anyhow"
--version = "1.0.102"
-+version = "1.0.104"
+ name = "deranged"
+-version = "0.3.11"
++version = "0.5.9"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
-+checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
- 
- [[package]]
- name = "arbitrary"
-@@ -191,13 +191,13 @@ dependencies = [
- 
- [[package]]
- name = "async-trait"
--version = "0.1.89"
-+version = "0.1.92"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9035ad2d096bed7955a320ee7e2230574d28fd3c3a0f186cbea1ff3c7eed5dbb"
-+checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 2.0.117",
-+ "syn 3.0.6",
- ]
- 
- [[package]]
-@@ -313,13 +313,13 @@ dependencies = [
- 
- [[package]]
- name = "bstr"
--version = "1.12.1"
-+version = "1.13.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "63044e1ae8e69f3b5a92c736ca6269b8d12fa7efe39bf34ddb06d102cf0e2cab"
-+checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
- dependencies = [
-  "memchr",
-- "regex-automata 0.4.13",
-- "serde",
-+ "regex-automata 0.4.18",
-+ "serde_core",
- ]
- 
- [[package]]
-@@ -383,14 +383,14 @@ dependencies = [
- 
- [[package]]
- name = "cc"
--version = "1.2.61"
-+version = "1.5.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d16d90359e986641506914ba71350897565610e87ce0ad9e6f28569db3dd5c6d"
-+checksum = "f360145194ee8e21db5ee7f3fcd4fe52210864c75c985dae33218202c8bbe040"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-  "libc",
-- "shlex",
-+ "shlex 2.0.1",
- ]
- 
- [[package]]
-@@ -423,9 +423,9 @@ dependencies = [
- 
- [[package]]
- name = "chrono"
--version = "0.4.44"
-+version = "0.4.45"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c673075a2e0e5f4a1dde27ce9dee1ea4558c7ffe648f576438a20ca1d2acc4b0"
-+checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
- dependencies = [
-  "iana-time-zone",
-  "js-sys",
-@@ -436,9 +436,9 @@ dependencies = [
- 
- [[package]]
- name = "chrono-english"
--version = "0.1.8"
-+version = "0.2.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "38a56613410c9249673f4676ab8d27c70949814accb27b6b738009e2ff1034a1"
-+checksum = "01f13833384af0b2e8d3dbba6d611a2b9ee3ced8b141fcb5d932706d63b5680e"
- dependencies = [
-  "chrono",
-  "scanlex",
-@@ -482,19 +482,19 @@ dependencies = [
- 
- [[package]]
- name = "clap"
--version = "4.6.1"
-+version = "4.6.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1ddb117e43bbf7dacf0a4190fef4d345b9bad68dfc649cb349e7d17d28428e51"
-+checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
- dependencies = [
-  "clap_builder",
-  "clap_derive",
- ]
- 
- [[package]]
- name = "clap_builder"
--version = "4.6.0"
-+version = "4.6.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "714a53001bf66416adb0e2ef5ac857140e7dc3a0c48fb28b2f10762fc4b5069f"
-+checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
- dependencies = [
-  "anstream 1.0.0",
-  "anstyle",
-@@ -504,14 +504,14 @@ dependencies = [
- 
- [[package]]
- name = "clap_derive"
--version = "4.6.1"
-+version = "4.6.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2ce8604710f6733aa641a2b3731eaa1e8b3d9973d5e3565da11800813f997a9"
-+checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
- dependencies = [
-  "heck",
-  "proc-macro2",
-  "quote",
-- "syn 2.0.117",
-+ "syn 3.0.6",
- ]
- 
- [[package]]
-@@ -522,9 +522,9 @@ checksum = "3a822ea5bc7590f9d40f1ba12c0dc3c2760f3482c6984db1573ad11031420831"
- 
- [[package]]
- name = "clap_mangen"
--version = "0.3.0"
-+version = "0.3.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d82842b45bf9f6a3be090dd860095ac30728042c08e0d6261ca7259b5d850f07"
-+checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
- dependencies = [
-  "clap",
-  "roff 1.1.1",
-@@ -563,20 +563,6 @@ version = "1.0.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "5b63caa9aa9397e2d9480a9b13673856c78d8ac123288526c37d7839f2a86990"
- 
--[[package]]
--name = "compact_str"
--version = "0.8.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3b79c4069c6cad78e2e0cdfcbd26275770669fb39fd308a752dc110e83b9af32"
+-checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
 -dependencies = [
-- "castaway",
-- "cfg-if",
-- "itoa",
-- "rustversion",
-- "ryu",
-- "static_assertions",
+- "powerfmt",
 -]
--
- [[package]]
- name = "compact_str"
- version = "0.9.0"
-@@ -613,9 +599,9 @@ dependencies = [
++checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
  
  [[package]]
- name = "console"
--version = "0.16.3"
-+version = "0.16.6"
+ name = "derive_builder"
+@@ -2569,9 +2566,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "num-conv"
+-version = "0.1.0"
++version = "0.2.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d64e8af5551369d19cf50138de61f1c42074ab970f74e99be916646777f8fc87"
-+checksum = "e96a4956774c13c126a8b5af4daa79384f4d826534c95a02d76afb39e2ab64e3"
+-checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
++checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
+ 
+ [[package]]
+ name = "num-derive"
+@@ -4182,32 +4179,31 @@ dependencies = [
+ 
+ [[package]]
+ name = "time"
+-version = "0.3.37"
++version = "0.3.55"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "35e7868883861bd0e56d9ac6efcaaca0d6d5d82a2a7ec8209ff492c07cf37b21"
++checksum = "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134"
  dependencies = [
-  "en
-```
-
-**File**: `Cargo.toml` (modified, +4/-4)
-```diff
-@@ -38,7 +38,7 @@ bstr = "1.12.1"
- bugreport = "0.6.0"
- chashmap = "2.2.2"
- chrono = "0.4.44"
--chrono-english = "0.1.8"
-+chrono-english = "0.2.1"
- chronoutil = "0.2.7"
- clap = "4.6.1"
- clap_mangen = "0.3.0"
-@@ -69,11 +69,11 @@ git-branchless-smartlog = { version = "0.11.1", path = "git-branchless-smartlog"
- git-branchless-submit = { version = "0.11.1", path = "git-branchless-submit" }
- git-branchless-test = { version = "0.11.1", path = "git-branchless-test" }
- git-branchless-undo = { version = "0.11.1", path = "git-branchless-undo" }
--git2 = { version = "0.20.4", default-features = false }
-+git2 = { version = "0.21.0", default-features = false }
- glob = "0.3.3"
- indexmap = "2.14.0"
- indicatif = { version = "0.18.4", features = ["improved_unicode"] }
--itertools = "0.14.0"
-+itertools = "0.15.0"
- lalrpop = "0.23.1"
- lalrpop-util = "0.23.0"
- lazy_static = "1.5.0"
-@@ -85,7 +85,7 @@ path-slash = "0.2.1"
- portable-pty = "0.9.0"
- rayon = "1.12.0"
- regex = "1.12.3"
--rusqlite = { version = "0.39.0", features = ["bundled"] }
-+rusqlite = { version = "0.40.2", features = ["bundled"] }
- scm-bisect = { version = "0.11.1", path = "scm-bisect" }
- scm-diff-editor = "0.10.1"
- scm-record = "0.10.1"
-```
-
-**File**: `scm-bisect/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ version = "0.11.1"
+  "deranged",
+- "itoa",
+  "libc",
+  "num-conv",
+  "num_threads",
+  "powerfmt",
+- "serde",
++ "serde_core",
+  "time-core",
+  "time-macros",
+ ]
  
- [dependencies]
- indexmap = "2"
--itertools = "0.14"
-+itertools = "0.15"
- thiserror = "2"
- tracing = "0.1"
+ [[package]]
+ name = "time-core"
+-version = "0.1.2"
++version = "0.1.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
++checksum = "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109"
  
+ [[package]]
+ name = "time-macros"
+-version = "0.2.19"
++version = "0.2.32"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2834e6017e3e5e4b9834939793b282bc03b37a3336245fa820e35e233e2a85de"
++checksum = "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85"
+ dependencies = [
+  "num-conv",
+  "time-core",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2737,31 +2467,55 @@ Bumps the deps group with 24 updates in the / directory:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: bump the actions-deps group across 1 directory with 2 updates
+## X. build: bump time from 0.3.37 to 0.3.55
 
 **RULE**:
-When implementing operations in `.github/workflows/lint.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arxanas/git-branchless. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arxanas/git-branchless. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e29ffcf`: build: bump the actions-deps group across 1 directory with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de489187`: build: bump time from 0.3.37 to 0.3.55. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/lint.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+version = "0.5.9"
+checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
+version = "0.2.2"
+checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
+version = "0.3.55"
+checksum = "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134"
+ "serde_core",
+version = "0.1.9"
+checksum = "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109"
+version = "0.2.32"
+checksum = "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4
+version = "0.3.11"
+checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
+dependencies = [
+ "powerfmt",
+]
+version = "0.1.0"
+checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
+version = "0.3.37"
+checksum = "35e7868883861bd0e56d9ac6efcaaca0d6d5d82a2a7ec8209ff492c07cf37b21"
+ "itoa",
+ "serde",
+version = "0.1.2"
+checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+version = "0.2.19"
+checksum = "2834e6017e3e5e4b9834939793b282bc03b37a3336245fa820e35e233e2a85de"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e29ffcf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de489187` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T15:05:59.661Z",
-    "lastVerified": "2026-11-28T15:05:59.661Z",
+    "lastChecked": "2026-11-29T11:47:04.766Z",
+    "lastVerified": "2026-11-29T11:47:04.766Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T11:26:06.563Z",
-    "lastVerified": "2026-11-29T11:26:06.563Z",
+    "lastChecked": "2026-11-29T11:47:12.038Z",
+    "lastVerified": "2026-11-29T11:47:12.038Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -172,9 +172,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-11-29T05:19:35.082Z",
+    "lastChecked": "2026-11-29T11:47:07.019Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-11-29T05:19:35.082Z"
+    "lastVerified": "2026-11-29T11:47:07.019Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T09:59:36.798Z",
+    "lastChecked": "2026-11-29T11:47:12.027Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T09:59:36.798Z"
+    "lastVerified": "2026-11-29T11:47:12.027Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2962,9 +2962,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-11-28T12:58:49.181Z",
+    "lastChecked": "2026-11-29T11:47:09.571Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-11-28T12:58:49.181Z"
+    "lastVerified": "2026-11-29T11:47:09.571Z"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -5741,9 +5741,9 @@
   "benoitvallon-react-native-nw-react-calculator": {
     "name": "react-native-nw-react-calculator",
     "officialUrl": "https://github.com/benoitvallon/react-native-nw-react-calculator",
-    "lastChecked": "2026-11-27T03:07:37.403Z",
+    "lastChecked": "2026-11-29T11:47:02.176Z",
     "revisionIdentifier": "4f9628fa",
-    "lastVerified": "2026-11-27T03:07:37.403Z"
+    "lastVerified": "2026-11-29T11:47:02.176Z"
   },
   "bridgecrewio-checkov": {
     "name": "checkov",
@@ -8051,14 +8051,14 @@
     "officialUrl": "https://github.com/arxanas/git-branchless",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T06:04:13.931Z",
-    "lastVerified": "2026-11-28T06:04:13.931Z",
+    "lastChecked": "2026-11-29T11:47:01.548Z",
+    "lastVerified": "2026-11-29T11:47:01.548Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-arxanas-git-branchless",
-    "contentHash": "a63859478b16a830ce143f67aec512a5b03f400c7692ef5cc9e89b66241dbf3d",
+    "contentHash": "103abef4927fb68ca2e182cf882468d55b818c118111da1d1f89ef9eb720fdea",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14593,12 +14593,12 @@
     "officialUrl": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T02:18:32.789Z",
-    "lastVerified": "2026-11-26T02:18:32.789Z",
+    "lastChecked": "2026-11-29T11:46:59.757Z",
+    "lastVerified": "2026-11-29T11:46:59.757Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-    "contentHash": "10dbb74fd38de60255847b4d161b43ea025c6d53bf8711ad4233e3aa37796c23",
+    "contentHash": "ec149f5b97f06a30ad87069a3576cc7498eb2c99f7120120e8386b2a32717abe",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

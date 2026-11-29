@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T11:26:09.215Z",
+  "last_updated": "2026-11-29T11:47:15.096Z",
   "total_records": 2958,
   "domains": {
     "A": {
@@ -18608,8 +18608,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "6c08b986440d43dd7338a1c497ad8b878c52864c10b58e538b67cad63bf17f34",
-      "created_at": "2026-11-29T11:26:08.325Z"
+      "content_hash": "16f0f8f3b5ad894a55c569998a24c83be1a26f5b3b3052f60cdd802161fc92db",
+      "created_at": "2026-11-29T11:47:15.096Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -18723,8 +18723,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/Qwen3.8-Flash-Next-E384-FP4-V2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-research-knowledge-intelligence-auto.md",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-      "content_hash": "3a1a934ab50b1ddf8ca4e141a486b10f344c9100d73c422b646f675933f2790c",
-      "created_at": "2026-11-26T02:18:33.679Z"
+      "content_hash": "1b4548dadb817ccdab9eba7dd9f216344a6ae9bf60beea730e9a57c8ccb0d929",
+      "created_at": "2026-11-29T11:47:00.757Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants",
@@ -18792,8 +18792,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-learnings-research-knowledge-intelli.md",
       "repository": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings",
-      "content_hash": "c0a561f971bf4b4a0f752d1559096fa1a69a4a567e4b28e93dfee1a13778295c",
-      "created_at": "2026-11-26T02:18:45.683Z"
+      "content_hash": "97dca21751b9a007e6f4e555d5a4ef0a2e9481f5b885a71708342f21c0bb9195",
+      "created_at": "2026-11-29T11:47:13.792Z"
     },
     "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants",
@@ -29106,8 +29106,8 @@
       "title": "Architecture Intelligence: arxanas/git-branchless Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arxanas-git-branchless-architecture-intelligence-arxanas-git-branchless-core-inv.md",
       "repository": "arxanas/git-branchless",
-      "content_hash": "06fff8a4f704d17a954374b44c495f6c77ffd090a78192b35061e4cdea349747",
-      "created_at": "2026-11-28T06:04:15.584Z"
+      "content_hash": "d04c4c40f5ae4b7dbbcd0a5cb592e5c4494fadafa64ada5d8248a97d07fa5b7d",
+      "created_at": "2026-11-29T11:47:03.168Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-flint-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-flint-gguf-core-invariants",
@@ -29124,8 +29124,8 @@
       "title": "Architecture Intelligence: arxanas-git-branchless-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arxanas-git-branchless-learnings-architecture-intelligence-arxanas-git-branchles.md",
       "repository": "arxanas-git-branchless-learnings",
-      "content_hash": "f80d7d7ba54489aabb1fde4a960906a00f67ca5623ae5881dd14eb2231544532",
-      "created_at": "2026-11-28T06:04:35.860Z"
+      "content_hash": "f2393961c3a59893599f9b9f7b1d39d9070d70a7db6385c4a4bfba1253b249ac",
+      "created_at": "2026-11-29T11:47:13.167Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-flint-gguf-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-flint-gguf-learnings-core-invariants",
