@@ -14277,3 +14277,4 @@
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T06:12:31.241Z` | `dicklesworthstone-destructive_command_guard` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-B4B5794A` [Domain K] | Yes (`df83da92...`) |
 | `CYCLE-20261129-CGEI` | `2026-11-29T06:22:28.362Z` | `microsoft/Mage-VL-Cowork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md` | Yes (`41a109a8...`) |
 | `CYCLE-20261129-CR4J` | `2026-11-29T06:22:42.259Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11195` | Yes (`20f41c30...`) |
+| `CYCLE-20261129-P6PL` | `2026-11-29T06:32:22.329Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`614c56f8...`) |

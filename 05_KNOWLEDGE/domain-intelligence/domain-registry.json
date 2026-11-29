@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T06:22:49.500Z",
+  "last_updated": "2026-11-29T06:32:36.952Z",
   "total_records": 2947,
   "domains": {
     "A": {
@@ -9680,8 +9680,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "38167b5ab2951974f4ff4fe8dfd9e211d0b3cfa81314e90c43bfb981c3593c15",
-      "created_at": "2026-11-29T04:25:59.085Z"
+      "content_hash": "7631e98acbfa44545cc79bc9358b5eaa6ce1235243398feffb491e0f435d3f29",
+      "created_at": "2026-11-29T06:32:35.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -27191,8 +27191,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-research-knowledge-intelligence-qwen-qwen3-embeddin.md",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
-      "content_hash": "6d0a07fe9909ae506acd445cc3ddb45a2ac00370a8c9a0dffdf438453961b9c5",
-      "created_at": "2026-11-25T23:24:00.494Z"
+      "content_hash": "96f86837cdb3ae422fc6d8603b535f57d9948837177aa3d07e140b90afb2d3aa",
+      "created_at": "2026-11-29T06:32:22.677Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants",
@@ -27227,8 +27227,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
-      "content_hash": "5cff4812569c099dcf9b92f355eedcef5b93703a9a6c76bac8fb100e7b034736",
-      "created_at": "2026-11-25T23:24:17.347Z"
+      "content_hash": "6a5a77c9645856b3d382900142d630da0677f65701e69217d3528a7dca4ba26e",
+      "created_at": "2026-11-29T06:32:34.230Z"
     },
     "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants",
@@ -27934,8 +27934,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "da53d51abee9d83db2f6934497aadd338e99c5e90de42df4b65c283e44e72a30",
-      "created_at": "2026-11-29T05:19:50.582Z"
+      "content_hash": "81f94e2a3337c7cf8af3c2bb4b53e315f0c56e5cbfee66db67550f9dc5c2e3d8",
+      "created_at": "2026-11-29T06:32:36.952Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",

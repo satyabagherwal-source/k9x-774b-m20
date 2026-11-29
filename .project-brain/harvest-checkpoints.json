@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T06:22:42.275Z",
+  "last_updated": "2026-11-29T06:32:22.347Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17856,14 +17856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-      "content_hash": "eb63a9ca4ff68c2569786c855b6aef7d28b7eaa24be9809669373d2e376a2343",
-      "verified_at": "2026-11-25T23:24:00.201Z",
+      "content_hash": "614c56f8f5504fd38e11cbf4c8145551ca741954fa7e045f84caaae41911db21",
+      "verified_at": "2026-11-29T06:32:22.346Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T23:24:00.201Z"
+      "last_updated": "2026-11-29T06:32:22.346Z"
     },
     "feder-cr/Jobs_Applier_AI_Agent_AIHawk": {
       "repository": "feder-cr/Jobs_Applier_AI_Agent_AIHawk",

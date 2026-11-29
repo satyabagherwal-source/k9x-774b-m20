@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-DPWY",
-    "timestamp": "2026-11-27T09:08:04.594Z",
-    "repository": "black-forest-labs/flux-3-image-klein-comfy",
-    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-    "contentHash": "d36f86d772150663ff5500253c2e926ef991436604d969c1f297bc36ca758933",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-DRNJ",
     "timestamp": "2026-11-27T09:08:06.847Z",
     "repository": "abue-ammar/tinycast",
@@ -7492,6 +7477,21 @@
     "contentHash": "20f41c303c38252008d005cb2ce135699cf4ef30c47ed24f58e631c6424e1b1b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-P6PL",
+    "timestamp": "2026-11-29T06:32:22.329Z",
+    "repository": "Qwen/Qwen3-Embedding-0.6B",
+    "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
+    "contentHash": "614c56f8f5504fd38e11cbf4c8145551ca741954fa7e045f84caaae41911db21",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

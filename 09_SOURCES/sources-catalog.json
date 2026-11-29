@@ -11865,8 +11865,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
     "sourceVersion": "hf-qwen-qwen3-embedding-0.6b",
     "license": "Open-Source",
-    "contentHash": "eb63a9ca4ff68c2569786c855b6aef7d28b7eaa24be9809669373d2e376a2343",
-    "lastHarvestedAt": "2026-11-25T23:24:00.182Z",
+    "contentHash": "614c56f8f5504fd38e11cbf4c8145551ca741954fa7e045f84caaae41911db21",
+    "lastHarvestedAt": "2026-11-29T06:32:22.335Z",
     "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b"
   },
   "feder-cr-jobs_applier_ai_agent_aihawk": {

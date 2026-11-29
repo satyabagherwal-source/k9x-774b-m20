@@ -14310,3 +14310,4 @@ Every entry in this ledger must capture:
 | `learn-dom-k-b4b5794a` | `project://dicklesworthstone-destructive_command_guard` | `7fb133d1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md` | 2026-11-29T06:12:31.241Z |
 | `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-11-29T06:22:28.367Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `3274d1e6` | Multi-dimensional audit evidence | 2026-11-29T06:22:42.264Z |
+| `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-29T06:32:22.335Z |

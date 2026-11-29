@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T06:22:50.034Z",
+  "last_updated": "2026-11-29T06:32:37.236Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b0e4c69b0c2b0fa751606f1893b6ced2e1745e4d1af409e71a1f83724edc7f1",
+      "content_hash": "34f13cfde702c7d96ff3f833fb26a9cb64b3b304de106b750ff0fab96fb56a69",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:19:50.784Z"
+      "persisted_at": "2026-11-29T06:32:37.236Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "38167b5ab2951974f4ff4fe8dfd9e211d0b3cfa81314e90c43bfb981c3593c15",
+      "content_hash": "7631e98acbfa44545cc79bc9358b5eaa6ce1235243398feffb491e0f435d3f29",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T04:25:59.085Z"
+      "persisted_at": "2026-11-29T06:32:35.354Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "979d8464f27c83c5d38227f65c15b84e2b9f3ecfc641b065da3b529b37d65802",
+      "content_hash": "bbf2bdd56b887ce0167a2153710f1505f742564a65930bd32289e9e012fe5783",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:25:59.455Z"
+      "persisted_at": "2026-11-29T06:32:35.654Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -276461,7 +276461,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "eb63a9ca4ff68c2569786c855b6aef7d28b7eaa24be9809669373d2e376a2343",
+      "content_hash": "614c56f8f5504fd38e11cbf4c8145551ca741954fa7e045f84caaae41911db21",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "promoted_rules": [],
@@ -276470,7 +276470,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T23:23:59.806Z",
+      "verified_at": "2026-11-29T06:32:21.962Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276487,9 +276487,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "6d0a07fe9909ae506acd445cc3ddb45a2ac00370a8c9a0dffdf438453961b9c5",
+      "content_hash": "96f86837cdb3ae422fc6d8603b535f57d9948837177aa3d07e140b90afb2d3aa",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:24:00.494Z"
+      "persisted_at": "2026-11-29T06:32:22.677Z"
     },
     "learn-github-laurent22-joplin": {
       "learning_id": "learn-github-laurent22-joplin",
@@ -276728,9 +276728,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cff4812569c099dcf9b92f355eedcef5b93703a9a6c76bac8fb100e7b034736",
+      "content_hash": "6a5a77c9645856b3d382900142d630da0677f65701e69217d3528a7dca4ba26e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:24:17.347Z"
+      "persisted_at": "2026-11-29T06:32:34.230Z"
     },
     "candidate_directive-doc-update-security-threat-model": {
       "item_id": "candidate_directive-doc-update-security-threat-model",
@@ -278990,9 +278990,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "da53d51abee9d83db2f6934497aadd338e99c5e90de42df4b65c283e44e72a30",
+      "content_hash": "81f94e2a3337c7cf8af3c2bb4b53e315f0c56e5cbfee66db67550f9dc5c2e3d8",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T05:19:50.582Z"
+      "persisted_at": "2026-11-29T06:32:36.952Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -362706,13 +362706,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6N78-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PGJ7-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb1443f4bd5bb1b262855305624937994c73ecd4e9e1002d5d52ee1a10e5415d",
+      "content_hash": "36d692fc656d54a91946cfc7dab0cf6b6acc9f5fdde2949d82a7982d7b070435",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T04:25:58.776Z"
+      "persisted_at": "2026-11-29T06:32:35.066Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -376445,13 +376445,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3WPQ-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PHR8-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "923ec116fbf3b6a9284f9e535cf5d28bfde791b21e2777bb6ff8fd38190bfb1e",
+      "content_hash": "4bc46fb528682f6721d627b55968bed578d01b4f56c82942f9819b30a5792490",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T05:19:50.366Z"
+      "persisted_at": "2026-11-29T06:32:36.644Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",
