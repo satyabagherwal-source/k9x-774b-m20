@@ -14340,3 +14340,4 @@
 | `CYCLE-20261129-JMYG` | `2026-11-29T14:51:56.536Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11242` | Yes (`7b347e59...`) |
 | `CYCLE-20261129-JSHY` | `2026-11-29T14:52:03.718Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11243` | Yes (`0f23c7ec...`) |
 | `CYCLE-20261129-JYU6` | `2026-11-29T14:52:11.934Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11244` | Yes (`79de2c5b...`) |
+| `CYCLE-20261129-86YB` | `2026-11-29T15:11:02.195Z` | `Comfy-Org/RelayVSR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md` | Yes (`c36603ea...`) |

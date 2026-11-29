@@ -14373,3 +14373,4 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `1820091e` | Multi-dimensional audit evidence | 2026-11-29T14:51:56.540Z |
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `47e3fbe2` | Multi-dimensional audit evidence | 2026-11-29T14:52:03.723Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `93ab5332` | Multi-dimensional audit evidence | 2026-11-29T14:52:11.938Z |
+| `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-29T15:11:02.200Z |

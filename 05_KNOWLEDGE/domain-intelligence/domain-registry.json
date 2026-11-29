@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T14:52:18.962Z",
+  "last_updated": "2026-11-29T15:11:15.978Z",
   "total_records": 2963,
   "domains": {
     "A": {
@@ -9696,8 +9696,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "5d295d0e0c7dc94b65e651b87603060aa65d4e24d2e835121a669cc8b032671b",
-      "created_at": "2026-11-29T13:47:56.327Z"
+      "content_hash": "fc3361ea46993cef1393dbb9812ecabd76ce9aa4bfc8463092ac3e553325fff8",
+      "created_at": "2026-11-29T15:11:15.978Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12354,8 +12354,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "3c68419ac5175c0edd65ec9c3a3af3bb7ad446f229d699b8c4ff41792bb16887",
-      "created_at": "2026-11-29T14:07:02.015Z"
+      "content_hash": "dcb0cc3fdf6960e366b97c435c354715134b91d04afe9f753c5061028db364bc",
+      "created_at": "2026-11-29T15:11:15.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -23948,8 +23948,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/RelayVSR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-research-knowledge-intelligence-comfy-org-relayvsr-core-in.md",
       "repository": "Comfy-Org/RelayVSR",
-      "content_hash": "6e4b466645547ba26b7fc93bf01e97ee4f8aced786e8aedb9673f4b140d273ca",
-      "created_at": "2026-11-26T03:29:55.137Z"
+      "content_hash": "eae15930627cb8018892debc04f21fbd5cafb5f995c19b06b597a768917f85da",
+      "created_at": "2026-11-29T15:11:02.431Z"
     },
     "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants",
@@ -23984,8 +23984,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-relayvsr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-learnings-research-knowledge-intelligence-hf-comfy-org-rel.md",
       "repository": "hf-comfy-org-relayvsr-learnings",
-      "content_hash": "01266144988855b430bf35962ba07ebacf61a1f03b418d45238608622d319e39",
-      "created_at": "2026-11-26T03:30:07.163Z"
+      "content_hash": "560ac36991b6105bb3b7be06f996d27a7f8798cbb83cc721d6c97ead63afba70",
+      "created_at": "2026-11-29T15:11:14.251Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari": {
       "record_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari",

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T14:52:11.943Z",
-  "total_cycles_completed": 13593,
-  "total_learnings_persisted": 13593,
+  "last_updated": "2026-11-29T15:11:02.205Z",
+  "total_cycles_completed": 13594,
+  "total_learnings_persisted": 13594,
   "total_rules_promoted": 12181,
   "history": [
-    {
-      "timestamp": "2026-11-28T20:36:47.987Z",
-      "repository": "flox/flox",
-      "learningId": "learn-github-flox-flox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T20:36:52.925Z",
       "repository": "sceneview/sceneview",
@@ -1403,6 +1396,13 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T15:11:02.205Z",
+      "repository": "Comfy-Org/RelayVSR",
+      "learningId": "learn-huggingface-comfy-org-relayvsr",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
