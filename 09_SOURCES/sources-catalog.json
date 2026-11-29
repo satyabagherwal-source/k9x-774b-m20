@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "ac26b5b4",
+    "sourceVersion": "230d1ff1",
     "license": "NOASSERTION",
-    "contentHash": "2203ae7d0ad195fa48a05a8a8f345888e2be69b4e47abc724b60e9889287ae33",
-    "lastHarvestedAt": "2026-11-29T07:09:07.422Z",
+    "contentHash": "4555324ba3b7234f76728c64c056ab1e60221fc882995fc2e0d6d02d381f60fd",
+    "lastHarvestedAt": "2026-11-29T16:07:15.388Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6303,10 +6303,10 @@
     "repository": "open-ani/animeko",
     "platform": "github",
     "sourceUrl": "https://github.com/open-ani/animeko",
-    "sourceVersion": "da675ddc",
+    "sourceVersion": "5bc9006b",
     "license": "AGPL-3.0",
-    "contentHash": "f9f9f3ba570d58762cdd59c6f55e9bc143bbbf773c08f62bf876efe294269f75",
-    "lastHarvestedAt": "2026-11-24T20:29:54.738Z",
+    "contentHash": "7aa07b4857885e08f0b5ed87f84c0363f02bef887692161f4da1b23ccce8ce8c",
+    "lastHarvestedAt": "2026-11-29T16:07:09.039Z",
     "learningId": "learn-github-open-ani-animeko"
   },
   "k3s-io-k3s": {
@@ -7043,10 +7043,10 @@
     "repository": "flux-iac/tofu-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/flux-iac/tofu-controller",
-    "sourceVersion": "29fa7be9",
+    "sourceVersion": "2cd1f3fa",
     "license": "Apache-2.0",
-    "contentHash": "8eb7d11fe0b955bea03e2764b36075716374ea5cf8eb385728426a48b9816d1d",
-    "lastHarvestedAt": "2026-11-26T08:57:31.499Z",
+    "contentHash": "a9d5271ce231961344e9f1f19d96193d7332c6ec54deba113088f5f8614289e1",
+    "lastHarvestedAt": "2026-11-29T16:07:11.591Z",
     "learningId": "learn-github-flux-iac-tofu-controller"
   },
   "clockworklabs-spacetimedb": {
@@ -13175,8 +13175,8 @@
     "sourceUrl": "https://huggingface.co/Lakonik/pi-H3",
     "sourceVersion": "hf-lakonik-pi-h3",
     "license": "Open-Source",
-    "contentHash": "f90b08524fa0bdde4ba72bbfc00c893c5fa6138516242b17bc4e6a1f68a96b60",
-    "lastHarvestedAt": "2026-11-26T04:04:58.411Z",
+    "contentHash": "a77fd00c97f0531b4ab121327ac7de6b5da7dca947b804f8c0455e298276f3d4",
+    "lastHarvestedAt": "2026-11-29T16:07:02.599Z",
     "learningId": "learn-huggingface-lakonik-pi-h3"
   },
   "abue-ammar-tinycast": {

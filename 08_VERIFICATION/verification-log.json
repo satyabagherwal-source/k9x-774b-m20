@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-YDB3",
-    "timestamp": "2026-11-27T15:00:03.423Z",
-    "repository": "sharkdp/bat",
-    "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "77052f57c36931b5c382081cb29c8578c51362ed997fc22831579e061870758b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-LVIN",
-    "timestamp": "2026-11-27T15:18:20.111Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "f27ffb22a855059ff2a3241526c70652d8741fcfea543eb86c905c4177214251",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-XBD1",
-    "timestamp": "2026-11-27T15:27:13.861Z",
-    "repository": "momenbasel/PureMac",
-    "learningId": "learn-github-momenbasel-puremac",
-    "contentHash": "36c4913f98f16850aac9f6bc00f5cb2aba15e6cd49c4b73164b8c8b66e207abd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-9K7J",
-    "timestamp": "2026-11-27T15:36:45.199Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "9ae0f2e53af99e50a7bfdcf5dd14ca13945eb0a2ea648a38de61a3b34186f14f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-9LFA",
     "timestamp": "2026-11-27T15:36:46.774Z",
     "repository": "crate/crate",
@@ -7492,6 +7432,66 @@
     "contentHash": "84f613938f954c107f53b8025ac520fd3cea12c50f6cb5ce744c9e0d567e9f93",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-87UQ",
+    "timestamp": "2026-11-29T16:07:02.594Z",
+    "repository": "Lakonik/pi-H3",
+    "learningId": "learn-huggingface-lakonik-pi-h3",
+    "contentHash": "a77fd00c97f0531b4ab121327ac7de6b5da7dca947b804f8c0455e298276f3d4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-8CTM",
+    "timestamp": "2026-11-29T16:07:09.034Z",
+    "repository": "open-ani/animeko",
+    "learningId": "learn-github-open-ani-animeko",
+    "contentHash": "7aa07b4857885e08f0b5ed87f84c0363f02bef887692161f4da1b23ccce8ce8c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-8ESJ",
+    "timestamp": "2026-11-29T16:07:11.587Z",
+    "repository": "flux-iac/tofu-controller",
+    "learningId": "learn-github-flux-iac-tofu-controller",
+    "contentHash": "a9d5271ce231961344e9f1f19d96193d7332c6ec54deba113088f5f8614289e1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-8HPZ",
+    "timestamp": "2026-11-29T16:07:15.383Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "4555324ba3b7234f76728c64c056ab1e60221fc882995fc2e0d6d02d381f60fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

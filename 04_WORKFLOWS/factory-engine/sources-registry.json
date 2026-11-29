@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T15:50:49.259Z",
-    "lastVerified": "2026-11-29T15:50:49.259Z",
+    "lastChecked": "2026-11-29T16:07:18.796Z",
+    "lastVerified": "2026-11-29T16:07:18.796Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -288,9 +288,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T15:11:13.849Z",
+    "lastChecked": "2026-11-29T16:07:14.510Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T15:11:13.849Z"
+    "lastVerified": "2026-11-29T16:07:14.510Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1169,22 +1169,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "flux-iac-tofu-controller": {
-    "name": "tofu-controller",
+    "name": "flux-iac/tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T17:52:02.145Z",
-    "lastVerified": "2026-11-28T17:52:02.145Z",
+    "lastChecked": "2026-11-29T16:07:10.316Z",
+    "lastVerified": "2026-11-29T16:07:10.316Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-flux-iac-tofu-controller",
-    "contentHash": "8eb7d11fe0b955bea03e2764b36075716374ea5cf8eb385728426a48b9816d1d",
+    "contentHash": "a9d5271ce231961344e9f1f19d96193d7332c6ec54deba113088f5f8614289e1",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "29fa7be9"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "provablehq-snarkos": {
     "name": "snarkOS",
@@ -1286,12 +1285,12 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T07:09:05.838Z",
-    "lastVerified": "2026-11-29T07:09:05.838Z",
+    "lastChecked": "2026-11-29T16:07:14.083Z",
+    "lastVerified": "2026-11-29T16:07:14.083Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "2203ae7d0ad195fa48a05a8a8f345888e2be69b4e47abc724b60e9889287ae33",
+    "contentHash": "4555324ba3b7234f76728c64c056ab1e60221fc882995fc2e0d6d02d381f60fd",
     "promotedRulesCount": 1,
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
@@ -3773,9 +3772,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-11-28T15:54:25.623Z",
+    "lastChecked": "2026-11-29T16:07:12.018Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-11-28T15:54:25.623Z"
+    "lastVerified": "2026-11-29T16:07:12.018Z"
   },
   "ekzhang-bore": {
     "name": "bore",
@@ -6486,22 +6485,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-ani-animeko": {
-    "name": "animeko",
+    "name": "open-ani/animeko",
     "officialUrl": "https://github.com/open-ani/animeko",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-11-27T04:53:55.017Z",
-    "lastVerified": "2026-11-27T04:53:55.017Z",
+    "lastChecked": "2026-11-29T16:07:07.751Z",
+    "lastVerified": "2026-11-29T16:07:07.751Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-ani-animeko",
-    "contentHash": "f9f9f3ba570d58762cdd59c6f55e9bc143bbbf773c08f62bf876efe294269f75",
+    "contentHash": "7aa07b4857885e08f0b5ed87f84c0363f02bef887692161f4da1b23ccce8ce8c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "da675ddc"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
@@ -8648,9 +8646,9 @@
   "atanunq-viu": {
     "name": "viu",
     "officialUrl": "https://github.com/atanunq/viu",
-    "lastChecked": "2026-11-28T07:58:06.279Z",
+    "lastChecked": "2026-11-29T16:06:59.359Z",
     "revisionIdentifier": "5733be5f",
-    "lastVerified": "2026-11-28T07:58:06.279Z"
+    "lastVerified": "2026-11-29T16:06:59.359Z"
   },
   "hf-autotrust-jev-35b": {
     "name": "autotrust/AutoTrust-Decider-Pro-35B",
@@ -14841,12 +14839,12 @@
     "officialUrl": "https://huggingface.co/Lakonik/pi-H3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T04:04:57.599Z",
-    "lastVerified": "2026-11-26T04:04:57.599Z",
+    "lastChecked": "2026-11-29T16:07:01.874Z",
+    "lastVerified": "2026-11-29T16:07:01.874Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-lakonik-pi-h3",
-    "contentHash": "f90b08524fa0bdde4ba72bbfc00c893c5fa6138516242b17bc4e6a1f68a96b60",
+    "contentHash": "a77fd00c97f0531b4ab121327ac7de6b5da7dca947b804f8c0455e298276f3d4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

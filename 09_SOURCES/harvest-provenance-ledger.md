@@ -14382,3 +14382,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c12c52b1` | Multi-dimensional audit evidence | 2026-11-29T15:46:03.785Z |
 | `learn-huggingface-facebook-sam-3d-body-dinov3` | `https://huggingface.co/facebook/sam-3d-body-dinov3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-11-29T15:50:46.118Z |
 | `learn-dom-k-e8aac15d` | `project://matrixorigin-matrixone` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md` | 2026-11-29T15:51:27.010Z |
+| `learn-huggingface-lakonik-pi-h3` | `https://huggingface.co/Lakonik/pi-H3` | `hf-lakonik` | Multi-dimensional audit evidence | 2026-11-29T16:07:02.599Z |
+| `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `5bc9006b` | Multi-dimensional audit evidence | 2026-11-29T16:07:09.039Z |
+| `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `2cd1f3fa` | Multi-dimensional audit evidence | 2026-11-29T16:07:11.591Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `230d1ff1` | Multi-dimensional audit evidence | 2026-11-29T16:07:15.388Z |

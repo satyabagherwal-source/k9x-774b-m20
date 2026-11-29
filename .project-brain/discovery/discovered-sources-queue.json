@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T15:51:30.532Z",
+  "updated_at": "2026-11-29T16:07:21.418Z",
   "stats": {
-    "total_discovered": 11345,
-    "approved_pending_harvest": 10755,
+    "total_discovered": 11351,
+    "approved_pending_harvest": 10761,
     "harvested_count": 0,
     "rejected_count": 590,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10795,
+      "COMMUNITY_AND_EXPERT": 10801,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
@@ -245489,6 +245489,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-6C5DC59AC308": {
+      "id": "SRC-6C5DC59AC308",
+      "url": "https://github.com/user-attachments/assets/84c441f3-9aca-45f2-8144-ef2f93399872",
+      "title": "https://github.com/user-attachments/assets/84c441f3-9aca-45f2-8144-ef2f93399872",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T16:07:19.630Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
+        "fileName": "open-ani-animeko-learnings.md"
+      }
+    },
+    "SRC-D47E408B175F": {
+      "id": "SRC-D47E408B175F",
+      "url": "https://github.com/fluxcd/source-controller",
+      "title": "https://github.com/fluxcd/source-controller",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T16:07:20.746Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
+      }
+    },
+    "SRC-8FC446396F04": {
+      "id": "SRC-8FC446396F04",
+      "url": "https://github.com/aws/aws-sdk-go-v2/commit/e258524597b0485a798d3fb5731607221612d78f",
+      "title": "https://github.com/aws/aws-sdk-go-v2/commit/e258524597b0485a798d3fb5731607221612d78f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T16:07:20.946Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
+      }
+    },
+    "SRC-98BFB08A5F7A": {
+      "id": "SRC-98BFB08A5F7A",
+      "url": "https://github.com/aws/aws-sdk-go-v2/commit/0cdd946367d581341a08e25d99d6bc42ad2a93ad",
+      "title": "https://github.com/aws/aws-sdk-go-v2/commit/0cdd946367d581341a08e25d99d6bc42ad2a93ad",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T16:07:21.029Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
+      }
+    },
+    "SRC-BB35359A45C1": {
+      "id": "SRC-BB35359A45C1",
+      "url": "https://github.com/aws/aw",
+      "title": "https://github.com/aws/aw",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T16:07:21.107Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
+      }
+    },
+    "SRC-AA5D1C2379F2": {
+      "id": "SRC-AA5D1C2379F2",
+      "url": "https://github.com/fluxcd/pkg/compare/4bf3ea935541baf8b254aa52aeff62335b563113...5e6f942cdd300f4092c0be92c7ef54c72af65476",
+      "title": "https://github.com/fluxcd/pkg/compare/4bf3ea935541baf8b254aa52aeff62335b563113...5e6f942cdd300f4092c0be92c7ef54c72af65476",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T16:07:21.418Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
       }
     }
   }

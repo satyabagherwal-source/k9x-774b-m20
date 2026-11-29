@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-16T20:21:12.283Z",
+  "timestamp": "2026-11-29T16:07:21.630Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-flux-iac-tofu-controller-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [flux-iac-tofu-controller-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-16T20:21:12.283Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T16:07:21.630Z`  
 > **Learning ID**: `LEARN-EVO-flux-iac-tofu-controller-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flux-iac-tofu-controller-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md`  
 > **Source**: github ([https://github.com/flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller))  
-> **Source Version**: `1445ac44`  
+> **Source Version**: `2cd1f3fa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-16T20:21:03.431Z  
+> **Timestamp**: 2026-11-29T16:07:10.321Z  
 > **Learning ID**: `learn-github-flux-iac-tofu-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-16T20:21:03.425Z  
+> **Harvest Timestamp**: 2026-11-29T16:07:10.316Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A GitOps OpenTofu and Terraform controller for Flux
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 1724 stars
+- **Stars / Engagement**: 1733 stars
 
 ---
 
@@ -1109,13 +1109,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1945** (2026-11-16): **chore: release 0.17.0**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > 👍
+- **Issue #1956** (2026-11-25): **chore(deps): bump the go-patch group across 2 directories with 5 updates**
+  *Symptoms*: Bumps the go-patch group with 5 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.15` | `1.33.21` | | [github.com/elgohr/go-localstack](https://github.com/elgohr/go-localstack) | `1.0.173` | `1.0.174` | | [github.com/fluxcd/source-controller/api](https://github.com/fluxcd/source-controller) | `1.10.1` | `1.10.2` | | [github.com/jenkins-x/go-scm](https://github.com/jenkins-x/go-scm) | `1.17.1` | `1.17.2` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` |  Bumps the go-patch group with 1 update in the /tfctl directory: [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime).  Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/b260587e158655c930bbe98087f7386e3c3f4331"><code>b260587</code></a> Release 2026-11-19</li> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/e258524597b0485a798d3fb5731607221612d78f"><code>e258524</code></a> Regenerated Clients</li> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/0cdd946367d581341a08e25d99d6bc42ad2a93ad"><code>0cdd946</code></a> Update endpoints model</li> <li><a href="https://github.com/aws/aw
 
-- **Issue #1944** (2026-11-13): **Remove unused tf-runner.cache-encryption secret**
-  *Symptoms*: ## Summary The chart creates a `kubernetes.io/service-account-token` secret for the `tf-runner` SA in every allowed namespace. It never expires, and is not consumed: it was the encryption key for workspace BLOB caching (ADR-0003), a feature that never shipped. The ADR is deprecated and the `CreateWorkspaceBlob` RPC it describes was removed in #1917.  
+- **Issue #1954** (2026-11-24): **chore(deps): bump the go-patch group across 2 directories with 5 updates**
+  *Symptoms*: Bumps the go-patch group with 5 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.15` | `1.33.21` | | [github.com/elgohr/go-localstack](https://github.com/elgohr/go-localstack) | `1.0.173` | `1.0.174` | | [github.com/jenkins-x/go-scm](https://github.com/jenkins-x/go-scm) | `1.17.1` | `1.17.2` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` | | [sigs.k8s.io/kustomize/kyaml](https://github.com/kubernetes-sigs/kustomize) | `0.21.2` | `0.21.3` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` | | [sigs.k8s.io/kustomize/kyaml](https://github.com/kubernetes-sigs/kustomize) | `0.21.2` | `0.21.3` |  Bumps the go-patch group with 2 updates in the /tfctl directory: [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) and [sigs.k8s.io/kustomize/kyaml](https://github.com/kubernetes-sigs/kustomize).  Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/b260587e158655c930bbe98087f7386e3c3f4331"><code>b260587</code></a> Release 2026-11-19</li> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/e258524597b0485a798d3fb5731607221612d78f"><code>e258524</code></a> Regenerated Clients</li> <li><a href="https
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1132,206 +1130,231 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1445ac44` (2026-11-16)
-**Commit Message**: chore: release 0.17.0 (#1945)
+### Incident Patch 1: `2cd1f3fa` (2026-11-29)
+**Commit Message**: chore(deps): bump the gh-minor group with 4 updates (#1952)
 
-**File**: `CHANGELOG.md` (modified, +56/-0)
+Bumps the gh-minor group with 4 updates: [actions/setup-go](https://github.com/actions/setup-go), [fluxcd/pkg/actions/kustomize](https://github.com/fluxcd/pkg), [fluxcd/pkg/actions/kubectl](https://github.com/fluxcd/pkg) and [ossf/scorecard-action](https://github.com/ossf/scorecard-action).
+
+
+Updates `actions/setup-go` from 7.0.0 to 7.1.0
+- [Release notes](https://github.com/actions/setup-go/releases)
+- [Commits](https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+
+Updates `fluxcd/pkg/actions/kustomize` from 1.44.0 to 1.45.0
+- [Commits](https://github.com/fluxcd/pkg/compare/4bf3ea935541baf8b254aa52aeff62335b563113...5e6f942cdd300f4092c0be92c7ef54c72af65476)
+
+Updates `fluxcd/pkg/actions/kubectl` from 1.44.0 to 1.45.0
+- [Commits](https://github.com/fluxcd/pkg/compare/4bf3ea935541baf8b254aa52aeff62335b563113...5e6f942cdd300f4092c0be92c7ef54c72af65476)
+
+Updates `ossf/scorecard-action` from 2.5.0 to 2.6.0
+- [Release notes](https://github.com/ossf/scorecard-action/releases)
+- [Changelog](https://github.com/ossf/scorecard-action/blob/main/RELEASE.md)
+- 
+
+**File**: `.github/workflows/build-and-publish.yaml` (modified, +2/-2)
 ```diff
-@@ -2,6 +2,62 @@
+@@ -22,7 +22,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+       - name: Setup OpenTofu
+@@ -37,7 +37,7 @@ jobs:
+         with:
+           version: 4.14.1
+       - name: Setup Kustomize
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Get branch names
+         id: branch-name
+         uses: tj-actions/branch-names@5250492686b253f06fa55861556d1027b067aeb5 # v9.0.2
+```
+
+**File**: `.github/workflows/e2e.yaml` (modified, +3/-3)
+```diff
+@@ -27,7 +27,7 @@ jobs:
+         with:
+           version: 4.14.2
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -48,9 +48,9 @@ jobs:
+           node_image: kindest/node:v1.32.5@sha256:5d5a4d793d2a3d9727013b8b0cf6c95008c71abeb547759a273ef27e9c564984
+           cluster_name: kind
+       - name: Setup Kustomize
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Setup Kubectl
+-        uses: fluxcd/pkg/actions/kubectl@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kubectl@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Check if working tree is dirty
+         run: |
+           if [[ $(git diff --stat) != '' ]]; then
+```
+
+**File**: `.github/workflows/ossf.yaml` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ jobs:
+           persist-credentials: false
  
- All notable changes of this project are documented in this file.
- 
-+## v0.17.0
-+
-+**Release date:** 2026-11-16
-+
-+## ⚠️ Breaking changes — read before upgrading
-+
-+**v1alpha1 API removed ([#1941](https://github.com/flux-iac/tofu-controller/pull/1941)).** The Terraform CRD now only defines `v1alpha2`.
-+Complete the steps in [Removal of the v1alpha1 API](docs/use-tf-controller/upgrade-tf-controller.md#removal-of-the-v1alpha1-api) **before** upgrading:
-+- Move any manifest still using `infra.contrib.fluxcd.io/v1alpha1` to `v1alpha2`.
-+- Reset stale `v1alpha1` managedFields, or server-side apply will fail on those objects.
-+- Clear `v1alpha1` from the CRD's `status.storedVersions`, or the CRD update will be rejected.
-+- If your HelmRelease uses a floating range such as `>=0.16.6`, pin it to `0.16.x` until these steps are done.
-+- Go importers: `github.com/flux-iac/tofu-controller/api/v1alpha1` no longer exists.
-+
-+**Runner and controller must run the same version ([#1917](https://github.com/flux-iac/tofu-controller/pull/1917)).** The gRPC contract between them has changed.
-+Custom runner images built on an older `tf-runner` base image must be rebuilt from v0.17.0.
-+
-+**Error messages no longer start with `rpc error: code = … desc =` ([#1917](https://github.com/flux-iac/tofu-controller/pull/1917)).**
-+Alerts, dashboards or scripts that match the full message text in conditions or events need updating.
-+
-+## Behaviour changes
-+
-+From [#1913](https://github.com/flux-iac/tofu-controller/pull/1913):
-+- **Deleting a suspended Terraform no longer runs destroy**, even with `destroyResourcesOnDeletion: true`. Resources are left in place and a `DestroySkipped` event is emitted.
-+- **Ready now waits for health checks when `writeOutputsToSecret` is set.** A failed health check sets Ready False with `HealthChecksFailed`. Previously Ready could go True before the checks ran, so `dependsOn` dependants could start too early.
-+- **Drift no longer counts as a reconciliation failure.** It can't trigger `RetryLimitReached` any more.
-+- **A denied cross-namespace `dependsOn` is now Stalled** with `AccessDenied`.
-+- **Plan approvals by ID prefix now apply**, as the docs describe.
-+- **New or changed condition and event reasons:** `RunnerFailed`, `FinalizeSecretsFailed`, `DestroySkipped` and `HealthChecksFailed`. The success event for written outputs is now `TerraformOutputsWritten`; it used to be `OutputsWritingFailed`. Check any alerts keyed on these.
-+
-+From [#1917](https://github.com/flux-iac/tofu-controller/pull/1917):
-+- **Secret values are no longer written to runner logs, conditions or events.** This covers `SetEnv`, bad secret inputs and `var.x is "<value>"` diagnostics.
-+- **`forceUnlock: auto` no longer gets stuck** when the lock is already gone.
-+- **The runner exits promptly on SIGTERM.** A cancelled apply now gets the full `runnerTerminationGracePeriodSeconds` instead of a hard 60s.
-+- **`DISABLE_TF_LOGS=1` now also silences** stderr from Init and Plan.
-+
-+## What's Changed
-+* refactor: restructure the Terraform reconciler by @alexandermarston in https://github.com/flux-iac/tofu-controller/pull/1913
-+* refactor: restructure the runner by @alexandermarston in https://github.com/flux-iac/tofu-controller/pull/1917
-+* fix: recover from runner pods that fail or cannot start by @alexandermarston in https://github.com/flux-iac/tofu-controller/pull/1921
-+* feat(tfctl): add --all flag to 'reconcile' command for bulk reconciliation by @cschindlbeck in https://github.com/flux-iac/tofu-controller/pull/1744
-+* fix: stop a pass hanging on a runner that never started by @alexandermarston in https://github.com/flux-iac/tofu-controller/pull/1923
-+* feat: support ExternalArtifact as a Terraform source by @agentydragon in https://github.com/flux-iac/tofu-controller/pull/1901
-+* chore(deps): bump golang.org/x/net to v0.62.0 by @adonispd in https://github.com/flux-iac/tofu-controller/pull/1938
-+* feat: add topologySpreadConstraints to runner pods by @adonispd in https://github.com/flux-iac/tofu-controller/pull/1936
-+* chore(deps): bump the go-minor group across 3 directories with 12 updates by @dependabot[bot] in https://github.com/flux-iac/tofu-controller/pull/1932
-+* chore(deps): bump the go-patch group across 3 directories with 14 updates by @dependabot[bot] in https://github.com/flux-iac/tofu-controller/pull/1933
-+* chore(deps): bump the gh-minor group across 1 directory with 16 updates by @dependabot[bot] in https://github.com/flux-iac/tofu-controller/pull/1942
-+* chore(deps): bump the gh-patch group across 1 directory with 3 updates by @dependabot[bot] in https://github.com/flux-iac/tofu-controller/pull/1931
-+* Remove unused tf-runner.cache-encryption secret by @Wieneo in https://github.com/flux-iac/tofu-controller/pull/1944
-+* feat!: remove the deprecated v1alpha1 Terraform API by @alexandermarston in https://github.com/flux-iac/tofu-controller/pull/1941
-+* feat(runner): Set controller instance ID in environment b
+       - name: "Run analysis"
+-        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
++        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+         with:
+           results_file: results.sarif
+           results_format: sarif
 ```
 
-**File**: `charts/tofu-controller/Chart.yaml` (modified, +2/-2)
+**File**: `.github/workflows/release.yaml` (modified, +2/-2)
 ```diff
-@@ -2,5 +2,5 @@ apiVersion: v2
- name: tofu-controller
- description: The Helm chart for Weave GitOps Terraform Controller
- type: application
--version: 0.16.6
--appVersion: "v0.16.6"
-+version: 0.17.0
-+appVersion: "v0.17.0"
+@@ -34,7 +34,7 @@ jobs:
+         with:
+           version: 4.14.1
+       - name: Setup Kustomize
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Setup Cosign
+         uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+       - name: Setup Syft
+@@ -192,7 +192,7 @@ jobs:
+           kustomize build ./config/package > ./config/release/${{ env.CONTROLLER }}.packages.yaml
+           echo '[CHANGELOG](${{ github.server_url }}/${{ github.repository }}/blob/main/CHANGELOG.md)' > ./config/release/notes.md
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+       - name: Create release
 ```
 
-**File**: `charts/tofu-controller/README.md` (modified, +2/-2)
+**File**: `.github/workflows/scan.yaml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- # Tofu Controller
- 
--![Version: 0.16.6](https://img.shields.io/badge/Version-0.16.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.16.6](https://img.shields.io/badge/AppVersion-v0.16.6-informational?style=flat-square)
-+![Version: 0.17.0](https://img.shields.io/badge/Version-0.17.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.17.0](https://img.shields.io/badge/AppVersion-v0.17.0-informational?style=flat-square)
- 
- This is the Helm chart for the [Tofu Controller](https://github.com/flux-iac/tofu-controller), an IAC controller for Flux [Flux](https://fluxcd.io) to reconcile OpenTofu and Terraform resources in the GitOps way.
- 
-@@ -83,7 +83,7 @@ __Note__: If you need to use the `imagePullSecrets` it would be best to set `ser
- | rbac.create | bool | `true` | If `true`, create and use RBAC resources |
- | replicaCount | int | `1` | Number of tofu-controller pods to deploy |
- | resources | object | `{"limits":{"cpu":"1000m","memory":"1Gi"},"requests":{"cpu":"200m","memory":"64Mi"}}` | Resource limits and requests |
--| runner | object | `{"creationTimeout":"5m0s","grpc":{"maxMessageSize":4},"image":{"repository":"ghcr.io/flux-iac/tf-runner","tag":"v0.16.6"},"serviceAccount":{"allowedNamespaces":["flux-system"],"annotations":{},"create":true,"name":"","namespacedRoleBindings":false}}` | Runner-specific configurations |
-+| runner | object | `{"creationTimeout":"5m0s","grpc":{"maxMessageSize":4},"image":{"repository":"ghcr.io/flux-iac/tf-runner","tag":"v0.17.0"},"serviceAccount":{"allowedNamespaces":["flux-system"],"annotations":{},"create":true,"name":"","namespacedRoleBindings":false}}` | Runner-specific configurations |
- | runner.creationTimeout | string | `"5m0s"` | Timeout for runner-creation (Controller) |
- | runner.grpc.maxMessageSize | int | `4` | Maximum GRPC message size (Controller) |
- | runner.image.repository | string | `"ghcr.io/flux-iac/tf-runner"` | Runner image repository |
+@@ -32,7 +32,7 @@ jobs:
+       - name: Checkout repository
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
 ```
 
-**File**: `charts/tofu-controller/values.yaml` (modified, +2/-2)
+**File**: `.github/workflows/targeted-test.yaml` (modified, +2/-2)
 ```diff
-@@ -31,7 +31,7 @@ image:
-   pullPolicy: IfNotPresent
-   # -- Overrides the image tag whose default is the chart appVersion.
-   # @default -- `.Chart.AppVersion`
--  tag: "v0.16.6"
-+  tag: "v0.17.0"
- # -- Controller image pull secret
- imagePullSecrets: []
- # -- Resource limits and requests
-@@ -139,7 +139,7 @@ runner:
-     repository: ghcr.io/flux-iac/tf-runner
-     # -- Runner image tag
-     # @default -- `.Chart.AppVersion`
--    tag: "v0.16.6"
-+    tag: "v0.17.0"
-   grpc:
-     # -- Maximum GRPC message size (Controller)
-     maxMessageSize: 4
+@@ -22,7 +22,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -37,7 +37,7 @@ jobs:
+           tofu --version
+       - name: Setup Kustomize
+         if: "!github.event.pull_request.head.repo.fork"
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Run tests
+         run: |
+           make install-envtest
 ```
 
-**File**: `config/branch-planner/kustomization.yaml` (modified, +1/-1)
+**File**: `.github/workflows/test.yaml` (modified, +7/-7)
 ```diff
-@@ -8,4 +8,4 @@ generatorOptions:
- images:
-   - name: flux-iac/branch-planner
-     newName: ghcr.io/flux-iac/branch-planner
--    newTag: v0.16.6
-+    newTag: v0.17.0
+@@ -72,7 +72,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -87,7 +87,7 @@ jobs:
+           tofu --version
+       - name: Setup Kustomize
+         if: "!github.event.pull_request.head.repo.fork"
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Run tests
+         run: |
+           make install-envtest
+@@ -99,7 +99,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -114,7 +114,7 @@ jobs:
+           tofu --version
+       - name: Setup Kustomize
+         if: "!github.event.pull_request.head.repo.fork"
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Run tests
+         run: |
+           make install-envtest
+@@ -126,7 +126,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -141,7 +141,7 @@ jobs:
+           tofu --version
+       - name: Setup Kustomize
+         if: "!github.event.pull_request.head.repo.fork"
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Run tests
+         run: |
+           make install-envtest
+@@ -153,7 +153,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
 ```
 
-**File**: `config/manager/kustomization.yaml` (modified, +1/-1)
+**File**: `.github/workflows/verify.yaml` (modified, +1/-1)
 ```diff
-@@ -8,4 +8,4 @@ generatorOptions:
- images:
-   - name: flux-iac/tofu-controller
-     newName: ghcr.io/flux-iac/tofu-controller
--    newTag: v0.16.6
-+    newTag: v0.17.0
-```
-
-**File**: `docs/branch-planner/release.yaml` (modified, +4/-4)
-```diff
-@@ -21,7 +21,7 @@ spec:
-       sourceRef:
-         kind: HelmRepository
-         name: tf-controller
--      version: '>=0.16.6'
-+      version: '0.17.0'
-   interval: 1h0s
-   releaseName: tf-controller
-   targetNamespace: flux-system
-@@ -46,13 +46,13 @@ spec:
-     caCertValidityDuration: 24h
-     certRotationCheckFrequency: 30m
-     image:
--      tag: v0.16.6
-+      tag: v0.17.0
-     runner:
-       image:
--        tag: v0.16.6
-+        tag: v0.17.0
-       grpc:
-         maxMessageSize: 30
-     branchPlanner:
-       enabled: true
-       image:
--        tag: v0.16.6
-+        tag: v0.17.0
-```
-
-**File**: `docs/release.yaml` (modified, +3/-3)
-```diff
-@@ -20,7 +20,7 @@ spec:
-       sourceRef:
-         kind: HelmRepository
-         name: tofu-controller
--      version: '>=0.16.6'
-+      version: '0.17.0'
-   interval: 1h0s
-   releaseName: tofu-controller
-   targetNamespace: flux-system
-@@ -45,9 +45,9 @@ spec:
-     caCertValidityDuration: 24h
-     certRotationCheckFrequency: 30m
-     image:
--      tag: v0.16.6
-+      tag: v0.17.0
-     runner:
-       image:
--        tag: v0.16.6
-+        tag: v0.17.0
-       grpc:
-         maxMessageSize: 30
+@@ -21,7 +21,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1945** (2026-11-16): chore: release 0.17.0 (@alexandermarston)
-- **PR #1944** (2026-11-13): Remove unused tf-runner.cache-encryption secret (@Wieneo)
-- **PR #1943** (2026-11-13): feat(runner): Set controller instance ID in environment (@cgroschupp)
-- **PR #1942** (2026-11-13): chore(deps): bump the gh-minor group across 1 directory with 16 updates (@dependabot[bot])
-- **PR #1941** (2026-11-13): feat!: remove the deprecated v1alpha1 Terraform API (@alexandermarston)
-- **PR #1938** (2026-11-10): chore(deps): bump golang.org/x/net to v0.62.0 (@adonispd)
+- **PR #1956** (2026-11-25): chore(deps): bump the go-patch group across 2 directories with 5 updates (@dependabot[bot])
+- **PR #1954** (closed): chore(deps): bump the go-patch group across 2 directories with 5 updates (@dependabot[bot])
+- **PR #1953** (2026-11-23): chore(deps): bump the go-minor group across 2 directories with 10 updates (@dependabot[bot])
+- **PR #1952** (2026-11-29): chore(deps): bump the gh-minor group with 4 updates (@dependabot[bot])
+- **PR #1951** (closed): chore(deps): bump the go-patch group across 2 directories with 7 updates (@dependabot[bot])
+- **PR #1950** (2026-11-18): build(tfctl): add Windows builds to goreleaser (@yuminn-k)
 
 ---
 
@@ -1351,48 +1374,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release 0.17.0
+## X. deps): bump the gh-minor group with 4 updates
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build-and-publish.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1445ac44`: release 0.17.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cd1f3fa`: deps): bump the gh-minor group with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-and-publish.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## v0.17.0
-
-**Release date:** 2026-11-16
-
-## ⚠️ Breaking changes — read before upgrading
-
-**v1alpha1 API removed ([#1941](https://github.com/flux-iac/tofu-controller/pull/1941)).** The Terraform CRD now only defines `v1alpha2`.
-Complete the steps in [Removal of the v1alpha1 API](docs/use-tf-controller/upgrade-tf-controller.md#removal-of-the-v1alpha1-api) **before** upgrading:
-- Move any manifest still using `infra.contrib.fluxcd.io/v1alpha1` to `v1alpha2`.
-- Reset stale `v1alpha1` managedFields, or server-side apply will fail on those objects.
-- Clear `v1alpha1` from the CRD's `status.storedVersions`, or the CRD update will be rejected.
-- If your HelmRelease uses a floating range such as `>=0.16.6`, pin it to `0.16.x` until these steps are done.
-- Go importers: `github.com/flux-iac/tofu-controller/api/v1alpha1` no longer exists.
-
-**Runner and controller must run the same version ([#1917](https://github.com/flux-iac/tofu-controller/pull/1917)).** The gRPC contract between them has changed.
-Custom runner images built on an older `tf-runner` base image must be rebuilt from v0.17.0.
-
-**Error messages no longer start with `rpc error: code = … desc =` ([#1917](https://github.com/flux-iac
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1445ac44` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cd1f3fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

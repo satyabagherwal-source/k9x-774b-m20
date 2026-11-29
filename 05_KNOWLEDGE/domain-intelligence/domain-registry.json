@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T15:51:31.226Z",
+  "last_updated": "2026-11-29T16:07:21.978Z",
   "total_records": 2966,
   "domains": {
     "A": {
@@ -10332,8 +10332,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "7fca2269fd13ad169fb918b060b8e045412577cc31c30473a88b5d362d93c201",
-      "created_at": "2026-11-29T07:09:08.061Z"
+      "content_hash": "65e78a8886cf2935cf9b52a3dd24798c50f16dc06c2407d63ce245dee9c12694",
+      "created_at": "2026-11-29T16:07:15.879Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12876,8 +12876,8 @@
       "title": "Architecture Intelligence: flux-iac/tofu-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flux-iac-tofu-controller-architecture-intelligence-flux-iac-tofu-controller-core.md",
       "repository": "flux-iac/tofu-controller",
-      "content_hash": "289b32fdb218c729ebbc1a719673e4c0c60e699de1ba3c2619f8a1c6b6c84e93",
-      "created_at": "2026-11-16T20:21:04.186Z"
+      "content_hash": "3c3ea61e48d7b5ec856f9ca5bba1e8ec11cd3b5fb687d731a53af81584118ac1",
+      "created_at": "2026-11-29T16:07:12.075Z"
     },
     "DOM-D-C4A2A37A": {
       "record_id": "DOM-D-C4A2A37A",
@@ -12936,8 +12936,8 @@
       "title": "Architecture Intelligence: flux-iac-tofu-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flux-iac-tofu-controller-learnings-architecture-intelligence-flux-iac-tofu-contr.md",
       "repository": "flux-iac-tofu-controller-learnings",
-      "content_hash": "1aa51d6cb00da027443426fd24373488a8a2708e34b35f440a85cd91616a4566",
-      "created_at": "2026-11-16T20:21:12.501Z"
+      "content_hash": "23f44f50175f7bb588d1d91aad9007283a062bbbd27db24c7672b02becd40f03",
+      "created_at": "2026-11-29T16:07:21.978Z"
     },
     "domain_intelligence-research-knowledge-intelligence-scantist-glm-5-3-slim-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-scantist-glm-5-3-slim-gguf-core-invariants",
@@ -18154,8 +18154,8 @@
       "title": "Technical Construction Intelligence: open-ani/animeko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-technical-construction-intelligence-open-ani-animeko-core-invar.md",
       "repository": "open-ani/animeko",
-      "content_hash": "e99780df28c9a10f9ebee7cbc53c1ea9f5828440871b06f3728f7cfa7860baad",
-      "created_at": "2026-11-24T20:29:55.121Z"
+      "content_hash": "1d5a3e3ce36bfc512f7ba121ccc82bc74716abdf9bdeb85d99c38de036acf5f7",
+      "created_at": "2026-11-29T16:07:09.559Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -18223,8 +18223,8 @@
       "title": "Technical Construction Intelligence: open-ani-animeko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-learnings-technical-construction-intelligence-open-ani-animeko-.md",
       "repository": "open-ani-animeko-learnings",
-      "content_hash": "d9dff4ebd2663bc5800824fda6d39e162f60b7f5ef66917bfc81ef562e948bfe",
-      "created_at": "2026-11-24T20:30:10.149Z"
+      "content_hash": "8f6d383502b18f7540937d7d1969efd5d3a4cbb8fa198379d372cc178e9a74f5",
+      "created_at": "2026-11-29T16:07:20.124Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-whistle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-whistle-core-invariants",
@@ -40034,8 +40034,8 @@
       "title": "Research & Knowledge Intelligence: Lakonik/pi-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-research-knowledge-intelligence-lakonik-pi-h3-core-invariants.md",
       "repository": "Lakonik/pi-H3",
-      "content_hash": "30addcdc5e441725aa7c1bc5e774045bea697a1d182c31c8848b6882180bdedd",
-      "created_at": "2026-11-26T04:04:58.735Z"
+      "content_hash": "1164f3ca7441afd8022125e630962d318c413b835b1d23606235442c98056309",
+      "created_at": "2026-11-29T16:07:02.840Z"
     },
     "DOM-D-1DB76912": {
       "record_id": "DOM-D-1DB76912",
@@ -40085,8 +40085,8 @@
       "title": "Research & Knowledge Intelligence: hf-lakonik-pi-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-learnings-research-knowledge-intelligence-hf-lakonik-pi-h3-lear.md",
       "repository": "hf-lakonik-pi-h3-learnings",
-      "content_hash": "bfb1c49348a922a0eec1aa1bf7a0463f5da048c51f1aa9b375183c785a8d4934",
-      "created_at": "2026-11-26T04:05:10.629Z"
+      "content_hash": "9c762fe85e1d73229061f4bc6fa1b9e9e5775970c32c4e6d45dbf586dba3cfc8",
+      "created_at": "2026-11-29T16:07:19.218Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants",

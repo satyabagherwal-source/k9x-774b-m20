@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T15:51:31.524Z",
+  "last_updated": "2026-11-29T16:07:22.192Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27553,
+  "total_items": 27561,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "ac26b5b4",
-      "content_hash": "7fca2269fd13ad169fb918b060b8e045412577cc31c30473a88b5d362d93c201",
+      "source_version": "230d1ff1",
+      "content_hash": "65e78a8886cf2935cf9b52a3dd24798c50f16dc06c2407d63ce245dee9c12694",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T07:09:08.061Z"
+      "persisted_at": "2026-11-29T16:07:15.879Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "ac26b5b4",
-      "content_hash": "751f916e54173d4e65f1deb1c519f70f2612ed7e2b0d8e97ecb6a8d22e6a031c",
+      "source_version": "230d1ff1",
+      "content_hash": "84022dd7e1336300472e6bfb4fdab383bd4d4da698bd75ed57e7cc84b54b8d8a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T07:09:08.343Z"
+      "persisted_at": "2026-11-29T16:07:16.087Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -221611,8 +221611,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "ac26b5b4",
-      "content_hash": "2203ae7d0ad195fa48a05a8a8f345888e2be69b4e47abc724b60e9889287ae33",
+      "source_version": "230d1ff1",
+      "content_hash": "4555324ba3b7234f76728c64c056ab1e60221fc882995fc2e0d6d02d381f60fd",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -221850,6 +221850,11 @@
           "number": 11214,
           "title": "normalize web archive extraction permissions and harden cache cleanup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11251,
+          "title": "thread explicit originator_loopback provenance and validate ObservedAddre",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221857,7 +221862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T07:09:07.086Z",
+      "verified_at": "2026-11-29T16:07:15.125Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222015,8 +222020,8 @@
       "slug": "flux-iac-tofu-controller",
       "platform": "github",
       "source_url": "https://github.com/flux-iac/tofu-controller",
-      "source_version": "29fa7be9",
-      "content_hash": "8eb7d11fe0b955bea03e2764b36075716374ea5cf8eb385728426a48b9816d1d",
+      "source_version": "2cd1f3fa",
+      "content_hash": "a9d5271ce231961344e9f1f19d96193d7332c6ec54deba113088f5f8614289e1",
       "dossier_path": "07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
       "promoted_rules": [
@@ -222044,6 +222049,11 @@
           "number": 10635,
           "title": "bump the go-patch group across 2 directories with 5 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11250,
+          "title": "bump the gh-minor group with 4 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222051,7 +222061,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T08:57:31.230Z",
+      "verified_at": "2026-11-29T16:07:11.326Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222093,10 +222103,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flux-iac-tofu-controller-architecture-intelligence-flux-iac-tofu-controller-core.md",
       "title": "Architecture Intelligence: flux-iac/tofu-controller Core Invariants",
       "repository": "flux-iac/tofu-controller",
-      "source_version": "1445ac44",
-      "content_hash": "289b32fdb218c729ebbc1a719673e4c0c60e699de1ba3c2619f8a1c6b6c84e93",
+      "source_version": "2cd1f3fa",
+      "content_hash": "3c3ea61e48d7b5ec856f9ca5bba1e8ec11cd3b5fb687d731a53af81584118ac1",
       "domain_letter": "G",
-      "persisted_at": "2026-11-16T20:21:04.186Z"
+      "persisted_at": "2026-11-29T16:07:12.075Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flux-iac-tofu-controller": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flux-iac-tofu-controller",
@@ -222105,10 +222115,10 @@
       "relative_path": "08_VERIFICATION/flux-iac-tofu-controller-verification-protocol-empirical-defect-shield-for-flux-.md",
       "title": "Verification Protocol: Empirical Defect Shield for flux-iac/tofu-controller",
       "repository": "flux-iac/tofu-controller",
-      "source_version": "29fa7be9",
-      "content_hash": "670d2e04fc52b988e420fc5f901d0fda04ed897c40eac0a6dc1b645af7679b95",
+      "source_version": "2cd1f3fa",
+      "content_hash": "5efe0b288d8eb4cdf47fc3f1ba9913cdcf6cb90985f10cdad4678becc4f4dbb9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T08:57:32.201Z"
+      "persisted_at": "2026-11-29T16:07:12.281Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-schnell-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-schnell-learnings-co",
@@ -222142,9 +222152,9 @@
       "title": "Architecture Intelligence: flux-iac-tofu-controller-learnings Core Invariants",
       "repository": "flux-iac-tofu-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "1aa51d6cb00da027443426fd24373488a8a2708e34b35f440a85cd91616a4566",
+      "content_hash": "23f44f50175f7bb588d1d91aad9007283a062bbbd27db24c7672b02becd40f03",
       "domain_letter": "G",
-      "persisted_at": "2026-11-16T20:21:12.501Z"
+      "persisted_at": "2026-11-29T16:07:21.978Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flux-iac-tofu-controller-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flux-iac-tofu-controller-learn",
@@ -222154,9 +222164,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flux-iac-tofu-controller-learnings",
       "repository": "flux-iac-tofu-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd68bdc2313864272149caf4e90f6f804af1398cc7b87991ea0b8459d18becad",
+      "content_hash": "14946fd79fce1e17c40d7d39106e2d1202658640bf709a82173ce2a7e25f1893",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T19:51:28.609Z"
+      "persisted_at": "2026-11-29T16:07:22.192Z"
     },
     "learn-huggingface-scantist-glm-5-3-slim-gguf": {
       "learning_id": "learn-huggingface-scantist-glm-5-3-slim-gguf",
@@ -239114,8 +239124,8 @@
       "slug": "open-ani-animeko",
       "platform": "github",
       "source_url": "https://github.com/open-ani/animeko",
-      "source_version": "da675ddc",
-      "content_hash": "f9f9f3ba570d58762cdd59c6f55e9bc143bbbf773c08f62bf876efe294269f75",
+      "source_version": "5bc9006b",
+      "content_hash": "7aa07b4857885e08f0b5ed87f84c0363f02bef887692161f4da1b23ccce8ce8c",
       "dossier_path": "07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-ani-animeko-learnings.md",
       "promoted_rules": [
@@ -239138,6 +239148,11 @@
           "number": 10355,
           "title": "avoid unused home backdrop capture",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11249,
+          "title": "use surface instead of surfaceContainerLowest for page backgrounds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239145,7 +239160,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T20:29:54.548Z",
+      "verified_at": "2026-11-29T16:07:08.766Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239187,10 +239202,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-technical-construction-intelligence-open-ani-animeko-core-invar.md",
       "title": "Technical Construction Intelligence: open-ani/animeko Core Invariants",
       "repository": "open-ani/animeko",
-      "source_version": "da675ddc",
-      "content_hash": "e99780df28c9a10f9ebee7cbc53c1ea9f5828440871b06f3728f7cfa7860baad",
+      "source_version": "5bc9006b",
+      "content_hash": "1d5a3e3ce36bfc512f7ba121ccc82bc74716abdf9bdeb85d99c38de036acf5f7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T20:29:55.121Z"
+      "persisted_at": "2026-11-29T16:07:09.559Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko",
@@ -239199,10 +239214,10 @@
       "relative_path": "08_VERIFICATION/open-ani-animeko-verification-protocol-empirical-defect-shield-for-open-ani-anim.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-ani/animeko",
       "repository": "open-ani/animeko",
-      "source_version": "da675ddc",
-      "content_hash": "0bf8b7fbe6133324d09283b844d2e6896d2aff01b14a7dc668c51d48df53199e",
+      "source_version": "5bc9006b",
+      "content_hash": "6386c97fa4ad4a3bd045e0ed6a125695a7a7a39b72675f76e39c225a9cd69f17",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T20:29:55.280Z"
+      "persisted_at": "2026-11-29T16:07:09.791Z"
     },
     "candidate_directive-redundant_clone": {
       "item_id": "candidate_directive-redundant_clone",
@@ -239272,9 +239287,9 @@
       "title": "Technical Construction Intelligence: open-ani-animeko-learnings Core Invariants",
       "repository": "open-ani-animeko-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9dff4ebd2663bc5800824fda6d39e162f60b7f5ef66917bfc81ef562e948bfe",
+      "content_hash": "8f6d383502b18f7540937d7d1969efd5d3a4cbb8fa198379d372cc178e9a74f5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T20:30:10.149Z"
+      "persisted_at": "2026-11-29T16:07:20.124Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-ani-animeko-learnings",
@@ -239284,9 +239299,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-ani-animeko-learnings",
       "repository": "open-ani-animeko-learnings",
       "source_version": "HEAD",
-      "content_hash": "d65250a038d81d957cebc19882cde457ae592ebf6596149cd93da2c067d74fa4",
+      "content_hash": "075d1c0e4c5183b135b24a561cb0bd313551b91f4cbc07aa751c9d2e06f7499b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T20:30:10.313Z"
+      "persisted_at": "2026-11-29T16:07:20.348Z"
     },
     "learn-huggingface-cactus-compute-whistle": {
       "learning_id": "learn-huggingface-cactus-compute-whistle",
@@ -326070,7 +326085,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Lakonik/pi-H3",
       "source_version": "hf-lakonik-pi-h3",
-      "content_hash": "f90b08524fa0bdde4ba72bbfc00c893c5fa6138516242b17bc4e6a1f68a96b60",
+      "content_hash": "a77fd00c97f0531b4ab121327ac7de6b5da7dca947b804f8c0455e298276f3d4",
       "dossier_path": "07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md",
       "promoted_rules": [],
@@ -326079,7 +326094,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T04:04:58.098Z",
+      "verified_at": "2026-11-29T16:07:02.321Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -326096,9 +326111,9 @@
       "title": "Research & Knowledge Intelligence: Lakonik/pi-H3 Core Invariants",
       "repository": "Lakonik/pi-H3",
       "source_version": "hf-lakonik-pi-h3",
-      "content_hash": "30addcdc5e441725aa7c1bc5e774045bea697a1d182c31c8848b6882180bdedd",
+      "content_hash": "1164f3ca7441afd8022125e630962d318c413b835b1d23606235442c98056309",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T04:04:58.735Z"
+      "persisted_at": "2026-11-29T16:07:02.840Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lakonik-pi-h3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-lakonik-pi-h3-learnings-core-invariants",
@@ -326108,9 +326123,9 @@
       "title": "Research & Knowledge Intelligence: hf-lakonik-pi-h3-learnings Core Invariants",
       "repository": "hf-lakonik-pi-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfb1c49348a922a0eec1aa1bf7a0463f5da048c51f1aa9b375183c785a8d4934",
+      "content_hash": "9c762fe85e1d73229061f4bc6fa1b9e9e5775970c32c4e6d45dbf586dba3cfc8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T04:05:10.629Z"
+      "persisted_at": "2026-11-29T16:07:19.218Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants",
@@ -379202,6 +379217,108 @@
       "content_hash": "e5d652bea44d0fc657b7823e652c06ba0324da785ec028be9c9c47e7ef0e6122",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T15:51:30.927Z"
+    },
+    "rule-11249": {
+      "learning_id": "rule-11249",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11249,
+      "title": "use surface instead of surfaceContainerLowest for page backgrounds",
+      "source_url": "https://github.com/open-ani/animeko",
+      "source_version": "5bc9006b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T16:07:08.766Z"
+    },
+    "candidate_directive-use-surface-instead-of-surfacecontainerlowest-for-page-backgrounds": {
+      "item_id": "candidate_directive-use-surface-instead-of-surfacecontainerlowest-for-page-backgrounds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8D1X-use-surface-instead-of-surfacecontainerlowest-for-page-backgrounds.md",
+      "title": "use surface instead of surfaceContainerLowest for page backgrounds",
+      "repository": "open-ani/animeko",
+      "source_version": "5bc9006b",
+      "content_hash": "dea3adb826b1201efd86fb45c0b21a1df97c4b7e7033340b99e115d6f30b794f",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T16:07:09.334Z"
+    },
+    "rule-11250": {
+      "learning_id": "rule-11250",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11250,
+      "title": "bump the gh-minor group with 4 updates",
+      "source_url": "https://github.com/flux-iac/tofu-controller",
+      "source_version": "2cd1f3fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T16:07:11.326Z"
+    },
+    "candidate_directive-bump-the-gh-minor-group-with-4-updates": {
+      "item_id": "candidate_directive-bump-the-gh-minor-group-with-4-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8F01-bump-the-gh-minor-group-with-4-updates.md",
+      "title": "bump the gh-minor group with 4 updates",
+      "repository": "flux-iac/tofu-controller",
+      "source_version": "2cd1f3fa",
+      "content_hash": "d5e5e12e32581db6ed7706e4806c2e82d22db19bc1fd53319ef93e8f4dbfaadf",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T16:07:11.858Z"
+    },
+    "rule-11251": {
+      "learning_id": "rule-11251",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11251,
+      "title": "thread explicit originator_loopback provenance and validate ObservedAddre",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "230d1ff1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T16:07:15.125Z"
+    },
+    "candidate_directive-thread-explicit-originator_loopback-provenance-and-validate-observedaddre": {
+      "item_id": "candidate_directive-thread-explicit-originator_loopback-provenance-and-validate-observedaddre",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8HXE-thread-explicit-originator_loopback-provenance-and-validate-observedaddre.md",
+      "title": "thread explicit originator_loopback provenance and validate ObservedAddre",
+      "repository": "freenet/freenet-core",
+      "source_version": "230d1ff1",
+      "content_hash": "cbdc2f813c12ffd2064a9999544fff7b1308ffa3a5b56e8cc59dc4c972068d7c",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-29T16:07:15.654Z"
+    },
+    "candidate_directive-theme-use-surface-instead-of-surfacecontainerlowest-for-page-backgrounds": {
+      "item_id": "candidate_directive-theme-use-surface-instead-of-surfacecontainerlowest-for-page-backgrounds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8L7P-theme-use-surface-instead-of-surfacecontainerlowest-for-page-backgrounds.md",
+      "title": "theme): use surface instead of surfaceContainerLowest for page backgrounds",
+      "repository": "open-ani-animeko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43637a5a390db12d9cc0b7f4075532be70482ccab65f9ea0703a98a7a7e7d5b3",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-29T16:07:19.910Z"
+    },
+    "candidate_directive-deps-bump-the-gh-minor-group-with-4-updates": {
+      "item_id": "candidate_directive-deps-bump-the-gh-minor-group-with-4-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8MND-deps-bump-the-gh-minor-group-with-4-updates.md",
+      "title": "deps): bump the gh-minor group with 4 updates",
+      "repository": "flux-iac-tofu-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3b22d0e38461634ab4655fd6624ba5a13ddb81e084ee0fef84063f62abc369e7",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T16:07:21.769Z"
     }
   },
   "ai-builder-brain": {

@@ -14349,3 +14349,7 @@
 | `CYCLE-20261129-H8JN` | `2026-11-29T15:46:03.779Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11248` | Yes (`54da34fc...`) |
 | `CYCLE-20261129-NAE9` | `2026-11-29T15:50:46.113Z` | `facebook/sam-3d-body-dinov3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md` | Yes (`84f61393...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T15:51:27.010Z` | `matrixorigin-matrixone` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E8AAC15D` [Domain K] | Yes (`7504f3b4...`) |
+| `CYCLE-20261129-87UQ` | `2026-11-29T16:07:02.594Z` | `Lakonik/pi-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md` | Yes (`a77fd00c...`) |
+| `CYCLE-20261129-8CTM` | `2026-11-29T16:07:09.034Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11249` | Yes (`7aa07b48...`) |
+| `CYCLE-20261129-8ESJ` | `2026-11-29T16:07:11.587Z` | `flux-iac/tofu-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11250` | Yes (`a9d5271c...`) |
+| `CYCLE-20261129-8HPZ` | `2026-11-29T16:07:15.383Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11251` | Yes (`4555324b...`) |

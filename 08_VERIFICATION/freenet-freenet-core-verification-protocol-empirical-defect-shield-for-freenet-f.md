@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "ac26b5b4",
+  "source_version": "230d1ff1",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T07:09:07.783Z",
+  "timestamp": "2026-11-29T16:07:15.653Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `ac26b5b4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T07:09:07.783Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `230d1ff1`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-29T16:07:15.653Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `ac26b5b4`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `230d1ff1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T07:09:05.838Z  
+> **Harvest Timestamp**: 2026-11-29T16:07:14.083Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,11 +1749,16 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6442** (2026-11-29): **fix(server): normalize web archive extraction permissions and harden cache cleanup**
-  *Symptoms*: ## Summary  Normalizes extracted file/directory permissions when unpacking web contract archives and hardens webapp cache directory removal:  - Replaces `tar::Entry::unpack_in` (which unconditionally applies `mode & 0o777` from tar headers on Unix even with `preserve_permissions = false`) with `extract_entry_safely` in `crates/core/src/server/app_packaging.rs`. Directories and regular files are created with safe default non-executable permissions (`0o755` / `0o644` masked by process umask on Unix) while preserving containment checks, symlink parent/target refusal, non-overwrite (`create_new(true)`), exact length checking (`written == size`), and cross-platform rooted/prefix/parent-dir rejection (`Component::RootDir` included). - Uses `symlink_metadata` for rollback tracking so failed unpacks clean up newly created output (including a newly created `dst`) without deleting pre-existing files or dangling symlinks. - Adds symlink-safe `remove_dir_all_permissive` / `remove_file_permissive` / `remove_dir_all_permissive_async` helpers that restore owner-only `0o700` on locked directories (or clear `readonly` on non-Unix) on `PermissionDenied` without ever following or chmodding symlinks. - Updates `crates/core/src/server/path_handlers.rs` to use `remove_dir_all_permissive_async` for LRU eviction (`remove_cache_entry`) and `unpack_if_stale`, propagates genuine pre-unpack cleanup failures as `NodeError`, and bumps `WEBAPP_CACHE_FORMAT` from `2` to `3` so existing caches reconcile clea
+- **Issue #6454** (2026-11-29): **build: sync main to 0.2.168 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.168** (freenet 0.2.168, fdev 0.3.330).  release.yml ships the soaked commit plus a version bump on `release/v0.2.168`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a release-sync PR. It bumps `freenet` to 0.2.168 and `fdev` to 0.3.330, and updates the binstall `pkg-url` entries to match. It also refreshes the lockfiles.  - **Commit and title format:** `build: sync main to 0.2.168 after release` uses a valid conventional-commit prefix and is under 72 characters. - **Nested lockfile:** The `apps/freenet-ping/Cargo.lock` changes add `rayon`, move `wasmparser` from 0.258.3 to 0.254.2, and drop `wat`. These match the manifests on main: `crates/core/Cargo.toml` has `rayon` behind `wasmtime-backend`, and the workspace `Cargo.toml` pins `wasmparser = "0.254"`. The lockfile was stale and has been regenerated, so this isn't unrelated scope creep. - **Tests:** The PR changes no code and isn't a `fix:` PR, so there are no regression or edge-case test requirements. - **PR description:** The PR body wasn't in the inputs, s
 
-- **Issue #6441** (2026-11-29): **fix(executor): roll back wasm blobs, disk charges, and init tracker on failed contract puts**
-  *Symptoms*: ## Summary  Fixes cleanup on failed new-contract puts across both `bridged_upsert_contract_state_inner` (`executor_impl.rs`) and `verify_and_store_contract` (`contract_ops.rs`):  - Classifies `is_new_contract` via `state_store.get(&key)` and checks `code_hash_from_id(key.id()).is_some()` before mutating `contract_store`, disk accounting, or `init_tracker`, propagating transient storage errors immediately without mutating or rolling back existing hosted contracts. - Rejects delta-with-code puts for unhosted contracts before storing code or starting initialization. - Rolls back newly stored WASM code/index entries (preserving shared blobs still referenced by sibling instances), reverses disk-budget WASM charges only when the blob is actually removed, cleans up partial state if `state_store.store` fails mid-commit (disarming code removal if state deletion fails so state is never stranded without code), and releases `init_tracker` entries across every failure and `DeferRelated` path. - Keeps `ensure_params` scoped to existing hosted contracts (`!is_new_contract && code.is_some()`) so failed new-contract puts do not leave orphan parameter rows. - Adds 9 unit/regression tests in `disk_budget_gate_tests.rs` covering invalid-state validation, oversized state, `state_store.store` and partial `store_params` failures, delta-with-code rejection, shared-code second instances, `TooManyConcurrentInits`, `DeferRelated` resume, and live-contract protection on re-PUT failures and `state_store.
+- **Issue #6447** (2026-11-29): **fix(core): thread explicit originator_loopback provenance and validate ObservedAddress**
+  *Symptoms*: ## Summary  - Thread explicit `originator_loopback = source_addr.is_none()` provenance from `handle_pure_network_message_v1` (`crates/core/src/node.rs`) into GET, PUT (standard, streaming, probe, and probe-reconcile), SUBSCRIBE, `finalize_host_subscribe`, and `handle_unsubscribe_inbound` instead of inferring loopback by comparing `upstream_addr == get_own_addr()`. - Harden `ConnectionManager::apply_observed_address` (`crates/core/src/ring/connection_manager.rs`) to canonicalize IPv4-mapped IPv6 addresses, ignore invalid/non-unicast addresses (port 0, unspecified, multicast, broadcast), and ignore addresses matching connected peers, pending peer locations/reservations, transient connections, open transports, or configured remote gateways (excluding our own gateway pubkey). - Replace the `debug_assert!` in `ConnectionManager::add_connection` with a clean refusal in all builds (returning `false` and clearing any pending reservation), and adjust the CONNECT completion `debug_assert!` in `crates/core/src/operations/connect/op_ctx_task.rs` so an ignored `ObservedAddress` on a fresh joiner does not panic debug builds. - Update `.claude/rules/operations.md` and add behavioral and structural regression tests across `node.rs`, `connection_manager.rs`, `get/op_ctx_task.rs`, `put/op_ctx_task.rs`, `subscribe/op_ctx_task.rs`, and `subscribe/tests.rs`.  ## Verification  - `cargo fmt --all -- --check` - `cargo test --locked -p freenet --lib -- ring::connection_manager:: operations::get:: ope
+  **Post-Mortem & Fix Analysis**:
+  > ## Multi-Perspective Review Summary  - **Reviewed HEAD SHA:** `5de84056f0bd9251c0b8127b0679fc2ce6c6d6cb` - **Risk tier:** `Full` (routing/protocol dispatch, relay admission, connection management) - **Blind lenses run:**   - Round 1: 3 independent blind `research` reviewers (Security, Protocol/Compatibility, Testing/Lint/Rules) + `codex review --uncommitted` (clean)   - Round 2 (post-fix): independent Final Blind Verifier (`research`, verdict: **APPROVE**, 2 comment-only NITs fixed before commit) + fresh `codex review --uncommitted` (clean)  ### Findings Caught and Addressed  **Blocking findings (all fixed before Round 2):** 1. **Protocol/Compatibility:** `connect/op_ctx_task.rs:843` `debug_assert!` could panic on a fresh joiner if a received `ObservedAddress` was ignored. Updated condition to include `|| applied_observed_address` so transport-regression detection stays intact without panicking when an address is rejected. 2. **Security:** IPv4-mapped IPv6 addresses (`::ffff:x.x.x.x:po
+  > <!-- claude-rule-review --> I read the full diff and the rule files. I also checked the base tree for stale docs and for the `HashSet` import. The review is below.  ### Rule Review: Minor items only; no blocking violations  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 9  #### Warnings None.  - **Regression tests:** this is a `fix:` PR and it adds many specific ones. They cover remote `Some(own_addr)` against loopback `None` at the dispatch seam. They also cover the GET, PUT, streaming PUT, probe, probe-reconcile, subscribe, unsubscribe and `finalize_host_subscribe` entry points with `upstream_addr == own_addr` and `originator_loopback = false`. There are further tests for `apply_observed_address` and for `add_connection` refusing `own_addr`. - **Edge cases:** the error paths (admission refusal, relay-lane overload shedding, IPv4-mapped IPv6, invalid addresses, unset `own_addr`) are covered. - **Docs:** `.claude/rules/operatio
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1770,858 +1775,1498 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac26b5b4` (2026-11-29)
-**Commit Message**: fix(server): normalize web archive extraction permissions and harden cache cleanup (#6442)
+### Incident Patch 1: `66b3c004` (2026-11-29)
+**Commit Message**: fix(core): thread explicit originator_loopback provenance and validate ObservedAddress (#6447)
 
-**File**: `crates/core/src/server/app_packaging.rs` (modified, +910/-30)
+**File**: `.claude/rules/operations.md` (modified, +11/-7)
 ```diff
-@@ -23,7 +23,7 @@ pub enum WebContractError {
-     /// since it is the only way a site's author learns why the page does not
-     /// load. The decompressed-stream cap and the state-framing checks in
-     /// `TryFrom` still report `UnpackingError`, or `StoringError` when the cap
--    /// trips while `unpack_in` reads a file's data; both are shown
-+    /// trips while extracting a file's data; both are shown
-     /// generically. They fire only for padded or malformed archives, never for
-     /// an ordinary site under the network's state-size limit.
-     ///
-@@ -247,8 +247,12 @@ impl WebApp {
-     ///   whatever the tar headers claim.
-     ///
-     /// Overwrite is disabled so a republished contract cannot clobber files
--    /// already present at the destination via a crafted duplicate entry. On any
--    /// error, everything this call created under `dst` is removed again.
-+    /// already present at the destination via a crafted duplicate entry.
-+    /// Untrusted archive permission bits are ignored: directories and regular
-+    /// files are created with safe default non-executable permissions so an
-+    /// archive cannot leave read-only/untraversable directories or executable
-+    /// static assets on disk. On any error, everything this call created under
-+    /// `dst` is removed again.
-     #[instrument(level = "debug", skip(self, dst))]
-     pub fn unpack(&mut self, dst: impl AsRef<Path>) -> Result<(), WebContractError> {
-         let dst = dst.as_ref();
-@@ -258,10 +262,11 @@ impl WebApp {
-         let result = self.unpack_checked(dst, &mut created);
-         if result.is_err() {
-             for path in created.iter().rev() {
--                let removed = if path.is_dir() {
--                    std::fs::remove_dir_all(path)
--                } else {
--                    std::fs::remove_file(path)
-+                let removed = match std::fs::symlink_metadata(path) {
-+                    Ok(meta) if meta.file_type().is_dir() => remove_dir_all_permissive(path),
-+                    Ok(_) => remove_file_permissive(path),
-+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
-+                    Err(e) => Err(e),
-                 };
-                 if let Err(e) = removed {
-                     debug!("could not remove partial web archive output {path:?}: {e}");
-@@ -282,13 +287,16 @@ impl WebApp {
-         let reject = WebContractError::Refused;
+@@ -164,10 +164,12 @@ for every inbound wire message. Pattern per op:
+    CONNECT forwards
+    all four non-`Request` variants (multi-reply fan-in).
+ 2. **Relay dispatch.** Spawn the matching `start_relay_*` driver.
+-   Originator-loopback (`source_addr=None`) is mapped to
+-   `upstream_addr=own_addr` for GET/PUT/SUBSCRIBE so the same driver
+-   handles both relay hops and originator loopback. UPDATE has no
+-   loopback (fire-and-forget end-to-end).
++   Originator-loopback (`originator_loopback = source_addr.is_none()`) is
++   passed explicitly to the GET/PUT/SUBSCRIBE relay drivers alongside
++   `upstream_addr = source_addr.or_else(|| get_own_addr())` so the same
++   driver handles both relay hops and originator loopback without inferring
++   loopback from `upstream_addr == own_addr`. UPDATE has no loopback
++   (fire-and-forget end-to-end).
+ 3. **No fallthrough.** Every wire variant either bypasses to a waiter,
+    dispatches a driver, or hits a dedicated free-function handler (e.g.
+    `handle_unsubscribe_inbound`, `ForwardingAck` no-op). Anything else
+@@ -199,9 +201,11 @@ Rules for choosing the class at a send site:
+                  - drive_client_update → update_contract(.., ClientLocal)
+                  - hosted_export.rs ExportUserSecrets
+                  - a client's own PUT reaches the relay driver via
+-                   originator-loopback (upstream_addr == own_addr); compute it
+-                   with put_store_priority() — DO NOT hardcode NetworkRelay on
+-                   the relay PUT store path.
++                   originator-loopback (explicit `originator_loopback =
++                   source_addr.is_none()` from dispatch); compute it with
++                   `put_store_priority(originator_loopback)`: DO NOT
++                   hardcode NetworkRelay on the relay PUT store path or
++                   infer loopback from `upstream_addr == own_addr`.
  
-         let mut decoded_web = self.decode_web()?;
--        decoded_web.set_overwrite(false);
--        decoded_web.set_preserve_mtime(false);
- 
-         let entries = decoded_web
-             .entries()
-             .map_err(|e| WebContractError::UnpackingError(anyhow::anyhow!(e)))?;
- 
-+        let dst_existed_before = !matches!(
-+            std::fs::symlink_metadata(dst),
-+            Err(e) if e.kind() == std::io::ErrorKind::NotFound
-+        );
-+        let mut canon_dst: Option<PathBuf> = None;
-         let mut total: u64 = 0;
-         let mut count: usize = 0;
-         for entry in entries {
-@@ -321,14 +329,16 @@ impl WebApp {
-                 .map_err(|e| WebContractError::UnpackingError(anyhow::anyhow!(e)))?
-                 .into_owned();
- 
--            // Reject absolute paths and any `..` component before touching the
--            // filesystem. `tar`'s own `unpack_in` would merely *skip* such
--            // entries; we want a hard error so a malicious archive is visible
--            // to the operator instead of partially extracting.
-+            // Reject absolute/rooted paths and any `..` component before
-+            // touching the filesystem (checking `RootDir` as well as
-+            // `is_absolute()` so leading `/` or `\` is rejected on Windows too).
-             if path.is_absolute()
--                || path
--                    .components()
--                    .any(|c| matches!(c, Component::ParentDir | Component::Prefix(_)))
-+                || path.components().any(|c| {
-+                    matches!(
-+                        c,
-+                        Component::ParentDir | Component::Prefix(_) | Component::RootDir
-+                    )
-+                })
-             {
-                 return Err(reject(format!(
-                     "the website contains the path {}, which points outside the website.",
-@@ -361,24 +371,48 @@ impl WebApp {
-                 )));
-             }
- 
--            // Remember the first new top-level path so a failure can remove
--            // what this call created without touching what was already in `dst`.
--            if let Some(first) = path.components().find_map(|c| match c {
--                Component::Normal(n) => Some(dst.join(n)),
--                Component::Prefix(_)
--                | Component::RootDir
--                | Component::CurDir
--                | Component::ParentDir => None,
--            }) {
--                if !first.exists() && !created.contains(&first) {
-+            let normal_parts =
-+                collect_normal_components(&path).map_err
+   NetworkRelay → serving a remote peer's relayed op (the default). All
+                  drive_relay_* drivers, ResyncResponse apply, broadcast-path
 ```
 
-**File**: `crates/core/src/server/path_handlers.rs` (modified, +104/-10)
+**File**: `crates/core/src/node.rs` (modified, +198/-9)
 ```diff
-@@ -166,10 +166,10 @@ const UNPACK_FAILED_PREFIX: &str = "failed unpacking contract: ";
- /// the negative cache records.
- ///
- /// That includes a [`WebContractError::StoringError`], although it can be a
--/// node fault (disk full). It comes from `tar`'s `unpack_in`, which also
--/// READS the entry's data and refuses a duplicate entry (`set_overwrite(false)`),
--/// so a truncated or corrupt stream, the decoder cap tripping mid-file, or a
--/// crafted duplicate all surface as the same variant. Leaving those uncached
-+/// node fault (disk full). Extraction also reads the entry's data and refuses
-+/// a duplicate entry (`create_new(true)`), so a truncated or corrupt stream,
-+/// the decoder cap tripping mid-file, or a crafted duplicate all surface as
-+/// the same variant. Leaving those uncached
- /// would let a hostile archive be fetched and unpacked again on every request;
- /// caching a real disk fault only delays its retry to the end of the window.
- fn unpack_error(key: &str, err: &WebContractError) -> WebSocketApiError {
-@@ -464,7 +464,7 @@ const MAX_REWRITTEN_ASSET_BYTES: u64 = 16 * 1024 * 1024;
- /// Bumped whenever the unpack rules change, so a cache written under older,
- /// weaker rules no longer matches the stored state hash and is unpacked again
- /// (and rejected, if it violates the new limits) on the next reconcile.
--const WEBAPP_CACHE_FORMAT: u64 = 2;
-+const WEBAPP_CACHE_FORMAT: u64 = 3;
- 
- /// Read `path` whole, refusing files larger than `limit` bytes. The bound is
- /// enforced on the bytes actually read, not on the file's reported length, so a
-@@ -941,7 +941,7 @@ async fn remove_cache_entry(root: &Path, encoded: &str) -> std::io::Result<()> {
-         Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
-         Err(err) => return Err(err),
+@@ -1273,6 +1273,11 @@ impl InitPeerNode {
+             .then(|| self.peer_key_location.socket_addr())
+             .flatten()
      }
--    match tokio::fs::remove_dir_all(root.join(encoded)).await {
-+    match super::app_packaging::remove_dir_all_permissive_async(root.join(encoded)).await {
-         Ok(()) => Ok(()),
-         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
-         Err(err) => Err(err),
-@@ -1904,8 +1904,14 @@ async fn unpack_if_stale(
-             unpack_error(&key.to_string(), &err)
-         }
- 
--        // Clear existing cache if any; may not exist yet
--        let _cleanup = tokio::fs::remove_dir_all(&path).await;
-+        // Clear existing cache if any; NotFound is already treated as Ok(()).
-+        // Propagate genuine cleanup failures as NodeError so a local disk/lock
-+        // fault never mixes stale and new files or gets negative-cached as 400.
-+        super::app_packaging::remove_dir_all_permissive_async(path.clone())
-+            .await
-+            .map_err(|e| WebSocketApiError::NodeError {
-+                error_cause: format!("Failed to clear cache dir: {e}"),
-+            })?;
-         tokio::fs::create_dir_all(&path)
-             .await
-             .map_err(|e| WebSocketApiError::NodeError {
-@@ -1930,7 +1936,9 @@ async fn unpack_if_stale(
-             // reclaim what it leaves: an empty directory contributes 0 bytes to a
-             // budget measured in bytes. With the cold fetch no longer gated on
-             // local presence, that would be one attacker-named directory per key.
--            if let Err(cleanup_failed) = tokio::fs::remove_dir_all(&path).await {
-+            if let Err(cleanup_failed) =
-+                super::app_packaging::remove_dir_all_permissive_async(path.clone()).await
-+            {
-                 debug!("webapp cache: could not remove failed unpack dir: {cleanup_failed}");
-             }
-             // The stored hash described the directory just removed. Leave it and the
-@@ -3234,6 +3242,92 @@ mod tests {
-         assert!(dir_present(root.path(), &ids[3]));
-     }
- 
-+    /// A legacy cache entry containing `0o500`/`0o000` subdirectories (from an
-+    /// older build before archive permissions were normalized) must still be
-+    /// evictable by the LRU sweep and replaceable by `unpack_if_stale`.
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    async fn webapp_cache_eviction_and_reunpack_succeed_on_legacy_read_only_dirs() {
-+        use std::os::unix::fs::PermissionsExt;
 +
-+        let root = tempfile::tempdir().expect("tempdir");
-+        let victim = cache_id(99, 0);
-+        let keeper = cache_id(99, 1);
-+
-+        let victim_size = seed_cache_entry(root.path(), &victim, 4096, Duration::from_secs(86_400));
-+        let keeper_size = seed_cache_entry(root.path(), &keeper, 4096, Duration::from_secs(60));
-+
-+        // Lock a subdirectory inside `victim` as 0o500 (readable so dir_size
-+        // counts it, non-writable so plain remove_dir_all fails with EACCES).
-+        let locked_dir = root.path().join(victim.encode()).join("locked");
-+        std::fs::create_dir_all(&locked_dir).expect("create locked dir");
-+        std::fs::write(locked_dir.join("blob.bin"), vec![0x5Au8; 4096]).expect("write blob");
-+        std::fs::set_permissions(&locked_dir, std::fs::Permissions::from_mode(0o500))
-+  
-```
-
----
-
-### Incident Patch 2: `c9c73e2e` (2026-11-29)
-**Commit Message**: fix(executor): roll back wasm blobs, disk charges, and init tracker on failed contract puts (#6441)
-
-**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +1224/-9)
-```diff
-@@ -20,15 +20,15 @@
- //! call sites in `executor_impl.rs` (220/246/417/434 …) are the real ones. No
- //! wasm compilation needed — the mock stores state without executing code.
- //!
--//! Scope note: the `contract_ops.rs` gate sites (`perform_contract_put` re-PUT
--//! growth-only, `verify_and_store_contract`) live on `Executor<Runtime>` only
--//! (real wasmtime, unreachable via any mock runtime) and would require a compiled
--//! test-contract fixture to reach past `validate_state`. They call the SAME
--//! `Ring::{admit_wasm_write, admit_state_write, admit_state_update,
--//! record_wasm_write, record_wasm_removed}` methods proven here; the
--//! charge/reverse wiring pattern is identical. The high-value, error-prone
--//! rollback branches (wasm-charge reversal on a state-gate rejection) are the
--//! bridged ones covered below.
-+//! Scope note: both `bridged_upsert_contract_state` (`executor_impl.rs`) and
-+//! `verify_and_store_contract` (`contract_ops.rs`) share the same
-+//! `PendingNewContractRollback`, `cleanup_partial_state_on_store_err`, and
-+//! `rollback_pending_new_contract` helpers. The bridged tests below use
-+//! `Executor<MockWasmRuntime, MockStateStorage>` to inject storage, params, and
-+//! delete failures deterministically, while the `Executor<Runtime>` tests at
-+//! the bottom exercise `verify_and_store_contract` end-to-end with a real
-+//! `ContractStore`, real `StateStore`, real `OpManager`, and compiled WASM
-+//! test-contract fixture.
- 
- use either::Either;
- use freenet_stdlib::prelude::*;
-@@ -449,3 +449,1218 @@ fn dedup_probe_call_sites_use_code_blob_stored() {
-          fetch_contract probe (double-counts shared code across executors, #4218)"
-     );
++    /// The gateway's key and advertised location.
++    pub(crate) fn peer_key_location(&self) -> &PeerKeyLocation {
++        &self.peer_key_location
++    }
  }
+ 
+ async fn report_result(
+@@ -1712,9 +1717,11 @@ where
+             //
+             // Originator loopback: `start_client_put`'s
+             // `send_and_await(target=None)` arrives with
+-            // `source_addr=None`. Map to `upstream_addr=own_addr`
+-            // so the same driver handles both relay hops and
+-            // originator loopback.
++            // `source_addr=None`. Pass `originator_loopback` explicitly
++            // alongside `upstream_addr = source_addr.or_else(|| own_addr)`
++            // so the same driver handles both relay hops and originator
++            // loopback without inferring loopback from `upstream_addr == own_addr`.
++            let originator_loopback = source_addr.is_none();
+             let effective_upstream =
+                 source_addr.or_else(|| op_manager.ring.connection_manager.get_own_addr());
+             if let Some(upstream_addr) = effective_upstream {
+@@ -1738,6 +1745,7 @@ where
+                             *htl,
+                             skip_list.clone(),
+                             upstream_addr,
++                            originator_loopback,
+                         )
+                         .await
+                         {
+@@ -1769,6 +1777,7 @@ where
+                             skip_list.clone(),
+                             *subscribe,
+                             upstream_addr,
++                            originator_loopback,
+                         )
+                         .await
+                         {
+@@ -1795,6 +1804,7 @@ where
+                             *htl,
+                             skip_list.clone(),
+                             upstream_addr,
++                            originator_loopback,
+                         )
+                         .await
+                         {
+@@ -1857,6 +1867,7 @@ where
+                             *htl,
+                             skip_list.clone(),
+                             upstream_addr,
++                            originator_loopback,
+                         )
+                         .await
+                         {
+@@ -1920,9 +1931,9 @@ where
+             }
+ 
+             // Relay GET dispatch. Originator loopback
+-            // (`source_addr=None`) is mapped to
+-            // `upstream_addr=own_addr` so the same `start_relay_get`
+-            // driver handles both relay hops and loopback.
++            // (`source_addr=None`) is passed explicitly rather than
++            // inferred from `upstream_addr == own_addr`.
++            let originator_loopback = source_addr.is_none();
+             let effective_upstream =
+                 source_addr.or_else(|| op_manager.ring.connection_manager.get_own_addr());
+             if let Some(upstream_addr) = effective_upstream {
+@@ -1943,6 +1954,7 @@ where
+                             *instance_id,
+                             *htl,
+                             upstream_addr,
++                            originator_loopback,
+                             visited.clone(),
+                             *fetch_contract,
+                             *subscribe,
+@@ -2580,9 +2592,9 @@ where
+             }
+ 
+             // Relay SUBSCRIBE dispatch. Originator loopback
+-            // (`source_addr=None`) is mapped to
+-            // `upstream_addr=own_addr` so the same
+-            // `start_relay_subscribe` driver handles both.
++            // (`source_addr=None`) is passed explicitly rather than
++            // inferred from `upstream_addr == own_addr`.
++            let originator_loopback = source_addr.is_none();
+             let effective_upstream =
+                 source_addr.or_else(|| op_manager.ring.connection_manager.get_own_addr());
+             if let Some(upstream_addr) = effective_upstream {
+@@ -2618,6 +2630,7 @@ where
+                             visited.clone(),
+                             *is_renewal,
+                             upstream_addr,
++                            originator_loopback,
+                         )
+                         .await
+                         {
+@@ -11614,6 +11627,182 @@ mod tests {
+                  would break the client-driver terminal-reply fast path."
+             );
+         }
 +
-+#[tokio::test(flavor = "current_thread")]
-+async fn v1_put_invalid_state_removes_wasm_blob_reverses_charge_and_clears_init_tracker() {
-+    use super::super::mock_wasm_runtime::ValidateOverride;
-+
-+    let (op_manager, _guards) = build_op_manager("rollback-invalid-put").await;
-+    let contract = test_contract(b"rollback_invalid_put_contract");
-+    let key = contract.key();
-+    let seed_key = test_contract(b"rollback_invalid_seed_key").key();
-+    install_tight_budget(
-+        &op_manager,
-+        seed_key,
-+        1024,
-+        MIN_DEFAULT_HOSTING_BUDGET_BYTES,
-+    );
-+
-+    let wasm_before = op_manager
-+        .ring
-+        .disk_usage_stats_for_test()
-+        .expect("tracker seeded")
-+        .wasm_bytes;
-+
-+    let mut executor =
-+        Executor::new_mock_wasm("t", MockStateStorage::new(), None, Some(op_manager.clone()))
-+            .await
-+            .expect("build mock-wasm executor");
-+    executor
-+        .mock_runtime_mut()
-+        .validate_overrides
-+        .insert(*key.id(), ValidateOverride::Invalid);
-+
-+    let err = executor
-+        .upsert_contract_state(
-+            key,
-+            Either::Left(WrappedState::new(vec![1u8; 32])),
-+            RelatedContracts::default(),
-+            Some(contract.clone()),
++        /// Dispatch-seam regression test: `handle_pure_network_message_v1` must
++        /// derive `originator_loopback` from `source_addr.is_none()`, so remote
++        /// GET/PUT/SUBSCRIBE requests whose `source_addr == Some(own_addr)`
++        /// still hit `relay_driver_admission`, while `source_addr == None`
++        /// bypasses it.
++        #[tokio::test(flavor = "current_thread", start_paused = true)]
++        async fn dispatch_does_not_treat_remote_some_own_addr_as_originator_loopback() {
++         
+```
+
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +2/-1)
+```diff
+@@ -842,6 +842,7 @@ async fn drive_client_connect(
+                     // (e.g. transport prematurely fills the joiner's address).
+                     debug_assert!(
+                         !started_without_address
++                            || applied_observed_address
+                             || op_manager.ring.connection_manager.get_own_addr().is_some(),
+                         "BUG: Connect completed but joiner never received ObservedAddress. \
+                          This indicates the transport layer may have prematurely filled in \
+@@ -1204,7 +1205,7 @@ async fn drive_client_connect(
+                     ObservedAddrOutcome::Ignored => tracing::info!(
+                         tx = %tx,
+                         observed_address = %address,
+-                        "connect driver: ignoring private ObservedAddress, a public own_addr is known"
++                        "connect driver: ignoring ObservedAddress (invalid, private overwrite, or remote peer/gateway address)"
+                     ),
+                 }
+             }
+```
+
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +227/-120)
+```diff
+@@ -3381,6 +3381,7 @@ pub(crate) async fn start_relay_get<CB>(
+     instance_id: ContractInstanceId,
+     htl: usize,
+     upstream_addr: SocketAddr,
++    originator_loopback: bool,
+     visited: VisitedPeers,
+     fetch_contract: bool,
+     subscribe: bool,
+@@ -3416,12 +3417,9 @@ where
+ 
+     // Routing/hosting attribution (Group C): count this as a genuine relayed
+     // GET (past the dedup gate — a deduped duplicate is not a relay). Exclude
+-    // the originator-loopback case: node.rs maps a client-originated GET
+-    // (`source_addr=None`) to `upstream_addr=own_addr` and drives it through
+-    // this same entry, so counting it would inflate `relayed_gets_total` with
+-    // the node's OWN originations rather than genuine downstream forwards.
+-    let originator_loopback =
+-        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
++    // the originator-loopback case (`originator_loopback == true` from
++    // `source_addr.is_none()` in `node.rs`), so counting it would not inflate
++    // `relayed_gets_total` with the node's own originations.
+     if !originator_loopback {
+         crate::node::network_status::record_relayed_get();
+     }
+@@ -3452,6 +3450,7 @@ where
+                     incoming_tx,
+                     instance_id,
+                     upstream_addr,
++                    false,
+                     hop_count,
+                 )
+                 .await;
+@@ -3481,6 +3480,7 @@ where
+         instance_id,
+         htl,
+         upstream_addr,
++        originator_loopback,
+         visited,
+         fetch_contract,
+         subscribe,
+@@ -3518,6 +3518,7 @@ async fn run_relay_get<CB>(
+     instance_id: ContractInstanceId,
+     htl: usize,
+     upstream_addr: SocketAddr,
++    originator_loopback: bool,
+     visited: VisitedPeers,
+     fetch_contract: bool,
+     subscribe: bool,
+@@ -3538,6 +3539,7 @@ async fn run_relay_get<CB>(
+         instance_id,
+         htl,
+         upstream_addr,
++        originator_loopback,
+         visited,
+         fetch_contract,
+         subscribe,
+@@ -3562,15 +3564,15 @@ async fn run_relay_get<CB>(
+     // removes the entry immediately so `test_pending_op_results_bounded`
+     // stays under its leak ceiling.
+     //
+-    // Originator-loopback exception: when this driver runs on the
+-    // originator's own node (`upstream_addr == own_addr`), the
++    // Originator-loopback exception: when this driver runs for a locally
++    // originated request (`originator_loopback == true`), the
+     // `pending_op_results` callback for `incoming_tx` is the
+-    // originator's `send_and_await` waiter — NOT one this driver
++    // originator's `send_and_await` waiter, not one this driver
+     // installed. Releasing it here would emit `TransactionCompleted`
+     // and remove the originator's callback BEFORE the loopback
+     // `GetMsg::Response` arrives at the bypass, racing the
+     // originator's wait. The originator's own driver completion
+-    // path (via `ClientGetCompletionGuard` →
++    // path (via `ClientGetCompletionGuard` ->
+     // `release_pending_op_slot`) cleans up the slot.
+     //
+     // Yield first so any in-flight `send_fire_and_forget` has time to
+@@ -3580,8 +3582,6 @@ async fn run_relay_get<CB>(
+     // the TransactionCompleted arrives before the insert and the
+     // cleanup is a no-op (per the caveat in `OpCtx::send_fire_and_forget`
+     // docs).
+-    let own_addr = op_manager.ring.connection_manager.get_own_addr();
+-    let originator_loopback = Some(upstream_addr) == own_addr;
+     tokio::task::yield_now().await;
+     if !originator_loopback {
+         op_manager.release_pending_op_slot(incoming_tx).await;
+@@ -3603,6 +3603,7 @@ async fn drive_relay_get<CB>(
+     instance_id: ContractInstanceId,
+     htl: usize,
+     upstream_addr: SocketAddr,
++    originator_loopback: bool,
+     visited: VisitedPeers,
+     fetch_contract: bool,
+     subscribe: bool,
+@@ -3617,6 +3618,7 @@ where
+         instance_id,
+         htl,
+         upstream_addr,
++        originator_loopback,
+         visited,
+         fetch_contract,
+         subscribe,
+@@ -3640,6 +3642,7 @@ where
+                 incoming_tx,
+                 instance_id,
+                 upstream_addr,
++                originator_loopback,
+                 hop_count,
+             )
+             .await;
+@@ -4001,6 +4004,7 @@ async fn relay_send_not_found(
+     tx: Transaction,
+     instance_id: ContractInstanceId,
+     upstream_addr: SocketAddr,
++    originator_loopback: bool,
+     hop_count: usize,
+ ) {
+     let msg = NetMessage::from(GetMsg::Response {
+@@ -4010,16 +4014,15 @@ async fn relay_send_not_found(
+         hop_count,
+     });
+     let mut ctx = op_manager.op_ctx(tx);
+-    // Originator-loopback: when this driver runs on the originator's
+-    // own node (`upstream_addr == own_addr`), routing the wire-bound
++    // Originator-loopback: when this driver runs for a locally originated
++    // request (`originator_loopback == true`), routing the wire-bound
+     // `send_
+```
+
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +540/-211)
+```diff
+@@ -2028,6 +2028,7 @@ pub(crate) async fn start_relay_put<CB>(
+     htl: usize,
+     skip_list: HashSet<SocketAddr>,
+     upstream_addr: SocketAddr,
++    originator_loopback: bool,
+ ) -> Result<(), OpError>
+ where
+     CB: NetworkBridge + Clone + Send + 'static,
+@@ -2049,12 +2050,9 @@ where
+ 
+     // Routing/hosting attribution (Group C): count this as a genuine relayed
+     // PUT (past the dedup gate — a deduped duplicate is not a relay). Exclude
+-    // the originator-loopback case: node.rs maps a client-originated PUT
+-    // (`source_addr=None`) to `upstream_addr=own_addr` and drives it here, so
+-    // counting it would inflate `relayed_puts_total` with the node's OWN
+-    // originations rather than genuine downstream forwards.
+-    let originator_loopback =
+-        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
++    // the originator-loopback case (`originator_loopback == true` from
++    // `source_addr.is_none()` in `node.rs`), so counting it would not inflate
++    // `relayed_puts_total` with the node's own originations.
+     if !originator_loopback {
+         crate::node::network_status::record_relayed_put();
+     }
+@@ -2080,6 +2078,7 @@ where
+                     incoming_tx,
+                     crate::operations::relay_admission::PUT_RELAY_OVERLOADED_CAUSE.to_string(),
+                     upstream_addr,
++                    false,
+                 )
+                 .await
+                 {
+@@ -2133,6 +2132,7 @@ where
+         htl,
+         skip_list,
+         upstream_addr,
++        originator_loopback,
+     ));
+     Ok(())
+ }
+@@ -2183,6 +2183,7 @@ async fn run_relay_put<CB>(
+     htl: usize,
+     skip_list: HashSet<SocketAddr>,
+     upstream_addr: SocketAddr,
++    originator_loopback: bool,
+ ) where
+     CB: NetworkBridge + Clone + Send + 'static,
+ {
+@@ -2198,6 +2199,7 @@ async fn run_relay_put<CB>(
+         htl,
+         skip_list,
+         upstream_addr,
++        originator_loopback,
+     )
+     .await;
+ 
+@@ -2230,8 +2232,6 @@ async fn run_relay_put<CB>(
+     // operation reply" for the M1/M2 race rationale (`send_client_result`
+     // + `completed()` is forbidden here; we deliver via send_local_loopback
+     // → bypass instead).
+-    let own_addr = op_manager.ring.connection_manager.get_own_addr();
+-    let originator_loopback = Some(upstream_addr) == own_addr;
+     if originator_loopback {
+         if let Err(err) = drive_result {
+             // Terminal for the node's own client, including a refused store
+@@ -2287,8 +2287,14 @@ async fn run_relay_put<CB>(
+         // invariant for any node along the chain that happens to be
+         // the originator.
+         let cause = relay_put_error_cause(&err);
+-        if let Err(send_err) =
+-            relay_put_send_error(&op_manager, incoming_tx, cause.clone(), upstream_addr).await
++        if let Err(send_err) = relay_put_send_error(
++            &op_manager,
++            incoming_tx,
++            cause.clone(),
++            upstream_addr,
++            false,
 +        )
 +        .await
-+        .expect_err("invalid PUT must fail");
-+    assert!(
-+        err.to_string().to_lowercase().contains("invalid"),
-+        "expected invalid-put error, got: {err}"
-+    );
-+
-+    assert!(
-+        !executor
-+            .mock_runtime_mut()
-+            .contract_store
-+            .code_blob_stored(key.code_hash()),
-+        "invalid PUT must remove newly written wasm blob"
-+    );
-+    assert_eq!(
-+        executor
-+            .mock_runtime_mut()
-+            .contract_store
-+            .code_hash_from_id(key.id()),
-+        None,
-+        "invalid PUT must remove instance index entry"
-+    );
-+    assert!(
-+        executor
-+            .state_store
-+            .get_params(&key)
-+            .await
-+            .expect("get_params")
-+            .is_none(),
-+        "invalid PUT must not leave an orphan params row"
-+    );
-+    let wasm_after = op_manager
-+        .ring
-+        .disk_usage_stats_for_test()
-+        .expect("tracker seeded")
-+        .wasm_bytes;
-+    assert_eq!(
-+        wasm_after, wasm_before,
-+        "invalid PUT must reverse its wasm disk-budget charge"
-+    );
-+    assert!(
-+        !executor.init_tracker.is_initializing(&key),
-+        "invalid PUT must clear init_tracker"
-+    );
-+}
-+
-+#[tokio::test(flavor = "current_thread")]
-+async fn v1_put_oversized_state_clears_init_tracker_and_reverses_wasm_charge() {
-+    use crate::contract::executor::MAX_CONCURRENT_INITIALIZATIONS;
-+    use crate::wasm_runtime::MAX_STATE_SIZE;
-+
-+    let (op_manager, _guards) = build_op_manager("rollback-oversized-put").await;
-+    let seed_key = test_contract(b"rollback_oversized_seed_key").key();
-+    install_tight_budget(
-+        &op_manager,
-+        seed_key,
-+        1024,
-+        MIN_DEFAULT_HOSTING_BUDGET_BYTES,
-+    );
-+
-+    let wasm_before = op_manager
-+        .ring
-+        .disk_usage_stats_for_test()
-+        .expect("tracker seeded")
-+        .wasm_bytes;
-+
-+    let mut executor =
-+        Executor::new_mock_wasm("t", MockStateStorage::ne
+         {
+             tracing::warn!(
+                 tx = %incoming_tx,
+@@ -2306,16 +2312,15 @@ async fn run_relay_put<CB>(
+     // sender in the slot that only the 60s sweep would reclaim without
+     // this explicit release.
+     //
+-    // Originator-loopback exception: when this driver runs on the
+-    // originator's own node
+-    // (`upstream_addr == own_addr`), the `pending_op_results` callback
+-    // for `incoming_tx` is the *originator's* `send_and_await` waiter,
+-    // NOT one this driver installed. Releasing it here would emit
+-    // `TransactionCompleted` and remove the originator's callback
+-    // BEFORE the loopback `PutMsg::Response` arrives at the bypass —
+-    // racing the originator's wait. The originator's own driver
+-    // completion path (via `send_client_result` →
+-    // `release_pending_op_slot`) cleans up the slot.
++    // Originator-loopback exception: when this driver runs for a locally
++    // originated request (`originator_loopback == true`), the
++    // `pending_op_results` callback for `incoming_tx` is the *originator's*
++    // `send_and_await` waiter, NOT one this driver installed. Releasing it
++    // here would emit `TransactionCompleted` and remove the originator's
++    // callback BEFORE the loopback `PutMsg::Response` arrives at the bypass,
++    // racing the originator's wait. The originator's own driver completion
++    // path (via `send_client_result` -> `release_pending_op_slot`) cleans up
++    // the slot.
+     tokio::task::yield_now().await;
+     if !originator_loopback {
+         op_manager.release_pending_op_slot(incoming_tx).await;
+@@ -2603,6 +2608,7 @@ async fn drive_relay_put<CB>(
+     htl: usize,
+     skip_list: HashSet<SocketAddr>,
+     upstream_addr: SocketAddr,
++    originator_loopback: bool,
+ ) -> Result<(), OpError>
+ where
+     CB: NetworkBridge + Clone + Send + 'static,
+@@ -2628,13 +2634,10 @@ where
+     // legitimate hosting (a routed PUT is demand), evictabl
 ```
 
-**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +31/-10)
+**File**: `crates/core/src/operations/subscribe.rs` (modified, +5/-6)
 ```diff
-@@ -1741,10 +1741,12 @@ mod remove_contract_tests {
-     /// `fetch_related_for_validation` (and therefore before any WASM call), so the
-     /// forged container is rejected without the module ever being compiled. The
-     /// control below relies on the same ordering from the other side: an HONEST
--    /// second instance gets past the identity check and is indexed, then fails
--    /// later in WASM validation because `vec![3u8; 64]` is not a real module. That
--    /// asymmetry — indexed-and-failed-late versus refused-and-not-indexed — is
--    /// what makes this discriminating rather than a blanket "PUT fails" assertion.
-+    /// second instance gets past the identity check and reaches WASM compilation,
-+    /// where `vec![3u8; 64]` fails to parse as a WebAssembly module (and rollback
-+    /// then removes the failed second instance's index row while preserving the
-+    /// sibling's index and shared blob). That asymmetry (reached WASM compilation
-+    /// versus refused at the identity check before WASM compilation) is what
-+    /// makes this discriminating rather than a blanket "PUT fails" assertion.
-     #[tokio::test]
-     async fn already_stored_branch_refuses_an_underived_instance() {
-         use crate::contract::executor::ContractExecutor;
-@@ -1770,31 +1772,50 @@ mod remove_contract_tests {
-         );
+@@ -916,6 +916,7 @@ pub(crate) async fn register_downstream_subscriber(
+ ///
+ /// The `requester_addr` / `source_addr` / `tx` / `warn_suffix` params are
+ /// forwarded verbatim to [`register_downstream_subscriber`].
++#[allow(clippy::too_many_arguments)]
+ pub(super) async fn finalize_host_subscribe(
+     op_manager: &OpManager,
+     key: ContractKey,
+@@ -929,6 +930,7 @@ pub(super) async fn finalize_host_subscribe(
+     // `Subscribed` upstream — a chain hole that drops updates). `None` = ordinary
+     // greedy fetch (used by the local-hit path, where state is already present).
+     directed_holder: Option<PeerKeyLocation>,
++    originator_loopback: bool,
+     tx: &Transaction,
+     warn_suffix: &str,
+ ) {
+@@ -944,8 +946,6 @@ pub(super) async fn finalize_host_subscribe(
  
-         // CONTROL first: an honest second instance of the same code. Its identity
--        // is derived, so the branch indexes it; it then dies in WASM validation.
-+        // is derived, so the branch indexes it, proceeds to WASM compilation
-+        // (failing on the non-WASM payload rather than the identity check), and
-+        // rolls back the failed second instance's index row while keeping the
-+        // first instance and shared blob intact.
-         let (honest_b, honest_b_key) = make_contract(3, 9);
-         assert_eq!(
-             honest_b_key.code_hash(),
-             honest_key.code_hash(),
-             "fixture must share the code blob"
-         );
-         assert_ne!(honest_b_key.id(), honest_key.id(), "must be a NEW instance");
--        let control = executor
-+        let control_err = executor
-             .upsert_contract_state(
-                 honest_b_key,
-                 Either::Left(WrappedState::new(vec![7u8; 8])),
-                 RelatedContracts::default(),
-                 Some(honest_b),
-             )
--            .await;
-+            .await
-+            .expect_err("non-WASM control payload must fail in WASM compilation");
-+        let control_msg = format!("{control_err:?}");
-         assert!(
--            !format!("{control:?}").contains("identity does not match its code"),
-+            !control_msg.contains("identity does not match its code"),
-             "an honestly-derived instance must pass the identity check (it may fail \
--             later in WASM validation): {control:?}"
-+             later in WASM validation): {control_msg}"
-+        );
-+        assert!(
-+            control_msg.contains("magic") || control_msg.contains("WebAssembly"),
-+            "honest control must reach WASM compilation after passing store_contract, \
-+             got: {control_msg}"
-         );
-         assert_eq!(
-             executor.runtime.code_hash_from_id(honest_b_key.id()),
-+            None,
-+            "rollback must clean up the failed second instance's index row"
-+        );
-+        assert_eq!(
-+            executor.runtime.code_hash_from_id(honest_key.id()),
-             Some(*honest_key.code_hash()),
--            "the honest new instance must have been indexed by the guarded ingress"
-+            "rollback of the second instance must preserve the existing sibling's index"
-+        );
-+        assert!(
-+            wasm_path(&contracts_dir, &honest_key).exists(),
-+            "rollback of the second instance must preserve the shared code blob"
-         );
+     // Fetch BEFORE register (D-ORDER). `directed_holder` routes the fetch through
+     // the responding peer when known, else greedy toward the key.
+-    let originator_loopback =
+-        Some(requester_addr) == op_manager.ring.connection_manager.get_own_addr();
+     let have_body = match fetch_contract_if_missing(
+         op_manager,
+         *key.id(),
+@@ -1079,10 +1079,9 @@ pub(crate) async fn handle_unsubscribe_inbound(
+         "received unsubscribe notification"
+     );
  
-         // Now the forgery: same code, so the blob is present and the branch is
+-    let originator_loopback =
+-        source_addr.is_none() || source_addr == op_manager.ring.connection_manager.get_own_addr();
++    let originator_loopback = source_addr.is_none();
+     let _driver_permit = match source_addr {
+-        Some(addr) if !originator_loopback => {
++        Some(addr) => {
+             match op_manager
+                 .relay_driver_admission
+                 .try_admit_logged(addr, "unsubscribe")
+@@ -1091,7 +1090,7 @@ pub(crate) async fn handle_unsubscribe_inbound(
+                 Err(_refusal) => return,
+             }
+         }
+-        Some(_) | None => None,
++        None => None,
+     };
+ 
+     let sender_peer = source_addr.and_then(|addr| {
 ```
 
-**File**: `crates/core/src/contract/executor/runtime/contract_ops.rs` (modified, +110/-92)
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +275/-41)
 ```diff
-@@ -424,7 +424,7 @@ impl Executor<Runtime> {
-     /// 1. Store the contract code in the runtime store
-     /// 2. Validate state (fetching related contracts if requested, one round only)
-     /// 3. If valid, persist to state_store
--    async fn verify_and_store_contract(
-+    pub(in crate::contract::executor) async fn verify_and_store_contract(
-         &mut self,
-         state: WrappedState,
-         contract: ContractContainer,
-@@ -442,6 +442,23 @@ impl Executor<Runtime> {
-             "starting contract verification and storage"
-         );
+@@ -1584,6 +1584,7 @@ pub static RELAY_SUBSCRIBE_DRIVER_CALL_COUNT: std::sync::atomic::AtomicUsize =
+ /// - Cross-peer retries are NOT attempted at the relay — the relay
+ ///   breadth/retry loop was the memory-explosion amplifier (see
+ ///   `project_1454_phase5_memory.md`). Originator owns retry.
++#[allow(clippy::too_many_arguments)]
+ pub(crate) async fn start_relay_subscribe(
+     op_manager: Arc<OpManager>,
+     incoming_tx: Transaction,
+@@ -1592,6 +1593,7 @@ pub(crate) async fn start_relay_subscribe(
+     visited: VisitedPeers,
+     is_renewal: bool,
+     upstream_addr: std::net::SocketAddr,
++    originator_loopback: bool,
+ ) -> Result<(), OpError> {
+     #[cfg(any(test, feature = "testing"))]
+     RELAY_SUBSCRIBE_DRIVER_CALL_COUNT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+@@ -1641,9 +1643,6 @@ pub(crate) async fn start_relay_subscribe(
  
-+        // Classify new vs already-hosted contract BEFORE mutating `contract_store`
-+        // or disk accounting, so failure on an already-hosted contract (for
-+        // example a re-store via `get_updated_state` or a transient storage
-+        // error) never deletes a live contract's index or `.wasm` blob.
-+        let is_new_contract = match self.state_store.get(&key).await {
-+            Ok(_) => false,
-+            Err(StateStoreError::MissingContract(_)) => true,
-+            Err(err @ (StateStoreError::Any(_) | StateStoreError::StateTooLarge { .. })) => {
-+                return Err(ExecutorError::other(err));
-+            }
-+        };
-+        let instance_already_indexed = self
-+            .runtime
-+            .contract_store
-+            .code_hash_from_id(key.id())
-+            .is_some();
-+
-         // Disk-budget admission gate for the code blob (#4683, PR 3): charge the
-         // blob only if it is not already on disk (dedup — a re-PUT of existing
-         // code adds nothing). Reject before storing; nothing has landed.
-@@ -494,8 +511,9 @@ impl Executor<Runtime> {
-         // Charge the newly-written blob to the disk tracker NOW (#4683), before
-         // the state gate below, so the state gate sees the wasm just stored (no
-         // per-PUT double-count overshoot) and a burst of distinct-code PUTs stays
--        // bounded within a du-walk window. Reversed at each removal site below if
--        // the PUT fails. Only when the code was newly stored (deduped away above).
-+        // bounded within a du-walk window. Rolled back by the single error
-+        // handler below if a new-contract PUT fails. Only when the code was
-+        // newly stored (deduped away above).
-         let charged_wasm: Option<usize> = if !code_already_stored {
-             if let Some(op_manager) = &self.op_manager {
-                 op_manager.ring.record_wasm_write(blob_len);
-@@ -506,103 +524,103 @@ impl Executor<Runtime> {
-         } else {
-             None
-         };
-+        let mut pending = super::executor_impl::PendingNewContractRollback {
-+            remove_contract: is_new_contract && (!code_already_stored || !instance_already_indexed),
-+            charged_wasm,
-+            init_started: false,
-+        };
+     let dedup_guard = RelaySubscribeDedupGuard::new(&op_manager, incoming_tx);
  
--        // Validate with depth=1 related contract resolution.
--        //
--        // DEPTH PROTECTION: fetch_related_for_validation enforces depth=1 —
--        // if validate_state returns RequestRelated(ids), we fetch those contracts
--        // and retry exactly once. A second RequestRelated is rejected as an error.
--        // This prevents:
--        //   - Recursive depth (related contracts requesting their own related contracts)
--        //   - Amplification attacks (contract requesting new contracts on every retry)
--        //   - Self-reference (contract requesting its own state)
--        //   - Excessive fan-out (max 10 related contracts per request)
--        // See MAX_RELATED_CONTRACTS_PER_REQUEST and RELATED_FETCH_TIMEOUT constants.
--        let result = self
--            .fetch_related_for_validation_network(
--                &key,
--                &params,
--                &state,
--                &related_contracts,
--                Some(&contract_for_validation),
--                // Fresh PUT (verify_and_store_contract) returns a PutResponse, so a
--                // validation failure must surface as a Put variant, not Update
--                // (#4864 round-9 item 4).
--                ValidationOpKind::Put,
--            )
--            .await
--            .inspect_err(|_| {
--                if let Err(e) = self.runtime.contract_store.remove_contract(&key) {
--                    tracing::warn!(contract = %key, error = %e, "failed to remove contract after validation failure");
--                }
--                // Reverse the wasm charge (#4683): the blob is removed.
--                if let (Some(len), Some(op_manager)) = (charged_wasm, &self.op_manager) {
--                    op_manager.ring.record_wasm_removed(len);
--                }
--            })?;
-+        let written_bytes = state.as_ref().len();
-+        let store_result: Result<(), ExecutorError> = async {
-+            // Validate with depth=1 related contract resolution.
-+            //
-+            // DEPTH PROTECTION: fetch_related_for_validation enforces depth=1 —
-+            // if validate_state returns RequestRelated(ids), we fetch those contracts
-+          
-```
-
-**File**: `crates/core/src/wasm_runtime/mock_state_storage.rs` (modified, +20/-0)
-```diff
-@@ -35,6 +35,8 @@ pub struct FailureConfig {
-     pub fail_next_gets: usize,
-     /// Fail the next N get_params operations
-     pub fail_next_get_params: usize,
-+    /// Fail the next N remove operations
-+    pub fail_next_removes: usize,
-     /// Fail only for specific keys
-     pub fail_for_keys: Vec<ContractKey>,
+-    let originator_loopback =
+-        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
+-
+     // Bound the relay drivers one source may have in flight, and the node's
+     // total. Held for the driver's lifetime via `RelaySubscribeInflightGuard`.
+     // Originator loopback is exempt. Taken after the dedup gate so a duplicate
+@@ -1700,9 +1699,9 @@ pub(crate) async fn start_relay_subscribe(
+     // Routing/hosting attribution (Group C): count this as a genuine relayed
+     // SUBSCRIBE (past the dedup and admission gates). Recorded AFTER the
+     // inflight guard so the guard sits immediately before attribution (the
+-    // #3932 leak-safety invariant). Exclude the originator-loopback case:
+-    // node.rs maps a client-originated SUBSCRIBE (`source_addr=None`) to
+-    // `upstream_addr=own_addr` and drives it here, so counting it would inflate
++    // #3932 leak-safety invariant). Exclude the originator-loopback case
++    // (`originator_loopback == true`, passed explicitly from
++    // `source_addr.is_none()` in `node.rs`), so counting it would not inflate
+     // `relayed_subscribes_total` with own subscribes.
+     if !originator_loopback {
+         crate::node::network_status::record_relayed_subscribe();
+@@ -1727,6 +1726,7 @@ pub(crate) async fn start_relay_subscribe(
+         visited,
+         is_renewal,
+         upstream_addr,
++        originator_loopback,
+     ));
+     Ok(())
  }
-@@ -106,6 +108,12 @@ impl MockStateStorage {
-         inner.failure_config.fail_next_get_params = count;
-     }
+@@ -1797,10 +1797,9 @@ async fn run_relay_subscribe(
+     visited: VisitedPeers,
+     is_renewal: bool,
+     upstream_addr: std::net::SocketAddr,
++    originator_loopback: bool,
+ ) {
+     let _guard = guard;
+-    let originator_loopback =
+-        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
  
-+    /// Set to fail the next N remove operations.
-+    pub fn fail_next_removes(&self, count: usize) {
-+        let mut inner = self.inner.lock().unwrap();
-+        inner.failure_config.fail_next_removes = count;
-+    }
-+
-     /// Add a key that should always fail.
-     pub fn fail_for_key(&self, key: ContractKey) {
-         let mut inner = self.inner.lock().unwrap();
-@@ -300,6 +308,18 @@ impl StateStorage for MockStateStorage {
- 
-     async fn remove(&self, key: &ContractKey) -> Result<(), Self::Error> {
-         let mut inner = self.inner.lock().unwrap();
-+        if Self::should_fail_for_key(&inner, key) {
-+            return Err(MockStorageError::InjectedFailure(format!(
-+                "remove failed for key {}",
-+                key
-+            )));
-+        }
-+        if inner.failure_config.fail_next_removes > 0 {
-+            inner.failure_config.fail_next_removes -= 1;
-+            return Err(MockStorageError::InjectedFailure(
-+                "remove operation failed (injected)".to_string(),
-+            ));
-+        }
-         // HashMap::remove on an absent key is fine, so this is idempotent.
-         inner.states.remove(key);
-         inner.params.remove(key);
-```
-
----
-
-### Incident Patch 3: `81e49c02` (2026-11-29)
-**Commit Message**: fix(put): a relay that stored the contract reports success when its forward is lost (#6439)
-
-**File**: `crates/core/src/operations.rs` (modified, +9/-6)
-```diff
-@@ -2491,16 +2491,19 @@ mod routing_dataset_call_site_pins {
-         let relay = fn_body(&production, "drive_relay_put");
-         assert!(relay.contains("letpeer=hop.peer;"));
-         assert!(relay.contains("letreplicate_to=peer.socket_addr();"));
--        // Every failure of a forward to an overridden hop finalizes locally:
--        // waiter registration, stream send, send/recv error, timeout.
-+        // Every failure of a forward by a relay that stored the contract goes
-+        // through the decision function with the stored-here and override
-+        // inputs: four lost-forward sites (waiter registration, stream send,
-+        // send/recv error, timeout), the overload arm and the other-error arm.
-         assert_eq!(
-             relay
--                .matches("put_forward_failure_finalizes_locally(hop_overridden)")
-+                .matches("put_forward_failure_finalizes_locally(stored_here,hop_overridden,")
-                 .count(),
--            5,
--            "each forward-failure arm and the downstream-error arm of drive_relay_put \
--             must consult the override flag"
-+            6,
-+            "each forward-failure arm and both downstream-error arms of drive_relay_put \
-+             must consult the stored-here and override inputs"
-         );
-+        assert_eq!(relay.matches("PutForwardFailure::Lost").count(), 4);
-     }
- 
-     fn production_ring() -> String {
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +402/-36)
-```diff
-@@ -1126,7 +1126,7 @@ async fn try_summary_first_put(
+     if let Err(err) = drive_relay_subscribe(
+         &op_manager,
+@@ -1810,6 +1809,7 @@ async fn run_relay_subscribe(
+         visited,
+         is_renewal,
+         upstream_addr,
++        originator_loopback,
      )
      .await
      {
--        Ok(v) => v,
-+        Ok((v, _stored)) => v,
-         Err(err) => {
-             tracing::debug!(
-                 tx = %client_tx,
-@@ -2547,15 +2547,42 @@ struct PutNextHop {
-     next_hop_loc: Option<Location>,
- }
+@@ -1889,6 +1889,7 @@ async fn run_relay_subscribe(
+ // those peers HOST rather than relay). Slated for removal/rename by piece D (chain
+ // peers become real hosts). Do not name new code "relay".
+ // See .claude/rules/hosting-invariants.md terminology + epic #4642.
++#[allow(clippy::too_many_arguments)]
+ async fn drive_relay_subscribe(
+     op_manager: &Arc<OpManager>,
+     incoming_tx: Transaction,
+@@ -1897,6 +1898,7 @@ async fn drive_relay_subscribe(
+     visited: VisitedPeers,
+     is_renewal: bool,
+     upstream_addr: std::net::SocketAddr,
++    originator_loopback: bool,
+ ) -> Result<(), OpError> {
+     // The sender writes `htl`, so bound it by this node's own limit before
+     // anything reads it, as the GET relay does (ANT-2026-QLQ8OSNJ). The visited
+@@ -1913,9 +1915,6 @@ async fn drive_relay_subscribe(
+         "SUBSCRIBE relay: processing Request"
+     );
  
--/// What a relay that already stored the contract does when its forward fails
--/// (send error or downstream timeout). A forward to the router's own pick keeps
--/// returning the error to the caller. A forward to a peer the router ranked
--/// worse, chosen by the stop rule, finalizes locally instead: the copy is
--/// already stored here, and failing the PUT after `OPERATION_TTL` where the old
--/// rule stopped with success would turn a placement improvement into a
--/// regression.
--fn put_forward_failure_finalizes_locally(overridden: bool) -> bool {
--    overridden
-+/// How a relay's forward to its next hop failed.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+enum PutForwardFailure {
-+    /// The forward never produced a reply: the send failed, the next hop
-+    /// disconnected, or `OPERATION_TTL` elapsed. Nothing says the contract was
-+    /// rejected, only that this node cannot learn what happened downstream.
-+    Lost,
-+    /// The next hop answered `PUT_RELAY_OVERLOADED_CAUSE`.
-+    Overloaded,
-+    /// The next hop answered a `PutMsg::Error` with any other cause (for
-+    /// example a contract-side rejection such as an invalid state).
-+    OtherError,
-+}
-+
-+/// What a relay does when its forward fails: finalize locally (answer upstream
-+/// with success, this node being the storer) or return the failure.
-+///
-+/// Only a relay that stored the contract in this op (`stored_here`, step 1)
-+/// may report success; without a copy here the error stays. Given a copy:
-+/// a lost forward or an overloaded next hop finalizes locally on any hop,
-+/// since the PUT already has a hosted copy here and failing it would cost the
-+/// client a retry for no gain. A `PutMsg::Error` with another cause is a
-+/// verdict from downstream, so it keeps bubbling to the caller, except from a
-+/// peer the router ranked worse (`hop_overridden`, chosen by the stop rule):
-+/// failing the PUT where the old rule stopped with success would turn a
-+/// placement improvement into a regression.
-+fn put_forward_failure_finalizes_locally(
-+    stored_here: bool,
-+    hop_overridden: bool,
-+    failure: PutForwardFailure,
-+) -> bool {
-+    stored_here
-+        && match failure {
-+            PutForwardFailure::Lost | PutForwardFailure::Overloaded => true,
-+            PutForwardFailure::OtherError => hop_overridden,
-+        }
- }
- 
- // NAMING LANDMINE: "relay" is a fossil of the hollow-relay firefight (#3763).
-@@ -2613,7 +2640,7 @@ where
-     // with the queue-full error, which `run_relay_put` answers upstream with
-     // `PUT_RELAY_OVERLOADED_CAUSE`, so the originator tries its next peer
-     // (ANT-2026-K0YQ8CG4). Nothing below runs without a stored copy.
--    let merged_value = relay_put_store_locally(
-+    let (merged_value, stored_here) = relay_put_store_locally(
+-    let originator_loopback =
+-        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
+-
+     // ── Step 1: Local-hit fast path (with brief wait-for-in-flight-PUT) ──
+     match super::wait_for_contract_with_timeout_for_relay(
          op_manager,
-         incoming_tx,
-         key,
-@@ -2625,6 +2652,8 @@ where
-         put_store_cause(originator_loopback),
-     )
-     .await?;
-+    // `stored_here` is the store's own outcome: false when the experiment-only
-+    // scatter-disabled path returned Ok without storing a copy.
- 
-     // #5458: the contract is now durably stored on this node, independent of
-     // whatever happens to the downstream forward below. On the
-@@ -2938,9 +2967,8 @@ where
-     // ── Step 3: Forward downstream, await Response, bubble up ──────────────
- 
-     let new_htl = htl.saturating_sub(1);
--    // Depth reported when a forward to an overridden next hop fails and this
--    // node finalizes as the storer instead (see
--    // `put_forward_failure_finalizes_locally`).
-+    // Depth reported when a forward fails and this node finalizes as the
-+    // storer instead (see `put_forward_failure_finalizes_locally`).
-     let local_finalize_hop_count = op_manager.ring.max_hops_to_live.saturating_sub(htl);
- 
-     if let Some(event) = NetEventLog::put_request(
-@@ -3188,9 +3216,13 @@ where
-                     error = %err,
-                     "PUT relay: streaming-upgrade send_to_and_register_waiter failed"
-                 );
--                if put_forward_failure_finalizes_locally(hop_overridden) {
-+                if put_forward_failure_finalizes_locally(
-+                    stored_here,
-+                    hop_overridden,
-+                    PutForwardFailure::Lost,
-+                ) {
-                     op_manager.release_pending_op_slot(incoming_tx).await;
--                    return relay_put_finalize_local(
-+                    return relay_put_finalize_after_forward_failure(
-                         op_manager,
-                         incoming_tx,
-                         key,
-@@ -3222,9 +3254,13 @@ where
-                 error = %err,
-                 "PUT rel
-```
-
-**File**: `crates/core/src/operations/relay_admission.rs` (modified, +15/-0)
-```diff
-@@ -64,6 +64,21 @@ pub(crate) fn record_overload_not_found() {
-     OVERLOAD_NOT_FOUND_TOTAL.fetch_add(1, Ordering::Relaxed);
- }
- 
-+/// PUT relays that had stored the contract, then lost their forward to the
-+/// next hop (send failure, disconnect or timeout), and answered upstream as
-+/// the storer (`finalized_local_after_forward_failure`). Distinct from an
-+/// overload reply and from an overridden hop's error reply. For telemetry.
-+static PUT_FINALIZED_LOCAL_AFTER_FORWARD_FAILURE_TOTAL: AtomicU64 = AtomicU64::new(0);
-+
-+pub(crate) fn record_put_finalized_local_after_forward_failure() {
-+    PUT_FINALIZED_LOCAL_AFTER_FORWARD_FAILURE_TOTAL.fetch_add(1, Ordering::Relaxed);
-+}
-+
-+/// Total of [`record_put_finalized_local_after_forward_failure`] so far.
-+pub(crate) fn put_finalized_local_after_forward_failure_total() -> u64 {
-+    PUT_FINALIZED_LOCAL_AFTER_FORWARD_FAILURE_TOTAL.load(Ordering::Relaxed)
-+}
-+
- /// `(relay admission refusals, overload NotFounds)` so far, for the telemetry
- /// snapshot.
- pub(crate) fn telemetry_counts() -> (u64, u64) {
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +3/-0)
-```diff
-@@ -2453,6 +2453,9 @@ impl Ring {
-                     crate::operations::relay_admission::telemetry_counts();
-                 snapshot.relay_admission_refused_total = Some(refused);
-                 snapshot.relay_get_overload_not_found_total = Some(overload_not_found);
-+                snapshot.put_finalized_local_after_forward_failure_total = Some(
-+                    crate::operations::relay_admission::put_finalized_local_after_forward_failure_total(),
-+                );
-             }
- 
-             // Connect-event emission counters (firehose-retirement precursor).
-```
-
-**File**: `crates/core/src/router.rs` (modified, +3/-0)
-```diff
-@@ -1401,6 +1401,8 @@ pub(crate) struct RouterSnapshotInfo {
-     pub relay_admission_refused_total: Option<u64>,
-     #[serde(default)]
-     pub relay_get_overload_not_found_total: Option<u64>,
-+    #[serde(default)]
-+    pub put_finalized_local_after_forward_failure_total: Option<u64>,
- }
- 
- /// Plain-data lognormality check for one hierarchical log stage (#4485).
-@@ -3881,6 +3883,7 @@ impl Router {
-             contract_lane_refused_background_total: None,
-             relay_admission_refused_total: None,
-             relay_get_overload_not_found_total: None,
-+            put_finalized_local_after_forward_failure_total: None,
-         }
-     }
- 
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +6/-0)
-```diff
-@@ -4518,6 +4518,10 @@ fn event_kind_to_json(kind: &EventKind) -> serde_json::Value {
-                         "relay_get_overload_not_found_total",
-                         snapshot.relay_get_overload_not_found_total,
-                     ),
-+                    (
-+                        "put_finalized_local_after_forward_failure_total",
-+                        snapshot.put_finalized_local_after_forward_failure_total,
-+                    ),
-                     ("connect_accepts_emitted", snapshot.connect_accepts_emitted),
-                     ("connect_rejects_emitted", snapshot.connect_rejects_emitted),
-                     (
-@@ -5681,6 +5685,7 @@ mod tests {
-         info.contract_lane_refused_background_total = Some(30);
-         info.relay_admission_refused_total = Some(31);
-         info.relay_get_overload_not_found_total = Some(32);
-+        info.put_finalized_local_after_forward_failure_total = Some(33);
-         let json = event_kind_to_json(&EventKind::RouterSnapshot(Box::new(info)));
-         for (key, want) in [
-             ("ring_connections", 21),
-@@ -5696,6 +5701,7 @@ mod tests {
-             ("contract_lane_refused_background_total", 30),
-             ("relay_admission_refused_total", 31),
-             ("relay_get_overload_not_found_total", 32),
-+            ("put_finalized_local_after_forward_failure_total", 33),
-         ] {
-             assert_eq!(json[key], want, "{key} must reach the OTLP body");
-         }
-```
-
-**File**: `crates/core/tests/simulation_integration.rs` (modified, +11/-6)
-```diff
-@@ -26640,12 +26640,17 @@ fn test_put_dead_first_hop_is_retried_to_another_peer_non_streaming() {
-             run.successes,
-             run.failures
+@@ -1964,6 +1963,7 @@ async fn drive_relay_subscribe(
+                 // Local hit: state is already present, so the fetch is a no-op — no
+                 // directed holder needed.
+                 None,
++                originator_loopback,
+                 &incoming_tx,
+                 " (driver relay local hit)",
+             )
+@@ -2055,11 +2055,12 @@ async fn drive_relay_subscribe(
          );
--        // The client outcome is deliberately not asserted. The dead peer is
--        // the first hop because it is closest to the key, so the survivor
--        // (which now holds the contract) forwards onward to that same dead
--        // peer, and its relay reports the lost forward upstream as an error
--        // although it already stored the state. Reporting success there is a
--        // separate relay change.
-+        // The dead peer is the first hop because it is closest to the key, so
-+        // the survivor (which now holds the contract) forwards onward to that
-+        // same dead peer. Its forward times out or fails, and because it
-+        // already stored the contract it must answer as the storer rather than
-+        // bubble the lost forward upstream as an error.
-+        assert_eq!(
-+            (run.successes, run.failures),
-+            (1, 0),
-+            "the survivor stored the contract, so a lost forward to the dead node \
-+             {crashed} must still be reported to the client as success"
-+        );
-     }
+         // No-candidates exhaustion: hop_count = max_htl - htl (this relay's depth).
+         let hop_count = op_manager.ring.max_hops_to_live.saturating_sub(htl);
+-        // Nothing beyond us has it. If the requester holds it, become its host
+-        // instead of answering NotFound (§5d(b), #5846).
+-        if let Some(key) =
+-            recover_from_stranded_requester(op_manager, incoming_tx, instance_id, upstream_addr)
+-                .await
++        // Nothing beyond us has it.
+```
+
+**File**: `crates/core/src/operations/subscribe/tests.rs` (modified, +5/-0)
+```diff
+@@ -670,4 +670,9 @@ fn finalize_host_subscribe_fetches_before_register() {
+         "finalize_host_subscribe must flush deferred broadcasts on a newly-viable upstream \
+          (#4359), mirroring finalize_originator_subscribe (review Fix D)"
+     );
++    assert!(
++        body.contains("originator_loopback: bool") && !body.contains("get_own_addr()"),
++        "finalize_host_subscribe must take explicit originator_loopback rather than \
++         inferring loopback via get_own_addr()"
++    );
  }
+```
+
+---
+
+### Incident Patch 2: `230d1ff1` (2026-11-29)
+**Commit Message**: build: sync main to 0.2.168 after release (#6454)
+
+Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -1899,7 +1899,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fdev"
+-version = "0.3.329"
++version = "0.3.330"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -2078,7 +2078,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.167"
++version = "0.2.168"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
+```
+
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +3/-16)
+```diff
+@@ -1715,7 +1715,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.167"
++version = "0.2.168"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
+@@ -1773,6 +1773,7 @@ dependencies = [
+  "rand 0.10.1",
+  "rand 0.9.3",
+  "rand_core 0.10.1",
++ "rayon",
+  "redb",
+  "reqwest",
+  "ring",
+@@ -1804,7 +1805,7 @@ dependencies = [
+  "tray-icon",
+  "turmoil",
+  "ulid",
+- "wasmparser 0.258.3",
++ "wasmparser 0.254.2",
+  "wasmtime",
+  "winapi",
+  "winreg",
+@@ -6602,19 +6603,6 @@ dependencies = [
+  "serde",
+ ]
+ 
+-[[package]]
+-name = "wasmparser"
+-version = "0.258.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fe9269dd817e0e7021bf534ccd9761bc2d64778b6708e41228b8439d75eaa0b1"
+-dependencies = [
+- "bitflags 2.11.0",
+- "hashbrown 0.17.0",
+- "indexmap 2.14.0",
+- "semver",
+- "serde",
+-]
+-
+ [[package]]
+ name = "wasmparser"
+ version = "0.259.0"
+@@ -6684,7 +6672,6 @@ dependencies = [
+  "wasmtime-internal-jit-icache-coherence",
+  "wasmtime-internal-unwinder",
+  "wasmtime-internal-versioned-export-macros",
+- "wat",
+  "windows-sys 0.61.2",
+ ]
  
 ```
 
-**File**: `docs/design/demand-driven-hosting.md` (modified, +1/-1)
+**File**: `crates/core/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,7 @@ A peer hosts a contract because **real demand routed to it**. "Real demand" is o
+@@ -1,6 +1,6 @@
+ [package]
+ name = "freenet"
+-version = "0.2.167"
++version = "0.2.168"
+ edition = "2024"
+ rust-version = "1.85"
+ publish = true
+```
+
+**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fdev"
+-version = "0.3.329"
++version = "0.3.330"
+ edition = "2024"
+ rust-version = "1.85"
+ publish = true
+@@ -14,12 +14,12 @@ readme = "README.md"
+ # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
+ # would expand to the fdev crate version and 404. release.yml rewrites the
+ # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
+-pkg-url = "{ repo }/releases/download/v0.2.167/fdev-{ target }.tar.gz"
++pkg-url = "{ repo }/releases/download/v0.2.168/fdev-{ target }.tar.gz"
+ pkg-fmt = "tgz"
+ bin-dir = "fdev"
  
- The first two drive the **subscription chain** of sections 3–6; the third places an **every-hop copy** retained under the demand gauge of section 9. What a peer does **not** do is keep a copy **durable regardless of demand**: it does not retain a contract merely because it once forwarded a request, because a neighbor pushed it, or because it relayed traffic for it. The every-hop copy from a routed GET/PUT is held under that gauge (retained by its subscriber count and its GET/PUT recency, and the first thing evicted once it has neither), which is exactly what separates legitimate every-hop hosting from the durable relay-caching anti-pattern (section 9). Replication degree is not a tunable global constant; it emerges from where demand exists and how requests route.
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+-pkg-url = "{ repo }/releases/download/v0.2.167/fdev-{ target }.zip"
++pkg-url = "{ repo }/releases/download/v0.2.168/fdev-{ target }.zip"
+ pkg-fmt = "zip"
+ bin-dir = "fdev.exe"
  
--*PUT stop rule (2026-11-27).* A PUT hop that the chain descended to stops only when no ready, non-transient, non-skipped connected peer is strictly closer to the key than itself (equal distance is not closer). If the router's cost-ranked pick is not closer but another such peer is, the router ranks only the strictly closer peers and the PUT continues to one of them. First-hop selection at the originator is unchanged. See `put_routing_should_terminate` in `crates/core/src/operations/put/op_ctx_task.rs`.
-+*PUT stop rule (2026-11-27).* A PUT hop that the chain descended to stops only when no ready, non-transient, non-skipped connected peer is strictly closer to the key than itself (equal distance is not closer). If the router's cost-ranked pick is not closer but another such peer is, the router ranks only the strictly closer peers and the PUT continues to one of them. First-hop selection at the originator is unchanged. See `put_routing_should_terminate` in `crates/core/src/operations/put/op_ctx_task.rs`. A hop that stored the contract answers success upstream when its forward to the next hop is lost or the next hop is overloaded, whichever peer it went to (`put_forward_failure_finalizes_locally`); a contract-side rejection from the next hop still goes upstream as an error.
+@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
+ hex = { workspace = true }
  
- ### There is no "relay" category
+ # internal
+-freenet = { path = "../core", version = "0.2.167", features = ["testing"] }
++freenet = { path = "../core", version = "0.2.168", features = ["testing"] }
+ freenet-stdlib = { workspace = true }
  
+ [dev-dependencies]
+```
+
+---
+
+### Incident Patch 3: `d5e3d2ef` (2026-11-29)
+**Commit Message**: fix(operations): enforce relay admission on probe and subscribe (#6445)
+
+**File**: `.claude/rules/operations.md` (modified, +31/-22)
+```diff
+@@ -256,28 +256,37 @@ picks the lane: a node-originated burst tagged `NetworkRelay` competes with
+ peers' requests for relay-lane room.
+ 
+ Relay drivers bound the relay lane per peer. `start_relay_get`,
+-`start_relay_put`, `start_relay_put_streaming` and the four relay UPDATE
+-starters take a `relay_admission::RelayDriverPermit` (256 per source, an
+-IPv4 address or IPv6 /64; 4096 per node) after their dedup gate and hold it
+-until the driver exits; the node's own operations (originator loopback) are
+-not counted. A refusal is answered upstream at once: GET `NotFound`, PUT
+-`PutMsg::Error` with `PUT_RELAY_OVERLOADED_CAUSE` (the originator's
+-`classify_reply` treats it as "try the next peer", not terminal), and a
+-refused UPDATE broadcast of a held contract gets the same throttled
+-`ResyncRequest` repair as a rate-limited one. Relay drivers wait for the
+-handler through `OpManager::notify_contract_handler_relay`
+-(`RELAY_HANDLER_TIMEOUT` = `OPERATION_TTL`), not the 300 s default. A relay
+-GET whose local query is refused for overload answers `NotFound` and does
+-NOT forward (`check_local_with_interest_gate` returns `HandlerOverloaded`);
+-the node's own GET queries on the client lane instead. A relay PUT whose
+-permit or local store is refused for overload is NOT forwarded: the relay
+-answers `PUT_RELAY_OVERLOADED_CAUSE`. A first hop's answer reaches the
+-originator's client driver directly (the loopback relay forwards without
+-waiting), which classifies it `Overloaded` and retries; `PutRetryDriver`
+-hands every first hop that answered it, whose connection dropped before a
+-reply, or whose attempt timed out while the router blamed it, to the loopback
+-relay as first-pick exclusions (`first_hop_exclusions`, via
+-`AttemptHopRegistry`, as GET does): local to that one pick, never in the
++`start_relay_put`, `start_relay_put_streaming`, `start_relay_probe`,
++`start_relay_probe_reconcile`, `start_relay_subscribe`,
++`handle_unsubscribe_inbound`, and the four relay UPDATE starters take a
++`relay_admission::RelayDriverPermit` (256 per source, an IPv4 address or IPv6
++/64; 4096 per node) after their dedup gate (where applicable) and hold it until
++the driver exits; the node's own operations (originator loopback) are not
++counted. `start_relay_put_streaming` takes the relay driver permit before the
++unclaimed-stream permit so a driver-capped source cannot evict an honest peer's
++unclaimed stream. A refusal is answered upstream at once: GET and SUBSCRIBE
++`NotFound`, PUT `PutMsg::Error` with `PUT_RELAY_OVERLOADED_CAUSE` (the
++originator's `classify_reply` treats it as "try the next peer", not terminal),
++PUT probe `ProbeResponse { holder_found: false }` (originator falls back to
++full-state PUT), fire-and-forget `ProbeReconcile` and `Unsubscribe` are
++dropped, and a refused UPDATE broadcast of a held contract gets the same
++throttled `ResyncRequest` repair as a rate-limited one. Relay drivers wait for
++the handler through `OpManager::notify_contract_handler_relay`
++(`RELAY_HANDLER_TIMEOUT` = `OPERATION_TTL`), not the 300 s default (including
++`update_contract` when called at `Priority::NetworkRelay`). A relay GET or
++SUBSCRIBE whose local query is refused for overload (or times out on the relay
++lane) answers `NotFound` and does NOT forward
++(`check_local_with_interest_gate` / `wait_for_contract_with_timeout_for_relay`
++returns `HandlerOverloaded`); the node's own GET and SUBSCRIBE query on the
++client lane instead. A relay PUT whose permit or local store is refused for
++overload is NOT forwarded: the relay answers `PUT_RELAY_OVERLOADED_CAUSE`. A
++first hop's answer reaches the originator's client driver directly (the
++loopback relay forwards without waiting), which classifies it `Overloaded` and
++retries; `PutRetryDriver` hands every first hop that answered it, whose
++connection dropped before a reply, or whose attempt timed out while the router
++blamed it, to the loopback relay as first-pick exclusions
++(`first_hop_exclusions`, via `AttemptHopRegistry`, as GET does): local to that
++one pick, never in the
+ forwarded `skip_list`, and ignored when they would exclude every candidate, so
+ the loopback picks a different first hop when one exists and never ends up with
+ an empty pick. A dropped connection counts as an undelivered attempt (the hop
+```
+
+**File**: `crates/core/src/operations/op_ctx.rs` (modified, +78/-5)
+```diff
+@@ -160,10 +160,11 @@ impl OpCtx {
+             "OpCtx::send_fire_and_forget: msg.id must match ctx.tx"
+         );
+ 
+-        let (response_sender, _response_receiver) = mpsc::channel::<WaiterReply>(1);
+-        // _response_receiver is dropped here. The sender stored in
+-        // pending_op_results becomes is_closed() == true, reclaimable by
+-        // the 60s sweep or an explicit release_pending_op_slot call.
++        let (response_sender, response_receiver) = mpsc::channel::<WaiterReply>(1);
++        // Drop the receiver BEFORE enqueuing so `install_pending_op_callback`
++        // always observes `callback.is_closed() == true` and skips inserting a
++        // stale slot into `pending_op_results`.
++        drop(response_receiver);
+ 
+         self.op_execution_sender
+             .send((response_sender, msg, Some(target_addr)))
+@@ -189,7 +190,8 @@ impl OpCtx {
+             "OpCtx::send_local_loopback: msg.id must match ctx.tx"
+         );
+ 
+-        let (response_sender, _response_receiver) = mpsc::channel::<WaiterReply>(1);
++        let (response_sender, response_receiver) = mpsc::channel::<WaiterReply>(1);
++        drop(response_receiver);
+ 
+         self.op_execution_sender
+             .send((response_sender, msg, None))
+@@ -3370,4 +3372,75 @@ mod tests {
+              paths; a wall-clock reading is wrong under VirtualTime"
+         );
+     }
++
++    /// Regression guard: `send_fire_and_forget` and `send_local_loopback` MUST
++    /// drop `response_receiver` BEFORE awaiting `op_execution_sender.send()`,
++    /// so `install_pending_op_callback` always observes `is_closed() == true`
++    /// on arrival and never inserts a stale slot into `pending_op_results`.
++    #[tokio::test]
++    async fn fire_and_forget_drops_receiver_before_send_completes() {
++        use std::net::{IpAddr, Ipv4Addr, SocketAddr};
++
++        // Structural pin: `drop(response_receiver)` must occur BEFORE
++        // `self.op_execution_sender.send(` in both fire-and-forget methods
++        // (reverting the explicit drop fails this guard immediately, whereas
++        // checking only after `.await` completes would pass even with a named
++        // binding dropped at scope exit).
++        let src = include_str!("op_ctx.rs");
++        let cutoff = src.find("\n#[cfg(test)]").expect("test cutoff");
++        let prod = &src[..cutoff];
++        for (sig, next_anchor) in [
++            (
++                "pub async fn send_fire_and_forget(",
++                "\n    /// Fire-and-forget loopback:",
++            ),
++            (
++                "pub async fn send_local_loopback(",
++                "\n    /// Dispatch `msg` to `target_addr` and return the reply receiver",
++            ),
++        ] {
++            let start = prod.find(sig).unwrap_or_else(|| panic!("missing {sig}"));
++            let end = prod[start..]
++                .find(next_anchor)
++                .unwrap_or_else(|| panic!("missing anchor after {sig}"))
++                + start;
++            let body = &prod[start..end];
++            let drop_pos = body
++                .find("drop(response_receiver);")
++                .unwrap_or_else(|| panic!("{sig} must drop(response_receiver) before send"));
++            let send_pos = body
++                .find("self.op_execution_sender")
++                .unwrap_or_else(|| panic!("{sig} missing op_execution_sender send"));
++            assert!(
++                drop_pos < send_pos,
++                "{sig} must drop(response_receiver) strictly before enqueueing on op_execution_sender"
++            );
++        }
++
++        // Behavioral check: both methods deliver a closed callback sender with the expected target.
++        let (op_tx, mut op_rx) = mpsc::channel(2);
++        let tx = Transaction::new::<ConnectMsg>();
++        let target = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(10, 0, 0, 2)), 9001);
++        let mut ctx = OpCtx::new(tx, op_tx);
++
++        ctx.send_fire_and_forget(target, dummy_reply_with_tx(tx))
++            .await
++            .unwrap();
++        let (delivered_sender, _, delivered_target) = op_rx.recv().await.unwrap();
++        assert_eq!(delivered_target, Some(target));
++        assert!(
++            delivered_sender.is_closed(),
++            "send_fire_and_forget must deliver an already-closed callback sender"
++        );
++
++        ctx.send_local_loopback(dummy_reply_with_tx(tx))
++            .await
++            .unwrap();
++        let (loopback_sender, _, loopback_target) = op_rx.recv().await.unwrap();
++        assert_eq!(loopback_target, None);
++        assert!(
++            loopback_sender.is_closed(),
++            "send_local_loopback must deliver an already-closed callback sender"
++        );
++    }
+ }
+```
+
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +768/-63)
+```diff
+@@ -4258,11 +4258,47 @@ where
+         return Ok(());
+     }
+ 
++    let dedup_guard = RelayPutDedupGuard::new(&op_manager, incoming_tx);
++
++    // Take the relay driver permit BEFORE the unclaimed-stream permit so a
++    // source already at its driver cap cannot evict an honest peer's unclaimed
++    // streaming PUT before being refused. Neither permit is held across any
++    // refusal `.await`.
++    let driver_permit = if originator_loopback {
++        None
++    } else {
++        match op_manager
++            .relay_driver_admission
++            .try_admit_logged(upstream_addr, "put_streaming")
++        {
++            Ok(permit) => Some(permit),
++            Err(_refusal) => {
++                if let Err(err) = relay_put_send_error(
++                    &op_manager,
++                    incoming_tx,
++                    crate::operations::relay_admission::PUT_RELAY_OVERLOADED_CAUSE.to_string(),
++                    upstream_addr,
++                )
++                .await
++                {
++                    tracing::debug!(
++                        tx = %incoming_tx,
++                        %upstream_addr,
++                        error = %err,
++                        "PUT streaming relay: could not report the refusal upstream"
++                    );
++                }
++                return Ok(());
++            }
++        }
++    };
++
+     // Bound how many drivers wait for a stream that has not arrived yet, per
+     // source and node-wide (ANT-2026-16KQ0AS7). The permit covers only the
+     // unclaimed phase; the driver releases it when its claim ends. This node's
+-    // own streaming PUT is not counted. Taken after the dedup gate, so a
+-    // duplicate neither takes a slot nor evicts anyone.
++    // own streaming PUT is not counted. Taken after the dedup and driver-cap
++    // gates, so a duplicate or over-cap peer neither takes a slot nor evicts
++    // anyone.
+     let admission_permit = if originator_loopback {
+         None
+     } else {
+@@ -4272,7 +4308,7 @@ where
+         {
+             Ok(permit) => Some(permit),
+             Err(refusal) => {
+-                op_manager.active_relay_put_txs.remove(&incoming_tx);
++                drop(driver_permit);
+                 let refused = op_manager.relay_put_stream_admission.refused_total();
+                 // Release-visible, but logarithmic in the refusal count so a
+                 // sustained flood does not become a log flood.
+@@ -4322,51 +4358,6 @@ where
+         }
+     };
+ 
+-    // Routing/hosting attribution (Group C): count this as a genuine relayed
+-    // PUT, mirroring `start_relay_put`. A direct `PutMsg::RequestStreaming`
+-    // (or a `PutMsg::Request` that upgrades to streaming on forward) dispatches
+-    // here, so without this the largest PUT relays were undercounted. Exclude
+-    // the originator-loopback case (own streaming PUT mapped to
+-    // `upstream_addr=own_addr`), consistent with the non-streaming path.
+-    // The relay driver permit (ANT-2026-K0YQ8CG4): the same per-source and
+-    // node-wide bound the non-streaming relay takes, held until the driver
+-    // exits. A refusal answers `PUT_RELAY_OVERLOADED_CAUSE` at once. The
+-    // reply reaches the originator's client driver directly (its loopback
+-    // relay forwards without waiting), which classifies it `Overloaded` and
+-    // would retry on another first hop; a streaming originator has no further
+-    // attempts (`MAX_PEER_ADVANCEMENTS_STREAMING` = 0), so its PUT ends now,
+-    // as `exhausted_attempt_is_local_success` decides (the #5458 local
+-    // success when its own store committed), rather than after a timeout.
+-    let driver_permit = if originator_loopback {
+-        None
+-    } else {
+-        match op_manager
+-            .relay_driver_admission
+-            .try_admit_logged(upstream_addr, "put_streaming")
+-        {
+-            Ok(permit) => Some(permit),
+-            Err(_refusal) => {
+-                op_manager.active_relay_put_txs.remove(&incoming_tx);
+-                if let Err(err) = relay_put_send_error(
+-                    &op_manager,
+-                    incoming_tx,
+-                    crate::operations::relay_admission::PUT_RELAY_OVERLOADED_CAUSE.to_string(),
+-                    upstream_addr,
+-                )
+-                .await
+-                {
+-                    tracing::debug!(
+-                        tx = %incoming_tx,
+-                        %upstream_addr,
+-                        error = %err,
+-                        "PUT streaming relay: could not report the refusal upstream"
+-                    );
+-                }
+-                return Ok(());
+-            }
+-        }
+-    };
+-
+     if !originator_loopback {
+         crate::node::network_status::record_relayed_put();
+     }
+@@ -4384,6 +4375,7 @@ where
+ 
+     RELAY_PUT_STREAMING_INFLIGHT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+     RELAY_PUT_STREAMING_SPAWNED_TOTAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++    dedup_gu
+```
+
+**File**: `crates/core/src/operations/relay_admission.rs` (modified, +18/-13)
+```diff
+@@ -1,10 +1,11 @@
+ //! Bound on relay drivers in flight, per source and node-wide
+ //! (ANT-2026-K0YQ8CG4).
+ //!
+-//! Each inbound relay GET, PUT (streaming or not) and UPDATE from a peer
+-//! starts a driver task, and each driver sends one event to the contract
++//! Each inbound relay GET, PUT (streaming or not, plus summary-first probe and
++//! probe-reconcile), SUBSCRIBE, UNSUBSCRIBE, and UPDATE from a peer starts a
++//! driver task (or inbound handler), and each can submit work to the contract
+ //! handler's bounded relay lane (`contract::handler::RELAY_CHANNEL_CAPACITY`)
+-//! and waits for the answer. A permit is taken when the driver starts and held
++//! and wait for the answer. A permit is taken when the driver starts and held
+ //! for the driver's lifetime, so the drivers serving one source, and the
+ //! node's total, are bounded.
+ //!
+@@ -16,13 +17,15 @@
+ //! - **Node-wide**, at most [`NODE_WIDE_CAP`].
+ //!
+ //! Over either cap the request is refused and answered upstream at once, one
+-//! reply per request: GET with `NotFound` (the requester moves on to its next
+-//! peer), PUT with `PutMsg::Error` carrying [`PUT_RELAY_OVERLOADED_CAUSE`],
+-//! on which the originator's PUT driver retries on a different first hop. A
+-//! refused UPDATE
+-//! broadcast is repaired the way a rate-limited one is (`node.rs`). The node's
+-//! own client operations, which reach the same drivers by originator
+-//! loopback, are not counted.
++//! reply per request: GET and SUBSCRIBE with `NotFound` (the requester moves on
++//! to its next peer), PUT with `PutMsg::Error` carrying
++//! [`PUT_RELAY_OVERLOADED_CAUSE`] (on which the originator's PUT driver retries
++//! on a different first hop), and PUT probe with `holder_found = false` (so the
++//! originator falls back to a full-state PUT). Fire-and-forget probe-reconcile
++//! and unsubscribe requests are dropped (anti-entropy and lease expiry heal).
++//! A refused UPDATE broadcast is repaired the
++//! way a rate-limited one is (`node.rs`). The node's own client operations,
++//! which reach the same drivers by originator loopback, are not counted.
+ 
+ use std::collections::HashMap;
+ use std::net::SocketAddr;
+@@ -31,15 +34,17 @@ use std::sync::atomic::{AtomicU64, Ordering};
+ 
+ use super::put::stream_admission::Source;
+ 
+-/// Relay GET and PUT drivers one source may have in flight at once.
++/// Relay drivers one source may have in flight at once across GET, PUT
++/// (including streaming, summary-first probe, and probe-reconcile), SUBSCRIBE,
++/// UNSUBSCRIBE, and UPDATE.
+ ///
+ /// A quarter of the relay lane, so at least four sources share it before any
+ /// of them is refused there. An honest gateway relays its joiners' requests
+ /// under its own address, so this is set well above what one peer's own
+ /// traffic needs.
+ pub(crate) const PER_SOURCE_CAP: usize = 256;
+ 
+-/// Relay GET and PUT drivers this node holds across all sources.
++/// Relay drivers this node holds across all sources.
+ pub(crate) const NODE_WIDE_CAP: usize = 4096;
+ 
+ // One source cannot fill the contract handler's relay lane on its own.
+@@ -57,7 +62,7 @@ static REFUSED_TOTAL: AtomicU64 = AtomicU64::new(0);
+ 
+ /// Relay GETs answered `NotFound` because this node could not take them
+ /// (permit refused, or the contract handler refused the local query), as
+-/// opposed to a real miss. For telemetry.
++/// opposed to a real miss. Exported as `relay_get_overload_not_found_total`.
+ static OVERLOAD_NOT_FOUND_TOTAL: AtomicU64 = AtomicU64::new(0);
+ 
+ pub(crate) fn record_overload_not_found() {
+```
+
+**File**: `crates/core/src/operations/subscribe.rs` (modified, +126/-31)
+```diff
+@@ -10,7 +10,7 @@
+ //!
+ //! The wire-format types, the originator-shared helpers
+ //! (`InitialRequest`, `prepare_initial_request`,
+-//! `complete_local_subscription`, `wait_for_contract_with_timeout`),
++//! `complete_local_subscription`, `wait_for_contract_with_timeout_for_relay`),
+ //! the inbound `Unsubscribe` handler, and
+ //! `register_downstream_subscriber` survive here because the
+ //! drivers consume them.
+@@ -63,41 +63,91 @@ pub(super) const RETRY_BASE_DELAY: Duration = Duration::from_millis(50);
+ /// Used when a subscription arrives before the contract has been propagated via PUT.
+ pub(super) const CONTRACT_WAIT_TIMEOUT_MS: u64 = 2_000;
+ 
+-/// Wait for a contract to become available, using channel-based notification.
++/// Outcome of a local contract presence check in relay subscribe paths.
++pub(super) enum LocalContractWait {
++    /// Contract state is stored locally.
++    Found(ContractKey),
++    /// Contract is not present locally.
++    Missing,
++    /// The contract handler refused or timed out on the query (`ContractQueueFull`
++    /// or `NoEvHandlerResponse` on the relay lane).
++    HandlerOverloaded,
++}
++
++pub(super) async fn has_contract_for_relay(
++    op_manager: &OpManager,
++    instance_id: ContractInstanceId,
++    originator_loopback: bool,
++) -> Result<LocalContractWait, OpError> {
++    let query = crate::contract::ContractHandlerEvent::GetQuery {
++        instance_id,
++        return_contract_code: false,
++    };
++    let result = if originator_loopback {
++        op_manager
++            .notify_contract_handler_prioritized(query, crate::contract::Priority::ClientLocal)
++            .await
++    } else {
++        op_manager.notify_contract_handler_relay(query).await
++    };
++    let event = match result {
++        Ok(event) => event,
++        Err(crate::contract::ContractError::NoEvHandlerResponse) if !originator_loopback => {
++            return Ok(LocalContractWait::HandlerOverloaded);
++        }
++        Err(err) => return Err(OpError::from(err)),
++    };
++    if let crate::contract::ContractHandlerEvent::GetResponse { key, response } = event {
++        match response {
++            Ok(crate::contract::StoreResponse { state: Some(_), .. }) => {
++                if let Some(key) = key {
++                    return Ok(LocalContractWait::Found(key));
++                }
++            }
++            Err(ref err) if err.is_contract_queue_full() => {
++                return Ok(LocalContractWait::HandlerOverloaded);
++            }
++            Ok(_) | Err(_) => {}
++        }
++    }
++    Ok(LocalContractWait::Missing)
++}
++
++/// Wait for a contract to become available locally, using relay-aware handler
++/// queries.
+ ///
+-/// This handles the race condition where a subscription arrives before the contract
+-/// has been propagated via PUT. The flow is:
+-/// 1. Fast path: check if contract already exists
+-/// 2. Register notification waiter
+-/// 3. Check again (handles race between step 1 and 2)
+-/// 4. Wait for notification or timeout
+-/// 5. Final verification of actual state
+-pub(super) async fn wait_for_contract_with_timeout(
++/// Queries the contract handler on `Priority::ClientLocal` for originator
++/// loopback and via [`OpManager::notify_contract_handler_relay`] for remote
++/// peers, short-circuiting immediately without sleeping when the relay lane
++/// refuses or times out on the query.
++pub(super) async fn wait_for_contract_with_timeout_for_relay(
+     op_manager: &OpManager,
+     instance_id: ContractInstanceId,
+     timeout_ms: u64,
+-) -> Result<Option<ContractKey>, OpError> {
+-    // Fast path - contract already exists
+-    if let Some(key) = super::has_contract(op_manager, instance_id).await? {
+-        return Ok(Some(key));
++    originator_loopback: bool,
++) -> Result<LocalContractWait, OpError> {
++    match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++        LocalContractWait::Missing => {}
++        other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++            return Ok(other);
++        }
+     }
+ 
+-    // Register waiter BEFORE second check to avoid race condition
+     let notifier = op_manager.wait_for_contract(instance_id);
+ 
+-    // Check again - contract may have arrived between first check and registration
+-    if let Some(key) = super::has_contract(op_manager, instance_id).await? {
+-        return Ok(Some(key));
++    match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++        LocalContractWait::Missing => {}
++        other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++            return Ok(other);
++        }
+     }
+ 
+-    // Wait for notification or timeout (we don't care which triggers first)
+     crate::deterministic_select! {
+         _ = notifier => {},
+         _ = sleep(Duration::from_millis(timeout_ms)) => {},
+     }
+ 
+-    // Always verify actual state - don't trust notification alone
+-    super::has_contract(op_manager, instance_id)
+```
+
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +945/-69)
+```diff
+@@ -1639,27 +1639,71 @@ pub(crate) async fn start_relay_subscribe(
+         return Ok(());
+     }
+ 
+-    // Construct the guard IMMEDIATELY after `insert` so a panic in any
++    let dedup_guard = RelaySubscribeDedupGuard::new(&op_manager, incoming_tx);
++
++    let originator_loopback =
++        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
++
++    // Bound the relay drivers one source may have in flight, and the node's
++    // total. Held for the driver's lifetime via `RelaySubscribeInflightGuard`.
++    // Originator loopback is exempt. Taken after the dedup gate so a duplicate
++    // takes no slot. `dedup_guard` keeps `incoming_tx` in
++    // `active_relay_subscribe_txs` across the refusal send and cleans it up on
++    // return or panic.
++    let driver_permit = if originator_loopback {
++        None
++    } else {
++        match op_manager
++            .relay_driver_admission
++            .try_admit_logged(upstream_addr, "subscribe")
++        {
++            Ok(permit) => Some(permit),
++            Err(_refusal) => {
++                let max_htl = op_manager.ring.max_hops_to_live;
++                let hop_count = max_htl.saturating_sub(htl.min(max_htl));
++                if let Err(err) = relay_subscribe_send_response(
++                    &op_manager,
++                    incoming_tx,
++                    instance_id,
++                    SubscribeMsgResult::NotFound,
++                    upstream_addr,
++                    hop_count,
++                )
++                .await
++                {
++                    tracing::debug!(
++                        tx = %incoming_tx,
++                        %upstream_addr,
++                        error = %err,
++                        "SUBSCRIBE relay: admission-refusal NotFound send failed"
++                    );
++                }
++                return Ok(());
++            }
++        }
++    };
++
++    // Construct the guard IMMEDIATELY after admission so a panic in any
+     // intervening work (fmt-allocating logs, future OOM) cannot leak
+-    // the dedup-set entry. The guard's Drop clears the entry; without
+-    // the guard, there is no TTL and no recovery path. (Review M3,
++    // the dedup-set entry or admission permit. The guard's Drop clears both;
++    // without the guard, there is no TTL and no recovery path. (Review M3,
+     // skeptical #3932.)
+     RELAY_SUBSCRIBE_INFLIGHT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+     RELAY_SUBSCRIBE_SPAWNED_TOTAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++    dedup_guard.disarm();
+     let guard = RelaySubscribeInflightGuard {
+         op_manager: op_manager.clone(),
+         incoming_tx,
++        _driver_permit: driver_permit,
+     };
+ 
+     // Routing/hosting attribution (Group C): count this as a genuine relayed
+-    // SUBSCRIBE (past the dedup gate — a deduped duplicate is not a relay).
+-    // Recorded AFTER the inflight guard so the guard sits immediately after the
+-    // dedup insert (the #3932 leak-safety invariant). Exclude the
+-    // originator-loopback case: node.rs maps a client-originated SUBSCRIBE
+-    // (`source_addr=None`) to `upstream_addr=own_addr` and drives it here, so
+-    // counting it would inflate `relayed_subscribes_total` with own subscribes.
+-    let originator_loopback =
+-        Some(upstream_addr) == op_manager.ring.connection_manager.get_own_addr();
++    // SUBSCRIBE (past the dedup and admission gates). Recorded AFTER the
++    // inflight guard so the guard sits immediately before attribution (the
++    // #3932 leak-safety invariant). Exclude the originator-loopback case:
++    // node.rs maps a client-originated SUBSCRIBE (`source_addr=None`) to
++    // `upstream_addr=own_addr` and drives it here, so counting it would inflate
++    // `relayed_subscribes_total` with own subscribes.
+     if !originator_loopback {
+         crate::node::network_status::record_relayed_subscribe();
+     }
+@@ -1687,12 +1731,50 @@ pub(crate) async fn start_relay_subscribe(
+     Ok(())
+ }
+ 
++/// Pre-spawn RAII guard for `active_relay_subscribe_txs`.
++///
++/// Constructed immediately after `active_relay_subscribe_txs.insert(incoming_tx)`
++/// and disarmed when ownership transfers into `RelaySubscribeInflightGuard`.
++/// Holds the dedup entry across refusal cleanup `.await`s and removes it on
++/// early return, cancellation, or panic.
++struct RelaySubscribeDedupGuard<'a> {
++    op_manager: &'a OpManager,
++    incoming_tx: Transaction,
++    armed: bool,
++}
++
++impl<'a> RelaySubscribeDedupGuard<'a> {
++    fn new(op_manager: &'a OpManager, incoming_tx: Transaction) -> Self {
++        Self {
++            op_manager,
++            incoming_tx,
++            armed: true,
++        }
++    }
++
++    fn disarm(mut self) {
++        self.armed = false;
++    }
++}
++
++impl Drop for RelaySubscribeDedupGuard<'_> {
++    fn drop(&mut self) {
++        if self.armed {
++            self.op_manager
++                .active_relay_subscribe_txs
++                .remove(&self.incoming
+```
+
+**File**: `crates/core/src/operations/update.rs` (modified, +121/-66)
+```diff
+@@ -780,6 +780,24 @@ pub(crate) fn log_broadcast_to_streaming_failure(
+     !err.is_contract_exec_rejection() && !err.is_contract_queue_full()
+ }
+ 
++/// Route `Priority::NetworkRelay` events through `notify_contract_handler_relay`
++/// (`RELAY_HANDLER_TIMEOUT` = `OPERATION_TTL`, with `sim_overload` support) so a
++/// stalled contract handler cannot pin relay driver permits for the 300 s
++/// default timeout; other priorities use `notify_contract_handler_prioritized`.
++async fn notify_contract_handler_for_priority(
++    op_manager: &OpManager,
++    event: ContractHandlerEvent,
++    priority: crate::contract::Priority,
++) -> Result<ContractHandlerEvent, crate::contract::ContractError> {
++    if priority == crate::contract::Priority::NetworkRelay {
++        op_manager.notify_contract_handler_relay(event).await
++    } else {
++        op_manager
++            .notify_contract_handler_prioritized(event, priority)
++            .await
++    }
++}
++
+ /// Fetch the contract's REAL `summarize_state` output for `key`, falling back
+ /// to an EMPTY summary when the summarize is unavailable (missing state,
+ /// saturated executor queue, WASM failure).
+@@ -812,12 +830,12 @@ async fn contract_summary_or_empty(
+     key: ContractKey,
+     priority: crate::contract::Priority,
+ ) -> StateSummary<'static> {
+-    match op_manager
+-        .notify_contract_handler_prioritized(
+-            ContractHandlerEvent::GetSummaryQuery { key },
+-            priority,
+-        )
+-        .await
++    match notify_contract_handler_for_priority(
++        op_manager,
++        ContractHandlerEvent::GetSummaryQuery { key },
++        priority,
++    )
++    .await
+     {
+         Ok(ContractHandlerEvent::GetSummaryResponse {
+             summary: Ok(summary),
+@@ -893,15 +911,15 @@ pub(crate) async fn update_contract(
+         covered,
+     );
+ 
+-    let previous_state = match op_manager
+-        .notify_contract_handler_prioritized(
+-            ContractHandlerEvent::GetQuery {
+-                instance_id: *key.id(),
+-                return_contract_code: false,
+-            },
+-            priority,
+-        )
+-        .await
++    let previous_state = match notify_contract_handler_for_priority(
++        op_manager,
++        ContractHandlerEvent::GetQuery {
++            instance_id: *key.id(),
++            return_contract_code: false,
++        },
++        priority,
++    )
++    .await
+     {
+         Ok(ContractHandlerEvent::GetResponse {
+             response: Ok(StoreResponse { state, .. }),
+@@ -917,16 +935,16 @@ pub(crate) async fn update_contract(
+         }
+     };
+ 
+-    match op_manager
+-        .notify_contract_handler_prioritized(
+-            ContractHandlerEvent::UpdateQuery {
+-                key,
+-                data: update_data.clone(),
+-                related_contracts,
+-            },
+-            priority,
+-        )
+-        .await
++    match notify_contract_handler_for_priority(
++        op_manager,
++        ContractHandlerEvent::UpdateQuery {
++            key,
++            data: update_data.clone(),
++            related_contracts,
++        },
++        priority,
++    )
++    .await
+     {
+         Ok(ContractHandlerEvent::UpdateResponse {
+             new_value: Ok(new_val),
+@@ -1018,47 +1036,47 @@ pub(crate) async fn update_contract(
+                     // Try to fetch current state from store (same priority as
+                     // the rest of this update — keep the ClientLocal lane for a
+                     // client UPDATE that CRDT-merges to no change; #4534).
+-                    let fetched_state = op_manager
+-                        .notify_contract_handler_prioritized(
+-                            ContractHandlerEvent::GetQuery {
+-                                instance_id: *key.id(),
+-                                return_contract_code: false,
+-                            },
+-                            priority,
+-                        )
+-                        .await
+-                        .ok()
+-                        .and_then(|event| match event {
+-                            ContractHandlerEvent::GetResponse {
+-                                response: Ok(StoreResponse { state, .. }),
+-                                ..
+-                            } => state,
+-                            ContractHandlerEvent::DelegateRequest { .. }
+-                            | ContractHandlerEvent::DelegateResponse(_)
+-                            | ContractHandlerEvent::ExportUserSecrets { .. }
+-                            | ContractHandlerEvent::ExportUserSecretsResponse(_)
+-                            | ContractHandlerEvent::ImportSecrets { .. }
+-                            | ContractHandlerEvent::ImportSecretsResponse(_)
+-                            | ContractHandlerEvent::PutQuery { .. }
+-                            | ContractHandlerEvent::PutResponse { .. }
+-                            | ContractHandlerEvent::GetQuery { .. }
+-                            | ContractHandlerEvent::GetResponse { .. }
+-               
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6442** (2026-11-29): fix(server): normalize web archive extraction permissions and harden cache cleanup (@sanity)
-- **PR #6441** (2026-11-29): fix(executor): roll back wasm blobs, disk charges, and init tracker on failed contract puts (@sanity)
-- **PR #6440** (2026-11-29): perf(update): add version-gated hash-before-stream IHAVE for >64 KiB broadcasts (@sanity)
-- **PR #6439** (2026-11-29): fix(put): a relay that stored the contract reports success when its forward is lost (@sanity)
-- **PR #6438** (2026-11-29): fix(wasm): use unaligned write in freenet_time::utc_now and harden guest pointer validation (@sanity)
-- **PR #6437** (2026-11-29): fix(interest): omit shed summarize replies instead of shipping false None (#5212) (@sanity)
+- **PR #6454** (2026-11-29): build: sync main to 0.2.168 after release (@sanity)
+- **PR #6447** (2026-11-29): fix(core): thread explicit originator_loopback provenance and validate ObservedAddress (@sanity)
+- **PR #6446** (2026-11-29): chore(release): ship anti-entropy digest and hash-before-stream in 0.2.168 (@sanity)
+- **PR #6445** (2026-11-29): fix(operations): enforce relay admission on probe and subscribe (@sanity)
+- **PR #6444** (2026-11-29): fix(release): retry GitHub /releases/latest propagation lag in gateway-update and release-agent (@sanity)
+- **PR #6443** (2026-11-29): perf(anti-entropy): activate futile-repair quarantine with backoff (#5153) (@sanity)
 
 ---
 
@@ -2641,69 +3286,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): normalize web archive extraction permissions and harden cache cleanup
+## X. core): thread explicit originator_loopback provenance and validate ObservedAddre
 
 **RULE**:
-When implementing operations in `crates/core/src/server/app_packaging.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac26b5b4`: server): normalize web archive extraction permissions and harden cache cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66b3c004`: core): thread explicit originator_loopback provenance and validate ObservedAddress. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/server/app_packaging.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// trips while extracting a file's data; both are shown
-    /// already present at the destination via a crafted duplicate entry.
-    /// Untrusted archive permission bits are ignored: directories and regular
-    /// files are created with safe default non-executable permissions so an
-    /// archive cannot leave read-only/untraversable directories or executable
-    /// static assets on disk. On any error, everything this call created under
-    /// `dst` is removed again.
-                let removed = match std::fs::symlink_metadata(path) {
-                    Ok(meta) if meta.file_type().is_dir() => remove_dir_all_permissive(path),
-                    Ok(_) => remove_file_permissive(path),
-                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
-                    Err(e) => Err(e),
-        let dst_existed_before = !matches!(
-            std::fs::symlink_metadata(dst),
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound
-        );
-        let mut canon_dst: Option<PathBuf> = None;
-            // Reject absolute/rooted paths and any `..` component before
-            // touching the filesystem (checking `RootDir` as well as
-            // `is
+   Originator-loopback (`originator_loopback = source_addr.is_none()`) is
+   passed explicitly to the GET/PUT/SUBSCRIBE relay drivers alongside
+   `upstream_addr = source_addr.or_else(|| get_own_addr())` so the same
+   driver handles both relay hops and originator loopback without inferring
+   loopback from `upstream_addr == own_addr`. UPDATE has no loopback
+   (fire-and-forget end-to-end).
+                   originator-loopback (explicit `originator_loopback =
+                   source_addr.is_none()` from dispatch); compute it with
+                   `put_store_priority(originator_loopback)`: DO NOT
+                   hardcode NetworkRelay on the relay PUT store path or
+                   infer loopback from `upstream_addr == own_addr`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// trips while `unpack_in` reads a file's data; both are shown
-    /// already present at the destination via a crafted duplicate entry. On any
-    /// error, everything this call created under `dst` is removed again.
-                let removed = if path.is_dir() {
-                    std::fs::remove_dir_all(path)
-                } else {
-                    std::fs::remove_file(path)
-        decoded_web.set_overwrite(false);
-        decoded_web.set_preserve_mtime(false);
-            // Reject absolute paths and any `..` component before touching the
-            // filesystem. `tar`'s own `unpack_in` would merely *skip* such
-            // entries; we want a hard error so a malicious archive is visible
-            // to the operator instead of partially extracting.
-                || path
-                    .components()
-                    .any(|c| matches!(c, Component::ParentDir | Component::Prefix(_)))
-            // Remember the first new top-level path so a failure can remove
-            // what this call created without touching what was already in `dst`.
-            if let Some(first) = path.components().find_map(|c| match c {
-                Component::Normal(n) => 
+   Originator-loopback (`source_addr=None`) is mapped to
+   `upstream_addr=own_addr` for GET/PUT/SUBSCRIBE so the same driver
+   handles both relay hops and originator loopback. UPDATE has no
+   loopback (fire-and-forget end-to-end).
+                   originator-loopback (upstream_addr == own_addr); compute it
+                   with put_store_priority() — DO NOT hardcode NetworkRelay on
+                   the relay PUT store path.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac26b5b4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66b3c004` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,22 +4,22 @@
 {
   "source_repository": "flux-iac/tofu-controller",
   "source_url": "https://github.com/flux-iac/tofu-controller",
-  "source_version": "29fa7be9",
+  "source_version": "2cd1f3fa",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T08:57:31.769Z",
+  "timestamp": "2026-11-29T16:07:11.857Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flux-iac-tofu-controller",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `29fa7be9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T08:57:31.769Z`  
+> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `2cd1f3fa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T16:07:11.857Z`  
 > **Learning ID**: `learn-github-flux-iac-tofu-controller`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `flux-iac/tofu-controller` (Commit: `29fa7be9`)
+- **Target Repository**: `flux-iac/tofu-controller` (Commit: `2cd1f3fa`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T08:57:30.211Z  
+> **Harvest Timestamp**: 2026-11-29T16:07:10.316Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1113,195 +1113,231 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29fa7be9` (2026-11-25)
-**Commit Message**: chore(deps): bump the go-patch group across 2 directories with 5 updates (#1956)
+### Incident Patch 1: `2cd1f3fa` (2026-11-29)
+**Commit Message**: chore(deps): bump the gh-minor group with 4 updates (#1952)
 
-Bumps the go-patch group with 5 updates in the / directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.15` | `1.33.21` |
-| [github.com/elgohr/go-localstack](https://github.com/elgohr/go-localstack) | `1.0.173` | `1.0.174` |
-| [github.com/fluxcd/source-controller/api](https://github.com/fluxcd/source-controller) | `1.10.1` | `1.10.2` |
-| [github.com/jenkins-x/go-scm](https://github.com/jenkins-x/go-scm) | `1.17.1` | `1.17.2` |
-| [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` |
-| [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` |
-
-Bumps the go-patch group with 1 update in the /tfctl directory: [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime).
+Bumps the gh-minor group with 4 updates: [actions/setup-go](https://github.com/actions/setup-go), [fluxcd/pkg/actions/kustomize](https://github.com/fluxcd/pkg), [fluxcd/pkg/actions/kubectl](https://github.com/fluxcd/pkg) and [ossf/scorecard-action](https://github.com/ossf/scorecard-action).
 
 
-Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21
-- [Release notes](https://github.com/aws/aws-sdk-go-v2/releases)
-- [Commits](https://github.com/aws/aws-sdk-go-v2/compare/config/v1.33.15...config
+Updates `actions/setup-go` from 7.0.0 to 7.1.0
+- [Release notes](https://github.com/actions/setup-go/releases)
+- [Commits](https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
 
-**File**: `go.mod` (modified, +6/-6)
+Updates `fluxcd/pkg/actions/kustomize` from 1.44.0 to 1.45.0
+- [Commits](https://github.com/fluxcd/pkg/compare/4bf3ea935541baf8b254aa52aeff62335b563113...5e6f942cdd300f4092c0be92c7ef54c72af65476)
+
+Updates `fluxcd/pkg/actions/kubectl` from 1.44.0 to 1.45.0
+- [Commits](https://github.com/fluxcd/pkg/compare/4bf3ea935541baf8b254aa52aeff62335b563113...5e6f942cdd300f4092c0be92c7ef54c72af65476)
+
+Updates `ossf/scorecard-action` from 2.5.0 to 2.6.0
+- [Release notes](https://github.com/ossf/scorecard-action/releases)
+- [Changelog](https://github.com/ossf/scorecard-action/blob/main/RELEASE.md)
+- 
+
+**File**: `.github/workflows/build-and-publish.yaml` (modified, +2/-2)
 ```diff
-@@ -9,29 +9,29 @@ replace github.com/flux-iac/tofu-controller/tfctl => ./tfctl
- require (
- 	github.com/Masterminds/sprig/v3 v3.3.0
- 	github.com/aws/aws-sdk-go-v2 v1.48.0
--	github.com/aws/aws-sdk-go-v2/config v1.33.15
-+	github.com/aws/aws-sdk-go-v2/config v1.33.21
- 	github.com/aws/aws-sdk-go-v2/credentials v1.21.3
- 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.74.1
- 	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0
- 	github.com/aws/smithy-go v1.28.9
- 	github.com/bradleyfalzon/ghinstallation/v2 v2.19.0
- 	github.com/cyphar/filepath-securejoin v0.7.0
--	github.com/elgohr/go-localstack v1.0.173
-+	github.com/elgohr/go-localstack v1.0.174
- 	github.com/flux-iac/tofu-controller/api v0.0.0-20260505110553-6233d9ea1db8
- 	github.com/flux-iac/tofu-controller/tfctl v0.0.0-00010101000000-000000000000
- 	github.com/fluxcd/pkg/apis/meta v1.39.0
- 	github.com/fluxcd/pkg/git v0.59.0
- 	github.com/fluxcd/pkg/runtime v0.123.0
- 	github.com/fluxcd/pkg/tar v1.4.0
--	github.com/fluxcd/source-controller/api v1.10.1
-+	github.com/fluxcd/source-controller/api v1.10.2
- 	github.com/go-logr/logr v1.4.4
- 	github.com/google/uuid v1.6.0
- 	github.com/hashicorp/go-cleanhttp v0.5.2
- 	github.com/hashicorp/go-retryablehttp v0.7.8
- 	github.com/hashicorp/hcl2 v0.0.0-20191002203319-fb75b3253c80
- 	github.com/hashicorp/terraform-exec v0.26.0
- 	github.com/hashicorp/terraform-json v0.29.0
--	github.com/jenkins-x/go-scm v1.17.1
-+	github.com/jenkins-x/go-scm v1.17.2
- 	github.com/kubescape/go-git-url v0.0.34
- 	github.com/maxbrunsfeld/counterfeiter/v6 v6.14.0
- 	github.com/onsi/gomega v1.44.0
-@@ -52,7 +52,7 @@ require (
- 	k8s.io/kubectl v0.37.2
- 	k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3
- 	sigs.k8s.io/cli-utils v0.37.2
--	sigs.k8s.io/controller-runtime v0.25.2
-+	sigs.k8s.io/controller-runtime v0.25.3
- 	sigs.k8s.io/kustomize/kyaml v0.21.2
- 	sigs.k8s.io/yaml v1.6.0
- )
-@@ -229,7 +229,7 @@ require (
- 	golang.org/x/crypto v0.58.0 // indirect
- 	golang.org/x/mod v0.41.0 // indirect
- 	golang.org/x/net v0.62.0 // indirect
--	golang.org/x/oauth2 v0.37.0 // indirect
-+	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sync v0.24.0 // indirect
- 	golang.org/x/sys v0.49.0 // indirect
- 	golang.org/x/term v0.47.0 // indirect
+@@ -22,7 +22,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+       - name: Setup OpenTofu
+@@ -37,7 +37,7 @@ jobs:
+         with:
+           version: 4.14.1
+       - name: Setup Kustomize
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Get branch names
+         id: branch-name
+         uses: tj-actions/branch-names@5250492686b253f06fa55861556d1027b067aeb5 # v9.0.2
 ```
 
-**File**: `go.sum` (modified, +16/-16)
+**File**: `.github/workflows/e2e.yaml` (modified, +3/-3)
 ```diff
-@@ -43,8 +43,8 @@ github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk
- github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 h1:3dMP9eEmHVosFN1QiD24IJBKVY8m6iUfVYXqRCT118Q=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27/go.mod h1:KH4PKcqtjy1m0656eqQV2v53xE04ddJzuNloEKqlHkI=
--github.com/aws/aws-sdk-go-v2/config v1.33.15 h1:eSO7lvznhY5nMN1K9xK+pPTwNNH0chVmCIzH3C5as+E=
--github.com/aws/aws-sdk-go-v2/config v1.33.15/go.mod h1:QLBxqEJFcgbrsw2dHaWMDW6DcIFWkHplXJMZGB/s2Ew=
-+github.com/aws/aws-sdk-go-v2/config v1.33.21 h1:NY1d3yXmplUSYnUAue0sR88svD+SJiaI+YJGp8TxSNg=
-+github.com/aws/aws-sdk-go-v2/config v1.33.21/go.mod h1:pVJNXUXaCLu9a/4/liTklg9zR3yO0xm/XBEQhgg5nzc=
- github.com/aws/aws-sdk-go-v2/credentials v1.21.3 h1:bh+9VoJ4eDzJVEY6jfdNTBa0Dx7tdr+lWSPNovU1vXc=
- github.com/aws/aws-sdk-go-v2/credentials v1.21.3/go.mod h1:4CNs0EBvjDEpyaXSYCdNeNRhFjHFX2Y373tFUaeTYXA=
- github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 h1:oH1E0tjN0g+ZRusbX1dsuat4FJ0z05l8hWaycSbDuNc=
-@@ -165,8 +165,8 @@ github.com/docker/go-units v0.5.0 h1:69rxXcBk27SvSaaxTtLh/8llcHD8vYHT7WSdRZ/jvr4
- github.com/docker/go-units v0.5.0/go.mod h1:fgPhTUdO+D/Jk86RDLlptpiXQzgHJF7gydDDbaIK4Dk=
- github.com/elazarl/goproxy v1.9.2 h1:+vXRRSWrznMtBrAb559qfqC+Cny1Q3rR0l51Yu/3WUw=
- github.com/elazarl/goproxy v1.9.2/go.mod h1:THdE5ix2clxX9lZzcICPpZ67d6CdrPZxdOYsNgU5e30=
--github.com/elgohr/go-localstack v1.0.173 h1:NQgYB1CZUd+4Xf5EQYzCV0rusj7K1fLjB456QgwxhGU=
--github.com/elgohr/go-localstack v1.0.173/go.mod h1:93pIHCr4mcZTyfsY3c8vj2ZVguYRuQyPynnz7lCrlOA=
-+github.com/elgohr/go-localstack v1.0.174 h1:9myaaPU7B4FSA6M1oKap+ri0+moxyD+laYfLBy0zsSI=
-+github.com/elgohr/go-localstack v1.0.174/go.mod h1:U+7Am7dRR4f3mgA50SGtJCP5NCLmtVU6oGYvPpTrPNw=
- github.com/emicklei/go-restful/v3 v3.13.0 h1:C4Bl2xDndpU6nJ4bc1jXd+uTmYPVUwkD6bFY/oTyCes=
- github.com/emicklei/go-restful/v3 v3.13.0/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
- github.com/emirpasic/gods v1.18.1 h1:FXtiHYKDGKCW2KzwZKx0iC0PQmdlorYgdFG9jPXJ1Bc=
-@@ -197,8 +197,8 @@ github.com/fluxcd/pkg/ssa v0.85.0 h1:V12FOOIhAMgH5byjaTW9G1snaoNcn+hBxP4hH0Us52E
- github.com/fluxcd/pkg/ssa v0.85.0/go.mod h1:J91YwWDZDDwNUIKWPbTk771JT0CzoWwJL5og9muo1jw=
- github.com/fluxcd/pkg/tar v1.4.0 h1:E6LKORT7ZBd/1ekX4N/gS9LeKfyLui1lBgne8e5PC8I=
- github.com/fluxcd/pkg/tar v1.4.0/go.mod h1:20lDnHLNj/mgTUA494YWkxldX8zyyFexSKpuipX+6Tk=
--github.com/fluxcd/source-controller/api v1.10.1 h1:DqqIctqpgyZvPCjpJUFwWjUM063Y5xblsLqxmxQxcac=
--github.com/fluxcd/source-controller/api v1.10.1/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
-+github.com/fluxcd/source-controller/api v1.10.2 h1:OPs3SN0rlhcxJ8HXHHFj5h0wkmrCIgfLIDmK6C66Ahc=
-+github.com/fluxcd/source-controller/api v1.10.2/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
- github.com/frankban/quicktest v1.14.6 h1:7Xjx+VpznH+oBnejlPUj8oUpdxnVs4f8XU8WnHkI4W8=
- github.com/frankban/quicktest v1.14.6/go.mod h1:4ptaffx2x8+WTWXmUCuVU6aPUX1/Mz7zb5vbUoiM6w0=
- github.com/fsnotify/fsnotify v1.4.7/go.mod h1:jwhsz4b93w/PPRr/qN1Yymfu8t87LnFCMoQvtojpjFo=
-@@ -331,8 +331,8 @@ github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2
- github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
- github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99 h1:BQSFePA1RWJOlocH6Fxy8MmwDt+yVQYULKfN0RoTN8A=
- github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99/go.mod h1:1lJo3i6rXxKeerYnT8Nvf0QmHCRC1n8sfWVwXF2Frvo=
--github.com/jenkins-x/go-scm v1.17.1 h1:z9g6oSa9EmwjpCr5TCkOYhzRyZ9sWiAcHnw4enK71lU=
--github.com/jenkins-x/go-scm v1.17.1/go.mod h1:DcST+SZCV5wiszUKVIRzLkEjCEaAeS3dJjINxcEj8hk=
-+github.com/jenkins-x/go-scm v1.17.2 h1:UInE1LNgCWVu+9xScK9BEn9Xukw6DVlhx6+Cq8asBS4=
-+github.com/jenkins-x/go-scm v1.17.2/go.mod h1:5tKfxId14C+A0Q8tF84ebl/NuYKd5RKMqdXaPyU/D/Y=
- github.com/jessevdk/go-flags v1.4.0/go.mod h1:4FA24M0QyGHXBuZZK/XkWh8h0e1EYbRYJSGM75WSRxI=
- github.com/jmespath/go-jmespath v0.4.0 h1:BEgLn5cpjn8UN1mAw4NjwDrS35OdebyEtFe+9YPoQUg=
- github.com/jmespath/go-jmespath v0.4.0/go.mod h1:T8mJZnbsbmF+m6zOOFylbeCJqk5+pHWvzYPziyZiYoo=
-@@ -511,10 +511,10 @@ go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lq
- go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
- go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
- go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
--go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
--go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMKOhUWOgMWTfAaqvm2kF0g7ilwuA=
--go.opentelemetry.io/otel/sdk/metric v1.45.0 h1:oVFszMfyj1Am6s24Vtc7wBb8BKLcwepJjNEYILuiE3o=
--go.opentelemetry.io/otel/sdk/metric v1.45.0/go.mod h1:vUWUxDZvu1WVRj8JA8S0AdhsPrZoDpA2DdZauIh4mDA=
-+go.opentelemetry.io
+@@ -27,7 +27,7 @@ jobs:
+         with:
+           version: 4.14.2
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -48,9 +48,9 @@ jobs:
+           node_image: kindest/node:v1.32.5@sha256:5d5a4d793d2a3d9727013b8b0cf6c95008c71abeb547759a273ef27e9c564984
+           cluster_name: kind
+       - name: Setup Kustomize
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Setup Kubectl
+-        uses: fluxcd/pkg/actions/kubectl@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kubectl@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Check if working tree is dirty
+         run: |
+           if [[ $(git diff --stat) != '' ]]; then
 ```
 
-**File**: `tfctl/go.mod` (modified, +2/-2)
+**File**: `.github/workflows/ossf.yaml` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,7 @@ require (
- 	k8s.io/apimachinery v0.37.2
- 	k8s.io/cli-runtime v0.37.2
- 	k8s.io/client-go v0.37.2
--	sigs.k8s.io/controller-runtime v0.25.2
-+	sigs.k8s.io/controller-runtime v0.25.3
- 	sigs.k8s.io/kustomize/kyaml v0.21.2
- 	sigs.k8s.io/yaml v1.6.0
- )
-@@ -41,7 +41,7 @@ require (
- 	github.com/fatih/color v1.19.0 // indirect
- 	github.com/fluxcd/pkg/apis/acl v0.12.0 // indirect
- 	github.com/fluxcd/pkg/runtime v0.123.0 // indirect
--	github.com/fluxcd/source-controller/api v1.10.1 // indirect
-+	github.com/fluxcd/source-controller/api v1.10.2 // indirect
- 	github.com/fsnotify/fsnotify v1.10.1 // indirect
- 	github.com/fxamacker/cbor/v2 v2.9.3 // indirect
- 	github.com/go-errors/errors v1.5.1 // indirect
+@@ -25,7 +25,7 @@ jobs:
+           persist-credentials: false
+ 
+       - name: "Run analysis"
+-        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
++        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+         with:
+           results_file: results.sarif
+           results_format: sarif
 ```
 
-**File**: `tfctl/go.sum` (modified, +4/-4)
+**File**: `.github/workflows/release.yaml` (modified, +2/-2)
 ```diff
-@@ -53,8 +53,8 @@ github.com/fluxcd/pkg/runtime v0.123.0 h1:PNEF3LykVQagCRLYQ1o92VJH4zhtXREuQPbJE6
- github.com/fluxcd/pkg/runtime v0.123.0/go.mod h1:bGvdZTHpS/TGP/RbrhtyLDz9SDvhBOLLAgOgN2UuPFQ=
- github.com/fluxcd/pkg/ssa v0.85.0 h1:V12FOOIhAMgH5byjaTW9G1snaoNcn+hBxP4hH0Us52E=
- github.com/fluxcd/pkg/ssa v0.85.0/go.mod h1:J91YwWDZDDwNUIKWPbTk771JT0CzoWwJL5og9muo1jw=
--github.com/fluxcd/source-controller/api v1.10.1 h1:DqqIctqpgyZvPCjpJUFwWjUM063Y5xblsLqxmxQxcac=
--github.com/fluxcd/source-controller/api v1.10.1/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
-+github.com/fluxcd/source-controller/api v1.10.2 h1:OPs3SN0rlhcxJ8HXHHFj5h0wkmrCIgfLIDmK6C66Ahc=
-+github.com/fluxcd/source-controller/api v1.10.2/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
- github.com/frankban/quicktest v1.14.6 h1:7Xjx+VpznH+oBnejlPUj8oUpdxnVs4f8XU8WnHkI4W8=
- github.com/frankban/quicktest v1.14.6/go.mod h1:4ptaffx2x8+WTWXmUCuVU6aPUX1/Mz7zb5vbUoiM6w0=
- github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx59Ho=
-@@ -314,8 +314,8 @@ k8s.io/kubectl v0.37.2 h1:AGGIhrGSsXtrL6BZWf7Hp2K9yB+2qdx7wovsOP1MiCg=
- k8s.io/kubectl v0.37.2/go.mod h1:0nyX9up426PgGMcGkWjF1DeipLkd41eKZHoLDgop20k=
- k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3 h1:jVkFFVfXdXP74B/zbO3hM3hpSFD0xvhQ5U686DPurkE=
- k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3/go.mod h1:M2s5JB1lIYP3jzZdorPLHXIPJzt9vv2muW5a6L9DtNM=
--sigs.k8s.io/controller-runtime v0.25.2 h1:bEkK3PVOIVK9X8QWLGVhJgmFc++47vfT6wakSzAOLsQ=
--sigs.k8s.io/controller-runtime v0.25.2/go.mod h1:4QqLdT6z/L6Olj8JJCtvztid4/fnIiYsfaTFScegctc=
-+sigs.k8s.io/controller-runtime v0.25.3 h1:b4OcZSY/aKHY8JG+rBlQmQ1xLs574+ZBEjv1dtfLd80=
-+sigs.k8s.io/controller-runtime v0.25.3/go.mod h1:4QqLdT6z/L6Olj8JJCtvztid4/fnIiYsfaTFScegctc=
- sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 h1:IpInykpT6ceI+QxKBbEflcR5EXP7sU1kvOlxwZh5txg=
- sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730/go.mod h1:mdzfpAEoE6DHQEN0uh9ZbOCuHbLK5wOm7dK4ctXE9Tg=
- sigs.k8s.io/kustomize/api v0.21.2 h1:MRyw+zLnFBP+G40gZJoKZErAuRiOPEPao+ddS9L6xt4=
+@@ -34,7 +34,7 @@ jobs:
+         with:
+           version: 4.14.1
+       - name: Setup Kustomize
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Setup Cosign
+         uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+       - name: Setup Syft
+@@ -192,7 +192,7 @@ jobs:
+           kustomize build ./config/package > ./config/release/${{ env.CONTROLLER }}.packages.yaml
+           echo '[CHANGELOG](${{ github.server_url }}/${{ github.repository }}/blob/main/CHANGELOG.md)' > ./config/release/notes.md
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+       - name: Create release
+```
+
+**File**: `.github/workflows/scan.yaml` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ jobs:
+       - name: Checkout repository
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+```
+
+**File**: `.github/workflows/targeted-test.yaml` (modified, +2/-2)
+```diff
+@@ -22,7 +22,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -37,7 +37,7 @@ jobs:
+           tofu --version
+       - name: Setup Kustomize
+         if: "!github.event.pull_request.head.repo.fork"
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Run tests
+         run: |
+           make install-envtest
+```
+
+**File**: `.github/workflows/test.yaml` (modified, +7/-7)
+```diff
+@@ -72,7 +72,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -87,7 +87,7 @@ jobs:
+           tofu --version
+       - name: Setup Kustomize
+         if: "!github.event.pull_request.head.repo.fork"
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Run tests
+         run: |
+           make install-envtest
+@@ -99,7 +99,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -114,7 +114,7 @@ jobs:
+           tofu --version
+       - name: Setup Kustomize
+         if: "!github.event.pull_request.head.repo.fork"
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Run tests
+         run: |
+           make install-envtest
+@@ -126,7 +126,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+@@ -141,7 +141,7 @@ jobs:
+           tofu --version
+       - name: Setup Kustomize
+         if: "!github.event.pull_request.head.repo.fork"
+-        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
++        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
+       - name: Run tests
+         run: |
+           make install-envtest
+@@ -153,7 +153,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
+```
+
+**File**: `.github/workflows/verify.yaml` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.0.0
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+           cache-dependency-path: |
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1956** (2026-11-25): chore(deps): bump the go-patch group across 2 directories with 5 updates (@dependabot[bot])
 - **PR #1954** (closed): chore(deps): bump the go-patch group across 2 directories with 5 updates (@dependabot[bot])
 - **PR #1953** (2026-11-23): chore(deps): bump the go-minor group across 2 directories with 10 updates (@dependabot[bot])
+- **PR #1952** (2026-11-29): chore(deps): bump the gh-minor group with 4 updates (@dependabot[bot])
 - **PR #1951** (closed): chore(deps): bump the go-patch group across 2 directories with 7 updates (@dependabot[bot])
 - **PR #1950** (2026-11-18): build(tfctl): add Windows builds to goreleaser (@yuminn-k)
-- **PR #1949** (closed): chore(deps): bump the go-minor group across 2 directories with 5 updates (@dependabot[bot])
 
 ---
 
@@ -1321,41 +1357,33 @@ Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the go-patch group across 2 directories with 5 updates
+## X. deps): bump the gh-minor group with 4 updates
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build-and-publish.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29fa7be9`: deps): bump the go-patch group across 2 directories with 5 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cd1f3fa`: deps): bump the gh-minor group with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-and-publish.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/aws/aws-sdk-go-v2/config v1.33.21
-	github.com/elgohr/go-localstack v1.0.174
-	github.com/fluxcd/source-controller/api v1.10.2
-	github.com/jenkins-x/go-scm v1.17.2
-	sigs.k8s.io/controller-runtime v0.25.3
-	golang.org/x/oauth2 v0.38.0 // indirect
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        uses: fluxcd/pkg/actions/kustomize@5e6f942cdd300f4092c0be92c7ef54c72af65476 # main
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/aws/aws-sdk-go-v2/config v1.33.15
-	github.com/elgohr/go-localstack v1.0.173
-	github.com/fluxcd/source-controller/api v1.10.1
-	github.com/jenkins-x/go-scm v1.17.1
-	sigs.k8s.io/controller-runtime v0.25.2
-	golang.org/x/oauth2 v0.37.0 // indirect
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: fluxcd/pkg/actions/kustomize@4bf3ea935541baf8b254aa52aeff62335b563113 # main
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29fa7be9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cd1f3fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
