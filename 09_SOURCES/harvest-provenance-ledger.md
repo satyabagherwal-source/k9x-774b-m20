@@ -14470,3 +14470,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-11-29T22:41:32.379Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `54f552af` | Multi-dimensional audit evidence | 2026-11-29T22:41:34.730Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `32c380f3` | Multi-dimensional audit evidence | 2026-11-29T22:41:48.328Z |
+| `learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-29T22:50:38.100Z |
+| `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-29T22:50:40.663Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `dd775e05` | Multi-dimensional audit evidence | 2026-11-29T22:50:50.621Z |

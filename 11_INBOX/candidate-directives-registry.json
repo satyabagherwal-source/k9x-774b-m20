@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T22:41:55.123Z",
+  "last_updated": "2026-11-29T22:50:55.678Z",
   "directives": [
     {
       "id": "CD-001",
@@ -81718,6 +81718,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-NM7U",
+      "directive_title": "the data agent is told why its final was not accepted",
+      "source_repo": "dosco-graphjin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NM7U-the-data-agent-is-told-why-its-final-was-not-accepted.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-0BFF2D",
+      "directive_title": "Forensic Learning Record (Deep Inspection): AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0BFF2D-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-870F37",
+      "directive_title": "the data agent is told why its final was not accepted",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-graphjin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-870F37-the-data-agent-is-told-why-its-final-was.md",
+      "staged_date": "2026-11-29"
     }
   ]
 }

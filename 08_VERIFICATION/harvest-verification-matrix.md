@@ -14437,3 +14437,6 @@
 | `CYCLE-20261129-BJKL` | `2026-11-29T22:41:32.373Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`7a82eb88...`) |
 | `CYCLE-20261129-BLDW` | `2026-11-29T22:41:34.724Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11290` | Yes (`c9c77c72...`) |
 | `CYCLE-20261129-BVVN` | `2026-11-29T22:41:48.323Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11291` | Yes (`50bbe94f...`) |
+| `CYCLE-20261129-N8NJ` | `2026-11-29T22:50:38.095Z` | `AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md` | Yes (`ee8222cd...`) |
+| `CYCLE-20261129-NAMQ` | `2026-11-29T22:50:40.658Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`7a7b708c...`) |
+| `CYCLE-20261129-NIBC` | `2026-11-29T22:50:50.616Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11292` | Yes (`34a78dc4...`) |

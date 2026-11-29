@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T22:41:48.333Z",
-  "total_cycles_completed": 13686,
-  "total_learnings_persisted": 13686,
-  "total_rules_promoted": 12232,
+  "last_updated": "2026-11-29T22:50:50.627Z",
+  "total_cycles_completed": 13689,
+  "total_learnings_persisted": 13689,
+  "total_rules_promoted": 12233,
   "history": [
-    {
-      "timestamp": "2026-11-29T02:23:56.684Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T02:31:54.988Z",
-      "repository": "Pika-Labs/Pika-H3-Flex",
-      "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T02:32:10.343Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T02:40:30.801Z",
       "repository": "LiquidAI/LFM3-Audio-2B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-29T22:41:48.333Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:50:38.106Z",
+      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:50:40.668Z",
+      "repository": "Qwen/Qwen3.8-27B",
+      "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:50:50.627Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

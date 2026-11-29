@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T22:41:55.352Z",
-  "total_records": 2978,
+  "last_updated": "2026-11-29T22:50:55.898Z",
+  "total_records": 2980,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1077,
+      "total": 1079,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1157,7 +1157,9 @@
         "DOM-D-54846C0D",
         "DOM-D-7C937564",
         "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-learnings-core-inv"
+        "domain_intelligence-research-knowledge-intelligence-crosspaste-crosspaste-desktop-learnings-core-inv",
+        "domain_intelligence-research-knowledge-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored-ggu",
+        "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-"
       ]
     },
     "E": {
@@ -16585,8 +16587,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "45367fd1fccf7d3e58dd19eeb0d79360e9153df17ce4b7c5662cacb7a1b150fd",
-      "created_at": "2026-11-29T00:19:37.068Z"
+      "content_hash": "dcc49656408282de9c17018a4b6bce21a1035d9ebb0cb57af7167b95903e61d0",
+      "created_at": "2026-11-29T22:50:55.898Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -29832,8 +29834,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invari.md",
       "repository": "Qwen/Qwen3.8-27B",
-      "content_hash": "7a78d98a24b82059bc153b815e0f99c5dcbd9b01b705e52241c95b3fbd1b566f",
-      "created_at": "2026-11-26T10:19:12.940Z"
+      "content_hash": "2487a4f1e17cc81d06eab262194f742b03b0f87a48efeae73d08534db24b6170",
+      "created_at": "2026-11-29T22:50:40.910Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants",
@@ -29850,8 +29852,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8-27.md",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
-      "content_hash": "e926cc26bb94db3f8f1a5bed41298dd8a1841d18e3309d67425ca6a468a75884",
-      "created_at": "2026-11-26T10:19:34.516Z"
+      "content_hash": "20a0199078f223437c3d2585eb5fcd57c99b5bde2834473f2a85508654dee67c",
+      "created_at": "2026-11-29T22:50:55.094Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -39680,10 +39682,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "87b2192a67fd5795367556929d44cd68ad55a764d11efa17c7c1f58ab5af8629",
-      "created_at": "2026-11-29T02:03:18.306Z"
+      "content_hash": "087ffc6e3986d7cfbfe9eb510929ab2394fc165e102e7713058d65407ea7c039",
+      "created_at": "2026-11-29T22:50:51.128Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -50808,6 +50810,24 @@
       "repository": "dathere-qsv-learnings",
       "content_hash": "32b8d819a969194762ed19c1564bc3941ccef8918685816ce5aaf9b9027eb051",
       "created_at": "2026-11-29T22:41:55.352Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored-ggu": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored-ggu",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-research-knowledge-intellig.md",
+      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "content_hash": "73f42b2207391450be49c00eb9a6fc591940a0fb9fbcaac35f68f40f75ad3c35",
+      "created_at": "2026-11-29T22:50:38.356Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-learnings-research-knowledg.md",
+      "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
+      "content_hash": "2451d68fcada0f8cda7066e16fb30f2c8845b984634047b3556fc777ea96e587",
+      "created_at": "2026-11-29T22:50:54.595Z"
     }
   }
 }

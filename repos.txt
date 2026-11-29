@@ -5494,3 +5494,7 @@ https://huggingface.co/ai-sage/GigaChat4-37B-A4B
 # --- Automatically Discovered by AI Scout Engine [2026-11-28T13:17:30.769Z] ---
 # [AI-AGENTS] gitroomhq/postiz-app (24084 score) - 📨 The ultimate agentic social media scheduling tool 🤖
 https://github.com/gitroomhq/postiz-app
+
+# --- Automatically Discovered by AI Scout Engine [2026-11-29T22:50:31.419Z] ---
+# [HUGGINGFACE-AI-MODELS] AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF (4420 score) - Verified Hugging Face Model: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF (
+https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF

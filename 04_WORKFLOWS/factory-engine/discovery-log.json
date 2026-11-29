@@ -22576,5 +22576,17 @@
     "qualityScore": 24084,
     "verifiedOrg": false,
     "discoveredAt": "2026-11-28T13:14:02.450Z"
+  },
+  {
+    "name": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "fullName": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "url": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF (242 likes, 46420 downloads)",
+    "likes": 242,
+    "downloads": 46420,
+    "qualityScore": 4420,
+    "discoveredAt": "2026-11-29T22:48:23.530Z"
   }
 ]
