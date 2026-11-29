@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T06:03:19.049Z",
-  "total_records": 2946,
+  "last_updated": "2026-11-29T06:12:33.397Z",
+  "total_records": 2947,
   "domains": {
     "A": {
       "total": 29,
@@ -2774,7 +2774,7 @@
       ]
     },
     "K": {
-      "total": 194,
+      "total": 195,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -2969,7 +2969,8 @@
         "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-core-invariants",
         "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-core-invariant",
-        "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core"
+        "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core",
+        "DOM-K-B4B5794A"
       ]
     },
     "L": {
@@ -12337,8 +12338,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "3b72b4d9520b0aaf619cce7fff5c56af1358ed51ef223cafb27fa2ad66fe74e1",
-      "created_at": "2026-11-29T05:54:35.763Z"
+      "content_hash": "fe55ae3f0a45c56b6fad5f894e47bea4ebdc5ec6dc083756779b11dc0983d809",
+      "created_at": "2026-11-29T06:12:33.397Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -23377,8 +23378,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "627c9890d2a9d7d9220ecb4e9ff8d9e3bf6841017624be5b4f662dbccd84824b",
-      "created_at": "2026-11-28T02:41:15.434Z"
+      "content_hash": "f31b102f59e6267c16dad0fc8c534cece03cecb609697f66636e2220c9639e5c",
+      "created_at": "2026-11-29T06:11:54.096Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -23395,8 +23396,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "011a301887f26ddae150ae5451303f94e224ba53a3fa618865ddb49bef175190",
-      "created_at": "2026-11-28T02:41:32.326Z"
+      "content_hash": "6d1b42074b889bcbdc273bdcca5de61cff9484c5f09d6a7d40f3a99304d91e2b",
+      "created_at": "2026-11-29T06:12:32.016Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",
@@ -45495,8 +45496,8 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-research-knowledge-intelligence-krafton-raon-1-mini-core-.md",
       "repository": "KRAFTON/Raon-1-mini",
-      "content_hash": "8064378904fee7fa92900435f22a9944a43f807403e2e32c71143e2dc2fa7d11",
-      "created_at": "2026-11-25T23:01:46.349Z"
+      "content_hash": "ede39f8b9066610b36300537b29d3893bbe13aa66f4923e0f38beadd89b1cb0f",
+      "created_at": "2026-11-29T06:11:52.249Z"
     },
     "DOM-D-67959B26": {
       "record_id": "DOM-D-67959B26",
@@ -45597,8 +45598,8 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-learnings-research-knowledge-intelligence-hf-krafton-raon.md",
       "repository": "hf-krafton-raon-1-mini-learnings",
-      "content_hash": "cb9b3c103167bf2b8ab2ee7d801a4b8281b6439e37f1003751dbbfc70ed0a66d",
-      "created_at": "2026-11-25T23:03:04.092Z"
+      "content_hash": "f09b79a1a960efcc0f49472c96946454d8f8bf874f1a74a34d55f026955ce455",
+      "created_at": "2026-11-29T06:12:03.893Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -50082,6 +50083,48 @@
       "repository": "kucherenko-jscpd-learnings",
       "content_hash": "3ba8cc79e42845066779f51acbccdbd3caeb0e124ba520320c8763729b27f518",
       "created_at": "2026-11-29T02:12:17.936Z"
+    },
+    "DOM-K-B4B5794A": {
+      "record_id": "DOM-K-B4B5794A",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test(evaluator): make the non-curl Railway test exercise the curl guard it was w",
+      "content": "When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "df83da92dcf2dad2a756fe8fcf5048c170c1aa09803c55e2c329232d683a21f8",
+      "summary": "Prevents defects observed in production commit `7fb133d1`: test(evaluator): make the non-curl Railway test exercise the curl guard it was wr -> When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/",
+      "provenance": {
+        "source_uri": "project://dicklesworthstone-destructive_command_guard/dicklesworthstone-destructive_command_guard-learnings.md",
+        "source_version": "7fb133d1",
+        "observed_at": "2026-11-29T06:11:52.303Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dicklesworthstone-destructive_command_guard)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dicklesworthstone-destructive_command_guard"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T06:12:31.205Z"
     }
   }
 }

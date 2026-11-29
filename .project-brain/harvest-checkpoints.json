@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T06:03:04.093Z",
+  "last_updated": "2026-11-29T06:11:53.624Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "6656ba8acc9cd54c8eb3417742c25fc94cb63205975f4c23f58fdb1f103b4c3d",
-      "verified_at": "2026-11-28T02:41:14.966Z",
+      "content_hash": "991b3d15e1c40c1cf17383f01e43e4c0b22d3986003f70fb3c8a9376f12505a1",
+      "verified_at": "2026-11-29T06:11:53.624Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T02:41:14.966Z"
+      "last_updated": "2026-11-29T06:11:53.624Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",
@@ -20346,14 +20346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-krafton-raon-1-mini",
-      "content_hash": "3f588f6772aa020f51caadf6f19f8497a72cc0fd87252068d833fb0b77d4bec4",
-      "verified_at": "2026-11-25T23:01:46.107Z",
+      "content_hash": "6773e5f03341c67d24219d525be3ead5ce81e65c14f01860fe48eb0e247c1fc2",
+      "verified_at": "2026-11-29T06:11:52.007Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T23:01:46.107Z"
+      "last_updated": "2026-11-29T06:11:52.007Z"
     },
     "oshai/kotlin-logging": {
       "repository": "oshai/kotlin-logging",

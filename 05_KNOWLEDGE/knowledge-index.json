@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T06:03:19.049Z",
+  "last_updated": "2026-11-29T06:12:33.629Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27446,
+  "total_items": 27448,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219897,9 +219897,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b72b4d9520b0aaf619cce7fff5c56af1358ed51ef223cafb27fa2ad66fe74e1",
+      "content_hash": "fe55ae3f0a45c56b6fad5f894e47bea4ebdc5ec6dc083756779b11dc0983d809",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T05:54:35.763Z"
+      "persisted_at": "2026-11-29T06:12:33.397Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -219909,9 +219909,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "199451473df4aa0ebba1756801e451f28fbe5496e65f47384a9e1e20c12739c9",
+      "content_hash": "3b7e0a0e0351e4e58f343522342c65c0345345bafc5e3d3c19af3fe155f4e13e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:54:35.954Z"
+      "persisted_at": "2026-11-29T06:12:33.629Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -256098,8 +256098,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "990d02a5",
-      "content_hash": "6656ba8acc9cd54c8eb3417742c25fc94cb63205975f4c23f58fdb1f103b4c3d",
+      "source_version": "7fb133d1",
+      "content_hash": "991b3d15e1c40c1cf17383f01e43e4c0b22d3986003f70fb3c8a9376f12505a1",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -256137,6 +256137,11 @@
           "number": 11019,
           "title": "recover ownerless install locks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11211,
+          "title": "test(evaluator): make the non-curl Railway test exercise the curl guard it was w",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256144,7 +256149,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T02:41:14.664Z",
+      "verified_at": "2026-11-29T06:11:53.345Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256186,10 +256191,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "990d02a5",
-      "content_hash": "627c9890d2a9d7d9220ecb4e9ff8d9e3bf6841017624be5b4f662dbccd84824b",
+      "source_version": "7fb133d1",
+      "content_hash": "f31b102f59e6267c16dad0fc8c534cece03cecb609697f66636e2220c9639e5c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T02:41:15.434Z"
+      "persisted_at": "2026-11-29T06:11:54.096Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
@@ -256199,9 +256204,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "85360326c6305c22496eca35e9fb869fb20d22b5ea169d465ac935717165d57b",
+      "content_hash": "d452b9649709b58ac8c740a9f0dc009ddd7d143fdb80e4c95876806144070ab5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T02:41:32.558Z"
+      "persisted_at": "2026-11-29T06:12:32.252Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
@@ -256211,9 +256216,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d09c525e51bcdc422f10208c7be1aa2aa88ef6deb3f914abe5bd850ec8e55c2",
+      "content_hash": "70630ba9a989bf65caa7cc231df519cd73026c9e0ad93a476d45532f1a71ea09",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:41:32.755Z"
+      "persisted_at": "2026-11-29T06:12:32.473Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -256285,9 +256290,9 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "011a301887f26ddae150ae5451303f94e224ba53a3fa618865ddb49bef175190",
+      "content_hash": "6d1b42074b889bcbdc273bdcca5de61cff9484c5f09d6a7d40f3a99304d91e2b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T02:41:32.326Z"
+      "persisted_at": "2026-11-29T06:12:32.016Z"
     },
     "rule-8662": {
       "learning_id": "rule-8662",
@@ -351773,13 +351778,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CLNP-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZP50-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "54265b4f3493ba38466cf0a704174a611c80b691b2387cbf5f4cea4a55e5807f",
+      "content_hash": "2ba4b671e7e134a09f5e92b0f9cf40e1b068b0b6b10af06e4cd7aee6740586b7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T05:54:35.557Z"
+      "persisted_at": "2026-11-29T06:12:33.157Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -352520,7 +352525,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "3f588f6772aa020f51caadf6f19f8497a72cc0fd87252068d833fb0b77d4bec4",
+      "content_hash": "6773e5f03341c67d24219d525be3ead5ce81e65c14f01860fe48eb0e247c1fc2",
       "dossier_path": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "promoted_rules": [],
@@ -352529,7 +352534,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T23:01:45.546Z",
+      "verified_at": "2026-11-29T06:11:51.700Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352546,9 +352551,9 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini Core Invariants",
       "repository": "KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "8064378904fee7fa92900435f22a9944a43f807403e2e32c71143e2dc2fa7d11",
+      "content_hash": "ede39f8b9066610b36300537b29d3893bbe13aa66f4923e0f38beadd89b1cb0f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:01:46.349Z"
+      "persisted_at": "2026-11-29T06:11:52.249Z"
     },
     "rule-10553": {
       "learning_id": "rule-10553",
@@ -352648,9 +352653,9 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-learnings Core Invariants",
       "repository": "hf-krafton-raon-1-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb9b3c103167bf2b8ab2ee7d801a4b8281b6439e37f1003751dbbfc70ed0a66d",
+      "content_hash": "f09b79a1a960efcc0f49472c96946454d8f8bf874f1a74a34d55f026955ce455",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T23:03:04.092Z"
+      "persisted_at": "2026-11-29T06:12:03.893Z"
     },
     "rule-10556": {
       "learning_id": "rule-10556",
@@ -377626,6 +377631,32 @@
       "content_hash": "cf67b5e030f1ce896f2857d1337a633115c2e766b036308d0e648a78e5933a02",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T05:46:29.512Z"
+    },
+    "rule-11211": {
+      "learning_id": "rule-11211",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11211,
+      "title": "test(evaluator): make the non-curl Railway test exercise the curl guard it was w",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "7fb133d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T06:11:53.345Z"
+    },
+    "candidate_directive-test-evaluator-make-the-non-curl-railway-test-exercise-the-curl-guard-it-was-w": {
+      "item_id": "candidate_directive-test-evaluator-make-the-non-curl-railway-test-exercise-the-curl-guard-it-was-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZO2V-test-evaluator-make-the-non-curl-railway-test-exercise-the-curl-guard-it-was-w.md",
+      "title": "test(evaluator): make the non-curl Railway test exercise the curl guard it was w",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "27bea9645790e37a8a4fac1549d26ea51cd156898f426316ad45256c2993b945",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T06:12:31.793Z"
     }
   },
   "ai-builder-brain": {

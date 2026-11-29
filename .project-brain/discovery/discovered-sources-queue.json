@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T05:46:29.220Z",
+  "updated_at": "2026-11-29T06:12:31.423Z",
   "stats": {
-    "total_discovered": 11204,
-    "approved_pending_harvest": 10631,
+    "total_discovered": 11206,
+    "approved_pending_harvest": 10633,
     "harvested_count": 0,
     "rejected_count": 573,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10656,
+      "COMMUNITY_AND_EXPERT": 10658,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -242506,6 +242506,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
         "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-E4DA54986CEF": {
+      "id": "SRC-E4DA54986CEF",
+      "url": "https://api.example.com/graphql",
+      "title": "https://api.example.com/graphql",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T06:12:31.334Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
+        "fileName": "dicklesworthstone-destructive_command_guard-learnings.md"
+      }
+    },
+    "SRC-66A26414033A": {
+      "id": "SRC-66A26414033A",
+      "url": "https://backboard.railway.app/graphql/v2",
+      "title": "https://backboard.railway.app/graphql/v2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T06:12:31.423Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
+        "fileName": "dicklesworthstone-destructive_command_guard-learnings.md"
       }
     }
   }

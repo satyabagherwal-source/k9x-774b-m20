@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-29T00:01:32.984Z",
+  "updated_at": "2026-11-29T06:12:31.238Z",
   "statistics": {
-    "total_nodes": 615,
+    "total_nodes": 616,
     "total_edges": 242,
     "domain_distribution": {
       "D": 363,
       "M": 1,
       "H": 125,
       "J": 23,
-      "K": 37,
+      "K": 38,
       "L": 9,
       "G": 1,
       "F": 33,
@@ -13718,6 +13718,28 @@
       ],
       "created_at": "2026-11-29T00:01:32.984Z",
       "updated_at": "2026-11-29T00:01:32.984Z"
+    },
+    "DOM-K-B4B5794A": {
+      "id": "DOM-K-B4B5794A",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(evaluator): make the non-curl Railway test exercise the curl guard it was w",
+      "summary": "Prevents defects observed in production commit `7fb133d1`: test(evaluator): make the non-curl Railway test exercise the curl guard it was wr -> When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dicklesworthstone-destructive_command_guard/dicklesworthstone-destructive_command_guard-learnings.md",
+        "source_version": "7fb133d1",
+        "observed_at": "2026-11-29T06:11:52.303Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dicklesworthstone-destructive_command_guard)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-11-29T06:12:31.238Z",
+      "updated_at": "2026-11-29T06:12:31.238Z"
     }
   },
   "edges": [

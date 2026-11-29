@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T06:03:04.090Z",
-  "total_cycles_completed": 13535,
-  "total_learnings_persisted": 13535,
-  "total_rules_promoted": 12146,
+  "last_updated": "2026-11-29T06:11:53.621Z",
+  "total_cycles_completed": 13537,
+  "total_learnings_persisted": 13537,
+  "total_rules_promoted": 12147,
   "history": [
-    {
-      "timestamp": "2026-11-28T14:29:27.214Z",
-      "repository": "rafsoh/dimeApp",
-      "learningId": "learn-github-rafsoh-dimeapp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T14:29:36.485Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T14:46:39.453Z",
       "repository": "vercel-labs/agent-desktop",
@@ -1403,6 +1389,20 @@
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
       "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:11:52.004Z",
+      "repository": "KRAFTON/Raon-1-mini",
+      "learningId": "learn-huggingface-krafton-raon-1-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:11:53.621Z",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

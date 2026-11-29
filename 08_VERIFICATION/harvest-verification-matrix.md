@@ -14272,3 +14272,6 @@
 | `CYCLE-20261129-1Y8K` | `2026-11-29T05:46:18.644Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11210` | Yes (`c8f4c1ee...`) |
 | `CYCLE-20261129-CB48` | `2026-11-29T05:54:21.896Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md` | Yes (`75ff925f...`) |
 | `CYCLE-20261129-NI1B` | `2026-11-29T06:03:04.079Z` | `nvidia/Nemotron-Labs-Image-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md` | Yes (`76050d0d...`) |
+| `CYCLE-20261129-YTDM` | `2026-11-29T06:11:51.994Z` | `KRAFTON/Raon-1-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md` | Yes (`6773e5f0...`) |
+| `CYCLE-20261129-YUMI` | `2026-11-29T06:11:53.610Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11211` | Yes (`991b3d15...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T06:12:31.241Z` | `dicklesworthstone-destructive_command_guard` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-B4B5794A` [Domain K] | Yes (`df83da92...`) |

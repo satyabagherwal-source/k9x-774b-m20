@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "990d02a5",
+    "sourceVersion": "7fb133d1",
     "license": "NOASSERTION",
-    "contentHash": "6656ba8acc9cd54c8eb3417742c25fc94cb63205975f4c23f58fdb1f103b4c3d",
-    "lastHarvestedAt": "2026-11-28T02:41:14.957Z",
+    "contentHash": "991b3d15e1c40c1cf17383f01e43e4c0b22d3986003f70fb3c8a9376f12505a1",
+    "lastHarvestedAt": "2026-11-29T06:11:53.616Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {
@@ -13485,8 +13485,8 @@
     "sourceUrl": "https://huggingface.co/KRAFTON/Raon-1-mini",
     "sourceVersion": "hf-krafton-raon-1-mini",
     "license": "Open-Source",
-    "contentHash": "3f588f6772aa020f51caadf6f19f8497a72cc0fd87252068d833fb0b77d4bec4",
-    "lastHarvestedAt": "2026-11-25T23:01:46.089Z",
+    "contentHash": "6773e5f03341c67d24219d525be3ead5ce81e65c14f01860fe48eb0e247c1fc2",
+    "lastHarvestedAt": "2026-11-29T06:11:51.998Z",
     "learningId": "learn-huggingface-krafton-raon-1-mini"
   },
   "oshai-kotlin-logging": {
