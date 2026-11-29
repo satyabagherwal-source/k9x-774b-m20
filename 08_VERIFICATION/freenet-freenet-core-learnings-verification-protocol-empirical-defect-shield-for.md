@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T02:51:01.158Z",
+  "timestamp": "2026-11-29T07:09:12.290Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T02:51:01.158Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T07:09:12.290Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `2bb94fdf`  
+> **Source Version**: `ac26b5b4`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T02:50:55.281Z  
+> **Timestamp**: 2026-11-29T07:09:05.847Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:50:55.273Z  
+> **Harvest Timestamp**: 2026-11-29T07:09:05.838Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1763,14 +1763,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6438** (2026-11-29): **fix(wasm): use unaligned write in freenet_time::utc_now and harden guest pointer validation**
-  *Symptoms*: ## Summary  Hardens guest-memory pointer validation and unaligned writes in `crates/core/src/wasm_runtime/native_api.rs`:  - **`time::utc_now`**: Use `ptr.cast::<DateTime<UtcOriginal>>().write_unaligned(now)` instead of `ptr.write(now)` when writing timestamps into WASM linear memory, since guest byte offsets have no alignment guarantee. - **`validate_and_compute_ptr`**:   - Return `Option<*mut u8>` instead of generic `Option<*mut T>` so callers cannot accidentally obtain a typed pointer without explicit unaligned access.   - Validate offsets and host base addresses in unsigned `usize` (`usize::try_from`), reject null linear-memory base pointers regardless of offset or length, bound `end_offset <= isize::MAX`, and check `base.checked_add(end_offset)` against host address-space wraparound. - **`log::info`**: Validate `len` with `usize::try_from(len)` before calling `validate_and_compute_ptr` and reuse the checked length. - **Tests**: Add unit tests for unaligned and end-of-buffer offsets in `time::utc_now`, null-base / wraparound / `isize::MAX` / zero-length bounds in `validate_and_compute_ptr`, and negative lengths in `log::info`.  ## Verification - `cargo fmt --all -- --check` - `python3 .github/scripts/check_banned_patterns.py` - `cargo clippy --locked -p freenet --lib --tests -- -D warnings` - `cargo test -p freenet --lib -- wasm_runtime::native_api` (33 passed, 0 failed)  [AI-assisted - Gemini]
-  **Post-Mortem & Fix Analysis**:
-  > ## Review Summary  - **Reviewed HEAD:** `26cbc0c909c4ffcc477cff9baeb3cee8b4925ffd` - **Risk Tier:** Full (WASM host-guest memory boundary and unsafe pointer handling) - **Review Lenses Run:**   - Round 1: 3 parallel blind `research` subagents (Security & Unsafe Memory, Testing & Rules, Compatibility & Callers) + external `codex review --uncommitted`.   - Round 2 (post-fix verification on exact HEAD `26cbc0c909c4ffcc477cff9baeb3cee8b4925ffd`): 1 independent Final Blind Verifier (`research` subagent, verdict: `APPROVE`) + fresh external `codex review --uncommitted` (clean, no actionable regressions).  ### Findings Addressed - **Blocking (Round 1 Security & Testing):**   1. `validate_and_compute_ptr` previously checked only `host_ptr == 0` and signed `start_ptr.checked_add(ptr)`, missing `start_ptr == 0` with `ptr > 0`, end-of-range wraparound across `usize::MAX`, `end_offset <= isize::MAX`, and 32-bit `ptr` truncation. Fixed by rewriting the check in unsigned `usize` (`usize::try_from(pt
-  > <!-- claude-rule-review --> I've read the diff and the rules. I'm now checking one existing test that uses a null base pointer (`InstanceInfo::new(0, 0, …)`), because the new null-base rejection could affect it. I'm done with that check, so here is the review.  ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, contracts.md **Files reviewed:** 1 (`crates/core/src/wasm_runtime/native_api.rs`)  I did not apply `contracts.md` to this diff. It touches no contract code, only host-side WASM pointer validation.  **What I checked** - **Regression test:** This is a `fix:` PR and it adds new `#[test]` functions, so the regression-test requirement is met. `utc_now_writes_exact_timestamp_at_unaligned_guest_offsets` covers misaligned in-bounds offsets, the last valid offset, and the negative and out-of-bounds offsets. - **Edge cases:** `validate_and_compute_ptr_checks_null_base_bounds_and_wraparound` covers the following:   - null base   - nega
+- **Issue #6442** (2026-11-29): **fix(server): normalize web archive extraction permissions and harden cache cleanup**
+  *Symptoms*: ## Summary  Normalizes extracted file/directory permissions when unpacking web contract archives and hardens webapp cache directory removal:  - Replaces `tar::Entry::unpack_in` (which unconditionally applies `mode & 0o777` from tar headers on Unix even with `preserve_permissions = false`) with `extract_entry_safely` in `crates/core/src/server/app_packaging.rs`. Directories and regular files are created with safe default non-executable permissions (`0o755` / `0o644` masked by process umask on Unix) while preserving containment checks, symlink parent/target refusal, non-overwrite (`create_new(true)`), exact length checking (`written == size`), and cross-platform rooted/prefix/parent-dir rejection (`Component::RootDir` included). - Uses `symlink_metadata` for rollback tracking so failed unpacks clean up newly created output (including a newly created `dst`) without deleting pre-existing files or dangling symlinks. - Adds symlink-safe `remove_dir_all_permissive` / `remove_file_permissive` / `remove_dir_all_permissive_async` helpers that restore owner-only `0o700` on locked directories (or clear `readonly` on non-Unix) on `PermissionDenied` without ever following or chmodding symlinks. - Updates `crates/core/src/server/path_handlers.rs` to use `remove_dir_all_permissive_async` for LRU eviction (`remove_cache_entry`) and `unpack_if_stale`, propagates genuine pre-unpack cleanup failures as `NodeError`, and bumps `WEBAPP_CACHE_FORMAT` from `2` to `3` so existing caches reconcile clea
 
-- **Issue #6437** (2026-11-29): **fix(interest): omit shed summarize replies instead of shipping false None (#5212)**
-  *Symptoms*: Fixes #5212.  ### Summary  When `Priority::Background` summary generation is shed under executor load (for example `ContractQueueFull`) or fails transiently for a contract we genuinely hold, `summary_if_hosted_or_in_use` previously collapsed that failure into `Option::None`, indistinguishable from `NotHeld` (where the in-memory `should_summarize_or_broadcast` gate declined without hitting the executor).  All four interest-sync reply producers (`Interests`, `InterestsDigest`, `SummaryRequest`, `ChangeInterests`) then serialized `None` on the wire, causing the receiver to clear its existing cached summary via `SummaryMissingReason::ClearedByNoneReport` and fall back to full-state broadcasts on subsequent updates.  ### Changes  - **`crates/core/src/node.rs`**:   - Replaced the `Option<StateSummary<'static>>` return of `summary_if_hosted_or_in_use` with a `#[must_use]` three-way `SummaryProbeOutcome::{NotHeld, Available(StateSummary<'static>), ShedOrFailed}` enum plus `.into_local_summary()` for receive-only comparison arms (`Summaries`, `SummaryDigests`).   - Updated all reply producers (`handle_peer_interests_hashes` for `Interests`/`InterestsDigest`, `SummaryRequest`, and `ChangeInterests`) to omit `ShedOrFailed` entries rather than emitting wire `None`, while still emitting truthful `None` on `NotHeld` and returning `None` when no entries remain.   - Preserved `#5338` summarize-budget charging (`summarized += 1` on both `Available` and `ShedOrFailed`) and rotation-cursor prog
+- **Issue #6441** (2026-11-29): **fix(executor): roll back wasm blobs, disk charges, and init tracker on failed contract puts**
+  *Symptoms*: ## Summary  Fixes cleanup on failed new-contract puts across both `bridged_upsert_contract_state_inner` (`executor_impl.rs`) and `verify_and_store_contract` (`contract_ops.rs`):  - Classifies `is_new_contract` via `state_store.get(&key)` and checks `code_hash_from_id(key.id()).is_some()` before mutating `contract_store`, disk accounting, or `init_tracker`, propagating transient storage errors immediately without mutating or rolling back existing hosted contracts. - Rejects delta-with-code puts for unhosted contracts before storing code or starting initialization. - Rolls back newly stored WASM code/index entries (preserving shared blobs still referenced by sibling instances), reverses disk-budget WASM charges only when the blob is actually removed, cleans up partial state if `state_store.store` fails mid-commit (disarming code removal if state deletion fails so state is never stranded without code), and releases `init_tracker` entries across every failure and `DeferRelated` path. - Keeps `ensure_params` scoped to existing hosted contracts (`!is_new_contract && code.is_some()`) so failed new-contract puts do not leave orphan parameter rows. - Adds 9 unit/regression tests in `disk_budget_gate_tests.rs` covering invalid-state validation, oversized state, `state_store.store` and partial `store_params` failures, delta-with-code rejection, shared-code second instances, `TooManyConcurrentInits`, `DeferRelated` resume, and live-contract protection on re-PUT failures and `state_store.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1787,670 +1784,858 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26862019` (2026-11-29)
-**Commit Message**: fix(core): eliminate UAF transmute in contract_ops and unsound read/reclaim race in LockFreeStreamBuffer (#6436)
+### Incident Patch 1: `ac26b5b4` (2026-11-29)
+**Commit Message**: fix(server): normalize web archive extraction permissions and harden cache cleanup (#6442)
 
-**File**: `crates/core/src/contract/executor/runtime/contract_ops.rs` (modified, +5/-18)
+**File**: `crates/core/src/server/app_packaging.rs` (modified, +910/-30)
 ```diff
-@@ -1,3 +1,4 @@
-+#![forbid(unsafe_code)]
- //! Concrete contract operations for `Executor<Runtime>`.
- //!
- //! These are the local-mode PUT/UPDATE/GET/verify/reclaim implementations
-@@ -18,7 +19,7 @@ impl Executor<Runtime> {
-         let key = contract.key();
-         let params = contract.params();
+@@ -23,7 +23,7 @@ pub enum WebContractError {
+     /// since it is the only way a site's author learns why the page does not
+     /// load. The decompressed-stream cap and the state-framing checks in
+     /// `TryFrom` still report `UnpackingError`, or `StoringError` when the cap
+-    /// trips while `unpack_in` reads a file's data; both are shown
++    /// trips while extracting a file's data; both are shown
+     /// generically. They fire only for padded or malformed archives, never for
+     /// an ordinary site under the network's state-size limit.
+     ///
+@@ -247,8 +247,12 @@ impl WebApp {
+     ///   whatever the tar headers claim.
+     ///
+     /// Overwrite is disabled so a republished contract cannot clobber files
+-    /// already present at the destination via a crafted duplicate entry. On any
+-    /// error, everything this call created under `dst` is removed again.
++    /// already present at the destination via a crafted duplicate entry.
++    /// Untrusted archive permission bits are ignored: directories and regular
++    /// files are created with safe default non-executable permissions so an
++    /// archive cannot leave read-only/untraversable directories or executable
++    /// static assets on disk. On any error, everything this call created under
++    /// `dst` is removed again.
+     #[instrument(level = "debug", skip(self, dst))]
+     pub fn unpack(&mut self, dst: impl AsRef<Path>) -> Result<(), WebContractError> {
+         let dst = dst.as_ref();
+@@ -258,10 +262,11 @@ impl WebApp {
+         let result = self.unpack_checked(dst, &mut created);
+         if result.is_err() {
+             for path in created.iter().rev() {
+-                let removed = if path.is_dir() {
+-                    std::fs::remove_dir_all(path)
+-                } else {
+-                    std::fs::remove_file(path)
++                let removed = match std::fs::symlink_metadata(path) {
++                    Ok(meta) if meta.file_type().is_dir() => remove_dir_all_permissive(path),
++                    Ok(_) => remove_file_permissive(path),
++                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
++                    Err(e) => Err(e),
+                 };
+                 if let Err(e) = removed {
+                     debug!("could not remove partial web archive output {path:?}: {e}");
+@@ -282,13 +287,16 @@ impl WebApp {
+         let reject = WebContractError::Refused;
  
--        if self.get_local_contract(key.id()).await.is_ok() {
-+        if self.has_local_contract(key.id()).await {
-             // The container's key and params drive the merge and the commit below,
-             // so verify they belong together first. `store_contract` is the store's
-             // guarded ingress: it refuses a key not derived from the container's code
-@@ -411,25 +412,11 @@ impl Executor<Runtime> {
-         Ok(new_state)
-     }
+         let mut decoded_web = self.decode_web()?;
+-        decoded_web.set_overwrite(false);
+-        decoded_web.set_preserve_mtime(false);
  
--    async fn get_local_contract(
--        &self,
--        id: &ContractInstanceId,
--    ) -> Result<State<'static>, Either<Box<RequestError>, anyhow::Error>> {
-+    async fn has_local_contract(&self, id: &ContractInstanceId) -> bool {
-         let Some(full_key) = self.lookup_key(id) else {
--            return Err(Either::Right(
--                StdContractError::MissingRelated { key: *id }.into(),
--            ));
-+            return false;
-         };
--        let Ok(contract) = self.state_store.get(&full_key).await else {
--            return Err(Either::Right(
--                StdContractError::MissingRelated { key: *id }.into(),
--            ));
--        };
--        // SAFETY: `contract` is alive for the remainder of this function,
--        // and `state` does not escape this scope, so the reborrowed slice
--        // remains valid for its entire use.
--        let state: &[u8] = unsafe { std::mem::transmute::<&[u8], &'_ [u8]>(contract.as_ref()) };
--        Ok(State::from(state))
-+        self.state_store.get(&full_key).await.is_ok()
-     }
+         let entries = decoded_web
+             .entries()
+             .map_err(|e| WebContractError::UnpackingError(anyhow::anyhow!(e)))?;
  
-     /// Verify and store a contract with depth=1 related contract resolution.
-```
-
-**File**: `crates/core/src/transport/peer_connection/streaming.rs` (modified, +113/-6)
-```diff
-@@ -769,7 +769,7 @@ impl StreamHandle {
-                 return Err(StreamError::Cancelled);
++        let dst_existed_before = !matches!(
++            std::fs::symlink_metadata(dst),
++            Err(e) if e.kind() == std::io::ErrorKind::NotFound
++        );
++        let mut canon_dst: Option<PathBuf> = None;
+         let mut total: u64 = 0;
+         let mut count: usize = 0;
+         for entry in entries {
+@@ -321,14 +329,16 @@ impl WebApp {
+                 .map_err(|e| WebContractError::UnpackingError(anyhow::anyhow!(e)))?
+                 .into_owned();
+ 
+-            // Reject absolute paths and any `..` component before touching the
+-            // filesystem. `tar`'s own `unpack_in` would merely *skip* such
+-            // entries; we want a hard error so a malicious archive is visible
+-            // to the operator instead of partially extracting.
++            // Reject absolute/rooted paths and any `..` component before
++            // touching the filesystem (checking `RootDir` as well as
++            // `is_absolute()` so leading `/` or `\` is rejected on Windows too).
+             if path.is_absolute()
+-                || path
+-                    .components()
+-                    .any(|c| matches!(c, Component::ParentDir | Component::Prefix(_)))
++                || path.components().any(|c| {
++                    matches!(
++                        c,
++                        Component::ParentDir | Component::Prefix(_) | Component::RootDir
++                    )
++                })
+             {
+                 return Err(reject(format!(
+                     "the website contains the path {}, which points outside the website.",
+@@ -361,24 +371,48 @@ impl WebApp {
+                 )));
              }
  
--            // Try to assemble (lock-free access to buffer)
-+            // Try to assemble from buffer
-             if self.buffer.is_complete() {
-                 if let Some(data) = self.buffer.assemble() {
-                     return Ok(data);
-@@ -953,9 +953,9 @@ impl StreamingInboundStream {
-     /// defence in depth: it keeps this exit tied to what THIS reader yielded,
-     /// not only to what the buffer received.
-     fn reached_end(&self, next_idx: u32) -> bool {
--        self.handle.buffer.is_complete()
--            && self.handle.buffer.get(next_idx).is_none()
--            && self.bytes_read >= self.handle.buffer.total_bytes()
-+        self.bytes_read >= self.handle.buffer.total_bytes()
-+            && self.handle.buffer.is_complete()
-+            && !self.handle.buffer.has_fragment(next_idx)
-     }
- 
-     /// The checks that must follow every `listen()` (the event_listener
-@@ -1002,7 +1002,7 @@ impl StreamingInboundStream {
-             self.handle.buffer.take(idx)
-         } else {
-             // Clone, leaving the fragment in place for other consumers
--            self.handle.buffer.get(idx).cloned()
-+            self.handle.buffer.get(idx)
-         }
-     }
- }
-@@ -1068,7 +1068,7 @@ impl Stream for StreamingInboundStream {
-             return Poll::Ready(None);
-         }
- 
--        // Try to get the next fragment (lock-free fast path)
-+        // Try to get the next fragment (fast path)
-         if let Some(data) = self.try_get_fragment(next_idx) {
-             self.listener = None;
-             self.next_fragment = next_idx + 1;
-@@ -3185,4 +3185,111 @@ mod tests {
-              even though the allocated overflow slot is still empty"
-         );
-     }
-+
-+    /// Intentionally mixes `stream_with_reclaim()` with `stream()` and
-+    /// `try_assemble()` on forks/clones of the same `StreamHandle`: while the
-+    /// single-consumer contract says callers should not rely on the non-reclaim
-+    /// reader receiving every fragment, safe Rust must never exhibit UB or data
-+    /// corruption when they race concurrently.
-+    #[test]
-+    fn concurrent_stream_assemble_and_stream_with_reclaim_are_sound() {
-+        use super::super::streaming_buffer::FRAGMENT_PAYLOAD_SIZE;
-+        use std::sync::Barrier;
-+        use std::thread;
-+
-+        let frag_count = 300usize;
-+        let payload_len = FRAGMENT_PAYLOAD_SIZE;
-+        let total = (frag_count * payload_len) as u64;
-+        let expected_full: Vec<u8> = (1..=frag_count)
-+            .flat_map(|i| std::iter::repeat_n((i & 0xff) as u8, payload_len))
-+            .collect();
-+
-+        for _ in 0..20 {
-+            let handle = StreamHandle::new(make_stream_id(), total);
-+            for i in 1..=frag_count {
-+                handle
-+                    .push_fragment(i as u32, Bytes::from(vec![(i & 0xff) as u8; payload_len]))
-+                    .unwrap();
-+            }
-+
-+            let barrier = Arc::new(Barrier::new(3));
-+
-+            let h_stream = handle.fork();
-+            let bar_stream = Arc::clone(&barrier);
-+            let t_stream = thread::spawn(move || {
-+                let mut s = h_stream.stream();
-+                let waker = futures::task::noop_waker();
-+                let mut cx = Context::from_waker(&waker);
-+                bar_stream.wait();
-+                let mut idx = 1usize;
-+                loop {
-+                    match s.poll_next_unpin(&mut cx) {
-+                        Poll::Ready(Some(Ok(chunk))) => {
-+                            assert_eq!(chunk.len(), payload_len);
-+                            assert!(chunk.iter().all(|&b| b == (idx & 0xff) as u8));
-+                            idx += 1;
-+                        }
-+                        Poll::Ready(Some(Err(e))) => {
-+                            panic!("unexpected stream error at fragment {idx}: {e:?}");
-+                        }
-+                        Poll::Ready(None) => {
-+                            assert_eq!(idx - 1, frag_count);
-+                            break;
-+                        }
-+                        Poll::Pending => {
-+                            // Allowed only when `t_reclaim` already reclaimed
-+                            // fragment `idx` before this reader reached it.
-+                            assert!(idx <= frag_count);
-+                            break;
-+                        }
-+                    }
-+                }
-+            });
-+
-+            let h_asm = handle.clone();
-+            let bar_asm = Arc::clone(&barrier);
-+            let exp_asm = expected_full.clone();
-+            let t_asm = thread::spawn(move || {
-+                bar_asm.wait();
-+                if let Some(assembled) = h_asm.try_assemble() {
-+                    assert_eq!(assembled, exp_asm);
-+                }
-+            });
-+
-+            let h_reclaim = handle.fork();
-+            let bar_reclaim = Arc::clone(&barrier)
+-            // Remember the first new top-level path so a failure can remove
+-            // what this call created without touching what was already in `dst`.
+-            if let Some(first) = path.components().find_map(|c| match c {
+-                Component::Normal(n) => Some(dst.join(n)),
+-                Component::Prefix(_)
+-                | Component::RootDir
+-                | Component::CurDir
+-                | Component::ParentDir => None,
+-            }) {
+-                if !first.exists() && !created.contains(&first) {
++            let normal_parts =
++                collect_normal_components(&path).map_err
 ```
 
-**File**: `crates/core/src/transport/peer_connection/streaming_buffer.rs` (modified, +440/-86)
+**File**: `crates/core/src/server/path_handlers.rs` (modified, +104/-10)
 ```diff
-@@ -44,12 +44,25 @@ pub(crate) const FRAGMENT_PAYLOAD_SIZE: usize = packet_data::MAX_DATA_SIZE - 41;
+@@ -166,10 +166,10 @@ const UNPACK_FAILED_PREFIX: &str = "failed unpacking contract: ";
+ /// the negative cache records.
  ///
- /// A chunk is 2 KiB of slot pointers covering ~280 KiB of payload. Small
- /// enough that the fragment which triggers a chunk's allocation is the same
--/// order of size as the chunk; large enough that the table of chunk pointers
--/// stays small (about 14 KiB at `MAX_STREAM_TOTAL_BYTES`).
-+/// order of size as the chunk; large enough that the table of chunk entries
-+/// stays small (about 18 KiB at `MAX_STREAM_TOTAL_BYTES`).
- const SLOTS_PER_CHUNK: usize = 256;
+ /// That includes a [`WebContractError::StoringError`], although it can be a
+-/// node fault (disk full). It comes from `tar`'s `unpack_in`, which also
+-/// READS the entry's data and refuses a duplicate entry (`set_overwrite(false)`),
+-/// so a truncated or corrupt stream, the decoder cap tripping mid-file, or a
+-/// crafted duplicate all surface as the same variant. Leaving those uncached
++/// node fault (disk full). Extraction also reads the entry's data and refuses
++/// a duplicate entry (`create_new(true)`), so a truncated or corrupt stream,
++/// the decoder cap tripping mid-file, or a crafted duplicate all surface as
++/// the same variant. Leaving those uncached
+ /// would let a hostile archive be fetched and unpacked again on every request;
+ /// caching a real disk fault only delays its retry to the end of the window.
+ fn unpack_error(key: &str, err: &WebContractError) -> WebSocketApiError {
+@@ -464,7 +464,7 @@ const MAX_REWRITTEN_ASSET_BYTES: u64 = 16 * 1024 * 1024;
+ /// Bumped whenever the unpack rules change, so a cache written under older,
+ /// weaker rules no longer matches the stored state hash and is unpacked again
+ /// (and rejected, if it violates the new limits) on the next reconcile.
+-const WEBAPP_CACHE_FORMAT: u64 = 2;
++const WEBAPP_CACHE_FORMAT: u64 = 3;
  
- /// One lazily allocated chunk of fragment slots.
--type SlotChunk = Box<[AtomicPtr<Bytes>]>;
-+struct SlotChunk {
-+    slots: Box<[AtomicPtr<Bytes>]>,
-+    /// Synchronizes readers dereferencing published slot pointers (`get`,
-+    /// `assemble`, `iter`, `iter_contiguous`) against reclaimers freeing them
-+    /// (`take`, `mark_consumed`).
-+    ///
-+    /// `insert` never acquires this lock, so fragment writes remain lock-free.
-+    /// Readers hold a short shared `read()` guard only while dereferencing a
-+    /// slot pointer to clone `Bytes` (an O(1) refcount increment) or copy bytes
-+    /// into an assembly buffer. Reclaimers hold the exclusive `write()` guard
-+    /// while swapping a slot to [`TAKEN`], ensuring no reader can still hold a
-+    /// raw pointer to a slot whose `Box<Bytes>` is about to be freed.
-+    reclaim_barrier: parking_lot::RwLock<()>,
+ /// Read `path` whole, refusing files larger than `limit` bytes. The bound is
+ /// enforced on the bytes actually read, not on the file's reported length, so a
+@@ -941,7 +941,7 @@ async fn remove_cache_entry(root: &Path, encoded: &str) -> std::io::Result<()> {
+         Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+         Err(err) => return Err(err),
+     }
+-    match tokio::fs::remove_dir_all(root.join(encoded)).await {
++    match super::app_packaging::remove_dir_all_permissive_async(root.join(encoded)).await {
+         Ok(()) => Ok(()),
+         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
+         Err(err) => Err(err),
+@@ -1904,8 +1904,14 @@ async fn unpack_if_stale(
+             unpack_error(&key.to_string(), &err)
+         }
+ 
+-        // Clear existing cache if any; may not exist yet
+-        let _cleanup = tokio::fs::remove_dir_all(&path).await;
++        // Clear existing cache if any; NotFound is already treated as Ok(()).
++        // Propagate genuine cleanup failures as NodeError so a local disk/lock
++        // fault never mixes stale and new files or gets negative-cached as 400.
++        super::app_packaging::remove_dir_all_permissive_async(path.clone())
++            .await
++            .map_err(|e| WebSocketApiError::NodeError {
++                error_cause: format!("Failed to clear cache dir: {e}"),
++            })?;
+         tokio::fs::create_dir_all(&path)
+             .await
+             .map_err(|e| WebSocketApiError::NodeError {
+@@ -1930,7 +1936,9 @@ async fn unpack_if_stale(
+             // reclaim what it leaves: an empty directory contributes 0 bytes to a
+             // budget measured in bytes. With the cold fetch no longer gated on
+             // local presence, that would be one attacker-named directory per key.
+-            if let Err(cleanup_failed) = tokio::fs::remove_dir_all(&path).await {
++            if let Err(cleanup_failed) =
++                super::app_packaging::remove_dir_all_permissive_async(path.clone()).await
++            {
+                 debug!("webapp cache: could not remove failed unpack dir: {cleanup_failed}");
+             }
+             // The stored hash described the directory just removed. Leave it and the
+@@ -3234,6 +3242,92 @@ mod tests {
+         assert!(dir_present(root.path(), &ids[3]));
+     }
+ 
++    /// A legacy cache entry containing `0o500`/`0o000` subdirectories (from an
++    /// older build before archive permissions were normalized) must still be
++    /// evictable by the LRU sweep and replaceable by `unpack_if_stale`.
++    #[cfg(unix)]
++    #[tokio::test]
++    async fn webapp_cache_eviction_and_reunpack_succeed_on_legacy_read_only_dirs() {
++        use std::os::unix::fs::PermissionsExt;
++
++        let root = tempfile::tempdir().expect("tempdir");
++        let victim = cache_id(99, 0);
++        let keeper = cache_id(99, 1);
++
++        let victim_size = seed_cache_entry(root.path(), &victim, 4096, Duration::from_secs(86_400));
++        let keeper_size = seed_cache_entry(root.path(), &keeper, 4096, Duration::from_secs(60));
++
++        // Lock a subdirectory inside `victim` as 0o500 (readable so dir_size
++        // counts it, non-writable so plain remove_dir_all fails with EACCES).
++        let locked_dir = root.path().join(victim.encode()).join("locked");
++        std::fs::create_dir_all(&locked_dir).expect("create locked dir");
++        std::fs::write(locked_dir.join("blob.bin"), vec![0x5Au8; 4096]).expect("write blob");
++        std::fs::set_permissions(&locked_dir, std::fs::Permissions::from_mode(0o500))
++  
+```
+
+---
+
+### Incident Patch 2: `c9c73e2e` (2026-11-29)
+**Commit Message**: fix(executor): roll back wasm blobs, disk charges, and init tracker on failed contract puts (#6441)
+
+**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +1224/-9)
+```diff
+@@ -20,15 +20,15 @@
+ //! call sites in `executor_impl.rs` (220/246/417/434 …) are the real ones. No
+ //! wasm compilation needed — the mock stores state without executing code.
+ //!
+-//! Scope note: the `contract_ops.rs` gate sites (`perform_contract_put` re-PUT
+-//! growth-only, `verify_and_store_contract`) live on `Executor<Runtime>` only
+-//! (real wasmtime, unreachable via any mock runtime) and would require a compiled
+-//! test-contract fixture to reach past `validate_state`. They call the SAME
+-//! `Ring::{admit_wasm_write, admit_state_write, admit_state_update,
+-//! record_wasm_write, record_wasm_removed}` methods proven here; the
+-//! charge/reverse wiring pattern is identical. The high-value, error-prone
+-//! rollback branches (wasm-charge reversal on a state-gate rejection) are the
+-//! bridged ones covered below.
++//! Scope note: both `bridged_upsert_contract_state` (`executor_impl.rs`) and
++//! `verify_and_store_contract` (`contract_ops.rs`) share the same
++//! `PendingNewContractRollback`, `cleanup_partial_state_on_store_err`, and
++//! `rollback_pending_new_contract` helpers. The bridged tests below use
++//! `Executor<MockWasmRuntime, MockStateStorage>` to inject storage, params, and
++//! delete failures deterministically, while the `Executor<Runtime>` tests at
++//! the bottom exercise `verify_and_store_contract` end-to-end with a real
++//! `ContractStore`, real `StateStore`, real `OpManager`, and compiled WASM
++//! test-contract fixture.
+ 
+ use either::Either;
+ use freenet_stdlib::prelude::*;
+@@ -449,3 +449,1218 @@ fn dedup_probe_call_sites_use_code_blob_stored() {
+          fetch_contract probe (double-counts shared code across executors, #4218)"
+     );
+ }
++
++#[tokio::test(flavor = "current_thread")]
++async fn v1_put_invalid_state_removes_wasm_blob_reverses_charge_and_clears_init_tracker() {
++    use super::super::mock_wasm_runtime::ValidateOverride;
++
++    let (op_manager, _guards) = build_op_manager("rollback-invalid-put").await;
++    let contract = test_contract(b"rollback_invalid_put_contract");
++    let key = contract.key();
++    let seed_key = test_contract(b"rollback_invalid_seed_key").key();
++    install_tight_budget(
++        &op_manager,
++        seed_key,
++        1024,
++        MIN_DEFAULT_HOSTING_BUDGET_BYTES,
++    );
++
++    let wasm_before = op_manager
++        .ring
++        .disk_usage_stats_for_test()
++        .expect("tracker seeded")
++        .wasm_bytes;
++
++    let mut executor =
++        Executor::new_mock_wasm("t", MockStateStorage::new(), None, Some(op_manager.clone()))
++            .await
++            .expect("build mock-wasm executor");
++    executor
++        .mock_runtime_mut()
++        .validate_overrides
++        .insert(*key.id(), ValidateOverride::Invalid);
++
++    let err = executor
++        .upsert_contract_state(
++            key,
++            Either::Left(WrappedState::new(vec![1u8; 32])),
++            RelatedContracts::default(),
++            Some(contract.clone()),
++        )
++        .await
++        .expect_err("invalid PUT must fail");
++    assert!(
++        err.to_string().to_lowercase().contains("invalid"),
++        "expected invalid-put error, got: {err}"
++    );
++
++    assert!(
++        !executor
++            .mock_runtime_mut()
++            .contract_store
++            .code_blob_stored(key.code_hash()),
++        "invalid PUT must remove newly written wasm blob"
++    );
++    assert_eq!(
++        executor
++            .mock_runtime_mut()
++            .contract_store
++            .code_hash_from_id(key.id()),
++        None,
++        "invalid PUT must remove instance index entry"
++    );
++    assert!(
++        executor
++            .state_store
++            .get_params(&key)
++            .await
++            .expect("get_params")
++            .is_none(),
++        "invalid PUT must not leave an orphan params row"
++    );
++    let wasm_after = op_manager
++        .ring
++        .disk_usage_stats_for_test()
++        .expect("tracker seeded")
++        .wasm_bytes;
++    assert_eq!(
++        wasm_after, wasm_before,
++        "invalid PUT must reverse its wasm disk-budget charge"
++    );
++    assert!(
++        !executor.init_tracker.is_initializing(&key),
++        "invalid PUT must clear init_tracker"
++    );
 +}
- 
- /// Marker stored in a slot while an insert that has claimed it checks the
- /// byte limit, before the fragment is published. Never dereferenced or freed;
-@@ -239,13 +252,18 @@ impl<T: TimeSource> LockFreeStreamBuffer<T> {
-         base + 1
-     }
- 
-+    /// The allocated chunk containing 0-based index `idx`, or `None` if it has
-+    /// not yet been allocated. `idx` must be below `total_fragments`.
-+    fn chunk(&self, idx: usize) -> Option<&SlotChunk> {
-+        self.chunks[idx / SLOTS_PER_CHUNK].get()
-+    }
 +
-     /// The slot for 0-based index `idx`, or `None` if its chunk has not been
-     /// allocated (every slot in such a chunk is empty). `idx` must be below
-     /// `total_fragments`.
-     fn slot(&self, idx: usize) -> Option<&AtomicPtr<Bytes>> {
--        self.chunks[idx / SLOTS_PER_CHUNK]
--            .get()
--            .map(|chunk| &chunk[idx % SLOTS_PER_CHUNK])
-+        self.chunk(idx)
-+            .map(|chunk| &chunk.slots[idx % SLOTS_PER_CHUNK])
-     }
++#[tokio::test(flavor = "current_thread")]
++async fn v1_put_oversized_state_clears_init_tracker_and_reverses_wasm_charge() {
++    use crate::contract::executor::MAX_CONCURRENT_INITIALIZATIONS;
++    use crate::wasm_runtime::MAX_STATE_SIZE;
++
++    let (op_manager, _guards) = build_op_manager("rollback-oversized-put").await;
++    let seed_key = test_contract(b"rollback_oversized_seed_key").key();
++    install_tight_budget(
++        &op_manager,
++        seed_key,
++        1024,
++        MIN_DEFAULT_HOSTING_BUDGET_BYTES,
++    );
++
++    let wasm_before = op_manager
++        .ring
++        .disk_usage_stats_for_test()
++        .expect("tracker seeded")
++        .wasm_bytes;
++
++    let mut executor =
++        Executor::new_mock_wasm("t", MockStateStorage::ne
+```
+
+**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +31/-10)
+```diff
+@@ -1741,10 +1741,12 @@ mod remove_contract_tests {
+     /// `fetch_related_for_validation` (and therefore before any WASM call), so the
+     /// forged container is rejected without the module ever being compiled. The
+     /// control below relies on the same ordering from the other side: an HONEST
+-    /// second instance gets past the identity check and is indexed, then fails
+-    /// later in WASM validation because `vec![3u8; 64]` is not a real module. That
+-    /// asymmetry — indexed-and-failed-late versus refused-and-not-indexed — is
+-    /// what makes this discriminating rather than a blanket "PUT fails" assertion.
++    /// second instance gets past the identity check and reaches WASM compilation,
++    /// where `vec![3u8; 64]` fails to parse as a WebAssembly module (and rollback
++    /// then removes the failed second instance's index row while preserving the
++    /// sibling's index and shared blob). That asymmetry (reached WASM compilation
++    /// versus refused at the identity check before WASM compilation) is what
++    /// makes this discriminating rather than a blanket "PUT fails" assertion.
+     #[tokio::test]
+     async fn already_stored_branch_refuses_an_underived_instance() {
+         use crate::contract::executor::ContractExecutor;
+@@ -1770,31 +1772,50 @@ mod remove_contract_tests {
+         );
  
-     /// The slot for 0-based index `idx`, allocating its chunk if needed.
-@@ -256,9 +274,12 @@ impl<T: TimeSource> LockFreeStreamBuffer<T> {
-             // The last chunk only covers the slots that exist.
-             let start = chunk_idx * SLOTS_PER_CHUNK;
-             let len = (self.total_fragments as usize - start).min(SLOTS_PER_CHUNK);
--            (0..len).map(|_| AtomicPtr::new(ptr::null_mut())).collect()
-+            SlotChunk {
-+                slots: (0..len).map(|_| AtomicPtr::new(ptr::null_mut())).collect(),
-+                reclaim_barrier: parking_lot::RwLock::new(()),
+         // CONTROL first: an honest second instance of the same code. Its identity
+-        // is derived, so the branch indexes it; it then dies in WASM validation.
++        // is derived, so the branch indexes it, proceeds to WASM compilation
++        // (failing on the non-WASM payload rather than the identity check), and
++        // rolls back the failed second instance's index row while keeping the
++        // first instance and shared blob intact.
+         let (honest_b, honest_b_key) = make_contract(3, 9);
+         assert_eq!(
+             honest_b_key.code_hash(),
+             honest_key.code_hash(),
+             "fixture must share the code blob"
+         );
+         assert_ne!(honest_b_key.id(), honest_key.id(), "must be a NEW instance");
+-        let control = executor
++        let control_err = executor
+             .upsert_contract_state(
+                 honest_b_key,
+                 Either::Left(WrappedState::new(vec![7u8; 8])),
+                 RelatedContracts::default(),
+                 Some(honest_b),
+             )
+-            .await;
++            .await
++            .expect_err("non-WASM control payload must fail in WASM compilation");
++        let control_msg = format!("{control_err:?}");
+         assert!(
+-            !format!("{control:?}").contains("identity does not match its code"),
++            !control_msg.contains("identity does not match its code"),
+             "an honestly-derived instance must pass the identity check (it may fail \
+-             later in WASM validation): {control:?}"
++             later in WASM validation): {control_msg}"
++        );
++        assert!(
++            control_msg.contains("magic") || control_msg.contains("WebAssembly"),
++            "honest control must reach WASM compilation after passing store_contract, \
++             got: {control_msg}"
+         );
+         assert_eq!(
+             executor.runtime.code_hash_from_id(honest_b_key.id()),
++            None,
++            "rollback must clean up the failed second instance's index row"
++        );
++        assert_eq!(
++            executor.runtime.code_hash_from_id(honest_key.id()),
+             Some(*honest_key.code_hash()),
+-            "the honest new instance must have been indexed by the guarded ingress"
++            "rollback of the second instance must preserve the existing sibling's index"
++        );
++        assert!(
++            wasm_path(&contracts_dir, &honest_key).exists(),
++            "rollback of the second instance must preserve the shared code blob"
+         );
+ 
+         // Now the forgery: same code, so the blob is present and the branch is
+```
+
+**File**: `crates/core/src/contract/executor/runtime/contract_ops.rs` (modified, +110/-92)
+```diff
+@@ -424,7 +424,7 @@ impl Executor<Runtime> {
+     /// 1. Store the contract code in the runtime store
+     /// 2. Validate state (fetching related contracts if requested, one round only)
+     /// 3. If valid, persist to state_store
+-    async fn verify_and_store_contract(
++    pub(in crate::contract::executor) async fn verify_and_store_contract(
+         &mut self,
+         state: WrappedState,
+         contract: ContractContainer,
+@@ -442,6 +442,23 @@ impl Executor<Runtime> {
+             "starting contract verification and storage"
+         );
+ 
++        // Classify new vs already-hosted contract BEFORE mutating `contract_store`
++        // or disk accounting, so failure on an already-hosted contract (for
++        // example a re-store via `get_updated_state` or a transient storage
++        // error) never deletes a live contract's index or `.wasm` blob.
++        let is_new_contract = match self.state_store.get(&key).await {
++            Ok(_) => false,
++            Err(StateStoreError::MissingContract(_)) => true,
++            Err(err @ (StateStoreError::Any(_) | StateStoreError::StateTooLarge { .. })) => {
++                return Err(ExecutorError::other(err));
 +            }
-         });
--        &chunk[idx % SLOTS_PER_CHUNK]
-+        &chunk.slots[idx % SLOTS_PER_CHUNK]
++        };
++        let instance_already_indexed = self
++            .runtime
++            .contract_store
++            .code_hash_from_id(key.id())
++            .is_some();
++
+         // Disk-budget admission gate for the code blob (#4683, PR 3): charge the
+         // blob only if it is not already on disk (dedup — a re-PUT of existing
+         // code adds nothing). Reject before storing; nothing has landed.
+@@ -494,8 +511,9 @@ impl Executor<Runtime> {
+         // Charge the newly-written blob to the disk tracker NOW (#4683), before
+         // the state gate below, so the state gate sees the wasm just stored (no
+         // per-PUT double-count overshoot) and a burst of distinct-code PUTs stays
+-        // bounded within a du-walk window. Reversed at each removal site below if
+-        // the PUT fails. Only when the code was newly stored (deduped away above).
++        // bounded within a du-walk window. Rolled back by the single error
++        // handler below if a new-contract PUT fails. Only when the code was
++        // newly stored (deduped away above).
+         let charged_wasm: Option<usize> = if !code_already_stored {
+             if let Some(op_manager) = &self.op_manager {
+                 op_manager.ring.record_wasm_write(blob_len);
+@@ -506,103 +524,103 @@ impl Executor<Runtime> {
+         } else {
+             None
+         };
++        let mut pending = super::executor_impl::PendingNewContractRollback {
++            remove_contract: is_new_contract && (!code_already_stored || !instance_already_indexed),
++            charged_wasm,
++            init_started: false,
++        };
+ 
+-        // Validate with depth=1 related contract resolution.
+-        //
+-        // DEPTH PROTECTION: fetch_related_for_validation enforces depth=1 —
+-        // if validate_state returns RequestRelated(ids), we fetch those contracts
+-        // and retry exactly once. A second RequestRelated is rejected as an error.
+-        // This prevents:
+-        //   - Recursive depth (related contracts requesting their own related contracts)
+-        //   - Amplification attacks (contract requesting new contracts on every retry)
+-        //   - Self-reference (contract requesting its own state)
+-        //   - Excessive fan-out (max 10 related contracts per request)
+-        // See MAX_RELATED_CONTRACTS_PER_REQUEST and RELATED_FETCH_TIMEOUT constants.
+-        let result = self
+-            .fetch_related_for_validation_network(
+-                &key,
+-                &params,
+-                &state,
+-                &related_contracts,
+-                Some(&contract_for_validation),
+-                // Fresh PUT (verify_and_store_contract) returns a PutResponse, so a
+-                // validation failure must surface as a Put variant, not Update
+-                // (#4864 round-9 item 4).
+-                ValidationOpKind::Put,
+-            )
+-            .await
+-            .inspect_err(|_| {
+-                if let Err(e) = self.runtime.contract_store.remove_contract(&key) {
+-                    tracing::warn!(contract = %key, error = %e, "failed to remove contract after validation failure");
+-                }
+-                // Reverse the wasm charge (#4683): the blob is removed.
+-                if let (Some(len), Some(op_manager)) = (charged_wasm, &self.op_manager) {
+-                    op_manager.ring.record_wasm_removed(len);
+-                }
+-            })?;
++        let written_bytes = state.as_ref().len();
++        let store_result: Result<(), ExecutorError> = async {
++            // Validate with depth=1 related contract resolution.
++            //
++            // DEPTH PROTECTION: fetch_related_for_validation enforces depth=1 —
++            // if validate_state returns RequestRelated(ids), we fetch those contracts
++          
+```
+
+**File**: `crates/core/src/wasm_runtime/mock_state_storage.rs` (modified, +20/-0)
+```diff
+@@ -35,6 +35,8 @@ pub struct FailureConfig {
+     pub fail_next_gets: usize,
+     /// Fail the next N get_params operations
+     pub fail_next_get_params: usize,
++    /// Fail the next N remove operations
++    pub fail_next_removes: usize,
+     /// Fail only for specific keys
+     pub fail_for_keys: Vec<ContractKey>,
+ }
+@@ -106,6 +108,12 @@ impl MockStateStorage {
+         inner.failure_config.fail_next_get_params = count;
      }
  
-     /// The raw pointer in slot `idx`, markers included (NULL if the chunk is
-@@ -268,21 +289,49 @@ impl<T: TimeSource> LockFreeStreamBuffer<T> {
-             .map_or(ptr::null_mut(), |slot| slot.load(Ordering::Acquire))
-     }
- 
--    /// The fragment in slot `idx`: NULL if the slot is empty, its chunk is
--    /// unallocated, an insert has claimed it but not yet published, or a
--    /// reader has taken it.
--    fn load(&self, idx: usize) -> *mut Bytes {
-+    /// Whether slot `idx` currently holds a published (non-marker) fragment.
-+    /// Does not dereference the pointer and does not acquire `reclaim_barrier`.
-+    fn has_slot(&self, idx: usize) -> bool {
-         let ptr = self.load_raw(idx);
--        if is_marker(ptr) { ptr::null_mut() } else { ptr }
-+        !ptr.is_null() && !is_marker(ptr)
-     }
- 
--    /// Atomically take the published fragment in slot `idx`, leaving
--    /// [`TAKEN`] behind (NULL if there was none). A slot claimed by an
-+    /// Lock-free presence check for a 1-indexed fragment number.
-+    ///
-+    /// Unlike [`Self::get`], this never acquires `reclaim_barrier` or clones
-+    /// `Bytes`, because it never dereferences the slot pointer.
-+    pub(crate) fn has_fragment(&self, fragment_number: u32) -> bool {
-+        if fragment_number == 0 || fragment_number > self.total_fragments {
-+            return false;
-+        }
-+        self.has_slot((fragment_number - 1) as usize)
++    /// Set to fail the next N remove operations.
++    pub fn fail_next_removes(&self, count: usize) {
++        let mut inner = self.inner.lock().unwrap();
++        inner.failure_config.fail_next_removes = count;
 +    }
 +
-+    /// Returns a cheap refcount-cloned `Bytes` for slot `idx` if published and
-+    /// not yet reclaimed.
-+    fn load_cloned(&self, idx: usize) -> Option<Bytes> {
-+        let chunk = self.chunk(idx)?;
-+        let _guard = chunk.reclaim_barrier.read();
-+        let ptr = chunk.slots[idx % SLOTS_PER_CHUNK].load(Ordering::Acquire);
-+        if ptr.is_null() || is_marker(ptr) {
-+            return None;
-+
+     /// Add a key that should always fail.
+     pub fn fail_for_key(&self, key: ContractKey) {
+         let mut inner = self.inner.lock().unwrap();
+@@ -300,6 +308,18 @@ impl StateStorage for MockStateStorage {
+ 
+     async fn remove(&self, key: &ContractKey) -> Result<(), Self::Error> {
+         let mut inner = self.inner.lock().unwrap();
++        if Self::should_fail_for_key(&inner, key) {
++            return Err(MockStorageError::InjectedFailure(format!(
++                "remove failed for key {}",
++                key
++            )));
++        }
++        if inner.failure_config.fail_next_removes > 0 {
++            inner.failure_config.fail_next_removes -= 1;
++            return Err(MockStorageError::InjectedFailure(
++                "remove operation failed (injected)".to_string(),
++            ));
++        }
+         // HashMap::remove on an absent key is fine, so this is idempotent.
+         inner.states.remove(key);
+         inner.params.remove(key);
 ```
 
 ---
 
-### Incident Patch 2: `5e9d79c9` (2026-11-28)
-**Commit Message**: fix(service): bound fast crashes and rapid exit-42 loops in macOS launchd wrapper (#6435)
+### Incident Patch 3: `81e49c02` (2026-11-29)
+**Commit Message**: fix(put): a relay that stored the contract reports success when its forward is lost (#6439)
 
-**File**: `crates/core/src/bin/commands/auto_update.rs` (modified, +9/-11)
+**File**: `crates/core/src/operations.rs` (modified, +9/-6)
 ```diff
-@@ -43,19 +43,17 @@ pub const EXIT_CODE_UPDATE_NEEDED: i32 = 42;
- /// operator, loudly, when an update was detected but will not be applied.
- pub const SUPERVISED_ENV_VAR: &str = "FREENET_SUPERVISED";
- 
--/// Environment variable set ONLY by the freshly-generated Freenet **systemd** units
--/// (see `service/linux.rs`) on the `freenet network` child. Its presence is positive
--/// evidence that the supervising unit understands the distinct fast-crash exit code
--/// 45 (#4551): the unit keeps 45 OUT of `SuccessExitStatus` (so it counts toward
--/// `StartLimitBurst`), sets `StartLimitAction=none`, and fires `ExecStopPost`
--/// `freenet update` on exit 42 OR 45.
-+/// Environment variable set by supervisors that understand the distinct
-+/// fast-crash exit code 45 (#4551): regenerated Freenet systemd units
-+/// (`service/linux.rs`), the macOS launchd CLI wrapper (`service/macos.rs`),
-+/// and the Docker startup script. Each counts exit 45 toward crash-loop limits
-+/// and still runs `freenet update` on exit 42 or 45.
- ///
- /// The node entry point gates [`freenet::enable_fast_crash_exit_code`] on this
--/// marker. Unlike [`SUPERVISED_ENV_VAR`], the macOS/Windows run-wrapper does NOT set
--/// it (the wrapper only understands exit 42), and an OLD systemd unit (e.g. a node
--/// auto-updated to a 45-aware binary but whose unit file was never regenerated) won't
--/// have it either — so in those cases the node keeps emitting the non-failure
--/// self-healing exit 42 rather than a 45 the supervisor would mishandle.
-+/// marker. Unlike [`SUPERVISED_ENV_VAR`], the in-process macOS DMG/Windows
-+/// run-wrapper does NOT set it (it only handles exit 42), and an OLD systemd
-+/// unit or wrapper won't have it either, so in those cases the node keeps
-+/// emitting exit 42.
- pub const SYSTEMD_FAST_CRASH_ENV_VAR: &str = "FREENET_SYSTEMD_FAST_CRASH";
- 
- /// Whether the running node appears to be under a supervisor that will catch
-```
-
-**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +12/-12)
-```diff
-@@ -35,18 +35,18 @@
- //!
- //! It deliberately does NOT count as a crash:
- //!   * exit 0 (graceful shutdown), 43 (another instance already running),
--//!   * exit 42. On a systemd unit (which sets [`SYSTEMD_FAST_CRASH_ENV_VAR`])
--//!     a real sub-60s crash uses 45, so a 42 is the node *voluntarily*
--//!     stepping forward to a newer release — counting it would cause a
--//!     spurious backward rollback during a release+hotfix cascade. On the
--//!     macOS/in-process wrappers (no fast-crash marker) the node emits 42 for
--//!     *both* a fatal-listener boot-wedge and a voluntary update, so 42 is
--//!     irreducibly ambiguous there; we treat it as NOT-a-crash to avoid the
--//!     spurious rollback, accepting that a fatal-listener boot-wedge under
--//!     those wrappers is bounded by the wrapper's own consecutive-failure cap
--//!     rather than auto-rolled-back (unchanged from pre-#4073). Panics /
--//!     signals / early errors under those wrappers DO roll back, since they
--//!     use unambiguous crash codes.
-+//!   * exit 42. Under a systemd unit or the macOS launchd CLI wrapper (both set
-+//!     [`SYSTEMD_FAST_CRASH_ENV_VAR`]) a real sub-60s crash uses 45, so a 42 is
-+//!     the node *voluntarily* stepping forward to a newer release: counting it
-+//!     would cause a spurious backward rollback during a release+hotfix cascade.
-+//!     Under the in-process DMG/Windows run-wrapper (no fast-crash marker) the
-+//!     node emits 42 for *both* a fatal-listener boot-wedge and a voluntary
-+//!     update, so 42 is irreducibly ambiguous there; we treat it as NOT-a-crash
-+//!     to avoid the spurious rollback, accepting that a fatal-listener
-+//!     boot-wedge under the in-process wrapper is bounded by the wrapper's own
-+//!     consecutive-failure cap rather than auto-rolled-back (unchanged from
-+//!     pre-#4073). Panics / signals / early errors under those wrappers DO roll
-+//!     back, since they use unambiguous crash codes.
- //!
- //! Every supervisor that runs `freenet update` after the node stops forwards
- //! the node's exit status via [`POST_STOP_EXIT_CODE_ENV_VAR`]; `freenet update`
-```
-
-**File**: `crates/core/src/bin/commands/service/macos.rs` (modified, +397/-15)
-```diff
-@@ -140,6 +140,13 @@ pub fn generate_wrapper_script(binary_path: &std::path::Path) -> String {
- # wrapper, so it logs an informational message rather than a loud "no supervisor,
- # update will not be applied" error on exit.
- export {supervised_env}=1
-+# Advertise that this wrapper handles the fast-crash exit code 45 (#4551).
-+# Sub-60s fatal listener, QUIC bind, and redb-poison aborts then emit exit 45
-+# instead of 42 so they route through the post-crash branch below (running
-+# `freenet update` with exit 45 for self-heal and #4073 probation rollback,
-+# then applying exponential backoff and counting toward MAX_CONSECUTIVE_FAILURES)
-+# rather than spinning on exit 42 + already-up-to-date.
-+export {fast_crash_marker}=1
- 
- BACKOFF=10       # Initial backoff in seconds
- MAX_BACKOFF=300  # Maximum backoff (5 minutes)
-@@ -155,6 +162,12 @@ CONSECUTIVE_FAILURES=0
- # exit-0/exit-43 paths below). A non-zero exit here would just relaunch a fresh
- # wrapper with CONSECUTIVE_FAILURES reset to 0, defeating the cap entirely.
- MAX_CONSECUTIVE_FAILURES=50
-+# Minimum child runtime (seconds) for an exit-42 + already-up-to-date cycle to
-+# be treated as a benign no-op. Sub-60s exit-42 loops (for example under an
-+# older binary that does not emit exit 45, or a repeated startup check against a
-+# rate-limited/pinned release) still count toward backoff and the give-up cap.
-+# Matches p2p_impl::MIN_HEALTHY_UPTIME_FOR_UPDATE_EXIT (60s).
-+MIN_FAST_CRASH_RUNTIME=60
- # A child that ran healthily for at least this long before exiting is treated as
- # "made progress": its failure does NOT count toward the consecutive cap. This
- # keeps the cap aimed at a tight CRASH LOOP (repeated fast failures) rather than
-@@ -348,11 +361,13 @@ while true; do
-         EXIT_CODE=$?
-     done
-     # How long the child ran this cycle. A long healthy run before a later
--    # non-zero exit clears the consecutive-failure streak (see give_up_if_failing
--    # / MIN_HEALTHY_RUNTIME) so only a tight crash loop trips the cap.
-+    # non-zero exit clears the consecutive-failure streak and backoff (see
-+    # give_up_if_failing / MIN_HEALTHY_RUNTIME) so only a tight crash loop
-+    # trips the cap.
-     CHILD_RUNTIME=$(( $(date +%s) - CHILD_START ))
-     if [ "$CHILD_RUNTIME" -ge "$MIN_HEALTHY_RUNTIME" ]; then
-         CONSECUTIVE_FAILURES=0
-+        BACKOFF=10
-     fi
- 
-     if [ $EXIT_CODE -eq 42 ]; then
-@@ -369,20 +384,25 @@ while true; do
-         else
-             UPDATE_RC=$?
-             if [ "$UPDATE_RC" -eq {already_up_to_date} ]; then
--                # Benign no-op: `freenet update` exited "already up to date" — no
--                # update was performed because we are already current, the target
--                # is rate-limited, pinned known-bad, or install-gated (#4073).
--                # This is NOT a failure, so it must NOT count toward the give-up
--                # cap; just restart the same binary after a short pause.
--                log_event "Update reported nothing to do (exit $UPDATE_RC); restarting without counting a failure."
--                PORT_CONFLICT_KILLS=0
--                BACKOFF=10
--                sleep 2
--                continue
-+                if [ "$CHILD_RUNTIME" -ge "$MIN_FAST_CRASH_RUNTIME" ]; then
-+                    # Benign no-op after a healthy run: `freenet update` exited
-+                    # "already up to date" (already current, rate-limited,
-+                    # pinned known-bad, or install-gated, #4073). Not a failure,
-+                    # so do not count toward the give-up cap; restart promptly.
-+                    log_event "Update reported nothing to do (exit $UPDATE_RC); restarting without counting a failure."
-+                    PORT_CONFLICT_KILLS=0
-+                    BACKOFF=10
-+                    sleep 2
-+                    continue
-+                fi
-+                CONSECUTIVE_FAILURES=$((CONSECUTIVE_FAILURES + 1))
-+                give_up_if_failing
-+                log_event "Rapid exit 42 (${{CHILD_RUNTIME}}s < ${{MIN_FAST_CRASH_RUNTIME}}s) with nothing to update (exit $UPDATE_RC, attempt $CONSECUTIVE_FAILURES); backing off $BACKOFF seconds..."
-+            else
-+                CONSECUTIVE_FAILURES=$((CONSECUTIVE_FAILURES + 1))
-+                give_up_if_failing
-+                log_event "Update failed (attempt $CONSECUTIVE_FAILURES), backing off $BACKOFF seconds..."
-             fi
--            CONSECUTIVE_FAILURES=$((CONSECUTIVE_FAILURES + 1))
--            give_up_if_failing
--            log_event "Update failed (attempt $CONSECUTIVE_FAILURES), backing off $BACKOFF seconds..."
-             sleep $BACKOFF
-             BACKOFF=$((BACKOFF * 2))
-             [ $BACKOFF -gt $MAX_BACKOFF ] && BACKOFF=$MAX_BACKOFF
-@@ -448,6 +468,7 @@ done
- "#,
-         binary = binary_path.display(),
-         supervised_env = super::super::auto_update::SUPERVISED_ENV_VAR,
-+        fast_crash_marker = super::super::auto_update::SYSTEMD_FAST_CRASH_ENV_VAR,
-         post_stop_env = super::super::rol
-```
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +7/-7)
-```diff
-@@ -277,13 +277,13 @@ async fn run_network(config: Config) -> anyhow::Result<()> {
-     // Before the node is built: a failed bind exits from inside `build`, and its
-     // exit code reads this opt-in (`exit_for_quic_bind_failure`).
-     // #4551: only emit the distinct fast-crash exit code (45) for a sub-60s fatal
--    // exit when the supervising unit actually understands it. The regenerated Freenet
--    // systemd unit advertises that via SYSTEMD_FAST_CRASH_ENV_VAR (it keeps 45 out of
--    // SuccessExitStatus, sets StartLimitAction=none, and runs `freenet update` on 42
--    // OR 45). A node running this binary under an OLD/custom systemd unit (auto-updated
--    // but not reinstalled), under the macOS/Windows run-wrapper (knows only 42), or
--    // unsupervised must keep exiting 42 so its existing exit-42 self-heal/limiting
--    // still works — so the marker, not a broad systemd heuristic, is the gate.
-+    // exit when the supervisor actually understands it. The regenerated Freenet
-+    // systemd unit and macOS launchd CLI wrapper both advertise this via
-+    // SYSTEMD_FAST_CRASH_ENV_VAR (both run `freenet update` on 42 OR 45 and
-+    // count 45 toward crash-loop limits). A node running this binary under an
-+    // OLD/custom systemd unit (auto-updated but not reinstalled), under the
-+    // macOS/Windows in-process run-wrapper (knows only 42), or unsupervised
-+    // keeps exiting 42 so its existing exit-42 self-heal/limiting still works.
-     if std::env::var_os(commands::auto_update::SYSTEMD_FAST_CRASH_ENV_VAR).is_some() {
-         freenet::enable_fast_crash_exit_code();
+@@ -2491,16 +2491,19 @@ mod routing_dataset_call_site_pins {
+         let relay = fn_body(&production, "drive_relay_put");
+         assert!(relay.contains("letpeer=hop.peer;"));
+         assert!(relay.contains("letreplicate_to=peer.socket_addr();"));
+-        // Every failure of a forward to an overridden hop finalizes locally:
+-        // waiter registration, stream send, send/recv error, timeout.
++        // Every failure of a forward by a relay that stored the contract goes
++        // through the decision function with the stored-here and override
++        // inputs: four lost-forward sites (waiter registration, stream send,
++        // send/recv error, timeout), the overload arm and the other-error arm.
+         assert_eq!(
+             relay
+-                .matches("put_forward_failure_finalizes_locally(hop_overridden)")
++                .matches("put_forward_failure_finalizes_locally(stored_here,hop_overridden,")
+                 .count(),
+-            5,
+-            "each forward-failure arm and the downstream-error arm of drive_relay_put \
+-             must consult the override flag"
++            6,
++            "each forward-failure arm and both downstream-error arms of drive_relay_put \
++             must consult the stored-here and override inputs"
+         );
++        assert_eq!(relay.matches("PutForwardFailure::Lost").count(), 4);
      }
+ 
+     fn production_ring() -> String {
 ```
 
-**File**: `crates/core/src/node/p2p_impl.rs` (modified, +24/-25)
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +402/-36)
 ```diff
-@@ -42,9 +42,11 @@ use super::{OpManager, background_task_monitor::BackgroundTaskMonitor};
- /// loop restart forever — so a fatal exit that happens too soon after start uses
- /// [`FAST_CRASH_EXIT_CODE`] instead (see [`fatal_listener_exit_code`]).
- ///
--/// Caveat (macOS): the macOS service wrapper treats a non-zero `freenet update`
--/// result (the no-op "already up to date" exit) as a failure and applies restart
--/// backoff. Production gateways are Linux, so this only slows restart on macOS.
-+/// Caveat (macOS): the in-process DMG/Windows wrapper treats a non-zero
-+/// `freenet update` result (including "already up to date") as a failure and
-+/// applies restart backoff; the macOS launchd CLI wrapper exports
-+/// `FREENET_SYSTEMD_FAST_CRASH=1` so sub-60s fatal exits emit 45 and take the
-+/// same backoff and give-up path. Production gateways are Linux.
- const FATAL_LISTENER_EXIT_CODE: i32 = 42;
- 
- /// The exit code a gateway's planned restart for QUIC takes, an endpoint
-@@ -67,12 +69,13 @@ pub const QUIC_RESTART_EXIT_CODE: i32 = FATAL_LISTENER_EXIT_CODE;
- /// separate process that can succeed even when `freenet network` crashes at
- /// startup). Counting and self-heal are independent.
- ///
--/// Emitted ONLY when the binary opted in via [`enable_fast_crash_exit_code`] — which
--/// happens solely under a regenerated Freenet systemd unit that advertises 45 support
--/// (see [`EMIT_FAST_CRASH_EXIT_CODE`]). Under the macOS/Windows in-process run-wrapper
--/// (understands only exit 42; self-heals + bounds via its own backoff/50-cap), an old
--/// or custom systemd unit, or unsupervised, the node keeps emitting 42 so its existing
--/// self-heal is preserved.
-+/// Emitted ONLY when the binary opted in via [`enable_fast_crash_exit_code`],
-+/// which happens under supervisors that advertise exit-45 support (regenerated
-+/// Freenet systemd units, the macOS launchd CLI wrapper, and Docker; see
-+/// [`EMIT_FAST_CRASH_EXIT_CODE`]). Under the in-process macOS DMG/Windows
-+/// run-wrapper (understands only exit 42; self-heals + bounds via its own
-+/// backoff/50-cap), an old or custom systemd unit, or unsupervised, the node
-+/// keeps emitting 42 so its existing self-heal is preserved.
- ///
- /// NOT `44`: that is `EXIT_CODE_BUNDLE_UPDATE_STAGED`, an internal `freenet update`
- /// code never emitted by `freenet network`.
-@@ -105,8 +108,9 @@ const MIN_HEALTHY_UPTIME_FOR_UPDATE_EXIT: Duration = Duration::from_secs(60);
- ///   `freenet update` self-heal hook.
- ///
- /// `fast_crash_enabled` comes from [`EMIT_FAST_CRASH_EXIT_CODE`], which the binary
--/// turns on ONLY under a regenerated Freenet systemd unit (the only supervisor that
--/// handles 45). See that flag's docs for why every other supervisor must keep 42.
-+/// turns on only when the supervisor advertises exit-45 support (regenerated
-+/// systemd units, the macOS launchd CLI wrapper, or Docker). See that flag's
-+/// docs for why other supervisors keep 42.
- ///
- /// Extracted as a pure function so the decision can be unit-tested without the
- /// surrounding `process::exit` (per `.claude/rules/deployment.md`).
-@@ -210,26 +214,21 @@ pub(crate) async fn exit_for_quic_bind_failure() -> ! {
- /// When `true`, a sub-[`MIN_HEALTHY_UPTIME_FOR_UPDATE_EXIT`] fatal listener exit
- /// uses the distinct [`FAST_CRASH_EXIT_CODE`] (45) instead of the default
- /// [`FATAL_LISTENER_EXIT_CODE`] (42). Off by default; the binary opts in (via
--/// [`enable_fast_crash_exit_code`]) ONLY when the supervisor is known to understand
--/// exit 45 — i.e. the freshly-generated Freenet systemd unit, detected by the
--/// supervisor marker it sets.
-+/// [`enable_fast_crash_exit_code`]) only when the supervisor advertises exit-45
-+/// support via `FREENET_SYSTEMD_FAST_CRASH` (regenerated systemd units, the
-+/// macOS launchd CLI wrapper, and Docker).
- ///
--/// Gating is essential: exit 45 only helps under the regenerated systemd unit, where
--/// `SuccessExitStatus` excludes it (so it counts toward `StartLimitBurst`) and
--/// `ExecStopPost` runs `freenet update` on 42 OR 45 (boot-crash self-heal). Under any
--/// other supervisor, emitting 45 would be a generic failure that LOSES the exit-42
--/// self-heal: the macOS/Windows in-process run-wrapper only knows 42 (it self-heals
--/// and bounds the loop via its own backoff and 50-failure cap); an OLD or custom
--/// systemd unit (e.g. a node auto-updated to this binary but whose unit file was not
--/// regenerated) lacks the 45 handling; an unsupervised run is moot. So the default
--/// (flag off) keeps emitting 42 everywhere.
-+/// Gating is essential: under supervisors that do not handle exit 45 (such as
-+/// the in-process macOS DMG/Windows run-wrapper or an old/custom systemd unit),
-+/// emitting 45 would bypass exit-42 self-heal. Keeping the default off preserves
-+/// exit 42 there.
- static EMIT_FAST_CRASH_EXIT_CODE: std::sync::atomic::AtomicBool =
-     std::sync::atomic::AtomicBool::new(false);
- 
- /// Opt in to the distinct [`FAST_CRASH_EXIT_CODE`] for fa
-```
-
----
-
-### Incident Patch 3: `2bb94fdf` (2026-11-29)
-**Commit Message**: fix(wasm): use unaligned write in freenet_time::utc_now and harden guest pointer validation (#6438)
-
-**File**: `crates/core/src/wasm_runtime/native_api.rs` (modified, +265/-99)
-```diff
-@@ -1729,14 +1729,23 @@ fn current_instance_id() -> InstanceId {
-     CURRENT_DELEGATE_INSTANCE.with(|c| c.get())
+@@ -1126,7 +1126,7 @@ async fn try_summary_first_put(
+     )
+     .await
+     {
+-        Ok(v) => v,
++        Ok((v, _stored)) => v,
+         Err(err) => {
+             tracing::debug!(
+                 tx = %client_tx,
+@@ -2547,15 +2547,42 @@ struct PutNextHop {
+     next_hop_loc: Option<Location>,
  }
  
--/// Validates memory bounds and computes a pointer within WASM linear memory.
-+/// Validates memory bounds and computes an unaligned byte pointer within WASM linear memory.
- ///
- /// # Safety
--/// This function validates that the pointer arithmetic is safe. It checks for:
--/// - Negative offsets (which would access memory before WASM linear memory)
-+/// This function validates that the byte range `[ptr, ptr + size)` lies within
-+/// the instance's live linear memory, has `end_offset <= isize::MAX`, does not
-+/// originate from a null base, and does not wrap around the host address space.
-+/// It checks for:
-+/// - Negative offsets or offsets exceeding `usize::MAX`
-+/// - Null linear-memory base pointers (even when `ptr > 0` or `size == 0`)
- /// - Overflow when adding offset + size
--/// - Access exceeding the instance's current allocated memory size
--/// - Overflow when adding start_ptr + ptr
-+/// - Access exceeding the instance's current allocated memory size or `isize::MAX`
-+/// - Host address wraparound across `[base + ptr, base + ptr + size)`
+-/// What a relay that already stored the contract does when its forward fails
+-/// (send error or downstream timeout). A forward to the router's own pick keeps
+-/// returning the error to the caller. A forward to a peer the router ranked
+-/// worse, chosen by the stop rule, finalizes locally instead: the copy is
+-/// already stored here, and failing the PUT after `OPERATION_TTL` where the old
+-/// rule stopped with success would turn a placement improvement into a
+-/// regression.
+-fn put_forward_failure_finalizes_locally(overridden: bool) -> bool {
+-    overridden
++/// How a relay's forward to its next hop failed.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum PutForwardFailure {
++    /// The forward never produced a reply: the send failed, the next hop
++    /// disconnected, or `OPERATION_TTL` elapsed. Nothing says the contract was
++    /// rejected, only that this node cannot learn what happened downstream.
++    Lost,
++    /// The next hop answered `PUT_RELAY_OVERLOADED_CAUSE`.
++    Overloaded,
++    /// The next hop answered a `PutMsg::Error` with any other cause (for
++    /// example a contract-side rejection such as an invalid state).
++    OtherError,
++}
++
++/// What a relay does when its forward fails: finalize locally (answer upstream
++/// with success, this node being the storer) or return the failure.
 +///
-+/// It intentionally returns `*mut u8` and performs NO alignment check: guest
-+/// offsets are untrusted and may have arbitrary byte alignment. Callers reading
-+/// or writing multi-byte types must cast and use `ptr::read_unaligned` /
-+/// `ptr::write_unaligned` (or `ptr::copy_nonoverlapping` on byte slices).
- ///
- /// The `mem_size` parameter reflects the live memory size at the moment of the call.
- /// Every host function calls `refresh_mem_addr_from_caller` before invoking this helper,
-@@ -1752,45 +1761,50 @@ fn current_instance_id() -> InstanceId {
- /// * `mem_size` - Current live memory size in bytes (refreshed before each host call)
- ///
- /// # Returns
--/// * `Some(*mut T)` - Valid pointer within current memory bounds
--/// * `None` - Pointer would be out of bounds or overflow
-+/// * `Some(*mut u8)` - Valid non-null byte pointer within current memory bounds
-+/// * `None` - Pointer would be out of bounds, null-based, or overflow
- #[inline(always)]
--fn validate_and_compute_ptr<T>(
-+fn validate_and_compute_ptr(
-     ptr: i64,
-     start_ptr: i64,
-     size: usize,
-     mem_size: usize,
--) -> Option<*mut T> {
--    // Check for negative offset (invalid - would access before WASM memory)
--    if ptr < 0 {
--        tracing::warn!("Memory bounds violation: negative offset {ptr}");
-+) -> Option<*mut u8> {
-+    // Reject negative offsets and offsets that do not fit in `usize` (e.g. 32-bit targets).
-+    let Ok(ptr_usize) = usize::try_from(ptr) else {
-+        tracing::warn!("Memory bounds violation: invalid offset {ptr}");
-         return None;
--    }
-+    };
++/// Only a relay that stored the contract in this op (`stored_here`, step 1)
++/// may report success; without a copy here the error stays. Given a copy:
++/// a lost forward or an overloaded next hop finalizes locally on any hop,
++/// since the PUT already has a hosted copy here and failing it would cost the
++/// client a retry for no gain. A `PutMsg::Error` with another cause is a
++/// verdict from downstream, so it keeps bubbling to the caller, except from a
++/// peer the router ranked worse (`hop_overridden`, chosen by the stop rule):
++/// failing the PUT where the old rule stopped with success would turn a
++/// placement improvement into a regression.
++fn put_forward_failure_finalizes_locally(
++    stored_here: bool,
++    hop_overridden: bool,
++    failure: PutForwardFailure,
++) -> bool {
++    stored_here
++        && match failure {
++            PutForwardFailure::Lost | PutForwardFailure::Overloaded => true,
++            PutForwardFailure::OtherError => hop_overridden,
++        }
+ }
  
--    let ptr_usize = ptr as usize;
-+    // Convert base address to unsigned `usize` and reject null linear-memory bases:
-+    // a null base cannot back guest memory at any offset or length (and `from_raw_parts`,
-+    // `&mut *slice_from_raw_parts_mut`, and `copy_nonoverlapping` require non-null even
-+    // for zero-length accesses).
-+    let Ok(base) = usize::try_from(start_ptr as u64) else {
-+        tracing::warn!("Memory bounds violation: invalid base pointer {start_ptr}");
-+        return None;
-+    };
-+    if base == 0 {
-+        tracing::warn!("Memory bounds violation: null base pointer");
-+        return None;
-+    }
+ // NAMING LANDMINE: "relay" is a fossil of the hollow-relay firefight (#3763).
+@@ -2613,7 +2640,7 @@ where
+     // with the queue-full error, which `run_relay_put` answers upstream with
+     // `PUT_RELAY_OVERLOADED_CAUSE`, so the originator tries its next peer
+     // (ANT-2026-K0YQ8CG4). Nothing below runs without a stored copy.
+-    let merged_value = relay_put_store_locally(
++    let (merged_value, stored_here) = relay_put_store_locally(
+         op_manager,
+         incoming_tx,
+         key,
+@@ -2625,6 +2652,8 @@ where
+         put_store_cause(originator_loopback),
+     )
+     .await?;
++    // `stored_here` is the store's own outcome: false when the experiment-only
++    // scatter-disabled path returned Ok without storing a copy.
  
--    // Check for overflow when adding size to offset
-+    // Check for overflow when adding size to offset, verify the entire range is within
-+    // live linear memory, and bound `end_offset <= isize::MAX` (required by Rust slice
-+    // and pointer-offset invariants).
-     let end_offset = ptr_usize.checked_add(size)?;
--
--    // Verify the entire access range is within the instance's current allocated memory.
--    // `mem_size` is the live size refreshed from the wasmtime Caller immediately before
--    // this call, so it accurately reflects any memory.grow that occurred during execution.
--    // As a defence-in-depth, mem_size is also bounded by the engine's ResourceLimiter
--    // at 256 MiB (DEFAULT_MAX_MEMORY_PAGES × WASM_PAGE_SIZE), so this check is always
--    // at least as tight as the theoretical maximum.
--    if end_offset > mem_size {
-+    if end_offset > mem_size || end_offset > isize::MAX as usize {
-         tracing::warn!(
-             "Memory bounds violation: access range [{ptr_usize}, {end_offset}) exceeds current memory size {mem_size}"
-         );
-         return None;
+     // #5458: the contract is now durably stored on this node, independent of
+     // whatever happens to the downstream forward below. On the
+@@ -2938,9 +2967,8 @@ where
+     // ── Step 3: Forward downstream, await Response, bubble up ──────────────
+ 
+     let new_htl = htl.saturating_sub(1);
+-    // Depth reported when a forward to an overridden next hop fails and this
+-    // node finalizes as the storer instead (see
+-    // `put_forward_failure_finalizes_locally`).
++    // Depth reported when a forward fails and this node finalizes as the
++    // storer instead (see `put_forward_failure_finalizes_locally`).
+     let local_finalize_hop_count = op_manager.ring.max_hops_to_live.saturating_sub(htl);
+ 
+     if let Some(event) = NetEventLog::put_request(
+@@ -3188,9 +3216,13 @@ where
+                     error = %err,
+                     "PUT relay: streaming-upgrade send_to_and_register_waiter failed"
+                 );
+-                if put_forward_failure_finalizes_locally(hop_overridden) {
++                if put_forward_failure_finalizes_locally(
++                    stored_here,
++                    hop_overridden,
++                    PutForwardFailure::Lost,
++                ) {
+                     op_manager.release_pending_op_slot(incoming_tx).await;
+-                    return relay_put_finalize_local(
++                    return relay_put_finalize_after_forward_failure(
+                         op_manager,
+                         incoming_tx,
+                         key,
+@@ -3222,9 +3254,13 @@ where
+                 error = %err,
+                 "PUT rel
+```
+
+**File**: `crates/core/src/operations/relay_admission.rs` (modified, +15/-0)
+```diff
+@@ -64,6 +64,21 @@ pub(crate) fn record_overload_not_found() {
+     OVERLOAD_NOT_FOUND_TOTAL.fetch_add(1, Ordering::Relaxed);
+ }
+ 
++/// PUT relays that had stored the contract, then lost their forward to the
++/// next hop (send failure, disconnect or timeout), and answered upstream as
++/// the storer (`finalized_local_after_forward_failure`). Distinct from an
++/// overload reply and from an overridden hop's error reply. For telemetry.
++static PUT_FINALIZED_LOCAL_AFTER_FORWARD_FAILURE_TOTAL: AtomicU64 = AtomicU64::new(0);
++
++pub(crate) fn record_put_finalized_local_after_forward_failure() {
++    PUT_FINALIZED_LOCAL_AFTER_FORWARD_FAILURE_TOTAL.fetch_add(1, Ordering::Relaxed);
++}
++
++/// Total of [`record_put_finalized_local_after_forward_failure`] so far.
++pub(crate) fn put_finalized_local_after_forward_failure_total() -> u64 {
++    PUT_FINALIZED_LOCAL_AFTER_FORWARD_FAILURE_TOTAL.load(Ordering::Relaxed)
++}
++
+ /// `(relay admission refusals, overload NotFounds)` so far, for the telemetry
+ /// snapshot.
+ pub(crate) fn telemetry_counts() -> (u64, u64) {
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +3/-0)
+```diff
+@@ -2453,6 +2453,9 @@ impl Ring {
+                     crate::operations::relay_admission::telemetry_counts();
+                 snapshot.relay_admission_refused_total = Some(refused);
+                 snapshot.relay_get_overload_not_found_total = Some(overload_not_found);
++                snapshot.put_finalized_local_after_forward_failure_total = Some(
++                    crate::operations::relay_admission::put_finalized_local_after_forward_failure_total(),
++                );
+             }
+ 
+             // Connect-event emission counters (firehose-retirement precursor).
+```
+
+**File**: `crates/core/src/router.rs` (modified, +3/-0)
+```diff
+@@ -1401,6 +1401,8 @@ pub(crate) struct RouterSnapshotInfo {
+     pub relay_admission_refused_total: Option<u64>,
+     #[serde(default)]
+     pub relay_get_overload_not_found_total: Option<u64>,
++    #[serde(default)]
++    pub put_finalized_local_after_forward_failure_total: Option<u64>,
+ }
+ 
+ /// Plain-data lognormality check for one hierarchical log stage (#4485).
+@@ -3881,6 +3883,7 @@ impl Router {
+             contract_lane_refused_background_total: None,
+             relay_admission_refused_total: None,
+             relay_get_overload_not_found_total: None,
++            put_finalized_local_after_forward_failure_total: None,
+         }
      }
  
--    // Check for overflow when computing the host pointer
--    // start_ptr is the host address (i64), ptr is the WASM offset (i64)
--    let host_ptr = start_ptr.checked_add(ptr)?;
-+    // Verify the entire host byte range `[base + ptr_usize, base + end_offset)`
-+    // does not wrap around `usize::MAX` (and therefore cannot cross null).
-+    let _end_host = base.checked_add(end_offset)?;
+```
+
+**File**: `crates/core/src/tracing/telemetry.rs` (modified, +6/-0)
+```diff
+@@ -4518,6 +4518,10 @@ fn event_kind_to_json(kind: &EventKind) -> serde_json::Value {
+                         "relay_get_overload_not_found_total",
+                         snapshot.relay_get_overload_not_found_total,
+                     ),
++                    (
++                        "put_finalized_local_after_forward_failure_total",
++                        snapshot.put_finalized_local_after_forward_failure_total,
++                    ),
+                     ("connect_accepts_emitted", snapshot.connect_accepts_emitted),
+                     ("connect_rejects_emitted", snapshot.connect_rejects_emitted),
+                     (
+@@ -5681,6 +5685,7 @@ mod tests {
+         info.contract_lane_refused_background_total = Some(30);
+         info.relay_admission_refused_total = Some(31);
+         info.relay_get_overload_not_found_total = Some(32);
++        info.put_finalized_local_after_forward_failure_total = Some(33);
+         let json = event_kind_to_json(&EventKind::RouterSnapshot(Box::new(info)));
+         for (key, want) in [
+             ("ring_connections", 21),
+@@ -5696,6 +5701,7 @@ mod tests {
+             ("contract_lane_refused_background_total", 30),
+             ("relay_admission_refused_total", 31),
+             ("relay_get_overload_not_found_total", 32),
++            ("put_finalized_local_after_forward_failure_total", 33),
+         ] {
+             assert_eq!(json[key], want, "{key} must reach the OTLP body");
+         }
+```
+
+**File**: `crates/core/tests/simulation_integration.rs` (modified, +11/-6)
+```diff
+@@ -26640,12 +26640,17 @@ fn test_put_dead_first_hop_is_retried_to_another_peer_non_streaming() {
+             run.successes,
+             run.failures
+         );
+-        // The client outcome is deliberately not asserted. The dead peer is
+-        // the first hop because it is closest to the key, so the survivor
+-        // (which now holds the contract) forwards onward to that same dead
+-        // peer, and its relay reports the lost forward upstream as an error
+-        // although it already stored the state. Reporting success there is a
+-        // separate relay change.
++        // The dead peer is the first hop because it is closest to the key, so
++        // the survivor (which now holds the contract) forwards onward to that
++        // same dead peer. Its forward times out or fails, and because it
++        // already stored the contract it must answer as the storer rather than
++        // bubble the lost forward upstream as an error.
++        assert_eq!(
++            (run.successes, run.failures),
++            (1, 0),
++            "the survivor stored the contract, so a lost forward to the dead node \
++             {crashed} must still be reported to the client as success"
++        );
+     }
+ }
  
--    // Safe to return the computed pointer
--    Some(host_ptr as *mut T)
-+    S
+```
+
+**File**: `docs/design/demand-driven-hosting.md` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ A peer hosts a contract because **real demand routed to it**. "Real demand" is o
+ 
+ The first two drive the **subscription chain** of sections 3–6; the third places an **every-hop copy** retained under the demand gauge of section 9. What a peer does **not** do is keep a copy **durable regardless of demand**: it does not retain a contract merely because it once forwarded a request, because a neighbor pushed it, or because it relayed traffic for it. The every-hop copy from a routed GET/PUT is held under that gauge (retained by its subscriber count and its GET/PUT recency, and the first thing evicted once it has neither), which is exactly what separates legitimate every-hop hosting from the durable relay-caching anti-pattern (section 9). Replication degree is not a tunable global constant; it emerges from where demand exists and how requests route.
+ 
+-*PUT stop rule (2026-11-27).* A PUT hop that the chain descended to stops only when no ready, non-transient, non-skipped connected peer is strictly closer to the key than itself (equal distance is not closer). If the router's cost-ranked pick is not closer but another such peer is, the router ranks only the strictly closer peers and the PUT continues to one of them. First-hop selection at the originator is unchanged. See `put_routing_should_terminate` in `crates/core/src/operations/put/op_ctx_task.rs`.
++*PUT stop rule (2026-11-27).* A PUT hop that the chain descended to stops only when no ready, non-transient, non-skipped connected peer is strictly closer to the key than itself (equal distance is not closer). If the router's cost-ranked pick is not closer but another such peer is, the router ranks only the strictly closer peers and the PUT continues to one of them. First-hop selection at the originator is unchanged. See `put_routing_should_terminate` in `crates/core/src/operations/put/op_ctx_task.rs`. A hop that stored the contract answers success upstream when its forward to the next hop is lost or the next hop is overloaded, whichever peer it went to (`put_forward_failure_finalizes_locally`); a contract-side rejection from the next hop still goes upstream as an error.
+ 
+ ### There is no "relay" category
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6442** (2026-11-29): fix(server): normalize web archive extraction permissions and harden cache cleanup (@sanity)
+- **PR #6441** (2026-11-29): fix(executor): roll back wasm blobs, disk charges, and init tracker on failed contract puts (@sanity)
+- **PR #6440** (2026-11-29): perf(update): add version-gated hash-before-stream IHAVE for >64 KiB broadcasts (@sanity)
+- **PR #6439** (2026-11-29): fix(put): a relay that stored the contract reports success when its forward is lost (@sanity)
 - **PR #6438** (2026-11-29): fix(wasm): use unaligned write in freenet_time::utc_now and harden guest pointer validation (@sanity)
 - **PR #6437** (2026-11-29): fix(interest): omit shed summarize replies instead of shipping false None (#5212) (@sanity)
-- **PR #6436** (2026-11-29): fix(core): eliminate UAF transmute in contract_ops and unsound read/reclaim race in LockFreeStreamBuffer (@sanity)
-- **PR #6435** (2026-11-28): fix(service): bound fast crashes and rapid exit-42 loops in macOS launchd wrapper (@sanity)
-- **PR #6434** (2026-11-29): perf(telemetry): gzip-compress OTLP batches and pre-filter discarded events (@sanity)
-- **PR #6433** (2026-11-29): fix(put): retry a PUT whose first hop never received it (@sanity)
 
 ---
 
@@ -2470,52 +2655,69 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): eliminate UAF transmute in contract_ops and unsound read/reclaim race in 
+## X. server): normalize web archive extraction permissions and harden cache cleanup
 
 **RULE**:
-When implementing operations in `crates/core/src/contract/executor/runtime/contract_ops.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/server/app_packaging.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26862019`: core): eliminate UAF transmute in contract_ops and unsound read/reclaim race in LockFreeStreamBuffer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac26b5b4`: server): normalize web archive extraction permissions and harden cache cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/contract/executor/runtime/contract_ops.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/server/app_packaging.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#![forbid(unsafe_code)]
-        if self.has_local_contract(key.id()).await {
-    async fn has_local_contract(&self, id: &ContractInstanceId) -> bool {
-            return false;
-        self.state_store.get(&full_key).await.is_ok()
+    /// trips while extracting a file's data; both are shown
+    /// already present at the destination via a crafted duplicate entry.
+    /// Untrusted archive permission bits are ignored: directories and regular
+    /// files are created with safe default non-executable permissions so an
+    /// archive cannot leave read-only/untraversable directories or executable
+    /// static assets on disk. On any error, everything this call created under
+    /// `dst` is removed again.
+                let removed = match std::fs::symlink_metadata(path) {
+                    Ok(meta) if meta.file_type().is_dir() => remove_dir_all_permissive(path),
+                    Ok(_) => remove_file_permissive(path),
+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+                    Err(e) => Err(e),
+        let dst_existed_before = !matches!(
+            std::fs::symlink_metadata(dst),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound
+        );
+        let mut canon_dst: Option<PathBuf> = None;
+            // Reject absolute/rooted paths and any `..` component before
+            // touching the filesystem (checking `RootDir` as well as
+            // `is
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if self.get_local_contract(key.id()).await.is_ok() {
-    async fn get_local_contract(
-        &self,
-        id: &ContractInstanceId,
-    ) -> Result<State<'static>, Either<Box<RequestError>, anyhow::Error>> {
-            return Err(Either::Right(
-                StdContractError::MissingRelated { key: *id }.into(),
-            ));
-        let Ok(contract) = self.state_store.get(&full_key).await else {
-            return Err(Either::Right(
-                StdContractError::MissingRelated { key: *id }.into(),
-            ));
-        };
-        // SAFETY: `contract` is alive for the remainder of this function,
-        // and `state` does not escape this scope, so the reborrowed slice
-        // remains valid for its entire use.
-        let state: &[u8] = unsafe { std::mem::transmute::<&[u8], &'_ [u8]>(contract.as_ref()) };
-        Ok(State::from(state))
+    /// trips while `unpack_in` reads a file's data; both are shown
+    /// already present at the destination via a crafted duplicate entry. On any
+    /// error, everything this call created under `dst` is removed again.
+                let removed = if path.is_dir() {
+                    std::fs::remove_dir_all(path)
+                } else {
+                    std::fs::remove_file(path)
+        decoded_web.set_overwrite(false);
+        decoded_web.set_preserve_mtime(false);
+            // Reject absolute paths and any `..` component before touching the
+            // filesystem. `tar`'s own `unpack_in` would merely *skip* such
+            // entries; we want a hard error so a malicious archive is visible
+            // to the operator instead of partially extracting.
+                || path
+                    .components()
+                    .any(|c| matches!(c, Component::ParentDir | Component::Prefix(_)))
+            // Remember the first new top-level path so a failure can remove
+            // what this call created without touching what was already in `dst`.
+            if let Some(first) = path.components().find_map(|c| match c {
+                Component::Normal(n) => 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26862019` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac26b5b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

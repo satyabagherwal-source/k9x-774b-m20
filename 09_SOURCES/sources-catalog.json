@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "2bb94fdf",
+    "sourceVersion": "ac26b5b4",
     "license": "NOASSERTION",
-    "contentHash": "342b236f178505d8b20eb2df4aabd8acbb6583b76b303c6bddfb9c74e177c9f9",
-    "lastHarvestedAt": "2026-11-29T02:50:56.935Z",
+    "contentHash": "2203ae7d0ad195fa48a05a8a8f345888e2be69b4e47abc724b60e9889287ae33",
+    "lastHarvestedAt": "2026-11-29T07:09:07.422Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -11925,8 +11925,8 @@
     "sourceUrl": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
     "sourceVersion": "hf-prunaai-p-h3-image-comfy",
     "license": "Open-Source",
-    "contentHash": "49260281d1ac9bd0ac60722c4cd86d244e5ded9960c9c2c18679b3d38a84e470",
-    "lastHarvestedAt": "2026-11-25T23:59:10.961Z",
+    "contentHash": "65e99506951838303407372bcdbdb4a8d0fde499ce7b26423fa2e5c4589c27cd",
+    "lastHarvestedAt": "2026-11-29T07:08:55.429Z",
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy"
   },
   "jarvis322-macos-sysdata": {

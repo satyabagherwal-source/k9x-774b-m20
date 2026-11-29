@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T06:59:10.001Z",
-  "total_cycles_completed": 13545,
-  "total_learnings_persisted": 13545,
-  "total_rules_promoted": 12150,
+  "last_updated": "2026-11-29T07:09:07.429Z",
+  "total_cycles_completed": 13547,
+  "total_learnings_persisted": 13547,
+  "total_rules_promoted": 12151,
   "history": [
-    {
-      "timestamp": "2026-11-28T15:19:24.258Z",
-      "repository": "TypeWhisper/typewhisper-mac",
-      "learningId": "learn-github-typewhisper-typewhisper-mac",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T15:19:33.619Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T15:27:41.173Z",
       "repository": "Folkbench/folkbench",
@@ -1403,6 +1389,20 @@
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
       "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T07:08:55.435Z",
+      "repository": "PrunaAI/P-Image-OSS-Comfy",
+      "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T07:09:07.429Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

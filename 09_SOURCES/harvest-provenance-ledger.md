@@ -14316,3 +14316,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4` | `https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-11-29T06:50:19.636Z |
 | `learn-github-ataraxy-labs-sem` | `https://github.com/Ataraxy-Labs/sem` | `099315b0` | Multi-dimensional audit evidence | 2026-11-29T06:50:21.055Z |
 | `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-11-29T06:59:09.995Z |
+| `learn-huggingface-prunaai-p-h3-image-comfy` | `https://huggingface.co/PrunaAI/P-H3-Image-Comfy` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-11-29T07:08:55.429Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ac26b5b4` | Multi-dimensional audit evidence | 2026-11-29T07:09:07.422Z |

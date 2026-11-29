@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T06:59:10.004Z",
+  "last_updated": "2026-11-29T07:09:07.433Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "342b236f178505d8b20eb2df4aabd8acbb6583b76b303c6bddfb9c74e177c9f9",
-      "verified_at": "2026-11-29T02:50:56.945Z",
+      "content_hash": "2203ae7d0ad195fa48a05a8a8f345888e2be69b4e47abc724b60e9889287ae33",
+      "verified_at": "2026-11-29T07:09:07.433Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T02:50:56.945Z"
+      "last_updated": "2026-11-29T07:09:07.433Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -19836,14 +19836,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prunaai-p-h3-image-comfy",
-      "content_hash": "49260281d1ac9bd0ac60722c4cd86d244e5ded9960c9c2c18679b3d38a84e470",
-      "verified_at": "2026-11-25T23:59:10.980Z",
+      "content_hash": "65e99506951838303407372bcdbdb4a8d0fde499ce7b26423fa2e5c4589c27cd",
+      "verified_at": "2026-11-29T07:08:55.439Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T23:59:10.980Z"
+      "last_updated": "2026-11-29T07:08:55.439Z"
     },
     "PrunaAI/P-Image-OSS": {
       "repository": "PrunaAI/P-Image-OSS",
