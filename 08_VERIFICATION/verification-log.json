@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-MPVH",
-    "timestamp": "2026-11-27T06:55:06.365Z",
-    "repository": "MariaDB/server",
-    "learningId": "learn-github-mariadb-server",
-    "contentHash": "8643f1e4a469639980ae0a52cb41bc522d4410f8becbda199244b7d0f665a8dc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-XNKT",
-    "timestamp": "2026-11-27T07:03:36.605Z",
-    "repository": "inclusionAI/Ling-3.2-air",
-    "learningId": "learn-huggingface-inclusionai-ling-3-2-air",
-    "contentHash": "d5dae586c4120d0cb9d3e67cf5cfa1f8ca265efb2c3d8fbb87be838429bcd925",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-XXRW",
-    "timestamp": "2026-11-27T07:03:49.820Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "b497c7dafb7dcee8c060d11f52376e512908e43273876388f640eb822f33e91d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-XZU6",
     "timestamp": "2026-11-27T07:03:52.494Z",
     "repository": "vespa-engine/vespa",
@@ -7492,6 +7447,51 @@
     "contentHash": "d41984a58e2dbdead8531d0ea7358e8f4f15a340e61b43f983d0efcf3b56c3e8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-HQ76",
+    "timestamp": "2026-11-29T04:34:35.874Z",
+    "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
+    "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
+    "contentHash": "5e359501ae1d47d1f6b6dad8262a1ae5603eefae237f69331a8a5ed9d8813501",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-HSA9",
+    "timestamp": "2026-11-29T04:34:38.577Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "5d6ebbb1a84585c9f86843cd9209a2bc31ad7553a85aa0cc83a9c2ee8a67b27b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-HXH0",
+    "timestamp": "2026-11-29T04:34:45.300Z",
+    "repository": "crossplane/crossplane",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "6fca0fbf8b7c6fccf62391f0566f6b37b8dd84a59d7be76276459dd71f20ba5b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

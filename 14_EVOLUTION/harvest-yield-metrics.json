@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T04:25:45.921Z",
-  "total_cycles_completed": 13509,
-  "total_learnings_persisted": 13509,
-  "total_rules_promoted": 12132,
+  "last_updated": "2026-11-29T04:34:45.310Z",
+  "total_cycles_completed": 13512,
+  "total_learnings_persisted": 13512,
+  "total_rules_promoted": 12134,
   "history": [
-    {
-      "timestamp": "2026-11-28T09:54:33.762Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T10:10:45.697Z",
-      "repository": "zed-industries/zed",
-      "learningId": "learn-github-zed-industries-zed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T10:10:47.665Z",
-      "repository": "sozercan/kaset",
-      "learningId": "learn-github-sozercan-kaset",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T10:10:48.500Z",
       "repository": "preactjs/preact",
@@ -1403,6 +1382,27 @@
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
       "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T04:34:35.884Z",
+      "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
+      "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T04:34:38.588Z",
+      "repository": "indexable-inc/blaze",
+      "learningId": "learn-github-indexable-inc-blaze",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T04:34:45.310Z",
+      "repository": "crossplane/crossplane",
+      "learningId": "learn-github-crossplane-crossplane",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T04:26:00.770Z",
+  "last_updated": "2026-11-29T04:34:51.318Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -8929,8 +8929,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "93aa278f514fc391e6c9410aeba6ad2a9a15bb8f663d7ece8b74df00cc1434d2",
-      "created_at": "2026-11-26T01:53:33.801Z"
+      "content_hash": "8a7908f05cc193e26ab0eca9203ae3d8d0bb7c1c53f1de056cedd9ed0fc52254",
+      "created_at": "2026-11-29T04:34:45.783Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -9007,8 +9007,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "a4f42102cd32e93519265a53a98ad590d6a49878bc1bd8a20ae21a6d66815f8c",
-      "created_at": "2026-11-26T01:53:42.358Z"
+      "content_hash": "6fbb36ff890418a8d91bbc97df5fe4ff83939498bfdee3f03dc7018eb5a26708",
+      "created_at": "2026-11-29T04:34:51.318Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -39428,8 +39428,8 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-research-knowledge-intellige.md",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-      "content_hash": "8c62948f9dd4acbea74b5541dd203e1afa934168617961b7107e3e89515e722b",
-      "created_at": "2026-11-25T14:50:12.637Z"
+      "content_hash": "311d8a12f88e37ba45e48bea98442a027316e15bceecad9f7f566a2b231121ff",
+      "created_at": "2026-11-29T04:34:36.117Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera",
@@ -39437,8 +39437,8 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-learnings-research-knowledge.md",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
-      "content_hash": "9dda27b7d4c1a29cf5713be522e6eae5d19982a7f72b7cf5e7e14554fd9af01a",
-      "created_at": "2026-11-25T14:50:26.767Z"
+      "content_hash": "86dd2c793b91b9bb463de41505c6ccaee5898a8014cd0e2e87c8e12f83a828d2",
+      "created_at": "2026-11-29T04:34:50.330Z"
     },
     "DOM-D-6EECDBA7": {
       "record_id": "DOM-D-6EECDBA7",
@@ -43163,8 +43163,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "5abb9d49329ec5cc7f8acb8be3bfd9ba5fd7ccf8a59eb6a079a3d6bfb8947dac",
-      "created_at": "2026-11-28T01:00:31.790Z"
+      "content_hash": "16c363185190e161672326fc88dd0b0295b4aa58b7bccb7bfa6a8dd2560dbd27",
+      "created_at": "2026-11-29T04:34:39.063Z"
     },
     "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants",
@@ -43172,8 +43172,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-learnings-quality-verification-intelligence-indexable-inc-bl.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "8940c058bf298822f6a3d2aa26c2d5371ed42bf4044a598460d0289eab4f5e87",
-      "created_at": "2026-11-28T01:00:40.662Z"
+      "content_hash": "1f9147bc542d6d260b3a758c7d9aa1ad7949140d0a91ed7189b0288cf6cf532c",
+      "created_at": "2026-11-29T04:34:49.415Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants",

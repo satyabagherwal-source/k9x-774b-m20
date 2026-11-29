@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T04:25:45.925Z",
+  "last_updated": "2026-11-29T04:34:45.313Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "93029d21bce8e68e208b87be4c35007ac596f039d9492d12aacf57c581883029",
-      "verified_at": "2026-11-26T01:53:33.381Z",
+      "content_hash": "6fca0fbf8b7c6fccf62391f0566f6b37b8dd84a59d7be76276459dd71f20ba5b",
+      "verified_at": "2026-11-29T04:34:45.313Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T01:53:33.381Z"
+      "last_updated": "2026-11-29T04:34:45.313Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",
@@ -17601,14 +17601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-      "content_hash": "9395c686bfb44488c130f4e6f7fa4f3fbe2f5fa73f176b5e6664e8f3426d4a2f",
-      "verified_at": "2026-11-25T14:50:12.386Z",
+      "content_hash": "5e359501ae1d47d1f6b6dad8262a1ae5603eefae237f69331a8a5ed9d8813501",
+      "verified_at": "2026-11-29T04:34:35.887Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T14:50:12.386Z"
+      "last_updated": "2026-11-29T04:34:35.887Z"
     },
     "burner22/numbat": {
       "repository": "burner22/numbat",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "6fa6ec8086da6607c427c4365869c8c456eef72fa4283f9c91482d49a4e63cf7",
-      "verified_at": "2026-11-28T01:00:31.111Z",
+      "content_hash": "5d6ebbb1a84585c9f86843cd9209a2bc31ad7553a85aa0cc83a9c2ee8a67b27b",
+      "verified_at": "2026-11-29T04:34:38.591Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T01:00:31.111Z"
+      "last_updated": "2026-11-29T04:34:38.591Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

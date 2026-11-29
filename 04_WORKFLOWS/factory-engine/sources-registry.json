@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T04:25:57.393Z",
-    "lastVerified": "2026-11-29T04:25:57.393Z",
+    "lastChecked": "2026-11-29T04:34:48.719Z",
+    "lastVerified": "2026-11-29T04:34:48.719Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -282,16 +282,16 @@
   "pathwaycom-llm-app": {
     "name": "llm-app",
     "officialUrl": "https://github.com/pathwaycom/llm-app",
-    "lastChecked": "2026-11-28T04:57:42.962Z",
+    "lastChecked": "2026-11-29T04:34:44.777Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-11-28T04:57:42.962Z"
+    "lastVerified": "2026-11-29T04:34:44.777Z"
   },
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T03:52:36.096Z",
+    "lastChecked": "2026-11-29T04:34:47.388Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T03:52:36.096Z"
+    "lastVerified": "2026-11-29T04:34:47.388Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2196,8 +2196,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-29T00:10:28.836Z",
-    "lastVerified": "2026-11-29T00:10:28.836Z",
+    "lastChecked": "2026-11-29T04:34:42.448Z",
+    "lastVerified": "2026-11-29T04:34:42.448Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -3646,12 +3646,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "margelo-react-native-vision-camera": {
-    "name": "margelo/react-native-vision-camera",
+    "name": "react-native-vision-camera",
     "officialUrl": "https://github.com/margelo/react-native-vision-camera",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-26T22:02:11.886Z",
-    "lastVerified": "2026-11-26T22:02:11.886Z",
+    "lastChecked": "2026-11-29T04:34:37.466Z",
+    "lastVerified": "2026-11-29T04:34:37.466Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-margelo-react-native-vision-camera",
@@ -3660,7 +3660,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d54fc486"
   },
   "okteto-okteto": {
     "name": "okteto",
@@ -5597,22 +5598,21 @@
     "revisionIdentifier": "b3fba7d0"
   },
   "crossplane-crossplane": {
-    "name": "crossplane",
+    "name": "crossplane/crossplane",
     "officialUrl": "https://github.com/crossplane/crossplane",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T06:13:10.146Z",
-    "lastVerified": "2026-11-28T06:13:10.146Z",
+    "lastChecked": "2026-11-29T04:34:44.404Z",
+    "lastVerified": "2026-11-29T04:34:44.404Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "93029d21bce8e68e208b87be4c35007ac596f039d9492d12aacf57c581883029",
+    "contentHash": "6fca0fbf8b7c6fccf62391f0566f6b37b8dd84a59d7be76276459dd71f20ba5b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "af8beda6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sqlpage-sqlpage": {
     "name": "sqlpage/SQLPage",
@@ -14071,12 +14071,12 @@
     "officialUrl": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T14:50:11.638Z",
-    "lastVerified": "2026-11-25T14:50:11.638Z",
+    "lastChecked": "2026-11-29T04:34:35.138Z",
+    "lastVerified": "2026-11-29T04:34:35.138Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-    "contentHash": "9395c686bfb44488c130f4e6f7fa4f3fbe2f5fa73f176b5e6664e8f3426d4a2f",
+    "contentHash": "5e359501ae1d47d1f6b6dad8262a1ae5603eefae237f69331a8a5ed9d8813501",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -15568,14 +15568,14 @@
     "officialUrl": "https://github.com/indexable-inc/blaze",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T01:00:29.219Z",
-    "lastVerified": "2026-11-28T01:00:29.219Z",
+    "lastChecked": "2026-11-29T04:34:37.278Z",
+    "lastVerified": "2026-11-29T04:34:37.278Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "6fa6ec8086da6607c427c4365869c8c456eef72fa4283f9c91482d49a4e63cf7",
+    "contentHash": "5d6ebbb1a84585c9f86843cd9209a2bc31ad7553a85aa0cc83a9c2ee8a67b27b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

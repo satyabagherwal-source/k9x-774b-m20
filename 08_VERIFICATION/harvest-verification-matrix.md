@@ -14246,3 +14246,6 @@
 | `CYCLE-20261129-N4H1` | `2026-11-29T04:10:48.037Z` | `burner22/numbat` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md` | Yes (`20759cc7...`) |
 | `CYCLE-20261129-NDEI` | `2026-11-29T04:10:59.610Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`3a45749f...`) |
 | `CYCLE-20261129-6D9W` | `2026-11-29T04:25:45.908Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md` | Yes (`d41984a5...`) |
+| `CYCLE-20261129-HQ76` | `2026-11-29T04:34:35.874Z` | `OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md` | Yes (`5e359501...`) |
+| `CYCLE-20261129-HSA9` | `2026-11-29T04:34:38.577Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11199` | Yes (`5d6ebbb1...`) |
+| `CYCLE-20261129-HXH0` | `2026-11-29T04:34:45.300Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`6fca0fbf...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T04:26:00.441Z",
+  "last_updated": "2026-11-29T04:34:51.085Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3601,14 +3601,14 @@
       "learning_id": "learn-github-nucleoidai-nucleoid"
     },
     {
-      "id": "CD-YWF4",
+      "id": "CD-I1XM",
       "directive_title": "Empirical Invariant Guard in ci.yml",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "crossplane-crossplane-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YWF4-empirical-invariant-guard-in-ci-yml.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-I1XM-empirical-invariant-guard-in-ci-yml.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-26",
+      "date_staged": "2026-11-29",
       "domain_letter": "D"
     },
     {
@@ -79100,6 +79100,44 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C871F7-soft-deactivation-fix-interrupted-catch-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-I0H0",
+      "directive_title": "Merge typeck-coerce-hint-1128: arrays of tuples coerce field-wise again (ring's",
+      "source_repo": "indexable-inc-blaze-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I0H0-merge-typeck-coerce-hint-1128-arrays-of-tuples-coerce-field-wise-again-ring-s.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-7CC6C5",
+      "directive_title": "Merge typeck-coerce-hint-1128: arrays of tuples coerce field-wise again (ring's",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "indexable-inc-blaze",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7CC6C5-merge-typeck-coerce-hint-1128-arrays-of-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-086A07",
+      "directive_title": "Forensic Learning Record (Deep Inspection): OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-086A07-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-591DE7",
+      "directive_title": "Empirical Invariant Guard in ci.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crossplane-crossplane",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-591DE7-empirical-invariant-guard-in-ci-yml.md",
       "staged_date": "2026-11-29"
     }
   ]

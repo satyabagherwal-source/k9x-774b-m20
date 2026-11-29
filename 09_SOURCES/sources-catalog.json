@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "af8beda6",
+    "sourceVersion": "2c94600e",
     "license": "Apache-2.0",
-    "contentHash": "93029d21bce8e68e208b87be4c35007ac596f039d9492d12aacf57c581883029",
-    "lastHarvestedAt": "2026-11-26T01:53:33.365Z",
+    "contentHash": "6fca0fbf8b7c6fccf62391f0566f6b37b8dd84a59d7be76276459dd71f20ba5b",
+    "lastHarvestedAt": "2026-11-29T04:34:45.305Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {
@@ -11695,8 +11695,8 @@
     "sourceUrl": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
     "sourceVersion": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
     "license": "Open-Source",
-    "contentHash": "9395c686bfb44488c130f4e6f7fa4f3fbe2f5fa73f176b5e6664e8f3426d4a2f",
-    "lastHarvestedAt": "2026-11-25T14:50:12.370Z",
+    "contentHash": "5e359501ae1d47d1f6b6dad8262a1ae5603eefae237f69331a8a5ed9d8813501",
+    "lastHarvestedAt": "2026-11-29T04:34:35.878Z",
     "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated"
   },
   "hf-burner22-numbat": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "aa3ad7aa",
+    "sourceVersion": "74c13a89",
     "license": "Apache-2.0",
-    "contentHash": "6fa6ec8086da6607c427c4365869c8c456eef72fa4283f9c91482d49a4e63cf7",
-    "lastHarvestedAt": "2026-11-28T01:00:31.100Z",
+    "contentHash": "5d6ebbb1a84585c9f86843cd9209a2bc31ad7553a85aa0cc83a9c2ee8a67b27b",
+    "lastHarvestedAt": "2026-11-29T04:34:38.582Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {
