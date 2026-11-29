@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T05:28:41.012Z",
+  "last_updated": "2026-11-29T05:37:42.456Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27441,
+  "total_items": 27443,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227437,8 +227437,8 @@
       "slug": "builderio-builder",
       "platform": "github",
       "source_url": "https://github.com/BuilderIO/builder",
-      "source_version": "0e20faf6",
-      "content_hash": "8033e7264ab93c06f3b8d98247b98d7c5c2c73e4cf24fdc654437068ef64802c",
+      "source_version": "2f243aae",
+      "content_hash": "c6283b3c8b40915832c46a1310f471a59f7fe400f5c86bde034e25ecdcb2cf00",
       "dossier_path": "07_PROJECT_LEARNING/builderio-builder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/builderio-builder-learnings.md",
       "promoted_rules": [
@@ -227471,6 +227471,11 @@
           "number": 10790,
           "title": "fix[utils][smartling]: ENG-12316 stop sending Symbol slot content to Smartling t",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11209,
+          "title": "fix[sdks][evaluate]: block prototype pollution in edge runtime state access",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227478,7 +227483,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T23:11:40.379Z",
+      "verified_at": "2026-11-29T05:37:33.551Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227520,10 +227525,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-architecture-intelligence-builderio-builder-core-invariants.md",
       "title": "Architecture Intelligence: BuilderIO/builder Core Invariants",
       "repository": "BuilderIO/builder",
-      "source_version": "0e20faf6",
-      "content_hash": "1b6afe58d5213edbb1c304c12d791664921473d782eae4ac09598570f1fea913",
+      "source_version": "2f243aae",
+      "content_hash": "9e9b8fc54353e00afe51eda5dba812481d31526c6218d013d3841cfcc18a3c09",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T23:11:41.398Z"
+      "persisted_at": "2026-11-29T05:37:34.512Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder",
@@ -227532,10 +227537,10 @@
       "relative_path": "08_VERIFICATION/builderio-builder-verification-protocol-empirical-defect-shield-for-builderio-bu.md",
       "title": "Verification Protocol: Empirical Defect Shield for BuilderIO/builder",
       "repository": "BuilderIO/builder",
-      "source_version": "0e20faf6",
-      "content_hash": "a801cb1da1f6e4567aab0f8528ad1552872d0c8d5139d7a3a0af9b34d1768ca9",
+      "source_version": "2f243aae",
+      "content_hash": "97cc51fc88aba1bbda855587b3003e18c018d675d636d8f4ec72e2ec572c92c3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T23:11:41.708Z"
+      "persisted_at": "2026-11-29T05:37:34.804Z"
     },
     "learn-github-pixeltable-pixeltable": {
       "learning_id": "learn-github-pixeltable-pixeltable",
@@ -227712,9 +227717,9 @@
       "title": "Architecture Intelligence: builderio-builder-learnings Core Invariants",
       "repository": "builderio-builder-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bf86afd5070dc9f495c4654975a50fedad1fcc09a06a4c6eab1e7510b6d0e44",
+      "content_hash": "3f5146e14f358b42196a9e8520e7ab3248029e5f73acf8336fbb79e8bdd6b6b3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T23:11:54.931Z"
+      "persisted_at": "2026-11-29T05:37:40.956Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder-learnings",
@@ -227724,9 +227729,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for builderio-builder-learnings",
       "repository": "builderio-builder-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbd953a97bc57067c95f5c15b0716a2d2e1c12a6268b0cb58d884e3c06c7a50e",
+      "content_hash": "af0558a21fc89f6b2df787b1a7e7ae52488d6c730072c3d4bf6ad27302297d00",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T23:11:55.206Z"
+      "persisted_at": "2026-11-29T05:37:41.188Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",
@@ -230706,9 +230711,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe1df77cad61ebd1652f126798fe40e2a361f8525708a2a914973c1c2e3d718b",
+      "content_hash": "e5193b9696fa30607150e280a6691197069f913eaf1cae8a20c57faabbe2b6fd",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T04:11:05.775Z"
+      "persisted_at": "2026-11-29T05:37:42.225Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230718,9 +230723,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3b7e53942ccc1c57f61bde4af65084d72617853bb87a586606a5db041de1a09",
+      "content_hash": "be9f77d1f156a8b00b84b8aba157a742d59e0e6873d76ed126c3df0530236571",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:11:06.015Z"
+      "persisted_at": "2026-11-29T05:37:42.456Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -262073,7 +262078,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
-      "content_hash": "f0b8cf41022b75ec1ab276c24cc7f29e325d60ab5bce1e967f9f1ef4319738a0",
+      "content_hash": "6c7bb87a9c0b18cee3f4b8db6b60ea5c64ef3c37c020cb7ac2ca50ddea9c5cd3",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md",
       "promoted_rules": [],
@@ -262082,7 +262087,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T15:47:29.165Z",
+      "verified_at": "2026-11-29T05:37:27.273Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262099,9 +262104,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1017-GGUF Core Invariants",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
-      "content_hash": "e93c68d715f08bea7f02811b89a778c00703094c78670e2d36297c1c0ae71998",
+      "content_hash": "0b6cfcaaef0acc0a902042dff1f1869a10cc8db3de40f4401b25ffcec026aa98",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T15:47:29.635Z"
+      "persisted_at": "2026-11-29T05:37:27.921Z"
     },
     "learn-github-meilisearch-meilisearch": {
       "learning_id": "learn-github-meilisearch-meilisearch",
@@ -262195,9 +262200,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6eff1a3894672f2d5c1d2b9933aa66c3611132f5849df1e09dcca82585fc0e27",
+      "content_hash": "b51debcdfbc11d07c9978c8633c3f465713cb02f4876379b7abcb16a808152e5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T15:47:48.305Z"
+      "persisted_at": "2026-11-29T05:37:39.735Z"
     },
     "candidate_directive-ci-fix-cimodel-expectations-and-tiup-bootstrap-failures": {
       "item_id": "candidate_directive-ci-fix-cimodel-expectations-and-tiup-bootstrap-failures",
@@ -351763,13 +351768,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F9TF-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QVJW-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d0b7dd05253e47962e45a7d5ed7b126ada96082ede9b2b3c6132b1447b2868c",
+      "content_hash": "a4bb9bd200f2be1ffb0b16a8e8aa3286f096b08679fdb686f2efe68b08d99a52",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T05:28:40.564Z"
+      "persisted_at": "2026-11-29T05:37:41.949Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -377552,6 +377557,32 @@
       "content_hash": "ded9eff282192b64314a306376e68e3ce4c79a6b25a04e404b4683bdd6736453",
       "domain_letter": "A",
       "persisted_at": "2026-11-29T05:28:39.483Z"
+    },
+    "rule-11209": {
+      "learning_id": "rule-11209",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11209,
+      "title": "fix[sdks][evaluate]: block prototype pollution in edge runtime state access",
+      "source_url": "https://github.com/BuilderIO/builder",
+      "source_version": "2f243aae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T05:37:33.551Z"
+    },
+    "candidate_directive-fix-sdks-evaluate-block-prototype-pollution-in-edge-runtime-state-access": {
+      "item_id": "candidate_directive-fix-sdks-evaluate-block-prototype-pollution-in-edge-runtime-state-access",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QUJF-fix-sdks-evaluate-block-prototype-pollution-in-edge-runtime-state-access.md",
+      "title": "fix[sdks][evaluate]: block prototype pollution in edge runtime state access",
+      "repository": "builderio-builder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d9bbc0f6f6fa5c9b9e9bf2fbbde5b107c35a6d99b09cc2d53edb15e6583b0fc0",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T05:37:40.635Z"
     }
   },
   "ai-builder-brain": {

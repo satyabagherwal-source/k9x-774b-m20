@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T05:28:40.794Z",
+  "last_updated": "2026-11-29T05:37:42.225Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -14636,8 +14636,8 @@
       "title": "Architecture Intelligence: BuilderIO/builder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-architecture-intelligence-builderio-builder-core-invariants.md",
       "repository": "BuilderIO/builder",
-      "content_hash": "1b6afe58d5213edbb1c304c12d791664921473d782eae4ac09598570f1fea913",
-      "created_at": "2026-11-26T23:11:41.398Z"
+      "content_hash": "9e9b8fc54353e00afe51eda5dba812481d31526c6218d013d3841cfcc18a3c09",
+      "created_at": "2026-11-29T05:37:34.512Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants",
@@ -14705,8 +14705,8 @@
       "title": "Architecture Intelligence: builderio-builder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-learnings-architecture-intelligence-builderio-builder-learning.md",
       "repository": "builderio-builder-learnings",
-      "content_hash": "6bf86afd5070dc9f495c4654975a50fedad1fcc09a06a4c6eab1e7510b6d0e44",
-      "created_at": "2026-11-26T23:11:54.931Z"
+      "content_hash": "3f5146e14f358b42196a9e8520e7ab3248029e5f73acf8336fbb79e8bdd6b6b3",
+      "created_at": "2026-11-29T05:37:40.956Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",
@@ -15737,8 +15737,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "fe1df77cad61ebd1652f126798fe40e2a361f8525708a2a914973c1c2e3d718b",
-      "created_at": "2026-11-29T04:11:05.775Z"
+      "content_hash": "e5193b9696fa30607150e280a6691197069f913eaf1cae8a20c57faabbe2b6fd",
+      "created_at": "2026-11-29T05:37:42.225Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24663,8 +24663,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1017-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-research-knowledge-intelligence-unsloth.md",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-      "content_hash": "e93c68d715f08bea7f02811b89a778c00703094c78670e2d36297c1c0ae71998",
-      "created_at": "2026-11-25T15:47:29.635Z"
+      "content_hash": "0b6cfcaaef0acc0a902042dff1f1869a10cc8db3de40f4401b25ffcec026aa98",
+      "created_at": "2026-11-29T05:37:27.921Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin",
@@ -24672,8 +24672,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnings-research-knowledge-intelligen.md",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings",
-      "content_hash": "6eff1a3894672f2d5c1d2b9933aa66c3611132f5849df1e09dcca82585fc0e27",
-      "created_at": "2026-11-25T15:47:48.305Z"
+      "content_hash": "b51debcdfbc11d07c9978c8633c3f465713cb02f4876379b7abcb16a808152e5",
+      "created_at": "2026-11-29T05:37:39.735Z"
     },
     "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants",

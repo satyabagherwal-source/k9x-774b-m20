@@ -4,22 +4,22 @@
 {
   "source_repository": "BuilderIO/builder",
   "source_url": "https://github.com/BuilderIO/builder",
-  "source_version": "0e20faf6",
+  "source_version": "2f243aae",
   "license": "MIT",
-  "timestamp": "2026-11-26T23:11:41.101Z",
+  "timestamp": "2026-11-29T05:37:34.206Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-builderio-builder",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `0e20faf6`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T23:11:41.101Z`  
+> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `2f243aae`).  
+> **License**: MIT | **Timestamp**: `2026-11-29T05:37:34.206Z`  
 > **Learning ID**: `learn-github-builderio-builder`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `BuilderIO/builder` (Commit: `0e20faf6`)
+- **Target Repository**: `BuilderIO/builder` (Commit: `2f243aae`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T23:11:39.188Z  
+> **Harvest Timestamp**: 2026-11-29T05:37:32.519Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Visual Development for React, Vue, Svelte, Qwik, and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8894 stars
+- **Stars / Engagement**: 8892 stars
 
 ---
 
@@ -616,335 +616,243 @@ export { builder } from './src/constants/builder';
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6270898` (2026-11-26)
-**Commit Message**: fix[utils][smartling]: ENG-12316 stop sending Symbol slot content to Smartling twice (#4956)
+### Incident Patch 1: `5b012fdd` (2026-11-27)
+**Commit Message**: fix[sdks][evaluate]: block prototype pollution in edge runtime state access (#4957)
 
-## Description
+**Motivation**
+- The edge runtime evaluator reads and writes connected state by raw
+key. A binding like `state.__proto__.x = 1` could reach the host's
+`Object.prototype`. Same class as GHSA-4qmr-g3pc-xvhm and #4878, which
+guarded `set()`.
 
-Strings from blocks placed inside a Symbol slot show up twice in
-Smartling jobs.
+**What changed**
+- `edge-runtime.ts`: reads of `__proto__`, `constructor` and `prototype`
+return `undefined`. Reads of non-own keys on connected objects return
+`undefined`. Writes to the three unsafe keys are dropped.
+- `helpers.ts` (`flattenState`, shared by the browser and edge
+runtimes): the get trap refuses those three keys, checked before local
+state so an empty `localState` can't return `Object.prototype`.
+Inherited members such as `Array.prototype.map` stay readable. The edge
+runtime checks whether a key is own state (local or root) through a
+WeakMap lookup (`OWN_STATE_KEY_CHECKS`), with no proxy trap.
+- Adds a changeset (patch) for the SDK packages, matching #4878.
 
-`getTranslateableFields` already reaches `slot` blocks while walking the
-page and extracts them under their own block ids. The Symbol branch then
-walks every `symbol.data` input again and only skips one named
-`children`. A slot with any other name, like `children1`, gets recorded
-a second time under `blocks.<symbolId>.symbolInput#<slot>….` Same text,
-two keys.
+**Fix to the first commit (`005e0980d`)**
+- The first version made `flattenState` read own properties only. That
+hid inherited members like `Array.prototype.map` and `Symbol.iterator`
+in the b
 
-**Fix:**
-The Symbol branch now also skips inputs that are slot content, meaning a
-list of blocks. Those blocks are still extracted once, under their own
-ids, the same way as blocks placed directly on the page. Regular Symbol
-inputs, including list inputs, are unchanged.
-
-`applyTranslation` is untouched, so jobs uploaded before this fix, which
-still carry both keys, apply as before.
-
-**Link to JIRA ticket (if applicable):**
-https://builder-io.atlassian.net/browse/ENG-12316
-
-**Screenshot/Clip**
-If relevant, add a screenshot or clip of the changes you made.
-
-<!-- CURSOR_SUMMARY -->
----
-
-> [!NOTE]
-> **Medium Risk**
-> Changes what strings ar
-
-**File**: `packages/utils/src/translation-helpers.test.ts` (modified, +231/-0)
+**File**: `.changeset/brave-keys-stop.md` (added, +12/-0)
 ```diff
-@@ -2471,3 +2471,234 @@ describe('Symbol blocks without data', () => {
-     });
-   });
- });
+@@ -0,0 +1,12 @@
++---
++"@builder.io/sdk-angular": patch
++"@builder.io/sdk-react-nextjs": patch
++"@builder.io/sdk-qwik": patch
++"@builder.io/sdk-react": patch
++"@builder.io/sdk-react-native": patch
++"@builder.io/sdk-solid": patch
++"@builder.io/sdk-svelte": patch
++"@builder.io/sdk-vue": patch
++---
 +
-+describe('Symbol slot content', () => {
-+  const localized = (value: any) => ({ '@type': localizedType, Default: value });
-+  const slotContent = (): BuilderContent => ({
-+    data: {
-+      blocks: [
-+        {
-+          '@type': '@builder.io/sdk:Element',
-+          id: 'builder-container',
-+          component: {
-+            name: 'Symbol',
-+            options: {
-+              symbol: {
-+                model: 'symbol',
-+                entry: 'content-container',
-+                data: {
-+                  headline: localized('Section headline'),
-+                  features: localized([{ label: localized('Fast payouts') }]),
-+                  children1: [
-+                    {
-+                      '@type': '@builder.io/sdk:Element',
-+                      id: 'builder-table',
-+                      meta: { localizedTextInputs: ['title', 'rows'] },
-+                      component: {
-+                        name: 'ComparisonTable',
-+                        options: {
-+                          title: localized('Compare plans'),
-+                          rows: localized([{ label: localized('Transaction fee') }]),
-+                        },
-+                      },
-+                    },
-+                    {
-+                      '@type': '@builder.io/sdk:Element',
-+                      id: 'builder-text',
-+                      component: { name: 'Text', options: { text: localized('<p>Hello</p>') } },
-+                    },
-+                    {
-+                      '@type': '@builder.io/sdk:Element',
-+                      id: 'builder-nested',
-+                      component: {
-+                        name: 'Symbol',
-+                        options: {
-+                          symbol: {
-+                            model: 'symbol',
-+                            entry: 'nested',
-+                            data: { heading: localized('Inner heading') },
-+                          },
-+                        },
-+                      },
-+                    },
-+                  ],
-+                },
-+              },
-+            },
-+          },
-+        },
-+      ],
-+    },
-+  });
-+
-+  test('getTranslateableFields extracts slot blocks once, under their own block ids', () => {
-+    expect(getTranslateableFields(slotContent(), 'en-US', '')).toEqual({
-+      'blocks.builder-container.symbolInput#headline': {
-+        value: 'Section headline',
-+        instructions: '',
-+      },
-+      'blocks.builder-container.symbolInput#features[0].label': {
-+        value: 'Fast payouts',
-+        instructions: '',
-+      },
-+      'blocks.builder-table#title': { value: 'Compare plans', instructions: '' },
-+      'blocks.builder-table#rows#0#label': { value: 'Transaction fee', instructions: '' },
-+      'blocks.builder-text#text': { value: '<p>Hello</p>', instructions: '' },
-+      'blocks.builder-nested.symbolInput#heading': { value: 'Inner heading', instructions: '' },
-+    });
-+  });
-+
-+  test('applyTranslation still applies a job uploaded with the duplicate slot keys', () => {
-+    const result = applyTranslation(
-+      slotContent(),
-+      {
-+        'blocks.builder-container.symbolInput#children1[0].component.options.title': {
-+          value: 'Tarife vergleichen',
-+        },
-+        'blocks.builder-table#title': { value: 'Tarife vergleichen' },
-+        'blocks.builder-text#text': { value: '<p>Hallo</p>' },
-+        'blocks.builder-nested.symbolInput#heading': { value: 'Innere Überschrift' },
-+      },
-+      'de-DE',
-+      'en-US'
-+    );
-+    const slot = (result.data as any).blocks[0].component.options.symbol.data.children1;
-+
-+    expect(slot[0].component.options.title['de-DE']).toBe('Tarife vergleichen');
-+    expect(slot[1].component.options.text['de-DE']).toBe('<p>Hallo</p>');
-+    expect(slot[2].component.options.symbol.data.heading['de-DE']).toBe('Innere Überschrift');
-+  });
-+
-+  const slotWith = (blocks: any[]): BuilderContent => ({
-+    data: {
-+      blocks: [
-+        {
-+          '@type': '@builder.io/sdk:Element',
-+          id: 'builder-container',
-+          component: {
-+            name: 'Symbol',
-+            options: { symbol: { model: 'symbol', entry: 'content-container', data: { content: blocks } } },
-+          },
-+        },
-+      ],
-+    },
-+  });
-+
-+  const cardWithoutMeta = () => ({
-+    '@type': '@builder.io/sdk:Element',
-+    id: 'builder-card',
-+    component: {
-+      name: 'Card',
-+      options: { title: localized('Card title'), items: [{ caption: localized('Caption') }] },
-+    },
-+  });
-+
-+  test('getTranslateableFields keeps slot values that have no localized input metadata', () => {
-+    expect(getTranslateableFields(slotWith([cardWithoutMeta()]), 'en-US', '')).toEqual({
-+      'blocks.builder-container.symbolInput#content[0].component.options.title': {
-+        value: 'Card title',
-+        instructions: '',
-+      },
-+      'blocks.builder-conta
++Prevent prototype pollution through `__proto__`, `constructor` and `prototype` in edge runtime state access
 ```
 
-**File**: `packages/utils/src/translation-helpers.ts` (modified, +118/-2)
+**File**: `packages/sdks/src/functions/evaluate/edge-runtime/edge-runtime.ts` (modified, +23/-1)
 ```diff
-@@ -8,11 +8,21 @@ import get from 'lodash/get';
- export const localizedType = '@builder.io/core:LocalizedValue';
- const referenceType = '@builder.io/core:Reference';
- const requestType = '@builder.io/core:Request';
-+const elementType = '@builder.io/sdk:Element';
+@@ -1,7 +1,17 @@
+ import type { ExecutorArgs } from '../helpers.js';
+-import { flattenState, getFunctionArguments } from '../helpers.js';
++import {
++  flattenState,
++  getFunctionArguments,
++  OWN_STATE_KEY_CHECKS,
++} from '../helpers.js';
+ import Interpreter from './acorn-interpreter.js';
  
- function isBuilderType(value: any, ...types: string[]) {
-   return !!value && typeof value === 'object' && types.includes(value['@type']);
- }
++/**
++ * Same keys `set` refuses to write through (see ../../set.ts). Reads and writes
++ * through these on connected state must never reach the host's prototype chain.
++ */
++const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
++
+ /**
+  * https://stackoverflow.com/a/46503625
+  */
+@@ -14,6 +24,15 @@ function patchInterpreter() {
+       return originalGetProperty.call(this, obj, name);
+     }
  
-+// A Symbol slot (`symbol.data.<slotName>`) holds a list of blocks.
-+function isSlotContent(value: any) {
-+  return (
-+    Array.isArray(value) &&
-+    value.length > 0 &&
-+    value.every(item => isBuilderType(item, elementType))
-+  );
-+}
-+
- export type TranslateableFields = {
-   [key: string]: {
-     instructions?: string;
-@@ -128,6 +138,98 @@ function recordValue({
-   }
- }
- 
-+// Must mirror what the block traversal in getTranslateableFields extracts.
-+function isCoveredByTraversal(block: any, optionPath: string) {
-+  const name = block.component?.name;
-+  const localizedTextInputs = block.meta?.localizedTextInputs;
-+  const isLocalizedInput =
-+    Array.isArray(localizedTextInputs) &&
-+    localizedTextInputs.includes(optionPath) &&
-+    get(block.component?.options || {}, `${optionPath}.@type`) === localizedType;
-+  // The traversal extracts every Symbol input except `children`, which it skips.
-+  const isSymbolChildrenPath = /^symbol(\.data(\.children(\..*)?)?)?$/.test(optionPath);
-+  return (
-+    isLocalizedInput ||
-+    (optionPath === 'text' && (name === 'Text' || name === 'Core:Button')) ||
-+    (name === 'Symbol' && /^symbol(\.|$)/.test(optionPath) && !isSymbolChildrenPath)
-+  );
-+}
-+
-+type SlotWalkArgs = {
-+  results: TranslateableFields;
-+  instructions: string;
-+  sourceLocaleId: string;
-+};
-+
-+// recordValue over slot content, minus what the traversal already extracts under block ids.
-+// Keys match recordValue's, so applyTranslation's symbol branch still writes them back.
-+function recordUncoveredSlotValues(
-+  value: any,
-+  path: string,
-+  args: SlotWalkArgs,
-+  owner?: { block: any; optionPath: string[] }
-+) {
-+  if (owner && isCoveredByTraversal(owner.block, owner.optionPath.join('.'))) {
-+    return;
-+  }
-+  if (isBuilderType(value, requestType)) {
-+    return;
-+  }
-+  if (isBuilderType(value, elementType)) {
-+    if (value.meta?.excludeFromTranslation) {
++    if (
++      UNSAFE_KEYS.has(name) ||
++      !(
++        OWN_STATE_KEY_CHECKS.get(obj._connected)?.(name) ??
++        Object.prototype.hasOwnProperty.call(obj._connected, name)
++      )
++    ) {
++      return undefined;
++    }
+     const value = obj._connected[name];
+     if (Array.isArray(value)) {
+       return this.nativeToPseudo(value);
+@@ -35,6 +54,9 @@ function patchInterpreter() {
+     if (obj == null || !obj._connected) {
+       return originalSetProperty.call(this, obj, name, value, opt_descriptor);
+     }
++    if (UNSAFE_KEYS.has(name)) {
 +      return;
 +    }
-+    Object.entries(value).forEach(([key, v]) => {
-+      if (key !== 'component' || !v || typeof v !== 'object') {
-+        recordUncoveredSlotValues(v, `${path}.${key}`, args);
-+        return;
-+      }
-+      Object.entries(v as Record<string, any>).forEach(([componentKey, componentValue]) => {
-+        const componentPath = `${path}.component.${componentKey}`;
-+        const isOptions =
-+          componentKey === 'options' &&
-+          !!componentValue &&
-+          typeof componentValue === 'object' &&
-+          !Array.isArray(componentValue);
-+        if (!isOptions) {
-+          recordUncoveredSlotValues(componentValue, componentPath, args);
-+          return;
-+        }
-+        Object.entries(componentValue as Record<string, any>).forEach(([optionKey, optionValue]) =>
-+          recordUncoveredSlotValues(optionValue, `${componentPath}.${optionKey}`, args, {
-+            block: value,
-+            optionPath: [optionKey],
-+          })
-+        );
-+      });
-+    });
-+    return;
-+  }
-+  if (isBuilderType(value, localizedType)) {
-+    recordValue({ ...args, value, path });
-+    return;
-+  }
-+  if (Array.isArray(value)) {
-+    value.forEach((item, index) =>
-+      recordUncoveredSlotValues(
-+        item,
-+        `${path}[${index}]`,
-+        args,
-+        owner && { block: owner.block, optionPath: [...owner.optionPath, String(index)] }
-+      )
-+    );
-+  } else if (value && typeof value === 'object') {
-+    Object.entries(value).forEach(([key, v]) =>
-+      recordUncoveredSlotValues(
-+        v,
-+        `${path}.${key}`,
-+        args,
-+        owner && { block: owner.block, optionPath: [...owner.optionPath, key] }
-+      )
-+    );
-+  }
-+}
-+
- function resolveTranslation({
-   data,
-   basePath,
-@@ -568,11 +670,25 @@ export function getTranslateableFields(
-                 return;
-               }
  
-+              const path = `${basePath}#${symbolInputName}`;
-+              const instructions = el.meta?.instructions || defaultInstructions;
+     obj._connected[name] = this.pseudoToNative(value);
+   }
+```
+
+**File**: `packages/sdks/src/functions/evaluate/evaluate.test.ts` (modified, +72/-0)
+```diff
+@@ -282,9 +282,81 @@ const TESTS = {
+ 
+     expect(output).toBe('undefined');
+   },
++  'writes through __proto__ in jsCode never reach Object.prototype': () => {
++    const run = (
++      code: string,
++      rootState: Record<string, any>,
++      localState?: Record<string, any>
++    ) =>
++      evaluate({
++        ...DEFAULTS,
++        code,
++        isExpression: false,
++        rootState,
++        localState,
++      });
 +
-+              // Slot blocks are reached by the traversal itself and extracted under their own
-+              // block ids; only what it cannot see is recorded here, so nothing is sent twice.
-+              if (isSlotContent(symbolInputValue)) {
-+                recordUncoveredSlotValues(symbolInputValue, path, {
-+                  results,
-+                  instructions,
-+                  sourceLocaleId,
-+                });
-+                return;
-+              }
++    run('state.__proto__.polluted = "yes"; return 1', {}, undefined);
++    expect(({} as any).polluted).toBeUndefined();
 +
-               recordValue({
-                 results,
-                 value: symbolInputValue,
--                path: `${basePath}#${symbolInputName}`,
--                instructions: el.me
++    run('state.__proto__.polluted = "yes"; return 1', {}, {});
++    expect(({} as any).polluted).toBeUndefined();
++
++    run('state.a.__proto__.polluted = "yes"; return 1', { a: {} });
++    expect(({} as any).polluted).toBeUndefined();
++  },
++  'local-only key is readable when root state is frozen': () => {
++    // The node runtime never uses flattenState.
++    if (process.env.SDK_ENV === 'node') return;
++    const output = evaluate({
++      ...DEFAULTS,
++      code: 'return String(state.b)',
++      isExpression: false,
++      rootState: Object.freeze({ a: 1 }),
++      localState: { b: 2 },
++    });
++
++    expect(output).toBe('2');
++  },
++  'inherited array methods on state stay readable': () => {
++    // The node runtime copies state into an isolate and never uses flattenState.
++    if (process.env.SDK_ENV === 'node') return;
++    const output = evaluate({
++      ...DEFAULTS,
++      code: 'return state.items.join(",")',
++      isExpression: false,
++      rootState: { items: ['a', 'b'] },
++    });
++
++    expect(output).toBe('a,b');
++  },
++  'legitimate state reads and writes still work': () => {
++    const rootState: Record<string, any> = {};
++
++    const output = evaluate({
++      ...DEFAULTS,
++      code: 'state.foo = 1; return state.foo',
++      isExpression: false,
++      rootState,
++    });
++
++    expect(output).toBe(1);
++    expect(rootState.foo).toBe(1);
++
++    const local = evaluate({
++      ...DEFAULTS,
++      code: 'return state.item.name',
++      isExpression: false,
++      localState: { item: { name: 'local' } },
++    });
++    expect(local).toBe('local');
++  },
+ };
+ 
+ describe(`evaluate (${process.env.SDK_ENV})`, () => {
++  afterEach(() => {
++    delete (Object.prototype as any).polluted;
++  });
+   describe('individual evaluations', () => {
+     Object.keys(TESTS).forEach((key) => {
+       test(key, () => {
+```
+
+**File**: `packages/sdks/src/functions/evaluate/helpers.ts` (modified, +27/-1)
+```diff
+@@ -110,6 +110,17 @@ export const parseCode = (
+   return useCode;
+ };
+ 
++const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
++
++/**
++ * Whether a key is an own key of a flattened state proxy (local or root state).
++ * Kept outside the proxy so no trap has to satisfy proxy invariants for frozen state.
++ */
++export const OWN_STATE_KEY_CHECKS = new WeakMap<
++  object,
++  (prop: string | symbol) => boolean
++>();
++
+ export function flattenState({
+   rootState,
+   localState,
+@@ -119,8 +130,17 @@ export function flattenState({
+   localState: Record<string | symbol, any> | undefined;
+   rootSetState: ((rootState: BuilderRenderState) => void) | undefined;
+ }): BuilderRenderState {
+-  return new Proxy(rootState, {
++  const hasOwn = (obj: object, prop: string | symbol) =>
++    Object.prototype.hasOwnProperty.call(obj, prop);
++
++  const state = new Proxy(rootState, {
+     get: (target, prop) => {
++      // Inherited members such as `Array.prototype.map` must stay readable;
++      // only the keys that reach the prototype chain itself are refused.
++      if (UNSAFE_KEYS.has(prop as string)) {
++        return undefined;
++      }
++
+       if (localState && prop in localState) {
+         return localState[prop];
+       }
+@@ -154,4 +174,10 @@ export function flattenState({
+       return true;
+     },
+   });
++  OWN_STATE_KEY_CHECKS.set(
++    state,
++    (prop) =>
++      (!!localState && hasOwn(localState, prop)) || hasOwn(rootState, prop)
++  );
++  return state;
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4960** (2026-11-27): Added changeset for smartling utils bump (@AishwaryaParab)
+- **PR #4959** (2026-11-27): 📦 Publish SDKs (@builder-io-integration[bot])
+- **PR #4957** (2026-11-27): fix[sdks][evaluate]: block prototype pollution in edge runtime state access (@lihuelg)
 - **PR #4956** (2026-11-26): fix[utils][smartling]: ENG-12316 stop sending Symbol slot content to Smartling twice (@AishwaryaParab)
 - **PR #4955** (2026-11-24): 📦 Publish SDKs (@builder-io-integration[bot])
 - **PR #4951** (2026-11-24): fix(react): preserve useId during personalization hydration (@davilima6)
-- **PR #4950** (2026-11-23): 📦 Publish SDKs (@builder-io-integration[bot])
-- **PR #4949** (2026-11-19): fix(utils): add repository field for npm provenance publish (@lihuelg)
-- **PR #4948** (2026-11-19): 📦 Publish SDKs (@builder-io-integration[bot])
 
 ---
 
@@ -964,52 +872,32 @@ If relevant, add a screenshot or clip of the changes you made.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix[utils][smartling]: ENG-12316 stop sending Symbol slot content to Smartling t
+## X. fix[sdks][evaluate]: block prototype pollution in edge runtime state access
 
 **RULE**:
-When implementing operations in `packages/utils/src/translation-helpers.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/brave-keys-stop.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6270898`: fix[utils][smartling]: ENG-12316 stop sending Symbol slot content to Smartling twice. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b012fdd`: fix[sdks][evaluate]: block prototype pollution in edge runtime state access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/utils/src/translation-helpers.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/brave-keys-stop.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
+---
+"@builder.io/sdk-angular": patch
+"@builder.io/sdk-react-nextjs": patch
+"@builder.io/sdk-qwik": patch
+"@builder.io/sdk-react": patch
+"@builder.io/sdk-react-native": patch
+"@builder.io/sdk-solid": patch
+"@builder.io/sdk-svelte": patch
+"@builder.io/sdk-vue": patch
+---
 
-describe('Symbol slot content', () => {
-  const localized = (value: any) => ({ '@type': localizedType, Default: value });
-  const slotContent = (): BuilderContent => ({
-    data: {
-      blocks: [
-        {
-          '@type': '@builder.io/sdk:Element',
-          id: 'builder-container',
-          component: {
-            name: 'Symbol',
-            options: {
-              symbol: {
-                model: 'symbol',
-                entry: 'content-container',
-                data: {
-                  headline: localized('Section headline'),
-                  features: localized([{ label: localized('Fast payouts') }]),
-                  children1: [
-                    {
-                      '@type': '@builder.io/sdk:Element',
-                      id: 'builder-table',
-                      meta: { localizedTextInputs: ['title', 'rows'] },
-                      component: {
-                        name: 'ComparisonTable',
-                        options: {
-                          title: localized('Compare plans'),
-                          rows: localized([{ label: localized('Transaction fee') }]),
-                        },
-                      },
-                    },
-       
+Prevent prototype pollution through `__proto__`, `constructor` and `prototype` in edge runtime state access
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1019,7 +907,7 @@ describe('Symbol slot content', () => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6270898` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b012fdd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -14266,3 +14266,5 @@
 | `CYCLE-20261129-3S7I` | `2026-11-29T05:19:44.526Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11207` | Yes (`b11bad0f...`) |
 | `CYCLE-20261129-EUZO` | `2026-11-29T05:28:21.348Z` | `AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md` | Yes (`8a0cf185...`) |
 | `CYCLE-20261129-F5FG` | `2026-11-29T05:28:34.876Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11208` | Yes (`3e516dfa...`) |
+| `CYCLE-20261129-QKI6` | `2026-11-29T05:37:27.630Z` | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md` | Yes (`6c7bb87a...`) |
+| `CYCLE-20261129-QPBS` | `2026-11-29T05:37:33.880Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11209` | Yes (`c6283b3c...`) |

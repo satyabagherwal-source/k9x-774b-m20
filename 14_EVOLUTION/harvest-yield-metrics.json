@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:28:34.887Z",
-  "total_cycles_completed": 13529,
-  "total_learnings_persisted": 13529,
-  "total_rules_promoted": 12144,
+  "last_updated": "2026-11-29T05:37:33.893Z",
+  "total_cycles_completed": 13531,
+  "total_learnings_persisted": 13531,
+  "total_rules_promoted": 12145,
   "history": [
-    {
-      "timestamp": "2026-11-28T13:18:17.171Z",
-      "repository": "gitroomhq/postiz-app",
-      "learningId": "learn-github-gitroomhq-postiz-app",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T13:39:52.025Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T13:55:44.347Z",
       "repository": "avajs/ava",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T05:28:34.887Z",
       "repository": "topoteretes/cognee",
       "learningId": "learn-github-topoteretes-cognee",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:37:27.641Z",
+      "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:37:33.893Z",
+      "repository": "BuilderIO/builder",
+      "learningId": "learn-github-builderio-builder",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -4503,10 +4503,10 @@
     "repository": "BuilderIO/builder",
     "platform": "github",
     "sourceUrl": "https://github.com/BuilderIO/builder",
-    "sourceVersion": "0e20faf6",
+    "sourceVersion": "2f243aae",
     "license": "MIT",
-    "contentHash": "8033e7264ab93c06f3b8d98247b98d7c5c2c73e4cf24fdc654437068ef64802c",
-    "lastHarvestedAt": "2026-11-26T23:11:40.726Z",
+    "contentHash": "c6283b3c8b40915832c46a1310f471a59f7fe400f5c86bde034e25ecdcb2cf00",
+    "lastHarvestedAt": "2026-11-29T05:37:33.885Z",
     "learningId": "learn-github-builderio-builder"
   },
   "gocrane-crane": {
@@ -11805,8 +11805,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
     "sourceVersion": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
     "license": "Open-Source",
-    "contentHash": "f0b8cf41022b75ec1ab276c24cc7f29e325d60ab5bce1e967f9f1ef4319738a0",
-    "lastHarvestedAt": "2026-11-25T15:47:29.406Z",
+    "contentHash": "6c7bb87a9c0b18cee3f4b8db6b60ea5c64ef3c37c020cb7ac2ca50ddea9c5cd3",
+    "lastHarvestedAt": "2026-11-29T05:37:27.635Z",
     "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf"
   },
   "kortix-ai-companyos": {

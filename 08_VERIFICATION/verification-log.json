@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-W43J",
-    "timestamp": "2026-11-27T07:58:23.935Z",
-    "repository": "necolas/react-native-web",
-    "learningId": "learn-github-necolas-react-native-web",
-    "contentHash": "2d45ac150f0fed74306bfc17b6ee639845bb06dc5b90c139437abaadd30bcbb7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-W6AS",
-    "timestamp": "2026-11-27T07:58:26.788Z",
-    "repository": "koderover/zadig",
-    "learningId": "learn-github-koderover-zadig",
-    "contentHash": "fb8e8b5115f523351968edbc7e9140f3872b3e76bd8c81d5b1c97b98f46e22d4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-WCMT",
     "timestamp": "2026-11-27T07:58:34.997Z",
     "repository": "ClickHouse/ClickHouse",
@@ -7490,6 +7460,36 @@
     "repository": "topoteretes/cognee",
     "learningId": "learn-github-topoteretes-cognee",
     "contentHash": "3e516dfa9772ec339c1fcd643373a27418d24b344a18749bec99ab9bb6aec3d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-QKI6",
+    "timestamp": "2026-11-29T05:37:27.630Z",
+    "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
+    "contentHash": "6c7bb87a9c0b18cee3f4b8db6b60ea5c64ef3c37c020cb7ac2ca50ddea9c5cd3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-QPBS",
+    "timestamp": "2026-11-29T05:37:33.880Z",
+    "repository": "BuilderIO/builder",
+    "learningId": "learn-github-builderio-builder",
+    "contentHash": "c6283b3c8b40915832c46a1310f471a59f7fe400f5c86bde034e25ecdcb2cf00",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
