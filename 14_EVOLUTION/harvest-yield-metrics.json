@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T22:27:38.514Z",
-  "total_cycles_completed": 13683,
-  "total_learnings_persisted": 13683,
-  "total_rules_promoted": 12230,
+  "last_updated": "2026-11-29T22:41:48.333Z",
+  "total_cycles_completed": 13686,
+  "total_learnings_persisted": 13686,
+  "total_rules_promoted": 12232,
   "history": [
-    {
-      "timestamp": "2026-11-29T02:12:05.104Z",
-      "repository": "Diffuspace/Clover-35B-A3B-Preview",
-      "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T02:12:06.287Z",
-      "repository": "kucherenko/jscpd",
-      "learningId": "learn-github-kucherenko-jscpd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T02:23:43.426Z",
-      "repository": "LiconStudio/Minimax-H3-VBVR",
-      "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T02:23:56.684Z",
       "repository": "dragonflydb/dragonfly",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-29T22:27:38.514Z",
       "repository": "arangodb/arangodb",
       "learningId": "learn-github-arangodb-arangodb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:41:32.385Z",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:41:34.735Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T22:41:48.333Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

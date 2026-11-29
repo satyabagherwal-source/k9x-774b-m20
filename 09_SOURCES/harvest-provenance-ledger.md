@@ -14467,3 +14467,6 @@ Every entry in this ledger must capture:
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `a811d41b` | Multi-dimensional audit evidence | 2026-11-29T22:27:30.431Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `a9d576cc` | Multi-dimensional audit evidence | 2026-11-29T22:27:32.644Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `f77c037a` | Multi-dimensional audit evidence | 2026-11-29T22:27:38.508Z |
+| `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-11-29T22:41:32.379Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `54f552af` | Multi-dimensional audit evidence | 2026-11-29T22:41:34.730Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `32c380f3` | Multi-dimensional audit evidence | 2026-11-29T22:41:48.328Z |

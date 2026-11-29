@@ -165,8 +165,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
     "sourceVersion": "hf-baai-bge-small-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "4fc49f781f8cabc56df03e9c6d9f46e8a03858609521f4ee241984cd8d6ba801",
-    "lastHarvestedAt": "2026-11-26T10:08:14.740Z",
+    "contentHash": "7a82eb88ba9caa21f1b750a0882d59331b34d1c8c2e18c648dd4c8fe7f56dd4b",
+    "lastHarvestedAt": "2026-11-29T22:41:32.379Z",
     "learningId": "learn-huggingface-baai-bge-small-en-v1-5"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "f4114e43",
+    "sourceVersion": "32c380f3",
     "license": "NOASSERTION",
-    "contentHash": "9a911e2dc95ac7be2d66a81f1c2533b3a2021ab47178dcde2417cce25158371b",
-    "lastHarvestedAt": "2026-11-29T19:56:05.216Z",
+    "contentHash": "50bbe94fe74b45969937629a80f777386275809b9314bc9343ff1af0a6289b1b",
+    "lastHarvestedAt": "2026-11-29T22:41:48.328Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "fbb57394",
+    "sourceVersion": "54f552af",
     "license": "MIT",
-    "contentHash": "b6412d592aa6af600807890896e791d587c7e65529341b99ff45ae906923116e",
-    "lastHarvestedAt": "2026-11-28T18:36:16.108Z",
+    "contentHash": "c9c77c7241c049ed7caaa8e27eb31a59ba9b7a7a5e838b7e4ebc8a21ac164b52",
+    "lastHarvestedAt": "2026-11-29T22:41:34.730Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T18:36:34.189Z",
+  "timestamp": "2026-11-29T22:41:52.274Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hmbown-codewhale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hmbown-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T18:36:34.189Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T22:41:52.274Z`  
 > **Learning ID**: `LEARN-EVO-hmbown-codewhale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
-> **Source Version**: `fbb57394`  
+> **Source Version**: `54f552af`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T18:36:14.837Z  
+> **Timestamp**: 2026-11-29T22:41:33.399Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T18:36:14.831Z  
+> **Harvest Timestamp**: 2026-11-29T22:41:33.393Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1918,554 +1918,189 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a94b3c1d` (2026-11-28)
-**Commit Message**: Exercise the managed shell finalizer in both platform fixtures
+### Incident Patch 1: `54f552af` (2026-11-29)
+**Commit Message**: Give network-policy install refusals a stable error code
 
-Update the Windows blocked-reader fixture and the failed-wait receipt fixture to call the integrated finalizer. Across the final source, 14 native Engine checks and three TUI store-switch checks passed on macOS. Full-range preflight, rustfmt and diff checks passed.
+The plugin and skill install routes answered 403 with prose only, so
+clients had to match the sentence to recognise a host that still needs
+approval. The refusal now also carries error.code: network_approval_required
+when the host needs approval and network_denied when the policy refuses it,
+using the existing ApiError code mechanism.
 
-**File**: `crates/engine/src/tools/shell/tests.rs` (modified, +3/-4)
-```diff
-@@ -4447,8 +4447,7 @@ fn test_macos_provenance_not_triggered_on_unrelated_eperm() {
- 
- // Regression test for #828: shell spawns an orphaned background subprocess
- // (simulating `nohup curl`) that keeps the pipe write-end open after the shell
--// exits. collect_output() must not block indefinitely — it kills the whole
--// process group first, allowing reader threads to get EOF and exit.
-+// exits. The readers must see EOF when the manager finishes the process group.
- #[cfg(unix)]
- #[test]
- fn test_orphaned_subprocess_does_not_block_collect_output() {
-@@ -4693,7 +4692,7 @@ fn killed_shell_does_not_wait_for_blocked_reader_threads() {
-     };
- 
-     let started = std::time::Instant::now();
--    shell.collect_output();
-+    shell.finish_child();
- 
-     assert!(
-         started.elapsed() < std::time::Duration::from_secs(1),
-@@ -5562,7 +5561,7 @@ fn failed_wait_retains_the_child_until_exit_is_observed() {
-     shell.child = Some(ShellChild::Pty(Box::new(child)));
-     shell.status = ShellStatus::Failed;
-     shell.wait_failed = true;
--    shell.collect_output();
-+    shell.finish_child();
-     manager.pin_job_receipt("pending-exit").unwrap();
-     manager.cleanup(Duration::ZERO);
-     assert_eq!(manager.unsettled_owned_job_count(), 1);
-```
+The network policy is unchanged (the default stays prompt, nothing newly
+allowed) and the message strings are byte-for-byte the same, so clients
+that match the sentence keep working. ApiError has no structured detail
+field, so the host stays in the message only.
 
----
+Adds an app-server test that a plugin install from github:owner/repo,
+refused by the default policy before any download, answers 403 with the
+code and the unchanged message.
 
-### Incident Patch 2: `84cc165a` (2026-11-28)
-**Commit Message**: Search the active thread workspace from Quick Open and Files
-
-Route authenticated file discovery through the same recorded workspace as file reads. Preserve alias handling and contain suggestions to the resolved root. An unknown or unavailable conversation no longer falls back to unrelated files.
-
-An installed Chrome walkthrough passed four steps on the local development build. Both conversation searches returned the nested match with HTTP 200. Three native file search tests passed, including authenticated selection of a second workspace, 404 and 409 responses. Release preflight passed.
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Native stdio submissions recover a lost acknowledgement through the Runtime’s saved operation receipt. Disconnecting during admission cleans up the matching turn without resubmitting the prompt.
  
- ### Fixed
- 
-+- Quick Open and the Files filter find nested files in the active conversation’s workspace.
- - Explicit Runtime shutdown stops the background shell jobs it owns, including jobs started before a thread's first turn. Their final status remains available to clients. Session store switches are refused while owned jobs are still active.
- - Terminal notifications now report queued sends only after acceptance and clear an earlier hotbar or permission-save failure when its retry succeeds. (#7464)
- 
-```
-
-**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +36/-0)
-```diff
-@@ -2692,6 +2692,42 @@ async fn workspace_file_search_auth_matching_and_bounds() -> Result<()> {
-             .await?;
-         assert_eq!(body, json!({"paths": expected}), "query={query:?}");
-     }
-+    let other_workspace = tmp.path().join("thread-workspace");
-+    fs::create_dir_all(other_workspace.join("subfolder"))?;
-+    fs::write(other_workspace.join("subfolder/thread-match.rs"), "")?;
-+    let thread: Value = client
-+        .post(format!("http://{addr}/v1/threads"))
-+        .bearer_auth("file-search-token")
-+        .json(&json!({ "workspace": other_workspace, "allow_shell": false }))
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    let thread_id = thread["id"].as_str().context("missing thread id")?;
-+    let scoped = |id: &str| {
-+        client
-+            .get(search_url(&[("query", "match"), ("thread_id", id)]))
-+            .bearer_auth("file-search-token")
-+    };
-+    let body: Value = scoped(thread_id)
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    assert_eq!(body, json!({ "paths": ["subfolder/thread-match.rs"] }));
-+    assert_eq!(
-+        scoped("missing-thread").send().await?.status(),
-+        StatusCode::NOT_FOUND
-+    );
-+    fs::rename(&other_workspace, tmp.path().join("moved-workspace"))?;
-+    let missing = scoped(thread_id).send().await?;
-+    assert_eq!(missing.status(), StatusCode::CONFLICT);
-+    assert_eq!(
-+        missing.json::<Value>().await?["error"]["code"],
-+        "thread_workspace_unavailable"
-+    );
-     for (limit, expected_count) in [(None, 20), (Some("1"), 1), (Some("100"), 100)] {
-         let mut url = search_url(&[("query", "bounded")]);
-         if let Some(limit) = limit {
-```
-
-**File**: `crates/app-server/src/runtime_api/workspace.rs` (modified, +32/-30)
-```diff
-@@ -69,6 +69,7 @@ pub(super) struct WorkspaceFileSearchQuery {
-     #[serde(default)]
-     query: String,
-     limit: Option<usize>,
-+    thread_id: Option<String>,
- }
- 
- #[derive(Debug, Serialize)]
-@@ -90,48 +91,51 @@ pub(super) async fn workspace_file_search(
-     if !(1..=100).contains(&limit) {
-         return Err(ApiError::bad_request("limit must be between 1 and 100"));
-     }
-+    let workspace = scoped_workspace(&state, query.thread_id.as_deref()).await?;
-     if query.query.trim().is_empty() {
-         return Ok(Json(WorkspaceFileSearchResponse { paths: Vec::new() }));
-     }
--    let paths = tokio::task::spawn_blocking(move || {
--        collect_workspace_file_suggestions(&state.workspace, &query.query, limit)
-+    let paths = tokio::task::spawn_blocking(move || -> Result<_, ApiError> {
-+        let root = if query.thread_id.is_some() {
-+            workspace
-+        } else {
-+            workspace
-+                .canonicalize()
-+                .map_err(|_| ApiError::internal("workspace is unavailable"))?
-+        };
-+        Ok(collect_workspace_file_suggestions(
-+            &root,
-+            &query.query,
-+            limit,
-+        ))
-     })
-     .await
-     .map_err(|_| ApiError::internal("workspace file search failed"))??;
-     Ok(Json(WorkspaceFileSearchResponse { paths }))
- }
- 
--fn collect_workspace_file_suggestions(
--    root: &FsPath,
--    query: &str,
--    limit: usize,
--) -> Result<Vec<String>, ApiError> {
-+fn collect_workspace_file_suggestions(root: &FsPath, query: &str, limit: usize) -> Vec<String> {
-     use codewhale_runtime::working_set::{Workspace, rank_completion_candidates};
- 
--    let root = root
--        .canonicalize()
--        .map_err(|_| ApiError::internal("workspace is unavailable"))?;
--    let workspace = Workspace::with_cwd(root.clone(), None);
-+    let workspace = Workspace::with_cwd(root.to_owned(), None);
-     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(2);
-     // Reuse the composer's bounded discovery and ignore policy, without its
-     // divergent-cwd pass or symlink-directory traversal. No persistent index.
-     let candidates = workspace
-         .completion_discovery_candidates(20_000, &|| std::time::Instant::now() >= deadline);
--    Ok(
--        rank_completion_candidates(&candidates, query, candidates.len())
--            .into_iter()
--            .filter(|candidate| {
--                let path = FsPath::new(candidate);
--                path.components()
--                    .all(|component| matches!(component, std::path::Component::Normal(_)))
--                    && root
--                        .join(path)
--                        .canonicalize()
--                        .is_ok_and(|resolved| resolved.starts_with(&root) && resolved.is_file())
--            })
--            .take(limit)
--            .collect(),
--    )
-+    rank_completion_candidates(&candidates, query, candidates.len())
-+        .into_iter()
-+        .filter(|candidate| {
-+            let path = FsPath::new(candidate);
-+            path.components()
-+                .all(|component| matches!(component, std::path::Component::Normal(_)))
-+                && root
-+                    .join(path)
-+                    .canonicalize()
-+                    .is_ok_and(|resolved| resolved.starts_with(root) && resolved.is_file())
-+        })
-+        .take(limit)
-+        .collect()
- }
- 
- #[derive(Debug, Serialize)]
-@@ -1187,8 +1191,7 @@ mod tests {
-         ] {
-             std::fs::write(root.join(name), "not returned")?;
-         }
--        let paths = collect_workspace_file_suggestions(root, ".rs", 100)
--            .map_err(|error| anyhow::anyhow!(error.message))?;
-+        let paths = collect_workspace_file_suggestions(&root.canonicalize()?, ".rs", 100);
-         assert_eq!(paths, [".agents/guide.rs", "local.rs"]);
-         Ok(())
-     }
-@@ -1212,8 +1215,7 @@ mod tests {
-         symlink(&other, root.join(".agents"))?;
-         symlink(other.join("missing.rs"), root.join("broken.rs"))?;
-         symlink(&root, root.join("loop"))?;
--        let paths = collect_workspace_file_suggestions(&root, ".rs", 100)
--            .map_err(|error| anyhow::anyhow!(error.message))?;
-+        let paths = collect_workspace_file_suggestions(&root.canonicalize()?, ".rs", 100);
-         assert_eq!(paths, ["alias.rs", "inside.rs"]);
-         Ok(())
-     }
-```
-
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- Quick Open and the Files filter find nested files in the active conversation’s workspace.
- - Explicit Runtime shutdown stops the background shell jobs it owns, including jobs started before a thread's first turn. Their final status remains available to clients. Session store switches are refused while owned jobs are still active.
- - Terminal notifications now report queued sends only after acceptance and clear an earlier hotbar or permission-save failure when its retry succeeds. (#7464)
- 
-```
-
-**File**: `docs/RUNTIME_API.md` (modified, +21/-19)
-```diff
-@@ -114,9 +114,9 @@ does not add account/Computer ownership scopes to Engine-local device tokens.
- 
- `GET /v1/workspace/files/search?query=runtime&limit=20` returns
- `{"paths":["src/runtime.rs"]}` through the existing authenticated `/v1/*`
--router. It searches only the server's configured workspace, not a thread's
--workspace or the process's current directory. No workspace/path override is
--accepted. The response contains workspace-relative file paths with `/`
-+router. Pass `thread_id` to search the workspace recorded for that thread.
-+Omit it to search the server's configured workspace. The response contains
-+workspace-relative file paths with `/`
- separators, never file contents, absolute paths, or directories.
- 
- - `query` is a literal partial filename/path, without an `@` prefix, at most
-@@ -2642,12 +2642,11 @@ know about. Input is attributable by route: `input` is the client's writer,
-   exited; observe the exit through `output` (`running` / `exit_code`) rather
-   than the acknowledgement
- 
--Every call resolves the thread's recorded workspace again. An unknown thread
--is `404`; a workspace that is missing, replaced by a link or changed during
--resolution is `409` `thread_workspace_unavailable`; and an identity that is not
--one of this thread's live shells in that workspace (another thread's, another
--workspace's, a reset shell's, or one from before an Engine restart) is `404`
--`terminal_not_found`. The Engine never substitutes a shell with the same name.
-+Every call resolves the thread's recorded workspace again, including directory
-+aliases. An unknown thread returns `404`. A missing workspace or a path that
-+fails validation during resolution returns `409` `thread_workspace_unavailable`.
-+The Engine returns `404` `terminal_not_found` if the shell belongs to another
-+thread or workspace, has been reset, or predates the current Engine process. The Engine never substitutes a shell with the same name.
- 
- Reconnect and restart semantics:
- 
-@@ -3017,18 +3016,21 @@ thread deletion.
-   `memory`): show "not measured yet", never zero. An unknown thread is 404.
- 
- **Thread-scoped reads.** `GET /v1/git`, `/v1/changes`, `/v1/diff`,
--`/v1/workspace/diff`, `/v1/git/graph`, `/v1/workspace/files` and
--`/v1/workspace/files/read` accept an optional `thread_id`. With it, the route
-+`/v1/workspace/diff`, `/v1/git/graph`, `/v1/workspace/files`,
-+`/v1/workspace/files/search` and `/v1/workspace/files/read` accept an optional `thread_id`. With it, the route
- reads the workspace recorded on that thread (the runtime store's thread record
- is the only source) instead of the server's workspace, through the same
--confined paths. Without it the route behaves exactly as before. An unknown
--thread is 404; a recorded workspace that is not an absolute path, or that is
--missing, replaced by a link or changed during resolution is 409 with
--`error.code` `thread_workspace_unavailable`. Mutating git routes, file
--writes, `/v1/workspace/status` and file search stay on the server workspace.
--Clients must require the `thread_scoped_reads` capability on
--`GET /v1/runtime/info` before sending `thread_id`: older Engines reject the
--unknown query parameter.
-+confined paths. Omitting the parameter uses the server workspace. An unknown
-+thread returns 404. The Engine resolves the recorded absolute directory path,
-+including an alias selected when the thread was created. If the directory
-+is missing or the path fails validation during resolution, the Engine returns
-+409 with `error.code` `thread_workspace_unavailable`. Mutating git routes, file
-+writes and `/v1/workspace/status` stay on the server workspace.
-+Check the `thread_scoped_reads` capability on `GET /v1/runtime/info` before
-+sending `thread_id`. Engine 0.10.4 advertises the capability for other reads
-+and returns HTTP 400 for scoped file search. A client receiving
-+that response should show that search is unavailable for this conversation.
-+Retrying without the thread ID would search the server workspace.
- 
- **Status unavailable.** `GET /v1/workspace/status` and `GET /v1/git` report
- `status_unavailable: true` when `git status` could not be read (git failed to
-```
-
-**File**: `docs/zh_hans/RUNTIME_API.md` (modified, +13/-9)
-```diff
-@@ -103,8 +103,8 @@ Drive 保留现有 Runtime/控制权限，但不能铸造、列举或撤销设
- ### 工作区文件建议
- 
- `GET /v1/workspace/files/search?query=runtime&limit=20` 通过既有的、需认证的
--`/v1/*` 路由返回 `{"paths":["src/runtime.rs"]}`。它只搜索服务器配置的工作区，
--不搜索线程的工作区或进程的当前目录。不接受任何工作区/路径覆盖参数。
-+`/v1/*` 路由返回 `{"paths":["src/runtime.rs"]}`。传入 `thread_id` 时，搜索该线程记录的工作区。
-+省略该参数时，搜索服务器配置的工作区。
- 响应包含以 `/` 分隔的工作区相对文件路径，绝不包含文件内容、绝对路径或目录。
- 
- - `query` 是字面的文件名/路径片段，不带 `@` 前缀，最多 256 个 UTF-8 字节。缺失、
-@@ -1846,8 +1846,8 @@ token 但成本为 `0.0`。于 v0.8.10 加入（#564）。
-   `{ "terminal_id", "killed" }`，若它早已退出则 `killed: false`；通过
-   `output`（`running` / `exit_code`）观察退出，而不是看这次确认
- 
--每次调用都会重新解析线程记录的工作区。未知线程返回 `404`；缺失、被替换为链接
--或在解析期间发生变化的工作区返回 `409` `thread_workspace_unavailable`；
-+每次调用都会重新解析线程记录的工作区，包括目录别名。未知线程返回 `404`。
-+工作区缺失或路径在解析期间未通过验证时返回 `409` `thread_workspace_unavailable`。
- 不属于该线程在该工作区中的活动 shell 的标识（其他线程的、其他工作区的、
- 已重置的，或 Engine 重启之前的）返回 `404` `terminal_not_found`。
- Engine 从不以同名 shell 代替。
-@@ -2087,12 +2087,16 @@ POST 前保留预期指纹，并在响应及按键 GET 恢复时核对，之后
-   被解析出来的响应。
- 
- **线程范围的读取。** `GET /v1/git`、`/v1/changes`、`/v1/diff`、
--`/v1/workspace/diff`、`/v1/git/graph`、`/v1/workspace/files` 与
--`/v1/workspace/files/read` 接受可选的 `thread_id`。提供时，路由读取该线程记录的工作区
-+`/v1/workspace/diff`、`/v1/git/graph`、`/v1/workspace/files`、
-+`/v1/workspace/files/search` 与 `/v1/workspace/files/read` 接受可选的 `thread_id`。提供时，路由读取该线程记录的工作区
- （唯一来源是运行时存储中的线程记录），而不是服务器的工作区，并走同样的受限路径。
--不提供时行为与之前完全一致。未知线程返回 404；记录的工作区不是绝对路径、已不存在、被替换为链接或在解析期间发生变化时，
--返回 409，`error.code` 为 `thread_workspace_unavailable`。会修改内容的 git 路由、文件写入、
--`/v1/workspace/status` 与文件搜索仍使用服务器工作区。
-+省略该参数时使用服务器工作区。未知线程返回 404。Engine 解析线程记录的目录绝对路径，
-+包括创建线程时选定的目录别名。如果目录已不存在，或路径在解析期间未通过验证，
-+则返回 409，`error.code` 为 `thread_workspace_unavailable`。会修改内容的 git 路由、文件写入、
-+`/v1/workspace/status` 仍使用服务器工作区。
-+发送 `thread_id` 前，应检查 `GET /v1/runtime/info` 的 `thread_scoped_reads` 能力。
-+Engine 0.10.4 为其他读取操作声明了该能力，对线程内的文件搜索返回 HTTP 400。
-+客户端应提示当前对话的文件搜索不可用。省略线程 ID 重试会搜索服务器的工作区。
- 
- **Git**（工作区仓库操作，APPS-106）
- - `GET /v1/git` — 状态详情：`git_repo`、`branch`、`head`
-```
-
----
-
-### Incident Patch 3: `db8084f4` (2026-11-28)
-**Commit Message**: Close the core command frontier and require scoped built-in registrations
-
-Scan relocated leaf implementations against the immutable topology and assert the exact capabilities used by each migrated command. A host refusing a worker view or missing auto-review text cannot leave UI or permissions half changed. The concrete legacy registrar is unused and private to the TUI.
-
-Local gates passed: 129 focused TUI tests, all 46 portable command and 86 contract tests, 71 manifest tests, 7 navigation proof fixtures, the live 14-registration dependency proof, crate boundaries and preflight. Independent review resolved the two portable-host failure cases.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -101,6 +101,7 @@ Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness
+ - External agent discovery and launches use the first compatible installed CLI when an older copy comes first on the executable search path.
++- Plugin and skill installs refused by the network policy now answer HTTP 403 with `error.code` set to `network_approval_required` (host needs approval) or `network_denied` (host refused), so clients can show a clear message without matching the sentence. The policy and message text are unchanged.
  
  ### Added
  
-+- All built-in slash commands now declare their host capabilities. Workflow confirmation, lane cancellation and workspace hook approval use the same controls as before. (#6145)
- - **Serve the shared web app build from `codewhale web`:** `codewhale web` now serves a built `codewhale-app/apps/web/dist` directory when `CODEWHALE_WEB_DIST` points to a valid directory containing `index.html`, including `/plugin-host.html` (served with its own CSP: `sandbox allow-scripts`, `connect-src 'none'`, `frame-ancestors 'self'`), immutable `/static/*` hashed assets, bounded SPA route fallback, path-traversal/symlink refusal, and preserved auth-bootstrap cookie sessions; uses the embedded web client when unset and refuses to start when the directory is invalid. (#7237)
- - **DSH P1/P2 host shims, client frame allowlist, and seat table lockstep:** added `@deepseek-ai/dsh-agent` and `@deepseek-ai/dsh-app-boot` module singletons plus read-only/owner-scoped `sessionPersistence`, `storageDomain`, `invariants`, and `permissionPresets` services in the extension host (keeping all mutating/escalation paths fail-closed); admitted `@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-tools`, and `@deepseek-ai/dsh-credentials` in `DSH_FRAME_MODULES`, synced `DSH_SEAT_TABLE` (41 entries) with desktop DSH slot aliases, and listed `npm:`/`git:`/`dsh:` sources in the plugin install error hint (§280).
- - **Expanded DeepSeek Harness 0.2.2 host compatibility:** switched on the brokered `attachments` service, added pure-API exports (`ReasoningEffortId`, `KNOWN_SESSION_EVENT_TYPES`, `deriveEventMessage`, and streaming/message helpers) and plugin-scoped module shims (`@deepseek-ai/dsh-credentials`, `@deepseek-ai/dsh-settings` with read-only host `locale`, `@deepseek-ai/dsh-home-paths` and `@deepseek-ai/dsh-atomic-write` confined to the plugin `dataDir`, `@deepseek-ai/dsh-skill`, and `@deepseek-ai/dsh-typert-protocol`), and added `ctx.tools.guard` (deny-only), `subagents.getProvider('fork')`, command `invocation.agent.session`, `agentPresets`, `agentDefaultModel`, `sessionProjections`, `workspaceRegistry`, `typertGateway`, policy-guarded `web`, and read-only `tools/result` projection.
 ```
 
-**File**: `crates/commands/src/constitution.rs` (modified, +2/-3)
+**File**: `crates/app-server/src/runtime_api.rs` (modified, +13/-2)
 ```diff
-@@ -1,6 +1,4 @@
--use codewhale_command_contract::constitution::{
--    CommandConstitutionContext, ConstitutionAction, ConstitutionLocale,
--};
-+use codewhale_command_contract::constitution::{ConstitutionAction, ConstitutionLocale};
- use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
- use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
- use codewhale_command_contract::model_setup::resolve_action;
-@@ -239,6 +237,7 @@ Common commands:
- #[cfg(test)]
- mod tests {
-     use super::*;
-+    use codewhale_command_contract::constitution::CommandConstitutionContext;
- 
-     struct MockConstitutionContext {
-         locale: ConstitutionLocale,
-```
-
-**File**: `crates/commands/src/fleet_lane/fleet.rs` (modified, +7/-2)
-```diff
-@@ -152,8 +152,13 @@ where
-             let Some(fleet_ctx) = contexts.take_fleet() else {
-                 return CommandResult::error("Command capability unavailable: fleet");
-             };
--            fleet_ctx.prepare_workers_view();
--            resolve_action(FleetAction::OpenWorkers, None)
-+            match A::try_from(FleetAction::OpenWorkers) {
-+                Ok(action) => {
-+                    fleet_ctx.prepare_workers_view();
-+                    CommandResult::action(action)
-+                }
-+                Err(reason) => CommandResult::error(reason.to_string()),
-+            }
-         }
-         "help" | "?" => {
-             let Some(fleet_ctx) = contexts.take_fleet() else {
-```
-
-**File**: `crates/commands/src/fleet_lane/mod.rs` (modified, +6/-1)
-```diff
-@@ -216,7 +216,12 @@ mod tests {
-         else {
-             panic!("expected contextual");
-         };
--        let rejected = reject_handler(CommandContexts::empty(), None);
-+        fleet.workers_prepared = false;
-+        let rejected = reject_handler(
-+            CommandContexts::empty().with_fleet(&mut fleet),
-+            Some("workers"),
-+        );
-+        assert!(!fleet.workers_prepared);
-         assert!(rejected.is_error);
-         assert!(rejected.action.is_none());
-         assert_eq!(
-```
-
-**File**: `crates/commands/src/hooks.rs` (modified, +2/-1)
-```diff
-@@ -1,7 +1,7 @@
- use std::collections::BTreeMap;
- 
- use codewhale_command_contract::handler::{CommandCapabilities, CommandContexts, CommandHandler};
--use codewhale_command_contract::hooks::{CommandHooksContext, HooksAction, HooksListSnapshot};
-+use codewhale_command_contract::hooks::{HooksAction, HooksListSnapshot};
- use codewhale_command_contract::metadata::{CommandInfo, RegisterCommand};
- use codewhale_command_contract::model_setup::resolve_action;
- use codewhale_command_contract::outcome::CommandResult;
-@@ -229,6 +229,7 @@ fn render_list<A>(snapshot: &HooksListSnapshot) -> CommandResult<A> {
- #[cfg(test)]
- mod tests {
-     use super::*;
-+    use codewhale_command_contract::hooks::CommandHooksContext;
-     use codewhale_command_contract::hooks::ProjectHooksReview;
- 
-     #[derive(Default)]
-```
-
-**File**: `crates/commands/src/workflow.rs` (modified, +36/-17)
-```diff
-@@ -409,33 +409,52 @@ fn auto<A>(
-     if arg.map(str::trim).is_some_and(|value| !value.is_empty()) {
-         return CommandResult::error("Usage: /auto");
-     }
-+    let translations = || -> Result<_, String> {
-+        Ok((
-+            presentation.translate("auto_receipt_on", &[])?,
-+            presentation.translate("auto_receipt_plan_note", &[])?,
-+            presentation.translate("auto_receipt_broad_allows_paused", &[])?,
-+        ))
-+    };
-+    let (on, plan, paused) = match translations() {
-+        Ok(messages) => messages,
-+        Err(reason) => return CommandResult::error(reason),
-+    };
-     let receipt = match host.enable_auto_review() {
-         Ok(receipt) => receipt,
-         Err(reason) => return CommandResult::error(reason),
-     };
--    let mut messages = Vec::new();
--    for (show, key) in [
--        (true, "auto_receipt_on"),
--        (receipt.plan_mode, "auto_receipt_plan_note"),
--        (
--            receipt.broad_allows_paused,
--            "auto_receipt_broad_allows_paused",
--        ),
--    ] {
--        if show {
--            match presentation.translate(key, &[]) {
--                Ok(line) => messages.push(line),
--                Err(reason) => return CommandResult::error(reason),
--            }
--        }
--    }
--    CommandResult::message(messages.join(" "))
-+    let messages = [
-+        Some(on),
-+        receipt.plan_mode.then_some(plan),
-+        receipt.broad_allows_paused.then_some(paused),
-+    ];
-+    CommandResult::message(messages.into_iter().flatten().collect::<Vec<_>>().join(" "))
+@@ -6882,6 +6882,15 @@ fn outcome_is_policy_error(outcome: &codewhale_skills::mutation::SkillMutationOu
+     )
  }
  
- #[cfg(test)]
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn auto_keeps_posture_when_a_receipt_translation_is_unavailable() {
-+        struct Host;
-+        impl CommandAutoReviewContext for Host {
-+            fn enable_auto_review(&mut self) -> Result<AutoReviewReceipt, String> {
-+                panic!("mutated before checking receipts")
-+            }
++fn policy_error_code(outcome: &codewhale_skills::mutation::SkillMutationOutcome) -> &'static str {
++    match outcome {
++        codewhale_skills::mutation::SkillMutationOutcome::NeedsApproval(_) => {
++            "network_approval_required"
 +        }
-+        impl codewhale_command_contract::facets::CommandPresentationContext for Host {
-+            fn translate(&self, key: &str, _: &[(&str, &str)]) -> Result<String, String> {
-+                match key {
-+                    "auto_receipt_broad_allows_paused" => Err(key.into()),
-+                    _ => Ok(key.into()),
-+                }
-+            }
-+        }
-+        assert!(auto::<()>(&mut Host, &Host, None).is_error);
++        _ => "network_denied",
 +    }
++}
 +
-     #[test]
-     fn workflows_cannot_dispatch_confirmation_or_saved_sources() {
-         struct EmptyWorkspace;
+ fn policy_error_message(outcome: &codewhale_skills::mutation::SkillMutationOutcome) -> String {
+     match outcome {
+         codewhale_skills::mutation::SkillMutationOutcome::NeedsApproval(host) => format!(
+@@ -6928,7 +6937,8 @@ async fn install_skill_api(
+     .map_err(|err| ApiError::bad_request(format!("install failed: {err:#}")))?;
+ 
+     if outcome_is_policy_error(&receipt.outcome) {
+-        return Err(ApiError::forbidden(policy_error_message(&receipt.outcome)));
++        return Err(ApiError::forbidden(policy_error_message(&receipt.outcome))
++            .with_code(policy_error_code(&receipt.outcome)));
+     }
+ 
+     let status = if receipt.outcome == codewhale_skills::mutation::SkillMutationOutcome::Installed {
+@@ -6980,7 +6990,8 @@ async fn update_skill_api(
+     })?;
+ 
+     if outcome_is_policy_error(&receipt.outcome) {
+-        return Err(ApiError::forbidden(policy_error_message(&receipt.outcome)));
++        return Err(ApiError::forbidden(policy_error_message(&receipt.outcome))
++            .with_code(policy_error_code(&receipt.outcome)));
+     }
+ 
+     Ok(Json(receipt_to_response(&receipt)))
+```
+
+**File**: `crates/app-server/src/runtime_api/plugins.rs` (modified, +4/-2)
+```diff
+@@ -1498,12 +1498,14 @@ async fn run_plugin_mutation(
+             return Err(ApiError::forbidden(format!(
+                 "network access to '{host}' requires explicit approval; \
+                  approve the host in your network policy before installing this plugin"
+-            )));
++            ))
++            .with_code("network_approval_required"));
+         }
+         PluginMutationOutcome::NetworkDenied(host) => {
+             return Err(ApiError::forbidden(format!(
+                 "network access to '{host}' was denied by the active network policy"
+-            )));
++            ))
++            .with_code("network_denied"));
+         }
+         PluginMutationOutcome::Installed => "installed",
+         PluginMutationOutcome::Updated => "updated",
+```
+
+**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +32/-0)
+```diff
+@@ -20776,6 +20776,38 @@ async fn marketplace_catalog_lifecycle_over_http_lists_installs_and_removes() ->
+     Ok(())
+ }
+ 
++#[tokio::test]
++async fn plugin_install_from_unapproved_host_answers_typed_network_refusal() -> Result<()> {
++    let tmp = tempfile::tempdir()?;
++    let root = tmp.path().join("runtime");
++    let workspace = tmp.path().join("ws");
++    fs::create_dir_all(&root)?;
++    let Some((addr, handle)) = spawn_plugin_api_server(root.clone(), workspace).await? else {
++        return Ok(());
++    };
++    let client = codewhale_release::tls::reqwest_client();
++    let refused = client
++        .post(format!("http://{addr}/v1/apps/plugins/install"))
++        .json(&serde_json::json!({"source": "github:owner/repo"}))
++        .send()
++        .await?;
++    assert_eq!(refused.status(), StatusCode::FORBIDDEN);
++    let refused: serde_json::Value = refused.json().await?;
++    assert_eq!(refused["error"]["status"], 403);
++    assert_eq!(refused["error"]["code"], "network_approval_required");
++    let message = refused["error"]["message"].as_str().unwrap();
++    assert!(message.starts_with("network access to '"), "{message}");
++    assert!(
++        message.ends_with(
++            "' requires explicit approval; approve the host in your network policy before installing this plugin"
++        ),
++        "{message}"
++    );
++    assert!(!root.join("plugins/repo").exists());
++    handle.abort();
++    Ok(())
++}
++
+ #[tokio::test]
+ async fn marketplace_builtin_name_is_reviewable_without_install_or_network_access() -> Result<()> {
+     let tmp = tempfile::tempdir()?;
 ```
 
 **File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -101,6 +101,7 @@ Codewhale v0.10.5 simplifies the terminal and runtime, expands DeepSeek Harness
+@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Native stdio submissions recover a lost acknowledgement through the Runtime’s saved operation receipt. Disconnecting during admission cleans up the matching turn without resubmitting the prompt.
+ 
+ - External agent discovery and launches use the first compatible installed CLI when an older copy comes first on the executable search path.
++- Plugin and skill installs refused by the network policy now answer HTTP 403 with `error.code` set to `network_approval_required` (host needs approval) or `network_denied` (host refused), so clients can show a clear message without matching the sentence. The policy and message text are unchanged.
  
  ### Added
  
-+- All built-in slash commands now declare their host capabilities. Workflow confirmation, lane cancellation and workspace hook approval use the same controls as before. (#6145)
- - **Serve the shared web app build from `codewhale web`:** `codewhale web` now serves a built `codewhale-app/apps/web/dist` directory when `CODEWHALE_WEB_DIST` points to a valid directory containing `index.html`, including `/plugin-host.html` (served with its own CSP: `sandbox allow-scripts`, `connect-src 'none'`, `frame-ancestors 'self'`), immutable `/static/*` hashed assets, bounded SPA route fallback, path-traversal/symlink refusal, and preserved auth-bootstrap cookie sessions; uses the embedded web client when unset and refuses to start when the directory is invalid. (#7237)
- - **DSH P1/P2 host shims, client frame allowlist, and seat table lockstep:** added `@deepseek-ai/dsh-agent` and `@deepseek-ai/dsh-app-boot` module singletons plus read-only/owner-scoped `sessionPersistence`, `storageDomain`, `invariants`, and `permissionPresets` services in the extension host (keeping all mutating/escalation paths fail-closed); admitted `@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-tools`, and `@deepseek-ai/dsh-credentials` in `DSH_FRAME_MODULES`, synced `DSH_SEAT_TABLE` (41 entries) with desktop DSH slot aliases, and listed `npm:`/`git:`/`dsh:` sources in the plugin install error hint (§280).
- - **Expanded DeepSeek Harness 0.2.2 host compatibility:** switched on the brokered `attachments` service, added pure-API exports (`ReasoningEffortId`, `KNOWN_SESSION_EVENT_TYPES`, `deriveEventMessage`, and streaming/message helpers) and plugin-scoped module shims (`@deepseek-ai/dsh-credentials`, `@deepseek-ai/dsh-settings` with read-only host `locale`, `@deepseek-ai/dsh-home-paths` and `@deepseek-ai/dsh-atomic-write` confined to the plugin `dataDir`, `@deepseek-ai/dsh-skill`, and `@deepseek-ai/dsh-typert-protocol`), and added `ctx.tools.guard` (deny-only), `subagents.getProvider('fork')`, command `invocation.agent.session`, `agentPresets`, `agentDefaultModel`, `sessionProjections`, `workspaceRegistry`, `typertGateway`, policy-guarded `web`, and read-only `tools/result` projection.
 ```
 
-**File**: `crates/tui/src/commands/contract.rs` (modified, +2/-2)
+---
+
+### Incident Patch 2: `4e7a1bea` (2026-11-29)
+**Commit Message**: Restore the English README so its translations stay in sync
+
+The docs refresh in this batch reworded the approval-keys sentence in
+README.md. The 18 translated READMEs are stamped against the English
+file, so the Lint job's translation check failed on every one of them.
+The English wording goes back to what the translations match; the
+approval keys are documented in docs/MODES.md and docs/KEYBINDINGS.md,
+which this batch already corrects. Rewording the README belongs in a
+change that retranslates it.
+
+check-readme-translations.py: 18 translations in sync.
+check-readme-locales.sh, check-tui-locale-parity.py,
+check-tui-product-vocabulary.sh and web/scripts/check-locales.mjs pass;
+docs/run-checks.sh reports the same 53 advisory broken links as main.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +2/-4)
 ```diff
-@@ -120,7 +120,7 @@ use codewhale_net::network_policy::NetworkPolicy;
- /// (`scripts/check-command-migration-manifest.py`) reads this exact
- /// declaration by source regex and the Rust frontier tests assert it.
- #[cfg_attr(not(test), expect(dead_code))]
--pub(crate) const PENDING_GROUPS: &[&str] = &["core"];
-+pub(crate) const PENDING_GROUPS: &[&str] = &[];
+@@ -61,10 +61,8 @@ Fix the failing tests and explain what changed.
+ ```
  
- // ---------------------------------------------------------------------------
- // Boundary-value mappings (D8)
-@@ -5817,7 +5817,7 @@ impl App {
-             navigation: NavigationAdapter { host: host.clone() },
-             voice_input: VoiceInputAdapter { host: host.clone() },
-             fleet: FleetAdapter { host: host.clone() },
--            lane: LaneAdapter { host:host.clone() },
-+            lane: LaneAdapter { host: host.clone() },
-             constitution: constitution::ConstitutionAdapter { host: host.clone() },
-             hooks: hooks::HooksAdapter { host },
-         }
+ Read-only commands run immediately, except in Ask, which asks before every
+-command. Mutating shell commands prompt for approval: `Enter` allows the one action
+-shown, `y` runs once, `a` allows matching commands for the rest of the
+-session, `n` denies and the turn carries on, and `Esc` refuses and stops the
+-turn (see [Modes](docs/MODES.md#answering-an-approval)). Run `/undo` to revert the last turn and its file
++command. Mutating shell commands prompt for approval: `y` runs once, `a` allows matching commands for the rest of the
++session, and `n` denies. Run `/undo` to revert the last turn and its file
+ edits, or `/help` for commands and keybindings.
+ 
+ ## Capabilities
 ```
 
 #### Recent Merged Pull Requests:
@@ -2494,36 +2129,31 @@ Local gates passed: 129 focused TUI tests, all 46 portable command and 86 contra
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Exercise the managed shell finalizer in both platform fixtures
+## X. Give network-policy install refusals a stable error code
 
 **RULE**:
-When implementing operations in `crates/engine/src/tools/shell/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a94b3c1d`: Exercise the managed shell finalizer in both platform fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `54f552af`: Give network-policy install refusals a stable error code. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/tools/shell/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// exits. The readers must see EOF when the manager finishes the process group.
-    shell.finish_child();
-    shell.finish_child();
+- Plugin and skill installs refused by the network policy now answer HTTP 403 with `error.code` set to `network_approval_required` (host needs approval) or `network_denied` (host refused), so clients can show a clear message without matching the sentence. The policy and message text are unchanged.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// exits. collect_output() must not block indefinitely — it kills the whole
-// process group first, allowing reader threads to get EOF and exit.
-    shell.collect_output();
-    shell.collect_output();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a94b3c1d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `54f552af` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

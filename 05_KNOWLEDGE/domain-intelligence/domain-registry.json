@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T22:27:44.123Z",
-  "total_records": 2976,
+  "last_updated": "2026-11-29T22:41:55.352Z",
+  "total_records": 2978,
   "domains": {
     "A": {
       "total": 29,
@@ -2797,7 +2797,7 @@
       ]
     },
     "K": {
-      "total": 201,
+      "total": 203,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -2999,7 +2999,9 @@
         "DOM-K-E8AAC15D",
         "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
         "domain_intelligence-quality-verification-intelligence-tw93-mole-learnings-core-invariants",
-        "DOM-K-22F4E7F8"
+        "DOM-K-22F4E7F8",
+        "domain_intelligence-quality-verification-intelligence-dathere-qsv-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-dathere-qsv-learnings-core-invariants"
       ]
     },
     "L": {
@@ -16815,10 +16817,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "d0564c77cef17520baed8323aaf6e8da6ae309fdafabbe1008c5db4c4d9227b3",
-      "created_at": "2026-11-29T16:55:14.349Z"
+      "content_hash": "f7ffdcdabc1aba2c0164571e7069bfdd4ca53e29e1b0757f694c02d88ec6e089",
+      "created_at": "2026-11-29T22:41:35.216Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -19308,8 +19310,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "1cce641883cd41b6d7d69dcd8102009dba2c8eef158b08dcd6cd6f2f7c8f5968",
-      "created_at": "2026-11-28T18:36:34.557Z"
+      "content_hash": "21fd8eae6a073e29a056de66c419b4261970250c8bae8c4f6b45b27dc951fe4f",
+      "created_at": "2026-11-29T22:41:52.668Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -29812,8 +29814,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-research-knowledge-intelligence-baai-bge-small-en-v1-5.md",
       "repository": "BAAI/bge-small-en-v1.5",
-      "content_hash": "8e90e573aad0ed7a9e569e4ba026a8a7b8bc0c0660cc523f7ba5c3152ba916d0",
-      "created_at": "2026-11-26T10:08:14.980Z"
+      "content_hash": "b13ad95a26e74a8520f4dec032465c7e5cb1db66957c738afb1f298d398535ad",
+      "created_at": "2026-11-29T22:41:32.638Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria",
@@ -29821,8 +29823,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-small-en-v1.5-learnings",
-      "content_hash": "7f9cc0040a299c3e288c9ea75e5ff4858161f82603da1443e0689863e102a4ff",
-      "created_at": "2026-11-26T10:08:33.697Z"
+      "content_hash": "e02161b2f01946c446a61526cc86c381a013b05c7a394a28d8b54beddaff2d3a",
+      "created_at": "2026-11-29T22:41:53.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants",
@@ -50788,6 +50790,24 @@
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "content_hash": "3e790d4b3b1a7373f2e4298cb2dba852489fa24a0023f154d3871cf265b18f2c",
       "created_at": "2026-11-29T22:27:43.105Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-dathere-qsv-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-dathere-qsv-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: dathere/qsv Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dathere-qsv-quality-verification-intelligence-dathere-qsv-core-invariants.md",
+      "repository": "dathere/qsv",
+      "content_hash": "99347791a8cd68b8f71432b06ff2716e308afe553395acae67c306ca960f8aee",
+      "created_at": "2026-11-29T22:41:48.826Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-dathere-qsv-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-dathere-qsv-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: dathere-qsv-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dathere-qsv-learnings-quality-verification-intelligence-dathere-qsv-learnings-co.md",
+      "repository": "dathere-qsv-learnings",
+      "content_hash": "32b8d819a969194762ed19c1564bc3941ccef8918685816ce5aaf9b9027eb051",
+      "created_at": "2026-11-29T22:41:55.352Z"
     }
   }
 }

@@ -14434,3 +14434,6 @@
 | `CYCLE-20261129-THX6` | `2026-11-29T22:27:30.426Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11287` | Yes (`d97aec5a...`) |
 | `CYCLE-20261129-TJMN` | `2026-11-29T22:27:32.639Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11288` | Yes (`bdee739a...`) |
 | `CYCLE-20261129-TO5K` | `2026-11-29T22:27:38.504Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11289` | Yes (`605cd603...`) |
+| `CYCLE-20261129-BJKL` | `2026-11-29T22:41:32.373Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`7a82eb88...`) |
+| `CYCLE-20261129-BLDW` | `2026-11-29T22:41:34.724Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11290` | Yes (`c9c77c72...`) |
+| `CYCLE-20261129-BVVN` | `2026-11-29T22:41:48.323Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11291` | Yes (`50bbe94f...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T22:27:38.517Z",
+  "last_updated": "2026-11-29T22:41:48.337Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -126,14 +126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
-      "content_hash": "4fc49f781f8cabc56df03e9c6d9f46e8a03858609521f4ee241984cd8d6ba801",
-      "verified_at": "2026-11-26T10:08:14.753Z",
+      "content_hash": "7a82eb88ba9caa21f1b750a0882d59331b34d1c8c2e18c648dd4c8fe7f56dd4b",
+      "verified_at": "2026-11-29T22:41:32.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T10:08:14.753Z"
+      "last_updated": "2026-11-29T22:41:32.387Z"
     },
     "hasaneyldrm/exercises-dataset": {
       "repository": "hasaneyldrm/exercises-dataset",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "9a911e2dc95ac7be2d66a81f1c2533b3a2021ab47178dcde2417cce25158371b",
-      "verified_at": "2026-11-29T19:56:05.223Z",
+      "content_hash": "50bbe94fe74b45969937629a80f777386275809b9314bc9343ff1af0a6289b1b",
+      "verified_at": "2026-11-29T22:41:48.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T19:56:05.223Z"
+      "last_updated": "2026-11-29T22:41:48.336Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "341d6b08df706e4a2900fc38850afab3b3bc2d8defee54dcb2e04697a9ef03cf",
-      "verified_at": "2026-11-29T16:55:13.693Z",
+      "content_hash": "c9c77c7241c049ed7caaa8e27eb31a59ba9b7a7a5e838b7e4ebc8a21ac164b52",
+      "verified_at": "2026-11-29T22:41:34.738Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T16:55:13.693Z"
+      "last_updated": "2026-11-29T22:41:34.738Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",

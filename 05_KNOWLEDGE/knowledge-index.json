@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T22:27:44.344Z",
+  "last_updated": "2026-11-29T22:41:55.573Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27664,
+  "total_items": 27671,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "f4114e43",
-      "content_hash": "3e2e0732717302db62516e45759a57c21f211518d70c657fbdd9bf7d58101bd4",
+      "source_version": "32c380f3",
+      "content_hash": "086b65e774f6f11b052aa23c37cb136f3cf4a4fb951ea123bee3afac850f83f3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T19:56:05.884Z"
+      "persisted_at": "2026-11-29T22:41:49.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "918b6eb08e5e5a06a066440fe56ad5658721533f259d1d3577058f73eb5b14cc",
+      "content_hash": "d38556c8afd60b4224dfe6002989ebd1aa6e21d2a1831b30cd8c09c530f244c8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T19:56:38.414Z"
+      "persisted_at": "2026-11-29T22:41:55.573Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -220984,8 +220984,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "f4114e43",
-      "content_hash": "9a911e2dc95ac7be2d66a81f1c2533b3a2021ab47178dcde2417cce25158371b",
+      "source_version": "32c380f3",
+      "content_hash": "50bbe94fe74b45969937629a80f777386275809b9314bc9343ff1af0a6289b1b",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221278,6 +221278,11 @@
           "number": 11269,
           "title": "skip NaN cells in float min/max",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11291,
+          "title": "bump qsv-stats from 0.57.1 to 0.58.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221285,7 +221290,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T19:56:04.967Z",
+      "verified_at": "2026-11-29T22:41:48.054Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234208,13 +234213,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_url": "https://github.com/Hmbown/Codewhale",
       "source_version": "54f552af",
-      "content_hash": "341d6b08df706e4a2900fc38850afab3b3bc2d8defee54dcb2e04697a9ef03cf",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "content_hash": "c9c77c7241c049ed7caaa8e27eb31a59ba9b7a7a5e838b7e4ebc8a21ac164b52",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -234325,6 +234330,11 @@
           "number": 11130,
           "title": "Exercise the managed shell finalizer in both platform fixtures",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11290,
+          "title": "Give network-policy install refusals a stable error code",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234332,7 +234342,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T16:55:13.345Z",
+      "verified_at": "2026-11-29T22:41:34.446Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234371,37 +234381,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "54f552af",
-      "content_hash": "d0564c77cef17520baed8323aaf6e8da6ae309fdafabbe1008c5db4c4d9227b3",
+      "content_hash": "f7ffdcdabc1aba2c0164571e7069bfdd4ca53e29e1b0757f694c02d88ec6e089",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T16:55:14.349Z"
+      "persisted_at": "2026-11-29T22:41:35.216Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "54f552af",
-      "content_hash": "9f7b098840ff285526e4830984e326c95cdb2683e6edfdcdb975fca9145f1338",
+      "content_hash": "8a262e56f26aee94ae22b825c5edf83a1f4562e305a42f363230b3ce75cc9080",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T16:55:14.632Z"
+      "persisted_at": "2026-11-29T22:41:35.436Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "54f552af",
-      "content_hash": "c53ffe9899e9f73248c654915bc104a567190ae30dbb384ed7d2a9a478e5d0d7",
+      "content_hash": "6e8914bad070816aa38995e7c8fdf1573fbf5a510155324d944aff724c768bb3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T16:55:14.899Z"
+      "persisted_at": "2026-11-29T22:41:35.634Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -243771,9 +243781,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cce641883cd41b6d7d69dcd8102009dba2c8eef158b08dcd6cd6f2f7c8f5968",
+      "content_hash": "21fd8eae6a073e29a056de66c419b4261970250c8bae8c4f6b45b27dc951fe4f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T18:36:34.557Z"
+      "persisted_at": "2026-11-29T22:41:52.668Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -243795,9 +243805,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "5316310bc6e2b6e1fa048fa1a88aa3564cfc089511a6899d792a3dd06126e20f",
+      "content_hash": "3d8a701d98cf79132ab6cf75f89233fd47c40268a73554aaa74d658820e45f7f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T18:36:34.759Z"
+      "persisted_at": "2026-11-29T22:41:52.888Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -243807,9 +243817,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "fccf137559e8f3e85cc904b4cb8e6a0f0ad0fc43cd7fac68c21a16583b8ee763",
+      "content_hash": "bb3045377a3072b92540c5fb6e93f3874f45a7e942e228c296daf5bde91f710d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T18:36:34.942Z"
+      "persisted_at": "2026-11-29T22:41:53.090Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -287149,7 +287159,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
       "source_version": "hf-baai-bge-small-en-v1.5",
-      "content_hash": "4fc49f781f8cabc56df03e9c6d9f46e8a03858609521f4ee241984cd8d6ba801",
+      "content_hash": "7a82eb88ba9caa21f1b750a0882d59331b34d1c8c2e18c648dd4c8fe7f56dd4b",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md",
       "promoted_rules": [],
@@ -287158,7 +287168,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T10:08:14.480Z",
+      "verified_at": "2026-11-29T22:41:32.054Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287175,9 +287185,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
       "repository": "BAAI/bge-small-en-v1.5",
       "source_version": "hf-baai-bge-small-en-v1.5",
-      "content_hash": "8e90e573aad0ed7a9e569e4ba026a8a7b8bc0c0660cc523f7ba5c3152ba916d0",
+      "content_hash": "b13ad95a26e74a8520f4dec032465c7e5cb1db66957c738afb1f298d398535ad",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T10:08:14.980Z"
+      "persisted_at": "2026-11-29T22:41:32.638Z"
     },
     "rule-9068": {
       "learning_id": "rule-9068",
@@ -287265,9 +287275,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
       "repository": "hf-baai-bge-small-en-v1.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f9cc0040a299c3e288c9ea75e5ff4858161f82603da1443e0689863e102a4ff",
+      "content_hash": "e02161b2f01946c446a61526cc86c381a013b05c7a394a28d8b54beddaff2d3a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T10:08:33.697Z"
+      "persisted_at": "2026-11-29T22:41:53.593Z"
     },
     "learn-huggingface-qwen-qwen3-8-27b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-27b",
@@ -380826,6 +380836,94 @@
       "content_hash": "c049881884e3ce6fea19d1fd995689335d89b67ccf144d1cbd1d51a361ed950f",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T22:27:43.909Z"
+    },
+    "rule-11290": {
+      "learning_id": "rule-11290",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11290,
+      "title": "Give network-policy install refusals a stable error code",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "54f552af",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T22:41:34.446Z"
+    },
+    "candidate_directive-give-network-policy-install-refusals-a-stable-error-code": {
+      "item_id": "candidate_directive-give-network-policy-install-refusals-a-stable-error-code",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BZ1Q-give-network-policy-install-refusals-a-stable-error-code.md",
+      "title": "Give network-policy install refusals a stable error code",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1444cc7b51c6ddc7f5028dacd6aa49ba226f9564f0f3bf952216c9164475a7d3",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T22:41:52.434Z"
+    },
+    "rule-11291": {
+      "learning_id": "rule-11291",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11291,
+      "title": "bump qsv-stats from 0.57.1 to 0.58.0",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "32c380f3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T22:41:48.054Z"
+    },
+    "candidate_directive-bump-qsv-stats-from-0-57-1-to-0-58-0": {
+      "item_id": "candidate_directive-bump-qsv-stats-from-0-57-1-to-0-58-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BW3F-bump-qsv-stats-from-0-57-1-to-0-58-0.md",
+      "title": "bump qsv-stats from 0.57.1 to 0.58.0",
+      "repository": "dathere/qsv",
+      "source_version": "32c380f3",
+      "content_hash": "901daf3514dda81cf3f3e89346ee219b20ddfab9f156c98b746f48871334e9f7",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T22:41:48.607Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-dathere-qsv-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-dathere-qsv-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dathere-qsv-quality-verification-intelligence-dathere-qsv-core-invariants.md",
+      "title": "Quality & Verification Intelligence: dathere/qsv Core Invariants",
+      "repository": "dathere/qsv",
+      "source_version": "32c380f3",
+      "content_hash": "99347791a8cd68b8f71432b06ff2716e308afe553395acae67c306ca960f8aee",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T22:41:48.826Z"
+    },
+    "candidate_directive-deps-bump-qsv-stats-from-0-57-1-to-0-58-0": {
+      "item_id": "candidate_directive-deps-bump-qsv-stats-from-0-57-1-to-0-58-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C14G-deps-bump-qsv-stats-from-0-57-1-to-0-58-0.md",
+      "title": "deps: bump qsv-stats from 0.57.1 to 0.58.0",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5eec092738ce07c454419f50cbfd26df553a0e1db3c26603310a68c57ad90f5e",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T22:41:55.123Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-dathere-qsv-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-dathere-qsv-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dathere-qsv-learnings-quality-verification-intelligence-dathere-qsv-learnings-co.md",
+      "title": "Quality & Verification Intelligence: dathere-qsv-learnings Core Invariants",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "32b8d819a969194762ed19c1564bc3941ccef8918685816ce5aaf9b9027eb051",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T22:41:55.352Z"
     }
   },
   "ai-builder-brain": {
