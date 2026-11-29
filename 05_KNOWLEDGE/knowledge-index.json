@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T23:48:28.398Z",
+  "last_updated": "2026-11-29T23:58:05.401Z",
   "total_verified_learnings": 9158,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27687,
+  "total_items": 27694,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "32c380f3",
-      "content_hash": "086b65e774f6f11b052aa23c37cb136f3cf4a4fb951ea123bee3afac850f83f3",
+      "source_version": "15cac6cb",
+      "content_hash": "cfd87f0ac6209afec341f1363836e61c70bcd4a084d68eb2f7348cc2d37c8a4e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T22:41:49.047Z"
+      "persisted_at": "2026-11-29T23:57:26.554Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -222497,10 +222497,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "f4114e43",
-      "content_hash": "416867427e7f0fbacbc73a51b838568d4b2709e702bd05c0f71a7576ec33d312",
+      "source_version": "15cac6cb",
+      "content_hash": "d025379a93064db504885262845f6549e56db3cc83ef40483f8322144b26f813",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T19:56:05.686Z"
+      "persisted_at": "2026-11-29T23:57:26.330Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -238889,8 +238889,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "a7dd32bc",
-      "content_hash": "113b06f00e749c1d1eb9ef77e927bb2c397a1c01fc5d6ec885be90ca91ffeaf1",
+      "source_version": "47aa000c",
+      "content_hash": "6d7f6367d79802414bc9257c799240114b287e0da1b2ac10cfd0a6ce0a0841d9",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -238953,6 +238953,11 @@
           "number": 11002,
           "title": "Temporarily disable ASan in compatibility regression runs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11298,
+          "title": "Update muted_ya for relwithdebinfo main",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238960,7 +238965,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T00:50:51.610Z",
+      "verified_at": "2026-11-29T23:57:24.894Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245736,8 +245741,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "9a578f87",
-      "content_hash": "f044d523cc5fa8612a92760fccf04042bf7a0d34ddc37925cd89a93233f9e450",
+      "source_version": "c6a57ad2",
+      "content_hash": "9b35ef14adfc0bd02af3990196f021b33657c330f757416306791265a9be9acc",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -245795,6 +245800,11 @@
           "number": 10926,
           "title": "publish docs, guides and skills from main on every merge",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11297,
+          "title": "Add an Air-gapped Clusters page",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245802,7 +245812,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T19:53:58.365Z",
+      "verified_at": "2026-11-29T23:57:10.821Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245844,10 +245854,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "9a578f87",
-      "content_hash": "ae6ee083c5a372c5120e3d7ae1791924eaead56afbb75e9f7f53ce4dd81cba73",
+      "source_version": "c6a57ad2",
+      "content_hash": "e3dba0bcd24d8d9ea8b85cb9d35057bfe7b2a0d0fff9b5cb152419d06bda0144",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T19:53:59.338Z"
+      "persisted_at": "2026-11-29T23:57:11.610Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -245856,10 +245866,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "9a578f87",
-      "content_hash": "282fe8d6ecdd026d3ba1350bbf61feb750f1d4dec5e61cd4bd3cf896d6548ee1",
+      "source_version": "c6a57ad2",
+      "content_hash": "12deac621816b0fb83019e663c440c8b6b2d1b251c7cef47903113616193eb9b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T19:53:59.651Z"
+      "persisted_at": "2026-11-29T23:57:12.022Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -246020,9 +246030,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0fa9afc562fd0f52221955311216559e68f8a102b3095883bc7f84afaac141c",
+      "content_hash": "b05bde9e449610367399a78b9883951f8a444e2b01945af4deb4df5132213a15",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T19:54:08.850Z"
+      "persisted_at": "2026-11-29T23:57:31.053Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -246032,9 +246042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cfa0545b01291e2342faa0226e488e9a71e81115f1b9e29de5b82e63485e296",
+      "content_hash": "7fa7e69d5ea339b516cd880bc64c375ca7ddf071e38eb4871d15ecec0afe61ca",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T19:54:09.079Z"
+      "persisted_at": "2026-11-29T23:57:31.482Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -249953,8 +249963,8 @@
       "slug": "simonschubert-linuxcommandlibrary",
       "platform": "github",
       "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-      "source_version": "0f0c3c6d",
-      "content_hash": "2de16b4c884d9986d6b21f9ebc90c2dab30e643132bb9b1ba2620eb76392ea4d",
+      "source_version": "53f8709f",
+      "content_hash": "4c8d85bcb634f1bf359d0c6c6bdb33e0595c1b1e34c4412d74d2c140963ed90a",
       "dossier_path": "07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md",
       "promoted_rules": [
@@ -249999,7 +250009,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T12:21:15.183Z",
+      "verified_at": "2026-11-29T23:57:15.365Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288353,7 +288363,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "a8fa0234013d6e72ce5156bb3182b68f70a46dc7471871d8ea851f08ccd79dca",
+      "content_hash": "489601bcfb90c0d9cc23d0f0f4ad2ea48ae0ad39e99a5e9b91462af3ccd63eda",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "promoted_rules": [],
@@ -288362,7 +288372,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T11:39:37.122Z",
+      "verified_at": "2026-11-29T23:57:09.006Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288379,9 +288389,9 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "repository": "XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "19e38fa0dfa1af7bea9a795e504d4f6e1f8bf01b126f9a1dad1c504d240be1ae",
+      "content_hash": "186010cb659f5f66e22b18773d18e55c777ef49d8cd282f3262113649653598b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T11:39:37.683Z"
+      "persisted_at": "2026-11-29T23:57:09.555Z"
     },
     "rule-9085": {
       "learning_id": "rule-9085",
@@ -288469,9 +288479,9 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "repository": "hf-xingchen-agi-teleocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "3492bc416288f32a0dc9429be5b1cbf6887d63f4b224c146eb4c3c61335e3af7",
+      "content_hash": "45fe90dfda5e89e1d9a35a0e4fc9deef4e7d2fbd486b6a68442cbf281a7b63a2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T11:39:58.805Z"
+      "persisted_at": "2026-11-29T23:57:31.989Z"
     },
     "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity": {
       "item_id": "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity",
@@ -303815,10 +303825,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-technical-construction-intelligence-simonschub.md",
       "title": "Technical Construction Intelligence: SimonSchubert/LinuxCommandLibrary Core Invariants",
       "repository": "SimonSchubert/LinuxCommandLibrary",
-      "source_version": "0f0c3c6d",
-      "content_hash": "fec946738fbea623fb7a955d23e5ed4b9d378c51d2b7552b809fc319b585ed97",
+      "source_version": "53f8709f",
+      "content_hash": "8d381406975eefc65e1eee0571bb32d6ec4a42ce5aa7795e085c31dff7fe945c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T12:21:15.928Z"
+      "persisted_at": "2026-11-29T23:57:15.901Z"
     },
     "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-autonomous-specialist-persona",
@@ -303892,9 +303902,9 @@
       "title": "Technical Construction Intelligence: simonschubert-linuxcommandlibrary-learnings Core Invariants",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
       "source_version": "HEAD",
-      "content_hash": "0edf2e246e446ee80afd6269dd3dbc3373f0579e7bfb44ba18489cab53955351",
+      "content_hash": "1a0d5996610771ba151fae6ff5889f8f6299710cbbf09e2dc250a2c31f4f6bfe",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T12:21:28.463Z"
+      "persisted_at": "2026-11-29T23:58:05.401Z"
     },
     "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-learnings-autonomous-specialist": {
       "item_id": "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-learnings-autonomous-specialist",
@@ -334455,10 +334465,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ydb-platform-ydb-architecture-intelligence-ydb-platform-ydb-core-invariants.md",
       "title": "Architecture Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "4f5b8781",
-      "content_hash": "3550c73c3bdf0ad2c9619816d3531ddc6870a9f7ebd85f2bb698bd152ea2dde9",
+      "source_version": "47aa000c",
+      "content_hash": "aea5b6a633ec7692b25f9929534df198db08240e86c73dc9aa2f8f39ab40ea54",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T19:01:02.785Z"
+      "persisted_at": "2026-11-29T23:57:25.688Z"
     },
     "candidate_directive-helm-introduce-netdevtracing-value-for-trace-netdev-flag": {
       "item_id": "candidate_directive-helm-introduce-netdevtracing-value-for-trace-netdev-flag",
@@ -381166,6 +381176,94 @@
       "content_hash": "604c6fef949b1543cf64212c5983d8196521d1cd54c6f91d25da4598a545f8cf",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T23:48:26.885Z"
+    },
+    "rule-11297": {
+      "learning_id": "rule-11297",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11297,
+      "title": "Add an Air-gapped Clusters page",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "c6a57ad2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T23:57:10.821Z"
+    },
+    "candidate_directive-add-an-air-gapped-clusters-page": {
+      "item_id": "candidate_directive-add-an-air-gapped-clusters-page",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-18VX-add-an-air-gapped-clusters-page.md",
+      "title": "Add an Air-gapped Clusters page",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a3f1b764927b9985c71d5c567c5105f5c74cbfe77d57fc9c27dbce3689c57780",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T23:57:30.817Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-metalbear-co-mirrord": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-metalbear-co-mirrord",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/metalbear-co-mirrord-skill-operational-integration-playbook-for-metalbear-co-mir.md",
+      "title": "Skill: Operational & Integration Playbook for metalbear-co/mirrord",
+      "repository": "metalbear-co/mirrord",
+      "source_version": "c6a57ad2",
+      "content_hash": "b8c5c0e91de77df87f417d704e6fe4f494b9368f72af09dd911625b16b3e2ff9",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T23:57:11.829Z"
+    },
+    "rule-11298": {
+      "learning_id": "rule-11298",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11298,
+      "title": "Update muted_ya for relwithdebinfo main",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "47aa000c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T23:57:24.894Z"
+    },
+    "candidate_directive-update-muted_ya-for-relwithdebinfo-main": {
+      "item_id": "candidate_directive-update-muted_ya-for-relwithdebinfo-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-14R2-update-muted_ya-for-relwithdebinfo-main.md",
+      "title": "Update muted_ya for relwithdebinfo main",
+      "repository": "ydb-platform/ydb",
+      "source_version": "47aa000c",
+      "content_hash": "0284e44655d1334a7040624c69994a71d73abda2fd4893c98886e019a658e43e",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T23:57:25.458Z"
+    },
+    "candidate_directive-bump-csv-nose-from-1-4-0-to-2-0-1": {
+      "item_id": "candidate_directive-bump-csv-nose-from-1-4-0-to-2-0-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1591-bump-csv-nose-from-1-4-0-to-2-0-1.md",
+      "title": "bump csv-nose from 1.4.0 to 2.0.1",
+      "repository": "dathere/qsv",
+      "source_version": "15cac6cb",
+      "content_hash": "7f7df8f7b53e288220fb8a5f852e35e2b21ef912c5b8d58f5cd4086669d59563",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T23:57:26.105Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-metalbear-co-mirrord-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-metalbear-co-mirrord-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/metalbear-co-mirrord-learnings-skill-operational-integration-playbook-for-metalb.md",
+      "title": "Skill: Operational & Integration Playbook for metalbear-co-mirrord-learnings",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42adf3000cc13a2a5f28ec8a180f057734b9f08e56b9aa86cbd55cd4e7858383",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T23:57:31.279Z"
     }
   },
   "ai-builder-brain": {

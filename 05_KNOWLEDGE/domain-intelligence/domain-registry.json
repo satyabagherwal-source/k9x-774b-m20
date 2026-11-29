@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T23:48:28.167Z",
-  "total_records": 2983,
+  "last_updated": "2026-11-29T23:58:05.401Z",
+  "total_records": 2984,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1081,
+      "total": 1082,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1161,7 +1161,8 @@
         "domain_intelligence-research-knowledge-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored-ggu",
         "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-",
         "DOM-D-E4FA6356",
-        "DOM-D-31AEEC28"
+        "DOM-D-31AEEC28",
+        "DOM-D-07C185E1"
       ]
     },
     "E": {
@@ -13040,8 +13041,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "416867427e7f0fbacbc73a51b838568d4b2709e702bd05c0f71a7576ec33d312",
-      "created_at": "2026-11-29T19:56:05.686Z"
+      "content_hash": "d025379a93064db504885262845f6549e56db3cc83ef40483f8322144b26f813",
+      "created_at": "2026-11-29T23:57:26.330Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -19972,8 +19973,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "ae6ee083c5a372c5120e3d7ae1791924eaead56afbb75e9f7f53ce4dd81cba73",
-      "created_at": "2026-11-28T19:53:59.338Z"
+      "content_hash": "e3dba0bcd24d8d9ea8b85cb9d35057bfe7b2a0d0fff9b5cb152419d06bda0144",
+      "created_at": "2026-11-29T23:57:11.610Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -19999,8 +20000,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "a0fa9afc562fd0f52221955311216559e68f8a102b3095883bc7f84afaac141c",
-      "created_at": "2026-11-28T19:54:08.850Z"
+      "content_hash": "b05bde9e449610367399a78b9883951f8a444e2b01945af4deb4df5132213a15",
+      "created_at": "2026-11-29T23:57:31.053Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -30154,8 +30155,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-research-knowledge-intelligence-xingchen-agi-teleocr-cor.md",
       "repository": "XingChen-AGI/TeleOCR",
-      "content_hash": "19e38fa0dfa1af7bea9a795e504d4f6e1f8bf01b126f9a1dad1c504d240be1ae",
-      "created_at": "2026-11-26T11:39:37.683Z"
+      "content_hash": "186010cb659f5f66e22b18773d18e55c777ef49d8cd282f3262113649653598b",
+      "created_at": "2026-11-29T23:57:09.555Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant",
@@ -30163,8 +30164,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-learnings-research-knowledge-intelligence-hf-xingchen-ag.md",
       "repository": "hf-xingchen-agi-teleocr-learnings",
-      "content_hash": "3492bc416288f32a0dc9429be5b1cbf6887d63f4b224c146eb4c3c61335e3af7",
-      "created_at": "2026-11-26T11:39:58.805Z"
+      "content_hash": "45fe90dfda5e89e1d9a35a0e4fc9deef4e7d2fbd486b6a68442cbf281a7b63a2",
+      "created_at": "2026-11-29T23:57:31.989Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants",
@@ -34281,8 +34282,8 @@
       "title": "Technical Construction Intelligence: SimonSchubert/LinuxCommandLibrary Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-technical-construction-intelligence-simonschub.md",
       "repository": "SimonSchubert/LinuxCommandLibrary",
-      "content_hash": "fec946738fbea623fb7a955d23e5ed4b9d378c51d2b7552b809fc319b585ed97",
-      "created_at": "2026-11-27T12:21:15.928Z"
+      "content_hash": "8d381406975eefc65e1eee0571bb32d6ec4a42ce5aa7795e085c31dff7fe945c",
+      "created_at": "2026-11-29T23:57:15.901Z"
     },
     "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-",
@@ -34290,8 +34291,8 @@
       "title": "Technical Construction Intelligence: simonschubert-linuxcommandlibrary-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-learnings-technical-construction-intelligence-.md",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
-      "content_hash": "0edf2e246e446ee80afd6269dd3dbc3373f0579e7bfb44ba18489cab53955351",
-      "created_at": "2026-11-27T12:21:28.463Z"
+      "content_hash": "1a0d5996610771ba151fae6ff5889f8f6299710cbbf09e2dc250a2c31f4f6bfe",
+      "created_at": "2026-11-29T23:58:05.401Z"
     },
     "domain_intelligence-design-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-biomejs-biome-core-invariants",
@@ -41492,8 +41493,8 @@
       "title": "Architecture Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ydb-platform-ydb-architecture-intelligence-ydb-platform-ydb-core-invariants.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "3550c73c3bdf0ad2c9619816d3531ddc6870a9f7ebd85f2bb698bd152ea2dde9",
-      "created_at": "2026-11-23T19:01:02.785Z"
+      "content_hash": "aea5b6a633ec7692b25f9929534df198db08240e86c73dc9aa2f8f39ab40ea54",
+      "created_at": "2026-11-29T23:57:25.688Z"
     },
     "DOM-I-B48272D1": {
       "record_id": "DOM-I-B48272D1",
@@ -50924,6 +50925,48 @@
       "repository": "yugabyte-yugabyte-db-learnings",
       "content_hash": "5d90ba7955f02e0034ff3c236507a8f43a8564092f9c196ab720fb24767a1b61",
       "created_at": "2026-11-29T23:40:07.716Z"
+    },
+    "DOM-D-07C185E1": {
+      "record_id": "DOM-D-07C185E1",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): SimonSchubert/LinuxCommandLibrary",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  \n> **Source**: github ([https://github.com/SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary))  \n> **Source Version**: `53f8709f`  \n> **License**: Apache-2.0",
+      "content_hash": "5cfe080572d1d27bec81bc4e73bc5746a9303e09fc3a13943090b082c4fd6de2",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  \n> **Source**: github ([https://git -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  \n> **Source**: github ([https://git",
+      "provenance": {
+        "source_uri": "project://simonschubert-linuxcommandlibrary/simonschubert-linuxcommandlibrary-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-29T23:57:32.208Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (simonschubert-linuxcommandlibrary)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of simonschubert-linuxcommandlibrary"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T23:58:04.712Z"
     }
   }
 }

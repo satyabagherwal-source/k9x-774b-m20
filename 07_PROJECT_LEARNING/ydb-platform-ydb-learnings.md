@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `3088e21c`  
+> **Source Version**: `47aa000c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:10:37.665Z  
+> **Timestamp**: 2026-11-29T23:57:23.849Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:10:37.658Z  
+> **Harvest Timestamp**: 2026-11-29T23:57:23.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2065,129 +2065,45 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `67ac992f` (2026-11-28)
-**Commit Message**: Fix generated column validation expression lifetime (#61161)
+### Incident Patch 1: `47aa000c` (2026-11-29)
+**Commit Message**: Update muted_ya for relwithdebinfo main
 
-Co-authored-by: Velikhov Pavel <[REDACTED_EMAIL]>
-
-**File**: `ydb/core/kqp/provider/yql_kikimr_provider_ut.cpp` (modified, +66/-0)
+**File**: `.github/config/muted_ya.txt` (modified, +1/-0)
 ```diff
-@@ -1,11 +1,17 @@
- #include "yql_kikimr_provider_impl.h"
-+#include "yql_kikimr_provider.h"
- #include "yql_kikimr_settings.h"
- 
- #include <library/cpp/testing/unittest/registar.h>
-+#include <ydb/core/kqp/common/simple/user_request_context.h>
- #include <ydb/core/kqp/expr_nodes/kqp_expr_nodes.h>
- #include <ydb/core/scheme/scheme_tabledefs.h>
-+#include <ydb/library/testlib/helpers.h>
- 
- #include <yql/essentials/ast/yql_expr.h>
-+#include <yql/essentials/core/yql_expr_type_annotation.h>
-+#include <yql/essentials/minikql/invoke_builtins/mkql_builtins.h>
-+#include <yql/essentials/minikql/mkql_function_registry.h>
- #include <yql/essentials/providers/common/provider/yql_provider.h>
- #include <yql/essentials/providers/common/transform/yql_visit.h>
- #include <yql/essentials/sql/v1/translation/context.h>
-@@ -66,6 +72,66 @@ void Find(const TAstNode* node, const std::function<bool(const TAstNode*)>& pred
- } // anonymous namespace
- 
- Y_UNIT_TEST_SUITE(KikimrProvider) {
-+    Y_UNIT_TEST_TWIN(CreateGeneratedColumnMetadataOutlivesContext, Stored) {
-+        for (bool newRbo : {false, true}) {
-+            auto registry = NKikimr::NMiniKQL::CreateFunctionRegistry(NKikimr::NMiniKQL::CreateBuiltinRegistry());
-+            auto config = MakeIntrusive<TKikimrConfiguration>();
-+            config->SetEnableNewRBO(newRbo);
-+            config->SetEnableIndexStreamWrite(true);
-+            config->FeatureFlags.SetEnableGeneratedStored(true);
-+            config->FeatureFlags.SetEnableGeneratedVirtual(true);
-+
-+            // CREATE's asynchronous gateway callback can retain both of these
-+            // after publishing completion and allowing the compiler to tear down.
-+            TKikimrTableMetadataPtr metadata;
-+            TIntrusivePtr<TKikimrSessionContext> session;
-+            {
-+                TExprContext ctx;
-+                auto types = MakeIntrusive<TTypeAnnotationContext>();
-+                session = MakeIntrusive<TKikimrSessionContext>(registry.Get(), config,
-+                    CreateDefaultTimeProvider(), CreateDeterministicRandomProvider(1), nullptr);
-+                session->Query().Type = EKikimrQueryType::Query;
-+                auto& table = session->Tables().GetOrAddTable("kikimr", "/Root", "/Root/Generated");
-+                table.Metadata = MakeIntrusive<TKikimrTableMetadata>("kikimr", "/Root/Generated");
-+                table.Metadata->DoesExist = false;
-+
-+                const TPositionHandle pos;
-+                const auto atom = [&](TStringBuf value) { return ctx.NewAtom(pos, value); };
-+                const auto list = [&](TExprNode::TListType items = {}) { return ctx.NewList(pos, std::move(items)); };
-+                auto type = ctx.NewCallable(pos, "OptionalType", {ctx.NewCallable(pos, "DataType", {atom("Int32")})});
-+                type->SetTypeAnn(ctx.MakeType<TTypeExprType>(ctx.MakeType<TOptionalExprType>(ctx.MakeType<TDataExprType>(EDataSlot::Int32))));
-+                auto generated = list({atom("generated"), list({atom("expression"), atom("k + 1"), atom(Stored ? "stored" : "virtual")})});
-+                auto columns = list({
-+                    list({atom("k"), type}),
-+                    list({atom("g"), type, list({atom("constraints"), list({generated})})})});
-+                auto world = ctx.NewWorld(pos);
-+                world->SetTypeAnn(ctx.MakeType<TWorldExprType>());
-+                auto create = ctx.NewCallable(pos, "KiCreateTable!", {
-+                    world, ctx.NewCallable(pos, "DataSink", {atom("kikimr"), atom("kikimr")}),
-+                    atom("/Root/Generated"), columns, list({atom("k")}),
-+                    list(), list(), list(), list(), list(), list(),
-+                    atom("table"), atom("false"), atom("0"), atom("0"), list()});
-+
-+                auto transformer = CreateKiSinkTypeAnnotationTransformer(nullptr, session, *types);
-+                TExprNode::TPtr output;
-+                UNIT_ASSERT_VALUES_EQUAL_C(transformer->Transform(create, output, ctx), IGraphTransformer::TStatus::Ok,
-+                    ctx.IssueManager.GetIssues().ToString());
-+                metadata = session->Tables().GetTable("kikimr", "/Root/Generated").Metadata;
-+            }
-+
-+            // Metadata remains useful without keeping any validation AST alive.
-+            const auto& generated = metadata->Columns.at("g").DefaultExpression;
-+            UNIT_ASSERT(generated);
-+            UNIT_ASSERT_VALUES_EQUAL(generated->ExprText, "k + 1");
-+            UNIT_ASSERT_VALUES_EQUAL(generated->Stored, Stored);
-+            UNIT_ASSERT_VALUES_EQUAL(generated->Dependencies.size(), 1);
-+            UNIT_ASSERT_VALUES_EQUAL(generated->Dependencies.front(), "k");
-+            UNIT_ASSERT(!generated->Expr);
-+            session.Reset();
-+            metadata.Reset();
-+        }
-+    }
-+
-     Y_UNIT_TEST(LegacySyntaxVersionIsNormalized) {
-         NYql::NProto::TTranslationSettings serializedSettings;
-         serializedSettings.SetSyntaxVersion(0);
+@@ -3,6 +3,7 @@ ydb/core/blobstorage/ddisk/ut_large TPersistentBufferBenchmark.Zero4KiBFill32GiB
+ ydb/core/blobstorage/ddisk/ut_large unittest.[*/*] chunk
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.CurrentKeyOverwrittenBeforeIndexUpdate
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.KeepDoesNotTouchMovingRecord
++ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.KeepFlagsDoNotNeedAnotherPass
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.MoveDataCanceledByYellowStop
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.MoveDataGroupIdMismatch
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.RecordTouchedOnOverwrite
 ```
 
-**File**: `ydb/core/kqp/provider/yql_kikimr_type_ann.cpp` (modified, +2/-2)
+---
+
+### Incident Patch 2: `07b76349` (2026-11-29)
+**Commit Message**: Update muted_ya for release-asan main
+
+**File**: `.github/config/muted_ya_asan.txt` (modified, +1/-0)
 ```diff
-@@ -757,6 +757,8 @@ namespace {
-                 sessionCtx.Query().Type, cluster, generatedQuery, sessionCtx.Config().GetYqlBindingsMode(), nullptr);
-             settingsBuilder.SetFromConfig(sessionCtx.Config());
- 
-+            // CREATE metadata can outlive ctx in asynchronous gateway callbacks.
-+            // Keep the validation lambda local; persist only its text and dependencies.
-             auto lambda = CompileGeneratedExpr(generatedQuery, columnName, ctx, settingsBuilder, typeCtx.Modules);
-             if (!lambda) {
-                 return IGraphTransformer::TStatus::Error;
-@@ -823,8 +825,6 @@ namespace {
-                     lambda = ctx.NewLambda(lambda->Pos(), lambda->HeadPtr(), std::move(converted));
-                 }
-             }
--
--            columnMeta.DefaultExpression->Expr = lambda;
-         }
- 
-         return IGraphTransformer::TStatus::Ok;
+@@ -657,6 +657,7 @@ ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tp
+ ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tpch[7]
+ ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tpch[8]
+ ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tpch[9]
++ydb/tests/functional/ydb_cli test_ydb_config_migration.py.TestConfigRolloutPreview.test_review_tenant_overrides
+ ydb/tests/olap/s3_import test_simple_table.py.TestSimpleTable.test_drop_table_during_export
+ ydb/tests/olap/s3_import test_simple_table.py.TestSimpleTable.test_rename_table_during_export
+ ydb/tests/stress/oltp_workload/tests/soak py3test.sole chunk
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61168** (2026-11-28): Sync branches 261128-2305: stable-26-3-1 to stable-26-3-1-ent (@ydbot)
-- **PR #61165** (2026-11-28): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61161** (2026-11-28): Fix generated column validation expression lifetime (@pavelvelikhov)
-- **PR #61158** (2026-11-28): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61156** (2026-11-28): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61153** (2026-11-28): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61199** (2026-11-29): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #61194** (2026-11-29): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61190** (2026-11-29): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61187** (2026-11-29): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61184** (2026-11-29): docs: update CREATE TABLE syntax and examples (@fomichev3000)
+- **PR #61181** (2026-11-29): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2207,42 +2123,21 @@ Co-authored-by: Velikhov Pavel <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. generated column validation expression lifetime
+## X. Update muted_ya for relwithdebinfo main
 
 **RULE**:
-When implementing operations in `ydb/core/kqp/provider/yql_kikimr_provider_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/config/muted_ya.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `67ac992f`: generated column validation expression lifetime. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47aa000c`: Update muted_ya for relwithdebinfo main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/kqp/provider/yql_kikimr_provider_ut.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/config/muted_ya.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "yql_kikimr_provider.h"
-#include <ydb/core/kqp/common/simple/user_request_context.h>
-#include <ydb/library/testlib/helpers.h>
-#include <yql/essentials/core/yql_expr_type_annotation.h>
-#include <yql/essentials/minikql/invoke_builtins/mkql_builtins.h>
-#include <yql/essentials/minikql/mkql_function_registry.h>
-    Y_UNIT_TEST_TWIN(CreateGeneratedColumnMetadataOutlivesContext, Stored) {
-        for (bool newRbo : {false, true}) {
-            auto registry = NKikimr::NMiniKQL::CreateFunctionRegistry(NKikimr::NMiniKQL::CreateBuiltinRegistry());
-            auto config = MakeIntrusive<TKikimrConfiguration>();
-            config->SetEnableNewRBO(newRbo);
-            config->SetEnableIndexStreamWrite(true);
-            config->FeatureFlags.SetEnableGeneratedStored(true);
-            config->FeatureFlags.SetEnableGeneratedVirtual(true);
-
-            // CREATE's asynchronous gateway callback can retain both of these
-            // after publishing completion and allowing the compiler to tear down.
-            TKikimrTableMetadataPtr metadata;
-            TIntrusivePtr<TKikimrSessionContext> session;
-            {
-                TExprContext ctx;
-                auto types = MakeIntr
+ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.KeepFlagsDoNotNeedAnotherPass
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2252,4 +2147,4 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `67ac992f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47aa000c` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T23:48:22.083Z",
+  "last_updated": "2026-11-29T23:57:25.840Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -350,14 +350,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
-      "content_hash": "a8fa0234013d6e72ce5156bb3182b68f70a46dc7471871d8ea851f08ccd79dca",
-      "verified_at": "2026-11-26T11:39:37.463Z",
+      "content_hash": "489601bcfb90c0d9cc23d0f0f4ad2ea48ae0ad39e99a5e9b91462af3ccd63eda",
+      "verified_at": "2026-11-29T23:57:09.311Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T11:39:37.463Z"
+      "last_updated": "2026-11-29T23:57:09.311Z"
     },
     "Qwen/Qwen-Image-2.1": {
       "repository": "Qwen/Qwen-Image-2.1",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "50bbe94fe74b45969937629a80f777386275809b9314bc9343ff1af0a6289b1b",
-      "verified_at": "2026-11-29T22:41:48.336Z",
+      "content_hash": "bb53437121e0b617d23c9e9210790f026d7cc856a909ea9abd064e01c8e91a38",
+      "verified_at": "2026-11-29T23:57:25.839Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T22:41:48.336Z"
+      "last_updated": "2026-11-29T23:57:25.839Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "f044d523cc5fa8612a92760fccf04042bf7a0d34ddc37925cd89a93233f9e450",
-      "verified_at": "2026-11-28T19:53:58.785Z",
+      "content_hash": "9b35ef14adfc0bd02af3990196f021b33657c330f757416306791265a9be9acc",
+      "verified_at": "2026-11-29T23:57:11.123Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T19:53:58.785Z"
+      "last_updated": "2026-11-29T23:57:11.123Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "305e2603cce8cb715c619a0a81aabc78be37d492fe9ce9b2b9aced58b7089045",
-      "verified_at": "2026-11-29T00:10:39.013Z",
+      "content_hash": "6d7f6367d79802414bc9257c799240114b287e0da1b2ac10cfd0a6ce0a0841d9",
+      "verified_at": "2026-11-29T23:57:25.187Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:10:39.013Z"
+      "last_updated": "2026-11-29T23:57:25.187Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -11706,14 +11706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-simonschubert-linuxcommandlibrary",
-      "content_hash": "2de16b4c884d9986d6b21f9ebc90c2dab30e643132bb9b1ba2620eb76392ea4d",
-      "verified_at": "2026-11-27T12:21:15.458Z",
+      "content_hash": "4c8d85bcb634f1bf359d0c6c6bdb33e0595c1b1e34c4412d74d2c140963ed90a",
+      "verified_at": "2026-11-29T23:57:15.654Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T12:21:15.458Z"
+      "last_updated": "2026-11-29T23:57:15.654Z"
     },
     "zed-industries/zed": {
       "repository": "zed-industries/zed",

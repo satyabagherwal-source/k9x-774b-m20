@@ -14455,3 +14455,9 @@
 | `CYCLE-20261129-ES0F` | `2026-11-29T23:40:02.511Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11295` | Yes (`fcf1370a...`) |
 | `CYCLE-20261129-P486` | `2026-11-29T23:48:04.902Z` | `KORMo-VL/KORMo-Web-11B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md` | Yes (`60f573ce...`) |
 | `CYCLE-20261129-PHH4` | `2026-11-29T23:48:22.072Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11296` | Yes (`4727095f...`) |
+| `CYCLE-20261129-0SAA` | `2026-11-29T23:57:09.298Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`489601bc...`) |
+| `CYCLE-20261129-0TOL` | `2026-11-29T23:57:11.109Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11297` | Yes (`9b35ef14...`) |
+| `CYCLE-20261129-0X6H` | `2026-11-29T23:57:15.641Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md` | Yes (`4c8d85bc...`) |
+| `CYCLE-20261129-14JA` | `2026-11-29T23:57:25.174Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11298` | Yes (`6d7f6367...`) |
+| `CYCLE-20261129-151D` | `2026-11-29T23:57:25.825Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11299` | Yes (`bb534371...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T23:58:04.748Z` | `simonschubert-linuxcommandlibrary` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-07C185E1` [Domain D] | Yes (`5cfe0805...`) |

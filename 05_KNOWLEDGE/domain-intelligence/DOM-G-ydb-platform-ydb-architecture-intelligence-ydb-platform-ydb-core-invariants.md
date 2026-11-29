@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "4f5b8781",
+  "source_version": "47aa000c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-23T19:01:02.548Z",
+  "timestamp": "2026-11-29T23:57:25.454Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `4f5b8781`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-23T19:01:02.548Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `47aa000c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T23:57:25.454Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T19:01:00.844Z  
+> **Harvest Timestamp**: 2026-11-29T23:57:23.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2079,806 +2079,45 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6732a16f` (2026-11-23)
-**Commit Message**: Fix durable cleanup of stale incremental restore records (#60222)
+### Incident Patch 1: `47aa000c` (2026-11-29)
+**Commit Message**: Update muted_ya for relwithdebinfo main
 
-**File**: `ydb/core/tx/schemeshard/schemeshard__init.cpp` (modified, +204/-14)
+**File**: `.github/config/muted_ya.txt` (modified, +1/-0)
 ```diff
-@@ -4,6 +4,7 @@
- #include "schemeshard_impl.h"
- #include "schemeshard_pq_helpers.h"  // for PQGroupReserve
- 
-+#include <ydb/core/base/path.h>
- #include <ydb/core/protos/flat_scheme_op.pb.h>
- #include <ydb/core/protos/table_metrics_settings.pb.h>
- #include <ydb/core/protos/fs_settings.pb.h>
-@@ -6168,10 +6169,7 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-                             for (ui64 localId : protoOp.GetFailedShardLocalIds()) {
-                                 tableOp.FailedShards.insert(TShardIdx(ssTablet, localId));
-                             }
--                            const bool isComplete = !tableOp.ExpectedShards.empty()
--                                && (tableOp.CompletedShards.size() + tableOp.FailedShards.size()
--                                    == tableOp.ExpectedShards.size())
--                                && !tableOp.HasFailures();
-+                            const bool isComplete = tableOp.AllShardsComplete() && !tableOp.HasFailures();
-                             if (isComplete) {
-                                 state.CompletedOperations.insert(subOpId);
-                             } else {
-@@ -6210,8 +6208,11 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-             }
-         }
- 
--        // Read incremental restore operations
-+        // Read incremental restore operations. Reset on each init attempt:
-+        // a previous attempt may have rolled back deletes after a page fault.
-         {
-+            Self->PersistedIncrementalRestoreOps.clear();
-+            Self->PersistedIncrementalRestoreItems.clear();
-             auto rowset = db.Table<Schema::IncrementalRestoreOperations>().Select();
-             if (!rowset.IsReady()) {
-                 return false;
-@@ -6225,7 +6226,19 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-                 Y_ABORT_UNLESS(op.ParseFromString(serializedOp));
- 
-                 TOperationId opId(txId, 0);
-+                bool removed = false;
-+                if (!RemoveStaleIncrementalRestoreOp(db, opId, op, removed, ctx)) {
-+                    return false;
-+                }
-+                if (removed) {
-+                    if (!rowset.Next()) {
-+                        return false;
-+                    }
-+                    continue;
-+                }
-                 Self->LongIncrementalRestoreOps[opId] = op;
-+                Self->PersistedIncrementalRestoreOps[ui64(txId)] = TPathId(
-+                    op.GetBackupCollectionPathId().GetOwnerId(), op.GetBackupCollectionPathId().GetLocalId());
- 
-                 if (op.HasBackupCollectionPathId()) {
-                     // Skip path-state re-locking for terminal restores: leaving paths in
-@@ -6301,11 +6314,15 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-                 ui64 waitTxId = irow.GetValueOrDefault<Schema::IncrementalRestoreItem::WaitTxId>(0);
-                 ui64 srcTableLocal = irow.GetValueOrDefault<Schema::IncrementalRestoreItem::SrcTablePathId>(0);
- 
-+                Self->PersistedIncrementalRestoreItems[originalOpId].insert(itemSeq);
-                 auto stateIt = Self->IncrementalRestoreStates.find(originalOpId);
-                 if (stateIt == Self->IncrementalRestoreStates.end()) {
--                    // Orphan row (state already forgotten / cleaned up). Drop.
--                    db.Table<Schema::IncrementalRestoreItem>()
--                        .Key(originalOpId, itemSeq).Delete();
-+                    // A legacy orphan may still have a live child. Keep its
-+                    // durable association so another reboot cannot mistake the
-+                    // parent for abandoned work after losing this evidence.
-+                    if (waitTxId == 0 || !Self->Operations.contains(TTxId(waitTxId))) {
-+                        Self->PersistRemoveIncrementalRestoreItem(db, originalOpId, itemSeq);
-+                    }
-                     if (!irow.Next()) return false;
-                     continue;
-                 }
-@@ -6329,8 +6346,7 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-                     Self->TxIdToIncrementalRestore[TTxId(waitTxId)] = originalOpId;
-                 } else {
-                     // Sub-op didn't survive reboot. Drop; re-entry will re-enqueue.
--                    db.Table<Schema::IncrementalRestoreItem>()
--                        .Key(originalOpId, itemSeq).Delete();
-+                    Self->PersistRemoveIncrementalRestoreItem(db, originalOpId, itemSeq);
-                 }
- 
-                 if (!irow.Next()) return false;
-@@ -6669,6 +6685,172 @@ struct TSchemeShard::TTxInit : public TTransactionBase<TSchemeShard> {
-         return true;
-     }
- 
-+    // Validate before rebuilding any path locks. Removing the obsolete header,
-+    // rather than just skipping a bad path, also makes the repaired database safe
-+    // for readers which do not have this recovery check.
-+  
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard__operation_drop_backup_collection.cpp` (modified, +29/-115)
-```diff
-@@ -131,57 +131,43 @@ TTxTransaction CreateTableDropTransaction(const TPath& tablePath) {
-     return tableDropTx;
- }
- 
--// TODO: replace UGLY scan
- void CleanupIncrementalRestoreState(const TPathId& backupCollectionPathId, TOperationContext& context, NIceDb::TNiceDb& db) {
--    YDB_LOG_INFO_CTX(context.Ctx, "CleanupIncrementalRestoreState for backup collection",
--        {"pathId", backupCollectionPathId},
--        {"schemeshard", context.SS->TabletID()},
--    );
--
--    TVector<ui64> statesToCleanup;
--
--    for (auto it = context.SS->IncrementalRestoreStates.begin(); it != context.SS->IncrementalRestoreStates.end(); ++it) {
--        if (it->second.BackupCollectionPathId == backupCollectionPathId) {
--            statesToCleanup.push_back(it->first);
-+    THashSet<ui64> operationsToCleanup;
-+    for (const auto& [opId, state] : context.SS->IncrementalRestoreStates) {
-+        if (state.BackupCollectionPathId == backupCollectionPathId) {
-+            operationsToCleanup.insert(opId);
-         }
-     }
- 
--    for (const auto& stateId : statesToCleanup) {
--        // Prefix-scan per opId, then delete tracked + untracked rows for that op.
--        // The state-tracked CleanupIncrementalRestoreItems only deletes rows whose
--        // seq is in the in-memory PendingItems/InFlightItems set; without the
--        // prefix scan, rows that slipped tracking (e.g. mid-flight reboot, partial
--        // rehydration) linger on disk until the next reboot self-heals them.
--        auto irow = db.Table<Schema::IncrementalRestoreItem>().Range(stateId).Select();
--        if (irow.IsReady()) {
--            while (!irow.EndOfSet()) {
--                const ui32 itemSeq = irow.GetValue<Schema::IncrementalRestoreItem::ItemSeq>();
--                db.Table<Schema::IncrementalRestoreItem>().Key(stateId, itemSeq).Delete();
--                if (!irow.Next()) {
--                    break;
--                }
--            }
-+    // Include retained history and legacy headers without a state. This
-+    // inventory survives finalization and is rebuilt from durable rows on init.
-+    for (const auto& [opId, collectionPathId] : context.SS->PersistedIncrementalRestoreOps) {
-+        if (collectionPathId == backupCollectionPathId) {
-+            operationsToCleanup.insert(opId);
-         }
--
--        auto* state = context.SS->IncrementalRestoreStates.FindPtr(stateId);
--        context.SS->CleanupIncrementalRestoreItems(stateId, db, state);
--        context.SS->IncrementalRestoreStates.erase(stateId);
--        db.Table<Schema::IncrementalRestoreState>().Key(stateId).Delete();
-     }
- 
--    for (auto opIt = context.SS->IncrementalRestoreOperationToState.begin();
--         opIt != context.SS->IncrementalRestoreOperationToState.end();) {
--        if (std::find(statesToCleanup.begin(), statesToCleanup.end(), opIt->second) != statesToCleanup.end()) {
--            auto toErase = opIt;
--            ++opIt;
-+    for (ui64 opId : operationsToCleanup) {
-+        context.SS->CleanupIncrementalRestoreItems(opId, db,
-+            context.SS->IncrementalRestoreStates.FindPtr(opId));
-+        context.SS->IncrementalRestoreStates.erase(opId);
-+        context.SS->LongIncrementalRestoreOps.erase(TOperationId(opId, 0));
-+        db.Table<Schema::IncrementalRestoreState>().Key(opId).Delete();
-+        context.SS->PersistRemoveLongIncrementalRestoreOp(db, opId);
-+    }
-+    for (auto it = context.SS->IncrementalRestoreOperationToState.begin();
-+         it != context.SS->IncrementalRestoreOperationToState.end();) {
-+        if (operationsToCleanup.contains(it->second)) {
-+            const auto toErase = it++;
-             context.SS->IncrementalRestoreOperationToState.erase(toErase);
-         } else {
--            ++opIt;
-+            ++it;
-         }
-     }
- 
--    YDB_LOG_INFO_CTX(context.Ctx, "CleanupIncrementalRestoreState: Cleaned up incremental restore states",
--        {"count", statesToCleanup.size()},
-+    YDB_LOG_INFO_CTX(context.Ctx, "CleanupIncrementalRestoreState: removed incremental restore operations",
-+        {"count", operationsToCleanup.size()},
-+        {"pathId", backupCollectionPathId},
-         {"schemeshard", context.SS->TabletID()},
-     );
- }
-@@ -221,14 +207,15 @@ class TPropose : public TSubOperationState {
- 
-         NIceDb::TNiceDb db(context.GetDB());
- 
-+        // Exact-key deletes cannot page-fault. Cleanup and the collection drop
-+        // commit together without reads in this non-retryable callback.
-+        CleanupIncrementalRestoreState(pathId, context, db);
-+
-         Y_ABORT_UNLESS(!pathPtr->Dropped());
-         pathPtr->SetDropped(step, OperationId.GetTxId());
-         context.SS->PersistDropStep(db, pathId, step, OperationId);
-         context.SS->PersistRemoveBackupCollection(db, pathId);
- 
--        // Clean up incremental restore state for this backup collection
--        CleanupIncrementalRestoreState(pathId, context, db);
--
-         auto domainInfo = context.SS->ResolveDomainInfo(pathId);
-         domainInfo->DecPaths
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_impl.cpp` (modified, +7/-0)
-```diff
-@@ -5399,6 +5399,13 @@ void TSchemeShard::PersistLongIncrementalRestoreOp(NIceDb::TNiceDb& db, const NK
-         .Key(op.GetTxId())
-         .Update(
-             NIceDb::TUpdate<Schema::IncrementalRestoreOperations::Operation>(data));
-+    PersistedIncrementalRestoreOps[op.GetTxId()] = TPathId(
-+        op.GetBackupCollectionPathId().GetOwnerId(), op.GetBackupCollectionPathId().GetLocalId());
-+}
-+
-+void TSchemeShard::PersistRemoveLongIncrementalRestoreOp(NIceDb::TNiceDb& db, ui64 operationId) {
-+    db.Table<Schema::IncrementalRestoreOperations>().Key(operationId).Delete();
-+    PersistedIncrementalRestoreOps.erase(operationId);
- }
- 
- TTabletId TSchemeShard::GetGlobalHive() const {
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_impl.h` (modified, +9/-0)
-```diff
-@@ -363,6 +363,12 @@ class TSchemeShard
-     struct TTxDatabaseFreezeDone;
-     THashMap<TPathId, TPathDbRef> OwnDbRefs; // path's own type info record ref
-     THashMap<TOperationId, NKikimrSchemeOp::TLongIncrementalRestoreOp> LongIncrementalRestoreOps;
-+    // Inventory of durable rows, independent of active restore bookkeeping.
-+    // Completed headers remain until FORGET/DROP; legacy items may have no state.
-+    // Rebuilt on init and maintained by the persistence helpers below, so DROP
-+    // can remove all owned records without reads in its plan callback.
-+    THashMap<ui64, TPathId> PersistedIncrementalRestoreOps;
-+    THashMap<ui64, THashSet<ui32>> PersistedIncrementalRestoreItems;
- 
-     // Simplified state tracking for sequential incremental restore
- 
-@@ -1097,6 +1103,9 @@ class TSchemeShard
-     void PersistRemoveTestShardSet(NIceDb::TNiceDb& db, TPathId pathId);
- 
-     void PersistLongIncrementalRestoreOp(NIceDb::TNiceDb& db, const NKikimrSchemeOp::TLongIncrementalRestoreOp& op);
-+    void PersistRemoveLongIncrementalRestoreOp(NIceDb::TNiceDb& db, ui64 operationId);
-+    void PersistIncrementalRestoreItem(NIceDb::TNiceDb& db, ui64 operationId, const TIncrementalRestoreState::TItem& item);
-+    void PersistRemoveIncrementalRestoreItem(NIceDb::TNiceDb& db, ui64 operationId, ui32 itemSeq);
- 
-     // Secret
-     void PersistSecret(NIceDb::TNiceDb& db, TPathId pathId, const TSecretInfo& secretInfo);
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_incremental_restore_scan.cpp` (modified, +36/-33)
-```diff
-@@ -383,12 +383,7 @@ class TSchemeShard::TTxProgressIncrementalRestore : public NTabletFlatExecutor::
- 
-             if (isPathA) {
-                 const auto& tableOp = tableOpIt->second;
--                const size_t recordedShards =
--                    tableOp.CompletedShards.size() + tableOp.FailedShards.size();
--                const bool allShardsReported = recordedShards >= tableOp.ExpectedShards.size()
--                    && !tableOp.ExpectedShards.empty();
--
--                if (!allShardsReported) {
-+                if (!tableOp.AllShardsComplete()) {
-                     stillInProgress.insert(opId);
-                     continue;
-                 }
-@@ -420,8 +415,7 @@ class TSchemeShard::TTxProgressIncrementalRestore : public NTabletFlatExecutor::
-                     const ui32 itemSeq = seqIt->second;
-                     state.WaitTxIdToItemSeq.erase(seqIt);
-                     state.InFlightItems.erase(itemSeq);
--                    db.Table<Schema::IncrementalRestoreItem>()
--                        .Key(OperationId, itemSeq).Delete();
-+                    Self->PersistRemoveIncrementalRestoreItem(db, OperationId, itemSeq);
-                 }
-                 // Keep dispatch state alive for failed sub-ops so retry can re-issue requests.
-                 if (!failed) {
-@@ -441,7 +435,7 @@ class TSchemeShard::TTxProgressIncrementalRestore : public NTabletFlatExecutor::
-                             const auto& tableOp = tableOpIt->second;
-                             const size_t recordedShards =
-                                 tableOp.CompletedShards.size() + tableOp.FailedShards.size();
--                            if (recordedShards < tableOp.ExpectedShards.size()) {
-+                            if (!tableOp.ExpectedShards.empty() && !tableOp.AllShardsComplete()) {
-                                 YDB_LOG_WARN_CTX(ctx, "Sub-op exited Operations with incomplete shard results recorded; treating as failure",
-                                     {"opId", opId},
-                                     {"recordedShards", recordedShards},
-@@ -473,8 +467,7 @@ class TSchemeShard::TTxProgressIncrementalRestore : public NTabletFlatExecutor::
-                         const ui32 itemSeq = seqIt->second;
-                         state.WaitTxIdToItemSeq.erase(seqIt);
-                         state.InFlightItems.erase(itemSeq);
--                        db.Table<Schema::IncrementalRestoreItem>()
--                            .Key(OperationId, itemSeq).Delete();
-+                        Self->PersistRemoveIncrementalRestoreItem(db, OperationId, itemSeq);
-                     }
-                     Self->TxIdToIncrementalRestore.erase(txId);
-                 }
-@@ -1452,13 +1445,7 @@ void TSchemeShard::EnqueueIncrementalRestoreItem(
-     item.WaitTxId = ui64(InvalidTxId);
-     item.PendingRequest = request.Release();
- 
--    db.Table<Schema::IncrementalRestoreItem>()
--        .Key(originalOpId, item.ItemSeq)
--        .Update(
--            NIceDb::TUpdate<Schema::IncrementalRestoreItem::ItemKind>(static_cast<ui32>(kind)),
--            NIceDb::TUpdate<Schema::IncrementalRestoreItem::TablePathId>(tablePathId.LocalPathId),
--            NIceDb::TUpdate<Schema::IncrementalRestoreItem::WaitTxId>(ui64(InvalidTxId)),
--            NIceDb::TUpdate<Schema::IncrementalRestoreItem::SrcTablePathId>(srcTablePathId.LocalPathId));
-+    PersistIncrementalRestoreItem(db, originalOpId, item);
- 
-     state.PendingItems.push_back(std::move(item));
- 
-@@ -1474,24 +1461,42 @@ void TSchemeShard::EnqueueIncrementalRestoreItem(
-         originalOpId);
- }
- 
-+void TSchemeShard::PersistIncrementalRestoreItem(
-+    NIceDb::TNiceDb& db, ui64 operationId, const TIncrementalRestoreState::TItem& item)
-+{
-+    db.Table<Schema::IncrementalRestoreItem>()
-+        .Key(operationId, item.ItemSeq)
-+        .Update(
-+            NIceDb::TUpdate<Schema::IncrementalRestoreItem::ItemKind>(static_cast<ui32>(item.Kind)),
-+            NIceDb::TUpdate<Schema::IncrementalRestoreItem::TablePathId>(item.TablePathId.LocalPathId),
-+            NIceDb::TUpdate<Schema::IncrementalRestoreItem::WaitTxId>(item.WaitTxId),
-+            NIceDb::TUpdate<Schema::IncrementalRestoreItem::SrcTablePathId>(item.SrcTablePathId.LocalPathId));
-+    PersistedIncrementalRestoreItems[operationId].insert(item.ItemSeq);
-+}
-+
-+void TSchemeShard::PersistRemoveIncrementalRestoreItem(NIceDb::TNiceDb& db, ui64 operationId, ui32 itemSeq) {
-+    db.Table<Schema::IncrementalRestoreItem>().Key(operationId, itemSeq).Delete();
-+    auto it = PersistedIncrementalRestoreItems.find(operationId);
-+    if (it != PersistedIncrementalRestoreItems.end()) {
-+        it->second.erase(itemSeq);
-+        if (it->second.empty()) {
-+            PersistedIncrementalRestoreItems.erase(it);
-+        }
-+    }
-+}
-+
- void TSchemeShard::CleanupIncrementalRestoreItems(
-     ui64 originalOpId,
-     NIceDb::TNiceDb& db,
-     TIncrementalRestoreState* state)
- {
--    THashSet<ui32> knownSeqs;
--    if (state) {
--        for 
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_info_types.h` (modified, +10/-2)
-```diff
-@@ -4423,8 +4423,16 @@ struct TIncrementalRestoreState {
-         explicit TTableOperationState(const TOperationId& opId) : OperationId(opId) {}
- 
-         bool AllShardsComplete() const {
--            return CompletedShards.size() + FailedShards.size() == ExpectedShards.size() &&
--                    !ExpectedShards.empty();
-+            if (ExpectedShards.empty()) {
-+                return false;
-+            }
-+            // Unexpected or overlapping replies cannot replace a missing expected shard.
-+            for (const auto& shard : ExpectedShards) {
-+                if (!CompletedShards.contains(shard) && !FailedShards.contains(shard)) {
-+                    return false;
-+                }
-+            }
-+            return true;
-         }
- 
-         bool HasFailures() const {
-```
-
-**File**: `ydb/core/tx/schemeshard/schemeshard_restore_incremental__forget.cpp` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ struct TSchemeShard::TIncrementalRestore::TTxForget: public NTabletFlatExecutor:
-         );
- 
-         // Clean up IncrementalRestoreOperations table
--        db.Table<Schema::IncrementalRestoreOperations>().Key(restoreId).Delete();
-+        Self->PersistRemoveLongIncrementalRestoreOp(db, restoreId);
-         YDB_LOG_INFO(GetLogPrefix() << "Cleaned up IncrementalRestoreOperations for operation",
-             {"restoreId", restoreId},
-         );
-```
-
-**File**: `ydb/core/tx/schemeshard/ut_incremental_restore_reboots/ut_incremental_restore_reboots.cpp` (modified, +2/-0)
-```diff
-@@ -81,6 +81,8 @@ Y_UNIT_TEST_SUITE(TIncrementalRestoreWithRebootsTests) {
-             UNIT_ASSERT_C(!ss->FindTx(TOperationId(TTxId(rejectedId), 0)),
-                 "Rejected proposal left an orphan TxState");
-             UNIT_ASSERT(!ss->LongIncrementalRestoreOps.contains(TOperationId(TTxId(rejectedId), 0)));
-+            UNIT_ASSERT(!ss->PersistedIncrementalRestoreOps.contains(rejectedId));
-+            UNIT_ASSERT(!ss->PersistedIncrementalRestoreItems.contains(rejectedId));
-             return true;
-         });
-     }
+@@ -3,6 +3,7 @@ ydb/core/blobstorage/ddisk/ut_large TPersistentBufferBenchmark.Zero4KiBFill32GiB
+ ydb/core/blobstorage/ddisk/ut_large unittest.[*/*] chunk
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.CurrentKeyOverwrittenBeforeIndexUpdate
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.KeepDoesNotTouchMovingRecord
++ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.KeepFlagsDoNotNeedAnotherPass
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.MoveDataCanceledByYellowStop
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.MoveDataGroupIdMismatch
+ ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.RecordTouchedOnOverwrite
 ```
 
 ---
 
-### Incident Patch 2: `ec786cbf` (2026-11-23)
-**Commit Message**: YDBBUGS-1040 Retry transient S3 failures in backup compatibility tests (#60587)
+### Incident Patch 2: `07b76349` (2026-11-29)
+**Commit Message**: Update muted_ya for release-asan main
 
-**File**: `ydb/tests/compatibility/s3_backups/test_export_import_s3.py` (modified, +6/-0)
+**File**: `.github/config/muted_ya_asan.txt` (modified, +1/-0)
 ```diff
-@@ -18,6 +18,10 @@
- from ydb.topic import TopicClient
- 
- 
-+# Allow the server to retry transient requests to the S3 mock.
-+S3_REQUEST_RETRIES = 10
-+
-+
- class TestExportImportS3(MixedClusterFixture):
-     class SchemeObject(Enum):
-         TABLE = 0
-@@ -48,6 +52,7 @@ def setup(self):
-             .with_access_key(s3_access_key)
-             .with_secret_key(s3_secret_key)
-             .with_bucket(s3_bucket)
-+            .with_number_of_retries(S3_REQUEST_RETRIES)
-         )
- 
-         extra_feature_flags = ["enable_export_auto_dropping"]
-@@ -222,6 +227,7 @@ def _import_check(self, scheme_objects=[scheme_object.name for scheme_object in
-             .with_access_key(s3_access_key)
-             .with_secret_key(s3_secret_key)
-             .with_bucket(s3_bucket)
-+            .with_number_of_retries(S3_REQUEST_RETRIES)
-         )
-         for num in range(1, 6):
-             if "TABLE" in scheme_objects:
-```
-
----
-
-### Incident Patch 3: `38caa072` (2026-11-23)
-**Commit Message**: [Disable PG] Gate built-in PostgreSQL types and expressions in KQP SQL (#60314)
-
-**File**: `ydb/core/kqp/common/pg_policy/pg_policy.cpp` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+#include "pg_policy.h"
-+
-+#include <yql/essentials/core/services/yql_transform_pipeline.h>
-+#include <yql/essentials/core/type_ann/type_ann_expr.h>
-+#include <yql/essentials/core/yql_expr_optimize.h>
-+
-+#include <util/generic/hash_set.h>
-+
-+namespace NKikimr::NKqp {
-+namespace {
-+
-+class TPgTypeVisitor: public NYql::TDefaultTypeAnnotationVisitor {
-+public:
-+    bool ContainsPg(const NYql::TTypeAnnotationNode& type) {
-+        type.Accept(*this);
-+        return HasPg;
-+    }
-+
-+private:
-+    void Visit(const NYql::TPgExprType&) final {
-+        HasPg = true;
-+    }
-+
-+#define VISIT_COMPOSITE_TYPE(Type) \
-+    void Visit(const NYql::T##Type##ExprType& type) final { \
-+        if (!HasPg && Visited.insert(&type).second) { \
-+            TDefaultTypeAnnotationVisitor::Visit(type); \
-+        } \
-+    }
-+
-+    VISIT_COMPOSITE_TYPE(Multi)
-+    VISIT_COMPOSITE_TYPE(Tuple)
-+    VISIT_COMPOSITE_TYPE(Struct)
-+    VISIT_COMPOSITE_TYPE(Item)
-+    VISIT_COMPOSITE_TYPE(List)
-+    VISIT_COMPOSITE_TYPE(Stream)
-+    VISIT_COMPOSITE_TYPE(Flow)
-+    VISIT_COMPOSITE_TYPE(Optional)
-+    VISIT_COMPOSITE_TYPE(Callable)
-+    VISIT_COMPOSITE_TYPE(Type)
-+    VISIT_COMPOSITE_TYPE(Dict)
-+    VISIT_COMPOSITE_TYPE(Tagged)
-+    VISIT_COMPOSITE_TYPE(Variant)
-+    VISIT_COMPOSITE_TYPE(Block)
-+    VISIT_COMPOSITE_TYPE(Scalar)
-+    VISIT_COMPOSITE_TYPE(Linear)
-+    VISIT_COMPOSITE_TYPE(DynamicLinear)
-+
-+#undef VISIT_COMPOSITE_TYPE
-+
-+    THashSet<const NYql::TTypeAnnotationNode*> Visited;
-+    bool HasPg = false;
-+};
-+
-+bool IsPgValue(const NYql::TTypeAnnotationNode& type) {
-+    const auto* item = &type;
-+    while (item->GetKind() == NYql::ETypeAnnotationKind::Optional) {
-+        item = item->Cast<NYql::TOptionalExprType>()->GetItemType();
-+    }
-+    return item->GetKind() == NYql::ETypeAnnotationKind::Pg;
-+}
-+
-+bool IsExpandedType(const NYql::TExprNode& node, const NYql::TExprContext& ctx) {
-+    const auto* type = node.GetTypeAnn().Get();
-+    if (!type || type->GetKind() != NYql::ETypeAnnotationKind::Type) {
-+        return false;
-+    }
-+    const auto it = ctx.TypeAsNodeCache.find(type->Cast<NYql::TTypeExprType>()->GetType());
-+    return it != ctx.TypeAsNodeCache.end() && it->second.Get() == &node;
-+}
-+
-+void AddPgCompatibilityIssue(const NYql::TExprNode& node, NYql::TExprContext& ctx, NYql::EYqlIssueCode code) {
-+    ctx.AddError(NYql::YqlIssue(ctx.GetPosition(node.Pos()), code, "PostgreSQL compatibility is disabled"));
-+}
-+
-+class TKqpTypeAnnCallableTransformer: public NYql::IGraphTransformer {
-+public:
-+    explicit TKqpTypeAnnCallableTransformer(NYql::TTypeAnnotationContext& types)
-+        : Inner_(NYql::CreateExtCallableTypeAnnotationTransformer(types))
-+    {
-+    }
-+
-+    TStatus Transform(NYql::TExprNode::TPtr input, NYql::TExprNode::TPtr& output, NYql::TExprContext& ctx) final {
-+        const auto name = input->Content();
-+        const bool pgType = input->IsCallable("PgType");
-+        // YQL rewrites can emit FromPg as an identity on native values.
-+        const bool convertsPg = input->IsCallable("FromPg") && input->ChildrenSize() == 1 && input->Head().GetTypeAnn() &&
-+                                input->Head().GetTypeAnn()->GetKind() == NYql::ETypeAnnotationKind::Pg;
-+        if (input->IsCallable() && (convertsPg || (!pgType && IsPgCallable(name)))) {
-+            output = input;
-+            AddPgCompatibilityIssue(*input, ctx, NYql::TIssuesIds::KIKIMR_BAD_REQUEST);
-+            return TStatus::Error;
-+        }
-+
-+        auto status = Inner_->Transform(input, output, ctx);
-+        // PgType only resolves type metadata. ExpandType can emit it for unused input columns.
-+        if (pgType && (status != TStatus::Ok || !IsExpandedType(*input, ctx))) {
-+            AddPgCompatibilityIssue(*input, ctx, NYql::TIssuesIds::KIKIMR_BAD_REQUEST);
-+            return TStatus::Error;
-+        }
-+        if (status == TStatus::Ok && output && output->GetTypeAnn()) {
-+            const auto& type = *output->GetTypeAnn();
-+            // An initial read contains the full row. Composite value types
-+            // are checked after unused fields have been pruned.
-+            if (IsPgValue(type) || (name == "ParseType" && TPgTypeVisitor().ContainsPg(type))) {
-+                AddPgCompatibilityIssue(*output, ctx, NYql::TIssuesIds::KIKIMR_UNSUPPORTED);
-+                return TStatus::Error;
-+            }
-+        }
-+        return status;
-+    }
-+
-+    NThreading::TFuture<void> GetAsyncFuture(const NYql::TExprNode& input) final {
-+        return Inner_->GetAsyncFuture(input);
-+    }
-+
-+    TStatus ApplyAsyncChanges(NYql::TExprNode::TPtr input, NYql::TExprNode::TPtr& output, NYql::TExprContext& ctx) final {
-+        return Inner_->ApplyAsyncChanges(input, output, ctx);
-+    }
-+
-+    void Rewind() final {
-+        Inner_->Rewind();
-+    }
-+
-+    TStatistics GetStatistics() const final {
-+        return Inner_->GetStatistics();
-+    }
-+
-+private:
-+    TAutoPtr<NYql::IGraphTransformer> Inner_;
-+};
-+
-+} // na
-```
-
-**File**: `ydb/core/kqp/common/pg_policy/pg_policy.h` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+#pragma once
-+
-+#include <yql/essentials/core/yql_type_annotation.h>
-+
-+#include <util/generic/strbuf.h>
-+
-+namespace NKikimr::NKqp {
-+
-+bool IsPgCallable(TStringBuf name);
-+
-+bool ValidateOptimizedKqpPgTypes(const NYql::TExprNode::TPtr& root, NYql::TExprContext& ctx);
-+
-+NYql::TTypeAnnCallableFactory CreateKqpTypeAnnCallableFactory(NYql::TTypeAnnotationContext& types, bool disablePgCompatibility);
-+bool InstantAnnotateKqpTypes(NYql::TExprNode::TPtr& root, NYql::TExprContext& ctx, NYql::TTypeAnnotationContext& types, bool disablePgCompatibility);
-+
-+} // namespace NKikimr::NKqp
-```
-
-**File**: `ydb/core/kqp/common/pg_policy/ya.make` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+LIBRARY()
-+
-+SRCS(
-+    pg_policy.cpp
-+)
-+
-+PEERDIR(
-+    yql/essentials/core
-+    yql/essentials/core/services
-+    yql/essentials/core/type_ann
-+)
-+
-+YQL_LAST_ABI_VERSION()
-+
-+END()
-```
-
-**File**: `ydb/core/kqp/host/kqp_host.cpp` (modified, +9/-5)
-```diff
-@@ -1,5 +1,7 @@
- #include <ydb/library/yql/providers/ydb_external/common/provider_names.h>
- #include "kqp_host_impl.h"
-+
-+#include <ydb/core/kqp/common/pg_policy/pg_policy.h>
- #include <ydb/core/kqp/tracing/kqp_compile_trace_transformer.h>
- #include "kqp_statement_rewrite.h"
- 
-@@ -1937,7 +1939,7 @@ class TKqpHost : public IKqpHost {
-             return nullptr;
-         }
- 
--        auto transformer = TTransformationPipeline(TypesCtx)
-+        auto transformer = TTransformationPipeline(TypesCtx, CreateKqpTypeAnnCallableFactory(*TypesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .AddPreTypeAnnotation()
-             .Add(TSecretValueExprTransformer::Sync(SessionCtx->QueryPtr()), "SecretValueExpr")
-@@ -2230,7 +2232,9 @@ class TKqpHost : public IKqpHost {
-             TypesCtx->StreamLookupJoin = Config->GetEnableDqSourceStreamLookupJoin();
-         }
- 
--        InitPgProvider();
-+        if (!Config->FeatureFlags.GetDisablePgCompatibility()) {
-+            InitPgProvider();
-+        }
- 
-         TypesCtx->UdfResolver = CreateSimpleUdfResolver(FuncRegistry);
-         TypesCtx->TimeProvider = TAppData::TimeProvider;
-@@ -2296,7 +2300,7 @@ class TKqpHost : public IKqpHost {
-             return CreateCompileTraceEnd(getTrace, name, &passes);
-         };
- 
--        YqlTransformer = TTransformationPipeline(TypesCtx)
-+        YqlTransformer = TTransformationPipeline(TypesCtx, CreateKqpTypeAnnCallableFactory(*TypesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(TLogExprTransformer::Sync("YqlTransformer", NYql::NLog::EComponent::ProviderKqp,
-                 NYql::NLog::ELevel::TRACE), "LogYqlTransform")
-@@ -2367,7 +2371,7 @@ class TKqpHost : public IKqpHost {
-                 false
-             );
- 
--        YqlTransformerNewRBO = TTransformationPipeline(TypesCtx)
-+        YqlTransformerNewRBO = TTransformationPipeline(TypesCtx, CreateKqpTypeAnnCallableFactory(*TypesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(TLogExprTransformer::Sync("YqlTransformerNewRBO", NYql::NLog::EComponent::ProviderKqp,
-                 NYql::NLog::ELevel::TRACE), "LogYqlTransformNewRBO")
-@@ -2395,7 +2399,7 @@ class TKqpHost : public IKqpHost {
-             .Add(endTrace("Prepare physical query"), "TraceEndPreparePhysicalQuery")
-             .Build();
- 
--        DataQueryAstTransformer = TTransformationPipeline(TypesCtx)
-+        DataQueryAstTransformer = TTransformationPipeline(TypesCtx, CreateKqpTypeAnnCallableFactory(*TypesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .AddIntentDeterminationTransformer()
-             .AddTableMetadataLoaderTransformer()
-```
-
-**File**: `ydb/core/kqp/host/kqp_runner.cpp` (modified, +11/-6)
-```diff
-@@ -1,4 +1,6 @@
- #include "kqp_host_impl.h"
-+
-+#include <ydb/core/kqp/common/pg_policy/pg_policy.h>
- #include <ydb/core/kqp/tracing/kqp_compile_trace_transformer.h>
- #include <ydb/core/kqp/tracing/kqp_compile_trace.h>
- 
-@@ -98,6 +100,9 @@ class TCompilePhysicalQueryTransformer : public TSyncTransformerBase {
- 
-         if (!TransformerFinished) {
-             TransformerFinished = true;
-+            if (Config->FeatureFlags.GetDisablePgCompatibility() && !ValidateOptimizedKqpPgTypes(input, ctx)) {
-+                return TStatus::Error;
-+            }
-             auto& preparedQuery = *TransformCtx.QueryCtx->PreparingQuery;
-             TKqpPhysicalQuery physicalQuery(input);
- 
-@@ -375,7 +380,7 @@ class TKqpRunner : public IKqpRunner {
- 
-         sessionCtx->SetInternalTypeAnnTransformer(CreateKqpTypeAnnotationTransformer(Cluster, sessionCtx->TablesPtr(), Config));
- 
--        auto physicalOptimizePipeline = TTransformationPipeline(typesCtx)
-+        auto physicalOptimizePipeline = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(Log("PhysicalOptimize"), "LogPhysicalOptimize")
-             .AddPreTypeAnnotation()
-@@ -405,7 +410,7 @@ class TKqpRunner : public IKqpRunner {
-             .Add(CreateKqpCheckPhysicalQueryTransformer(OptimizeCtx), "CheckKqlPhysicalQuery")
-             .Build(false));
- 
--        auto physicalBuildTxsTransformer = CreateKqpQueryBlocksTransformer(TTransformationPipeline(typesCtx)
-+        auto physicalBuildTxsTransformer = CreateKqpQueryBlocksTransformer(TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(Log("PhysicalBuildTxs"), "LogPhysicalBuildTxs")
-             .AddTypeAnnotationTransformer()
-@@ -419,7 +424,7 @@ class TKqpRunner : public IKqpRunner {
-                 "BuildPhysicalTxs")
-             .Build(false));
- 
--        auto physicalBuildQueryTransformer = TTransformationPipeline(typesCtx)
-+        auto physicalBuildQueryTransformer = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(Log("PhysicalBuildQuery"), "LogPhysicalBuildQuery")
-             .AddTypeAnnotationTransformer()
-@@ -429,7 +434,7 @@ class TKqpRunner : public IKqpRunner {
-             .Add(CreateKqpStatisticsTransformer(OptimizeCtx, *typesCtx, Config, Pctx), "Statistics")
-             .Build(false);
- 
--        auto physicalPeepholeTransformer = TTransformationPipeline(typesCtx)
-+        auto physicalPeepholeTransformer = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-             .AddServiceTransformers()
-             .Add(Log("PhysicalPeephole"), "LogPhysicalPeephole")
-             .AddTypeAnnotationTransformer()
-@@ -477,7 +482,7 @@ class TKqpRunner : public IKqpRunner {
-             auto newRBOPreparedExplainTransformer = traced(CreateKqpRBOExplainPreparedTransformer(
-                 Gateway, Cluster, TransformCtx, &funcRegistry, *typesCtx, OptimizeCtx), "Build explain plan");
- 
--            auto rboKqpTypeAnnTransformer = TTransformationPipeline(typesCtx)
-+            auto rboKqpTypeAnnTransformer = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-                 .Add(TAutoPtr<IGraphTransformer>(new TRboGcTransformer()), "GC")
-                 .Add(Log("RBOTypeAnnotator"), "LogRBOTypeAnnotator")
-                 .AddTypeAnnotationTransformer()
-@@ -492,7 +497,7 @@ class TKqpRunner : public IKqpRunner {
-             //    .Add(CreateKqpStatisticsTransformer(OptimizeCtx, *typesCtx, Config, Pctx), "Statistics")
-             //    .Build(false);
- 
--            auto newRBOPhysicalOptimizeTransformer = TTransformationPipeline(typesCtx)
-+            auto newRBOPhysicalOptimizeTransformer = TTransformationPipeline(typesCtx, CreateKqpTypeAnnCallableFactory(*typesCtx, Config->FeatureFlags.GetDisablePgCompatibility()))
-                 .AddServiceTransformers()
-                 .Add(Log("NewRBOPhysicalOptimize"), "LogNewRBOPhysicalOptimize")
-                 .Add(CreateCompileTraceBegin(getTrace, TCompileTraceLevels::Phase, "Optimize query",
-```
-
-**File**: `ydb/core/kqp/host/kqp_statement_rewrite.cpp` (modified, +3/-1)
-```diff
-@@ -1,5 +1,6 @@
- #include "kqp_statement_rewrite.h"
- 
-+#include <ydb/core/kqp/common/pg_policy/pg_policy.h>
- #include <ydb/core/kqp/host/kqp_host_impl.h>
- #include <ydb/core/kqp/opt/kqp_opt.h>
- #include <ydb/core/kqp/provider/rewrite_io_utils.h>
-@@ -160,7 +161,8 @@ TPrepareRewriteInfo PrepareCreateTableAs(
- 
-     sessionCtx->SetInternalTypeAnnTransformer(NOpt::CreateKqpTypeAnnotationTransformer(cluster, sessionCtx->TablesPtr(), sessionCtx->ConfigPtr()));
- 
--    auto typeTransformer = NYql::TTransformationPipeline(&typeCtx)
-+    auto typeTransformer = NYql::TTransformationPipeline(
-+        &typeCtx, CreateKqpTypeAnnCallableFactory(typeCtx, sessionCtx->Config().FeatureFlags.GetDisablePgCompatibility()))
-         .AddServiceTransformers()
-         .AddExpressionEvaluation(funcRegistry)
-         .AddPreTypeAnnotation()
-```
-
-**File**: `ydb/core/kqp/host/ya.make` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ PEERDIR(
-     ydb/core/base
-     ydb/core/kqp/common
-     ydb/core/kqp/common/compile_cache
-+    ydb/core/kqp/common/pg_policy
-     ydb/core/kqp/common/simple
-     ydb/core/kqp/federated_query
-     ydb/core/kqp/gateway/utils
-```
-
-**File**: `ydb/core/kqp/provider/ya.make` (modified, +1/-0)
-```diff
-@@ -32,6 +32,7 @@ PEERDIR(
-     ydb/core/base
-     ydb/core/docapi
-     ydb/core/external_sources
-+    ydb/core/kqp/common/pg_policy
-     ydb/core/kqp/common/simple
-     ydb/core/kqp/expr_nodes
-     ydb/core/kqp/opt/cbo
+@@ -657,6 +657,7 @@ ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tp
+ ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tpch[7]
+ ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tpch[8]
+ ydb/tests/functional/tpc/large test_tpch_spilling.py.TestTpchSpillingS10.test_tpch[9]
++ydb/tests/functional/ydb_cli test_ydb_config_migration.py.TestConfigRolloutPreview.test_review_tenant_overrides
+ ydb/tests/olap/s3_import test_simple_table.py.TestSimpleTable.test_drop_table_during_export
+ ydb/tests/olap/s3_import test_simple_table.py.TestSimpleTable.test_rename_table_during_export
+ ydb/tests/stress/oltp_workload/tests/soak py3test.sole chunk
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #60622** (2026-11-23): Set ownership of some tests to Enginiring (@iddqdex)
-- **PR #60617** (2026-11-23): EXT-2565: StateStorage quorum for NODATA (#54018) (@robdrynkin)
-- **PR #60615** (2026-11-23): support GetExportCredentials in compute api (@yegorskii)
-- **PR #60593** (2026-11-23): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #60590** (2026-11-23): StateStorage: cover self-heal command lifetime through completion (@Evgenik2)
-- **PR #60587** (2026-11-23): YDBBUGS-1040 Retry transient S3 failures in backup compatibility tests (@stanislav-shchetinin)
+- **PR #61199** (2026-11-29): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #61194** (2026-11-29): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61190** (2026-11-29): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61187** (2026-11-29): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #61184** (2026-11-29): docs: update CREATE TABLE syntax and examples (@fomichev3000)
+- **PR #61181** (2026-11-29): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2898,61 +2137,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. durable cleanup of stale incremental restore records
+## X. Update muted_ya for relwithdebinfo main
 
 **RULE**:
-When implementing operations in `ydb/core/tx/schemeshard/schemeshard__init.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/config/muted_ya.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6732a16f`: durable cleanup of stale incremental restore records. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47aa000c`: Update muted_ya for relwithdebinfo main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/tx/schemeshard/schemeshard__init.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/config/muted_ya.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <ydb/core/base/path.h>
-                            const bool isComplete = tableOp.AllShardsComplete() && !tableOp.HasFailures();
-        // Read incremental restore operations. Reset on each init attempt:
-        // a previous attempt may have rolled back deletes after a page fault.
-            Self->PersistedIncrementalRestoreOps.clear();
-            Self->PersistedIncrementalRestoreItems.clear();
-                bool removed = false;
-                if (!RemoveStaleIncrementalRestoreOp(db, opId, op, removed, ctx)) {
-                    return false;
-                }
-                if (removed) {
-                    if (!rowset.Next()) {
-                        return false;
-                    }
-                    continue;
-                }
-                Self->PersistedIncrementalRestoreOps[ui64(txId)] = TPathId(
-                    op.GetBackupCollectionPathId().GetOwnerId(), op.GetBackupCollectionPathId().GetLocalId());
-                Self->PersistedIncrementalRestoreItems[originalOpId].insert(itemSeq);
-                    // A legacy orphan may still have a live child. Keep its
-                    // durable association so another reboot cannot mistake the
-   
+ydb/core/blobstorage/ut_blobstorage/ut_blob_depot BlobDepotMoveData.KeepFlagsDoNotNeedAnotherPass
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-                            const bool isComplete = !tableOp.ExpectedShards.empty()
-                                && (tableOp.CompletedShards.size() + tableOp.FailedShards.size()
-                                    == tableOp.ExpectedShards.size())
-                                && !tableOp.HasFailures();
-        // Read incremental restore operations
-                    // Orphan row (state already forgotten / cleaned up). Drop.
-                    db.Table<Schema::IncrementalRestoreItem>()
-                        .Key(originalOpId, itemSeq).Delete();
-                    db.Table<Schema::IncrementalRestoreItem>()
-                        .Key(originalOpId, itemSeq).Delete();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6732a16f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47aa000c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

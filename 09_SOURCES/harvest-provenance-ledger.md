@@ -14488,3 +14488,9 @@ Every entry in this ledger must capture:
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `c114e607` | Multi-dimensional audit evidence | 2026-11-29T23:40:02.515Z |
 | `learn-huggingface-kormo-vl-kormo-web-11b` | `https://huggingface.co/KORMo-VL/KORMo-Web-11B` | `hf-kormo-v` | Multi-dimensional audit evidence | 2026-11-29T23:48:04.906Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `fe4c603e` | Multi-dimensional audit evidence | 2026-11-29T23:48:22.076Z |
+| `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-11-29T23:57:09.303Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `c6a57ad2` | Multi-dimensional audit evidence | 2026-11-29T23:57:11.114Z |
+| `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `53f8709f` | Multi-dimensional audit evidence | 2026-11-29T23:57:15.646Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `47aa000c` | Multi-dimensional audit evidence | 2026-11-29T23:57:25.179Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `15cac6cb` | Multi-dimensional audit evidence | 2026-11-29T23:57:25.831Z |
+| `learn-dom-d-07c185e1` | `project://simonschubert-linuxcommandlibrary` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md` | 2026-11-29T23:58:04.748Z |

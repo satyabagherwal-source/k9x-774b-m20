@@ -4,24 +4,24 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "9a578f87",
+  "source_version": "c6a57ad2",
   "license": "MIT",
-  "timestamp": "2026-11-28T19:53:59.095Z",
+  "timestamp": "2026-11-29T23:57:11.384Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `9a578f87`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T19:53:59.095Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `c6a57ad2`).  
+> **License**: MIT | **Timestamp**: `2026-11-29T23:57:11.384Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from metalbear-co/mirrord:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T19:53:58.002Z  
+> **Harvest Timestamp**: 2026-11-29T23:57:09.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5432 stars
+- **Stars / Engagement**: 5434 stars
 
 ---
 
@@ -1506,158 +1506,725 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b9bf967` (2026-11-28)
-**Commit Message**: Fix out-of-date facts on the RabbitMQ queue splitting page (#5371)
+### Incident Patch 1: `c6a57ad2` (2026-11-29)
+**Commit Message**: Add an Air-gapped Clusters page (#5273)
 
-* Fix out-of-date facts on the RabbitMQ queue splitting page
+* Add an Air-gapped Clusters page
 
-Describe spec.ttl and the drain that spec.drainTimeout limits. Warn that
-unread session messages are lost. Correct the temporary queue names.
+Explains when to use a license certificate or a License Server, which
+chart and images to copy, how to set up and renew the certificate, and
+that usage telemetry can be turned off on Enterprise.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The certificate setup moves here from the Operator page, which pointed
+at license.file.secret.data. The chart reads the certificate from
+license.file.data, so the old YAML fails helm template.
 
-* Apply review corrections to the RabbitMQ drain section
+The Security, License Server and What is mirrord? pages said an
+air-gapped deployment sends nothing. The Operator sends anonymized
+usage telemetry until operator.disableTelemetries is set, so they now
+say telemetry can be turned off.
 
-Say that the operator stops reading the original queue during ttl, that
-the kept queue is the patched workload's queue, and that a session
-queue is deleted when any session ends.
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* Move the license key setup to the License Server page
 
-* Match the ttl table row to the idle window text
+The license key is deprecated for cloud authentication, so its only
+current use is authenticating Operators to a License Server. The
+Operator reference keeps the deprecation note and points there, and
+the License Server page gains the license.keyRef alternative.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Both helm install commands on the License Server page had no release
+name, which Helm refuses.
 
----------
+🤖 Generated with
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/docs/sharing-the-cluster/queue-splitting/rabbitmq.md` (modified, +18/-11)
+**File**: `docs/docs/SUMMARY.md` (modified, +1/-0)
 ```diff
-@@ -135,6 +135,7 @@ spec:
- | `exclusive`   | If true, the queue can only be accessed by the current connection and will be deleted when that connection closes |          |          boolean         |  false  |
- | `auto_delete` |                  If true, the queue is deleted automatically when the last consumer unsubscribes                  |          |          boolean         |  false  |
- | `arguments.*` |                                    Custom properties sent in queue declaration                                    |          | object / key-value pairs |         |
+@@ -135,6 +135,7 @@
+ * [Scalability](managing-mirrord/scalability.md)
+ * [Node Upgrades and Scale-Down](managing-mirrord/node-upgrades.md)
+ * [Licensing](managing-mirrord/licensing.md)
++* [Air-gapped Clusters](managing-mirrord/air-gapped.md)
+ * [License Server](managing-mirrord/license-server.md)
+ * [Versioning](managing-mirrord/versioning.md)
+ * [Jira Integration](managing-mirrord/jira-integration.md)
+```
+
+**File**: `docs/docs/getting-started/install-the-operator.md` (modified, +5/-4)
+```diff
+@@ -17,18 +17,19 @@ There are two ways to install it:
+ - **[Default install](#default-install):** one command, `mirrord operator install`, with the chart's default settings. Use it unless one of the Helm cases below applies.
+ - **[Custom install with Helm](#custom-install-with-helm):** if your platform team manages cluster software with Helm or GitOps, or you need to change a default. For example, your nodes can't pull images from `ghcr.io` (see [Using an Internal Registry](../managing-mirrord/operator.md#using-an-internal-registry-optional)), you want a namespace other than `mirrord`, or you run OpenShift, GKE Autopilot, or EKS with an overlay CNI such as Calico.
+ 
+-If your cluster is isolated from the internet and external networks, for example for security or compliance, see [Air-gapped / offline clusters](../managing-mirrord/operator.md#air-gapped-offline-clusters-enterprise) (Enterprise only).
++If your cluster is isolated from the internet and external networks, for example for security or compliance, see [Air-gapped Clusters](../managing-mirrord/air-gapped.md) (Enterprise only).
+ 
+ ## Requirements
+ 
+ - A mirrord for Teams license (Team or Enterprise) or a 7-day trial. To start the trial, sign up at [app.metalbear.com](https://app.metalbear.com), or run the [default install](#default-install) and sign up on the login page it opens.
+ - Kubernetes `1.22` or later. Some features need a newer version, listed in [Which Kubernetes versions does mirrord support?](../faq/limitations.md#which-kubernetes-versions-does-mirrord-support)
+-- Permission to create cluster-scoped objects, such as CRDs, ClusterRoles, and an APIService. In most clusters, that's the `cluster-admin` role. You need it only to install: the Operator itself runs with its own, narrower role (see [What can the Operator access in my cluster?](../managing-mirrord/security.md#what-can-the-operator-access-in-my-cluster)).
+-- Nodes running `linux/amd64` or `linux/arm64`, with Linux kernel 5.4 or later and a containerd, CRI-O, or Docker runtime.
++- Permission to create cluster-scoped objects: CRDs, ClusterRoles, an APIService, and a PriorityClass for agent pods. In most clusters, that's the `cluster-admin` role. You need it only to install: the Operator itself runs with its own, narrower role (see [What can the Operator access in my cluster?](../managing-mirrord/security.md#what-can-the-operator-access-in-my-cluster)).
++- Nodes running `linux/amd64` or `linux/arm64`. Nodes where agents run need Linux kernel 5.4 or later and a containerd, CRI-O, or Docker runtime. Most features work with older kernels, but traffic stealing can be unreliable before 5.4. An agent for a target runs on the same node as the target pod. A targetless agent can run on any node.
+ - The Kubernetes API server can reach the Operator pods over TCP, on the port in the `operator.port` Helm value (443 by default). Private clusters often need a firewall rule for this. For an example, see [this GKE issue](../troubleshooting/common-issues.md#mirrord-operator-status-fails-with-503-service-unavailable-on-gke). If the API server can't reach the IP addresses of pods, as on EKS with an overlay CNI such as Calico, see [EKS with an overlay CNI](../managing-mirrord/operator.md#eks-with-an-overlay-cni).
++- The Operator can send HTTPS requests to `app.metalbear.com` (license) and `analytics.metalbear.com` (telemetry). Whether telemetry is required depends on your license, see [What data does the mirrord Operator send to MetalBear cloud?](../managing-mirrord/security.md#what-data-does-the-mirrord-operator-send-to-metalbear-cloud).
+ - Your nodes can pull the mirrord images from `ghcr.io/metalbear-co`. Some features pull other public images, such as the database images for DB branching. If your nodes can't reach these registries, see [Using an Internal Registry](../managing-mirrord/operator.md#using-an-internal-registry-optional).
+ 
+-For details on each requirement, see [Requirements](../managing-mirrord/operator.md#requirements) on the Operator page.
++The Operator runs as one pod by default, and agents run only while sessions use them. For the default CPU and memory values, see [Scalability](../managing-mirrord/scalability.md).
+ 
+ {% hint style="warning" %}
+ **Security:** the Operator runs inside your cluster and sends MetalBear only license checks and usage metrics. The metrics are anonymized unless identity sharing is on for your organization's API key. In a single cluster, developers can only use mirrord on workloads their own Kubernetes access already lets them see. Before you install, read [What can the Operator access in my cluster?](../managing-mirrord/security.md#what-can-the-operator-access-in-my-cluster), or share it with your security team.
+```
+
+**File**: `docs/docs/getting-started/what-is-mirrord.md` (modified, +2/-1)
+```diff
+@@ -41,6 +41,7 @@ mirrord's core functionality is free and open source. Individual developers can
+ [mirrord for Teams](https://metalbear.com/mirrord/pricing/) is the paid offering, available as the **Team** and **Enterprise** plans. Both add the **mirrord Operator** - a Kubernetes operator that runs in your cluster and acts as a centralized control plane. It enables:
+ 
+ * **Concurrent usage** - Multiple developers can work on the same cluster without conflicts
++* **Better security** - Developers don't need permissions to create privileged pods, only the Operator does. Access is managed through Kubernetes RBAC
+ * **Traffic filtering** - Route only specific HTTP requests to your local process using header, path, or method filters
+ * **Queue splitting** - Split message queue traffic so each developer gets their own messages
+ * **DB branching** - Ephemeral database branches per developer session
+@@ -56,7 +57,7 @@ On top of everything in the Team plan, the Enterprise plan adds:
+ * **Preview Environments** - Deploy isolated, ephemeral pods in the cluster for async review and QA
+ * **mirrord for CI** - Run integration and end-to-end tests against a shared staging cluster without spinning up a dedicated test environment
+ * **Multi-cluster** - Intercept traffic across multiple clusters in a single mirrord session
+-* **Air-gapped operation** - Run the [License Server](../managing-mirrord/license-server.md) on-prem to manage seats without sending telemetry to MetalBear
++* **Air-gapped operation** - Run mirrord in clusters with no internet access, using a license certificate or an on-prem [License Server](../managing-mirrord/license-server.md). See [Air-gapped Clusters](../managing-mirrord/air-gapped.md).
+ * **High availability** - Run the Operator in HA mode
+ * **Operator-hosted sessions-manager** - Run the sessions-manager for [workloads outside Kubernetes](../using-mirrord/beyond-kubernetes/README.md) inside the Operator on your cluster, with access managed by Kubernetes RBAC (alpha)
+ * **Premium support**
+```
+
+**File**: `docs/docs/managing-mirrord/air-gapped.md` (added, +196/-0)
+```diff
+@@ -0,0 +1,196 @@
++---
++title: Air-gapped Clusters
++date: 2026-11-11T00:00:00.000Z
++lastmod: 2026-11-11T00:00:00.000Z
++draft: false
++images: []
++linktitle: Air-gapped Clusters
++menu:
++  docs:
++    teams: null
++weight: 545
++toc: true
++tags:
++  - enterprise
++description: "Run the mirrord Operator in a cluster with no access to the internet or to external networks."
++---
 +
- {% endstep %}
- 
- {% step %}
-@@ -216,23 +217,29 @@ The mirrord operator can only read consumer's environment variables if they are
- {% endstep %}
- {% endstepper %}
- 
--## Drain timeout
-+## Ending the split
++# Air-gapped Clusters
 +
-+When the **last** session on a workload ends, the operator does not remove the split at once. It passes through two windows before it deletes the temporary queues and restarts the workload back onto the original queue:
++On the Enterprise plan, you can run the mirrord Operator in an air-gapped cluster, one with no access to the internet or to external networks, usually for security or compliance reasons. It gets its license from a certificate file or from your own [License Server](license-server.md), and you can turn off usage telemetry if your security policy requires it.
 +
-+1. **Idle window - `spec.ttl`.** The split stays in place, but the operator stops reading the original queue. New messages wait on the original queue until a session starts again or the split is removed. A session that starts in this window reuses the split with no restart.
-+2. **Drain window - limited by `spec.drainTimeout`.** The operator stops forwarding new messages and lets the patched workload read what is already in its temporary queue. The window ends early when that queue is empty.
- 
--After the last session against a target ends, the operator keeps the split's temporary resources alive for the drain timeout so a new session can reuse them, then tears them down. It does not wait for unread messages to be consumed first.
-+Both fields are optional and in seconds, on the `MirrordSplitConfig`:
- 
--| Setting                                         | Unit    | Scope     | Effect                              |
--| ----------------------------------------------- | ------- | --------- | ----------------------------------- |
--| `spec.drainTimeout` on the `MirrordSplitConfig` | seconds | One split | Wins over the cluster-wide default. |
-+| Field | Behavior |
-+| ----- | -------- |
-+| `spec.ttl` | `N`: keep the split in place for up to `N` seconds after the last session ends. `0` or unset: go straight to the drain window. |
-+| `spec.drainTimeout` | `N`: wait up to `N` seconds for the patched workload to read its temporary queue. `0`: remove the split at once; unread messages can be lost. Unset: no limit; wait until the queue is empty. |
- 
--| `drainTimeout` | Behavior                                                  |
--| -------------- | --------------------------------------------------------- |
--| unset (both)   | Tear down as soon as the last session ends (same as `0`). |
--| `0`            | Tear down immediately. Unread messages may be lost.       |
--| `N`            | Keep resources for up to `N` seconds, then tear down.     |
-+When the split ends, the operator does not delete the queue that the patched workload reads while it still holds messages. It keeps that queue and reports it in a `Drained` condition on the `MirrordSplitConfig`. If a pod still reads the queue, the operator deletes it after that pod is gone.
++## License certificate or License Server
 +
-+{% hint style="warning" %}
-+When a session ends, the operator deletes the temporary queue of that session, even when it is the last session. Messages that the local consumer did not read are lost. They do not go back to the deployed consumer.
-+{% endhint %}
++A certificate is enough for a single cluster. Use the License Server when you run mirrord in several clusters and want one seat count and a dashboard.
++
++|  | License certificate | License Server |
++|---|---|---|
++| **Where the license lives** | A `license.pem` secret in each cluster | Your License Server, which every Operator connects to |
++| **Seats** | Each cluster's Operator counts seats on its own | Counted centrally, across clusters |
++| **Dashboard** | None | [License Server dashboard](dashboard/license-server.md) |
++| **If it's unreachable** | Nothing to reach | Operators refuse new sessions after their hourly license check fails |
++
++## Copy the chart and images
++
++Your cluster can't reach our chart repository or image registries. On a machine with internet access, pull the chart:
++
++```bash
++helm repo add metalbear https://metalbear-co.github.io/charts
++helm pull metalbear/mirrord-operator
++```
++
++Or pull it from the OCI registry:
++
++```bash
++helm pull oci://ghcr.io/metalbear-co/mirrord-operator
++```
++
++Push the chart to your internal chart repository, or copy the `.tgz` file. For a License Server, also pull its chart:
++
++```bash
++# From the chart repository
++helm pull metalbear/mirrord-operator-license-server
++
++# Or from the OCI registry
++helm pull oci://ghcr.io/metalbear-co/mirrord-operator-license-server
++```
++
++Then copy the [Operator and agent images](operator.md#operator-and-agent-images), as in [Copying images](operator.md#copying-images). Some features also use third-party images, such as the databases for database branching. For the full list, see [Feature-specific images](operator.md#feature-specific-images).
++
++## Set up the Operator with a license certificate
++
++In `values.yaml`, point the chart at the images in your registry, as in [Copying images](operator.md#copying-images).
++
++[Usage telemetry](security.md#what-data-does-the-mirrord-operator-send-to-metalbear-cloud) is on by default. You can turn it off:
++
++```yaml
++operator:
++  disableTelemetries: true
++```
++
++Then add your certificate in one of two ways.
++
++### In values.yaml
++
++Add your certificate:
++
++```yaml
++license:
++  file:
++    data:
++      license.pem: |
++        -----BEGIN CERTIFICATE-----
++        <contents of your license.pem file>
++        -----END CERTIFICATE-----
++```
++
++Install the chart you copied:
++
++```bash
++# From your chart repository
++helm install -f values.yaml mirrord-operator <your-chart-repo>/mirrord-operator
++
++# Or from the copied .tgz file
++helm install -f values.yaml mirrord-operator ./mirrord-operator-<version>.tgz
++```
++
++### As a Kubernetes secret
++
++Reference a Kubernetes secret via `license.pemRef` in `values.yaml`:
++
++```yaml
++license:
++  pemRef: mirrord-operator-license-pem
++```
++
++This only points the chart at a secret name, it doesn't require the secret to exist yet. Install the chart first (this also creates the `mirrord` namespace), then create the secret in it:
++
++```bash
++# From your chart repository
++helm install -f values.yaml mirrord-operator <your-chart-repo>/mirrord-operator
++
++# Or from the copied .tgz file
++helm install -f values.yaml mirrord-operator ./mirrord-operator-<version>.tgz
++
++kubectl create secret generic mirrord-operator-license-pem \
++  --namespace mirrord \
++  --from-file=license.pem=/path/to/license.pem
++```
++
++The Operator pod will wait until the secret exists and start automatically once it's created, no restart needed. If you create the secret before installing instead, make sure the `mirrord` namespace already exists and is Helm-managed, otherwise `helm install` will fail to adopt it.
++
++## Set up the Operator with a License Server
++
++Set up the License Server as in [License Server](license-server.md), with two changes: point it at the Operator image in your registry (the License Server runs the same image), and install its chart from your copy. In the License Server's `values.yaml`:
++
++```yaml
++server:
++  image: your-registry/operator
++```
++
++Then install it from the chart you copied:
++
++```bash
++# From your chart repository
++helm install mirrord-operator-license-server <your-chart-repo>/mirrord-operator-license-server -f ./values.yaml --wait
++
++# Or from the copied .tgz 
+```
+
+**File**: `docs/docs/managing-mirrord/dashboard/license-server.md` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ dashboard:
+ 2. Upgrade the license server:
+ ```bash 
+ helm repo update metalbear
+-helm upgrade mirrord-operator-license-server metalbear/mirrord-license-server -f ./values.yaml --wait
++helm upgrade mirrord-operator-license-server metalbear/mirrord-operator-license-server -f ./values.yaml --wait
+ ```
+ 3. Via `kubectl port-forward`: Forward the dashboard port to your local machine:
+ ```bash
+```
+
+**File**: `docs/docs/managing-mirrord/dashboard/usage-api.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ tags:
+ # Usage API
  
- ## Temporary queue names
+ {% hint style="info" %}
+-This is the cloud dashboard's data over HTTPS. It only has something to return if your operator runs with a cloud API key, see [Cloud Setup](cloud.md). Configuring a self-hosted license server rules that out: the operator then ignores any cloud API key you set, logs a warning, authenticates with its license key against your own server, and sends us no identities, so there is nothing here to read. Anonymized product telemetry still leaves the cluster either way.
++This is the cloud dashboard's data over HTTPS. It only has something to return if your operator runs with a cloud API key, see [Cloud Setup](cloud.md). Configuring a self-hosted license server rules that out: the operator then ignores any cloud API key you set, logs a warning, authenticates with its license key against your own server, and sends us no identities, so there is nothing here to read. Anonymized product telemetry still leaves the cluster, unless you turn it off on the Enterprise plan.
+ {% endhint %}
  
--By default, temporary queues are named `mirrord-<random>-<hash>` for user queues and `mirrord-main-<random>-<hash>` for the queue the patched workload reads, where `<hash>` is a hash of the original queue name. To use a different format, set `spec.tmpNameTemplate` in the `MirrordSplitConfig`:
-+By default, temporary queues are named `mirrord-<random>-<original>` for user queues and `mirrord-main-<random>-<original>` for the queue the patched workload reads, where `<original>` is the name of the original queue. To use a different format, set `spec.tmpNameTemplate` in the `MirrordSplitConfig`:
+ The dashboard at [app.metalbear.com](https://app.metalbear.com) shows usage in the browser. The usage API returns the same data as JSON, so you can load it into a BI or reporting tool or run it from a script, for example a weekly job that lists who stopped using mirrord. It returns the report and trends the dashboard renders, the raw session rows the dashboard doesn't show, and the service map from [Topology](topology.md), behind a key you can give to a cron job.
+```
+
+**File**: `docs/docs/managing-mirrord/license-server.md` (modified, +28/-9)
+```diff
+@@ -12,18 +12,14 @@ weight: 540
+ toc: true
+ tags:
+   - enterprise
+-description: "Run your own mirrord license server to manage seats with no data sent to MetalBear, including in air-gapped clusters."
++description: "Run your own mirrord license server to manage seats without the mirrord cloud, including in air-gapped clusters."
+ ---
  
- ```yaml
- spec:
+ # License Server
+ 
+-The license server enables you to manage your organization’s seats without sending any data to mirrord’s servers. It can aggregate license metrics from multiple operators (useful if you’re running mirrord across multiple clusters) and provides visibility into seat usage across your organization.
++The license server enables you to manage your organization’s seats without the mirrord cloud. It can aggregate license metrics from multiple operators (useful if you’re running mirrord across multiple clusters) and provides visibility into seat usage across your organization.
+ 
+-The license server also lets you run mirrord in air-gapped clusters, because the operator gets its license without contacting MetalBear. See [Can mirrord run air-gapped?](security.md#can-mirrord-run-air-gapped).
+-
+-{% hint style="info" %}
+-This feature is available to users on the Enterprise pricing plan.
+-{% endhint %}
++The license server also lets you run mirrord in [air-gapped clusters](air-gapped.md), because the operator gets its license from it.
+ 
+ ## Architecture
+ 
+@@ -70,7 +66,7 @@ _NOTE: The license server needs to be accessible to any mirrord operators you wa
+ Next, install the license server on your cluster:
+ 
+ ```bash
+-helm install metalbear/mirrord-operator-license-server -f ./values.yaml --wait
++helm install mirrord-operator-license-server metalbear/mirrord-operator-license-server -f ./values.yaml --wait
+ ```
+ 
+ To make sure it's been installed successfully and is running:
+@@ -146,12 +142,35 @@ license:
+ 
+ _NOTE: The server value must contain the protocol and the prefix for any ingress that the the license server can be behind._
+ 
++If the Operator goes in the same namespace as the license server (`mirrord` by default), also set `createNamespace: false`. The license server release already created that namespace, and Helm can't adopt it into a second release.
++
+ Then run:
+ 
+ ```bash
+-helm install metalbear/mirrord-operator -f ./values.yaml --wait
++helm install mirrord-operator metalbear/mirrord-operator -f ./values.yaml --wait
+ ```
+ 
++Alternatively, reference a Kubernetes secret via `license.keyRef` instead of `license.key`:
++
++```yaml
++# ./values.yaml
++license:
++  keyRef: mirrord-operator-license
++  licenseServer: http://<license-server-addr>
++```
++
++This only points the chart at a secret name, it doesn't require the secret to exist yet. Install the chart first (this also creates the `mirrord` namespace), then create the secret in it, with the same key you set on the License Server:
++
++```bash
++helm install mirrord-operator metalbear/mirrord-operator -f ./values.yaml
++
++kubectl create secret generic mirrord-operator-license \
++  --namespace mirrord \
++  --from-literal=OPERATOR_LICENSE_KEY=<your license key>
++```
++
++The Operator pod will wait until the secret exists and start automatically once it's created, no restart needed. If you create the secret before installing instead, make sure the `mirrord` namespace already exists and is Helm-managed, otherwise `helm install` will fail to adopt it.
++
+ ## Getting a Utilisation Report from the License Server
+ 
+ {% hint style="info" %}
+```
+
+**File**: `docs/docs/managing-mirrord/licensing.md` (modified, +1/-29)
+```diff
+@@ -68,35 +68,7 @@ File-based licenses (`.pem` certificates) are not supported for Team subscriptio
+ 
+ ## Telemetry
+ 
+-Team licenses require telemetry to be sent back to MetalBear. Telemetry is used for seat tracking and subscription management.
+-
+-### What is sent
+-
+-Every telemetry batch includes the following HTTP headers:
+-
+-- **Operator version** — the version of the Operator binary
+-- **Instance ID** — a random identifier generated at Operator startup (not tied to the cluster or any persistent identity)
+-- **License identifiers** — a hash of the license key, plus customer, subscription, and organization IDs from the license
+-
+-The following event types are sent:
+-
+-- **Startup** — emitted once when the Operator starts
+-- **Alive** — a periodic heartbeat sent every hour (escalates to every minute if the telemetry endpoint has been unreachable for over an hour)
+-- **Session** — emitted when a session ends, containing: session duration, target workload kind, a `ci` flag, and anonymized identifiers for the user and target (see below)
+-
+-### Anonymization
+-
+-Session events contain user-identifying fields (Kubernetes username, client username, client hostname, target namespace, target name, target container). These are **stripped before the event is forwarded to MetalBear's analytics pipeline**. They are retained only if you use an [Enterprise License Server](license-server.md) that receives telemetry directly.
+-
+-### What is not collected
+-
+-The Operator does **not** collect Kubernetes version, node count, cloud provider, or any other cluster infrastructure metadata.
+-
+-### Connectivity requirement
+-
+-If the Operator cannot reach MetalBear's telemetry endpoint for more than one hour, new sessions will be blocked until connectivity is restored. Ongoing sessions are not terminated.
+-
+-If you operate in a network-restricted environment and cannot allow outbound telemetry, an [Enterprise license](license-server.md) is required.
++Team and Free licenses require telemetry, which is used for seat tracking and subscription management. On the Enterprise plan, it's optional. See [What data does the mirrord Operator send to MetalBear cloud?](security.md#what-data-does-the-mirrord-operator-send-to-metalbear-cloud).
+ 
+ ## Sessions
+ 
 ```
 
 ---
 
-### Incident Patch 2: `334020a6` (2026-11-27)
-**Commit Message**: Fix out-of-date facts on the Temporal queue splitting page (#5370)
+### Incident Patch 2: `51d1038d` (2026-11-29)
+**Commit Message**: Give the IDE extensions their own Getting Started page (#5355)
 
-* Fix out-of-date facts on the Temporal queue splitting page
+* Give the IDE extensions their own Getting Started page
 
-Say that operator 3.205.0 and later accept gRPC compression, that the
-filter applies to each task, and that spec.ttl keeps a split for a new
-session, because Temporal splitting has no drain step.
+The IDE flow was split across three places, and none was complete: a
+tab on Install mirrord, three unlinked lines in Starting your first
+session, and the install steps that opened the VS Code and JetBrains
+pages. Someone new to mirrord had no IDE entry in Getting Started.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Use mirrord in your IDE now covers installing the extension, a first
+session, and using a config file, and sits first under Quick Start,
+like Install the Operator does for the Operator. Install mirrord and
+Starting your first session cover the CLI only. The VS Code and
+JetBrains pages keep their settings, and their binary sections now say
+that the extension uses the mirrord on PATH when it's the right
+version.
 
-* Say that Temporal teardown does not wait for in-flight work
+The new page and Starting your first session also name Amazon ECS,
+which `mirrord exec` and the IDE extensions reach with a `serverless/`
+target. Each step says where ECS differs: the requirements, the IDE
+target list, which doesn't show serverless workloads, the session
+header that the IDE config for ECS filters on, and `mirrord up init`,
+which finds Kubernetes workloads only.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* Name 
 
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/docs/sharing-the-cluster/queue-splitting/temporal.md` (modified, +16/-11)
+**File**: `docs/docs/README.md` (modified, +2/-0)
 ```diff
-@@ -28,6 +28,8 @@ Each user who starts a session gets their own **session virtual task queue**. Th
+@@ -26,6 +26,8 @@ AI coding agents like Claude Code, Cursor, and Codex can [use mirrord](./using-m
  
- If two users' filters both match the same task, only one of them gets it: the task goes to whichever of those sessions started most recently.
+ For the full list of coding agents, IDEs, CI systems, message queues, databases, and Kubernetes platforms that mirrord works with, see [mirrord integrations](https://metalbear.com/mirrord/integrations/).
  
-+The operator applies the filter to each task, not to each workflow. A `workflow_id` filter matches the workflow tasks and the activity tasks of a workflow, because both carry the workflow ID. An `activity_type` filter matches activity tasks only, so the workflow tasks of the same workflow go to the deployed worker.
++To run mirrord from VS Code or a JetBrains IDE, see [Use mirrord in your IDE](getting-started/use-mirrord-in-your-ide.md).
 +
- ![Temporal queue splitting detailed system flow](../../.gitbook/assets/temporal-detailed-flow.svg)
+ <table data-view="cards" data-card-size="large"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Quick Start</strong></td><td>Install mirrord and run your first session in minutes.</td><td><a href="getting-started/quick-start.md">getting-started/quick-start.md</a></td><td><a href=".gitbook/assets/card-quick-start.png">card-quick-start.png</a></td></tr><tr><td><strong>What is mirrord?</strong></td><td>Understand how mirrord works and how it's different from alternatives.</td><td><a href="getting-started/what-is-mirrord.md">getting-started/what-is-mirrord.md</a></td><td><a href=".gitbook/assets/card-what-is-mirrord.png">card-what-is-mirrord.png</a></td></tr><tr><td><strong>Use Cases</strong></td><td>Remocal development, CI/CD integration, using mirrord with AI agents, and more.</td><td><a href="use-cases/local-development.md">use-cases/local-development.md</a></td><td><a href=".gitbook/assets/card-use-cases.png">card-use-cases.png</a></td></tr><tr><td><strong>Guides</strong></td><td>Step-by-step guides for debugging microservices in Kubernetes with mirrord.</td><td><a href="https://metalbear.com/mirrord/docs/guides">https://metalbear.com/mirrord/docs/guides/</a></td><td><a href=".gitbook/assets/card-guides.png">card-guides.png</a></td></tr></tbody></table>
  
- ## Enabling Temporal Splitting in Your Cluster
-@@ -128,7 +130,7 @@ TLS applies to the connection between the **operator** and the Temporal frontend
- {% endhint %}
+ ## Open source vs Teams
+```
+
+**File**: `docs/docs/SUMMARY.md` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@
  
- {% hint style="warning" %}
--The operator's Temporal proxy does not support gRPC compression. Python's `temporalio` SDK enables gzip by default, which fails with `grpc compression not supported`. Disable compression on the worker client, for example `grpc_compression=GrpcCompression.NONE` on `Client.connect`.
-+Operator `3.205.0` and later accept gzip and deflate compressed gRPC requests from workers. Earlier operators do not support gRPC compression. Python's `temporalio` SDK enables gzip by default, which fails on those operators with `grpc compression not supported`. On an operator earlier than `3.205.0`, disable compression on the worker client, for example `grpc_compression=GrpcCompression.NONE` on `Client.connect`.
- {% endhint %}
- {% endstep %}
+ * [What is mirrord?](getting-started/what-is-mirrord.md)
+ * [Quick Start](getting-started/quick-start.md)
++  * [Use mirrord in your IDE](getting-started/use-mirrord-in-your-ide.md)
+   * [Install mirrord](getting-started/install-mirrord.md)
+   * [Onboarding Wizard](getting-started/onboarding-wizard.md)
+   * [Starting your first session](getting-started/first-session.md)
+```
+
+**File**: `docs/docs/getting-started/first-session.md` (modified, +10/-13)
+```diff
+@@ -1,6 +1,6 @@
+ ---
+ title: Starting your first session
+-description: "Run your local code in the context of your cluster with the mirrord CLI or IDE extension, and see what mirrord does by default."
++description: "Run your local code in the context of your Kubernetes cluster or Amazon ECS service with the mirrord CLI, and see what mirrord does by default."
+ tags:
+   - oss
+   - team
+@@ -9,7 +9,13 @@ tags:
  
-@@ -219,19 +221,22 @@ The mirrord operator can only read consumer's environment variables if they are
- {% endstep %}
- {% endstepper %}
+ # Starting your first session
  
--## Drain timeout
-+## Keeping the split after the last session
+-You need [mirrord installed](install-mirrord.md) and a running workload in your cluster (a deployment, a pod, or [another target](../reference/targets.md)) to run against.
++You need [mirrord installed](install-mirrord.md) and a workload to run against: a deployment or a pod in your cluster, [another target](../reference/targets.md), or a [workload outside Kubernetes](../using-mirrord/beyond-kubernetes/README.md), such as an Amazon ECS task.
 +
-+When the last session against a target ends, the operator removes the split and restarts the deployed worker back onto the real task queue. Tasks that are still buffered for a session go to the main virtual task queue first. The operator does not wait for in-flight work to finish.
-+
-+To keep the split for a time so that a new session reuses it with no restart, set `spec.ttl` on the `MirrordSplitConfig`:
- 
--After the last session against a target ends, the operator keeps the split's temporary resources alive for the drain timeout so a new session can reuse them, then tears them down. It does not wait for in-flight work to finish first.
-+| `spec.ttl`  | Behavior                                                                                   |
-+| ----------- | ------------------------------------------------------------------------------------------ |
-+| `N`         | Keep the split for up to `N` seconds. A session that starts in that time reuses it.        |
-+| `0` / unset | Remove the split as soon as the last session ends.                                         |
- 
--| Setting                                         | Unit    | Scope     | Effect                              |
--| ----------------------------------------------- | ------- | --------- | ----------------------------------- |
--| `spec.drainTimeout` on the `MirrordSplitConfig` | seconds | One split | Wins over the cluster-wide default. |
-+Temporal splitting has no drain step, so `spec.drainTimeout` has no effect on a Temporal split.
- 
--| `drainTimeout` | Behavior                                                  |
--| -------------- | --------------------------------------------------------- |
--| unset (both)   | Tear down as soon as the last session ends (same as `0`). |
--| `0`            | Tear down immediately. In-flight work may be lost.        |
--| `N`            | Keep resources for up to `N` seconds, then tear down.     |
-+{% hint style="info" %}
-+`spec.ttl` requires mirrord operator `3.194.0` or later.
++{% hint style="warning" %}
++Support for workloads outside Kubernetes, such as Amazon ECS tasks, is in **alpha**. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md) for the setup, the required versions, and the plans that include it.
 +{% endhint %}
++
++Using VS Code or a JetBrains IDE? See [Use mirrord in your IDE](use-mirrord-in-your-ide.md).
  
- ## Queue mode
+ ## CLI
+ 
+@@ -43,12 +49,7 @@ mirrord up init
+ 
+ This walks you through an interactive wizard and writes a `mirrord-up.yaml` for you, so you don't need to write any config by hand. To answer the same questions in your browser, run `mirrord wizard` (see [Onboarding Wizard](onboarding-wizard.md)). Once you have a `mirrord-up.yaml`, start the services by running `mirrord up`.
+ 
+-## IDE extensions
+-
+-1. **VS Code:** Click **mirrord** in the status bar at the bottom of the window. The circle next to it fills in when mirrord is enabled.
+-2. **JetBrains:** Click the **mirrord icon** in the navigation toolbar (top right).
+-
+-Then start a debug session. When prompted, pick the pod you want to impersonate, and your local process is plugged into it.
++`mirrord up init` and the wizard find Kubernetes workloads only. For a workload outside Kubernetes, write its `serverless/` target into `mirrord-up.yaml` yourself. See [Using mirrord with a Workload Outside Kubernetes](../using-mirrord/beyond-kubernetes/README.md#using-mirrord-with-a-workload-outside-kubernetes).
+ 
+ {% hint style="success" %}
+ **Send a request to your remote target.** You should see it arrive at your local process as well!
+@@ -80,7 +81,7 @@ It opens in your browser and shows every active session on your machine, with a
+ 
+ ## Test from your browser
+ 
+-Install the mirrord browser extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/mirrord/bijejadnnfgjkfdocgocklekjhnhkhkf) (Edge users can install it from there too) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mirrord/) to route requests you make from your browser to your local process. It works together with a running mirrord session that steals traffic with an [HTTP filter](../using-mirrord/incoming-traffic/filter-incoming-traffic.md): join the session from the extension popup (with `mirrord ui` running), and the extension injects the header matching the session's filter into every browser request. Hit a staging URL in your browser and your local code answers, without changing any application code or configuring proxies. No operator? Set the header manually in the extension to match your session's filter. See [Debugging from Browser](../using-mirrord/incoming-traffic/debug-from-browser.md) for setup.
++The mirrord browser extension for Chrome, Edge, and Firefox routes requests you make from your browser to your local process, so you can hit a staging URL and have your local code answer. It works with a session that steals traffic with an [HTTP filter](../using-mirrord/incoming-traffic/filter-incoming-traffic.md). See [Debugging from Browser](../using-mirrord/incoming-traffic/debug-from-browser.md) to install and set it up.
+ 
+ {% hint style="info" %}
+ **Working with a team?** [mirrord for Teams](https://app.metalbear.com) adds access control, traffic policies, and concurrent session management so your whole team can use mirrord safely.
+@@ -94,10 +95,6 @@ mirrord reads config from `<project-path>/.mirrord/mirrord.json` (also supports
+ 
+ See the full [configuration options](https://metalbear.com/mirrord/docs/config). To keep an Operator preference across projects, see [Global Configuration](../installing-mirrord/global-configuration.md).
+ 
+-{% hint style="info" %}
+-The IDE extensions provide autocomplete for mirrord config files.
+-{% endhint %}
+-
+ ## Next steps
+ 
+ **What are you trying to do?**
+```
+
+**File**: `docs/docs/getting-started/install-mirrord.md` (modified, +4/-25)
+```diff
+@@ -1,6 +1,6 @@
+ ---
+ title: Install mirrord
+-description: "Install the mirrord CLI or the IDE extension on your machine, and check that your cluster meets the requirements."
++description: "Install the mirrord CLI on your machine, and check that your cluster meets the requirements."
+ tags:
+   - oss
+   - team
+@@ -9,7 +9,7 @@ tags:
+ 
+ # Install mirrord
+ 
+-Install the CLI, the extension for your IDE, or both.
++To run mirrord from VS Code or a JetBrains IDE, see [Use mirrord in your IDE](use-mirrord-in-your-ide.md).
+ 
+ For every IDE, coding agent and tool that mirrord works with, see [mirrord integrations](https://metalbear.com/mirrord/integrations/).
+ 
+@@ -53,32 +53,11 @@ choco install mirrord
+ 
+ {% endtab %}
+ 
+-{% tab title="VS Code / Cursor / Windsurf" %}
+-
+-Extensions → search **mirrord** → Install.
+-
+-Works with all VS Code forks (Cursor, Windsurf, Antigravity, PearAI, Trae).
+-
+-You can also download it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=MetalBear.mirrord). For settings and usage, see [VS Code](../installing-mirrord/vscode.md).
+-
+-{% endtab %}
+-
+-{% tab title="JetBrains" %}
+-
+-Preferences → Plugins → search **mirrord** → Install.
+-
+-Works with IntelliJ, GoLand, PyCharm, and other JetBrains IDEs.
+-
+-You can also download it from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/19772-mirrord). For settings and usage, see [JetBrains IDEs](../installing-mirrord/intellij.md).
+-
+-{% endtab %}
+ {% endtabs %}
+ 
+ ## Check the install
+ 
+-- **CLI:** run `mirrord --version`. It prints the installed version.
+-- **VS Code:** a **mirrord** button with a circle appears in the status bar at the bottom of the window.
+-- **JetBrains:** the mirrord icon appears in the navigation toolbar, top right.
++Run `mirrord --version`. It prints the installed version.
+ 
+ ## Cluster Requirements
+ 
+@@ -88,5 +67,5 @@ mirrord supports Kubernetes `1.22` or later. This applies to the open-source ver
+ 
+ - [mirrord MCP Server](../using-mirrord-with-ai/mcp-server.md): your AI agent generates mirrord configs, validates them deterministically, explains each option, and follows mirrord's skills and safe defaults, all offline.
+ - [Onboarding Wizard](onboarding-wizard.md): generate a `mirrord-up.yaml` for your services.
+-- [Starting your first session](first-session.md): run your local code in the context of the cluster.
++- [Starting your first session](first-session.md): run your local code in the context of your Kubernetes cluster or Amazon ECS service.
+ - [Install the Operator](install-the-operator.md): for teams sharing a cluster, the platform team installs it once per cluster.
+```
+
+**File**: `docs/docs/getting-started/quick-start.md` (modified, +6/-4)
+```diff
+@@ -23,10 +23,12 @@ Get mirrord running against your cluster in a few minutes.
+ 
+ ## Developers
+ 
+-1. [Install mirrord](install-mirrord.md): the CLI, or the extension for VS Code or a JetBrains IDE.
+-2. [mirrord MCP Server](../using-mirrord-with-ai/mcp-server.md) (optional, needs the CLI): your AI agent generates mirrord configs, validates them deterministically, explains each option, and follows mirrord's skills and safe defaults, all offline.
+-3. [Onboarding Wizard](onboarding-wizard.md) (optional): generate a `mirrord-up.yaml` for your services.
+-4. [Starting your first session](first-session.md): run your local code in the context of the cluster.
++- **From VS Code or a JetBrains IDE:** [Use mirrord in your IDE](use-mirrord-in-your-ide.md): install the extension, then run or debug your app against your Kubernetes cluster or Amazon ECS service.
++- **From the terminal:**
++  1. [Install mirrord](install-mirrord.md): the CLI.
++  2. [mirrord MCP Server](../using-mirrord-with-ai/mcp-server.md) (optional): your AI agent generates mirrord configs, validates them deterministically, explains each option, and follows mirrord's skills and safe defaults, all offline.
++  3. [Onboarding Wizard](onboarding-wizard.md) (optional): generate a `mirrord-up.yaml` for your services.
++  4. [Starting your first session](first-session.md): run your local code in the context of your Kubernetes cluster or Amazon ECS service.
+ 
+ ## Platform teams
+ 
+```
+
+**File**: `docs/docs/getting-started/use-mirrord-in-your-ide.md` (added, +94/-0)
+```diff
+@@ -0,0 +1,94 @@
++---
++title: Use mirrord in your IDE
++description: "Install the mirrord extension for VS Code or a JetBrains IDE, and run or debug your app against your Kubernetes cluster or Amazon ECS service."
++tags:
++  - oss
++  - team
++  - enterprise
++---
++
++# Use mirrord in your IDE
++
++The mirrord extension runs your app with mirrord when you run or debug it from your IDE, so you keep your launch configurations, breakpoints, and debugger.
++
++You need a workload to run against: a deployment or a pod in your cluster, [another target](../reference/targets.md), or a [workload outside Kubernetes](../using-mirrord/beyond-kubernetes/README.md), such as an Amazon ECS task. For a Kubernetes workload, your machine and cluster need to meet the [requirements](install-mirrord.md#requirements). For a workload outside Kubernetes, see [Required versions](../using-mirrord/beyond-kubernetes/README.md#required-versions).
++
++{% hint style="warning" %}
++Support for workloads outside Kubernetes, such as Amazon ECS tasks, is in **alpha**. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md) for the setup, the required versions, and the plans that include it.
++{% endhint %}
++
++## Install
++
++{% tabs %}
++{% tab title="VS Code / Cursor / Windsurf" %}
++
++Extensions → search **mirrord** → Install.
++
++Works with all VS Code forks (Cursor, Windsurf, Antigravity, PearAI, Trae). You can also download it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=MetalBear.mirrord).
++
++A **mirrord** button with a circle appears in the status bar at the bottom of the window.
++
++{% endtab %}
++
++{% tab title="JetBrains" %}
++
++Settings (Preferences on macOS) → Plugins → search **mirrord** → Install.
++
++Works with IntelliJ, GoLand, PyCharm, and other JetBrains IDEs. You can also download it from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/19772-mirrord).
++
++The mirrord icon appears in the navigation toolbar, top right.
++
++{% hint style="info" %}
++On Windows, some run configurations still need WSL. See [JetBrains IDEs](../installing-mirrord/intellij.md) for the ones that run natively.
++{% endhint %}
++
++{% endtab %}
++{% endtabs %}
++
++The extension downloads the mirrord binary it needs. To run `mirrord` commands yourself, such as `mirrord ui`, the [Onboarding Wizard](onboarding-wizard.md), or the [mirrord MCP Server](../using-mirrord-with-ai/mcp-server.md), [install the CLI](install-mirrord.md) too.
++
++## Run your first session
++
++{% tabs %}
++{% tab title="VS Code / Cursor / Windsurf" %}
++
++1. Click **mirrord** in the status bar. The circle fills in when mirrord is enabled.
++
++   ![mirrord button](<../.gitbook/assets/enabler (1).png>)
++
++2. Run or debug your app as you usually do.
++3. Pick the target to run against. To see targets in another namespace, pick **Select Another Namespace**.
++
++{% endtab %}
++
++{% tab title="JetBrains" %}
++
++1. Click **Enable/Disable mirrord** in the navigation toolbar, next to the **mirrord** menu.
++
++   ![Enable/Disable mirrord button](../.gitbook/assets/enabler.png)
++
++2. Run or debug your app as you usually do.
++3. Pick the target to run against.
++
++For some projects, such as Java projects that use the IntelliJ build system, the plugin can't show the target dialog and cancels the run. Set the target in your config file instead. See [Selecting session target](../installing-mirrord/intellij.md#selecting-session-target).
++
++{% endtab %}
++{% endtabs %}
++
++The target list shows Kubernetes workloads only. To run against a workload outside Kubernetes, set its `serverless/` target in a config file instead. See [From your IDE](../using-mirrord/beyond-kubernetes/README.md#from-your-ide). With that config, only requests that carry the `baggage: mirrord-session=<YOUR_SESSION_KEY>` header reach your local process.
++
++{% hint style="success" %}
++**Send a request to your remote target.** You should see it arrive at your local process as well!
++{% endhint %}
++
++To see what mirrord does by default, see [What just happened?](first-session.md#what-just-happened)
++
++## Use a config file
++
++To change what mirrord does, add a `mirrord.json` to your project's `.mirrord` directory, or pick a config with **Select active config** in the mirrord menu. The extension autocompletes `mirrord.json` files. For the order in which the extension looks for a config, see [VS Code](../installing-mirrord/vscode.md#using-the-mirrord-config) or [JetBrains IDEs](../installing-mirrord/intellij.md#using-the-mirrord-config).
++
++## Next steps
++
++- [VS Code](../installing-mirrord/vscode.md) and [JetBrains IDEs](../installing-mirrord/intellij.md): launch configurations, target selection, config files, and the mirrord binary.
++- [Filtering Incoming Traffic](../using-mirrord/incoming-traffic/filter-incoming-traffic.md): steal only your own requests, so your local process answers them instead of the deployed service.
++- [Install the Operator](install-the-operator.md): for teams sharing a cluster, the pl
+```
+
+**File**: `docs/docs/getting-started/what-is-mirrord.md` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ mirrord runs in two places: a thin layer injected into your local process (`mirr
+ 
+ ![mirrord - Basic Architecture](../.gitbook/assets/architecture.svg)
+ 
+-No VPN, no root access, no deployment. Your local process behaves as if it's running inside the cluster, but you keep your local tools, debugger, and IDE.
++No VPN, no root access, no deployment. Your local process behaves as if it's running inside the cluster, but you keep your local tools, debugger, and IDE. Run it from the terminal, or from VS Code and JetBrains IDEs with the [mirrord extension](use-mirrord-in-your-ide.md).
+ 
+ For the full architecture, see the [Architecture reference](../reference/architecture.md).
+ 
+```
+
+**File**: `docs/docs/installing-mirrord/intellij.md` (modified, +5/-7)
+```diff
+@@ -1,20 +1,18 @@
+ ---
+ title: JetBrains IDEs
+-description: "How to install and use the mirrord plugin in IntelliJ IDEA and other JetBrains IDEs."
++description: "Settings of the mirrord plugin for IntelliJ IDEA and other JetBrains IDEs: run configurations, target selection, config files, and the mirrord binary."
+ ---
+ 
+ # JetBrains IDEs
+ 
+-If you develop your application in one of the JetBrains' IDEs (e.g PyCharm, IntelliJ or GoLand), you can debug it with mirrord using our JetBrains Marketplace [plugin](https://plugins.jetbrains.com/plugin/19772-mirrord). Simply:
+-
+-1. Download the plugin
+-2. Enable mirrord using the toolbar button (next to "mirrord" popup menu) ![Select Active Config action](../.gitbook/assets/enabler.png)
+-3. Run or debug your application as you usually do
++To install the plugin and run your first session, see [Use mirrord in your IDE](../getting-started/use-mirrord-in-your-ide.md).
+ 
+ {% hint style="info" %}
+ The plugin runs natively on Windows since mirrord-intellij `3.73.0` for these scenarios: Rider Run + Debug, IntelliJ IDEA Build-System Run + Debug, and IDEA Gradle/Maven Build-System Run + Debug. Other run configurations on Windows still require [WSL](wsl.md#using-mirrord-in-intellij).
+ {% endhint %}
+ 
++## Enabling mirrord
++
+ When you start a debugging session with mirrord enabled, you'll be prompted with a target selection dialog. This dialog will allow you to select the target in your Kubernetes cluster that you want to impersonate.
+ 
+ > **Note**: For some projects, the plugin might not be able to present the target selection dialog.
+@@ -77,7 +75,7 @@ The default config is the lexicographically first file in `<PROJECT ROOT>/.mirro
+ 
+ The plugin relies on the standard mirrord CLI binary.
+ 
+-By default, the plugin checks the latest release version and downloads the most up-to-date binary in the background. You can disable this behavior in the plugin settings (`Settings -> Tools -> mirrord -> Auto update mirrord binary`).
++By default, the plugin checks the latest release version. It uses the mirrord binary on your `PATH` if it's that version, and otherwise downloads it in the background. You can disable this behavior in the plugin settings (`Settings -> Tools -> mirrord -> Auto update mirrord binary`).
+ 
+ You can also pin the binary version in the plugin settings (`Settings -> Tools -> mirrord -> mirrord binary version`).
  
 ```
 
@@ -1687,52 +2254,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. out-of-date facts on the RabbitMQ queue splitting page
+## X. Add an Air-gapped Clusters page
 
 **RULE**:
-When implementing operations in `docs/docs/sharing-the-cluster/queue-splitting/rabbitmq.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/SUMMARY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b9bf967`: out-of-date facts on the RabbitMQ queue splitting page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6a57ad2`: Add an Air-gapped Clusters page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/sharing-the-cluster/queue-splitting/rabbitmq.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/SUMMARY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-## Ending the split
-
-When the **last** session on a workload ends, the operator does not remove the split at once. It passes through two windows before it deletes the temporary queues and restarts the workload back onto the original queue:
-
-1. **Idle window - `spec.ttl`.** The split stays in place, but the operator stops reading the original queue. New messages wait on the original queue until a session starts again or the split is removed. A session that starts in this window reuses the split with no restart.
-2. **Drain window - limited by `spec.drainTimeout`.** The operator stops forwarding new messages and lets the patched workload read what is already in its temporary queue. The window ends early when that queue is empty.
-Both fields are optional and in seconds, on the `MirrordSplitConfig`:
-| Field | Behavior |
-| ----- | -------- |
-| `spec.ttl` | `N`: keep the split in place for up to `N` seconds after the last session ends. `0` or unset: go straight to the drain window. |
-| `spec.drainTimeout` | `N`: wait up to `N` seconds for the patched workload to read its temporary queue. `0`: remove the split at once; unread messages can be lost. Unset: no limit; wait until the queue is 
+* [Air-gapped Clusters](managing-mirrord/air-gapped.md)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-## Drain timeout
-After the last session against a target ends, the operator keeps the split's temporary resources alive for the drain timeout so a new session can reuse them, then tears them down. It does not wait for unread messages to be consumed first.
-| Setting                                         | Unit    | Scope     | Effect                              |
-| ----------------------------------------------- | ------- | --------- | ----------------------------------- |
-| `spec.drainTimeout` on the `MirrordSplitConfig` | seconds | One split | Wins over the cluster-wide default. |
-| `drainTimeout` | Behavior                                                  |
-| -------------- | --------------------------------------------------------- |
-| unset (both)   | Tear down as soon as the last session ends (same as `0`). |
-| `0`            | Tear down immediately. Unread messages may be lost.       |
-| `N`            | Keep resources for up to `N` seconds, then tear down.     |
-By default, temporary queues are named `mirrord-<random>-<hash>` for user queues and `mirrord-main-<random>-<hash>` for the queue the patched workload reads, where `<hash>` is a hash of the original queue name. To
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b9bf967` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6a57ad2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

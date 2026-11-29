@@ -305,8 +305,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/TeleOCR",
     "sourceVersion": "hf-xingchen-agi-teleocr",
     "license": "Open-Source",
-    "contentHash": "a8fa0234013d6e72ce5156bb3182b68f70a46dc7471871d8ea851f08ccd79dca",
-    "lastHarvestedAt": "2026-11-26T11:39:37.448Z",
+    "contentHash": "489601bcfb90c0d9cc23d0f0f4ad2ea48ae0ad39e99a5e9b91462af3ccd63eda",
+    "lastHarvestedAt": "2026-11-29T23:57:09.303Z",
     "learningId": "learn-huggingface-xingchen-agi-teleocr"
   },
   "hf-qwen-qwen-image-2.1": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "32c380f3",
+    "sourceVersion": "15cac6cb",
     "license": "NOASSERTION",
-    "contentHash": "50bbe94fe74b45969937629a80f777386275809b9314bc9343ff1af0a6289b1b",
-    "lastHarvestedAt": "2026-11-29T22:41:48.328Z",
+    "contentHash": "bb53437121e0b617d23c9e9210790f026d7cc856a909ea9abd064e01c8e91a38",
+    "lastHarvestedAt": "2026-11-29T23:57:25.831Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "9a578f87",
+    "sourceVersion": "c6a57ad2",
     "license": "MIT",
-    "contentHash": "f044d523cc5fa8612a92760fccf04042bf7a0d34ddc37925cd89a93233f9e450",
-    "lastHarvestedAt": "2026-11-28T19:53:58.737Z",
+    "contentHash": "9b35ef14adfc0bd02af3990196f021b33657c330f757416306791265a9be9acc",
+    "lastHarvestedAt": "2026-11-29T23:57:11.114Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "3088e21c",
+    "sourceVersion": "47aa000c",
     "license": "Apache-2.0",
-    "contentHash": "305e2603cce8cb715c619a0a81aabc78be37d492fe9ce9b2b9aced58b7089045",
-    "lastHarvestedAt": "2026-11-29T00:10:39.005Z",
+    "contentHash": "6d7f6367d79802414bc9257c799240114b287e0da1b2ac10cfd0a6ce0a0841d9",
+    "lastHarvestedAt": "2026-11-29T23:57:25.179Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -7773,10 +7773,10 @@
     "repository": "SimonSchubert/LinuxCommandLibrary",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-    "sourceVersion": "0f0c3c6d",
+    "sourceVersion": "53f8709f",
     "license": "Apache-2.0",
-    "contentHash": "2de16b4c884d9986d6b21f9ebc90c2dab30e643132bb9b1ba2620eb76392ea4d",
-    "lastHarvestedAt": "2026-11-27T12:21:15.446Z",
+    "contentHash": "4c8d85bcb634f1bf359d0c6c6bdb33e0595c1b1e34c4412d74d2c140963ed90a",
+    "lastHarvestedAt": "2026-11-29T23:57:15.646Z",
     "learningId": "learn-github-simonschubert-linuxcommandlibrary"
   },
   "zed-industries-zed": {
