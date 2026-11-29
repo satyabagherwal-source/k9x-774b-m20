@@ -14353,3 +14353,6 @@
 | `CYCLE-20261129-8CTM` | `2026-11-29T16:07:09.034Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11249` | Yes (`7aa07b48...`) |
 | `CYCLE-20261129-8ESJ` | `2026-11-29T16:07:11.587Z` | `flux-iac/tofu-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11250` | Yes (`a9d5271c...`) |
 | `CYCLE-20261129-8HPZ` | `2026-11-29T16:07:15.383Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11251` | Yes (`4555324b...`) |
+| `CYCLE-20261129-XOOB` | `2026-11-29T16:26:50.795Z` | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md` | Yes (`6537ee51...`) |
+| `CYCLE-20261129-Y0MA` | `2026-11-29T16:27:06.274Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11252` | Yes (`922c6ebf...`) |
+| `CYCLE-20261129-Y2KH` | `2026-11-29T16:27:08.801Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11253` | Yes (`1d5fbb59...`) |

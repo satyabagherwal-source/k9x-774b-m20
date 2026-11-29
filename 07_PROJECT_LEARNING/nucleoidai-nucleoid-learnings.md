@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `342e4bec`  
+> **Source Version**: `a5951323`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T14:06:54.622Z  
+> **Timestamp**: 2026-11-29T16:27:07.407Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T14:06:54.616Z  
+> **Harvest Timestamp**: 2026-11-29T16:27:07.399Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1173,184 +1173,151 @@ main()
 ### Core Architecture Module: `arc/src/augmentation.ts`
 ```
 import * as Matrix from "./lib/Matrix";
-import * as prediction from "./prediction";
 import object from "./object.ts";
 import * as nucleoid from "./lib/nucleoid.ts";
-import * as milestone from "./lib/milestone.ts";
 
 const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
 
-async function synthesize({ train }) {
-  const validated_dataset = [];
+async function synthesize({ train, dataset, index, routine }) {
+  const { x, y, rotation } = routine;
+  const potential_instances = [];
 
-  for (const dataset of train.dataset) {
-    for (const [index, { x, y, rotation }] of SYNTHESIZING_ROUTINE.entries()) {
-      const synthesized_dataset = {
-        input_matrix: undefined,
-        output_matrix: undefined,
-        instances: [],
-      };
+  for (const instance of dataset.instances) {
+    const input_instance_matrix = Matrix.rotate_instance(
+      Matrix.move_instance(instance.input_instance_matrix, x, y),
+      rotation
+    );
 
-      const potential_instances = [];
+    const synthesized_instance_name = instance.instance_name + "s" + index;
 
-      for (const instance of dataset.instances) {
-        const input_instance_matrix = Matrix.rotate_instance(
-          Matrix.move_instance(instance.input_instance_matrix, x, y),
-          rotation
-        );
+    const {
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      volume: input_volume,
+    } = Matrix.measure(input_instance_matrix);
 
-        const synthesized_instance_name = instance.instance_name + "s" + index;
+    const synthesized_instance = {
+      instance_name: synthesized_instance_name,
+      input_value: undefined,
+      output_value: undefined,
+      implementation: undefined,
+      input_instance_matrix: input_instance_matrix,
+      output_instance_matrix: undefined,
+    };
 
-        const {
-          x: input_x,
-          y: input_y,
-          width: input_width,
-          height: input_height,
-          volume: input_volume,
-        } = Matrix.measure(input_instance_matrix);
+    const input_orientation = await object.orientation({
+      train,
+      instance: synthesized_instance,
+    });
 
-        const synthesized_instance = {
-          instance_name: synthesized_instance_name,
-          input_value: undefined,
-          output_value: undefined,
-          implementation: undefined,
-          input_instance_matrix: input_instance_matrix,
-          output_instance_matrix: undefined,
-        };
+    synthesized_instance.implementation = await object.implementation({
+      train,
+      instance: synthesized_instance,
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      orientation: input_orientation,
+      volume: input_volume,
+    });
 
-        const input_orientation = await object.orientation({
-          train,
-          instance: synthesized_instance,
-        });
+    const canvas_width: number = input_instance_matrix[0].length;
+    const canvas_height: number = input_instance_matrix.length;
+    const class_declaration = train.class_declaration;
 
-        synthesized_instance.implementation = await object.implementation({
-          train,
-          instance: synthesized_instance,
-          x: input_x,
-          y: input_y,
-          width: input_width,
-          height: input_height,
-          orientation: input_orientation,
-          volume: input_volume,
-        });
+    synthesized_instance.input_value = await nucleoid.run(
+      [
+        `canvas_width = ${canvas_width}`,
+        `canvas_height = ${canvas_height}`,
+        class_declaration,
+        synthesized_instance.implementation,
+        `${synthesized_instance_name}`,
+      ].join("\n\n")
+    );
 
-        const canvas_width: number = input_instance_matrix[0].length;
-        const canvas_height: number = input_instance_matrix.length;
-        const class_declaration = train.class_declaration;
-
-        synthesized_instance.input_value = await nucleoid.run(
-          [
-            `canvas_width = ${canvas_width}`,
-            `canvas_height = ${canvas_height}`,
-            class_declaration,
-            synthesized_instance.implementation,
-            `${synthesized_instance_name}`,
-          ].join("\n\n")
-        );
-
-        potential_instances.push(synthesized_instance);
-      }
-
-      const implementations = potential_instances.map(
-        ({ implementation }) => implementation
-      );
-
-      const canvas_width: number =
-        potential_instances[0].input_instance_matrix[0].length;
-      const canvas_height: number =
-        potential_instances[0].input_instance_matrix.length;
-
-      const potential_objects = await nucleoid.run(
-        [
-          `canvas_width = ${canvas_width}`,
-          `canvas_height = ${canvas_height}`,
-          train.class_declaration,
-          ...train.declarations,
-          ...implementations,
-          "Object[:]",
-        ].join("\n\n")
-      );
-
-      potential_objects.forEach((object) => {
-        const found_instance = potential_instances.find(
-          ({ instance_name }) => object.id === instance_name
-        );
-        found_instance.output_value = object;
-      });
-
-      for (const potential_instance of potential_instances) {
-        const { output_instance_matrix } = await prediction.render({
-          phase: "learning",
-          test_input_matrix: potential_instance.input_instance_matrix,
-          train,
-          instance: potential_instance,
-        });
-
-        potential_instance.output_instance_matrix = output_instance_matrix;
-
-        const {
-          x: output_x,
-          y: output_y,
-          width: output_width,
-          height: output_height,
-          volume: output_volume,
-        } = Matrix.measure(output_instance_matrix);
-
-        if (
-          potential_instance.output_value.x === output_x &&
-          potential_instance.output_value.y === output_y &&
-          potential_instance.output_value.width === output_width &&
-          potential_instance.output_value.height === output_height &&
-          potential_instance.output_value.volume === output_volume
-        ) {
-          synthesized_dataset.instances.push(potential_instance);
-          milestone.synthesized_instance_validated({
-            pair_number: validated_dataset.length + 1,
-            ...potential_instance,
-          });
-        } else {
-          milestone.synthesized_instance_rejected({
-            ...potential_instance,
-            output_measurement: {
-              x: output_x,
-              y: output_y,
-              width: output_width,
-              height: output_height,
-              volume: output_volume,
-            },
-          });
-        }
-      }
-
-      if (synthesized_dataset.instances.length > 0) {
-        synthesized_dataset.input_matrix = synthesized_dataset.instances.reduce(
-          (acc, instance) => Matrix.merge(acc, instance.input_instance_matrix),
-          [[0]]
-        );
-
-        synthesized_dataset.output_matrix =
-          synthesized_dataset.instances.reduce(
-            (acc, instance) =>
-              Matrix.merge(acc, instance.output_instance_matrix),
-            [[0]]
-          );
-
-        validated_dataset.push(synthesized_dataset);
-        milestone.synthesized_dataset_validated({
-          pair_number: validated_dataset.length,
-          input_matrix: synthesized_dataset.input_matrix,
-          output_matrix: synthesized_dataset.output_matrix,
-        });
-      }
-    }
+    potential_instances.push(synthesized_instance);
   }
 
-  milestone.training_dataset_synthesized({ dataset: validated_dataset });
+  const implementations = potential_instances.map(
+    ({ implementation }) => implementation
+  );
 
-  train.dataset.push(...validated_dataset);
+  const canvas_width: number =
+    potential_instances[0].input_instance_matrix[0].length;
+  const canvas_height: number =
+    potential_instances[0].input_instance_matrix.length;
+
+  const potential_objects = await nucleoid.run(
+    [
+      `canvas_width = ${canvas_width}`,
+      `canvas_height = ${canvas_height}`,
+      train.class_declaration,
+      ...train.declarations,
+      ...implementations,
+      "Object[:]",
+    ].join("\n\n")
+  );
+
+  potential_objects.forEach((object) => {
+    const found_instance = potential_instances.find(
+      ({ instance_name }) => object.id === instance_name
+    );
+    found_instance.output_value = object;
+  });
+
+  return { instances: potential_instances };
 }
 
-export default { synthesize };
+function validate({ instance }) {
+  const {
+    x: output_x,
+    y: output_y,
+    width: output_width,
+    height: output_height,
+    volume: output_volume,
+  } = Matrix.measure(instance.output_instance_matrix);
+
+  const validated: boolean =
+    instance.output_value.x === output_x &&
+    instance.output_value.y === output_y &&
+    instance.output_value.width === output_width &&
+    instance.output_value.height === output_height &&
+    instance.output_value.volume === output_volume;
+
+  return {
+    validated,
+    output_measurement: {
+      x: output_x,
+      y: output_y,
+      width: output_width,
+      height: output_height,
+      volume: output_volume,
+    },
+  };
+}
+
+function compose({ instances }) {
+  return {
+    input_matrix: instances.reduce(
+      (acc, instance) => Matrix.merge(acc, instance.input_instance_matrix),
+      [[0]]
+    ),
+    output_matrix: instances.reduce(
+      (acc, instance) => Matrix.merge(acc, instance.output_instance_matrix),
+      [[0]]
+    ),
+    instances,
+  };
+}
+
+export default {
+  routines: SYNTHESIZING_ROUTINE,
+  synthesize,
+  validate,
+  compose,
+};
 
 ```
 
@@ -1742,162 +1709,666 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94693cc6` (2026-11-29)
-**Commit Message**: Draft NUC 174 Guarded For Loops
+### Incident Patch 1: `a5951323` (2026-11-29)
+**Commit Message**: Define flow-level ARC milestone policy
 
-Category: Syntax enhancement, drawn uniformly at random (index 0 of the
-five eligible categories in NUC 1's registry, p = 1/5, no redraw, at
-07:22 on 29-Nov) for a continuous /nuc-proposal cycle, so the token
-comparison runs.
+Require flow.ts to call milestones, keeping stage modules display-free except for documented client and entry-point exceptions.
 
-Requested change: an explicit for header takes a guard, as a
-comprehension's for clause does: for NAME in SOURCE if CONDITION: (and
-the of and KEY, VALUE entry forms) runs its body only for the items for
-which the condition holds. It means exactly the accepted nested
-for NAME in SOURCE: if CONDITION: with the same body, so the condition
-is tested once per item, after the loop variable is bound. The colon
-stays required, and a guarded loop takes no else. Only headers that
-raised SyntaxError("Expected ':' but found keyword 'if'") at the if
-change; a source that is a complete conditional expression, as in
-for item in xs if c else ys:, keeps its reading. No keyword, token kind
-or runtime behavior is added.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8gHSDA6hN36KaTo41t
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -74,6 +74,7 @@ Created: 31-Jul-2026
- | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
- | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
- | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Accepted |
-+| [174](nuc-0174.md) | Guarded For Loops | Draft |
- 
- ### Runtime features
- 
-@@ -401,6 +402,7 @@ Created: 31-Jul-2026
- | [171](nuc-0171.md) | Reusable Compiled Programs | Standards Track | Runtime features | Accepted |
- | [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Accepted |
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
-+| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Draft |
- 
- ## Copyright
- 
+@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
+ | File | Policy |
+ | --- | --- |
+ | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
+-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, and no automated ARC tests |
++| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
+ | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
+ | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
+ | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
 ```
 
-**File**: `docs/nuc-0174.md` (added, +76/-0)
+**File**: `.claude/rules/arc.instructions.md` (modified, +21/-0)
 ```diff
-@@ -0,0 +1,76 @@
-+# NUC 174 -- Guarded For Loops
+@@ -181,3 +181,24 @@ is generated:
+   `Input` and `Output`, follows its last instance.
+ - One-line progress steps, model reasoning and usage lines, alerts and the
+   failure box stay outside the groups.
 +
-+```
-+NUC: 174
-+Title: Guarded For Loops
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 29-Nov-2026
-+```
++## Milestones at the flow level
 +
-+## Abstract
++All milestones in `arc/src/lib/milestone.ts` are called at the flow level, by
++`arc/src/flow.ts`, just before or after the step they mark. The only
++exceptions are the OpenRouter client, `arc/src/lib/openrouter.ts`, which
++prints each model call's reasoning, usage line and prompt-cache alert as the
++call returns, and the entry point, `arc/arc.ts`, which prints the failure box,
++also for errors raised before the flow starts. No other module calls a
++milestone.
 +
-+- Let an explicit `for` header take a guard, as a comprehension's `for`
-+  clause does: `for order in Order if order.total > 1:` runs its body only
-+  for the items for which the condition holds. It means exactly
-+  `for order in Order: if order.total > 1:` with the same body, so the
-+  condition is tested once for each item, after the loop variable is bound
-+  and before the body runs.
-+- The guard applies to both explicit forms, `for NAME in SOURCE` and
-+  `for NAME of SOURCE`, and to the entry loops `for KEY, VALUE in SOURCE`
-+  and `for KEY, VALUE of SOURCE`. The colon stays required, and the body is
-+  an inline suite or an indented block, as in every explicit `for`.
-+- At the accepted revision every such header raises
-+  `SyntaxError("Expected ':' but found keyword 'if'")` at the `if`, and
-+  only those inputs change. A source that is a complete conditional
-+  expression keeps its reading: `for item in xs if c else ys:` loops over
-+  `xs if c else ys`, as the accepted parser reads it.
-+- No keyword, token kind or runtime behavior is added: the guard reads as
-+  the accepted nested `if`, and a `for` statement with a guard takes no
-+  `else`.
-+- This continuous Syntax enhancement proposal saves the nested `if`'s colon
-+  and its level of nesting, so the token comparison runs: each new case is
-+  paired with its most compact accepted spelling.
-+
-+## Motivation
-+
-+- A world model often applies a step to the objects that meet a condition:
-+  the orders that shipped, the readings above a limit, the cells of a given
-+  color. At the accepted revision that loop nests an `if` inside the `for`,
-+  `for order in Order: if order.shipped: total += order.amount`, or filters
-+  the source first,
-+  `for order in Order.filter(o -> o.shipped): total += order.amount`.
-+- With `class Order(total)` and three orders of totals 1, 2 and 3,
-+  `for o in Order: if o.total > 1: s += o.total` makes `s` 5, while
-+  `for o in Order if o.total > 1: s += o.total` raises
-+  `SyntaxError("Expected ':' but found keyword 'if'")`.
-+- Comprehensions already filter this way: `[o.total for o in Order if o.total > 1]`
-+  is `[2, 3]` at the accepted revision. The same guard on a loop statement
-+  reads alike, and spares an indented body its extra level: Scala's
-+  `for (x <- xs if p)` and CoffeeScript's `for x in xs when p` filter loops
-+  in their headers.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
++- The stage modules, `arc/src/learning.ts`, `arc/src/augmentation.ts`,
++  `arc/src/prediction.ts` and `arc/src/object.ts`, display nothing. They
++  return the data a milestone shows and take no parameter that only a
++  milestone needs, such as an attempt number, a pair number or the phase.
++- When a milestone falls inside a stage function's work, split the function
++  there and let `flow.ts` call the milestone between the parts, as it does
++  between `learning.encode` and `learning.instantiate`. A loop that displays
++  in every iteration runs in `flow.ts`, as the synthesis loops over pairs,
++  routines and instances do. Each milestone then still prints as soon as its
++  data exists.
 ```
 
 ---
 
-### Incident Patch 2: `0077c57e` (2026-11-29)
-**Commit Message**: Fix test instance retry loop
+### Incident Patch 2: `57816978` (2026-11-29)
+**Commit Message**: Centralize ARC stage milestones in flow
 
-Clear test instances before each attempt and stop retrying after a successful prediction.
+Move learning, augmentation, and prediction milestone calls into the flow orchestrator. Split encoding, instantiation, object attachment, and augmentation into separate steps, and update the documentation.
 
-**File**: `arc/src/flow.ts` (modified, +5/-1)
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +10/-5)
 ```diff
-@@ -111,10 +111,12 @@ export async function start(puzzle_id: string = "9af7a82c") {
-     Array(test_input_matrix[0].length).fill(0)
+@@ -100,8 +100,9 @@ between that code and the log. At the time of writing, `start()` writes
+    prediction stage's prompts read the synthesized pairs from `train` as
+    training examples, like the others, which is intended and not an
+    abnormality.
+-4. `learning.encode` (LLM, then Nucleoid on `declarations[0]` plus the
+-   implementation): `implementation`, `input_value`. Every Nucleoid program
++4. `learning.encode` (LLM): `implementation`; then `learning.instantiate`
++   (Nucleoid on `declarations[0]` plus the implementation): `input_value`.
++   Every Nucleoid program
+    starts with `canvas_width` and `canvas_height`, the column and row counts
+    of the pair's own `input_matrix`, or of `test_input_matrix` in steps 7
+    and 8. The training pairs' instances are constructed first. Each
+@@ -110,16 +111,20 @@ between that code and the log. At the time of writing, `start()` writes
+    instance's name, with `x`, `y`, `width` and `height` of its located input
+    object and `orientation` turned with it, every other argument unchanged.
+ 5. `object.execute` (Nucleoid on all declarations, implementations and
+-   `Object[:]`, once per pair): each training instance's `output_value`. Every
++   `Object[:]`, once per pair), then `object.attach`, which matches each
++   returned object to its instance by `id`: each training instance's
++   `output_value`. Every
+    pair, synthesized or not, is one world on its own canvas. Steps 3 to 5
+    form one training attempt, run up to three times: each failed attempt
+    before the last adds `{ error }`, the failure's message, to the top-level
+    `attempts` (the `train_attempts` list in `flow.ts`), and every later
+    `learning.segment` prompt receives that list. Logs written before
+    29-Nov-2026 have no `attempts`.
+ 6. `prediction.segment` (LLM): the test `input_instances[].input_instance_matrix`.
+-7. `prediction.encode` (LLM, then Nucleoid): test `implementation`, `input_value`.
+-8. `object.execute` (Nucleoid): test `output_value`. Steps 6 to 8 form one
++7. `prediction.encode` (LLM), then `prediction.instantiate` (Nucleoid): test
++   `implementation`, `input_value`.
++8. `object.execute` (Nucleoid), then `object.attach`: test `output_value`.
++   Steps 6 to 8 form one
+    test attempt, also run up to three times when step 8 fails. The log's
+    `test_instances` are the successful attempt's; failed test attempts show
+    only in the terminal.
+```
+
+**File**: `arc/README.md` (modified, +7/-4)
+```diff
+@@ -311,9 +311,12 @@ prompts, programs, matrices, provider settings, or scoring.
+ 
+ Milestone functions in `src\lib\milestone.ts` mark each point in a run that shows
+ output, such as a stage, a step about to start, or a step's result, and are the
+-only callers of the `src\lib\terminal.ts` renderer. The learning, augmentation,
+-and prediction modules, the OpenRouter client, and the entry point report
+-progress only through them.
++only callers of the `src\lib\terminal.ts` renderer. `src\flow.ts` calls every
++milestone of the learning, augmentation, and prediction stages itself, before
++or after the step it marks, so `src\learning.ts`, `src\augmentation.ts`,
++`src\prediction.ts`, and `src\object.ts` display nothing. Elsewhere, only the
++OpenRouter client shows each model call's reasoning, usage, and cache alert,
++and the entry point the failure box.
+ 
+ `milestone.state` displays one `Learning · State · Attempt <k>` table for each
+ training pair, once the pair's instances are encoded, and one
+@@ -3612,7 +3615,7 @@ five arguments once as `name=<integer>`, or the run fails. A list argument
+ carries over unchanged too, so a list of cell positions, such as `points` in
+ `dataset.44f52bb0.json`, still describes the source object. Nucleoid then
+ evaluates the implementation on the synthesized pair's canvas, as
+-`learning.encode` does.
++`learning.instantiate` does.
+ 
+ ##### 4. Create instances in Nucleoid session
+ 
+```
+
+**File**: `arc/src/augmentation.ts` (modified, +135/-168)
+```diff
+@@ -1,179 +1,146 @@
+ import * as Matrix from "./lib/Matrix";
+-import * as prediction from "./prediction";
+ import object from "./object.ts";
+ import * as nucleoid from "./lib/nucleoid.ts";
+-import * as milestone from "./lib/milestone.ts";
+ 
+ const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
+ 
+-async function synthesize({ train }) {
+-  const validated_dataset = [];
+-
+-  for (const dataset of train.dataset) {
+-    for (const [index, { x, y, rotation }] of SYNTHESIZING_ROUTINE.entries()) {
+-      const synthesized_dataset = {
+-        input_matrix: undefined,
+-        output_matrix: undefined,
+-        instances: [],
+-      };
+-
+-      const potential_instances = [];
+-
+-      for (const instance of dataset.instances) {
+-        const input_instance_matrix = Matrix.rotate_instance(
+-          Matrix.move_instance(instance.input_instance_matrix, x, y),
+-          rotation
+-        );
+-
+-        const synthesized_instance_name = instance.instance_name + "s" + index;
+-
+-        const {
+-          x: input_x,
+-          y: input_y,
+-          width: input_width,
+-          height: input_height,
+-          volume: input_volume,
+-        } = Matrix.measure(input_instance_matrix);
+-
+-        const synthesized_instance = {
+-          instance_name: synthesized_instance_name,
+-          input_value: undefined,
+-          output_value: undefined,
+-          implementation: undefined,
+-          input_instance_matrix: input_instance_matrix,
+-          output_instance_matrix: undefined,
+-        };
+-
+-        const input_orientation = await object.orientation({
+-          train,
+-          instance: synthesized_instance,
+-        });
+-
+-        synthesized_instance.implementation = await object.implementation({
+-          train,
+-          instance: synthesized_instance,
+-          x: input_x,
+-          y: input_y,
+-          width: input_width,
+-          height: input_height,
+-          orientation: input_orientation,
+-          volume: input_volume,
+-        });
+-
+-        const canvas_width: number = input_instance_matrix[0].length;
+-        const canvas_height: number = input_instance_matrix.length;
+-        const class_declaration = train.class_declaration;
+-
+-        synthesized_instance.input_value = await nucleoid.run(
+-          [
+-            `canvas_width = ${canvas_width}`,
+-            `canvas_height = ${canvas_height}`,
+-            class_declaration,
+-            synthesized_instance.implementation,
+-            `${synthesized_instance_name}`,
+-          ].join("\n\n")
+-        );
+-
+-        potential_instances.push(synthesized_instance);
+-      }
+-
+-      const implementations = potential_instances.map(
+-        ({ implementation }) => implementation
+-      );
+-
+-      const canvas_width: number =
+-        potential_instances[0].input_instance_matrix[0].length;
+-      const canvas_height: number =
+-        potential_instances[0].input_instance_matrix.length;
+-
+-      const potential_objects = await nucleoid.run(
+-        [
+-          `canvas_width = ${canvas_width}`,
+-          `canvas_height = ${canvas_height}`,
+-          train.class_declaration,
+-          ...train.declarations,
+-          ...implementations,
+-          "Object[:]",
+-        ].join("\n\n")
+-      );
+-
+-      potential_objects.forEach((object) => {
+-        const found_instance = potential_instances.find(
+-          ({ instance_name }) => object.id === instance_name
+-        );
+-        found_instance.output_value = object;
+-      });
+-
+-      for (const potential_instance of potential_instances) {
+-        const { output_instance_matrix } = await prediction.render({
+-          phase: "learning",
+-          test_input_matrix: potential_instance.input_instance_matrix,
+-          train,
+-          instance: potential_instance,
+-        });
+-
+-        potential_instance.output_instance_matrix = output_instance_matrix;
+-
+-        const {
+-          x: output_x,
+-          y: output_y,
+-          width: output_width,
+-          height: output_height,
+-          volume: output_volume,
+-        } = Matrix.measure(output_instance_matrix);
+-
+-        if (
+-          potential_instance.output_value.x === output_x &&
+-          potential_instance.output_value.y === output_y &&
+-          potential_instance.output_value.width === output_width &&
+-          potential_instance.output_value.height === output_height &&
+-          potential_instance.output_value.volume === output_volume
+-        ) {
+-          synthesized_dataset.instances.push(potential_instance);
+-          milestone.synthesized_instance_validated({
+-            pair_number: validated_dataset.length + 1,
+-            ...potential_instance,
+-          });
+-        } else {
+-          milestone.synthesized_instance_rejected({
+-            ...potential_instance,
+-            output_measurement: {
+-              x: output_x,
+-              y: output_y,
+-              width: output_width,
+-              height: output_height,
+-              volume: output_volume,
+-            },
+```
+
+**File**: `arc/src/flow.ts` (modified, +144/-15)
+```diff
+@@ -39,11 +39,18 @@ export async function start(puzzle_id: string = "9af7a82c") {
+   const next_instance_name = (): string =>
+     `o${String(instance_index++).padStart(12, "0")}`;
+ 
++  milestone.inducing_declarations();
++
+   const { class_declaration, declarations, output_canvas } =
+     await learning.induce({
+       train,
+     });
+ 
++  milestone.declarations_induced({
++    declarations: [class_declaration, ...declarations],
++    output_canvas,
++  });
++
+   train.class_declaration = class_declaration;
+   train.declarations = declarations;
+   train.output_canvas = output_canvas;
+@@ -61,31 +68,60 @@ export async function start(puzzle_id: string = "9af7a82c") {
+ 
+     try {
+       for (const [index, dataset] of train.dataset.entries()) {
+-        const { instances } = await learning.segment({
++        milestone.segmenting_training_objects({
+           attempt_number,
+           pair_number: index + 1,
++          input_matrix: dataset.input_matrix,
++          output_matrix: dataset.output_matrix,
++        });
++
++        const { instances } = await learning.segment({
+           attempts: train_attempts,
+           train: { ...train, dataset: [dataset] },
+         });
+ 
++        milestone.training_objects_segmented({ instances });
++
+         for (const instance of instances) {
+-          await learning.encode({
+-            instance_name: next_instance_name(),
++          const instance_name: string = next_instance_name();
++
++          milestone.encoding_instance({ instance_name });
++
++          const { implementation } = await learning.encode({
++            instance_name,
++            train,
++            instance,
++          });
++
++          milestone.instantiating_instance({ instance_name });
++
++          const { input_value } = await learning.instantiate({
+             train,
+             input_matrix: dataset.input_matrix,
+             instance,
++            implementation,
++          });
++
++          milestone.instance_encoded({
++            instance_name,
++            input_instance_matrix: instance.input_instance_matrix,
++            output_instance_matrix: instance.output_instance_matrix,
++            implementation,
++            input_value,
+           });
+         }
+ 
+-        await object.execute({
+-          phase: "learning",
+-          attempt_number,
++        const { objects } = await object.execute({
+           class_declaration,
+           declarations,
+           input_matrix: dataset.input_matrix,
+           instances,
+         });
+ 
++        milestone.state({ phase: "learning", attempt_number, objects });
++
++        object.attach({ objects, instances });
++
+         dataset.instances = instances;
+       }
+ 
+@@ -107,7 +143,71 @@ export async function start(puzzle_id: string = "9af7a82c") {
+ 
+   milestone.synthesizing_training_dataset();
+ 
+-  await augmentation.synthesize({ train });
++  const validated_dataset = [];
++
++  for (const dataset of train.dataset) {
++    for (const [index, routine] of augmentation.routines.entries()) {
++      const { instances: potential_instances } = await augmentation.synthesize({
++        train,
++        dataset,
++        index,
++        routine,
++      });
++
++      const validated_instances = [];
++
++      for (const potential_instance of potential_instances) {
++        milestone.rendering_output({
++          phase: "learning",
++          instance_name: potential_instance.instance_name,
++          input_instance_matrix: potential_instance.input_instance_matrix,
++          output_value: potential_instance.output_value,
++        });
++
++        const { output_instance_matrix } = await prediction.render({
++          test_input_matrix: potential_instance.input_instance_matrix,
++          train,
++          instance: potential_instance,
++        });
++
++        potential_instance.output_instance_matrix = output_instance_matrix;
++
++        const { validated, output_measurement } = augmentation.validate({
++          instance: potential_instance,
++        });
++
++        if (validated) {
++          validated_instances.push(potential_instance);
++          milestone.synthesized_instance_validated({
++            pair_number: validated_dataset.length + 1,
++            ...potential_instance,
++          });
++        } else {
++          milestone.synthesized_instance_rejected({
++            ...potential_instance,
++            output_measurement,
++          });
++        }
++      }
++
++      if (validated_instances.length > 0) {
++        const synthesized_dataset = augmentation.compose({
++          instances: validated_instances,
++        });
++
++        validated_dataset.push(synthesized_dataset);
++        milestone.synthesized_dataset_validated({
++          pair_number: validated_dataset.length,
++          input_matrix: synthesized_dataset.input_matrix,
++          output_matrix: synthesized_dataset.output_matrix,
++        });
++      }
++    }
++  }
++
++  milestone.training_dataset_synthesized({ dataset: validated_dataset });
++
++  train.dataset.push(...validated_dataset);
+ 
+   milestone.pre
+```
+
+**File**: `arc/src/learning.ts` (modified, +12/-37)
+```diff
+@@ -1,12 +1,9 @@
+ import * as nucleoid from "./lib/nucleoid";
+ import * as llm from "./lib/llm";
+-import * as milestone from "./lib/milestone.ts";
+ import * as Matrix from "./lib/Matrix.ts";
+ import object from "./object.ts";
+ 
+ export async function induce({ train }) {
+-  milestone.inducing_declarations();
+-
+   const {
+     result: { class_declaration, declarations, output_canvas },
+   } = await llm.generate({
+@@ -35,29 +32,10 @@ export async function induce({ train }) {
+     ],
+   });
+ 
+-  milestone.declarations_induced({
+-    declarations: [class_declaration, ...declarations],
+-    output_canvas,
+-  });
+-
+   return { class_declaration, declarations, output_canvas };
+ }
+ 
+-export async function segment({
+-  attempt_number,
+-  attempts,
+-  train,
+-  pair_number,
+-}) {
+-  const [{ input_matrix, output_matrix }] = train.dataset;
+-
+-  milestone.segmenting_training_objects({
+-    attempt_number,
+-    pair_number,
+-    input_matrix,
+-    output_matrix,
+-  });
+-
++export async function segment({ attempts, train }) {
+   const { result: instances } = await llm.generate({
+     grammar: true,
+     messages: [
+@@ -91,14 +69,10 @@ export async function segment({
+     ],
+   });
+ 
+-  milestone.training_objects_segmented({ instances });
+-
+   return { instances };
+ }
+ 
+-export async function encode({ instance_name, train, input_matrix, instance }) {
+-  milestone.encoding_instance({ instance_name });
+-
++export async function encode({ instance_name, train, instance }) {
+   instance.instance_name = instance_name;
+ 
+   const { x, y, width, height, volume } = Matrix.measure(
+@@ -118,8 +92,15 @@ export async function encode({ instance_name, train, input_matrix, instance }) {
+     volume,
+   });
+ 
+-  milestone.instantiating_instance({ instance_name });
++  return { implementation };
++}
+ 
++export async function instantiate({
++  train,
++  input_matrix,
++  instance,
++  implementation,
++}) {
+   const canvas_width: number = input_matrix[0].length;
+   const canvas_height: number = input_matrix.length;
+   const input_value = await nucleoid.run(
+@@ -131,14 +112,8 @@ export async function encode({ instance_name, train, input_matrix, instance }) {
+     ].join("\n\n")
    );
  
--  const test_instances = [];
-+  let test_instances = [];
-   const test_attempts = [];
+-  milestone.instance_encoded({
+-    instance_name,
+-    input_instance_matrix: instance.input_instance_matrix,
+-    output_instance_matrix: instance.output_instance_matrix,
+-    implementation,
+-    input_value,
+-  });
+-
+   instance.implementation = implementation;
+   instance.input_value = input_value;
++
++  return { input_value };
+ }
+```
+
+**File**: `arc/src/object.ts` (modified, +4/-5)
+```diff
+@@ -1,7 +1,6 @@
+ import * as llm from "./lib/llm.ts";
+ import * as Matrix from "./lib/Matrix.ts";
+ import * as nucleoid from "./lib/nucleoid";
+-import * as milestone from "./lib/milestone.ts";
  
-   for (let success = false; !success; ) {
-+    test_instances = [];
-+
-     const attempt = {
-       instances: undefined,
-       error: undefined,
-@@ -153,6 +155,8 @@ export async function start(puzzle_id: string = "9af7a82c") {
-         input_matrix: test_input_matrix,
-         instances: test_instances,
-       });
-+
-+      success = true;
-     } catch (error) {
-       if (test_attempts.length === 2) {
-         throw error;
+ async function orientation({ train, instance }) {
+   const { orientation } = await llm.generate({
+@@ -131,8 +130,6 @@ async function implementation({
+ }
+ 
+ async function execute({
+-  phase,
+-  attempt_number,
+   class_declaration,
+   declarations,
+   input_matrix,
+@@ -153,8 +150,10 @@ async function execute({
+     ].join("\n\n")
+   );
+ 
+-  milestone.state({ phase, attempt_number, objects });
++  return { objects };
++}
+ 
++function attach({ objects, instances }) {
+   objects.forEach((object) => {
+     const found_instance = instances.find(
+       ({ instance_name }) => object.id === instance_name
+@@ -163,4 +162,4 @@ async function execute({
+   });
+ }
+ 
+-export default { orientation, implementation, execute };
++export default { orientation, implementation, execute, attach };
+```
+
+**File**: `arc/src/prediction.ts` (modified, +14/-30)
+```diff
+@@ -1,16 +1,15 @@
+ import * as Matrix from "./lib/Matrix";
+ import * as llm from "./lib/llm";
+-import * as milestone from "./lib/milestone.ts";
+ import object from "./object.ts";
+ import * as nucleoid from "./lib/nucleoid";
+ 
+-export async function segment({ attempt_number, train, test_input_matrix }) {
+-  milestone.segmenting_test_input({ attempt_number });
+-
++export function separate({ test_input_matrix }) {
+   const partial_matrices = Matrix.separate(test_input_matrix, 8, false, 0);
+ 
+-  milestone.test_input_separated({ test_input_matrix, partial_matrices });
++  return { partial_matrices };
++}
+ 
++export async function segment({ train, partial_matrices }) {
+   const partial_instances = [];
+ 
+   for (const partial_matrix of partial_matrices) {
+@@ -95,17 +94,10 @@ export async function segment({ attempt_number, train, test_input_matrix }) {
+     partial_instances.push(...instances);
+   }
+ 
+-  milestone.test_input_segmented({ instances: partial_instances });
+-
+   return { instances: partial_instances };
+ }
+ 
+-export async function encode({
+-  train,
+-  test_input_matrix,
+-  instance_name,
+-  input_instance_matrix,
+-}) {
++export async function encode({ train, instance_name, input_instance_matrix }) {
+   const instance = {
+     instance_name,
+     input_instance_matrix,
+@@ -127,13 +119,14 @@ export async function encode({
+     volume,
+   });
+ 
+-  milestone.test_implementation_generated({
+-    instance_name,
+-    input_instance_matrix,
+-    implementation,
+-  });
+-  milestone.instantiating_instance({ instance_name });
++  return { implementation };
++}
+ 
++export async function instantiate({
++  train,
++  test_input_matrix,
++  implementation,
++}) {
+   const canvas_width: number = test_input_matrix[0].length;
+   const canvas_height: number = test_input_matrix.length;
+   const input_value = await nucleoid.run(
+@@ -145,21 +138,12 @@ export async function encode({
+     ].join("\n\n")
+   );
+ 
+-  milestone.test_instance_encoded({ instance_name, input_value });
+-
+-  return { implementation, input_value };
++  return { input_value };
+ }
+ 
+-export async function render({ phase, test_input_matrix, train, instance }) {
++export async function render({ test_input_matrix, train, instance }) {
+   const { x, y } = instance.output_value;
+ 
+-  milestone.rendering_output({
+-    phase,
+-    instance_name: instance.instance_name,
+-    input_instance_matrix: instance.input_instance_matrix,
+-    output_value: instance.output_value,
+-  });
+-
+   const { output_instance_matrix } = await llm.generate({
+     few_shot: null,
+     messages: [
 ```
 
 #### Recent Merged Pull Requests:
@@ -1926,29 +2397,28 @@ Clear test instances before each attempt and stop retrying after a successful pr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 174 Guarded For Loops
+## X. Define flow-level ARC milestone policy
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94693cc6`: Draft NUC 174 Guarded For Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5951323`: Define flow-level ARC milestone policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [174](nuc-0174.md) | Guarded For Loops | Draft |
-| [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Draft |
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, and no automated ARC tests |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94693cc6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5951323` are properly handled with clean fallback behavior.

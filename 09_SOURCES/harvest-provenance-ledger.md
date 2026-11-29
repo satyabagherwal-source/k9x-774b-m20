@@ -14386,3 +14386,6 @@ Every entry in this ledger must capture:
 | `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `5bc9006b` | Multi-dimensional audit evidence | 2026-11-29T16:07:09.039Z |
 | `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `2cd1f3fa` | Multi-dimensional audit evidence | 2026-11-29T16:07:11.591Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `230d1ff1` | Multi-dimensional audit evidence | 2026-11-29T16:07:15.388Z |
+| `learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-11-29T16:26:50.800Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `adce1156` | Multi-dimensional audit evidence | 2026-11-29T16:27:06.279Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a5951323` | Multi-dimensional audit evidence | 2026-11-29T16:27:08.806Z |

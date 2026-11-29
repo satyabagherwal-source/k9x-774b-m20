@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T16:07:15.397Z",
+  "last_updated": "2026-11-29T16:27:08.817Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "78840e5ddb774f4c0419db1c71631cb9f03149945eb8098de62454f8e9b251e7",
-      "verified_at": "2026-11-29T14:06:56.012Z",
+      "content_hash": "1d5fbb5983bb110e0f228dc294ee13d5bbc15fdee331a1bbf6093e73896735fa",
+      "verified_at": "2026-11-29T16:27:08.816Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T14:06:56.012Z"
+      "last_updated": "2026-11-29T16:27:08.816Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "daddb870b685f8dff89d9d2b28457a866f455ddd15098f4912001c2e40dfc1ea",
-      "verified_at": "2026-11-27T18:08:29.858Z",
+      "content_hash": "922c6ebf950e11f01cb622ad11aa11062e40073a3b631b00f61ab2519a7c1e0b",
+      "verified_at": "2026-11-29T16:27:06.289Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T18:08:29.858Z"
+      "last_updated": "2026-11-29T16:27:06.289Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -18711,14 +18711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
-      "content_hash": "0558c0a397134845cfb0973571e326edba1a9161ad56637bd91e4761987a861c",
-      "verified_at": "2026-11-26T04:13:20.932Z",
+      "content_hash": "6537ee51c17df092b4fc049470904e04142c49c4bb682bd214995d4b4f97c95e",
+      "verified_at": "2026-11-29T16:26:50.809Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T04:13:20.932Z"
+      "last_updated": "2026-11-29T16:26:50.809Z"
     },
     "thinkingmachines/Inkling-2-Small": {
       "repository": "thinkingmachines/Inkling-2-Small",

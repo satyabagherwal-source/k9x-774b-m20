@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `6847d593`  
+> **Source Version**: `adce1156`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T18:08:28.520Z  
+> **Timestamp**: 2026-11-29T16:27:04.852Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T18:08:28.513Z  
+> **Harvest Timestamp**: 2026-11-29T16:27:04.845Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2161 stars
+- **Stars / Engagement**: 2167 stars
 
 ---
 
@@ -59,6 +59,7 @@ const fs = require('fs').promises;
 const path = require('path');
 const { resolveConfigPath } = require('../utilities/config-loader');
 const { MemoryClient } = require('../utilities/memory-client');
+const { classifyUserEntry } = require('../utilities/transcript-filter');
 
 // Import pattern detection
 const {
@@ -201,8 +202,16 @@ async function parseTranscript(transcriptPath) {
                 // Claude Code stores tool results under the user role; skip those.
                 if (isToolResultOnly(content)) continue;
 
-                lastUser = extractTextContent(content);
-                if (lastUser) break;
+                // Skip attachments (reminders, local command output) and keep
+                // looking for the typed prompt. A notification or peer message
+                // starts a turn of its own: stop, so the reply is not paired
+                // with an older prompt that was already captured.
+                const { kind, text } = classifyUserEntry(msg, extractTextContent(content));
+                if (kind === 'turnStart') break;
+                if (text) {
+                    lastUser = text;
+                    break;
+                }
             }
         }
 
@@ -333,40 +342,22 @@ async function main() {
             process.exit(0);
         }
 
+        // No typed prompt for this reply (it answers a notification or peer
+        // message): nothing to pair it with, so do not store "[no message]".
+        if (!transcript.userMessage) {
+            if (config.autoCapture.debugMode) {
+                console.log('[auto-capture] No user prompt for this turn, skipping');
+            }
+            process.exit(0);
+        }
+
         // Check user overrides
         const overrides = hasUserOverride(transcript.userMessage);
 
         if (overrides.forceSkip) {
             if (config.autoCapture.debugMode) {
                 console.log('[auto-capture] Skipped by user override (#skip)');
-            }
-            process.exit(0);
-        }
-
-        const content = transcript.combined;
-
-        // Detect patterns (unless force remember)
-        let detection;
-        if (overrides.forceRemember) {
-            detection = {
-                isValuable: true,
-                // Canonical ontology type; 'Context' was coerced away on store (#177)
-                memoryType: 'note',
-                matchedPattern: 'user-override',
-                confidence: 1.0
-            };
-            if (config.autoCapture.debugMode) {
-                console.log('[auto-capture] Force remember by user override (#remember)');
-            }
-        } else {
-            detection = detectPatterns(content, {
-                minLength: config.autoCapture.minLength,
-                enabledPatterns: config.autoCapture.patterns,
-                debugMode: config.autoCapture.debugMode
-            });
-        }
-
-        if 
+        
 ```
 
 ### Core Architecture Module: `claude-hooks/core/memory-retrieval.js`
@@ -1524,6 +1515,7 @@ const { detectProjectContext } = require('../utilities/project-detector');
 const { formatSessionConsolidation } = require('../utilities/context-formatter');
 const { detectUserOverrides, logOverride } = require('../utilities/user-override-detector');
 const { MemoryClient } = require('../utilities/memory-client');
+const { cleanUserText } = require('../utilities/transcript-filter');
 
 /**
  * Load hook configuration
@@ -1753,9 +1745,7 @@ function triggerQualityEvaluation(endpoint, apiKey, contentHash, allowSelfSigned
 
         const postData = JSON.stringify({});
 
-        const options = {
-            hostname: url.hostname,
-            port: url.p
+        const op
 ```
 
 ### Core Architecture Module: `claude-hooks/core/session-start.js`
@@ -2932,1490 +2922,1698 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bef18ef5` (2026-11-27)
-**Commit Message**: fix(sync): forward delta-sync events a hybrid hub applied to its secondary (#1506, part 1 of 2) (#2135)
+### Incident Patch 1: `504088b3` (2026-11-29)
+**Commit Message**: fix(quality): don't score with a cross-encoder when there is no query (#2156)
 
-* fix(sync): forward delta-sync events a hybrid hub applied to its secondary (#1506)
+* fix(quality): don't score with a cross-encoder when there is no query
 
-apply_remote_event writes through the primary's SQLite connection, so a spoke's
-create, edit or delete never reached the hybrid queue and Cloudflare held only the
-hub's own writes. The scheduled sync cycle now tails sync_events with a persisted
-per-secondary cursor (push_cursor and push_to_peer, ADR-0027) and replays each event
-to the secondary; the cursor moves only after it acknowledged. Each forwarded event
-is recorded in secondary_forwarded (migration 023).
+The default local model, ms-marco-MiniLM-L-6-v2, is a query-relevance
+cross-encoder and the ONNX ranker returns 0.0 for it on an empty query.
+The /evaluate endpoint without a body (since #797) and store-time async
+scoring both pass "", so with the [ml] extra installed every such memory
+was stored with quality 0.0.
 
-Part 1 of 2: the pull-side echo guard follows separately.
+QualityEvaluator now treats a cross-encoder as unavailable for a call
+without a query, in evaluate_quality and evaluate_quality_batch, so the
+remaining tiers and finally implicit signals score it, as when the model
+fails to load. Calls with a query and the DeBERTa classifier are unchanged.
 
-Assisted-by: Claude Code / Claude Sonnet 5.5
-Account: tonydzi
-Operator: Anton Dziatkovskii
+Fixes #2155
 
-* fix(sync): retry a failed edit, filter tombstones, split the forwarder (#1506)
+* fix(quality): correct the empty-query fall-through wording
 
-Review follow-ups on the secondary forwarder:
-- a failed update on a row the secondary already holds fell back to a store that was
-  refused as a duplicate, and the refusal was swallowed, so the cursor passed the edit.
-  The fallback now raises on a duplicate when it stands in for an edit.
-- _row_store read 
+The skipped cross-encoder falls through to the next configured tier
+(Groq under auto), not always to implicit signals, and the CPU batch
+path scored a " " query to near-zero rather than exactly 0.0. Say so in
+the helper docstring, the test module docstring and the changelog
+fragment, note that memories already stored with 0.0 keep it until
+re-evaluated, and fix 
 
-**File**: `changelog.d/1506.fixed.md` (added, +1/-0)
+**File**: `changelog.d/2155.fixed.md` (added, +14/-0)
 ```diff
-@@ -0,0 +1 @@
-+- **A hybrid hub forwards the delta-sync events it applied to its Cloudflare secondary (#1506).** `apply_remote_event` writes through the primary's SQLite connection, so a spoke's create, edit or delete reached the hub and every other spoke but never D1, which silently became a partial copy holding only the hub's own writes. The scheduled sync cycle now tails the hub's `sync_events` with a persisted per-secondary cursor (the `push_cursor` table and `push_to_peer` loop spokes already use) and replays each event to the secondary: a create or edit stores or updates the current row in its store, a delete deletes it. The cursor moves only after the secondary acknowledged, so a restart or a D1 outage between "applied" and "forwarded" re-delivers instead of dropping. A hub that upgrades starts at the end of its log; the drift scan keeps the backlog. Each forwarded event is recorded in the new `secondary_forwarded` table (migration 023), the identity a later pull-side guard can check. Part 1 of 2: the pull-side echo guard follows separately.
+@@ -0,0 +1,14 @@
++- **The default local quality model scored memories evaluated without a query at or near 0.0 (#2155).**
++  `ms-marco-MiniLM-L-6-v2` is a query-relevance cross-encoder: on an empty query the ONNX
++  ranker returns 0.0, and its CPU batch path scores a " " query to near-zero relevance.
++  `POST /api/quality/memories/{hash}/evaluate` without a body (since #797) and store-time
++  async scoring both pass "", so with the `[ml]` extra installed every hook-evaluated
++  session summary was stored with quality at or near 0.0; without it the model failed to
++  load and the same memories got an implicit-signals score. The evaluator now skips a
++  cross-encoder when there is no query and falls through to the next configured tier (Groq
++  under `auto`), otherwise implicit signals. Scoring with a query, and with the
++  `nvidia-quality-classifier-deberta` classifier, is unchanged. Memories already stored
++  with 0.0 keep that score until they are re-evaluated. The Groq tier no longer blocks the
++  event loop: the synchronous Groq call runs on a worker thread, one at a time per
++  evaluator, where before every Groq-scored memory (also when the local model failed to
++  load) stalled all other requests while it waited.
 ```
 
-**File**: `src/mcp_memory_service/consolidation/scheduler.py` (modified, +26/-0)
+**File**: `src/mcp_memory_service/quality/ai_evaluator.py` (modified, +49/-9)
 ```diff
-@@ -570,6 +570,7 @@ async def _run_sync_cycle(self):
-         if storage is None:
-             self.logger.warning("Delta-sync cycle skipped: consolidator has no storage")
-             return
-+        await self._forward_to_secondary(storage)
-         peers = self._resolve_sync_peers()
-         if not peers:
-             self.logger.debug("Delta-sync cycle: no peers configured (MCP_SYNC_PEERS unset)")
-@@ -580,6 +581,31 @@ async def _run_sync_cycle(self):
-                 storage, peer_id, peer, sync_from_peer, push_to_peer
-             )
+@@ -20,6 +20,13 @@
+ # depending on a provider-specific tokenizer.
+ OPENAI_COMPAT_CONTENT_PREVIEW_CHARS = 2000
  
-+    async def _forward_to_secondary(self, storage: Any) -> None:
-+        """A hybrid hub replays the events it applied to its secondary (#1506).
-+
-+        No-op for any storage without a secondary. Never raises: the cursor only moves
-+        after the secondary acknowledged, so a failed cycle is retried by the next one.
-+        """
-+        from ..storage.hybrid import HybridMemoryStorage
-+        if not isinstance(storage, HybridMemoryStorage) or storage.secondary is None:
-+            return
-+        try:
-+            from ..storage.sync.forwarder import forward_to_secondary
-+            result = await forward_to_secondary(storage)
-+            if result is not None and (result.events_pushed or result.events_failed):
-+                self.logger.info(
-+                    "Secondary forward: %s forwarded, %s failed",
-+                    _sanitize_log_value(result.events_pushed),
-+                    _sanitize_log_value(result.events_failed),
-+                )
-+        except Exception as exc:
-+            self.execution_stats['failed_jobs'] += 1
-+            self.logger.error(
-+                "Secondary forward failed: %s: %s",
-+                _sanitize_log_value(type(exc).__name__), _sanitize_log_value(exc),
-+            )
-+
-     async def _run_sync_peer_cycle(
-         self,
-         storage: Any,
-```
-
-**File**: `src/mcp_memory_service/storage/migrations/023_add_secondary_forwarded.sql` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+-- #1506: identity of every delta-sync event the hub forwarded to a hybrid secondary.
-+-- A later pull from the secondary can ask "did I push this (content_hash, op)?" before
-+-- it applies a row that is only the echo of the hub's own forward. One row per
-+-- (secondary, agent, event). Idempotent: CREATE TABLE IF NOT EXISTS.
-+CREATE TABLE IF NOT EXISTS secondary_forwarded (
-+    secondary_id TEXT NOT NULL,
-+    agent_id TEXT NOT NULL,
-+    event_id TEXT NOT NULL,
-+    content_hash TEXT NOT NULL,
-+    op TEXT NOT NULL,
-+    forwarded_at REAL NOT NULL,
-+    PRIMARY KEY (secondary_id, agent_id, event_id)
-+);
-+
-+CREATE INDEX IF NOT EXISTS idx_secondary_forwarded_hash
-+    ON secondary_forwarded(secondary_id, content_hash, op);
-```
-
-**File**: `src/mcp_memory_service/storage/migrations/rollback/023_add_secondary_forwarded.down.sql` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+-- Rollback 023: drop the secondary forwarder identity table (#1506).
-+DROP INDEX IF EXISTS idx_secondary_forwarded_hash;
-+DROP TABLE IF EXISTS secondary_forwarded;
-```
-
-**File**: `src/mcp_memory_service/storage/sync/forwarder.py` (added, +193/-0)
-```diff
-@@ -0,0 +1,193 @@
-+"""Forward delta-sync events to a hybrid hub's secondary backend (#1506).
-+
-+``apply_remote_event`` writes through the primary's SQLite connection, so a spoke's
-+create, edit or delete never reaches the hybrid queue that feeds Cloudflare. This
-+module tails the hub's own ``sync_events`` log with a persisted cursor per secondary
-+(the same ``push_cursor`` table and ``push_to_peer`` loop a spoke uses toward a hub,
-+ADR-0027) and replays each event to the secondary.
-+
-+Why not enqueue from the apply path: ``BackgroundSyncService.operation_queue`` is an
-+in-memory ``asyncio.Queue``. A restart, or a full queue, between "applied on the hub"
-+and "pushed to D1" would lose the change with nothing left to notice it. The event
-+log is durable and the cursor only moves after the secondary acknowledged.
-+
-+Passport
-+    in:      a ``HybridMemoryStorage`` (``.primary``, ``.secondary``, ``.sync_service``)
-+    out:     ``PushResult`` from ``push_to_peer``; one ``secondary_forwarded`` row per
-+             forwarded event (the identity a later pull can use to recognise its echo)
-+    callers: ``consolidation/scheduler.py`` ``_run_sync_cycle``
-+    breaks:  forwarding stops, Cloudflare keeps only the hub's own writes (#1506)
-+"""
-+
-+from __future__ import annotations
-+
-+import logging
-+import time
-+from typing import Any
-+
-+from ..mixins.base import _sanitize_log_value
-+from .apply import _sqlite, _sync_lock
-+from .orchestrator import PushResult, advance_push_cursor, push_to_peer
-+
-+logger = logging.getLogger(__name__)
-+
-+# Phrases a secondary answers a delete with when the row is already gone: the delete
-+# has nothing left to do, so the event counts as delivered.
-+_ALREADY_GONE = ("not found", "already deleted", "does not exist")
-+
-+
-+def secondary_id_for(secondary: Any) -> str:
-+    """Stable cursor key for a secondary, e.g. ``secondary:cloudflarestorage``."""
-+    return "secondary:" + type(secondary).__name__.lower()
-+
-+
-+def _row_store(conn, content_hash: str) -> str | None:
-+    row = conn.execute(
-+        "SELECT store FROM memories WHERE content_hash = ? AND deleted_at IS NULL", (content_hash,)
-+    ).fetchone()
-+    return row[0] if row else None
-+
-+
-+class SecondaryForwarder:
-+    """``PushPeerAdapter`` whose peer is the hybrid hub's own secondary backend."""
-+
-+    ontology_sync = False  # memory events only: the secondary has no ontology overlay
-+
-+    def __init__(self, hybrid: Any):
-+        self.hybrid = hybrid
-+        self.secondary_id = secondary_id_for(hybrid.secondary)
-+
-+    async def push_events(self, events: list[dict[str, Any]]) -> dict[str, Any]:
-+        results: list[dict[str, Any]] = []
-+        failed = 0
-+        for event in events:
-+            try:
-+                status = await self._forward_one(event)
-+            except Exception as exc:  # noqa: BLE001  the cursor must stop at the first failure
-+                logger.warning(
-+                    "Forward to %s failed for event %s: %s: %s",
-+                    _sanitize_log_value(self.secondary_id),
-+                    _sanitize_log_value(event.get("event_id")),
-+                    _sanitize_log_value(type(exc).__name__),
-+                    _sanitize_log_value(exc),
-+                )
-+                results.append({"event_id": event["event_id"], "status": "failed"})
-+                failed += 1
-+                break
-+            results.append({"event_id": event["event_id"], "status": status})
-+            self._record(event)
-+        return {"results": results, "failed": failed}
-+
-+    async def _forward_one(self, event: dict[str, Any]) -> str:
-+        op = event["op"]
-+        content_hash = event["content_hash"]
-+        if op == "delete":
-+            return await self._forward_delete(content_hash)
-+
-+        # create / update_metadata: replay the CURRENT primary row, not the event body.
-+        # The hub already resolved conflicts when it applied the event, so the row is
-+        # the winner; a later event for the same hash will replay it again, harmlessly.
-+        primary = self.hybrid.primary
-+        state = await primary.get_sync_state_for_hash(content_hash)
-+        if state is None or state[1] is not None:
-+            return "skipped_gone"  # tombstoned since: its delete event follows in the log
-+        memory = await primary.get_by_hash(content_hash)
-+        if memory is None:
-+            raise RuntimeError("primary row unreadable")
-+        if op == "update_metadata":
-+            return await self._forward_edit(memory)
-+        return await self._forward_create(memory)
-+
-+    async def _forward_delete(self, content_hash: str) -> str:
-+        state = await self.hybrid.primary.get_sync_state_for_hash(content_hash)
-+        if state is not None and state[1] is None:
-+            # Re-created on the hub after this delete: the delete is stale, and the
-+            # create event later in the log carries the live row to the secondary.
-+            return "skipped_recreated"
-+        ok, me
-```
-
-**File**: `tests/unit/test_secondary_forwarder_1506.py` (added, +237/-0)
-```diff
-@@ -0,0 +1,237 @@
-+"""A hybrid hub forwards delta-sync events it applied to its secondary (#1506).
-+
-+``apply_remote_event`` writes through the primary's SQLite connection, so a spoke's
-+create, edit and delete never reached the hybrid queue and Cloudflare stayed a partial
-+copy. These tests run the real pieces: a SQLite-vec primary, a CloudflareStorage whose
-+D1 calls run on an in-memory SQLite database, and ``forward_to_secondary`` tailing the
-+hub's ``sync_events`` with a persisted cursor.
-+"""
-+
-+import json
-+import os
-+import shutil
-+import tempfile
-+import time
-+
-+import pytest
-+import pytest_asyncio
-+
-+from mcp_memory_service.models.memory import Memory
-+from mcp_memory_service.storage.hybrid import BackgroundSyncService, HybridMemoryStorage
-+from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
-+from mcp_memory_service.storage.sync.apply import apply_remote_event
-+from mcp_memory_service.storage.sync.forwarder import (
-+    forward_to_secondary,
-+    secondary_id_for,
-+)
-+from mcp_memory_service.storage.sync.orchestrator import get_push_cursor
-+from mcp_memory_service.utils.hashing import generate_content_hash
-+from tests.unit.test_cloudflare_store_scope import _FakeD1, cloudflare_storage, d1  # noqa: F401
-+
-+
-+@pytest.fixture(autouse=True)
-+def _eventlog_on(monkeypatch):
-+    monkeypatch.setenv("MCP_SYNC_EVENTLOG", "on")
-+
-+
-+def _build_hub(tmp, cloudflare_storage):  # noqa: F811
-+    hub = HybridMemoryStorage(sqlite_db_path=os.path.join(tmp, "hub.db"))
-+    hub.secondary = cloudflare_storage
-+    hub.sync_service = BackgroundSyncService(hub.primary, cloudflare_storage)
-+    return hub
-+
-+
-+@pytest_asyncio.fixture
-+async def hub(cloudflare_storage, d1):  # noqa: F811
-+    await cloudflare_storage._initialize_d1_schema()
-+    tmp = tempfile.mkdtemp(prefix="mcp-test-forwarder-")
-+    hub = _build_hub(tmp, cloudflare_storage)
-+    await hub.primary.initialize()
-+    # First call pins the cursor at the end of the (empty) log, as it would on upgrade.
-+    assert await forward_to_secondary(hub) is not None
-+    yield hub
-+    await hub.primary.close()
-+    shutil.rmtree(tmp, ignore_errors=True)
-+
-+
-+@pytest_asyncio.fixture
-+async def spoke():
-+    tmp = tempfile.mkdtemp(prefix="mcp-test-forwarder-spoke-")
-+    storage = SqliteVecMemoryStorage(os.path.join(tmp, "spoke.db"))
-+    await storage.initialize()
-+    yield storage
-+    await storage.close()
-+    shutil.rmtree(tmp, ignore_errors=True)
-+
-+
-+def _memory(content):
-+    now = time.time()
-+    return Memory(content=content, content_hash=generate_content_hash(content),
-+                  tags=["spoke"], created_at=now, updated_at=now)
-+
-+
-+def _events(storage):
-+    cur = storage.conn.execute(
-+        "SELECT seq, schema_version, event_id, op, content_hash, agent_id, hlc_physical, "
-+        "hlc_logical, embedding_model, embedding_dim, payload FROM sync_events ORDER BY seq"
-+    )
-+    return [
-+        {"seq": r[0], "schema_version": r[1] or 1, "event_id": r[2], "op": r[3],
-+         "content_hash": r[4], "agent_id": r[5], "hlc_physical": r[6], "hlc_logical": r[7],
-+         "embedding_model": r[8], "embedding_dim": r[9],
-+         "payload": json.loads(r[10]) if r[10] else {}}
-+        for r in cur.fetchall()
-+    ]
-+
-+
-+def _hub_applies_spoke_log(spoke, hub):
-+    for event in _events(spoke):
-+        apply_remote_event(hub, event)
-+
-+
-+async def _spoke_writes_reach_hub(spoke, hub, memory):
-+    ok, msg = await spoke.store(memory, skip_semantic_dedup=True)
-+    assert ok, msg
-+    _hub_applies_spoke_log(spoke, hub)
-+
-+
-+@pytest.mark.asyncio
-+async def test_spoke_create_reaches_cloudflare(hub, spoke, d1):  # noqa: F811
-+    memory = _memory("A spoke wrote this and the hub applied it.")
-+    await _spoke_writes_reach_hub(spoke, hub, memory)
-+    assert d1.row(memory.content_hash) is None  # the bug: applied on the hub only
-+
-+    result = await forward_to_secondary(hub)
-+
-+    assert result.events_failed == 0 and result.events_pushed >= 1
-+    assert d1.row(memory.content_hash)["deleted_at"] is None
-+
-+
-+@pytest.mark.asyncio
-+async def test_spoke_delete_reaches_cloudflare(hub, spoke, d1):  # noqa: F811
-+    memory = _memory("A spoke wrote this and then deleted it.")
-+    await _spoke_writes_reach_hub(spoke, hub, memory)
-+    await forward_to_secondary(hub)
-+    assert d1.row(memory.content_hash) is not None
-+
-+    ok, msg = await spoke.delete(memory.content_hash)
-+    assert ok, msg
-+    _hub_applies_spoke_log(spoke, hub)
-+    await forward_to_secondary(hub)
-+
-+    assert d1.row(memory.content_hash)["deleted_at"] is not None
-+
-+
-+@pytest.mark.asyncio
-+async def test_spoke_edit_reaches_cloudflare(hub, spoke, d1):  # noqa: F811
-+    memory = _memory("A spoke wrote this and then retagged it.")
-+    await _spoke_writes_reach_hub(spoke, hub, memory)
-+    await forward_to_secondary(hub)
-+
-+    ok, msg = await spoke.update_memory_metadata(memory.content_hash, {"tags": ["spoke", "edited"]})
-+    assert ok, msg
-+    _hub_applies_spoke_log(
-```
-
-**File**: `tests/unit/test_secondary_forwarder_retry_1506.py` (added, +98/-0)
-```diff
-@@ -0,0 +1,98 @@
-+"""Review follow-ups for the secondary forwarder (#1506, #2135).
-+
-+A failed edit on a row the secondary already holds must be retried, not skipped, and the
-+live-store lookup must ignore tombstoned rows.
-+"""
-+
-+import sqlite3
-+
-+import pytest
-+
-+from mcp_memory_service.storage.sync.forwarder import (
-+    _row_store,
-+    forward_to_secondary,
-+    secondary_id_for,
-+)
-+from mcp_memory_service.storage.sync.orchestrator import get_push_cursor
-+from tests.unit.test_cloudflare_store_scope import cloudflare_storage, d1  # noqa: F401
-+from tests.unit.test_secondary_forwarder_1506 import (  # noqa: F401
-+    _eventlog_on,
-+    _hub_applies_spoke_log,
-+    _memory,
-+    _spoke_writes_reach_hub,
-+    hub,
-+    spoke,
-+)
-+
-+
-+@pytest.mark.asyncio
-+async def test_failed_edit_on_an_existing_row_is_retried_not_skipped(
-+    hub, spoke, d1, cloudflare_storage  # noqa: F811
-+):
-+    memory = _memory("The secondary has this row but the edit fails once.")
-+    await _spoke_writes_reach_hub(spoke, hub, memory)
-+    await forward_to_secondary(hub)
-+    sid = secondary_id_for(cloudflare_storage)
-+
-+    ok, msg = await spoke.update_memory_metadata(memory.content_hash, {"tags": ["spoke", "edited"]})
-+    assert ok, msg
-+    _hub_applies_spoke_log(spoke, hub)
-+    before = get_push_cursor(hub, sid)
-+
-+    async def _down(*args, **kwargs):
-+        raise RuntimeError("D1 unavailable")
-+
-+    original = cloudflare_storage.update_memory_metadata
-+    cloudflare_storage.update_memory_metadata = _down
-+    try:
-+        result = await forward_to_secondary(hub)
-+    finally:
-+        cloudflare_storage.update_memory_metadata = original
-+
-+    # The create fallback is refused as a duplicate: that must not count as delivered.
-+    assert result.events_failed == 1
-+    assert get_push_cursor(hub, sid) == before
-+    assert (await forward_to_secondary(hub)).events_failed == 0
-+    tags = {r[0] for r in d1.db.execute(
-+        "SELECT t.name FROM memory_tags mt JOIN tags t ON t.id = mt.tag_id "
-+        "JOIN memories m ON m.id = mt.memory_id WHERE m.content_hash = ?",
-+        (memory.content_hash,),
-+    ).fetchall()}
-+    assert tags == {"spoke", "edited"}
-+
-+
-+def test_row_store_lookup_ignores_a_tombstoned_row():
-+    conn = sqlite3.connect(":memory:")
-+    conn.execute("CREATE TABLE memories (content_hash TEXT, store TEXT, deleted_at REAL)")
-+    conn.execute("INSERT INTO memories VALUES ('live', 'a', NULL), ('gone', 'b', 1.0)")
-+    assert _row_store(conn, "live") == "a"
-+    assert _row_store(conn, "gone") is None
-+
-+
-+@pytest.mark.asyncio
-+async def test_recreated_row_refreshes_tags_on_the_secondary(
-+    hub, spoke, d1, cloudflare_storage  # noqa: F811
-+):
-+    """Delete + re-create with new tags before forwarding: the delete is skipped as
-+    stale, the create is refused as a duplicate, and the old tags must still be replaced."""
-+    memory = _memory("Recreated on the spoke with different tags.")
-+    await _spoke_writes_reach_hub(spoke, hub, memory)
-+    await forward_to_secondary(hub)
-+
-+    ok, msg = await spoke.delete(memory.content_hash)
-+    assert ok, msg
-+    again = _memory(memory.content)
-+    again.tags = ["spoke", "recreated"]
-+    ok, msg = await spoke.store(again, skip_semantic_dedup=True)
-+    assert ok, msg
-+    _hub_applies_spoke_log(spoke, hub)
-+
-+    result = await forward_to_secondary(hub)
-+
-+    assert result.events_failed == 0
-+    tags = {r[0] for r in d1.db.execute(
-+        "SELECT t.name FROM memory_tags mt JOIN tags t ON t.id = mt.tag_id "
-+        "JOIN memories m ON m.id = mt.memory_id WHERE m.content_hash = ?",
-+        (memory.content_hash,),
-+    ).fetchall()}
-+    assert tags == {"spoke", "recreated"}
-```
-
----
-
-### Incident Patch 2: `6847d593` (2026-11-27)
-**Commit Message**: fix(auth): remove the fail-closed store guards and let per-store grants reach memory_explore and memory_detail (#2120) (#2145)
-
-* fix(auth): remove the fail-closed store guards and let per-store grants reach memory_explore and memory_detail (#2120)
-
-Every backend confines hash-addressed operations to store (sqlite_vec,
-hybrid, cloudflare, milvus; remote_http refuses a named store at the
-backend until the peer advertises store_scoped_access), so the handler
-and service branches that refused on get_by_hash_is_store_scoped are
-removed and store is handed to the storage call. store_grant_target and
-require_store_scope keep reading the flag on the live storage object.
-
-Closes #2120. Closes #1683.
-
-* fix(graph): read memory_detail chunk rows unscoped for store="all" (#2120)
-
-`all` is the tools' unscoped sentinel, but _hydrate_chunks handed it to
-get_by_hash unchanged, and SQLite filters on `store = 'all'`, so every
-chunk came back without text. Translate it to None as resolve_store does.
-
----------
-
-Co-authored-by: massimiliano1991 <[REDACTED_EMAIL]>
-Co-authored-by: x <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/2120.removed.md` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+- **The fail-closed store guards are gone, and a per-store credential reaches
-+  `memory_explore` and `memory_detail` (#2120, closes #1683, massimiliano1991).** Every
-+  backend now confines hash-addressed operations to `store` (sqlite_vec, hybrid,
-+  cloudflare and milvus always; remote_http against a peer that advertises
-+  `store_scoped_access`, refusing a named store otherwise), so the branches that refused
-+  a store-scoped call by reading `get_by_hash_is_store_scoped` were removed from the
-+  `content_hash` lookup in `memory_search`, `memory_update`, `memory_detail`, the REST
-+  delete and update routes (including the content-edit helpers from #2129: the
-+  replacement lookup, the split-chunk lookup and update, and the versioned path),
-+  `evolve_memory` and the harvester's evolution path. The
-+  handlers now pass `store` to the storage call and let the backend answer.
-+  `memory_detail` also reads each chunk row with the claimed store. The flag is still
-+  read in two places, on the live storage object: `store_grant_target` and
-+  `require_store_scope` accept a `read:<store>`/`write:<store>` credential only where the
-+  backend confines, so remote_http against an older peer still refuses one.
-+  `memory_graph` stays on the global grant, because `connected`, `path` and `subgraph`
-+  walk association edges that take no `store`.
-```
-
-**File**: `src/mcp_memory_service/harvest/harvester.py` (modified, +2/-5)
-```diff
-@@ -359,13 +359,10 @@ async def _try_evolve(
-         if not hasattr(self.memory_service, "storage") or not self.memory_service.storage:
-             return False, None
- 
--        # A caller confined to one store may only evolve a memory of that store.
--        # Where get_by_hash ignores ``store`` that cannot be guaranteed, so the
--        # candidate is stored as its own memory instead (as memory_update refuses).
-+        # A caller confined to one store may only evolve a memory of that store:
-+        # the similarity search and the versioned update both take ``store``.
-         store_kw = {}
-         if store not in (None, "all"):
--            if not getattr(self.memory_service.storage, "get_by_hash_is_store_scoped", False):
--                return False, None
-             store_kw = {"store": store}
- 
-         try:
-```
-
-**File**: `src/mcp_memory_service/server/handlers/graph.py` (modified, +11/-12)
-```diff
-@@ -912,18 +912,23 @@ async def _resolve_entity_name(graph, entity_id: str, store=None):
-     )
++# Groq calls in flight at once, per evaluator. The bridge is synchronous and
++# used to run on the event loop; it now runs on a worker thread, and this bound
++# keeps one evaluator's store batch (MCP_QUALITY_BATCH_SIZE, default 32) from
++# bursting into Groq's rate limit. Separate evaluators (the async scorer, and
++# each /evaluate request's QualityScorer) each have their own.
++GROQ_MAX_CONCURRENT_CALLS = 1
++
+ _SCORE_NUMBER_PATTERN = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
  
  
--async def _hydrate_chunks(storage, memory_hashes, scoring=None, graph=None, entity_degree=0):
-+async def _hydrate_chunks(
-+    storage, memory_hashes, scoring=None, graph=None, entity_degree=0, store=None
-+):
-     """Fetch real chunk content for an entity's linked memories.
+@@ -75,6 +82,27 @@ def _parse_score_response(response_text: str) -> float:
+     return score
  
-     Ranks by quality_score when available (simple sort, no composite scoring).
-     Returns shape: {hash, content, relevance} where relevance = quality_score or None.
-+    ``store`` confines each row read to the caller's partition (``None`` or
-+    ``"all"`` is unscoped).
  
-     When scoring="composite": enrich with composite_score + score_components,
-     re-rank by composite (opt-in, Issue #55).
++def _ranker_lacks_its_query(ranker: ONNXRankerModel, query: str) -> bool:
++    """True when ``ranker`` scores query relevance and there is no query to score.
++
++    A cross-encoder (ms-marco-MiniLM-L-6-v2, the default local model) rates how
++    well a document answers a query, so without one it has nothing to score:
++    score_quality returns 0.0, and the CPU batch path substitutes " " and
++    returns a near-zero relevance. Callers that evaluate a memory on its own
++    pass "" (the /evaluate endpoint without a body since #797, store-time async
++    scoring), so with the model loaded such memories scored at or near 0.0
++    (#2155). Treating the model as unavailable for that call lets the next
++    configured tier (Groq under 'auto'), otherwise implicit signals, score it.
++    A classifier (nvidia-quality-classifier-deberta) ignores the query and is
++    unaffected.
++    """
++    # Anything not declared a cross-encoder keeps the old path; getattr covers
++    # test doubles that define no model_config at all.
++    model_type = getattr(ranker, 'model_config', {}).get('type')
++    is_cross_encoder = model_type == 'cross-encoder'
++    return is_cross_encoder and not (query and query.strip())
++
++
+ class QualityEvaluator:
      """
-     chunks = []
-     for h in memory_hashes:
--        mem = await storage.get_by_hash(h)
-+        # ``all`` is the tools' unscoped sentinel; the storage API spells it None.
-+        mem = await storage.get_by_hash(h, store=None if store == "all" else store)
-         content = (mem.content or "")[:500] if mem else None
-         quality = getattr(mem, "quality_score", None) if mem else None
-         chunks.append({
-@@ -1015,20 +1020,14 @@ async def get_entity_detail(
- 
-     # Per-store confinement (read). The entity graph carries no store of its
-     # own, so the graph layer confines every entity lookup through the store of
--    # the memory behind each link (#2118); the old `limit * 10` scan-then-filter
--    # window is gone with it. A backend whose get_by_hash ignores ``store``
--    # still cannot honour a store-restricted credential, so that case keeps
--    # failing closed until #2120 removes the guard.
--    if store is not None and store != "all" and not getattr(
--        storage, "get_by_hash_is_store_scoped", False
--    ):
--        raise ValueError("store-scoped memory_detail is not supported on this backend")
--
-+    # the memory behind each link (#2118), and the chunk rows are read with the
-+    # same ``store`` (#2120).
-     memory_hashes = await graph.find_memories_by_entity(name, limit=limit, store=store)
- 
-     entity_degree = len(memory_hashes)  # proxy for centrality
-     chunks = await _hydrate_chunks(
--        storage, memory_hashes, scoring=scoring, graph=graph, entity_degree=entity_degree
-+        storage, memory_hashes, scoring=scoring, graph=graph,
-+        entity_degree=entity_degree, store=store,
-     )
-     related_entities = (
-         await _discover_related_entities(graph, memory_hashes, max_hops, store=store)
-```
-
-**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +9/-16)
-```diff
-@@ -1312,10 +1312,10 @@ async def _search_tag_fallback(
- 
- 
- async def _retrieve_by_hash(storage, content_hash: str, store):
--    if store is not None and not getattr(storage, "get_by_hash_is_store_scoped", False):
--        return {
--            "error": "store-scoped content_hash lookup is not supported on this storage backend"
--        }, None
-+    # Every backend confines get_by_hash to ``store`` (remote_http refuses a
-+    # named store against a peer that does not advertise store_scoped_access,
-+    # and reports the memory as missing), so a hash from another store comes
-+    # back as not found (#2120).
-     memory = await storage.get_by_hash(content_hash, store=store)
-     memories = [memory.to_dict()] if memory else []
-     return {
-@@ -1862,15 +1862,13 @@ async def handle_update_memory_metadata(server, arguments: dict) -> List[types.T
-         # gate authorizes the *claimed* store, but the update resolves by
-         # content_hash and would otherwise ignore it — so a token scoped to one
-         # store could update another store's memory. When a store is claimed,
--        # resolve the hash within it first: on backends whose get_by_hash honors
--        # ``store`` a hash from another store comes back missing -> not found;
--        # backends that ignore ``store`` can't prove confinement, so a
--        # store-scoped update fails closed there (real storage-layer enforcement
--        # is the follow-up issue, after which this pre-check can be removed).
-+        # resolve the hash within it first: get_by_hash confines to ``store`` on
-+        # every backend, so a hash from another store comes back missing -> not
-+        # found (remote_http refuses a named store against a peer that does not
-+        # advertise store_scoped_access, which reads the same way) (#2120).
-         claimed_store = arguments.get("store")
-         # Handed to the storage calls below as well, so the lookup and the write
--        # themselves are confined (#1875). Only set after the capability check,
--        # so a backend that would ignore ``store`` never receives it.
-+        # themselves are confined (#1875).
-         scope: dict = {}
-         if claimed_store is not None and claimed_store != "all":
-             # Raise rather than return: a refused update must surface as a tool
-@@ -1879,11 +1877,6 @@ async def handle_update_memory_metadata(server, arguments: dict) -> List[types.T
-             # both map a raised exception to isError; the broad except below
-             # re-raises PermissionError so it is not flattened into a
-             # success-looking TextContent.
--            if not getattr(storage, "get_by_hash_is_store_scoped", False):
--                raise PermissionError(
--                    "store-scoped updates are not supported on this storage backend; "
--                    "omit 'store' or use a globally-scoped credential"
--                )
-             if await storage.get_by_hash(content_hash, store=claimed_store) is None:
-                 raise PermissionError("memory not found in the requested store")
-             scope = {"store": claimed_store}
-```
-
-**File**: `src/mcp_memory_service/server_impl.py` (modified, +10/-6)
-```diff
-@@ -1633,20 +1633,24 @@ def _rate_limit_error(
-     # on a backend whose get_by_hash honours it. A per-store grant
-     # (read:<s>/write:<s>) authorizes only these: every other tool acts on all
-     # partitions, so naming a store there must not unlock it. memory_explore
--    # and memory_detail are left out: the entity graph is not partitioned, so
--    # their entity names and related entities span every store (#1683).
-+    # and memory_detail joined once the entity lookups were confined through
-+    # the store of the memory behind each link (#2118, #2119) and the chunk
-+    # rows read with ``store`` (#2120). memory_graph stays on the global grant:
-+    # its connected/path/subgraph actions walk association edges that take no
-+    # ``store`` on either graph backend.
-     STORE_CONFINED_TOOLS = frozenset({
-         "memory_store", "memory_store_session", "memory_search", "memory_list",
--        "memory_delete", "memory_update",
-+        "memory_delete", "memory_update", "memory_explore", "memory_detail",
-     })
- 
-     async def store_grant_target(self, name: Optional[str], arguments: Optional[dict] = None) -> Optional[str]:
-         """Return the store a per-store grant may authorize this call for.
- 
-         ``None`` means only the global grant will do: the call names no store
--        (or ``all``), the tool ignores ``store``, or the backend's get_by_hash
--        ignores ``store`` and so cannot
--        prove confinement (storage-layer enforcement is #1683). The SDK dispatch
-+        (or ``all``), the tool ignores ``store``, or the live backend does not
-+        confine ``store``. Every local backend does; remote_http does only
-+        against a peer that advertises ``store_scoped_access``, so its flag is
-+        read here on the storage object rather than assumed. The SDK dispatch
-         gate and the /mcp shim both ask this, so the transports cannot disagree.
-         """
-         arguments = arguments or {}
-```
-
-**File**: `src/mcp_memory_service/services/memory_service.py` (modified, +0/-6)
-```diff
-@@ -735,12 +735,6 @@ async def evolve_memory(
- 
-         store_kw: Dict[str, Any] = {}
-         if store not in (None, "all"):
--            if not getattr(self.storage, "get_by_hash_is_store_scoped", False):
--                return (
--                    False,
--                    "Store-scoped memory evolution is not supported by the active storage backend",
--                    None,
--                )
-             store_kw = {"store": store}
- 
-         # Storage inherits omitted tags/type from the old version; keep that
-```
-
-**File**: `src/mcp_memory_service/storage/base.py` (modified, +6/-7)
-```diff
-@@ -546,11 +546,12 @@ async def get_by_exact_content(self, content: str, store: Optional[str] = None)
-         """
-         raise NotImplementedError("Subclasses must implement get_by_exact_content")
- 
--    # Whether get_by_hash honors ``store`` (confines the lookup to that
--    # partition). Backends that accept ``store`` but ignore it leave this
--    # False, so a store-scoped hash-addressed operation must fail closed on
--    # them until the storage layer enforces ``store`` everywhere (follow-up
--    # issue). Overridden True on sqlite_vec and hybrid.
-+    # Whether get_by_hash, delete and update_memory_metadata confine to
-+    # ``store``. True on sqlite_vec, hybrid, cloudflare and milvus; remote_http
-+    # sets it at runtime from the peer's ``store_scoped_access`` and refuses a
-+    # named store until then. A per-store credential is accepted only where
-+    # this is True (store_grant_target, require_store_scope). The default stays
-+    # False so a backend that has not said it confines is not trusted to.
-     get_by_hash_is_store_scoped: bool = False
- 
-     @abstractmethod
-@@ -914,8 +915,6 @@ async def update_memory_metadata(
-             preserve_timestamps: Whether to preserve original created_at timestamp
-             store: Confine the update to this store; a memory in another store
-                 is reported as not found. ``None`` or ``"all"`` is unscoped.
--                Only backends with ``get_by_hash_is_store_scoped`` honor it
--                (#1683); callers pass it only to those.
- 
-         Returns:
-             Tuple of (success, message)
-```
-
-**File**: `src/mcp_memory_service/web/api/memories.py` (modified, +8/-36)
-```diff
-@@ -512,14 +512,8 @@ async def delete_memory(
-         if not existing:
-             raise HTTPException(status_code=404, detail="Memory not found")
- 
--        # Confine the delete itself, not only the lookup before it. Backends
--        # that cannot confine do not accept a named ``store`` yet.
--        scope = (
--            {"store": resolve_store(store)}
--            if getattr(storage, "get_by_hash_is_store_scoped", False)
--            else {}
--        )
--        success, message = await storage.delete(content_hash, **scope)
-+        # Confine the delete itself, not only the lookup before it.
-+        success, message = await storage.delete(content_hash, store=resolve_store(store))
-         
-         # Broadcast SSE event for memory deletion
-         try:
-@@ -598,11 +592,7 @@ async def _store_unversioned_replacement(
-     if not success:
-         if "Duplicate content detected (exact match)" not in message:
-             return False, message, None, False
--        lookup_store = (
--            resolve_store(store)
--            if getattr(storage, "get_by_hash_is_store_scoped", False)
--            else None
--        )
-+        lookup_store = resolve_store(store)
-         existing = await storage.get_by_hash(replacement.content_hash, store=lookup_store)
-         # A previous attempt may have stored the replacement before the
-         # original deletion failed. Resume only when every editable field matches;
-@@ -659,11 +649,7 @@ async def _store_unversioned_split_replacement(
-     max_length: int,
- ) -> Tuple[bool, str, Optional[str], bool]:
-     """Split an oversized replacement the same way store_memory() does."""
--    lookup_store = (
--        resolve_store(store)
--        if getattr(storage, "get_by_hash_is_store_scoped", False)
--        else None
--    )
-+    lookup_store = resolve_store(store)
-     chunks = split_content(
-         replacement.content,
-         max_length=max_length,
-@@ -673,11 +659,6 @@ async def _store_unversioned_split_replacement(
-     stored_chunks = []
-     claimed_chunk_hashes = set()
-     original_reused = False
--    scope = (
--        {"store": resolve_store(store)}
--        if getattr(storage, "get_by_hash_is_store_scoped", False)
--        else {}
--    )
-     for index, chunk in enumerate(chunks):
-         plain_chunk_hash = generate_content_hash(chunk)
-         chunk_hash = plain_chunk_hash
-@@ -718,7 +699,7 @@ async def _store_unversioned_split_replacement(
-                         "metadata": chunk_metadata,
-                     },
-                     preserve_timestamps=True,
--                    **scope,
-+                    store=resolve_store(store),
-                 )
-                 if not fields_ok:
-                     return False, (
-@@ -828,11 +809,7 @@ async def _update_memory_content(
-         if success and not new_hash:
-             new_hash = content_hash
-     elif hasattr(storage, "update_memory_versioned"):
--        version_store = (
--            resolve_store(store)
--            if getattr(storage, "get_by_hash_is_store_scoped", False)
--            else None
--        )
-+        version_store = resolve_store(store)
-         success, message, new_hash = await memory_service.evolve_memory(
-             content_hash,
-             request.content,
-@@ -890,16 +867,11 @@ async def _update_memory_metadata_fields(
-             memory=memory_to_response(existing_memory),
-         )
- 
--    scope = (
--        {"store": resolve_store(store)}
--        if getattr(storage, "get_by_hash_is_store_scoped", False)
--        else {}
--    )
-     success, message = await storage.update_memory_metadata(
-         content_hash=content_hash,
-         updates=updates,
-         preserve_timestamps=True,
--        **scope,
-+        store=resolve_store(store),
-     )
-     if not success:
-         return MemoryUpdateResponse(
-@@ -908,7 +880,7 @@ async def _update_memory_metadata_fields(
-             content_hash=content_hash,
-         )
- 
--    updated_memory = await storage.get_by_hash(content_hash)
-+    updated_memory = await storage.get_by_hash(content_hash, store=resolve_store(store))
-     return MemoryUpdateResponse(
-         success=True,
-         message=message,
-```
-
----
-
-### Incident Patch 3: `d1ead3b2` (2026-11-27)
-**Commit Message**: fix: stop dashboard edits from being rejected as duplicates of the original (#2129)
-
-* fix: stop dashboard edits from being rejected as duplicates of the original
-
-Content edits now go through PUT /memories/{hash}: backends with
-update_memory_versioned evolve the memory in place, and backends
-without it (hybrid, cloudflare) store a replacement with semantic
-dedup skipped for that store call, then delete the old hash, instead
-of the old create-then-delete flow whose dedup rejected the edit as a
-duplicate of the original memory. Oversized replacements split and
-reuse matching chunks, SSE events notify other dashboard clients, and
-the response only reports success after the replacement is stored.
-
-Also hardens sqlite-vec versioned updates for repeated or same-hash
-text: new versions get a unique hash and a monotonic family version,
-so restoring earlier text and capitalization-only edits keep their
-lineage and point-in-time visibility.
-
-Adds API, storage, sync and dashboard regression tests: 102 pytest
-tests pass with the change, 19 of them fail without it; the dashboard
-node tests pass.
-
-Fixes #2044
-
-* fix: address Greptile review on dashboard content edits
-
-- Milvus update_memory_ver
-
-**File**: `changelog.d/2044.fixed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+- **Dashboard edits no longer reject a memory as a duplicate of itself (#2044, zlg-codes).** Content changes now use the original memory's versioned-update endpoint, while tag-only edits ignore outer whitespace instead of creating a new version. Oversized edits split on every backend, Milvus stores restored text as a new version within the selected store, and reused chunks must match the edited text and fields exactly. Repeated chunks keep separate rows and position indexes.
-```
-
-**File**: `src/mcp_memory_service/storage/milvus.py` (modified, +50/-16)
-```diff
-@@ -3047,13 +3047,34 @@ async def update_memory(self, memory: Memory) -> bool:
-         )
-         return success
- 
-+    async def _is_current_or_versioned_ancestor(
-+        self, candidate_hash: str, current_hash: str, store: str
-+    ) -> bool:
-+        """Return whether a row is the current version or one of its ancestors."""
-+        visited = set()
-+        while candidate_hash not in visited:
-+            if candidate_hash == current_hash:
-+                return True
-+            visited.add(candidate_hash)
-+            candidate = await self.get_by_hash(candidate_hash, store=store)
-+            if candidate is None:
-+                return False
-+            successor = (candidate.metadata or {}).get("superseded_by")
-+            if successor == current_hash:
-+                return True
-+            if not isinstance(successor, str):
-+                return False
-+            candidate_hash = successor
-+        return False
-+
-     async def update_memory_versioned(
-         self,
-         content_hash: str,
-         new_content: str,
-         new_tags: Optional[List[str]] = None,
-         new_memory_type: Optional[str] = None,
-         reason: Optional[str] = None,
-+        store: Optional[str] = None,
-     ) -> Tuple[bool, str, Optional[str]]:
-         """Non-destructive versioned update: store a new revision, supersede the old.
- 
-@@ -3079,7 +3100,7 @@ async def update_memory_versioned(
-                 except Exception as exc:  # noqa: BLE001
-                     return False, f"Failed to generate embedding: {exc}", None
- 
--                existing, row_store = await self._get_for_write(content_hash, None)
-+                existing, row_store = await self._get_for_write(content_hash, store)
-                 if existing is None:
-                     return False, f"Memory {content_hash} not found", None
-                 if (existing.metadata or {}).get("superseded_by") is not None:
-@@ -3101,22 +3122,34 @@ async def update_memory_versioned(
-                 inherited_metadata.pop("evolution_reason", None)
- 
-                 new_hash = generate_content_hash(new_content)
--                new_memory = Memory(
--                    content=new_content,
--                    content_hash=new_hash,
--                    tags=resolved_tags,
--                    memory_type=resolved_type,
--                    metadata=inherited_metadata,
--                )
--                with (
--                    _exclude_versioned_parent(content_hash),
--                    _store_with_vector(new_embedding),
--                ):
--                    # The new version stays in the old row's store, as on
--                    # sqlite_vec (mixins/metadata.py).
--                    store_ok, store_msg = await self.store(
--                        new_memory, skip_semantic_dedup=True, store=row_store
-+                salt = 0
-+                while True:
-+                    new_memory = Memory(
-+                        content=new_content,
-+                        content_hash=new_hash,
-+                        tags=resolved_tags,
-+                        memory_type=resolved_type,
-+                        metadata=inherited_metadata,
-                     )
-+                    with (
-+                        _exclude_versioned_parent(content_hash),
-+                        _store_with_vector(new_embedding),
-+                    ):
-+                        # The new version stays in the old row's store, as on
-+                        # sqlite_vec (mixins/metadata.py).
-+                        store_ok, store_msg = await self.store(
-+                            new_memory, skip_semantic_dedup=True, store=row_store
-+                        )
-+                    if store_ok or store_msg != "Duplicate content detected (exact match)":
-+                        break
-+                    # Only an earlier row in this version chain may be bypassed.
-+                    # An independent memory with the same text stays untouched.
-+                    if not await self._is_current_or_versioned_ancestor(
-+                        new_hash, content_hash, row_store
-+                    ):
-+                        break
-+                    salt += 1
-+                    new_hash = generate_content_hash(f"{new_content}\0{content_hash}\0{salt}")
-                 if not store_ok:
-                     return False, f"Failed to store new version: {store_msg}", None
- 
-@@ -3126,6 +3159,7 @@ async def update_memory_versioned(
+     Multi-tier AI quality evaluator with fallback chain.
+@@ -96,6 +124,7 @@ def __init__(self, config: Optional[QualityConfig] = None):
+         self._onnx_models: dict = {}  # For fallback mode (multiple models)
+         self._implicit_evaluator = ImplicitSignalsEvaluator()
+         self._groq_bridge = None
++        self._groq_semaphore = asyncio.Semaphore(GROQ_MAX_CONCURRENT_CALLS)
+         self._httpx_client: Optional[httpx.AsyncClient] = None
+         self._initialized = False
+         self._init_lock = asyncio.Lock()
+@@ -266,6 +295,12 @@ async def evaluate_quality(self, query: str, memory: Memory) -> float:
+                 except Exception as e:
+                     logger.error("Fallback scoring failed: %s, falling back to single model", _sanitize_log_value(str(e)))
+                     score = None
++            elif self._onnx_ranker and _ranker_lacks_its_query(self._onnx_ranker, query):
++                logger.debug(
++                    "Local model %s needs a query and none was given; skipping it",
++                    _sanitize_log_value(self.config.local_model)
++                )
++                score = None
+             # Single model mode (existing code)
+             elif self._onnx_ranker:
                  try:
-                     linked, link_message = await self.update_memory_metadata(
-                         content_hash, meta_updates, preserve_timestamps=True,
-+                        store=row_store,
-                     )
-                 except Exception as link_exc:  # noqa: BLE001
-                     cleaned = await self._cleanup_unlinked_version(new_hash)
+@@ -349,8 +384,9 @@ async def evaluate_quality_batch(self, query: str, memories: List[Memory]) -> Li
+                     return self._score_with_fallback_batch(query, memories)
+                 except Exception as e:
+                     logger.error("Batch fallback scoring failed: %s", _sanitize_log_value(str(e)))
+-            # Single model mode
+-            elif self._onnx_ranker:
++            # Single model mode. Without a query a cross-encoder cannot score;
++            # the sequential path below skips it per memory.
++            elif self._onnx_ranker and not _ranker_lacks_its_query(self._onnx_ranker, query):
+                 try:
+                     pairs = [(query, m.content) for m in memories]
+                     scores = self._onnx_ranker.score_quality_batch(pairs)
+@@ -535,13 +571,17 @@ async def _score_with_groq(self, query: str, memory: Memory) -> float:
+ 
+         last_error = None
+         for model in models:
+-            result = self._groq_bridge.call_model(
+-                prompt=prompt,
+-                model=model,
+-                max_tokens=50,
+-                temperature=0,
+-                system_message="You are a quality scorer. Respond only with a number between 0.0 and 1.0."
+-            )
++            # call_model is synchronous (the sync groq client): run it on a
++            # worker thread so the event loop keeps serving other requests.
++            async with self._groq_semaphore:
++                result = await asyncio.to_thread(
++                    self._groq_bridge.call_model,
++                    prompt=prompt,
++                    model=model,
++                    max_tokens=50,
++                    temperature=0,
++                    system_message="You are a quality scorer. Respond only with a number between 0.0 and 1.0."
++  
 ```
 
-**File**: `src/mcp_memory_service/storage/mixins/metadata.py` (modified, +215/-137)
-```diff
-@@ -923,6 +923,210 @@ def _touch(hashes=hashes_to_touch, ts=now):
- 
-         return enriched
- 
-+    def _version_family_members(self, content_hash: str) -> List[Tuple[str, Optional[int]]]:
-+        """Return every hash and version in the bidirectional parent/supersession chain."""
-+        return self.conn.execute(
-+            """
-+            WITH RECURSIVE version_family(content_hash) AS (
-+                SELECT ?
-+                UNION
-+                SELECT m.parent_id FROM memories m
-+                JOIN version_family f ON m.content_hash = f.content_hash
-+                WHERE m.parent_id IS NOT NULL AND m.deleted_at IS NULL
-+                UNION
-+                SELECT m.content_hash FROM memories m
-+                JOIN version_family f ON m.parent_id = f.content_hash
-+                WHERE m.deleted_at IS NULL
-+                UNION
-+                SELECT m.superseded_by FROM memories m
-+                JOIN version_family f ON m.content_hash = f.content_hash
-+                WHERE m.superseded_by IS NOT NULL AND m.superseded_by <> ''
-+                AND m.deleted_at IS NULL
-+                UNION
-+                SELECT m.content_hash FROM memories m
-+                JOIN version_family f ON m.superseded_by = f.content_hash
-+                WHERE m.deleted_at IS NULL
-+                AND EXISTS (
-+                    SELECT 1 FROM memories current
-+                    WHERE current.content_hash = f.content_hash
-+                    AND current.deleted_at IS NULL
-+                )
-+            )
-+            SELECT content_hash, version FROM memories
-+            WHERE content_hash IN (SELECT content_hash FROM version_family)
-+            AND deleted_at IS NULL
-+            """,
-+            (content_hash,),
-+        ).fetchall()
-+
-+    def _prepare_versioned_update(
-+        self, old_hash: str, old_version: Optional[int], new_memory: Memory
-+    ) -> int:
-+        """Choose the next family version and avoid hashes already in that family."""
-+        members = self._version_family_members(old_hash)
-+        versions = [version or 1 for _, version in members]
-+        new_version = max([old_version or 1, *versions]) + 1
-+        if new_memory.content_hash in {content_hash for content_hash, _ in members}:
-+            new_memory.content_hash = generate_content_hash(
-+                f"{new_memory.content}\0{old_hash}\0{new_version}"
-+            )
-+        return new_version
-+
-+    async def _read_versioned_row(self, content_hash: str, store: Optional[str]):
-+        """Read the current row and its inherited fields in the requested store."""
-+        store_sql, store_params = _store_clause(store)
-+
-+        def _read():
-+            return self.conn.execute(
-+                "SELECT content_hash, tags, memory_type, version, metadata, store FROM memories "
-+                "WHERE content_hash = ? AND deleted_at IS NULL" + store_sql,
-+                (content_hash, *store_params),
-+            ).fetchone()
-+
-+        return await self._execute_with_retry(_read)
-+
-+    def _build_versioned_memory(
-+        self,
-+        row,
-+        new_content: str,
-+        new_tags: Optional[List[str]],
-+        new_memory_type: Optional[str],
-+    ) -> Memory:
-+        """Build a new version with inherited tags, type, and custom metadata."""
-+        _, old_tags, old_type, _, old_metadata, _ = row
-+        resolved_tags = new_tags if new_tags is not None else (
-+            [tag for tag in old_tags.split(",") if tag and tag.strip() != CONFLICT_TAG]
-+            if old_tags else []
-+        )
-+        resolved_type = (
-+            coerce_memory_type(new_memory_type)
-+            if new_memory_type is not None
-+            else old_type
-+        )
-+        inherited_metadata = (
-+            self._safe_json_loads(old_metadata, "update_memory_versioned")
-+            if old_metadata else {}
-+        )
-+        inherited_metadata.pop("superseded_by", None)
-+        inherited_metadata.pop("evolution_reason", None)
-+        return Memory(
-+            content=new_content,
-+            content_hash=generate_content_hash(new_content),
-+            tags=resolved_tags,
-+            memory_type=resolved_type,
-+            metadata=inherited_metadata,
-+        )
-+
-+    async def _link_new_version(
-+        self,
-+        old_hash: str,
-+        new_hash: str,
-+        new_version: int,
-+        reason: Optional[str],
-+        store: Optional[str],
-+    ) -> None:
-+        """Link parent and child and supersede the old row in one transaction."""
-+        store_sql, store_params = _store_clause(store)
-+
-+        def _link():
-+            try:
-+                self.conn.execute(
-+                    "UPDATE memories SET parent_id = ?, version = ? WHERE content_hash = ?",
-+                    (old_hash, new_version, new_hash),
-+                )
-+                row = self.conn.execute(
-+                    "SELECT metadata FROM memories WHERE content_hash = ? AND deleted_at IS NULL"
-+                    + store_sql,
-+ 
-```
-
-**File**: `src/mcp_memory_service/web/api/memories.py` (modified, +406/-54)
-```diff
-@@ -21,7 +21,7 @@
- import logging
- import socket
- from collections import Counter
--from typing import List, Optional, Dict, Any, Literal
-+from typing import List, Optional, Dict, Any, Literal, Tuple
- 
- from fastapi import APIRouter, HTTPException, Depends, Query, Request
- from pydantic import BaseModel, Field, field_validator
-@@ -30,10 +30,17 @@
- from ...storage.mixins.base import deserialize_embedding
- from ...storage.resonance_db import ResonanceDB
- from ...models.memory import Memory
--from ...models.ontology import get_all_types
--from ...services.memory_service import MemoryService
-+from ...models.ontology import coerce_memory_type, get_all_types
-+from ...services.memory_service import MemoryService, _chunk_metadata
-+from ...utils.hashing import generate_content_hash
-+from ...utils.content_splitter import split_content
- from ...compat import _sanitize_log_value
--from ...config import INCLUDE_HOSTNAME
-+from ...config import (
-+    INCLUDE_HOSTNAME,
-+    ENABLE_AUTO_SPLIT,
-+    CONTENT_PRESERVE_BOUNDARIES,
-+    CONTENT_SPLIT_OVERLAP,
-+)
- # OAuth config no longer needed - auth is always enabled
- from ..dependencies import get_storage, get_memory_service
- from .store_scope import resolve_store
-@@ -74,11 +81,20 @@ def _content_must_not_be_blank(cls, value: str) -> str:
- 
- 
- class MemoryUpdateRequest(BaseModel):
--    """Request model for updating memory metadata (tags, type, metadata only)."""
-+    """Request model for updating memory content, tags, type, and metadata."""
-+    content: Optional[str] = Field(None, description="Updated memory content, stored as a new version")
-     tags: Optional[List[str]] = Field(None, description="Updated tags to categorize the memory")
-     memory_type: Optional[str] = Field(None, description="Updated memory type (e.g., 'note', 'reminder', 'fact')")
-     metadata: Optional[Dict[str, Any]] = Field(None, description="Updated metadata for the memory")
- 
-+    @field_validator("content")
-+    @classmethod
-+    def _content_must_not_be_blank(cls, value: Optional[str]) -> Optional[str]:
-+        """Reject blank content instead of creating a zero-vector version."""
-+        if value is not None and not value.strip():
-+            raise ValueError("content must not be empty or whitespace-only")
-+        return value
-+
- 
- class MemoryResponse(BaseModel):
-     """Response model for memory data."""
-@@ -526,19 +542,395 @@ async def delete_memory(
-         raise HTTPException(status_code=500, detail="Failed to delete memory. Please try again.")
- 
- 
-+def _build_memory_replacement(
-+    existing_memory: Memory, request: MemoryUpdateRequest
-+) -> Memory:
-+    """Build a replacement while retaining fields omitted by the caller."""
-+    inherited_metadata = dict(existing_memory.metadata or {})
-+    inherited_metadata.pop("superseded_by", None)
-+    inherited_metadata.pop("evolution_reason", None)
-+    final_metadata = inherited_metadata
-+    if request.metadata:
-+        final_metadata.update(request.metadata)
-+    for key in ("tags", "type"):
-+        final_metadata.pop(key, None)
-+    content_hash = generate_content_hash(request.content)
-+    if content_hash == existing_memory.content_hash:
-+        content_hash = generate_content_hash(
-+            f"{request.content}\0{existing_memory.content_hash}"
-+        )
-+    return Memory(
-+        content=request.content,
-+        content_hash=content_hash,
-+        tags=(
-+            request.tags
-+            if request.tags is not None
-+            else [tag for tag in existing_memory.tags if tag != "conflict:unresolved"]
-+        ),
-+        memory_type=(
-+            coerce_memory_type(request.memory_type)
-+            if request.memory_type is not None
-+            else existing_memory.memory_type
-+        ),
-+        metadata=final_metadata,
-+    )
-+
-+
-+async def _store_unversioned_replacement(
-+    storage: MemoryStorage,
-+    memory_service: MemoryService,
-+    content_hash: str,
-+    store: str,
-+    replacement: Memory,
-+) -> Tuple[bool, str, Optional[str], bool]:
-+    """Store a replacement and remove its original on unversioned backends."""
-+    max_length = getattr(storage, "max_content_length", None)
-+    if ENABLE_AUTO_SPLIT and max_length and len(replacement.content) > max_length:
-+        return await _store_unversioned_split_replacement(
-+            storage, memory_service, content_hash, store, replacement, max_length
-+        )
-+
-+    success, message = await storage.store(
-+        replacement,
-+        skip_semantic_dedup=True,
-+        store=resolve_store(store),
-+    )
-+    if not success:
-+        if "Duplicate content detected (exact match)" not in message:
-+            return False, message, None, False
-+        lookup_store = (
-+            resolve_store(store)
-+            if getattr(storage, "get_by_hash_is_store_scoped", False)
-+            else None
-+        )
-+        existing = await storage.get_by_hash(replacement.content_hash, store=lookup_store)
-+        # A previous attempt may have stored the replacement befo
-```
-
-**File**: `src/mcp_memory_service/web/static/app.js` (modified, +13/-44)
-```diff
-@@ -3519,53 +3519,22 @@ class MemoryDashboard {
-             let successMessage;
- 
-             if (this.editingMemory) {
--                // Smart update: check if only metadata changed vs content changes
-                 const originalContentHash = this.editingMemory.content_hash;
--                const contentChanged = this.editingMemory.content !== payload.content;
--
--
--                if (!contentChanged) {
--                    // Only metadata (tags, type, metadata) changed - use PUT endpoint
--                    const updatePayload = {
--                        tags: payload.tags,
--                        memory_type: payload.memory_type,
--                        metadata: payload.metadata
--                    };
--
--                    response = await this.apiCall(`/memories/${originalContentHash}`, 'PUT', updatePayload);
--                    successMessage = this.t('toast.memoryUpdatedSuccess', 'Memory updated successfully');
--                } else {
--                    // Content changed - use create-delete approach (but with proper error handling)
-+                const updatePayload = {
-+                    tags: payload.tags,
-+                    memory_type: payload.memory_type,
-+                    metadata: payload.metadata
-+                };
-+                // The form trims content, so outer whitespace alone is not an edit.
-+                if (this.editingMemory.content.trim() !== payload.content) {
-+                    updatePayload.content = payload.content;
-+                }
- 
--                    try {
--                        // Step 1: Create updated memory first
--                        response = await this.apiCall('/memories', 'POST', payload);
--
--                        // CRITICAL: Only proceed with deletion if creation actually succeeded
--                        if (response.success) {
--                            successMessage = this.t('toast.memoryUpdatedSuccess', 'Memory updated successfully');
--
--                            try {
--                                // Step 2: Delete original memory (only after successful creation)
--                                const deleteResponse = await this.apiCall(`/memories/${originalContentHash}`, 'DELETE');
--                            } catch (deleteError) {
--                                console.error('Failed to delete original memory after creating new version:', deleteError);
--                                this.showToast(
--                                    this.t('toast.duplicateMemoryWarning', 'Memory updated, but original version still exists. You may need to manually delete the duplicate.'),
--                                    'warning'
--                                );
--                            }
--                        } else {
--                            // Creation failed - do NOT delete original memory
--                            console.error('Creation failed:', response.message);
--                            throw new Error(`Failed to create updated memory: ${response.message}`);
--                        }
--                    } catch (createError) {
--                        // CREATE failed - original memory intact, no cleanup needed
--                        console.error('Failed to create updated memory:', createError);
--                        throw new Error(`Failed to update memory: ${createError.message}`);
--                    }
-+                response = await this.apiCall(`/memories/${originalContentHash}`, 'PUT', updatePayload);
-+                if (!response.success) {
-+                    throw new Error(response.message || 'Failed to update memory');
-                 }
-+                successMessage = this.t('toast.memoryUpdatedSuccess', 'Memory updated successfully');
-             } else {
-                 // Create new memory
-                 response = await this.apiCall('/memories', 'POST', payload);
-```
-
-**File**: `tests/storage/test_backend_store_signature_conformance.py` (modified, +1/-0)
-```diff
-@@ -185,6 +185,7 @@
-                 "new_tags": ["updated"],
-                 "new_memory_type": "decision",
-                 "reason": "source changed",
-+                "store": "team",
-             },
-         ),
-     ],
-```
-
-**File**: `tests/storage/test_milvus_store_scope.py` (modified, +21/-1)
-```diff
-@@ -214,12 +214,32 @@ async def test_versioned_update_keeps_the_new_version_in_the_old_store():
-     storage = _make_storage(has_store=True)
-     storage._call_client = _client([_row(store="team")])
- 
--    ok, msg, new_hash = await storage.update_memory_versioned(_HASH, "body, revised")
-+    ok, msg, new_hash = await storage.update_memory_versioned(
-+        _HASH, "body, revised", store="team"
-+    )
- 
-     assert ok, msg
-     (insert,) = _calls(storage._call_client, "insert")
-     assert insert["data"][0]["id"] == new_hash
-     assert insert["data"][0]["store"] == "team"
-+    (upsert,) = _calls(storage._call_client, "upsert")
-+    assert upsert["data"][0]["store"] == "team"
-+
-+
-+@pytest.mark.asyncio
-+async def test_versioned_update_in_another_store_is_refused_without_a_write():
-+    storage = _make_storage(has_store=True)
-+    storage._call_client = _client([_row(store="team")])
-+
-+    ok, msg, new_hash = await storage.update_memory_versioned(
-+        _HASH, "body, revised", store="ops"
-+    )
-+
-+    assert ok is False
-+    assert "not found" in msg
-+    assert new_hash is None
-+    assert _calls(storage._call_client, "insert") == []
-+    assert _calls(storage._call_client, "upsert") == []
- 
- 
- # -- Hash-addressed calls are confined ----------------------------------------
-```
-
-**File**: `tests/storage/test_milvus_versioned_repeated_text.py` (added, +139/-0)
+**File**: `tests/quality/test_cross_encoder_empty_query.py` (added, +139/-0)
 ```diff
 @@ -0,0 +1,139 @@
-+"""Milvus versioned updates must give restored text a fresh hash (#2129).
++"""
++A query-relevance cross-encoder must not score a memory that has no query (#2155).
 +
-+After A→B the superseded row for A is still stored, so restoring A with the
-+plain content hash collides with that row and store() rejects it as an exact
-+duplicate: the edit can never be undone. These tests use a mocked client, in
-+the style of test_milvus_update_stored_vector.py, so they run without pymilvus.
++The default local model, ms-marco-MiniLM-L-6-v2, is a cross-encoder: it scores how
++well a document answers a query, and ONNXRankerModel.score_quality returns 0.0 for
++it when the query is empty (the CPU batch path scores " " instead and returns a
++near-zero relevance). Two callers evaluate a memory on its own and pass "":
++POST /api/quality/memories/{hash}/evaluate without a body (since #797) and
++store-time async scoring. With the [ml] extra installed the model loads, so every
++such memory was stored with a quality at or near 0.0. Without it the model fails to
++load and the evaluator falls back to implicit signals, which is what an empty query
++should get.
++
++The ranker is replaced by a stand-in: its model_config comes from SUPPORTED_MODELS,
++and as a cross-encoder it scores 0.0 on an empty query, single or batch (the real
++batch path's near-zero score is simplified to 0.0). No model is downloaded or
++exported. Everything above it, the evaluator's tier chain and QualityScorer, is the
++real code.
 +"""
 +
-+from __future__ import annotations
-+
-+from unittest.mock import AsyncMock, MagicMock
++from unittest.mock import patch
 +
 +import pytest
 +
 +from mcp_memory_service.models.memory import Memory
-+from mcp_memory_service.storage.milvus import MilvusMemoryStorage
-+from mcp_memory_service.utils.hashing import generate_content_hash
++from mcp_memory_service.quality.ai_evaluator import QualityEvaluator
++from mcp_memory_service.quality.config import SUPPORTED_MODELS, QualityConfig
++from mcp_memory_service.quality.implicit_signals import ImplicitSignalsEvaluator
++from mcp_memory_service.quality.scorer import QualityScorer
 +
-+_A_TEXT = "Alice works at Acme"
-+_A_HASH = generate_content_hash(_A_TEXT)
-+_B_HASH = "b" * 64
-+
-+
-+def _memory(content: str, content_hash: str, superseded_by=None) -> Memory:
-+    metadata = {} if superseded_by is None else {"superseded_by": superseded_by}
-+    return Memory(content=content, content_hash=content_hash, metadata=metadata)
++LOADER = "mcp_memory_service.quality.ai_evaluator.get_onnx_ranker_model"
++CROSS_ENCODER = "ms-marco-MiniLM-L-6-v2"
++CLASSIFIER = "nvidia-quality-classifier-deberta"
++MODEL_SCORE = 0.83
 +
 +
-+def _make_storage(rows: dict) -> MilvusMemoryStorage:
-+    rows.setdefault(_B_HASH, _memory("Alice works at Globex", _B_HASH))
-+    storage = MilvusMemoryStorage.__new__(MilvusMemoryStorage)
-+    storage.uri = "./milvus.db"
-+    storage.collection_name = "unit_test_collection"
-+    storage.embedding_dimension = 4
-+    storage.embedding_model_name = "test-model"
-+    storage.embedding_model = MagicMock()
-+    storage._initialized = True
-+    storage.client = MagicMock()
-+    storage._generate_embedding = MagicMock(return_value=[0.1, 0.2, 0.3, 0.4])
++class _StubRanker:
++    """ONNXRankerModel's scoring contract without the model behind it."""
 +
-+    async def call_client(method: str, **kwargs):
-+        if method == "get":
-+            return [{"id": h} for h in kwargs.get("ids") or [] if h in rows]
-+        return None
++    def __init__(self, model_name):
++        self.model_name = model_name
++        self.model_config = SUPPORTED_MODELS[model_name]
++        self.calls = []
 +
-+    async def get_by_hash(content_hash, store=None):
-+        return rows.get(content_hash)
++    def _score(self, query, content):
++        self.calls.append((query, content))
++        if self.model_config["type"] == "cross-encoder" and not query:
++            return 0.0  # what the real ranker returns for a missing query
++        return MODEL_SCORE
 +
-+    async def get_for_write(content_hash, store, **kwargs):
-+        return rows.get(content_hash), "default"
++    def score_quality(self, query, memory_content):
++        return self._score(query, memory_content)
 +
-+    async def update_memory_metadata(content_hash, updates, **kwargs):
-+        rows[content_hash].metadata.update(updates.get("metadata", {}))
-+        return True, "ok"
-+
-+    async def store(memory, skip_semantic_dedup=False, store="default", **kwargs):
-+        if memory.content_hash in rows:
-+            return False, "Duplicate content detected (exact match)"
-+        rows[memory.content_hash] = memory
-+        return True, "Memory stored successfully"
-+
-+    storage._call_client = call_client
-+    storage.get_by_hash = get_by_hash
-+    storage._get_for_write = get_for_write
-+    storage.update_memory_metadata = update_memory_metadata
-+    storage.store = store
-+    storage._cleanup_unlinked_version = AsyncMock(return_value=True)
-+    return storage
++    def score_quality_batch(self, pairs):
++        return [self._score(q, c) for q, c in pairs]
 +
 +
-+@pytest.mark.asyncio
-+async def test_restoring_earlier_text_stores_a_new_version():
-+    rows = {_A_HASH: _memory(_A_TEXT, _A_HASH, superseded_by=_B_HASH)}
-+    storage = _make_storage(rows)
-+
-+    ok, message, new_hash = await storage.update_memory_versioned(_B_HASH, _A_TEXT)
-+
-+    assert ok, message
-+    assert new_hash is not None
-+    assert new_hash != _A_HASH
-+    assert new_hash in rows
-+    assert rows[new_hash].content == _A_TEXT
++def _memory(content="Session summary: fixed the flaky sync test", content_hash="h1"):
++    return Memory(content=content, content_hash=content_hash, metadata={})
 +
 +
-+@pytest.mark.asyncio
-+async def test_repeated_restores_get_distinct_salted_hashes():
-+    rows = {_A_HASH: _memory(_A_TEXT, _A_HASH, superseded_by=_B_HASH)}
-+    storage = _make_storage(rows)
-+
-+    ok1, _, first = await storage.update_memory_versioned(_B_HASH, _A_TEXT)
-+    assert ok1
-+    ok2, _, second = await storage.update_memory_versioned(first, _A_TEXT)
-+
-+    assert ok2
-+    assert first != second
-+    assert first in rows and second in rows
++def _evaluator(ranker):
++    config = QualityConfig(enabled=True, ai_provider="local", local_model=ranker.model_name)
++    return QualityEvaluator(config)
 +
 +
-+@pytest.mark.asyncio
-+async def test_independent_duplicate_is_not_recreated_as_a_version():
-+    rows = {_A_HASH: _memory(_A_TEXT, _A_HASH)}
-+    storage = _make_storage(rows)
++@pytest.mark.parametrize("query", ["", "   "])
++async def test_cross_encoder_without_query_falls_back_to_implicit_signals(query):
++    ranker = _StubRanker(CROSS_ENCODER)
++    memory = _memory()
 +
-+    ok, message, new_hash = await storage.update_memory_versioned(_B_HASH, _A_TEXT)
++    with patch(LOADER, return_value=ranker):
++        score = await _evaluator(ranker).evaluate_quality(query, memory)
 +
-+    assert not ok
-+    assert "Duplicate content detected" in message
-+    assert new_hash is None
-+    assert len(rows) == 2
-+    assert rows[_A_HASH].metadata == {}
-+
-+
-+@pytest.mark.asyncio
-+async def test_unrelated_superseded_duplicate_is_not_in_the_version_chain():
-+    rows = {_A_HASH: _memory(_A_TEXT, _A_HASH, superseded_by="c" * 64)}
-+    storage = _make_storage(rows)
-+
-+    ok, message, new_hash = await storage.update_memory_versioned(_B_HASH, _A_TEXT)
-+
-+    assert not ok
-+    assert "Duplicate content detected" in message
-+    assert new_hash is None
-+    assert len(rows) == 2
-+    assert rows[_A_HASH].metadata == {"superseded_by": "c" * 64}
++    assert ranker.calls == []
++    assert memory.metadata["quality_provider"] == "implicit_signals"
++    assert score == ImplicitSignalsEvaluator().evaluate_quality(memory, query)
++    assert score > 0.0
 +
 +
-+@pytest.mark.asyncio
-+async def test_capitalization_edit_does_not_collide_with_current_row():
-+    original = "hello"
-+    original_hash = generate_content_hash(original)
-+    rows = {original_hash: _memory(original, original_hash)}
-+    storage = _make_storage(rows)
++async def test_cross_encoder_with_query_still_uses_the_model():
++    ranker = _StubRanker(CROSS_ENCODER)
++    memory = _memory()
 +
-+    ok, message, new_hash = await storage.update_memory_versioned(original_hash, "Hello")
++    with patch(LOADER, return_value=ranker):
++        score = await _evaluator(ranker).evaluate_quality("flaky sync test", memory)
 +
-+    assert ok, message
++    assert score == MODEL_SCORE
++    assert ranker.calls == [("flaky sync test", memory.content)]
++    assert memory.metadata["quality_provider"] == "onnx_local"
++
++
++async def test_classifier_without_query_still_uses_the_model():
++    ranker = _StubRanker(CLASSIFIER)
++    memory = _memory()
++
++    with patch(LOADER, return_value=ranker):
++        score = await _evaluator(ranker).evaluate_quality("", memory)
++
++    assert score == MODEL_SCORE
++    assert ranker.calls == [("", memory.content)]
++    assert memory.metadata["quality_provider"] == "onnx_local"
++
++
++async def test_batch_cross_encoder_without_query_falls_back_to_implicit_signals():
++    """Store-time async scoring goes through evaluate_quality_batch."""
++    ranker = _StubRanker(CROSS_ENCODER)
++    memories = [_memory(content=f"Memory number {i} about sync", content_hash=f"h{i}") for i in range(3)]
++
++    with patch(LOADER, return_value=ranker):
++        scores = await _evaluator(ranker).evaluate_quality_batch("", memories)
++
++    assert ranker.calls == []
++    assert all(m.metadata["quality_provider"] == "implicit_signals" for m in memories)
++    assert all(s > 0.0 for s in scores)
++
++
++async def test_batch_cross_encoder_with_query_still_uses_the_model():
++    ranker = _StubRanker(CROSS_ENCODER)
++    memories = [_memory(content=f"Memory number {i}", content_hash=f"h{i}") for i in range(2)]
++
++    with patch(LOADER, return_value=ranker):
++        sc
+```
 
+**File**: `tests/quality/test_groq_tier_off_event_loop.py` (added, +134/-0)
+```diff
+@@ -0,0 +1,134 @@
++"""
++The Groq tier must not block the event loop (#2155 review).
++
++GroqAgentBridge.call_model is synchronous (the sync ``groq`` client), and
++_score_with_groq called it straight from a coroutine, so while Groq answered the
++server served nothing else, and a batch's asyncio.gather ran its calls one after
++another anyway. Under ``auto`` with a Groq key, that is where a memory scored
++without a query goes once the cross-encoder is skipped, and where any memory goes
++when the local model fails to load.
++
++The bridge is replaced through sys.modules with a stand-in whose call_model blocks
++like a network call; the evaluator's own initialization imports it, so the real
++tier chain runs. A heartbeat coroutine measures whether the loop stays free.
++Needs a source checkout: _ensure_initialized imports the bridge only when
++scripts/utils exists next to the package.
++"""
++
++import asyncio
++import sys
++import threading
++import time
++import types
++from typing import ClassVar
++from unittest.mock import patch
++
++from mcp_memory_service.models.memory import Memory
++from mcp_memory_service.quality import ai_evaluator
++from mcp_memory_service.quality.ai_evaluator import QualityEvaluator
++from mcp_memory_service.quality.config import SUPPORTED_MODELS, QualityConfig
++
++LOADER = "mcp_memory_service.quality.ai_evaluator.get_onnx_ranker_model"
++CROSS_ENCODER = "ms-marco-MiniLM-L-6-v2"
++HEARTBEAT_S = 0.01
++
++
++class _BlockingBridge:
++    """GroqAgentBridge with a call_model that blocks its thread for ``delay`` seconds."""
++
++    delay = 0.2
++    instances: ClassVar[list] = []
++
++    def __init__(self, api_key=None):
++        self.calls = 0
++        self.in_flight = 0
++        self.max_in_flight = 0
++        self._lock = threading.Lock()
++        _BlockingBridge.instances.append(self)
++
++    def call_model(self, prompt, model, max_tokens, temperature, system_message=None):
++        with self._lock:
++            self.calls += 1
++            self.in_flight += 1
++            self.max_in_flight = max(self.max_in_flight, self.in_flight)
++        time.sleep(self.delay)
++        with self._lock:
++            self.in_flight -= 1
++        return {"status": "success", "response": "0.7", "model": model}
++
++
++class _CrossEncoder:
++    model_name = CROSS_ENCODER
++    model_config = SUPPORTED_MODELS[CROSS_ENCODER]
++
++    def score_quality(self, query, content):
++        raise AssertionError("a cross-encoder must not score without a query")
++
++    score_quality_batch = score_quality
++
++
++def _evaluator():
++    config = QualityConfig(
++        enabled=True, ai_provider="auto", local_model=CROSS_ENCODER, groq_api_key="test-key"
++    )
++    return QualityEvaluator(config)
++
++
++def _memory(i=0):
++    return Memory(content=f"Session summary {i}: fixed the sync test", content_hash=f"h{i}", metadata={})
++
++
++async def _with_heartbeat(coro):
++    """Await ``coro`` while counting how often the event loop got to run another task."""
++    ticks = 0
++
++    async def heartbeat():
++        nonlocal ticks
++        while True:
++            await asyncio.sleep(HEARTBEAT_S)
++            ticks += 1
++
++    task = asyncio.create_task(heartbeat())
++    try:
++        result = await coro
++    finally:
++        task.cancel()
++    return result, ticks
++
++
++def _fake_bridge_module():
++    module = types.ModuleType("groq_agent_bridge")
++    module.GroqAgentBridge = _BlockingBridge
++    return module
++
++
++async def test_groq_call_does_not_block_the_event_loop():
++    _BlockingBridge.instances.clear()
++    _BlockingBridge.delay = 0.2
++    memory = _memory()
++
++    with patch.dict(sys.modules, {"groq_agent_bridge": _fake_bridge_module()}), \
++            patch(LOADER, return_value=_CrossEncoder()):
++        score, ticks = await _with_heartbeat(_evaluator().evaluate_quality("", memory))
++
++    assert score == 0.7
++    assert memory.metadata["quality_provider"] == "groq"
++    # 0.2 s of blocking at a 10 ms heartbeat is ~20 ticks when the loop is free,
++    # and none when the call holds it.
++    assert ticks >= 5
++
++
++async def test_groq_batch_keeps_the_loop_free_and_bounds_concurrency():
++    _BlockingBridge.instances.clear()
++    _BlockingBridge.delay = 0.05
++    memories = [_memory(i) for i in range(4)]
++
++    with patch.dict(sys.modules, {"groq_agent_bridge": _fake_bridge_module()}), \
++            patch(LOADER, return_value=_CrossEncoder()):
++        scores, ticks = await _with_heartbeat(_evaluator().evaluate_quality_batch("", memories))
++
++    bridge = _BlockingBridge.instances[-1]
++    assert scores == [0.7] * 4
++    assert bridge.calls == 4
++    assert ticks >= 5
++    assert bridge.max_in_flight <= ai_evaluator.GROQ_MAX_CONCURRENT_CALLS
+```
+
+**File**: `tests/test_openai_compat_quality.py` (modified, +6/-1)
+```diff
+@@ -7,12 +7,14 @@
+ - Graceful fallback to implicit_signals on endpoint failure
+ """
+ 
++import asyncio
++
+ import pytest
+ from unittest.mock import AsyncMock, patch, MagicMock
+ import httpx
+ 
+ from mcp_memory_service.quality.config import QualityConfig
+-from mcp_memory_service.quality.ai_evaluator import QualityEvaluator
++from mcp_memory_service.quality.ai_evaluator import GROQ_MAX_CONCURRENT_CALLS, QualityEvaluator
+ from mcp_memory_service.quality.ai_evaluator import _parse_score_response
+ from mcp_memory_service.models.memory import Memory
+ 
+@@ -126,6 +128,7 @@ def _make_evaluator(self, **cfg_kwargs) -> QualityEvaluator:
+         ev._onnx_ranker = None
+         ev._onnx_models = {}
+         ev._groq_bridge = None
++        ev._groq_semaphore = asyncio.Semaphore(GROQ_MAX_CONCURRENT_CALLS)
+         ev._initialized = True
+         from mcp_memory_service.quality.implicit_signals import ImplicitSignalsEvaluator
+         ev._implicit_evaluator = ImplicitSignalsEvaluator()
+@@ -434,6 +437,7 @@ async def test_endpoint_failure_falls_back_to_implicit(self):
+         ev._onnx_ranker = None
+         ev._onnx_models = {}
+         ev._groq_bridge = None
++        ev._groq_semaphore = asyncio.Semaphore(GROQ_MAX_CONCURRENT_CALLS)
+         ev._initialized = True
+         from mcp_memory_service.quality.implicit_signals import ImplicitSignalsEvaluator
+         ev._implicit_evaluator = ImplicitSignalsEvaluator()
+@@ -457,6 +461,7 @@ async def test_provider_tag_set_on_memory(self):
+         ev._onnx_ranker = None
+         ev._onnx_models = {}
+         ev._groq_bridge = None
++        ev._groq_semaphore = asyncio.Semaphore(GROQ_MAX_CONCURRENT_CALLS)
+         ev._initialized = True
+         from mcp_memory_service.quality.implicit_signals import ImplicitSignalsEvaluator
+         ev._implicit_evaluator = ImplicitSignalsEvaluator()
+```
+
+---
+
+### Incident Patch 2: `adce1156` (2026-11-29)
+**Commit Message**: fix(hooks): keep one session summary per session and stop naming projects rust-project (#2152)
+
+* fix(hooks): keep one session summary per session and stop naming projects rust-project
+
+SessionEnd re-summarizes the whole transcript on every exit, never recorded
+which session a summary came from, and the server skips semantic dedup for
+memory_type session (#898), so each exit of a resumed session added a
+near-identical summary. The summary now carries metadata.session_id and a
+sys:claude-session:<id> tag. Before storing, the hook looks the session up
+via POST /api/search/by-tag: it skips when session_length has not grown and
+otherwise updates the stored summary with PUT /api/memories/{hash}, keeping
+server-added source:/agent: tags. The lookup and update are capped by the
+SessionEnd time budget. A failed lookup, a rejected update, or an MCP-only
+connection stores as before; an update with an unknown outcome is not
+followed by a store, so it cannot leave a duplicate.
+
+The project detector returned placeholder names (rust-project, node-project,
+python-project, go-project, java-maven-project, java-gradle-project) for
+manifests without a name, which hid the git repository and directory 
+
+**File**: `changelog.d/2150.fixed.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++- **Exiting and resuming one Claude Code session stored a new "Session Summary" every time, and Cargo workspace roots were named `rust-project` (#2150).**
++  The SessionEnd hook now records `session_id` (metadata and a `sys:claude-session:<id>` tag), skips the
++  write when the transcript has not grown since the stored summary, and otherwise updates that summary via
++  `PUT /api/memories/{hash}` (or replaces it when the backend split it into chunks); a summary the server
++  stored only in part is retried on the next end, up to three times, and a failed lookup stores as before.
++  Manifests without a name no longer yield placeholder project names (`rust-project`, `node-project`, ...),
++  so the git repository or directory name is used; memories already tagged with a placeholder keep it.
+```
+
+**File**: `claude-hooks/core/session-end.js` (modified, +505/-31)
+```diff
+@@ -289,11 +289,175 @@ function triggerQualityEvaluation(endpoint, apiKey, contentHash, allowSelfSigned
+     });
+ }
+ 
++// Claude Code session ids are UUIDs. Only a plain token is accepted, so the
++// value is safe inside a tag; 'unknown' is the placeholder the stdin reader
++// below uses when the hook input has no session_id.
++const SESSION_ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,127}$/;
++// 'sys:' is the taxonomy namespace for system-generated tags; the
++// '<source>:<id>' shape follows the mem0 importer's 'sys:mem0-run:<id>'.
++const SESSION_TAG_PREFIX = 'sys:claude-session:';
++// The by-tag endpoint's maximum. Every chunk of a split summary is its own
++// row, so a small limit could cut a chunk group short.
++const SESSION_LOOKUP_LIMIT = 100;
++const SESSION_LOOKUP_TIMEOUT_MS = 1000;
++// Claude Code gives all SessionEnd hooks 1.5 s together unless
++// CLAUDE_CODE_SESSIONEND_HOOKS_TIMEOUT_MS raises it; a `timeout` on a
++// plugin-provided hook does not (hooks reference, "SessionEnd").
++const DEFAULT_SESSION_END_BUDGET_MS = 1500;
++// Kept back from the lookup and the update, so a slow or failed one still
++// leaves time to store the summary the old way; below MIN_LOOKUP_MS the
++// lookup is skipped.
++const STORE_RESERVE_MS = 500;
++const MIN_LOOKUP_MS = 100;
++// The smallest content limit a server can be configured with (min_value of
++// every *_MAX_CONTENT_LENGTH in config/storage.py); shorter content is never split.
++const MIN_SERVER_CONTENT_LIMIT = 100;
++// A summary that stays incomplete after this many attempts on one transcript
++// length (a chunk refused on every store, e.g. an exact duplicate of another
++// memory's text) becomes a baseline for skipping again, so ends without
++// transcript growth stop adding rows. Growth starts the count again.
++const MAX_INCOMPLETE_ATTEMPTS = 3;
++// Floor for the update's timeout, so a nearly spent budget still sends it.
++const MIN_REQUEST_MS = 100;
++// Replacing a split summary takes a store, a second lookup and one delete per
++// old row. With less than this left it is not started.
++const MIN_REPLACE_MS = 800;
++// Kept back from the replacement store for the lookup and deletes after it.
++const AFTER_STORE_RESERVE_MS = 300;
++// Process start, which is when Claude Code's budget clock starts too.
++const HOOK_STARTED_AT = Date.now() - process.uptime() * 1000;
++// Tags the server adds on its own (source:<hostname> with
++// MCP_MEMORY_INCLUDE_HOSTNAME, agent:<id> from X-Agent-ID). An update
++// replaces the tag list, so these are carried over from the stored summary.
++const SERVER_TAG_PREFIXES = ['source:', 'agent:'];
++// Metadata a replacement does not carry over from the stored summary: chunk
++// fields the server sets per row, fields it manages on versions (the same
++// ones _build_memory_replacement drops), and the hook's incomplete marker.
++const NON_INHERITED_METADATA = new Set([
++    'chunk_index', 'total_chunks', 'original_hash', 'source_content_hash',
++    'superseded_by', 'evolution_reason', 'tags', 'type', 'summary_incomplete',
++]);
++
++/**
++ * When the SessionEnd budget runs out, as an epoch-ms deadline.
++ */
++function sessionEndDeadline(env = process.env, startedAt = HOOK_STARTED_AT) {
++    const configured = Number.parseInt(env.CLAUDE_CODE_SESSIONEND_HOOKS_TIMEOUT_MS, 10);
++    const budget = Number.isFinite(configured) && configured > 0 ? configured : DEFAULT_SESSION_END_BUDGET_MS;
++    return startedAt + budget;
++}
++
++/**
++ * Lookup timeout that leaves STORE_RESERVE_MS of the budget for the fallback
++ * store. Without a deadline (library callers, tests) the fixed cap applies.
++ */
++function lookupTimeoutMs(deadline, now = Date.now()) {
++    if (!deadline) return SESSION_LOOKUP_TIMEOUT_MS;
++    return Math.min(SESSION_LOOKUP_TIMEOUT_MS, deadline - now - STORE_RESERVE_MS);
++}
++
++/**
++ * The tags for updating `target`: the freshly generated ones plus the
++ * server-added tags `target` carries.
++ */
++function tagsForUpdate(tags, target) {
++    const carried = (target.tags || []).filter(
++        (tag) => typeof tag === 'string' && SERVER_TAG_PREFIXES.some((prefix) => tag.startsWith(prefix))
++    );
++    return [...new Set([...tags, ...carried])];
++}
++
++/**
++ * The metadata for a replacement: the stored summary's metadata (custom keys
++ * someone added), minus NON_INHERITED_METADATA, under the fresh fields. A PUT
++ * gets the same merge from the server.
++ */
++function metadataForReplacement(storedMetadata, freshMetadata) {
++    const inherited = Object.fromEntries(
++        Object.entries(storedMetadata || {}).filter(([key]) => !NON_INHERITED_METADATA.has(key))
++    );
++    return { ...inherited, ...freshMetadata };
++}
++
++/**
++ * Normalize the hook input's session_id, or null when it is missing, the
++ * 'unknown' placeholder, or not a plain token.
++ */
++function normalizeSessionId(sessionId) {
++    if (typeof sessionId !== 'string') return null;
++    const normalized = sessionId.trim().toLowerCase();
++    if (normalized === 'unknown' || !SESSION_ID_PATTERN.test(nor
+```
+
+**File**: `claude-hooks/tests/memory-client-tag-update.test.js` (added, +199/-0)
+```diff
+@@ -0,0 +1,199 @@
++'use strict';
++
++/**
++ * Tests for MemoryClient.findMemoriesByTags(), updateMemory(), deleteMemory()
++ * and storeMemory()'s rejected flag, which the SessionEnd hook uses to keep
++ * one summary per session (#2150).
++ *
++ * Run: node --test claude-hooks/tests/memory-client-tag-update.test.js
++ *
++ * A local http server on 127.0.0.1 stands in for the memory service, as in
++ * memory-client-store.test.js.
++ */
++
++const { test } = require('node:test');
++const assert = require('node:assert');
++const http = require('http');
++const { MemoryClient } = require('../utilities/memory-client');
++
++async function withServer(handler, fn) {
++    const requests = [];
++    const server = http.createServer((req, res) => {
++        let data = '';
++        req.setEncoding('utf8');
++        req.on('data', (chunk) => (data += chunk));
++        req.on('end', () => {
++            const request = { method: req.method, url: req.url, headers: req.headers, body: data ? JSON.parse(data) : null };
++            requests.push(request);
++            handler(request, res);
++        });
++    });
++    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
++    const client = new MemoryClient({
++        protocol: 'http',
++        http: { endpoint: `http://127.0.0.1:${server.address().port}`, apiKey: 'test-key' },
++    });
++    client.activeProtocol = 'http';
++    try {
++        await fn(client, requests);
++    } finally {
++        server.closeAllConnections();
++        await new Promise((resolve) => server.close(resolve));
++    }
++}
++
++function json(res, status, body) {
++    res.writeHead(status, { 'Content-Type': 'application/json' });
++    res.end(JSON.stringify(body));
++}
++
++test('findMemoriesByTags posts an all-tags search and returns the memories', async () => {
++    const memory = { content_hash: 'h1', tags: ['sys:claude-session:abc'], metadata: { session_id: 'abc' } };
++    await withServer((req, res) => json(res, 200, { results: [{ memory, similarity_score: 1 }, { memory: null }] }), async (client, requests) => {
++        const result = await client.findMemoriesByTags(['sys:claude-session:abc'], { limit: 5, timeoutMs: 1000 });
++
++        assert.deepStrictEqual(result, { success: true, memories: [memory] });
++        assert.strictEqual(requests[0].method, 'POST');
++        assert.strictEqual(requests[0].url, '/api/search/by-tag');
++        assert.deepStrictEqual(requests[0].body, { tags: ['sys:claude-session:abc'], match_all: true, limit: 5 });
++        assert.strictEqual(requests[0].headers['x-api-key'], 'test-key');
++    });
++});
++
++test('findMemoriesByTags reports an HTTP error as a failure, not as "no memories"', async () => {
++    await withServer((req, res) => json(res, 500, { detail: 'boom' }), async (client) => {
++        const result = await client.findMemoriesByTags(['x']);
++        assert.strictEqual(result.success, false);
++        assert.strictEqual(result.error, 'HTTP 500: {"detail":"boom"}');
++    });
++});
++
++test('findMemoriesByTags decodes a multibyte character split across chunks', async () => {
++    const memory = { content_hash: 'h1', content: 'Résumé of the session', metadata: {} };
++    const bytes = Buffer.from(JSON.stringify({ results: [{ memory }] }), 'utf8');
++    const split = bytes.indexOf(Buffer.from('é', 'utf8')) + 1;  // inside the two-byte 'é'
++    await withServer((req, res) => {
++        res.writeHead(200, { 'Content-Type': 'application/json' });
++        res.write(bytes.subarray(0, split));
++        setTimeout(() => res.end(bytes.subarray(split)), 10);
++    }, async (client) => {
++        const result = await client.findMemoriesByTags(['x']);
++        assert.strictEqual(result.memories[0].content, 'Résumé of the session');
++    });
++});
++
++test('findMemoriesByTags gives up after timeoutMs when the server sends headers and stalls', async () => {
++    await withServer((req, res) => {
++        res.writeHead(200, { 'Content-Type': 'application/json' });
++        res.write('{"results": [');
++    }, async (client) => {
++        const started = Date.now();
++        const result = await client.findMemoriesByTags(['x'], { timeoutMs: 50 });
++        assert.deepStrictEqual(result, { success: false, memories: [], error: 'Request timeout' });
++        assert.ok(Date.now() - started < 2000);
++    });
++});
++
++test('findMemoriesByTags gives up after timeoutMs', async () => {
++    await withServer(() => { /* never answers */ }, async (client) => {
++        const started = Date.now();
++        const result = await client.findMemoriesByTags(['x'], { timeoutMs: 50 });
++        assert.deepStrictEqual(result, { success: false, memories: [], error: 'Request timeout' });
++        assert.ok(Date.now() - started < 2000);
++    });
++});
++
++test('findMemoriesByTags and updateMemory report failure over MCP without a request', async () => {
++    const client = new MemoryClient({ protocol: 'mcp' });
++    client.activeProtocol = 'mcp';
++    client._requestJson = () => {
++        throw new Error('no 
+```
+
+**File**: `claude-hooks/tests/project-detector.test.js` (added, +146/-0)
+```diff
+@@ -0,0 +1,146 @@
++'use strict';
++
++/**
++ * Tests for project naming in utilities/project-detector.js (#2150).
++ *
++ * Run: node --test claude-hooks/tests/project-detector.test.js
++ *
++ * A manifest without a name used to yield a placeholder ('rust-project',
++ * 'node-project', 'python-project', 'go-project', 'java-maven-project',
++ * 'java-gradle-project'). The placeholder is truthy, so it won over the git
++ * repository and directory names, and every Cargo workspace root was tagged
++ * 'rust-project'. Names a manifest does declare must keep winning.
++ *
++ * Fixtures are temporary directories; the git ones get a local 'git init', an
++ * empty commit and optionally an origin URL that is never contacted.
++ */
++
++const { test, after } = require('node:test');
++const assert = require('node:assert');
++const fs = require('fs');
++const os = require('os');
++const path = require('path');
++const { execFileSync } = require('child_process');
++const {
++    detectProjectContext,
++    detectFramework,
++    cargoPackageName,
++} = require('../utilities/project-detector');
++
++const PLACEHOLDERS = ['rust-project', 'node-project', 'python-project', 'go-project', 'java-maven-project', 'java-gradle-project'];
++const roots = [];
++// GIT_DIR and friends (set when this runs inside a git hook) would point the
++// fixture's git commands at the outer repository.
++const gitEnv = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')));
++
++after(() => {
++    for (const root of roots) fs.rmSync(root, { recursive: true, force: true });
++});
++
++/** A fresh directory named `name` holding `files`; optionally a git repo with an origin. */
++function fixture(name, files, { git = false, origin = null } = {}) {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'project-detector-'));
++    roots.push(root);
++    const dir = path.join(root, name);
++    fs.mkdirSync(dir);
++    for (const [file, content] of Object.entries(files)) {
++        fs.writeFileSync(path.join(dir, file), content);
++    }
++    if (git) {
++        execFileSync('git', ['init', '-q'], { cwd: dir, stdio: 'ignore', env: gitEnv });
++        if (origin) execFileSync('git', ['remote', 'add', 'origin', origin], { cwd: dir, stdio: 'ignore', env: gitEnv });
++        // getGitInfo reads the last commit, which fails in a repository without one.
++        execFileSync('git', [
++            '-c', 'user.name=fixture', '-c', 'user.email=fixture@example.invalid',
++            '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null',
++            'commit', '-q', '--allow-empty', '--no-verify', '-m', 'fixture',
++        ], { cwd: dir, stdio: 'ignore', env: gitEnv });
++    }
++    return dir;
++}
++
++async function quietly(fn) {
++    const log = console.log;
++    console.log = () => {};
++    try {
++        return await fn();
++    } finally {
++        console.log = log;
++    }
++}
++
++const nameOf = (dir) => quietly(async () => (await detectProjectContext(dir)).name);
++
++const VIRTUAL_WORKSPACE = [
++    '[workspace]',
++    'members = ["crates/core", "crates/cli"]',
++    'resolver = "2"',
++    '',
++    '[workspace.package]',
++    'version = "0.3.0"',
++    'edition = "2021"',
++    '',
++    '[workspace.dependencies]',
++    'tokio = { version = "1", features = ["full"] }',
++    '',
++].join('\n');
++
++test('Cargo workspace root in a git repository is named after the repository', async () => {
++    const dir = fixture('checkout-dir', { 'Cargo.toml': VIRTUAL_WORKSPACE }, {
++        git: true,
++        origin: 'https://example.invalid/acme/widget-repo.git',
++    });
++    assert.strictEqual(await nameOf(dir), 'widget-repo');
++});
++
++test('Cargo workspace root in a git repository without a remote is named after the repository root', async () => {
++    const dir = fixture('widget-root', { 'Cargo.toml': VIRTUAL_WORKSPACE }, { git: true });
++    assert.strictEqual(await nameOf(dir), 'widget-root');
++});
++
++test('Cargo workspace root outside git is named after the directory', async () => {
++    assert.strictEqual(await nameOf(fixture('plain-workspace', { 'Cargo.toml': VIRTUAL_WORKSPACE })), 'plain-workspace');
++});
++
++test('named Cargo package keeps its package name, also inside a git repository', async () => {
++    const cargo = '[package]\nname = "widget-core"\nversion = "0.1.0"\n\n[dependencies]\ntokio = "1"\n';
++    const dir = fixture('checkout-dir', { 'Cargo.toml': cargo }, {
++        git: true,
++        origin: 'git@example.invalid:acme/widget-repo.git',
++    });
++    assert.strictEqual(await nameOf(dir), 'widget-core');
++});
++
++test('cargoPackageName reads only the [package] table', () => {
++    assert.strictEqual(cargoPackageName(VIRTUAL_WORKSPACE), null);
++    assert.strictEqual(cargoPackageName('[package]\nname = "foo"\n'), 'foo');
++    assert.strictEqual(cargoPackageName("[package]\r\nversion = '1'\r\nname = 'crlf'\r\n"), 'crlf');
++    assert.strictEqual(cargoPackageName('[[bin]]\nname = "tool"\n\n[package]\nname = "foo"\n'), 'foo');
++    assert.strictEqual(car
+```
+
+**File**: `claude-hooks/tests/session-end-dedupe.test.js` (added, +801/-0)
+```diff
+@@ -0,0 +1,801 @@
++'use strict';
++
++/**
++ * Tests for one-summary-per-session in the SessionEnd hook (#2150).
++ *
++ * Run: node --test claude-hooks/tests/session-end-dedupe.test.js
++ *
++ * Every SessionEnd re-summarizes the whole transcript, and the server does not
++ * dedupe memory_type 'session' (#898), so exiting and resuming one session used
++ * to add a near-identical summary each time. The hook now tags the summary with
++ * the session id, skips a repeat end whose transcript has not grown, updates
++ * the stored summary when it has, and stores as before when the lookup fails.
++ *
++ * MemoryClient's network methods are replaced by an in-memory fake. Only the
++ * onSessionEnd test opens a socket, to a local server on 127.0.0.1 that
++ * receives the quality-evaluation requests.
++ */
++
++const { test, beforeEach, afterEach } = require('node:test');
++const assert = require('node:assert');
++const fs = require('fs');
++const os = require('os');
++const path = require('path');
++const http = require('http');
++const crypto = require('crypto');
++const { MemoryClient } = require('../utilities/memory-client');
++const { _internal, handler: onSessionEnd } = require('../core/session-end');
++const {
++    storeSessionMemory,
++    decideSessionWrite,
++    normalizeSessionId,
++    sessionTag,
++    sessionEndDeadline,
++    lookupTimeoutMs,
++} = _internal;
++
++const SESSION_ID = '00893aaf-19fa-41d2-8238-13269b9b3ca0';
++const PATCHED = ['connect', 'disconnect', 'storeMemory', 'findMemoriesByTags', 'updateMemory', 'deleteMemory'];
++
++const projectContext = { name: 'widget-repo', language: 'JavaScript', frameworks: [] };
++
++function analysisOfLength(sessionLength) {
++    return {
++        topics: ['testing'],
++        decisions: ['decided to keep one summary per session'],
++        insights: [],
++        codeChanges: [],
++        nextSteps: [],
++        sessionLength,
++        confidence: 0.2,
++    };
++}
++
++/** The server's content hash: sha256 of the trimmed, lowercased text. */
++function contentHash(text) {
++    return crypto.createHash('sha256').update(String(text).trim().toLowerCase()).digest('hex');
++}
++
++/**
++ * In-memory stand-in for the HTTP API: POST /api/memories, POST
++ * /api/search/by-tag (newest first), PUT /api/memories/{hash} (new hash, old
++ * version no longer listed) and DELETE /api/memories/{hash}.
++ *
++ * With `chunkSize` set, a store longer than that is split the way a backend
++ * with a content limit does it (memory_service.store_memory): consecutive
++ * substrings, each its own row under the hash of its own text, with the same
++ * tags and metadata plus chunk_index, total_chunks and original_hash. A chunk
++ * whose hash exists already (exact duplicate) or was deleted before (delete
++ * record, #1560) is not stored, and the store still succeeds when any chunk
++ * was stored, answering with the first stored hash, as the HTTP API does.
++ */
++function installFakeServer() {
++    const state = {
++        memories: [], calls: [], nextId: 1, protocol: 'http', chunkSize: 0, deletedHashes: new Set(),
++        lookup: null, lookupAfterStore: null, update: null, storeOverride: null, deleteOverride: null,
++        failChunk: null,  // (text) => true to make that chunk fail to store, as a backend error would
++    };
++    const originals = Object.fromEntries(PATCHED.map((name) => [name, MemoryClient.prototype[name]]));
++
++    MemoryClient.prototype.connect = async function () {
++        state.storedThisRun = false;
++        this.activeProtocol = state.protocol;
++        return { protocol: state.protocol };
++    };
++    MemoryClient.prototype.disconnect = async function () {
++        this.activeProtocol = null;
++    };
++    MemoryClient.prototype.storeMemory = async function (content, { tags, memoryType, metadata, timeoutMs }) {
++        state.calls.push({ op: 'store', timeoutMs });
++        state.storedThisRun = true;
++        if (state.storeOverride) return state.storeOverride();
++        if (!state.chunkSize || content.length <= state.chunkSize) {
++            const hash = `hash-${state.nextId++}`;
++            state.memories.unshift({ content_hash: hash, content, tags, memory_type: memoryType, metadata });
++            return { success: true, contentHash: hash };
++        }
++        const pieces = [];
++        for (let at = 0; at < content.length; at += state.chunkSize) pieces.push(content.slice(at, at + state.chunkSize));
++        const originalHash = contentHash(content);
++        const stored = [];
++        pieces.forEach((piece, index) => {
++            const hash = contentHash(piece);
++            if (state.deletedHashes.has(hash) || state.memories.some((m) => m.content_hash === hash)) return;
++            if (state.failChunk && state.failChunk(piece)) return;
++            stored.push({
++                content_hash: hash,
++                content: piece,
++                tags,
++                memory_type: memoryType,
++                metadata: { ...metadata, chunk_index: index, total_chunks: pieces.length, orig
+```
+
+**File**: `claude-hooks/utilities/context-formatter.js` (modified, +2/-1)
+```diff
+@@ -801,7 +801,8 @@ function formatMemory(memory, index = 0, options = {}) {
+         if (showOnlyRelevantTags && memory.tags && memory.tags.length > 0) {
+             const relevantTags = memory.tags.filter(tag => {
+                 const tagLower = tag.toLowerCase();
+-                return !tagLower.startsWith('source:') && 
++                return !tagLower.startsWith('source:') &&
++                       !tagLower.startsWith('sys:') &&
+                        !tagLower.startsWith('claude-code-session') &&
+                        !tagLower.startsWith('session-consolidation') &&
+                        tagLower !== 'claude-code' &&
+```
+
+**File**: `claude-hooks/utilities/memory-client.js` (modified, +194/-11)
+```diff
+@@ -259,15 +259,17 @@ class MemoryClient {
+     /**
+      * Store a memory using the active protocol.
+      * @param {string} content - Memory content
+-     * @param {object} opts - { tags, memoryType, metadata }
+-     * @returns {Promise<{success: boolean, contentHash?: string, error?: string}>}
++     * @param {object} opts - { tags, memoryType, metadata, timeoutMs (HTTP only, default 5000) }
++     * @returns {Promise<{success: boolean, contentHash?: string, error?: string, rejected?: boolean}>}
++     *   Over HTTP, rejected tells a refusal by the server (true) from an
++     *   unknown outcome such as a timeout (false).
+      */
+     async storeMemory(content, opts = {}) {
+-        const { tags = [], memoryType = null, metadata = {} } = opts;
++        const { tags = [], memoryType = null, metadata = {}, timeoutMs } = opts;
+         if (this.activeProtocol === 'mcp' && this.mcpClient) {
+             return this.storeMemoryMCP(content, { tags, memoryType, metadata });
+         } else if (this.activeProtocol === 'http') {
+-            return this.storeMemoryHTTP(content, { tags, memoryType, metadata });
++            return this.storeMemoryHTTP(content, { tags, memoryType, metadata, timeoutMs });
+         } else {
+             throw new Error('No active connection available');
+         }
+@@ -277,7 +279,7 @@ class MemoryClient {
+      * Store memory via HTTP REST API.
+      * @private
+      */
+-    storeMemoryHTTP(content, { tags, memoryType, metadata }) {
++    storeMemoryHTTP(content, { tags, memoryType, metadata, timeoutMs }) {
+         return new Promise((resolve) => {
+             const url = new URL('/api/memories', this.httpConfig.endpoint);
+             const isHttps = url.protocol === 'https:';
+@@ -299,7 +301,7 @@ class MemoryClient {
+                     'X-API-Key': this.httpConfig.apiKey,
+                     'Connection': 'close',
+                 },
+-                timeout: 5000,
++                timeout: timeoutMs || 5000,
+                 agent: false,  // Disable keepAlive — one-shot CLI, avoids ECONNRESET from reused sockets
+             };
+             this._applySelfSignedCertsOption(options, isHttps);
+@@ -312,26 +314,28 @@ class MemoryClient {
+                     if (res.statusCode >= 200 && res.statusCode < 300) {
+                         try {
+                             const parsed = JSON.parse(data);
++                            const success = parsed.success !== false;
+                             resolve({
+-                                success: parsed.success !== false,
++                                success,
+                                 contentHash: parsed.content_hash || parsed.contentHash,
++                                ...(success ? {} : { rejected: true, error: parsed.message || 'Store rejected' }),
+                             });
+                         } catch (err) {
+-                            resolve({ success: false, error: `Parse error: ${err.message}` });
++                            resolve({ success: false, rejected: false, error: `Parse error: ${err.message}` });
+                         }
+                     } else {
+-                        resolve({ success: false, error: `HTTP ${res.statusCode}: ${data}` });
++                        resolve({ success: false, rejected: true, error: `HTTP ${res.statusCode}: ${data}` });
+                     }
+                 });
+             });
+ 
+             req.on('error', (error) => {
+-                resolve({ success: false, error: error.message });
++                resolve({ success: false, rejected: false, error: error.message });
+             });
+ 
+             req.on('timeout', () => {
+                 req.destroy();
+-                resolve({ success: false, error: 'Request timeout' });
++                resolve({ success: false, rejected: false, error: 'Request timeout' });
+             });
+ 
+             req.write(payload);
+@@ -359,6 +363,185 @@ class MemoryClient {
+         }
+     }
+ 
++    /**
++     * Send one JSON request to the HTTP API and report the outcome without
++     * throwing. Unlike _performApiPost, a failure is distinguishable from an
++     * empty result, which callers that fall back on failure need.
++     * timeoutMs bounds the whole request, not just socket inactivity.
++     * @private
++     * @returns {Promise<{ok: boolean, status?: number, body?: any, error?: string}>}
++     */
++    _requestJson(method, apiPath, payload, timeoutMs) {
++        return new Promise((resolve) => {
++            let url;
++            try {
++                url = new URL(apiPath, this.httpConfig.endpoint);
++            } catch (error) {
++                resolve({ ok: false, error: `Invalid endpoint URL: ${this.httpConfig.endpoint}` });
++                return;
++            }
++            const isHttps = url.protocol === 'https:';
++            const body = payload === undefined ? null : JSON.stringify(payload);
++            const headers = {
++                'Accept': 'application/json',
++                'Conn
+```
+
+**File**: `claude-hooks/utilities/project-detector.js` (modified, +40/-11)
+```diff
+@@ -7,6 +7,29 @@ const fs = require('fs').promises;
+ const path = require('path');
+ const { execSync } = require('child_process');
+ 
++/**
++ * Name from the [package] table of a Cargo.toml, or null.
++ *
++ * A virtual workspace root has [workspace] and no [package], and
++ * [workspace.package] cannot set a name (Cargo only inherits fields such as
++ * version and edition from it), so only [package] is read. Matching the first
++ * `name =` line anywhere would also pick up [[bin]] or metadata tables.
++ */
++function cargoPackageName(content) {
++    let table = null;
++    for (const line of content.split(/\r?\n/)) {
++        const header = line.match(/^\s*\[\[?\s*([^\]]+?)\s*\]\]?\s*(?:#.*)?$/);
++        if (header) {
++            table = header[1];
++            continue;
++        }
++        if (table !== 'package') continue;
++        const nameMatch = line.match(/^\s*name\s*=\s*["']([^"']+)["']/);
++        if (nameMatch) return nameMatch[1];
++    }
++    return null;
++}
++
+ /**
+  * Detect programming language from file extensions
+  */
+@@ -70,7 +93,12 @@ async function detectLanguage(directory) {
+ }
+ 
+ /**
+- * Detect framework and tools from configuration files
++ * Detect framework and tools from configuration files.
++ *
++ * projectName is a name the manifest actually declares, or null. Manifests
++ * without one return null rather than a placeholder such as 'rust-project':
++ * a placeholder is truthy and would hide the git repository and directory
++ * names that detectProjectContext falls back to (#2150).
+  */
+ async function detectFramework(directory) {
+     const frameworks = [];
+@@ -96,7 +124,7 @@ async function detectFramework(directory) {
+                 if (deps.svelte || deps['svelte']) frameworks.push('Svelte');
+                 
+                 tools.push('npm');
+-                return pkg.name || 'node-project';
++                return pkg.name || null;
+             },
+             'pyproject.toml': async () => {
+                 tools.push('Python');
+@@ -111,20 +139,18 @@ async function detectFramework(directory) {
+                 if (content.includes('pytest')) tools.push('pytest');
+                 if (content.includes('poetry')) tools.push('Poetry');
+                 
+-                return nameMatch ? nameMatch[1] : 'python-project';
++                return nameMatch ? nameMatch[1] : null;
+             },
+             'Cargo.toml': async () => {
+                 tools.push('Cargo');
+                 const content = await fs.readFile(path.join(directory, 'Cargo.toml'), 'utf8');
+                 
+-                const nameMatch = content.match(/^name\s*=\s*["']([^"']+)["']/m);
+-                
+                 if (content.includes('actix-web')) frameworks.push('Actix Web');
+                 if (content.includes('rocket')) frameworks.push('Rocket');
+                 if (content.includes('warp')) frameworks.push('Warp');
+                 if (content.includes('tokio')) frameworks.push('Tokio');
+                 
+-                return nameMatch ? nameMatch[1] : 'rust-project';
++                return cargoPackageName(content);
+             },
+             'go.mod': async () => {
+                 tools.push('Go Modules');
+@@ -136,17 +162,17 @@ async function detectFramework(directory) {
+                 if (content.includes('gorilla/mux')) frameworks.push('Gorilla Mux');
+                 if (content.includes('fiber')) frameworks.push('Fiber');
+                 
+-                return moduleMatch ? path.basename(moduleMatch[1]) : 'go-project';
++                return moduleMatch ? path.basename(moduleMatch[1]) : null;
+             },
+             'pom.xml': () => {
+                 tools.push('Maven');
+                 frameworks.push('Java/Maven');
+-                return 'java-maven-project';
++                return null;
+             },
+             'build.gradle': () => {
+                 tools.push('Gradle');
+                 frameworks.push('Java/Gradle');
+-                return 'java-gradle-project';
++                return null;
+             },
+             'docker-compose.yml': () => {
+                 tools.push('Docker Compose');
+@@ -256,7 +282,9 @@ async function detectProjectContext(directory = process.cwd()) {
+         // Get Git information
+         const git = getGitInfo(directory);
+         
+-        // Determine project name (priority: git repo > config file > directory name)
++        // Determine project name (priority: name declared in a manifest > git
++        // repository name > directory name). detectFramework returns null, not a
++        // placeholder, for a manifest without a name such as a Cargo workspace root.
+         const projectName = framework.projectName || git.repoName || directoryName;
+         
+         // Calculate confidence score
+@@ -310,7 +338,8 @@ module.exports = {
+     detectProjectContext,
+     detectLanguage,
+     detectFramework,
+-    getGitInfo
++    getGitInfo,
++    cargoPackageName
+ };
+ 
+ // Direct execution support for testing
+```
+
+---
+
+### Incident Patch 3: `435b05f0` (2026-11-28)
+**Commit Message**: fix(hooks): skip harness-injected text when parsing transcript user prompts (#2151)
+
+Auto-capture and session-end treated the nearest user-role transcript entry as the user's prompt, so <system-reminder> blocks, task notifications, cross-session messages and compaction summaries were captured as prompt text and fed to #skip/#remember detection. Add utilities/transcript-filter.js and use it in both parseTranscript implementations. Reminder spans are stripped; attachments (isMeta, reminder-only, local command output) are skipped while scanning back; entries that start a turn (non-human origin.kind, notification prefixes, compaction summaries) stop the scan so a reply is never paired with an older prompt, and auto-capture skips a turn with no typed prompt.
+
+Co-authored-by: Marco de Abreu <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/2149.fixed.md` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++- **Auto-capture and session summaries stored Claude Code's own injected text as the user's prompt (#2149).**
++  `parseTranscript` in `auto-capture-hook.js` and `session-end.js` took the nearest `user`-role
++  transcript entry as the prompt, skipping only tool results. Claude Code also writes
++  `<system-reminder>` blocks, background-task notifications, messages from other sessions and
++  compaction summaries under that role, so they were captured as "User: ..." and fed to the
++  `#skip`/`#remember` check. A shared `utilities/transcript-filter.js` now strips
++  `<system-reminder>` spans, skips attachments (`isMeta`, reminder-only, local command output) while
++  scanning back, and stops at entries that start a turn of their own (non-`human` `origin.kind`,
++  notification prefixes, compaction summaries) so a reply to a notification is not paired with an older
++  prompt. Auto-capture skips a turn that has no typed prompt instead of storing "[no message]".
+```
+
+**File**: `claude-hooks/core/auto-capture-hook.js` (modified, +20/-2)
+```diff
+@@ -18,6 +18,7 @@ const fs = require('fs').promises;
+ const path = require('path');
+ const { resolveConfigPath } = require('../utilities/config-loader');
+ const { MemoryClient } = require('../utilities/memory-client');
++const { classifyUserEntry } = require('../utilities/transcript-filter');
+ 
+ // Import pattern detection
+ const {
+@@ -160,8 +161,16 @@ async function parseTranscript(transcriptPath) {
+                 // Claude Code stores tool results under the user role; skip those.
+                 if (isToolResultOnly(content)) continue;
+ 
+-                lastUser = extractTextContent(content);
+-                if (lastUser) break;
++                // Skip attachments (reminders, local command output) and keep
++                // looking for the typed prompt. A notification or peer message
++                // starts a turn of its own: stop, so the reply is not paired
++                // with an older prompt that was already captured.
++                const { kind, text } = classifyUserEntry(msg, extractTextContent(content));
++                if (kind === 'turnStart') break;
++                if (text) {
++                    lastUser = text;
++                    break;
++                }
+             }
+         }
+ 
+@@ -292,6 +301,15 @@ async function main() {
+             process.exit(0);
+         }
+ 
++        // No typed prompt for this reply (it answers a notification or peer
++        // message): nothing to pair it with, so do not store "[no message]".
++        if (!transcript.userMessage) {
++            if (config.autoCapture.debugMode) {
++                console.log('[auto-capture] No user prompt for this turn, skipping');
++            }
++            process.exit(0);
++        }
++
+         // Check user overrides
+         const overrides = hasUserOverride(transcript.userMessage);
+ 
+```
+
+**File**: `claude-hooks/core/session-end.js` (modified, +7/-0)
+```diff
+@@ -15,6 +15,7 @@ const { detectProjectContext } = require('../utilities/project-detector');
+ const { formatSessionConsolidation } = require('../utilities/context-formatter');
+ const { detectUserOverrides, logOverride } = require('../utilities/user-override-detector');
+ const { MemoryClient } = require('../utilities/memory-client');
++const { cleanUserText } = require('../utilities/transcript-filter');
+ 
+ /**
+  * Load hook configuration
+@@ -565,6 +566,12 @@ async function parseTranscript(transcriptPath) {
+                                 .join('\n');
+                         }
+ 
++                        // Drop harness-injected user entries and <system-reminder>
++                        // spans so summaries only see what the user typed.
++                        if (msg.role === 'user') {
++                            contentText = cleanUserText(entry, contentText);
++                        }
++
+                         if (contentText) {
+                             messages.push({
+                                 role: msg.role,
+```
+
+**File**: `claude-hooks/tests/auto-capture-parse-transcript.test.js` (modified, +218/-0)
+```diff
+@@ -53,3 +53,221 @@ test('skips tool_result-only user envelopes when pairing', async () => {
+     assert.equal(result.userMessage, 'real question');
+     assert.equal(result.assistantMessage, 'the answer');
+ });
++
++// Harness-injected text must not become "the user prompt". Fixtures are
++// synthetic; shapes mirror what Claude Code writes (isMeta / origin.kind /
++// <system-reminder> as its own text block or inline in a string).
++
++const REMINDER = '<system-reminder>\nSynthetic harness reminder.\n</system-reminder>';
++
++test('strips a <system-reminder> text block next to the typed prompt', async () => {
++    const result = await withTranscript(
++        [
++            {
++                message: {
++                    role: 'user',
++                    content: [
++                        { type: 'text', text: REMINDER },
++                        { type: 'text', text: 'typed prompt' },
++                    ],
++                },
++            },
++            { message: { role: 'assistant', content: 'the answer' } },
++        ],
++        (file) => parseTranscript(file),
++    );
++
++    assert.equal(result.userMessage, 'typed prompt');
++});
++
++test('strips an inline <system-reminder> span from a string prompt', async () => {
++    const result = await withTranscript(
++        [
++            { message: { role: 'user', content: `typed prompt\n${REMINDER}\nmore typed text` } },
++            { message: { role: 'assistant', content: 'the answer' } },
++        ],
++        (file) => parseTranscript(file),
++    );
++
++    assert.equal(result.userMessage, 'typed prompt\n\nmore typed text');
++});
++
++test('scans past isMeta and reminder-only user entries to the real prompt', async () => {
++    const result = await withTranscript(
++        [
++            { type: 'user', message: { role: 'user', content: 'real prompt' } },
++            { type: 'user', isMeta: true, message: { role: 'user', content: 'meta injected text' } },
++            { type: 'user', message: { role: 'user', content: REMINDER } },
++            { type: 'assistant', message: { role: 'assistant', content: 'the answer' } },
++        ],
++        (file) => parseTranscript(file),
++    );
++
++    assert.equal(result.userMessage, 'real prompt');
++});
++
++test('stops at a task-notification or peer entry instead of pairing with an older prompt', async () => {
++    const notification = {
++        type: 'user',
++        origin: { kind: 'task-notification' },
++        message: { role: 'user', content: '<task-notification>\n<task-id>x</task-id>\n</task-notification>' },
++    };
++    const peer = {
++        type: 'user',
++        origin: { kind: 'peer', from: 'synthetic' },
++        message: { role: 'user', content: 'Another Claude session sent a message: synthetic' },
++    };
++
++    for (const starter of [notification, peer]) {
++        const result = await withTranscript(
++            [
++                { type: 'user', origin: { kind: 'human' }, message: { role: 'user', content: 'Q1' } },
++                { type: 'assistant', message: { role: 'assistant', content: 'A1 final' } },
++                starter,
++                { type: 'assistant', message: { role: 'assistant', content: 'A2' } },
++            ],
++            (file) => parseTranscript(file),
++        );
++
++        assert.equal(result.userMessage, '');
++        assert.equal(result.assistantMessage, 'A2');
++    }
++});
++
++test('stops at a legacy entry with no origin recognised by its notification prefix', async () => {
++    const result = await withTranscript(
++        [
++            { type: 'user', message: { role: 'user', content: 'Q1' } },
++            { type: 'assistant', message: { role: 'assistant', content: 'A1 final' } },
++            { type: 'user', message: { role: 'user', content: '[SYSTEM NOTIFICATION - NOT USER INPUT] synthetic' } },
++            { type: 'assistant', message: { role: 'assistant', content: 'A2' } },
++        ],
++        (file) => parseTranscript(file),
++    );
++
++    assert.equal(result.userMessage, '');
++});
++
++test('scans past a reminder followed by a local-command caveat to the real prompt', async () => {
++    const result = await withTranscript(
++        [
++            { type: 'user', message: { role: 'user', content: 'real prompt' } },
++            {
++                type: 'user',
++                message: {
++                    role: 'user',
++                    content: `${REMINDER}\n<local-command-caveat>Caveat: synthetic</local-command-caveat>`,
++                },
++            },
++            { type: 'user', message: { role: 'user', content: '<bash-stdout>synthetic</bash-stdout>' } },
++            { type: 'assistant', message: { role: 'assistant', content: 'the answer' } },
++        ],
++        (file) => parseTranscript(file),
++    );
++
++    assert.equal(result.userMessage, 'real prompt');
++});
++
++test('keeps a human-origin prompt that starts with a notification sentence', async () => {
++    const result = await withTranscript(
++        [
++            {
++                type: 'u
+```
+
+**File**: `claude-hooks/tests/session-end-parse-transcript.test.js` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++/**
++ * session-end parseTranscript must not feed harness-injected text into the
++ * conversation used for session summaries. Fixtures are synthetic.
++ * Run: node --test claude-hooks/tests/session-end-parse-transcript.test.js
++ */
++const { test } = require('node:test');
++const assert = require('node:assert/strict');
++const fs = require('fs/promises');
++const os = require('os');
++const path = require('path');
++
++const { _internal } = require('../core/session-end');
++const { parseTranscript } = _internal;
++
++const REMINDER = '<system-reminder>\nSynthetic harness reminder.\n</system-reminder>';
++
++async function parse(entries) {
++    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'se-parse-'));
++    const file = path.join(dir, 'transcript.jsonl');
++    await fs.writeFile(file, entries.map((o) => JSON.stringify(o)).join('\n') + '\n', 'utf8');
++    try {
++        return await parseTranscript(file);
++    } finally {
++        await fs.rm(dir, { recursive: true, force: true });
++    }
++}
++
++const user = (content, extra = {}) => ({ type: 'user', ...extra, message: { role: 'user', content } });
++const assistant = (text) => ({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'text', text }] } });
++
++test('drops isMeta, reminder-only, task-notification and peer user entries', async () => {
++    const { messages } = await parse([
++        user('real prompt', { origin: { kind: 'human' } }),
++        user('meta text', { isMeta: true }),
++        user(REMINDER),
++        user('<task-notification><task-id>x</task-id></task-notification>', { origin: { kind: 'task-notification' } }),
++        user('Another Claude session sent a message: synthetic', { origin: { kind: 'peer' } }),
++        user('[SYSTEM NOTIFICATION - NOT USER INPUT] synthetic'),
++        assistant('answer'),
++    ]);
++
++    assert.deepEqual(messages, [
++        { role: 'user', content: 'real prompt' },
++        { role: 'assistant', content: 'answer' },
++    ]);
++});
++
++test('strips reminder spans from a typed prompt, in blocks or inline', async () => {
++    const { messages } = await parse([
++        user([{ type: 'text', text: REMINDER }, { type: 'text', text: 'prompt one' }]),
++        user(`prompt two ${REMINDER}`),
++    ]);
++
++    assert.deepEqual(messages.map((m) => m.content), ['prompt one', 'prompt two']);
++});
++
++test('keeps assistant text that mentions a reminder tag', async () => {
++    const { messages } = await parse([assistant(`quoting ${REMINDER}`)]);
++
++    assert.equal(messages[0].content, `quoting ${REMINDER}`);
++});
+```
+
+**File**: `claude-hooks/tests/transcript-filter.test.js` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++/**
++ * Unit tests for the transcript-filter helper. Fixtures are synthetic.
++ * Run: node --test claude-hooks/tests/transcript-filter.test.js
++ */
++const { test } = require('node:test');
++const assert = require('node:assert/strict');
++
++const { classifyUserEntry, cleanUserText, stripHarnessTags } = require('../utilities/transcript-filter');
++
++const kindOf = (entry, text) => classifyUserEntry(entry, text).kind;
++
++test('non-human origin and compact summaries are turn starters', () => {
++    assert.equal(kindOf({ origin: { kind: 'task-notification' } }, 'x'), 'turnStart');
++    assert.equal(kindOf({ origin: { kind: 'peer' }, isMeta: true }, 'x'), 'turnStart');
++    assert.equal(kindOf({ origin: { kind: 'auto-continuation' }, isMeta: true }, 'x'), 'turnStart');
++    assert.equal(kindOf({ isCompactSummary: true }, 'x'), 'turnStart');
++});
++
++test('isMeta and reminder-only entries are attachments', () => {
++    assert.equal(kindOf({ isMeta: true }, 'text'), 'attachment');
++    assert.equal(kindOf({}, '<system-reminder>only</system-reminder>'), 'attachment');
++    assert.equal(kindOf({ origin: { kind: 'human' } }, '<system-reminder>only</system-reminder>'), 'attachment');
++});
++
++test('legacy prefixes: notifications start a turn, command output is an attachment', () => {
++    assert.equal(kindOf({}, '<task-notification>x</task-notification>'), 'turnStart');
++    assert.equal(kindOf({}, 'Another Claude session sent a message'), 'turnStart');
++    assert.equal(kindOf({}, '[SYSTEM NOTIFICATION - NOT USER INPUT] x'), 'turnStart');
++    for (const tag of ['local-command-caveat', 'local-command-stdout', 'local-command-stderr',
++        'bash-stdout', 'bash-stderr', 'side-sessions-event']) {
++        assert.equal(kindOf({}, `<${tag}>x</${tag}>`), 'attachment', tag);
++    }
++});
++
++test('a reminder in front of a notification or caveat does not hide it', () => {
++    const r = '<system-reminder>x</system-reminder>\n';
++    assert.equal(kindOf({}, `${r}<local-command-caveat>x</local-command-caveat>`), 'attachment');
++    assert.equal(kindOf({}, `${r}<task-notification>x</task-notification>`), 'turnStart');
++});
++
++test('turnOrigin decides first: harness turn starts, user turn downgrades turn starters', () => {
++    const reminder = '<system-reminder>x</system-reminder>';
++    for (const turnOrigin of ['host_synthetic', 'system', 'task_notification', 'peer', 'scheduled']) {
++        assert.equal(kindOf({ turnOrigin }, reminder), 'turnStart', turnOrigin);
++        assert.equal(kindOf({ turnOrigin }, 'plain text'), 'turnStart', turnOrigin);
++    }
++    for (const turnOrigin of ['human', 'sdk']) {
++        assert.equal(kindOf({ turnOrigin, origin: { kind: 'peer' } }, 'x'), 'attachment', turnOrigin);
++        assert.equal(kindOf({ turnOrigin, isCompactSummary: true }, 'x'), 'attachment', turnOrigin);
++        assert.equal(kindOf({ turnOrigin }, '<task-notification>x</task-notification>'), 'attachment', turnOrigin);
++        assert.equal(classifyUserEntry({ turnOrigin }, 'typed').text, 'typed', turnOrigin);
++    }
++});
++
++test('a notification wrapped entirely in a reminder is a turn start', () => {
++    assert.equal(kindOf({}, '<system-reminder>[SYSTEM NOTIFICATION - NOT USER INPUT] x</system-reminder>'), 'turnStart');
++    assert.equal(kindOf({}, '<system-reminder>ordinary reminder</system-reminder>'), 'attachment');
++});
++
++test('origin human is trusted: the prefix heuristic does not apply', () => {
++    const entry = { origin: { kind: 'human' } };
++    assert.deepEqual(classifyUserEntry(entry, 'Another Claude session told me X'),
++        { kind: 'prompt', text: 'Another Claude session told me X' });
++    // without origin the same text is treated as injected (legacy transcripts)
++    assert.equal(kindOf({}, 'Another Claude session told me X'), 'turnStart');
++});
++
++test('user-typed markers and normal prompts are prompts', () => {
++    assert.equal(kindOf({}, '<command-name>/foo</command-name>'), 'prompt');
++    assert.equal(kindOf({}, '<bash-input>ls</bash-input>'), 'prompt');
++    assert.equal(cleanUserText({}, 'what is a task-notification?'), 'what is a task-notification?');
++    assert.equal(cleanUserText({ origin: { kind: 'human' } }, 'hello'), 'hello');
++});
++
++test('cleanUserText returns empty for anything injected', () => {
++    assert.equal(cleanUserText({ isMeta: true }, 'text'), '');
++    assert.equal(cleanUserText({ origin: { kind: 'peer' } }, 'text'), '');
++    assert.equal(cleanUserText({}, undefined), '');
++});
++
++test('stripHarnessTags removes every span, multi-line, and trims', () => {
++    const text = 'a <system-reminder>x\ny</system-reminder> b <system-reminder>z</system-reminder>';
++    assert.equal(stripHarnessTags(text), 'a  b');
++    assert.equal(stripHarnessTags(undefined), '');
++});
++
++test('a fork-boilerplate span is stripped and the task after it is the prompt', () => {
++    const text = '<fork-boilerplate>synthetic preamble\nmore</fork-boilerplate>\n\nthe forked task';
++    as
+```
+
+**File**: `claude-hooks/utilities/transcript-filter.js` (added, +147/-0)
+```diff
+@@ -0,0 +1,147 @@
++/**
++ * Filters harness-injected text out of Claude Code transcript user entries.
++ *
++ * Claude Code stores more than typed prompts under the `user` role: hook and
++ * harness <system-reminder> blocks, background-task notifications, messages from
++ * other Claude sessions, compaction summaries and local command output. The
++ * transcript parsers used to take the nearest user-role entry as "the user
++ * prompt", so that text reached #skip/#remember detection and was stored as part
++ * of auto-captured memories and session summaries.
++ *
++ * Observed transcript shapes this module handles (all synthetic examples in
++ * tests/transcript-filter.test.js):
++ *   - flag:   `isMeta: true` or `isCompactSummary: true` on the envelope
++ *   - turn:   `turnOrigin` (human, sdk, task_notification, peer, system,
++ *             host_synthetic, scheduled, ...), identical for every entry of a
++ *             turn. A string other than human/sdk means the harness started the
++ *             whole turn, even when its first entry is only a reminder.
++ *   - origin: `origin.kind` other than "human" (task-notification, peer,
++ *             auto-continuation); older transcripts carry no `origin` at all
++ *   - prefix: legacy entries (no `origin`) whose text starts with a harness tag
++ *             or sentence
++ *   - inline: <system-reminder>...</system-reminder> and
++ *             <fork-boilerplate>...</fork-boilerplate> spans inside the text of
++ *             a prompt that is otherwise genuine, as their own text block or
++ *             embedded in a string
++ *
++ * Injected entries come in two kinds that callers must treat differently:
++ *   - "attachment": context glued to the current turn (reminders, local command
++ *     caveats and output). Skip it and keep looking for the typed prompt.
++ *   - "turnStart": something that starts a new turn on its own (a background
++ *     task notification, a message from another session, a compaction
++ *     summary). There is no typed prompt for the reply that follows, so a
++ *     backward scan must stop here rather than pair the reply with an older,
++ *     already answered prompt.
++ *
++ * Inside a user-started turn (`turnOrigin` human/sdk) a notification or
++ * compaction summary is mid-turn, so it is only an attachment there.
++ *
++ * Conservative on purpose: an entry that matches none of these is returned
++ * unchanged apart from trimming, so ordinary prompts behave as before.
++ */
++
++'use strict';
++
++// Tags whose spans are removed from the text of an otherwise genuine prompt.
++// <fork-boilerplate> is the preamble Claude Code puts in front of the task text
++// of a forked subagent's first message; in every local instance it was closed
++// and followed by the task, so only the span is dropped.
++const STRIPPED_TAGS = ['system-reminder', 'fork-boilerplate'];
++
++// Legacy entries (no `origin`) are recognised by how their text starts. These
++// start a turn of their own.
++const TURN_START_PREFIX = new RegExp(
++    '^\\s*(?:<task-notification[\\s>]|Another Claude session|\\[SYSTEM NOTIFICATION)'
++);
++
++// ... and these are attachments to the current turn.
++const ATTACHMENT_PREFIX = new RegExp(
++    '^\\s*<(?:local-command-caveat|local-command-stdout|local-command-stderr' +
++    '|bash-stdout|bash-stderr|side-sessions-event)[\\s>]'
++);
++
++const STRIPPED_SPANS = STRIPPED_TAGS.map(
++    (tag) => // Innermost span first (no opening tag inside), so nesting resolves by looping.
++    new RegExp(`<${tag}>(?:(?!<${tag}>)[\\s\\S])*?</${tag}>`, 'g')
++);
++
++/**
++ * Remove harness tag spans (e.g. <system-reminder>...</system-reminder>),
++ * repeating until nothing changes so nested spans are removed whole.
++ * @param {string} text
++ * @returns {string}
++ */
++function stripHarnessTags(text) {
++    if (typeof text !== 'string') return '';
++    let current = text;
++    for (;;) {
++        const next = STRIPPED_SPANS.reduce((acc, span) => acc.replace(span, ''), current);
++        if (next === current) return current.trim();
++        current = next;
++    }
++}
++
++// Text of the <system-reminder> spans themselves, for entries that are only a
++// reminder wrapping a notification.
++function reminderInnerText(text) {
++    const inner = [];
++    for (const m of text.matchAll(/<system-reminder>([\s\S]*?)<\/system-reminder>/g)) inner.push(m[1]);
++    return inner.join('\n').trim();
++}
++
++// Classification from the entry alone, ignoring the turn it belongs to.
++function classifyEntry(entry, rawText) {
++    const none = (kind) => ({ kind, text: '' });
++    const origin = entry && entry.origin && entry.origin.kind;
++    if (typeof origin === 'string' && origin !== 'human') return none('turnStart');
++    if (entry && entry.isCompactSummary === true) return none('turnStart');
++    if (entry && entry.isMeta === true) return none('attachment');
++
++    // Strip first: a reminder in front of a notification must not hide it.
++    const text = stripHarnessTags(rawText);
++    if (!text) {
++        return
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2156** (2026-11-29): fix(quality): don't score with a cross-encoder when there is no query (@marcoabreu)
+- **PR #2154** (2026-11-29): feat(ontology): add memory_ontology MCP tool, entity aliases, and inference fixes (@doobidoo)
+- **PR #2152** (2026-11-29): fix(hooks): keep one session summary per session and stop naming projects rust-project (@marcoabreu)
+- **PR #2151** (2026-11-28): fix(hooks): skip harness-injected text when parsing transcript user prompts (@marcoabreu)
 - **PR #2145** (2026-11-27): fix(auth): remove the fail-closed store guards and let per-store grants reach memory_explore and memory_detail (#2120) (@massimiliano1991)
 - **PR #2144** (2026-11-27): chore(release): v13.1.0 (@doobidoo)
-- **PR #2142** (2026-11-27): fix(dashboard): move the sync actions onto the island row and retire the compact card (@rise11hx-cmyk)
-- **PR #2141** (2026-11-26): docs(claude-md): move detail into directives and cut what the rules already say (@doobidoo)
-- **PR #2140** (closed): docs: add Protodex verification badge to README (@manja316)
-- **PR #2139** (2026-11-26): fix(milvus): count live rows from one scan (@doobidoo)
 
 ---
 
@@ -4435,21 +4633,34 @@ Fixes #2044
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync): forward delta-sync events a hybrid hub applied to its secondary (#1506, p
+## X. quality): don't score with a cross-encoder when there is no query
 
 **RULE**:
-When implementing operations in `changelog.d/1506.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2155.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bef18ef5`: sync): forward delta-sync events a hybrid hub applied to its secondary (#1506, part 1 of 2). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `504088b3`: quality): don't score with a cross-encoder when there is no query. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/1506.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2155.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **A hybrid hub forwards the delta-sync events it applied to its Cloudflare secondary (#1506).** `apply_remote_event` writes through the primary's SQLite connection, so a spoke's create, edit or delete reached the hub and every other spoke but never D1, which silently became a partial copy holding only the hub's own writes. The scheduled sync cycle now tails the hub's `sync_events` with a persisted per-secondary cursor (the `push_cursor` table and `push_to_peer` loop spokes already use) and replays each event to the secondary: a create or edit stores or updates the current row in its store, a delete deletes it. The cursor moves only after the secondary acknowledged, so a restart or a D1 outage between "applied" and "forwarded" re-delivers instead of dropping. A hub that upgrades starts at the end of its log; the drift scan keeps the backlog. Each forwarded event is recorded in the new `secondary_forwarded` table (migration 023), the identity a later pull-side guard can check. Part 1 of 2: the pull-side echo guard follows separately.
+- **The default local quality model scored memories evaluated without a query at or near 0.0 (#2155).**
+  `ms-marco-MiniLM-L-6-v2` is a query-relevance cross-encoder: on an empty query the ONNX
+  ranker returns 0.0, and its CPU batch path scores a " " query to near-zero relevance.
+  `POST /api/quality/memories/{hash}/evaluate` without a body (since #797) and store-time
+  async scoring both pass "", so with the `[ml]` extra installed every hook-evaluated
+  session summary was stored with quality at or near 0.0; without it the model failed to
+  load and the same memories got an implicit-signals score. The evaluator now skips a
+  cross-encoder when there is no query and falls through to the next configured tier (Groq
+  under `auto`), otherwise implicit signals. Scoring with a query, and with the
+  `nvidia-quality-classifier-deberta` classifier, is unchanged. Memories already stored
+  with 0.0 keep that score until they are re-evaluated. The Groq tier no longer blocks the
+  event loop: the synchronous Groq call runs on a worker thread, one at a time per
+  evaluator, where before every Groq-scored memory (also when the local model failed to
+  load) stalled all other requests while it wa
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -4459,4 +4670,4 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bef18ef5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `504088b3` are properly handled with clean fallback behavior.

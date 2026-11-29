@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T16:07:22.192Z",
+  "last_updated": "2026-11-29T16:27:16.447Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27561,
+  "total_items": 27566,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225625,8 +225625,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "6847d593",
-      "content_hash": "daddb870b685f8dff89d9d2b28457a866f455ddd15098f4912001c2e40dfc1ea",
+      "source_version": "adce1156",
+      "content_hash": "922c6ebf950e11f01cb622ad11aa11062e40073a3b631b00f61ab2519a7c1e0b",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -225694,6 +225694,11 @@
           "number": 10944,
           "title": "forward delta-sync events a hybrid hub applied to its secondary (#1506, p",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11252,
+          "title": "don't score with a cross-encoder when there is no query",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225701,7 +225706,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T18:08:29.545Z",
+      "verified_at": "2026-11-29T16:27:05.939Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225743,10 +225748,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "6847d593",
-      "content_hash": "820fde6dc140be3a554e40247e962bae9f576b1ae23a11e55b2a3ed81150f87b",
+      "source_version": "adce1156",
+      "content_hash": "a18c038f0606d0291096ab65a3523b161fb590170fd78e3b4ca2526b6d7c1a60",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T18:08:30.336Z"
+      "persisted_at": "2026-11-29T16:27:06.954Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -225755,10 +225760,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "6847d593",
-      "content_hash": "da285b3919882517f63eff273199646651677aa07289b9f64953ba46ccfaf4f5",
+      "source_version": "adce1156",
+      "content_hash": "c1abd34fe2f22d6046f3c458c08f7f4aaec26492fb8531c27e63b2ab96c30fd3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T18:08:30.551Z"
+      "persisted_at": "2026-11-29T16:27:07.195Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -225767,10 +225772,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "91fdde93",
-      "content_hash": "caf6753418ab40bdfc9f0426d1d27b13a7d59cef168f71d1607c53e818fbf97f",
+      "source_version": "adce1156",
+      "content_hash": "d1f0fd363e4dee734947d72150fe6f8e7354e99618c8204dd49e61772e3235f4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T23:00:03.520Z"
+      "persisted_at": "2026-11-29T16:27:07.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -231861,8 +231866,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "342e4bec",
-      "content_hash": "78840e5ddb774f4c0419db1c71631cb9f03149945eb8098de62454f8e9b251e7",
+      "source_version": "a5951323",
+      "content_hash": "1d5fbb5983bb110e0f228dc294ee13d5bbc15fdee331a1bbf6093e73896735fa",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232280,6 +232285,11 @@
           "number": 11239,
           "title": "Draft NUC 174 Guarded For Loops",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11253,
+          "title": "Define flow-level ARC milestone policy",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232287,7 +232297,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T14:06:55.695Z",
+      "verified_at": "2026-11-29T16:27:08.512Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232341,10 +232351,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "342e4bec",
-      "content_hash": "fb99f874ba4e1201fb437d8c554c7893c534553dd3ba5fa3de104d2f97de4bca",
+      "source_version": "a5951323",
+      "content_hash": "218f121d012ec5180a1797ad4a287fb6366f29cfc2e18e18ef972902edf2f9ac",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T14:06:56.684Z"
+      "persisted_at": "2026-11-29T16:27:09.641Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233554,9 +233564,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb8565fbb81ca16b112d725da8057420bd653808d1c0d08ec37748bd47e32eac",
+      "content_hash": "d31afced1b21414ca6f6066cf7efd8da138458c777590873946e21c8454936ab",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T14:07:01.222Z"
+      "persisted_at": "2026-11-29T16:27:16.447Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -234085,10 +234095,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1092a785",
-      "content_hash": "d9d5f301bf34c442074a4e28b2e0fd009da9e25e02204968e55a6bc75e44631c",
+      "source_version": "a5951323",
+      "content_hash": "35438cc140d133da8bd95d85679cc377c8a9c085b4fd995f48c3449083668290",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T12:26:52.817Z"
+      "persisted_at": "2026-11-29T16:27:09.396Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -234110,9 +234120,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec91e0193b5417a73069a75de735a72e45a347d6ad4ecb109ec51c60a71017f7",
+      "content_hash": "7ee32fda330663779dec316a502a30fb3b10a24264fa8d2358f4751d4adf89f5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T12:31:43.407Z"
+      "persisted_at": "2026-11-29T16:27:16.209Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -254026,9 +254036,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8b056d6008161f130eaf692e1a473bbeffcbb8141fd267ccdb8cd6d605ff3b0",
+      "content_hash": "eff3297fae580c8f08a24a992d6e7a8d5f05b1e89d13e7f8ab6a8d5284cbad1f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T18:08:37.365Z"
+      "persisted_at": "2026-11-29T16:27:14.371Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -254038,9 +254048,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bb8610ed103104fea6fbd34d67d95e673683fe03ef880eaef29685aabc935ad",
+      "content_hash": "407f1f9645f42fd597e9c6a0dee378a21736f50d7d8364492a18da5f5ee8cd5e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T18:08:37.574Z"
+      "persisted_at": "2026-11-29T16:27:14.631Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -254050,9 +254060,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e425b73fcd3d864f414d234f909c26afabb1c9921e2c17a99c4c05151cc04b5",
+      "content_hash": "728d3e3899fd8e3496fe5db2615d727bdcd4957737bc9cc6120ffc28345e065e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:08:37.772Z"
+      "persisted_at": "2026-11-29T16:27:14.849Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -284493,7 +284503,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
-      "content_hash": "0558c0a397134845cfb0973571e326edba1a9161ad56637bd91e4761987a861c",
+      "content_hash": "6537ee51c17df092b4fc049470904e04142c49c4bb682bd214995d4b4f97c95e",
       "dossier_path": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md",
       "promoted_rules": [],
@@ -284502,7 +284512,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T04:13:20.674Z",
+      "verified_at": "2026-11-29T16:26:50.423Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284519,9 +284529,9 @@
       "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF Core Invariants",
       "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
-      "content_hash": "2f58bc553bf8be6ed311ed6da76dcf5cf67c62cc58f9178fd1dc0703def955e9",
+      "content_hash": "c1ae66b5d77cd3e9d18c790f15392bcbcb071082a7ebc9d98ed92e25a45b6956",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T04:13:21.141Z"
+      "persisted_at": "2026-11-29T16:26:51.087Z"
     },
     "rule-9027": {
       "learning_id": "rule-9027",
@@ -284583,9 +284593,9 @@
       "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfca2a74ddc2717e3d6a03e59d9392d8b946ea62e0adcf8e10840bf1b1fa34b8",
+      "content_hash": "eb84219208f2b3383e36a2c46d3265c427084d7b6ac076deb0e9630bbae2c6fa",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T04:13:41.035Z"
+      "persisted_at": "2026-11-29T16:27:13.026Z"
     },
     "candidate_directive-sqlserver-keep-module-batches-whole-in-the-statement-splitter": {
       "item_id": "candidate_directive-sqlserver-keep-module-batches-whole-in-the-statement-splitter",
@@ -379319,6 +379329,70 @@
       "content_hash": "3b22d0e38461634ab4655fd6624ba5a13ddb81e084ee0fef84063f62abc369e7",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T16:07:21.769Z"
+    },
+    "rule-11252": {
+      "learning_id": "rule-11252",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11252,
+      "title": "don't score with a cross-encoder when there is no query",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "adce1156",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T16:27:05.939Z"
+    },
+    "candidate_directive-don-t-score-with-a-cross-encoder-when-there-is-no-query": {
+      "item_id": "candidate_directive-don-t-score-with-a-cross-encoder-when-there-is-no-query",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y0V6-don-t-score-with-a-cross-encoder-when-there-is-no-query.md",
+      "title": "don't score with a cross-encoder when there is no query",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "adce1156",
+      "content_hash": "109f5552ebfd6dec9ede2055724ca7ca549b45d231f250b2d1fd0537772ac2f3",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T16:27:06.601Z"
+    },
+    "rule-11253": {
+      "learning_id": "rule-11253",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11253,
+      "title": "Define flow-level ARC milestone policy",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "a5951323",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T16:27:08.512Z"
+    },
+    "candidate_directive-define-flow-level-arc-milestone-policy": {
+      "item_id": "candidate_directive-define-flow-level-arc-milestone-policy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y80W-define-flow-level-arc-milestone-policy.md",
+      "title": "Define flow-level ARC milestone policy",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8bf2a4b4ee3e50c834565e67dbfc006668cf196603582a3d06add3a2b24f5db7",
+      "domain_letter": "B",
+      "persisted_at": "2026-11-29T16:27:15.879Z"
+    },
+    "candidate_directive-quality-don-t-score-with-a-cross-encoder-when-there-is-no-query": {
+      "item_id": "candidate_directive-quality-don-t-score-with-a-cross-encoder-when-there-is-no-query",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y6NC-quality-don-t-score-with-a-cross-encoder-when-there-is-no-query.md",
+      "title": "quality): don't score with a cross-encoder when there is no query",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a4aa0a8cda4297df75e1762e44a978cfc46359da7056a2249e6f505cddbc1cfc",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T16:27:14.095Z"
     }
   },
   "ai-builder-brain": {
