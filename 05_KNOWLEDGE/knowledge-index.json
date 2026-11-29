@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T17:33:51.595Z",
+  "last_updated": "2026-11-29T17:42:51.708Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27581,
+  "total_items": 27583,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "25c109a209851dc9bc6aab247f12028fbd39118871861920129a638f1a287fd2",
+      "content_hash": "0120ff3d4127e9215a4d20c9dc04945aac26b0b01a4b238be165fddb050c9cb5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T17:33:51.286Z"
+      "persisted_at": "2026-11-29T17:42:51.500Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "217198c701e390dadf9dccfb0b1a00ce98c90dc7bbbbca1a7fa63af3e7e51e78",
+      "content_hash": "4bfc13e0c56f8c296c47559301ab9f9683935fea9e4a2a77095ac3cadbea8f07",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T17:33:51.595Z"
+      "persisted_at": "2026-11-29T17:42:51.708Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -230681,7 +230681,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "586a05e03990f63316e01a48248c42aae687b0ebdfceafd2fca5ec6d4beaf5a0",
+      "content_hash": "069f23989425851588c1d3b48fa3e38abfad81382bca9fb5fbcc562891ac2380",
       "dossier_path": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "promoted_rules": [],
@@ -230690,7 +230690,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T05:05:09.103Z",
+      "verified_at": "2026-11-29T17:42:37.316Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230707,9 +230707,9 @@
       "title": "Research & Knowledge Intelligence: laion/clap-htsat-fused Core Invariants",
       "repository": "laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "ceba975a0f4af3cba7b6ac17f1d0a28c31ebaab5ad1e6e7b2f2f6d4706c57182",
+      "content_hash": "f63ca8156fd4b6015d125a86c7d2f85a6b1b871af713bea7cb3104bf4f64a923",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T05:05:09.595Z"
+      "persisted_at": "2026-11-29T17:42:37.848Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria",
@@ -230719,9 +230719,9 @@
       "title": "Research & Knowledge Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
       "repository": "hf-laion-clap-htsat-fused-learnings",
       "source_version": "HEAD",
-      "content_hash": "29ad408b5784645cab8d6e7f74af6c19c30ad5448cf94a278226e06dc98a6e68",
+      "content_hash": "67024050e239597f6763ccc08925d1f1031da20b5b25c55c38b0dc42363d73cc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T05:05:25.431Z"
+      "persisted_at": "2026-11-29T17:42:50.690Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes",
@@ -236413,8 +236413,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "9398fb1d",
-      "content_hash": "2cd47d059cc530c1784dc9d884b65c745f66ecfa6ef65139330d46d01cb2cb7a",
+      "source_version": "d67aa96e",
+      "content_hash": "cfdd3952078a93acd20e125889dffbadda6bfc4cc804e4ab9c9b52df1f91d5b2",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -236457,6 +236457,11 @@
           "number": 10875,
           "title": "[ty] Avoid a panic when interrupting watch mode after a save",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11259,
+          "title": "[ty] Optimize reachability by replacing `.is_equivalent_to(...) || .is_subtype_o",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236464,7 +236469,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T10:36:07.962Z",
+      "verified_at": "2026-11-29T17:42:39.470Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236518,10 +236523,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "9398fb1d",
-      "content_hash": "680d4b37929d1f434173163091ecf195f5601579dd429c5091c633e46cdf5067",
+      "source_version": "d67aa96e",
+      "content_hash": "16a039332c5dbfa9b0b0f4eb1d6a5f1b113c50ba7991ab06293f497bcaf83cc4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T10:36:08.963Z"
+      "persisted_at": "2026-11-29T17:42:40.396Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -236631,9 +236636,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9ea3c9b0f11506ce1269003cf257b89265958578f9676b5fe5dfb3e8b95ee76",
+      "content_hash": "427e26863e9bebb9f9cf8b3e735e0e8a4629c41a22f3ccb61635ba8b27a62776",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T10:36:18.676Z"
+      "persisted_at": "2026-11-29T17:42:50.228Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -262222,10 +262227,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "9398fb1d",
-      "content_hash": "0dc1892a83245ce13152c1b07ab9090aee11fa0b4abebc36a9f446185f36655f",
+      "source_version": "d67aa96e",
+      "content_hash": "ef986cabbd9cea58183719cbd0d1e42349dc967aa64f30dd11e0c4af1e781806",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T10:36:08.736Z"
+      "persisted_at": "2026-11-29T17:42:40.191Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -262235,9 +262240,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8408a1546bf6169536b3341e892ec136d841f865e629911a1224aada6055d57",
+      "content_hash": "d6454e0fd0559d6c7f23a554438661fc08bfa36412ce4a89512b58ff11c7b304",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T10:36:18.468Z"
+      "persisted_at": "2026-11-29T17:42:50.011Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -362932,13 +362937,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BUOM-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NFKR-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f1ebf744dc9dbd9e22310895aa99012b7d81ba173fcfce13b6277a4f8ea2e55",
+      "content_hash": "5a7c74e6a91b28b71e69c0f215d4cf0990cb60041f60619e00a3667a14eb7c36",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T17:33:51.005Z"
+      "persisted_at": "2026-11-29T17:42:51.294Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -379613,6 +379618,32 @@
       "content_hash": "011c7ab6017bb3a32c11761f505def5e8d11f9bb21d61a482e0b142ce66fb4cb",
       "domain_letter": "I",
       "persisted_at": "2026-11-29T17:33:48.989Z"
+    },
+    "rule-11259": {
+      "learning_id": "rule-11259",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11259,
+      "title": "[ty] Optimize reachability by replacing `.is_equivalent_to(...) || .is_subtype_o",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "d67aa96e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T17:42:39.470Z"
+    },
+    "candidate_directive-ty-optimize-reachability-by-replacing-is_equivalent_to-is_subtype_o": {
+      "item_id": "candidate_directive-ty-optimize-reachability-by-replacing-is_equivalent_to-is_subtype_o",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NEFB-ty-optimize-reachability-by-replacing-is_equivalent_to-is_subtype_o.md",
+      "title": "[ty] Optimize reachability by replacing `.is_equivalent_to(...) || .is_subtype_o",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2b680e2e0ba96e75dd2a0a84815c110ebcd61841b38d340521e8cbf84a28962",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T17:42:49.802Z"
     }
   },
   "ai-builder-brain": {

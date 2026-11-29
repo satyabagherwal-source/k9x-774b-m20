@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T17:33:38.191Z",
-  "total_cycles_completed": 13620,
-  "total_learnings_persisted": 13620,
-  "total_rules_promoted": 12197,
+  "last_updated": "2026-11-29T17:42:39.733Z",
+  "total_cycles_completed": 13622,
+  "total_learnings_persisted": 13622,
+  "total_rules_promoted": 12198,
   "history": [
-    {
-      "timestamp": "2026-11-28T22:08:53.712Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T22:08:54.581Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T22:17:47.355Z",
       "repository": "Comfy-Org/Fibo-2.0",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T17:33:38.191Z",
       "repository": "zed-industries/zed",
       "learningId": "learn-github-zed-industries-zed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T17:42:37.602Z",
+      "repository": "laion/clap-htsat-fused",
+      "learningId": "learn-huggingface-laion-clap-htsat-fused",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T17:42:39.733Z",
+      "repository": "astral-sh/ruff",
+      "learningId": "learn-github-astral-sh-ruff",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

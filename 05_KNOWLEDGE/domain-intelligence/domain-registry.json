@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T17:33:51.286Z",
+  "last_updated": "2026-11-29T17:42:51.500Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -9700,8 +9700,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "25c109a209851dc9bc6aab247f12028fbd39118871861920129a638f1a287fd2",
-      "created_at": "2026-11-29T17:33:51.286Z"
+      "content_hash": "0120ff3d4127e9215a4d20c9dc04945aac26b0b01a4b238be165fddb050c9cb5",
+      "created_at": "2026-11-29T17:42:51.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -15629,8 +15629,8 @@
       "title": "Research & Knowledge Intelligence: laion/clap-htsat-fused Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-laion-clap-htsat-fused-research-knowledge-intelligence-laion-clap-htsat-fused.md",
       "repository": "laion/clap-htsat-fused",
-      "content_hash": "ceba975a0f4af3cba7b6ac17f1d0a28c31ebaab5ad1e6e7b2f2f6d4706c57182",
-      "created_at": "2026-11-26T05:05:09.595Z"
+      "content_hash": "f63ca8156fd4b6015d125a86c7d2f85a6b1b871af713bea7cb3104bf4f64a923",
+      "created_at": "2026-11-29T17:42:37.848Z"
     },
     "DOM-D-7AAC58BB": {
       "record_id": "DOM-D-7AAC58BB",
@@ -15680,8 +15680,8 @@
       "title": "Research & Knowledge Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-laion-clap-htsat-fused-learnings-research-knowledge-intelligence-hf-laion-cla.md",
       "repository": "hf-laion-clap-htsat-fused-learnings",
-      "content_hash": "29ad408b5784645cab8d6e7f74af6c19c30ad5448cf94a278226e06dc98a6e68",
-      "created_at": "2026-11-26T05:05:25.431Z"
+      "content_hash": "67024050e239597f6763ccc08925d1f1031da20b5b25c55c38b0dc42363d73cc",
+      "created_at": "2026-11-29T17:42:50.690Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes",
@@ -24666,8 +24666,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "0dc1892a83245ce13152c1b07ab9090aee11fa0b4abebc36a9f446185f36655f",
-      "created_at": "2026-11-28T10:36:08.736Z"
+      "content_hash": "ef986cabbd9cea58183719cbd0d1e42349dc967aa64f30dd11e0c4af1e781806",
+      "created_at": "2026-11-29T17:42:40.191Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -24675,8 +24675,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "a8408a1546bf6169536b3341e892ec136d841f865e629911a1224aada6055d57",
-      "created_at": "2026-11-28T10:36:18.468Z"
+      "content_hash": "d6454e0fd0559d6c7f23a554438661fc08bfa36412ce4a89512b58ff11c7b304",
+      "created_at": "2026-11-29T17:42:50.011Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",

@@ -14402,3 +14402,5 @@ Every entry in this ledger must capture:
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `558f4aa7` | Multi-dimensional audit evidence | 2026-11-29T17:23:32.980Z |
 | `learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-11-29T17:33:36.944Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `fff0e178` | Multi-dimensional audit evidence | 2026-11-29T17:33:38.185Z |
+| `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-11-29T17:42:37.596Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `d67aa96e` | Multi-dimensional audit evidence | 2026-11-29T17:42:39.727Z |

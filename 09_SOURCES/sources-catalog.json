@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "9398fb1d",
+    "sourceVersion": "d67aa96e",
     "license": "MIT",
-    "contentHash": "2cd47d059cc530c1784dc9d884b65c745f66ecfa6ef65139330d46d01cb2cb7a",
-    "lastHarvestedAt": "2026-11-28T10:36:08.232Z",
+    "contentHash": "cfdd3952078a93acd20e125889dffbadda6bfc4cc804e4ab9c9b52df1f91d5b2",
+    "lastHarvestedAt": "2026-11-29T17:42:39.727Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
@@ -12535,8 +12535,8 @@
     "sourceUrl": "https://huggingface.co/laion/clap-htsat-fused",
     "sourceVersion": "hf-laion-clap-htsat-fused",
     "license": "Open-Source",
-    "contentHash": "586a05e03990f63316e01a48248c42aae687b0ebdfceafd2fca5ec6d4beaf5a0",
-    "lastHarvestedAt": "2026-11-26T05:05:09.362Z",
+    "contentHash": "069f23989425851588c1d3b48fa3e38abfad81382bca9fb5fbcc562891ac2380",
+    "lastHarvestedAt": "2026-11-29T17:42:37.596Z",
     "learningId": "learn-huggingface-laion-clap-htsat-fused"
   },
   "onehumanbeing-esp32-iphone-agent": {

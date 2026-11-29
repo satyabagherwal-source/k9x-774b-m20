@@ -14369,3 +14369,5 @@
 | `CYCLE-20261129-YLTC` | `2026-11-29T17:23:32.976Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11257` | Yes (`fc4b08ce...`) |
 | `CYCLE-20261129-BJU2` | `2026-11-29T17:33:36.938Z` | `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md` | Yes (`287f85dd...`) |
 | `CYCLE-20261129-BKSK` | `2026-11-29T17:33:38.180Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11258` | Yes (`edf06663...`) |
+| `CYCLE-20261129-N508` | `2026-11-29T17:42:37.592Z` | `laion/clap-htsat-fused` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md` | Yes (`069f2398...`) |
+| `CYCLE-20261129-N6NF` | `2026-11-29T17:42:39.723Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11259` | Yes (`cfdd3952...`) |

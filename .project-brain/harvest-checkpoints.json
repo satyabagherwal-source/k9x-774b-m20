@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T17:33:38.196Z",
+  "last_updated": "2026-11-29T17:42:39.736Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "2cd47d059cc530c1784dc9d884b65c745f66ecfa6ef65139330d46d01cb2cb7a",
-      "verified_at": "2026-11-28T10:36:08.281Z",
+      "content_hash": "cfdd3952078a93acd20e125889dffbadda6bfc4cc804e4ab9c9b52df1f91d5b2",
+      "verified_at": "2026-11-29T17:42:39.735Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T10:36:08.281Z"
+      "last_updated": "2026-11-29T17:42:39.735Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",
@@ -18861,14 +18861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
-      "content_hash": "586a05e03990f63316e01a48248c42aae687b0ebdfceafd2fca5ec6d4beaf5a0",
-      "verified_at": "2026-11-26T05:05:09.378Z",
+      "content_hash": "069f23989425851588c1d3b48fa3e38abfad81382bca9fb5fbcc562891ac2380",
+      "verified_at": "2026-11-29T17:42:37.605Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T05:05:09.378Z"
+      "last_updated": "2026-11-29T17:42:37.605Z"
     },
     "onehumanbeing/esp32-iphone-agent": {
       "repository": "onehumanbeing/esp32-iphone-agent",
