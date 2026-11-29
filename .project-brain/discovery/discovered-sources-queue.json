@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T17:09:40.971Z",
+  "updated_at": "2026-11-29T17:23:42.709Z",
   "stats": {
-    "total_discovered": 11356,
-    "approved_pending_harvest": 10766,
+    "total_discovered": 11358,
+    "approved_pending_harvest": 10768,
     "harvested_count": 0,
     "rejected_count": 590,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10806,
+      "COMMUNITY_AND_EXPERT": 10808,
       "OFFICIAL_DOCUMENTATION": 304,
       "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
@@ -245731,6 +245731,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
         "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-EB9222205CF1": {
+      "id": "SRC-EB9222205CF1",
+      "url": "https://app.codspeed.io/oxc-project/oxc/branches/fix%2Fparser-import-equals-require-qualified-name",
+      "title": "https://app.codspeed.io/oxc-project/oxc/branches/fix%2Fparser-import-equals-require-qualified-name",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T17:23:42.634Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-A29687799228": {
+      "id": "SRC-A29687799228",
+      "url": "https://playground.oxc.rs/?code=await+%28x%29%3B%0Afor+await+%28y+of+z%29+%7B%7D&options=%7B%22run%22%3A%7B%22lint%22%3Afalse%7D%2C%22parser%22%3A%7B%22extension%22%3A%22js%22%2C%22sourceType%22%3A%22unambiguous%22%7D%7D",
+      "title": "https://playground.oxc.rs/?code=await+%28x%29%3B%0Afor+await+%28y+of+z%29+%7B%7D&options=%7B%22run%22%3A%7B%22lint%22%3Afalse%7D%2C%22parser%22%3A%7B%22extension%22%3A%22js%22%2C%22sourceType%22%3A%22unambiguous%22%7D%7D",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T17:23:42.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
       }
     }
   }

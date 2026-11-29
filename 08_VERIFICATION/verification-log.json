@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-KWAI",
-    "timestamp": "2026-11-27T16:41:33.306Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "ce993cf27ecd5f894b08232a8ace996697676dd8f6dadfbea3a976dbfaac66a0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-L0W4",
-    "timestamp": "2026-11-27T16:41:39.268Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "f6dd871ebaa193337d02938a0a3a2fbb80d8293cb1d6262e33d0a75dd274ebe4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-YH3W",
     "timestamp": "2026-11-27T16:52:06.812Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7460,36 @@
     "repository": "biomejs/biome",
     "learningId": "learn-github-biomejs-biome",
     "contentHash": "a16413fb1ded401616b8092ad7b3755ad3f744e43c93813ccb06c0b1b615a022",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-YJVU",
+    "timestamp": "2026-11-29T17:23:30.474Z",
+    "repository": "Edge0/Edge0-145B-NVFP4",
+    "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
+    "contentHash": "da19b2f85e908a6e1541304f9c1151f69bafaeb75fb62a28a44159b1305aa74b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-YLTC",
+    "timestamp": "2026-11-29T17:23:32.976Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "fc4b08ce90cef59a8501dd28a4ffb91315f2f2944c041984a25f51a56da819d0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

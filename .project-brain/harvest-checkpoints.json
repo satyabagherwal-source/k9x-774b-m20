@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T17:09:32.677Z",
+  "last_updated": "2026-11-29T17:23:32.989Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "e0de9530fca370f7568988ebc0809e44df1f23fc029e4e9a61a01bea027228ea",
-      "verified_at": "2026-11-28T09:54:22.305Z",
+      "content_hash": "fc4b08ce90cef59a8501dd28a4ffb91315f2f2944c041984a25f51a56da819d0",
+      "verified_at": "2026-11-29T17:23:32.988Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T09:54:22.305Z"
+      "last_updated": "2026-11-29T17:23:32.988Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
@@ -18816,14 +18816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
-      "content_hash": "9c6b3a9f2273856ae8d15240e92ff5f045a39c2acaf77249699ed1ec06bb9548",
-      "verified_at": "2026-11-26T04:47:41.936Z",
+      "content_hash": "da19b2f85e908a6e1541304f9c1151f69bafaeb75fb62a28a44159b1305aa74b",
+      "verified_at": "2026-11-29T17:23:30.486Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T04:47:41.936Z"
+      "last_updated": "2026-11-29T17:23:30.486Z"
     },
     "lingyired/status-trio": {
       "repository": "lingyired/status-trio",

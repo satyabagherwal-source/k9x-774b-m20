@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source**: github ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
-> **Source Version**: `e18e0b30`  
+> **Source Version**: `558f4aa7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T09:54:20.745Z  
+> **Timestamp**: 2026-11-29T17:23:31.772Z  
 > **Learning ID**: `learn-github-oxc-project-oxc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T09:54:20.574Z  
+> **Harvest Timestamp**: 2026-11-29T17:23:31.767Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23648 stars
+- **Stars / Engagement**: 23664 stars
 
 ---
 
@@ -1067,13 +1067,14 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30437** (2026-11-28): **docs(napi): improve JSDoc comments for all NAPI entry point functions**
-  *Symptoms*: Improve the JSDoc comments for all `napi` packages.  - Add `@param` and `@return` to all functions. - Standardize the description of these functions. - Reformat the comments. - Correct the wording about the perf cost of the async functions.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by December 8, 2026 to keep using CodSpeed.    `✅ 91` untouched benchmarks   `⏩ 19` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>om/11-27-docs_napi_improve_jsdoc_comments_for_all_napi_entry_point_functions</code> (8427dd0) with <code>main</code> (2d8f3ff)[^unexpected-base]</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/om%2F11-27-docs_napi_improve_jsdoc_comments_for_all_napi_entry_point_functions?utm_source=github&utm_medium=comment-v2&utm_conten
+- **Issue #30504** (2026-11-29): **feat(minifier): collapse `x = e; return x` into `return x = e`**
+  *Symptoms*: When an expression statement was fused into the following statement, the minifier kept a trailing read of the local it had just assigned, producing `return x = e, x`. That read always yields the value just assigned, so the assignment can take the read's place.  ### Example  Input:  ```js export function chooseLocale(names) {   let locale;   for (const name of names) {     locale = loadLocale(name);     if (locale) return locale;   } }  export function add(total, value) {   total += value * 2;   return total; } ```  Before output (178 bytes):  ```js export function chooseLocale(names){let locale;for(let name of names)if(locale=loadLocale(name),locale)return locale}export function add(total,value){return total+=value*2,total} ```  After output (165 bytes):  ```js export function chooseLocale(names){let locale;for(let name of names)if(locale=loadLocale(name))return locale}export function add(total,value){return total+=value*2} ```  Both outputs use `cargo run -p oxc_minifier --example minifier -- example.js --nospace`.  ## Details  - The collapse runs in `merge_last_expression_into_sequence`, where the statement join already happens, so it applies to `return`, `throw`, `if` tests, `switch` discriminants and `for-in` right-hand sides. Collapsing in `SequenceExpression` exits instead would only see these joined sequences on the next pass, which added an iteration on `echarts.js` and preempted declaration merging when unused bindings are kept. - Any assignment operator qualifies, i
 
-- **Issue #30436** (2026-11-28): **refactor(napi): clarify types in async tasks**
-  *Symptoms*: Minor refactor.  In all `napi` packages, specify the actual types used by the async `Task`'s methods, rather than the more opaque `Self::Output` and `Self::JsValue`.
+- **Issue #30502** (2026-11-29): **fix(parser): parse `import x = require.y` as a qualified name**
+  *Symptoms*: Oxc treated `import x = require` as the start of an external module reference as soon as it saw `require`, so an import alias for a namespace named `require` failed at the dot. TypeScript only takes that branch when `require` is followed by `(`.  ### Example  Input:  ```ts namespace require {   export const value = 1; } import Alias = require.value; ```  Before output:  ```text   x Expected `(` but found `.`    ,-[4:23]  3 | }  4 | import Alias = require.value;    :                       |    :                       `-- `(` expected    `---- ```  After output:  ```text Parsed Successfully. ```  The parser now checks the token after `require` and only parses `require("...")` when it is `(`. Otherwise `require` is parsed as an entity name like any other identifier, so `import Alias = require.value` is a qualified name and `import Namespace = require` is an identifier reference, matching TypeScript's `parseModuleReference`. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"bd7bcebd7144f9d0956910d8fd2f51d3652f53cf","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-29T16:43:39.488562Z">2026-11-29T16:43:39.488562Z</relative-time> | `bd7bceb` | New commits |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Co
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by December 8, 2026 to keep using CodSpeed.    `✅ 91` untouched benchmarks   `⏩ 19` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>fix/parser-import-equals-require-qualified-name</code> (bd7bceb) with <code>main</code> (7b025b5)</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/fix%2Fparser-import-equals-require-qualified-name?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcs
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1090,354 +1091,342 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c94ac0b2` (2026-11-27)
-**Commit Message**: fix(linter/eslint/no-void): only suggest `undefined` for literal operands (#30417)
+### Incident Patch 1: `1b671c3f` (2026-11-29)
+**Commit Message**: fix(parser): retry unambiguous source as module for top-level `for await` (#30429)
 
-- The `undefined` suggestion is now offered only when the `void` operand
-is a literal such as `void 0`. For other operands like `void
-callback()`, the replacement skipped evaluating the operand, dropping
-calls and their exceptions, so those are now reported without a
-suggestion.
-- The suggestion is also withheld when `undefined` is shadowed by a
-local binding.
+Follow-on after #30127.
 
-**File**: `crates/oxc_linter/src/rules/eslint/no_void.rs` (modified, +24/-3)
+In unambiguous mode, if the first parse (with `await` as an identifier)
+finds no module syntax, but has errors from the first statement which
+used `await` as an identifier, the source is parsed again as a module
+(#30127). That check counted parser errors, lexer errors, and pending
+`cover_initialized_name`s, but not deferred script errors, which are
+only reported if the source turns out to be a script.
+
+A top-level `for await` only adds a deferred script error, and is not
+module syntax. So after an `await` used as an identifier, the source was
+never parsed again as a module, and valid module code was reported as an
+error. The same loop after `await /x/;` was accepted, because there the
+first parse fails for another reason.
+
+### Example
+
+```js
+await (x);
+for await (y of z) {}
+```
+
+
+[Playground](https://playground.oxc.rs/?code=await+%28x%29%3B%0Afor+await+%28y+of+z%29+%7B%7D&options=%7B%22run%22%3A%7B%22lint%22%3Afalse%7D%2C%22parser%22%3A%7B%22extension%22%3A%22js%22%2C%22sourceType%22%3A%22unambiguous%22%7D%7D)
+
+Before:
+
+```text
+  x `for await` loops are only allowed within a
+
+**File**: `crates/oxc_parser/src/top_level_await.rs` (modified, +10/-1)
 ```diff
-@@ -5,6 +5,7 @@ use oxc_ast::AstKind;
+@@ -213,7 +213,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+             // Like Babel, the source is still a module.
+             self.module_record_builder.set_module_syntax();
+             self.parse_top_level_statements(statements, reported_ambient_statement);
+-        } else if self.has_errors_since(&self.state.statement_checkpoints[0]) {
++        } else if self.has_script_errors_since(&self.state.statement_checkpoints[0]) {
+             self.retry_as_module(statements, reported_ambient_statement);
+         } else {
+             // A script, so the first parse is kept. Statements with checkpoints skipped the
+@@ -386,6 +386,15 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+             || self.state.cover_initialized_name.keys().any(|&position| position >= start)
+     }
+ 
++    /// Whether parsing since `checkpoint` had errors which a script reports.
++    ///
++    /// Those are the errors of [`Self::has_errors_since`], and the deferred errors which are only
++    /// errors in a script, such as for `for await` at the top level.
++    fn has_script_errors_since(&self, checkpoint: &StatementCheckpoint<'a>) -> bool {
++        self.has_errors_since(checkpoint)
++            || self.deferred_script_errors.len() > checkpoint.deferred_script_errors_len
++    }
++
+     /// Parse with `await` as a keyword or not from now on.
+     fn set_await_context(&mut self, has_await: bool) {
+         self.ctx = self.ctx.and_await(has_await);
+```
+
+**File**: `tasks/coverage/misc/pass/unambiguous-await-retry-for-await.js` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++await (x);
++for await (y of z) {}
+```
+
+**File**: `tasks/coverage/snapshots/codegen_misc.snap` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+ codegen_misc Summary:
+-AST Parsed     : 197/197 (100.00%)
+-Positive Passed: 196/197 (99.49%)
++AST Parsed     : 198/198 (100.00%)
++Positive Passed: 197/198 (99.49%)
+ Normal: tasks/coverage/misc/pass/for-using-escaped-of.js
+ 
+```
+
+**File**: `tasks/coverage/snapshots/formatter_misc.snap` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+ formatter_misc Summary:
+-AST Parsed     : 197/197 (100.00%)
+-Positive Passed: 196/197 (99.49%)
++AST Parsed     : 198/198 (100.00%)
++Positive Passed: 197/198 (99.49%)
+ Mismatch: tasks/coverage/misc/pass/for-using-escaped-of.js
+ 
+```
+
+**File**: `tasks/coverage/snapshots/lexer_misc.snap` (modified, +2/-2)
+```diff
+@@ -1,3 +1,3 @@
+ lexer_misc Summary:
+-AST Parsed     : 518/518 (100.00%)
+-Positive Passed: 518/518 (100.00%)
++AST Parsed     : 519/519 (100.00%)
++Positive Passed: 519/519 (100.00%)
+```
+
+**File**: `tasks/coverage/snapshots/parser_misc.snap` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ parser_misc Summary:
+-AST Parsed     : 197/197 (100.00%)
+-Positive Passed: 197/197 (100.00%)
++AST Parsed     : 198/198 (100.00%)
++Positive Passed: 198/198 (100.00%)
+ Negative Passed: 340/340 (100.00%)
+ 
+   × TS(1029): 'declare' modifier must precede 'abstract' modifier.
+```
+
+**File**: `tasks/coverage/snapshots/parser_unambiguous_misc.snap` (modified, +2/-2)
+```diff
+@@ -1,3 +1,3 @@
+ parser_unambiguous_misc Summary:
+-AST Parsed     : 537/537 (100.00%)
+-Positive Passed: 537/537 (100.00%)
++AST Parsed     : 538/538 (100.00%)
++Positive Passed: 538/538 (100.00%)
+```
+
+**File**: `tasks/coverage/snapshots/semantic_misc.snap` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ semantic_misc Summary:
+-AST Parsed     : 197/197 (100.00%)
+-Positive Passed: 191/197 (96.95%)
++AST Parsed     : 198/198 (100.00%)
++Positive Passed: 192/198 (96.97%)
+ semantic Error: tasks/coverage/misc/pass/declare-let-private.ts
+ Bindings mismatch:
+ after transform: ScopeId(0): ["private"]
+```
+
+---
+
+### Incident Patch 2: `b4f2f4df` (2026-11-28)
+**Commit Message**: fix(linter/eslint/no-empty): only delete the empty construct in suggestions (#30413)
+
+- An empty `else {}` (or `else if (c) {}`) suggestion now deletes only
+the `else` branch instead of the whole `if` statement, and is withheld
+when a comment sits before `else`.
+- An empty consequent with an `else` branch, or an empty `try` block
+with a non-empty `finally`, gets no deletion suggestion, since removing
+the parent would drop live code.
+- Standalone empty blocks in a statement list (function bodies, blocks,
+namespaces) now delete only the block, not the enclosing body.
+- A deleted statement in a single-statement position, such as `if (a)
+while (b) {}`, is replaced with `{}` so the parent stays valid.
+
+**File**: `crates/oxc_linter/src/rules/eslint/no_empty.rs` (modified, +85/-15)
+```diff
+@@ -4,11 +4,12 @@ use serde::Deserialize;
+ use oxc_ast::{AstKind, ast::BlockStatement};
  use oxc_diagnostics::OxcDiagnostic;
  use oxc_macros::declare_oxc_lint;
- use oxc_span::Span;
-+use oxc_str::static_ident;
+-use oxc_span::Span;
++use oxc_span::{GetSpan, Span};
  
  use crate::{
      AstNode,
-@@ -77,9 +78,16 @@ impl Rule for NoVoid {
-         }
+     context::LintContext,
++    fixer::{RuleFix, RuleFixer},
+     rule::{DefaultRuleConfig, Rule},
+ };
  
-         if unary_expr.operator.is_void() {
--            ctx.diagnostic_with_suggestion(no_void_diagnostic(unary_expr.span), |fixer| {
--                fixer.replace(unary_expr.span, "undefined")
--            });
-+            let diagnostic = no_void_diagnostic(unary_expr.span);
-+            if unary_expr.argument.without_parentheses().is_literal()
-+                && ctx.scoping().find_binding(node.scope_id(), static_ident!("undefined")).is_none()
-+            {
-+                ctx.diagnostic_with_suggestion(diagnostic, |fixer| {
-+                    fixer.replace(unary_expr.span, "undefined")
-+                });
-+            } else {
-+                ctx.diagnostic(diagnostic);
-+            }
+@@ -77,35 +78,94 @@ impl Rule for NoEmpty {
+                     return;
+                 }
+                 ctx.diagnostic_with_suggestion(no_empty_diagnostic("block", block.span), |fixer| {
+-                    if let AstKind::TryStatement(try_stmt) = parent
+-                        && let Some(try_block_stmt) = &try_stmt.finalizer
+-                        && try_block_stmt.span == block.span
+-                    {
+-                        return if try_stmt.handler.is_some()
+-                            && let Some(finally_kw_start) = find_finally_start(ctx, block)
++                    match parent {
++                        AstKind::TryStatement(try_stmt)
++                            if try_stmt
++                                .finalizer
++                                .as_ref()
++                                .is_some_and(|finalizer| finalizer.span == block.span) =>
++                        {
++                            if try_stmt.handler.is_some()
++                                && let Some(finally_kw_start) = find_finally_start(ctx, block)
++                            {
++                                fixer.delete_range(Span::new(finally_kw_start, block.span.end))
++                            } else {
++                                fixer.noop()
++                            }
++                        }
++                        AstKind::TryStatement(try_stmt)
++                            if try_stmt
++                                .finalizer
++                                .as_ref()
++                                .is_some_and(|finalizer| !finalizer.body.is_empty()) =>
+                         {
+-                            fixer.delete_range(Span::new(finally_kw_start, block.span.end))
+-                        } else {
+                             fixer.noop()
+-                        };
+-                    }
+-                    if matches!(parent, AstKind::CatchClause(_)) {
+-                        return fixer.noop();
++                        }
++                        AstKind::IfStatement(if_stmt) if if_stmt.alternate.is_some() => {
++                            if if_stmt.consequent.span() == block.span {
++                                fixer.noop()
++                            } else {
++                                delete_statement(node, ctx, fixer)
++                            }
++                        }
++                        AstKind::CatchClause(_) => fixer.noop(),
++                        AstKind::TryStatement(_)
++                        | AstKind::IfStatement(_)
++                        | AstKind::WhileStatement(_)
++                        | AstKind::DoWhileStatement(_)
++                        | AstKind::ForStatement(_)
++                        | AstKind::ForInStatement(_)
++                        | AstKind::ForOfStatement(_)
++                        | AstKind::LabeledStatement(_)
++                        | AstKind::WithStatement(_) => {
++                            delete_statement(ctx.nodes().parent_node(node.id()), ctx, fixer)
++                        }
++                        _ => delete_statement(node, ctx, fixer),
+                     }
+-                    fixer.delete(&parent)
+                 });
+             }
+             AstKind::SwitchStatement(switch) if switch.cases.is_empty() => {
+                 ctx.diagnostic_with_suggestion(
+                     no_empty_diagnostic("switch", switch.span),
+-                    |fixer| fixer.delete(switch),
++                    |fixer| delete_statement(node, ctx, fixer),
+                 );
+             }
+             _ => {}
          }
      }
  }
-@@ -105,6 +113,7 @@ fn test() {
-         ("void(0)", None),
-         ("var foo = void 0", None),
-         ("var foo = void 0", Some(serde_json::json!([{ "allowAsStatement": true }]))),
-+        ("function discard(callback) { return void callback(); }", None),
-     ];
  
-     let fix = vec![
-@@ -118,6 +127,18 @@ fn test() {
-             "var foo = undefined",
-             Some(serde_json::json!([{ "allowAsStatement": true }])),
-         ),
-+        ("var foo = void (0)", "var foo = undefined", None),
-+        (
-+            "function discard(callback) { return void callback(); }",
-+            "function discard(callback) { return void callback(); }",
-+            None,
-+        ),
-+        ("var foo = void bar", "var foo = void bar", None),
-+        (
-+            "function f(undefined) { return void 0; }",
-+            "function f(undefined) { return void 0; }",
-+            None,
-+        ),
-     ];
- 
-     Tester::new(NoVoid::NAME, NoVoid::PLUGIN, pass, fail).expect_fix(fix).test_and_snapshot();
-```
-
-**File**: `crates/oxc_linter/src/snapshots/eslint_no_void.snap` (modified, +7/-0)
-```diff
-@@ -43,3 +43,10 @@ source: crates/oxc_linter/src/tester.rs
-    ·           ──────
-    ╰────
-   help: Use `undefined` instead
-+
-+  ⚠ eslint(no-void): Unexpected `void` operator
-+   ╭─[no_void.tsx:1:37]
-+ 1 │ function discard(callback) { return void callback(); }
-+   ·                                     ───────────────
-+   ╰────
-+  help: Use `undefined` instead
++/// Deletes the statement `node`, keeping the enclosing statement valid:
++/// `if (a) b(); else {}` -> `if (a) b();` and `if (a) while (b) {}` -> `if (a) {}`.
++fn delete_statement<'a>(
++    node: &AstNode<'a>,
++    ctx: &LintContext<'a>,
++    fixer: RuleFixer<'_, 'a>,
++) -> RuleFix {
++    let span = node.span();
++    match ctx.nodes().parent_kind(node.id()) {
++        AstKind::IfStatement(if_stmt)
++            if if_stmt.alternate.as_ref().is_some_and(|alternate| alternate.span() == span) =>
++        {
++            let else_span = Span::new(if_stmt.consequent.span().end, span.start);
++            if ctx.has_comments_between(else_span) {
++                fixer.noop()
++            } else {
++                fixer.delete_range(Span::new(else_span.start, span.end))
++            }
++        }
++        AstKind::IfStatement(_)
++        | AstKind::WhileStatement(_)
++        | AstKind::DoWhileStatement(_)
++        | AstKind::ForStatement(_)
++        | AstKind::ForInStatement(_)
++        | AstKind::ForOfStatement(_)
++        | AstKind::LabeledS
 ```
 
 ---
 
-### Incident Patch 2: `c7d3f6b5` (2026-11-28)
-**Commit Message**: fix(napi/minify, napi/transform): do not produce codeframe for options errors (#30431)
+### Incident Patch 3: `bac20318` (2026-11-28)
+**Commit Message**: fix(simd): make `opaque` a no-op under Miri (#30447)
 
-NAPI `minify`, `transform-react` and `transform-relay` all produced
-diagnostics with a codeframe for errors with options.
+#30108 added an `opaque` method to `Vec128` and `Vec256`. It's purely an
+optimization which helps guide LLVM to generate the assembly we want,
+and does not alter behavior. It's similar to `std::hint::black_box`.
 
-These errors are not related to the file or it's source, so skip adding
-the code frame.
+`opaque` uses `asm!` macro. This cannot be UB, as it generates no actual
+assembly, but Miri can't handle it. The `asm!` block cannot be
+understood by Miri, and it has to assume it could do anything. Therefore
+Miri cannot track what it needs to across the `asm!` code.
 
-**File**: `Cargo.lock` (modified, +0/-1)
+Miri is fine with `asm!` being present in the Rust code it compiles, it
+just can't deal with it if the code generated by `asm!` is actually
+executed.
+
+So when building for Miri, make `opaque` early exit before the `asm!`
+code executes.
+
+This allows Miri to be run on `oxc_simd` and `oxc_lexer` crates.
+
+**File**: `crates/oxc_simd/src/simd/vec128.rs` (modified, +5/-0)
 ```diff
-@@ -2431,7 +2431,6 @@ dependencies = [
-  "oxc_allocator",
-  "oxc_codegen",
-  "oxc_compat",
-- "oxc_diagnostics",
-  "oxc_minifier",
-  "oxc_napi",
-  "oxc_parser",
-```
-
-**File**: `napi/minify/Cargo.toml` (modified, +0/-1)
-```diff
-@@ -26,7 +26,6 @@ oxc_allocator = { workspace = true }
- oxc_codegen = { workspace = true, features = ["sourcemap"] }
- oxc_compat = { workspace = true }
- oxc_str = { workspace = true }
--oxc_diagnostics = { workspace = true }
- oxc_minifier = { workspace = true }
- oxc_napi = { workspace = true }
- oxc_parser = { workspace = true }
-```
-
-**File**: `napi/minify/src/lib.rs` (modified, +7/-16)
-```diff
-@@ -22,8 +22,7 @@ use napi_derive::napi;
- 
- use oxc_allocator::Allocator;
- use oxc_codegen::Codegen;
--use oxc_diagnostics::OxcDiagnostic;
--use oxc_minifier::Minifier;
-+use oxc_minifier::{Minifier, MinifierOptions};
- use oxc_napi::OxcError;
- use oxc_parser::Parser;
- use oxc_sourcemap::napi::SourceMap;
-@@ -60,19 +59,14 @@ fn to_napi_mangle_cache(
- 
- fn minify_impl(filename: &str, source_text: &str, options: Option<MinifyOptions>) -> MinifyResult {
-     use oxc_codegen::CodegenOptions;
+@@ -829,6 +829,11 @@ impl<C: CpuSimd> Vec128<C> {
+     /// Useful where LLVM "optimizes" code in a way that's actually a pessimization.
+     #[inline(always)]
+     pub fn opaque(self) -> Self {
++        // Miri does not support `asm!`. `opaque` only affects optimization, so skip it.
++        if cfg!(miri) {
++            return self;
++        }
 +
-     let options = options.unwrap_or_default();
- 
--    let mut minifier_options = match oxc_minifier::MinifierOptions::try_from(&options) {
-+    let mut minifier_options = match MinifierOptions::try_from(&options) {
-         Ok(options) => options,
-         Err(error) => {
--            return MinifyResult {
--                errors: OxcError::from_diagnostics(
--                    filename,
--                    source_text,
--                    vec![OxcDiagnostic::error(error)],
--                ),
--                ..MinifyResult::default()
--            };
-+            // Options error is not an error in the source text, so don't produce a codeframe
-+            return MinifyResult { errors: vec![OxcError::new(error)], ..MinifyResult::default() };
-         }
-     };
- 
-@@ -107,12 +101,9 @@ fn minify_impl(filename: &str, source_text: &str, options: Option<MinifyOptions>
-         Some(Either::B(o)) => match o.to_codegen_options() {
-             Ok(opts) => opts,
-             Err(error) => {
-+                // Options error is not an error in the source text, so don't produce a codeframe
-                 return MinifyResult {
--                    errors: OxcError::from_diagnostics(
--                        filename,
--                        source_text,
--                        vec![OxcDiagnostic::error(error)],
--                    ),
-+                    errors: vec![OxcError::new(error)],
-                     ..MinifyResult::default()
-                 };
-             }
+         cpu_select!(self.cpu(), {
+             Avx2 => {
+                 /// Pass `v` through an empty `asm!` block.
 ```
 
-**File**: `napi/minify/test/minify.test.ts` (modified, +9/-0)
+**File**: `crates/oxc_simd/src/simd/vec256.rs` (modified, +5/-0)
 ```diff
-@@ -55,6 +55,13 @@ describe("simple", () => {
-     expect(ret.errors.length).toBe(0);
-   });
- 
-+  it("rejects empty legalComments.linked path", () => {
-+    const ret = minifySync("test.js", "foo();", { codegen: { legalComments: { linked: "" } } });
-+    expect(ret.errors.length).toBe(1);
-+    expect(ret.errors[0].message).toContain("legalComments.linked must be a non-empty path");
-+    expect(ret.errors[0].codeframe).toBeNull();
-+  });
+@@ -753,6 +753,11 @@ impl<C: CpuSimd> Vec256<C> {
+     /// Useful where LLVM "optimizes" code in a way that's actually a pessimization.
+     #[inline(always)]
+     pub fn opaque(self) -> Self {
++        // Miri does not support `asm!`. `opaque` only affects optimization, so skip it.
++        if cfg!(miri) {
++            return self;
++        }
 +
-   it("defaults to esnext", () => {
-     const code = "try { foo } catch (e) {}";
-     const ret = minifySync("test.js", code);
-@@ -176,6 +183,7 @@ describe("treeshake options", () => {
-     });
-     expect(ret.errors.length).toBe(1);
-     expect(ret.errors[0].message).toContain("Invalid propertyReadSideEffects value");
-+    expect(ret.errors[0].codeframe).toBeNull();
-   });
- });
- 
-@@ -372,6 +380,7 @@ describe("property mangling", () => {
-     const ret = minifySync("test.js", "obj._field;", { mangleProps: mangleProps as any });
-     expect(ret.errors).toHaveLength(1);
-     expect(ret.errors[0].message).toContain(message);
-+    expect(ret.errors[0].codeframe).toBeNull();
-     expect(ret.mangleCache).toBeUndefined();
-   });
- });
-```
-
-**File**: `napi/transform-react/src/lib.rs` (modified, +2/-1)
-```diff
-@@ -74,9 +74,10 @@ fn transform_impl(
-     let (react_compiler_options, transform_options) = match options.resolve(filename) {
-         Ok(options) => options,
-         Err(error) => {
-+            // Options error is not an error in the source text, so don't produce a codeframe
-             return TransformResult {
-                 fatal: true,
--                errors: OxcError::from_diagnostics(filename, source_text, [error]),
-+                errors: vec![OxcError::from(&error)],
-                 ..TransformResult::default()
-             };
-         }
-```
-
-**File**: `napi/transform-react/test/transform.test.ts` (modified, +1/-0)
-```diff
-@@ -133,6 +133,7 @@ export function Component({ value }: { value: string }) {
-     expect(result.code).toBe("");
-     expect(result.errors).toHaveLength(1);
-     expect(result.errors[0].message).toContain(`Invalid React Compiler \`${option}\` option`);
-+    expect(result.errors[0].codeframe).toBeNull();
-   });
- 
-   it("marks parse errors as fatal", () => {
-```
-
-**File**: `napi/transform-relay/src/lib.rs` (modified, +2/-1)
-```diff
-@@ -65,8 +65,9 @@ fn transform_impl(
-     let relay_options = match options.unwrap_or_default().resolve() {
-         Ok(options) => options,
-         Err(error) => {
-+            // Options error is not an error in the source text, so don't produce a codeframe
-             return TransformResult {
--                errors: OxcError::from_diagnostics(filename, source_text, [error]),
-+                errors: vec![OxcError::from(&error)],
-                 ..TransformResult::default()
-             };
-         }
-```
-
-**File**: `napi/transform-relay/test/transform.test.ts` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ describe("transformSync", () => {
-     const invalidOption = transformSync("foo.js", fixture, { language: "elm" });
-     expect(invalidOption.code).toBe("");
-     expect(invalidOption.errors[0].message).toContain("language");
-+    expect(invalidOption.errors[0].codeframe).toBeNull();
-   });
- });
- 
-```
-
----
-
-### Incident Patch 3: `eef83a05` (2026-11-27)
-**Commit Message**: fix(linter/typescript/no-extraneous-class): make class deletion a dangerous suggestion that keeps valid syntax (#30415)
-
-- Deleting an empty class is now emitted as a dangerous suggestion,
-matching the rule's declared fix kind, so `--fix-suggestions` alone no
-longer removes (possibly exported) classes.
-- For `export default class {}`, the suggestion deletes the whole export
-instead of leaving a bare `export default`.
-- When the next token could continue the previous statement (`(`, `[`,
-`/`, `+`, `-`, ``` ` ```, `<`), the class is replaced with `;` instead
-of deleted, so `const n = 1\nclass Empty {}\n/abc/.test('abc')` stays
-valid.
-
-**File**: `crates/oxc_linter/src/rules/typescript/no_extraneous_class.rs` (modified, +27/-6)
-```diff
-@@ -11,6 +11,7 @@ use oxc_span::Span;
- 
- use crate::{
-     AstNode,
-+    ast_util::next_token,
-     context::LintContext,
-     rule::{DefaultRuleConfig, Rule},
- };
-@@ -143,18 +144,23 @@ impl Rule for NoExtraneousClass {
-                         }
-                     }
-                     let has_decorators = !class.decorators.is_empty();
--                    ctx.diagnostic_with_suggestion(
-+                    ctx.diagnostic_with_dangerous_suggestion(
-                         empty_class_diagnostic(span, has_decorators),
-                         |fixer| {
-                             if has_decorators || class.is_expression() {
-                                 return fixer.noop();
-                             }
--                            if let AstKind::ExportDeclaration(decl) =
--                                ctx.nodes().parent_kind(node.id())
--                            {
--                                fixer.delete(decl)
-+                            let span = match ctx.nodes().parent_kind(node.id()) {
-+                                AstKind::ExportDeclaration(decl) => decl.span,
-+                                AstKind::ExportDefaultDeclaration(decl) => decl.span,
-+                                _ => class.span,
-+                            };
-+                            if next_token(span.end, ctx).is_some_and(|(_, c)| {
-+                                matches!(c, '(' | '[' | '/' | '+' | '-' | '`' | '<')
-+                            }) {
-+                                fixer.replace(span, ";")
-                             } else {
--                                fixer.delete(class)
-+                                fixer.delete_range(span)
-                             }
-                         },
-                     );
-@@ -359,6 +365,21 @@ fn test() {
-     let fix = vec![
-         ("class Foo {}", "", None, FixKind::DangerousSuggestion),
-         ("export class Foo {}", "", None, FixKind::DangerousSuggestion),
-+        ("export default class {}", "", None, FixKind::DangerousSuggestion),
-+        ("export default class Foo {}", "", None, FixKind::DangerousSuggestion),
-+        ("export class Foo {}", "export class Foo {}", None, FixKind::Suggestion),
-+        (
-+            "const n = 1\nclass Empty {}\n/abc/.test('abc');",
-+            "const n = 1\n;\n/abc/.test('abc');",
-+            None,
-+            FixKind::DangerousSuggestion,
-+        ),
-+        (
-+            "foo()\nexport class Empty {}\n[1].map(bar);",
-+            "foo()\n;\n[1].map(bar);",
-+            None,
-+            FixKind::DangerousSuggestion,
-+        ),
-         (
-             "@foo class Foo {}",
-             "@foo class Foo {}",
+         cpu_select!(self.cpu(), {
+             Avx2 => {
+                 /// Pass `v` through an empty `asm!` block.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30437** (2026-11-28): docs(napi): improve JSDoc comments for all NAPI entry point functions (@overlookmotel)
-- **PR #30436** (2026-11-28): refactor(napi): clarify types in async tasks (@overlookmotel)
-- **PR #30435** (2026-11-28): refactor(napi/parser): rename `ResolveTask` to `ParseTask` (@overlookmotel)
-- **PR #30434** (2026-11-28): perf(napi): drop all data on worker thread (@overlookmotel)
-- **PR #30433** (2026-11-28): refactor(napi): re-order code (@overlookmotel)
-- **PR #30432** (2026-11-28): refactor(napi/transform): deduplicate code (@overlookmotel)
+- **PR #30504** (2026-11-29): feat(minifier): collapse `x = e; return x` into `return x = e` (@camc314)
+- **PR #30502** (2026-11-29): fix(parser): parse `import x = require.y` as a qualified name (@camc314)
+- **PR #30500** (2026-11-29): fix(parser): accept keywords in dotted namespace name segments (@camc314)
+- **PR #30499** (2026-11-29): chore(deps): update npm packages (@renovate[bot])
+- **PR #30498** (2026-11-29): fix(parser): parse a qualified `intrinsic` type alias target as a full type (@camc314)
+- **PR #30497** (2026-11-29): fix(parser): stop TypeScript enum members from inheriting await and yield context (@camc314)
 
 ---
 
@@ -1457,53 +1446,37 @@ valid.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. linter/eslint/no-void): only suggest `undefined` for literal operands
+## X. parser): retry unambiguous source as module for top-level `for await`
 
 **RULE**:
-When implementing operations in `crates/oxc_linter/src/rules/eslint/no_void.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_parser/src/top_level_await.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c94ac0b2`: linter/eslint/no-void): only suggest `undefined` for literal operands. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b671c3f`: parser): retry unambiguous source as module for top-level `for await`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_linter/src/rules/eslint/no_void.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_parser/src/top_level_await.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use oxc_str::static_ident;
-            let diagnostic = no_void_diagnostic(unary_expr.span);
-            if unary_expr.argument.without_parentheses().is_literal()
-                && ctx.scoping().find_binding(node.scope_id(), static_ident!("undefined")).is_none()
-            {
-                ctx.diagnostic_with_suggestion(diagnostic, |fixer| {
-                    fixer.replace(unary_expr.span, "undefined")
-                });
-            } else {
-                ctx.diagnostic(diagnostic);
-            }
-        ("function discard(callback) { return void callback(); }", None),
-        ("var foo = void (0)", "var foo = undefined", None),
-        (
-            "function discard(callback) { return void callback(); }",
-            "function discard(callback) { return void callback(); }",
-            None,
-        ),
-        ("var foo = void bar", "var foo = void bar", None),
-        (
-            "function f(undefined) { return void 0; }",
-            "function f(undefined) { return void 0; }",
-            None,
-        ),
+        } else if self.has_script_errors_since(&self.state.statement_checkpoints[0]) {
+    /// Whether parsing since `checkpoint` had errors which a script reports.
+    ///
+    /// Those are the errors of [`Self::has_errors_since`], and the deferred errors which are only
+    /// errors in a script, such as for `for await` at the top level.
+    fn has_script_errors_since(&self, checkpoint: &StatementCheckpoint<'a>) -> bool {
+        self.has_errors_since(checkpoint)
+            || self.deferred_script_errors.len() > checkpoint.deferred_script_errors_len
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            ctx.diagnostic_with_suggestion(no_void_diagnostic(unary_expr.span), |fixer| {
-                fixer.replace(unary_expr.span, "undefined")
-            });
+        } else if self.has_errors_since(&self.state.statement_checkpoints[0]) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c94ac0b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b671c3f` are properly handled with clean fallback behavior.

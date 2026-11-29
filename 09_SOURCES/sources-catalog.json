@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "e18e0b30",
+    "sourceVersion": "558f4aa7",
     "license": "MIT",
-    "contentHash": "e0de9530fca370f7568988ebc0809e44df1f23fc029e4e9a61a01bea027228ea",
-    "lastHarvestedAt": "2026-11-28T09:54:22.292Z",
+    "contentHash": "fc4b08ce90cef59a8501dd28a4ffb91315f2f2944c041984a25f51a56da819d0",
+    "lastHarvestedAt": "2026-11-29T17:23:32.980Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
@@ -12505,8 +12505,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
     "sourceVersion": "hf-edge0-edge0-145b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "9c6b3a9f2273856ae8d15240e92ff5f045a39c2acaf77249699ed1ec06bb9548",
-    "lastHarvestedAt": "2026-11-26T04:47:41.918Z",
+    "contentHash": "da19b2f85e908a6e1541304f9c1151f69bafaeb75fb62a28a44159b1305aa74b",
+    "lastHarvestedAt": "2026-11-29T17:23:30.478Z",
     "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4"
   },
   "lingyired-status-trio": {

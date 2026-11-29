@@ -14398,3 +14398,5 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `798b8928` | Multi-dimensional audit evidence | 2026-11-29T16:55:29.096Z |
 | `learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized` | `https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | `hf-chatrla` | Multi-dimensional audit evidence | 2026-11-29T17:09:28.911Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `5e40dbb2` | Multi-dimensional audit evidence | 2026-11-29T17:09:32.667Z |
+| `learn-huggingface-edge0-edge0-145b-nvfp4` | `https://huggingface.co/Edge0/Edge0-145B-NVFP4` | `hf-edge0-e` | Multi-dimensional audit evidence | 2026-11-29T17:23:30.478Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `558f4aa7` | Multi-dimensional audit evidence | 2026-11-29T17:23:32.980Z |

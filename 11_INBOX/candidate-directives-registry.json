@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T17:09:43.103Z",
+  "last_updated": "2026-11-29T17:23:44.478Z",
   "directives": [
     {
       "id": "CD-001",
@@ -33608,11 +33608,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-9ZMI",
+      "id": "CD-YUOU",
       "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9ZMI-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YUOU-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -80713,6 +80713,37 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A64B10-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-YM03",
+      "directive_title": "retry unambiguous source as module for top-level `for await`",
+      "source_repo": "oxc-project/oxc",
+      "source_commit": "558f4aa7",
+      "staged_file": "11_INBOX/candidate-directives/CD-YM03-retry-unambiguous-source-as-module-for-top-level-for-await.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-YTJG",
+      "directive_title": "parser): retry unambiguous source as module for top-level `for await`",
+      "source_repo": "oxc-project-oxc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YTJG-parser-retry-unambiguous-source-as-module-for-top-level-for-await.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-681D24",
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-681D24-soft-deactivation-fix-interrupted-catch-.md",
       "staged_date": "2026-11-29"
     }
   ]

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T17:09:32.673Z",
-  "total_cycles_completed": 13616,
-  "total_learnings_persisted": 13616,
-  "total_rules_promoted": 12195,
+  "last_updated": "2026-11-29T17:23:32.985Z",
+  "total_cycles_completed": 13618,
+  "total_learnings_persisted": 13618,
+  "total_rules_promoted": 12196,
   "history": [
-    {
-      "timestamp": "2026-11-28T21:59:44.913Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T22:08:37.533Z",
-      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T22:08:39.809Z",
       "repository": "asciinema/asciinema",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T17:09:32.673Z",
       "repository": "biomejs/biome",
       "learningId": "learn-github-biomejs-biome",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T17:23:30.484Z",
+      "repository": "Edge0/Edge0-145B-NVFP4",
+      "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T17:23:32.985Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T17:09:43.633Z",
+  "last_updated": "2026-11-29T17:23:44.869Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27575,
+  "total_items": 27578,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f82e5036bac5bf46b45b4421feb8b88ea84581c64a2eeb085777ee768f88f598",
+      "content_hash": "946754e98791a18ad3cd3e49e183408ce46a0f61a644a72abb417fcd0acb3c69",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T10:04:30.655Z"
+      "persisted_at": "2026-11-29T17:23:44.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -228553,7 +228553,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
       "source_version": "hf-edge0-edge0-145b-nvfp4",
-      "content_hash": "9c6b3a9f2273856ae8d15240e92ff5f045a39c2acaf77249699ed1ec06bb9548",
+      "content_hash": "da19b2f85e908a6e1541304f9c1151f69bafaeb75fb62a28a44159b1305aa74b",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -228562,7 +228562,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T04:47:41.614Z",
+      "verified_at": "2026-11-29T17:23:30.221Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228579,9 +228579,9 @@
       "title": "Research & Knowledge Intelligence: Edge0/Edge0-145B-NVFP4 Core Invariants",
       "repository": "Edge0/Edge0-145B-NVFP4",
       "source_version": "hf-edge0-edge0-145b-nvfp4",
-      "content_hash": "f4166248dd6459da914032b6731f9fb7666b4c4a8443b3ab3708cb6f4ba60eed",
+      "content_hash": "fbb37666ebf9e0d3938f0c2c23decda5adc2440d792b07d4e9caa0a1a1cb12ce",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T04:47:42.211Z"
+      "persisted_at": "2026-11-29T17:23:30.727Z"
     },
     "learn-github-wcandillon-react-native-skia": {
       "learning_id": "learn-github-wcandillon-react-native-skia",
@@ -228694,9 +228694,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-edge0-145b-nvfp4-learnings Core Invariants",
       "repository": "hf-edge0-edge0-145b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4a9c5c3e6d744c8ccbfcf83d3c3d87369a714028054ed47c2c217c6ba44825c",
+      "content_hash": "d85b17eed07e6f35b253aec72e7f92f1beaca70bacc6472d3fab2b58afbffa9a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T04:47:54.715Z"
+      "persisted_at": "2026-11-29T17:23:43.800Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-lear",
@@ -235631,8 +235631,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "e18e0b30",
-      "content_hash": "e0de9530fca370f7568988ebc0809e44df1f23fc029e4e9a61a01bea027228ea",
+      "source_version": "558f4aa7",
+      "content_hash": "fc4b08ce90cef59a8501dd28a4ffb91315f2f2944c041984a25f51a56da819d0",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -235690,6 +235690,11 @@
           "number": 11084,
           "title": "linter/eslint/no-void): only suggest `undefined` for literal operands",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11257,
+          "title": "retry unambiguous source as module for top-level `for await`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235697,7 +235702,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T09:54:21.921Z",
+      "verified_at": "2026-11-29T17:23:32.734Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235751,10 +235756,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "68fdb4c9",
-      "content_hash": "b2778a2e34d60690de9154e0045fb55a8de26525207c9e4027a8f7c6970dd1e8",
+      "source_version": "558f4aa7",
+      "content_hash": "1ef5f79a49bf0e4fa221be9079b595631acb2ba50fdad4459b0106e382c22513",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T09:44:41.104Z"
+      "persisted_at": "2026-11-29T17:23:33.602Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -236079,9 +236084,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad5e44eeae9560868d56a338e1ac35edc557b709b425ce0f0648f3f5a79f67f1",
+      "content_hash": "78166e221d925425f29e3cfbe096230a033d5032d7c0fe1cece975edb887c54d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:54:38.925Z"
+      "persisted_at": "2026-11-29T17:23:43.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -262086,10 +262091,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "ab594768",
-      "content_hash": "c262b0bf44bed4c28f2060ce201076d5f266f2b9805ed74c0e8d202540d582a0",
+      "source_version": "558f4aa7",
+      "content_hash": "144241895b2a36ce68101f1ee27d150dd95e033fc2c1556f1f191fdbee028a3c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T08:36:44.698Z"
+      "persisted_at": "2026-11-29T17:23:33.414Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -262099,9 +262104,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ae5fd6b98a958c4de58536ff26292e363f04883debd9debf20fa67ad6cbb5ab",
+      "content_hash": "da60fda7178f0bbd6160fd8f06bd3e82d2af42c50ad79ce05a06b3e1352a9044",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:54:38.649Z"
+      "persisted_at": "2026-11-29T17:23:43.191Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -279176,9 +279181,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d61ad2820c51dc277017e04f81d11fdfe159da39062c063ea1b65b6fafc73e2",
+      "content_hash": "3226f654030525f7870d5c89d72a7c80edc7782ff74f2495106e8383a5fc93c0",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T10:04:30.452Z"
+      "persisted_at": "2026-11-29T17:23:44.683Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -376661,13 +376666,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9ZMI-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YUOU-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a595371cf18b5282e5ffb0ce0ca81808694e30bcbc3e19a4d17b26513ad12e75",
+      "content_hash": "812273fa834b38fb3f02844aa04c96b5f07a0937d12aedc36f038c102ffb9ecf",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T10:04:30.235Z"
+      "persisted_at": "2026-11-29T17:23:44.478Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",
@@ -379527,6 +379532,44 @@
       "content_hash": "90304fbb54d13c9fa6beccf1ddb907014553a3a2f04cf8b11e04bd9ccd544927",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T17:09:41.329Z"
+    },
+    "rule-11257": {
+      "learning_id": "rule-11257",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11257,
+      "title": "retry unambiguous source as module for top-level `for await`",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "558f4aa7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T17:23:32.734Z"
+    },
+    "candidate_directive-retry-unambiguous-source-as-module-for-top-level-for-await": {
+      "item_id": "candidate_directive-retry-unambiguous-source-as-module-for-top-level-for-await",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YM03-retry-unambiguous-source-as-module-for-top-level-for-await.md",
+      "title": "retry unambiguous source as module for top-level `for await`",
+      "repository": "oxc-project/oxc",
+      "source_version": "558f4aa7",
+      "content_hash": "4c4d1fe5ee98c3a3b5866493636cd36bf07101f3368b0617ab0150da032963e3",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-29T17:23:33.220Z"
+    },
+    "candidate_directive-parser-retry-unambiguous-source-as-module-for-top-level-for-await": {
+      "item_id": "candidate_directive-parser-retry-unambiguous-source-as-module-for-top-level-for-await",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YTJG-parser-retry-unambiguous-source-as-module-for-top-level-for-await.md",
+      "title": "parser): retry unambiguous source as module for top-level `for await`",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "38e015b1906848c0da729a651c8343ce746ea3040263a7810cac9205bacc1317",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-29T17:23:42.989Z"
     }
   },
   "ai-builder-brain": {

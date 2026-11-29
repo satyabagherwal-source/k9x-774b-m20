@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T17:09:43.391Z",
+  "last_updated": "2026-11-29T17:23:44.683Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -14876,8 +14876,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Edge0-145B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-edge0-145b-nvfp4-research-knowledge-intelligence-edge0-edge0-145b-nvfp4.md",
       "repository": "Edge0/Edge0-145B-NVFP4",
-      "content_hash": "f4166248dd6459da914032b6731f9fb7666b4c4a8443b3ab3708cb6f4ba60eed",
-      "created_at": "2026-11-26T04:47:42.211Z"
+      "content_hash": "fbb37666ebf9e0d3938f0c2c23decda5adc2440d792b07d4e9caa0a1a1cb12ce",
+      "created_at": "2026-11-29T17:23:30.727Z"
     },
     "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
@@ -14936,8 +14936,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-edge0-145b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-edge0-145b-nvfp4-learnings-research-knowledge-intelligence-hf-edge0-edg.md",
       "repository": "hf-edge0-edge0-145b-nvfp4-learnings",
-      "content_hash": "a4a9c5c3e6d744c8ccbfcf83d3c3d87369a714028054ed47c2c217c6ba44825c",
-      "created_at": "2026-11-26T04:47:54.715Z"
+      "content_hash": "d85b17eed07e6f35b253aec72e7f92f1beaca70bacc6472d3fab2b58afbffa9a",
+      "created_at": "2026-11-29T17:23:43.800Z"
     },
     "DOM-D-302F93C6": {
       "record_id": "DOM-D-302F93C6",
@@ -24648,8 +24648,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "64cfbddc91b1790ae168e761f6ea51d6afbd82070d049970db361daa99f74543",
-      "created_at": "2026-11-28T09:54:23.053Z"
+      "content_hash": "144241895b2a36ce68101f1ee27d150dd95e033fc2c1556f1f191fdbee028a3c",
+      "created_at": "2026-11-29T17:23:33.414Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24657,8 +24657,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "5ae5fd6b98a958c4de58536ff26292e363f04883debd9debf20fa67ad6cbb5ab",
-      "created_at": "2026-11-28T09:54:38.649Z"
+      "content_hash": "da60fda7178f0bbd6160fd8f06bd3e82d2af42c50ad79ce05a06b3e1352a9044",
+      "created_at": "2026-11-29T17:23:43.191Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -27954,8 +27954,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "2d61ad2820c51dc277017e04f81d11fdfe159da39062c063ea1b65b6fafc73e2",
-      "created_at": "2026-11-29T10:04:30.452Z"
+      "content_hash": "3226f654030525f7870d5c89d72a7c80edc7782ff74f2495106e8383a5fc93c0",
+      "created_at": "2026-11-29T17:23:44.683Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
