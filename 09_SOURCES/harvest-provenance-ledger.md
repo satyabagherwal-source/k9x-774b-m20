@@ -14257,3 +14257,5 @@ Every entry in this ledger must capture:
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `d4860507` | Multi-dimensional audit evidence | 2026-11-29T02:12:06.281Z |
 | `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-11-29T02:23:43.420Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `42e60aa7` | Multi-dimensional audit evidence | 2026-11-29T02:23:56.678Z |
+| `learn-huggingface-pika-labs-pika-h3-flex` | `https://huggingface.co/Pika-Labs/Pika-H3-Flex` | `hf-pika-la` | Multi-dimensional audit evidence | 2026-11-29T02:31:54.982Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `ef9639c1` | Multi-dimensional audit evidence | 2026-11-29T02:32:10.338Z |

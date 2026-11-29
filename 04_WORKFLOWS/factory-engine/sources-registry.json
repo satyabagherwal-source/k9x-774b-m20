@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T02:24:00.104Z",
-    "lastVerified": "2026-11-29T02:24:00.104Z",
+    "lastChecked": "2026-11-29T02:32:13.761Z",
+    "lastVerified": "2026-11-29T02:32:13.761Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -289,9 +289,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T01:54:25.569Z",
+    "lastChecked": "2026-11-29T02:32:06.540Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T01:54:25.569Z"
+    "lastVerified": "2026-11-29T02:32:06.540Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1092,9 +1092,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-11-28T22:08:43.892Z",
+    "lastChecked": "2026-11-29T02:32:01.592Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-11-28T22:08:43.892Z"
+    "lastVerified": "2026-11-29T02:32:01.592Z"
   },
   "chroma-core-chroma": {
     "name": "chroma-core/chroma",
@@ -2854,12 +2854,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "invertase-react-native-firebase": {
-    "name": "invertase/react-native-firebase",
+    "name": "react-native-firebase",
     "officialUrl": "https://github.com/invertase/react-native-firebase",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-26T20:04:22.583Z",
-    "lastVerified": "2026-11-26T20:04:22.583Z",
+    "lastChecked": "2026-11-29T02:31:56.724Z",
+    "lastVerified": "2026-11-29T02:31:56.724Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-invertase-react-native-firebase",
@@ -2868,7 +2868,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "dbf81872"
   },
   "easegress-io-easegress": {
     "name": "easegress",
@@ -4800,9 +4801,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-11-28T04:21:03.053Z",
+    "lastChecked": "2026-11-29T02:31:59.059Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-11-28T04:21:03.053Z"
+    "lastVerified": "2026-11-29T02:31:59.059Z"
   },
   "typedb-typedb": {
     "name": "typedb",
@@ -5078,9 +5079,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-11-27T23:04:04.689Z",
+    "lastChecked": "2026-11-29T02:31:51.597Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-11-27T23:04:04.689Z"
+    "lastVerified": "2026-11-29T02:31:51.597Z"
   },
   "hf-openai-gpt-oss-20b": {
     "name": "openai/gpt-oss-20b",
@@ -7504,14 +7505,14 @@
     "officialUrl": "https://github.com/duckdb/duckdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-11-28T03:08:06.279Z",
-    "lastVerified": "2026-11-28T03:08:06.279Z",
+    "lastChecked": "2026-11-29T02:32:09.192Z",
+    "lastVerified": "2026-11-29T02:32:09.192Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "8f79c2b3311c441102b2a69e8e82f7d5106576a4de2ef917b03bc92d05c792ff",
+    "contentHash": "ccdbff9ba09dac602fb93ba64a0395c5b95fe8e1b66af9d8223d1c2689429bf6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13862,12 +13863,12 @@
     "officialUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T12:47:47.783Z",
-    "lastVerified": "2026-11-25T12:47:47.783Z",
+    "lastChecked": "2026-11-29T02:31:54.219Z",
+    "lastVerified": "2026-11-29T02:31:54.219Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-    "contentHash": "f10cb66615f2ae3cc8cb3f4205f8b67f4c0497cd24bfd165f78759c3d7a43a33",
+    "contentHash": "262875824b5e48b9915a404846e256363b585de28c656c61cc467228a27a45e0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

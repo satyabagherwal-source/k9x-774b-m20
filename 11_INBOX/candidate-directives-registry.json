@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T02:24:02.450Z",
+  "last_updated": "2026-11-29T02:32:15.316Z",
   "directives": [
     {
       "id": "CD-001",
@@ -78761,6 +78761,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-10825A-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-4DQ1",
+      "directive_title": "Skip DuckLake's SQLite multiple flush test on musl, where it exceeds the extensi",
+      "source_repo": "duckdb-duckdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4DQ1-skip-ducklake-s-sqlite-multiple-flush-test-on-musl-where-it-exceeds-the-extensi.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-188F29",
+      "directive_title": "Skip DuckLake's SQLite multiple flush test on musl, where it exceeds the extensi",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duckdb-duckdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-188F29-skip-ducklake-s-sqlite-multiple-flush-te.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-8BC9DB",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8BC9DB-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-11-29"
     }
   ]

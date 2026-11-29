@@ -14224,3 +14224,5 @@
 | `CYCLE-20261129-EHAC` | `2026-11-29T02:12:06.276Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11189` | Yes (`649214bf...`) |
 | `CYCLE-20261129-TF7B` | `2026-11-29T02:23:43.415Z` | `LiconStudio/Minimax-H3-VBVR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md` | Yes (`d8153408...`) |
 | `CYCLE-20261129-TPFL` | `2026-11-29T02:23:56.673Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11190` | Yes (`1750be1c...`) |
+| `CYCLE-20261129-3YHU` | `2026-11-29T02:31:54.978Z` | `Pika-Labs/Pika-H3-Flex` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md` | Yes (`26287582...`) |
+| `CYCLE-20261129-4ACE` | `2026-11-29T02:32:10.334Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11191` | Yes (`ccdbff9b...`) |

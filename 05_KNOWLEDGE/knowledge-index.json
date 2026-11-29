@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T02:24:02.909Z",
+  "last_updated": "2026-11-29T02:32:16.419Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27398,
+  "total_items": 27400,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112449,10 +112449,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "07c9a117",
-      "content_hash": "de506734ca8fde134d29efb7842b2662bbbc831246bd6b45f6841858780d4abe",
+      "source_version": "ef9639c1",
+      "content_hash": "f72d95b59ca1e1d50268d55f989b52057d770347862508f272b0ef0546c420e9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T03:08:08.084Z"
+      "persisted_at": "2026-11-29T02:32:10.809Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112461,10 +112461,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "07c9a117",
-      "content_hash": "116a9c7aef9b65374b556484a24ed2707491ec102e6976e0ecde2657b7e49d01",
+      "source_version": "ef9639c1",
+      "content_hash": "95067fa24cb6bd2d2305283d6148a342713adbb9683ce2b8d13c6e31f13710db",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T03:08:08.294Z"
+      "persisted_at": "2026-11-29T02:32:11.006Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -240456,9 +240456,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "93d9b6406ffad54b7598b6bd9980bd74d3f70a7186ea7483685d11f7d49d7065",
+      "content_hash": "7162b499b3dff5a148843f686fafebd7ec7e0b79dbaafb79031b682f5ab8b8fe",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T21:17:25.364Z"
+      "persisted_at": "2026-11-29T02:32:16.419Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -242582,8 +242582,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "07c9a117",
-      "content_hash": "8f79c2b3311c441102b2a69e8e82f7d5106576a4de2ef917b03bc92d05c792ff",
+      "source_version": "ef9639c1",
+      "content_hash": "ccdbff9ba09dac602fb93ba64a0395c5b95fe8e1b66af9d8223d1c2689429bf6",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -242641,6 +242641,11 @@
           "number": 11024,
           "title": "V2 C API: streaming operator, and table in-out functions built on it",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11191,
+          "title": "Skip DuckLake's SQLite multiple flush test on musl, where it exceeds the extensi",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242648,7 +242653,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T03:08:07.351Z",
+      "verified_at": "2026-11-29T02:32:10.070Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242739,9 +242744,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "46b1d62f588c0f102b8ba22bf9db73d0023dad9a147d0128262648e36d472ed0",
+      "content_hash": "fdb5547893fd91e4ab465b59f0ec61bccb91133123749a3e920dd42574c61eb7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T03:08:11.795Z"
+      "persisted_at": "2026-11-29T02:32:14.914Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -242751,9 +242756,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e8957004822e7c89c386af0d8796c49a106b0becef1070c2fe8b4eefeb9c7ef",
+      "content_hash": "a2d3d06dd3d5e65479263e46bd455152d6568d1e6b25fd7a4a84f578e376723b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T03:08:11.995Z"
+      "persisted_at": "2026-11-29T02:32:15.124Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -262186,7 +262191,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
       "source_version": "hf-pika-labs-pika-h3-flex",
-      "content_hash": "f10cb66615f2ae3cc8cb3f4205f8b67f4c0497cd24bfd165f78759c3d7a43a33",
+      "content_hash": "262875824b5e48b9915a404846e256363b585de28c656c61cc467228a27a45e0",
       "dossier_path": "07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md",
       "promoted_rules": [],
@@ -262195,7 +262200,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T12:47:48.179Z",
+      "verified_at": "2026-11-29T02:31:54.669Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262212,9 +262217,9 @@
       "title": "Research & Knowledge Intelligence: Pika-Labs/Pika-H3-Flex Core Invariants",
       "repository": "Pika-Labs/Pika-H3-Flex",
       "source_version": "hf-pika-labs-pika-h3-flex",
-      "content_hash": "199660d204b823e81c18acec702ce9016dc04431c580a24db2ac5cc18e3ebf88",
+      "content_hash": "41c87a86b205ed9795bf1c4c4e06100ae0b365f14fcb4d604f605825e655424e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T12:47:48.644Z"
+      "persisted_at": "2026-11-29T02:31:55.216Z"
     },
     "rule-8732": {
       "learning_id": "rule-8732",
@@ -262364,9 +262369,9 @@
       "title": "Research & Knowledge Intelligence: hf-pika-labs-pika-h3-flex-learnings Core Invariants",
       "repository": "hf-pika-labs-pika-h3-flex-learnings",
       "source_version": "HEAD",
-      "content_hash": "726c29eaae0b28923173dbf0260f605ce39d54169f4b334dbcb7890f790f76cc",
+      "content_hash": "9f7a0260cd42c17105678cca2ef29fc56b9c373d0b6144309172186688ad4854",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T12:48:08.788Z"
+      "persisted_at": "2026-11-29T02:32:14.176Z"
     },
     "rule-8736": {
       "learning_id": "rule-8736",
@@ -376905,6 +376910,32 @@
       "content_hash": "0d222a2ee1bd966b19af3d09000e06c60d583dd2c41fabfca5430bc0a436344a",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T02:24:01.393Z"
+    },
+    "rule-11191": {
+      "learning_id": "rule-11191",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11191,
+      "title": "Skip DuckLake's SQLite multiple flush test on musl, where it exceeds the extensi",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "ef9639c1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T02:32:10.070Z"
+    },
+    "candidate_directive-skip-ducklake-s-sqlite-multiple-flush-test-on-musl-where-it-exceeds-the-extensi": {
+      "item_id": "candidate_directive-skip-ducklake-s-sqlite-multiple-flush-test-on-musl-where-it-exceeds-the-extensi",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4DQ1-skip-ducklake-s-sqlite-multiple-flush-test-on-musl-where-it-exceeds-the-extensi.md",
+      "title": "Skip DuckLake's SQLite multiple flush test on musl, where it exceeds the extensi",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "40422ae943da51d325932387d6bcfe17eba3849b0f5b3d90f0aa9a619a6cc52e",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T02:32:14.720Z"
     }
   },
   "ai-builder-brain": {

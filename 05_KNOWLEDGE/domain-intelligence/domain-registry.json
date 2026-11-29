@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T02:24:02.677Z",
+  "last_updated": "2026-11-29T02:32:16.419Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -8842,8 +8842,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "de506734ca8fde134d29efb7842b2662bbbc831246bd6b45f6841858780d4abe",
-      "created_at": "2026-11-28T03:08:08.084Z"
+      "content_hash": "f72d95b59ca1e1d50268d55f989b52057d770347862508f272b0ef0546c420e9",
+      "created_at": "2026-11-29T02:32:10.809Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -18596,8 +18596,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "93d9b6406ffad54b7598b6bd9980bd74d3f70a7186ea7483685d11f7d49d7065",
-      "created_at": "2026-11-28T21:17:25.364Z"
+      "content_hash": "7162b499b3dff5a148843f686fafebd7ec7e0b79dbaafb79031b682f5ab8b8fe",
+      "created_at": "2026-11-29T02:32:16.419Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -19119,8 +19119,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "46b1d62f588c0f102b8ba22bf9db73d0023dad9a147d0128262648e36d472ed0",
-      "created_at": "2026-11-28T03:08:11.795Z"
+      "content_hash": "fdb5547893fd91e4ab465b59f0ec61bccb91133123749a3e920dd42574c61eb7",
+      "created_at": "2026-11-29T02:32:14.914Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",
@@ -24690,8 +24690,8 @@
       "title": "Research & Knowledge Intelligence: Pika-Labs/Pika-H3-Flex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-research-knowledge-intelligence-pika-labs-pika-h3-flex.md",
       "repository": "Pika-Labs/Pika-H3-Flex",
-      "content_hash": "199660d204b823e81c18acec702ce9016dc04431c580a24db2ac5cc18e3ebf88",
-      "created_at": "2026-11-25T12:47:48.644Z"
+      "content_hash": "41c87a86b205ed9795bf1c4c4e06100ae0b365f14fcb4d604f605825e655424e",
+      "created_at": "2026-11-29T02:31:55.216Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -24699,8 +24699,8 @@
       "title": "Research & Knowledge Intelligence: hf-pika-labs-pika-h3-flex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-learnings-research-knowledge-intelligence-hf-pika-labs.md",
       "repository": "hf-pika-labs-pika-h3-flex-learnings",
-      "content_hash": "726c29eaae0b28923173dbf0260f605ce39d54169f4b334dbcb7890f790f76cc",
-      "created_at": "2026-11-25T12:48:08.788Z"
+      "content_hash": "9f7a0260cd42c17105678cca2ef29fc56b9c373d0b6144309172186688ad4854",
+      "created_at": "2026-11-29T02:32:14.176Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants",

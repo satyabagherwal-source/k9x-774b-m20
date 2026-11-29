@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "07c9a117",
+    "sourceVersion": "ef9639c1",
     "license": "MIT",
-    "contentHash": "8f79c2b3311c441102b2a69e8e82f7d5106576a4de2ef917b03bc92d05c792ff",
-    "lastHarvestedAt": "2026-11-28T03:08:07.624Z",
+    "contentHash": "ccdbff9ba09dac602fb93ba64a0395c5b95fe8e1b66af9d8223d1c2689429bf6",
+    "lastHarvestedAt": "2026-11-29T02:32:10.338Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -11555,8 +11555,8 @@
     "sourceUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
     "sourceVersion": "hf-pika-labs-pika-h3-flex",
     "license": "Open-Source",
-    "contentHash": "f10cb66615f2ae3cc8cb3f4205f8b67f4c0497cd24bfd165f78759c3d7a43a33",
-    "lastHarvestedAt": "2026-11-25T12:47:48.419Z",
+    "contentHash": "262875824b5e48b9915a404846e256363b585de28c656c61cc467228a27a45e0",
+    "lastHarvestedAt": "2026-11-29T02:31:54.982Z",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex"
   },
   "hf-liquidai-lfm3-audio-2b": {
