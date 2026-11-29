@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T13:05:18.261Z",
+  "last_updated": "2026-11-29T13:25:01.174Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-6ZIE",
+      "id": "CD-FUR9",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6ZIE-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-FUR9-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -80197,6 +80197,37 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F829E1-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-9NQ6",
+      "directive_title": "load the MAIN script once; fix globals read before the row's calls",
+      "source_repo": "dathere/qsv",
+      "source_commit": "f8ca5192",
+      "staged_file": "11_INBOX/candidate-directives/CD-9NQ6-load-the-main-script-once-fix-globals-read-before-the-row-s-calls.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FTY4",
+      "directive_title": "luau): load the MAIN script once; fix globals read before the row's calls",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FTY4-luau-load-the-main-script-once-fix-globals-read-before-the-row-s-calls.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-239B0C",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-239B0C-bump-version-number.md",
       "staged_date": "2026-11-29"
     }
   ]

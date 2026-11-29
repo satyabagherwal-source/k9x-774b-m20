@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T15:19:43.418Z",
+  "timestamp": "2026-11-29T13:25:00.010Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T15:19:43.418Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T13:25:00.010Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `e6479ba8`  
+> **Source Version**: `f8ca5192`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T15:19:31.979Z  
+> **Timestamp**: 2026-11-29T13:20:10.691Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T15:19:31.971Z  
+> **Harvest Timestamp**: 2026-11-29T13:20:10.550Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3882 stars
+- **Stars / Engagement**: 3889 stars
 
 ---
 
@@ -2307,53 +2307,32 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6479ba8` (2026-11-28)
-**Commit Message**: fix(help): escape <placeholders> in generated help docs; fix timebucketp option lists (#5132)
+### Incident Patch 1: `f8ca5192` (2026-11-29)
+**Commit Message**: perf(luau): load the MAIN script once; fix globals read before the row's calls (#5133)
 
-* fix(help): escape <placeholders> in generated help docs; fix timebucketp option lists
+* perf(luau): load the MAIN script once; read globals at call time
 
-GitHub reads `<file>`, `<column>`, `quantile@<p>` and the like in
-docs/help/*.md as HTML: unknown tags are stripped ("Write output to
- instead of stdout.") and `<p>` splits table cells. The generator now
-entity-escapes them in option/argument tables, descriptions and example
-captions, outside code spans, keeping its own <br>/<ul>/<li> tags and
-<https://...> autolinks.
+The MAIN script's bytecode was re-loaded with luau.load() on every row.
+Load it once into a function and call that per row instead: 12-22% fewer
+instructions on NYC 311 1M (e.g. a string.gsub map 5.4 s -> 4.2 s).
 
-timebucketp: --start-by lost its value list (a bare "One of:" line ends
-the option description), and --label's values ran together. Both are
-now bullet lists.
+Loading once alone is wrong under safeenv: Luau then resolves globals the
+chunk only reads when it is loaded, so _IDX, a column global set in BEGIN,
+or a global changed by a BEGIN-defined function would stay frozen. Turn
+safeenv off on the globals table so they are read at call time; it costs
+at most ~2% instructions (lost builtin fast paths).
+
+This also fixes an existing bug: with per-row loading, a global changed
+by a function during the row was read as its value before the call
+(count = 0, 1, 2... instead of 1, 2, 3...).
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs(changelog): cite #5132 [skip ci]
+* fix(luau): restore the MAIN script's environment before each row
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/qsv/qsv-timebucketp.json` (modified, +2/-2)
-```diff
-@@ -79,7 +79,7 @@
-       {
-         "flag": "--label",
-         "type": "string",
--        "description": "The value written to the index column for each window. Window mode only. One of: left      - the window's start (the default) right     - the window's end datapoint - the window's first index value"
-+        "description": "The value written to the index column for each window. Window mode only. One of: * left - the window's start (the default) * right - the window's end * datapoint - the window's first index value"
-       },
-       {
-         "flag": "--offset",
-@@ -109,7 +109,7 @@
-       {
-         "flag": "--start-by",
-         "type": "string",
--        "description": "Where the first window starts. Window mode only. One of: window    - the --every boundary at or before the first index value (the default) datapoint - the first index value itself monday ... sunday - that weekday (weekly --every)"
-+        "description": "Where the first window starts, in window mode only. One of: * window - the --every boundary at or before the first index value (the default) * datapoint - the first index value itself * monday ... sunday - that weekday (weekly --every)"
-       }
-     ]
-   },
-```
+A MAIN script that calls setfenv() changed the environment of the
+function now reused for every row, so later rows ran in it (e.g. read a
+stale global). Keep the environment the f
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -2361,228 +2340,235 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
  - `sqlp`, `joinp --sql-filter`, `profile`, `scoresql`: new `QSV_SQL_DISABLE_FILE_WRITES` environment variable. When set, Polars SQL's `COPY ... TO` fails with "writing files is disabled by QSV_SQL_DISABLE_FILE_WRITES" and writes nothing; reading files and `--output` are unaffected. Without it, `COPY ... TO` can write any path the query names. The qsv MCP server sets it in plugin mode (Cowork and the Claude Code plugin). ([#5081](https://github.com/dathere/qsv/pull/5081))
  
  ### Fixed
-+- Help docs (`docs/help/*.md`): `<placeholder>` text such as `<file>`, `<column>` or `quantile@<p>` was read by GitHub as HTML, so it vanished from option tables, descriptions and examples (e.g. "Write output to  instead of stdout."), and `<p>` split table cells. The help generator now escapes it outside code spans, keeping its own `<br>`/`<ul>`/`<li>` tags and `<https://...>` links. `timebucketp`'s `--start-by` values were missing from its help doc, and its `--label` values ran together; both now render as lists ([#5132](https://github.com/dathere/qsv/pull/5132)).
++- `luau`: the MAIN script now reads a global's current value when a function changed it during the same row. With `--begin "count = 0; function inc() count = count + 1 end"` and `inc(); return count`, rows got 0, 1, 2… instead of 1, 2, 3…, because Luau resolved globals the chunk only reads when the chunk was loaded. The MAIN script is also loaded once instead of on every row, cutting 12–22% of instructions on NYC 311 1M (e.g. `luau map` with `string.gsub` 5.4 s → 4.2 s) ([#5133](https://github.com/dathere/qsv/pull/5133)).
+ - Help docs (`docs/help/*.md`): `<placeholder>` text such as `<file>`, `<column>` or `quantile@<p>` was read by GitHub as HTML, so it vanished from option tables, descriptions and examples (e.g. "Write output to  instead of stdout."), and `<p>` split table cells. The help generator now escapes it outside code spans, keeping its own `<br>`/`<ul>`/`<li>` tags and `<https://...>` links. `timebucketp`'s `--start-by` values were missing from its help doc, and its `--label` values ran together; both now render as lists ([#5132](https://github.com/dathere/qsv/pull/5132)).
  - JSONL/NDJSON inputs: object and array values are written as their JSON text (e.g. `{"k": 1}`, `["a", "b"]`), so a file with nested values converts instead of failing with "CSV format does not support nested data". This also covers a nested key that first appears after the first 100 rows, which #5125's whole-file inference would otherwise have turned into that error (before #5125 such a key was silently dropped). A `.pschema.json` still decides the columns. The `sqlp` help also notes that only a query selecting a late `read_ndjson()` key fails, and that a `.pschema.json` can type a column as a date before `CAST` runs. ([#5127](https://github.com/dathere/qsv/pull/5127))
  - `pivotp`: when every column was a pivot or `--index` column, the default `--values` (all remaining columns) was empty, and the pivot failed with a raw Polars error ("`pivot` called without `values` columns"). `pivotp region --index sex` now counts the rows of each cell, as `--values region --agg len` already did. Any aggregation other than `len` (the default here) stops with an error asking for `--values`. Fixes [#5122](https://github.com/dathere/qsv/issues/5122). ([#5124](https://github.com/dathere/qsv/pull/5124))
- - `pivotp`: a generated pivot column could take the name of an `--index` column, and the pivot failed with "Duplicate: column with name '...' has more than one occurrence". Generated columns are named `<value column><--col-separator><pivot value>` (or just the pivot value with one value column), so `readstat --sentinels-as` output, where `name` sits next to `name_null`, hit this when `name_null` was the `--index`, `name` a value column, and the pivot column had empty cells. Such a generated column is now renamed to the first free `<name>_<n>` (from 2), with a warning on stderr (unless `--quiet`). Two generated names that coincide (e.g. `a_b` × `c` and `a` × `b_c`) still stop the pivot, now with an error suggesting `--col-separator` or `--values`. Fixes [#5123](https://github.com/dathere/qsv/issues/5123). ([#5124](https://github.com/dathere/qsv/pull/5124))
 ```
 
-**File**: `docs/help/apply.md` (modified, +12/-12)
+**File**: `src/cmd/luau.rs` (modified, +38/-3)
 ```diff
-@@ -16,9 +16,9 @@ perform typical data-wrangling tasks and/or to harmonize some values, etc.
+@@ -590,7 +590,10 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     luau.set_compiler(luau_compiler.clone());
  
- It has five subcommands:  
- 1. operations*   - 40 string, format, currency, regex & NLP operators.
--2. emptyreplace* - replace empty cells with <--replacement> string.
-+2. emptyreplace* - replace empty cells with &lt;--replacement&gt; string.
- 3. dynfmt        - Dynamically constructs a new column from other columns using
--the <--formatstr> template.
-+the &lt;--formatstr&gt; template.
- 4. calcconv      - parse and evaluate math expressions, with support for units
- and conversions.
- 5. summarize*    - summarize a column or group of columns using an OpenAI
-@@ -69,7 +69,7 @@ It has 40 supported operations:
- * replace: Replace all matches of a pattern (using --comparand)
- with a string (using --replacement) (Rust replace)
- * regex_replace: Replace all regex matches in --comparand w/ --replacement.
--Specify <NULL> as --replacement to remove matches.
-+Specify &lt;NULL&gt; as --replacement to remove matches.
- * titlecase - capitalizes English text using Daring Fireball titlecase style
- <https://daringfireball.net/2008/05/title_case>
- * censor: profanity filter. Add additional comma-delimited profanities with --comparand.
-@@ -116,12 +116,12 @@ question mark (e.g. 0.9?)
- <https://github.com/greyblake/whatlang-rs/blob/master/SUPPORTED_LANGUAGES.md>
+     let globals = luau.globals();
+-    globals.set_safeenv(true);
++    // safeenv must stay off: under it, Luau resolves a global the chunk only reads (e.g. _IDX,
++    // a column name set in BEGIN, a global changed by a function) once, when the chunk is
++    // loaded. The MAIN script is loaded once and called per row, so it would see stale values.
++    globals.set_safeenv(false);
  
- EMPTYREPLACE (multi-column capable)
--Replace empty cells with <--replacement> string.
-+Replace empty cells with &lt;--replacement&gt; string.
- Non-empty cells are not modified. See the `fill` command for more complex empty field operations.
+     // check the QSV_CKAN_API environment variable
+     let ckan_api = if let Ok(api) = std::env::var("QSV_CKAN_API") {
+@@ -766,6 +769,18 @@ fn sequential_mode(
+     let col = luau.create_table_with_capacity(headers_count, 1)?;
+     col.set_safeenv(true);
  
- ### Dynfmt
++    // load the bytecode into a function once; re-loading it per row deserializes it every time.
++    // Keep its environment so each row starts in it even if the script called setfenv().
++    let main_fn = if debug_enabled {
++        None
++    } else {
++        let main_fn = luau.load(&main_bytecode).into_function()?;
++        let main_env = main_fn
++            .environment()
++            .ok_or("MAIN script has no environment")?;
++        Some((main_fn, main_env))
++    };
++
+     let flag_no_globals = args.flag_no_globals;
+     let flag_remap = args.flag_remap;
+     let no_headers = rconfig.no_headers;
+@@ -837,8 +852,12 @@ fn sequential_mode(
+                     Err(mlua::Error::RuntimeError(error_msg))
+                 },
+             }
++        } else if let Some((main_fn, main_env)) = &main_fn {
++            main_fn
++                .set_environment(main_env.clone())
++                .and_then(|_| main_fn.call::<Value>(()))
+         } else {
+-            luau.load(&main_bytecode).eval()
++            unreachable!("main_fn is loaded whenever debug is disabled")
+         };
  
--Dynamically constructs a new column from other columns using the <--formatstr> template.
-+Dynamically constructs a new column from other columns using the &lt;--formatstr&gt; template.
- The template can contain arbitrary characters. To insert a column value, enclose the
- column name in curly braces, replacing all non-alphanumeric characters with underscores.
+         let row_errored = computed_result.is_err();
+@@ -1162,6 +1181,18 @@ fn random_access_mode(
+     let col = luau.create_table_with_capacity(headers_count, 1)?;
+     col.set_safeenv(true);
  
-@@ -131,8 +131,8 @@ computed values, check out the py command to take advantage of Python's f-string
- ### Calcconv
++    // load the bytecode into a function once; re-loading it per row deserializes it every time.
++    // Keep its environment so each row starts in it even if the script called setfenv().
++    let main_fn = if debug_enabled {
++        None
++    } else {
++        let main_fn = luau.load(&main_bytecode).into_function()?;
++        let main_env = main_fn
++            .environment()
++            .ok_or("MAIN script has no environment")?;
++        Some((main_fn, main_env))
++    };
++
+     let flag_no_globals = args.flag_no_globals;
+     let flag_remap = args.flag_remap;
+     let no_headers = rconfig.no_headers;
+@@ -1219,8 +1250,12 @@ fn random_access_mode(
  
- Parse and evaluate math expressions into a new column, with support for units and conversions.
--The math expression is built dynamically using the <--formatstr> template, similar to the DYNFMT
--subcommand, with the addition that if the literal '<UNIT>' is found at the end of the template, the
-+The math expression is built dynamically using the &lt;--formatstr&gt; template, similar to the DYNFMT
-+subcommand, with the addition that if the literal '&lt;UNIT&gt;' is found at the end of the template, the
- inferred unit will be appended to the result.
+         computed_result = if debug_enabled {
+             luau.load(main_script).eval()
++        } else if let Some((main_fn, main_env)) = &main_fn {
++            main_fn
++                .set_environment(main_env.clone())
++                .and_then(|_| main_fn.call::<Value>(()))
+         } else {
+-            luau.load(&main_bytecode).eval()
++            unreachable!("main_fn is loaded whenever debug is disabled")
+         };
  
- For a complete list of supported units, constants, operators and functions, see <https://docs.rs/cpc>
-@@ -287,7 +287,7 @@ qsv apply calcconv --formatstr '{col1} Fahrenheit in Celsius' -c metric_temperat
- qsv apply calcconv --formatstr '{col1}km + {col2}mi in meters' -c meters file.csv
- ```
- 
--> You can append the inferred unit at the end of the result by ending the expression with '<UNIT>':
-+> You can append the inferred unit at the end of the result by ending the expression with '&lt;UNIT&gt;':
- 
- ```console
- qsv apply calcconv --formatstr '({col1} + {col2})km to light years <UNIT>' -c light_years file.csv
-@@ -373,7 +373,7 @@ qsv apply --help
- 
- | &nbsp;&nbsp;&nbsp;Argument&nbsp;&nbsp;&nbsp; | Description |
- |----------|-------------|
--| &nbsp;`<column>`&nbsp; | The column/s to apply the transformation to. Note that the <column> argument supports multiple columns for the operations & emptyreplace subcommands. See 'qsv select --help' for the format details. |
-+| &nbsp;`<column>`&nbsp; | The column/s to apply the transformation to. Note that the &lt;column&gt; argument supports multiple columns for the operations & emptyreplace subcommands. See 'qsv select --help' for the format details. |
- | &nbsp;`<operations>`&nbsp; | The operation/s to apply. |
- | &nbsp;`<column>`&nbsp; | The column/s to apply the operations to. |
- | &nbsp;`<column>`&nbsp; | The column/s to check for emptiness. |
-@@ -416,12 +416,12 @@ qsv apply --help
- | &nbsp;`‑‑prompt`&nbsp; | string | MiniJinja prompt template rendered per record. Overrides the default prompt. Reference columns by their safe name. |  |
- | &nbsp;`‑‑prompt‑file`&nbsp; | string | Read the prompt template from a file. Ignored if --prompt is set. |  |
- | &nbsp;`‑‑rate‑limit`&nbsp; | float | Seconds to sleep between LLM requests to avoid provider rate limits. Accepts fractional seconds (e.g. 0.5). | `0` |
--| &nbsp;`‑‑on‑error`&nbsp; | string | What to do when an LLM request fails: "fail" aborts; "skip" writes an "<ERROR: ...>" cell and continues. | `fail` |
-+| &nbsp;`‑‑on‑error`&nbsp; | string | What to do when an LLM request fails: "fail" aborts; "skip" writes an "&lt;ERROR: ...&gt;" cell and continues. | `fail` |
- | &nbsp;`‑‑user‑agent`&nbsp; | string | Custom user agent for LLM requests. Supports variables like $QSV_VERSION. |  |
- | &nbsp;`‑‑cache‑dir`&nbsp; | string | D
+         let row_errored = computed_result.is_err();
 ```
 
-**File**: `docs/help/applydp.md` (modified, +7/-7)
+**File**: `tests/test_luau.rs` (modified, +123/-0)
 ```diff
-@@ -17,9 +17,9 @@ perform typical data-wrangling tasks and/or to harmonize some values, etc.
+@@ -90,6 +90,129 @@ fn luau_map_idx() {
+     assert_eq!(got, expected);
+ }
  
- It has three subcommands:  
- 1. operations*   - 18 string, format & regex operators.
--2. emptyreplace* - replace empty cells with <--replacement> string.
-+2. emptyreplace* - replace empty cells with &lt;--replacement&gt; string.
- 3. dynfmt        - Dynamically constructs a new column from other columns using
--the <--formatstr> template.
-+the &lt;--formatstr&gt; template.
- * subcommand is multi-column capable.
- 
- OPERATIONS (multi-column capable)
-@@ -56,19 +56,19 @@ It has 18 supported operations:
- * replace: Replace all matches of a pattern (using --comparand)
- with a string (using --replacement) (Rust replace)
- * regex_replace: Replace all regex matches in --comparand w/ --replacement.
--Specify <NULL> as --replacement to remove matches.
-+Specify &lt;NULL&gt; as --replacement to remove matches.
- * round: Round numeric values to the specified number of decimal places using
- Midpoint Nearest Even Rounding Strategy AKA "Bankers Rounding."
- Specify the number of decimal places with --formatstr (default: 3).
- * copy: Mark a column for copying
- 
- EMPTYREPLACE (multi-column capable)
--Replace empty cells with <--replacement> string.
-+Replace empty cells with &lt;--replacement&gt; string.
- Non-empty cells are not modified. See the `fill` command for more complex empty field operations.
- 
- ### Dynfmt
- 
--Dynamically constructs a new column from other columns using the <--formatstr> template.
-+Dynamically constructs a new column from other columns using the &lt;--formatstr&gt; template.
- The template can contain arbitrary characters. To insert a column value, enclose the
- column name in curly braces, replacing all non-alphanumeric characters with underscores.
- 
-@@ -200,7 +200,7 @@ qsv applydp --help
- 
- | &nbsp;&nbsp;&nbsp;Argument&nbsp;&nbsp;&nbsp; | Description |
- |----------|-------------|
--| &nbsp;`<column>`&nbsp; | The column/s to apply the transformation to. Note that the <column> argument supports multiple columns for the operations & emptyreplace subcommands. See 'qsv select --help' for the format details. |
-+| &nbsp;`<column>`&nbsp; | The column/s to apply the transformation to. Note that the &lt;column&gt; argument supports multiple columns for the operations & emptyreplace subcommands. See 'qsv select --help' for the format details. |
- | &nbsp;`<operations>`&nbsp; | The operation/s to apply. |
- | &nbsp;`<column>`&nbsp; | The column/s to apply the operations to. |
- | &nbsp;`<column>`&nbsp; | The column/s to check for emptiness. |
-@@ -234,7 +234,7 @@ qsv applydp --help
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
- | &nbsp;`‑h,`<br>`‑‑help`&nbsp; | flag | Display this message |  |
--| &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to <file> instead of stdout. |  |
-+| &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to &lt;file&gt; instead of stdout. |  |
- | &nbsp;`‑n,`<br>`‑‑no‑headers`&nbsp; | flag | When set, the first row will not be interpreted as headers. |  |
- | &nbsp;`‑d,`<br>`‑‑delimiter`&nbsp; | string | The field delimiter for reading CSV data. Must be a single character. (default: ,) |  |
- 
-```
-
-**File**: `docs/help/behead.md` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ qsv behead --help
- |--------|------|-------------|--------|
- | &nbsp;`‑h,`<br>`‑‑help`&nbsp; | flag | Display this message |  |
- | &nbsp;`‑f,`<br>`‑‑flexible`&nbsp; | flag | Do not validate if the CSV has different number of fields per record, increasing performance. |  |
--| &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to <file> instead of stdout. |  |
-+| &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to &lt;file&gt; instead of stdout. |  |
- 
- ---
- **Source:** [`src/cmd/behead.rs`](https://github.com/dathere/qsv/blob/master/src/cmd/behead.rs)
-```
-
-**File**: `docs/help/blake3.md` (modified, +1/-1)
-```diff
-@@ -53,7 +53,7 @@ qsv blake3 --help
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
- | &nbsp;`‑h,`<br>`‑‑help`&nbsp; | flag | Display this message |  |
--| &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to <file> instead of stdout. |  |
-+| &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to &lt;file&gt; instead of stdout. |  |
- | &nbsp;`‑q,`<br>`‑‑quiet`&nbsp; | flag | Skip printing OK for each checked file. Must be used with --check. |  |
- 
- ---
-```
-
-**File**: `docs/help/cat.md` (modified, +2/-2)
-```diff
-@@ -114,7 +114,7 @@ qsv cat --help
- 
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑g,`<br>`‑‑group`&nbsp; | string | When concatenating with rowskey, you can specify a grouping value which will be used as the first column in the output. This is useful when you want to know which file a row came from. Valid values are 'fullpath', 'parentdirfname', 'parentdirfstem', 'fname', 'fstem' and 'none'. For a file at /data/2024/jan/sales.csv, 'fullpath' gives '/data/2024/jan/sales.csv', 'parentdirfname' gives 'jan/sales.csv', 'parentdirfstem' gives 'jan/sales', 'fname' gives 'sales.csv' and 'fstem' gives 'sales'. 'fullpath' and the parentdir kinds use the file's real location (symlinks and relative paths resolved), so the result does not depend on how the path was typed. Use a parentdir kind to tell apart same-named files in different directories. For a compressed input, 'fullpath' names the real file (/data/jan/sales.csv.sz, or /data/jan/2024.zip/sales.csv for an entry sales.csv in a zip archive). The other kinds treat it as if unpacked in place, so 'parentdirfname' gives jan/sales.csv and 2024/sales.csv. Piped stdin is named 'stdin.csv' ('<stdin>' for 'fullpath'). A new column will be added to the beginning of each row using --group-name. If 'none' is specified, no grouping column will be added. | `none` |
-+| &nbsp;`‑g,`<br>`‑‑group`&nbsp; | string | When concatenating with rowskey, you can specify a grouping value which will be used as the first column in the output. This is useful when you want to know which file a row came from. Valid values are 'fullpath', 'parentdirfname', 'parentdirfstem', 'fname', 'fstem' and 'none'. For a file at /data/2024/jan/sales.csv, 'fullpath' gives '/data/2024/jan/sales.csv', 'parentdirfname' gives 'jan/sales.csv', 'parentdirfstem' gives 'jan/sales', 'fname' gives 'sales.csv' and 'fstem' gives 'sales'. 'fullpath' and the parentdir kinds use the file's real location (symlinks and relative paths resolved), so the result does not depend on how the path was typed. Use a parentdir kind to tell apart same-named files in different directories. For a compressed input, 'fullpath' names the real file (/data/jan/sales.csv.sz, or /data/jan/2024.zip/sales.csv for an entry sales.csv in a zip archive). The other kinds treat it as if unpacked in place, so 'parentdirfname' gives jan/sales.csv and 2024/sales.csv. Piped stdin is named 'stdin.csv' ('&lt;stdin&gt;' for 'fullpath'). A new column will be added to the beginning of each row using --group-name. If 'none' is specified, no grouping column will be added. | `none` |
- | &nbsp;`‑N,`<br>`‑‑group‑name`&nbsp; | string | When concatenating with rowskey, this flag provides the name for the new grouping column. | `file` |
- 
- <a name="common-options"></a>
-@@ -124,7 +124,7 @@ qsv cat --help
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
- | &nbsp;`‑h,`<br>`‑‑help`&nbsp; | flag | Display this message |  |
--| &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to <file> instead of stdout. |  |
-+| &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to &lt;file&gt; instead of stdout. |  |
- | &nbsp;`‑n,`<br>`‑‑no‑headers`&nbsp; | flag | When set, the first row will NOT be interpreted as column names. Note that this has no effect when concatenating columns. |  |
- | &nbsp;`‑d,`<br>`‑‑delimiter`&nbsp; | string | The field delimiter for reading CSV data. Must be a single character. (default: ,) |  |
- 
-```
-
-**File**: `docs/help/clean.md` (modified, +4/-4)
-```diff
-@@ -16,10 +16,10 @@ Removes qsv-generated cache files to reduce clutter and simplify data packaging.
- By default, clean removes the three auto-regenerable CACHES qsv writes next to a
- source file:  
- 
--* <file>.idx                                              (index)
--* <stem>.stats.csv / .stats.weighted.csv / .stats.csv.json
-+* &lt;file&gt;.idx                                              (index)
-+* &lt;stem&gt;.stats.csv / .stats.weighted.csv / .stats.csv.json
- / .stats.csv.data.jsonl                                 (stats cache)
--* <stem>.freq.csv.data.jsonl                              (frequency cache)
-+* &lt;stem&gt;.freq.csv.data.jsonl                              (frequency cache)
- 
- Only files that are VERIFIABLY generated by qsv are removed, so a user file that
- merely happens to be named e.g. report.stats.csv is never touched (qsv stats
-@@ -76,7 +76,7 @@ qsv clean --help
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
- | &nbsp;`‑‑stale`&nbsp; | flag | Only remove STALE or ORPHANED caches: a cache whose source file is newer than the cache, or whose source file no longer exists. |  |
--| &nbsp;`‑r,`<br>`‑‑recursive`&nbsp; | flag | Recurse into subdirectories when <input> is a directory. |  |
-+| &nbsp;`‑r,`<br>`‑‑recursive`&nbsp; | flag | Recurse into subdirectories when &lt;input&gt; is a directory. |  |
- | &nbsp;`‑n,`<br>`‑‑dry‑run`&nbsp; | flag | Preview only; never delete. Wins over --force if both are given (this is also the default when neither is set). |  |
- | &nbsp;`‑f,`<br>`‑‑force`&nbsp; | flag | Actually delete the files. |  |
- | &nbsp;`‑‑index`&nbsp; | flag | Index (.idx) caches. [default category] |  |
++#[test]
++fn luau_map_global_changed_by_begin_function() {
++    let wrk = Workdir::new("luau_map_global_changed_by_begin_function");
++    wrk.create(
++        "data.csv",
++        vec![
++            svec!["letter", "number"],
++            svec!["a", "13"],
++            svec!["b", "24"],
++            svec!["c", "72"],
++            svec!["d", "7"],
++        ],
++    );
++    // the MAIN script only reads count; inc() changes it during the same row
++    let mut cmd = wrk.command("luau");
++    cmd.arg("map")
++        .arg("count")
++        .arg("--begin")
++        .arg("count = 0; function inc() count = count + 1 end")
++        .arg("inc(); return count")
++        .arg("data.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["letter", "number", "count"],
++        svec!["a", "13", "1"],
++        svec!["b", "24", "2"],
++        svec!["c", "72", "3"],
++        svec!["d", "7", "4"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn luau_map_column_global_set_in_begin() {
++    let wrk = Workdir::new("luau_map_column_global_set_in_begin");
++    wrk.create(
++        "data.csv",
++        vec![
++            svec!["letter", "number"],
++            svec!["a", "13"],
++            svec!["b", "24"],
++            svec!["c", "72"],
++        ],
++    );
++    // each row's value must replace the one BEGIN gave the column's global
++    let mut cmd = wrk.command("luau");
++    cmd.arg("map")
++        .arg("copy")
++        .arg("--begin")
++        .arg(r#"letter = "x""#)
++        .arg("return letter")
++        .arg("data.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["letter", "number", "copy"],
++        svec!["a", "13", "a"],
++        svec!["b", "24", "b"],
++        svec!["c", "72", "c"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn luau_map_setfenv_does_not_leak_into_later_rows() {
++    let wrk = Workdir::new("luau_map_setfenv_does_not_leak_into_later_rows");
++    wrk.create(
++        "data.csv",
++        vec![
++            svec!["letter", "number"],
++            svec!["a", "13"],
++            svec!["b", "24"],
++            svec!["c", "72"],
++        ],
++    );
++    // the environment set by setfenv() must not carry over to the next row
++    let mut cmd = wrk.command("luau");
++    cmd.arg("map")
++        .arg("copy")
++        .arg(r#"local l = letter; setfenv(1, {letter = "stale", setfenv = setfenv}); return l"#)
++        .arg("data.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["letter", "number", "copy"],
++        svec!["a", "13", "a"],
++        svec!["b", "24", "b"],
++        svec!["c", "72", "c"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn luau_map_random_access_global_changed_by_begin_function() {
++    let wrk = Workdir::new("luau_map_random_access_global_changed_by_begin_function");
++    wrk.create(
++        "data.csv",
++        vec![
++            svec!["letter", "number"],
++            svec!["a", "13"],
++            svec!["b", "24"],
++            svec!["c", "72"],
++        ],
++    );
++    let mut cmd = wrk.command("luau");
++    cmd.arg("map")
++        .arg("count")
++        .arg("--begin")
++        .arg("qsv_autoindex(); count = 0; function inc() count = count + 1 end; _INDEX = _LASTROW")
++        .arg("inc(); _INDEX = _INDEX - 1; return count")
++        .arg("data.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["letter", "number", "count"],
++        svec!["c", "72", "1"],
++        svec!["b", "24", "2"],
++        svec!["a", "13", "3"],
++    ];
++    assert_eq!(got, expected);
++}
++
+ #[test]
+ fn luau_aggregation() {
+     let wrk = Workdir::new("luau");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5133** (2026-11-29): perf(luau): load the MAIN script once; fix globals read before the row's calls (@jqnatividad)
 - **PR #5132** (2026-11-28): fix(help): escape <placeholders> in generated help docs; fix timebucketp option lists (@jqnatividad)
 - **PR #5131** (2026-11-28): fix(timebucketp): accept a year-first date after a day/month-first datetime (@jqnatividad)
 - **PR #5130** (2026-11-28): fix(timebucketp): read an index mixing dates and datetimes, dates as midnight (@jqnatividad)
 - **PR #5128** (2026-11-28): fix(sqlp, joinp): refuse JSONL/NDJSON inputs; point to read_ndjson() (@jqnatividad)
 - **PR #5127** (2026-11-27): fix: write nested JSONL values as JSON text (#5125 follow-up) (@jqnatividad)
-- **PR #5125** (2026-11-27): deps: bump Polars to upstream 4ba28fb (41 commits past py-2.2.0) (@jqnatividad)
 
 ---
 
@@ -2602,33 +2588,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. help): escape <placeholders> in generated help docs; fix timebucketp option list
+## X. luau): load the MAIN script once; fix globals read before the row's calls
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-timebucketp.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6479ba8`: help): escape <placeholders> in generated help docs; fix timebucketp option lists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f8ca5192`: luau): load the MAIN script once; fix globals read before the row's calls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-timebucketp.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "The value written to the index column for each window. Window mode only. One of: * left - the window's start (the default) * right - the window's end * datapoint - the window's first index value"
-        "description": "Where the first window starts, in window mode only. One of: * window - the --every boundary at or before the first index value (the default) * datapoint - the first index value itself * monday ... sunday - that weekday (weekly --every)"
+- `luau`: the MAIN script now reads a global's current value when a function changed it during the same row. With `--begin "count = 0; function inc() count = count + 1 end"` and `inc(); return count`, rows got 0, 1, 2… instead of 1, 2, 3…, because Luau resolved globals the chunk only reads when the chunk was loaded. The MAIN script is also loaded once instead of on every row, cutting 12–22% of instructions on NYC 311 1M (e.g. `luau map` with `string.gsub` 5.4 s → 4.2 s) ([#5133](https://github.com/dathere/qsv/pull/5133)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "The value written to the index column for each window. Window mode only. One of: left      - the window's start (the default) right     - the window's end datapoint - the window's first index value"
-        "description": "Where the first window starts. Window mode only. One of: window    - the --every boundary at or before the first index value (the default) datapoint - the first index value itself monday ... sunday - that weekday (weekly --every)"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6479ba8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f8ca5192` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -14326,3 +14326,5 @@
 | `CYCLE-20261129-P9WY` | `2026-11-29T13:04:21.106Z` | `VideoRebirthAI/hyperflow-h3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md` | Yes (`f683993f...`) |
 | `CYCLE-20261129-PL1G` | `2026-11-29T13:04:35.524Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11236` | Yes (`94243e44...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T13:05:15.331Z` | `pingcap-autoflow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-7F6CA261` [Domain K] | Yes (`33bd3cb2...`) |
+| `CYCLE-20261129-9NJ4` | `2026-11-29T13:20:11.872Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11237` | Yes (`0daaaa0c...`) |
+| `CYCLE-20261129-FQCZ` | `2026-11-29T13:24:55.475Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`0643b5f3...`) |

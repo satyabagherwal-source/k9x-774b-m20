@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "e6479ba8",
+    "sourceVersion": "f8ca5192",
     "license": "NOASSERTION",
-    "contentHash": "61162dd8751c2baeebd496b0b4f51cb7a05e326b896b63f8735a5d602ede909e",
-    "lastHarvestedAt": "2026-11-28T15:19:33.612Z",
+    "contentHash": "0daaaa0c4cd694058d293e532e02e5f47a2160b26586bdaa73297e2ad26fd67c",
+    "lastHarvestedAt": "2026-11-29T13:20:11.876Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -12315,8 +12315,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
     "sourceVersion": "hf-minimaxai-minimax-h3-image",
     "license": "Open-Source",
-    "contentHash": "6fcd38a88b3b5fae9422265995249451352caf75055c69e2045145ebef0d5e4d",
-    "lastHarvestedAt": "2026-11-26T02:46:38.795Z",
+    "contentHash": "0643b5f301e3ff32169a4ee47acc8a64cb48e5456bed99961015501f655cfa05",
+    "lastHarvestedAt": "2026-11-29T13:24:55.479Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image"
   },
   "marker-inc-korea-autorag": {

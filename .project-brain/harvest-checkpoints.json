@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T13:04:35.540Z",
+  "last_updated": "2026-11-29T13:24:55.488Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "61162dd8751c2baeebd496b0b4f51cb7a05e326b896b63f8735a5d602ede909e",
-      "verified_at": "2026-11-28T15:19:33.623Z",
+      "content_hash": "0daaaa0c4cd694058d293e532e02e5f47a2160b26586bdaa73297e2ad26fd67c",
+      "verified_at": "2026-11-29T13:20:11.883Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T15:19:33.623Z"
+      "last_updated": "2026-11-29T13:20:11.883Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -18531,14 +18531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3-image",
-      "content_hash": "6fcd38a88b3b5fae9422265995249451352caf75055c69e2045145ebef0d5e4d",
-      "verified_at": "2026-11-26T02:46:38.811Z",
+      "content_hash": "0643b5f301e3ff32169a4ee47acc8a64cb48e5456bed99961015501f655cfa05",
+      "verified_at": "2026-11-29T13:24:55.487Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T02:46:38.811Z"
+      "last_updated": "2026-11-29T13:24:55.487Z"
     },
     "Marker-Inc-Korea/AutoRAG": {
       "repository": "Marker-Inc-Korea/AutoRAG",

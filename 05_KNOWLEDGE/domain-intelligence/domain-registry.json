@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T13:05:18.585Z",
+  "last_updated": "2026-11-29T13:25:01.369Z",
   "total_records": 2961,
   "domains": {
     "A": {
@@ -13018,8 +13018,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "95e24b49408db85b2eea0ad25e1e5d63eba067785f83f8d688799482d802549a",
-      "created_at": "2026-11-28T15:19:34.270Z"
+      "content_hash": "054de8fddde594eed58222df2429e3e603fbfbe300d4cf023b8556d7b2b8d633",
+      "created_at": "2026-11-29T13:20:12.334Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13087,8 +13087,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "d363cac1f55c72de590e083d907d7d569e8c6594703dcebc825d6c96d3e0ef46",
-      "created_at": "2026-11-28T15:19:43.906Z"
+      "content_hash": "e165042c4af0b2aec36d16c79335ccd40b6dbb9557123365b25b9ed16cc48015",
+      "created_at": "2026-11-29T13:25:00.345Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -15752,8 +15752,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "13493c838ea6de7a0d490962265379a7b38d8b46ad506159d4cb8fae69d8b03d",
-      "created_at": "2026-11-29T11:26:09.215Z"
+      "content_hash": "92f251adcff10b7776ceb7dec5b84107463dbe0e9f21bab1510f24458cebc8bd",
+      "created_at": "2026-11-29T13:25:01.369Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -23080,8 +23080,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-research-knowledge-intelligence-minimaxai-minimax-.md",
       "repository": "MiniMaxAI/MiniMax-H3-Image",
-      "content_hash": "a7a22dc15e977b0f090aa337f8bb8309af4d75abbae51e8c3bde8300c91edd0e",
-      "created_at": "2026-11-26T02:46:39.069Z"
+      "content_hash": "5f18c872b948b686f31b74deb2c05667aed9ca2a4b0a10ee64150f6e32130cdf",
+      "created_at": "2026-11-29T13:24:55.721Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-core-invariants",
@@ -23140,8 +23140,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-learnings-research-knowledge-intelligence-hf-minim.md",
       "repository": "hf-minimaxai-minimax-h3-image-learnings",
-      "content_hash": "872846b3e9d54765a90187af5d15343c7b3b475ae038467681203dcb66e130c9",
-      "created_at": "2026-11-26T02:46:50.748Z"
+      "content_hash": "ed2fab9a76a5db9d99038d9ba556d489696a1a198dcad98f0661baa8555f0c0c",
+      "created_at": "2026-11-29T13:24:58.878Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria",

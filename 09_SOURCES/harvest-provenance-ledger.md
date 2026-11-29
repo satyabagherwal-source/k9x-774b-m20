@@ -14359,3 +14359,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-11-29T13:04:21.111Z |
 | `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `eb5c9353` | Multi-dimensional audit evidence | 2026-11-29T13:04:35.529Z |
 | `learn-dom-k-7f6ca261` | `project://pingcap-autoflow` | `eb5c9353` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md` | 2026-11-29T13:05:15.331Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f8ca5192` | Multi-dimensional audit evidence | 2026-11-29T13:20:11.876Z |
+| `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-11-29T13:24:55.479Z |

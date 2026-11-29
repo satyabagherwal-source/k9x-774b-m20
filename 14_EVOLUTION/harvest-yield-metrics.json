@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T13:04:35.536Z",
-  "total_cycles_completed": 13580,
-  "total_learnings_persisted": 13580,
-  "total_rules_promoted": 12173,
+  "last_updated": "2026-11-29T13:24:55.485Z",
+  "total_cycles_completed": 13582,
+  "total_learnings_persisted": 13582,
+  "total_rules_promoted": 12174,
   "history": [
-    {
-      "timestamp": "2026-11-28T19:53:56.551Z",
-      "repository": "reflection/Beam-1.0-501B-A23B",
-      "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T19:53:58.781Z",
-      "repository": "metalbear-co/mirrord",
-      "learningId": "learn-github-metalbear-co-mirrord",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T20:05:28.019Z",
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
@@ -1403,6 +1389,20 @@
       "repository": "pingcap/autoflow",
       "learningId": "learn-github-pingcap-autoflow",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T13:20:11.881Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T13:24:55.485Z",
+      "repository": "MiniMaxAI/MiniMax-H3-Image",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
