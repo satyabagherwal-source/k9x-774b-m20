@@ -14345,3 +14345,7 @@
 | `CYCLE-20261129-L0ZX` | `2026-11-29T15:21:01.005Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11245` | Yes (`6fb07bd9...`) |
 | `CYCLE-20261129-WHDJ` | `2026-11-29T15:29:55.447Z` | `facebook/dinov3-vitl16-pretrain-lvd1689m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md` | Yes (`003aef63...`) |
 | `CYCLE-20261129-WJDY` | `2026-11-29T15:29:58.054Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11246` | Yes (`3fefb3ac...`) |
+| `CYCLE-20261129-H7RU` | `2026-11-29T15:46:02.778Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11247` | Yes (`744628ed...`) |
+| `CYCLE-20261129-H8JN` | `2026-11-29T15:46:03.779Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11248` | Yes (`54da34fc...`) |
+| `CYCLE-20261129-NAE9` | `2026-11-29T15:50:46.113Z` | `facebook/sam-3d-body-dinov3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md` | Yes (`84f61393...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T15:51:27.010Z` | `matrixorigin-matrixone` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E8AAC15D` [Domain K] | Yes (`7504f3b4...`) |

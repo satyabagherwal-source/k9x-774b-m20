@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T15:30:09.762Z",
+  "last_updated": "2026-11-29T15:51:31.524Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27549,
+  "total_items": 27553,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "93ab5332",
-      "content_hash": "54b9f8f3f7727a1fefde7238565ddf0d51b241aaca41f1343b194ced7518a28b",
+      "source_version": "c12c52b1",
+      "content_hash": "9269e2e4686113cb74e63048016e71f1a19edb83f14ab869154e71287b35a4d3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T14:52:12.559Z"
+      "persisted_at": "2026-11-29T15:46:04.716Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ee0c52f4fd21078d4542ab3f50e8e41ce3084532adea921df3365e3d9f9fd09",
+      "content_hash": "0f052627300abbbe37790b6d3ff6d3c8a8d9f08626bd58b8a6ee5e543b7d0ce9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T13:25:00.549Z"
+      "persisted_at": "2026-11-29T15:51:31.524Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -222467,10 +222467,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "93ab5332",
-      "content_hash": "8461e1b13083c0d89a4d78703f3b85bea6520ba947e725c3c5d758bf61f40ed6",
+      "source_version": "c12c52b1",
+      "content_hash": "6b3b177766367af1b0969af891e0cc6d9faf1ed4ebb07b5760f81288c1fd764a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T14:52:12.373Z"
+      "persisted_at": "2026-11-29T15:46:04.439Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -222540,9 +222540,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "e165042c4af0b2aec36d16c79335ccd40b6dbb9557123365b25b9ed16cc48015",
+      "content_hash": "717640ed485bc1d15baa96cd95fc14c955606e827f26b196bc92d2955c5d2c81",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T13:25:00.345Z"
+      "persisted_at": "2026-11-29T15:51:31.226Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -224429,8 +224429,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "56989d8e",
-      "content_hash": "a2272c0fc3eb37d6d6c2ebb50212c8b2fb99a2b84c7dc0ece5d4c988ae1f1c60",
+      "source_version": "65405331",
+      "content_hash": "744628ed137ea45f43a2f2557fc05d11eb71f07e32ca3c6b85c8d870fe0516c4",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -224488,6 +224488,11 @@
           "number": 10940,
           "title": "roll out Coverage UT worker metadata fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11247,
+          "title": "handle decimal256 in switches that left it out (#10181 Step 9), consolidate all",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224495,7 +224500,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T15:36:15.424Z",
+      "verified_at": "2026-11-29T15:46:02.432Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253683,10 +253688,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "b1999539",
-      "content_hash": "a2d7bdcb36366b6d6c7b13523a01fe42bb57165f77ed033ce25f7fe76a2a56cb",
+      "source_version": "65405331",
+      "content_hash": "17c308ff0d0fb69111fec0e72e7cdb8e656c2ccb98b266ddb12ae47026996178",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:50:18.819Z"
+      "persisted_at": "2026-11-29T15:46:03.438Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -253695,10 +253700,10 @@
       "relative_path": "12_DECISIONS/ADR-matrixorigin-matrixone-adr-subsystem-boundary-modular-decoupling-in-matrixorigin.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "f70c37b1",
-      "content_hash": "728afb621a41a465cb71cb5df1e56bf210b16f25e335053dc4d8624c6b9cfa97",
+      "source_version": "65405331",
+      "content_hash": "bc8a59207038b063914bc772d7642813e6dba0763cb7f4c3a13cfbde6ee40d34",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T17:14:23.669Z"
+      "persisted_at": "2026-11-29T15:46:03.714Z"
     },
     "candidate_directive-ci-automate-releases-with-release-plz": {
       "item_id": "candidate_directive-ci-automate-releases-with-release-plz",
@@ -253732,9 +253737,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d69e4cbadc6454f5a4f18954b868de7840adc8534923e5ff58a323ec826195d",
+      "content_hash": "3b15dfeebf60d0fab8714650d89c036fd32fc7a8d6d3d817b16027a7781cc197",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:50:27.433Z"
+      "persisted_at": "2026-11-29T15:51:28.049Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",
@@ -253744,9 +253749,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "f870b631ddcadb7c2acec95d12a7d58b6004aa3fcaefd18ea69292c52bb717fa",
+      "content_hash": "dd8370ca78f45d89188f8d921caa64aef37e7ecfeaacdc98fb4eec6628a58ef8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T17:14:27.632Z"
+      "persisted_at": "2026-11-29T15:51:28.348Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone-learnin",
@@ -253756,9 +253761,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "afb04f9508493a71391b982d031f862235cf7bea3a50a88cc754df85d0964778",
+      "content_hash": "49679a672b8e697b52403f3c9ea55bd1d1438eb0f6eec98b21d110d278c1852c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:50:27.619Z"
+      "persisted_at": "2026-11-29T15:51:28.621Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -276116,7 +276121,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/sam-3d-body-dinov3",
       "source_version": "hf-facebook-sam-3d-body-dinov3",
-      "content_hash": "f1f58e8ec23aff876cbd693d4def997a3eabbc8c93720402ac71a86359866206",
+      "content_hash": "84f613938f954c107f53b8025ac520fd3cea12c50f6cb5ce744c9e0d567e9f93",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md",
       "promoted_rules": [],
@@ -276125,7 +276130,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T03:55:04.518Z",
+      "verified_at": "2026-11-29T15:50:45.734Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276142,9 +276147,9 @@
       "title": "Research & Knowledge Intelligence: facebook/sam-3d-body-dinov3 Core Invariants",
       "repository": "facebook/sam-3d-body-dinov3",
       "source_version": "hf-facebook-sam-3d-body-dinov3",
-      "content_hash": "8ce2dae52d721b005c9100d87fb790111ae364dedb5b2a1bc87919040b417aa3",
+      "content_hash": "3ca90a25d0535964ad9633b2717ffaed4c5f9789a835ae5ac401db9a83ca0dcd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T03:55:05.024Z"
+      "persisted_at": "2026-11-29T15:50:46.458Z"
     },
     "learn-github-storybookjs-storybook": {
       "learning_id": "learn-github-storybookjs-storybook",
@@ -276271,9 +276276,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam-3d-body-dinov3-learnings Core Invariants",
       "repository": "hf-facebook-sam-3d-body-dinov3-learnings",
       "source_version": "HEAD",
-      "content_hash": "56457a31d65e5a3f19a1f14969af28de3cc1da4757dfc73533018b32503775bb",
+      "content_hash": "9bd352b9c583078f63d035b14939036c5c6bd6cbdde0788df4070d7fc81deb83",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T03:55:22.405Z"
+      "persisted_at": "2026-11-29T15:50:49.866Z"
     },
     "candidate_directive-react-document-the-declaring-file-and-fail-on-a-missing-export": {
       "item_id": "candidate_directive-react-document-the-declaring-file-and-fail-on-a-missing-export",
@@ -379147,6 +379152,56 @@
       "content_hash": "bf42fc27e758b49787a4912bcdf95d635664b5eddbdebfdd1973856b07f11126",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T15:30:07.791Z"
+    },
+    "rule-11247": {
+      "learning_id": "rule-11247",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11247,
+      "title": "handle decimal256 in switches that left it out (#10181 Step 9), consolidate all",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "65405331",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T15:46:02.432Z"
+    },
+    "candidate_directive-handle-decimal256-in-switches-that-left-it-out-10181-step-9-consolidate-all": {
+      "item_id": "candidate_directive-handle-decimal256-in-switches-that-left-it-out-10181-step-9-consolidate-all",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O6IO-handle-decimal256-in-switches-that-left-it-out-10181-step-9-consolidate-all.md",
+      "title": "handle decimal256 in switches that left it out (#10181 Step 9), consolidate all",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8ecdad09642a32468dbde7a511ac75083c4495ae245a88b6b97238d066bee50f",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T15:51:27.754Z"
+    },
+    "candidate_directive-bind-a-row-s-values-to-lua-only-when-a-script-reads-them": {
+      "item_id": "candidate_directive-bind-a-row-s-values-to-lua-only-when-a-script-reads-them",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H8U3-bind-a-row-s-values-to-lua-only-when-a-script-reads-them.md",
+      "title": "bind a row's values to Lua only when a script reads them",
+      "repository": "dathere/qsv",
+      "source_version": "c12c52b1",
+      "content_hash": "ba46d6aa788006a76ab113df8f292489b295a9dd7d917fa09f47190b9c4ad436",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T15:46:04.160Z"
+    },
+    "candidate_directive-luau-bind-a-row-s-values-to-lua-only-when-a-script-reads-them": {
+      "item_id": "candidate_directive-luau-bind-a-row-s-values-to-lua-only-when-a-script-reads-them",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O8YV-luau-bind-a-row-s-values-to-lua-only-when-a-script-reads-them.md",
+      "title": "luau): bind a row's values to Lua only when a script reads them",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e5d652bea44d0fc657b7823e652c06ba0324da785ec028be9c9c47e7ef0e6122",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T15:51:30.927Z"
     }
   },
   "ai-builder-brain": {

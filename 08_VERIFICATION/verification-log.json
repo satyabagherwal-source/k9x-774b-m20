@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-24DH",
-    "timestamp": "2026-11-27T14:06:59.237Z",
-    "repository": "Automattic/harper",
-    "learningId": "learn-github-automattic-harper",
-    "contentHash": "5afd887e05026cf1161abffc73ec693bda1867149970439c63413f345688037a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-EUMH",
-    "timestamp": "2026-11-27T14:16:53.129Z",
-    "repository": "max-sixty/worktrunk",
-    "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "1c8c9664684cde12c9ada336193476cb1871c84b4be04db4c5a1df52083920dc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-7ZZH",
-    "timestamp": "2026-11-27T14:39:33.101Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "5dda95943b5d11dcd650afb0d8c0ad3b3e673c178f45bc0d449c53f950bd4654",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-YDB3",
     "timestamp": "2026-11-27T15:00:03.423Z",
     "repository": "sharkdp/bat",
@@ -7492,6 +7447,51 @@
     "contentHash": "3fefb3ac3ecbb4d0e29a1eefb28cf3fe9ed3ce5ad6b53efe9c96e5bb85dd664c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-H7RU",
+    "timestamp": "2026-11-29T15:46:02.778Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "744628ed137ea45f43a2f2557fc05d11eb71f07e32ca3c6b85c8d870fe0516c4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-H8JN",
+    "timestamp": "2026-11-29T15:46:03.779Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "54da34fc3da5ae806b3a5c12f9c5152dae877bde121d6668b474b9d277085ca4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-NAE9",
+    "timestamp": "2026-11-29T15:50:46.113Z",
+    "repository": "facebook/sam-3d-body-dinov3",
+    "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
+    "contentHash": "84f613938f954c107f53b8025ac520fd3cea12c50f6cb5ce744c9e0d567e9f93",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

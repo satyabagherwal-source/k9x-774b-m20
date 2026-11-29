@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T13:25:00.010Z",
+  "timestamp": "2026-11-29T15:51:30.728Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T13:25:00.010Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T15:51:30.728Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `f8ca5192`  
+> **Source Version**: `c12c52b1`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T13:20:10.691Z  
+> **Timestamp**: 2026-11-29T15:46:02.006Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T13:20:10.550Z  
+> **Harvest Timestamp**: 2026-11-29T15:46:01.998Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2304,268 +2304,395 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8ca5192` (2026-11-29)
-**Commit Message**: perf(luau): load the MAIN script once; fix globals read before the row's calls (#5133)
+### Incident Patch 1: `c12c52b1` (2026-11-29)
+**Commit Message**: perf(luau): bind a row's values to Lua only when a script reads them (#5135)
 
-* perf(luau): load the MAIN script once; read globals at call time
+* perf(luau): bind a row's values to Lua only when a script reads them
 
-The MAIN script's bytecode was re-loaded with luau.load() on every row.
-Load it once into a function and call that per row instead: 12-22% fewer
-instructions on NYC 311 1M (e.g. a string.gsub map 5.4 s -> 4.2 s).
+Copying every field of every row into the col table and the column
+globals dominated luau's per-row cost. A RowBinder now keeps the current
+row in a shared buffer and binds lazily: col and the globals table get
+an __index metamethod that creates a field's Lua string on first read
+and caches it (in col, cleared every row; as a raw global, removed when
+the row ends). Builtins are copied into the globals table once, so they
+never reach __index. On NYC 311 1M: a one-column filter 4.5 s -> 0.84 s,
+a two-column map 4.9 s -> 1.5 s, a ten-column map 5.2 s -> 3.5 s.
 
-Loading once alone is wrong under safeenv: Luau then resolves globals the
-chunk only reads when it is loaded, so _IDX, a column global set in BEGIN,
-or a global changed by a BEGIN-defined function would stay frozen. Turn
-safeenv off on the globals table so they are read at call time; it costs
-at most ~2% instructions (lost builtin fast paths).
-
-This also fixes an existing bug: with per-row loading, a global changed
-by a function during the row was read as its value before the call
-(count = 0, 1, 2... instead of 1, 2, 3...).
+Scripts that could see the difference keep eager binding: col unless
+every use of col in BEGIN/MAIN/END is an index; both when a script uses
+_G, getfenv, setfenv or require (except the bundled LuaDate), or a
+column is named col, _IDX, _INDEX, _ROWCOUNT or _LASTROW. END sees the
+last row, and nil columns after no rows, as before.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(luau): restore the MAIN script's environment before each row
+* fix(luau): close lazy-binding gaps; add QSV_LUAU_EAGER_BINDING opt-out
 
-A MAIN script that calls setfenv() changed the environment of the
-function now reused for every row, so later rows ran in it (e.g. read a
-stale global). Keep the environment the f
+Fixes from review of the la
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp`, `joinp --sql-filter`, `profile`, `scoresql`: new `QSV_SQL_DISABLE_FILE_WRITES` environment variable. When set, Polars SQL's `COPY ... TO` fails with "writing files is disabled by QSV_SQL_DISABLE_FILE_WRITES" and writes nothing; reading files and `--output` are unaffected. Without it, `COPY ... TO` can write any path the query names. The qsv MCP server sets it in plugin mode (Cowork and the Claude Code plugin). ([#5081](https://github.com/dathere/qsv/pull/5081))
+@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `joinp`: with a key transformation (`-i`, `-z` or `-N`), the temporary transformed key columns were still in the join result when `--sql-filter` ran, so a positional `ORDER BY` or `GROUP BY` could hit a temporary key instead of the intended column. They were then removed by matching any column name containing `-transformed`, which also dropped user columns and SQL aliases with that in their name, such as `status-transformed`. Now the temporary columns are dropped by their exact names before `--sql-filter` runs. ([#5118](https://github.com/dathere/qsv/pull/5118))
  
- ### Fixed
-+- `luau`: the MAIN script now reads a global's current value when a function changed it during the same row. With `--begin "count = 0; function inc() count = count + 1 end"` and `inc(); return count`, rows got 0, 1, 2… instead of 1, 2, 3…, because Luau resolved globals the chunk only reads when the chunk was loaded. The MAIN script is also loaded once instead of on every row, cutting 12–22% of instructions on NYC 311 1M (e.g. `luau map` with `string.gsub` 5.4 s → 4.2 s) ([#5133](https://github.com/dathere/qsv/pull/5133)).
- - Help docs (`docs/help/*.md`): `<placeholder>` text such as `<file>`, `<column>` or `quantile@<p>` was read by GitHub as HTML, so it vanished from option tables, descriptions and examples (e.g. "Write output to  instead of stdout."), and `<p>` split table cells. The help generator now escapes it outside code spans, keeping its own `<br>`/`<ul>`/`<li>` tags and `<https://...>` links. `timebucketp`'s `--start-by` values were missing from its help doc, and its `--label` values ran together; both now render as lists ([#5132](https://github.com/dathere/qsv/pull/5132)).
- - JSONL/NDJSON inputs: object and array values are written as their JSON text (e.g. `{"k": 1}`, `["a", "b"]`), so a file with nested values converts instead of failing with "CSV format does not support nested data". This also covers a nested key that first appears after the first 100 rows, which #5125's whole-file inference would otherwise have turned into that error (before #5125 such a key was silently dropped). A `.pschema.json` still decides the columns. The `sqlp` help also notes that only a query selecting a late `read_ndjson()` key fails, and that a `.pschema.json` can type a column as a date before `CAST` runs. ([#5127](https://github.com/dathere/qsv/pull/5127))
- - `pivotp`: when every column was a pivot or `--index` column, the default `--values` (all remaining columns) was empty, and the pivot failed with a raw Polars error ("`pivot` called without `values` columns"). `pivotp region --index sex` now counts the rows of each cell, as `--values region --agg len` already did. Any aggregation other than `len` (the default here) stops with an error asking for `--values`. Fixes [#5122](https://github.com/dathere/qsv/issues/5122). ([#5124](https://github.com/dathere/qsv/pull/5124))
+ ### Changed
++- `luau`: a row's values now become Lua strings only when a script reads them, instead of every column of every row being copied into `col` and the column globals. On NYC 311 1M (41 columns) that makes `luau filter "Borough == 'BROOKLYN'"` 5.3x faster (4.5 s → 0.84 s, close to the 0.68 s a plain read and write takes), a two-column `map` 3.3x faster (4.9 s → 1.5 s), and a ten-column `map` 1.5x faster. Output is unchanged. A script that could tell the difference keeps the previous eager binding: `col` is filled eagerly unless every use of `col` in the BEGIN, MAIN and END scripts is an index (`col.name`, `col[...]`), so `pairs(col)`, `#col`, `rawget(col, ...)` or passing `col` to a function see every column; and both are bound eagerly when a script uses `_G`, `getfenv`, `setfenv` or `require` (other than the LuaDate library qsv writes for `require "./date"`), or a column is named `col`, `_IDX`, `_INDEX`, `_ROWCOUNT`, `_LASTROW` or starts with `_qsv` (the names of qsv's own state). Setting a column to nil (`letter = nil`, or a lookup that misses) keeps it nil for the rest of the row, as before. Setting the new `QSV_LUAU_EAGER_BINDING` environment variable to true always binds eagerly, for any script those checks miss. `qsv_loadcsv`, `qsv_loadjson` and `qsv_register_lookup` now write their global with a normal assignment, so one named after a column is rebound on the next row ([#5135](https://github.com/dathere/qsv/pull/5135)).
+ - `luau`: the Lua strings for column names (and `col`) are created once instead of on every row, cutting another 16–22% of instructions on NYC 311 1M after #5133 (e.g. `luau filter` 5.7 s → 4.4 s, `luau map` with column globals 6.0 s → 4.8 s) ([#5134](https://github.com/dathere/qsv/pull/5134)).
+ - `sqlp`, `joinp`: a `.jsonl`/`.ndjson` input is refused with a usage error. Both commands read inputs with Polars' CSV reader, so a JSONL file's first line became the header and each object was split at its commas: `sqlp`'s `COUNT(*)` came out one record short, and `joinp` failed with a confusing "unable to find column". For `sqlp`, use the `read_ndjson()` table function instead (`qsv sqlp SKIP_INPUT "SELECT * FROM read_ndjson('events.jsonl')"`). For `joinp`, convert first with `qsv jsonl`. ([#5126](https://github.com/dathere/qsv/issues/5126), [#5128](https://github.com/dathere/qsv/pull/5128))
+ - **deps: Polars bumped to upstream rev [`4ba28fb`](https://github.com/pola-rs/polars/commit/4ba28fb5c5d911fdf8a42b40d842158b19456347)** (41 commits past py-2.2.0; crates stay 0.55.1). A SQL cast of a string to `DATE` or `TIMESTAMP` (`CAST`, `TRY_CAST`, `::`, and one-argument `DATE`/`TO_DATE`) reads only year-first dates such as `2024-03-05` or `2024/3/5` ([#31082](https://github.com/pola-rs/polars/pull/31082)). Before, the format was guessed from the column's first value: a column starting with `3/5/2024` read it as 2024-05-03 and turned the year-first rows into NULL. Now `TRY_CAST('3/5/2024' AS DATE)` is NULL and `CAST` fails; read such dates with a format, e.g. `STRPTIME(s, '%d/%m/%Y')`. New SQL function `version()` returns the Polars version ([#31077](https://github.com/pola-rs/polars/pull/31077)). NDJSON reads with an inferred schema fail on a key that first appears after the inference window ([#31139](https://github.com/pola-rs/polars/pull/31139)); before, the key was silently dropped. In `sqlp`, `read_ndjson()` infers from the first 100 rows by default, so pass `infer_schema_length => NULL` or a `schema`. qsv's own loading of `.jsonl`/`.ndjson` inputs (e.g. `qsv slice events.jsonl`) now infers the schema from the whole file, so such keys become columns instead of being dropped or failing the read. The rest is performance and fixes outside qsv's SQL use (Iceberg/Delta sinks, Python). ([#5125](https://github.com/dathere/qsv/pull/5125))
 ```
 
-**File**: `src/cmd/luau.rs` (modified, +38/-3)
+**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-0)
 ```diff
-@@ -590,7 +590,10 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     luau.set_compiler(luau_compiler.clone());
- 
-     let globals = luau.globals();
--    globals.set_safeenv(true);
-+    // safeenv must stay off: under it, Luau resolves a global the chunk only reads (e.g. _IDX,
-+    // a column name set in BEGIN, a global changed by a function) once, when the chunk is
-+    // loaded. The MAIN script is loaded once and called per row, so it would see stale values.
-+    globals.set_safeenv(false);
- 
-     // check the QSV_CKAN_API environment variable
-     let ckan_api = if let Ok(api) = std::env::var("QSV_CKAN_API") {
-@@ -766,6 +769,18 @@ fn sequential_mode(
-     let col = luau.create_table_with_capacity(headers_count, 1)?;
-     col.set_safeenv(true);
- 
-+    // load the bytecode into a function once; re-loading it per row deserializes it every time.
-+    // Keep its environment so each row starts in it even if the script called setfenv().
-+    let main_fn = if debug_enabled {
-+        None
-+    } else {
-+        let main_fn = luau.load(&main_bytecode).into_function()?;
-+        let main_env = main_fn
-+            .environment()
-+            .ok_or("MAIN script has no environment")?;
-+        Some((main_fn, main_env))
-+    };
-+
-     let flag_no_globals = args.flag_no_globals;
-     let flag_remap = args.flag_remap;
-     let no_headers = rconfig.no_headers;
-@@ -837,8 +852,12 @@ fn sequential_mode(
-                     Err(mlua::Error::RuntimeError(error_msg))
-                 },
-             }
-+        } else if let Some((main_fn, main_env)) = &main_fn {
-+            main_fn
-+                .set_environment(main_env.clone())
-+                .and_then(|_| main_fn.call::<Value>(()))
-         } else {
--            luau.load(&main_bytecode).eval()
-+            unreachable!("main_fn is loaded whenever debug is disabled")
-         };
- 
-         let row_errored = computed_result.is_err();
-@@ -1162,6 +1181,18 @@ fn random_access_mode(
-     let col = luau.create_table_with_capacity(headers_count, 1)?;
-     col.set_safeenv(true);
- 
-+    // load the bytecode into a function once; re-loading it per row deserializes it every time.
-+    // Keep its environment so each row starts in it even if the script called setfenv().
-+    let main_fn = if debug_enabled {
-+        None
-+    } else {
-+        let main_fn = luau.load(&main_bytecode).into_function()?;
-+        let main_env = main_fn
-+            .environment()
-+            .ok_or("MAIN script has no environment")?;
-+        Some((main_fn, main_env))
-+    };
-+
-     let flag_no_globals = args.flag_no_globals;
-     let flag_remap = args.flag_remap;
-     let no_headers = rconfig.no_headers;
-@@ -1219,8 +1250,12 @@ fn random_access_mode(
- 
-         computed_result = if debug_enabled {
-             luau.load(main_script).eval()
-+        } else if let Some((main_fn, main_env)) = &main_fn {
-+            main_fn
-+                .set_environment(main_env.clone())
-+                .and_then(|_| main_fn.call::<Value>(()))
-         } else {
--            luau.load(&main_bytecode).eval()
-+            unreachable!("main_fn is loaded whenever debug is disabled")
-         };
- 
-         let row_errored = computed_result.is_err();
+@@ -20,6 +20,7 @@
+ | `QSV_CACHE_DIR` | The directory qsv uses for its persistent caches. (default: `~/.qsv-cache`). It takes precedence over the `--cache-dir` option of `describegpt`, `geocode`, `get`, `luau`, `template` and `validate`. It holds:<br>* lookup tables downloaded by `luau` (the qsv_register_lookup() helper), `template` and `validate`<br>* `geocode`'s Geonames index and its online OpenCage, Geoclient and Census result caches<br>* `get`'s download cache<br>* `describegpt`'s downloaded tag vocabularies (its LLM completion cache is set separately by `--disk-cache-dir`, default `~/.qsv-cache/describegpt`)<br>* `viz`'s Census boundary and population caches |
+ | `QSV_CKAN_API` | The CKAN Action API endpoint to use with the `luau` qsv_register_lookup() helper function when using the "ckan://" scheme. |
+ | `QSV_CKAN_TOKEN`| The CKAN token to use with the `luau` qsv_register_lookup() helper function when using the "ckan://" scheme. Only required to access private resources. |
++| `QSV_LUAU_EAGER_BINDING` | if set to true (default: false), `luau` copies every column of every row into `col` and the column globals before running the MAIN script, as it did in qsv 29.0.0 and earlier. By default a value only reaches Lua when a script reads it, which is much faster; set this if a script behaves differently under that lazy binding. |
+ | `QSV_GET_PART_SIZE` | the byte size of each part when the `get` command downloads a remote object — over HTTP(s) or from cloud storage (`s3://`, `gs://`, `az://`). Objects larger than this are fetched as parallel byte-ranges and streamed into the cache; objects this size or smaller are fetched in a single request (no overhead). (default (bytes): 8388608 (8 MiB)). Requires the `get` feature. |
+ | `QSV_GET_CONCURRENCY` | the maximum number of concurrent range GETs for a single `get` download, whether over HTTP(s) or from cloud storage (clamped to 1-64). Peak extra memory is roughly `QSV_GET_CONCURRENCY` × `QSV_GET_PART_SIZE`, independent of the total object size. (default: 4). Requires the `get` feature. |
+ | `QSV_COMMENT_CHAR` | set to an ascii character. If set, any lines(including the header) that start with this character are ignored. This is the only way to set a comment character for commands that do not have their own `--comment` option (e.g. `validate`, `fixlengths`). |
 ```
 
-**File**: `tests/test_luau.rs` (modified, +123/-0)
+**File**: `docs/help/luau.md` (modified, +5/-0)
 ```diff
-@@ -90,6 +90,129 @@ fn luau_map_idx() {
+@@ -27,6 +27,11 @@ This is only available with the --colindex or --no-headers options.
+ Of course, if your input has no headers, then 3. will be the only available
+ option.
+ 
++For speed, a column's value is only handed to Luau when a script reads it.
++Scripts that could notice this (e.g. ones iterating col with pairs(), or using
++_G, getfenv, setfenv or require) get every column up front instead. Set the
++QSV_LUAU_EAGER_BINDING environment variable to true to always do that.
++
+ It has two subcommands:  
+ map     - Create new columns by mapping the result of a Luau script for each row.
+ filter  - Filter rows by executing a Luau script for each row. Rows that return
+```
+
+**File**: `dotenv.template` (modified, +6/-0)
+```diff
+@@ -129,6 +129,12 @@ QSV_NO_HEADERS = False
+ # when using the "ckan://" scheme. Only required to access private resources.
+ # QSV_CKAN_TOKEN = YOUR_CKAN_API_TOKEN
+ 
++# if true, `luau` copies every column of every row into `col` and the column
++# globals before running the MAIN script, as it did in qsv 29.0.0 and earlier. By
++# default a value only reaches Lua when a script reads it, which is much faster; set
++# this if a script behaves differently under that lazy binding.
++# QSV_LUAU_EAGER_BINDING = False
++
+ # The LLM API URL to use with the `describegpt` command.
+ # QSV_LLM_BASE_URL = http://localhost:1234/v1
+ 
+```
+
+**File**: `src/cmd/luau.rs` (modified, +341/-75)
+```diff
+@@ -15,6 +15,11 @@ The executed Luau has 3 ways to reference row columns (as strings):
+ Of course, if your input has no headers, then 3. will be the only available
+ option.
+ 
++For speed, a column's value is only handed to Luau when a script reads it.
++Scripts that could notice this (e.g. ones iterating col with pairs(), or using
++_G, getfenv, setfenv or require) get every column up front instead. Set the
++QSV_LUAU_EAGER_BINDING environment variable to true to always do that.
++
+ It has two subcommands:
+   map     - Create new columns by mapping the result of a Luau script for each row.
+   filter  - Filter rows by executing a Luau script for each row. Rows that return
+@@ -264,14 +269,15 @@ Common options:
+ "#;
+ 
+ use std::{
+-    cell::RefCell,
++    cell::{Cell, RefCell},
+     fs,
+     io::Write,
+     path::{Path, PathBuf},
++    rc::Rc,
+     sync::atomic::{AtomicBool, AtomicI8, AtomicU16, Ordering},
+ };
+ 
+-use foldhash::{HashMap, HashMapExt};
++use foldhash::{HashMap, HashMapExt, HashSet, HashSetExt};
+ #[cfg(any(feature = "feature_capable", feature = "lite"))]
+ use indicatif::{ProgressBar, ProgressDrawTarget, ProgressStyle};
+ use log::{debug, info, log_enabled};
+@@ -316,6 +322,8 @@ impl From<mlua::Error> for CliError {
+ 
+ static QSV_BREAK: AtomicBool = AtomicBool::new(false);
+ static QSV_SKIP: AtomicBool = AtomicBool::new(false);
++// true when `require "./date"` loads the LuaDate library qsv wrote, not a user's date.lua
++static LUADATE_BUNDLED: AtomicBool = AtomicBool::new(false);
+ 
+ // internal variables
+ static QSV_BREAK_MSG: &str = "_QSV_BRKMSG";
+@@ -562,6 +570,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     } else {
+         None
+     };
++    LUADATE_BUNDLED.store(_luadate_guard.is_some(), Ordering::Relaxed);
+ 
+     // -------- setup Luau environment --------
+     let luau = Lua::new();
+@@ -659,6 +668,306 @@ impl Drop for RemoveOnDrop {
+     }
+ }
+ 
++// True if `script` may reach the globals table as a whole (`_G`, `getfenv`, `setfenv`) or load
++// other code (`require`, except the LuaDate library qsv wrote). Such scripts could see that
++// column values are bound lazily, so they get eagerly bound columns.
++fn uses_dynamic_env(script: &str) -> bool {
++    let script = if LUADATE_BUNDLED.load(Ordering::Relaxed) {
++        script.replace(REQUIRE_DATE, "")
++    } else {
++        script.to_string()
++    };
++    ["_G", "getfenv", "setfenv", "require"]
++        .iter()
++        .any(|word| script.contains(word))
++}
++
++// True if every `col` token in `script` is indexed (`col.name` or `col[...]`). Any other use
++// (`pairs(col)`, `#col`, `rawget(col, ...)`, passing `col` to a function) could see that `col`
++// is filled lazily, so such scripts get an eagerly filled `col`.
++fn col_is_only_indexed(script: &str) -> bool {
++    let bytes = script.as_bytes();
++    let is_ident = |b: u8| b.is_ascii_alphanumeric() || b == b'_';
++    let mut from = 0;
++    while let Some(found) = script[from..].find("col") {
++        let start = from + found;
++        let end = start + 3;
++        from = end;
++        if (start > 0 && is_ident(bytes[start - 1])) || bytes.get(end).is_some_and(|&b| is_ident(b))
++        {
++            continue;
++        }
++        let rest = script[end..].trim_start().as_bytes();
++        let indexed = match rest {
++            [b'.', next, ..] => *next != b'.',
++            [b'[', ..] => true,
++            _ => false,
++        };
++        if !indexed {
++            return false;
++        }
++    }
++    true
++}
++
++// Binds each row's values to the `col` table and the column globals. When the scripts can't
++// tell the difference, a value only becomes a Lua string when a script reads it: copying all of
++// a row's values into Lua dominated the per-row cost.
++//
++// Lazily bound values live in a per-row `vals` table behind the globals (or `col`) table:
++// `__index` points at `vals`, whose own `__index` creates a value on first read and caches it
++// there, so later reads stay in the VM. Writes to a column name go to `vals` through
++// `__newindex`, which also records deletions, so a value set to nil stays nil for the row.
++struct RowBinder {
++    header_keys:  Vec<mlua::LuaString>,
++    col_key:      mlua::LuaString,
++    lazy_col:     bool,
++    lazy_globals: bool,
++    // number every field in col (--colindex, or no headers)
++    col_index:    bool,
++    // bind the column globals (no --no-globals, and headers)
++    set_globals:  bool,
++    // the row being processed, read by the lazy lookups
++    cur_record:   Rc<RefCell<csv::StringRecord>>,
++    // false until the first row is bound: until then column names resolve as when eager
++    bound:        Rc<Cell<bool>>,
++    // per-row values and deletions of the lazily bound globals and col; cleared every row
++    globals_view: Option<LazyView>,
++    col_view:     Option<LazyView>,
++}
++
++struct LazyView {
++    vals:    mlua::Table,
++    deleted: Rc<RefCell<HashSet<Vec<u8>>>>,
++}
++
++impl LazyView {
++    fn clear(&self) {
++        let _ = self.vals.clear();
+```
+
+**File**: `tests/test_luau.rs` (modified, +414/-0)
+```diff
+@@ -183,6 +183,420 @@ fn luau_map_setfenv_does_not_leak_into_later_rows() {
      assert_eq!(got, expected);
  }
  
++// runs `luau map <args>` over `rows` and returns the CSV output and the END output (stderr)
++fn luau_lazy_binding_run(
++    name: &str,
++    rows: Vec<Vec<String>>,
++    args: &[&str],
++) -> (Vec<Vec<String>>, String) {
++    let wrk = Workdir::new(name);
++    wrk.create("data.csv", rows);
++    let mut cmd = wrk.command("luau");
++    // exercise lazy binding even if the environment or a .env profile forces eager binding
++    cmd.env_remove("QSV_LUAU_EAGER_BINDING")
++        .env("QSV_DOTENV_PATH", "<NONE>")
++        .arg("map")
++        .args(args)
++        .arg("data.csv");
++    wrk.read_stdout_and_stderr_on_success(&mut cmd)
++}
++
++fn luau_lazy_binding_rows() -> Vec<Vec<String>> {
++    vec![
++        svec!["letter", "number"],
++        svec!["a", "13"],
++        svec!["b", "24"],
++    ]
++}
++
 +#[test]
-+fn luau_map_global_changed_by_begin_function() {
-+    let wrk = Workdir::new("luau_map_global_changed_by_begin_function");
-+    wrk.create(
-+        "data.csv",
-+        vec![
-+            svec!["letter", "number"],
-+            svec!["a", "13"],
-+            svec!["b", "24"],
-+            svec!["c", "72"],
-+            svec!["d", "7"],
++fn luau_map_pairs_col_sees_every_column() {
++    let (got, _) = luau_lazy_binding_run(
++        "luau_map_pairs_col_sees_every_column",
++        luau_lazy_binding_rows(),
++        &[
++            "n",
++            "local n = 0; for _ in pairs(col) do n = n + 1 end; return n",
 +        ],
 +    );
-+    // the MAIN script only reads count; inc() changes it during the same row
-+    let mut cmd = wrk.command("luau");
-+    cmd.arg("map")
-+        .arg("count")
-+        .arg("--begin")
-+        .arg("count = 0; function inc() count = count + 1 end")
-+        .arg("inc(); return count")
-+        .arg("data.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
 +    let expected = vec![
-+        svec!["letter", "number", "count"],
++        svec!["letter", "number", "n"],
++        svec!["a", "13", "2"],
++        svec!["b", "24", "2"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn luau_map_rawget_col_sees_unread_column() {
++    let (got, _) = luau_lazy_binding_run(
++        "luau_map_rawget_col_sees_unread_column",
++        luau_lazy_binding_rows(),
++        &["r", "return tostring(rawget(col, 'letter'))"],
++    );
++    let expected = vec![
++        svec!["letter", "number", "r"],
++        svec!["a", "13", "a"],
++        svec!["b", "24", "b"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn luau_map_pairs_getfenv_sees_column_globals() {
++    let (got, _) = luau_lazy_binding_run(
++        "luau_map_pairs_getfenv_sees_column_globals",
++        luau_lazy_binding_rows(),
++        &[
++            "seen",
++            "local seen = 'no'; for k in pairs(getfenv()) do if k == 'letter' then seen = 'yes' \
++             end end; return seen",
++        ],
++    );
++    let expected = vec![
++        svec!["letter", "number", "seen"],
++        svec!["a", "13", "yes"],
++        svec!["b", "24", "yes"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn luau_map_end_sees_last_row() {
++    let (got, end) = luau_lazy_binding_run(
++        "luau_map_end_sees_last_row",
++        luau_lazy_binding_rows(),
++        &["x", "--end", "return letter .. col.number", "return 1"],
++    );
++    let expected = vec![
++        svec!["letter", "number", "x"],
 +        svec!["a", "13", "1"],
-+        svec!["b", "24", "2"],
-+        svec!["c", "72", "3"],
-+        svec!["d", "7", "4"],
++        svec!["b", "24", "1"],
++    ];
++    assert_eq!(got, expected);
++    assert_eq!(end, "b24\n");
++}
++
++#[test]
++fn luau_map_end_after_no_rows_sees_nil_columns() {
++    let (got, end) = luau_lazy_binding_run(
++        "luau_map_end_after_no_rows_sees_nil_columns",
++        vec![svec!["letter", "number"]],
++        &["x", "--end", "return type(letter) .. type(col)", "return 1"],
++    );
++    assert_eq!(got, vec![svec!["letter", "number", "x"]]);
++    assert_eq!(end, "nilnil\n");
++}
++
++#[test]
++fn luau_map_column_global_write_resets_next_row() {
++    // the write happens before any read of number, and only on the first row
++    let (got, _) = luau_lazy_binding_run(
++        "luau_map_column_global_write_resets_next_row",
++        luau_lazy_binding_rows(),
++        &["n", "if letter == 'a' then number = 'w' end; return number"],
++    );
++    let expected = vec![
++        svec!["letter", "number", "n"],
++        svec!["a", "13", "w"],
++        svec!["b", "24", "24"],
 +    ];
 +    assert_eq!(got, expected);
 +}
 +
 +#[test]
-+fn luau_map_column_global_set_in_begin() {
-+    let wrk = Workdir::new("luau_map_column_global_set_in_begin");
-+    wrk.create(
-+        "data.csv",
-+        vec![
-+            svec!["letter", "number"],
-+            svec!["a", "13"],
-+            svec!["b", "24"],
-+            svec!["c", "72"],
++fn luau_map_col_write_resets_next_row() {
++    let (got, _) = luau_lazy_binding_run(
++        "luau_map_col_write_resets_next_row",
++        luau_lazy_binding_rows(),
++        &[
++            "n",
++            "if col.letter == 'a' then col.number = 'w' end; return col.number",
 +        ],
 +    );
-+    // each row's value must replace the one BEGIN gave the column's global
-+    let mut cmd = wrk.command("luau");
-+    cmd.arg("map")
-+        .arg("copy")
-+        .arg("--begin")
-+        .arg(r#"letter = "x""#)
-+        .arg("return letter")
-+        .arg("data.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
 +    let expected = vec![
-+        svec!["letter", "number", "copy"],
-+        svec!["a", "13", "a"],
-+        svec!["b", "24", "b"],
-+        svec!["c", "72", "c"],
++        svec!["letter", "number", "n"],
++        svec!["a", "13", "w"],
++        svec!["b", "24", "24"],
 +    ];
 +    assert_eq!(got, expected);
 +}
 +
 +#[test]
-+fn luau_map_setfenv_does_not_leak_into_later_rows() {
-+    let wrk = Workdir::new("luau_map_setfenv_does_not_leak_into_later_rows");
-+    wrk.create(
-+        "data.csv",
-+        vec![
-+            svec!["letter", "number"],
-+            svec!["a", "13"],
-+            svec!["b", "24"],
-+            svec!["c", "72"],
-+        ],
++fn luau_map_column_named_like_a_builtin() {
++    let (got, _) = luau_lazy_binding_run(
++        "luau_map_column_named_like_a_builtin",
++        vec![svec!["type", "number"], svec!["a", "13"], svec!["b", "24"]],
++        &["t", "return type .. number"],
 +    );
-+    // the environment set by setfenv() must not carry over to the next row
-+    let mut cmd = wrk.command("luau");
-+    cmd.arg("map")
-+        .arg("copy")
-+        .arg(r#"local l = letter; setfenv(1, {letter = "stale", setfenv = setfenv}); return l"#)
-+        .arg("data.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
 +    let expected = vec![
-+        svec!["letter", "number", "copy"],
-+        svec!["a", "13", "a"],
-+        svec!["b", "24", "b"],
-+        svec!["c", "72", "c"],
++        svec!["type", "number", "t"],
++        svec!["a", "13", "a13"],
++        svec!["b", "24", "b24"],
 +    ];
 +    assert_eq!(got, expected);
 +}
 +
 +#[test]
-+fn luau_map_random_access_global_changed_by_begin_function() {
-+    let wrk = Workdir::new("luau_map_random_access_global_changed_by_begin_function");
-+    wrk.create(
-+        "data.csv",
-+        vec![
-+            svec!["letter", "number"],
-+            svec!["a", "13"],
-+            svec!["b", "24"],
-+            svec!["c", "72"],
-+        ],
-+    );
-+    let mut cmd = wrk.command("luau");
-+    cmd.arg("map")
-+        .arg("count")
-+        .arg("--begin")
-+        .arg("qsv_autoindex(); count = 0; function inc() count = count + 1 end; _INDEX = _LASTROW")
-+        .arg("inc(); _INDEX = _INDEX - 1; return count")
-+        .arg("data.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["letter", "number", "count"],
-+        svec!["c", "72", "1"],
-+        svec!["b", "24", "2"],
-+        svec!["a", "13", "3"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
- #[test]
- fn luau_aggregation() {
-     let wrk = Workdir::new("luau");
++fn luau_map_deleted_builtin_named_column_shows_builtin() {
++    // deleting the `type` column global uncovers the type() builtin for the rest of the row
++    let (got, _) = luau_lazy_binding_run(
++        "luau_map_deleted_builtin_named_column_shows_builtin",
++        vec![svec!["type", "numb
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5135** (2026-11-29): perf(luau): bind a row's values to Lua only when a script reads them (@jqnatividad)
+- **PR #5134** (2026-11-29): perf(luau): create the column-name Lua strings once, not per row (@jqnatividad)
 - **PR #5133** (2026-11-29): perf(luau): load the MAIN script once; fix globals read before the row's calls (@jqnatividad)
 - **PR #5132** (2026-11-28): fix(help): escape <placeholders> in generated help docs; fix timebucketp option lists (@jqnatividad)
 - **PR #5131** (2026-11-28): fix(timebucketp): accept a year-first date after a day/month-first datetime (@jqnatividad)
 - **PR #5130** (2026-11-28): fix(timebucketp): read an index mixing dates and datetimes, dates as midnight (@jqnatividad)
-- **PR #5128** (2026-11-28): fix(sqlp, joinp): refuse JSONL/NDJSON inputs; point to read_ndjson() (@jqnatividad)
-- **PR #5127** (2026-11-27): fix: write nested JSONL values as JSON text (#5125 follow-up) (@jqnatividad)
 
 ---
 
@@ -2585,13 +2712,13 @@ stale global). Keep the environment the f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. luau): load the MAIN script once; fix globals read before the row's calls
+## X. luau): bind a row's values to Lua only when a script reads them
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8ca5192`: luau): load the MAIN script once; fix globals read before the row's calls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c12c52b1`: luau): bind a row's values to Lua only when a script reads them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2599,7 +2726,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `luau`: the MAIN script now reads a global's current value when a function changed it during the same row. With `--begin "count = 0; function inc() count = count + 1 end"` and `inc(); return count`, rows got 0, 1, 2… instead of 1, 2, 3…, because Luau resolved globals the chunk only reads when the chunk was loaded. The MAIN script is also loaded once instead of on every row, cutting 12–22% of instructions on NYC 311 1M (e.g. `luau map` with `string.gsub` 5.4 s → 4.2 s) ([#5133](https://github.com/dathere/qsv/pull/5133)).
+- `luau`: a row's values now become Lua strings only when a script reads them, instead of every column of every row being copied into `col` and the column globals. On NYC 311 1M (41 columns) that makes `luau filter "Borough == 'BROOKLYN'"` 5.3x faster (4.5 s → 0.84 s, close to the 0.68 s a plain read and write takes), a two-column `map` 3.3x faster (4.9 s → 1.5 s), and a ten-column `map` 1.5x faster. Output is unchanged. A script that could tell the difference keeps the previous eager binding: `col` is filled eagerly unless every use of `col` in the BEGIN, MAIN and END scripts is an index (`col.name`, `col[...]`), so `pairs(col)`, `#col`, `rawget(col, ...)` or passing `col` to a function see every column; and both are bound eagerly when a script uses `_G`, `getfenv`, `setfenv` or `require` (other than the LuaDate library qsv writes for `require "./date"`), or a column is named `col`, `_IDX`, `_INDEX`, `_ROWCOUNT`, `_LASTROW` or starts with `_qsv` (the names of qsv's own state). Setting a column to nil (`letter = nil`, or a lookup that misses) keeps it nil for the rest of the row, as before. Setting the new `QSV_LUAU_EAGER_BINDING` environment variable to true always binds eagerly, 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2609,7 +2736,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8ca5192` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c12c52b1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

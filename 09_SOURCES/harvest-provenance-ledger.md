@@ -14378,3 +14378,7 @@ Every entry in this ledger must capture:
 | `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `df945681` | Multi-dimensional audit evidence | 2026-11-29T15:21:01.010Z |
 | `learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m` | `https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-11-29T15:29:55.452Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `f80442ea` | Multi-dimensional audit evidence | 2026-11-29T15:29:58.059Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `65405331` | Multi-dimensional audit evidence | 2026-11-29T15:46:02.783Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c12c52b1` | Multi-dimensional audit evidence | 2026-11-29T15:46:03.785Z |
+| `learn-huggingface-facebook-sam-3d-body-dinov3` | `https://huggingface.co/facebook/sam-3d-body-dinov3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-11-29T15:50:46.118Z |
+| `learn-dom-k-e8aac15d` | `project://matrixorigin-matrixone` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md` | 2026-11-29T15:51:27.010Z |

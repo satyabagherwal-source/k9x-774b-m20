@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T17:50:27.112Z",
+  "timestamp": "2026-11-29T15:51:27.536Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matrixorigin-matrixone-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matrixorigin-matrixone-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T17:50:27.112Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T15:51:27.536Z`  
 > **Learning ID**: `LEARN-EVO-matrixorigin-matrixone-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
-> **Source Version**: `b1999539`  
+> **Source Version**: `65405331`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T17:50:17.348Z  
+> **Timestamp**: 2026-11-29T15:46:01.082Z  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T17:50:17.343Z  
+> **Harvest Timestamp**: 2026-11-29T15:46:00.928Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1466,6 +1466,10 @@ type serviceRoleState struct {
 type serviceSupervisor struct {
 	roles [serviceRoleCount]serviceRoleState
 
+	// Set before any role starts. A Python-only process must exit on worker
+	// failure so its process supervisor can restart it.
+	pythonWorkerRequired bool
+
 	shutdownOnce       sync.Once
 	shutdownErr        error
 	dynamicCleanupOnce sync.Once
@@ -2374,17 +2378,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #33403** (2026-11-27): **Update main CODEOWNERS**
-  *Symptoms*: ## What type of PR is this?  - [x] Improvement  ## What this PR does / why we need it  Update main CODEOWNERS consistently with the 4.2-dev change in #33402. Remove the requested former owners, replace @XuPeng with @XuPeng-SH, and include @XuPeng-SH in every ownership rule. Add a default owner for paths without an explicit rule. Preserve other existing owners.  ## Validation  - Checked every rule against the current main branch and verified the requested owner changes and default rule. - Verified each retained GitHub account has write access to the repository. - `git diff --check` passed.
-  **Post-Mortem & Fix Analysis**:
-  > ### Qodo reviews are paused for this user.  Troubleshooting steps vary by plan [Learn more →](https://docs.qodo.ai/subscription-plans#what-you%E2%80%99ll-see-when-reviews-are-paused)   **On a Teams plan?** Reviews resume once this user has a paid seat *and* their Git account is linked in Qodo. [Link Git account →](https://docs.qodo.ai/subscription-plans#linking-a-git-account)  **Using GitHub Enterprise Server, GitLab Self-Managed, or Bitbucket Data Center?** These require an Enterprise plan - Contact us [Contact us →](https://docs.qodo.ai/qodo-support#support) 
-  > This pull request is merged. <!-- mergify:queue-control-withdrawn:queue -->
+- **Issue #33451** (2026-11-29): **[4.2-dev] Wait for CDC task storage in the role-policy test**
+  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes:  Related to #32744.  ## What this PR does / why we need it:  On 4.2-dev, the embedded SQL endpoint can accept connections while the CN is still waiting for its task service to be published. In the failed Coverage job, the role-policy test sent its unrestricted CDC resume request during that window. The handler took its nil-service path and returned success before the test reached the real missing-task check. [Failed coverage worker](https://github.com/matrixorigin/matrixone/actions/runs/46271125009/job/141372049250).  Before the existing CDC assertions, wait for the admin CN's published task service and a successful read from its backing store. The readiness probe uses the test context, retries the store's existing not-ready result and does not mutate CDC state. The same fixture still checks the expected missing-task error and the active-policy rejection.  ### Validation  - Go 1.26.4, Linux/amd64. The exact `TestMandatoryRoleRulesAcrossConnections` passed with `-race -short -tags matrixone_test -count=1` and with set-mode coverage over the startup and CDC owners. - Incremental formatting, vet, pinned molint and golangci-lint for `./pkg/tests/issues/isolated` passed. - A local run of the original test reproduced the nil-service assertion. With a local test overlay holding the first four CN0 task-service publication attempts, the fixed test waited for publication and passed both missing-task checks
 
-- **Issue #33402** (2026-11-27): **[4.2-dev] Update CODEOWNERS**
-  *Symptoms*: ## What type of PR is this?  - [x] Improvement  ## What this PR does / why we need it  Update the 4.2-dev code owners, add @XuPeng-SH to every existing ownership rule, and provide a default owner for paths without an explicit rule.  Remove the requested former owners and replace @XuPeng with @XuPeng-SH. Other owners remain on their existing rules.  ## Validation  - Checked every existing rule against the base and verified the requested owner changes and default rule. - Verified each retained GitHub account has write access to the repository. - `git diff --check` passed.
-  **Post-Mortem & Fix Analysis**:
-  > ### Qodo reviews are paused for this user.  Troubleshooting steps vary by plan [Learn more →](https://docs.qodo.ai/subscription-plans#what-you%E2%80%99ll-see-when-reviews-are-paused)   **On a Teams plan?** Reviews resume once this user has a paid seat *and* their Git account is linked in Qodo. [Link Git account →](https://docs.qodo.ai/subscription-plans#linking-a-git-account)  **Using GitHub Enterprise Server, GitLab Self-Managed, or Bitbucket Data Center?** These require an Enterprise plan - Contact us [Contact us →](https://docs.qodo.ai/qodo-support#support) 
-  > This pull request is merged. <!-- mergify:queue-control-withdrawn:queue -->
+- **Issue #33448** (2026-11-29): **ci: pin Coverage to the fixture admission fix**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to issue #33429.  ## What this PR does / why we need it:  Pin the Coverage entrypoint, CS worker, Shanghai worker and identity contract to `51450fbf782e8b502de1482ff7398fffefc2ba14`. This picks up the reviewed S3 fixture from #33443 so otherwise eligible `main` PRs can use the existing CS queue again. The protected entrypoint serves both `main` and `4.2-dev`. [CI fix](https://github.com/matrixorigin/CI/pull/507)  Validated with 141 Coverage companion tests and 49 MatrixOne contract tests, including failed-group retry, pinned worker identity and superseded-run cleanup. A fresh MatrixOne PR run after merge will exercise the updated production entrypoint.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2401,55 +2399,495 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3aae79f` (2026-11-27)
-**Commit Message**: ci: roll out Coverage UT worker metadata fix (#33375)
+### Incident Patch 1: `1bdce5ff` (2026-11-28)
+**Commit Message**: fix: handle decimal256 in switches that left it out (#10181 Step 9), consolidate all general type switch. (#33349)
 
 ## What type of PR is this?
 
-- [x] Test and CI
+- [x] BUG
+- [x] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Related to #33358.
+issue #10181
 
 ## What this PR does / why we need it:
 
-Pin the Coverage UT coordinator and both standby workers to the merged
-fix in matrixorigin/CI#495 (`4972bd963f4cc9510266323b14446a8edcda2bfc`).
-When a newly dispatched worker briefly returns HTTP 404 or its title has
-not been indexed, the coordinator re-reads the same run within its
-existing budget and still requires the complete worker identity before
-granting admission. Both failure paths were observed in [the Coverage
-rerun for
-#32989](https://github.com/matrixorigin/matrixone/actions/runs/45938589770/attempts/3).
+`DECIMAL(p > 38)` columns are stored as `decimal256`, and DDL accepts
+them as primary keys. Step 7's decimal family found 138 switches that
+list decimal64 and decimal128 but not decimal256, and many of them crash
+or give wrong results on a decimal256 column.
 
-This rollout updates the three references only. #33176 also contains
-these pins alongside its worker display and cleanup changes.
+The first version of this PR added `decimal256` to each switch. That
+fixed the bugs, but the next new type would need the same 138 edits.
+This version removes the general switches instead and routes them
+through shared operations, one place per operation, so a new type is
+added once and every caller gets it. Switches that pick a per-type
+overload (a time function choosing its year, month or date variant) and
+per-row fast paths for a subset of types stay; their `default` now goes
+to the shared code instead of panicking.
 
-- Local validation at `b089e42fd54d`: actionlint passed for both caller
-workflows, all three calls match the unchanged reusable workflow input
-and secret declarations, and `git diff --check` passed.
-- BVT: N/A for GitHub Actions workflow configuration.
-- Production verification after merge: start a fresh two-group Coverage
-UT run for an affected 
+### The shared operations
+
+In `types`, each is one switch, so adding a type means adding one case:
+- `ValueText` / `AppendValueText`: the one text 
+
+**File**: `.agents/skills/mo-dev/SKILL.md` (modified, +9/-1)
+```diff
+@@ -62,6 +62,7 @@ Read a reference when its trigger applies:
+ | `colexec`/`process`/pipeline lifecycle, typed terminal signals, distributed dispatch/receiver hangs | [references/operator-pipeline.md](references/operator-pipeline.md) |
+ | Creating, holding, copying, or freeing a `bitmap.Bitmap` / `nulls.Nulls` outside a Vector; bitmap/nulls leaks; Gobra verification of bitmap/nulls | [references/bitmap-memory.md](references/bitmap-memory.md) |
+ | Creating, holding, copying, encoding, decoding, or freeing a `batch.Batch`; views, windows, borrowed batches; batch leaks or use-after-free; any change to the `Batch` struct or the batch encoding | [references/batch-memory.md](references/batch-memory.md) |
++| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
+ | Creating, holding, passing through, modifying, windowing, or freeing a `vector.Vector`; vector pools, read-only vectors; vector leaks or pool mismatches; any change to the `Vector` struct | [references/vector-memory.md](references/vector-memory.md) |
+ | Planner/explain/rewrite correctness or a credible overfit in product behavior | [references/counterexample-testing.md](references/counterexample-testing.md) |
+ | Vector/fulltext algorithm registry, build-tag registration, ISCP/CDC and index-plugin review | [references/index-plugin.md](references/index-plugin.md) |
+@@ -81,7 +82,7 @@ Read a reference when its trigger applies:
+ | **G-VECTOR** | Any change to the `vector.Vector` struct; code that creates, modifies, windows or frees a `Vector`, or passes one through an operator | Read [vector-memory.md](references/vector-memory.md). **Never add a field to `Vector` on your own decision: stop and get a human developer's careful review and confirmation first.** One owner per vector, one exact pool (nil = read-only), free only what you created, never modify an input in place. |
+ | **G-COUNTEREXAMPLE** | Planner/explain/rewrite correctness or a credible overfit in product behavior | Read the counterexample reference. Define invariant/negation/reachability and use independent public and typed oracles where each proves a distinct claim. Use the shared evidence checks for test or CI selection, assertions, and execution mode. |
+ | **G-INDEXPLUGIN** | Index algorithm dispatch/plugin/registry/ISCP paths change | Read the index-plugin reference and its review section. New SQL/catalog per-algorithm dispatch is forbidden. |
+-| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
++| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
+ | **G-STATIC-INCREMENTAL** | Any Go source/test edit or SCA failure | Derive the changed package closure from the merge base (including local staged/unstaged files), run gofmt/vet/lint only for that closure first, and escalate to the full repository scan only under the rules below. |
+ | **G-CI-TRIAGE** | A CI job fails, hangs, is cancelled, or is unexpectedly skipped | Capture the exact job step, SHA, platform/toolchain, and terminal result; classify code/static/test failure separately from network/cache/quota/disk/runner failure before changing code or deciding to rerun. |
+ | **G-EVIDENCE** | Before claiming pass/done or attributing a failure | Apply semantic evidence validity. Pending/empty selection/partial output is not a pass; a “pre-existing” claim requires the same failure at the verified clean baseline. |
+@@ -109,6 +110,13 @@ Read a reference when its trigger applies:
+ 7. Preserve user scope and permissions. Read-only review/diagnosis does not
+    authorize production changes, GitHub review submission, or other external
+    mutations.
+
+```
+
+**File**: `.agents/skills/mo-dev/references/type-dispatch.md` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++# Type dispatch
++
++How code that behaves differently per data type is structured. The goal: adding
++a type means one change in one place, and every caller is correct.
++
++## Two kinds of switch
++
++| Kind | What it does | Where it lives |
++|------|--------------|----------------|
++| **General** | Has to handle all, or almost all, types: format, parse, compare, hash, encode/decode, size, map key, SQL literal, min/max, statistics value, test data | Only in `pkg/container/types` or `pkg/container/vector`, as one switch or one table row per type. Callers get a function from it; they do not switch themselves. |
++| **Overload** | Picks between a few related ids to call the right variant: a time function choosing its date/datetime/timestamp version, a kernel for a numeric subfamily | Anywhere. It names only the ids it handles, and its `default` returns an error or calls the general path. |
++
++If a switch at a call site is growing toward "every type", it is a general
++switch in the wrong place. Do not extend it, even to add the one type it misses.
++Delete it and use the shared operation. If the shared operation lacks something,
++add it once in `types`/`vector`, with its case for every type.
++
++## Where the shared operations are
++
++- `pkg/container/types/traits_table.go`: per-type static facts (size, family
++  flags such as `IsDecimal`, `IsDateRelate`, `IsFloat`). Read a fact here, don't
++  re-list the ids.
++- `pkg/container/types`: one switch per value operation. `ValueText` /
++  `AppendValueText` (the one text form, for logs, dumps and error messages),
++  `AppendSQLLiteral` / `AppendMOSQLLiteral` (SQL literals), `ParseValue` (text
++  to value), `RawToFloat64` (order-preserving float64 for statistics).
++- `pkg/container/vector/type_ops.go`: the type-ops table. Each row gives the
++  per-type functions for a vector: `GetAny`/`SetAny`, `RowKey` / `RowKeyView` /
++  `RowKeyValue` (map keys), `ValueFromRaw` / `RawFromValue`, `ExportValue`
++  (values for CDC and index maintenance), `SetConstValue`. A new per-type
++  vector operation is a new column on this table, not a switch at the caller.
++  `TestValueTextCoversTypeOps` checks every type id against them.
++- Design: `docs/design/20261126-type-vft.md`.
++
++Prefer function pointers: resolve the type once to a function (from the table,
++or one switch that returns a closure or a generic instance), then call it.
++
++## Never dispatch inside a vector loop
++
++Every decision that depends on the type, the scale/width, or a constant argument
++(is the vector const, null-free, the same type as another, ...) is made **once,
++before the loop**. Then the loop calls one function, or runs one specialized
++loop, with no per-row `switch`, type assertion, or `if` on those facts.
++
++```go
++// wrong: decides the type for every row
++for i := 0; i < n; i++ {
++    switch typ.Oid {
++    case types.T_int64: ...
++    case types.T_decimal128: ...
++    }
++}
++
++// right: decide once, then loop
++fn := opsFor(typ)          // or a switch that picks a generic instance
++for i := 0; i < n; i++ {
++    fn(vec, i)
++}
++```
++
++The same applies to `if vec.IsConst()`, `if nulls.Any()`, and scale checks:
++branch once into separate loops, don't test on every row.
++
++## Checks
++
++- `TestTypeSwitchFamilies` and `pkg/container/types/testdata/README.md`: a switch
++  that names some members of a family must name all of them, or exactly one
++  subfamily. `typeswitch_baseline.txt` may only shrink.
++- When the test reports a missing member at a general switch outside
++  `types`/`vector`, the fix is to remove that switch and route through the
++  shared operation, not to add the member.
++- When outputs differ between the site switches being merged (error text,
++  number of fraction digits, quoting), pick one form and update the UT/BVT
++  expected results.
+```
+
+**File**: `.agents/skills/mo-self-review/SKILL.md` (modified, +4/-0)
+```diff
+@@ -48,6 +48,10 @@ the reachable artifact/input, and the consequence or missing required proof.
+ - Check authority during failure and recovery when two paths coexist. Count
+   steady-state and failure costs, including background work, compatibility
+   branches and operator burden. Tie each material cost to a concrete benefit.
++- Type dispatch: a switch or `if` chain over (almost) all type ids outside
++  `pkg/container/types`/`pkg/container/vector` is a finding; route it through
++  the shared operation. So is any type, scale or constness branch inside a
++  per-row vector loop; it must be resolved once before the loop.
+ - Check implementation, tests and docs independently. Count maintained
+   responsibilities and distinct oracles. A line-count change helps locate work
+   for review. It cannot establish improvement or bloat by itself.
+```
+
+**File**: `.claude/skills/mo-dev/SKILL.md` (modified, +4/-1)
+```diff
+@@ -20,6 +20,7 @@ Load only the reference needed for the task:
+ | `colexec` operator edits, `process` signal types, pipeline spools, Call/Reset cleanup, hung tests, distributed pipeline hangs, remote dispatch/receiver registration | [references/operator-pipeline.md](references/operator-pipeline.md) |
+ | Creating, holding, copying, or freeing a `bitmap.Bitmap` / `nulls.Nulls` outside a Vector; bitmap/nulls leaks or use-after-free; Gobra verification of bitmap/nulls | [references/bitmap-memory.md](references/bitmap-memory.md) |
+ | Creating, holding, copying, encoding, decoding, or freeing a `batch.Batch`; views, windows, borrowed batches; batch leaks or use-after-free; any change to the `Batch` struct or the batch encoding | [references/batch-memory.md](references/batch-memory.md) |
++| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
+ | Creating, holding, passing through, modifying, windowing, or freeing a `vector.Vector`; vector pools, read-only vectors; vector leaks or pool mismatches; any change to the `Vector` struct | [references/vector-memory.md](references/vector-memory.md) |
+ | Systematic regression design, counterexamples, white-box/black-box validation, planner/explain/rewrite correctness, avoiding scenario overfit | [references/counterexample-testing.md](references/counterexample-testing.md) |
+ | Vector/fulltext index algorithm work, plugin registry, GPU-only algorithm registration, index-plugin review | [references/index-plugin.md](references/index-plugin.md) |
+@@ -40,7 +41,7 @@ Consult the referenced material before acting:
+ | **G-GPU** | Before a GPU build/test (`MO_CL_CUDA=1`), or on CUDA/cuVS errors (missing Pixi activation, `gmake` jobserver, `nvcc`, `-lcuvs`/`-lcudart`, `unsupported index type: ivfpq\|cagra`) | Read [cgo-build-test.md](references/cgo-build-test.md) section 6. |
+ | **G-IDXPLUGIN** | Before adding/editing an index-algorithm plugin, OR adding any `switch`/`if` on an index **algo** name in `pkg/sql/{compile,plan}` or `pkg/catalog` | Read [index-plugin.md](references/index-plugin.md). Route through `pkg/indexplugin`; new algo switches are forbidden. |
+ | **G-IDXREVIEW** | Reviewing a diff that touches index-algorithm dispatch, `pkg/vectorindex/<algo>/plugin/`, `pkg/fulltext/plugin`, or `pkg/indexplugin` | Read [index-plugin.md](references/index-plugin.md) section 9 and run its greps. |
+-| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
++| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
+ | **G-DONE** | Before declaring "done"/"complete"/"passes" | Apply the completion gate below. |
+ | **G-TEST-FAIL** | `go test` returns non-zero or hangs >10s | Route by evidence: module/header/link/load errors → [cgo-build-test.md](references/cgo-build-test.md); operator/lifecycle/channel hangs → [operator-pipeline.md](references/operator-pipeline.md); ordinary assertion/panic failures → trace the owning code and test directly. Do not load unrelated references by default. |
+ | **G-TEST-EVIDENCE** | A test command yields no final PASS/FAIL, returns a session/process identifier, or leaves a test process alive | Treat it as still running or failed; poll, inspect the process, and capture its real exit status/stack. |
+@@ -223,3 +224,5 @@ Hard rule: never claim a failure is "pre-existing" without reproducing it at the
+ 11. Never introduce a framework, generic abstraction, subsystem, background worker, cache, or retry layer merely because a small/local defect could be generalized. Require multiple independent recurring needs, a stable shared contract, and lower total complexity after incl
+```
+
+**File**: `.claude/skills/mo-dev/references/type-dispatch.md` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++# Type dispatch
++
++How code that behaves differently per data type is structured. The goal: adding
++a type means one change in one place, and every caller is correct.
++
++## Two kinds of switch
++
++| Kind | What it does | Where it lives |
++|------|--------------|----------------|
++| **General** | Has to handle all, or almost all, types: format, parse, compare, hash, encode/decode, size, map key, SQL literal, min/max, statistics value, test data | Only in `pkg/container/types` or `pkg/container/vector`, as one switch or one table row per type. Callers get a function from it; they do not switch themselves. |
++| **Overload** | Picks between a few related ids to call the right variant: a time function choosing its date/datetime/timestamp version, a kernel for a numeric subfamily | Anywhere. It names only the ids it handles, and its `default` returns an error or calls the general path. |
++
++If a switch at a call site is growing toward "every type", it is a general
++switch in the wrong place. Do not extend it, even to add the one type it misses.
++Delete it and use the shared operation. If the shared operation lacks something,
++add it once in `types`/`vector`, with its case for every type.
++
++## Where the shared operations are
++
++- `pkg/container/types/traits_table.go`: per-type static facts (size, family
++  flags such as `IsDecimal`, `IsDateRelate`, `IsFloat`). Read a fact here, don't
++  re-list the ids.
++- `pkg/container/types`: one switch per value operation. `ValueText` /
++  `AppendValueText` (the one text form, for logs, dumps and error messages),
++  `AppendSQLLiteral` / `AppendMOSQLLiteral` (SQL literals), `ParseValue` (text
++  to value), `RawToFloat64` (order-preserving float64 for statistics).
++- `pkg/container/vector/type_ops.go`: the type-ops table. Each row gives the
++  per-type functions for a vector: `GetAny`/`SetAny`, `RowKey` / `RowKeyView` /
++  `RowKeyValue` (map keys), `ValueFromRaw` / `RawFromValue`, `ExportValue`
++  (values for CDC and index maintenance), `SetConstValue`. A new per-type
++  vector operation is a new column on this table, not a switch at the caller.
++  `TestValueTextCoversTypeOps` checks every type id against them.
++- Design: `docs/design/20261126-type-vft.md`.
++
++Prefer function pointers: resolve the type once to a function (from the table,
++or one switch that returns a closure or a generic instance), then call it.
++
++## Never dispatch inside a vector loop
++
++Every decision that depends on the type, the scale/width, or a constant argument
++(is the vector const, null-free, the same type as another, ...) is made **once,
++before the loop**. Then the loop calls one function, or runs one specialized
++loop, with no per-row `switch`, type assertion, or `if` on those facts.
++
++```go
++// wrong: decides the type for every row
++for i := 0; i < n; i++ {
++    switch typ.Oid {
++    case types.T_int64: ...
++    case types.T_decimal128: ...
++    }
++}
++
++// right: decide once, then loop
++fn := opsFor(typ)          // or a switch that picks a generic instance
++for i := 0; i < n; i++ {
++    fn(vec, i)
++}
++```
++
++The same applies to `if vec.IsConst()`, `if nulls.Any()`, and scale checks:
++branch once into separate loops, don't test on every row.
++
++## Checks
++
++- `TestTypeSwitchFamilies` and `pkg/container/types/testdata/README.md`: a switch
++  that names some members of a family must name all of them, or exactly one
++  subfamily. `typeswitch_baseline.txt` may only shrink.
++- When the test reports a missing member at a general switch outside
++  `types`/`vector`, the fix is to remove that switch and route through the
++  shared operation, not to add the member.
++- When outputs differ between the site switches being merged (error text,
++  number of fraction digits, quoting), pick one form and update the UT/BVT
++  expected results.
+```
+
+**File**: `.claude/skills/mo-self-review/SKILL.md` (modified, +4/-0)
+```diff
+@@ -49,6 +49,10 @@ These rules apply to Codex, Claude, and every other compatible reviewing agent.
+   abstractions without useful callers. Added complexity must earn its runtime
+   and maintenance cost through concrete functionality, correctness, robustness
+   or performance; avoid speculative generality and over-engineering.
++- Type dispatch: a switch or `if` chain over (almost) all type ids outside
++  `pkg/container/types`/`pkg/container/vector` is a finding; route it through
++  the shared operation. So is any type, scale or constness branch inside a
++  per-row vector loop; it must be resolved once before the loop.
+ - Test real entry points, boundaries and reachable unhappy paths with independent
+   oracles and minimal fixtures. Reject duplicated setup, implementation-mirroring
+   assertions and test volume that adds no distinct behavioral proof.
+```
+
+**File**: `docs/design/20261126-type-vft.md` (modified, +1/-1)
+```diff
+@@ -317,7 +317,7 @@ Each step is a separate PR and leaves the build green.
+ | 6 | **Done; one area worth it.** Each candidate from `oidscan -loops -invariant` was measured first. **Hash keys:** `fillNullableStr`, the general loop of nullable key encoding (key vectors with NULLs, or const), now resolves the vector once and runs a typed loop: fixed-size keys are 23–30% faster (decimal128 1865 → 1305 ns per 256 rows), varchar unchanged; an oracle test compares the encoded keys. **Not worth changing**, because the per-row work dwarfs a ~1 ns switch: `castToJSON` (42 ns/row for int64; 25 ns/row even for the json-to-json append, so hoisting would save about 2–3%), `jsonToNumeric` (decodes JSON per row), `NormalizeL2Array` (vector math per row), the prepared-cursor size estimators (formatting per row, or a rare path), and `timewin`, `ivf_create`, `productl2` (heavy per-row bodies). | medium |
+ | 6b | **Measured; not worth it.** MySQL result-row encoding (`appendResultSetTextRow2` / `BinaryRow2`) switches per row and column. `BenchmarkColumnSlicesRows` (1024 rows × 8 columns): 37 ns/cell text and 27 ns/cell binary for int64, 107–124 ns/cell for mixed columns. A CPU profile puts all type dispatch (the getters, `IsConst`, the switches) under 4%. The cost is elsewhere: writing to the connection buffer (`Conn.Append`, 18%), `IsNull` per cell (11%), and `fmt.Sprintf` inside `Datetime.String2` and `Decimal64.Format` (15% of the mixed case), plus per-cell allocations. Per-column encoders would remove at most the 4%. The formatting cost has since been removed by #33345, which formats dates, times and decimals without `fmt`; the buffer and per-cell allocation costs are worth a separate performance change, outside this design. | — |
+ | 7 | **Done (first part).** Two families added to `TestTypeSwitchFamilies`, defined by traits table flags: **decimal** (`IsDecimal`) and **temporal** (`IsDateRelate`). Candidates were measured first. 137 of the 155 decimal switches flagged miss exactly `T_decimal256`, and 81 temporal ones miss exactly `T_year`, both types added after the others: the forgotten-type pattern. **Integer** and **string** were left out: their flagged switches follow deliberate width and charset groupings (for example 54 handle only `int64`/`uint64`), so they would be noise. **The baseline now records the members each listed switch misses**, and the test fails when a listed switch misses another one. Before, it only stored counts, so a new type in a family went unnoticed in every switch already listed; adding a fake `T_decimal512` now fails 154 old switches. The "all types" rule is left out: the dispatch switches it targets moved onto tables in steps 3–5. | medium |
+-| 8 | **Done.** The remaining large switches in `readutil`, `aggexec`, `hashmap/keycodec` and `compile` were classified by their type-to-Go-type mapping. Only `aggexec` `appendValueToVector` was pure storage dispatch: it is now `vector.AppendRaw`, a new table operation (a NULL needs no payload). This fixes the aggregate executor `valueWindowExec` (`lag`/`lead`/`first_value`/`last_value`/`nth_value` built through `aggexec`) over `decimal256` and `year`: the switch left both out, so their values were appended as bytes into a fixed-size vector. SQL window queries are not affected: `pkg/sql/colexec/window` evaluates value functions in `processValueFuncRange` with `UnionOne`, which this change does not touch. The other switches build type-specific search, ordering, encoding or return-type logic, or are allowlists, so they stay switches, checked by `TestTypeSwitchFamilies` and its baseline (step 7). **Known gap, not fixed here:** the metadata MIN/MAX path in `compile` (`evalAggOptimize`) admits `year` and seeds its first partial from the zone map before its type switch, while `EncodeMergeGroup`/`DecodeMergeGroup` in `remoterun.go` have no `year` case, so a `year` partial result is not carried to a remote merge. This predates step 8. | medium |
++| 8 | **Done.** The remaining large switches in `readutil`, `aggexec`, `hashmap/keycodec` and `compile` were classified by their type-to-Go-type mapping. Only `aggexec` `appendValueToVector` was pure storage dispatch: it is now `vector.AppendRaw`, a new table operation (a NULL needs no payload). This fixes the aggregate executor `valueWindowExec` (`lag`/`lead`/`first_value`/`last_value`/`nth_value` built through `aggexec`) over `decimal256` and `year`: the switch left both out, so their values were appended as bytes into a fixed-size vector. SQL window queries are not affected: `pkg/sql/colexec/window` evaluates value functions in `processValueFuncRange` with `UnionOne`, which this change does not touch. The other switches build type-specific search, ordering, encoding or return-type logic, or are allowlists, so they stay switches, checked by `TestTypeSwitchFamilies` and its baseline (step 7). **A gap found here, fixed after step 8 (#33349):** the metadata MIN/MAX path in `compile` (`evalAggOptimize`) admitted `year` and
+```
+
+**File**: `pkg/catalog/tuplesParse.go` (modified, +4/-129)
+```diff
+@@ -415,137 +415,12 @@ func GenRows(bat *batch.Batch) [][]any {
+ 	}
+ 	for i := 0; i < bat.VectorCount(); i++ {
+ 		vec := bat.GetVector(int32(i))
+-		switch vec.GetType().Oid {
+-		case types.T_bool:
+-			col := vector.MustFixedColNoTypeCheck[bool](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_bit:
+-			col := vector.MustFixedColNoTypeCheck[uint64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_int8:
+-			col := vector.MustFixedColNoTypeCheck[int8](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_int16:
+-			col := vector.MustFixedColNoTypeCheck[int16](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_int32:
+-			col := vector.MustFixedColNoTypeCheck[int32](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_int64:
+-			col := vector.MustFixedColNoTypeCheck[int64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uint8:
+-			col := vector.MustFixedColNoTypeCheck[uint8](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uint16:
+-			col := vector.MustFixedColNoTypeCheck[uint16](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uint32:
+-			col := vector.MustFixedColNoTypeCheck[uint32](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uint64:
+-			col := vector.MustFixedColNoTypeCheck[uint64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_float32:
+-			col := vector.MustFixedColNoTypeCheck[float32](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_float64:
+-			col := vector.MustFixedColNoTypeCheck[float64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_date:
+-			col := vector.MustFixedColNoTypeCheck[types.Date](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_time:
+-			col := vector.MustFixedColNoTypeCheck[types.Time](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_datetime:
+-			col := vector.MustFixedColNoTypeCheck[types.Datetime](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_timestamp:
+-			col := vector.MustFixedColNoTypeCheck[types.Timestamp](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_enum:
+-			col := vector.MustFixedColNoTypeCheck[types.Enum](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_decimal64:
+-			col := vector.MustFixedColNoTypeCheck[types.Decimal64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_decimal128:
+-			col := vector.MustFixedColNoTypeCheck[types.Decimal128](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uuid:
+-			col := vector.MustFixedColNoTypeCheck[types.Uuid](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_TS:
+-			col := vector.MustFixedColNoTypeCheck[types.TS](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_Rowid:
+-			col := vector.MustFixedColNoTypeCheck[types.Rowid](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_Blockid:
+-			col := vector.MustFixedColNoTypeCheck[types.Blockid](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_char, types.T_varchar, types.T_binary, types.T_varbinary, types.T_blob, types.T_json, types.T_text, types.T_datalink, types.T_geometry:
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = vec.GetBytesAt(j)
+-			}
+-		case types.T_array_float32:
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = vector.GetArrayAt[float32](vec, j)
+-			}
+-		case types.T_array_float64:
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = vector.GetArrayAt[float64](vec, j)
+-			}
+-		default:
++		if !vector.SupportsAny(vec.GetType().Oid) {
+ 			panic(fmt.Sprintf("unspported type: %v", vec.GetType()))
+ 		}
++		for j := 0; j < vec.Length(); j++ {
++			rows[j][i] = vector.GetAny(vec, j, false)
++		}
+ 	}
+ 	return rows
+ }
+```
+
+---
+
+### Incident Patch 2: `65405331` (2026-11-29)
+**Commit Message**: ci: pin Coverage to the fixture admission fix (#33448)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [ ] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [x] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Related to issue #33429.
+
+## What this PR does / why we need it:
+
+Pin the Coverage entrypoint, CS worker, Shanghai worker and identity
+contract to `51450fbf782e8b502de1482ff7398fffefc2ba14`. This picks up
+the reviewed S3 fixture from #33443 so otherwise eligible `main` PRs can
+use the existing CS queue again. The protected entrypoint serves both
+`main` and `4.2-dev`. [CI
+fix](https://github.com/matrixorigin/CI/pull/507)
+
+Validated with 141 Coverage companion tests and 49 MatrixOne contract
+tests, including failed-group retry, pinned worker identity and
+superseded-run cleanup. A fresh MatrixOne PR run after merge will
+exercise the updated production entrypoint.
+
+**File**: `.github/workflows/coverage-identity-contract.yml` (modified, +1/-1)
+```diff
+@@ -94,7 +94,7 @@ jobs:
+       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+         with:
+           repository: matrixorigin/CI
+-          ref: 70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
++          ref: 51450fbf782e8b502de1482ff7398fffefc2ba14
+           path: .coverage-companion
+           persist-credentials: false
+           sparse-checkout: |
+```
 
 **File**: `.github/workflows/coverage-standby-worker.yaml` (modified, +2/-2)
 ```diff
-@@ -12,7 +12,7 @@ permissions:
- jobs:
+@@ -22,7 +22,7 @@ jobs:
+     uses: ./.github/workflows/coverage-standby-identity.yaml
    cs:
      if: github.repository == 'matrixorigin/matrixone' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.pool == 'cs'
--    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@3d7dce54bdb6ec099102ca2f3aa3a05e96f1f738
-+    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@4972bd963f4cc9510266323b14446a8edcda2bfc
+-    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
++    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
      with:
        group: ${{ fromJSON(inputs.ticket).group }}
        source: ${{ fromJSON(inputs.ticket).source }}
-@@ -27,7 +27,7 @@ jobs:
+@@ -37,7 +37,7 @@ jobs:
        CS_S3_RUH_CONFIG: ${{ secrets.CS_S3_RUH_CONFIG }}
    idc:
      if: github.repository == 'matrixorigin/matrixone' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.pool == 'idc'
--    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@3d7dce54bdb6ec099102ca2f3aa3a05e96f1f738
-+    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@4972bd963f4cc9510266323b14446a8edcda2bfc
+-    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
++    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
      with:
        group: ${{ fromJSON(inputs.ticket).group }}
        source: ${{ fromJSON(inputs.ticket).source }}
@@ -2461,360 +2899,249 @@ UT run for an affected
      permissions:
        contents: read
        actions: write
--    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@3d7dce54bdb6ec099102ca2f3aa3a05e96f1f738
-+    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@4972bd963f4cc9510266323b14446a8edcda2bfc
+-    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
++    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
      with:
        bvt_generation: ${{ needs.preflight.outputs.generation }}
-     secrets: inherit
+       enable_4_2_dev: ${{ github.base_ref == '4.2-dev' }}
 ```
 
 ---
 
-### Incident Patch 2: `926e3e95` (2026-11-27)
-**Commit Message**: fix(geo): validate required GeoJSON members (#33398)
+### Incident Patch 3: `2237bb09` (2026-11-29)
+**Commit Message**: fix(colexec): preserve the COALESCE selection row domain (#33441)
 
 ## What type of PR is this?
 
 - [ ] API-change
 - [x] BUG
-- [ ] Improvement
+- [x] Improvement
 - [ ] Documentation
 - [ ] Feature
-- [ ] Test and CI
+- [x] Test and CI
 - [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Fixes #33195
+Related to #33181
 
 ## What this PR does / why we need it:
 
-Require exact, case-sensitive GeoJSON member names for top-level and nested geometries. Differently cased foreign members cannot replace canonical values or make a missing or null required array valid. Explicit empty arrays still produce EMPTY geometries. Both SQL constructor overloads use the shared validation.
+Follow-up to the review of #33266. A reused nullable vector can retain a
+NULL bitmap longer than the current batch. Intersecting it with the
+remaining rows in `COALESCE` grew the selection and caused a later typed
+Python routine to reject the batch.
 
-### Validation
+Use a read-only prefix view for the longer NULL bitmap. This keeps the
+current selection length and avoids an allocation. Shorter and
+equal-length bitmaps use the existing word-wise intersection. The
+external routine keeps checking its input row domain.
 
-- Verified focused native GeoJSON cases and the owning geo package. The original implementation failed the case-folding regression.
-- Compared the maintained `geo_geojson` BVT in normal mo-tester mode against the final native binary on `3f9bb69ad6`. All 53 checks passed, including both overloads and explicit empty geometries. The service exited gracefully with status 0.
-- On the same upstream base, ran the official SCA selector independently in default and `GOFLAGS=-tags=integration` modes. Both selected 173 affected packages. Repository-pinned `molint` and `golangci-lin
+The Decimal mul/sub and OR-LIKE reuse benchmarks now construct their
+partial mask once before timing and release it at subbenchmark teardown.
+The expression selection benchmark also releases its existing hoisted
+mask.
 
-**File**: `pkg/geo/geojson.go` (modified, +91/-14)
+Validation
+
+- The new bound expression regression fails on the base with a 128-row
+selection on a 3-row batch. On the fix, it returns the expected values
+before and 
+
+**File**: `pkg/sql/colexec/evalExpression.go` (modified, +8/-1)
 ```diff
-@@ -15,6 +15,7 @@
- package geo
- 
- import (
-+	"bytes"
- 	"encoding/json"
- 	"math"
- 	"strconv"
-@@ -186,20 +187,93 @@ func geoJSONFractionDigits(s string) int {
- }
- 
- // ParseGeoJSON decodes an RFC 7946 GeoJSON geometry object. Feature and
--// FeatureCollection objects are not geometries and are rejected.
-+// FeatureCollection objects are not geometries and are rejected. Every
-+// Geometry object must carry its type's required array member — coordinates
-+// for the coordinate-bearing types, geometries for a GeometryCollection — at
-+// the top level and in every child Geometry object. Members are matched by
-+// exact, case-sensitive name: a member that differs only in case is a
-+// foreign member, so it can never substitute the canonical value and can
-+// never turn a missing or null required member into a success.
- func ParseGeoJSON(data []byte) (Geometry, error) {
--	var raw struct {
--		Type        string            `json:"type"`
--		Coordinates json.RawMessage   `json:"coordinates"`
--		Geometries  []json.RawMessage `json:"geometries"`
--	}
--	if err := json.Unmarshal(data, &raw); err != nil {
-+	var obj map[string]json.RawMessage
-+	if err := json.Unmarshal(data, &obj); err != nil {
- 		return nil, moerr.NewInvalidInputNoCtxf("invalid GeoJSON: %v", err)
+@@ -1630,7 +1630,14 @@ func (expr *FunctionExpressionExecutor) EvalCoalesce(proc *process.Process, batc
+ 		case result.IsConst() || result.GetNulls().IsEmpty():
+ 			remaining.Clear()
+ 		default:
+-			remaining.And(result.GetNulls().GetBitmap())
++			nullRows := result.GetNulls().GetBitmap()
++			if nullRows.Len() > remaining.Len() {
++				// A reused result can retain a NULL bitmap longer than this batch.
++				var currentRows bitmap.Bitmap
++				currentRows.InitView(nullRows, 0, remaining.Len())
++				nullRows = &currentRows
++			}
++			remaining.And(nullRows)
+ 		}
  	}
--	return parseGeoJSONObj(raw.Type, raw.Coordinates, raw.Geometries)
-+	typ, coords, geoms, err := geoJSONExactMembers(obj)
-+	if err != nil {
-+		return nil, err
-+	}
-+	return parseGeoJSONObj(typ, coords, geoms)
-+}
-+
-+// geoJSONExactMembers extracts the members every Geometry object is decoded
-+// from, using exact, case-sensitive member lookup. GeoJSON member names are
-+// the exact lowercase names, so differently-cased members such as "Type",
-+// "Coordinates" or "Geometries" are foreign members: like bbox or any other
-+// unrecognized member they are ignored, whatever their position in the
-+// object. An explicitly present geometries member keeps its typed shape check
-+// on every Geometry type. Duplicate exact member names follow the decoder's
-+// own duplicate-name handling; this reader adds no policy of its own.
-+func geoJSONExactMembers(obj map[string]json.RawMessage) (typ string, coords json.RawMessage, geoms []json.RawMessage, err error) {
-+	rawTyp, ok := obj["type"]
-+	if !ok {
-+		return "", nil, nil, moerr.NewInvalidInputNoCtx("invalid GeoJSON: missing type")
-+	}
-+	if err := json.Unmarshal(rawTyp, &typ); err != nil {
-+		return "", nil, nil, moerr.NewInvalidInputNoCtxf("invalid GeoJSON: %v", err)
-+	}
-+	if rawGeoms, ok := obj["geometries"]; ok {
-+		// Keep the typed shape check of an explicitly present geometries
-+		// member on every Geometry type, not only GeometryCollection.
-+		if err := json.Unmarshal(rawGeoms, &geoms); err != nil {
-+			return "", nil, nil, moerr.NewInvalidInputNoCtxf("invalid GeoJSON: %v", err)
-+		}
-+	}
-+	coords = obj["coordinates"]
-+	return typ, coords, geoms, nil
-+}
-+
-+// geoJSONNull is the raw text of a JSON null member value.
-+var geoJSONNull = []byte("null")
-+
-+// requireGeoJSONMemberArray enforces the RFC 7946 section-3.1 required-member
-+// rule for the raw coordinates member of a coordinate-bearing Geometry object:
-+// an absent member and a JSON null member are both invalid geometry, while any
-+// other value — an explicit empty array included — decodes normally so EMPTY
-+// geometry behavior is unchanged. A GeometryCollection's geometries member is
-+// validated from its typed decode instead: a malformed value fails the
-+// exact-member decode, and an absent or JSON null member yields a nil slice.
-+func requireGeoJSONMemberArray(member json.RawMessage, typ, name string) error {
-+	if len(member) == 0 {
-+		return moerr.NewInvalidInputNoCtxf("invalid GeoJSON %s: missing %s", typ, name)
-+	}
-+	if bytes.Equal(member, geoJSONNull) {
-+		return moerr.NewInvalidInputNoCtxf("invalid GeoJSON %s: %s is null", typ, name)
-+	}
-+	return nil
+ 	return nil
+```
+
+**File**: `pkg/sql/colexec/evalExpressionDecimalMulSub_test.go` (modified, +5/-2)
+```diff
+@@ -269,12 +269,15 @@ func BenchmarkDecimalMulSubExpression(b *testing.B) {
+ 				if strings.HasPrefix(mode, "generic") {
+ 					executor = root
+ 				}
+-				_, err = executor.Eval(p, []*batch.Batch{input}, boolSelection(mask))
++				sel := boolSelection(mask)
++				b.Cleanup(sel.Free)
++				batches := []*batch.Batch{input}
++				_, err = executor.Eval(p, batches, sel)
+ 				require.NoError(b, err)
+ 				b.ReportAllocs()
+ 				b.ResetTimer()
+ 				for b.Loop() {
+-					_, err = executor.Eval(p, []*batch.Batch{input}, boolSelection(mask))
++					_, err = executor.Eval(p, batches, sel)
+ 					if err != nil {
+ 						b.Fatal(err)
+ 					}
+```
+
+**File**: `pkg/sql/colexec/evalExpressionSubjectReuse_test.go` (modified, +4/-2)
+```diff
+@@ -878,13 +878,15 @@ func BenchmarkORLikeSubjectReuseBatch(b *testing.B) {
+ 							mask[i] = i%2 == 0
+ 						}
+ 					}
+-					_, err = executor.Eval(proc, batches, boolSelection(mask))
++					sel := boolSelection(mask)
++					b.Cleanup(sel.Free)
++					_, err = executor.Eval(proc, batches, sel)
+ 					require.NoError(b, err)
+ 					b.ReportAllocs()
+ 					b.SetBytes(int64(len(values[0]) * rows))
+ 					b.ResetTimer()
+ 					for range b.N {
+-						if _, err := executor.Eval(proc, batches, boolSelection(mask)); err != nil {
++						if _, err := executor.Eval(proc, batches, sel); err != nil {
+ 							b.Fatal(err)
+ 						}
+ 					}
+```
+
+**File**: `pkg/sql/colexec/eval_selection_bench_test.go` (modified, +1/-0)
+```diff
+@@ -91,6 +91,7 @@ func BenchmarkEvalSelection(b *testing.B) {
+ 					}
+ 				}
+ 				sel := boolSelection(bools)
++				b.Cleanup(sel.Free)
+ 				executor, err := NewExpressionExecutor(proc, e.expr())
+ 				require.NoError(b, err)
+ 				defer executor.Free()
+```
+
+**File**: `pkg/sql/colexec/external_routine_eval_test.go` (modified, +64/-0)
+```diff
+@@ -228,6 +228,70 @@ func TestExternalRoutineEvalRejectsSelectionForEmptyRowDomain(t *testing.T) {
+ 	require.ErrorContains(t, err, "selection has 1 rows, expected 0")
  }
  
- func parseGeoJSONObj(typ string, coords json.RawMessage, geoms []json.RawMessage) (Geometry, error) {
-+	// Validate the required member at the common parser boundary before any
-+	// member decoding; this covers the top level and every child dispatch. The
-+	// geometries member arrives already typed from exact-member extraction,
-+	// where a malformed value fails that member's unmarshal, and an absent or
-+	// JSON null member yields a nil slice while an explicit [] stays non-nil;
-+	// the raw coordinates member keeps its explicit absence/null guard here.
-+	switch typ {
-+	case "Point", "LineString", "Polygon", "MultiPoint", "MultiLineString", "MultiPolygon":
-+		if err := requireGeoJSONMemberArray(coords, typ, "coordinates"); err != nil {
-+			return nil, err
++func TestCoalesceKeepsSelectionInBatchRowDomain(t *testing.T) {
++	proc := testutil.NewProcess(t)
++	defer proc.Free()
++	proc.SetQueryId("coalesce-row-domain")
++	proc.GetSessionInfo().TimeZone = time.UTC
++	proc.GetSessionInfo().User = "root"
++	proc.Base.StmtProfile = &process.StmtProfile{}
++	proc.GetStmtProfile().SetQueryStart(time.Date(2026, 9, 10, 1, 2, 3, 4000, time.UTC))
++
++	runtime := &externalRoutineCaptureRuntime{}
++	proc.Base.UdfService = runtime
++	column := func(pos int32) *planpb.Expr {
++		return &planpb.Expr{
++			Typ:  planpb.Type{Id: int32(types.T_int64)},
++			Expr: &planpb.Expr_Col{Col: &planpb.ColRef{ColPos: pos}},
 +		}
-+	case "GeometryCollection":
-+		if geoms == nil {
-+			return nil, moerr.NewInvalidInputNoCtxf("invalid GeoJSON %s: geometries is required", typ)
-+		}
-+	case "":
-+		return nil, moerr.NewInvalidInputNoCtxf("invalid GeoJSON: missing type")
-+	default:
-+		return nil, moerr.NewInvalidInputNoCtxf("unsupported GeoJSON type %q", typ)
 +	}
- 	switch typ {
- 	
-```
-
-**File**: `pkg/geo/geojson_member_test.go` (added, +171/-0)
-```diff
-@@ -0,0 +1,171 @@
-+// Copyright 2021 - 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
++	first := bindTestFunction(t, proc, "+", column(0), makePlan2Int64ConstExprWithType(1))
++	call := testExternalRoutineCall(t, "SCALAR", udf.NullCallHandler)
++	fallback := &planpb.Expr{
++		Typ: call.ReturnType,
++		Expr: &planpb.Expr_F{F: &planpb.Function{
++			Args:        []*planpb.Expr{column(1)},
++			RoutineCall: call,
++		}},
++	}
++	executor, err := NewExpressionExecutor(proc, bindTestFunction(t, proc, "coalesce", first, fallback))
++	require.NoError(t, err)
++	defer executor.Free()
 +
-+package geo
++	const largeRows = 128
++	a, b := make([]int64, largeRows), make([]int64, largeRows)
++	for i := range a {
++		a[i] = int64(i + 1)
++		b[i] = 10 * a[i]
++	}
++	makeBatch := func(rows int, nullRows []uint64) *batch.Batch {
++		input := batch.NewWithSize(2)
++		input.Vecs[0] = testutil.MakeInt64Vector(a[:rows], nullRows, proc.Mp())
++		input.Vecs[1] = testutil.MakeInt64Vector(b[:rows], nil, proc.Mp())
++		input.SetRowCount(rows)
++		return input
++	}
 +
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// parseGeoJSONOrFatal parses one GeoJSON geometry object, failing the test when
-+// the input is rejected, and returns the geometry for WKT comparisons.
-+func parseGeoJSONOrFatal(t *testing.T, input string) Geometry {
-+	t.Helper()
-+	g, err := ParseGeoJSON([]byte(input))
-+	require.NoError(t, err, input)
-+	return g
++	small := makeBatch(3, []uint64{1})
++	defer small.Clean(proc.Mp())
++	// The late NULL extends the reusable arithmetic result's NULL bitmap.
++	large := makeBatch(largeRows, []uint64{1, largeRows - 1})
++	defer large.Clean(proc.Mp())
++	for _, input := range []*batch.Batch{small, large, small} {
++		result, err := executor.Eval(proc, []*batch.Batch{input}, nil)
++		require.NoError(t, err)
++		require.Equal(t, input.RowCount(), result.Length())
++		if input == small {
++			require.True(t, result.GetNulls().IsEmpty())
++			require.Equal(t, []int64{2, 21, 4}, vector.MustFixedColNoTypeCheck[int64](result))
++		}
++	}
++	require.Len(t, runtime.invocations, 3)
++	require.Equal(t, 1, runtime.invocations[0].Length)
++	require.Equal(t, 2, runtime.invocations[1].Length)
++	require.Equal(t, 1, runtime.invocations[2].Length)
 +}
 +
-+// rejectGeoJSON requires input to be an invalid GeoJSON geometry. When the
-+// parser wrongly accepts it, the failure message carries the parsed WKT so the
-+// wrongly produced geometry (for example an EMPTY one) is visible.
-+func rejectGeoJSON(t *testing.T, input string) {
-+	t.Helper()
-+	g, err := ParseGeoJSON([]byte(input))
-+	if err != nil {
-+		return
-+	}
-+	t.Fatalf("invalid GeoJSON %s was accepted as geometry %s", input, WriteWKT(g))
-+}
-+
-+// TestGeoJSONRequiredMember pins the RFC 7946 section-3.1 rule that every
-+// Geometry object carries its type's required array member: coordinates for
-+// the six coordinate-bearing types, geometries for a GeometryCollection. An
-+// absent or JSON null member is an invalid geometry, while an explicit empty
-+// array keeps the established EMPTY geometry behavior. The rule applies to
-+// child Geometry objects at any depth, and optional metadata stays inert.
-+func TestGeoJSONRequiredMember(t *testing.T) {
-+	coordinateTypes := []struct {
-+		typ         string
-+		nonEmpty    string
-+		nonEmptyWKT string
-+	}{
-+		{"Point", `[1,2]`, "POINT(1 2)"},
-+		{"LineString", `[[0,0],[1,1]]`, "LINESTRING(0 0,1 1)"},
-+		{"Polygon", `[[[0,0],[1,0],[1,1],[0,0]]]`, "POLYGON((0 0,1 0,1 1,0 0))"},
-+		{"MultiPoint", `[[0,0],[1,1]]`, "MULTIPOINT(0 0,1 1)"},
-+		{"MultiLineString", `[[[0,0],[1,1]],[[2,2],[3,3]]]`, "MULTILINESTRING((0 0,1 1),(2 2,3 3))"},
-+		{"MultiPolygon", `[[[[1,1],[3,1],[3,3],[1,3],[1,1]]]]`, "MULTIPOLYGON(((1 1,3 1,3 3,1 3,1 1)))"},
-+	}
-+	emptyWKT := map[string]string{
-+		"Point":           "POINT EMPTY",
-+		"LineString":      "LINESTRING EMPTY",
-+		"Polygon":         "POLYGON EMPTY",
-+		"MultiPoint":      "MULTIPOINT EMPTY",
-+		"MultiLineString": "MULTILINESTRING EMPTY",
-+		"MultiPolygon":    "MULTIPOLYGON EMPTY",
-+	}
-+	for _, ct := range coordinateTypes {
-+		t.Run(ct.typ, func(t *testing.T) {
-+			// The coordinates member is required: neither absent...
-+			rejectGeoJSON(t, `{"type":"`+ct.typ+`"}`)
-+			// ...nor JSON null is a valid geometry.
-+			rejectGeoJSON(t, `{"type":"`+ct.typ+`","coordinates":null}`)
-+			// An explicit empty array stays a valid EMPTY geometry.
-+			require.Equal(t, emptyWKT[ct.typ],
-+				WriteWKT(parseGeoJSONOrFatal(t, `{"type":"`+ct.typ+`","coordinates":[]}`)))
-+			// A valid non-empty member round-trips to the expected geometry.
-+			require.Equal(t, ct.nonEmptyWKT,
-+				WriteWKT(parseGeoJSONOrFatal(t, `{"type":"`+ct.typ+`","coordinates":`+ct.nonEmpty+`}`)))
-+		})
-+	}
-+
-+	t.Run("GeometryCollection", func(t *testing.T) {
-+		// The geometries member is required: neither absent...
-+		rejectGeoJSON(t, `{"type":"GeometryCollection"}`)
-+		// ...nor JSON null is a valid geometry.
-+		rejectGeoJSON(t, `{"type":"GeometryCollection","geometries":null}`)
-+		// An explicit empty array stays a valid EMPTY collection, and a
-+		// non-empty member keeps parsing its children.
-+		require.Equal(t, "GEOMETRYCOLLECTION EMPTY",
-+			WriteWKT(parseGeoJSONOrFatal(t, `{"type":"GeometryCollection","geometries":[]}`)))
-+		require.Equal(t, "GEOMETRYCOLLECTION(POINT(1 2))",
-+			WriteWKT(parseGeoJSONOrFatal(t, `{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":[1,2]}]}`)))
-+	})
-+
-+	t.Run("ChildGeometryObjects", func(t *testing.T) {
-+		// Child coordinate-bearing objects require their coordinates member.
-+		rejectGeoJSON(t, `{"type":"GeometryCollection","geometries":[{"type":"Point"}]}`)
-+		rejectGeoJSON(t, `{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":null}]}`)
-+		rejectGeoJSON(t, `{"type":"GeometryCollection","geometries":[{"type":"LineString","coordinates":null}]}`)
-+		// Child collections require their geometries member at any depth.
-+		rejectGeoJSON(t, `{"type":"GeometryCollection","geometries":[{"type":"GeometryCollection"}]}`)
-+		rejectGeoJSON(t, `{"type":"GeometryCollection","geometries":[{"type":"GeometryCollection","geometries":null}]}`)
-+		// Explicit empty arrays keep producing EMPTY child geometries,
+ func TestNewExpressionExecutorDispatchesTypedRoutineCall(t *testing.T) {
+ 	proc := testutil.NewProcess(t)
+ 	defer proc.Free()
 ```
 
-**File**: `test/distributed/cases/geo/geo_geojson.result` (modified, +40/-0)
+**File**: `test/distributed/cases/udf_python/control_flow.result` (modified, +7/-0)
 ```diff
-@@ -82,3 +82,43 @@ select id, st_astext(g) from gj_t;
- id    st_astext(g)
- 1    POINT(10 20)
- drop table gj_t;
-+select st_geomfromgeojson('{"type":"Point","coordinates":null}');
-+invalid input: invalid GeoJSON Point: coordinates is null
-+select st_geomfromgeojson('{"type":"Point","coordinates":null}', 0);
-+invalid input: invalid GeoJSON Point: coordinates is null
-+select st_geomfromgeojson('{"type":"Point","coordinates":null,"Coordinates":[1,2]}');
-+invalid input: invalid GeoJSON Point: coordinates is null
-+select st_geomfromgeojson('{"type":"Point","Coordinates":[1,2],"coordinates":null}');
-+invalid input: invalid GeoJSON Point: coordinates is null
-+select st_geomfromgeojson('{"type":"Point","Coordinates":[1,2]}');
-+invalid input: invalid GeoJSON Point: missing coordinates
-+select st_geomfromgeojson('{"type":"GeometryCollection"}');
-+invalid input: invalid GeoJSON GeometryCollection: geometries is required
-+select st_geomfromgeojson('{"type":"GeometryCollection","geometries":null,"Geometries":[{"type":"Point","coordinates":[1,2]}]}');
-+invalid input: invalid GeoJSON GeometryCollection: geometries is required
-+select st_geomfromgeojson('{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":null,"Coordinates":[1,2]}]}');
-+invalid input: invalid GeoJSON Point: coordinates is null
-+select st_astext(st_geomfromgeojson('{"type":"Point","coordinates":[]}')) as pt_empty;
-+pt_empty
-+POINT EMPTY
-+select st_astext(st_geomfromgeojson('{"type":"Point","coordinates":[],"Coordinates":[1,2]}')) as pt_empty_shadowed;
-+pt_empty_shadowed
-+POINT EMPTY
-+select st_astext(st_geomfromgeojson('{"type":"GeometryCollection","geometries":[]}')) as gc_empty;
-+gc_empty
-+GEOMETRYCOLLECTION EMPTY
-+select st_astext(st_geomfromgeojson('{"type":"GeometryCollection","geometries":[],"Geometries":[{"type":"Point","coordinates":[1,2]}]}')) as gc_empty_shadowed;
-+gc_empty_shadowed
-+GEOMETRYCOLLECTION EMPTY
-+select st_astext(st_geomfromgeojson('{"type":"Point","coordinates":[5,6],"Coordinates":[9,9]}')) as pt_canonical;
-+pt_canonical
-+POINT(5 6)
-+select st_srid(st_geomfromgeojson('{"type":"Point","coordinates":[5,6],"Coordinates":[9,9]}', 0)) as pt_srid0_kept;
-+pt_srid0_kept
-+0
-+select st_astext(st_geomfromgeojson('{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":[1,2]}],"Geometries":[]}', 0)) as gc_child_kept;
-+gc_child_kept
-+GEOMETRYCOLLECTION(POINT(1 2))
-+select 2 as after_case_fold_checks;
-+after_case_fold_checks
-+2
+@@ -44,6 +44,13 @@ from control_values order by id;
+ 1  ¦  99  𝄀
+ 2  ¦  99  𝄀
+ 3  ¦  99
++select cast(sum(coalesce(
++(case when result in (2, 8192, 8194) then cast(null as bigint) else result end) + 1,
++python_bvt_add_one(cast(result * 10 as int))
++)) as bigint) as coalesce_sum
++from generate_series(1, 8195) g;
++➤ coalesce_sum[-5,64,0]  𝄀
++33738797
+ select python_bvt_empty_input(value) as never_returned
+ from control_values where 1 = 0;
+ ➤ never_returned[4,32,0]
 ```
 
-**File**: `test/distributed/cases/geo/geo_geojson.sql` (modified, +30/-0)
+**File**: `test/distributed/cases/udf_python/control_flow.sql` (modified, +7/-0)
 ```diff
-@@ -60,3 +60,33 @@ create table gj_t(id int, g geometry);
- insert into gj_t values (1, st_geomfromgeojson('{"type":"Point","coordinates":[10,20]}'));
- select id, st_astext(g) from gj_t;
- drop table gj_t;
+@@ -39,6 +39,13 @@ select id,
+             else 99 end as guarded
+ from control_values order by id;
+ 
++-- COALESCE keeps the fallback selection within each batch, including the three-row tail.
++select cast(sum(coalesce(
++    (case when result in (2, 8192, 8194) then cast(null as bigint) else result end) + 1,
++    python_bvt_add_one(cast(result * 10 as int))
++)) as bigint) as coalesce_sum
++from generate_series(1, 8195) g;
 +
-+-- Null or missing required members are invalid even when a differently-cased
-+-- member would case-fold onto them; member order does not matter, the
-+-- canonical value always wins, and explicit empty arrays keep their EMPTY
-+-- acceptance. Both public overloads behave the same.
-+
-+-- @regex("invalid GeoJSON Point: coordinates is null",true)
-+select st_geomfromgeojson('{"type":"Point","coordinates":null}');
-+-- @regex("invalid GeoJSON Point: coordinates is null",true)
-+select st_geomfromgeojson('{"type":"Point","coordinates":null}', 0);
-+-- @regex("invalid GeoJSON Point: coordinates is null",true)
-+select st_geomfromgeojson('{"type":"Point","coordinates":null,"Coordinates":[1,2]}');
-+-- @regex("invalid GeoJSON Point: coordinates is null",true)
-+select st_geomfromgeojson('{"type":"Point","Coordinates":[1,2],"coordinates":null}');
-+-- @regex("invalid GeoJSON Point: missing coordinates",true)
-+select st_geomfromgeojson('{"type":"Point","Coordinates":[1,2]}');
-+-- @regex("invalid GeoJSON GeometryCollection: geometries is required",true)
-+select st_geomfromgeojson('{"type":"GeometryCollection"}');
-+-- @regex("invalid GeoJSON GeometryCollection: geometries is required",true)
-+select st_geomfromgeojson('{"type":"GeometryCollection","geometries":null,"Geometries":[{"type":"Point","coordinates":[1,2]}]}');
-+-- @regex("invalid GeoJSON Point",true)
-+select st_geomfromgeojson('{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":null,"Coordinates":[1,2]}]}');
-+select st_astext(st_geomfromgeojson('{"type":"Point","coordinates":[]}')) as pt_empty;
-+select st_astext(st_geomfromgeojson('{"type":"Point","coordinates":[],"Coordinates":[1,2]}')) as pt_empty_shadowed;
-+select st_astext(st_geomfromgeojson('{"type":"GeometryCollection","geometries":[]}')) as gc_empty;
-+select st_astext(st_geomfromgeojson('{"type":"GeometryCollection","geometries":[],"Geometries":[{"type":"Point","coordinates":[1,2]}]}')) as gc_empty_shadowed;
-+select st_astext(st_geomfromgeojson('{"type":"Point","coordinates":[5,6],"Coordinates":[9,9]}')) as pt_canonical;
-+select st_srid(st_geomfromgeojson('{"type":"Point","coordinates":[5,6],"Coordinates":[9,9]}', 0)) as pt_srid0_kept;
-+select st_astext(st_geomfromgeojson('{"type":"GeometryCollection","geometries":[{"type":"Point","coordinates":[1,2]}],"Geometries":[]}', 0)) as gc_child_kept;
-+select 2 as after_case_fold_checks;
+ -- An empty input batch must finish without opening a worker invocation.
+ select python_bvt_empty_input(value) as never_returned
+ from control_values where 1 = 0;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33403** (2026-11-27): Update main CODEOWNERS (@XuPeng-SH)
-- **PR #33402** (2026-11-27): [4.2-dev] Update CODEOWNERS (@XuPeng-SH)
-- **PR #33401** (2026-11-27): ci: pilot Coverage UT cross-site retry on PR #32922 only (@Ariznawlll)
-- **PR #33400** (2026-11-27): [4.2-dev] test: sync publication commits before cross-CN ALTER (@XuPeng-SH)
-- **PR #33398** (2026-11-27): fix(geo): validate required GeoJSON members (@aptend)
-- **PR #33386** (2026-11-27): [4.2-dev] ci: route Coverage UT to CS standby (@Ariznawlll)
+- **PR #33451** (2026-11-29): [4.2-dev] Wait for CDC task storage in the role-policy test (@XuPeng-SH)
+- **PR #33448** (2026-11-29): ci: pin Coverage to the fixture admission fix (@XuPeng-SH)
+- **PR #33445** (2026-11-29): perf(storage): storage search results are bitmaps; faster mask gather (#33444) (@fengttt)
+- **PR #33443** (2026-11-29): test(fileservice): batch CS S3 fixture cleanup (@Ariznawlll)
+- **PR #33442** (2026-11-29): test(fileservice): reduce tree fixture I/O (@XuPeng-SH)
+- **PR #33441** (2026-11-29): fix(colexec): preserve the COALESCE selection row domain (@XuPeng-SH)
 
 ---
 
@@ -2834,33 +3161,32 @@ Require exact, case-sensitive GeoJSON member names for top-level and nested geom
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: roll out Coverage UT worker metadata fix
+## X. handle decimal256 in switches that left it out (#10181 Step 9), consolidate all 
 
 **RULE**:
-When implementing operations in `.github/workflows/coverage-standby-worker.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/mo-dev/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3aae79f`: ci: roll out Coverage UT worker metadata fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1bdce5ff`: handle decimal256 in switches that left it out (#10181 Step 9), consolidate all general type switch.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/coverage-standby-worker.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/mo-dev/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@4972bd963f4cc9510266323b14446a8edcda2bfc
-    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@4972bd963f4cc9510266323b14446a8edcda2bfc
+| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
+| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@3d7dce54bdb6ec099102ca2f3aa3a05e96f1f738
-    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@3d7dce54bdb6ec099102ca2f3aa3a05e96f1f738
+| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3aae79f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1bdce5ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

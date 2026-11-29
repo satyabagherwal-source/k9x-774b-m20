@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T15:30:09.557Z",
-  "total_records": 2965,
+  "last_updated": "2026-11-29T15:51:31.226Z",
+  "total_records": 2966,
   "domains": {
     "A": {
       "total": 29,
@@ -2790,7 +2790,7 @@
       ]
     },
     "K": {
-      "total": 197,
+      "total": 198,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -2988,7 +2988,8 @@
         "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core",
         "DOM-K-B4B5794A",
         "DOM-K-436E26ED",
-        "DOM-K-7F6CA261"
+        "DOM-K-7F6CA261",
+        "DOM-K-E8AAC15D"
       ]
     },
     "L": {
@@ -13022,8 +13023,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "8461e1b13083c0d89a4d78703f3b85bea6520ba947e725c3c5d758bf61f40ed6",
-      "created_at": "2026-11-29T14:52:12.373Z"
+      "content_hash": "6b3b177766367af1b0969af891e0cc6d9faf1ed4ebb07b5760f81288c1fd764a",
+      "created_at": "2026-11-29T15:46:04.439Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13091,8 +13092,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "e165042c4af0b2aec36d16c79335ccd40b6dbb9557123365b25b9ed16cc48015",
-      "created_at": "2026-11-29T13:25:00.345Z"
+      "content_hash": "717640ed485bc1d15baa96cd95fc14c955606e827f26b196bc92d2955c5d2c81",
+      "created_at": "2026-11-29T15:51:31.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -22535,8 +22536,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "a2d7bdcb36366b6d6c7b13523a01fe42bb57165f77ed033ce25f7fe76a2a56cb",
-      "created_at": "2026-11-27T17:50:18.819Z"
+      "content_hash": "17c308ff0d0fb69111fec0e72e7cdb8e656c2ccb98b266ddb12ae47026996178",
+      "created_at": "2026-11-29T15:46:03.438Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -22544,8 +22545,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "9d69e4cbadc6454f5a4f18954b868de7840adc8534923e5ff58a323ec826195d",
-      "created_at": "2026-11-27T17:50:27.433Z"
+      "content_hash": "3b15dfeebf60d0fab8714650d89c036fd32fc7a8d6d3d817b16027a7781cc197",
+      "created_at": "2026-11-29T15:51:28.049Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",
@@ -27095,8 +27096,8 @@
       "title": "Research & Knowledge Intelligence: facebook/sam-3d-body-dinov3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam-3d-body-dinov3-research-knowledge-intelligence-facebook-sam-3d-b.md",
       "repository": "facebook/sam-3d-body-dinov3",
-      "content_hash": "8ce2dae52d721b005c9100d87fb790111ae364dedb5b2a1bc87919040b417aa3",
-      "created_at": "2026-11-26T03:55:05.024Z"
+      "content_hash": "3ca90a25d0535964ad9633b2717ffaed4c5f9789a835ae5ac401db9a83ca0dcd",
+      "created_at": "2026-11-29T15:50:46.458Z"
     },
     "domain_intelligence-architecture-intelligence-storybookjs-storybook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-storybookjs-storybook-core-invariants",
@@ -27113,8 +27114,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam-3d-body-dinov3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam-3d-body-dinov3-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebook-sam-3d-body-dinov3-learnings",
-      "content_hash": "56457a31d65e5a3f19a1f14969af28de3cc1da4757dfc73533018b32503775bb",
-      "created_at": "2026-11-26T03:55:22.405Z"
+      "content_hash": "9bd352b9c583078f63d035b14939036c5c6bd6cbdde0788df4070d7fc81deb83",
+      "created_at": "2026-11-29T15:50:49.866Z"
     },
     "DOM-H-F8265FBB": {
       "record_id": "DOM-H-F8265FBB",
@@ -50554,6 +50555,40 @@
       "repository": "geoportapp-geoport-learnings",
       "content_hash": "9beee331420ace418f6fa847e5d038129cd328d3edc59f9778665e23a51c7af5",
       "created_at": "2026-11-29T15:21:11.768Z"
+    },
+    "DOM-K-E8AAC15D": {
+      "record_id": "DOM-K-E8AAC15D",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "cagra`): Read cgo-build-testmdreferencescgo-build-testmd section 6",
+      "content": "Read [cgo-build-test.md](references/cgo-build-test.md) section 6.",
+      "content_hash": "7504f3b4f9ca413f1af1299a997c115cbf390f288671ac08aed3604e432e53e1",
+      "summary": "Read [cgo-build-test.md](references/cgo-build-test.md) section 6. -> Read [cgo-build-test.md](references/cgo-build-test.md) section 6.",
+      "provenance": {
+        "source_uri": "project://matrixorigin-matrixone/matrixorigin-matrixone-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "**G-GPU**",
+        "author_or_entity": "AI-Builder-Brain Project Learning (matrixorigin-matrixone)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of matrixorigin-matrixone"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T15:51:26.963Z"
     }
   }
 }

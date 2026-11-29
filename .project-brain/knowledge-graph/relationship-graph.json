@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-29T14:38:07.475Z",
+  "updated_at": "2026-11-29T15:51:27.005Z",
   "statistics": {
-    "total_nodes": 625,
+    "total_nodes": 626,
     "total_edges": 243,
     "domain_distribution": {
       "D": 365,
       "M": 1,
       "H": 129,
       "J": 23,
-      "K": 40,
+      "K": 41,
       "L": 9,
       "G": 1,
       "F": 34,
@@ -13939,6 +13939,28 @@
       ],
       "created_at": "2026-11-29T14:38:07.475Z",
       "updated_at": "2026-11-29T14:38:07.475Z"
+    },
+    "DOM-K-E8AAC15D": {
+      "id": "DOM-K-E8AAC15D",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "cagra`): Read cgo-build-testmdreferencescgo-build-testmd section 6",
+      "summary": "Read [cgo-build-test.md](references/cgo-build-test.md) section 6. -> Read [cgo-build-test.md](references/cgo-build-test.md) section 6.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://matrixorigin-matrixone/matrixorigin-matrixone-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "**G-GPU**",
+        "author_or_entity": "AI-Builder-Brain Project Learning (matrixorigin-matrixone)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-11-29T15:51:27.005Z",
+      "updated_at": "2026-11-29T15:51:27.005Z"
     }
   },
   "edges": [

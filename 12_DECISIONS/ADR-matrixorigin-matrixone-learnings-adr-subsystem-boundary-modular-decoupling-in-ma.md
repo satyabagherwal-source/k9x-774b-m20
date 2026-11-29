@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-15T17:14:27.296Z",
+  "timestamp": "2026-11-29T15:51:27.536Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matrixorigin-matrixone-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matrixorigin-matrixone-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-15T17:14:27.296Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T15:51:27.536Z`  
 > **Learning ID**: `LEARN-EVO-matrixorigin-matrixone-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of matrixorigin-matrixone-learnings, modular boundaries, 
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
-> **Source Version**: `f70c37b1`  
+> **Source Version**: `65405331`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-15T17:14:22.301Z  
+> **Timestamp**: 2026-11-29T15:46:01.082Z  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of matrixorigin-matrixone-learnings, modular boundaries, 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-15T17:14:22.294Z  
+> **Harvest Timestamp**: 2026-11-29T15:46:00.928Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of matrixorigin-matrixone-learnings, modular boundaries, 
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2065 stars
+- **Stars / Engagement**: 2069 stars
 
 ---
 
@@ -1468,6 +1468,10 @@ type serviceRoleState struct {
 type serviceSupervisor struct {
 	roles [serviceRoleCount]serviceRoleState
 
+	// Set before any role starts. A Python-only process must exit on worker
+	// failure so its process supervisor can restart it.
+	pythonWorkerRequired bool
+
 	shutdownOnce       sync.Once
 	shutdownErr        error
 	dynamicCleanupOnce sync.Once
@@ -2376,11 +2380,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #32771** (2026-11-15): **perf: avoid repeated TEXT assignment buffer growth**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #32751  ## What this PR does / why we need it:  A new TEXT/BLOB assignment result can repeatedly grow its payload area as large fields are appended. During operations such as ALTER's table copy, old and new buffers coexist and increase transient CN memory use.  For eligible empty, independently owned results, preflight the selected source values and reserve the required payload area once. Width or collation violations, partial selection, aliases, existing capacity, unsupported vector shapes, and allocations beyond the allocator's single-allocation limit keep the original path. The assignment still owns its output, and existing truncation, warning, error, and NULL behavior is preserved.  Validation on a CPU-only 57 host:  - Full `pkg/sql/plan/function` tests and package race test; focused race tests and 100 repeated concurrent-reader runs; incremental lint and format checks. - A four-field regression test reduces result-area allocations from four on the base to one. For one 8 MiB field and 31 64 KiB fields, result-area peak allocation decreases from 18,882,560 to 10,420,224 bytes when the large field comes first; with the large field last, cumulative allocations decrease from 21,692,416 to 10,420,224 bytes. - Isolated 1-CN SQL LOAD/ALTER comparisons verified all row hashes, NULLs, stri
+- **Issue #33451** (2026-11-29): **[4.2-dev] Wait for CDC task storage in the role-policy test**
+  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes:  Related to #32744.  ## What this PR does / why we need it:  On 4.2-dev, the embedded SQL endpoint can accept connections while the CN is still waiting for its task service to be published. In the failed Coverage job, the role-policy test sent its unrestricted CDC resume request during that window. The handler took its nil-service path and returned success before the test reached the real missing-task check. [Failed coverage worker](https://github.com/matrixorigin/matrixone/actions/runs/46271125009/job/141372049250).  Before the existing CDC assertions, wait for the admin CN's published task service and a successful read from its backing store. The readiness probe uses the test context, retries the store's existing not-ready result and does not mutate CDC state. The same fixture still checks the expected missing-task error and the active-policy rejection.  ### Validation  - Go 1.26.4, Linux/amd64. The exact `TestMandatoryRoleRulesAcrossConnections` passed with `-race -short -tags matrixone_test -count=1` and with set-mode coverage over the startup and CDC owners. - Incremental formatting, vet, pinned molint and golangci-lint for `./pkg/tests/issues/isolated` passed. - A local run of the original test reproduced the nil-service assertion. With a local test overlay holding the first four CN0 task-service publication attempts, the fixed test waited for publication and passed both missing-task checks
 
-- **Issue #32769** (2026-11-15): **perf: reduce CSV field copy amplification on 4.2-dev**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #32751. Port of main #32766.  ## What this PR does / why we need it:  CSV fragments spanning read blocks were assembled into a temporary growing buffer and then copied into the row buffer, repeating allocation even with a reusable row buffer. Append fragments directly into the caller-owned row/lookahead accumulator, retaining the single-block path.  Adapt the change to 4.2's raw record bounds and memory reservation callbacks. Growth grants still precede appends, and rejected lookahead preserves the prior empty-fragment error result. Keep the existing conservative reservation envelope.  Six alternating Linux/amd64 CPU benchmark samples with Go 1.26.4: - Reused plain 1 MiB / 8 MiB fields: 3,399,680 / 43,220,992 B/op -> 0; time improves about 44% / 55%. Four concurrent 1 MiB readers improve about 58%. - Tradeoff: serial small/wide CSV framing is about 3.6% / 3.5% slower (roughly 1 ns/field). Cold row capacity after an 8 MiB field is about 9.07 MiB versus 8 MiB (1 MiB: 1.20 versus 1 MiB). This targets large-value ingestion and does not make every workload better. - Parallel fixtures keep mutable row headers local to each goroutine. Corrected small-field concurrent controls do not establish a consistent regression; initial shared-header samples are superseded.  Validation: full csvparser n
+- **Issue #33448** (2026-11-29): **ci: pin Coverage to the fixture admission fix**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to issue #33429.  ## What this PR does / why we need it:  Pin the Coverage entrypoint, CS worker, Shanghai worker and identity contract to `51450fbf782e8b502de1482ff7398fffefc2ba14`. This picks up the reviewed S3 fixture from #33443 so otherwise eligible `main` PRs can use the existing CS queue again. The protected entrypoint serves both `main` and `4.2-dev`. [CI fix](https://github.com/matrixorigin/CI/pull/507)  Validated with 141 Coverage companion tests and 49 MatrixOne contract tests, including failed-group retry, pinned worker identity and superseded-run cleanup. A fresh MatrixOne PR run after merge will exercise the updated production entrypoint.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2397,8 +2401,517 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1893e5a` (2026-11-15)
-**Commit Message**: fix(ci): correct SCA closure and native test lifecycle ownership (#32717)
+### Incident Patch 1: `1bdce5ff` (2026-11-28)
+**Commit Message**: fix: handle decimal256 in switches that left it out (#10181 Step 9), consolidate all general type switch. (#33349)
+
+## What type of PR is this?
+
+- [x] BUG
+- [x] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+issue #10181
+
+## What this PR does / why we need it:
+
+`DECIMAL(p > 38)` columns are stored as `decimal256`, and DDL accepts
+them as primary keys. Step 7's decimal family found 138 switches that
+list decimal64 and decimal128 but not decimal256, and many of them crash
+or give wrong results on a decimal256 column.
+
+The first version of this PR added `decimal256` to each switch. That
+fixed the bugs, but the next new type would need the same 138 edits.
+This version removes the general switches instead and routes them
+through shared operations, one place per operation, so a new type is
+added once and every caller gets it. Switches that pick a per-type
+overload (a time function choosing its year, month or date variant) and
+per-row fast paths for a subset of types stay; their `default` now goes
+to the shared code instead of panicking.
+
+### The shared operations
+
+In `types`, each is one switch, so adding a type means adding one case:
+- `ValueText` / `AppendValueText`: the one text 
+
+**File**: `.agents/skills/mo-dev/SKILL.md` (modified, +9/-1)
+```diff
+@@ -62,6 +62,7 @@ Read a reference when its trigger applies:
+ | `colexec`/`process`/pipeline lifecycle, typed terminal signals, distributed dispatch/receiver hangs | [references/operator-pipeline.md](references/operator-pipeline.md) |
+ | Creating, holding, copying, or freeing a `bitmap.Bitmap` / `nulls.Nulls` outside a Vector; bitmap/nulls leaks; Gobra verification of bitmap/nulls | [references/bitmap-memory.md](references/bitmap-memory.md) |
+ | Creating, holding, copying, encoding, decoding, or freeing a `batch.Batch`; views, windows, borrowed batches; batch leaks or use-after-free; any change to the `Batch` struct or the batch encoding | [references/batch-memory.md](references/batch-memory.md) |
++| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
+ | Creating, holding, passing through, modifying, windowing, or freeing a `vector.Vector`; vector pools, read-only vectors; vector leaks or pool mismatches; any change to the `Vector` struct | [references/vector-memory.md](references/vector-memory.md) |
+ | Planner/explain/rewrite correctness or a credible overfit in product behavior | [references/counterexample-testing.md](references/counterexample-testing.md) |
+ | Vector/fulltext algorithm registry, build-tag registration, ISCP/CDC and index-plugin review | [references/index-plugin.md](references/index-plugin.md) |
+@@ -81,7 +82,7 @@ Read a reference when its trigger applies:
+ | **G-VECTOR** | Any change to the `vector.Vector` struct; code that creates, modifies, windows or frees a `Vector`, or passes one through an operator | Read [vector-memory.md](references/vector-memory.md). **Never add a field to `Vector` on your own decision: stop and get a human developer's careful review and confirmation first.** One owner per vector, one exact pool (nil = read-only), free only what you created, never modify an input in place. |
+ | **G-COUNTEREXAMPLE** | Planner/explain/rewrite correctness or a credible overfit in product behavior | Read the counterexample reference. Define invariant/negation/reachability and use independent public and typed oracles where each proves a distinct claim. Use the shared evidence checks for test or CI selection, assertions, and execution mode. |
+ | **G-INDEXPLUGIN** | Index algorithm dispatch/plugin/registry/ISCP paths change | Read the index-plugin reference and its review section. New SQL/catalog per-algorithm dispatch is forbidden. |
+-| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
++| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
+ | **G-STATIC-INCREMENTAL** | Any Go source/test edit or SCA failure | Derive the changed package closure from the merge base (including local staged/unstaged files), run gofmt/vet/lint only for that closure first, and escalate to the full repository scan only under the rules below. |
+ | **G-CI-TRIAGE** | A CI job fails, hangs, is cancelled, or is unexpectedly skipped | Capture the exact job step, SHA, platform/toolchain, and terminal result; classify code/static/test failure separately from network/cache/quota/disk/runner failure before changing code or deciding to rerun. |
+ | **G-EVIDENCE** | Before claiming pass/done or attributing a failure | Apply semantic evidence validity. Pending/empty selection/partial output is not a pass; a “pre-existing” claim requires the same failure at the verified clean baseline. |
+@@ -109,6 +110,13 @@ Read a reference when its trigger applies:
+ 7. Preserve user scope and permissions. Read-only review/diagnosis does not
+    authorize production changes, GitHub review submission, or other external
+    mutations.
+
+```
+
+**File**: `.agents/skills/mo-dev/references/type-dispatch.md` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++# Type dispatch
++
++How code that behaves differently per data type is structured. The goal: adding
++a type means one change in one place, and every caller is correct.
++
++## Two kinds of switch
++
++| Kind | What it does | Where it lives |
++|------|--------------|----------------|
++| **General** | Has to handle all, or almost all, types: format, parse, compare, hash, encode/decode, size, map key, SQL literal, min/max, statistics value, test data | Only in `pkg/container/types` or `pkg/container/vector`, as one switch or one table row per type. Callers get a function from it; they do not switch themselves. |
++| **Overload** | Picks between a few related ids to call the right variant: a time function choosing its date/datetime/timestamp version, a kernel for a numeric subfamily | Anywhere. It names only the ids it handles, and its `default` returns an error or calls the general path. |
++
++If a switch at a call site is growing toward "every type", it is a general
++switch in the wrong place. Do not extend it, even to add the one type it misses.
++Delete it and use the shared operation. If the shared operation lacks something,
++add it once in `types`/`vector`, with its case for every type.
++
++## Where the shared operations are
++
++- `pkg/container/types/traits_table.go`: per-type static facts (size, family
++  flags such as `IsDecimal`, `IsDateRelate`, `IsFloat`). Read a fact here, don't
++  re-list the ids.
++- `pkg/container/types`: one switch per value operation. `ValueText` /
++  `AppendValueText` (the one text form, for logs, dumps and error messages),
++  `AppendSQLLiteral` / `AppendMOSQLLiteral` (SQL literals), `ParseValue` (text
++  to value), `RawToFloat64` (order-preserving float64 for statistics).
++- `pkg/container/vector/type_ops.go`: the type-ops table. Each row gives the
++  per-type functions for a vector: `GetAny`/`SetAny`, `RowKey` / `RowKeyView` /
++  `RowKeyValue` (map keys), `ValueFromRaw` / `RawFromValue`, `ExportValue`
++  (values for CDC and index maintenance), `SetConstValue`. A new per-type
++  vector operation is a new column on this table, not a switch at the caller.
++  `TestValueTextCoversTypeOps` checks every type id against them.
++- Design: `docs/design/20261126-type-vft.md`.
++
++Prefer function pointers: resolve the type once to a function (from the table,
++or one switch that returns a closure or a generic instance), then call it.
++
++## Never dispatch inside a vector loop
++
++Every decision that depends on the type, the scale/width, or a constant argument
++(is the vector const, null-free, the same type as another, ...) is made **once,
++before the loop**. Then the loop calls one function, or runs one specialized
++loop, with no per-row `switch`, type assertion, or `if` on those facts.
++
++```go
++// wrong: decides the type for every row
++for i := 0; i < n; i++ {
++    switch typ.Oid {
++    case types.T_int64: ...
++    case types.T_decimal128: ...
++    }
++}
++
++// right: decide once, then loop
++fn := opsFor(typ)          // or a switch that picks a generic instance
++for i := 0; i < n; i++ {
++    fn(vec, i)
++}
++```
++
++The same applies to `if vec.IsConst()`, `if nulls.Any()`, and scale checks:
++branch once into separate loops, don't test on every row.
++
++## Checks
++
++- `TestTypeSwitchFamilies` and `pkg/container/types/testdata/README.md`: a switch
++  that names some members of a family must name all of them, or exactly one
++  subfamily. `typeswitch_baseline.txt` may only shrink.
++- When the test reports a missing member at a general switch outside
++  `types`/`vector`, the fix is to remove that switch and route through the
++  shared operation, not to add the member.
++- When outputs differ between the site switches being merged (error text,
++  number of fraction digits, quoting), pick one form and update the UT/BVT
++  expected results.
+```
+
+**File**: `.agents/skills/mo-self-review/SKILL.md` (modified, +4/-0)
+```diff
+@@ -48,6 +48,10 @@ the reachable artifact/input, and the consequence or missing required proof.
+ - Check authority during failure and recovery when two paths coexist. Count
+   steady-state and failure costs, including background work, compatibility
+   branches and operator burden. Tie each material cost to a concrete benefit.
++- Type dispatch: a switch or `if` chain over (almost) all type ids outside
++  `pkg/container/types`/`pkg/container/vector` is a finding; route it through
++  the shared operation. So is any type, scale or constness branch inside a
++  per-row vector loop; it must be resolved once before the loop.
+ - Check implementation, tests and docs independently. Count maintained
+   responsibilities and distinct oracles. A line-count change helps locate work
+   for review. It cannot establish improvement or bloat by itself.
+```
+
+**File**: `.claude/skills/mo-dev/SKILL.md` (modified, +4/-1)
+```diff
+@@ -20,6 +20,7 @@ Load only the reference needed for the task:
+ | `colexec` operator edits, `process` signal types, pipeline spools, Call/Reset cleanup, hung tests, distributed pipeline hangs, remote dispatch/receiver registration | [references/operator-pipeline.md](references/operator-pipeline.md) |
+ | Creating, holding, copying, or freeing a `bitmap.Bitmap` / `nulls.Nulls` outside a Vector; bitmap/nulls leaks or use-after-free; Gobra verification of bitmap/nulls | [references/bitmap-memory.md](references/bitmap-memory.md) |
+ | Creating, holding, copying, encoding, decoding, or freeing a `batch.Batch`; views, windows, borrowed batches; batch leaks or use-after-free; any change to the `Batch` struct or the batch encoding | [references/batch-memory.md](references/batch-memory.md) |
++| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
+ | Creating, holding, passing through, modifying, windowing, or freeing a `vector.Vector`; vector pools, read-only vectors; vector leaks or pool mismatches; any change to the `Vector` struct | [references/vector-memory.md](references/vector-memory.md) |
+ | Systematic regression design, counterexamples, white-box/black-box validation, planner/explain/rewrite correctness, avoiding scenario overfit | [references/counterexample-testing.md](references/counterexample-testing.md) |
+ | Vector/fulltext index algorithm work, plugin registry, GPU-only algorithm registration, index-plugin review | [references/index-plugin.md](references/index-plugin.md) |
+@@ -40,7 +41,7 @@ Consult the referenced material before acting:
+ | **G-GPU** | Before a GPU build/test (`MO_CL_CUDA=1`), or on CUDA/cuVS errors (missing Pixi activation, `gmake` jobserver, `nvcc`, `-lcuvs`/`-lcudart`, `unsupported index type: ivfpq\|cagra`) | Read [cgo-build-test.md](references/cgo-build-test.md) section 6. |
+ | **G-IDXPLUGIN** | Before adding/editing an index-algorithm plugin, OR adding any `switch`/`if` on an index **algo** name in `pkg/sql/{compile,plan}` or `pkg/catalog` | Read [index-plugin.md](references/index-plugin.md). Route through `pkg/indexplugin`; new algo switches are forbidden. |
+ | **G-IDXREVIEW** | Reviewing a diff that touches index-algorithm dispatch, `pkg/vectorindex/<algo>/plugin/`, `pkg/fulltext/plugin`, or `pkg/indexplugin` | Read [index-plugin.md](references/index-plugin.md) section 9 and run its greps. |
+-| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
++| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
+ | **G-DONE** | Before declaring "done"/"complete"/"passes" | Apply the completion gate below. |
+ | **G-TEST-FAIL** | `go test` returns non-zero or hangs >10s | Route by evidence: module/header/link/load errors → [cgo-build-test.md](references/cgo-build-test.md); operator/lifecycle/channel hangs → [operator-pipeline.md](references/operator-pipeline.md); ordinary assertion/panic failures → trace the owning code and test directly. Do not load unrelated references by default. |
+ | **G-TEST-EVIDENCE** | A test command yields no final PASS/FAIL, returns a session/process identifier, or leaves a test process alive | Treat it as still running or failed; poll, inspect the process, and capture its real exit status/stack. |
+@@ -223,3 +224,5 @@ Hard rule: never claim a failure is "pre-existing" without reproducing it at the
+ 11. Never introduce a framework, generic abstraction, subsystem, background worker, cache, or retry layer merely because a small/local defect could be generalized. Require multiple independent recurring needs, a stable shared contract, and lower total complexity after incl
+```
+
+**File**: `.claude/skills/mo-dev/references/type-dispatch.md` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++# Type dispatch
++
++How code that behaves differently per data type is structured. The goal: adding
++a type means one change in one place, and every caller is correct.
++
++## Two kinds of switch
++
++| Kind | What it does | Where it lives |
++|------|--------------|----------------|
++| **General** | Has to handle all, or almost all, types: format, parse, compare, hash, encode/decode, size, map key, SQL literal, min/max, statistics value, test data | Only in `pkg/container/types` or `pkg/container/vector`, as one switch or one table row per type. Callers get a function from it; they do not switch themselves. |
++| **Overload** | Picks between a few related ids to call the right variant: a time function choosing its date/datetime/timestamp version, a kernel for a numeric subfamily | Anywhere. It names only the ids it handles, and its `default` returns an error or calls the general path. |
++
++If a switch at a call site is growing toward "every type", it is a general
++switch in the wrong place. Do not extend it, even to add the one type it misses.
++Delete it and use the shared operation. If the shared operation lacks something,
++add it once in `types`/`vector`, with its case for every type.
++
++## Where the shared operations are
++
++- `pkg/container/types/traits_table.go`: per-type static facts (size, family
++  flags such as `IsDecimal`, `IsDateRelate`, `IsFloat`). Read a fact here, don't
++  re-list the ids.
++- `pkg/container/types`: one switch per value operation. `ValueText` /
++  `AppendValueText` (the one text form, for logs, dumps and error messages),
++  `AppendSQLLiteral` / `AppendMOSQLLiteral` (SQL literals), `ParseValue` (text
++  to value), `RawToFloat64` (order-preserving float64 for statistics).
++- `pkg/container/vector/type_ops.go`: the type-ops table. Each row gives the
++  per-type functions for a vector: `GetAny`/`SetAny`, `RowKey` / `RowKeyView` /
++  `RowKeyValue` (map keys), `ValueFromRaw` / `RawFromValue`, `ExportValue`
++  (values for CDC and index maintenance), `SetConstValue`. A new per-type
++  vector operation is a new column on this table, not a switch at the caller.
++  `TestValueTextCoversTypeOps` checks every type id against them.
++- Design: `docs/design/20261126-type-vft.md`.
++
++Prefer function pointers: resolve the type once to a function (from the table,
++or one switch that returns a closure or a generic instance), then call it.
++
++## Never dispatch inside a vector loop
++
++Every decision that depends on the type, the scale/width, or a constant argument
++(is the vector const, null-free, the same type as another, ...) is made **once,
++before the loop**. Then the loop calls one function, or runs one specialized
++loop, with no per-row `switch`, type assertion, or `if` on those facts.
++
++```go
++// wrong: decides the type for every row
++for i := 0; i < n; i++ {
++    switch typ.Oid {
++    case types.T_int64: ...
++    case types.T_decimal128: ...
++    }
++}
++
++// right: decide once, then loop
++fn := opsFor(typ)          // or a switch that picks a generic instance
++for i := 0; i < n; i++ {
++    fn(vec, i)
++}
++```
++
++The same applies to `if vec.IsConst()`, `if nulls.Any()`, and scale checks:
++branch once into separate loops, don't test on every row.
++
++## Checks
++
++- `TestTypeSwitchFamilies` and `pkg/container/types/testdata/README.md`: a switch
++  that names some members of a family must name all of them, or exactly one
++  subfamily. `typeswitch_baseline.txt` may only shrink.
++- When the test reports a missing member at a general switch outside
++  `types`/`vector`, the fix is to remove that switch and route through the
++  shared operation, not to add the member.
++- When outputs differ between the site switches being merged (error text,
++  number of fraction digits, quoting), pick one form and update the UT/BVT
++  expected results.
+```
+
+**File**: `.claude/skills/mo-self-review/SKILL.md` (modified, +4/-0)
+```diff
+@@ -49,6 +49,10 @@ These rules apply to Codex, Claude, and every other compatible reviewing agent.
+   abstractions without useful callers. Added complexity must earn its runtime
+   and maintenance cost through concrete functionality, correctness, robustness
+   or performance; avoid speculative generality and over-engineering.
++- Type dispatch: a switch or `if` chain over (almost) all type ids outside
++  `pkg/container/types`/`pkg/container/vector` is a finding; route it through
++  the shared operation. So is any type, scale or constness branch inside a
++  per-row vector loop; it must be resolved once before the loop.
+ - Test real entry points, boundaries and reachable unhappy paths with independent
+   oracles and minimal fixtures. Reject duplicated setup, implementation-mirroring
+   assertions and test volume that adds no distinct behavioral proof.
+```
+
+**File**: `docs/design/20261126-type-vft.md` (modified, +1/-1)
+```diff
+@@ -317,7 +317,7 @@ Each step is a separate PR and leaves the build green.
+ | 6 | **Done; one area worth it.** Each candidate from `oidscan -loops -invariant` was measured first. **Hash keys:** `fillNullableStr`, the general loop of nullable key encoding (key vectors with NULLs, or const), now resolves the vector once and runs a typed loop: fixed-size keys are 23–30% faster (decimal128 1865 → 1305 ns per 256 rows), varchar unchanged; an oracle test compares the encoded keys. **Not worth changing**, because the per-row work dwarfs a ~1 ns switch: `castToJSON` (42 ns/row for int64; 25 ns/row even for the json-to-json append, so hoisting would save about 2–3%), `jsonToNumeric` (decodes JSON per row), `NormalizeL2Array` (vector math per row), the prepared-cursor size estimators (formatting per row, or a rare path), and `timewin`, `ivf_create`, `productl2` (heavy per-row bodies). | medium |
+ | 6b | **Measured; not worth it.** MySQL result-row encoding (`appendResultSetTextRow2` / `BinaryRow2`) switches per row and column. `BenchmarkColumnSlicesRows` (1024 rows × 8 columns): 37 ns/cell text and 27 ns/cell binary for int64, 107–124 ns/cell for mixed columns. A CPU profile puts all type dispatch (the getters, `IsConst`, the switches) under 4%. The cost is elsewhere: writing to the connection buffer (`Conn.Append`, 18%), `IsNull` per cell (11%), and `fmt.Sprintf` inside `Datetime.String2` and `Decimal64.Format` (15% of the mixed case), plus per-cell allocations. Per-column encoders would remove at most the 4%. The formatting cost has since been removed by #33345, which formats dates, times and decimals without `fmt`; the buffer and per-cell allocation costs are worth a separate performance change, outside this design. | — |
+ | 7 | **Done (first part).** Two families added to `TestTypeSwitchFamilies`, defined by traits table flags: **decimal** (`IsDecimal`) and **temporal** (`IsDateRelate`). Candidates were measured first. 137 of the 155 decimal switches flagged miss exactly `T_decimal256`, and 81 temporal ones miss exactly `T_year`, both types added after the others: the forgotten-type pattern. **Integer** and **string** were left out: their flagged switches follow deliberate width and charset groupings (for example 54 handle only `int64`/`uint64`), so they would be noise. **The baseline now records the members each listed switch misses**, and the test fails when a listed switch misses another one. Before, it only stored counts, so a new type in a family went unnoticed in every switch already listed; adding a fake `T_decimal512` now fails 154 old switches. The "all types" rule is left out: the dispatch switches it targets moved onto tables in steps 3–5. | medium |
+-| 8 | **Done.** The remaining large switches in `readutil`, `aggexec`, `hashmap/keycodec` and `compile` were classified by their type-to-Go-type mapping. Only `aggexec` `appendValueToVector` was pure storage dispatch: it is now `vector.AppendRaw`, a new table operation (a NULL needs no payload). This fixes the aggregate executor `valueWindowExec` (`lag`/`lead`/`first_value`/`last_value`/`nth_value` built through `aggexec`) over `decimal256` and `year`: the switch left both out, so their values were appended as bytes into a fixed-size vector. SQL window queries are not affected: `pkg/sql/colexec/window` evaluates value functions in `processValueFuncRange` with `UnionOne`, which this change does not touch. The other switches build type-specific search, ordering, encoding or return-type logic, or are allowlists, so they stay switches, checked by `TestTypeSwitchFamilies` and its baseline (step 7). **Known gap, not fixed here:** the metadata MIN/MAX path in `compile` (`evalAggOptimize`) admits `year` and seeds its first partial from the zone map before its type switch, while `EncodeMergeGroup`/`DecodeMergeGroup` in `remoterun.go` have no `year` case, so a `year` partial result is not carried to a remote merge. This predates step 8. | medium |
++| 8 | **Done.** The remaining large switches in `readutil`, `aggexec`, `hashmap/keycodec` and `compile` were classified by their type-to-Go-type mapping. Only `aggexec` `appendValueToVector` was pure storage dispatch: it is now `vector.AppendRaw`, a new table operation (a NULL needs no payload). This fixes the aggregate executor `valueWindowExec` (`lag`/`lead`/`first_value`/`last_value`/`nth_value` built through `aggexec`) over `decimal256` and `year`: the switch left both out, so their values were appended as bytes into a fixed-size vector. SQL window queries are not affected: `pkg/sql/colexec/window` evaluates value functions in `processValueFuncRange` with `UnionOne`, which this change does not touch. The other switches build type-specific search, ordering, encoding or return-type logic, or are allowlists, so they stay switches, checked by `TestTypeSwitchFamilies` and its baseline (step 7). **A gap found here, fixed after step 8 (#33349):** the metadata MIN/MAX path in `compile` (`evalAggOptimize`) admitted `year` and
+```
+
+**File**: `pkg/catalog/tuplesParse.go` (modified, +4/-129)
+```diff
+@@ -415,137 +415,12 @@ func GenRows(bat *batch.Batch) [][]any {
+ 	}
+ 	for i := 0; i < bat.VectorCount(); i++ {
+ 		vec := bat.GetVector(int32(i))
+-		switch vec.GetType().Oid {
+-		case types.T_bool:
+-			col := vector.MustFixedColNoTypeCheck[bool](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_bit:
+-			col := vector.MustFixedColNoTypeCheck[uint64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_int8:
+-			col := vector.MustFixedColNoTypeCheck[int8](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_int16:
+-			col := vector.MustFixedColNoTypeCheck[int16](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_int32:
+-			col := vector.MustFixedColNoTypeCheck[int32](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_int64:
+-			col := vector.MustFixedColNoTypeCheck[int64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uint8:
+-			col := vector.MustFixedColNoTypeCheck[uint8](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uint16:
+-			col := vector.MustFixedColNoTypeCheck[uint16](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uint32:
+-			col := vector.MustFixedColNoTypeCheck[uint32](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uint64:
+-			col := vector.MustFixedColNoTypeCheck[uint64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_float32:
+-			col := vector.MustFixedColNoTypeCheck[float32](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_float64:
+-			col := vector.MustFixedColNoTypeCheck[float64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_date:
+-			col := vector.MustFixedColNoTypeCheck[types.Date](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_time:
+-			col := vector.MustFixedColNoTypeCheck[types.Time](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_datetime:
+-			col := vector.MustFixedColNoTypeCheck[types.Datetime](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_timestamp:
+-			col := vector.MustFixedColNoTypeCheck[types.Timestamp](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_enum:
+-			col := vector.MustFixedColNoTypeCheck[types.Enum](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_decimal64:
+-			col := vector.MustFixedColNoTypeCheck[types.Decimal64](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_decimal128:
+-			col := vector.MustFixedColNoTypeCheck[types.Decimal128](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_uuid:
+-			col := vector.MustFixedColNoTypeCheck[types.Uuid](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_TS:
+-			col := vector.MustFixedColNoTypeCheck[types.TS](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_Rowid:
+-			col := vector.MustFixedColNoTypeCheck[types.Rowid](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_Blockid:
+-			col := vector.MustFixedColNoTypeCheck[types.Blockid](vec)
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = col[j]
+-			}
+-		case types.T_char, types.T_varchar, types.T_binary, types.T_varbinary, types.T_blob, types.T_json, types.T_text, types.T_datalink, types.T_geometry:
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = vec.GetBytesAt(j)
+-			}
+-		case types.T_array_float32:
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = vector.GetArrayAt[float32](vec, j)
+-			}
+-		case types.T_array_float64:
+-			for j := 0; j < vec.Length(); j++ {
+-				rows[j][i] = vector.GetArrayAt[float64](vec, j)
+-			}
+-		default:
++		if !vector.SupportsAny(vec.GetType().Oid) {
+ 			panic(fmt.Sprintf("unspported type: %v", vec.GetType()))
+ 		}
++		for j := 0; j < vec.Length(); j++ {
++			rows[j][i] = vector.GetAny(vec, j, false)
++		}
+ 	}
+ 	return rows
+ }
+```
+
+---
+
+### Incident Patch 2: `65405331` (2026-11-29)
+**Commit Message**: ci: pin Coverage to the fixture admission fix (#33448)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [ ] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [x] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Related to issue #33429.
+
+## What this PR does / why we need it:
+
+Pin the Coverage entrypoint, CS worker, Shanghai worker and identity
+contract to `51450fbf782e8b502de1482ff7398fffefc2ba14`. This picks up
+the reviewed S3 fixture from #33443 so otherwise eligible `main` PRs can
+use the existing CS queue again. The protected entrypoint serves both
+`main` and `4.2-dev`. [CI
+fix](https://github.com/matrixorigin/CI/pull/507)
+
+Validated with 141 Coverage companion tests and 49 MatrixOne contract
+tests, including failed-group retry, pinned worker identity and
+superseded-run cleanup. A fresh MatrixOne PR run after merge will
+exercise the updated production entrypoint.
+
+**File**: `.github/workflows/coverage-identity-contract.yml` (modified, +1/-1)
+```diff
+@@ -94,7 +94,7 @@ jobs:
+       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+         with:
+           repository: matrixorigin/CI
+-          ref: 70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
++          ref: 51450fbf782e8b502de1482ff7398fffefc2ba14
+           path: .coverage-companion
+           persist-credentials: false
+           sparse-checkout: |
+```
+
+**File**: `.github/workflows/coverage-standby-worker.yaml` (modified, +2/-2)
+```diff
+@@ -22,7 +22,7 @@ jobs:
+     uses: ./.github/workflows/coverage-standby-identity.yaml
+   cs:
+     if: github.repository == 'matrixorigin/matrixone' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.pool == 'cs'
+-    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
++    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
+     with:
+       group: ${{ fromJSON(inputs.ticket).group }}
+       source: ${{ fromJSON(inputs.ticket).source }}
+@@ -37,7 +37,7 @@ jobs:
+       CS_S3_RUH_CONFIG: ${{ secrets.CS_S3_RUH_CONFIG }}
+   idc:
+     if: github.repository == 'matrixorigin/matrixone' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.pool == 'idc'
+-    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
++    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
+     with:
+       group: ${{ fromJSON(inputs.ticket).group }}
+       source: ${{ fromJSON(inputs.ticket).source }}
+```
+
+**File**: `.github/workflows/entrypoint.yaml` (modified, +1/-1)
+```diff
+@@ -140,7 +140,7 @@ jobs:
+     permissions:
+       contents: read
+       actions: write
+-    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
++    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
+     with:
+       bvt_generation: ${{ needs.preflight.outputs.generation }}
+       enable_4_2_dev: ${{ github.base_ref == '4.2-dev' }}
+```
+
+---
+
+### Incident Patch 3: `2237bb09` (2026-11-29)
+**Commit Message**: fix(colexec): preserve the COALESCE selection row domain (#33441)
 
 ## What type of PR is this?
 
@@ -2412,1567 +2925,225 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-Fixes #32664
-Fixes #32706
-Fixes #32715
-
-Related to #32544, #32570, #32423, #32422, #32324, #32185 and #32179.
-These historical incidents are not claimed fixed by this PR; the local
-controls do not establish their original causes.
-
-Supersedes #32666.
+Related to #33181
 
 ## What this PR does / why we need it:
 
-Correct CI dependency selection and test ownership boundaries that cause
-unnecessary work or make failures wait on resources that cannot
-complete. The branch is rebased on main. This change does not add
-runners or change DWARF settings.
+Follow-up to the review of #33266. A reused nullable vector can retain a
+NULL bitmap longer than the current batch. Intersecting it with the
+remaining rows in `COALESCE` grew the selection and caused a later typed
+Python routine to reject the batch.
 
-- **SCA selection:** traverse `go list` production and test variants
-before mapping them to package owners, preventing a test-only reverse
-edge from pulling in unchanged production consumers. Changed production
-still seeds its variants, and uncertain discovery or broad fan-out still
-selects full analysis. Real Go/Make fixtures cover both internal and
-external tests, reverse edges and fallbacks.
-- **Bootstrap 
+Use a read-only prefix view for the longer NULL bitmap. This keeps the
+current selection length and avoids an allocation. Shorter and
+equal-length bitmaps use the existing word-wise intersection. The
+external routine keeps checking its input row domain.
 
-**File**: `.github/ci/static-analysis.cjs` (modified, +20/-16)
+The Decimal mul/sub and OR-LIKE reuse benchmarks now construct their
+partial mask once before timing and release it at subbenchmark teardown.
+The expression selection benchmark also releases its existing hoisted
+mask.
+
+Validation
+
+- The new bound expression regression fails on the base with a 128-row
+selection on a 3-row batch. On the fix, it returns the expected values
+before and 
+
+**File**: `pkg/sql/colexec/evalExpression.go` (modified, +8/-1)
 ```diff
-@@ -19,7 +19,7 @@ const { category, immutableChanges } = require('./change-scope.cjs');
- 
- // Emit one bounded record per main-module package/variant. Go owns import and
- // build-tag resolution, including test-only importers; no source import parser.
--const inventoryFields = 'Name,ImportPath,Dir,Module,Imports,TestImports,XTestImports,' +
-+const inventoryFields = 'Name,ImportPath,Dir,Module,Imports,' +
-   'GoFiles,CgoFiles,TestGoFiles,XTestGoFiles';
- 
- // go list emits adjacent JSON objects rather than an array. Frame the objects;
-@@ -49,7 +49,6 @@ function inventory(text) {
-           const generatedMain = p.Name === 'main' && p.ImportPath.endsWith('.test') &&
-             p.GoFiles?.length && p.GoFiles.every(file => path.isAbsolute(file));
-           records.push({ id: p.ImportPath, dir: p.Dir, imports: p.Imports || [],
--            testImports: p.TestImports || [], xTestImports: p.XTestImports || [],
-             sources: [...(generatedMain ? [] : p.GoFiles || []), ...(p.CgoFiles || []),
-               ...(p.TestGoFiles || []), ...(p.XTestGoFiles || [])] });
-         }
-@@ -95,36 +94,41 @@ function selectPackages(files, records, root, report = () => {}) {
-     owners.set(relative, owner);
-     variants.set(record.id, owner);
-   }
-+  // Imports already resolves production, internal-test and external-test
-+  // variants. Keep those identities until traversal ends: a test importer does
-+  // not make its owner's unchanged production consumers affected.
-   for (const record of records) {
--    const owner = variants.get(record.id);
--    for (const imported of [...(record.imports || []), ...(record.testImports || []),
--      ...(record.xTestImports || [])]) {
--      const dependency = variants.get(imported);
--      if (!dependency) {
-+    for (const imported of record.imports || []) {
-+      if (!variants.has(imported)) {
-         // A main-module test variant missing from discovery is not a known
-         // external dependency. Do not guess how its package ID maps.
-         if (imported.includes(' [')) return full('test variant is missing from the verified graph');
-         continue;
-       }
--      if (!reverse.has(dependency)) reverse.set(dependency, new Set());
--      reverse.get(dependency).add(owner);
-+      if (!reverse.has(imported)) reverse.set(imported, new Set());
-+      reverse.get(imported).add(record.id);
-     }
-   }
-   const selected = new Set();
--  const production = [];
-+  const production = new Set();
-   for (const file of changed) {
-     const owner = owners.get(path.posix.dirname(file));
-     if (!owner) return full('changed package is missing from the verified graph');
-     selected.add(owner);
--    if (!file.endsWith('_test.go')) production.push(owner);
-+    if (!file.endsWith('_test.go')) production.add(owner);
-   }
--  const seen = new Set(production);
--  for (let i = 0; i < production.length; i++) {
--    for (const consumer of reverse.get(production[i]) || []) {
--      selected.add(consumer);
-+  // A changed production source belongs to every active variant of its owner.
-+  const pending = [];
-+  for (const [id, owner] of variants) {
-+    if (production.has(owner)) pending.push(id);
-+  }
-+  const seen = new Set(pending);
-+  for (let i = 0; i < pending.length; i++) {
-+    for (const consumer of reverse.get(pending[i]) || []) {
-+      selected.add(variants.get(consumer));
-       if (!seen.has(consumer)) {
-         seen.add(consumer);
--        production.push(consumer);
-+        pending.push(consumer);
-       }
-     }
-   }
-```
-
-**File**: `.github/ci/static-analysis.test.cjs` (modified, +25/-3)
-```diff
-@@ -40,6 +40,24 @@ test('complete package selection follows production and test imports, not test r
-   assert.deepEqual(selectPackages([file('pkg/a/a.go', 'D')], records, root), ['./pkg/a', './pkg/b', './pkg/c']);
- });
- 
-+test('test dependencies preserve variant identity through the reverse closure', () => {
-+  const packages = records.slice(0, 8).map(p => ({ ...p, imports: [] }));
-+  const [a, b, c, d] = packages;
-+  c.imports = [b.id];
-+  d.imports = [c.id];
-+  const bTest = { id: `${b.id}_test [${b.id}.test]`, dir: b.dir, imports: [a.id] };
-+  const graph = [...packages, bTest];
-+  assert.deepEqual(selectPackages([file('pkg/a/a.go')], graph, root), ['./pkg/a', './pkg/b']);
-+  assert.deepEqual(selectPackages([file('pkg/b/b.go')], graph, root), ['./pkg/b', './pkg/c', './pkg/d']);
-+  assert.deepEqual(selectPackages([file('pkg/a/a_test.go')], graph, root), ['./pkg/a']);
-+
-+  // A production file also belongs to variants compiled for another owner's tests.
-+  const bVariant = { id: `${b.id} [${a.id}.test]`, dir: b.dir, imports: [] };
-+  const aTest = { id: `${a.id}_test [${a.id}.test]`, dir: a.dir, imports: [bVariant.id] };
-+  const variantGraph = packages.map(p => ({ ...p, imports: [] }));
-+  assert.deepEqual(selectPackages([file('pkg/b/b.go')], [...variantGraph, bVariant, aTest], root), ['./pkg/a', './pkg/b']);
-+});
-+
- test('uncertain inputs and broad changes retain full analysis', () => {
-   for (const files of [null, [], [file('README.md')], [file('go.mod')], [file('cgo/x.c')],
-     [file('.golangci.yml')], [file('pkg/a/testdata/input.go')], [file('pkg/gone/x.go', 'D')],
-@@ -53,7 +71,7 @@ test('uncertain inputs and broad changes retain full analysis', () => {
- 
- test('Go JSON inventory is framed without interpreting braces inside strings', () => {
-   const p = { ImportPath: 'example.org/pkg/a', Dir: '/repo/pkg/a', Module: { Main: true },
--    Imports: ['external/{quoted}"'], TestImports: ['testing'] };
-+    Imports: ['external/{quoted}"'] };
-   const parsed = inventory(`${JSON.stringify({ ImportPath: 'fmt' })}\n${JSON.stringify(p)}\n`);
-   assert.equal(parsed.length, 1);
-   assert.deepEqual(parsed[0].imports, p.Imports);
-@@ -107,8 +125,12 @@ test('real Make consumer shares selection, keeps full override, and propagates a
-   fs.writeFileSync(path.join(repo, 'go.mod'), 'module example.org/project\n\ngo 1.23.0\n');
-   for (const name of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
-     const p = path.join(repo, 'pkg', name); fs.mkdirSync(p, { recursive: true });
--    fs.writeFileSync(path.join(p, `${name}.go`), `package ${name}\n${name === 'b' ? 'import _ "example.org/project/pkg/a"\n' : ''}func Value() int { return 1 }\n`);
--    if (name === 'c') fs.writeFileSync(path.join(p, 'c_test.go'), 'package c_test\nimport _ "example.org/project/pkg/a"\n');
-+    const dependency = { b: 'a', d: 'c', e: 'd' }[name];
-+    fs.writeFileSync(path.join(p, `${name}.go`), `package ${name}\n${dependency ? `import _ "example.org/project/pkg/${dependency}"\n` : ''}func Value() int { return 1 }\n`);
-+    if (name === 'c') {
-+      fs.writeFileSync(path.join(p, 'c_test.go'), 'package c_test\nimport _ "example.org/project/pkg/a"\n');
-+      fs.writeFileSync(path.join(p, 'c_internal_test.go'), 'package c\nimport _ "example.org/project/pkg/a"\n');
-+    }
-   }
-   const source = path.resolve(__dirname, '../..');
-   fs.mkdirSync(path.join(repo, '.github/ci'), { recursive: true });
-```
-
-**File**: `pkg/embed/cluster_test.go` (modified, +53/-0)
-```diff
-@@ -21,11 +21,13 @@ import (
- 	"errors"
- 	"flag"
- 	"fmt"
-+	"net"
- 	"os"
- 	"os/exec"
- 	"path/filepath"
- 	"sort"
- 	"strconv"
-+	"strings"
- 	"sync"
- 	"sync/atomic"
- 	"testing"
-@@ -1801,3 +1803,54 @@ func TestClusterAndLegacyPortAllocatorsShareLeases(t *testing.T) {
- 	}
- 	require.False(t, locked)
- }
-+
-+// A frontend constructor can fail after the engine starts catalog replay and
-+// before the CN heartbeat is published. Teardown must retire both owners.
-+func TestCNFrontendConstructionFailureReleasesResources(t *testing.T) {
-+	socket := filepath.Join(t.TempDir(), strings.Repeat("s", 160))
-+	var frontendAddress string
-+	value, err := NewCluster(WithTesting(), WithCNCount(1), WithPreStart(func(op ServiceOperator) {
-+		if op.ServiceType() == metadata.ServiceType_CN {
-+			op.Adjust(func(cfg *ServiceConfig) {
-+				cfg.CN.Frontend.UnixSocketAddress = socket
-+				frontendAddress = net.JoinHostPort("127.0.0.1", strconv.Itoa(int(cfg.CN.Frontend.Port)))
-+			})
-+		}
-+	}))
-+	require.NoError(t, err)
-+	c := value.(*cluster)
-+	t.Cleanup(func() {
-+		require.NoError(t, c.Close())
-+		require.True(t, c.CloseComplete())
-+		require.NoError(t, os.RemoveAll(c.options.dataPath))
-+	})
-+	failure := errors.New("injected Unix frontend construction failure")
-+	var panicValue any
-+	var failed cnservice.Service
-+	// Recover only at the existing test seam, in the constructor's goroutine;
-+	// the real production constructor and rollback still own every resource.
-+	c.startFn = func(op *operator) (err error) {
-+		if op.serviceType == metadata.ServiceType_CN {
-+			defer func() {
-+				if value := recover(); value != nil {
-+					panicValue = value
-+					failed, _ = op.reset.svc.(cnservice.Service)
-+					err = failure
-+				}
-+			}()
-+		}
-+		return op.StartContext(c.startup.context())
-+	}
-+	require.ErrorIs(t, c.Start(), failure)
-+	require.NotNil(t, panicValue)
-+	require.Contains(t, fmt.Sprint(panicValue), "listen unix "+socket)
-+	require.NotNil(t, failed)
-+	state, ok := failed.(interface{ CloseComplete() bool })
-+	require.True(t, ok)
-+	require.True(t, state.CloseComplete(), "failed CN construction must finish its owned cleanup")
-+	require.NoError(t, c.Close())
-+	require.True(t, c.CloseComplete())
-+	rebound, err := net.Listen("tcp", frontendAddress)
-+	require.NoError(t, err, "failed frontend handoff must release its TCP listener")
-+	require.NoError(t, rebound.Close())
-+}
-```
-
-**File**: `pkg/frontend/cdc_restart_timeout_fallback_test.go` (added, +193/-0)
-```diff
-@@ -0,0 +1,193 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package frontend
-+
-+import (
-+	"context"
-+	"errors"
-+	"flag"
-+	"os"
-+	"os/exec"
-+	"strings"
-+	"sync"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/matrixorigin/matrixone/pkg/catalog"
-+	"github.com/matrixorigin/matrixone/pkg/cdc"
-+	"github.com/matrixorigin/matrixone/pkg/defines"
-+	"github.com/matrixorigin/matrixone/pkg/pb/task"
-+	ie "github.com/matrixorigin/matrixone/pkg/util/internalExecutor"
-+)
-+
-+type restartCatalogOperation struct {
-+	sql        string
-+	account    uint32
-+	accountSet bool
-+}
-+
-+type restartCatalogRecorder struct {
-+	*blockingRestartPublicationExecutor
-+	mu         sync.Mutex
-+	operations []restartCatalogOperation
-+}
-+
-+func (r *restartCatalogRecorder) record(ctx context.Context, sql string) {
-+	account, err := defines.GetAccountId(ctx)
-+	r.mu.Lock()
-+	r.operations = append(r.operations, restartCatalogOperation{sql: sql, account: account, accountSet: err == nil})
-+	r.mu.Unlock()
-+}
-+
-+func (r *restartCatalogRecorder) Exec(ctx context.Context, sql string, opts ie.SessionOverrideOptions) error {
-+	_, err := r.ExecWithStatus(ctx, sql, opts)
-+	return err
-+}
-+
-+func (r *restartCatalogRecorder) ExecWithStatus(ctx context.Context, sql string, opts ie.SessionOverrideOptions) (ie.InternalExecStatus, error) {
-+	r.record(ctx, sql)
-+	return r.blockingRestartPublicationExecutor.ExecWithStatus(ctx, sql, opts)
-+}
-+
-+func (r *restartCatalogRecorder) Query(ctx context.Context, sql string, opts ie.SessionOverrideOptions) ie.InternalExecResult {
-+	r.record(ctx, sql)
-+	return r.blockingRestartPublicationExecutor.Query(ctx, sql, opts)
-+}
-+
-+// The larger restart test exercises a real race. Pin the alternative where
-+// publication has committed running before timeout persistence reads the
-+// catalog, so the fallback and its ownership fence have explicit oracles.
-+func TestRestartTimeoutRepairsLateRunningCatalogState(t *testing.T) {
-+	const childMarker = "MO_TEST_CDC_TIMEOUT_FALLBACK_CHILD"
-+	child := os.Getenv(childMarker) == "error-controls"
-+	var once sync.Once
-+	var childOutput []byte
-+	var childErr error
-+	runErrorControls := func() {
-+		ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
-+		defer cancel()
-+		args := []string{"-test.run=^TestRestartTimeoutRepairsLateRunningCatalogState$", "-test.v", "-test.count=1", "-test.timeout=20s"}
-+		if testing.CoverMode() != "" {
-+			coverageDir := ""
-+			if f := flag.Lookup("test.gocoverdir"); f != nil {
-+				coverageDir = f.Value.String()
+@@ -1630,7 +1630,14 @@ func (expr *FunctionExpressionExecutor) EvalCoalesce(proc *process.Process, batc
+ 		case result.IsConst() || result.GetNulls().IsEmpty():
+ 			remaining.Clear()
+ 		default:
+-			remaining.And(result.GetNulls().GetBitmap())
++			nullRows := result.GetNulls().GetBitmap()
++			if nullRows.Len() > remaining.Len() {
++				// A reused result can retain a NULL bitmap longer than this batch.
++				var currentRows bitmap.Bitmap
++				currentRows.InitView(nullRows, 0, remaining.Len())
++				nullRows = &currentRows
 +			}
-+			if coverageDir == "" {
-+				coverageDir = os.Getenv("GOCOVERDIR")
-+			}
-+			if coverageDir == "" {
-+				childErr = errors.New("the child must contribute to the parent coverage profile")
-+				return
-+			}
-+			args = append(args, "-test.gocoverdir="+coverageDir)
-+		}
-+		command := exec.CommandContext(ctx, os.Args[0], args...)
-+		command.Env = append(os.Environ(), childMarker+"=error-controls")
-+		childOutput, childErr = command.CombinedOutput()
-+	}
-+	cases := []struct {
-+		name, initial, owner, final string
-+		fallback, wantError         bool
-+	}{
-+		{"timed out and running", cdc.CDCState_Running, "timed out", cdc.CDCState_Failed, true, false},
-+		{"missing owner", cdc.CDCState_Running, "missing", cdc.CDCState_Running, false, true},
-+		{"pending owner", cdc.CDCState_Running, "pending", cdc.CDCState_Running, false, true},
-+		{"conflicting paused state", cdc.CDCState_Paused, "timed out", cdc.CDCState_Paused, true, true},
-+		{"still restarting", cdc.CDCState_Restarting, "timed out", cdc.CDCState_Failed, false, false},
-+	}
-+	for _, tc := range cases {
-+		if child && !tc.wantError {
-+			continue
-+		}
-+		t.Run(tc.name, func(t *testing.T) {
-+			if tc.wantError && !child {
-+				// These errors consume a process-wide logging budget. A single
-+				// child isolates them and is also used for selected subtests.
-+				once.Do(runErrorControls)
-+				require.NoError(t, childErr, "isolated error controls: %s", childOutput)
-+				name := strings.ReplaceAll(tc.name, " ", "_")
-+				require.Contains(t, string(childOutput), "--- PASS: TestRestartTimeoutRepairsLateRunningCatalogState/"+name)
-+				return
-+			}
-+			store := newBlockingRestartPublicationExecutor()
-+			// This test fixes the catalog's starting state; it does not park a
-+			// publication. An unexpected running update must not hang it.
-+			store.unblock()
-+			store.state = tc.initial
-+			recorder := &restartCatalogRecorder{b
-```
-
-**File**: `pkg/frontend/mysql_cmd_executor_test.go` (modified, +47/-1)
-```diff
-@@ -174,6 +174,23 @@ func TestDoComQueryParseErrorReplacesPreviousDiagnostics(t *testing.T) {
- 	require.Equal(t, 1, info.length())
- 	require.Equal(t, []uint16{1064}, info.codes)
- 	require.NotContains(t, info.msgs, "stale diagnostic marker")
-+	t.Run("restore outer statement after parse error", func(t *testing.T) {
-+		previous := ses.GetStmtInfo()
-+		t.Cleanup(func() { ses.SetTStmt(previous) })
-+		outer := &motrace.StatementInfo{Statement: []byte("outer statement")}
-+		ses.SetTStmt(outer)
-+		ses.appendErrorDiagnostic(1000, "stale diagnostic marker")
-+		execCtx := newTestExecCtx(ctx, ctrl)
-+		execCtx.ses = ses
-+		err := doComQuery(ses, execCtx, &UserInput{sql: "select from"})
-+		require.Error(t, err)
-+		require.Same(t, outer, ses.GetStmtInfo(), "a nested request must return the outer statement to its owner")
-+		ses.appendErrorDiagnostic(1064, err.Error())
-+		info := ses.diagnosticsSnapshot()
-+		require.Equal(t, 1, info.length())
-+		require.Equal(t, []uint16{1064}, info.codes)
-+		require.NotContains(t, info.msgs, "stale diagnostic marker")
-+	})
- }
- 
- func TestDoComQueryParseErrorRedactsMongoDBSelector(t *testing.T) {
-@@ -9167,6 +9184,9 @@ func TestJsonPlanHandlerRefreshesTerminalResourceSummary(t *testing.T) {
- 	require.Nil(t, unmarshaled.buffer)
- 	require.Nil(t, unmarshaled.marshalHandler)
- 	require.Nil(t, unmarshaled.Marshal(context.Background()))
-+	unmarshaled.SetResourceSummary(summary)
-+	var absent *jsonPlanHandler
-+	absent.SetResourceSummary(summary)
- }
- 
- func TestSchedulingTracePlanHandlerMarshalsLazilyOnce(t *testing.T) {
-@@ -10888,6 +10908,14 @@ func TestMysqlCmdExecutor_HandleShowBackendServers(t *testing.T) {
- 
- }
- 
-+func enableParseErrorTracer(t *testing.T) {
-+	t.Helper()
-+	provider := motrace.GetTracerProvider()
-+	wasEnabled := provider.IsEnable()
-+	t.Cleanup(func() { provider.SetEnable(wasEnabled) })
-+	provider.SetEnable(true)
-+}
-+
- func Test_RecordParseErrorStatement(t *testing.T) {
- 	ctrl := gomock.NewController(t)
- 	defer ctrl.Finish()
-@@ -10916,7 +10944,7 @@ func Test_RecordParseErrorStatement(t *testing.T) {
- 		Ctx:  context.TODO(),
- 	}
- 
--	motrace.GetTracerProvider().SetEnable(true)
-+	enableParseErrorTracer(t)
- 	_, err := RecordParseErrorStatement(context.TODO(), ses, proc, time.Now(), nil, nil, moerr.NewInternalErrorNoCtx("test"))
- 	assert.Nil(t, err)
- 
-@@ -10936,6 +10964,24 @@ func Test_RecordParseErrorStatement(t *testing.T) {
- 
- }
- 
-+func TestRecordParseErrorStatementRestoresTracer(t *testing.T) {
-+	provider := motrace.GetTracerProvider()
-+	wasEnabled := provider.IsEnable()
-+	t.Cleanup(func() { provider.SetEnable(wasEnabled) })
-+	for _, enabled := range []bool{false, true} {
-+		t.Run(fmt.Sprintf("initial=%t", enabled), func(t *testing.T) {
-+			provider.SetEnable(enabled)
-+			require.True(t, t.Run("enable tracer", func(t *testing.T) {
-+				enableParseErrorTracer(t)
-+				require.Same(t, provider, motrace.GetTracerProvider())
-+				require.True(t, provider.IsEnable())
-+			}))
-+			require.Same(t, provider, motrace.GetTracerProvider())
-+			require.Equal(t, enabled, provider.IsEnable())
-+		})
-+	}
-+}
-+
- func Test_getExplainOption(t *testing.T) {
- 	ctx := context.TODO()
- 	var option *explain.ExplainOptions
-```
-
-**File**: `pkg/frontend/server.go` (modified, +16/-7)
-```diff
-@@ -844,13 +844,6 @@ func NewMOServer(
- 	if err != nil {
- 		logutil.Panicf("start server failed with %+v", err)
- 	}
--	setRtMgr(service, rm)
--	rm.setBaseService(baseService)
--	if baseService != nil {
--		rm.setSessionMgr(baseService.SessionMgr())
--	}
--	// TODO asyncFlushBatch
--	unixAddr := pu.SV.GetUnixSocketAddress()
- 	mo := &MOServer{
- 		addr:    addr,
- 		uaddr:   pu.SV.UnixSocketAddress,
-@@ -859,6 +852,21 @@ func NewMOServer(
- 		handler: rm.Handler,
- 		service: service,
- 	}
-+	constructed := false
-+	defer func() {
-+		if !constructed {
-+			if err := mo.Stop(); err != nil {
-+				logutil.Errorf("failed to stop partially constructed frontend: %v", err)
-+			}
-+		}
-+	}()
-+	setRtMgr(service, rm)
-+	rm.setBaseService(baseService)
-+	if baseService != nil {
-+		rm.setSessionMgr(baseService.SessionMgr())
-+	}
-+	// TODO asyncFlushBatch
-+	unixAddr := pu.SV.GetUnixSocketAddress()
- 	listenerTcp, err := net.Listen("tcp", addr)
- 	if err != nil {
- 		logutil.Panicf("start server failed with %+v", err)
-@@ -871,6 +879,7 @@ func NewMOServer(
++			remaining.And(nullRows)
  		}
- 		mo.listeners = append(mo.listeners, listenerUnix)
  	}
-+	constructed = true
- 	return mo
- }
- 
-```
-
-**File**: `pkg/frontend/server_test.go` (modified, +95/-1)
-```diff
-@@ -18,8 +18,11 @@ import (
- 	"context"
- 	"database/sql"
- 	"errors"
-+	"fmt"
- 	"io"
- 	"net"
-+	"path/filepath"
-+	"strings"
- 	"sync"
- 	"testing"
- 	"time"
-@@ -40,14 +43,18 @@ type closeErrorListener struct {
- 
- type testMOServerBaseService struct {
- 	MockBaseService
--	id string
-+	id              string
-+	sessionMgrPanic error
- }
- 
- func (s *testMOServerBaseService) ID() string {
- 	return s.id
- }
- 
- func (s *testMOServerBaseService) SessionMgr() *queryservice.SessionManager {
-+	if s.sessionMgrPanic != nil {
-+		panic(s.sessionMgrPanic)
-+	}
  	return nil
- }
- 
-@@ -131,6 +138,69 @@ func TestMOServerEmptyUnixAddressUsesTCPOnly(t *testing.T) {
- 	require.NoError(t, rebound.Close())
- }
- 
-+func TestMOServerConstructorFailureReleasesResources(t *testing.T) {
-+	for _, network := range []string{"session-manager", "tcp", "unix"} {
-+		t.Run(network, func(t *testing.T) {
-+			address := "127.0.0.1:0"
-+			var occupied net.Listener
-+			if network != "session-manager" {
-+				var err error
-+				occupied, err = net.Listen("tcp", address)
-+				require.NoError(t, err)
-+				t.Cleanup(func() { _ = occupied.Close() })
-+				address = occupied.Addr().String()
-+			}
-+			pu := config.NewParameterUnit(&config.FrontendParameters{}, nil, nil, nil)
-+			pu.SV.SetDefaultValues()
-+			pu.SV.KillRountinesInterval = 1
-+			pu.SV.UnixSocketAddress = ""
-+			if network == "unix" {
-+				require.NoError(t, occupied.Close())
-+				// Filesystem preflight succeeds; only the Unix bind must fail.
-+				pu.SV.UnixSocketAddress = filepath.Join(t.TempDir(), strings.Repeat("s", 160))
-+			}
-+			ctx, cancel := context.WithCancel(t.Context())
-+			defer cancel() // Also retires old-code workers in the negative control.
-+			service := &testMOServerBaseService{id: t.Name()}
-+			if network == "session-manager" {
-+				service.sessionMgrPanic = errors.New("injected session manager panic")
-+			}
-+			var failure any
-+			func() {
-+				defer func() { failure = recover() }()
-+				NewMOServer(ctx, address, pu, nil, service)
-+			}()
-+			require.NotNil(t, failure)
-+			if network == "session-manager" {
-+				require.Same(t, service.sessionMgrPanic, failure, "cleanup must preserve the original panic")
-+			} else {
-+				require.Contains(t, fmt.Sprint(failure), "listen "+network)
-+			}
-+			if network == "unix" {
-+				require.Contains(t, fmt.Sprint(failure), pu.SV.UnixSocketAddress)
-+			}
-+			require.NoError(t, ctx.Err(), "constructor cleanup must not cancel its caller")
-+			manager := getRtMgr(service.id)
-+			require.NotNil(t, manager)
-+			if !assert.ErrorIs(t, manager.ctx.Err(), context.Canceled) {
-+				cancel() // Release old-code workers before checking the listener.
-+			}
-+			joined := make(chan struct{})
-+			go func() { manager.workerWG.Wait(); close(joined) }()
-+			select {
-+			case <-joined:
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("frontend constructor left its routine manager worker running")
-+			}
-+			if network == "unix" {
-+				rebound, err := net.Listen("tcp", address)
-+				require.NoError(t, err, "Unix bind failure must release the earlier TCP listener")
-+				require.NoError(t, rebound.Close())
-+			}
-+		})
-+	}
-+}
-+
- func TestMOServerStopJoinsConnectionCleanup(t *testing.T) {
- 	ctx, cancel := context.WithCancel(t.Context())
- 	defer cancel()
-@@ -297,6 +367,30 @@ func Test_handshake(t *testing.T) {
- 	assert.NoError(t, err)
- }
- 
-+func TestMOServerHandleRequestReturnsPeerEOF(t *testing.T) {
-+	service := t.Name()
-+	InitServerLevelVars(service)
-+	t.Cleanup(func() { serverVarsMap.Delete(service) })
-+	allocator := NewLeakCheckAllocator()
-+	setSessionAlloc(service, allocator)
-+	pu := config.NewParameterUnit(&config.FrontendParameters{}, nil, nil, nil)
-+	pu.SV.SetDefaultValues()
-+	serverConn, peer := net.Pipe()
-+	t.Cleanup(func() { _ = serverConn.Close(); _ = peer.Close() })
-+	conn, err := NewIOSession(serverConn, pu, service)
-+	require.NoError(t, err)
-+	t.Cleanup(func() { _ = conn.Close() })
-+	// net.Pipe rejects setting a new deadline after its peer closes. Arm the
-+	// bounded read now and prevent ReadFromConn from resetting that deadline.
-+	conn.timeout = 0
-+	require.NoError(t, serverConn.SetReadDeadline(time.Now().Add(time.Second)))
-+	require.NoError(t, peer.Close())
-+	server := &MOServer{running: true}
-+	require.Equal(t, io.EOF, server.handleRequest(conn))
-+	require.NoError(t, conn.Close())
-+	require.True(t, allocator.CheckBalance())
-+}
-+
- // TestMOServerTerminatesConnectionOnClientQuit proves the COM_QUIT contract
- // at the connection owner: the MySQL wire protocol makes the client send
- // COM_QUIT and wait for the server (not the client) to close the connection.
 ```
 
-**File**: `pkg/frontend/trace_ownership_test.go` (added, +219/-0)
+**File**: `pkg/sql/colexec/evalExpressionDecimalMulSub_test.go` (modified, +5/-2)
 ```diff
-@@ -0,0 +1,219 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -269,12 +269,15 @@ func BenchmarkDecimalMulSubExpression(b *testing.B) {
+ 				if strings.HasPrefix(mode, "generic") {
+ 					executor = root
+ 				}
+-				_, err = executor.Eval(p, []*batch.Batch{input}, boolSelection(mask))
++				sel := boolSelection(mask)
++				b.Cleanup(sel.Free)
++				batches := []*batch.Batch{input}
++				_, err = executor.Eval(p, batches, sel)
+ 				require.NoError(b, err)
+ 				b.ReportAllocs()
+ 				b.ResetTimer()
+ 				for b.Loop() {
+-					_, err = executor.Eval(p, []*batch.Batch{input}, boolSelection(mask))
++					_, err = executor.Eval(p, batches, sel)
+ 					if err != nil {
+ 						b.Fatal(err)
+ 					}
+```
+
+**File**: `pkg/sql/colexec/evalExpressionSubjectReuse_test.go` (modified, +4/-2)
+```diff
+@@ -878,13 +878,15 @@ func BenchmarkORLikeSubjectReuseBatch(b *testing.B) {
+ 							mask[i] = i%2 == 0
+ 						}
+ 					}
+-					_, err = executor.Eval(proc, batches, boolSelection(mask))
++					sel := boolSelection(mask)
++					b.Cleanup(sel.Free)
++					_, err = executor.Eval(proc, batches, sel)
+ 					require.NoError(b, err)
+ 					b.ReportAllocs()
+ 					b.SetBytes(int64(len(values[0]) * rows))
+ 					b.ResetTimer()
+ 					for range b.N {
+-						if _, err := executor.Eval(proc, batches, boolSelection(mask)); err != nil {
++						if _, err := executor.Eval(proc, batches, sel); err != nil {
+ 							b.Fatal(err)
+ 						}
+ 					}
+```
+
+**File**: `pkg/sql/colexec/eval_selection_bench_test.go` (modified, +1/-0)
+```diff
+@@ -91,6 +91,7 @@ func BenchmarkEvalSelection(b *testing.B) {
+ 					}
+ 				}
+ 				sel := boolSelection(bools)
++				b.Cleanup(sel.Free)
+ 				executor, err := NewExpressionExecutor(proc, e.expr())
+ 				require.NoError(b, err)
+ 				defer executor.Free()
+```
+
+**File**: `pkg/sql/colexec/external_routine_eval_test.go` (modified, +64/-0)
+```diff
+@@ -228,6 +228,70 @@ func TestExternalRoutineEvalRejectsSelectionForEmptyRowDomain(t *testing.T) {
+ 	require.ErrorContains(t, err, "selection has 1 rows, expected 0")
+ }
+ 
++func TestCoalesceKeepsSelectionInBatchRowDomain(t *testing.T) {
++	proc := testutil.NewProcess(t)
++	defer proc.Free()
++	proc.SetQueryId("coalesce-row-domain")
++	proc.GetSessionInfo().TimeZone = time.UTC
++	proc.GetSessionInfo().User = "root"
++	proc.Base.StmtProfile = &process.StmtProfile{}
++	proc.GetStmtProfile().SetQueryStart(time.Date(2026, 9, 10, 1, 2, 3, 4000, time.UTC))
 +
-+package frontend
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"testing"
-+	"time"
-+
-+	"github.com/google/uuid"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/config"
-+	"github.com/matrixorigin/matrixone/pkg/frontend/constant"
-+	plan0 "github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/util/resource"
-+	"github.com/matrixorigin/matrixone/pkg/util/trace/impl/motrace"
-+)
-+
-+// The tracer is process-global; each case borrows it only for the lifetime of
-+// the real statement and its memory epoch.
-+func TestRecordStatementTraceOwnership(t *testing.T) {
-+	provider := motrace.GetTracerProvider()
-+	// The frontend test provider is initialized with the no-op exporter. It
-+	// leaves these statements with this test, allowing deterministic release.
-+	require.IsType(t, motrace.NoopBatchProcessor{}, motrace.GetGlobalBatchProcessor())
-+	wasEnabled := provider.IsEnable()
-+	t.Cleanup(func() { provider.SetEnable(wasEnabled) })
-+	provider.SetEnable(true)
-+
-+	newSession := func(t *testing.T) *Session {
-+		t.Helper()
-+		service := t.Name()
-+		InitServerLevelVars(service)
-+		t.Cleanup(func() { serverVarsMap.Delete(service) })
-+		pu := config.NewParameterUnit(&config.FrontendParameters{}, nil, nil, nil)
-+		pu.SV.SetDefaultValues()
-+		setPu(service, pu)
-+		proto := &internalProtocol{result: &internalExecResult{}}
-+		require.Equal(t, "0.0.0.0:0", proto.Peer())
-+		require.Equal(t, "0.0.0.0:0", proto.GetStr(PEER))
-+		ses := NewSession(context.Background(), service, proto, nil)
-+		ses.SetTenantInfo(&TenantInfo{Tenant: "trace_account", User: "trace_user"})
-+		t.Cleanup(ses.Close)
-+		t.Cleanup(func() {
-+			h := ses.GetTxnHandler()
-+			h.mu.Lock()
-+			h.txnOp, h.txnCtx = nil, nil
-+			h.mu.Unlock()
-+		})
-+		return ses
++	runtime := &externalRoutineCaptureRuntime{}
++	proc.Base.UdfService = runtime
++	column := func(pos int32) *planpb.Expr {
++		return &planpb.Expr{
++			Typ:  planpb.Type{Id: int32(types.T_int64)},
++			Expr: &planpb.Expr_Col{Col: &planpb.ColRef{ColPos: pos}},
++		}
 +	}
-+	installTxn := func(ses *Session, id uuid.UUID) {
-+		op := newTestTxnOp()
-+		op.meta.ID = append([]byte(nil), id[:]...)
-+		h := ses.GetTxnHandler()
-+		h.mu.Lock()
-+		h.txnOp, h.txnCtx = op, context.Background()
-+		h.mu.Unlock()
++	first := bindTestFunction(t, proc, "+", column(0), makePlan2Int64ConstExprWithType(1))
++	call := testExternalRoutineCall(t, "SCALAR", udf.NullCallHandler)
++	fallback := &planpb.Expr{
++		Typ: call.ReturnType,
++		Expr: &planpb.Expr_F{F: &planpb.Function{
++			Args:        []*planpb.Expr{column(1)},
++			RoutineCall: call,
++		}},
 +	}
-+	start := func(t *testing.T, ses *Session) (context.Context, *motrace.StatementInfo, *resource.Root) {
-+		t.Helper()
-+		ctx, err := RecordStatement(context.Background(), ses, ses.GetProc(), nil, time.Now(), "select 17", constant.ExternSql, true)
++	executor, err := NewExpressionExecutor(proc, bindTestFunction(t, proc, "coalesce", first, fallback))
++	require.NoError(t, err)
++	defer executor.Free()
++
++	const largeRows = 128
++	a, b := make([]int64, largeRows), make([]int64, largeRows)
++	for i := range a {
++		a[i] = int64(i + 1)
++		b[i] = 10 * a[i]
++	}
++	makeBatch := func(rows int, nullRows []uint64) *batch.Batch {
++		input := batch.NewWithSize(2)
++		input.Vecs[0] = testutil.MakeInt64Vector(a[:rows], nullRows, proc.Mp())
++		input.Vecs[1] = testutil.MakeInt64Vector(b[:rows], nil, proc.Mp())
++		input.SetRowCount(rows)
++		return input
++	}
++
++	small := makeBatch(3, []uint64{1})
++	defer small.Clean(proc.Mp())
++	// The late NULL extends the reusable arithmetic result's NULL bitmap.
++	large := makeBatch(largeRows, []uint64{1, largeRows - 1})
++	defer large.Clean(proc.Mp())
++	for _, input := range []*batch.Batch{small, large, small} {
++		result, err := executor.Eval(proc, []*batch.Batch{input}, nil)
 +		require.NoError(t, err)
-+		stmt := ses.GetStmtInfo()
-+		require.NotNil(t, stmt)
-+		row := motrace.SingleStatementTable.GetRow(ctx)
-+		t.Cleanup(func() {
-+			stmt.EndStatement(ctx, nil, 0, 0, 0)
-+			stmt.FillRow(ctx, row)
-+			row.Free()
-+			stmt.Free()
-+			ses.SetTStmt(nil)
-+		})
-+		root := resource.RootFromContext(ctx)
-+		require.NotNil(t, root)
-+		return ctx, stmt, root
++		require.Equal(t, input.RowCount(), result.Length())
++		if input == small {
++			require.True(t, result.GetNulls().IsEmpty())
++			require.Equal(t, []int64{2, 21, 4}, vector.MustFixedColNoTypeCheck[int64](result))
++		}
 +	}
++	require.Len(t, runtime.invocations, 3)
++	require.Equal(t, 1, runtime.invocations[0].Length)
++	require.Equal(t, 2, runtime.invocations[1].Length)
++	require.Equal(t, 1, runtime.invocations[2].Length)
++}
 +
-+	t.Run("active transaction and available epoch", func(t *testing.T) {
-+		ses := newSession(t)
-+		id := uuid.MustParse("01020304-0506-0708-090a-0b0c0d0e0f10")
-+		installTxn(ses, id)
-+		ctx, stmt, root := start(t, ses)
-+		require.Equal(t, id[:], stmt.TransactionID[:])
-+		require.Equal(t, "trace_account", stmt.Account)
-+		require.Equal(t, "trace_user", stmt.User)
-+		require.Equal(t, "0.0.0.0:0", stmt.Host)
-+		require.Equal(t, constant.ExternSql, stmt.SqlSourceType)
-+		require.Equal(t, "select 17", string(stmt.Statement))
-+		pool := ses.GetProc().Mp()
-+		allocation, err := pool.Alloc(64, true)
-+		require.NoError(t, err)
-+		pool.Free(allocation)
-+		require.GreaterOrEqual(t, root.PreResponseSummary().Memory.MaxDomainPeakLiveBytes, uint64(64))
-+		stmt.EndStatement(ctx, nil, 0, 0, 0)
-+		token := pool.StartResourcePeakEpoch()
-+		require.NotNil(t, token, "statement completion must release its pool epoch")
-+		_, ok := pool.EndResourcePeakEpoch(token)
-+		require.True(t, ok)
-+	})
-+
-+	t.Run("transaction acquired after statement starts", func(t *testing.T) {
-+		ses := newSession(t)
-+		ctx, stmt, _ := start(t, ses)
-+		require.Equal(t, motrace.NilTxnID, stmt.TransactionID)
-+		require.NoError(t, RecordStatementTxnID(ctx, ses))
-+		require.Equal(t, motrace.NilTxnID, stmt.TransactionID)
-+		id := uuid.MustParse("11121314-1516-1718-191a-1b1c1d1e1f20")
-+		installTxn(ses, id)
-+		require.NoError(t, RecordStatementTxnID(ctx, ses))
-+		require.Equal(t, id[:], stmt.TransactionID[:])
-+		got := ses.GetTxnId()
-+		require.Equal(t, id[:], got[:])
-+		installTxn(ses, uuid.MustParse("21222324-2526-2728-292a-2b2c2d2e2f30"))
-+		require.NoError(t, RecordStatementTxnID(ctx, ses))
+ func TestNewExpressionExecutorDispatchesTypedRoutineCall(t *testing.T) {
+ 	proc := testutil.NewProcess(t)
+ 	defer proc.Free()
 ```
 
----
-
-### Incident Patch 2: `88100ce0` (2026-11-15)
-**Commit Message**: fix(pSpool): reserve batch backing without planning slices (#32754)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [x] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Related to #32751.
-
-## What this PR does / why we need it:
-
-Reserve cached backing across the uncopied batch suffix without
-allocating request or copy-index slices. After caching `[empty, 128
-MiB]`, copying `[1 MiB, 128 MiB]` previously let the small column
-consume the only large block. The revised real-Vector diagnostic uses
-about **129 MiB target native backing/peak instead of 256 MiB**,
-preserving every payload byte. This is a component result, not a CN
-RSS/OOM claim. 4.2-dev counterpart: #32758.
-
-Exact compatible hits and current needs that dominate future needs can
-reuse backing directly. Other needs are visited largest-first through a
-constant-size cursor, followed by source-order undersized fallback.
-Best-fit searches first reject insufficient or already-worse capacities
-before checking allocation provenance; the chosen block, tie order and
-attachment checks are identical. Logical needs replace historical spare
-backing size. P
-
-**File**: `pkg/container/pSpool/batch_cache_test.go` (added, +226/-0)
+**File**: `test/distributed/cases/udf_python/control_flow.result` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,226 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package pSpool
-+
-+import (
-+	"bytes"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-+	"github.com/matrixorigin/matrixone/pkg/container/batch"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+)
-+
-+func newSpoolSizeBatch(tb testing.TB, mp *mpool.MPool, sizes []int, alias bool) *batch.Batch {
-+	tb.Helper()
-+	source := batch.NewWithSize(len(sizes))
-+	tb.Cleanup(func() { source.Clean(mp) })
-+	for i, size := range sizes {
-+		if size == -2 {
-+			var err error
-+			source.Vecs[i], err = vector.NewConstBytes(types.T_text.ToType(), []byte("constant"), 1, mp)
-+			require.NoError(tb, err)
-+			continue
-+		}
-+		if size < 0 {
-+			continue
-+		}
-+		source.Vecs[i] = vector.NewOffHeapVecWithType(types.T_text.ToType())
-+		require.NoError(tb, vector.AppendBytes(source.Vecs[i], bytes.Repeat([]byte{byte(i + 1)}, size), false, mp))
-+	}
-+	if alias {
-+		source.Vecs = append(source.Vecs, source.Vecs[len(sizes)-1])
-+	}
-+	source.SetRowCount(1)
-+	return source
-+}
-+
-+func TestCachedBatchCopiesMixedShapes(t *testing.T) {
-+	for _, test := range []struct {
-+		name                       string
-+		columns                    int
-+		largeBytes                 int
-+		largeFirst, alias          bool
-+		descriptorSlack, decorated bool
-+	}{
-+		{"small_first_exact", 2, 8192, false, false, false, false},
-+		{"small_first_spare_capacity", 2, 8191, false, false, false, false},
-+		{"large_first_control", 2, 8192, true, false, false, false},
-+		{"large_first_spare_capacity", 2, 8191, true, false, false, false},
-+		{"aliased_large_column", 2, 8192, false, true, false, false},
-+		{"wide_batch", 40, 8192, false, false, false, false},
-+		{"spare_descriptor_capacity", 2, 8192, false, false, true, false},
-+		{"nil_null_and_constant", 5, 8192, false, false, false, true},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			sourceMP := mpool.MustNewZeroNoFixed()
-+			t.Cleanup(func() { defer mpool.DeleteMPool(sourceMP); require.Zero(t, sourceMP.CurrNB()) })
-+			seedSizes, nextSizes := make([]int, test.columns), make([]int, test.columns)
-+			large, small := test.columns-1, 0
-+			if test.largeFirst {
-+				large, small = 0, test.columns-1
-+			}
-+			seedSizes[large], nextSizes[large], nextSizes[small] = 8192, test.largeBytes, 1024
-+			if test.decorated {
-+				seedSizes[1], nextSizes[1], seedSizes[2], nextSizes[2] = -2, -2, -1, -1
-+			}
-+			seed := newSpoolSizeBatch(t, sourceMP, seedSizes, test.alias)
-+			source := newSpoolSizeBatch(t, sourceMP, nextSizes, test.alias)
-+			if test.decorated {
-+				seed.Vecs[3].SetNull(0)
-+				source.Vecs[3].SetNull(0)
-+			}
-+			if test.descriptorSlack {
-+				require.NoError(t, source.Vecs[small].PreExtend(512, sourceMP))
-+			}
-+			mp := mpool.MustNewZeroNoFixed()
-+			t.Cleanup(func() { defer mpool.DeleteMPool(mp); require.Zero(t, mp.CurrNB()) })
-+			cache := initCachedBatch(mp, 1)
-+			t.Cleanup(cache.free)
-+			copyAndReturn := func(src *batch.Batch, checkMemory bool) {
-+				copied, useCache, id, err := cache.GetCopiedBatch(src)
-+				require.NoError(t, err)
-+				defer cache.CacheBatch(useCache, id, copied)
-+				require.Equal(t, src.RowCount(), copied.RowCount())
-+				var required int64
-+				for i, vec := range src.Vecs {
-+					if vec == nil {
-+						require.Nil(t, copied.Vecs[i])
-+						continue
-+					}
-+					require.Equal(t, vec.GetBytesAt(0), copied.Vecs[i].GetBytesAt(0))
-+					require.Equal(t, vec.IsNull(0), copied.Vecs[i].IsNull(0))
-+					if test.alias && i == len(src.Vecs)-1 {
-+						require.Same(t, copied.Vecs[i-1], copied.Vecs[i])
-+					} else {
-+						required += int64(vec.Length()*vec.GetType().TypeSize() + cap(vec.GetArea()))
-+					}
-+				}
-+				if checkMemory {
-+					require.LessOrEqual(t, mp.CurrNB(), required,
-+						"small columns must not consume the only cached backing needed by a later large column")
-+				}
-+			}
-+			copyAndReturn(seed, false)
-+			copyAndReturn(source, true)
-+			copyAndReturn(source, true)
-+		})
-+	}
-+}
-+
-+func TestCachedBatchMixedShapeFailureReturnsBacking(t *testing.T) {
-+	sourceMP := mpool.MustNewZeroNoFixed()
-+	t.Cleanup(func() { defer mpool.DeleteMPool(sourceMP); require.Zero(t, sourceMP.CurrNB()) })
-+	seed := newSpoolSizeBatch(t, sourceMP, []int{64, 0, 8192}, true)
-+	source := newSpoolSizeBatch(t, sourceMP, []int{64, 1024, 8192}, true)
-+	const limit = 1 << 20
+@@ -44,6 +44,13 @@ from control_values order by id;
+ 1  ¦  99  𝄀
+ 2  ¦  99  𝄀
+ 3  ¦  99
++select cast(sum(coalesce(
++(case when result in (2, 8192, 8194) then cast(null as bigint) else result end) + 1,
++python_bvt_add_one(cast(result * 10 as int))
++)) as bigint) as coalesce_sum
++from generate_series(1, 8195) g;
++➤ coalesce_sum[-5,64,0]  𝄀
++33738797
+ select python_bvt_empty_input(value) as never_returned
+ from control_values where 1 = 0;
+ ➤ never_returned[4,32,0]
 ```
 
-**File**: `pkg/container/pSpool/copy.go` (modified, +340/-32)
+**File**: `test/distributed/cases/udf_python/control_flow.sql` (modified, +7/-0)
 ```diff
-@@ -101,13 +101,32 @@ func (cb *cachedBatch) GetCopiedBatch(
- 		dst.Attrs[i] = src.Attrs[i]
- 	}
+@@ -39,6 +39,13 @@ select id,
+             else 99 end as guarded
+ from control_values order by id;
  
--	// copy vectors.
-+	memoryCache := &cb.buffer.bytesCache[cacheID]
-+	planned := false
-+	hasAliases := false
++-- COALESCE keeps the fallback selection within each batch, including the three-row tail.
++select cast(sum(coalesce(
++    (case when result in (2, 8192, 8194) then cast(null as bigint) else result end) + 1,
++    python_bvt_add_one(cast(result * 10 as int))
++)) as bigint) as coalesce_sum
++from generate_series(1, 8195) g;
 +
-+copyVectors:
- 	for i := range dst.Vecs {
- 		vec := src.Vecs[i]
--		if vec == nil || dst.Vecs[i] != nil {
-+		if vec == nil {
- 			continue
- 		}
-+		if dst.Vecs[i] != nil {
-+			if !planned {
-+				continue
-+			}
-+			if hasAliases {
-+				for _, previous := range src.Vecs[:i] {
-+					if previous == vec {
-+						continue copyVectors
-+					}
-+				}
-+			}
-+		}
- 		if vec.HasBorrowedBacking() {
-+			if dst.Vecs[i] != nil {
-+				continue
-+			}
- 			dst.Vecs[i], err = vec.RetainedReadonlyViewWithMP(cb.mp)
- 			if err != nil {
- 				cb.CacheBatch(true, cacheID, dst)
-@@ -122,80 +141,82 @@ func (cb *cachedBatch) GetCopiedBatch(
- 		}
- 
- 		typ := *vec.GetType()
--		selection := vec.AllocationAccountSelection()
--		if selection == nil {
--			dst.Vecs[i] = vector.NewOffHeapVecWithType(typ)
--		} else {
--			dst.Vecs[i], err = vector.NewOffHeapVecWithTypeAndAllocation(
--				typ,
--				selection,
--			)
--			if err != nil {
--				cb.CacheBatch(true, cacheID, dst)
--				return nil, false, 0, err
-+		if dst.Vecs[i] == nil {
-+			selection := vec.AllocationAccountSelection()
-+			if selection == nil {
-+				dst.Vecs[i] = vector.NewOffHeapVecWithType(typ)
-+			} else {
-+				dst.Vecs[i], err = vector.NewOffHeapVecWithTypeAndAllocation(
-+					typ,
-+					selection,
-+				)
-+				if err != nil {
-+					cb.CacheBatch(true, cacheID, dst)
-+					return nil, false, 0, err
-+				}
- 			}
- 		}
- 
-+		destination := dst.Vecs[i]
- 		if vec.IsConst() {
--			if err = vector.GetConstSetFunction(typ, cb.mp)(dst.Vecs[i], vec, 0, vec.Length()); err != nil {
-+			if err = vector.GetConstSetFunction(typ, cb.mp)(destination, vec, 0, vec.Length()); err != nil {
- 				cb.CacheBatch(true, cacheID, dst)
- 				return nil, false, 0, err
- 			}
- 
- 		} else {
--			if err = cb.buffer.bytesCache[cacheID].
--				setSuitableDataAreaToVector(
--					len(vec.GetData()),
--					len(vec.GetArea()),
--					dst.Vecs[i],
--				); err != nil {
-+			planned, hasAliases, err = memoryCache.prepareCopyBacking(src, dst, i, planned, hasAliases)
-+			if err != nil {
- 				cb.CacheBatch(true, cacheID, dst)
- 				return nil, false, 0, err
- 			}
--			dst.Vecs[i].Reset(typ)
-+
-+			destination.Reset(typ)
- 			if err = vector.GetUnionAllFunction(typ, cb.mp)(
--				dst.Vecs[i],
-+				destination,
- 				vec); err != nil {
- 				cb.CacheBatch(true, cacheID, dst)
- 				return nil, false, 0, err
- 			}
- 
--			dst.Vecs[i].SetSorted(vec.GetSorted())
-+			destination.SetSorted(vec.GetSorted())
- 		}
- 		if vec.HasGrouping() {
- 			groupingRows := vec.GetGrouping().GetBitmap().Len()
- 			if groupingRows < 0 || groupingRows > int64(math.MaxInt) {
- 				cb.CacheBatch(true, cacheID, dst)
- 				return nil, false, 0, mpool.ErrAllocationAccountInvalid
- 			}
--			if err = dst.Vecs[i].PreExtendGrouping(
-+			if err = destination.PreExtendGrouping(
- 				int(groupingRows),
- 				cb.mp,
- 			); err != nil {
- 				cb.CacheBatch(true, cacheID, dst)
- 				return nil, false, 0, err
- 			}
--			dst.Vecs[i].SetGrouping(vec.GetGrouping())
-+			destination.SetGrouping(vec.GetGrouping())
- 		}
--		dst.Vecs[i].SetIsBin(vec.GetIsBin())
-+		destination.SetIsBin(vec.GetIsBin())
- 		if vec.IsConst() {
- 			// GetUnionAllFunction already propagates row provenance for the
- 			// non-constant path. Constants still need their scalar metadata
- 			// copied after the const setter has materialized the value.
--			if err = vec.CopyPrepareParamMetadataToWithMP(dst.Vecs[i], cb.mp); err != nil {
-+			if err = vec.CopyPrepareParamMetadataToWithMP(destination, cb.mp); err != nil {
- 				cb.CacheBatch(true, cacheID, dst)
- 				return nil, false, 0, err
- 			}
--			if err = dst.Vecs[i].SetRuntimeStringDomainWithMP(vec.GetRuntimeStringDomainAt(0), cb.mp); err != nil {
-+			if err = destination.SetRuntimeStringDomainWithMP(vec.GetRuntimeStringDomainAt(0), cb.mp); err != nil {
- 				cb.CacheBatch(true, cacheID, dst)
- 				return nil, false, 0, err
- 			}
- 		}
- 
--		// range src and found the same vector.
--		for j := i + 1; j < len(src.Vecs); j++ {
--			if dst.Vecs[j] == nil && src.Vecs[j] == vec {
--				dst.Vecs[j] = dst.Vecs[i]
-+		if !planned {
-+			// range src and found the same vector.
-+			for j := i + 1; j < len(src.Vecs); j++ {
-+				if dst.Vecs[j] == nil && src.Vecs[j] == vec {
-+					dst.Vecs[j] = dst.Vecs[i]
-+				}
- 			}
- 		}
- 	}
-@@ -208,6 +229,103 @@ func (cb *cachedBatch) GetCopiedBatch(
- 	return dst, true, cacheID, nil
- }
- 
-+// prepareCopyBacking keeps whole-batch reservation off the copy loop's
-+// common path. A final column cannot compete with a later request.
-+func (mc *oneBatchMemoryCache) prepareCopyBacking(src, dst *batch.Batch, column int, planned, aliases bool) (bool, bool, error) {
-+	if planned || len(mc.buffers) == 0 {
-+		return planned, aliases, nil
-+	}
-+	source := src.Vecs[column]
-+	dataSize := source.Length() * source.GetType().TypeSize()
-+	areaSize := len(source.GetArea())
-+	if column == len(src
-```
-
-**File**: `pkg/container/pSpool/copy_memory_test.go` (added, +127/-0)
-```diff
-@@ -0,0 +1,127 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package pSpool
-+
-+import (
-+	"bytes"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-+	"github.com/matrixorigin/matrixone/pkg/container/batch"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+)
-+
-+func copySpoolBatchAtPeak(t *testing.T, cache *cachedBatch, source *batch.Batch) (copied *batch.Batch, peak uint64) {
-+	t.Helper()
-+	epoch := cache.mp.StartResourcePeakEpoch()
-+	require.NotNil(t, epoch)
-+	defer func() {
-+		var ok bool
-+		peak, ok = cache.mp.EndResourcePeakEpoch(epoch)
-+		require.True(t, ok)
-+	}()
-+	copied, use, id, err := cache.GetCopiedBatch(source)
-+	if err == nil {
-+		t.Cleanup(func() { cache.CacheBatch(use, id, copied) })
-+	}
-+	require.NoError(t, err)
-+	return copied, 0
-+}
-+
-+func TestCachedBatchGrowthReleasesEarlierBacking(t *testing.T) {
-+	sourceMP := mpool.MustNewZeroNoFixed()
-+	t.Cleanup(func() { defer mpool.DeleteMPool(sourceMP); require.Zero(t, sourceMP.CurrNB()) })
-+	makeSource := func(sizes ...int) *batch.Batch {
-+		source := batch.NewWithSize(len(sizes))
-+		t.Cleanup(func() { source.Clean(sourceMP) })
-+		for i, size := range sizes {
-+			source.Vecs[i] = vector.NewOffHeapVecWithType(types.T_text.ToType())
-+			require.NoError(t, vector.AppendBytes(source.Vecs[i], bytes.Repeat([]byte{byte(i + 1)}, size), false, sourceMP))
-+		}
-+		source.SetRowCount(1)
-+		return source
-+	}
-+	seed, source := makeSource(1024, 0), makeSource(2048, 4096)
-+	mp := mpool.MustNewZeroNoFixed()
-+	t.Cleanup(func() { defer mpool.DeleteMPool(mp); require.Zero(t, mp.CurrNB()) })
-+	cache := initCachedBatch(mp, 1)
-+	t.Cleanup(cache.free)
-+	copied, use, id, err := cache.GetCopiedBatch(seed)
-+	require.NoError(t, err)
-+	cache.CacheBatch(use, id, copied)
-+	copied, peak := copySpoolBatchAtPeak(t, cache, source)
-+	for i, vec := range source.Vecs {
-+		require.Equal(t, vec.GetBytesAt(0), copied.Vecs[i].GetBytesAt(0))
-+	}
-+	// Giving the old 1KiB area to the first column releases it during its
-+	// 2KiB growth. Holding it until the later 4KiB copy adds needless overlap.
-+	require.LessOrEqual(t, peak, uint64(mp.CurrNB()), "earlier growth must release old backing before later allocations")
-+}
-+
-+func TestCachedBatchCreatesBorrowedSnapshotInCopyOrder(t *testing.T) {
-+	sourceMP := mpool.MustNewZeroNoFixed()
-+	t.Cleanup(func() { defer mpool.DeleteMPool(sourceMP); require.Zero(t, sourceMP.CurrNB()) })
-+	const rows = 512
-+	fill := func(vec *vector.Vector, size int) {
-+		require.NoError(t, vec.PreExtendWithArea(rows, size, sourceMP))
-+		value := bytes.Repeat([]byte("x"), size)
-+		for row := range rows {
-+			data := value
-+			if row != 0 {
-+				data = nil
-+			}
-+			require.NoError(t, vector.AppendBytes(vec, data, false, sourceMP))
-+		}
-+	}
-+	original := vector.NewOffHeapVecWithType(types.T_text.ToType())
-+	t.Cleanup(func() { original.Free(sourceMP) })
-+	fill(original, 128)
-+	private := vector.NewOffHeapVecWithType(types.T_text.ToType())
-+	t.Cleanup(func() { private.Free(sourceMP) })
-+	require.NoError(t, private.CopyWithReadonlyArea(original, sourceMP))
-+	makeSource := func(size int) *batch.Batch {
-+		source := batch.NewWithSize(3)
-+		t.Cleanup(func() { source.Clean(sourceMP) })
-+		source.Vecs[0] = vector.NewOffHeapVecWithType(types.T_text.ToType())
-+		fill(source.Vecs[0], size)
-+		var err error
-+		source.Vecs[1], err = private.RetainedReadonlyViewWithMP(sourceMP)
-+		require.NoError(t, err)
-+		source.Vecs[2] = source.Vecs[1]
-+		source.SetRowCount(rows)
-+		return source
-+	}
-+	seed, source := makeSource(8192), makeSource(13568)
-+	mp := mpool.MustNewZeroNoFixed()
-+	t.Cleanup(func() { defer mpool.DeleteMPool(mp); require.Zero(t, mp.CurrNB()) })
-+	cache := initCachedBatch(mp, 1)
-+	t.Cleanup(cache.free)
-+	copied, use, id, err := cache.GetCopiedBatch(seed)
-+	require.NoError(t, err)
-+	cache.CacheBatch(use, id, copied)
-+	copied, peak := copySpoolBatchAtPeak(t, cache, source)
-+	for i, vec := range source.Vecs {
-+		for row := range rows {
-+			require.Equal(t, vec.GetBytesAt(row), copied.Vecs[i].GetBytesAt(row))
-+		}
-+	}
-+	require.Same(t, copied.Vecs[1], copied.Vecs[2])
-+	// The ordinary column must finish growing and releasing its old area
-+	// before the later borrowed column allocates its descriptor snapshot.
-+	require.LessOrEqual(t, peak, uint64(mp.CurrNB()), "borrowed descriptors must not overlap an earlier c
-```
-
-**File**: `pkg/container/pSpool/copy_producer_benchmark_test.go` (added, +123/-0)
-```diff
-@@ -0,0 +1,123 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package pSpool
-+
-+import (
-+	"bytes"
-+	"runtime"
-+	"sync/atomic"
-+	"testing"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-+	"github.com/matrixorigin/matrixone/pkg/container/batch"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+)
-+
-+// Independent producers model separate spools. Each producer owns its source:
-+// GetCopiedBatch transfers ExtraBuf and must not share a mutable source batch.
-+func BenchmarkCachedBatchProducerShapes(b *testing.B) {
-+	for _, tc := range []struct {
-+		name                string
-+		columns, rows, size int
-+		ragged, fixed       bool
-+	}{
-+		{"fixed_8192", 1, 8192, 0, false, true},
-+		{"tiny_exact_2", 2, 1, 64, false, false},
-+		{"tiny_slack_2", 2, 1, 65, false, false},
-+		{"ragged_2", 2, 1, 65, true, false},
-+		{"dense_exact_17", 17, 1, 64, false, false},
-+		{"dense_exact_20", 20, 1, 64, false, false},
-+		{"dense_exact_128", 128, 1, 64, false, false},
-+		{"ragged_20", 20, 1, 65, true, false},
-+		{"ragged_128", 128, 1, 65, true, false},
-+		{"bulk_varlen_2", 2, 256, 65, true, false},
-+	} {
-+		b.Run(tc.name, func(b *testing.B) {
-+			type producer struct {
-+				cache   *cachedBatch
-+				sources [2]*batch.Batch
-+			}
-+			producers := make([]producer, runtime.GOMAXPROCS(0))
-+			for worker := range producers {
-+				sm := mpool.MustNewZeroNoFixed()
-+				b.Cleanup(func() {
-+					defer mpool.DeleteMPool(sm)
-+					if sm.CurrNB() != 0 {
-+						b.Error("source leak")
-+					}
-+				})
-+				for version := range 2 {
-+					source := batch.NewWithSize(tc.columns)
-+					b.Cleanup(func() { source.Clean(sm) })
-+					for column := range tc.columns {
-+						if tc.fixed {
-+							source.Vecs[column] = vector.NewOffHeapVecWithType(types.T_int64.ToType())
-+							if e := vector.AppendFixedList(source.Vecs[column], make([]int64, tc.rows), nil, sm); e != nil {
-+								b.Fatal(e)
-+							}
-+						} else {
-+							source.Vecs[column] = vector.NewOffHeapVecWithType(types.T_text.ToType())
-+							size := tc.size
-+							if tc.ragged {
-+								size += column*17 + version*(64+column*14)
-+							}
-+							value := bytes.Repeat([]byte{byte(column + 1)}, size)
-+							for range tc.rows {
-+								if e := vector.AppendBytes(source.Vecs[column], value, false, sm); e != nil {
-+									b.Fatal(e)
-+								}
-+							}
-+						}
-+					}
-+					source.SetRowCount(tc.rows)
-+					producers[worker].sources[version] = source
-+				}
-+				mp := mpool.MustNewZeroNoFixed()
-+				b.Cleanup(func() {
-+					defer mpool.DeleteMPool(mp)
-+					if mp.CurrNB() != 0 {
-+						b.Error("target leak")
-+					}
-+				})
-+				producers[worker].cache = initCachedBatch(mp, 1)
-+				b.Cleanup(producers[worker].cache.free)
-+				for warm := range 4 {
-+					got, use, id, e := producers[worker].cache.GetCopiedBatch(producers[worker].sources[warm%2])
-+					if e != nil {
-+						b.Fatal(e)
-+					}
-+					producers[worker].cache.CacheBatch(use, id, got)
-+				}
-+			}
-+			var next atomic.Int64
-+			b.ReportAllocs()
-+			b.ResetTimer()
-+			b.RunParallel(func(pb *testing.PB) {
-+				p := &producers[next.Add(1)-1]
-+				iteration := 0
-+				for pb.Next() {
-+					got, use, id, e := p.cache.GetCopiedBatch(p.sources[iteration%2])
-+					if e != nil {
-+						b.Error(e)
-+						return
-+					}
-+					p.cache.CacheBatch(use, id, got)
-+					iteration++
-+				}
-+			})
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `8868e6c3` (2026-11-14)
-**Commit Message**: fix(plan): allow INSERT IGNORE into writable external tables (#32750)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Fixes #32512
-
-## What this PR does / why we need it:
-
-Allow `INSERT IGNORE` into writable, non-Iceberg external tables to use the existing legacy external-insert path when the modern binder returns its exact external-table sentinel. This restores VALUES, SELECT and prepared forms without changing assignment, warning or external-file writer semantics. Read-only tables, Iceberg DML, ODKU, RETURNING and non-Iceberg OVERWRITE keep their existing rejection paths.
-
-The planner regression covers six admitted forms, eight rejection controls and unchanged ordinary external INSERT. No FileService, authorization, error-mapping or native code changes are included.
-
-Validation on the final source based on upstream `bc9b822cd1f5d742b550f8366516fd836936ba70`:
-
-- Regression RED exit 1 before the admission fix and GREEN exit 0 after it. The CGO-enabled owning `pkg/sql/plan` run through `mo-cgo-test` recorded 24,593 named passes and two skips; skipp
-
-**File**: `pkg/sql/plan/build.go` (modified, +14/-5)
-```diff
-@@ -242,14 +242,23 @@ func bindAndOptimizeInsertQuery(ctx CompilerContext, stmt *tree.Insert, isPrepar
- 			}
- 		}
- 		// ON DUPLICATE KEY UPDATE is fully handled by the modern path; it must
--		// never fall back to the legacy ODKU operator. Two exceptions still fall
--		// back: ordinary plain INSERT (e.g. inserting into a system index table),
--		// and the degenerate ODKU on a table with no primary/unique key (no dedup key to
-+		// never fall back to the legacy ODKU operator. Three cases still fall
-+		// back: ordinary plain INSERT (e.g. inserting into a system index table);
-+		// the degenerate ODKU on a table with no primary/unique key (no dedup key to
- 		// represent the upsert; legacy treats it as a plain INSERT and preserves
--		// the prepared-statement parameters).
-+		// the prepared-statement parameters); and INSERT IGNORE into a writable
-+		// non-Iceberg external table (issue #32512). resolveSingleTable raises
-+		// the external-table sentinel only for writable non-Iceberg targets
-+		// (read-only targets fail with InvalidInput, Iceberg mappings with their
-+		// own sentinel), and an ODKU list keeps external INSERT IGNORE on the
-+		// modern rejection, so keying the sentinel admits exactly this one
-+		// legacy-supported shape.
- 		if !stmt.HasReturning() && moerr.IsMoErrCode(err, moerr.ErrUnsupportedDML) &&
- 			((len(stmt.GetOnDuplicateUpdate()) == 0 && !stmt.IsIgnore()) ||
--				err.Error() == noPkOnDupUpdateMsg) {
-+				err.Error() == noPkOnDupUpdateMsg ||
-+				(stmt.IsIgnore() &&
-+					len(stmt.GetOnDuplicateUpdate()) == 0 &&
-+					err.Error() == externalTableUnsupportedDMLMsg)) {
- 			return buildInsert(stmt, ctx, false, isPrepareStmt)
- 		}
- 		return nil, err
-```
-
-**File**: `pkg/sql/plan/external_insert_ignore_admission_test.go` (added, +191/-0)
-```diff
-@@ -0,0 +1,191 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package plan
-+
-+import (
-+	"encoding/json"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/matrixorigin/matrixone/pkg/catalog"
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	icebergmodel "github.com/matrixorigin/matrixone/pkg/iceberg/model"
-+	planpb "github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	sqliceberg "github.com/matrixorigin/matrixone/pkg/sql/iceberg"
-+	"github.com/matrixorigin/matrixone/pkg/sql/parsers/dialect/mysql"
-+	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
-+)
-+
-+// newExtIgnoreAdmissionMock registers one writable non-Iceberg external target
-+// (WRITE_FILE_PATTERN present), one read-only external target (no pattern), and
-+// one Iceberg mapping external target, each with columns id INT (nullable) and
-+// a INT NOT NULL. The mock catalog's built-in NATION table is the SELECT source.
-+func newExtIgnoreAdmissionMock(t *testing.T) *MockOptimizer {
-+	t.Helper()
-+	mock := NewMockOptimizer(true, newPlanTestProcess(t))
-+
-+	newTarget := func(name string, tblId uint64, externSQL string) *planpb.TableDef {
-+		def := &planpb.TableDef{
-+			TblId:         tblId,
-+			Name:          name,
-+			TableType:     catalog.SystemExternalRel,
-+			Createsql:     externSQL,
-+			Name2ColIndex: map[string]int32{"id": 0, "a": 1},
-+			Cols: []*planpb.ColDef{
-+				{Name: "id", Typ: planpb.Type{Id: int32(types.T_int32), Width: 32}, Default: &planpb.Default{NullAbility: true}},
-+				{Name: "a", Typ: planpb.Type{Id: int32(types.T_int32), Width: 32}, Default: &planpb.Default{NullAbility: false}},
-+			},
-+		}
-+		mock.ctxt.tables[name] = def
-+		mock.ctxt.objects[name] = &planpb.ObjectRef{Obj: int64(tblId), ObjName: name, SchemaName: mock.ctxt.DefaultDatabase()}
-+		return def
-+	}
-+
-+	// Writable non-Iceberg external: the admission contract target.
-+	param := &tree.ExternParam{ExParamConst: tree.ExParamConst{
-+		Format: tree.CSV,
-+		Option: []string{"filepath", "stage://ext_stage/p-*.csv", "format", "csv",
-+			"write_file_pattern", "stage://ext_stage/p-%U.csv"},
-+	}}
-+	metadata, err := json.Marshal(param)
-+	require.NoError(t, err)
-+	newTarget("ext_w_ignore", 9001, string(metadata))
-+
-+	// Read-only external: modern InvalidInput rejection stays.
-+	roParam := &tree.ExternParam{ExParamConst: tree.ExParamConst{
-+		Format: tree.CSV,
-+		Option: []string{"filepath", "stage://ext_stage/p-ro-*.csv", "format", "csv"},
-+	}}
-+	roMetadata, err := json.Marshal(roParam)
-+	require.NoError(t, err)
-+	newTarget("ext_ro_ignore", 9002, string(roMetadata))
-+
-+	// Iceberg mapping external: separate Iceberg DML rejection stays.
-+	iceSQL := sqliceberg.BuildCreateSQLEnvelope(icebergmodel.TableMapping{
-+		Namespace:  "ext_ignore",
-+		TableName:  "ice",
-+		DefaultRef: icebergmodel.DefaultRefMain,
-+		ReadMode:   icebergmodel.ReadModeMergeOnRead,
-+		WriteMode:  icebergmodel.WriteModeMergeOnRead,
-+	}, "ksa_ext_ignore")
-+	newTarget("ice_ext_ignore", 9003, iceSQL)
-+
-+	return mock
-+}
-+
-+// requireExternalInsertPlan asserts the plan bound through the legacy writable
-+// external insert path: an INSERT query whose sink node carries the external
-+// table with an INSERT statement.
-+func requireExternalInsertPlan(t *testing.T, p *Plan, targetTable string) {
-+	t.Helper()
-+	q := p.GetQuery()
-+	require.NotNil(t, q)
-+	require.Equal(t, planpb.Query_INSERT, q.GetStmtType())
-+	var insertNode *planpb.Node
-+	for _, node := range q.GetNodes() {
-+		if node.GetNodeType() == planpb.Node_INSERT {
-+			insertNode = node
-+			break
-+		}
-+	}
-+	require.NotNil(t, insertNode, "expected an INSERT sink node")
-+	require.NotNil(t, insertNode.GetInsertCtx(), "external insert sink must carry an INSERT context")
-+	require.True(t, insertNode.GetInsertCtx().GetAddAffectedRows())
-+	require.Equal(t, catalog.SystemExternalRel, insertNode.GetTableDef().GetTableType())
-+	require.Equal(t, targetTable, insertNode.GetTableDef().GetName())
-+}
-+
-+// TestExternalInsertIgnoreAdmission covers issue #32512: INSERT IGNORE into a
-+// writable non-Iceberg external table must bind through the existing legacy
-+// external insert path (VALUES / SELECT / prepared forms), while every
-+// rejection classification stays unchanged: read-only external (20301),
-+// external ODKU / Iceberg (20313), RETURNING (not supported), and non-Iceberg
-+// OVERWRITE (not supported).
-+func TestExternalInsertIgnoreAdmission(t 
+ -- An empty input batch must finish without opening a worker invocation.
+ select python_bvt_empty_input(value) as never_returned
+ from control_values where 1 = 0;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32771** (2026-11-15): perf: avoid repeated TEXT assignment buffer growth (@XuPeng-SH)
-- **PR #32769** (2026-11-15): perf: reduce CSV field copy amplification on 4.2-dev (@XuPeng-SH)
-- **PR #32768** (2026-11-15): fix(load): preserve sealed CSV fields on 4.2-dev (@XuPeng-SH)
-- **PR #32767** (2026-11-15): fix: preserve DECIMAL comparison domains on 4.2 (@XuPeng-SH)
-- **PR #32766** (2026-11-15): perf: avoid temporary CSV field assembly buffers (@XuPeng-SH)
-- **PR #32762** (2026-11-15): perf(ci): parse UT setup reports once (@XuPeng-SH)
+- **PR #33451** (2026-11-29): [4.2-dev] Wait for CDC task storage in the role-policy test (@XuPeng-SH)
+- **PR #33448** (2026-11-29): ci: pin Coverage to the fixture admission fix (@XuPeng-SH)
+- **PR #33445** (2026-11-29): perf(storage): storage search results are bitmaps; faster mask gather (#33444) (@fengttt)
+- **PR #33443** (2026-11-29): test(fileservice): batch CS S3 fixture cleanup (@Ariznawlll)
+- **PR #33442** (2026-11-29): test(fileservice): reduce tree fixture I/O (@XuPeng-SH)
+- **PR #33441** (2026-11-29): fix(colexec): preserve the COALESCE selection row domain (@XuPeng-SH)
 
 ---
 
@@ -3992,65 +3163,32 @@ Validation on the final source based on upstream `bc9b822cd1f5d742b550f8366516fd
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): correct SCA closure and native test lifecycle ownership
+## X. handle decimal256 in switches that left it out (#10181 Step 9), consolidate all 
 
 **RULE**:
-When implementing operations in `.github/ci/static-analysis.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/mo-dev/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1893e5a`: ci): correct SCA closure and native test lifecycle ownership. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1bdce5ff`: handle decimal256 in switches that left it out (#10181 Step 9), consolidate all general type switch.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ci/static-analysis.cjs`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/mo-dev/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-const inventoryFields = 'Name,ImportPath,Dir,Module,Imports,' +
-  // Imports already resolves production, internal-test and external-test
-  // variants. Keep those identities until traversal ends: a test importer does
-  // not make its owner's unchanged production consumers affected.
-    for (const imported of record.imports || []) {
-      if (!variants.has(imported)) {
-      if (!reverse.has(imported)) reverse.set(imported, new Set());
-      reverse.get(imported).add(record.id);
-  const production = new Set();
-    if (!file.endsWith('_test.go')) production.add(owner);
-  // A changed production source belongs to every active variant of its owner.
-  const pending = [];
-  for (const [id, owner] of variants) {
-    if (production.has(owner)) pending.push(id);
-  }
-  const seen = new Set(pending);
-  for (let i = 0; i < pending.length; i++) {
-    for (const consumer of reverse.get(pending[i]) || []) {
-      selected.add(variants.get(consumer));
-        pending.push(consumer);
+| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
+| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const inventoryFields = 'Name,ImportPath,Dir,Module,Imports,TestImports,XTestImports,' +
-            testImports: p.TestImports || [], xTestImports: p.XTestImports || [],
-    const owner = variants.get(record.id);
-    for (const imported of [...(record.imports || []), ...(record.testImports || []),
-      ...(record.xTestImports || [])]) {
-      const dependency = variants.get(imported);
-      if (!dependency) {
-      if (!reverse.has(dependency)) reverse.set(dependency, new Set());
-      reverse.get(dependency).add(owner);
-  const production = [];
-    if (!file.endsWith('_test.go')) production.push(owner);
-  const seen = new Set(production);
-  for (let i = 0; i < production.length; i++) {
-    for (const consumer of reverse.get(production[i]) || []) {
-      selected.add(consumer);
-        production.push(consumer);
+| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1893e5a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1bdce5ff` are properly handled with clean fallback behavior.
 
 
 ## Consequences

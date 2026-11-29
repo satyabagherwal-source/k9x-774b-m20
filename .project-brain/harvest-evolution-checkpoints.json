@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T15:30:09.945Z",
+  "last_updated": "2026-11-29T15:51:31.795Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-11-29T10:04:29.763Z",
@@ -363,9 +363,9 @@
       "staged_for_review": 1
     },
     "matrixorigin-matrixone-learnings.md": {
-      "processed_at": "2026-11-28T15:36:46.618Z",
+      "processed_at": "2026-11-29T15:51:27.010Z",
       "promoted_canonical": 1,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "arkivanov-decompose-learnings.md": {
       "processed_at": "2026-11-27T09:35:10.944Z",
@@ -748,7 +748,7 @@
       "staged_for_review": 0
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-11-29T13:24:59.153Z",
+      "processed_at": "2026-11-29T15:51:28.930Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1223,7 +1223,7 @@
       "staged_for_review": 1
     },
     "hf-facebook-sam-3d-body-dinov3-learnings.md": {
-      "processed_at": "2026-11-26T03:55:22.155Z",
+      "processed_at": "2026-11-29T15:50:49.480Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4098,7 +4098,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 5718,
-  "total_canonical_promoted": 621,
-  "total_staged_for_review": 4330
+  "total_dossiers_evaluated": 5721,
+  "total_canonical_promoted": 622,
+  "total_staged_for_review": 4332
 }
