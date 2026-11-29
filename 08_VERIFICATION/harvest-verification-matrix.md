@@ -14238,3 +14238,4 @@
 | `CYCLE-20261129-N9GD` | `2026-11-29T03:14:55.261Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11196` | Yes (`2156caf7...`) |
 | `CYCLE-20261129-NEVD` | `2026-11-29T03:15:02.281Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11197` | Yes (`1f3a8eff...`) |
 | `CYCLE-20261129-32SO` | `2026-11-29T03:27:13.128Z` | `Comfy-Org/Wan-2.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md` | Yes (`261f347f...`) |
+| `CYCLE-20261129-EG66` | `2026-11-29T03:36:03.678Z` | `Efficient-Large-Model/Open-H3-Regenerate-2K` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md` | Yes (`3bb9d5d1...`) |

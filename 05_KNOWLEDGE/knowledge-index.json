@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T03:27:28.077Z",
+  "last_updated": "2026-11-29T03:36:18.130Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -114154,9 +114154,9 @@
       "title": "Research & Knowledge Intelligence: Efficient-Large-Model/Open-H3-Regenerate-2K Core Invariants",
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
       "source_version": "hf-efficient-large-model-open-h3-regenerate-2k",
-      "content_hash": "edc5d913df021d8722f8ab6beb62b255705064627d51c1b874ab7443a4d5e3cf",
+      "content_hash": "6789c9bae8dfd553dd9f6d04ce5492d94023566b06bb9cc10a5be12515ac9927",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T13:49:19.391Z"
+      "persisted_at": "2026-11-29T03:36:03.930Z"
     },
     "candidate_directive-resolve-azure-germany-regions-and-explicit-storage-authorities-55484": {
       "item_id": "candidate_directive-resolve-azure-germany-regions-and-explicit-storage-authorities-55484",
@@ -114202,9 +114202,9 @@
       "title": "Research & Knowledge Intelligence: hf-efficient-large-model-open-h3-regenerate-2k-learnings Core Invariants",
       "repository": "hf-efficient-large-model-open-h3-regenerate-2k-learnings",
       "source_version": "HEAD",
-      "content_hash": "b52ba3a99e140ecb61a8c0358e295939d20a4473443aed7bb578004ed9b0d36e",
+      "content_hash": "b76a893918e550eb13ac735182d85190bb78fd1002f08eb3a6cbce877a48b534",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T13:49:39.820Z"
+      "persisted_at": "2026-11-29T03:36:15.473Z"
     },
     "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -230696,9 +230696,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f8f7034b23be1f4dbdadd51f8bc48bba055e3d701e2c9492154bc01e4b4c951",
+      "content_hash": "d6530d2d412f3169f8a99061a1cc5a11a349efaccaf68ca71a0fa0e99ec4507c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T01:05:06.289Z"
+      "persisted_at": "2026-11-29T03:36:17.914Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230708,9 +230708,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0678953e2f1a6dbb2e5eb7bf7ae59909122610e08cf42f3e7988929a29cd5fa",
+      "content_hash": "20c0d16018922be01f543354f7ae15f9d8886c72fb71ddc08f8b0e7f067d5c5f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T01:05:06.469Z"
+      "persisted_at": "2026-11-29T03:36:18.130Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -240471,9 +240471,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "7162b499b3dff5a148843f686fafebd7ec7e0b79dbaafb79031b682f5ab8b8fe",
+      "content_hash": "df2a499206370e9519318fc9009325388a8457b6effa716eb3fe47c00019a7fe",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:32:16.419Z"
+      "persisted_at": "2026-11-29T03:36:16.952Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -290771,7 +290771,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
       "source_version": "hf-efficient-large-model-open-h3-regenerate-2k",
-      "content_hash": "5526bd6d7acd9ea7423aad306d46d89ee035545933b1fc3e759b326c68015bdb",
+      "content_hash": "3bb9d5d119aea4362ef0d5b777529a2197d73274c5a3b75e80b479baec335194",
       "dossier_path": "07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md",
       "promoted_rules": [],
@@ -290780,7 +290780,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T13:49:18.748Z",
+      "verified_at": "2026-11-29T03:36:03.392Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -351703,13 +351703,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SKN2-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EQZB-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "540ed584271dff0ef92aa2790eb9524747d7d8270e1c3186e502779f24eb58e9",
+      "content_hash": "cf6882fbd7784efa8ee66918b1f8924874c1e75133fc478d8a404cd14b3316cc",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:51:03.422Z"
+      "persisted_at": "2026-11-29T03:36:17.687Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

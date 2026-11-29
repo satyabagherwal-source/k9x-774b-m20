@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T03:27:13.140Z",
-  "total_cycles_completed": 13501,
-  "total_learnings_persisted": 13501,
+  "last_updated": "2026-11-29T03:36:03.689Z",
+  "total_cycles_completed": 13502,
+  "total_learnings_persisted": 13502,
   "total_rules_promoted": 12130,
   "history": [
-    {
-      "timestamp": "2026-11-28T09:05:14.848Z",
-      "repository": "oshai/kotlin-logging",
-      "learningId": "learn-github-oshai-kotlin-logging",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T09:08:20.001Z",
       "repository": "codewhale-hq/Codewhale",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-11-29T03:27:13.140Z",
       "repository": "Comfy-Org/Wan-2.2",
       "learningId": "learn-huggingface-comfy-org-wan-2-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T03:36:03.689Z",
+      "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
+      "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

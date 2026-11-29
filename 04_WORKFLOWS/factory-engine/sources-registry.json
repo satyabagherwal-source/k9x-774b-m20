@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T02:50:54.222Z",
-    "lastVerified": "2026-11-29T02:50:54.222Z",
+    "lastChecked": "2026-11-29T03:36:15.026Z",
+    "lastVerified": "2026-11-29T03:36:15.026Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T03:27:24.620Z",
-    "lastVerified": "2026-11-29T03:27:24.620Z",
+    "lastChecked": "2026-11-29T03:36:15.036Z",
+    "lastVerified": "2026-11-29T03:36:15.036Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1618,9 +1618,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-11-28T23:10:13.549Z",
+    "lastChecked": "2026-11-29T03:36:10.056Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-11-28T23:10:13.549Z"
+    "lastVerified": "2026-11-29T03:36:10.056Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -3276,9 +3276,9 @@
   "leecade-react-native-swiper": {
     "name": "react-native-swiper",
     "officialUrl": "https://github.com/leecade/react-native-swiper",
-    "lastChecked": "2026-11-26T20:59:33.133Z",
+    "lastChecked": "2026-11-29T03:36:05.267Z",
     "revisionIdentifier": "98cc9060",
-    "lastVerified": "2026-11-26T20:59:33.133Z"
+    "lastVerified": "2026-11-29T03:36:05.267Z"
   },
   "taubyte-tau": {
     "name": "tau",
@@ -5192,8 +5192,8 @@
     "officialUrl": "https://github.com/aquasecurity/trivy",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T05:15:55.390Z",
-    "lastVerified": "2026-11-28T05:15:55.390Z",
+    "lastChecked": "2026-11-29T03:36:07.630Z",
+    "lastVerified": "2026-11-29T03:36:07.630Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aquasecurity-trivy",
@@ -5434,9 +5434,9 @@
   "webrtc-rs-webrtc": {
     "name": "webrtc",
     "officialUrl": "https://github.com/webrtc-rs/webrtc",
-    "lastChecked": "2026-11-27T23:57:22.636Z",
+    "lastChecked": "2026-11-29T03:36:00.128Z",
     "revisionIdentifier": "3c4584ae",
-    "lastVerified": "2026-11-27T23:57:22.637Z"
+    "lastVerified": "2026-11-29T03:36:00.128Z"
   },
   "hf-meta-llama-llama-2-7b": {
     "name": "meta-llama/Llama-2-7b",
@@ -7911,9 +7911,9 @@
   "pathwaycom-serviette": {
     "name": "serviette",
     "officialUrl": "https://github.com/pathwaycom/serviette",
-    "lastChecked": "2026-11-28T04:03:38.585Z",
+    "lastChecked": "2026-11-29T03:36:12.536Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-11-28T04:03:38.586Z"
+    "lastVerified": "2026-11-29T03:36:12.536Z"
   },
   "jhspetersson-fselect": {
     "name": "fselect",
@@ -13968,12 +13968,12 @@
     "officialUrl": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T13:49:18.235Z",
-    "lastVerified": "2026-11-25T13:49:18.235Z",
+    "lastChecked": "2026-11-29T03:36:02.934Z",
+    "lastVerified": "2026-11-29T03:36:02.934Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-    "contentHash": "5526bd6d7acd9ea7423aad306d46d89ee035545933b1fc3e759b326c68015bdb",
+    "contentHash": "3bb9d5d119aea4362ef0d5b777529a2197d73274c5a3b75e80b479baec335194",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
