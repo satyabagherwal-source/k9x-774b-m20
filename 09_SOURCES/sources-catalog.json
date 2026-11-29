@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "5f391408",
+    "sourceVersion": "2bb94fdf",
     "license": "NOASSERTION",
-    "contentHash": "dccc43ca975101315fc465162e8f5cadca2d553bf45f6eadc5248ec361b09be0",
-    "lastHarvestedAt": "2026-11-28T22:26:52.334Z",
+    "contentHash": "342b236f178505d8b20eb2df4aabd8acbb6583b76b303c6bddfb9c74e177c9f9",
+    "lastHarvestedAt": "2026-11-29T02:50:56.935Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -11585,8 +11585,8 @@
     "sourceUrl": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
     "sourceVersion": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
     "license": "Open-Source",
-    "contentHash": "e64ae274f3a468a7974edd107adc7ca97e97b909cb081a08a88b02f8e335c43b",
-    "lastHarvestedAt": "2026-11-25T13:05:48.009Z",
+    "contentHash": "21d5b4a640b6c037be648904895bd936cecf949df534a6a03136fc6150d79843",
+    "lastHarvestedAt": "2026-11-29T02:50:42.840Z",
     "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism"
   },
   "hf-liquidai-lfm3-1.7b-gguf": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T02:40:49.576Z",
-  "total_cycles_completed": 13492,
-  "total_learnings_persisted": 13492,
-  "total_rules_promoted": 12126,
+  "last_updated": "2026-11-29T02:50:56.942Z",
+  "total_cycles_completed": 13494,
+  "total_learnings_persisted": 13494,
+  "total_rules_promoted": 12127,
   "history": [
-    {
-      "timestamp": "2026-11-28T07:49:28.478Z",
-      "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T07:49:38.550Z",
-      "repository": "Checkmarx/kics",
-      "learningId": "learn-github-checkmarx-kics",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T07:58:16.094Z",
       "repository": "webpack/webpack",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T02:40:49.576Z",
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T02:50:42.847Z",
+      "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+      "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T02:50:56.942Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

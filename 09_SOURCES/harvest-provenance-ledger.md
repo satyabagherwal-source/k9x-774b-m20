@@ -14262,3 +14262,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T02:40:30.796Z |
 | `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `c3e3dc5b` | Multi-dimensional audit evidence | 2026-11-29T02:40:32.259Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `8d978f48` | Multi-dimensional audit evidence | 2026-11-29T02:40:49.571Z |
+| `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-11-29T02:50:42.840Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `2bb94fdf` | Multi-dimensional audit evidence | 2026-11-29T02:50:56.935Z |

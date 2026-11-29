@@ -14229,3 +14229,5 @@
 | `CYCLE-20261129-F0I0` | `2026-11-29T02:40:30.792Z` | `LiquidAI/LFM3-Audio-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md` | Yes (`837316b6...`) |
 | `CYCLE-20261129-F1MJ` | `2026-11-29T02:40:32.251Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11192` | Yes (`8634e2a0...`) |
 | `CYCLE-20261129-FEZK` | `2026-11-29T02:40:49.568Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11193` | Yes (`dbc91b88...`) |
+| `CYCLE-20261129-S4R6` | `2026-11-29T02:50:42.834Z` | `OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md` | Yes (`21d5b4a6...`) |
+| `CYCLE-20261129-SFMP` | `2026-11-29T02:50:56.929Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11194` | Yes (`342b236f...`) |

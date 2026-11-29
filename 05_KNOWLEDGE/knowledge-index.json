@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T02:40:55.875Z",
+  "last_updated": "2026-11-29T02:51:04.041Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27405,
+  "total_items": 27408,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "5f391408",
-      "content_hash": "d4aa9e870dc5322259bd4f8e7190f88894972df9ef81edd9e96ff683e604b384",
+      "source_version": "2bb94fdf",
+      "content_hash": "09c705f179eeb136fc240810f9a29ca8bac59cb2829d03869208186e9f2f2383",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T22:26:52.825Z"
+      "persisted_at": "2026-11-29T02:50:57.605Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "5f391408",
-      "content_hash": "0de4cbdaf17f98e28759a566b1415ff62c91e56a90f10fc7ca8adc337b5764a8",
+      "source_version": "2bb94fdf",
+      "content_hash": "12c6fd4ff9a8fa56014e323561bd6726d18548ea4f17e6bdd12e7e679430617a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T22:26:53.240Z"
+      "persisted_at": "2026-11-29T02:50:57.905Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb868a976e8769d1cc8cc1e0e807fe765fd4642e6d0b45f17d1021baad089a2e",
+      "content_hash": "f2045df80acfd863e0b2f5b4e2cd3bebffe3353be1d5b58ee4bae791425863d4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:34:52.820Z"
+      "persisted_at": "2026-11-29T02:51:01.652Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "43b4e7545f94ded410926b0172ccb9ff4fcb593e484a12c6ed19a2d4be899624",
+      "content_hash": "f2f382e117f2c71a61cc1107efa63edfb8a715636959dc7d6ed1fde97f3239ef",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:34:53.073Z"
+      "persisted_at": "2026-11-29T02:51:01.959Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -219887,9 +219887,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "062d92d1317a9049d8850fe8b6f9cb55d1d508c63919dcbfc1fa401b7df78039",
+      "content_hash": "f20339b4096903279cc247623fbd465267500450e50fcf6bb1ee77ec9b0adb9d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T01:54:27.304Z"
+      "persisted_at": "2026-11-29T02:51:03.721Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -219899,9 +219899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d8a2da8ae45e2b03b86d239b98fd82a4c74880cc7337086b854d82e4a6b9139",
+      "content_hash": "cf9d792a45790d95929fb13212860ddb1aefad59d73532bc2dc9861a484e359c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T01:54:27.628Z"
+      "persisted_at": "2026-11-29T02:51:04.041Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -221556,8 +221556,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "5f391408",
-      "content_hash": "dccc43ca975101315fc465162e8f5cadca2d553bf45f6eadc5248ec361b09be0",
+      "source_version": "2bb94fdf",
+      "content_hash": "342b236f178505d8b20eb2df4aabd8acbb6583b76b303c6bddfb9c74e177c9f9",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -221785,6 +221785,11 @@
           "number": 11163,
           "title": "tighten config location and fdev xz bounds plus regression tests for #6422-#6426",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11194,
+          "title": "eliminate UAF transmute in contract_ops and unsound read/reclaim race in",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221792,7 +221797,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:26:52.053Z",
+      "verified_at": "2026-11-29T02:50:56.566Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270576,7 +270581,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "e64ae274f3a468a7974edd107adc7ca97e97b909cb081a08a88b02f8e335c43b",
+      "content_hash": "21d5b4a640b6c037be648904895bd936cecf949df534a6a03136fc6150d79843",
       "dossier_path": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "promoted_rules": [],
@@ -270585,7 +270590,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T13:05:47.705Z",
+      "verified_at": "2026-11-29T02:50:42.440Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270602,9 +270607,9 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "7fd2cbf0885df0be4ea34b8ac714382312af3bf59f0f3d14deecf7c094eb677b",
+      "content_hash": "c52acd81159c7184cd319482806ed347e4e7933f15fb43d21c71c5add9012bdf",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T13:05:48.340Z"
+      "persisted_at": "2026-11-29T02:50:43.145Z"
     },
     "learn-github-keyboardkit-keyboardkit": {
       "learning_id": "learn-github-keyboardkit-keyboardkit",
@@ -323161,9 +323166,9 @@
       "title": "Research & Knowledge Intelligence: hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings Core Invariants",
       "repository": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "68dd790a41ad566a74c47ab2f91e7d5084168986fd31b516338924933bf1e7ca",
+      "content_hash": "35ab219e0afa8e373e03a57267602872166763b748079952a0809d9fe91b99c2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T13:06:52.112Z"
+      "persisted_at": "2026-11-29T02:51:02.588Z"
     },
     "rule-9852": {
       "learning_id": "rule-9852",
@@ -351683,13 +351688,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RRYE-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SKN2-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3dda820f9ec87c4fb106595d49c24255e00d1118debafd75785d3eeec46f228",
+      "content_hash": "540ed584271dff0ef92aa2790eb9524747d7d8270e1c3186e502779f24eb58e9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T01:54:27.015Z"
+      "persisted_at": "2026-11-29T02:51:03.422Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -377010,6 +377015,44 @@
       "content_hash": "6ff4e6c7484c2ded4d977fb3cc506051054f31fb67ff3964fa6cac4ee8a96c9d",
       "domain_letter": "G",
       "persisted_at": "2026-11-29T02:40:53.492Z"
+    },
+    "rule-11194": {
+      "learning_id": "rule-11194",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11194,
+      "title": "eliminate UAF transmute in contract_ops and unsound read/reclaim race in",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "2bb94fdf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T02:50:56.566Z"
+    },
+    "candidate_directive-eliminate-uaf-transmute-in-contract_ops-and-unsound-read-reclaim-race-in": {
+      "item_id": "candidate_directive-eliminate-uaf-transmute-in-contract_ops-and-unsound-read-reclaim-race-in",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SFVX-eliminate-uaf-transmute-in-contract_ops-and-unsound-read-reclaim-race-in.md",
+      "title": "eliminate UAF transmute in contract_ops and unsound read/reclaim race in",
+      "repository": "freenet/freenet-core",
+      "source_version": "2bb94fdf",
+      "content_hash": "d02d1dbe5277f0240979295161e2f2e4006423b17414aa33b80aea314930a3a4",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T02:50:57.266Z"
+    },
+    "candidate_directive-core-eliminate-uaf-transmute-in-contract_ops-and-unsound-read-reclaim-race-in": {
+      "item_id": "candidate_directive-core-eliminate-uaf-transmute-in-contract_ops-and-unsound-read-reclaim-race-in",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SJ12-core-eliminate-uaf-transmute-in-contract_ops-and-unsound-read-reclaim-race-in.md",
+      "title": "core): eliminate UAF transmute in contract_ops and unsound read/reclaim race in",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1fe637cf64ebc28a5dcf3e7ab214aa740046d2dcf5276dfcb07708cfaa9a461f",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T02:51:01.339Z"
     }
   },
   "ai-builder-brain": {
