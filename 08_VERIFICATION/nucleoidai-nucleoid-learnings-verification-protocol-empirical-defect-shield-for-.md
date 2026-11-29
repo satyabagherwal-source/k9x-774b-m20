@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T00:10:44.705Z",
+  "timestamp": "2026-11-29T02:03:32.505Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T00:10:44.705Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T02:03:32.505Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `9d7521f7`  
+> **Source Version**: `dbb19c33`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:10:37.656Z  
+> **Timestamp**: 2026-11-29T02:03:24.781Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:10:37.650Z  
+> **Harvest Timestamp**: 2026-11-29T02:03:24.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1884,147 +1884,114 @@ export function document(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d7521f7` (2026-11-28)
-**Commit Message**: Draft NUC 168 Colon-Free Number-Led Object Values
+### Incident Patch 1: `dbb19c33` (2026-11-29)
+**Commit Message**: Draft NUC 169 Entries of Reasoning Selections
 
-Allocate one continuous Syntax enhancement proposal after the single
-unbiased live-registry draw and verification that no allocated Draft is
-stale.
+Category: Reasoning enhancement, drawn uniformly at random (index 3 of
+the five eligible categories in NUC 1's registry, p = 1/5, no redraw,
+at 20:53 on 28-Nov) for a continuous /nuc-proposal cycle. The token
+comparison runs; runtime applicability does not apply to this category.
 
-Request optional object-property colons before immediately number-led
-ordinary values, preserving all accepted whole-input parse modes,
-explicit punctuation, ordered values and pinned nonnumeric diagnostics.
-Token comparison against fresh executed accepted counterparts is required.
+Requested change: the final reasoning stage SELECTION |> entries returns
+one [node, holds] pair per selected step, in selection order: the step's
+node name as |> nodes lists it and its value as |> holds lists it. Only
+programs that raised the parse-time TypeError("entries is not an
+operation") change. entries stays an ordinary identifier, a binding of
+that name shadows the stage as bindings shadow the other final stages,
+and no prefix or call form, keyword, token kind, record field or graph
+mutation is added.
 
-This allocation changes only the complete Draft and its two index rows.
-No runtime, grammar, executable case, dataset, export or version changes.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8gHSDA6hN36KaTo41t
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -73,6 +73,7 @@ Created: 31-Jul-2026
- | [148](nuc-0148.md) | Integer Range Literals | Accepted |
- | [149](nuc-0149.md) | Newline-Separated List Elements | Accepted |
- | [154](nuc-0154.md) | Symbolic Inclusive Comparisons | Rejected: eight historical source/field-seal tests fail |
-+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Draft |
+@@ -185,6 +185,7 @@ Created: 31-Jul-2026
+ | [153](nuc-0153.md) | State Labels of Reasoning Selections | Rejected: three protected executable-document guards fail |
+ | [156](nuc-0156.md) | Output Counts of Reasoning Selections | Rejected: 76 existing corpus-count, historical-locator and syntax-partition tests fail |
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Accepted |
++| [169](nuc-0169.md) | Entries of Reasoning Selections | Draft |
  
- ### Runtime features
+ ### Language compatibility
  
-@@ -389,6 +390,7 @@ Created: 31-Jul-2026
- | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
+@@ -391,6 +392,7 @@ Created: 31-Jul-2026
  | [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Accepted |
- | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Draft |
-+| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
+ | [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Accepted |
+ | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
++| [169](nuc-0169.md) | Entries of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0168.md` (added, +108/-0)
+**File**: `docs/nuc-0169.md` (added, +72/-0)
 ```diff
-@@ -0,0 +1,108 @@
-+# NUC 168 -- Colon-Free Number-Led Object Values
+@@ -0,0 +1,72 @@
++# NUC 169 -- Entries of Reasoning Selections
 +
 +```
-+NUC: 168
-+Title: Colon-Free Number-Led Object Values
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
++NUC: 169
++Title: Entries of Reasoning Selections
++Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Syntax enhancement
++Category: Reasoning enhancement
 +Created: 28-Nov-2026
-+Requires: 17, 44, 148, 149
++Requires: 112, 121
 +```
 +
 +## Abstract
 +
-+- Optionally omit an object-property colon when its unchanged key is
-+  immediately followed by a `Number` token beginning the ordinary value
-+  expression. For example, `{width 3 height 4}` has the same ordered
-+  properties as accepted `{width: 3 height: 4}`.
-+- Keep the complete ordinary value parser, numeric-key formatting, ordered
-+  entries, dependencies, scopes, rollback and canonical colon rendering.
-+  A number-led expression need not return a number.
-+- Preserve every successful accepted whole-input parse, including all
-+  existing retry modes and runtime-failing parses, before considering the
-+  additional spelling. Existing explicit colons and commas remain supported.
-+- Do not omit colons before identifiers, booleans, strings, signed unary
-+  prefixes or other expression starts, or across separators after a key.
-+  Keep shorthand, statement blocks and pinned missing-colon diagnostics.
-+- This continuous cycle retains its single uniform Syntax enhancement draw.
-+  Token comparison is required against fresh executed accepted counterparts;
-+  no runtime feature, dependency, version, public AST or lexer token is added.
++- Add the final reasoning stage `SELECTION |> entries`. It returns one
++  `[node, holds]` pair for every selected step, in selection order: the
++  step's node name, as `|> nodes` lists it, and the value it holds, as
++  `|> holds` lists it.
++- `total |> why |> entries` says what explains the total and what each
++  part of the explanation holds, as name and value together:
++  `[["total", 13.2], ["subtotal", 12], ["tax", 1.2], ["price", 4],
++  ["qty", 3]]`.
++- At the accepted revision `|> entries` raises the parse-time
++  `TypeError("entries is not an operation")`, and only those programs
++  change. `entries` stays an ordinary identifier: variables, parameters,
++  properties, keys, functions and methods named `entries` keep their
++  meanings, and a binding of that name shadows the stage as bindings shadow
++  the other final stages. No prefix or call form, keyword, token kind,
++  record field or graph mutation is added.
++- This continuous Reasoning enhancement requires the token comparison:
++  each new case is paired with its accepted spelling, which builds the
++  same pairs from the step records.
 +
 +## Motivation
 +
-+- Numeric dimensions, scales and record offsets commonly follow their
-+  field names. Their number token supplies a bounded value start, so a
-+  colon repeats a boundary without contributing a new runtime operation.
-+- Accepted comma-free explicit fields already reuse the complete value
-+  parser. This separate proposal removes a value delimiter only in the
-+  described number-led form, not arbitrary object colons.
-+- The existing shorthand and separator suites pin nonnumeric missing-colon
-+  errors. Preserve them rather than widening shorthand or changing their
-+  assertions to accommodate new syntax.
-+- The caller reviewed the live NUC index and narrowly searched existing
-+  proposals for colon-free numeric/literal object values. No existing NUC
-+  proposes this bounded spelling; pending NUC 167 is not a dependency.
++- An explanation is read as names with their values: the total is 13.2
++  because the subtotal is 12 and the tax is 1.2. `|> nodes` lists the
++  names and `|> holds` the values, so the pairs take two projections of
++  the same selection kept in step, or a mapping over the step records.
++- At the accepted revision, with `price = 4`, `qty = 3`,
++  `subtotal = price * qty`, `tax = subtotal / 10` and
++  `total = subtotal + tax`, the pairs take
++  `(total |> why).map(s -> [s.node, s.holds])`, while
++  `total |> why |> entries` raises
++  `TypeError("entries is not an operation")`.
++- The pairs are the shape that a model reads back and that an object or a
++  table is built from. `|> edges` already gives `[input, node]` pairs, and
++  no stage gives a step's name with its value.
 +
 +## Rationale
 +
-+To be completed by a fresh proposal agent against the pushed allocation,
-+with accepted whole-parse priority and unchanged full-expression boundaries.
++- Pending: the proposer completes this section.
 +
 +## Specification
 +
-+To be traced to the authoritative specification and W3C EBNF grammar.
++- Pending: the proposer completes this section.
 +
 +## Errors
 +
-+To preserve every old pinned diagnostic and document only newly admitted
-+number-led object spellings and their ordinary expression failures.
-+
-+## Backwards Compatibility
-+
-+To replay the immutable original corpus and supplied executed counterparts,
-+preserving native identities, case bytes, assertions, returns and coverage.
++- Pending: the proposer completes this section.
 +
 +## Reference Implementation
 +
-+To be completed in the caller's isolated candidate with no public token,
-+AST, runtime semantic, dependency or version changes.
-+
-+## Evaluation
-+
-+- Allocation only: no preparation, independent evaluation or outcome exists.
-+- Preserve continuous mode and Syntax enhancement; token comparison is
-+  required, not skipped or estimated.
-+- No hint, usefulness rubric or strategy-learning policy is configured.
-+  Scoring remains unscored and learning unattributed/not configured.
-+
-+## Rejected Ideas
-+
-+- General colon omission before names or keyword values: outside the bounded
-+  number-led grammar and incompatible with existing pinned diagnostics.
-+- Early value splitting, reinterpreting an accepted parse, or weakening
-+  existing cases to admit the new syntax.
-+- Runtime shortcuts, global name remapping or changes to object identity.
-+
-+## Open Issues
-+
-+Fresh pinned baselines, preparation, the Rust improvement pass, independent
-+evaluation and caller-owned integration/outcome recording remain pending.
-+
-+## References
-+
-+- [NUC 1](nuc-0001.md)
-+- [Object-property shorthand](nuc-0017.md)
-+- [Comma-free explicit object properties](nuc-0044.md)
-+- [Integer ranges](nuc-0148.md)
-+- [Newline-separated lists](nuc-0149.md)
-+- [Authoritative specification](../nucleoid.spec.md)
-+- [Syntax reference](nucleoid.ebnf)
++- Pending: the proposer completes this section.
 +
 +## Copyright
 +
@@ -2032,6 +1999,451 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 +
 +This document is licensed under the Apache License, Version 2.0. See
 +[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `8b3f5ff2` (2026-11-29)
+**Commit Message**: NUC 167 Population Clearing
+
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes and every policy check passes. Category
+Runtime features with an existing comparable feature (NUC 162's
+Name.remove in a loop over the population), so the token
+non-regression gate ran and passed: 7 cases use fewer tokens, 1,362
+the same and none more (1,320 against 1,379 for the seven new cases).
+Counterparts judged fair: the evaluator's search of 26 families found
+none shorter. The independent evaluator's overall decision is
+Accepted, with one low and five informational findings.
+
+Name.clear() removes every instance in the declared class's own
+population, with every property it holds, in one call. Each instance
+leaves exactly as Name.remove(instance) removes it, in population
+order, after the class check, the tracked population read and every
+argument (evaluated once and ignored). Instances already removed are
+skipped, instances created during the call stay, subclass instances
+stay, the call is undefined, and rollback, liveness and suppose follow
+the accepted removal. A standing declaration that calls clear keeps the
+population empty while it stands (recor
+
+**File**: `README.md` (modified, +29/-0)
+```diff
+@@ -3199,6 +3199,35 @@ layers
+   temperature and the humidity stay two steps away. See the
+   [root contract](nucleoid.spec.md#distances-of-reasoning-selections).
+ 
++## Population clearing
++
++**Clearing a closed day's orders keeps a till's takings live**
++
++```nuc
++class Order(item, price):
++    this.item = item
++    this.price = price
++open = Order.length
++takings = Order.map(order -> order.price).reduce((total, price) -> total + price, 0)
++Order("tea", 4)
++Order("jam", 6)
++assert([open, takings], [2, 10])
++Order.clear()
++assert([open, takings], [0, 0])
++Order("rye", 5)
++[open, takings]
++# return: [1,5]
++```
++
++- [NUC 167](docs/nuc-0167.md) adds `Name.clear()`, which removes every
++  instance in a class's population in one statement, each with every
++  property it holds, as `Name.remove(instance)` removes one.
++- The open orders and the takings are standing declarations over the
++  population, so they follow the closed day down to zero and the first order
++  of the next day. Without `clear`, the day closes with a loop,
++  `for order in Order: Order.remove(order)`. See the
++  [root contract](nucleoid.spec.md#population-clearing).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep a help desk's ticket board aligned**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +30/-26)
+```diff
+@@ -879,29 +879,33 @@
+ {"id":"spec-0879","description":"Nucleoid measures how far a change travels with distances","code":"demand = 40\norders = demand * 2\nstock = orders - 10\ncrates = stock / 10\ntrucks = crates / 5\nreach = demand |> affects |> distances\nspread = affects orders |> distances\nassert(reach, [1, 2, 3, 4])\nassert(spread, [1, 2, 3])\nexpress = demand / 20\ntrucks = crates / 5 + express\nassert(reach, [1, 1, 2, 2, 3])\nassert(spread, [1, 2, 3])\nstock = 70\nassert(reach, [1, 1, 2])\nassert(spread, [])\nreach.length","return":"3"}
+ {"id":"spec-0880","description":"Nucleoid gives each instance the distances of its own explanation","code":"class Pump(pressure, flow):\n    this.pressure = pressure\n    this.flow = flow\nlimit = 80\n$Pump.load = $Pump.pressure * $Pump.flow\n$Pump.strained = $Pump.load > limit\n$Pump.layers = $Pump.strained |> why |> distances\nnorth = Pump(5, 10)\ntrace = north.strained |> why |> distances\nassert(north.layers, [0, 1, 1, 2, 2])\nassert(trace, [0, 1, 1, 2, 2])\n$Pump.strained = $Pump.load > limit || $Pump.pressure > 9\nsouth = Pump(12, 2)\nassert(north.layers, [0, 1, 1, 1, 2])\nassert(south.layers, [0, 1, 1, 1, 2])\nassert(trace, [0, 1, 1, 1, 2])\nsouth.layers","return":"[0,1,1,1,2]"}
+ {"id":"spec-0881","description":"Nucleoid restores reasoning distances after failed updates","code":"price = 4\nqty = 3\nsubtotal = price * qty\ntax = subtotal / 10\ntotal = subtotal + tax\nlayers = total |> why |> distances\nfrozen = layers.value\nfailure = \"\"\ntry:\n    total = subtotal * 2\n    totl.fee = 1\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"totl is not defined\"))\nassert(layers, [0, 1, 1, 2, 2])\ntry:\n    total = subtotal * 2\n    assert(layers, [0, 1, 2, 2])\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert(layers, [0, 1, 1, 2, 2])\nplan = suppose:\n    boxes = 2\n    qty = boxes * 6\n    layers.length\nassert([plan, layers.length], [6, 5])\ntotal = subtotal * 2\nassert([layers, frozen], [[0, 1, 2, 2], [0, 1, 1, 2, 2]])\nlayers.length","return":"4"}
+-{"id":"spec-0882","description":"Nucleoid pads strings with Python's and Ruby's rjust and ljust","code":"orders = [\"7\", \"42\", \"305\"]\nnumbers = orders.map(order -> order.rjust(4, \"0\"))\nitem = \"tea\"\nwidth = 8\nrow = item.ljust(width, \".\") + \"|\"\nassert(numbers, [\"0007\", \"0042\", \"0305\"])\nassert(row, \"tea.....|\")\norders.push(\"1234\")\nitem = \"honey\"\nwidth = 7\nassert(numbers, [\"0007\", \"0042\", \"0305\", \"1234\"])\nassert(row, \"honey..|\")\nassert([\"ab\".rjust(7, \"xy\"), \"ab\".ljust(7, \"xy\"), \"5\".rjust(3), \"long\".ljust(2)], [\"xyxyxab\", \"abxyxyx\", \"  5\", \"long\"])\nrow","return":"\"honey..|\""}
+-{"id":"spec-0883","description":"Nucleoid pads strings with C#'s PadLeft and PadRight","code":"name = \"Zoë\"\ncode = \"7\"\ncell = name.PadRight(6, \"·\") + code.PadLeft(3, \"0\")\nassert(cell, \"Zoë···007\")\nname = \"Ana\"\ncode = \"12\"\nassert(cell, \"Ana···012\")\nassert([\"😀\".PadLeft(3), \"añejo\".PadRight(7, \"*\"), \"x\".PadLeft(4, \"😀é\")], [\"  😀\", \"añejo**\", \"😀é😀x\"])\nmark = String.fromCharCode(101, 769)\nassert([mark.PadLeft(3, \"-\"), mark.PadLeft(3, \"-\").length], [\"-\" + mark, 3])\ncell.length","return":"9"}
+-{"id":"spec-0884","description":"Nucleoid keeps padding aliases live in class level rules","code":"class Room(floor, number):\n    this.floor = floor\n    this.number = number\n$Room.label = String($Room.floor).rjust(2, \"0\") + \"-\" + String($Room.number).PadLeft(3, \"0\")\nsuite = Room(3, 7)\nhall = Room(12, 45)\nassert([suite.label, hall.label], [\"03-007\", \"12-045\"])\nsuite.number = 120\nhall.floor = 4\nassert([suite.label, hall.label], [\"03-120\", \"04-045\"])\nsigns = Room.map(room -> room.label.ljust(8, \".\"))\nRoom(1, 1)\nassert(signs, [\"03-120..\", \"04-045..\", \"01-001..\"])\nsigns.length","return":"3"}
+-{"id":"spec-0885","description":"Nucleoid rolls back failed updates through padding aliases","code":"width = 4\nfill = \"0\"\nticket = \"42\".rjust(width, fill)\nfailure = \"\"\ntry:\n    width = 1 / 0\ncatch error:\n    failure = error\nassert(failure, TypeError(\"Padded string is too large\"))\nassert([width, ticket], [4, \"0042\"])\nids = []\ntags = ids.map(id -> id.PadRight(size, \"-\"))\ntry:\n    ids.push(\"a\")\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"size is not defined\"))\nassert([ids, tags], [[], []])\nsize = 3\nids.push(\"a\", \"bb\")\nassert(tags, [\"a--\", \"bb-\"])\ntry:\n    fill = \"*\"\n    size = 4\n    assert([ticket, tags], [\"**42\", [\"a---\", \"bb--\"]])\n    throw \"UNDO\"\ncatch error:\n    assert(error, \"UNDO\")\nassert([ticket, fill, tags], [\"0042\", \"0\", [\"a--\", \"bb-\"]])\nticket","return":"\"0042\""}
+-{"id":"spec-0886","description":"Nucleoid keeps the distance between two instances live with Math.hypot","code":"class Point(x, y):\n    this.x = x\n    this.y = y\nrobot = Point(1, 2)\ncharger = Point(9, 17)\ngap = Math.hyp
+```
+
+**File**: `dataset/nucleoid.synth.167.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-167-0001","description":"Clearing a closed day's orders empties the till while the takings follow","code":"class Order(item, price):\n    this.item = item\n    this.price = price\nOrder(\"tea\", 4)\nOrder(\"jam\", 6)\ntakings = Order.map(order -> order.price).reduce((total, price) -> total + price, 0)\nassert(takings, 10)\nOrder.clear()\nassert([Order.length, takings], [0, 0])\nOrder(\"rye\", 5)\ntakings","return":"5"}
++{"id":"synth-167-0002","description":"Clearing acknowledged alarms empties the board and its count","code":"class Alarm(zone, level):\n    this.zone = zone\n    this.level = level\nboard = Alarm.map(alarm -> alarm.zone)\ncount = Alarm.length\nAlarm(\"dock\", 3)\nAlarm(\"gate\", 1)\nassert([board, count], [[\"dock\", \"gate\"], 2])\nAlarm.clear()\n[board, count]","return":"[[],0]"}
++{"id":"synth-167-0003","description":"Clearing a parent class keeps the instances of its subclass","code":"class Animal(name):\n    this.name = name\nclass Dog extends Animal\ncat = Animal(\"cat\")\ncow = Animal(\"cow\")\nrex = Dog(\"rex\")\nAnimal.clear()\n[Animal.length, Dog.length, rex.name]","return":"[0,1,\"rex\"]"}
++{"id":"synth-167-0004","description":"Clearing a subclass removes only its own instances and keeps the parent's","code":"class Vehicle(plate):\n    this.plate = plate\nclass Truck extends Vehicle\ncar = Vehicle(\"C1\")\nrig = Truck(\"T1\")\nhauler = Truck(\"T2\")\nplates = Vehicle.map(vehicle -> vehicle.plate)\nTruck.clear()\n[Truck.length, Vehicle.length, plates]","return":"[0,1,[\"C1\"]]"}
++{"id":"synth-167-0005","description":"Clearing removes the properties that class-level rules derived, and later readings follow the rule","code":"class Reading(sensor, level):\n    this.sensor = sensor\n    this.level = level\nlimit = 50\n$Reading.alert = $Reading.level > limit\nReading(\"boiler\", 72)\nReading(\"intake\", 31)\nalerts = Reading.filter(reading -> reading.alert).map(reading -> reading.sensor)\nassert(alerts, [\"boiler\"])\nReading.clear()\nassert(alerts, [])\nReading(\"pump\", 64)\nalerts","return":"[\"pump\"]"}
++{"id":"synth-167-0006","description":"A function clears a population and new instances join it afterwards","code":"class Session(user):\n    this.user = user\ndef reset() => Session.clear()\nSession(\"ana\")\nSession(\"bo\")\nreset()\nassert(Session.length, 0)\nSession(\"cy\")\nSession.map(session -> session.user)","return":"[\"cy\"]"}
++{"id":"synth-167-0007","description":"A method of one class clears the population of another","code":"class Task(title):\n    this.title = title\nclass Board:\n    def close() => Task.clear()\nboard = Board()\nTask(\"draft\")\nTask(\"review\")\nboard.close()\n[Task.length, Board.length]","return":"[0,1]"}
++{"id":"synth-167-0008","description":"Clearing an empty population leaves it empty and its count at zero","code":"class Ticket(code):\n    this.code = code\nopen = Ticket.length\nTicket.clear()\nassert(open, 0)\nTicket(\"A1\")\nopen","return":"1"}
++{"id":"synth-167-0009","description":"A failed update that clears a population restores every instance and property","code":"class Cart(item, qty):\n    this.item = item\n    this.qty = qty\nCart(\"tea\", 2)\nCart.clear()\napple = Cart(\"apple\", 3)\npear = Cart(\"pear\", 1)\nitems = Cart.map(cart -> cart.item)\nfailure = \"\"\ntry:\n    Cart.clear()\n    apple.qty = 4\ncatch error:\n    failure = error\nassert(failure, ReferenceError(\"apple is not defined\"))\n[items, apple.qty]","return":"[[\"apple\",\"pear\"],3]"}
++{"id":"synth-167-0010","description":"Clearing inside a suppose block is hypothetical","code":"class Seat(row):\n    this.row = row\nSeat(1)\nSeat(2)\nempty = suppose:\n    Seat.clear()\n    Seat.length\n[empty, Seat.length]","return":"[0,2]"}
++{"id":"synth-167-0011","description":"Clearing unbinds the variables its instances named, and the names can be reused","code":"class Badge(holder):\n    this.holder = holder\na = Badge(\"ana\")\nb = Badge(\"bo\")\nlabel = a.holder\nBadge.clear()\nassert(label, null)\na = Badge(\"cy\")\n[a.holder, Badge.length]","return":"[\"cy\",1]"}
++{"id":"synth-167-0012","description":"A standing filtered mapping follows a cleared and refilled population","code":"class Job(name, urgent):\n    this.name = name\n    this.urgent = urgent\nJob(\"backup\", true)\nJob(\"report\", false)\nurgent = Job.filter(job -> job.urgent).map(job -> job.name)\nassert(urgent, [\"backup\"])\nJob.clear()\nJob(\"patch\", true)\nJob(\"email\", false)\nurgent","return":"[\"patch\"]"}
+```
+
+**File**: `docs/README.md` (modified, +26/-0)
+```diff
+@@ -1575,6 +1575,30 @@ charging.length
+ - Population counts, mappings, filters and class-level rules follow the removal, and a failure later in the statement or its transaction restores the instance, its properties, the variable and every dependent.
+ - Any other first argument, a subclass instance through its parent class among them, raises `TypeError("remove expects an instance of <Name>")` before anything is deleted, and the call is undefined. A subclass instance leaves through its own class. See the [removal contract](../nucleoid.spec.md#population-instance-removal).
+ 
++### Population clearing
++
++```
++class Alarm(zone, level):
++    this.zone = zone
++    this.level = level
++$Alarm.urgent = $Alarm.level > 2
++Alarm("dock", 3)
++Alarm("gate", 1)
++urgent = Alarm.filter(alarm -> alarm.urgent).map(alarm -> alarm.zone)
++assert([Alarm.length, urgent], [2, ["dock"]])
++Alarm.clear()
++assert([Alarm.length, urgent], [0, []])
++Alarm("yard", 4)
++urgent
++```
++
++- This is the complete `Nucleoid clears every instance of a class with the properties they hold`
++  program in `tests/reference.md`, without title or expected-return metadata;
++  its expected return is `["yard"]`.
++- `Name.clear()` ([NUC 167](nuc-0167.md)) removes every instance in `Name`'s own population, the one `Name.length` counts, in one statement, in population order. Each instance leaves as `Name.remove(instance)` removes it: its properties first, the most recently added first, so `urgent`, which a class-level rule derived, goes before `level` and `zone`, and then the instance.
++- Population counts, mappings, filters and class-level rules follow the clearing, and instances created later join the emptied population. A failure later in the statement or its transaction restores every instance, its properties, its variable and every dependent.
++- Subclass instances belong to their own classes' populations, so they stay, and a subclass's `clear` removes only its own instances. An empty population is left as it is, the arguments are evaluated and ignored, and the call is undefined. See the [clearing contract](../nucleoid.spec.md#population-clearing).
++
+ ### Subtypes
+ 
+ - A subtype names its supertype after the colon; `super(...)` invokes its constructor.
+@@ -1638,6 +1662,7 @@ assert(child.code, 7)
+ - `delete` removes an instance and returns whether anything was removed.
+ - Deletion is refused while the instance still has properties.
+ - `Name.remove(instance)` deletes an instance's properties and then the instance in one statement; see [Population instance removal](#population-instance-removal) ([NUC 162](nuc-0162.md)).
++- `Name.clear()` removes every instance in a class's own population, each as `Name.remove(instance)` removes it; see [Population clearing](#population-clearing) ([NUC 167](nuc-0167.md)).
+ - A variable name is reusable after its instance is deleted.
+ 
+ Full detail: [NUC 3](nuc-0003.md); accepted compact headers: [NUC 14](nuc-0014.md); candidate bare calls: [NUC 16](nuc-0016.md); extends clauses: [NUC 78](nuc-0078.md); initializing constructor parameters: [NUC 87](nuc-0087.md).
+@@ -6602,6 +6627,7 @@ Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
+ value[start:stop:step]  value[::-1]    stepped slice; a negative step walks backward (NUC 125)
+ Name.list()  Name.all()                every instance, in population order (NUC 61)
+ Name.remove(instance)                  delete every property of an instance, then the instance (NUC 162)
++Name.clear()                           remove every instance of the population, each as Name.remove does (NUC 167)
+ items.at(-1)  items.findLast(callback) read or search from the end (NUC 61)
+ items.sum()  Name.sum(selector)        live numeric total (NUC 68)
+ items.max()  Name.min(selector)        live numeric extreme (NUC 69)
+```
+
+**File**: `docs/examples.md` (modified, +32/-0)
+```diff
+@@ -4700,6 +4700,38 @@ reach
+   shipping date four. See [NUC 164](nuc-0164.md) and the
+   [root contract](../nucleoid.spec.md#distances-of-reasoning-selections).
+ 
++## Population clearing
++
++**Clearing a finished sprint's tasks keeps its bugs on the board**
++
++```nuc
++class Task(title, points):
++    this.title = title
++    this.points = points
++class Bug extends Task
++sprint = Task.map(task -> task.title)
++effort = Task.map(task -> task.points).reduce((total, size) -> total + size, 0)
++bugs = Bug.map(bug -> bug.title)
++Task("login", 3)
++Task("search", 5)
++Bug("crash", 2)
++assert([sprint, effort, bugs], [["login", "search"], 8, ["crash"]])
++Task.clear()
++assert([sprint, effort, bugs], [[], 0, ["crash"]])
++Task("export", 2)
++[sprint, effort, bugs]
++# return: [["export"],2,["crash"]]
++```
++
++- `Task.clear()` closes the sprint: every task leaves the board with the
++  title and points it holds, in one statement, and the sprint's titles and
++  effort follow it down to nothing.
++- A bug is a task of its own subclass, so it lives in `Bug`'s population
++  and stays on the board for the next sprint; `Bug.clear()` would remove
++  the bugs. The first task of the next sprint joins the emptied population.
++  See [NUC 167](nuc-0167.md) and the
++  [root contract](../nucleoid.spec.md#population-clearing).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep every order's receipt line aligned**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -114,7 +114,7 @@ Created: 31-Jul-2026
+ | [158](nuc-0158.md) | List Invocation of Function Values | Rejected: 33 existing historical-locator, case-seal and syntax/corpus-partition tests fail |
+ | [162](nuc-0162.md) | Population Instance Removal | Accepted |
+ | [166](nuc-0166.md) | Cloneable Runtime State | Accepted |
+-| [167](nuc-0167.md) | Population Clearing | Draft |
++| [167](nuc-0167.md) | Population Clearing | Accepted |
+ 
+ ### Utility enhancement
+ 
+@@ -389,7 +389,7 @@ Created: 31-Jul-2026
+ | [164](nuc-0164.md) | Distances of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [165](nuc-0165.md) | C# Sine Method Alias | Standards Track | Language compatibility | Accepted |
+ | [166](nuc-0166.md) | Cloneable Runtime State | Standards Track | Runtime features | Accepted |
+-| [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Draft |
++| [167](nuc-0167.md) | Population Clearing | Standards Track | Runtime features | Accepted |
+ | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+```
+
+**File**: `docs/nuc-0167.md` (modified, +1155/-21)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 167
+ Title: Population Clearing
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 28-Nov-2026
+@@ -16,30 +16,35 @@ Requires: 162
+ - Add `Name.clear()`, which removes every instance in the population of
+   the declared class `Name`, together with every property it holds, in one
+   call. Each instance leaves exactly as [NUC 162](nuc-0162.md)'s
+-  `Name.remove(instance)` removes it.
+-- The population is the one that `Name.length` counts and `x in Name`
+-  reads: the class's own instances, so subclass instances stay. An empty
+-  population is left as it is. The call returns undefined, and a failure of
+-  the statement restores every removed instance and property through the
+-  existing transaction records.
++  `Name.remove(instance)` removes it, in population order.
++- The population is the one that `Name.length` counts and `for item in Name:`
++  visits: the class's own instances, so subclass instances stay and a
++  subclass's `clear` removes only its own. An empty population is left as it
++  is. The arguments are evaluated and ignored, the call returns undefined,
++  and a failure of the statement restores every removed instance and
++  property through the existing transaction records.
+ - At the accepted revision `Name.clear()` raises
+   `TypeError("<Name>.clear is not a function")` for every declared class,
+-  and only those calls change. `clear` stays an ordinary name: lists,
+-  instances and their methods named `clear`, functions and variables named
+-  `clear`, and undeclared receivers keep their accepted readings. No
+-  syntax, keyword, token, grammar rule or error type is added.
++  unless one of its arguments raises first, and only those calls change.
++  `clear` stays an ordinary name: lists, strings, `Math`, instances and
++  their methods named `clear`, functions, variables and object members
++  named `clear`, undeclared receivers and the REPL command `.clear` keep
++  their accepted readings. No syntax, keyword, token, grammar rule, error
++  type or message is added.
+ - This continuous Runtime features proposal compares with an existing
+   feature, the loop `for instance in Name:` with `Name.remove(instance)`,
+-  so the token comparison runs: each new case is paired with that accepted
+-  spelling.
++  so the token comparison runs: each new case is paired with its most
++  compact accepted spelling.
++- The authoritative contract is
++  [Population clearing](../nucleoid.spec.md#population-clearing).
+ 
+ ## Motivation
+ 
+ - A world model often discards a whole class of objects at once: the
+   alarms an operator acknowledged, the orders of a closed day, the
+-  readings of a finished run. NUC 162 removes one instance per call, so
+-  clearing a population takes a loop over it at the accepted revision:
+-  `for order in Order:` with `Order.remove(order)`.
++  readings of a finished run, the tasks of a finished sprint. NUC 162
++  removes one instance per call, so clearing a population takes a loop over
++  it at the accepted revision: `for order in Order: Order.remove(order)`.
+ - With `class Order(total)` and two orders, that loop leaves
+   `Order.length` at 0, while `Order.clear()` raises
+   `TypeError("Order.clear is not a function")`.
+@@ -49,23 +54,1152 @@ Requires: 162
+   the list queries that `Name.length`, `Name.map(...)` and
+   `Name.filter(...)` give.
+ - NUC 162 records that removing a whole population one instance at a time
+-  takes quadratic time in either accepted spelling.
++  takes quadratic time in either accepted spelling. `Name.clear()` removes
++  each instance as `Name.remove` does, so it shortens what a program writes
++  and keeps that cost; [Cost](#cost) measures both.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft: NUC 166 was another session's Draft, under an hour old, and the
++  reference NUCs 2 to 11 have no allocation commit. It drew Runtime
++  features with one tool-backed uniform draw over the five categories that
++  NUC 1's registry marks eligible for automatic selection, index 1 with
++  probability 1/5 at 17:16:51 on 28-Nov-2026 and no redraw, chose
++  population clearing, and recorded the requested change in the allocation
++  commit `d7c70414`, which this revision pins. Neither the ARC-requested nor
++  the user-requested basis applies.
++- **Runtime applicability: existing comparable.** NUC 162's
++  `Name.remove(instance)` removes one instance with its properties, with
++  propagation and rollback, and a loop over the population, such as
++  `for order in Order: Order.remove(order)`, removes them all. So every new
++  case has a behavior-equivalent accepted spelling, and the token comparison
++  runs in this continuous cycle.
++- **Counterparts.** Every new case has a counterpart in accepted syntax
++  among the extra baselines, with the case's document, title, canonical
++  assertions and expecte
+```
+
+**File**: `nucleoid.spec.md` (modified, +183/-0)
+```diff
+@@ -29983,6 +29983,106 @@ assert([layers, frozen], [[0, 1, 2, 2], [0, 1, 1, 2, 2]])
+ layers.length
+ # return: 4
+ ---
++# Nucleoid clears a population with every property its instances hold
++
++class Order(item, qty, price):
++    this.item = item
++    this.qty = qty
++    this.price = price
++$Order.total = $Order.qty * $Order.price
++tea = Order("tea", 2, 4)
++jam = Order("jam", 1, 6)
++rye = Order("rye", 3, 5)
++pending = Order.length
++items = Order.map(order -> order.item)
++takings = Order.map(order -> order.total).reduce((paid, total) -> paid + total, 0)
++receipt = tea.total
++assert([pending, items, takings, receipt], [3, ["tea", "jam", "rye"], 29, 8])
++Order.clear()
++assert([pending, items, takings, receipt], [0, [], 0, null])
++oat = Order("oat", 4, 2)
++assert([pending, items, takings], [1, ["oat"], 8])
++oat.qty = 5
++takings
++# return: 10
++---
++# Nucleoid keeps subclass instances when it clears their parent class
++
++class Vehicle(plate, axles):
++    this.plate = plate
++    this.axles = axles
++$Vehicle.toll = $Vehicle.axles * 2
++class Truck extends Vehicle
++car = Vehicle("CAR-1", 2)
++van = Vehicle("VAN-2", 3)
++rig = Truck("RIG-3", 5)
++plates = Vehicle.map(vehicle -> vehicle.plate)
++tolls = Truck.map(truck -> truck.toll)
++assert([plates, tolls], [["CAR-1", "VAN-2"], [10]])
++Vehicle.clear()
++assert([plates, tolls, Vehicle.length, Truck.length], [[], [10], 0, 1])
++rig.axles = 6
++Vehicle("BUS-4", 4)
++assert([plates, tolls], [["BUS-4"], [12]])
++Truck.clear()
++assert([Vehicle.length, Truck.length, tolls], [1, 0, []])
++plates
++# return: ["BUS-4"]
++---
++# Nucleoid fills a cleared population again with later instances
++
++class Reading(sensor, level):
++    this.sensor = sensor
++    this.level = level
++limit = 30
++$Reading.high = $Reading.level > limit
++alerts = Reading.filter(reading -> reading.high).map(reading -> reading.sensor)
++peak = Reading.map(reading -> reading.level).reduce((top, level) -> Math.max(top, level), 0)
++Reading("north", 34)
++Reading("south", 21)
++assert([alerts, peak], [["north"], 34])
++Reading.clear()
++assert([alerts, peak, Reading.length], [[], 0, 0])
++Reading("east", 28)
++Reading("west", 31)
++assert([alerts, peak], [["west"], 31])
++limit = 25
++assert(alerts, ["east", "west"])
++Reading.clear()
++Reading("north", 26)
++[alerts, peak]
++# return: [["north"],26]
++---
++# Nucleoid restores a cleared population when the update that clears it fails
++
++class Task(name, hours):
++    this.name = name
++    this.hours = hours
++$Task.cost = $Task.hours * 40
++plan = Task("plan", 3)
++build = Task("build", 8)
++budget = Task.map(task -> task.cost).reduce((total, cost) -> total + cost, 0)
++names = Task.map(task -> task.name)
++failure = ""
++try:
++    Task.clear()
++    plan.hours = 5
++catch error:
++    failure = error
++assert(failure, ReferenceError("plan is not defined"))
++assert([Task.length, budget, names, plan.cost], [2, 440, ["plan", "build"], 120])
++try:
++    Task.clear()
++    assert([Task.length, budget, names], [0, 0, []])
++    throw "UNDO"
++catch error:
++    assert(error, "UNDO")
++assert([Task.length, budget, build.hours], [2, 440, 8])
++Task.clear()
++Task("ship", 1)
++[Task.length, budget, names]
++# return: [1,40,["ship"]]
++---
+ # Nucleoid pads strings with Python's and Ruby's rjust and ljust
+ 
+ orders = ["7", "42", "305"]
+@@ -31136,6 +31236,89 @@ scale
+   specify the executable behavior. `tests/population_removal.rs` executes
+   the rest.
+ 
++## Population clearing
++
++- [NUC 167](docs/nuc-0167.md) adds `Name.clear()` to class populations. In
++  one statement it removes every instance in `Name`'s own population, each
++  with every property it holds, as `Name.remove(instance)` of
++  [Population instance removal](#population-instance-removal) removes it.
++  No token, keyword, syntax tree node, error type or message is added, and
++  `delete` and `Name.remove` keep their rules.
++- **Receiver.** `Name` is any receiver that reads a declared class, as for
++  every population query and for `Name.remove`: the class's name, unless a
++  local, a parameter or a variable of that name shadows it, or a variable
++  that holds the class. Every other receiver keeps its accepted reading.
++- **Evaluation.** The population is read first: an undeclared `Name` raises
++  `ReferenceError("<Name> is not defined")` before any argument is
++  evaluated, and the call records its read of the population, as every
++  population call does. Then every argument is evaluated once, left to
++  right, and an argument's error propagates before anything is removed. The
++  arguments' values are ignored.
++- **What leaves.** The instances in `Name`'s own population when the call
++  runs, after its arguments, in population order, the order in which
++  `for item in Name:` visits them. A subclass instance belongs to its own
++  class's population, so it stays, and a subclass's `clear` removes only its
++  own instances; the class-level rules of its ancestors keep governing it.
++  An instance that an earlier removal of the same call already removed is
++  skipped, a
 ```
 
 #### Recent Merged Pull Requests:
@@ -2060,13 +2472,13 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 168 Colon-Free Number-Led Object Values
+## X. Draft NUC 169 Entries of Reasoning Selections
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d7521f7`: Draft NUC 168 Colon-Free Number-Led Object Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dbb19c33`: Draft NUC 169 Entries of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2074,8 +2486,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Draft |
-| [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Standards Track | Syntax enhancement | Draft |
+| [169](nuc-0169.md) | Entries of Reasoning Selections | Draft |
+| [169](nuc-0169.md) | Entries of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2085,7 +2497,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d7521f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dbb19c33` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T01:54:28.706Z",
+  "last_updated": "2026-11-29T02:03:32.907Z",
   "total_records": 2944,
   "domains": {
     "A": {
@@ -16707,8 +16707,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "369051d6930e7a80992759224bdb1e5c88fe6d8e7c365c4d23981e21b86d0695",
-      "created_at": "2026-11-28T23:28:41.430Z"
+      "content_hash": "8e1aeaa5880d3a349f0581f87490562198f0bc3a4528afadf9044260d771be09",
+      "created_at": "2026-11-29T02:03:26.757Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -16767,8 +16767,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "75bfae96a494bbb27043bcbb70a73f2ec7f8814bdd401f737ca48e1b3470816b",
-      "created_at": "2026-11-28T23:29:18.071Z"
+      "content_hash": "828f6c0eba4787086e009cff4d47dcf8a66bdfdeeb2c42c42685e02b082e7505",
+      "created_at": "2026-11-29T02:03:32.907Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -22532,8 +22532,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Large-4-1T-A52B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-research-knowledge-intelligence-mistralai-m.md",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
-      "content_hash": "0cf6c9613c0ca3671ce7c9bf048711ccd65e65232b77292e7f99bf9938f495a5",
-      "created_at": "2026-11-25T12:19:22.590Z"
+      "content_hash": "320f879ff54541df369b24b908607b966bca1bc6fb62381d3941052cb89339fd",
+      "created_at": "2026-11-29T02:03:08.963Z"
     },
     "DOM-D-BBC8733A": {
       "record_id": "DOM-D-BBC8733A",
@@ -22583,8 +22583,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-large-4-1t-a52b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-mistralai-mistral-large-4-1t-a52b-learnings",
-      "content_hash": "2202444889c1650083bbe4351083b593cc85771c09abdce8cbf221ceb0bca74d",
-      "created_at": "2026-11-25T12:19:43.788Z"
+      "content_hash": "272f2059d7b0c9ad83ea3ed9c75ceacacd70062aa044f45c8812b5f3c5597aad",
+      "created_at": "2026-11-29T02:03:30.256Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants",
@@ -39646,10 +39646,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "b85f816f5ff60aff0b82aa428d6a6aaeedffd5b37f1155e8bb552c91f3868c18",
-      "created_at": "2026-11-29T00:19:32.895Z"
+      "content_hash": "87b2192a67fd5795367556929d44cd68ad55a764d11efa17c7c1f58ab5af8629",
+      "created_at": "2026-11-29T02:03:18.306Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -39874,8 +39874,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "7fb2f0ecc12ee69509f5928e9f2cc95fa089712dc54b8682d91288bf951eeeda",
-      "created_at": "2026-11-28T03:54:09.302Z"
+      "content_hash": "e8f8a09fdfe7c385bd87423d9cc7825cd679acac5e1571ad9368cebad5e2790e",
+      "created_at": "2026-11-29T02:03:31.299Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",

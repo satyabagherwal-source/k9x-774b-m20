@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T01:54:14.026Z",
-  "total_cycles_completed": 13480,
-  "total_learnings_persisted": 13480,
-  "total_rules_promoted": 12119,
+  "last_updated": "2026-11-29T02:03:26.188Z",
+  "total_cycles_completed": 13483,
+  "total_learnings_persisted": 13483,
+  "total_rules_promoted": 12121,
   "history": [
-    {
-      "timestamp": "2026-11-28T06:40:24.662Z",
-      "repository": "str4d/rage",
-      "learningId": "learn-github-str4d-rage",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T06:53:24.070Z",
-      "repository": "miso-belica/jusText",
-      "learningId": "learn-github-miso-belica-justext",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T06:53:28.964Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T06:53:33.997Z",
       "repository": "tursodatabase/turso",
@@ -1403,6 +1382,27 @@
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
       "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T02:03:08.691Z",
+      "repository": "mistralai/Mistral-Large-4-1T-A52B",
+      "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T02:03:17.768Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T02:03:26.188Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

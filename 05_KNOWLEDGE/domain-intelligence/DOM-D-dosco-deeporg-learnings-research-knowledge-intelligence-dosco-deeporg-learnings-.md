@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T03:54:08.929Z",
+  "timestamp": "2026-11-29T02:03:30.862Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-deeporg-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-deeporg-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T03:54:08.929Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T02:03:30.862Z`  
 > **Learning ID**: `LEARN-EVO-dosco-deeporg-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-deeporg-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source**: github ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
-> **Source Version**: `7ada323a`  
+> **Source Version**: `5cf7a980`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T03:54:01.709Z  
+> **Timestamp**: 2026-11-29T02:03:16.751Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T03:54:01.703Z  
+> **Harvest Timestamp**: 2026-11-29T02:03:16.745Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3240 stars
+- **Stars / Engagement**: 3243 stars
 
 ---
 
@@ -2580,281 +2580,332 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5589657d` (2026-11-28)
-**Commit Message**: fix: Claude Code can sign in to a server set up in the browser
+### Incident Patch 1: `610f8561` (2026-11-28)
+**Commit Message**: fix: a chat turn may take five minutes, and a plain request waits for it
 
-A server with local accounts told clients it accepts a client id that
-is a web address, and then refused it. Claude Code 2.1 takes that offer
-instead of registering, so its sign-in stopped at "unknown client_id
-and CIMD is disabled". The server now says it accepts registered
-clients only, which is what it does, and Claude Code registers.
+The lead's whole-turn limit goes from 120 to 300 seconds. On gpt-6-luna an
+open-ended question ("Which account is most at risk of churning?") needs 16
+to 30 model calls one after another and ran into the old limit.
 
-Found by connecting a real Claude Code to a freshly set up server.
+A request that is not streamed, such as an agent's ask_graphjin_agent call or
+a plain POST to /api/v1/agent, kept its connection for the data agent's limit
+plus 30 seconds: 80 by default, under a lead allowed 120. An answer that took
+longer was never delivered; the client got an empty reply. The connection is
+now kept for the longest a turn may run (Config.TurnSeconds), and a routine
+waits that long for a thread that is busy with another turn.
+
+Checked on the sample company with a real model, the question asked twice as
+a plain request: before, an empty reply at 120 seconds both times; after,
+answers at 99 and 183 seconds.
 
 Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `cmd/agentic_connect_test.go` (modified, +7/-0)
+**File**: `CONFIG.md` (modified, +1/-1)
 ```diff
-@@ -57,11 +57,18 @@ func TestAnAgentSignsInWithAnAccount(t *testing.T) {
- 		TokenEndpoint         string   `json:"token_endpoint"`
- 		RegistrationEndpoint  string   `json:"registration_endpoint"`
- 		Methods               []string `json:"code_challenge_methods_supported"`
-+		MetadataDocuments     bool     `json:"client_id_metadata_document_supported"`
- 	}
- 	connectJSON(t, accountsGet(t, resource.AuthorizationServers[0]+"/.well-known/oauth-authorization-server", ""), &server)
- 	if server.AuthorizationEndpoint == "" || server.TokenEndpoint == "" || server.RegistrationEndpoint == "" || len(server.Methods) != 1 || server.Methods[0] != "S256" {
- 		t.Fatalf("the authorization server metadata is incomplete: %+v", server)
- 	}
-+	// Claude Code skips registering and uses a web address as its id when a
-+	// server says it accepts one. This server takes registered clients only,
-+	// so saying so got Claude Code refused at the next step.
-+	if server.MetadataDocuments {
-+		t.Fatal("the server says it accepts a client id that is a web address, and it does not")
-+	}
+@@ -1254,7 +1254,7 @@ they inherit that deployment's capabilities rather than OpenAI's.
+ | `agent.lead.max_steps` | integer | `6` | Lead model calls per turn |
+ | `agent.lead.max_parallel` | integer | `4` | Delegated questions running at once (max 16). Env `GJ_AGENT_LEAD_MAX_PARALLEL` |
+ | `agent.lead.max_questions` | integer | `8` | Delegated questions per turn |
+-| `agent.lead.timeout_seconds` | integer | `120` | Whole-turn timeout for the lead, including its questions |
++| `agent.lead.timeout_seconds` | integer | `300` | Whole-turn timeout for the lead, including its questions |
  
- 	// The agent registers itself, naming where it will listen for the answer.
- 	const redirect = "http://localhost:53124/callback"
+ What a provider actually does with a temperature varies more than the key
+ suggests: some adaptive models never receive it, some manage sampling
 ```
 
-**File**: `serv/mcp_oauth.go` (modified, +6/-1)
+**File**: `agent/lead.go` (modified, +19/-5)
 ```diff
-@@ -196,6 +196,11 @@ func (s *graphjinService) handleMCPOAuthProtectedResourceMetadata(w http.Respons
+@@ -23,10 +23,13 @@ import (
+ // an agent profile — reaches the lead only.
  
- func (s *graphjinService) handleMCPOAuthAuthorizationServerMetadata(w http.ResponseWriter, r *http.Request) {
- 	issuer := s.conf.mcpOAuthIssuer(r)
-+	// A client such as Claude Code skips registering and uses a web address
-+	// as its id when the server says it accepts one. Sign-in with local
-+	// accounts takes registered clients only (initAccountOAuth), so it must
-+	// not say so, or the client is refused at the next step.
-+	metadataDocuments := s.conf.MCP.OAuth.ClientIDMetadataDocuments && s.conf.mcpOAuthMode() != mcpOAuthModeAccounts
- 	body := map[string]any{
- 		"issuer":                                issuer,
- 		"authorization_endpoint":                issuer + routeMCPOAuthAuthorize,
-@@ -205,7 +210,7 @@ func (s *graphjinService) handleMCPOAuthAuthorizationServerMetadata(w http.Respo
- 		"code_challenge_methods_supported":      []string{"S256"},
- 		"scopes_supported":                      s.conf.mcpOAuthScopes(),
- 		"token_endpoint_auth_methods_supported": []string{"none"},
--		"client_id_metadata_document_supported": s.conf.MCP.OAuth.ClientIDMetadataDocuments,
-+		"client_id_metadata_document_supported": metadataDocuments,
+ const (
+-	defaultLeadMaxSteps       = 6
+-	defaultLeadMaxParallel    = 4
+-	defaultLeadMaxQuestions   = 8
+-	defaultLeadTimeoutSeconds = 120
++	defaultLeadMaxSteps     = 6
++	defaultLeadMaxParallel  = 4
++	defaultLeadMaxQuestions = 8
++	// A turn is several model calls one after another. Two minutes cut off an
++	// open-ended question and 10 of 48 routine firings on gpt-6-luna; none of
++	// 96 firings ran into five (see lead_answers.go).
++	defaultLeadTimeoutSeconds = 300
+ 	// leadResultDataBytes bounds each delegated result the lead model reads;
+ 	// the full result still lands in the response and the grounding corpus.
+ 	leadResultDataBytes = 8 << 10
+@@ -97,7 +100,7 @@ type LeadConfig struct {
+ 	MaxParallel int `mapstructure:"max_parallel" json:"max_parallel,omitempty" jsonschema:"title=Lead Max Parallel Questions,default=4"`
+ 	// MaxQuestions bounds delegated questions in one turn.
+ 	MaxQuestions   int `mapstructure:"max_questions" json:"max_questions,omitempty" jsonschema:"title=Lead Max Questions Per Turn,default=8"`
+-	TimeoutSeconds int `mapstructure:"timeout_seconds" json:"timeout_seconds,omitempty" jsonschema:"title=Lead Timeout Seconds,default=120"`
++	TimeoutSeconds int `mapstructure:"timeout_seconds" json:"timeout_seconds,omitempty" jsonschema:"title=Lead Timeout Seconds,default=300"`
+ }
+ 
+ func (c LeadConfig) withDefaults() LeadConfig {
+@@ -116,6 +119,17 @@ func (c LeadConfig) withDefaults() LeadConfig {
+ 	return c
+ }
+ 
++// TurnSeconds is the longest one request may run: the lead's whole-turn limit
++// when the lead answers, the data agent's own limit otherwise. Whatever holds
++// a connection or a thread for a turn sizes its wait from this.
++func (c Config) TurnSeconds() int {
++	seconds := EffectiveTimeoutSeconds(c.TimeoutSeconds)
++	if c.Lead.Enabled {
++		seconds = max(seconds, c.Lead.withDefaults().TimeoutSeconds)
++	}
++	return seconds
++}
++
+ // ValidateLead checks the lead section against the worker it falls back to.
+ func (c Config) ValidateLead() error {
+ 	l := c.Lead
+```
+
+**File**: `agent/lead_answers.go` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ import (
+ // turns, and it asked nothing no more often than before. Conversations: 39 of
+ // 45 runs right against 36. Routines that finished decided alike (acted when
+ // due 8 of 10 against 5 of 7); 10 of the 48 firings ran into the lead's
+-// 120-second turn limit, either way. It costs about a quarter more tokens
++// turn limit, then 120 seconds, either way. It costs about a quarter more tokens
+ // and, in conversations, 5 seconds.
+ //
+ // A second routine pair on gpt-6-luna with a 300-second turn limit, 48
+```
+
+**File**: `agent/lead_test.go` (modified, +23/-0)
+```diff
+@@ -1348,3 +1348,26 @@ func TestLeadFunctionErrorReachesTheModelUnderEitherName(t *testing.T) {
+ 		}
  	}
- 	if s.conf.MCP.OAuth.DynamicClientRegistration || s.conf.mcpOAuthMode() == mcpOAuthModeAccounts {
- 		body["registration_endpoint"] = issuer + routeMCPOAuthRegister
+ }
++
++func TestTurnSecondsIsTheLongestARequestMayRun(t *testing.T) {
++	for _, tc := range []struct {
++		name string
++		conf Config
++		want int
++	}{
++		{"the data agent alone", Config{}, defaultTimeoutSeconds},
++		{"the data agent with its own limit", Config{TimeoutSeconds: 90}, 90},
++		{"the lead", Config{Lead: LeadConfig{Enabled: true}}, defaultLeadTimeoutSeconds},
++		{"the lead with its own limit", Config{Lead: LeadConfig{Enabled: true, TimeoutSeconds: 45}}, defaultTimeoutSeconds},
++		{"a data agent given longer than the lead", Config{TimeoutSeconds: 600, Lead: LeadConfig{Enabled: true}}, 600},
++		{"a lead limit that is set and the lead off", Config{Lead: LeadConfig{TimeoutSeconds: 900}}, defaultTimeoutSeconds},
++	} {
++		if got := tc.conf.TurnSeconds(); got != tc.want {
++			t.Errorf("%s: a turn may run %d seconds, want %d", tc.name, got, tc.want)
++		}
++	}
++	// Five minutes: two cut off an open-ended question on a current model.
++	if defaultLeadTimeoutSeconds != 300 {
++		t.Fatalf("the lead's turn limit is %d seconds, want 300", defaultLeadTimeoutSeconds)
++	}
++}
+```
+
+**File**: `serv/agent_handler_test.go` (modified, +25/-0)
+```diff
+@@ -1135,3 +1135,28 @@ func TestRecordAgentUsageObservabilityLogsStableTokenFields(t *testing.T) {
+ 		t.Fatalf("usage span attributes = %+v", attributes)
+ 	}
+ }
++
++// A request that is not streamed, such as an agent's ask_graphjin_agent call,
++// must keep its connection for as long as the lead may work. It was sized
++// from the data agent's limit, 80 seconds, under a lead allowed 120.
++func TestANonStreamedAgentRequestWaitsForTheLead(t *testing.T) {
++	conf := &Config{}
++	if got, want := agentRequestDeadline(conf), 80*time.Second; got != want {
++		t.Fatalf("with the data agent alone the connection is kept %s, want %s", got, want)
++	}
++	conf.Agent.Lead.Enabled = true
++	lead := time.Duration(conf.Agent.TurnSeconds()) * time.Second
++	if lead != 300*time.Second {
++		t.Fatalf("the lead may work %s, want 5m0s", lead)
++	}
++	if got := agentRequestDeadline(conf); got < lead+30*time.Second {
++		t.Fatalf("the connection is kept %s and the lead may work %s", got, lead)
++	}
++	conf.Agent.Lead.TimeoutSeconds = 600
++	if got, want := agentRequestDeadline(conf), 630*time.Second; got != want {
++		t.Fatalf("with a ten-minute lead the connection is kept %s, want %s", got, want)
++	}
++	if got, want := agentRequestDeadline(nil), 80*time.Second; got != want {
++		t.Fatalf("with no configuration the connection is kept %s, want %s", got, want)
++	}
++}
+```
+
+**File**: `serv/agent_http.go` (modified, +14/-5)
+```diff
+@@ -394,18 +394,27 @@ func (s *graphjinService) agentSSE(ctx context.Context, w http.ResponseWriter, r
+ // http.Server WriteTimeout closing the connection before a JSON response is
+ // written.
+ func extendDeadlineForAgent(w http.ResponseWriter, conf *Config) {
+-	timeoutSecs := defaultAgentTimeoutSeconds
+-	if conf != nil {
+-		timeoutSecs = gjagent.EffectiveTimeoutSeconds(conf.Agent.TimeoutSeconds)
+-	}
+-	deadline := time.Now().Add(time.Duration(timeoutSecs+30) * time.Second)
++	deadline := time.Now().Add(agentRequestDeadline(conf))
+ 	rc := http.NewResponseController(w)
+ 	if err := rc.SetWriteDeadline(deadline); err != nil {
+ 		return
+ 	}
+ 	_ = rc.SetReadDeadline(deadline)
+ }
+ 
++// agentRequestDeadline is how long a request that is not streamed keeps its
++// connection: the longest a turn may run, and half a minute to write the
++// answer. With the lead on, that is the lead's limit, not the data agent's;
++// sized from the data agent's alone, the connection closed while the lead was
++// still working and the answer was never delivered.
++func agentRequestDeadline(conf *Config) time.Duration {
++	seconds := defaultAgentTimeoutSeconds
++	if conf != nil {
++		seconds = conf.Agent.TurnSeconds()
++	}
++	return time.Duration(seconds+30) * time.Second
++}
++
+ func writeAgentError(w http.ResponseWriter, status int, message string) {
+ 	w.WriteHeader(status)
+ 	_ = json.NewEncoder(w).Encode(gjagent.Response{
+```
+
+**File**: `serv/config.schema.json` (modified, +1/-1)
+```diff
+@@ -1390,7 +1390,7 @@
+ 				"timeout_seconds": {
+ 					"type": "integer",
+ 					"title": "Lead Timeout Seconds",
+-					"default": 120
++					"default": 300
+ 				}
+ 			},
+ 			"additionalProperties": false,
+```
+
+**File**: `serv/watch_routine.go` (modified, +3/-3)
+```diff
+@@ -21,7 +21,6 @@ import (
+ 
+ const (
+ 	watchRoutinePromptMaxBytes = 2048
+-	watchRoutineBusyWait       = 2 * time.Minute
+ 	watchRoutineDefaultPrompt  = "This watch just fired. Explain what changed, why it matters, and what to look at next, quoting the numbers you find."
+ )
+ 
+@@ -337,9 +336,10 @@ func (s *graphjinService) notifyRoutineAnswer(ctx context.Context, def watchRunt
+ }
+ 
+ // prepareWatchRoutineRun waits for a thread that is busy with another turn,
+-// such as the owner asking a follow-up, instead of dropping the routine.
++// such as the owner asking a follow-up, instead of dropping the routine. It
++// waits as long as a turn may take.
+ func (s *graphjinService) prepareWatchRoutineRun(ctx context.Context, threadID string, req *gjagent.Request, opts threadRunOptions) (*threadRun, error) {
+-	deadline := time.Now().Add(watchRoutineBusyWait)
++	deadline := time.Now().Add(time.Duration(agentConfigFromService(s.conf).TurnSeconds()) * time.Second)
+ 	wait := time.Second
+ 	for {
+ 		run, err := s.prepareThreadRunWith(ctx, threadID, req, opts)
 ```
 
 ---
 
-### Incident Patch 2: `21e1ee94` (2026-11-28)
-**Commit Message**: fix: each server makes its own setup link again
+### Incident Patch 2: `c9bd32ba` (2026-11-28)
+**Commit Message**: fix: an OpenAI key with no model named now uses gpt-6-luna
 
-Setup is done once, on a laptop or while one server is running, so
-servers that share a Postgres store do not need to agree on a setup
-link. The link derived from the store's key is removed. The deploy
-page says the rest in one paragraph.
+Setup in the browser names no model, so the choice fell to the Ax
+library, whose default for OpenAI is gpt-5-mini from August 2025. On a
+freshly set up server with the sample company it took 68 seconds and
+seven model calls to count a table's rows, and a two-part question ran
+past the lead's two-minute limit and failed. gpt-6-luna answered the
+same two in 12 and 29 seconds, both correctly.
+
+The agent now names gpt-6-luna for OpenAI when the configuration names
+no model. A named model is kept, a base URL keeps the library's choice
+because another server has model names of its own, and other providers
+are unchanged because they were not measured.
 
 Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `SECURITY.md` (modified, +0/-5)
+**File**: `agent/agent.go` (modified, +16/-0)
 ```diff
-@@ -276,11 +276,6 @@ stored as the source's `admin_tables` and `blocked_tables`, the same settings a
- config file uses, so the engine enforces it for every query. A table in either
- list is left out of the catalog for every caller, so the agent does not use it.
- 
--While no admin exists, a server whose store is Postgres offers a setup link
--whose token is derived from the store's key with HMAC, so every copy offers the
--same one. It says nothing about the key and stops working once an admin exists.
--Set `DEEPORG_SETUP_TOKEN` to choose the token yourself.
--
- DeepORG's own data is kept in a local file or, on a server with no disk, in a
- Postgres database named by `DEEPORG_STORE`. Database passwords and the model key
- in it are encrypted with a key derived from `DEEPORG_SECRET_KEY`, so reading the
-```
-
-**File**: `cmd/postgres_store_test.go` (modified, +5/-5)
-```diff
-@@ -248,9 +248,9 @@ func TestStoreInPostgresNeedsNoDisk(t *testing.T) {
- 	nothingOnDisk("at the end")
+@@ -1044,10 +1044,26 @@ func normalizedReasoningEffort(reasoning string) string {
+ 	}
  }
  
--// Two copies of a server can run on one Postgres store. They offer the same
--// setup link, share accounts and what is kept in the store, and a setup
--// change made on one reaches the other within a few seconds.
-+// Two copies of a server can run on one Postgres store. They share accounts
-+// and what is kept in the store, and a setup change made on one reaches the
-+// other within a few seconds.
- func TestTwoCopiesShareAPostgresStore(t *testing.T) {
- 	if testing.Short() {
- 		t.Skip("needs a Postgres container")
-@@ -357,8 +357,8 @@ func TestTwoCopiesShareAPostgresStore(t *testing.T) {
- 
- 	first, second := boot(), boot()
- 	token := first.link[strings.Index(first.link, "token=")+len("token="):]
--	if first.link == "" || !strings.HasSuffix(second.link, "token="+token) {
--		t.Fatalf("the two copies do not offer the same setup link: %q and %q", first.link, second.link)
-+	if first.link == "" || second.link == "" {
-+		t.Fatalf("a copy printed no setup link: %q and %q", first.link, second.link)
++// defaultModels names the model a provider gets when the configuration names
++// none. Without it the choice falls to the Ax library, and its choice for
++// OpenAI is gpt-5-mini from August 2025. On the sample company (2026-11-27)
++// that model took 68 seconds and seven calls to count the rows of a table, and
++// ran a second question past the lead's two-minute limit. gpt-6-luna answered
++// the same two in 12 and 23 seconds. A provider that is not listed keeps the
++// library's choice, which has not been measured here.
++var defaultModels = map[string]string{
++	"openai": "gpt-6-luna",
++}
++
+ func (c Config) withDefaults() Config {
+ 	if c.Provider == "" {
+ 		c.Provider = defaultProvider
  	}
- 
- 	// The admin is created through one copy and signs in on the other.
++	// A base URL means some other server that speaks the provider's protocol,
++	// with model names of its own.
++	if strings.TrimSpace(c.Model) == "" && strings.TrimSpace(c.BaseURL) == "" {
++		c.Model = defaultModels[strings.ToLower(strings.TrimSpace(c.Provider))]
++	}
+ 	// A key file replaces the environment source; defaulting the variable
+ 	// as well would make the two sources conflict.
+ 	if c.APIKeyEnv == "" && strings.TrimSpace(c.APIKeyFile) == "" {
 ```
 
-**File**: `docs/DESIGN-STORE-POSTGRES.md` (modified, +3/-0)
+**File**: `agent/apikey_test.go` (modified, +27/-0)
 ```diff
-@@ -6,6 +6,9 @@ is proposed and not built. Written 2026-11-26.
- 
- What step 2 changed from this design, and what it found:
- 
-+- The shared setup link was built and then removed the same day. Setup is done
-+  once, on a laptop or while one server is running, so servers do not need to
-+  agree on a link. Each makes its own, as on a file store.
- - Every copy checks the stored configuration's version every five seconds
-   (`serv/store_watch.go`), for a file store too. That is what makes
-   `deeporg config import` take effect on a running server.
-```
-
-**File**: `serv/accounts.go` (modified, +0/-4)
-```diff
-@@ -145,10 +145,6 @@ func (s *graphjinService) initAccounts(ctx context.Context) (*accountService, er
+@@ -153,3 +153,30 @@ func TestLeadOnOtherProviderDropsWorkerKeyFile(t *testing.T) {
+ 		t.Fatalf("lead on the worker's provider should share its key file, got %q", same.APIKeyFile)
  	}
- 	if !has {
- 		svc.setupToken = strings.TrimSpace(os.Getenv(setupTokenEnv))
--		if svc.setupToken == "" && StoreIsPostgres(s.conf.storePath) && s.conf.storeSealKey != "" {
--			// Other copies may share this store. They all offer this link.
--			svc.setupToken = sharedSetupToken(s.conf.storeSealKey)
--		}
- 		if svc.setupToken == "" {
- 			if svc.setupToken, err = randomURLToken(24); err != nil {
- 				return nil, err
-```
-
-**File**: `serv/store_watch.go` (modified, +6/-25)
-```diff
-@@ -2,25 +2,17 @@ package serv
- 
- import (
- 	"context"
--	"crypto/hmac"
--	"crypto/sha256"
--	"encoding/base64"
- 	"strconv"
- 	"time"
- )
- 
--// More than one copy of a server can run on one store. Two things make that
--// work.
-+// More than one server can run on one store.
- //
--// A setup change is written to the store by the copy that took the request,
--// which then restarts itself to load it. The other copies have to load it
--// too, so every copy looks at the stored configuration's version every few
--// seconds and restarts itself when it is not the one it started with. The
--// same check is what makes `deeporg config import` take effect on a running
--// server.
--//
--// While no admin exists, every copy offers the same setup link, so the link
--// one copy printed works whichever copy the browser reaches.
-+// A setup change is written to the store by the server that took the request,
-+// which then restarts itself to load it. The others have to load it too, so
-+// every server looks at the stored configuration's version every few seconds
-+// and restarts itself when it is not the one it started with. The same check
-+// is what makes `deeporg config import` take effect on a running server.
- 
- // storeConfigCheckEvery is how often a running server looks for a newer
- // stored configuration.
-@@ -124,14 +116,3 @@ func (s *graphjinService) stopStoreWatch() {
- 	s.storeWatchStop = nil
- 	s.storeWatchWG.Wait()
  }
--
--// sharedSetupToken is the setup link's token on a server whose store is a
--// database that other copies may share. It is worked out from the store's
--// key, so every copy offers the same link and none of them has to be told
--// it. Knowing the token says nothing about the key, and it stops working
--// once an admin exists, like any setup token.
--func sharedSetupToken(sealKey string) string {
--	mac := hmac.New(sha256.New, []byte(sealKey))
--	mac.Write([]byte("deeporg/setup-link/v1"))
--	return base64.RawURLEncoding.EncodeToString(mac.Sum(nil))[:32]
--}
-```
-
-**File**: `website/content/releases.md` (modified, +3/-3)
-```diff
-@@ -10,14 +10,14 @@ This page says what changed in each release and what you need to do when you upg
- 
- These notes cover releases 3.26.0 and 3.27.0.
- 
--A server can now keep DeepORG's own data in Postgres, so it no longer needs a disk, and more than one copy can run on it. If you upgrade, there is nothing you have to change.
-+A server can now keep DeepORG's own data in Postgres, so it no longer needs a disk, and more than one server can share it. If you upgrade, there is nothing you have to change.
- 
- - Set `DEEPORG_STORE` to the address of a Postgres database and `DEEPORG_SECRET_KEY` to a secret of 32 characters or more. DeepORG keeps its accounts, settings and everything else it stores there, and writes nothing to the local disk. No start config file is needed.
- - Setup in the browser is the same. The sample company is not offered, because it is a file.
- - `deeporg reset-password`, `deeporg config export` and `deeporg config import` work on a Postgres store from the same two settings.
- - If you connect, as data, the same database the store is in, the store's tables stay closed to everyone, admins included.
- - A local file is still the default, and what a laptop uses.
--- With the store in Postgres you can run more than one copy. They print the same setup link and share accounts and sessions. A change an admin makes in setup on one copy reaches the others within a few seconds, and each restarts itself to load it.
-+- With the store in Postgres you can run more than one server on it. They share accounts and sessions. A change an admin makes in setup on one reaches the others within a few seconds, and each restarts itself to load it.
- - `deeporg config import` now takes effect on a running server within a few seconds. Before, you had to restart it.
- 
- [Set Up And Deploy](/start/deploy/#if-the-server-has-no-disk) shows the two settings.
-@@ -26,7 +26,7 @@ A server can now keep DeepORG's own data in Postgres, so it no longer needs a di
- 
- - A database can be added or replaced from the console, but not disconnected.
- - The console hides whole tables. It has no screen for hiding some rows of a table, or for giving one person more than another.
--- With more than one copy, the limit on wrong sign-in guesses is counted by each copy on its own, and a removed person can keep working for up to 15 seconds on another copy.
-+- With more than one server on one store, the limit on wrong sign-in guesses is counted by each server on its own, and a removed person can keep working for up to 15 seconds on another.
- - There is no command to move an existing file store into Postgres. Set the new server up again in the browser.
- - An agent that hands its sign-in back through an address of its own kind, as some editors do, is refused. Agents that listen on your own computer or on an `https` address work.
- 
-```
-
-**File**: `website/content/start/deploy.md` (modified, +2/-8)
-```diff
-@@ -120,13 +120,7 @@ DEEPORG_SECRET_KEY=a-long-secret-of-32-characters-or-more
- 
- The sample company is not offered in setup on such a server, because it is a file.
- 
--With the store in Postgres you can run more than one copy. Start each with the same two settings.
--
--- Every copy prints the same setup link, so it works whichever copy your browser reaches.
--- Accounts, sessions and what DeepORG stores are shared. Something saved through one copy shows up on the others within about 15 seconds.
--- When an admin connects a database, changes the model or hides a table, the copy that took the request restarts to load the change. The other copies notice within a few seconds and restart too. Each is away for a few seconds.
--- The limit on wrong sign-in guesses is counted by each copy on its own.
--- A person who is removed can keep working for up to 15 seconds on a copy other than the one that removed them.
-+If your hosting runs several of this server at once, give each the same two settings. They share the accounts and settings, and a change an admin makes on one reaches the others within a few seconds. Do the setup steps while only one is running, or on your laptop with the same two settings.
- 
- ### 2. Put HTTPS in front of it
- 
-@@ -199,7 +193,7 @@ It prints a link written for the server itself, like the setup link. Replace the
- ### What to know before you rely on it
- 
- - **Back up DeepORG's folder.** That is `~/.deeporg/`, or the Docker volume. With the store in Postgres, back up that database and keep the secret key. The file `deeporg.yml` in it holds a secret key, and `store.db` holds the accounts and settings. Database passwords and the model key are encrypted with that key. If you lose it, everyone is signed out and the stored passwords cannot be read.
--- **One copy with a local file.** Two servers cannot share the file. To run more than one copy, keep the store in Postgres.
-+- **One server with a local file.** Two servers cannot share the file. To run more than one, keep the store in Postgres.
- - **The health address is `/health`.** It answers as soon as DeepORG is running, before setup is finished too. If your hosting restarts a program that fails its health check, you can turn that check on from the start.
- - **To update,** read the [release notes](/releases/), install the new version, and start it again.
- 
-```
-
-**File**: `website/scripts/check-site.mjs` (modified, +1/-1)
-```diff
-@@ -243,7 +243,7 @@ const requiredRenderedContent = [
-   // A server with no disk keeps the store in Postgres.
-   ['start/deploy/index.html', 'If the server has no disk'],
-   ['start/deploy/index.html', 'Some hosting gives a program no disk that survives a restart'],
--  ['start/deploy/index.html', 'Every copy prints the same setup link'],
-+  ['start/deploy/index.html', 'If your hosting runs several of this server at once'],
-   ['releases/index.html', 'What DeepORG does not do yet'],
-   ['releases/index.html', 'deeporg reset-password'],
-   // Looking after accounts, and the way back in for a locked-out admin.
++
++// A configuration that names no model gets one DeepORG chose, not the Ax
++// library's default, which for OpenAI is a model too slow to answer inside
++// the lead's time limit.
++func TestUnnamedModelGetsACurrentOne(t *testing.T) {
++	for _, tc := range []struct {
++		name string
++		cfg  Config
++		want string
++	}{
++		{"openai with no model", Config{Provider: "openai"}, "gpt-6-luna"},
++		{"no provider at all", Config{}, "gpt-6-luna"},
++		{"provider in capitals", Config{Provider: "OpenAI"}, "gpt-6-luna"},
++		{"a named model is kept", Config{Provider: "openai", Model: "gpt-6-astra"}, "gpt-6-astra"},
++		{"another server keeps its own names", Config{Provider: "openai", BaseURL: "http://localhost:11434/v1"}, ""},
++		{"a provider not measured keeps the library's choice", Config{Provider: "anthropic"}, ""},
++	} {
++		if got := tc.cfg.withDefaults().Model; got != tc.want {
++			t.Errorf("%s: model = %q, want %q", tc.name, got, tc.want)
++		}
++	}
++	// The lead on another provider must not inherit the data agent's default.
++	lead := Config{Provider: "openai", Lead: LeadConfig{Provider: "anthropic"}}.LeadModelConfig()
++	if got := lead.withDefaults().Model; got != "" {
++		t.Errorf("a lead on another provider got the model %q", got)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #696** (2026-11-28): Add Redshift, Databricks SQL, and OpenAPI SaaS sources (@dosco)
 - **PR #695** (closed): Update the homepage testimonial to use DeepORG (@dosco)
 - **PR #694** (2026-11-22): feat(core): update a list of rows in one mutation, matched by primary key (@officialasishkumar)
 - **PR #693** (2026-11-13): fix(introspection): expose columns of Postgres functions returning table rows (@officialasishkumar)
 - **PR #692** (2026-10-31): fix(discovery): aggregate SQLite index statistics per table (@rudycelekli)
 - **PR #691** (2026-11-06): fix(openapi): discover fields inherited through allOf response schemas (@rudycelekli)
-- **PR #690** (2026-10-31): fix(graph): require complete standalone argument values (@rudycelekli)
 
 ---
 
@@ -2874,37 +2925,31 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Claude Code can sign in to a server set up in the browser
+## X. a chat turn may take five minutes, and a plain request waits for it
 
 **RULE**:
-When implementing operations in `cmd/agentic_connect_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CONFIG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5589657d`: Claude Code can sign in to a server set up in the browser. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `610f8561`: a chat turn may take five minutes, and a plain request waits for it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/agentic_connect_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONFIG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		MetadataDocuments     bool     `json:"client_id_metadata_document_supported"`
-	// Claude Code skips registering and uses a web address as its id when a
-	// server says it accepts one. This server takes registered clients only,
-	// so saying so got Claude Code refused at the next step.
-	if server.MetadataDocuments {
-		t.Fatal("the server says it accepts a client id that is a web address, and it does not")
-	}
+| `agent.lead.timeout_seconds` | integer | `300` | Whole-turn timeout for the lead, including its questions |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `agent.lead.timeout_seconds` | integer | `120` | Whole-turn timeout for the lead, including its questions |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5589657d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `610f8561` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T01:54:25.583Z",
-    "lastVerified": "2026-11-29T01:54:25.583Z",
+    "lastChecked": "2026-11-29T02:03:29.731Z",
+    "lastVerified": "2026-11-29T02:03:29.731Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -400,22 +400,21 @@
     "revisionIdentifier": "40d4f79e"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-29T01:24:40.420Z",
-    "lastVerified": "2026-11-29T01:24:40.420Z",
+    "lastChecked": "2026-11-29T02:03:24.775Z",
+    "lastVerified": "2026-11-29T02:03:24.775Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "5c33e0d5566c4c960137ef481e2506a3d1d4d8850ff2db73221df255be6531a7",
+    "contentHash": "be8c8a72a54955ce8632d5b304e4f3d4a66088146570d73f2a4a6f02d07dda27",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "9d7521f7"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -855,9 +854,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-11-28T21:39:13.593Z",
+    "lastChecked": "2026-11-29T02:03:15.163Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-11-28T21:39:13.593Z"
+    "lastVerified": "2026-11-29T02:03:15.163Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2647,9 +2646,9 @@
   "alibaba-formily": {
     "name": "formily",
     "officialUrl": "https://github.com/alibaba/formily",
-    "lastChecked": "2026-11-26T19:37:08.978Z",
+    "lastChecked": "2026-11-29T02:03:10.353Z",
     "revisionIdentifier": "d9a46442",
-    "lastVerified": "2026-11-26T19:37:08.978Z"
+    "lastVerified": "2026-11-29T02:03:10.353Z"
   },
   "nats-io-nats.go": {
     "name": "nats.go",
@@ -4891,9 +4890,9 @@
   "mtkennerly-ludusavi": {
     "name": "ludusavi",
     "officialUrl": "https://github.com/mtkennerly/ludusavi",
-    "lastChecked": "2026-11-27T22:36:00.304Z",
+    "lastChecked": "2026-11-29T02:03:05.155Z",
     "revisionIdentifier": "c4c2ca99",
-    "lastVerified": "2026-11-27T22:36:00.304Z"
+    "lastVerified": "2026-11-29T02:03:05.155Z"
   },
   "hf-openai-gpt-oss-120b": {
     "name": "openai/gpt-oss-120b",
@@ -7270,12 +7269,12 @@
     "revisionIdentifier": "b71d43c2"
   },
   "genkit-ai-genkit": {
-    "name": "genkit-ai/genkit",
+    "name": "genkit",
     "officialUrl": "https://github.com/genkit-ai/genkit",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-28T02:41:25.108Z",
-    "lastVerified": "2026-11-28T02:41:25.108Z",
+    "lastChecked": "2026-11-29T02:03:17.807Z",
+    "lastVerified": "2026-11-29T02:03:17.807Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-genkit-ai-genkit",
@@ -7284,7 +7283,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6125d544"
   },
   "dalance-procs": {
     "name": "procs",
@@ -12364,12 +12364,12 @@
     "officialUrl": "https://github.com/dosco/deeporg",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T03:54:01.703Z",
-    "lastVerified": "2026-11-28T03:54:01.703Z",
+    "lastChecked": "2026-11-29T02:03:16.745Z",
+    "lastVerified": "2026-11-29T02:03:16.745Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "cbe2c0fccc9d0c910458d3542fd4329e82b54f2a24c95ba1273ee98e906926c3",
+    "contentHash": "ea98a97e46abdad689271c995e9482eea693c219496f415d8c8f5725f411ef93",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -13810,12 +13810,12 @@
     "officialUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T12:19:18.872Z",
-    "lastVerified": "2026-11-25T12:19:18.872Z",
+    "lastChecked": "2026-11-29T02:03:07.878Z",
+    "lastVerified": "2026-11-29T02:03:07.878Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
-    "contentHash": "9be4363fe8344f81f45fc4efd794c262d7ab340c522cf51c21e1df61c108a93c",
+    "contentHash": "bfb047bb6d273917e0de8ab7fb1ca289e9a28d836b7b0ce5e423108ae2b7cf7b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

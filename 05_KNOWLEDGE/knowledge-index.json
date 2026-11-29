@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T01:54:28.993Z",
+  "last_updated": "2026-11-29T02:03:33.144Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27389,
+  "total_items": 27391,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231746,8 +231746,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "9d7521f7",
-      "content_hash": "5c33e0d5566c4c960137ef481e2506a3d1d4d8850ff2db73221df255be6531a7",
+      "source_version": "dbb19c33",
+      "content_hash": "be8c8a72a54955ce8632d5b304e4f3d4a66088146570d73f2a4a6f02d07dda27",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232130,6 +232130,11 @@
           "number": 11178,
           "title": "Draft NUC 168 Colon-Free Number-Led Object Values",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11188,
+          "title": "Draft NUC 169 Entries of Reasoning Selections",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232137,7 +232142,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T00:10:38.729Z",
+      "verified_at": "2026-11-29T02:03:25.845Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232191,10 +232196,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "9d7521f7",
-      "content_hash": "1a90578161d3c2227b3e1a843c6320ddc48376b3d1ecec389d0b6624cda08f29",
+      "source_version": "dbb19c33",
+      "content_hash": "03ecdecd4eb83e8df1ef4aa349c9329f301a00cd3c59b03538c3d1065f915d3e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T00:10:39.758Z"
+      "persisted_at": "2026-11-29T02:03:26.990Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -233394,9 +233399,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3060e82b38498a0d5ddb9a4d1935a710a1a9828642098e45bf43ad025d91d58",
+      "content_hash": "15c8cc9f339af7ed4892300684fd981f2c5833289319cc99f35e2b532ada66c7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T00:10:45.296Z"
+      "persisted_at": "2026-11-29T02:03:33.144Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -233920,10 +233925,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "9d4909a3",
-      "content_hash": "369051d6930e7a80992759224bdb1e5c88fe6d8e7c365c4d23981e21b86d0695",
+      "source_version": "dbb19c33",
+      "content_hash": "8e1aeaa5880d3a349f0581f87490562198f0bc3a4528afadf9044260d771be09",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T23:28:41.430Z"
+      "persisted_at": "2026-11-29T02:03:26.757Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -233945,9 +233950,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "75bfae96a494bbb27043bcbb70a73f2ec7f8814bdd401f737ca48e1b3470816b",
+      "content_hash": "828f6c0eba4787086e009cff4d47dcf8a66bdfdeeb2c42c42685e02b082e7505",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T23:29:18.071Z"
+      "persisted_at": "2026-11-29T02:03:32.907Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -253574,7 +253579,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
       "source_version": "hf-mistralai-mistral-large-4-1t-a52b",
-      "content_hash": "9be4363fe8344f81f45fc4efd794c262d7ab340c522cf51c21e1df61c108a93c",
+      "content_hash": "bfb047bb6d273917e0de8ab7fb1ca289e9a28d836b7b0ce5e423108ae2b7cf7b",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md",
       "promoted_rules": [],
@@ -253583,7 +253588,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T12:19:21.975Z",
+      "verified_at": "2026-11-29T02:03:08.385Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253600,9 +253605,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Large-4-1T-A52B Core Invariants",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
       "source_version": "hf-mistralai-mistral-large-4-1t-a52b",
-      "content_hash": "0cf6c9613c0ca3671ce7c9bf048711ccd65e65232b77292e7f99bf9938f495a5",
+      "content_hash": "320f879ff54541df369b24b908607b966bca1bc6fb62381d3941052cb89339fd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T12:19:22.590Z"
+      "persisted_at": "2026-11-29T02:03:08.963Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-large-4-1t-a52b-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-large-4-1t-a52b-learnings-c",
@@ -253612,9 +253617,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-large-4-1t-a52b-learnings Core Invariants",
       "repository": "hf-mistralai-mistral-large-4-1t-a52b-learnings",
       "source_version": "HEAD",
-      "content_hash": "2202444889c1650083bbe4351083b593cc85771c09abdce8cbf221ceb0bca74d",
+      "content_hash": "272f2059d7b0c9ad83ea3ed9c75ceacacd70062aa044f45c8812b5f3c5597aad",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T12:19:43.788Z"
+      "persisted_at": "2026-11-29T02:03:30.256Z"
     },
     "learn-github-nats-io-nats-go": {
       "learning_id": "learn-github-nats-io-nats-go",
@@ -316635,13 +316640,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
+      "source_url": "https://github.com/dosco/deeporg",
       "source_version": "5cf7a980",
-      "content_hash": "e20a03fdfba0fb738cf9354d069a0119f98b2b8bd53f0f059136b67e91832205",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "content_hash": "ea98a97e46abdad689271c995e9482eea693c219496f415d8c8f5725f411ef93",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -316696,7 +316701,7 @@
         {
           "number": 11179,
           "title": "a chat turn may take five minutes, and a plain request waits for it",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -316704,7 +316709,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T00:19:32.147Z",
+      "verified_at": "2026-11-29T02:03:17.438Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316729,13 +316734,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
       "source_version": "5cf7a980",
-      "content_hash": "bbcf030f220b1a7e0a81ca655bff2306c3d38098e55d559a92b282b4253fe3e8",
+      "content_hash": "41bf2855bb4670117307c4bdd432ef72210d8929ecd3d910394a2f02ef45054e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T00:19:33.114Z"
+      "persisted_at": "2026-11-29T02:03:18.607Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -316809,9 +316814,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c18652c1a4eb03b4ec781320068c7501937ec8b7c9482ee6c2c0efb897fda35",
+      "content_hash": "0463527c8aa77f46de012fd0fc436ff54e1fe8601c5020ff9fc4450b97e17234",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T03:54:09.592Z"
+      "persisted_at": "2026-11-29T02:03:31.556Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -324590,13 +324595,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
       "source_version": "5cf7a980",
-      "content_hash": "b85f816f5ff60aff0b82aa428d6a6aaeedffd5b37f1155e8bb552c91f3868c18",
+      "content_hash": "87b2192a67fd5795367556929d44cd68ad55a764d11efa17c7c1f58ab5af8629",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:19:32.895Z"
+      "persisted_at": "2026-11-29T02:03:18.306Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -325345,9 +325350,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fb2f0ecc12ee69509f5928e9f2cc95fa089712dc54b8682d91288bf951eeeda",
+      "content_hash": "e8f8a09fdfe7c385bd87423d9cc7825cd679acac5e1571ad9368cebad5e2790e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T03:54:09.302Z"
+      "persisted_at": "2026-11-29T02:03:31.299Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -376371,26 +376376,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11179,
       "title": "a chat turn may take five minutes, and a plain request waits for it",
-      "source_url": "https://github.com/dosco/graphjin",
+      "source_url": "https://github.com/dosco/deeporg",
       "source_version": "5cf7a980",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-29T00:19:32.147Z"
+      "verified_at": "2026-11-29T02:03:17.438Z"
     },
     "candidate_directive-a-chat-turn-may-take-five-minutes-and-a-plain-request-waits-for-it": {
       "item_id": "candidate_directive-a-chat-turn-may-take-five-minutes-and-a-plain-request-waits-for-it",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DTEI-a-chat-turn-may-take-five-minutes-and-a-plain-request-waits-for-it.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3FP8-a-chat-turn-may-take-five-minutes-and-a-plain-request-waits-for-it.md",
       "title": "a chat turn may take five minutes, and a plain request waits for it",
-      "repository": "dosco-graphjin-learnings",
+      "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1c0f883fd6e7c7d2400e9826b3ef5613d20a3f3f28ecf754d3f8cbab0a2bc25",
+      "content_hash": "f479abcd1b21cf914a81a4448ff0891c10a0bf214003e6c66a6c21b278815eb1",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:19:36.861Z"
+      "persisted_at": "2026-11-29T02:03:31.009Z"
     },
     "rule-11180": {
       "learning_id": "rule-11180",
@@ -376776,6 +376781,32 @@
       "content_hash": "4ed43dc91a26290c6e7778f0ca76a93f50ae98c98e4060996159506781aa4213",
       "domain_letter": "B",
       "persisted_at": "2026-11-29T01:44:26.666Z"
+    },
+    "rule-11188": {
+      "learning_id": "rule-11188",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11188,
+      "title": "Draft NUC 169 Entries of Reasoning Selections",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "dbb19c33",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T02:03:25.845Z"
+    },
+    "candidate_directive-draft-nuc-169-entries-of-reasoning-selections": {
+      "item_id": "candidate_directive-draft-nuc-169-entries-of-reasoning-selections",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3GYT-draft-nuc-169-entries-of-reasoning-selections.md",
+      "title": "Draft NUC 169 Entries of Reasoning Selections",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c5649615c62e5f36f5982efec3fe595092c3c4f5e8fe40d2295f4767fdd01224",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T02:03:32.651Z"
     }
   },
   "ai-builder-brain": {

@@ -14250,3 +14250,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T01:44:06.250Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `771ca5a4` | Multi-dimensional audit evidence | 2026-11-29T01:44:21.245Z |
 | `learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf` | `https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-11-29T01:54:14.019Z |
+| `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-11-29T02:03:08.685Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `5cf7a980` | Multi-dimensional audit evidence | 2026-11-29T02:03:17.762Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `dbb19c33` | Multi-dimensional audit evidence | 2026-11-29T02:03:26.182Z |
