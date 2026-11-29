@@ -14293,3 +14293,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xiaomi-research-xiaomi-ocr-0` | `https://huggingface.co/xiaomi-research/Xiaomi-OCR-0` | `hf-xiaomi-` | Multi-dimensional audit evidence | 2026-11-29T05:02:29.537Z |
 | `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `84e41cde` | Multi-dimensional audit evidence | 2026-11-29T05:02:37.193Z |
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `0f0d5f77` | Multi-dimensional audit evidence | 2026-11-29T05:02:44.401Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-11-29T05:10:37.966Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `eccafa0c` | Multi-dimensional audit evidence | 2026-11-29T05:10:47.988Z |

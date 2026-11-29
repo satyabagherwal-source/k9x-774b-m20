@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T05:02:44.408Z",
-  "total_cycles_completed": 13523,
-  "total_learnings_persisted": 13523,
-  "total_rules_promoted": 12141,
+  "last_updated": "2026-11-29T05:10:47.993Z",
+  "total_cycles_completed": 13525,
+  "total_learnings_persisted": 13525,
+  "total_rules_promoted": 12142,
   "history": [
-    {
-      "timestamp": "2026-11-28T12:09:26.030Z",
-      "repository": "pola-rs/polars",
-      "learningId": "learn-github-pola-rs-polars",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T12:09:29.896Z",
-      "repository": "DevExpress/testcafe",
-      "learningId": "learn-github-devexpress-testcafe",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T12:35:42.919Z",
       "repository": "apache/arrow",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T05:02:44.408Z",
       "repository": "VectifyAI/PageIndex",
       "learningId": "learn-github-vectifyai-pageindex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:10:37.972Z",
+      "repository": "sensenova/SenseNova-Loop-9B-Preview",
+      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:10:47.993Z",
+      "repository": "gocd/gocd",
+      "learningId": "learn-github-gocd-gocd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

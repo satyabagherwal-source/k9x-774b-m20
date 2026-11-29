@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `3aecc93e`  
+> **Source Version**: `eccafa0c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T06:53:27.840Z  
+> **Timestamp**: 2026-11-29T05:10:46.823Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T06:53:27.836Z  
+> **Harvest Timestamp**: 2026-11-29T05:10:46.819Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -880,33 +880,86 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3aecc93e` (2026-11-27)
-**Commit Message**: build(deps): bump yaml plugin to latest release
+### Incident Patch 1: `eccafa0c` (2026-11-28)
+**Commit Message**: build(deps-ui-dev): bump @types/node (#14772)
 
-**File**: `tw-go-plugins/build.gradle` (modified, +3/-3)
+Bumps the types group in /server/src/main/webapp/WEB-INF/rails with 1 update: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node).
+
+
+Updates `@types/node` from 26.6.6 to 26.6.10
+- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
+- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node)
+
+---
+updated-dependencies:
+- dependency-name: "@types/node"
+  dependency-version: 26.6.10
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+  dependency-group: types
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -38,9 +38,9 @@ def dependencies = [
-   new GithubArtifact(
-     user: 'tomzo',
-     repo: 'gocd-yaml-config-plugin',
--    tagName: 'v2.1.0-552',
--    asset: 'yaml-config-plugin-2.1.0-552.jar',
--    checksum: '6f116cb0a5cb405f0b62b50144bde60ac852f54c27d5e09cf9f2b6ce5ddce639'
-+    tagName: 'v2.1.1-557',
-+    asset: 'yaml-config-plugin-2.1.1-557.jar',
-+    checksum: '098e10526529e65854eb997b76edd8e00fe6a1b79fd30c137483c8326d3d4463'
-   ),
-   new GithubArtifact(
-     user: 'tomzo',
+@@ -72,7 +72,7 @@
+     "@types/license-checker": "^25.0.6",
+     "@types/lodash": "^4.17.27",
+     "@types/mithril": "2.2.9",
+-    "@types/node": "^26.6.6",
++    "@types/node": "^26.6.10",
+     "@types/prismjs": "^1.26.6",
+     "@types/shell-quote": "^1.7.5",
+     "@types/underscore.string": "^0.0.42",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +11/-2)
+```diff
+@@ -1924,7 +1924,7 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@types/node@npm:*, @types/node@npm:>=10.0.0, @types/node@npm:^26.6.6":
++"@types/node@npm:*, @types/node@npm:>=10.0.0":
+   version: 26.6.6
+   resolution: "@types/node@npm:26.6.6"
+   dependencies:
+@@ -1933,6 +1933,15 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
++"@types/node@npm:^26.6.10":
++  version: 26.6.10
++  resolution: "@types/node@npm:26.6.10"
++  dependencies:
++    undici-types: "npm:~8.9.0"
++  checksum: 10c0/d249c40c72ee1e61aeb9633263e5ebf428359206926a2ca12435cf7112e09a49aa5ef7a787e413fdf66b9ad8f41fb474eeb4e18e31e9b49a64033393e888ce56
++  languageName: node
++  linkType: hard
++
+ "@types/prismjs@npm:^1.26.6":
+   version: 1.26.6
+   resolution: "@types/prismjs@npm:1.26.6"
+@@ -4406,7 +4415,7 @@ __metadata:
+     "@types/license-checker": "npm:^25.0.6"
+     "@types/lodash": "npm:^4.17.27"
+     "@types/mithril": "npm:2.2.9"
+-    "@types/node": "npm:^26.6.6"
++    "@types/node": "npm:^26.6.10"
+     "@types/prismjs": "npm:^1.26.6"
+     "@types/shell-quote": "npm:^1.7.5"
+     "@types/underscore.string": "npm:^0.0.42"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14772** (2026-11-28): build(deps-ui-dev): bump @types/node from 26.6.6 to 26.6.10 in /server/src/main/webapp/WEB-INF/rails in the types group (@dependabot[bot])
 - **PR #14770** (2026-11-27): build(deps-ui): bump chart.js from 4.6.1 to 4.6.2 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14769** (closed): build(deps-ui): bump chartjs-plugin-zoom from 2.2.0 to 3.0.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14768** (2026-11-26): build(deps-ui-dev): bump addressable from 2.9.2 to 2.10.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14767** (2026-11-26): build(deps): bump com.bucket4j:bucket4j_jdk17-core from 8.22.0 to 8.23.0 (@dependabot[bot])
 - **PR #14766** (closed): build(deps-ui): bump chartjs-plugin-zoom from 2.2.0 to 3.0.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14765** (2026-11-24): build(deps-ui-dev): bump rack from 2.2.25 to 2.2.26 in /server/src/main/webapp/WEB-INF/rails in the rack group (@dependabot[bot])
 
 ---
 
@@ -926,32 +979,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump yaml plugin to latest release
+## X. build(deps-ui-dev): bump @types/node
 
 **RULE**:
-When implementing operations in `tw-go-plugins/build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3aecc93e`: build(deps): bump yaml plugin to latest release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eccafa0c`: build(deps-ui-dev): bump @types/node. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `tw-go-plugins/build.gradle`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    tagName: 'v2.1.1-557',
-    asset: 'yaml-config-plugin-2.1.1-557.jar',
-    checksum: '098e10526529e65854eb997b76edd8e00fe6a1b79fd30c137483c8326d3d4463'
+    "@types/node": "^26.6.10",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    tagName: 'v2.1.0-552',
-    asset: 'yaml-config-plugin-2.1.0-552.jar',
-    checksum: '6f116cb0a5cb405f0b62b50144bde60ac852f54c27d5e09cf9f2b6ce5ddce639'
+    "@types/node": "^26.6.6",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3aecc93e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eccafa0c` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T05:02:44.412Z",
+  "last_updated": "2026-11-29T05:10:47.999Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "04132e9de4f13d3d86c74b14a9f56d34b722c9e71d3b0886ee65648b3c3219a0",
-      "verified_at": "2026-11-28T06:53:28.967Z",
+      "content_hash": "d6db125796ee05b6a1a1bd9075ca333d77629c2c89c545814e9312ac54f72211",
+      "verified_at": "2026-11-29T05:10:47.999Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T06:53:28.967Z"
+      "last_updated": "2026-11-29T05:10:47.999Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -17676,14 +17676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
-      "content_hash": "49f693080870828846368dbfef6e822c2a6c81978a542d759e26c1075449f7f5",
-      "verified_at": "2026-11-25T15:21:27.856Z",
+      "content_hash": "8b70d6f854fcbb457e4f450ddb63e646b7d05c3248615962990d832ed2b1f4f1",
+      "verified_at": "2026-11-29T05:10:37.974Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T15:21:27.856Z"
+      "last_updated": "2026-11-29T05:10:37.974Z"
     },
     "pyannote/speaker-diarization-3.1": {
       "repository": "pyannote/speaker-diarization-3.1",

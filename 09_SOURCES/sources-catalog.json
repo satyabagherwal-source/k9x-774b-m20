@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "3aecc93e",
+    "sourceVersion": "eccafa0c",
     "license": "Apache-2.0",
-    "contentHash": "04132e9de4f13d3d86c74b14a9f56d34b722c9e71d3b0886ee65648b3c3219a0",
-    "lastHarvestedAt": "2026-11-28T06:53:28.958Z",
+    "contentHash": "d6db125796ee05b6a1a1bd9075ca333d77629c2c89c545814e9312ac54f72211",
+    "lastHarvestedAt": "2026-11-29T05:10:47.988Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -11745,8 +11745,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b-preview",
     "license": "Open-Source",
-    "contentHash": "49f693080870828846368dbfef6e822c2a6c81978a542d759e26c1075449f7f5",
-    "lastHarvestedAt": "2026-11-25T15:21:27.841Z",
+    "contentHash": "8b70d6f854fcbb457e4f450ddb63e646b7d05c3248615962990d832ed2b1f4f1",
+    "lastHarvestedAt": "2026-11-29T05:10:37.966Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview"
   },
   "hf-pyannote-speaker-diarization-3.1": {

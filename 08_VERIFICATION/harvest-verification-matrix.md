@@ -14260,3 +14260,5 @@
 | `CYCLE-20261129-HLLO` | `2026-11-29T05:02:29.532Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`647a3e09...`) |
 | `CYCLE-20261129-HRIC` | `2026-11-29T05:02:37.188Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11204` | Yes (`8d203262...`) |
 | `CYCLE-20261129-HX2K` | `2026-11-29T05:02:44.396Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11205` | Yes (`f2d7a704...`) |
+| `CYCLE-20261129-S2H6` | `2026-11-29T05:10:37.962Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`8b70d6f8...`) |
+| `CYCLE-20261129-SA7K` | `2026-11-29T05:10:47.984Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11206` | Yes (`d6db1257...`) |

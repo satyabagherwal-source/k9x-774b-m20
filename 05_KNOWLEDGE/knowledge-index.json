@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T05:02:51.645Z",
+  "last_updated": "2026-11-29T05:10:54.280Z",
   "total_verified_learnings": 9155,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27435,
+  "total_items": 27437,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f7f397794dccb0b5fe2fce11712ef7517db74ed229066e816dd45066a9e033a",
+      "content_hash": "d9b2cc9f86e7914b773cd2c76b08283048fbd074b105beaafe2fb447fb7a8323",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:26:01.066Z"
+      "persisted_at": "2026-11-29T05:10:54.280Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113289,10 +113289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "3aecc93e",
-      "content_hash": "3abfd3bb8695f4cb047def684d1a799c9fcc37e18bb472591b3b9966ae4b04ff",
+      "source_version": "eccafa0c",
+      "content_hash": "7f9a58dcc81983bb3c257579b66b92ae7aaa5f96b64d62258fbce111cecf81b5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T06:53:29.381Z"
+      "persisted_at": "2026-11-29T05:10:48.412Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113301,10 +113301,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "3aecc93e",
-      "content_hash": "0b2bc89a436313a30b1db602b218efc491c63aa9bc5fd7e1d9b26b1c0129e6be",
+      "source_version": "eccafa0c",
+      "content_hash": "6c23b7060be1acb0be6dd2b31c9b84e015b51be15ad9ea3493eb5292eaea5559",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T06:53:29.581Z"
+      "persisted_at": "2026-11-29T05:10:48.609Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113362,9 +113362,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "2314559d3f912849ccb58f9b1bb86f08b27b2dab411b5ca3f373bfec13e53444",
+      "content_hash": "4a2d2cc1e6a000b90edcc4243888cdbf0eb1bf3bda5745fb2b159c4367ed8d1d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T06:53:38.789Z"
+      "persisted_at": "2026-11-29T05:10:52.957Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113374,9 +113374,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae6664ac666be30f58692d7ed4cb24dc9d3a08fa96c52018eee784a47888637b",
+      "content_hash": "6fb858b07862124b27f0cc9c03555d444a8066c96fb5687e9c86ba0fe3261f7b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T06:53:38.983Z"
+      "persisted_at": "2026-11-29T05:10:53.165Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -242175,8 +242175,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "3aecc93e",
-      "content_hash": "04132e9de4f13d3d86c74b14a9f56d34b722c9e71d3b0886ee65648b3c3219a0",
+      "source_version": "eccafa0c",
+      "content_hash": "d6db125796ee05b6a1a1bd9075ca333d77629c2c89c545814e9312ac54f72211",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -242249,6 +242249,11 @@
           "number": 11055,
           "title": "build(deps): bump yaml plugin to latest release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11206,
+          "title": "build(deps-ui-dev): bump @types/node",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242256,7 +242261,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T06:53:28.653Z",
+      "verified_at": "2026-11-29T05:10:47.687Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251590,7 +251595,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
       "source_version": "hf-sensenova-sensenova-loop-9b-preview",
-      "content_hash": "49f693080870828846368dbfef6e822c2a6c81978a542d759e26c1075449f7f5",
+      "content_hash": "8b70d6f854fcbb457e4f450ddb63e646b7d05c3248615962990d832ed2b1f4f1",
       "dossier_path": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md",
       "promoted_rules": [],
@@ -251599,7 +251604,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T15:21:27.607Z",
+      "verified_at": "2026-11-29T05:10:37.707Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251616,9 +251621,9 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B-Preview Core Invariants",
       "repository": "sensenova/SenseNova-Loop-9B-Preview",
       "source_version": "hf-sensenova-sensenova-loop-9b-preview",
-      "content_hash": "cc447a8e056558fdf3e6b1c88036b435d594dd5734009b88d2bc5369d9d19412",
+      "content_hash": "0c5a0251088d505332f284eec0e7c924500ee6949c55c57af740bdf5be664754",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T15:21:28.067Z"
+      "persisted_at": "2026-11-29T05:10:38.205Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants",
@@ -251652,9 +251657,9 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-preview-learnings Core Invariants",
       "repository": "hf-sensenova-sensenova-loop-9b-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "19575b2e99fb812686fc5ec9508a1feb12b1046522e8787be2cedc9f9d5c9f21",
+      "content_hash": "cbe224e9163814b244810e56a61e0b448a173f4a1938dade30c66eeaff3619ab",
       "domain_letter": "D",
-      "persisted_at": "2026-11-25T15:21:39.989Z"
+      "persisted_at": "2026-11-29T05:10:51.758Z"
     },
     "learn-github-mochidiffusion-mochidiffusion": {
       "learning_id": "learn-github-mochidiffusion-mochidiffusion",
@@ -278965,9 +278970,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "854103750d499e964248b97f230858addad615727852a02dc193c53d89398b43",
+      "content_hash": "c83848b02abc33dc692e16a10f4cdb72fa48e900634cd996b7c4b8c6b01f6f75",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T04:26:00.770Z"
+      "persisted_at": "2026-11-29T05:10:54.082Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -376415,13 +376420,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6OHL-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SEQ3-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "99d0c1b6952c128b929ff7eb5f86fd37d2f27a1395b71d37627c6080f038fa17",
+      "content_hash": "f121ac018d13454c2793027d251cb69bbcf9a50f3f4af20919ae813bdb857ace",
       "domain_letter": "A",
-      "persisted_at": "2026-11-29T04:26:00.441Z"
+      "persisted_at": "2026-11-29T05:10:53.835Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",
@@ -377459,6 +377464,32 @@
       "content_hash": "8537d93381cdd543ee352458328b69bcb9db44aec0cd18ec42ce3c520a2cc95a",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T05:02:51.069Z"
+    },
+    "rule-11206": {
+      "learning_id": "rule-11206",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11206,
+      "title": "build(deps-ui-dev): bump @types/node",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "eccafa0c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T05:10:47.687Z"
+    },
+    "candidate_directive-build-deps-ui-dev-bump-types-node": {
+      "item_id": "candidate_directive-build-deps-ui-dev-bump-types-node",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SDUK-build-deps-ui-dev-bump-types-node.md",
+      "title": "build(deps-ui-dev): bump @types/node",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0bdd723eaf5e427b381424856ee71ea3f48f67037d8a8ce0025c5401f07720e0",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T05:10:52.701Z"
     }
   },
   "ai-builder-brain": {
