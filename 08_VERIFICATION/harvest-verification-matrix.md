@@ -14453,3 +14453,5 @@
 | `CYCLE-20261129-34SX` | `2026-11-29T23:30:59.217Z` | `kividbio/kividb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | Yes (`4c6ee72b...`) |
 | `CYCLE-20261129-EFRG` | `2026-11-29T23:39:46.636Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`3abe1746...`) |
 | `CYCLE-20261129-ES0F` | `2026-11-29T23:40:02.511Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11295` | Yes (`fcf1370a...`) |
+| `CYCLE-20261129-P486` | `2026-11-29T23:48:04.902Z` | `KORMo-VL/KORMo-Web-11B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md` | Yes (`60f573ce...`) |
+| `CYCLE-20261129-PHH4` | `2026-11-29T23:48:22.072Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11296` | Yes (`4727095f...`) |

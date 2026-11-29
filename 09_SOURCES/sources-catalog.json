@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "c7752a3c",
+    "sourceVersion": "fe4c603e",
     "license": "Apache-2.0",
-    "contentHash": "eceb8f6e1e90377ac141456041d6645a673b0ed630eb972e59012f7437fe5636",
-    "lastHarvestedAt": "2026-11-29T00:00:55.297Z",
+    "contentHash": "4727095f5b07f5604bd5d5698a4f5485a27c704b9a424a0a54867252b60ae066",
+    "lastHarvestedAt": "2026-11-29T23:48:22.076Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -12875,8 +12875,8 @@
     "sourceUrl": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
     "sourceVersion": "hf-kormo-vl-kormo-web-11b",
     "license": "Open-Source",
-    "contentHash": "da9f71c616502ca062cf847454290983599ddca14c44dfa0459179b3927ba2a9",
-    "lastHarvestedAt": "2026-11-26T11:28:53.837Z",
+    "contentHash": "60f573cef20cc95d5dcb07be3bc7c68e4e89c52e1e0b123bc8751718d22b9eb8",
+    "lastHarvestedAt": "2026-11-29T23:48:04.906Z",
     "learningId": "learn-huggingface-kormo-vl-kormo-web-11b"
   },
   "software-mansion-argent": {

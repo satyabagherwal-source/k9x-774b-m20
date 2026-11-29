@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T23:40:08.708Z",
+  "last_updated": "2026-11-29T23:48:28.167Z",
   "total_records": 2983,
   "domains": {
     "A": {
@@ -15774,8 +15774,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "73c04e7787ade92bd8fabfd9e093d3302242f986c8357991facc4153ea582bcc",
-      "created_at": "2026-11-29T23:31:04.955Z"
+      "content_hash": "d8292c871e557687af6f326987c81f152363071c53c836ae4328827bfd85da55",
+      "created_at": "2026-11-29T23:48:28.167Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -17970,8 +17970,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "44c430231bd83dfe19463f27ff5e4d206fa09980bddba57c3e2f377527488be4",
-      "created_at": "2026-11-29T00:00:55.852Z"
+      "content_hash": "421ff2b04cd76baa07d2b1283b9014d93952262eae4208f50c055f2b8967958b",
+      "created_at": "2026-11-29T23:48:22.559Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -18039,8 +18039,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "ad58f23624ac7dfe48012dd3ac41097c34543d5404990c8257965b52c10b4d97",
-      "created_at": "2026-11-28T00:39:04.498Z"
+      "content_hash": "2fa65d98cc444a96f6533c66934dde9e15c0b0ba0ad7dcd2a3659ddf869f6f0d",
+      "created_at": "2026-11-29T23:48:27.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -31956,8 +31956,8 @@
       "title": "Research & Knowledge Intelligence: KORMo-VL/KORMo-Web-11B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kormo-vl-kormo-web-11b-research-knowledge-intelligence-kormo-vl-kormo-web-11b.md",
       "repository": "KORMo-VL/KORMo-Web-11B",
-      "content_hash": "3e78606fce8e6ffcfe25204194a7dd196705efa834bfefd5f356a2bd0dc64aa9",
-      "created_at": "2026-11-26T11:28:54.195Z"
+      "content_hash": "e6f09ab4dc18f1e2c9315b992ffe4b5c6b58b7df7e9194eeb8c3594b0f7ff1d0",
+      "created_at": "2026-11-29T23:48:05.176Z"
     },
     "DOM-D-E01F5E82": {
       "record_id": "DOM-D-E01F5E82",
@@ -32007,8 +32007,8 @@
       "title": "Research & Knowledge Intelligence: hf-kormo-vl-kormo-web-11b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kormo-vl-kormo-web-11b-learnings-research-knowledge-intelligence-hf-kormo-vl-.md",
       "repository": "hf-kormo-vl-kormo-web-11b-learnings",
-      "content_hash": "13637a5db1e68478bef057913ea0ff6282bd03af0ae4413a57f5393ef2bedd9e",
-      "created_at": "2026-11-26T11:29:14.436Z"
+      "content_hash": "576a1873f80c671e54fcb2b3322e708d1a097c4551342ef9934529c23ed7d17d",
+      "created_at": "2026-11-29T23:48:25.924Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants",

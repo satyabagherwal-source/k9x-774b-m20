@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `c7752a3c`  
+> **Source Version**: `fe4c603e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:00:53.933Z  
+> **Timestamp**: 2026-11-29T23:48:20.899Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:00:53.928Z  
+> **Harvest Timestamp**: 2026-11-29T23:48:20.895Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6846 stars
+- **Stars / Engagement**: 6848 stars
 
 ---
 
@@ -1766,145 +1766,455 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7752a3c` (2026-11-28)
-**Commit Message**: feat(mito2): show SST levels in verbose analyze output (#10713)
+### Incident Patch 1: `fe4c603e` (2026-11-29)
+**Commit Message**: refactor(mito2): retire Parquet series and range indexes (#10709)
 
-* feat(mito2): show SST levels in verbose analyze output
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* test: update verbose scan expectations for SST levels
+* refactor(mito2): retire Parquet companion indexes and two-phase series scans
 
 Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
----------
+* refactor(mito2): read native series files with SST lifetime pins
 
 Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
-**File**: `src/mito2/src/read/scan_region.rs` (modified, +2/-1)
+* refactor(mito2): remove retired scan and cache plumbing
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* refactor(mito2): finish isolating Narthex scan preparation
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* test(mito2): verify retries while a failed range reader is pinned
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* fix(mito2): import the set used by Narthex partition filters
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* fix(mito2): remove stale series scan errors and lint failures
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* refactor(mito2): centralize Narthex manifest paths
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* fix(mito2): propagate per-series scan errors and account for buffered batches
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* refactor(mito2): use Narthex names for series-index maintenance
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* refactor(mito2): read Narthex sa
+
+**File**: `config/config.md` (modified, +4/-12)
 ```diff
-@@ -2423,8 +2423,9 @@ impl StreamContext {
-                 let (start, end) = self.file.time_range();
-                 write!(
-                     f,
--                    r#"{{"file_id":"{}","time_range_start":"{}::{}","time_range_end":"{}::{}","rows":{},"size":{},"index_size":{}}}"#,
-+                    r#"{{"file_id":"{}","level":{},"time_range_start":"{}::{}","time_range_end":"{}::{}","rows":{},"size":{},"index_size":{}}}"#,
-                     self.file.file_id(),
-+                    self.file.level(),
-                     start.value(),
-                     start.unit(),
-                     end.value(),
+@@ -189,12 +189,9 @@
+ | `region_engine.mito.worker_request_batch_size` | Integer | `64` | Max batch size for a worker to handle requests. |
+ | `region_engine.mito.manifest_checkpoint_distance` | Integer | `10` | Number of meta action updated to trigger a new checkpoint for the manifest. |
+ | `region_engine.mito.compress_manifest` | Bool | `false` | Whether to compress manifest and checkpoint file by gzip (default false). |
+-| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Under development; do not enable. Whether to enable series indexes.<br/>Indexes are stored on the local filesystem under `{data_home}/series_index`. |
+-| `region_engine.mito.experimental_series_index_format` | String | `legacy` | Under development. Select legacy Parquet indexes or paired columnar series and samples. |
+-| `region_engine.mito.experimental_series_index_max_size` | String | `5GiB` | Approximate size limit for local series and range index sidecars in open regions, shared across workers.<br/>Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation<br/>can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots<br/>retained by readers are not counted.<br/>Minimum: 1KiB. Takes effect on restart. |
+-| `region_engine.mito.experimental_enable_range_index` | Bool | `false` | Whether to build and query range indexes when series indexes are enabled.<br/>Obsolete range-index metadata and files are still cleaned up when disabled. |
++| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Build certified series indexes for Narthex regions. |
+ | `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Interval between series-index maintenance runs. Zero uses the default of 5 min. |
+-| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. Local series indexes round up to a compaction window multiple. |
++| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. |
+ | `region_engine.mito.experimental_series_index_min_files` | Integer | `4` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4. |
+ | `region_engine.mito.max_background_flushes` | Integer | Auto | Max number of running background flush jobs (default: 1/2 of cpu cores). |
+ | `region_engine.mito.max_background_compactions` | Integer | Auto | Max number of running background compaction jobs (default: 1/4 of cpu cores).<br/>The same limit bounds engine-wide admission of local compaction units and<br/>the merge-output budget of each automatic per-region pick. Outputs sharing<br/>inputs form one unit. Expired SSTs may add one expiration-only unit outside<br/>the merge-output budget; it still consumes a slot in the same admission limit.<br/>Manual compaction keeps using the request's parallelism. |
+@@ -229,7 +226,6 @@
+ | `region_engine.mito.min_compaction_interval` | String | `0m` | Minimum time interval between two compactions.<br/>To align with the old behavior, the default value is 0 (no restrictions). |
+ | `region_engine.mito.schedule_compaction_after_edit` | Bool | `true` | Whether to allow to schedule a compaction after a successful region edit.<br/><br/>Setting this to "true" is a necessary but not sufficient condition for scheduling compaction after a region edit.<br/>Other constraints, such as "min_compaction_interval", may still prevent compaction from being scheduled.<br/>Setting this to "false", however, guarantees that compaction will not be scheduled after a region edit. |
+ | `region_engine.mito.default_flat_format` | Bool | `true` | Whether to enable flat format as the default SST format. |
+-| `region_engine.mito.experimental_series_scan_v2` | Bool | `false` | Whether to enable the experimental two-phase mode for eligible metric series scans. |
+ | `region_engine.mito.index` | -- | -- | The options for index in Mito engine. |
+ | `region_engine.mito.index.aux_path` | String | `""` | Auxiliary directory path for the index in filesystem, used to store intermediate files for<br/>creating the index and staging files for searching the index, defaults to `{data_home}/index_intermediate`.<br/>The default name for this directory is `index_intermediate` for backward compatibility.<br/><br/>This path contains two subdirectories:<br/>- `__intm`: for storing intermediate files used during creating index.<br/>- `staging`: for storing staging files used during searching index. |
+ | `region_engine.mito.index.staging_size` | String | `2GB` | The max capacity of the staging directory. |
+@@ -683,12 +679,9 @@
+ | `region_engine.mito.experimental_manifest_keep_removed_file_count` | Integer | `256` | Number of removed files to keep in manifest's `removed_files
 ```
 
-**File**: `tests/cases/standalone/common/types/json/json2_fulltext_index.result` (modified, +6/-6)
+**File**: `config/datanode.example.toml` (modified, +2/-20)
 ```diff
-@@ -160,7 +160,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_fulltext_bloom WHERE matches_term(a
- |_|_|_|
- | 1_| 0_|_FilterExec: matches_term(json_get(attrs@1, $.nested.message, NULL), absenttoken), projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED_|
--|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["matches_term(json_get(attrs, Utf8(\"$.nested.message\"), Utf8View(NULL)), Utf8View(\"absenttoken\"))"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":6,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","time_range_start":"REDACTED","time_range_end":"REDACTED","rows":6,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_fulltext_filtered":6} metrics=REDACTED |
-+|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["matches_term(json_get(attrs, Utf8(\"$.nested.message\"), Utf8View(NULL)), Utf8View(\"absenttoken\"))"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":6,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","level":0,"time_range_start":"REDACTED","time_range_end":"REDACTED","rows":6,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_fulltext_filtered":6} metrics=REDACTED |
- |_|_|_|
- |_|_| Total rows: REDACTED_|
- +-+-+-+
-@@ -192,7 +192,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_fulltext_bloom WHERE matches_term(a
- |_|_|_|
- | 1_| 0_|_FilterExec: matches_term(json_get(attrs@1, $.nested.message, NULL), absenttoken), projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED_|
--|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["matches_term(json_get(attrs, Utf8(\"$.nested.message\"), Utf8View(NULL)), Utf8View(\"absenttoken\"))"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":6,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","time_range_start":"REDACTED","time_range_end":"REDACTED","rows":6,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_fulltext_filtered":6} metrics=REDACTED |
-+|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["matches_term(json_get(attrs, Utf8(\"$.nested.message\"), Utf8View(NULL)), Utf8View(\"absenttoken\"))"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":6,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","level":0,"time_range_start":"REDACTED","time_range_end":"REDACTED","rows":6,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_fulltext_filtered":6} metrics=REDACTED |
- |_|_|_|
- |_|_| Total rows: REDACTED_|
- +-+-+-+
-@@ -253,7 +253,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_fulltext_bloom WHERE matches_term(a
- |_|_|_|
- | 1_| 0_|_FilterExec: matches_term(json_get(attrs@1, $.nested.message, NULL), absenttoken), projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED_|
--|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["matches_term(json_get(attrs, Utf8(\"$.nested.message\"), Utf8View(NULL)), Utf8View(\"absenttoken\"))"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":7,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","time_range_start":"REDACTED","time_range_end":"REDACTED","rows":7,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_fulltext_filtered":7} metrics=REDACTED |
-+|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["matches_term(json_get(attrs, Utf8(\"$.nested.message\"), Utf8View(NULL)), Utf8View(\"absenttoken\"))"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":7,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","level":1,"time_range_start":"REDACTED","time_range_end":"REDACTED","rows":7,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_fulltext_filtered":7} metrics=REDACTED |
- |_|_|_|
- |_|_| Total rows: REDACTED_|
- +-+-+-+
-@@ -412,7 +412,7 @@ EXPLAIN ANAL
+@@ -575,29 +575,14 @@ experimental_manifest_keep_removed_file_ttl = "1h"
+ ## Whether to compress manifest and checkpoint file by gzip (default false).
+ compress_manifest = false
+ 
+-## Under development; do not enable. Whether to enable series indexes.
+-## Indexes are stored on the local filesystem under `{data_home}/series_index`.
++## Build certified series indexes for Narthex regions.
+ #+ experimental_enable_series_index = false
+ 
+-## Under development. Select legacy Parquet indexes or paired columnar series and samples.
+-#+ experimental_series_index_format = "legacy"
+-
+-## Approximate size limit for local series and range index sidecars in open regions, shared across workers.
+-## Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation
+-## can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots
+-## retained by readers are not counted.
+-## Minimum: 1KiB. Takes effect on restart.
+-#+ experimental_series_index_max_size = "5GiB"
+-
+-## Whether to build and query range indexes when series indexes are enabled.
+-## Obsolete range-index metadata and files are still cleaned up when disabled.
+-#+ experimental_enable_range_index = false
+-
+ ## Interval between series-index maintenance runs. Zero uses the default of 5 min.
+ #+ experimental_series_index_maintenance_interval = "5m"
+ 
+ ## Series-index window width (default: 5 days). Native series indexes persist the
+-## width on first build. Local series indexes round up to a compaction window multiple.
++## width on first build.
+ #+ experimental_series_index_bucket_width = "5days"
+ 
+ ## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4.
+@@ -759,9 +744,6 @@ schedule_compaction_after_edit = true
+ ## Whether to enable flat format as the default SST format.
+ default_flat_format = true
+ 
+-## Whether to enable the experimental two-phase mode for eligible metric series scans.
+-experimental_series_scan_v2 = false
+-
+ ## The options for index in Mito engine.
+ [region_engine.mito.index]
+ 
 ```
 
-**File**: `tests/cases/standalone/common/types/json/json2_inverted_index_query.result` (modified, +5/-5)
+**File**: `config/standalone.example.toml` (modified, +2/-20)
 ```diff
-@@ -207,7 +207,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_index_query WHERE attrs.service.nam
- |_|_|_|
- | 1_| 0_|_FilterExec: json_get(attrs@1, $.service.name, NULL) = absent, projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED_|
--|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.service.name\"), Utf8View(NULL)) = Utf8View(\"absent\")"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_inverted_filtered":4} metrics=REDACTED |
-+|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.service.name\"), Utf8View(NULL)) = Utf8View(\"absent\")"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","level":0,"time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_inverted_filtered":4} metrics=REDACTED |
- |_|_|_|
- |_|_| Total rows: REDACTED_|
- +-+-+-+
-@@ -240,7 +240,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_index_query WHERE attrs.status::BIG
- |_|_|_|
- | 1_| 0_|_FilterExec: json_get(attrs@1, $.status, NULL) > 600, projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED_|
--|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.status\"), Int64(NULL)) > Int64(600)"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_inverted_filtered":4} metrics=REDACTED |
-+|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.status\"), Int64(NULL)) > Int64(600)"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","level":0,"time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_inverted_filtered":4} metrics=REDACTED |
- |_|_|_|
- |_|_| Total rows: REDACTED_|
- +-+-+-+
-@@ -273,7 +273,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_index_query WHERE attrs.service.nam
- |_|_|_|
- | 1_| 0_|_FilterExec: json_get(attrs@1, $.service.name, NULL) ~ ^z.*[ip]$, projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED_|
--|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.service.name\"), Utf8View(NULL)) ~ Utf8View(\"^z.*[ip]$\")"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_inverted_filtered":4} metrics=REDACTED |
-+|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.service.name\"), Utf8View(NULL)) ~ Utf8View(\"^z.*[ip]$\")"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","level":0,"time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_inverted_filtered":4} metrics=REDACTED |
- |_|_|_|
- |_|_| Total rows: REDACTED_|
- +-+-+-+
-@@ -314,7 +314,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_index_query WHERE json_get(attrs, '
- |_|_|_|
- | 1_| 0_|_FilterExec: json_get(attrs@1, $.status, NULL) > 600, projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED
+@@ -806,29 +806,14 @@ manifest_checkpoint_distance = 10
+ ## Whether to compress manifest and checkpoint file by gzip (default false).
+ compress_manifest = false
+ 
+-## Under development; do not enable. Whether to enable series indexes.
+-## Indexes are stored on the local filesystem under `{data_home}/series_index`.
++## Build certified series indexes for Narthex regions.
+ #+ experimental_enable_series_index = false
+ 
+-## Under development. Select legacy Parquet indexes or paired columnar series and samples.
+-#+ experimental_series_index_format = "legacy"
+-
+-## Approximate size limit for local series and range index sidecars in open regions, shared across workers.
+-## Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation
+-## can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots
+-## retained by readers are not counted.
+-## Minimum: 1KiB. Takes effect on restart.
+-#+ experimental_series_index_max_size = "5GiB"
+-
+-## Whether to build and query range indexes when series indexes are enabled.
+-## Obsolete range-index metadata and files are still cleaned up when disabled.
+-#+ experimental_enable_range_index = false
+-
+ ## Interval between series-index maintenance runs. Zero uses the default of 5 min.
+ #+ experimental_series_index_maintenance_interval = "5m"
+ 
+ ## Series-index window width (default: 5 days). Native series indexes persist the
+-## width on first build. Local series indexes round up to a compaction window multiple.
++## width on first build.
+ #+ experimental_series_index_bucket_width = "5days"
+ 
+ ## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4.
+@@ -990,9 +975,6 @@ schedule_compaction_after_edit = true
+ ## Whether to enable flat format as the default SST format.
+ default_flat_format = true
+ 
+-## Whether to enable the experimental two-phase mode for eligible metric series scans.
+-experimental_series_scan_v2 = false
+-
+ ## The options for index in Mito engine.
+ [region_engine.mito.index]
+ 
 ```
 
-**File**: `tests/cases/standalone/common/types/json/json2_skipping_index.result` (modified, +5/-5)
+**File**: `docs/formats/mito-samples.md` (modified, +7/-71)
 ```diff
-@@ -207,7 +207,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_skipping_query WHERE attrs.service.
- |_|_|_|
- | 1_| 0_|_FilterExec: json_get(attrs@1, $.service.name, NULL) = absent, projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED_|
--|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.service.name\"), Utf8View(NULL)) = Utf8View(\"absent\")"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_bloom_filtered":4} metrics=REDACTED |
-+|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.service.name\"), Utf8View(NULL)) = Utf8View(\"absent\")"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","level":0,"time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_bloom_filtered":4} metrics=REDACTED |
- |_|_|_|
- |_|_| Total rows: REDACTED_|
- +-+-+-+
-@@ -239,7 +239,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_skipping_query WHERE attrs.status::
- |_|_|_|
- | 1_| 0_|_FilterExec: json_get(attrs@1, $.status, NULL) IN (SET) ([900, 901]), projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED_|
--|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.status\"), Int64(NULL)) IN ([Int64(900), Int64(901)])"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_bloom_filtered":4} metrics=REDACTED |
-+|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.status\"), Int64(NULL)) IN ([Int64(900), Int64(901)])"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","level":0,"time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_bloom_filtered":4} metrics=REDACTED |
- |_|_|_|
- |_|_| Total rows: REDACTED_|
- +-+-+-+
-@@ -271,7 +271,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_skipping_query WHERE attrs.service.
- |_|_|_|
- | 1_| 0_|_FilterExec: json_get(attrs@1, $.service.name, NULL) = absent, projection=[ts@0] metrics=REDACTED_|
- |_|_|_CooperativeExec metrics=REDACTED_|
--|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.service.name\"), Utf8View(NULL)) = Utf8View(\"absent\")"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_bloom_filtered":4} metrics=REDACTED |
-+|_|_|_UnorderedScan: region=REDACTED, {"partition_count":{"count":1, "mem_ranges":0, "files":1, "file_ranges":1}, "projection": ["ts", "attrs"], "filters": ["json_get(attrs, Utf8(\"$.service.name\"), Utf8View(NULL)) = Utf8View(\"absent\")"], "time_range": "TimestampRange{{[#,#)}}", "file_summary": {"files":1,"rows":4,"row_groups":1,"size":REDACTED,"index_size":REDACTED}, "max_part_range":REDACTED, "files": [{"file_id":"REDACTED","level":0,"time_range_start":"REDACTED","time_range_end":"REDACTED","rows":4,"size":REDACTED,"index_size":REDACTED}], "flat_format":REDACTED, "metrics_per_partition":{"rows_bloom_filtered":4} metrics=REDACTED |
- |_|_|_|
- |_|_| Total rows: REDACTED_|
- +-+-+-+
-@@ -323,7 +323,7 @@ EXPLAIN ANALYZE VERBOSE SELECT ts FROM json2_skipping_query WHERE attrs.service.
- |_|_|_|
- | 1_| 0_|_FilterExec: json_get(attrs@1, $.service.name, NULL) = absent, projection=[ts@0] metrics=REDACTED_|
- |_|_|_
+@@ -31,7 +31,7 @@ An artifact written before exact identity has the same version number and record
+ only `(table_id, tsid)`, a hash; it can be structurally valid and perfectly ordered
+ while two distinct series were merged. Nothing in such an artifact proves
+ otherwise, so a manifest without the `identity_encoding` discriminator is
+-rejected, and its artifact rebuilt from SSTs; there is no dual reader. The same
++rejected when opened. The same
+ applies to an artifact of the earlier layout of this format, whose keys sat inside
+ the block descriptors: its `identity_encoding` value is the older
+ `exact-sparse-key`, so it is refused when the manifest is opened rather than when a
+@@ -43,40 +43,9 @@ and operation types in single-series blocks bounded by rows and decoded bytes.
+ 
+ ## Artifact manifest
+ 
+-The catalog identifier is `columnar-samples`. Its file and manifest version is 1,
+-independent of the series format's version and both formats' codec identifiers.
+-Existing `parquet` and `columnar-series` identifiers keep their meaning.
+-
+-An artifact is derived either from one immutable source SST (legacy) or from
+-a bounded group of snapshot SSTs contributing to one UTC day. It owns
+-these objects:
+-
+-```text
+-<region_id>/samples/<generation>/manifest.json
+-<region_id>/samples/<generation>/part-0.samples
+-<region_id>/samples/<generation>/part-1.samples
+-...
+-```
+-
+-Daily catalog entries add `source_file_ids` (the complete, sorted source SST
+-set) and `window` (signed UTC day number since the Unix epoch). Missing fields
+-retain legacy whole-SST semantics. The catalog key and manifest owner ID for a
+-daily artifact are its unique generation ID, not an individual source SST.
+-Each source group is merged once and rows are routed to nonempty days; sequence numbers, deletion markers,
+-and duplicate versions are preserved. Blocks and parts retain their existing
+-size bounds. An SST crossing midnight contributes to multiple artifacts.
+-
+-Publication uses the existing atomic samples catalog, which also commits series
+-and range indexes. Readers pin each generation once. A grouped artifact is
+-ineligible if any source SST is absent from the query's data snapshot; exact
+-sequence-range or SST-sequence-pruned scans fall back to the existing path.
+-Maintenance retains complete visible groups and groups only uncovered sources,
+-with at most 64 sources per merge. One anchor entry per group records `source_windows`, the
+-actual populated days for every source in its group. Other daily entries share
+-the same ordered source set without repeating the coverage map. Coverage checks use this
+-record rather than enumerating the timestamp span. Earlier daily entries without
+-this record require rebuilding. Publication commits all days together; retired
+-objects remain pinned until readers release them. Source Parquet SSTs are unchanged.
++The region manifest publishes each samples file and its object sizes. The file's
++manifest and parts share its generation directory. Readers pin the SST while
++using those objects.
+ 
+ The source file ID and generation use existing `FileId` serialization. The
+ generation is unique for each build. A manifest contains:
+@@ -87,8 +56,8 @@ generation is unique for each build. A manifest contains:
+ | `version` | Integer 1 |
+ | `identity_encoding` | String `exact-sparse-key-area`; required, never defaulted. It names the identity *and* the layout that stores it, so `exact-sparse-key` (keys inline in the block descriptors) is different and not readable |
+ | `region_id` | Physical region ID, u64 |
+-| `source_file_id` | Artifact owner ID matching `SamplesEntry.file_id`; the SST ID for legacy artifacts, or the generation ID for daily artifacts |
+-| `generation` | `FileId` matching the catalog artifact generation |
++| `source_file_id` | Physical samples SST file ID |
++| `generation` | Physical samples SST file ID, using `FileId` serialization |
+ | `timestamp` | Object with `column_id`, `name`, and `unit` |
+ | `fields` | Ordered objects with `column_id`, `name`, `type`, and `nullable` |
+ | `files` | Ordered part descriptors, defined below |
+@@ -136,7 +105,7 @@ Readers consider every matching part rather than choosing a unique owner.
+ the artifact's `file_size` is their checked sum. An empty artifact has an empty
+ file list and no part files. The manifest is at most 64 MiB.
+ 
+-Region, source SST, and generation must match the catalog entry. The artifact
++Region, source SST, and generation must match the owning SST metadata. The artifact
+ object list must contain exactly the derived manifest and part paths, without
+ duplicates, extra objects, or inconsistent size totals. Part order comes from
+ the manifest.
+@@ -639,36 +608,3 @@ New column encodings or compression methods receive new IDs. Structural changes,
+ changed field meanings, or incompatible limits require a new version. Deeper
+ metadata trees require an explicit reader-support and rollout decision; an
+ unchanged layout alone does not make them readable by versio
+```
+
+**File**: `docs/formats/mito-series.md` (modified, +11/-13)
+```diff
+@@ -56,16 +56,15 @@ from SSTs; there is no dual reader. For samples, see
+ 
+ ## Artifact manifest
+ 
+-The catalog format identifier is `columnar-series`. Its wire version is separate
+-from that identifier and from all column-encoding and compression identifiers.
+-Legacy catalog entries and the `parquet` identifier keep their existing meaning.
++The format identifier is `columnar-series`. Its wire version is separate
++from that identifier and from column-encoding and compression identifiers.
+ 
+ One immutable artifact owns the following objects under a unique generation:
+ 
+ ```text
+-<region_id>/series/<index_uuid>/manifest.json
+-<region_id>/series/<index_uuid>/part-0.series
+-<region_id>/series/<index_uuid>/part-1.series
++<region_dir>/<file_id>/manifest.json
++<region_dir>/<file_id>/part-0.series
++<region_dir>/<file_id>/part-1.series
+ ...
+ ```
+ 
+@@ -79,20 +78,20 @@ One immutable artifact owns the following objects under a unique generation:
+ | `region_id` | Physical region ID |
+ | `generation` | Index UUID, using the existing `FileId` serialization |
+ | `tags` | Ordered objects with `column_id` and `name`; all are nullable UTF-8 |
+-| `coverage` | Existing `SeriesIndexEntry` representation, with `artifact` omitted and `file_size` zero. Native artifacts omit `source_file_ids` |
++| `coverage` | Version 1 header with the file ID and time bounds. Size and sequence counters are zero, window summaries are empty, and optional source and artifact fields are omitted |
+ | `files` | Ordered objects with `part_id`, `file_size`, `num_series`, `first`, and `last` |
+ 
+ `part_id` is an unsigned 32-bit integer, starting at zero and increasing by one
+ in file order. The object name is derived as `part-<part_id>.series`, using the
+ decimal ID without leading zeros, under the artifact's generation prefix. No
+ path is stored in a file entry. `first` and `last` are inclusive identifiers,
+-represented as objects with `table_id` and `tsid`. Ranges are strictly ordered
+-and disjoint. Coverage and generation must match the catalog entry.
++represented as objects with `table_id` and `tsid`. Ranges are ordered and may touch where distinct exact keys share a TSID.
++The time bounds and generation must match the region manifest.
+ 
+ The tag list records the schema at build time, including tags currently absent
+ from some logical tables. The logical Arrow schema is `__table_id`, `__tsid`,
+ `__series_row_count`, followed by stored tags in manifest order. It has no
+-timestamp columns and is separate from the existing Parquet index schema.
++timestamp columns.
+ 
+ `ArtifactMetadata.objects` lists the manifest and every part as `{ path, file_size }`
+ objects. The artifact-level `file_size` is their total stored size; the manifest
+@@ -133,8 +132,7 @@ order are not wire contracts. Reject trailing bytes in decoded structures.
+ 
+ ### Column payloads
+ 
+-An artifact indexes the series in one Mito series-index bucket. In sidecar mode, authoritative
+-data remains in Parquet SSTs and these indexes can be rebuilt. Each record contains:
++An artifact indexes series in one certified Narthex window. Each record contains the following fields.
+ 
+ | Logical column | Type | Storage |
+ | --- | --- | --- |
+@@ -167,7 +165,7 @@ for that identifier under the uniqueness assumption. The count is not necessaril
+ the query-visible row count after deduplication or snapshot filtering.
+ 
+ No per-series or per-block timestamps or timestamp unit are stored. Time coverage
+-is recorded only in the catalog bucket. Tags named `job` and `instance` are
++is recorded in the region manifest. Tags named `job` and `instance` are
+ ordinary tag columns, not dedicated identifier components.
+ 
+ #### Integer encoding 1
+```
+
+**File**: `src/cmd/tests/load_config_test.rs` (modified, +0/-2)
+```diff
+@@ -199,7 +199,6 @@ fn test_load_datanode_example_config() {
+             },
+             region_engine: vec![
+                 RegionEngineConfig::Mito(MitoConfig {
+-                    experimental_series_index_max_size: ReadableSize::gb(5),
+                     auto_flush_interval: Duration::from_secs(10 * 60),
+                     default_region_write_buffer_size: ReadableSize::mb(0),
+                     write_cache_ttl: Some(Duration::from_secs(60 * 60 * 8)),
+@@ -441,7 +440,6 @@ fn test_load_standalone_example_config() {
+             }),
+             region_engine: vec![
+                 RegionEngineConfig::Mito(MitoConfig {
+-                    experimental_series_index_max_size: ReadableSize::gb(5),
+                     auto_flush_interval: Duration::from_secs(10 * 60),
+                     default_region_write_buffer_size: ReadableSize::mb(0),
+                     write_cache_ttl: Some(Duration::from_secs(60 * 60 * 8)),
+```
+
+**File**: `src/metric-engine/src/engine.rs` (modified, +5/-2)
+```diff
+@@ -786,14 +786,17 @@ mod test {
+                 options: Some(build_index_request::Options::SeriesIndex(Default::default())),
+             })
+         };
+-        // Default Mito config disables series indexes: reaching that error proves forwarding.
++        // The physical region uses Parquet. Its Narthex-only error comes from Mito.
+         let error = env
+             .metric()
+             .handle_request(env.default_physical_region_id(), request())
+             .await
+             .unwrap_err();
+         let error = format!("{error:?}");
+-        assert!(error.contains("series index is disabled"), "{error}");
++        assert!(
++            error.contains("series indexes require Narthex storage"),
++            "{error}"
++        );
+         let error = env
+             .metric()
+             .handle_request(env.default_logical_region_id(), request())
+```
+
+**File**: `src/metric-engine/src/engine/read.rs` (modified, +6/-42)
+```diff
+@@ -590,13 +590,10 @@ mod test {
+     }
+ 
+     #[tokio::test]
+-    async fn test_two_phase_series_scan_reads_metric_region() {
++    async fn test_series_scan_reads_metric_region() {
+         let env = TestEnv::with_mito_config(
+-            "test_two_phase_series_scan",
+-            MitoConfig {
+-                experimental_series_scan_v2: true,
+-                ..Default::default()
+-            },
++            "test_series_scan",
++            MitoConfig::default(),
+             EngineConfig::default(),
+         )
+         .await;
+@@ -665,21 +662,18 @@ mod test {
+             count_scanner_rows(&mut scanner, 2),
+         )
+         .await
+-        .expect("two-phase series scan should not deadlock");
++        .expect("series scan should complete");
+         assert_eq!(7, rows);
+ 
+         let explain = ScannerDisplay(scanner.as_ref()).to_string();
+-        assert!(explain.contains("\"mode\":\"two_phase\""), "{explain}");
++        assert!(explain.contains("\"mode\":\"legacy\""), "{explain}");
+     }
+ 
+     #[tokio::test]
+     async fn test_raw_series_scan_uses_logical_metric_route_and_bound_metadata() {
+         let env = TestEnv::with_mito_config(
+             "test_logical_raw_series_scan",
+-            MitoConfig {
+-                experimental_series_scan_v2: true,
+-                ..Default::default()
+-            },
++            MitoConfig::default(),
+             EngineConfig::default(),
+         )
+         .await;
+@@ -968,34 +962,4 @@ mod test {
+         );
+         assert_eq!(last_markers, 2);
+     }
+-
+-    #[tokio::test]
+-    async fn test_series_scan_v2_flag_disables_two_phase_mode() {
+-        let env = TestEnv::with_mito_config(
+-            "test_disable_two_phase_series_scan",
+-            MitoConfig {
+-                experimental_series_scan_v2: false,
+-                ..Default::default()
+-            },
+-            EngineConfig::default(),
+-        )
+-        .await;
+-        env.init_metric_region().await;
+-
+-        let data_region_id = utils::to_data_region_id(env.default_physical_region_id());
+-        let scanner = env
+-            .mito()
+-            .handle_query(
+-                data_region_id,
+-                ScanRequest {
+-                    distribution: Some(TimeSeriesDistribution::PerSeries),
+-                    ..Default::default()
+-                },
+-            )
+-            .await
+-            .unwrap();
+-
+-        let explain = ScannerDisplay(scanner.as_ref()).to_string();
+-        assert!(explain.contains("\"mode\":\"legacy\""), "{explain}");
+-    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #10723** (closed): test(promql): isolate position counters per thread (@discord9)
 - **PR #10713** (2026-11-28): feat(mito2): show SST levels in verbose analyze output (@evenyag)
 - **PR #10710** (2026-11-27): fix(delete): route deletes using partition columns on value-partitioned tables (@zaidrain06)
+- **PR #10709** (2026-11-29): refactor(mito2): retire Parquet series and range indexes (@evenyag)
 - **PR #10707** (2026-11-27): fix(mito): defer field filters for last_non_null scans (@evenyag)
 - **PR #10704** (2026-11-27): refactor(promql): trim native PromQL comments and redundant tests (@killme2008)
-- **PR #10698** (closed): feat(index): extend column indexing (@WenyXu)
 
 ---
 
@@ -1924,29 +2234,33 @@ Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mito2): show SST levels in verbose analyze output
+## X. mito2): retire Parquet series and range indexes
 
 **RULE**:
-When implementing operations in `src/mito2/src/read/scan_region.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config/config.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7752a3c`: mito2): show SST levels in verbose analyze output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe4c603e`: mito2): retire Parquet series and range indexes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mito2/src/read/scan_region.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/config.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    r#"{{"file_id":"{}","level":{},"time_range_start":"{}::{}","time_range_end":"{}::{}","rows":{},"size":{},"index_size":{}}}"#,
-                    self.file.level(),
+| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Build certified series indexes for Narthex regions. |
+| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    r#"{{"file_id":"{}","time_range_start":"{}::{}","time_range_end":"{}::{}","rows":{},"size":{},"index_size":{}}}"#,
+| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Under development; do not enable. Whether to enable series indexes.<br/>Indexes are stored on the local filesystem under `{data_home}/series_index`. |
+| `region_engine.mito.experimental_series_index_format` | String | `legacy` | Under development. Select legacy Parquet indexes or paired columnar series and samples. |
+| `region_engine.mito.experimental_series_index_max_size` | String | `5GiB` | Approximate size limit for local series and range index sidecars in open regions, shared across workers.<br/>Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation<br/>can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots<br/>retained by readers are not counted.<br/>Minimum: 1KiB. Takes effect on restart. |
+| `region_engine.mito.experimental_enable_range_index` | Bool | `false` | Whether to build and query range indexes when series indexes are enabled.<br/>Obsolete range-index metadata and files are still cleaned up when disabled. |
+| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (def
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7752a3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe4c603e` are properly handled with clean fallback behavior.

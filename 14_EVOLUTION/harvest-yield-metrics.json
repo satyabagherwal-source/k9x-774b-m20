@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T23:40:02.521Z",
-  "total_cycles_completed": 13700,
-  "total_learnings_persisted": 13700,
-  "total_rules_promoted": 12236,
+  "last_updated": "2026-11-29T23:48:22.080Z",
+  "total_cycles_completed": 13702,
+  "total_learnings_persisted": 13702,
+  "total_rules_promoted": 12237,
   "history": [
-    {
-      "timestamp": "2026-11-29T03:27:13.140Z",
-      "repository": "Comfy-Org/Wan-2.2",
-      "learningId": "learn-huggingface-comfy-org-wan-2-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T03:36:03.689Z",
-      "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-      "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T03:44:09.292Z",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T23:40:02.521Z",
       "repository": "yugabyte/yugabyte-db",
       "learningId": "learn-github-yugabyte-yugabyte-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T23:48:04.912Z",
+      "repository": "KORMo-VL/KORMo-Web-11B",
+      "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T23:48:22.080Z",
+      "repository": "GreptimeTeam/greptimedb",
+      "learningId": "learn-github-greptimeteam-greptimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-XMAS",
-    "timestamp": "2026-11-28T00:19:20.740Z",
-    "repository": "webrecorder/pywb",
-    "learningId": "learn-github-webrecorder-pywb",
-    "contentHash": "e3846bca04ac0b5e4b1dc66ac635100ff56de16697c7a8909ade0a29b86c862a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-XUZT",
-    "timestamp": "2026-11-28T00:19:32.009Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "1bae154edbefa7eca27fb46ede7a687a48290f9dc3bdd7e41f96c2ae6ec5d6f8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-984K",
     "timestamp": "2026-11-28T00:28:22.244Z",
     "repository": "webrecorder/browsertrix-crawler",
@@ -7490,6 +7460,36 @@
     "repository": "yugabyte/yugabyte-db",
     "learningId": "learn-github-yugabyte-yugabyte-db",
     "contentHash": "fcf1370a92f6697624500c581ec4885c96b1c82b44ef2ff7ce46ce200bdce29c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-P486",
+    "timestamp": "2026-11-29T23:48:04.902Z",
+    "repository": "KORMo-VL/KORMo-Web-11B",
+    "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
+    "contentHash": "60f573cef20cc95d5dcb07be3bc7c68e4e89c52e1e0b123bc8751718d22b9eb8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-PHH4",
+    "timestamp": "2026-11-29T23:48:22.072Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "4727095f5b07f5604bd5d5698a4f5485a27c704b9a424a0a54867252b60ae066",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

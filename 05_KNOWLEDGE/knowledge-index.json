@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T23:40:08.914Z",
+  "last_updated": "2026-11-29T23:48:28.398Z",
   "total_verified_learnings": 9158,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27684,
+  "total_items": 27687,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230836,9 +230836,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "73c04e7787ade92bd8fabfd9e093d3302242f986c8357991facc4153ea582bcc",
+      "content_hash": "d8292c871e557687af6f326987c81f152363071c53c836ae4328827bfd85da55",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T23:31:04.955Z"
+      "persisted_at": "2026-11-29T23:48:28.167Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230848,9 +230848,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec0f15138e0b322e0eb59286906a63c713bd899efd2dae44b1ebcdab608d2b2d",
+      "content_hash": "42a57fcdf44371c9ead7b65a5a30a701238e2677140d69b0c22ee39fff4c8a8f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T23:31:05.208Z"
+      "persisted_at": "2026-11-29T23:48:28.398Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -238429,8 +238429,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "c7752a3c",
-      "content_hash": "eceb8f6e1e90377ac141456041d6645a673b0ed630eb972e59012f7437fe5636",
+      "source_version": "fe4c603e",
+      "content_hash": "4727095f5b07f5604bd5d5698a4f5485a27c704b9a424a0a54867252b60ae066",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -238488,6 +238488,11 @@
           "number": 11177,
           "title": "show SST levels in verbose analyze output",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11296,
+          "title": "retire Parquet series and range indexes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238495,7 +238500,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T00:00:54.981Z",
+      "verified_at": "2026-11-29T23:48:21.780Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238537,10 +238542,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "c7752a3c",
-      "content_hash": "44c430231bd83dfe19463f27ff5e4d206fa09980bddba57c3e2f377527488be4",
+      "source_version": "fe4c603e",
+      "content_hash": "421ff2b04cd76baa07d2b1283b9014d93952262eae4208f50c055f2b8967958b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T00:00:55.852Z"
+      "persisted_at": "2026-11-29T23:48:22.559Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -238549,10 +238554,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "c7752a3c",
-      "content_hash": "7341816f6bcf4a7a245e0c04e4fe90069008d756ecc357538f75bc0fa466c2ea",
+      "source_version": "fe4c603e",
+      "content_hash": "3f31b9fba458f2784c71b0880132944ebe7156bfd88b5a70ad116f55dd9bfc08",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T00:00:56.136Z"
+      "persisted_at": "2026-11-29T23:48:22.754Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -238610,9 +238615,9 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad58f23624ac7dfe48012dd3ac41097c34543d5404990c8257965b52c10b4d97",
+      "content_hash": "2fa65d98cc444a96f6533c66934dde9e15c0b0ba0ad7dcd2a3659ddf869f6f0d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T00:39:04.498Z"
+      "persisted_at": "2026-11-29T23:48:27.080Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni",
@@ -238622,9 +238627,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "400557b9bce2a79a4fce6cb4b9cf78a0e4ab1891a12d2b2322f043d07b051475",
+      "content_hash": "803c7a21e650b1f3f5b0c9885cc8661cc6d0833f43db304defede1479cf0e521",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T00:39:04.758Z"
+      "persisted_at": "2026-11-29T23:48:27.294Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -295499,7 +295504,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
       "source_version": "hf-kormo-vl-kormo-web-11b",
-      "content_hash": "da9f71c616502ca062cf847454290983599ddca14c44dfa0459179b3927ba2a9",
+      "content_hash": "60f573cef20cc95d5dcb07be3bc7c68e4e89c52e1e0b123bc8751718d22b9eb8",
       "dossier_path": "07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md",
       "promoted_rules": [],
@@ -295508,7 +295513,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T11:28:53.461Z",
+      "verified_at": "2026-11-29T23:48:04.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295525,9 +295530,9 @@
       "title": "Research & Knowledge Intelligence: KORMo-VL/KORMo-Web-11B Core Invariants",
       "repository": "KORMo-VL/KORMo-Web-11B",
       "source_version": "hf-kormo-vl-kormo-web-11b",
-      "content_hash": "3e78606fce8e6ffcfe25204194a7dd196705efa834bfefd5f356a2bd0dc64aa9",
+      "content_hash": "e6f09ab4dc18f1e2c9315b992ffe4b5c6b58b7df7e9194eeb8c3594b0f7ff1d0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T11:28:54.195Z"
+      "persisted_at": "2026-11-29T23:48:05.176Z"
     },
     "candidate_directive-bump-the-all-dependencies-group-with-5-updates": {
       "item_id": "candidate_directive-bump-the-all-dependencies-group-with-5-updates",
@@ -295575,9 +295580,9 @@
       "title": "Research & Knowledge Intelligence: hf-kormo-vl-kormo-web-11b-learnings Core Invariants",
       "repository": "hf-kormo-vl-kormo-web-11b-learnings",
       "source_version": "HEAD",
-      "content_hash": "13637a5db1e68478bef057913ea0ff6282bd03af0ae4413a57f5393ef2bedd9e",
+      "content_hash": "576a1873f80c671e54fcb2b3322e708d1a097c4551342ef9934529c23ed7d17d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T11:29:14.436Z"
+      "persisted_at": "2026-11-29T23:48:25.924Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants",
@@ -352184,13 +352189,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-38Z6-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PLZ6-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6adff7e818b1497ed5a06939a87a667c0c4c9428e25c465d86efd32ae3710840",
+      "content_hash": "bffbb07028d19284931c92087f8002b8136f48ad779494b0033f3b0c0aad43e6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T23:31:04.627Z"
+      "persisted_at": "2026-11-29T23:48:27.906Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -381123,6 +381128,44 @@
       "content_hash": "5d90ba7955f02e0034ff3c236507a8f43a8564092f9c196ab720fb24767a1b61",
       "domain_letter": "L",
       "persisted_at": "2026-11-29T23:40:07.716Z"
+    },
+    "rule-11296": {
+      "learning_id": "rule-11296",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11296,
+      "title": "retire Parquet series and range indexes",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "fe4c603e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T23:48:21.780Z"
+    },
+    "candidate_directive-retire-parquet-series-and-range-indexes": {
+      "item_id": "candidate_directive-retire-parquet-series-and-range-indexes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PHNW-retire-parquet-series-and-range-indexes.md",
+      "title": "retire Parquet series and range indexes",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "fe4c603e",
+      "content_hash": "eb75408126916d81b218f903fba68980859191995f20fed30a3d36ca3c1ac950",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T23:48:22.322Z"
+    },
+    "candidate_directive-mito2-retire-parquet-series-and-range-indexes": {
+      "item_id": "candidate_directive-mito2-retire-parquet-series-and-range-indexes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PL6M-mito2-retire-parquet-series-and-range-indexes.md",
+      "title": "mito2): retire Parquet series and range indexes",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "604c6fef949b1543cf64212c5983d8196521d1cd54c6f91d25da4598a545f8cf",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T23:48:26.885Z"
     }
   },
   "ai-builder-brain": {

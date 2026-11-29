@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T23:40:02.524Z",
+  "last_updated": "2026-11-29T23:48:22.083Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "eceb8f6e1e90377ac141456041d6645a673b0ed630eb972e59012f7437fe5636",
-      "verified_at": "2026-11-29T00:00:55.305Z",
+      "content_hash": "4727095f5b07f5604bd5d5698a4f5485a27c704b9a424a0a54867252b60ae066",
+      "verified_at": "2026-11-29T23:48:22.083Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:00:55.305Z"
+      "last_updated": "2026-11-29T23:48:22.083Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -19401,14 +19401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-kormo-vl-kormo-web-11b",
-      "content_hash": "da9f71c616502ca062cf847454290983599ddca14c44dfa0459179b3927ba2a9",
-      "verified_at": "2026-11-26T11:28:53.862Z",
+      "content_hash": "60f573cef20cc95d5dcb07be3bc7c68e4e89c52e1e0b123bc8751718d22b9eb8",
+      "verified_at": "2026-11-29T23:48:04.915Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T11:28:53.862Z"
+      "last_updated": "2026-11-29T23:48:04.915Z"
     },
     "software-mansion/argent": {
       "repository": "software-mansion/argent",
