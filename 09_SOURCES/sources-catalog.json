@@ -3813,10 +3813,10 @@
     "repository": "liftbridge-io/liftbridge",
     "platform": "github",
     "sourceUrl": "https://github.com/liftbridge-io/liftbridge",
-    "sourceVersion": "af2a6626",
+    "sourceVersion": "0f7a8df8",
     "license": "Apache-2.0",
-    "contentHash": "921cff55d8f0c7b6a4aeed12dc7087daff4d3b6e71a020047ed68d1d7324b1b4",
-    "lastHarvestedAt": "2026-10-18T23:58:01.076Z",
+    "contentHash": "b61255d39140408d25ae6191349a60c4c6d94b4f614b8c717ad79b6bec19d3bc",
+    "lastHarvestedAt": "2026-11-29T00:47:07.340Z",
     "learningId": "learn-github-liftbridge-io-liftbridge"
   },
   "erikgrinaker-toydb": {
@@ -11395,8 +11395,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8",
     "sourceVersion": "hf-tencent-hy-simulmt-30b-a3b-fp8",
     "license": "Open-Source",
-    "contentHash": "017c161de8876f1b12d7274dad53183f7a354715ed1a650622599b5ab2f02c56",
-    "lastHarvestedAt": "2026-11-25T11:11:14.608Z",
+    "contentHash": "7e2b37b553bb240832b1ea5558ff8240cb2f21c8a2f726b7a60a4a362ff0e81b",
+    "lastHarvestedAt": "2026-11-29T00:46:57.397Z",
     "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8"
   },
   "hf-prithivmlmods-gender-classifier-mini": {

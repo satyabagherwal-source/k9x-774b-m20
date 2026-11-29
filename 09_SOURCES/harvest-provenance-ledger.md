@@ -14236,3 +14236,5 @@ Every entry in this ledger must capture:
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `1ca6d32f` | Multi-dimensional audit evidence | 2026-11-29T00:28:20.499Z |
 | `learn-huggingface-liquidai-lfm3-1-7b` | `https://huggingface.co/LiquidAI/LFM3-1.7B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-11-29T00:38:05.464Z |
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `7314757b` | Multi-dimensional audit evidence | 2026-11-29T00:38:07.270Z |
+| `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-11-29T00:46:57.397Z |
+| `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `0f7a8df8` | Multi-dimensional audit evidence | 2026-11-29T00:47:07.340Z |

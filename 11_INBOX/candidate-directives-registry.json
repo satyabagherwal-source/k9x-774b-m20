@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T00:38:19.915Z",
+  "last_updated": "2026-11-29T00:47:13.138Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-P92Z",
+      "id": "CD-DBE9",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-P92Z-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DBE9-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -78445,6 +78445,37 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FFCAC1-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-D74I",
+      "directive_title": "don't start a partition term while it is closing",
+      "source_repo": "liftbridge-io/liftbridge",
+      "source_commit": "0f7a8df8",
+      "staged_file": "11_INBOX/candidate-directives/CD-D74I-don-t-start-a-partition-term-while-it-is-closing.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DAI0",
+      "directive_title": "server): don't start a partition term while it is closing",
+      "source_repo": "liftbridge-io-liftbridge-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DAI0-server-don-t-start-a-partition-term-while-it-is-closing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E9E5BE",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E9E5BE-bump-version-number.md",
       "staged_date": "2026-11-29"
     }
   ]

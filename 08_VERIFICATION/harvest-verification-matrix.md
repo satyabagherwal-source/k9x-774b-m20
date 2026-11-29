@@ -14203,3 +14203,5 @@
 | `CYCLE-20261129-P1FY` | `2026-11-29T00:28:20.494Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11180` | Yes (`1b7ea5f1...`) |
 | `CYCLE-20261129-1KSZ` | `2026-11-29T00:38:05.459Z` | `LiquidAI/LFM3-1.7B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md` | Yes (`3b54f65d...`) |
 | `CYCLE-20261129-1M75` | `2026-11-29T00:38:07.265Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11181` | Yes (`7228861f...`) |
+| `CYCLE-20261129-CZ8W` | `2026-11-29T00:46:57.392Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`7e2b37b5...`) |
+| `CYCLE-20261129-D6X3` | `2026-11-29T00:47:07.335Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11182` | Yes (`b61255d3...`) |

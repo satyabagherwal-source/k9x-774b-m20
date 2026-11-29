@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T00:38:20.227Z",
-  "total_records": 2942,
+  "last_updated": "2026-11-29T00:47:13.357Z",
+  "total_records": 2944,
   "domains": {
     "A": {
       "total": 29,
@@ -1800,7 +1800,7 @@
       ]
     },
     "H": {
-      "total": 720,
+      "total": 722,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2521,7 +2521,9 @@
         "DOM-H-353E0308",
         "DOM-H-63F13C7F",
         "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva"
+        "domain_intelligence-technical-construction-intelligence-erkamyaman-rust-anything-learnings-core-inva",
+        "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva"
       ]
     },
     "I": {
@@ -15733,8 +15735,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "68045c159fd6c1a366ed9452d34c0326165fa75d882ac9df7dd9eb9d3d8c70c9",
-      "created_at": "2026-11-29T00:28:30.613Z"
+      "content_hash": "5bd5bb6979fc353092bb33c3e017a8d9a9eede88ab2169c2a34e5c74746ce7ef",
+      "created_at": "2026-11-29T00:47:13.357Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -29841,8 +29843,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-SimulMT-30B-A3B-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-research-knowledge-intelligence-tencent-hy-sim.md",
       "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
-      "content_hash": "bf18ba2d42173a914f60c518f79eac54bb3a264de6c8a980b97893d204abfde4",
-      "created_at": "2026-11-25T11:11:14.831Z"
+      "content_hash": "1874ca40117ea10c164c4382f8846dd0d00c68c40085a3d83a78fb8b3d86b10b",
+      "created_at": "2026-11-29T00:46:57.645Z"
     },
     "DOM-D-E5720888": {
       "record_id": "DOM-D-E5720888",
@@ -29901,8 +29903,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-simulmt-30b-a3b-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-research-knowledge-intelligence-hf-t.md",
       "repository": "hf-tencent-hy-simulmt-30b-a3b-fp8-learnings",
-      "content_hash": "586192c5f1a60693a31572479294bab9b75debfe0645b93732253602a9a014e0",
-      "created_at": "2026-11-25T11:11:32.041Z"
+      "content_hash": "300dd89bd98a1e0b6ffc8b048b0b26082638e148b0697b07f5739e981f32b39e",
+      "created_at": "2026-11-29T00:47:11.209Z"
     },
     "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants",
@@ -50042,6 +50044,24 @@
       "repository": "erkamyaman-rust-anything-learnings",
       "content_hash": "464ce582ac58c78f2f802a2bad4bf50857f1dd2577006095c02370cc05785ceb",
       "created_at": "2026-11-29T00:38:17.909Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: liftbridge-io/liftbridge Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-technical-construction-intelligence-liftbridge-io-liftb.md",
+      "repository": "liftbridge-io/liftbridge",
+      "content_hash": "9e4e0d175cb390d1f7d61ba35dfb6d17ec2f1a1c3321de5925b07cb5a600402b",
+      "created_at": "2026-11-29T00:47:07.821Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: liftbridge-io-liftbridge-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-learnings-technical-construction-intelligence-liftbridg.md",
+      "repository": "liftbridge-io-liftbridge-learnings",
+      "content_hash": "fca906d3ccf2a0bd397f06414b007b63c76c7b942973878b0773b5aa0afae615",
+      "created_at": "2026-11-29T00:47:12.214Z"
     }
   }
 }

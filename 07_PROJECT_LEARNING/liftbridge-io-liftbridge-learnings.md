@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source**: github ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
-> **Source Version**: `af2a6626`  
+> **Source Version**: `0f7a8df8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-18T23:58:00.853Z  
+> **Timestamp**: 2026-11-29T00:47:05.961Z  
 > **Learning ID**: `learn-github-liftbridge-io-liftbridge`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-18T23:58:00.846Z  
+> **Harvest Timestamp**: 2026-11-29T00:47:05.953Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Kafka-style message streaming in Go. Built on NATS. Single binary,  no JVM, no ZooKeeper.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2804 stars
+- **Stars / Engagement**: 2806 stars
 
 ---
 
@@ -1991,147 +1991,1131 @@ func (a *apiServer) SubscribeInternal(ctx context.Context, req *client.Subscribe
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c492a0d7` (2026-01-21)
-**Commit Message**: Fix race condition in timeoutFuture.Error()
+### Incident Patch 1: `e6b49fad` (2026-11-28)
+**Commit Message**: fix(server): don't start a partition term while it is closing
 
-The unbuffered channel with select/default could cause the timeout
-to win even when the wrapped future returns immediately, if the
-goroutine didn't get scheduled before the timer fired.
+Address review findings on the step-down wait.
 
-Using a buffered channel of size 1 ensures the goroutine can always
-send its result, and the main select will receive it if it arrives
-before the timeout.
+Server shutdown (metadata.Reset) is the one caller that can close a
+partition concurrently with the Raft FSM. With the step-down wait now
+real, a Close landing while the FSM's step-down waits (partition mutex
+released) let the FSM resume into becomeFollower on the closed
+partition and truncate its closed log. Truncate can't read a closed
+segment's index, so it replaced the segment on disk with an empty one.
+In the other order, a leader change applied while Close waits could
+start a new term on the partition being closed.
 
-**File**: `server/raft.go` (modified, +2/-6)
+- close() marks the partition closing before stopping it; becomeLeader
+  and becomeFollower re-check it after stopLeadingOrFollowing (which may
+  release the mutex) and don't start a new term.
+- commitLog.Truncate returns ErrCommitLogClosed on a closed log.
+- stopLeading disposes the commit queue of the term it stopped, captured
+  before releasing the mutex.
+- becomeLeader stops the goroutines it started and removes subscriptions
+  already made if a later subscription fails; previously they stayed
+  registered on p.shutdown and the next stopLeading would 
+
+**File**: `CHANGELOG.md` (modified, +20/-11)
 ```diff
-@@ -63,13 +63,9 @@ func (t *timeoutFuture) Error() error {
- 		return t.err
+@@ -14,17 +14,26 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+ ## Unreleased
+ 
+ ### Bug Fixes
+-- **Partition leader shutdown didn't wait for its goroutines**: the helpers that
+-  register partition goroutines took their `sync.WaitGroup` by value, so a
+-  partition stepping down as leader returned without waiting for its message
+-  processing loop, commit loop and replicators to exit. Stepping down now waits
+-  for them. A concurrent close during step-down (e.g. server shutdown while a
+-  leader change is applied) now sees leadership already relinquished instead of
+-  failing.
+-- **Duplicate follower replication loops**: a partition becoming follower started
+-  its replication goroutine with values read after the partition lock was
+-  released. Under rapid leader changes, a late goroutine could pick up the next
+-  term's stop channel and never stop, leaving two replication loops running.
++- **Partition leader step-down didn't wait for its goroutines**: the helpers
++  that register partition goroutines took their `sync.WaitGroup` by value
++  (since 2022), so a partition stepping down as leader returned without waiting
++  for its message processing loop, commit loop and replicators to exit. Stepping
++  down now waits for them.
++- **Log segment could be wiped on shutdown during a leader change**: if server
++  shutdown closed a partition while the Raft FSM was stepping it down, the
++  step-down could continue on the closed partition and truncate its closed log,
++  replacing the segment on disk with an empty one. A closing partition no longer
++  starts a new leader or follower term, and truncating a closed commit log now
++  returns `ErrCommitLogClosed`.
++- **Failed leader transition leaked goroutines**: if becoming leader failed after
++  the leader goroutines started (e.g. a NATS subscription error), they kept
++  running with no way to stop them. They are now stopped and any subscriptions
++  already made are removed.
++- **Duplicate replication and auto-pause loops**: becoming follower (and the
++  auto-pause timer on becoming leader) started goroutines that read the leader,
++  epoch and stop channel after the partition lock was released. Under rapid
++  leader changes a late goroutine could pick up the next term's values, leaving
++  two loops running for that term.
+ 
+ ---
+ 
+```
+
+**File**: `server/commitlog/commitlog.go` (modified, +5/-0)
+```diff
+@@ -548,6 +548,11 @@ func (l *commitLog) IsClosed() bool {
+ func (l *commitLog) Truncate(offset int64) error {
+ 	l.mu.Lock()
+ 	defer l.mu.Unlock()
++	// Truncating a closed log can't read the closed segment's index, so it
++	// would replace the segment with an empty one and destroy its data.
++	if l.IsClosed() {
++		return ErrCommitLogClosed
++	}
+ 	seg, idx := findSegment(l.segments, offset)
+ 	if seg == nil {
+ 		// Nothing to truncate.
+```
+
+**File**: `server/commitlog/commitlog_test.go` (modified, +28/-0)
+```diff
+@@ -793,3 +793,31 @@ func tempDir(t require.TestingT) string {
+ func remove(t require.TestingT, path string) {
+ 	require.NoError(t, os.RemoveAll(path))
+ }
++
++// Ensure Truncate refuses to operate on a closed log. Truncating a closed log
++// can't read the closed segment's index, so it would replace the segment with
++// an empty one and destroy its data.
++func TestTruncateClosedLog(t *testing.T) {
++	path := tempDir(t)
++	defer remove(t, path)
++	l, err := New(Options{Path: path, MaxSegmentBytes: 1024})
++	require.NoError(t, err)
++
++	for i := 0; i < 10; i++ {
++		_, err := l.Append([]*Message{{
++			Value:       []byte(strconv.Itoa(i)),
++			Timestamp:   time.Now().UnixNano(),
++			LeaderEpoch: 1,
++		}})
++		require.NoError(t, err)
++	}
++	require.NoError(t, l.Close())
++
++	require.Equal(t, ErrCommitLogClosed, l.Truncate(5))
++
++	// Reopen and verify nothing was lost.
++	l, err = New(Options{Path: path, MaxSegmentBytes: 1024})
++	require.NoError(t, err)
++	defer l.Close()
++	require.Equal(t, int64(9), l.NewestOffset())
++}
+```
+
+**File**: `server/partition.go` (modified, +61/-11)
+```diff
+@@ -130,6 +130,7 @@ type partition struct {
+ 	isLeading                     bool
+ 	isFollowing                   bool
+ 	isClosed                      bool
++	closing                       bool // Set when close() begins; any path that starts a leader/follower term must check it after stopLeadingOrFollowing (which may release mu)
+ 	replicas                      map[string]struct{}
+ 	isr                           map[string]*replica
+ 	minISR                        int
+@@ -278,6 +279,13 @@ func (p *partition) close() error {
+ 		return nil
  	}
  
--	errC := make(chan error)
-+	errC := make(chan error, 1)
- 	go func() {
--		err := t.wrapped.Error()
--		select {
--		case errC <- err:
--		default:
--		}
-+		errC <- t.wrapped.Error()
- 	}()
++	// Mark the partition as closing before stopping it. Stopping a leader
++	// releases the partition mutex while it waits for the leader goroutines,
++	// so a leader change applied by the Raft FSM can run in that window. It
++	// must not start a new leader or follower term (e.g. truncating the log
++	// we are about to close, or have just closed).
++	p.closing = true
++
+ 	if err := p.log.Close(); err != nil {
+ 		return err
+ 	}
+@@ -805,6 +813,12 @@ func (p *partition) becomeLeader(epoch uint64) error {
+ 	if err := p.stopLeadingOrFollowing(); err != nil {
+ 		return err
+ 	}
++	// stopLeadingOrFollowing may release the partition mutex while it waits
++	// for leader goroutines. If the partition started closing meanwhile, don't
++	// start leading on a closed log.
++	if p.closing {
++		return nil
++	}
  
- 	var err error
+ 	if !p.recovered {
+ 		// Update leader epoch on log if this isn't a recovered partition. A
+@@ -840,39 +854,61 @@ func (p *partition) becomeLeader(epoch uint64) error {
+ 	// Start replicating to followers.
+ 	p.startReplicating(epoch, p.stopLeader)
+ 
++	// If a subscription below fails, stop the goroutines started above and
++	// drop the subscriptions made so far. Otherwise they stay registered on
++	// p.shutdown with no way to stop them, and the next stopLeading would
++	// wait on them forever. We don't wait for them here: outside of shutdown
++	// an error from becomeLeader makes the Raft FSM panic, so this only has to
++	// leave the partition safe to close.
++	var subs []*nats.Subscription
++	abort := func(err error) error {
++		for _, sub := range subs {
++			sub.Unsubscribe()
++		}
++		close(p.stopLeader)
++		return err
++	}
++
+ 	// Subscribe to the NATS subject and begin sequencing messages.
+ 	// TODO: This should be drained on shutdown.
+ 	sub, err := p.srv.nc.QueueSubscribe(p.getSubject(), p.Group, func(m *nats.Msg) {
+ 		recvChan <- m
+ 	})
+ 	if err != nil {
+-		return errors.Wrap(err, "failed to subscribe to NATS")
++		return abort(errors.Wrap(err, "failed to subscribe to NATS"))
+ 	}
++	subs = append(subs, sub)
+ 	sub.SetPendingLimits(-1, -1)
+ 	p.sub = sub
+ 	p.srv.nc.Flush()
+ 
+ 	// Subscribe to the partition replication subject.
+ 	sub, err = p.srv.ncRepl.Subscribe(p.getReplicationRequestInbox(), p.handleReplicationRequest)
+ 	if err != nil {
+-		return errors.Wrap(err, "failed to subscribe to replication inbox")
++		return abort(errors.Wrap(err, "failed to subscribe to replication inbox"))
+ 	}
++	subs = append(subs, sub)
+ 	sub.SetPendingLimits(-1, -1)
+ 	p.leaderReplSub = sub
+ 
+ 	// Also subscribe to leader epoch offset requests subject.
+ 	sub, err = p.srv.ncRepl.Subscribe(p.getLeaderOffsetRequestInbox(), p.handleLeaderOffsetRequest)
+ 	if err != nil {
+-		return errors.Wrap(err, "failed to subscribe to replication inbox")
++		return abort(errors.Wrap(err, "failed to subscribe to replication inbox"))
+ 	}
+ 	sub.SetPendingLimits(-1, -1)
+ 	p.leaderOffsetSub = sub
+ 	p.srv.ncRepl.Flush()
+ 
+-	// Start auto-pause timer if enabled.
++	// Start auto-pause timer if enabled. Capture the stop channel now: reading
++	// p.stopLeader inside the goroutine races with later leader changes. Like
++	// replicator.tick, this goroutine proposes Raft operations (PauseStream),
++	// so it must not be registered on p.shutdown: the Raft FSM goroutine waits
++	// on p.shutdown in stopLeading and would deadlock with it.
+ 	if p.autoPauseTime > 0 {
++		stop := p.stopLeader
+ 		p.srv.startGoroutine(func() {
+-			p.autoPauseLoop(p.stopLeader)
++			p.autoPauseLoop(stop)
+ 		})
+ 	}
+ 
+@@ -915,16 +951,23 @@ func (p *partition) stopLeading() error {
+ 	// which can run concurrently with the Raft FSM) may acquire the mutex and
+ 	// must see that leadership has already been relinquished. Otherwise it
+ 	// would attempt to stop leading a second time, fail to unsubscribe, and
+-	// return an error.
++	// return an error. Callers that resume after this returns must re-check
++	// p.closing before starting a new term (see close).
+ 	p.isLeading = false
+ 
++	// Capture the commit queue of the term being stopped, so we never dispose
++	// a queue created by a term started while the mutex is released.
++	commitQueue := p.commitQueue
++
+ 	// Wait for loops to shutdown. Release mutex while we wait to avoid
+-	// deadlocks, since the loops acquire it.
++	// deadlocks, since the loops acquire it. Goroutines that propose Raft
++	// operations (replicator.tick, autoPauseLoop) are deliberately not
++	// registered on p.shutdown: this may run on the Raft FSM goroutine.
+ 	p.mu.
+```
+
+**File**: `server/partition_test.go` (modified, +212/-32)
+```diff
+@@ -3,6 +3,9 @@ package server
+ import (
+ 	"context"
+ 	"fmt"
++	"os"
++	"path/filepath"
++	"strconv"
+ 	"sync"
+ 	"testing"
+ 	"time"
+@@ -13,6 +16,7 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 
+ 	client "github.com/liftbridge-io/liftbridge-api/v2/go"
++	"github.com/liftbridge-io/liftbridge/server/commitlog"
+ 	proto "github.com/liftbridge-io/liftbridge/server/protocol"
+ )
+ 
+@@ -793,8 +797,10 @@ func TestStartGoroutineWGTracksCallerWaitGroup(t *testing.T) {
+ 
+ // startLeaderWithBlockedLoop makes the partition leader and registers an extra
+ // goroutine on the partition's leader WaitGroup that blocks until release is
+-// closed. It simulates a leader loop that is slow to observe the stop signal.
+-func startLeaderWithBlockedLoop(t *testing.T, server *Server) (*partition, chan struct{}) {
++// called. It simulates a leader loop that is slow to observe the stop signal.
++// release is idempotent; callers must defer it after deferring server.Stop so
++// it runs first, otherwise a failing test hangs in Stop instead of failing.
++func startLeaderWithBlockedLoop(t *testing.T, server *Server) (*partition, func()) {
+ 	p, err := server.newPartition(&proto.Partition{
+ 		Subject:  "foo",
+ 		Stream:   "foo",
+@@ -806,9 +812,40 @@ func startLeaderWithBlockedLoop(t *testing.T, server *Server) (*partition, chan
+ 	require.NoError(t, p.SetLeader("a", 1))
+ 	require.True(t, p.IsLeader())
+ 
+-	release := make(chan struct{})
+-	server.startGoroutineWG(func() { <-release }, &p.shutdown)
+-	return p, release
++	var (
++		blocked = make(chan struct{})
++		once    sync.Once
++	)
++	server.startGoroutineWG(func() { <-blocked }, &p.shutdown)
++	return p, func() { once.Do(func() { close(blocked) }) }
++}
++
++// waitForStepDown waits until stopLeading has relinquished leadership and
++// released the partition mutex to wait on the leader goroutines.
++func waitForStepDown(t *testing.T, p *partition) {
++	deadline := time.Now().Add(5 * time.Second)
++	for p.IsLeader() {
++		if time.Now().After(deadline) {
++			stackFatalf(t, "stopLeading did not relinquish leadership")
++		}
++		time.Sleep(time.Millisecond)
++	}
++}
++
++// partitionSegmentBytes returns the total size of the partition's log segment
++// files on disk.
++func partitionSegmentBytes(t *testing.T, server *Server, stream string, id int32) int64 {
++	dir := filepath.Join(server.config.DataDir, "streams", stream, strconv.Itoa(int(id)))
++	files, err := filepath.Glob(filepath.Join(dir, "*.log"))
++	require.NoError(t, err)
++	require.NotEmpty(t, files)
++	var total int64
++	for _, f := range files {
++		info, err := os.Stat(f)
++		require.NoError(t, err)
++		total += info.Size()
++	}
++	return total
+ }
+ 
+ // Ensure stopLeading waits for the leader goroutines to exit before returning.
+@@ -820,6 +857,7 @@ func TestPartitionStopLeadingWaitsForLeaderGoroutines(t *testing.T) {
+ 	defer server.Stop()
+ 
+ 	p, release := startLeaderWithBlockedLoop(t, server)
++	defer release()
+ 	defer p.Close()
+ 
+ 	stopped := make(chan error, 1)
+@@ -835,7 +873,7 @@ func TestPartitionStopLeadingWaitsForLeaderGoroutines(t *testing.T) {
+ 	case <-time.After(100 * time.Millisecond):
+ 	}
+ 
+-	close(release)
++	release()
+ 	select {
+ 	case err := <-stopped:
+ 		require.NoError(t, err)
+@@ -845,61 +883,203 @@ func TestPartitionStopLeadingWaitsForLeaderGoroutines(t *testing.T) {
+ 	require.False(t, p.IsLeader())
+ }
+ 
+-// Ensure a concurrent Close while stopLeading is waiting for leader goroutines
+-// sees that leadership was already relinquished and succeeds, rather than
+-// trying to stop leading a second time. Server shutdown closes partitions
+-// while the Raft FSM may be stepping a partition down.
+-func TestPartitionCloseDuringStopLeading(t *testing.T) {
++// Ensure a Close that arrives while a leader change is stepping the partition
++// down (Close waits on nothing; the step-down is waiting for leader goroutines)
++// succeeds, and the step-down then does not start a follower term on the closed
++// partition. Truncating the closed log would replace its segment with an empty
++// one. Server shutdown closes partitions while the Raft FSM may be applying a
++// leader change.
++func TestPartitionCloseDuringStepDownToFollower(t *testing.T) {
+ 	defer cleanupStorage(t)
+ 
+ 	server := createServer()
+ 	require.NoError(t, server.Start())
+ 	defer server.Stop()
+ 
+ 	p, release := startLeaderWithBlockedLoop(t, server)
++	defer release()
++
++	// Write messages, only some of them committed, so that a follower term
++	// would truncate the log down to the HW.
++	for i := 0; i < 10; i++ {
++		_, err := p.log.Append([]*commitlog.Message{{
++			Value:       []byte(strconv.Itoa(i)),
++			Timestamp:   time.Now().UnixNano(),
++			LeaderEpoch: 1,
++		}})
++		require.NoError(t, err)
++	}
++	p.log.SetHighWatermark(4)
++	sizeBefore := partitionSegmentBytes(t, server, "foo", 0)
++	require.NotZero(t, sizeBefore)
+ 
+-	stopped := make(chan error, 1)
+-	go func() {
+-		p.mu.Lock()
+-		defer p.mu.Unlock()
+-		stopped <- p.stopLeading()
+-	}()
++	// Leader change to "b": this server becomes follower. The step-down w
 ```
 
 ---
 
-### Incident Patch 2: `3726304f` (2026-01-21)
-**Commit Message**: Fix race condition in logger.Silent() method
+### Incident Patch 2: `fa4478dc` (2026-11-28)
+**Commit Message**: fix(server): wait for partition leader goroutines on step-down
 
-The Silent() method was directly assigning to l.Out without
-synchronization, causing a data race when multiple servers
-ran concurrently in tests (e.g., TestConsumerGroupCoordinatorFailover).
+startGoroutineWG and startGoroutineWithArgsWG took sync.WaitGroup by
+value (go vet copylocks), so Add/Done hit a copy and stopLeading's
+p.shutdown.Wait() returned immediately. Leader goroutines (message
+processing loop, commit loop, replicators) could outlive stopLeading.
+Pass *sync.WaitGroup so the wait is real.
 
-Fix: Use the existing mutex and logrus's thread-safe SetOutput()
-method instead of direct field assignment.
+Making the wait real widens the window in which stopLeading has
+released p.mu. Server shutdown closes partitions (metadata.Reset) before
+Raft is shut down, so a Close can arrive while the FSM is stepping a
+partition down. Mark isLeading=false before releasing the mutex so the
+concurrent caller sees leadership already relinquished instead of
+failing to unsubscribe a second time.
 
-**File**: `server/logger/logger.go` (modified, +4/-2)
+Also fix becomeFollower starting its replication goroutine with a
+closure that read p.Leader, p.LeaderEpoch and p.stopFollower after the
+lock was released. Under rapid leader changes a late goroutine could
+pick up the next term's stop channel and never stop. Found by the new
+leader/follower flip-flop stress test under -race.
+
+**File**: `CHANGELOG.md` (modified, +17/-0)
 ```diff
-@@ -90,15 +90,17 @@ func (l *logger) Fatal(v ...interface{}) {
- // Silent is used to enable and disable log silencing. Silent must be called
- // with true before it can be called with false.
- func (l *logger) Silent(enable bool) {
-+	l.mu.Lock()
-+	defer l.mu.Unlock()
- 	if enable {
- 		l.oldOut = l.Out
--		l.Out = io.Discard
-+		l.SetOutput(io.Discard)
- 	} else {
- 		oldOut := l.oldOut
- 		if oldOut == nil {
- 			panic("Must enable logger.Silent before disabling")
- 		}
--		l.Out = oldOut
-+		l.SetOutput(oldOut)
+@@ -11,6 +11,23 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+ 
+ ---
+ 
++## Unreleased
++
++### Bug Fixes
++- **Partition leader shutdown didn't wait for its goroutines**: the helpers that
++  register partition goroutines took their `sync.WaitGroup` by value, so a
++  partition stepping down as leader returned without waiting for its message
++  processing loop, commit loop and replicators to exit. Stepping down now waits
++  for them. A concurrent close during step-down (e.g. server shutdown while a
++  leader change is applied) now sees leadership already relinquished instead of
++  failing.
++- **Duplicate follower replication loops**: a partition becoming follower started
++  its replication goroutine with values read after the partition lock was
++  released. Under rapid leader changes, a late goroutine could pick up the next
++  term's stop channel and never stop, leaving two replication loops running.
++
++---
++
+ ## v26.01.1 (2026-01-21)
+ 
+ ### Breaking Changes
+```
+
+**File**: `server/partition.go` (modified, +22/-6)
+```diff
+@@ -835,7 +835,7 @@ func (p *partition) becomeLeader(epoch uint64) error {
+ 	p.srv.startGoroutineWithArgsWG(func(args ...interface{}) {
+ 		stop := args[0].(chan struct{})
+ 		p.messageProcessingLoop(recvChan, stop, epoch)
+-	}, p.shutdown, p.stopLeader)
++	}, &p.shutdown, p.stopLeader)
+ 
+ 	// Start replicating to followers.
+ 	p.startReplicating(epoch, p.stopLeader)
+@@ -910,14 +910,21 @@ func (p *partition) stopLeading() error {
+ 	// Stop processing messages and replicating.
+ 	close(p.stopLeader)
+ 
++	// Mark the partition as no longer leading before releasing the mutex.
++	// While we wait below, another caller (e.g. Close from server shutdown,
++	// which can run concurrently with the Raft FSM) may acquire the mutex and
++	// must see that leadership has already been relinquished. Otherwise it
++	// would attempt to stop leading a second time, fail to unsubscribe, and
++	// return an error.
++	p.isLeading = false
++
+ 	// Wait for loops to shutdown. Release mutex while we wait to avoid
+-	// deadlocks.
++	// deadlocks, since the loops acquire it.
+ 	p.mu.Unlock()
+ 	p.shutdown.Wait()
+ 	p.mu.Lock()
+ 
+ 	p.commitQueue.Dispose()
+-	p.isLeading = false
+ 
+ 	return nil
+ }
+@@ -937,8 +944,17 @@ func (p *partition) becomeFollower() error {
+ 	// Start fetching messages from the leader's log starting at the HW.
+ 	p.stopFollower = make(chan struct{})
+ 	p.srv.logger.Debugf("Replicating partition %s from leader %s", p, p.Leader)
++	// Capture the leader, epoch and stop channel while holding the partition
++	// mutex. Reading them inside the goroutine races with later leader
++	// changes, and a goroutine scheduled late could pick up the next term's
++	// stop channel and never stop, leaving two replication loops running.
++	var (
++		leader = p.Leader
++		epoch  = p.LeaderEpoch
++		stop   = p.stopFollower
++	)
+ 	p.srv.startGoroutine(func() {
+-		p.replicationRequestLoop(p.Leader, p.LeaderEpoch, p.stopFollower)
++		p.replicationRequestLoop(leader, epoch, stop)
+ 	})
+ 
+ 	p.isFollowing = true
+@@ -1374,7 +1390,7 @@ func (p *partition) startReplicating(epoch uint64, stop chan struct{}) {
+ 	p.commitQueue = queue.New(100)
+ 	p.srv.startGoroutineWG(func() {
+ 		p.commitLoop(stop)
+-	}, p.shutdown)
++	}, &p.shutdown)
+ 
+ 	p.replicators = make(map[string]*replicator, len(p.replicas)-1)
+ 	for replica := range p.replicas {
+@@ -1386,7 +1402,7 @@ func (p *partition) startReplicating(epoch uint64, stop chan struct{}) {
+ 		p.replicators[replica] = r
+ 		p.srv.api.startGoroutineWithArgsWG(func(args ...interface{}) {
+ 			args[0].(*replicator).start(stop)
+-		}, p.shutdown, r)
++		}, &p.shutdown, r)
  	}
  }
  
 ```
 
+**File**: `server/partition_test.go` (modified, +190/-0)
+```diff
+@@ -2,6 +2,8 @@ package server
+ 
+ import (
+ 	"context"
++	"fmt"
++	"sync"
+ 	"testing"
+ 	"time"
+ 
+@@ -745,3 +747,191 @@ func TestPartitionBecomeLeaderNotInISR(t *testing.T) {
+ 	require.Contains(t, p.GetISR(), "a")
+ 	require.Contains(t, p.GetISR(), "b")
+ }
++
++// Ensure startGoroutineWG and startGoroutineWithArgsWG register the goroutine
++// on the WaitGroup the caller passes in, so that Wait on it blocks until the
++// goroutine exits. These helpers previously took the WaitGroup by value, so
++// Add/Done applied to a copy and the caller's Wait returned immediately.
++func TestStartGoroutineWGTracksCallerWaitGroup(t *testing.T) {
++	server := createServer()
++
++	assertWaitBlocksUntilRelease := func(start func(wg *sync.WaitGroup, release chan struct{})) {
++		var (
++			wg      sync.WaitGroup
++			release = make(chan struct{})
++			waited  = make(chan struct{})
++		)
++		start(&wg, release)
++		go func() {
++			wg.Wait()
++			close(waited)
++		}()
++
++		select {
++		case <-waited:
++			t.Fatal("WaitGroup.Wait returned before the goroutine exited")
++		case <-time.After(100 * time.Millisecond):
++		}
++
++		close(release)
++		select {
++		case <-waited:
++		case <-time.After(5 * time.Second):
++			t.Fatal("WaitGroup.Wait did not return after the goroutine exited")
++		}
++	}
++
++	assertWaitBlocksUntilRelease(func(wg *sync.WaitGroup, release chan struct{}) {
++		server.startGoroutineWG(func() { <-release }, wg)
++	})
++	assertWaitBlocksUntilRelease(func(wg *sync.WaitGroup, release chan struct{}) {
++		server.startGoroutineWithArgsWG(func(args ...interface{}) {
++			<-args[0].(chan struct{})
++		}, wg, release)
++	})
++}
++
++// startLeaderWithBlockedLoop makes the partition leader and registers an extra
++// goroutine on the partition's leader WaitGroup that blocks until release is
++// closed. It simulates a leader loop that is slow to observe the stop signal.
++func startLeaderWithBlockedLoop(t *testing.T, server *Server) (*partition, chan struct{}) {
++	p, err := server.newPartition(&proto.Partition{
++		Subject:  "foo",
++		Stream:   "foo",
++		Replicas: []string{"a", "b"},
++		Leader:   "a",
++		Isr:      []string{"a", "b"},
++	}, false, nil)
++	require.NoError(t, err)
++	require.NoError(t, p.SetLeader("a", 1))
++	require.True(t, p.IsLeader())
++
++	release := make(chan struct{})
++	server.startGoroutineWG(func() { <-release }, &p.shutdown)
++	return p, release
++}
++
++// Ensure stopLeading waits for the leader goroutines to exit before returning.
++func TestPartitionStopLeadingWaitsForLeaderGoroutines(t *testing.T) {
++	defer cleanupStorage(t)
++
++	server := createServer()
++	require.NoError(t, server.Start())
++	defer server.Stop()
++
++	p, release := startLeaderWithBlockedLoop(t, server)
++	defer p.Close()
++
++	stopped := make(chan error, 1)
++	go func() {
++		p.mu.Lock()
++		defer p.mu.Unlock()
++		stopped <- p.stopLeading()
++	}()
++
++	select {
++	case <-stopped:
++		t.Fatal("stopLeading returned before leader goroutines exited")
++	case <-time.After(100 * time.Millisecond):
++	}
++
++	close(release)
++	select {
++	case err := <-stopped:
++		require.NoError(t, err)
++	case <-time.After(5 * time.Second):
++		t.Fatal("stopLeading did not return after leader goroutines exited")
++	}
++	require.False(t, p.IsLeader())
++}
++
++// Ensure a concurrent Close while stopLeading is waiting for leader goroutines
++// sees that leadership was already relinquished and succeeds, rather than
++// trying to stop leading a second time. Server shutdown closes partitions
++// while the Raft FSM may be stepping a partition down.
++func TestPartitionCloseDuringStopLeading(t *testing.T) {
++	defer cleanupStorage(t)
++
++	server := createServer()
++	require.NoError(t, server.Start())
++	defer server.Stop()
++
++	p, release := startLeaderWithBlockedLoop(t, server)
++
++	stopped := make(chan error, 1)
++	go func() {
++		p.mu.Lock()
++		defer p.mu.Unlock()
++		stopped <- p.stopLeading()
++	}()
++
++	// Wait until stopLeading has relinquished leadership and released the
++	// mutex to wait on the leader goroutines.
++	deadline := time.Now().Add(5 * time.Second)
++	for p.IsLeader() {
++		if time.Now().After(deadline) {
++			t.Fatal("stopLeading did not relinquish leadership")
++		}
++		time.Sleep(time.Millisecond)
++	}
++
++	closed := make(chan error, 1)
++	go func() { closed <- p.Close() }()
++	select {
++	case err := <-closed:
++		require.NoError(t, err)
++	case <-time.After(5 * time.Second):
++		t.Fatal("Close blocked while stopLeading was waiting")
++	}
++
++	close(release)
++	select {
++	case err := <-stopped:
++		require.NoError(t, err)
++	case <-time.After(5 * time.Second):
++		t.Fatal("stopLeading did not return after leader goroutines exited")
++	}
++}
++
++// Ensure repeatedly flipping a partition between leader and follower neither
++// deadlocks nor races now that stopLeading actually waits for leader
++// goroutines.
++func TestPartitionLeaderFollowerFlipFlop(t *testing.T) {
++	defer cleanupStorage(t)
++
++	server := createServer()
++	require.NoError(t, server.Start())
++	defer server.Stop()
++
++	p, err := server.newPartition(&proto.Partition{
++		Subject:  "foo",
+```
+
+**File**: `server/server.go` (modified, +2/-2)
+```diff
+@@ -900,7 +900,7 @@ func (s *Server) startGoroutine(f func()) {
+ // Done() on the provided WaitGroup upon completion. This adds the goroutine to
+ // a WaitGroup so that the server can wait for all running goroutines to stop
+ // on shutdown. This should be used instead of a "naked" goroutine.
+-func (s *Server) startGoroutineWG(f func(), wg sync.WaitGroup) {
++func (s *Server) startGoroutineWG(f func(), wg *sync.WaitGroup) {
+ 	select {
+ 	case <-s.shutdownCh:
+ 		return
+@@ -937,7 +937,7 @@ func (s *Server) startGoroutineWithArgs(f func(...interface{}), args ...interfac
+ // WaitGroup upon completion. This adds the goroutine to a WaitGroup so that
+ // the server can wait for all running goroutines to stop on shutdown. This
+ // should be used instead of a "naked" goroutine.
+-func (s *Server) startGoroutineWithArgsWG(f func(...interface{}), wg sync.WaitGroup, args ...interface{}) {
++func (s *Server) startGoroutineWithArgsWG(f func(...interface{}), wg *sync.WaitGroup, args ...interface{}) {
+ 	select {
+ 	case <-s.shutdownCh:
+ 		return
+```
+
 ---
 
-### Incident Patch 3: `1f79db57` (2026-01-21)
-**Commit Message**: Split artifact downloads to avoid timeout issues
+### Incident Patch 3: `0f7a8df8` (2026-11-28)
+**Commit Message**: Merge pull request #476 from liftbridge-io/fix/waitgroup-by-value
 
-Download artifacts in separate steps by platform to reduce the
-likelihood of timeouts with large artifact sets.
+fix(server): make partition leader step-down actually wait, and guard closing partitions
 
-**File**: `.github/workflows/release.yml` (modified, +36/-2)
+**File**: `CHANGELOG.md` (modified, +26/-0)
 ```diff
-@@ -633,18 +633,52 @@ jobs:
-         with:
-           fetch-depth: 0
+@@ -11,6 +11,32 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
  
--      - name: Download all artifacts
-+      - name: Download binary artifacts
-         uses: actions/download-artifact@v7
-         with:
--          pattern: liftbridge-*
-+          pattern: liftbridge-darwin-*
-           path: ./artifacts
-+        continue-on-error: true
-+
-+      - name: Download linux binary artifacts
-+        uses: actions/download-artifact@v7
-+        with:
-+          pattern: liftbridge-linux-*
-+          path: ./artifacts
-+        continue-on-error: true
-+
-+      - name: Download windows binary artifacts
-+        uses: actions/download-artifact@v7
-+        with:
-+          pattern: liftbridge-windows-*
-+          path: ./artifacts
-+        continue-on-error: true
-+
-+      - name: Download debian artifacts
-+        uses: actions/download-artifact@v7
-+        with:
-+          pattern: liftbridge-debian-*
-+          path: ./artifacts
-+        continue-on-error: true
-+
-+      - name: Download rpm artifacts
-+        uses: actions/download-artifact@v7
-+        with:
-+          pattern: liftbridge-rpm-*
-+          path: ./artifacts
-+        continue-on-error: true
+ ---
  
-       - name: Flatten artifacts
-         run: |
-           mkdir -p ./release-artifacts
-           find ./artifacts -type f \( -name "*.tar.gz" -o -name "*.sha256" -o -name "*.deb" -o -name "*.rpm" \) -exec cp {} ./release-artifacts/ \;
-           echo "Release artifacts:"
-           ls -la ./release-artifacts/
-+          # Verify we have artifacts
-+          if [ -z "$(ls -A ./release-artifacts/)" ]; then
-+            echo "Error: No artifacts found!"
-+            exit 1
-+          fi
++## Unreleased
++
++### Bug Fixes
++- **Partition leader step-down didn't wait for its goroutines**: the helpers
++  that register partition goroutines took their `sync.WaitGroup` by value
++  (since 2022), so a partition stepping down as leader returned without waiting
++  for its message processing loop, commit loop and replicators to exit. Stepping
++  down now waits for them.
++- **Log segment could be wiped on shutdown during a leader change**: if server
++  shutdown closed a partition while the Raft FSM was stepping it down, the
++  step-down could continue on the closed partition and truncate its closed log,
++  replacing the segment on disk with an empty one. A closing partition no longer
++  starts a new leader or follower term, and truncating a closed commit log now
++  returns `ErrCommitLogClosed`.
++- **Failed leader transition leaked goroutines**: if becoming leader failed after
++  the leader goroutines started (e.g. a NATS subscription error), they kept
++  running with no way to stop them. They are now stopped and any subscriptions
++  already made are removed.
++- **Duplicate replication and auto-pause loops**: becoming follower (and the
++  auto-pause timer on becoming leader) started goroutines that read the leader,
++  epoch and stop channel after the partition lock was released. Under rapid
++  leader changes a late goroutine could pick up the next term's values, leaving
++  two loops running for that term.
++
++---
++
+ ## v26.01.1 (2026-01-21)
  
-       - name: Generate release notes
-         run: |
+ ### Breaking Changes
+```
+
+**File**: `server/commitlog/commitlog.go` (modified, +5/-0)
+```diff
+@@ -548,6 +548,11 @@ func (l *commitLog) IsClosed() bool {
+ func (l *commitLog) Truncate(offset int64) error {
+ 	l.mu.Lock()
+ 	defer l.mu.Unlock()
++	// Truncating a closed log can't read the closed segment's index, so it
++	// would replace the segment with an empty one and destroy its data.
++	if l.IsClosed() {
++		return ErrCommitLogClosed
++	}
+ 	seg, idx := findSegment(l.segments, offset)
+ 	if seg == nil {
+ 		// Nothing to truncate.
+```
+
+**File**: `server/commitlog/commitlog_test.go` (modified, +28/-0)
+```diff
+@@ -793,3 +793,31 @@ func tempDir(t require.TestingT) string {
+ func remove(t require.TestingT, path string) {
+ 	require.NoError(t, os.RemoveAll(path))
+ }
++
++// Ensure Truncate refuses to operate on a closed log. Truncating a closed log
++// can't read the closed segment's index, so it would replace the segment with
++// an empty one and destroy its data.
++func TestTruncateClosedLog(t *testing.T) {
++	path := tempDir(t)
++	defer remove(t, path)
++	l, err := New(Options{Path: path, MaxSegmentBytes: 1024})
++	require.NoError(t, err)
++
++	for i := 0; i < 10; i++ {
++		_, err := l.Append([]*Message{{
++			Value:       []byte(strconv.Itoa(i)),
++			Timestamp:   time.Now().UnixNano(),
++			LeaderEpoch: 1,
++		}})
++		require.NoError(t, err)
++	}
++	require.NoError(t, l.Close())
++
++	require.Equal(t, ErrCommitLogClosed, l.Truncate(5))
++
++	// Reopen and verify nothing was lost.
++	l, err = New(Options{Path: path, MaxSegmentBytes: 1024})
++	require.NoError(t, err)
++	defer l.Close()
++	require.Equal(t, int64(9), l.NewestOffset())
++}
+```
+
+**File**: `server/partition.go` (modified, +79/-13)
+```diff
+@@ -130,6 +130,7 @@ type partition struct {
+ 	isLeading                     bool
+ 	isFollowing                   bool
+ 	isClosed                      bool
++	closing                       bool // Set when close() begins; any path that starts a leader/follower term must check it after stopLeadingOrFollowing (which may release mu)
+ 	replicas                      map[string]struct{}
+ 	isr                           map[string]*replica
+ 	minISR                        int
+@@ -278,6 +279,13 @@ func (p *partition) close() error {
+ 		return nil
+ 	}
+ 
++	// Mark the partition as closing before stopping it. Stopping a leader
++	// releases the partition mutex while it waits for the leader goroutines,
++	// so a leader change applied by the Raft FSM can run in that window. It
++	// must not start a new leader or follower term (e.g. truncating the log
++	// we are about to close, or have just closed).
++	p.closing = true
++
+ 	if err := p.log.Close(); err != nil {
+ 		return err
+ 	}
+@@ -805,6 +813,12 @@ func (p *partition) becomeLeader(epoch uint64) error {
+ 	if err := p.stopLeadingOrFollowing(); err != nil {
+ 		return err
+ 	}
++	// stopLeadingOrFollowing may release the partition mutex while it waits
++	// for leader goroutines. If the partition started closing meanwhile, don't
++	// start leading on a closed log.
++	if p.closing {
++		return nil
++	}
+ 
+ 	if !p.recovered {
+ 		// Update leader epoch on log if this isn't a recovered partition. A
+@@ -835,44 +849,66 @@ func (p *partition) becomeLeader(epoch uint64) error {
+ 	p.srv.startGoroutineWithArgsWG(func(args ...interface{}) {
+ 		stop := args[0].(chan struct{})
+ 		p.messageProcessingLoop(recvChan, stop, epoch)
+-	}, p.shutdown, p.stopLeader)
++	}, &p.shutdown, p.stopLeader)
+ 
+ 	// Start replicating to followers.
+ 	p.startReplicating(epoch, p.stopLeader)
+ 
++	// If a subscription below fails, stop the goroutines started above and
++	// drop the subscriptions made so far. Otherwise they stay registered on
++	// p.shutdown with no way to stop them, and the next stopLeading would
++	// wait on them forever. We don't wait for them here: outside of shutdown
++	// an error from becomeLeader makes the Raft FSM panic, so this only has to
++	// leave the partition safe to close.
++	var subs []*nats.Subscription
++	abort := func(err error) error {
++		for _, sub := range subs {
++			sub.Unsubscribe()
++		}
++		close(p.stopLeader)
++		return err
++	}
++
+ 	// Subscribe to the NATS subject and begin sequencing messages.
+ 	// TODO: This should be drained on shutdown.
+ 	sub, err := p.srv.nc.QueueSubscribe(p.getSubject(), p.Group, func(m *nats.Msg) {
+ 		recvChan <- m
+ 	})
+ 	if err != nil {
+-		return errors.Wrap(err, "failed to subscribe to NATS")
++		return abort(errors.Wrap(err, "failed to subscribe to NATS"))
+ 	}
++	subs = append(subs, sub)
+ 	sub.SetPendingLimits(-1, -1)
+ 	p.sub = sub
+ 	p.srv.nc.Flush()
+ 
+ 	// Subscribe to the partition replication subject.
+ 	sub, err = p.srv.ncRepl.Subscribe(p.getReplicationRequestInbox(), p.handleReplicationRequest)
+ 	if err != nil {
+-		return errors.Wrap(err, "failed to subscribe to replication inbox")
++		return abort(errors.Wrap(err, "failed to subscribe to replication inbox"))
+ 	}
++	subs = append(subs, sub)
+ 	sub.SetPendingLimits(-1, -1)
+ 	p.leaderReplSub = sub
+ 
+ 	// Also subscribe to leader epoch offset requests subject.
+ 	sub, err = p.srv.ncRepl.Subscribe(p.getLeaderOffsetRequestInbox(), p.handleLeaderOffsetRequest)
+ 	if err != nil {
+-		return errors.Wrap(err, "failed to subscribe to replication inbox")
++		return abort(errors.Wrap(err, "failed to subscribe to replication inbox"))
+ 	}
+ 	sub.SetPendingLimits(-1, -1)
+ 	p.leaderOffsetSub = sub
+ 	p.srv.ncRepl.Flush()
+ 
+-	// Start auto-pause timer if enabled.
++	// Start auto-pause timer if enabled. Capture the stop channel now: reading
++	// p.stopLeader inside the goroutine races with later leader changes. Like
++	// replicator.tick, this goroutine proposes Raft operations (PauseStream),
++	// so it must not be registered on p.shutdown: the Raft FSM goroutine waits
++	// on p.shutdown in stopLeading and would deadlock with it.
+ 	if p.autoPauseTime > 0 {
++		stop := p.stopLeader
+ 		p.srv.startGoroutine(func() {
+-			p.autoPauseLoop(p.stopLeader)
++			p.autoPauseLoop(stop)
+ 		})
+ 	}
+ 
+@@ -910,14 +946,28 @@ func (p *partition) stopLeading() error {
+ 	// Stop processing messages and replicating.
+ 	close(p.stopLeader)
+ 
++	// Mark the partition as no longer leading before releasing the mutex.
++	// While we wait below, another caller (e.g. Close from server shutdown,
++	// which can run concurrently with the Raft FSM) may acquire the mutex and
++	// must see that leadership has already been relinquished. Otherwise it
++	// would attempt to stop leading a second time, fail to unsubscribe, and
++	// return an error. Callers that resume after this returns must re-check
++	// p.closing before starting a new term (see close).
++	p.isLeading = false
++
++	// Capture the commit queue of the term being stopped, so we never dispose
++	// a queue created by a te
+```
+
+**File**: `server/partition_test.go` (modified, +370/-0)
+```diff
+@@ -2,6 +2,11 @@ package server
+ 
+ import (
+ 	"context"
++	"fmt"
++	"os"
++	"path/filepath"
++	"strconv"
++	"sync"
+ 	"testing"
+ 	"time"
+ 
+@@ -11,6 +16,7 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 
+ 	client "github.com/liftbridge-io/liftbridge-api/v2/go"
++	"github.com/liftbridge-io/liftbridge/server/commitlog"
+ 	proto "github.com/liftbridge-io/liftbridge/server/protocol"
+ )
+ 
+@@ -745,3 +751,367 @@ func TestPartitionBecomeLeaderNotInISR(t *testing.T) {
+ 	require.Contains(t, p.GetISR(), "a")
+ 	require.Contains(t, p.GetISR(), "b")
+ }
++
++// Ensure startGoroutineWG and startGoroutineWithArgsWG register the goroutine
++// on the WaitGroup the caller passes in, so that Wait on it blocks until the
++// goroutine exits. These helpers previously took the WaitGroup by value, so
++// Add/Done applied to a copy and the caller's Wait returned immediately.
++func TestStartGoroutineWGTracksCallerWaitGroup(t *testing.T) {
++	server := createServer()
++
++	assertWaitBlocksUntilRelease := func(start func(wg *sync.WaitGroup, release chan struct{})) {
++		var (
++			wg      sync.WaitGroup
++			release = make(chan struct{})
++			waited  = make(chan struct{})
++		)
++		start(&wg, release)
++		go func() {
++			wg.Wait()
++			close(waited)
++		}()
++
++		select {
++		case <-waited:
++			t.Fatal("WaitGroup.Wait returned before the goroutine exited")
++		case <-time.After(100 * time.Millisecond):
++		}
++
++		close(release)
++		select {
++		case <-waited:
++		case <-time.After(5 * time.Second):
++			t.Fatal("WaitGroup.Wait did not return after the goroutine exited")
++		}
++	}
++
++	assertWaitBlocksUntilRelease(func(wg *sync.WaitGroup, release chan struct{}) {
++		server.startGoroutineWG(func() { <-release }, wg)
++	})
++	assertWaitBlocksUntilRelease(func(wg *sync.WaitGroup, release chan struct{}) {
++		server.startGoroutineWithArgsWG(func(args ...interface{}) {
++			<-args[0].(chan struct{})
++		}, wg, release)
++	})
++}
++
++// startLeaderWithBlockedLoop makes the partition leader and registers an extra
++// goroutine on the partition's leader WaitGroup that blocks until release is
++// called. It simulates a leader loop that is slow to observe the stop signal.
++// release is idempotent; callers must defer it after deferring server.Stop so
++// it runs first, otherwise a failing test hangs in Stop instead of failing.
++func startLeaderWithBlockedLoop(t *testing.T, server *Server) (*partition, func()) {
++	p, err := server.newPartition(&proto.Partition{
++		Subject:  "foo",
++		Stream:   "foo",
++		Replicas: []string{"a", "b"},
++		Leader:   "a",
++		Isr:      []string{"a", "b"},
++	}, false, nil)
++	require.NoError(t, err)
++	require.NoError(t, p.SetLeader("a", 1))
++	require.True(t, p.IsLeader())
++
++	var (
++		blocked = make(chan struct{})
++		once    sync.Once
++	)
++	server.startGoroutineWG(func() { <-blocked }, &p.shutdown)
++	return p, func() { once.Do(func() { close(blocked) }) }
++}
++
++// waitForStepDown waits until stopLeading has relinquished leadership and
++// released the partition mutex to wait on the leader goroutines.
++func waitForStepDown(t *testing.T, p *partition) {
++	deadline := time.Now().Add(5 * time.Second)
++	for p.IsLeader() {
++		if time.Now().After(deadline) {
++			stackFatalf(t, "stopLeading did not relinquish leadership")
++		}
++		time.Sleep(time.Millisecond)
++	}
++}
++
++// partitionSegmentBytes returns the total size of the partition's log segment
++// files on disk.
++func partitionSegmentBytes(t *testing.T, server *Server, stream string, id int32) int64 {
++	dir := filepath.Join(server.config.DataDir, "streams", stream, strconv.Itoa(int(id)))
++	files, err := filepath.Glob(filepath.Join(dir, "*.log"))
++	require.NoError(t, err)
++	require.NotEmpty(t, files)
++	var total int64
++	for _, f := range files {
++		info, err := os.Stat(f)
++		require.NoError(t, err)
++		total += info.Size()
++	}
++	return total
++}
++
++// Ensure stopLeading waits for the leader goroutines to exit before returning.
++func TestPartitionStopLeadingWaitsForLeaderGoroutines(t *testing.T) {
++	defer cleanupStorage(t)
++
++	server := createServer()
++	require.NoError(t, server.Start())
++	defer server.Stop()
++
++	p, release := startLeaderWithBlockedLoop(t, server)
++	defer release()
++	defer p.Close()
++
++	stopped := make(chan error, 1)
++	go func() {
++		p.mu.Lock()
++		defer p.mu.Unlock()
++		stopped <- p.stopLeading()
++	}()
++
++	select {
++	case <-stopped:
++		t.Fatal("stopLeading returned before leader goroutines exited")
++	case <-time.After(100 * time.Millisecond):
++	}
++
++	release()
++	select {
++	case err := <-stopped:
++		require.NoError(t, err)
++	case <-time.After(5 * time.Second):
++		t.Fatal("stopLeading did not return after leader goroutines exited")
++	}
++	require.False(t, p.IsLeader())
++}
++
++// Ensure a Close that arrives while a leader change is stepping the partition
++// down (Close waits on nothing; the step-down is waiting for leader goroutines)
++// succeeds, and the step-down then does not start a follower term on the closed
++// partition. Truncating the closed log would replace its segment with an empty
++// one. S
+```
+
+**File**: `server/server.go` (modified, +2/-2)
+```diff
+@@ -900,7 +900,7 @@ func (s *Server) startGoroutine(f func()) {
+ // Done() on the provided WaitGroup upon completion. This adds the goroutine to
+ // a WaitGroup so that the server can wait for all running goroutines to stop
+ // on shutdown. This should be used instead of a "naked" goroutine.
+-func (s *Server) startGoroutineWG(f func(), wg sync.WaitGroup) {
++func (s *Server) startGoroutineWG(f func(), wg *sync.WaitGroup) {
+ 	select {
+ 	case <-s.shutdownCh:
+ 		return
+@@ -937,7 +937,7 @@ func (s *Server) startGoroutineWithArgs(f func(...interface{}), args ...interfac
+ // WaitGroup upon completion. This adds the goroutine to a WaitGroup so that
+ // the server can wait for all running goroutines to stop on shutdown. This
+ // should be used instead of a "naked" goroutine.
+-func (s *Server) startGoroutineWithArgsWG(f func(...interface{}), wg sync.WaitGroup, args ...interface{}) {
++func (s *Server) startGoroutineWithArgsWG(f func(...interface{}), wg *sync.WaitGroup, args ...interface{}) {
+ 	select {
+ 	case <-s.shutdownCh:
+ 		return
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #476** (2026-11-28): fix(server): make partition leader step-down actually wait, and guard closing partitions (@xe-nvdk)
 - **PR #467** (closed): Bump google.golang.org/grpc from 1.79.3 to 1.82.1 (@dependabot[bot])
 - **PR #465** (2026-07-15): Bump golang.org/x/crypto from 0.49.0 to 0.52.0 (@dependabot[bot])
 - **PR #464** (closed): Bump golang.org/x/net from 0.51.0 to 0.55.0 (@dependabot[bot])
 - **PR #463** (2026-06-29): fix: create /tmp/liftbridge with proper ownership for non-root user (@AruneshDwivedi)
 - **PR #460** (2026-04-10): Bump lodash and globule in /website (@dependabot[bot])
-- **PR #456** (2026-03-26): Bump picomatch from 2.3.0 to 2.3.2 in /website (@dependabot[bot])
 
 ---
 
@@ -2151,34 +3135,55 @@ likelihood of timeouts with large artifact sets.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. race condition in timeoutFuture.Error()
+## X. server): don't start a partition term while it is closing
 
 **RULE**:
-When implementing operations in `server/raft.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in liftbridge-io/liftbridge. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in liftbridge-io/liftbridge. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c492a0d7`: race condition in timeoutFuture.Error(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e6b49fad`: server): don't start a partition term while it is closing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/raft.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	errC := make(chan error, 1)
-		errC <- t.wrapped.Error()
+- **Partition leader step-down didn't wait for its goroutines**: the helpers
+  that register partition goroutines took their `sync.WaitGroup` by value
+  (since 2022), so a partition stepping down as leader returned without waiting
+  for its message processing loop, commit loop and replicators to exit. Stepping
+  down now waits for them.
+- **Log segment could be wiped on shutdown during a leader change**: if server
+  shutdown closed a partition while the Raft FSM was stepping it down, the
+  step-down could continue on the closed partition and truncate its closed log,
+  replacing the segment on disk with an empty one. A closing partition no longer
+  starts a new leader or follower term, and truncating a closed commit log now
+  returns `ErrCommitLogClosed`.
+- **Failed leader transition leaked goroutines**: if becoming leader failed after
+  the leader goroutines started (e.g. a NATS subscription error), they kept
+  running with no way to stop them. They are now stopped and any subscriptions
+  already made are removed.
+- **Duplicate replication and auto-pause loops**: becoming follower (and the
+  auto-pause timer on becoming leader) started goroutines that read the leader,
+  epoch and s
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Anti-pattern to NEVER write (induced failure mode):
-	errC := make(chan error)
-		err := t.wrapped.Error()
-		select {
-		case errC <- err:
-		default:
-		}
+// Induced defect failure mode:
+- **Partition leader shutdown didn't wait for its goroutines**: the helpers that
+  register partition goroutines took their `sync.WaitGroup` by value, so a
+  partition stepping down as leader returned without waiting for its message
+  processing loop, commit loop and replicators to exit. Stepping down now waits
+  for them. A concurrent close during step-down (e.g. server shutdown while a
+  leader change is applied) now sees leadership already relinquished instead of
+  failing.
+- **Duplicate follower replication loops**: a partition becoming follower started
+  its replication goroutine with values read after the partition lock was
+  released. Under rapid leader changes, a late goroutine could pick up the next
+  term's stop channel and never stop, leaving two replication loops running.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c492a0d7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e6b49fad` are properly handled with clean fallback behavior.

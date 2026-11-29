@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T00:38:07.277Z",
-  "total_cycles_completed": 13466,
-  "total_learnings_persisted": 13466,
-  "total_rules_promoted": 12113,
+  "last_updated": "2026-11-29T00:47:07.346Z",
+  "total_cycles_completed": 13468,
+  "total_learnings_persisted": 13468,
+  "total_rules_promoted": 12114,
   "history": [
-    {
-      "timestamp": "2026-11-28T05:16:06.619Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T05:24:45.242Z",
-      "repository": "medialab/xan",
-      "learningId": "learn-github-medialab-xan",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T05:24:47.692Z",
       "repository": "RDFLib/rdflib",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T00:38:07.277Z",
       "repository": "erkamyaman/rust-anything",
       "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T00:46:57.403Z",
+      "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
+      "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T00:47:07.346Z",
+      "repository": "liftbridge-io/liftbridge",
+      "learningId": "learn-github-liftbridge-io-liftbridge",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

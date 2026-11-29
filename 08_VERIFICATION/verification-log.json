@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-7BVU",
-    "timestamp": "2026-11-27T03:55:10.698Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "6f3d05cec33c2cc087bc19c549b0571cd28eb7462bc1a9d9f95c4a0d9ea8261a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-Q3RN",
-    "timestamp": "2026-11-27T04:09:46.643Z",
-    "repository": "LiquidAI/d1-3B",
-    "learningId": "learn-huggingface-liquidai-d1-3b",
-    "contentHash": "3adb18faf1f574ecbc320dcbb673ba374f5c8a36f145c40db1a0a4f013c3b609",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-1119",
     "timestamp": "2026-11-27T04:18:16.317Z",
     "repository": "Cactus-Compute/whistle",
@@ -7490,6 +7460,36 @@
     "repository": "erkamyaman/rust-anything",
     "learningId": "learn-github-erkamyaman-rust-anything",
     "contentHash": "7228861f287cab94141e59b6857e9327a201cc9d344d3f060364fb8154429dd8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-CZ8W",
+    "timestamp": "2026-11-29T00:46:57.392Z",
+    "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
+    "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
+    "contentHash": "7e2b37b553bb240832b1ea5558ff8240cb2f21c8a2f726b7a60a4a362ff0e81b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-D6X3",
+    "timestamp": "2026-11-29T00:47:07.335Z",
+    "repository": "liftbridge-io/liftbridge",
+    "learningId": "learn-github-liftbridge-io-liftbridge",
+    "contentHash": "b61255d39140408d25ae6191349a60c4c6d94b4f614b8c717ad79b6bec19d3bc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
