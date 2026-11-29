@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T00:10:39.024Z",
+  "last_updated": "2026-11-29T00:19:32.413Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -16401,14 +16401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr-2",
-      "content_hash": "931555299c3c6f9753faa542b1b37364208964f75b357938228e446c031c2aba",
-      "verified_at": "2026-11-25T10:35:11.204Z",
+      "content_hash": "c03ed55bd6a2b90da9e6df94da940c1c5e248cecdade06db8344e132612555e0",
+      "verified_at": "2026-11-29T00:19:21.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T10:35:11.204Z"
+      "last_updated": "2026-11-29T00:19:21.860Z"
     },
     "Joooook/12306-mcp": {
       "repository": "Joooook/12306-mcp",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "cbe2c0fccc9d0c910458d3542fd4329e82b54f2a24c95ba1273ee98e906926c3",
-      "verified_at": "2026-11-28T03:54:03.124Z",
+      "content_hash": "e20a03fdfba0fb738cf9354d069a0119f98b2b8bd53f0f059136b67e91832205",
+      "verified_at": "2026-11-29T00:19:32.413Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T03:54:03.124Z"
+      "last_updated": "2026-11-29T00:19:32.413Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

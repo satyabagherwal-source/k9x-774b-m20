@@ -14197,3 +14197,5 @@
 | `CYCLE-20261129-1XIG` | `2026-11-29T00:10:22.312Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | Yes (`35934ecc...`) |
 | `CYCLE-20261129-2AE1` | `2026-11-29T00:10:39.001Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11178` | Yes (`305e2603...`) |
 | `CYCLE-20261129-2AEA` | `2026-11-29T00:10:39.010Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11178` | Yes (`5c33e0d5...`) |
+| `CYCLE-20261129-DHTJ` | `2026-11-29T00:19:21.847Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`c03ed55b...`) |
+| `CYCLE-20261129-DPYO` | `2026-11-29T00:19:32.400Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11179` | Yes (`e20a03fd...`) |

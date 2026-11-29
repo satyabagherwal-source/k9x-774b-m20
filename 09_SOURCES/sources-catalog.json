@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "d721e1f9",
+    "sourceVersion": "5cf7a980",
     "license": "Apache-2.0",
-    "contentHash": "214cd4b63e2b24fc810854bbdd4980306a298141582706d7f0e693fa23f3c331",
-    "lastHarvestedAt": "2026-11-28T02:13:23.471Z",
+    "contentHash": "e20a03fdfba0fb738cf9354d069a0119f98b2b8bd53f0f059136b67e91832205",
+    "lastHarvestedAt": "2026-11-29T00:19:32.404Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -10915,8 +10915,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
     "sourceVersion": "hf-baidu-unlimited-ocr-2",
     "license": "Open-Source",
-    "contentHash": "931555299c3c6f9753faa542b1b37364208964f75b357938228e446c031c2aba",
-    "lastHarvestedAt": "2026-11-25T10:35:11.189Z",
+    "contentHash": "c03ed55bd6a2b90da9e6df94da940c1c5e248cecdade06db8344e132612555e0",
+    "lastHarvestedAt": "2026-11-29T00:19:21.852Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr-2"
   },
   "joooook-12306-mcp": {

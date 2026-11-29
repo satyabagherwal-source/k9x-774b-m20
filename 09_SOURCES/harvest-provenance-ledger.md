@@ -14230,3 +14230,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-11-29T00:10:22.317Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `3088e21c` | Multi-dimensional audit evidence | 2026-11-29T00:10:39.005Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9d7521f7` | Multi-dimensional audit evidence | 2026-11-29T00:10:39.014Z |
+| `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-11-29T00:19:21.852Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `5cf7a980` | Multi-dimensional audit evidence | 2026-11-29T00:19:32.404Z |

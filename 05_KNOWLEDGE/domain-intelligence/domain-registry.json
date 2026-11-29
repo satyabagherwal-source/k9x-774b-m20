@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T00:10:45.073Z",
+  "last_updated": "2026-11-29T00:19:38.038Z",
   "total_records": 2940,
   "domains": {
     "A": {
@@ -9673,8 +9673,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fa8131bc57f400df0b029cd68689eba036fbc852ec9dfcab0190e81687bcdde4",
-      "created_at": "2026-11-28T23:10:21.465Z"
+      "content_hash": "59f0568fcb6d6a38ad706ca62c3075ea4e5ac6860462e8b157f7227282ddb7d4",
+      "created_at": "2026-11-29T00:19:38.038Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16547,8 +16547,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "a4738eea7d13579ba6c667f1418729ac6c599dec7ded7ea8a8a5bb04498901a9",
-      "created_at": "2026-11-28T02:13:34.868Z"
+      "content_hash": "45367fd1fccf7d3e58dd19eeb0d79360e9153df17ce4b7c5662cacb7a1b150fd",
+      "created_at": "2026-11-29T00:19:37.068Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -29509,8 +29509,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-research-knowledge-intelligence-baidu-unlimited-ocr-2-c.md",
       "repository": "baidu/Unlimited-OCR-2",
-      "content_hash": "f5008752a1a8b1d792e82857bd7cccae720153082b8106daea0497ff4c6c26aa",
-      "created_at": "2026-11-25T10:35:11.411Z"
+      "content_hash": "cb9bea87f3cc9227fa5e3dc1c3a6983c4bde5e633c5c108dd93de5e31169f403",
+      "created_at": "2026-11-29T00:19:22.092Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian",
@@ -29518,8 +29518,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-learnings-research-knowledge-intelligence-hf-baidu-unli.md",
       "repository": "hf-baidu-unlimited-ocr-2-learnings",
-      "content_hash": "c38beb931cee10b988235161efe04cc9d6d2fa004014f39114174377484d0b81",
-      "created_at": "2026-11-25T10:35:29.312Z"
+      "content_hash": "f9720e711c5185cc6e99917ef442f2a2c58833587a3c7e3b8fb5f592adc8b543",
+      "created_at": "2026-11-29T00:19:36.233Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants",
@@ -39642,10 +39642,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "273015c78fb0f322f962498f6cf79f5aebf0b174612aefaea1afd48701a95afc",
-      "created_at": "2026-11-28T03:54:03.693Z"
+      "content_hash": "b85f816f5ff60aff0b82aa428d6a6aaeedffd5b37f1155e8bb552c91f3868c18",
+      "created_at": "2026-11-29T00:19:32.895Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",

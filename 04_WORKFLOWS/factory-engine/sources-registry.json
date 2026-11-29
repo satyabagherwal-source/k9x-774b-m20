@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-28T23:38:17.128Z",
-    "lastVerified": "2026-11-28T23:38:17.128Z",
+    "lastChecked": "2026-11-29T00:19:33.585Z",
+    "lastVerified": "2026-11-29T00:19:33.585Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T00:10:42.493Z",
-    "lastVerified": "2026-11-29T00:10:42.493Z",
+    "lastChecked": "2026-11-29T00:19:35.827Z",
+    "lastVerified": "2026-11-29T00:19:35.827Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1685,8 +1685,8 @@
     "officialUrl": "https://github.com/react-navigation/react-navigation",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-26T17:56:55.960Z",
-    "lastVerified": "2026-11-26T17:56:55.960Z",
+    "lastChecked": "2026-11-29T00:19:23.460Z",
+    "lastVerified": "2026-11-29T00:19:23.460Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-react-navigation-react-navigation",
@@ -2275,12 +2275,12 @@
     "lastVerified": "2026-11-28T20:14:29.827Z"
   },
   "tailscale-tailscale": {
-    "name": "tailscale/tailscale",
+    "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T19:45:09.626Z",
-    "lastVerified": "2026-11-28T19:45:09.626Z",
+    "lastChecked": "2026-11-29T00:19:28.352Z",
+    "lastVerified": "2026-11-29T00:19:28.352Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
@@ -2289,7 +2289,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "14779136"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3959,14 +3960,14 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-28T02:13:21.893Z",
-    "lastVerified": "2026-11-28T02:13:21.893Z",
+    "lastChecked": "2026-11-29T00:19:31.141Z",
+    "lastVerified": "2026-11-29T00:19:31.141Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "214cd4b63e2b24fc810854bbdd4980306a298141582706d7f0e693fa23f3c331",
+    "contentHash": "e20a03fdfba0fb738cf9354d069a0119f98b2b8bd53f0f059136b67e91832205",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4169,9 +4170,9 @@
   "pemistahl-grex": {
     "name": "grex",
     "officialUrl": "https://github.com/pemistahl/grex",
-    "lastChecked": "2026-11-27T20:46:46.750Z",
+    "lastChecked": "2026-11-29T00:19:18.261Z",
     "revisionIdentifier": "99cc3477",
-    "lastVerified": "2026-11-27T20:46:46.750Z"
+    "lastVerified": "2026-11-29T00:19:18.261Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -6615,9 +6616,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-11-28T01:00:37.271Z",
+    "lastChecked": "2026-11-29T00:19:30.733Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-11-28T01:00:37.271Z"
+    "lastVerified": "2026-11-29T00:19:30.733Z"
   },
   "golutra-golutra": {
     "name": "golutra",
@@ -13625,12 +13626,12 @@
     "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T10:35:10.517Z",
-    "lastVerified": "2026-11-25T10:35:10.517Z",
+    "lastChecked": "2026-11-29T00:19:21.131Z",
+    "lastVerified": "2026-11-29T00:19:21.131Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
-    "contentHash": "931555299c3c6f9753faa542b1b37364208964f75b357938228e446c031c2aba",
+    "contentHash": "c03ed55bd6a2b90da9e6df94da940c1c5e248cecdade06db8344e132612555e0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

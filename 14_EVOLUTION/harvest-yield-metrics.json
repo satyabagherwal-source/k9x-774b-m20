@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T00:10:39.020Z",
-  "total_cycles_completed": 13460,
-  "total_learnings_persisted": 13460,
-  "total_rules_promoted": 12110,
+  "last_updated": "2026-11-29T00:19:32.410Z",
+  "total_cycles_completed": 13462,
+  "total_learnings_persisted": 13462,
+  "total_rules_promoted": 12111,
   "history": [
-    {
-      "timestamp": "2026-11-28T04:47:58.641Z",
-      "repository": "ai-sage/GigaChat4-37B-A4B",
-      "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T04:48:01.167Z",
-      "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-      "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T04:48:17.860Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T00:10:39.020Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T00:19:21.858Z",
+      "repository": "baidu/Unlimited-OCR-2",
+      "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T00:19:32.410Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
