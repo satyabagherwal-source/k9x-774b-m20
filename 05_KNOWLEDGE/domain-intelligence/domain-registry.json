@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T04:52:59.453Z",
+  "last_updated": "2026-11-29T05:02:51.367Z",
   "total_records": 2946,
   "domains": {
     "A": {
@@ -20136,8 +20136,8 @@
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "477ea0d63bcfa1421a06b34c26406031b32e8ba7e2c0d643dff5296a364f50c0",
-      "created_at": "2026-11-28T05:24:58.617Z"
+      "content_hash": "205fa626cdab5e02c235e10c3be18443e37218555721ff948f7c01e8ddc0701e",
+      "created_at": "2026-11-29T05:02:45.043Z"
     },
     "DOM-D-1DE3F011": {
       "record_id": "DOM-D-1DE3F011",
@@ -21744,8 +21744,8 @@
       "title": "Research & Knowledge Intelligence: xiaomi-research/Xiaomi-OCR-0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-research-knowledge-intelligence-xiaomi-research-.md",
       "repository": "xiaomi-research/Xiaomi-OCR-0",
-      "content_hash": "374ce98eebf97868166762f40da45f9b4221c5ea08bcf6edf1dd17a0cc42334d",
-      "created_at": "2026-11-25T15:15:48.677Z"
+      "content_hash": "072f27dbf6bade4808c23ccea7cb5754ae554a9af5b5ad71ba2c423a3349a4cb",
+      "created_at": "2026-11-29T05:02:29.871Z"
     },
     "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-core-invariants",
@@ -21864,8 +21864,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomi-research-xiaomi-ocr-0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomi-research-xiaomi-ocr-0-learnings-research-knowledge-intelligence-hf-xia.md",
       "repository": "hf-xiaomi-research-xiaomi-ocr-0-learnings",
-      "content_hash": "ae033109c5de978583e1faf9a3d17cf50562ef71a395e7c2bb93f9e2b476cb83",
-      "created_at": "2026-11-25T15:16:00.627Z"
+      "content_hash": "ac2d386f7cbfe68f7b33f2804bf662245c97a4d6d41c712c850927b26d13eba8",
+      "created_at": "2026-11-29T05:02:48.750Z"
     },
     "DOM-D-F3C32546": {
       "record_id": "DOM-D-F3C32546",
@@ -34163,8 +34163,8 @@
       "title": "Technical Construction Intelligence: vectifyai-pageindex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-learnings-technical-construction-intelligence-vectifyai-page.md",
       "repository": "vectifyai-pageindex-learnings",
-      "content_hash": "f5755399f7f860467263759e7cd7c69e581aee1e93e89afd504f2fac1725d177",
-      "created_at": "2026-11-28T05:25:07.359Z"
+      "content_hash": "a8488c9f44348bfd4ee1ad5dd7d95a1bd29f9c18189c68745790918610918897",
+      "created_at": "2026-11-29T05:02:51.367Z"
     },
     "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants",
@@ -42971,8 +42971,8 @@
       "title": "Architecture Intelligence: NihilDigit/piko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-architecture-intelligence-nihildigit-piko-core-invariants.md",
       "repository": "NihilDigit/piko",
-      "content_hash": "c33209cd9725da9f89d11cb436247ab348756d54de41a561668584e91d28ec02",
-      "created_at": "2026-11-26T22:30:21.268Z"
+      "content_hash": "9465db49ed7f10ef8b5325f448f1979433cc114af4ff2ab3cec3c0fefbcebaf2",
+      "created_at": "2026-11-29T05:02:37.829Z"
     },
     "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants",
@@ -42980,8 +42980,8 @@
       "title": "Architecture Intelligence: nihildigit-piko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-learnings-architecture-intelligence-nihildigit-piko-learnings-co.md",
       "repository": "nihildigit-piko-learnings",
-      "content_hash": "84fa7595f534d535ece73a30483b10ee4be13e72e9e38c81384dee459f66a232",
-      "created_at": "2026-11-26T22:30:27.444Z"
+      "content_hash": "e975785dc59ce437266de35bb397bc00b6695aa2e671c35b4f09541c278db7f3",
+      "created_at": "2026-11-29T05:02:49.958Z"
     },
     "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants",

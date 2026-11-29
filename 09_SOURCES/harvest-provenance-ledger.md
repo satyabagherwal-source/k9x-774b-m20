@@ -14290,3 +14290,6 @@ Every entry in this ledger must capture:
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `cd2b77a6` | Multi-dimensional audit evidence | 2026-11-29T04:52:39.058Z |
 | `learn-github-berty-berty` | `https://github.com/berty/berty` | `f4cd43b2` | Multi-dimensional audit evidence | 2026-11-29T04:52:44.196Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `00d81a56` | Multi-dimensional audit evidence | 2026-11-29T04:52:52.198Z |
+| `learn-huggingface-xiaomi-research-xiaomi-ocr-0` | `https://huggingface.co/xiaomi-research/Xiaomi-OCR-0` | `hf-xiaomi-` | Multi-dimensional audit evidence | 2026-11-29T05:02:29.537Z |
+| `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `84e41cde` | Multi-dimensional audit evidence | 2026-11-29T05:02:37.193Z |
+| `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `0f0d5f77` | Multi-dimensional audit evidence | 2026-11-29T05:02:44.401Z |

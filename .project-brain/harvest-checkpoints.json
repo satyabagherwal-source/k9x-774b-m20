@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T04:52:52.209Z",
+  "last_updated": "2026-11-29T05:02:44.412Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "c15faa173e386a05b43d4dd07f1475faf756edf21444bc7ee50ce2e03b093551",
-      "verified_at": "2026-11-28T05:24:58.213Z",
+      "content_hash": "f2d7a704f0fc0aaa7981deae1f78d54b42a466728fcf428c85252fbfaa83c916",
+      "verified_at": "2026-11-29T05:02:44.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T05:24:58.213Z"
+      "last_updated": "2026-11-29T05:02:44.411Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -17646,14 +17646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-      "content_hash": "3c3610c3b905ac60b23f86d172449fb89543470c7b9561588c01938ce91d9934",
-      "verified_at": "2026-11-25T15:15:48.422Z",
+      "content_hash": "647a3e093427d69a679d88378900b63779359ac2da1e0a1ecd3878a87beb92a2",
+      "verified_at": "2026-11-29T05:02:29.547Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T15:15:48.422Z"
+      "last_updated": "2026-11-29T05:02:29.547Z"
     },
     "LiquidAI/d1-2B": {
       "repository": "LiquidAI/d1-2B",
@@ -20136,14 +20136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nihildigit-piko",
-      "content_hash": "ff127879f584a2e7d6cca93f7fbf7f5320e3b9013bd22dcd9ad953b3b6904ed0",
-      "verified_at": "2026-11-26T22:30:20.814Z",
+      "content_hash": "8d2032628648103ab63a6958f1b23c2d1fe4d47dbcb1896788ba7f8fcc99b994",
+      "verified_at": "2026-11-29T05:02:37.204Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T22:30:20.814Z"
+      "last_updated": "2026-11-29T05:02:37.204Z"
     },
     "indexable-inc/blaze": {
       "repository": "indexable-inc/blaze",

@@ -6613,10 +6613,10 @@
     "repository": "VectifyAI/PageIndex",
     "platform": "github",
     "sourceUrl": "https://github.com/VectifyAI/PageIndex",
-    "sourceVersion": "aef597ae",
+    "sourceVersion": "0f0d5f77",
     "license": "MIT",
-    "contentHash": "c15faa173e386a05b43d4dd07f1475faf756edf21444bc7ee50ce2e03b093551",
-    "lastHarvestedAt": "2026-11-28T05:24:58.206Z",
+    "contentHash": "f2d7a704f0fc0aaa7981deae1f78d54b42a466728fcf428c85252fbfaa83c916",
+    "lastHarvestedAt": "2026-11-29T05:02:44.401Z",
     "learningId": "learn-github-vectifyai-pageindex"
   },
   "epicweb-dev-advanced-react-patterns": {
@@ -11725,8 +11725,8 @@
     "sourceUrl": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
     "sourceVersion": "hf-xiaomi-research-xiaomi-ocr-0",
     "license": "Open-Source",
-    "contentHash": "3c3610c3b905ac60b23f86d172449fb89543470c7b9561588c01938ce91d9934",
-    "lastHarvestedAt": "2026-11-25T15:15:48.406Z",
+    "contentHash": "647a3e093427d69a679d88378900b63779359ac2da1e0a1ecd3878a87beb92a2",
+    "lastHarvestedAt": "2026-11-29T05:02:29.537Z",
     "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0"
   },
   "hf-liquidai-d1-2b": {
@@ -13343,10 +13343,10 @@
     "repository": "NihilDigit/piko",
     "platform": "github",
     "sourceUrl": "https://github.com/NihilDigit/piko",
-    "sourceVersion": "a35cb654",
+    "sourceVersion": "84e41cde",
     "license": "AGPL-3.0",
-    "contentHash": "ff127879f584a2e7d6cca93f7fbf7f5320e3b9013bd22dcd9ad953b3b6904ed0",
-    "lastHarvestedAt": "2026-11-26T22:30:20.789Z",
+    "contentHash": "8d2032628648103ab63a6958f1b23c2d1fe4d47dbcb1896788ba7f8fcc99b994",
+    "lastHarvestedAt": "2026-11-29T05:02:37.193Z",
     "learningId": "learn-github-nihildigit-piko"
   },
   "indexable-inc-blaze": {

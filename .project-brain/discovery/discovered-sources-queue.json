@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T04:52:58.878Z",
+  "updated_at": "2026-11-29T05:02:49.241Z",
   "stats": {
-    "total_discovered": 11198,
-    "approved_pending_harvest": 10626,
+    "total_discovered": 11199,
+    "approved_pending_harvest": 10627,
     "harvested_count": 0,
     "rejected_count": 572,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10650,
+      "COMMUNITY_AND_EXPERT": 10651,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 166,
       "ENGINEERING_BLOGS": 7,
@@ -242381,6 +242381,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
         "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-E1007206F5FE": {
+      "id": "SRC-E1007206F5FE",
+      "url": "https://github.com/user-attachments/assets/feee5168-b10c-470f-8389-fbf3c94a5bf8",
+      "title": "https://github.com/user-attachments/assets/feee5168-b10c-470f-8389-fbf3c94a5bf8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T05:02:49.241Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
+        "fileName": "nihildigit-piko-learnings.md"
       }
     }
   }

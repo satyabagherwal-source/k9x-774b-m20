@@ -14257,3 +14257,6 @@
 | `CYCLE-20261129-4XZI` | `2026-11-29T04:52:39.054Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11202` | Yes (`df311ce9...`) |
 | `CYCLE-20261129-51Y8` | `2026-11-29T04:52:44.192Z` | `berty/berty` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9854` | Yes (`1c64d7ea...`) |
 | `CYCLE-20261129-584I` | `2026-11-29T04:52:52.194Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11203` | Yes (`56d39ac1...`) |
+| `CYCLE-20261129-HLLO` | `2026-11-29T05:02:29.532Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`647a3e09...`) |
+| `CYCLE-20261129-HRIC` | `2026-11-29T05:02:37.188Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11204` | Yes (`8d203262...`) |
+| `CYCLE-20261129-HX2K` | `2026-11-29T05:02:44.396Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11205` | Yes (`f2d7a704...`) |

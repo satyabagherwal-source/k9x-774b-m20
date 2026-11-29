@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T04:52:52.204Z",
-  "total_cycles_completed": 13520,
-  "total_learnings_persisted": 13520,
-  "total_rules_promoted": 12139,
+  "last_updated": "2026-11-29T05:02:44.408Z",
+  "total_cycles_completed": 13523,
+  "total_learnings_persisted": 13523,
+  "total_rules_promoted": 12141,
   "history": [
-    {
-      "timestamp": "2026-11-28T11:22:49.935Z",
-      "repository": "oven-sh/bun",
-      "learningId": "learn-github-oven-sh-bun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T11:47:36.681Z",
-      "repository": "webdriverio/webdriverio",
-      "learningId": "learn-github-webdriverio-webdriverio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T11:47:38.345Z",
-      "repository": "mikelikesdesign/SwiftUI-experiments",
-      "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T12:09:26.030Z",
       "repository": "pola-rs/polars",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-29T04:52:52.204Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:02:29.544Z",
+      "repository": "xiaomi-research/Xiaomi-OCR-0",
+      "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:02:37.200Z",
+      "repository": "NihilDigit/piko",
+      "learningId": "learn-github-nihildigit-piko",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T05:02:44.408Z",
+      "repository": "VectifyAI/PageIndex",
+      "learningId": "learn-github-vectifyai-pageindex",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T04:52:59.197Z",
+  "last_updated": "2026-11-29T05:02:51.069Z",
   "directives": [
     {
       "id": "CD-001",
@@ -79234,6 +79234,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A27A7E-empirical-invariant-guard-in-package-loc.md",
       "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-I151",
+      "directive_title": "android,security): fix app lock crash, lock on leave, mask recents, and remove i",
+      "source_repo": "nihildigit-piko-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I151-android-security-fix-app-lock-crash-lock-on-leave-mask-recents-and-remove-i.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HXCJ",
+      "directive_title": "build_outline(doc_id, outline_structure) builds a cloud document's flat",
+      "source_repo": "VectifyAI/PageIndex",
+      "source_commit": "0f0d5f77",
+      "staged_file": "11_INBOX/candidate-directives/CD-HXCJ-build_outline-doc_id-outline_structure-builds-a-cloud-document-s-flat.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-3944EF",
+      "directive_title": "android,security): fix app lock crash, lock on leave, mask recents, and remove i",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nihildigit-piko",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3944EF-android-security-fix-app-lock-crash-lock.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-I27R",
+      "directive_title": "client): build_outline(doc_id, outline_structure) builds a cloud document's flat",
+      "source_repo": "vectifyai-pageindex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I27R-client-build_outline-doc_id-outline_structure-builds-a-cloud-document-s-flat.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
     }
   ]
 }
