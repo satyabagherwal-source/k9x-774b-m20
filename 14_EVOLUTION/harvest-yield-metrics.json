@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T06:41:40.054Z",
-  "total_cycles_completed": 13542,
-  "total_learnings_persisted": 13542,
-  "total_rules_promoted": 12149,
+  "last_updated": "2026-11-29T06:50:21.061Z",
+  "total_cycles_completed": 13544,
+  "total_learnings_persisted": 13544,
+  "total_rules_promoted": 12150,
   "history": [
-    {
-      "timestamp": "2026-11-28T15:05:55.481Z",
-      "repository": "MemTensor/MemT-1.0-Pro",
-      "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T15:05:58.183Z",
-      "repository": "yyjeqhc/webcodex",
-      "learningId": "learn-github-yyjeqhc-webcodex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T15:19:21.341Z",
       "repository": "tuist/tuist",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T06:41:40.054Z",
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:50:19.642Z",
+      "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+      "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T06:50:21.061Z",
+      "repository": "Ataraxy-Labs/sem",
+      "learningId": "learn-github-ataraxy-labs-sem",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

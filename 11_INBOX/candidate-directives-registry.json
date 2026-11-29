@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T06:41:46.716Z",
+  "last_updated": "2026-11-29T06:50:33.559Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-1A6Z",
+      "id": "CD-CKPJ",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1A6Z-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-CKPJ-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -79554,6 +79554,37 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-21A275-bump-version-number.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-CBAA",
+      "directive_title": "merge fix/552-review-tools onto main",
+      "source_repo": "Ataraxy-Labs/sem",
+      "source_commit": "099315b0",
+      "staged_file": "11_INBOX/candidate-directives/CD-CBAA-merge-fix-552-review-tools-onto-main.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CJEQ",
+      "directive_title": "land: merge fix/552-review-tools onto main",
+      "source_repo": "ataraxy-labs-sem-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CJEQ-land-merge-fix-552-review-tools-onto-main.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-10BA24",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-10BA24-bump-version-number.md",
       "staged_date": "2026-11-29"
     }
   ]

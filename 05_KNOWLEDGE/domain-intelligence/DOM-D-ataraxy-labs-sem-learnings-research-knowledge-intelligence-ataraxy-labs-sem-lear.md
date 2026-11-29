@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T17:46:31.070Z",
+  "timestamp": "2026-11-29T06:50:31.732Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ataraxy-labs-sem-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ataraxy-labs-sem-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T17:46:31.070Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T06:50:31.732Z`  
 > **Learning ID**: `LEARN-EVO-ataraxy-labs-sem-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ataraxy-labs-sem-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md`  
 > **Source**: github ([https://github.com/Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem))  
-> **Source Version**: `1ab7cfb2`  
+> **Source Version**: `099315b0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T17:46:14.263Z  
+> **Timestamp**: 2026-11-29T06:50:19.782Z  
 > **Learning ID**: `learn-github-ataraxy-labs-sem`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T17:46:14.257Z  
+> **Harvest Timestamp**: 2026-11-29T06:50:19.776Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Semantic version control => entity-level diffs, blame, and impact analysis on top of git. 28 languages via tree-sitter. Built for coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 3461 stars
+- **Stars / Engagement**: 3468 stars
 
 ---
 
@@ -1848,11 +1848,11 @@ fn main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #550** (2026-11-14): **fix: sem update across filesystems, and sem find --text honors --in and --json**
-  *Symptoms*: Fixes #549 and #548.  **#549.** `sem update` extracted the release into the temp dir and renamed the binary from there onto the installed one, which fails with EXDEV (os error 18) when `/tmp` is tmpfs and the binary is on ext4, btrfs or xfs. The new binary is now copied next to the installed one first (`sem.new`, 0755), so the swap is two renames inside one directory. Rollback on failure is unchanged.  **#548.** `sem find --text` and `sem entities --text` returned before reading `--in`, `--only`/`--except` and `--json`. The entities are now narrowed by path (a file or folder, from the repo root or a subfolder) and by kind, and `--json` prints `{text, total, hits: [{file, entity, type, line, text}]}`. The reproduction from the issue now returns only `src/a.rs::keep`, as JSON.  Thanks @kevmoo for both reports and the clear reproductions. 
+- **Issue #554** (2026-11-28): **sem_find reads arbitrary files outside the repository root**
+  *Symptoms*: ## Summary  `resolve_file_path` joins a relative file path onto `repo_root` without canonicalization or a containment check. `sem_find` with `mode=context` and `files` containing `../` segments reads files outside the repository. The same relative traversal works in standalone stdio and in the default shared-daemon mode. The HTTP transport rejects traversal in `check_path`, and the docs say paths must be repository-relative. The stdio path does not enforce that rule.  ## Details  `crates/sem-mcp/src/server.rs`, `resolve_file_path` (about lines 376-393). A relative path is `repo_root.join(file_path)` and is returned as-is. `crates/sem-mcp/src/http.rs` calls `check_path` before use. The stdio tool path does not.  ## To reproduce  Run `sem mcp` in a git repository, then send `tools/call` for `sem_find` with `mode` `context` and `files` set to a relative path that climbs out of the repository, for example `../../../../../../../../../../../../etc/hostname`. Adjust the number of `../` segments to the repository depth.  ```json {   "jsonrpc": "2.0",   "id": 1,   "method": "tools/call",   "params": {     "name": "sem_find",     "arguments": {       "mode": "context",       "files": ["../../../../../../../../../../../../etc/hostname"]     }   } } ```  Repeat with `files` pointing at `/etc/passwd` through the same relative prefix.  ## Expected  Reject paths that resolve outside the repository root.  ## Actual  The tool result contained the full contents of `/etc/hostname` and `/etc/pas
 
-- **Issue #549** (2026-11-14): **`sem update` fails with `os error 18` when `/tmp` is on `tmpfs`**
-  *Symptoms*: Running `sem update` on Linux fails with `Failed to install new binary: Invalid cross-device link (os error 18)` whenever `std::env::temp_dir()` (`/tmp`, commonly `tmpfs`) and the installed `sem` binary (for example, `~/.local/bin/sem`) sit on different mountpoints, because [`crates/sem-cli/src/commands/update.rs#L209-L248`](https://github.com/Ataraxy-Labs/sem/blob/036dde8/crates/sem-cli/src/commands/update.rs#L209-L248) extracts into `std::env::temp_dir()` and calls `fs::rename(&new_binary, &exe)` across filesystems.  ### Reproduction (`sem 0.30.1` / `036dde8`)  1. On a Linux host where `/tmp` is mounted as `tmpfs` and `~/.local/bin` is on an `ext4`/`btrfs`/`xfs` filesystem (`df -T /tmp ~/.local/bin`), install an older `sem` release to `~/.local/bin/sem`. 2. Run `sem update` with default `TMPDIR` (`/tmp`):    ```text    Error: Failed to install new binary: Invalid cross-device link (os error 18)    ``` 3. Setting `TMPDIR` onto the target binary's filesystem (`mkdir -p ~/.local/tmp && TMPDIR="$HOME/.local/tmp" sem update`) succeeds.  ### Possible Directions  - Stage or copy `new_binary` to a sibling temp path in `exe.parent()` (for example, `exe.with_extension("new")`, setting `0o755` permissions before `fs::rename`) so the final `fs::rename` onto `exe` is always same-filesystem and atomic. - Alternatively, fall back to `fs::copy` + `fs::remove_file` when `fs::rename(&new_binary, &exe)` returns `io::ErrorKind::CrossesDevices` (`EXDEV`). 
+- **Issue #553** (2026-11-24): **Unbounded thread-per-file and unbounded result limits allow single-call resource exhaustion**
+  *Symptoms*: ## Summary  Calling `sem_find` with `mode="context"` and `files=[...]` dispatches to `read_files`, which spawns one OS thread per path via `std::thread::scope` and `scope.spawn`, without bounding `paths.len()`. Each thread reads the full file, even when the same path is repeated.  Other resource controls are also unbounded:  - `sem_grep` has no upper bound on `limit`, and each batched pattern triggers a full repository scan. - `sem_context` has no upper bound on `token_budget` or the size of the `entities` batch. - The stdio transport has no request-size limit, unlike the HTTP transport's 1 MiB limit.  ## To reproduce  1. Start `sem mcp` in a repository containing a large text file and initialize an MCP session. 2. Send a `tools/call` request for `sem_find` with `mode="context"` and the same existing file path repeated in `files`. For example:     ```json    {      "jsonrpc": "2.0",      "id": 1,      "method": "tools/call",      "params": {        "name": "sem_find",        "arguments": {          "mode": "context",          "files": [            "path/to/large-file.txt",            "path/to/large-file.txt",            "path/to/large-file.txt"          ]        }      }    }    ```     Replace `path/to/large-file.txt` with the file's repository-relative path. The example shows three entries; the recorded measurements used 100, 1,000, and 5,000 entries.  3. Monitor peak thread count and elapsed time while increasing the number of entries.  ## Expected  Tool inputs and concurr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1869,40 +1869,299 @@ fn main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ab7cfb2` (2026-11-22)
-**Commit Message**: land: setup script (Rust stable, crates vendored for offline tests)
+### Incident Patch 1: `099315b0` (2026-11-28)
+**Commit Message**: land: merge fix/552-review-tools onto main
 
-**File**: `.land/setup.sh` (added, +28/-0)
+Land-Tree: cda5d87a9163958354d777da5fbac86ad67fbeb5
+Land-Result: c26412a399f23e57336c199910329d2391c49eb5
+
+**File**: `crates/sem-mcp/src/agent_review.rs` (modified, +24/-5)
 ```diff
-@@ -0,0 +1,28 @@
-+#!/bin/bash
-+# Rust stable (standalone, no rustup, so it works for any user and HOME), the packages sem's Dockerfile builds
-+# with, and every crate vendored to /opt/cargo-vendor so the tests build and run offline.
-+set -e
-+export DEBIAN_FRONTEND=noninteractive
-+apt-get update -qq
-+apt-get install -y -qq --no-install-recommends curl ca-certificates xz-utils build-essential pkg-config \
-+  libssl-dev cmake git
-+v=1.100.0
-+curl -fsSL https://static.rust-lang.org/dist/rust-$v-x86_64-unknown-linux-gnu.tar.xz | tar -xJ -C /tmp
-+/tmp/rust-$v-x86_64-unknown-linux-gnu/install.sh --prefix=/usr/local \
-+  --components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu
-+rm -rf /tmp/rust-$v-x86_64-unknown-linux-gnu
-+export CARGO_HOME=/tmp/cargo-setup
-+(cd crates && cargo vendor --locked --versioned-dirs /opt/cargo-vendor > /dev/null)
-+rm -rf "$CARGO_HOME"
-+# Found from any working directory (cargo walks up to /), independent of the test user's HOME.
-+mkdir -p /.cargo
-+cat > /.cargo/config.toml <<'CFG'
-+[source.crates-io]
-+replace-with = "vendored-sources"
-+[source.vendored-sources]
-+directory = "/opt/cargo-vendor"
-+[net]
-+offline = true
-+CFG
-+chmod -R a+rX /opt/cargo-vendor /.cargo
-+cargo --version; rustc --version
+@@ -324,6 +324,18 @@ impl AgentReviewClient {
+         format!("{}{}", self.config.base_url.trim_end_matches('/'), path)
+     }
+ 
++    /// The URL of `rest` under one diff. Issue #552: the diff id goes into the path, so anything but a plain id
++    /// (letters, digits, `_`, `-`) is refused before a request is made; `../` could otherwise send the operator's
++    /// key to any path on sem-cloud.
++    fn diff_url(&self, diff_id: &str, rest: &str) -> Result<String, AgentReviewError> {
++        if !valid_diff_id(diff_id) {
++            return Err(AgentReviewError::Config(format!(
++                "'{diff_id}' is not a diff id; ids are letters, digits, '_' and '-'"
++            )));
++        }
++        Ok(self.url(&format!("/v1/diffs/{diff_id}/{rest}")))
++    }
++
+     fn auth_header(&self) -> String {
+         format!("Bearer {}", self.config.api_key)
+     }
+@@ -336,7 +348,7 @@ impl AgentReviewClient {
+         wait_ms: u64,
+     ) -> Result<AgentNext, AgentReviewError> {
+         let wait_ms = wait_ms.min(MAX_WAIT_MS);
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/next?wait_ms={wait_ms}"));
++        let url = self.diff_url(diff_id, &format!("agent/next?wait_ms={wait_ms}"))?;
+         let resp = self
+             .agent
+             .get(&url)
+@@ -358,7 +370,7 @@ impl AgentReviewClient {
+         content: &str,
+         partial: Option<bool>,
+     ) -> Result<(), AgentReviewError> {
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/reply"));
++        let url = self.diff_url(diff_id, "agent/reply")?;
+         let mut body = serde_json::json!({ "commentId": comment_id, "content": content });
+         if let Some(p) = partial {
+             body["partial"] = serde_json::json!(p);
+@@ -377,7 +389,7 @@ impl AgentReviewClient {
+         status: &str,
+         label: Option<&str>,
+     ) -> Result<(), AgentReviewError> {
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/presence"));
++        let url = self.diff_url(diff_id, "agent/presence")?;
+         let mut body = serde_json::json!({ "status": status });
+         if let Some(label) = label {
+             body["label"] = serde_json::json!(label);
+@@ -395,7 +407,7 @@ impl AgentReviewClient {
+     /// extracts common fields defensively so an unexpected shape degrades to
+     /// a short summary instead of a hard failure.
+     pub fn manifest(&self, diff_id: &str) -> Result<Value, AgentReviewError> {
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/manifest"));
++        let url = self.diff_url(diff_id, "manifest")?;
+         let resp = self
+             .agent
+             .get(&url)
+@@ -415,7 +427,7 @@ impl AgentReviewClient {
+         &self,
+         diff_id: &str,
+     ) -> Result<Vec<OpenBranch>, AgentReviewError> {
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/comments"));
++        let url = self.diff_url(diff_id, "comments")?;
+         let resp = self
+             .agent
+             .get(&url)
+@@ -434,6 +446,13 @@ impl AgentReviewClient {
+     }
+ }
+ 
++/// A diff id as sem-cloud issues them: non-empty, at most 128 characters, only letters, digits, `_` and `-`.
++pub(crate) fn valid_diff_id(diff_id: &str) -> bool {
++    !diff_id.is_empty()
++        && diff_id.len() <= 128
++        && diff_id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
++}
++
+ fn parse_agent_next(value: Value) -> Result<AgentNext, AgentReviewError> {
+     match value.get("status").and_then(Value::as_str) {
+         Some("branch") => {
+```
+
+**File**: `crates/sem-mcp/src/server.rs` (modified, +38/-5)
+```diff
+@@ -3578,7 +3578,7 @@ impl SemServer {
+ async fn join_review_impl(
+     Parameters(params): Parameters<JoinReviewParams>,
+ ) -> Result<CallToolResult, rmcp::ErrorData> {
+-    let client = match resolve_agent_review_client() {
++    let client = match resolve_agent_review_client(&params.diff_id) {
+         Ok(c) => c,
+         Err(result) => return Ok(result),
+     };
+@@ -3621,7 +3621,7 @@ async fn join_review_impl(
+ async fn wait_for_branch_impl(
+     Parameters(params): Parameters<WaitForBranchParams>,
+ ) -> Result<CallToolResult, rmcp::ErrorData> {
+-    let client = match resolve_agent_review_client() {
++    let client = match resolve_agent_review_client(&params.diff_id) {
+         Ok(c) => c,
+         Err(result) => return Ok(result),
+     };
+@@ -3669,7 +3669,7 @@ async fn wait_for_branch_impl(
+ async fn reply_to_branch_impl(
+     Parameters(params): Parameters<ReplyToBranchParams>,
+ ) -> Result<CallToolResult, rmcp::ErrorData> {
+-    let client = match resolve_agent_review_client() {
++    let client = match resolve_agent_review_client(&params.diff_id) {
+         Ok(c) => c,
+         Err(result) => return Ok(result),
+     };
+@@ -3711,7 +3711,7 @@ async fn reply_to_branch_impl(
+ async fn list_open_branches_impl(
+     Parameters(params): Parameters<ListOpenBranchesParams>,
+ ) -> Result<CallToolResult, rmcp::ErrorData> {
+-    let client = match resolve_agent_review_client() {
++    let client = match resolve_agent_review_client(&params.diff_id) {
+         Ok(c) => c,
+         Err(result) => return Ok(result),
+     };
+@@ -4653,6 +4653,21 @@ mod tests {
+         let _ = std::fs::remove_dir_all(root);
+     }
+ 
++    #[test]
++    fn review_tools_only_run_for_their_own_review_session() {
++        // Issue #552: no review session, another diff, or a path-like id is refused before any request is made.
++        assert!(review_session_allows(None, "abc123").is_err());
++        assert!(review_session_allows(Some(""), "abc123").is_err());
++        assert!(review_session_allows(Some("abc123"), "other").is_err());
++        assert!(review_session_allows(Some("abc123"), "../../v1/repos").is_err());
++        assert!(review_session_allows(Some("../../v1/repos"), "../../v1/repos").is_err());
++        assert!(review_session_allows(Some("abc123"), "abc123").is_ok());
++        for bad in ["../../v1/repos", "a/b", "a?b", "a#b", "", "a b", "%2e%2e"] {
++            assert!(!agent_review::valid_diff_id(bad), "{bad:?} should be refused");
++        }
++        assert!(agent_review::valid_diff_id("Ab9_-z"));
++    }
++
+     #[test]
+     fn path_to_slash_converts_backslashes() {
+         assert_eq!(path_to_slash(Path::new("a\\b\\c.py")), "a/b/c.py");
+@@ -5500,11 +5515,29 @@ fn tool_error(msg: impl Into<String>) -> CallToolResult {
+ /// resolution failure is reported as a normal (non-error) tool result
+ /// carrying the message — matching what every one of those call sites did
+ /// inline before this was factored out.
+-fn resolve_agent_review_client() -> Result<agent_review::AgentReviewClient, CallToolResult> {
++///
++/// Issue #552: the review tools act with the operator's sem-cloud key, so they only run in a session launched by
++/// `sem cloud review listen` (which sets `SEM_REVIEW_DIFF_ID`), and only for that session's own diff. Hiding them
++/// from `tools/list` was not enough, since any client can call a tool by name.
++fn resolve_agent_review_client(diff_id: &str) -> Result<agent_review::AgentReviewClient, CallToolResult> {
++    review_session_allows(std::env::var("SEM_REVIEW_DIFF_ID").ok().as_deref(), diff_id).map_err(tool_error)?;
+     agent_review::AgentReviewClient::from_env_or_credentials()
+         .map_err(|err| tool_error(err.to_string()))
+ }
+ 
++fn review_session_allows(session: Option<&str>, diff_id: &str) -> Result<(), String> {
++    let Some(session) = session.map(str::trim).filter(|s| !s.is_empty()) else {
++        return Err("review tools only run in a session started by `sem cloud review listen <diff>`".to_string());
++    };
++    if diff_id.trim() != session {
++        return Err(format!("this session reviews diff '{session}', not '{diff_id}'"));
++    }
++    if !agent_review::valid_diff_id(session) {
++        return Err(format!("'{session}' is not a diff id; ids are letters, digits, '_' and '-'"));
++    }
++    Ok(())
++}
++
+ /// Run a blocking `agent_review` client call on `spawn_blocking` and map a
+ /// task-join failure the same way every review-listener tool handler did:
+ /// an `rmcp` internal error naming which tool failed to rejoin. Factors out
+```
+
+---
+
+### Incident Patch 2: `4e82f670` (2026-11-28)
+**Commit Message**: land: merge fix/554-path-containment onto main
+
+Land-Tree: 7903cbbf279b8337a7c6bf5d173e625f640ec00e
+Land-Result: 318f210467031cbf69da27f89751ecb8090d4f1b
+
+**File**: `crates/sem-mcp/src/server.rs` (modified, +113/-25)
+```diff
+@@ -373,9 +373,12 @@ impl SemServer {
+             .to_string())
+     }
+ 
+-    fn resolve_file_path(repo_root: &Path, file_path: &str) -> (String, PathBuf) {
++    /// Issue #554: a path that ends up outside the repository, through `..`, an absolute path elsewhere or a symlink
++    /// that leads out, is refused. The path returned is the one that was checked, with `..` and symlinks resolved, so
++    /// the file a tool then opens is the file that passed the check.
++    fn resolve_file_path(repo_root: &Path, file_path: &str) -> Result<(String, PathBuf), String> {
+         let p = Path::new(file_path);
+-        if p.is_absolute() {
++        let (relative, requested) = if p.is_absolute() {
+             let relative_path = p
+                 .strip_prefix(repo_root)
+                 .ok()
+@@ -387,9 +390,14 @@ impl SemServer {
+                 .unwrap_or_else(|| file_path.replace('\\', "/"));
+             (relative, p.to_path_buf())
+         } else {
+-            let abs_path = repo_root.join(file_path);
+-            let relative_path = normalize_relative_path(p);
+-            (path_to_slash(&relative_path), abs_path)
++            (path_to_slash(&normalize_relative_path(p)), repo_root.join(file_path))
++        };
++        match contained_path(repo_root, &requested) {
++            Some(abs) => Ok((relative, abs)),
++            None => Err(format!(
++                "'{file_path}' is outside the repository at {}; use a path inside it",
++                repo_root.display()
++            )),
+         }
+     }
+ 
+@@ -1539,7 +1547,10 @@ impl SemServer {
+         // entities, not line numbers in anonymous files.
+         if let Some(needle) = params.text() {
+             let (_, all_entities) = self.live_graph(&ctx.repo_root).await;
+-            let scope = params.path().map(|p| Self::resolve_file_path(&ctx.repo_root, p).0);
++            let scope = match params.path().map(|p| Self::resolve_file_path(&ctx.repo_root, p)).transpose() {
++                Ok(scope) => scope.map(|(rel, _)| rel),
++                Err(e) => return Ok(tool_error(e)),
++            };
+             let scope = scope.as_deref();
+             if params.format() == "json" {
+                 let hits = Self::collect_text_hits(&all_entities, needle, scope);
+@@ -1635,7 +1646,10 @@ impl SemServer {
+             return Ok(CallToolResult::success(vec![Content::text(out)]));
+         }
+ 
+-        let (rel_path, abs_path) = Self::resolve_file_path(&ctx.repo_root, path);
++        let (rel_path, abs_path) = match Self::resolve_file_path(&ctx.repo_root, path) {
++            Ok(found) => found,
++            Err(e) => return Ok(tool_error(e)),
++        };
+         let (entities, include_file) = if abs_path.is_file() {
+             if !params.no_default_excludes() && is_default_excluded(&rel_path) {
+                 return Ok(tool_error(format!(
+@@ -1846,7 +1860,10 @@ impl SemServer {
+         };
+ 
+         let pathspecs: Vec<String> = if let Some(ref fp) = params.file_path {
+-            let (rel, abs_path) = Self::resolve_file_path(&ctx.repo_root, fp);
++            let (rel, abs_path) = match Self::resolve_file_path(&ctx.repo_root, fp) {
++                Ok(found) => found,
++                Err(e) => return Ok(tool_error(e)),
++            };
+             if let Some(err) = pathspec_error(&ctx.git, &scope, &rel, fp, &abs_path) {
+                 return Ok(tool_error(err));
+             }
+@@ -1903,7 +1920,10 @@ impl SemServer {
+             Ok(ctx) => ctx,
+             Err(err) => return Ok(tool_error(err)),
+         };
+-        let (rel_path, abs_path) = Self::resolve_file_path(&ctx.repo_root, &params.file_path);
++        let (rel_path, abs_path) = match Self::resolve_file_path(&ctx.repo_root, &params.file_path) {
++            Ok(found) => found,
++            Err(e) => return Ok(tool_error(e)),
++        };
+         let content = match Self::read_file_at(&abs_path, &rel_path) {
+             Ok(content) => content,
+             Err(err) => return Ok(tool_error(err)),
+@@ -2001,7 +2021,10 @@ impl SemServer {
+         // built, as context mode does.
+         let explicit_rel = match params.file_path.as_deref() {
+             Some(fp) => {
+-                let (rel_path, abs_path) = Self::resolve_file_path(&ctx.repo_root, fp);
++                let (rel_path, abs_path) = match Self::resolve_file_path(&ctx.repo_root, fp) {
++                    Ok(found) => found,
++                    Err(e) => return Ok(tool_error(e)),
++                };
+                 if let Some(err) = file_path_error(fp, &abs_path) {
+                     return Ok(tool_error(err));
+                 }
+@@ -2246,10 +2269,10 @@ impl SemServer {
+         let Some(entity_name) = params.entity_name else {
+             let limit = params.limit.unwrap_or(50);
+             let (rel_file, analytics) = {
+-                let rel_file = params.file_path.as_ref().map(|fp| {
+-                    let (rel, _) = Self::resolve_file_path(&ctx.repo_root, fp);
+-                    rel
+-                });
++                
 ```
 
 #### Recent Merged Pull Requests:
@@ -1931,58 +2190,56 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. land: setup script (Rust stable, crates vendored for offline tests)
+## X. land: merge fix/552-review-tools onto main
 
 **RULE**:
-When implementing operations in `.land/setup.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/sem-mcp/src/agent_review.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ab7cfb2`: land: setup script (Rust stable, crates vendored for offline tests). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `099315b0`: land: merge fix/552-review-tools onto main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.land/setup.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sem-mcp/src/agent_review.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#!/bin/bash
-# Rust stable (standalone, no rustup, so it works for any user and HOME), the packages sem's Dockerfile builds
-# with, and every crate vendored to /opt/cargo-vendor so the tests build and run offline.
-set -e
-export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq --no-install-recommends curl ca-certificates xz-utils build-essential pkg-config \
-  libssl-dev cmake git
-v=1.100.0
-curl -fsSL https://static.rust-lang.org/dist/rust-$v-x86_64-unknown-linux-gnu.tar.xz | tar -xJ -C /tmp
-/tmp/rust-$v-x86_64-unknown-linux-gnu/install.sh --prefix=/usr/local \
-  --components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu
-rm -rf /tmp/rust-$v-x86_64-unknown-linux-gnu
-export CARGO_HOME=/tmp/cargo-setup
-(cd crates && cargo vendor --locked --versioned-dirs /opt/cargo-vendor > /dev/null)
-rm -rf "$CARGO_HOME"
-# Found from any working directory (cargo walks up to /), independent of the test user's HOME.
-mkdir -p /.cargo
-cat > /.cargo/config.toml <<'CFG'
-[source.crates-io]
-replace-with = "vendored-sources"
-[source.vendored-sources]
-directory = "/opt/cargo-vendor"
-[net]
-offline = true
-CFG
-chmod -R a+rX /opt/cargo-vendor /.cargo
-cargo --version; rustc --version
+    /// The URL of `rest` under one diff. Issue #552: the diff id goes into the path, so anything but a plain id
+    /// (letters, digits, `_`, `-`) is refused before a request is made; `../` could otherwise send the operator's
+    /// key to any path on sem-cloud.
+    fn diff_url(&self, diff_id: &str, rest: &str) -> Result<String, AgentReviewError> {
+        if !valid_diff_id(diff_id) {
+            return Err(AgentReviewError::Config(format!(
+                "'{diff_id}' is not a diff id; ids are letters, digits, '_' and '-'"
+            )));
+        }
+        Ok(self.url(&format!("/v1/diffs/{diff_id}/{rest}")))
+    }
+
+        let url = self.diff_url(diff_id, &format!("agent/next?wait_ms={wait_ms}"))?;
+        let url = self.diff_url(diff_id, "agent/reply")?;
+        let url = self.diff_url(diff_id, "agent/presence")?;
+        let url = self.diff_url(diff_id, "manifest")?;
+        let url = self.diff_url(diff_id, "comments")?;
+/// A diff id as sem-cloud issues them: non-empty, at most 128 characters, only letters, digits, `_` and `-`.
+pub(crate) fn valid_diff_id(diff_id: &str) -> bool {
+    !diff_id.is_empty()
+        && diff_id.len() <= 128
+        && diff_id.bytes().all(|b| b.is
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/next?wait_ms={wait_ms}"));
+        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/reply"));
+        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/presence"));
+        let url = self.url(&format!("/v1/diffs/{diff_id}/manifest"));
+        let url = self.url(&format!("/v1/diffs/{diff_id}/comments"));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ab7cfb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `099315b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

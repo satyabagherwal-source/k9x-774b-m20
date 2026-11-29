@@ -14280,3 +14280,5 @@
 | `CYCLE-20261129-P6PL` | `2026-11-29T06:32:22.329Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`614c56f8...`) |
 | `CYCLE-20261129-0SEC` | `2026-11-29T06:41:23.652Z` | `moonshotai/Kimi-K3.1-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md` | Yes (`e6f397d4...`) |
 | `CYCLE-20261129-151O` | `2026-11-29T06:41:40.044Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11212` | Yes (`d3eba095...`) |
+| `CYCLE-20261129-C9YO` | `2026-11-29T06:50:19.632Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`a484a374...`) |
+| `CYCLE-20261129-CB23` | `2026-11-29T06:50:21.051Z` | `Ataraxy-Labs/sem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11213` | Yes (`866e0e99...`) |

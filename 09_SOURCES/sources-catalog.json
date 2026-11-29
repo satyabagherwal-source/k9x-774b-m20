@@ -6343,10 +6343,10 @@
     "repository": "Ataraxy-Labs/sem",
     "platform": "github",
     "sourceUrl": "https://github.com/Ataraxy-Labs/sem",
-    "sourceVersion": "e98c27d7",
+    "sourceVersion": "099315b0",
     "license": "Apache-2.0",
-    "contentHash": "9ea7fcba4b6be076e6c48c460676d889e243b7efe88d00e41df045d5e13cfe5b",
-    "lastHarvestedAt": "2026-11-24T19:36:00.301Z",
+    "contentHash": "866e0e99650bb9495a9906ac94b15b946015e7360fe01d3d364777f592d3932d",
+    "lastHarvestedAt": "2026-11-29T06:50:21.055Z",
     "learningId": "learn-github-ataraxy-labs-sem"
   },
   "komi-store-komi-store": {
@@ -11885,8 +11885,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
     "sourceVersion": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4",
     "license": "Open-Source",
-    "contentHash": "083251552c7770fb32c0571141dac570552e20023a6daece34d8921e6527f787",
-    "lastHarvestedAt": "2026-11-25T23:41:38.066Z",
+    "contentHash": "a484a374f4af9a0e3d8cccd48736c48f2f9d4987028e4340fc43c727af3e5da7",
+    "lastHarvestedAt": "2026-11-29T06:50:19.636Z",
     "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4"
   },
   "hf-moonshotai-kimi-k3.1-pro": {

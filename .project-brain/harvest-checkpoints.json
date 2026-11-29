@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T06:41:40.058Z",
+  "last_updated": "2026-11-29T06:50:21.065Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9606,14 +9606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ataraxy-labs-sem",
-      "content_hash": "9ea7fcba4b6be076e6c48c460676d889e243b7efe88d00e41df045d5e13cfe5b",
-      "verified_at": "2026-11-24T19:36:00.318Z",
+      "content_hash": "866e0e99650bb9495a9906ac94b15b946015e7360fe01d3d364777f592d3932d",
+      "verified_at": "2026-11-29T06:50:21.064Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T19:36:00.318Z"
+      "last_updated": "2026-11-29T06:50:21.064Z"
     },
     "komi-store/komi-store": {
       "repository": "komi-store/komi-store",
@@ -17886,14 +17886,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-      "content_hash": "083251552c7770fb32c0571141dac570552e20023a6daece34d8921e6527f787",
-      "verified_at": "2026-11-25T23:41:38.084Z",
+      "content_hash": "a484a374f4af9a0e3d8cccd48736c48f2f9d4987028e4340fc43c727af3e5da7",
+      "verified_at": "2026-11-29T06:50:19.644Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T23:41:38.084Z"
+      "last_updated": "2026-11-29T06:50:19.644Z"
     },
     "moonshotai/Kimi-K3.1-Pro": {
       "repository": "moonshotai/Kimi-K3.1-Pro",
