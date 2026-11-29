@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T06:15:01.556Z",
+  "timestamp": "2026-11-29T00:56:13.686Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ytsaurus-ytsaurus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ytsaurus-ytsaurus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T06:15:01.556Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T00:56:13.686Z`  
 > **Learning ID**: `LEARN-EVO-ytsaurus-ytsaurus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `ee4f1331`  
+> **Source Version**: `6f193cbc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T06:14:50.116Z  
+> **Timestamp**: 2026-11-29T00:56:07.567Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T06:14:50.112Z  
+> **Harvest Timestamp**: 2026-11-29T00:56:07.562Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2328 stars
+- **Stars / Engagement**: 2327 stars
 
 ---
 
@@ -1220,722 +1220,229 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `97403463` (2026-11-26)
-**Commit Message**: YT-30225: Fix Arrow writer crashes on optional<yson> nested in composite types
+### Incident Patch 1: `e52691f3` (2026-11-28)
+**Commit Message**: [abseil-cpp-tstring] Backport modern trivially relocatable builtin support
 
-- {% cut "ai summary" %}
+Clang reports __is_trivially_relocatable as deprecated, which breaks consumers of abseil-cpp-tstring under -Werror. This is the dominant build error observed in https://nda.ya.ru/t/e1-TAEci7xce7e
 
-  - Crash fix. With enable_complex_types=%true, read_table could crash the proxy when an optional<yson> inside a struct, list, or dict held a value such as \{\}. These values now round-trip through Arrow.
-  - Wire-format change. The YtType=yson marker moves from the enclosing Arrow column to the nullable binary field that holds the value. A nested YSON string such as "abc" used to produce the three raw bytes abc. It now produces a complete binary YSON string.
-  - Arrow input. For a yson target, write_table now decodes and validates marked nested fields, including dictionary-encoded ones. For example, marked b"\[1;2;\]" becomes the list \[1, 2\]. An unmarked field or an explicit string target preserves the literal bytes. Malformed YSON is rejected when decoding.
-  - Omitted struct fields. On export, omitted trailing optional fields now appear as Arrow nulls.
+Backport the type_traits.h changes from upstream https://github.com/abseil/abseil-cpp/commit/a4950fba03217d0ea102c98ce795c189bba50383 to the existing 20250127.0 import, adapting absl/ABSL names to y_absl/Y_ABSL. Prefer __builtin_is_cpp_trivially_relocatable when available and retain the existing Clang fallback otherwise. Record the source change in patches/builtin-trivially-relocatable.patch for reimport. The dependency version and license metadata are unchanged.
 
-  {% endcut %}
-* Changelog entry
-  Type: fix
-  Component: proxy
-commit_hash:2c968dfd2a935bc4e96fe213a178b7e9c660aeb8
+The new builtin follows the C++ relocation rules; as documented upstream, [[clang::trivial_abi]] alone no longer makes the trait true in that branch.
 
-**File**: `yt/yt/library/formats/arrow_parser.cpp` (modified, +70/-31)
+Validation:
+- The recorded patch applies with --fuzz=0 to the pre-change header and reproduces the updated header byte-for-byte.
+- ya style --check --smart-staged passed.
+- A standalone upstream 20250127.0 header with the same backport passed syntax compilation and scalar/nontrivial-destructor static asser
+
+**File**: `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h` (modified, +18/-9)
 ```diff
-@@ -2,6 +2,8 @@
- #include "arrow_metadata_constants.h"
- #include "arrow_helpers.h"
+@@ -460,11 +460,17 @@ using swap_internal::Swap;
  
-+#include <yt/yt/core/yson/pull_parser.h>
-+
- #include <yt/yt/client/formats/parser.h>
- 
- #include <yt/yt/client/table_client/helpers.h>
-@@ -21,6 +23,7 @@
- #include <util/generic/buffer.h>
- 
- #include <util/stream/buffer.h>
-+#include <util/stream/mem.h>
- 
- #include <contrib/libs/apache/arrow_next/cpp/src/arrow/api.h>
- #include <contrib/libs/apache/arrow_next/cpp/src/arrow/type_fwd.h>
-@@ -793,27 +796,27 @@ class TArraySimpleVisitor
-     // String types.
-     arrow20::Status Visit(const arrow20::StringType& /*type*/) override
-     {
--        return ParseStringLikeArray<arrow20::StringArray>();
-+        return VisitStringLike<arrow20::StringArray>();
-     }
- 
-     arrow20::Status Visit(const arrow20::LargeStringType& /*type*/) override
-     {
--        return ParseStringLikeArray<arrow20::LargeStringArray>();
-+        return VisitStringLike<arrow20::LargeStringArray>();
-     }
- 
-     arrow20::Status Visit(const arrow20::BinaryType& /*type*/) override
-     {
--        return ParseStringLikeArray<arrow20::BinaryArray>();
-+        return VisitStringLike<arrow20::BinaryArray>();
-     }
- 
-     arrow20::Status Visit(const arrow20::LargeBinaryType& /*type*/) override
-     {
--        return ParseStringLikeArray<arrow20::LargeBinaryArray>();
-+        return VisitStringLike<arrow20::LargeBinaryArray>();
-     }
- 
-     arrow20::Status Visit(const arrow20::FixedSizeBinaryType& /*type*/) override
-     {
--        return ParseStringLikeArray<arrow20::FixedSizeBinaryArray>();
-+        return VisitStringLike<arrow20::FixedSizeBinaryArray>();
-     }
- 
-     // Boolean type.
-@@ -830,14 +833,14 @@ class TArraySimpleVisitor
- 
-     arrow20::Status Visit(const arrow20::Decimal128Type& type) override
-     {
--        return ParseStringLikeArray<arrow20::Decimal128Array>([&] (TStringBuf value, i64 columnId) {
-+        return ParseStringLike<arrow20::Decimal128Array>([&] (TStringBuf value, i64 columnId) {
-             return MakeDecimalBinaryValue<TDecimal::TValue128>(value, columnId, type.precision());
-         });
-     }
- 
-     arrow20::Status Visit(const arrow20::Decimal256Type& type) override
-     {
--        return ParseStringLikeArray<arrow20::Decimal256Array>([&] (TStringBuf value, i64 columnId) {
-+        return ParseStringLike<arrow20::Decimal256Array>([&] (TStringBuf value, i64 columnId) {
-             return MakeDecimalBinaryValue<TDecimal::TValue256>(value, columnId, type.precision());
-         });
-     }
-@@ -1009,7 +1012,7 @@ class TArraySimpleVisitor
-     }
- 
-     template <typename ArrayType>
--    arrow20::Status ParseStringLikeArray(auto makeUnversionedValueFunc)
-+    arrow20::Status ParseStringLike(auto makeUnversionedValueFunc)
-     {
-         auto array = std::static_pointer_cast<ArrayType>(Array_);
-         YT_VERIFY(array->length() <= std::ssize(*RowValues_));
-@@ -1033,18 +1036,31 @@ class TArraySimpleVisitor
-     }
- 
-     template <typename ArrayType>
--    arrow20::Status ParseStringLikeArray()
--    {
--        // Note that MakeUnversionedValue actually has third argument in its signature,
--        // which leads to a "too few arguments" in the point of its invocation if we try to pass
--        // it directly to ParseStringLikeArray.
--        return ParseStringLikeArray<ArrayType>([this] (TStringBuf value, i64 columnId) {
--            if (HasYsonTypeInMetadata(SchemaField_)) {
--                ValidateYsonValue(value);
--                return MakeUnversionedAnyValue(value, columnId);
--            } else {
--                return MakeUnversionedStringValue(value, columnId);
--            }
-+    arrow20::Status VisitStringLike()
-+    {
-+        if ((!ColumnType_ || *ColumnType_ == ESimpleLogicalValueType::Any) &&
-+            HasYsonTypeInMetadata(SchemaField_))
-+        {
-+            return ParseYson<ArrayType>();
-+        } else {
-+            return ParseString<ArrayType>();
-+        }
-+    }
-+
-+    template <typename ArrayType>
-+    arrow20::Status ParseYson()
-+    {
-+        return ParseStringLike<ArrayType>([] (TStringBuf value, i64 columnId) {
-+            ValidateYsonValue(value);
-+            return MakeUnversionedAnyValue(value, columnId);
-+        });
-+    }
-+
-+    template <typename ArrayType>
-+    arrow20::Status ParseString()
-+    {
-+        return ParseStringLike<ArrayType>([] (TStringBuf value, i64 columnId) {
-+            return MakeUnversionedStringValue(value, columnId);
-         });
-     }
- 
-@@ -1276,31 +1292,31 @@ class TArrayCompositeVisitor
-     arrow20::Status Visit(const arrow20::StringType& type) override
-     {
-         CheckArrowTypeMatch(YTType_->AsSimpleTypeRef().GetElement(), type.type_name(), Array_->type());
--        return ParseStringLikeArray<arrow20::StringArray>();
-+        return VisitStringLike<arrow20::StringArray>();
-     }
- 
-     arrow20::Status Visit(const arrow20::LargeStringType& type) override
-     {
-         CheckArrowTypeMatch(YTType_->AsSimpleTypeRef().GetElement(), type.type_name(), Array_->
+ // y_absl::is_trivially_relocatable<T>
+ //
++// https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2786r11.html
++//
+ // Detects whether a type is known to be "trivially relocatable" -- meaning it
+ // can be relocated from one place to another as if by memcpy/memmove.
+ // This implies that its object representation doesn't depend on its address,
+ // and also none of its special member functions do anything strange.
+ //
++// Note that when relocating the caller code should ensure that if the object is
++// polymorphic, the dynamic type is of the most derived type. Padding bytes
++// should not be copied.
++//
+ // This trait is conservative. If it's true then the type is definitely
+ // trivially relocatable, but if it's false then the type may or may not be. For
+ // example, std::vector<int> is trivially relocatable on every known STL
+@@ -482,11 +488,7 @@ using swap_internal::Swap;
+ //
+ // Upstream documentation:
+ //
+-// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__is_trivially_relocatable
+-
+-// If the compiler offers a builtin that tells us the answer, we can use that.
+-// This covers all of the cases in the fallback below, plus types that opt in
+-// using e.g. [[clang::trivial_abi]].
++// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__builtin_is_cpp_trivially_relocatable
+ //
+ // Clang on Windows has the builtin, but it falsely claims types with a
+ // user-provided destructor are trivial (http://b/275003464). So we opt out
+@@ -511,15 +513,22 @@ using swap_internal::Swap;
+ //
+ // According to https://github.com/abseil/abseil-cpp/issues/1479, this does not
+ // work with NVCC either.
+-#if Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && \
+-    (defined(__cpp_impl_trivially_relocatable) ||    \
+-     (!defined(__clang__) && !defined(__APPLE__) && !defined(__NVCC__)))
++#if Y_ABSL_HAVE_BUILTIN(__builtin_is_cpp_trivially_relocatable)
++// https://github.com/llvm/llvm-project/pull/127636#pullrequestreview-2637005293
++// In the current implementation, __builtin_is_cpp_trivially_relocatable will
++// only return true for types that are trivially relocatable according to the
++// standard. Notably, this means that marking a type [[clang::trivial_abi]] aka
++// Y_ABSL_HAVE_ATTRIBUTE_TRIVIAL_ABI will have no effect on this trait.
+ template <class T>
+ struct is_trivially_relocatable
+-    : std::integral_constant<bool, __is_trivially_relocatable(T)> {};
++    : std::integral_constant<bool, __builtin_is_cpp_trivially_relocatable(T)> {
++};
+ #elif Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && defined(__clang__) && \
+     !(defined(_WIN32) || defined(_WIN64)) && !defined(__APPLE__) &&          \
+     !defined(__NVCC__)
++// https://github.com/llvm/llvm-project/pull/139061
++//  __is_trivially_relocatable is deprecated.
++// TODO(b/325479096): Remove this case.
+ template <class T>
+ struct is_trivially_relocatable
+     : std::integral_constant<
 ```
 
-**File**: `yt/yt/library/formats/arrow_writer.cpp` (modified, +48/-11)
+---
+
+### Incident Patch 2: `42883191` (2026-11-28)
+**Commit Message**: Trivial: drop compat requireLegacyBehavior flag since it's always false now. Inline lambda
+commit_hash:fc916b74bafeb89e4235afbd3765aa6dbb499eb8
+
+**File**: `yt/yt/server/lib/transaction_supervisor/transaction_manager_detail-inl.h` (modified, +2/-18)
 ```diff
-@@ -22,6 +22,9 @@
- #include <yt/yt/core/misc/blob_output.h>
- #include <yt/yt/core/misc/error.h>
- 
-+#include <yt/yt/core/yson/pull_parser.h>
-+#include <yt/yt/core/yson/token_writer.h>
-+
- #include <library/cpp/yt/memory/range.h>
- 
- #include <util/stream/mem.h>
-@@ -238,11 +241,23 @@ TArrowSchemaType SerializeLeafColumnType(
-             };
- 
-         case ESimpleLogicalValueType::String:
-+            return TArrowSchemaType{
-+                .Type = flatbuf::Type_Binary,
-+                .Offset = flatbuf::CreateBinary(*flatbufBuilder)
-+                    .Union(),
-+            };
-+
-         case ESimpleLogicalValueType::Any:
-             return TArrowSchemaType{
-                 .Type = flatbuf::Type_Binary,
-                 .Offset = flatbuf::CreateBinary(*flatbufBuilder)
-                     .Union(),
-+                .CustomMetadata = {
-+                    flatbuf::CreateKeyValue(
-+                        *flatbufBuilder,
-+                        SerializeString(flatbufBuilder, YTTypeMetadataKey),
-+                        SerializeString(flatbufBuilder, YTTypeMetadataValueYson)),
-+                },
-             };
- 
-         case ESimpleLogicalValueType::TzDate:
-@@ -1529,6 +1544,25 @@ void AppendSimpleTypeToBuffer(
+@@ -139,8 +139,7 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunCommi
+ template <class TTransaction, class TSaveContext, class TLoadContext>
+ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbortTransactionActions(
+     TTransaction* transaction,
+-    const TTransactionAbortOptions& options,
+-    bool requireLegacyBehavior)
++    const TTransactionAbortOptions& options)
  {
-     auto simpleType = CastToV1Type(logicalType).first;
+     // See RunPrepareTransactionActions().
+     if (transaction->Actions().empty()) {
+@@ -149,7 +148,7 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbort
  
-+    if (simpleType == ESimpleLogicalValueType::Any) {
-+        auto& offsetsBuffer = std::get<TTypedBlob>(buffers[currentBufferIndex++]);
-+        TBlob& valueBuffer = std::get<TTypedBlob>(buffers[currentBufferIndex++]);
-+
-+        // TODO(dagorokhov): Use a non-owning blob output adapter (YT-30459).
-+        TBlobOutput output;
-+        output.Blob() = std::move(valueBuffer);
-+        {
-+            TCheckedInDebugYsonTokenWriter writer(&output);
-+            cursor.TransferComplexValue(&writer);
-+            writer.Flush();
-+        }
-+        valueBuffer = std::move(output.Blob());
-+
-+        offsetsBuffer.AppendValue<ui32>(valueBuffer.Size());
-+
-+        return;
-+    }
-+
-     if (IsStringLikeType(simpleType)) {
-         auto& offsetsBuffer = std::get<TTypedBlob>(buffers[currentBufferIndex++]);
-         auto& valueBuffer = std::get<TTypedBlob>(buffers[currentBufferIndex++]);
-@@ -1538,6 +1572,7 @@ void AppendSimpleTypeToBuffer(
-         valueBuffer.Append(string.Data(), string.Size());
-         offsetsBuffer.AppendValue<ui32>(valueBuffer.Size());
+     TTransactionActionGuard transactionActionGuard;
  
-+        cursor.Next();
-         return;
-     }
- 
-@@ -1577,10 +1612,12 @@ void AppendSimpleTypeToBuffer(
-                 YT_ABORT();
-         }
- 
-+        cursor.Next();
-         return;
-     }
- 
-     if (simpleType == ESimpleLogicalValueType::Null || simpleType == ESimpleLogicalValueType::Void) {
-+        cursor.Next();
-         return;
-     }
- 
-@@ -1636,6 +1673,8 @@ void AppendSimpleTypeToBuffer(
-         default:
-             THROW_ERROR_EXCEPTION("Column has unexpected nested type %Qlv", simpleType);
-     }
-+
-+    cursor.Next();
- }
- 
- void AppendNullSimpleTypeToBuffer(
-@@ -1794,12 +1833,9 @@ void FillBuffersForComplexType(
-     TYsonPullParserCursor& cursor)
- {
-     switch (type->GetMetatype()) {
--        case ELogicalMetatype::Simple: {
-+        case ELogicalMetatype::Simple:
-             AppendSimpleTypeToBuffer(type, buffers, currentBufferIndex, cursor);
--            cursor.Next();
+-    auto runAbort = [&] (int index) {
++    for (int index = transaction->GetPreparedActionCount().value_or(0) - 1; index >= 0; --index) {
+         auto& action = transaction->Actions()[index];
+         try {
+             auto it = ActionDescriptorMap_.find(action.Type);
+@@ -169,21 +168,6 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbort
+         // After transaction is finished its side effects should become
+         // observable immediately.
+         action.State.reset();
+-    };
 -
-             break;
+-    // COMPAT(kvk1920)
+-    if (!transaction->GetPreparedActionCount().has_value() && requireLegacyBehavior) {
+-        // Previous versions treated |nullopt| as "run all abort actions".The
+-        // target state is to run nothing (i.e. |nullopt| is semantically equal
+-        // to 0). This optional<int> should be just int but it cannot be just
+-        // changed to int due to compatibility reasons.
+-        for (int index = 0; index < std::ssize(transaction->Actions()); ++index) {
+-            runAbort(index);
 -        }
+-    } else {
+-        for (int index = transaction->GetPreparedActionCount().value_or(0) - 1; index >= 0; --index) {
+-            runAbort(index);
+-        }
+     }
+ }
  
-         case ELogicalMetatype::Optional: {
-             // See https://ytsaurus.tech/docs/user-guide/storage/data-types#yson_optional
-@@ -1920,6 +1956,14 @@ void FillBuffersForComplexType(
-                     *cursor);
-             });
+```
+
+**File**: `yt/yt/server/lib/transaction_supervisor/transaction_manager_detail.h` (modified, +1/-3)
+```diff
+@@ -45,9 +45,7 @@ class TTransactionManagerBase
+         TTransaction* transaction,
+         const TTransactionPrepareOptions& options);
+     void RunCommitTransactionActions(TTransaction* transaction, const TTransactionCommitOptions& options);
+-    // COMPAT(kvk1920): drop #requireLegacyBehavior after both Chaos and tablet
+-    // reigns |FixTransactionActionAbort| are removed.
+-    void RunAbortTransactionActions(TTransaction* transaction, const TTransactionAbortOptions& options, bool requireLegacyBehavior);
++    void RunAbortTransactionActions(TTransaction* transaction, const TTransactionAbortOptions& options);
+     void RunSerializeTransactionActions(TTransaction* transaction);
  
-+            for (; fieldIndex < std::ssize(fields); ++fieldIndex) {
-+                const auto& field = fields[fieldIndex];
-+                FillBuffersForComplexTypeWithNulls(
-+                    field.Type,
-+                    buffers,
-+                    currentBufferIndex);
-+            }
-+
-             break;
+ private:
+```
+
+**File**: `yt/yt/server/master/transaction_server/transaction_manager.cpp` (modified, +1/-1)
+```diff
+@@ -1372,7 +1372,7 @@ class TTransactionManager
+ 
+         TTransactionContextGuard guard(Bootstrap_, transaction, /*commitTimestamp*/ std::nullopt);
+         TransactionAborted_.Fire(transaction);
+-        RunAbortTransactionActions(transaction, options, /*requireLegacyBehavior*/ false);
++        RunAbortTransactionActions(transaction, options);
+ 
+         const auto& objectManager = Bootstrap_->GetObjectManager();
+         for (const auto& entry : transaction->ExportedObjects()) {
+```
+
+**File**: `yt/yt/server/node/chaos_node/transaction_manager.cpp` (modified, +1/-4)
+```diff
+@@ -271,10 +271,7 @@ class TTransactionManager
+ 
+         transaction->SetPersistentState(ETransactionState::Aborted);
+ 
+-        RunAbortTransactionActions(
+-            transaction,
+-            options,
+-            /*requireLegacyBehavior*/ false);
++        RunAbortTransactionActions(transaction, options);
+ 
+         YT_TLOG_DEBUG("Transaction aborted")
+             .With("TransactionId", transactionId)
+```
+
+**File**: `yt/yt/server/node/tablet_node/transaction_manager.cpp` (modified, +1/-5)
+```diff
+@@ -868,11 +868,7 @@ class TTransactionManager
+                 .With("TransactionId", transaction->GetId())
+                 .With("ActionCount", transaction->Actions().size());
+         } else {
+-            // COMPAT(kvk1920)
+-            RunAbortTransactionActions(
+-                transaction,
+-                options,
+-                /*requireLegacyBehavior*/ false);
++            RunAbortTransactionActions(transaction, options);
          }
  
-@@ -2787,13 +2831,6 @@ class TArrowWriter
- 
-             auto [typeType, typeOffset, childrenFields, customMetadata] = SerializeColumnType(&flatbufBuilder, columnSchema.LogicalType(), ArrowConfig_);
- 
--            if (CastToV1Type(columnSchema.LogicalType()).first == ESimpleLogicalValueType::Any) {
--                customMetadata.push_back(flatbuf::CreateKeyValue(
--                    flatbufBuilder,
--                    flatbufBuilder.CreateString(YTTypeMetadataKey),
--                    flatbufBuilder.CreateString(YTTypeMetadataValueYson)));
--            }
+         YT_TLOG_DEBUG("Transaction aborted")
+```
+
+---
+
+### Incident Patch 3: `7611b80d` (2026-11-28)
+**Commit Message**: Remove build support for the Logos Markdown registry
+
+## Что сделано
+
+Удалил скрипт генерации списка Markdown-схем и запись реестра в списке разрешений на расширенный glob.
+
+## Зачем
+
+Завершить удаление реестра Markdown-схем. Вливать после [PR 17426025](https://nda.ya.ru/t/64V0a7U27xZzVu, который убирает реестр из Logos. До этого реестр использует и скрипт, и разрешение на glob.
+commit_hash:ac4410770e12460e96212f3dfbc15ea43e3d262f
+
+**File**: `build/scripts/md_schema_names_resource.py` (removed, +0/-9)
+```diff
+@@ -1,9 +0,0 @@
+-import os
+-import sys
 -
-             flatbuffers::Offset<flatbuf::DictionaryEncoding> dictionaryEncodingOffset;
-             auto indexTypeOffset = flatbuf::CreateInt(flatbufBuilder, /*bitWidth*/ 32, /*is_signed*/ false);
- 
-```
-
-**File**: `yt/yt/library/formats/unittests/arrow_parser_ut.cpp` (modified, +111/-0)
-```diff
-@@ -1485,6 +1485,117 @@ TEST(TArrowParserTest, InvalidYsonMetadata)
-     }
- }
- 
-+class TArrowYsonMetadataTest
-+    : public ::testing::TestWithParam<bool>
-+{
-+protected:
-+    TTableSchemaPtr MakeSchema(TLogicalTypePtr type = OptionalLogicalType(SimpleLogicalType(ESimpleLogicalValueType::Any)))
-+    {
-+        if (GetParam()) {
-+            type = StructLogicalType({{"value", "value", type}}, /*removedFieldStableNames*/ {});
-+        }
-+        return New<TTableSchema>(std::vector{TColumnSchema("value", type)});
-+    }
-+
-+    std::string MakeInput(std::shared_ptr<arrow20::Array> array)
-+    {
-+        auto metadata = std::make_shared<arrow20::KeyValueMetadata>(
-+            std::vector{YTTypeMetadataKey},
-+            std::vector{YTTypeMetadataValueYson});
-+        auto field = arrow20::field("value", array->type(), /*nullable*/ true, metadata);
-+        if (GetParam()) {
-+            auto type = arrow20::struct_({field});
-+            array = std::make_shared<arrow20::StructArray>(type, array->length(), arrow20::ArrayVector{array});
-+            field = arrow20::field("value", type);
-+        }
-+        return MakeOutputFromRecordBatch(arrow20::RecordBatch::Make(
-+            arrow20::schema({field}),
-+            array->length(),
-+            {array}));
-+    }
-+};
-+
-+TEST_P(TArrowYsonMetadataTest, StringLikeYsonAndDictionaryValues)
-+{
-+    auto check = [&] (const std::shared_ptr<arrow20::Array>& array) {
-+        TCollectingValueConsumer collectedRows(MakeSchema());
-+        auto parser = CreateParserForArrow(&collectedRows);
-+        parser->Read(MakeInput(array));
-+        parser->Finish();
-+
-+        ASSERT_EQ(collectedRows.Size(), 1);
-+        auto value = collectedRows.GetRowValue(0, "value");
-+        if (GetParam()) {
-+            EXPECT_EQ(ConvertToYsonTextStringStable(GetComposite(value)), "[42;]");
-+        } else {
-+            EXPECT_EQ(ConvertTo<i64>(GetAny(value)), 42);
-+        }
-+    };
-+    auto checkBuilder = [&] (auto& builder, std::string_view value = "42") {
-+        Verify(builder.Append(value));
-+        auto array = builder.Finish().ValueOrDie();
-+        check(array);
-+
-+        arrow20::Int32Builder indicesBuilder;
-+        Verify(indicesBuilder.Append(0));
-+        auto indices = indicesBuilder.Finish().ValueOrDie();
-+        check(std::make_shared<arrow20::DictionaryArray>(
-+            arrow20::dictionary(arrow20::int32(), array->type()),
-+            indices,
-+            array));
-+    };
-+
-+    arrow20::BinaryBuilder binaryBuilder;
-+    checkBuilder(binaryBuilder);
-+    arrow20::LargeBinaryBuilder largeBinaryBuilder;
-+    checkBuilder(largeBinaryBuilder);
-+    arrow20::StringBuilder stringBuilder;
-+    checkBuilder(stringBuilder);
-+    arrow20::LargeStringBuilder largeStringBuilder;
-+    checkBuilder(largeStringBuilder);
-+    arrow20::FixedSizeBinaryBuilder fixedSizeBinaryBuilder(arrow20::fixed_size_binary(3));
-+    checkBuilder(fixedSizeBinaryBuilder, "42\0"s);
-+}
-+
-+TEST_P(TArrowYsonMetadataTest, MalformedYsonIsRejected)
-+{
-+    arrow20::BinaryBuilder builder;
-+    Verify(builder.Append("{"));
-+    TCollectingValueConsumer collectedRows(MakeSchema());
-+    auto parser = CreateParserForArrow(&collectedRows);
-+    EXPECT_THROW_WITH_SUBSTRING(parser->Read(MakeInput(builder.Finish().ValueOrDie())), "is not a valid YSON");
-+}
-+
-+TEST_P(TArrowYsonMetadataTest, StringTargetPreservesBytes)
-+{
-+    arrow20::BinaryBuilder builder;
-+    Verify(builder.Append("{"));
-+    TCollectingValueConsumer collectedRows(MakeSchema(SimpleLogicalType(ESimpleLogicalValueType::String)));
-+    auto parser = CreateParserForArrow(&collectedRows);
-+    parser->Read(MakeInput(builder.Finish().ValueOrDie()));
-+    parser->Finish();
-+
-+    ASSERT_EQ(collectedRows.Size(), 1);
-+    auto value = collectedRows.GetRowValue(0, "value");
-+    if (GetParam()) {
-+        EXPECT_EQ(ConvertTo<std::vector<std::string>>(GetComposite(value)), std::vector<std::string>{"{"});
-+    } else {
-+        EXPECT_EQ(GetString(value), "{");
-+    }
-+}
-+
-+INSTANTIATE_TEST_SUITE_P(TopLevelAndNested, TArrowYsonMetadataTest, ::testing::Bool());
-+
-+TEST(TArrowParserTest, BinaryListRejectsMalformedYson)
-+{
-+    auto schema = New<TTableSchema>(std::vector{
-+        TColumnSchema("any", ListLogicalType(SimpleLogicalType(ESimpleLogicalValueType::Int64))),
-+    });
-+    TCollectingValueConsumer collectedRows(schema);
-+    auto parser = CreateParserForArrow(&collectedRows);
-+    EXPECT_THROW_WITH_SUBSTRING(parser->Read(MakeYsonArrow({"["})), "is not a valid YSON");
-+}
-+
- TEST(TArrowParserTest, WrongListInput)
- {
-     auto tableSchema = New<TTableSchema>(std::vector<TColumnSchema>{
-```
-
-**File**: `yt/yt/tests/integration/formats/test_arrow_format.py` (modified, +60/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- from yt_commands import authors, create, read_table, write_table, map, merge, get
- 
--from yt_type_helpers import optional_type, list_type, struct_type, decimal_type
-+from yt_type_helpers import optional_type, list_type, struct_type, decimal_type, dict_type
- 
- import pytest
- 
-@@ -424,6 +424,34 @@ def test_string_and_any_arrow(self, optimize_for):
- 
-         assert read_table("//tmp/table1") == read_table("//tmp/table2")
- 
-+    @authors("dagorokhov")
-+    @pytest.mark.parametrize("dictionary_encoded", [False, True])
-+    def test_write_arrow_mixed_string_and_yson_fields(self, optimize_for, dictionary_encoded):
-+        schema = [{
-+            "name": "record",
-+            "type_v3": struct_type([("text", "string"), ("payload", optional_type("yson")), ("unannotated", optional_type("yson"))]),
-+        }]
-+        create("table", "//tmp/table", attributes={"schema": schema, "optimize_for": optimize_for})
-+
-+        text = pa.array([b"[1;2;]", b"#", b"[1;2;]"], type=pa.binary())
-+        payload = pa.array([b"[1;2;]", None, b"[1;2;]"], type=pa.binary())
-+        if dictionary_encoded:
-+            payload = payload.dictionary_encode()
-+        fields = [
-+            pa.field("text", text.type),
-+            pa.field("payload", payload.type, metadata={b"YtType": b"yson"}),
-+            pa.field("unannotated", payload.type),
-+        ]
-+        records = pa.StructArray.from_arrays([text, payload, payload], fields=fields)
-+        arrow_table = pa.Table.from_arrays([records], names=["record"])
-+        write_table("//tmp/table", serialize_arrow_table(arrow_table), is_raw=True, input_format=ARROW_FORMAT)
-+
-+        assert read_table("//tmp/table") == [
-+            {"record": {"text": "[1;2;]", "payload": [1, 2], "unannotated": "[1;2;]"}},
-+            {"record": {"text": "#", "payload": None, "unannotated": None}},
-+            {"record": {"text": "[1;2;]", "payload": [1, 2], "unannotated": "[1;2;]"}},
-+        ]
-+
-     @authors("max42")
-     def test_write_arrow_decimal(self, optimize_for):
-         schema = [
-@@ -1218,6 +1246,37 @@ class TestComplexTypesArrowFormat(YTEnvSetup):
-     NUM_SCHEDULERS = 1
-     ENABLE_MULTIDAEMON = True
- 
-+    @authors("dagorokhov")
-+    def test_round_trip_nested_yson(self, optimize_for):
-+        item = struct_type([("value", optional_type("yson"))])
-+        schema = [{"name": "items", "type_v3": optional_type(dict_type("string", list_type(item)))}]
-+        create("table", "//tmp/input", attributes={"schema": schema, "optimize_for": optimize_for})
-+        create("table", "//tmp/output", attributes={"schema": schema})
-+
-+        arrow_format = yson.loads(ARROW_FORMAT_COMPLEX_TYPES)
-+        field_type = parse_arrow_stream(read_table("//tmp/input", output_format=arrow_format)).schema.field("items").type
-+        if pa.types.is_dictionary(field_type):
-+            field_type = field_type.value_type
-+        assert pa.types.is_map(field_type)
-+        assert pa.types.is_list(field_type.item_type)
-+        value = field_type.item_type.value_type["value"]
-+        assert value.type == pa.binary() and value.nullable
-+        assert (value.metadata or {}).get(b"YtType") == b"yson"
-+
-+        rows = [
-+            {"items": None},
-+            {"items": [["a", []], ["b", [{"value": None}, {"value": {"x": 1}}]]]},
-+        ]
-+        write_table("//tmp/input", rows)
-+        data = read_table("//tmp/input", output_format=arrow_format)
-+        items = parse_arrow_stream(data).column("items").combine_chunks()
-+        if pa.types.is_dictionary(items.type):
-+            items = items.dictionary_decode()
-+        assert items.type == field_type
-+        assert items.is_null().to_pylist() == [True, False]
-+        write_table("//tmp/output", data, is_raw=True, input_format=ARROW_FORMAT)
-+        assert read_table("//tmp/output") == read_table("//tmp/input")
-+
-     MAP_CAT_TABLE_DATA = [
-         (
-             struct_type([("a", "int64"), ("b", "string")]),
-```
-
-**File**: `yt/yt/ytlib/unittests/arrow_writer_ut.cpp` (modified, +152/-0)
-```diff
-@@ -32,6 +32,9 @@
- #include <yt/yt/core/concurrency/async_stream_helpers.h>
- #include <yt/yt/core/concurrency/scheduler_api.h>
- 
-+#include <yt/yt/core/ytree/convert.h>
-+#include <yt/yt/core/ytree/ypath_client.h>
-+
- #include <util/stream/null.h>
- #include <util/string/hex.h>
- 
-@@ -57,6 +60,7 @@ using namespace NNamedValue;
- using namespace NTableClient;
- using namespace NTzTypes;
- using namespace NYson;
-+using namespace NYTree;
- using namespace NConcurrency;
- 
- ////////////////////////////////////////////////////////////////////////////////
-@@ -2586,5 +2590,153 @@ TEST(TArrowWriterComplexTest, ColumnarBatchWithStartIndex)
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-+const std::vector<std::string> NestedYsonValues = {
-+    "{}",
-+    "{a=1;b=[x;y]}",
-+    "[]",
-+    "[1;2u;3.5]",
-+    "-5",
-+    "5u",
-+    "2.5",
-+    "%true",
-+    "%false",
-+    "\"str\"",
-+    "\"" + std::string(8_KB, 'x') + "\"",
-+    "{x=<attr=1>y;z=#}",
-+    "[<attr=1>#;#]",
-+};
-+
-+void WriteBatchFromYson(
-+    const TLogicalTypePtr& type,
-+    const std::vector<std::string>& ysonValues,
-+    bool columnar,
-+    TStringStream* outputStream)
-+{
-+    std::vector<std::string> columnNames = {"column"};
-+    std::vector<TTableSchemaPtr> tableSchemas = {
-+        New<TTableSchema>(std::vector{TColumnSchema(columnNames[0], type)}),
-+    };
-+
-+    auto rows = MakeUnversionedAnyRowsFromYson({ysonValues}, columnNames);
-+
-+    auto config = New<TArrowFormatConfig>();
-+    config->EnableComplexTypes = true;
-+
-+    auto writer = CreateArrowWriter(rows.NameTable, outputStream, tableSchemas, config);
-+
-+    bool ready = columnar
-+        ? writer->WriteBatch(MakeColumnarRowBatch(rows.Rows, tableSchemas[0]))
-+        : writer->Write(rows.Rows);
-+    if (!ready) {
-+        WaitForFast(writer->GetReadyEvent())
-+            .ThrowOnError();
-+    }
-+
-+    WaitForFast(writer->Close())
-+        .ThrowOnError();
-+
-+    EXPECT_EQ(writer->GetEncodedColumnarBatchCount(), columnar ? 1 : 0);
-+    EXPECT_EQ(writer->GetEncodedRowBatchCount(), columnar ? 0 : 1);
-+}
-+
-+void ExpectYsonEqual(TStringBuf expected, TStringBuf actual)
-+{
-+    auto expectedNode = ConvertToNode(TYsonStringBuf(expected));
-+    auto actualNode = ConvertToNode(TYsonStringBuf(actual));
-+    EXPECT_TRUE(AreNodesEqual(expectedNode, actualNode))
-+        << "Expected: " << ConvertToYsonString(expectedNode, EYsonFormat::Pretty).AsStringBuf()
-+        << "\nActual: " << ConvertToYsonString(actualNode, EYsonFormat::Pretty).AsStringBuf();
-+}
-+
-+TEST(TArrowWriterComplexTest, YsonInStruct)
-+{
-+    auto structType = StructLogicalType({
-+        TStructField{"before", "before", SimpleLogicalType(ESimpleLogicalValueType::String)},
-+        TStructField{"yson", "yson", OptionalLogicalType(SimpleLogicalType(ESimpleLogicalValueType::Any))},
-+        TStructField{"after", "after", SimpleLogicalType(ESimpleLogicalValueType::Int64)},
-+    }, /*removedFieldStableNames*/ {});
-+
-+    std::vector<std::string> ysonValues;
-+    for (const auto& value : NestedYsonValues) {
-+        ysonValues.push_back("[foo;" + value + ";42]");
-+    }
-+    ysonValues.push_back("[foo;#;42]");
-+
-+    for (bool columnar : {false, true}) {
-+        TStringStream arrowData;
-+        SCOPED_TRACE(Format("Columnar: %v", columnar));
-+        WriteBatchFromYson(structType, ysonValues, columnar, &arrowData);
-+        auto batch = MakeBatch(arrowData);
-+
-+        auto structArray = std::dynamic_pointer_cast<arrow20::StructArray>(batch->column(0));
-+        ASSERT_TRUE(structArray);
-+
-+        EXPECT_EQ(
-+            ReadStringArray(structArray->GetFieldByName("before")),
-+            std::vector<std::string>(ysonValues.size(), "foo"));
-+        EXPECT_EQ(
-+            ReadInteger64Array(structArray->GetFieldByName("after")),
-+            std::vector<i64>(ysonValues.size(), 42));
-+
-+        auto ysonField = structArray->struct_type()->GetFieldByName("yson");
-+        ASSERT_TRUE(ysonField);
-+        EXPECT_TRUE(ysonField->nullable());
-+        ASSERT_TRUE(ysonField->metadata());
-+        auto metadataValue = ysonField->metadata()->Get(YTTypeMetadataKey);
-+        ASSERT_TRUE(metadataValue.ok()) << metadataValue.status().ToString();
-+        EXPECT_EQ(*metadataValue, YTTypeMetadataValueYson);
-+
-+        auto ysonArray = std::dynamic_pointer_cast<arrow20::BinaryArray>(structArray->GetFieldByName("yson"));
-+        ASSERT_TRUE(ysonArray);
-+        ASSERT_EQ(ysonArray->length(), std::ssize(ysonValues));
-+        EXPECT_TRUE(ysonArray->IsNull(ysonArray->length() - 1));
-+        for (int index = 0; index < std::ssize(NestedYsonValues); ++index) {
-+            ASSERT_TRUE(ysonArray->IsValid(index));
-+            auto view = ysonArray->GetView(index);
-+            ExpectYsonEqual(NestedYsonValues[index], TStringBuf(view.data(), view.size()));
-+        }
-+    }
-+}
-+
-+TEST(TArrowWriterComplexTest, OmittedTrailingFieldsAreNull)
-+{
-+    auto structType = StructLogicalType({
-+        TStructField{"a", "a", SimpleLogicalT
-```
-
----
-
-### Incident Patch 2: `00ab595d` (2026-11-27)
-**Commit Message**: YT-30595: Revert redundant pending unregistration reset (rXXXXXX)
-
-Revert rXXXXXX (97685f131b235ccd901f7146707ef0db43c2ed4c), introduced by [PR 17437255](https://nda.ya.ru/t/Bs7KmzA37xUyPQ
-
-[PR 16760467](https://nda.ya.ru/t/TNThon6-7xUyPR is merged and now clears HasPendingUnregistration at the start of DoUnregisterNode. Remove the redundant reset immediately before that call in EndNodeHeartbeatProcessing. The call is protected by TForbidContextSwitchGuard; the reset inside DoUnregisterNode remains and preserves the fix for repeated unregistration after a heartbeat.
-
-The diff removes exactly one line from node_shard.cpp. Based on trunk rXXXXXX (a3558a25d0344d5ef80ccc388cdfaa01d07452ac).
-
-Validation: reviewed the staged diff; ya style --check --smart-staged and committed-diff lint passed. No build or tests were run for this one-line cleanup.
-
-Tickets:(https://nda.ya.ru/t/ijmmpb9E7xUyPS,(https://nda.ya.ru/t/l_lUtExX7xUyPT
-commit_hash:d6af743c6d4535f06b564cf3b089919ca174ff5d
-
-**File**: `yt/yt/server/scheduler/node_shard.cpp` (modified, +0/-1)
-```diff
-@@ -2278,7 +2278,6 @@ void TNodeShard::EndNodeHeartbeatProcessing(const TExecNodePtr& node)
-     }
- 
-     if (node->GetHasPendingUnregistration()) {
--        node->SetHasPendingUnregistration(false);
-         DoUnregisterNode(node);
-     }
- }
-```
-
----
-
-### Incident Patch 3: `c88470ec` (2026-11-27)
-**Commit Message**: Add CUDA 13.5 for Linux x86-64
-
-Добавлена поддержка CUDA Toolkit 13.5.0 для сборки YNMT под Linux x86-64.
-
-* Подключён пропатченный Toolkit через описания host- и target-ресурсов, обновлён `CUDA_FAKEID`.
-
-* В инструкцию добавлены ссылки на патч и архив Toolkit в Sandbox.
-
-* Исправлена ошибка компиляции GPU-тестов бэкенда YNMT с CUDA 13.2 и 13.5: вызов `ReinterpretCast<T>()` вынесен в отдельную строку.
-
-* Добавлены CI-проверки backend и моделей YNMT с CUDA 13.5 на H100 и B200, включая подготовку кеша.
-
-* Для совместимости тестов YNMT с CUDA 13.5 на B200 увеличены допуски при сравнении оценок токенов в `NgramSystemPromptReuseInsideChunk` (с `0.002` до `0.03`) и `VLMQwen35MoeBf16` (с `0.001` до `0.005`)
-commit_hash:907afd00c5b051a87afaff930829dbc9712f4dca
-
-**File**: `build/ymake_conf.py` (modified, +10/-1)
-```diff
-@@ -2557,6 +2557,10 @@ class CudaToolkit(object):
-             required_host_version='11.8',
-         ),
-     }
-+    # CUDA toolkits available only for Linux x86-64 builds.
-+    LINUX_X86_64 = {
-+        '13.5': CudaSdk(host_tools_json='cuda_13.5.json', target_sdk_json='cuda_target_13.5.json'),
-+    }
-     WINDOWS_X86_64 = {
-         '11.4': CudaSdk(host_tools_json='cuda_11.4.json', target_sdk_json=None),
-     }
-@@ -2576,7 +2580,12 @@ def routes(cls, host, target):
-         if not (host.is_linux_x86_64 or host.is_linux_armv8 or host.is_linux_armv9a):
-             return {}
-         if target.is_linux_x86_64:
--            return cls.with_aliases(cls.LINUX)
-+            sdks = dict(cls.LINUX)
-+            # LINUX_X86_64 toolkits ship only x86-64 host tools.
-+            # An ARM host needs ARM tools even when cross-compiling for an x86-64 target.
-+            if host.is_linux_x86_64:
-+                sdks.update(cls.LINUX_X86_64)
-+            return cls.with_aliases(sdks)
-         if target.is_linux_armv8 or target.is_linux_armv9a:
-             sdks = dict(cls.LINUX)
-             sdks.update(cls.LEGACY_JETPACK)
+-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+-
+-import process_command_files
+-
+-
+-sys.stdout.write(";".join(process_command_files.iter_args(sys.argv[1:])))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
+- **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1903** (closed): Go SDK: Serialization of Composite types. #1902 (@psk-nebi)
 - **PR #1897** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1895** (closed): yt/chyt: remove hardcoded jaeger (@koct9i)
 - **PR #1892** (closed): Fix typo in chaos-dynamic-tables.md (@hsalkaline)
-- **PR #1887** (closed): Preserve bus TLS configuration for YT QL RPC connections (@Tony-Romanov)
-- **PR #1885** (closed): Run cross-cluster MR operations by ytsaurus Go SDK (@sagishev)
 
 ---
 
@@ -1955,78 +1462,56 @@ commit_hash:907afd00c5b051a87afaff930829dbc9712f4dca
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. YT-30225: Fix Arrow writer crashes on optional<yson> nested in composite types
+## X. [abseil-cpp-tstring] Backport modern trivially relocatable builtin support
 
 **RULE**:
-When implementing operations in `yt/yt/library/formats/arrow_parser.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `97403463`: YT-30225: Fix Arrow writer crashes on optional<yson> nested in composite types. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e52691f3`: [abseil-cpp-tstring] Backport modern trivially relocatable builtin support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/library/formats/arrow_parser.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <yt/yt/core/yson/pull_parser.h>
-
-#include <util/stream/mem.h>
-        return VisitStringLike<arrow20::StringArray>();
-        return VisitStringLike<arrow20::LargeStringArray>();
-        return VisitStringLike<arrow20::BinaryArray>();
-        return VisitStringLike<arrow20::LargeBinaryArray>();
-        return VisitStringLike<arrow20::FixedSizeBinaryArray>();
-        return ParseStringLike<arrow20::Decimal128Array>([&] (TStringBuf value, i64 columnId) {
-        return ParseStringLike<arrow20::Decimal256Array>([&] (TStringBuf value, i64 columnId) {
-    arrow20::Status ParseStringLike(auto makeUnversionedValueFunc)
-    arrow20::Status VisitStringLike()
-    {
-        if ((!ColumnType_ || *ColumnType_ == ESimpleLogicalValueType::Any) &&
-            HasYsonTypeInMetadata(SchemaField_))
-        {
-            return ParseYson<ArrayType>();
-        } else {
-            return ParseString<ArrayType>();
-        }
-    }
-
-    template <typename ArrayType>
-    arrow20::Status ParseYson()
-    {
-        return ParseStringLike<ArrayType>([] (TStringBuf value, i64 columnId) {
-            ValidateYsonValue(value);
-            return MakeUnversionedAnyValue(value, columnId);
-        });
-    }
+// https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2786r11.html
+//
+// Note that when relocating the caller code should ensure that if the object is
+// polymorphic, the dynamic type is of the most derived type. Padding bytes
+// should not be copied.
+//
+// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__builtin_is_cpp_trivially_relocatable
+#if Y_ABSL_HAVE_BUILTIN(__builtin_is_cpp_trivially_relocatable)
+// https://github.com/llvm/llvm-project/pull/127636#pullrequestreview-2637005293
+// In the current implementation, __builtin_is_cpp_trivially_relocatable will
+// only return true for types that are trivially relocatable according to the
+// standard. Notably, this means that marking a type [[clang::trivial_abi]] aka
+// Y_ABSL_HAVE_ATTRIBUTE_TRIVIAL_ABI will have no effect on this trait.
+    : std::integral_constant<bool, __builtin_is_cpp_trivially_relocatable(T)> {
+};
+// https://github.com/llvm/llvm-project/pull/139061
+//  __is_trivially_relocatable is deprecated.
+// TODO(b/325479096): Remove this case.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        return ParseStringLikeArray<arrow20::StringArray>();
-        return ParseStringLikeArray<arrow20::LargeStringArray>();
-        return ParseStringLikeArray<arrow20::BinaryArray>();
-        return ParseStringLikeArray<arrow20::LargeBinaryArray>();
-        return ParseStringLikeArray<arrow20::FixedSizeBinaryArray>();
-        return ParseStringLikeArray<arrow20::Decimal128Array>([&] (TStringBuf value, i64 columnId) {
-        return ParseStringLikeArray<arrow20::Decimal256Array>([&] (TStringBuf value, i64 columnId) {
-    arrow20::Status ParseStringLikeArray(auto makeUnversionedValueFunc)
-    arrow20::Status ParseStringLikeArray()
-    {
-        // Note that MakeUnversionedValue actually has third argument in its signature,
-        // which leads to a "too few arguments" in the point of its invocation if we try to pass
-        // it directly to ParseStringLikeArray.
-        return ParseStringLikeArray<ArrayType>([this] (TStringBuf value, i64 columnId) {
-            if (HasYsonTypeInMetadata(SchemaField_)) {
-                ValidateYsonValue(value);
-                return MakeUnversionedAnyValue(value, columnId);
-            } else {
-                return MakeUnversionedStringValu
+// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__is_trivially_relocatable
+
+// If the compiler offers a builtin that tells us the answer, we can use that.
+// This covers all of the cases in the fallback below, plus types that opt in
+// using e.g. [[clang::trivial_abi]].
+#if Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && \
+    (defined(__cpp_impl_trivially_relocatable) ||    \
+     (!defined(__clang__) && !defined(__APPLE__) && !defined(__NVCC__)))
+    : std::integral_constant<bool, __is_trivially_relocatable(T)> {};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `97403463` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e52691f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T00:47:13.357Z",
+  "last_updated": "2026-11-29T00:56:14.947Z",
   "total_records": 2944,
   "domains": {
     "A": {
@@ -10292,8 +10292,8 @@
       "title": "Research & Knowledge Intelligence: prithivMLmods/Gender-Classifier-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prithivmlmods-gender-classifier-mini-research-knowledge-intelligence-prithivm.md",
       "repository": "prithivMLmods/Gender-Classifier-Mini",
-      "content_hash": "20009eaf419680b04af1f5867727b292facd5477b5ff9ec5827d2aab0a0e7d84",
-      "created_at": "2026-11-25T11:19:54.984Z"
+      "content_hash": "446a84eada19f51a5ecf70fe74e74235b6732f6fab4f394053e2bd7f1de8566d",
+      "created_at": "2026-11-29T00:55:49.622Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-core-invariants",
@@ -10370,8 +10370,8 @@
       "title": "Research & Knowledge Intelligence: hf-prithivmlmods-gender-classifier-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prithivmlmods-gender-classifier-mini-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
-      "content_hash": "c562e240dbf3d4b5e783286e9d2bf3b2cb26d03f3c60a7bbbdeceae79e6d0ad1",
-      "created_at": "2026-11-25T11:20:12.125Z"
+      "content_hash": "67383999c80742d1a04acb5e0e2a449a0cd67c618afb1d173eb7ea4e9d6baa0e",
+      "created_at": "2026-11-29T00:56:12.499Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants",
@@ -12335,8 +12335,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "571e1474b4832ab1c3913163dd0b18241eb01d2e8ff8a073ed029954db4c4c07",
-      "created_at": "2026-11-28T19:45:16.161Z"
+      "content_hash": "55e58a98ea2af191df7d83e7af7803428f18fcd3a25b1a9cb25a1082f9d2a74e",
+      "created_at": "2026-11-29T00:56:14.947Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -24203,8 +24203,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "05bd0f37d928a7dc49fa0ce53fe7c269666ce9c16a51a52513a2458843532b35",
-      "created_at": "2026-11-27T06:14:51.667Z"
+      "content_hash": "d6220673e3724986c7e16884aad13196da37f924f24b360efd5d8c28ab6c1e07",
+      "created_at": "2026-11-29T00:56:09.177Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -24221,8 +24221,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "86707b5904df52cb3ffd5957fa8a59c5b4bd43fa83ba0fc25c8d0a71b9a1adc5",
-      "created_at": "2026-11-27T06:15:01.887Z"
+      "content_hash": "6f190eb0151434f508594327e93bd433a1853699d563c372fefa94cdeba2f12f",
+      "created_at": "2026-11-29T00:56:14.008Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",

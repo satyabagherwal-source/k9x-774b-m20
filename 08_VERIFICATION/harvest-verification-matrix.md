@@ -14205,3 +14205,5 @@
 | `CYCLE-20261129-1M75` | `2026-11-29T00:38:07.265Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11181` | Yes (`7228861f...`) |
 | `CYCLE-20261129-CZ8W` | `2026-11-29T00:46:57.392Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`7e2b37b5...`) |
 | `CYCLE-20261129-D6X3` | `2026-11-29T00:47:07.335Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11182` | Yes (`b61255d3...`) |
+| `CYCLE-20261129-ODQN` | `2026-11-29T00:55:49.391Z` | `prithivMLmods/Gender-Classifier-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | Yes (`4316b7fb...`) |
+| `CYCLE-20261129-OSO1` | `2026-11-29T00:56:08.737Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11183` | Yes (`7f086e8f...`) |

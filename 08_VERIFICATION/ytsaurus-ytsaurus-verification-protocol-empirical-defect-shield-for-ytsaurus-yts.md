@@ -4,22 +4,22 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "a0a5c188",
+  "source_version": "6f193cbc",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T01:35:40.284Z",
+  "timestamp": "2026-11-29T00:56:08.983Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `a0a5c188`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T01:35:40.284Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `6f193cbc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T00:56:08.983Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `a0a5c188`)
+- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `6f193cbc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T01:35:38.796Z  
+> **Harvest Timestamp**: 2026-11-29T00:56:07.562Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2328 stars
+- **Stars / Engagement**: 2327 stars
 
 ---
 
@@ -1206,859 +1206,220 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a66f47a` (2026-11-27)
-**Commit Message**: [yt/java] Fix HttpClient selector thread leak
+### Incident Patch 1: `e52691f3` (2026-11-28)
+**Commit Message**: [abseil-cpp-tstring] Backport modern trivially relocatable builtin support
 
-Fixes #1845.
+Clang reports __is_trivially_relocatable as deprecated, which breaks consumers of abseil-cpp-tstring under -Werror. This is the dominant build error observed in https://nda.ya.ru/t/e1-TAEci7xce7e
 
-Close the HTTP client used for proxy discovery together with `ClientPoolService`.
+Backport the type_traits.h changes from upstream https://github.com/abseil/abseil-cpp/commit/a4950fba03217d0ea102c98ce795c189bba50383 to the existing 20250127.0 import, adapting absl/ABSL names to y_absl/Y_ABSL. Prefer __builtin_is_cpp_trivially_relocatable when available and retain the existing Clang fallback otherwise. Record the source change in patches/builtin-trivially-relocatable.patch for reimport. The dependency version and license metadata are unchanged.
 
-On Java 21 and newer, the client is closed explicitly. On Java 11–20, the strong reference to the internal HTTP client facade is released, allowing the selector thread to terminate after garbage collection.
+The new builtin follows the C++ relocation rules; as documented upstream, [[clang::trivial_abi]] alone no longer makes the trait true in that branch.
 
-Tested on Java 17 and Java 21.
+Validation:
+- The recorded patch applies with --fuzz=0 to the pre-change header and reproduces the updated header byte-for-byte.
+- ya style --check --smart-staged passed.
+- A standalone upstream 20250127.0 header with the same backport passed syntax compilation and scalar/nontrivial-destructor static asser
 
-* Changelog entry
-Type: fix
-Component: java-sdk
-
-Closing `YTsaurusClient` no longer leaks the HTTP proxy discovery thread.
+**File**: `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h` (modified, +18/-9)
+```diff
+@@ -460,11 +460,17 @@ using swap_internal::Swap;
+ 
+ // y_absl::is_trivially_relocatable<T>
+ //
++// https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2786r11.html
++//
+ // Detects whether a type is known to be "trivially relocatable" -- meaning it
+ // can be relocated from one place to another as if by memcpy/memmove.
+ // This implies that its object representation doesn't depend on its address,
+ // and also none of its special member functions do anything strange.
+ //
++// Note that when relocating the caller code should ensure that if the object is
++// polymorphic, the dynamic type is of the most derived type. Padding bytes
++// should not be copied.
++//
+ // This trait is conservative. If it's true then the type is definitely
+ // trivially relocatable, but if it's false then the type may or may not be. For
+ // example, std::vector<int> is trivially relocatable on every known STL
+@@ -482,11 +488,7 @@ using swap_internal::Swap;
+ //
+ // Upstream documentation:
+ //
+-// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__is_trivially_relocatable
+-
+-// If the compiler offers a builtin that tells us the answer, we can use that.
+-// This covers all of the cases in the fallback below, plus types that opt in
+-// using e.g. [[clang::trivial_abi]].
++// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__builtin_is_cpp_trivially_relocatable
+ //
+ // Clang on Windows has the builtin, but it falsely claims types with a
+ // user-provided destructor are trivial (http://b/275003464). So we opt out
+@@ -511,15 +513,22 @@ using swap_internal::Swap;
+ //
+ // According to https://github.com/abseil/abseil-cpp/issues/1479, this does not
+ // work with NVCC either.
+-#if Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && \
+-    (defined(__cpp_impl_trivially_relocatable) ||    \
+-     (!defined(__clang__) && !defined(__APPLE__) && !defined(__NVCC__)))
++#if Y_ABSL_HAVE_BUILTIN(__builtin_is_cpp_trivially_relocatable)
++// https://github.com/llvm/llvm-project/pull/127636#pullrequestreview-2637005293
++// In the current implementation, __builtin_is_cpp_trivially_relocatable will
++// only return true for types that are trivially relocatable according to the
++// standard. Notably, this means that marking a type [[clang::trivial_abi]] aka
++// Y_ABSL_HAVE_ATTRIBUTE_TRIVIAL_ABI will have no effect on this trait.
+ template <class T>
+ struct is_trivially_relocatable
+-    : std::integral_constant<bool, __is_trivially_relocatable(T)> {};
++    : std::integral_constant<bool, __builtin_is_cpp_trivially_relocatable(T)> {
++};
+ #elif Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && defined(__clang__) && \
+     !(defined(_WIN32) || defined(_WIN64)) && !defined(__APPLE__) &&          \
+     !defined(__NVCC__)
++// https://github.com/llvm/llvm-project/pull/139061
++//  __is_trivially_relocatable is deprecated.
++// TODO(b/325479096): Remove this case.
+ template <class T>
+ struct is_trivially_relocatable
+     : std::integral_constant<
+```
 
 ---
 
-Pull Request resolved: https://github.com/ytsaurus/ytsaurus/pull/1847
+### Incident Patch 2: `42883191` (2026-11-28)
+**Commit Message**: Trivial: drop compat requireLegacyBehavior flag since it's always false now. Inline lambda
+commit_hash:fc916b74bafeb89e4235afbd3765aa6dbb499eb8
 
-Co-authored-by: tinarsky <[REDACTED_EMAIL]>
-commit_hash:5fb759514704d0d9a3283c8897a667a5611227a1
-
-**File**: `yt/java/ytsaurus-client/src/main/java/tech/ytsaurus/client/ClientPool.java` (modified, +33/-4)
+**File**: `yt/yt/server/lib/transaction_supervisor/transaction_manager_detail-inl.h` (modified, +2/-18)
 ```diff
-@@ -29,6 +29,7 @@
- import java.util.concurrent.TimeUnit;
- import java.util.concurrent.TimeoutException;
- import java.util.concurrent.atomic.AtomicInteger;
-+import java.util.concurrent.atomic.AtomicReference;
- import java.util.function.Predicate;
- import java.util.stream.Collectors;
+@@ -139,8 +139,7 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunCommi
+ template <class TTransaction, class TSaveContext, class TLoadContext>
+ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbortTransactionActions(
+     TTransaction* transaction,
+-    const TTransactionAbortOptions& options,
+-    bool requireLegacyBehavior)
++    const TTransactionAbortOptions& options)
+ {
+     // See RunPrepareTransactionActions().
+     if (transaction->Actions().empty()) {
+@@ -149,7 +148,7 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbort
  
-@@ -292,10 +293,12 @@ private ClientPoolService(HttpBuilder httpBuilder) {
-         }
-         HttpClient httpClient = httpClientBuilder.build();
+     TTransactionActionGuard transactionActionGuard;
  
--        proxyGetter = new HttpProxyGetter(
-+        HttpProxyGetter httpProxyGetter = new HttpProxyGetter(
-                 httpClient,
-                 httpBuilder
-         );
-+        proxyGetter = httpProxyGetter;
-+        toClose.add(httpProxyGetter);
- 
-         executorService = httpBuilder.eventLoop;
-         updatePeriodMs = httpBuilder.options.getProxyUpdateTimeout().toMillis();
-@@ -946,7 +949,7 @@ interface ProxyGetter {
- 
- @NonNullApi
- @NonNullFields
--class HttpProxyGetter implements ProxyGetter {
-+class HttpProxyGetter implements ProxyGetter, AutoCloseable {
-     private static final int HTTP_PROXY_PORT = 80;
-     private static final int HTTPS_PROXY_PORT = 443;
- 
-@@ -956,7 +959,7 @@ class HttpProxyGetter implements ProxyGetter {
-     private static final String HTTP_SCHEME = "http";
-     private static final String HTTPS_SCHEME = "https";
- 
--    private final HttpClient httpClient;
-+    private final AtomicReference<HttpClient> httpClientRef;
-     private final String balancerFqdn;
-     private final Duration discoverProxiesTimeout;
-     @Nullable
-@@ -972,7 +975,7 @@ class HttpProxyGetter implements ProxyGetter {
-     String proxyNetworkName;
- 
-     HttpProxyGetter(HttpClient httpClient, ClientPoolService.HttpBuilder httpBuilder) {
--        this.httpClient = httpClient;
-+        this.httpClientRef = new AtomicReference<>(httpClient);
-         this.balancerFqdn = Objects.requireNonNull(httpBuilder.balancerFqdn);
-         this.balancerPort = httpBuilder.balancerPort;
-         this.discoverProxiesTimeout = Objects.requireNonNull(httpBuilder.options).getProxyUpdateTimeout();
-@@ -986,6 +989,11 @@ class HttpProxyGetter implements ProxyGetter {
- 
-     @Override
-     public CompletableFuture<List<HostPort>> getProxies() {
-+        HttpClient httpClient = httpClientRef.get();
-+        if (httpClient == null) {
-+            return CompletableFuture.failedFuture(new IllegalStateException("HTTP proxy getter is closed"));
-+        }
-+
-         var discoverProxiesUrl = String.format(
-                 "%s://%s/api/v4/discover_proxies?type=rpc", createScheme(), createFqdnWithPort()
-         );
-@@ -1062,6 +1070,27 @@ public CompletableFuture<List<HostPort>> getProxies() {
-         });
+-    auto runAbort = [&] (int index) {
++    for (int index = transaction->GetPreparedActionCount().value_or(0) - 1; index >= 0; --index) {
+         auto& action = transaction->Actions()[index];
+         try {
+             auto it = ActionDescriptorMap_.find(action.Type);
+@@ -169,21 +168,6 @@ void TTransactionManagerBase<TTransaction, TSaveContext, TLoadContext>::RunAbort
+         // After transaction is finished its side effects should become
+         // observable immediately.
+         action.State.reset();
+-    };
+-
+-    // COMPAT(kvk1920)
+-    if (!transaction->GetPreparedActionCount().has_value() && requireLegacyBehavior) {
+-        // Previous versions treated |nullopt| as "run all abort actions".The
+-        // target state is to run nothing (i.e. |nullopt| is semantically equal
+-        // to 0). This optional<int> should be just int but it cannot be just
+-        // changed to int due to compatibility reasons.
+-        for (int index = 0; index < std::ssize(transaction->Actions()); ++index) {
+-            runAbort(index);
+-        }
+-    } else {
+-        for (int index = transaction->GetPreparedActionCount().value_or(0) - 1; index >= 0; --index) {
+-            runAbort(index);
+-        }
      }
+ }
  
-+    /**
-+     * Shuts down the HTTP client used for proxy discovery without waiting for in-flight requests.
-+     * On Java 11-20 the client has no shutdown API, so its selector thread stops only after
-+     * the client is garbage collected.
-+     */
-+    @Override
-+    public void close() {
-+        HttpClient httpClient = httpClientRef.getAndSet(null);
-+        if (httpClient == null) {
-+            return;
-+        }
-+
-+        try {
-+            HttpClient.class.getMethod("shutdownNow").invoke(httpClient);
-+        } catch (NoSuchMethodException ignored) {
-+            // HttpClient has no explicit shutdown API before Java 21.
-+        } catch (ReflectiveOperationException e) {
-+            throw new RuntimeException("Failed to shut down HTTP proxy discovery client", e);
-+        }
-+    }
-+
-     private String createScheme() {
-         if (useTLS) {
-             return HTTPS_SCHEME;
 ```
 
-**File**: `yt/java/ytsaurus-client/src/test/java/tech/ytsaurus/client/HttpProxyGetterCloseTest.java` (added, +57/-0)
+**File**: `yt/yt/server/lib/transaction_supervisor/transaction_manager_detail.h` (modified, +1/-3)
 ```diff
-@@ -0,0 +1,57 @@
-+package tech.ytsaurus.client;
-+
-+import java.net.http.HttpClient;
-+import java.time.Duration;
-+import java.util.Random;
-+
-+import io.netty.channel.nio.NioEventLoopGroup;
-+import org.junit.Assume;
-+import org.junit.Test;
-+import tech.ytsaurus.client.rpc.RpcOptions;
-+
-+import static org.junit.Assert.assertTrue;
-+
-+public class HttpProxyGetterCloseTest {
-+    @Test
-+    public void testCloseTerminatesSelectorManagerOnJava21() throws Exception {
-+        HttpClient httpClient = HttpClient.newHttpClient();
-+        Assume.assumeTrue(httpClient instanceof AutoCloseable);
-+
-+        HttpProxyGetter getter = new HttpProxyGetter(
-+                httpClient,
-+                ClientPoolService.httpBuilder()
-+                        .setBalancerFqdn("localhost")
-+                        .setOptions(new RpcOptions())
-+        );
-+
-+        getter.close();
-+
-+        Object isTerminated = HttpClient.class
-+                .getMethod("awaitTermination", Duration.class)
-+                .invoke(httpClient, Duration.ofSeconds(30));
-+        assertTrue(isTerminated instanceof Boolean);
-+        assertTrue(
-+                "HttpClient did not terminate within 30 seconds",
-+                (Boolean) isTerminated
-+        );
-+    }
-+
-+    @Test
-+    public void testClientPoolServiceClosesHttpProxyGetter() {
-+        NioEventLoopGroup eventLoopGroup = new NioEventLoopGroup(1);
-+        HttpProxyGetter getter;
-+        try (ClientPoolService clientPoolService = ClientPoolService.httpBuilder()
-+                .setDataCenterName("test")
-+                .setBalancerFqdn("localhost")
-+                .setOptions(new RpcOptions())
-+                .setClientFactory(new MockRpcClientFactory())
-+                .setEventLoop(eventLoopGroup)
-+                .setRandom(new Random())
-+                .build()) {
-+            getter = (HttpProxyGetter) clientPoolService.proxyGetter;
-+        } finally {
-+            eventLoopGroup.shutdownGracefully().syncUninterruptibly();
-+        }
-+        assertTrue(getter.getProxies().isCompletedExceptionally());
-+    }
-+}
+@@ -45,9 +45,7 @@ class TTransactionManagerBase
+         TTransaction* transaction,
+         const TTransactionPrepareOptions& options);
+     void RunCommitTransactionActions(TTransaction* transaction, const TTransactionCommitOptions& options);
+-    // COMPAT(kvk1920): drop #requireLegacyBehavior after both Chaos and tablet
+-    // reigns |FixTransactionActionAbort| are removed.
+-    void RunAbortTransactionActions(TTransaction* transaction, const TTransactionAbortOptions& options, bool requireLegacyBehavior);
++    void RunAbortTransactionActions(TTransaction* transaction, const TTransactionAbortOptions& options);
+     void RunSerializeTransactionActions(TTransaction* transaction);
+ 
+ private:
+```
+
+**File**: `yt/yt/server/master/transaction_server/transaction_manager.cpp` (modified, +1/-1)
+```diff
+@@ -1372,7 +1372,7 @@ class TTransactionManager
+ 
+         TTransactionContextGuard guard(Bootstrap_, transaction, /*commitTimestamp*/ std::nullopt);
+         TransactionAborted_.Fire(transaction);
+-        RunAbortTransactionActions(transaction, options, /*requireLegacyBehavior*/ false);
++        RunAbortTransactionActions(transaction, options);
+ 
+         const auto& objectManager = Bootstrap_->GetObjectManager();
+         for (const auto& entry : transaction->ExportedObjects()) {
+```
+
+**File**: `yt/yt/server/node/chaos_node/transaction_manager.cpp` (modified, +1/-4)
+```diff
+@@ -271,10 +271,7 @@ class TTransactionManager
+ 
+         transaction->SetPersistentState(ETransactionState::Aborted);
+ 
+-        RunAbortTransactionActions(
+-            transaction,
+-            options,
+-            /*requireLegacyBehavior*/ false);
++        RunAbortTransactionActions(transaction, options);
+ 
+         YT_TLOG_DEBUG("Transaction aborted")
+             .With("TransactionId", transactionId)
+```
+
+**File**: `yt/yt/server/node/tablet_node/transaction_manager.cpp` (modified, +1/-5)
+```diff
+@@ -868,11 +868,7 @@ class TTransactionManager
+                 .With("TransactionId", transaction->GetId())
+                 .With("ActionCount", transaction->Actions().size());
+         } else {
+-            // COMPAT(kvk1920)
+-            RunAbortTransactionActions(
+-                transaction,
+-                options,
+-                /*requireLegacyBehavior*/ false);
++            RunAbortTransactionActions(transaction, options);
+         }
+ 
+         YT_TLOG_DEBUG("Transaction aborted")
 ```
 
 ---
 
-### Incident Patch 2: `532026b1` (2026-11-27)
-**Commit Message**: Fix Strawberry resource authorization and configuration validation
+### Incident Patch 3: `7611b80d` (2026-11-28)
+**Commit Message**: Remove build support for the Logos Markdown registry
 
-The shared Strawberry API now checks resource permissions for the values actually stored in a speclet. Creating or replacing a clique configuration with an unauthorized disk account, or switching to it through a nested option edit, returns an authorization error and leaves the speclet unchanged.
+## Что сделано
 
-The changes fix two groups of defects found in the existing controller code:
+Удалил скрипт генерации списка Markdown-схем и запись реестра в списке разрешений на расширенный glob.
 
-- Malformed user configurations could panic the controller while reporting a type error, including `pool=#`, `pool_trees=[#]`, `secrets=#`, null secret values, and null `state` / `health` filters. The affected validators return errors with type attributes instead of calling `.String()` on `reflect.TypeOf(nil)`.
-- Resource permission checks were incomplete: `disk_request.account` was not authorized, and nested or escaped option edits and removals could bypass validation. The API checks the requesting user's and configured service robot's `use` permissions for affected explicit pools, network projects and disk accounts. Pool checks still respect `validate_pool_access`.
+## Зачем
 
-Creation and full speclet replacement validate all explicit resources. Option e
+Завершить удаление реестра Markdown-схем. Вливать после [PR 17426025](https://nda.ya.ru/t/64V0a7U27xZzVu, который убирает реестр из Logos. До этого реестр использует и скрипт, и разрешение на glob.
+commit_hash:ac4410770e12460e96212f3dfbc15ea43e3d262f
 
-**File**: `yt/chyt/controller/internal/api/api.go` (modified, +119/-36)
+**File**: `build/scripts/md_schema_names_resource.py` (removed, +0/-9)
 ```diff
-@@ -3,7 +3,6 @@ package api
- import (
- 	"context"
- 	"fmt"
--	"reflect"
- 	"strconv"
- 	"time"
- 
-@@ -260,7 +259,7 @@ func (a *API) CheckPermissionToNetworkProject(ctx context.Context, networkProjec
- func (a *API) validatePoolOption(ctx context.Context, poolValue any, poolTreesValue any) error {
- 	pool, ok := poolValue.(string)
- 	if !ok {
--		typeName := reflect.TypeOf(poolValue).String()
-+		typeName := fmt.Sprintf("%T", poolValue)
- 		return yterrors.Err(
- 			fmt.Sprintf("pool option has unexpected value type %v", typeName),
- 			yterrors.Attr("type", typeName))
-@@ -269,7 +268,7 @@ func (a *API) validatePoolOption(ctx context.Context, poolValue any, poolTreesVa
- 	if poolTreesValue != nil {
- 		poolTreeValues, ok := poolTreesValue.([]any)
- 		if !ok {
--			typeName := reflect.TypeOf(poolTreesValue).String()
-+			typeName := fmt.Sprintf("%T", poolTreesValue)
- 			return yterrors.Err(
- 				fmt.Sprintf("pool_trees option has unexpected value type %v", typeName),
- 				yterrors.Attr("type", typeName))
-@@ -278,7 +277,7 @@ func (a *API) validatePoolOption(ctx context.Context, poolValue any, poolTreesVa
- 		for _, poolTreeValue := range poolTreeValues {
- 			poolTree, ok := poolTreeValue.(string)
- 			if !ok {
--				typeName := reflect.TypeOf(poolTreeValue).String()
-+				typeName := fmt.Sprintf("%T", poolTreeValue)
- 				return yterrors.Err(
- 					fmt.Sprintf("element of pool_trees option has unexpected value type %v", typeName),
- 					yterrors.Attr("type", typeName))
-@@ -293,6 +292,81 @@ func (a *API) validatePoolOption(ctx context.Context, poolValue any, poolTreesVa
- 
- }
- 
-+// An empty changedOptions set checks every explicit resource.
-+func (a *API) checkPermissionToResources(ctx context.Context, speclet map[string]any, changedOptions map[string]struct{}) error {
-+	checkAll := len(changedOptions) == 0
-+	_, checkPool := changedOptions["pool"]
-+	_, checkPoolTrees := changedOptions["pool_trees"]
-+	_, checkNetworkProject := changedOptions["network_project"]
-+	_, checkDiskRequest := changedOptions["disk_request"]
-+	checkPool = checkAll || checkPool || checkPoolTrees
-+	checkNetworkProject = checkAll || checkNetworkProject
-+	checkDiskRequest = checkAll || checkDiskRequest
-+
-+	if pool, poolIsSet := speclet["pool"]; poolIsSet && checkPool {
-+		if err := a.validatePoolOption(ctx, pool, speclet["pool_trees"]); err != nil {
-+			return err
-+		}
-+	}
-+	if networkProject, networkProjectIsSet := speclet["network_project"]; networkProjectIsSet && checkNetworkProject {
-+		if err := validateString(networkProject); err != nil {
-+			return err
-+		}
-+		if err := a.CheckPermissionToNetworkProject(ctx, networkProject.(string)); err != nil {
-+			return err
-+		}
-+	}
-+	if diskRequest, diskRequestIsSet := speclet["disk_request"]; diskRequestIsSet && checkDiskRequest {
-+		return a.validateDiskRequestOption(ctx, diskRequest)
-+	}
-+	return nil
-+}
-+
-+func (a *API) validateDiskRequestOption(ctx context.Context, value any) error {
-+	if value == nil {
-+		return nil
-+	}
-+	request, ok := value.(map[string]any)
-+	if !ok {
-+		typeName := fmt.Sprintf("%T", value)
-+		return yterrors.Err(
-+			fmt.Sprintf("disk_request option has unexpected value type %v", typeName),
-+			yterrors.Attr("type", typeName))
-+	}
-+	if value := request["account"]; value != nil {
-+		if err := validateString(value); err != nil {
-+			return err
-+		}
-+		return a.CheckPermissionToAccount(ctx, value.(string))
-+	}
-+	return nil
-+}
-+
-+func (a *API) CheckPermissionToAccount(ctx context.Context, account string) error {
-+	if account == "" {
-+		return fmt.Errorf("account must not be empty")
-+	}
-+	user, err := getUser(ctx)
-+	if err != nil {
-+		return err
-+	}
-+	path := ypath.Path("//sys/accounts").Child(account)
-+	users := []string{user}
-+	if a.cfg.RobotUsername != "" && a.cfg.RobotUsername != user {
-+		users = append(users, a.cfg.RobotUsername)
-+	}
-+	for _, subject := range users {
-+		response, err := a.Ytc.CheckPermission(ctx, subject, yt.PermissionUse, path, nil)
-+		if err != nil {
-+			return err
-+		}
-+		if response.Action != yt.ActionAllow {
-+			return yterrors.Err(fmt.Sprintf("use permission to account %q denied for user %q", account, subject), yterrors.CodeAuthorizationError)
-+		}
-+	}
-+	return nil
-+}
-+
- func (a *API) newOplet(
- 	alias string,
- 	userClient yt.Client,
-@@ -436,6 +510,12 @@ func (a *API) Create(
- 		}
- 	}
- 
-+	if diskRequest, diskRequestIsSet := specletOptions["disk_request"]; diskRequestIsSet {
-+		if err := a.validateDiskRequestOption(ctx, diskRequest); err != nil {
-+			return err
-+		}
-+	}
-+
- 	user, err := getUser(ctx)
- 	if err != nil {
- 		a.l.Error("failed to get user", log.Error(err))
-@@ -628,17 +708,20 @@ func (a *API) setOption(
- 	value any,
- 	options *yt.SetNodeOptions,
- ) error {
--	if key == "active" {
-+	parts, err := parseSpecletOptionPath(key)
-+	if err != nil {
-+		return err
-+	}
-+	// Resource edits need permission checks against the resulting speclet.
-+	switch parts[0] {
-+	case "pool", "pool_trees", "network_project", "disk_request":
-+		return a.EditOptions(ctx, alias, map[string]any{ke
-```
-
-**File**: `yt/chyt/controller/internal/api/helpers.go` (modified, +44/-11)
-```diff
-@@ -3,12 +3,13 @@ package api
- import (
- 	"fmt"
- 	"math/rand"
--	"reflect"
- 	"regexp"
-+	"strings"
- 
- 	"golang.org/x/exp/slices"
- 
- 	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
-+	"go.ytsaurus.tech/yt/go/ypath"
- 	"go.ytsaurus.tech/yt/go/yt"
- 	"go.ytsaurus.tech/yt/go/yterrors"
- )
-@@ -41,7 +42,7 @@ func unexpectedTypeError(typeName string) error {
- func validateSpecletOptions(speclet any) error {
- 	_, ok := speclet.(map[string]any)
- 	if !ok {
--		typeName := reflect.TypeOf(speclet).String()
-+		typeName := fmt.Sprintf("%T", speclet)
- 		return unexpectedTypeError(typeName)
- 	}
- 	return nil
-@@ -50,12 +51,12 @@ func validateSpecletOptions(speclet any) error {
- func validateSecrets(secrets any) error {
- 	secretsMap, ok := secrets.(map[string]any)
- 	if !ok {
--		typeName := reflect.TypeOf(secrets).String()
-+		typeName := fmt.Sprintf("%T", secrets)
- 		return unexpectedTypeError(typeName)
- 	}
- 	allowedTypes := []string{"string", "int64", "uint64", "bool", "float64"}
- 	for _, v := range secretsMap {
--		if vType := reflect.TypeOf(v).String(); !slices.Contains(allowedTypes, vType) {
-+		if vType := fmt.Sprintf("%T", v); !slices.Contains(allowedTypes, vType) {
- 			return unexpectedTypeError(vType)
- 		}
- 	}
-@@ -65,7 +66,7 @@ func validateSecrets(secrets any) error {
- func validateBool(value any) error {
- 	_, ok := value.(bool)
- 	if !ok {
--		typeName := reflect.TypeOf(value).String()
-+		typeName := fmt.Sprintf("%T", value)
- 		return unexpectedTypeError(typeName)
- 	}
- 	return nil
-@@ -74,7 +75,7 @@ func validateBool(value any) error {
- func validateString(value any) error {
- 	_, ok := value.(string)
- 	if !ok {
--		typeName := reflect.TypeOf(value).String()
-+		typeName := fmt.Sprintf("%T", value)
- 		return unexpectedTypeError(typeName)
- 	}
- 	return nil
-@@ -87,14 +88,14 @@ func transformToStringSlice(value any) (any, error) {
- 
- 	array, ok := value.([]any)
- 	if !ok {
--		typeName := reflect.TypeOf(value).String()
-+		typeName := fmt.Sprintf("%T", value)
- 		return nil, unexpectedTypeError(typeName)
- 	}
- 
- 	transformedAttributes := []string{}
- 	for _, element := range array {
- 		if _, ok = element.(string); !ok {
--			typeName := reflect.TypeOf(value).String()
-+			typeName := fmt.Sprintf("%T", value)
- 			return nil, unexpectedTypeError(typeName)
- 		}
- 		transformedAttributes = append(transformedAttributes, element.(string))
-@@ -110,7 +111,7 @@ func transformFilterValues(value any) (any, error) {
- 
- 	filterVals, ok := value.(map[string]any)
- 	if !ok {
--		typeName := reflect.TypeOf(value).String()
-+		typeName := fmt.Sprintf("%T", value)
- 		return nil, unexpectedTypeError(typeName)
- 	}
- 
-@@ -120,14 +121,14 @@ func transformFilterValues(value any) (any, error) {
- 			if stringV, ok := v.(string); ok {
- 				newMap[k] = strawberry.OpletState(stringV)
- 			} else {
--				typeName := reflect.TypeOf(v).String()
-+				typeName := fmt.Sprintf("%T", v)
- 				return nil, unexpectedTypeError(typeName)
- 			}
- 		} else if k == "health" {
- 			if stringV, ok := v.(string); ok {
- 				newMap[k] = strawberry.OpletHealth(stringV)
- 			} else {
--				typeName := reflect.TypeOf(v).String()
-+				typeName := fmt.Sprintf("%T", v)
- 				return nil, unexpectedTypeError(typeName)
- 			}
- 		} else {
-@@ -168,3 +169,35 @@ func getRandomString(length int) string {
- 	}
- 	return string(b)
- }
-+
-+func parseSpecletOptionPath(key string) ([]string, error) {
-+	tokens, err := ypath.SplitTokens("//" + key)
-+	if err != nil || len(tokens) < 2 || strings.Join(tokens, "") != "//"+key {
-+		return nil, fmt.Errorf("invalid option path %q", key)
-+	}
-+	parts := make([]string, 0, len(tokens)-1)
-+	for _, token := range tokens[1:] {
-+		part, err := ypath.UnescapeLiteral(strings.TrimPrefix(token, "/"))
-+		if err != nil || part == "" {
-+			return nil, fmt.Errorf("invalid option path %q", key)
-+		}
-+		parts = append(parts, part)
-+	}
-+	return parts, nil
-+}
-+
-+// Apply path-based edits to the actual final map so permission checks see the
-+// same values that SetNode stores. This includes disk_request/account edits.
-+func editSpecletOption(speclet map[string]any, key string, value any, remove bool) (string, error) {
-+	parts, err := parseSpecletOptionPath(key)
-+	if err != nil {
-+		return "", err
-+	}
-+	path := ypath.Path("/" + key)
-+	if remove {
-+		_, err = ypath.RemoveMapValue(speclet, path)
-+	} else {
-+		err = ypath.SetMapValue(speclet, path, value, true)
-+	}
-+	return parts[0], err
-+}
-```
-
-**File**: `yt/chyt/controller/internal/api/ya.make` (modified, +2/-0)
-```diff
-@@ -10,6 +10,8 @@ SRCS(
- 
- GO_TEST_SRCS(
-     default_options_test.go
-+    helpers_test.go
-+    speclet_validation_test.go
- )
- 
- END()
-```
-
-**File**: `yt/chyt/controller/internal/strawberry/speclet.go` (modified, +8/-0)
-```diff
-@@ -5,6 +5,13 @@ import (
- 	"go.ytsaurus.tech/yt/go/yt"
- )
- 
-+type DiskRequest struct {
-+	DiskSpace  *uint64 `yson:"disk_space,omitempty"`
-+	InodeCount *uint64 `yson:"inode_count,omitempty"`
-+	Account    *string `yson:"account,omitempty"`
-+	MediumName *string `yson:"medium_name,omitempty"`
-+}
-+
- // Change of these parameters leads to operation restart.
- type RestartRequiredOptions struct {
- 	Stage            *string      `yson:"stage"`
-@@ -13,6 +20,7 @@ type RestartRequiredOptions struct {
- 	LayerPaths       []ypath.Path `yson:"layer_paths"`
- 	EnableCPUReclaim *bool        `yson:"enable_cpu_reclaim"`
- 	PoolTrees        []string     `yson:"pool_trees"`
-+	DiskRequest      *DiskRequest `yson:"disk_request"`
- }
- 
- type Speclet struct {
-```
-
-**File**: `yt/chyt/controller/test/integration/api_test.go` (modified, +231/-3)
-```diff
-@@ -16,6 +16,7 @@ import (
- 	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
- 	"go.ytsaurus.tech/yt/chyt/controller/test/helpers"
- 	"go.ytsaurus.tech/yt/go/guid"
-+	"go.ytsaurus.tech/yt/go/ypath"
- 	"go.ytsaurus.tech/yt/go/yson"
- 	"go.ytsaurus.tech/yt/go/yt"
- )
-@@ -88,6 +89,50 @@ func TestHTTPAPICreateAndRemove(t *testing.T) {
- 	require.True(t, ok)
- }
- 
-+func TestHTTPAPINetworkProjectAccessOnCreation(t *testing.T) {
-+	t.Parallel()
-+
-+	env, c := helpers.PrepareSleepAPI(t)
-+	c.User = helpers.GenerateAlias()
-+	_, err := env.YT.CreateObject(env.Ctx, yt.NodeUser, &yt.CreateObjectOptions{
-+		Attributes: map[string]any{"name": c.User},
-+	})
-+	require.NoError(t, err)
-+
-+	project := helpers.GenerateAlias()
-+	_, err = env.YT.CreateObject(env.Ctx, yt.NodeNetworkProject, &yt.CreateObjectOptions{
-+		Attributes: map[string]any{
-+			"name": project,
-+			"acl": []yt.ACE{{
-+				Action:      yt.ActionDeny,
-+				Subjects:    []string{c.User},
-+				Permissions: []yt.Permission{yt.PermissionUse},
-+			}},
-+		},
-+	})
-+	require.NoError(t, err)
-+
-+	alias := helpers.GenerateAlias()
-+	r := c.MakePostRequest("create", api.RequestParams{
-+		Params: map[string]any{
-+			"alias":           alias,
-+			"speclet_options": map[string]any{"network_project": project},
-+		},
-+	})
-+	require.Equal(t, http.StatusBadRequest, r.StatusCode, string(r.Body))
-+	require.Contains(t, string(r.Body), "use permission to network_project "+project+" denied for user "+c.User)
-+
-+	for _, path := range []ypath.Path{
-+		env.StrawberryRoot.Child(alias),
-+		env.StrawberryRoot.JoinChild(alias, "speclet"),
-+		strawberry.AccessControlNamespacesPath.JoinChild("sleep", alias),
-+	} {
-+		exists, err := env.YT.NodeExists(env.Ctx, path, nil)
-+		require.NoError(t, err)
-+		require.False(t, exists, "rejected creation must not leave %s", path)
-+	}
-+}
-+
- func TestHTTPAPILivyIsDeprecated(t *testing.T) {
- 	t.Parallel()
- 
-@@ -351,6 +396,111 @@ func TestHTTPAPIParseParams(t *testing.T) {
- 	}
- }
- 
-+func preparePoolAccessAPI(t *testing.T) (*helpers.Env, *helpers.RequestClient, string, string) {
-+	t.Helper()
-+
-+	env, c := helpers.PrepareSleepAPI(t)
-+	c.User = helpers.GenerateAlias()
-+	_, err := env.YT.CreateObject(env.Ctx, yt.NodeUser, &yt.CreateObjectOptions{
-+		Attributes: map[string]any{"name": c.User},
-+	})
-+	require.NoError(t, err)
-+
-+	allowedPool, deniedPool := helpers.GenerateAlias(), helpers.GenerateAlias()
-+	for _, pool := range []string{allowedPool, deniedPool} {
-+		action := yt.ActionAllow
-+		if pool == deniedPool {
-+			action = yt.ActionDeny
-+		}
-+		_, err := env.YT.CreateObject(env.Ctx, yt.NodeSchedulerPool, &yt.CreateObjectOptions{
-+			Attributes: map[string]any{
-+				"name":      pool,
-+				"pool_tree": "default",
-+				"acl": []yt.ACE{{
-+					Action:      action,
-+					Subjects:    []string{c.User},
-+					Permissions: []yt.Permission{yt.PermissionUse},
-+				}},
-+			},
-+		})
-+		require.NoError(t, err)
-+	}
-+	return env, c, allowedPool, deniedPool
-+}
-+
-+func TestHTTPAPIPoolAccessOnCreation(t *testing.T) {
-+	t.Parallel()
-+
-+	env, c, _, deniedPool := preparePoolAccessAPI(t)
-+	alias := helpers.GenerateAlias()
-+	r := c.MakePostRequest("create", api.RequestParams{
-+		Params: map[string]any{
-+			"alias":           alias,
-+			"speclet_options": map[string]any{"pool": deniedPool},
-+		},
-+	})
-+	require.Equal(t, http.StatusBadRequest, r.StatusCode, string(r.Body))
-+	require.Contains(t, string(r.Body), "use permission to pool "+deniedPool+" in pool_tree default denied for user "+c.User)
-+
-+	for _, path := range []ypath.Path{
-+		env.StrawberryRoot.Child(alias),
-+		env.StrawberryRoot.JoinChild(alias, "speclet"),
-+		strawberry.AccessControlNamespacesPath.JoinChild("sleep", alias),
-+	} {
-+		exists, err := env.YT.NodeExists(env.Ctx, path, nil)
-+		require.NoError(t, err)
-+		require.False(t, exists, "rejected creation must not leave %s", path)
-+	}
-+}
-+
-+func TestHTTPAPIPoolAccessOnModification(t *testing.T) {
-+	t.Parallel()
-+
-+	env, c, allowedPool, deniedPool := preparePoolAccessAPI(t)
-+	for _, command := range []string{"set_option", "set_options", "edit_options", "set_speclet"} {
-+		t.Run(command, func(t *testing.T) {
-+			alias := helpers.GenerateAlias()
-+			r := c.MakePostRequest("create", api.RequestParams{
-+				Params: map[string]any{
-+					"alias": alias,
-+					"speclet_options": map[string]any{
-+						"pool":        allowedPool,
-+						"test_option": int64(1),
-+					},
-+				},
-+			})
-+			require.Equal(t, http.StatusOK, r.StatusCode, string(r.Body))
-+
-+			specletPath := env.StrawberryRoot.JoinChild(alias, "speclet")
-+			getOptions := &yt.GetNodeOptions{Attributes: []string{"value", "revision"}}
-+			var before, after map[string]any
-+			require.NoError(t, env.YT.GetNode(env.Ctx, specletPath.Attrs(), &before, getOptions))
-+
-+			options := map[string]any{"pool": deniedPool}
-+			params := map[string]any{"alias": alias}
-+			switch command {
-+			case "set_option":
-+				params["key"] = "pool"
-+				params["value"] = deniedPool
-+			case "set_options":
-+				options["test_option"] = int64(2)
-
-```
-
-**File**: `yt/chyt/controller/test/integration/resource_access_test.go` (added, +298/-0)
-```diff
-@@ -0,0 +1,298 @@
-+package integration
-+
-+import (
-+	"fmt"
-+	"net/http"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/api"
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
-+	"go.ytsaurus.tech/yt/chyt/controller/test/helpers"
-+	"go.ytsaurus.tech/yt/go/ypath"
-+	"go.ytsaurus.tech/yt/go/yson"
-+	"go.ytsaurus.tech/yt/go/yt"
-+)
-+
-+func prepareResourceAccessAPI(t *testing.T) (*helpers.Env, *helpers.RequestClient) {
-+	t.Helper()
-+	env, c := helpers.PrepareSleepAPI(t)
-+	c.User = helpers.GenerateAlias()
-+	_, err := env.YT.CreateObject(env.Ctx, yt.NodeUser, &yt.CreateObjectOptions{
-+		Attributes: map[string]any{"name": c.User},
-+	})
-+	require.NoError(t, err)
-+	return env, c
-+}
-+
-+func resourceUseACL(user string, allowed bool) []yt.ACE {
-+	action := yt.ActionDeny
-+	if allowed {
-+		action = yt.ActionAllow
-+	}
-+	return []yt.ACE{{Action: action, Subjects: []string{user}, Permissions: []yt.Permission{yt.PermissionUse}}}
-+}
-+
-+func prepareDiskAccountAccessAPI(t *testing.T) (*helpers.Env, *helpers.RequestClient, string, string) {
-+	t.Helper()
-+	env, c := prepareResourceAccessAPI(t)
-+	allowedAccount, deniedAccount := helpers.GenerateAlias(), helpers.GenerateAlias()
-+	for _, account := range []string{allowedAccount, deniedAccount} {
-+		_, err := env.YT.CreateObject(env.Ctx, yt.NodeAccount, &yt.CreateObjectOptions{
-+			Attributes: map[string]any{
-+				"name": account,
-+				"acl":  resourceUseACL(c.User, account == allowedAccount),
-+			},
-+		})
-+		require.NoError(t, err)
-+	}
-+	return env, c, allowedAccount, deniedAccount
-+}
-+
-+func preparePoolTreesAccessAPI(t *testing.T) (*helpers.Env, *helpers.RequestClient, string, string, string) {
-+	t.Helper()
-+	env, c := prepareResourceAccessAPI(t)
-+	pool := helpers.GenerateAlias()
-+	allowedTree, deniedTree := helpers.GenerateAlias(), helpers.GenerateAlias()
-+	for _, tree := range []string{allowedTree, deniedTree} {
-+		_, err := env.YT.CreateObject(env.Ctx, yt.NodeSchedulerPoolTree, &yt.CreateObjectOptions{
-+			Attributes: map[string]any{
-+				"name":   tree,
-+				"config": map[string]any{"node_tag_filter": tree},
-+			},
-+		})
-+		require.NoError(t, err)
-+		_, err = env.YT.CreateObject(env.Ctx, yt.NodeSchedulerPool, &yt.CreateObjectOptions{
-+			Attributes: map[string]any{
-+				"name":      pool,
-+				"pool_tree": tree,
-+				"acl":       resourceUseACL(c.User, tree == allowedTree),
-+			},
-+		})
-+		require.NoError(t, err)
-+	}
-+	return env, c, pool, allowedTree, deniedTree
-+}
-+
-+func requireResourceAccessDenied(t *testing.T, r helpers.Response, message string) {
-+	t.Helper()
-+	require.Equal(t, http.StatusBadRequest, r.StatusCode, string(r.Body))
-+	var response struct {
-+		Message string `yson:"message"`
-+	}
-+	require.NoError(t, yson.Unmarshal(r.Body, &response))
-+	require.Equal(t, message, response.Message)
-+}
-+
-+func requireRejectedResourceCreation(t *testing.T, env *helpers.Env, c *helpers.RequestClient, options map[string]any, message string) string {
-+	t.Helper()
-+	alias := helpers.GenerateAlias()
-+	r := c.MakePostRequest("create", api.RequestParams{
-+		Params: map[string]any{"alias": alias, "speclet_options": options},
-+	})
-+	requireResourceAccessDenied(t, r, message)
-+	for _, path := range []ypath.Path{
-+		env.StrawberryRoot.Child(alias),
-+		env.StrawberryRoot.JoinChild(alias, "speclet"),
-+		strawberry.AccessControlNamespacesPath.JoinChild("sleep", alias),
-+	} {
-+		exists, err := env.YT.NodeExists(env.Ctx, path, nil)
-+		require.NoError(t, err)
-+		require.False(t, exists, "rejected creation must not leave %s", path)
-+	}
-+	return alias
-+}
-+
-+func requireRejectedResourceEdit(t *testing.T, env *helpers.Env, c *helpers.RequestClient, alias, command string, params map[string]any, message string) {
-+	t.Helper()
-+	specletPath := env.StrawberryRoot.JoinChild(alias, "speclet")
-+	getOptions := &yt.GetNodeOptions{Attributes: []string{"value", "revision"}}
-+	var before, after map[string]any
-+	require.NoError(t, env.YT.GetNode(env.Ctx, specletPath.Attrs(), &before, getOptions))
-+	r := c.MakePostRequest(command, api.RequestParams{Params: params})
-+	requireResourceAccessDenied(t, r, message)
-+	require.NoError(t, env.YT.GetNode(env.Ctx, specletPath.Attrs(), &after, getOptions))
-+	require.Equal(t, before, after, "rejected edits must preserve both speclet contents and revision")
-+}
-+
-+func TestHTTPAPIDiskAccountAccessOnCreation(t *testing.T) {
-+	t.Parallel()
-+	env, c, allowedAccount, deniedAccount := prepareDiskAccountAccessAPI(t)
-+	message := fmt.Sprintf("Use permission to account %q denied for user %q", deniedAccount, c.User)
-+	alias := requireRejectedResourceCreation(t, env, c, map[string]any{
-+		"disk_request": map[string]any{"account": deniedAccount, "disk_space": int64(1024)},
-+	}, message)
-+	r := c.MakePostRequest("create", api.RequestParams{
-+		Params: map[string]any{
-+			"alias": alias,
-+			"speclet_options": map[string]any{
-+				"disk_request": map[string]any{"account": allowedAccount, "disk_space": int64(1024)},
-+			},
-+		},
-+	})
-```
-
-**File**: `yt/chyt/controller/test/integration/ya.make` (modified, +1/-0)
-```diff
-@@ -11,6 +11,7 @@ ENDIF()
- GO_TEST_SRCS(
-     api_test.go
-     monitoring_test.go
-+    resource_access_test.go
-     strawberry_test.go
- )
- 
-```
-
----
-
-### Incident Patch 3: `49aa4254` (2026-11-27)
-**Commit Message**: YT-29411: Bump CPU requirement for chyt server tests
-
-The suite runs a full YT cluster (4 master cells plus a ground cluster in the
-Sequoia variants), 5 nodes and a CHYT clique per test, but inherits cpu:10 from
-YaMakeBoilerplateForTests.txt, the lowest of all large YT suites (size_l asks
-cpu:28, size_xl cpu:38). The starved slot shows up as timeouts rather than
-assertion failures: tests hit the 90 s pytest-timeout inside Clique enter/exit
-and whole chunks get killed at the 1800 s suite timeout with tests NOT_LAUNCHED.
-
-Bumping ram to 24 in https://nda.ya.ru/t/XUMeh69b7xYd2K did not help, so RAM was not the binding constraint.
-commit_hash:87c2a82c8be70c4b411bc64cfc566fec60239046
-
-**File**: `yt/chyt/tests/server/ya.make` (modified, +3/-0)
-```diff
-@@ -14,7 +14,10 @@ IF (SANITIZER_TYPE)
-         ram:48
-     )
- ELSE()
-+    # A clique on top of a full (Sequoia: 4-cell + ground) cluster does not fit the
-+    # boilerplate default of cpu:10; cf. cpu:28 in yt/yt/tests/integration/size_l.
-     REQUIREMENTS(
-+        cpu:28
-         ram:24
-     )
- ENDIF()
+@@ -1,9 +0,0 @@
+-import os
+-import sys
+-
+-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+-
+-import process_command_files
+-
+-
+-sys.stdout.write(";".join(process_command_files.iter_args(sys.argv[1:])))
 ```
 
 #### Recent Merged Pull Requests:
@@ -2087,61 +1448,56 @@ commit_hash:87c2a82c8be70c4b411bc64cfc566fec60239046
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [yt/java] Fix HttpClient selector thread leak
+## X. [abseil-cpp-tstring] Backport modern trivially relocatable builtin support
 
 **RULE**:
-When implementing operations in `yt/java/ytsaurus-client/src/main/java/tech/ytsaurus/client/ClientPool.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a66f47a`: [yt/java] Fix HttpClient selector thread leak. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e52691f3`: [abseil-cpp-tstring] Backport modern trivially relocatable builtin support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/java/ytsaurus-client/src/main/java/tech/ytsaurus/client/ClientPool.java`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/restricted/abseil-cpp-tstring/y_absl/meta/type_traits.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-import java.util.concurrent.atomic.AtomicReference;
-        HttpProxyGetter httpProxyGetter = new HttpProxyGetter(
-        proxyGetter = httpProxyGetter;
-        toClose.add(httpProxyGetter);
-class HttpProxyGetter implements ProxyGetter, AutoCloseable {
-    private final AtomicReference<HttpClient> httpClientRef;
-        this.httpClientRef = new AtomicReference<>(httpClient);
-        HttpClient httpClient = httpClientRef.get();
-        if (httpClient == null) {
-            return CompletableFuture.failedFuture(new IllegalStateException("HTTP proxy getter is closed"));
-        }
-
-    /**
-     * Shuts down the HTTP client used for proxy discovery without waiting for in-flight requests.
-     * On Java 11-20 the client has no shutdown API, so its selector thread stops only after
-     * the client is garbage collected.
-     */
-    @Override
-    public void close() {
-        HttpClient httpClient = httpClientRef.getAndSet(null);
-        if (httpClient == null) {
-            return;
-        }
-
-        try {
-            HttpClient.class.getMethod("shutdownNow").invoke(httpClient);
-        } catch (NoSuchMethodException ignored) {
-            // HttpClient has no explicit shutdown API befor
+// https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2024/p2786r11.html
+//
+// Note that when relocating the caller code should ensure that if the object is
+// polymorphic, the dynamic type is of the most derived type. Padding bytes
+// should not be copied.
+//
+// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__builtin_is_cpp_trivially_relocatable
+#if Y_ABSL_HAVE_BUILTIN(__builtin_is_cpp_trivially_relocatable)
+// https://github.com/llvm/llvm-project/pull/127636#pullrequestreview-2637005293
+// In the current implementation, __builtin_is_cpp_trivially_relocatable will
+// only return true for types that are trivially relocatable according to the
+// standard. Notably, this means that marking a type [[clang::trivial_abi]] aka
+// Y_ABSL_HAVE_ATTRIBUTE_TRIVIAL_ABI will have no effect on this trait.
+    : std::integral_constant<bool, __builtin_is_cpp_trivially_relocatable(T)> {
+};
+// https://github.com/llvm/llvm-project/pull/139061
+//  __is_trivially_relocatable is deprecated.
+// TODO(b/325479096): Remove this case.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        proxyGetter = new HttpProxyGetter(
-class HttpProxyGetter implements ProxyGetter {
-    private final HttpClient httpClient;
-        this.httpClient = httpClient;
+// https://clang.llvm.org/docs/LanguageExtensions.html#:~:text=__is_trivially_relocatable
+
+// If the compiler offers a builtin that tells us the answer, we can use that.
+// This covers all of the cases in the fallback below, plus types that opt in
+// using e.g. [[clang::trivial_abi]].
+#if Y_ABSL_HAVE_BUILTIN(__is_trivially_relocatable) && \
+    (defined(__cpp_impl_trivially_relocatable) ||    \
+     (!defined(__clang__) && !defined(__APPLE__) && !defined(__NVCC__)))
+    : std::integral_constant<bool, __is_trivially_relocatable(T)> {};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a66f47a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e52691f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

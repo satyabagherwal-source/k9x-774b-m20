@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T00:19:33.585Z",
-    "lastVerified": "2026-11-29T00:19:33.585Z",
+    "lastChecked": "2026-11-29T00:56:00.888Z",
+    "lastVerified": "2026-11-29T00:56:00.888Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T00:47:10.766Z",
-    "lastVerified": "2026-11-29T00:47:10.766Z",
+    "lastChecked": "2026-11-29T00:56:12.070Z",
+    "lastVerified": "2026-11-29T00:56:12.070Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -172,9 +172,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-11-28T20:28:07.309Z",
+    "lastChecked": "2026-11-29T00:55:55.875Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-11-28T20:28:07.309Z"
+    "lastVerified": "2026-11-29T00:55:55.875Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -2068,8 +2068,8 @@
     "officialUrl": "https://github.com/streetwriters/notesnook",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-26T18:32:53.982Z",
-    "lastVerified": "2026-11-26T18:32:53.982Z",
+    "lastChecked": "2026-11-29T00:55:51.054Z",
+    "lastVerified": "2026-11-29T00:55:51.054Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-streetwriters-notesnook",
@@ -4213,9 +4213,9 @@
   "go-chassis-go-chassis": {
     "name": "go-chassis",
     "officialUrl": "https://github.com/go-chassis/go-chassis",
-    "lastChecked": "2026-11-28T02:50:06.403Z",
+    "lastChecked": "2026-11-29T00:55:53.399Z",
     "revisionIdentifier": "6bcf5150",
-    "lastVerified": "2026-11-28T02:50:06.403Z"
+    "lastVerified": "2026-11-29T00:55:53.399Z"
   },
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
@@ -4447,9 +4447,9 @@
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
     "officialUrl": "https://github.com/mufeedvh/code2prompt",
-    "lastChecked": "2026-11-27T21:29:56.192Z",
+    "lastChecked": "2026-11-29T00:55:45.893Z",
     "revisionIdentifier": "d762d9bb",
-    "lastVerified": "2026-11-27T21:29:56.192Z"
+    "lastVerified": "2026-11-29T00:55:45.893Z"
   },
   "hf-meta-llama-meta-llama-3-8b": {
     "name": "meta-llama/Meta-Llama-3-8B",
@@ -6797,14 +6797,14 @@
     "officialUrl": "https://github.com/ytsaurus/ytsaurus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-11-28T01:35:38.796Z",
-    "lastVerified": "2026-11-28T01:35:38.796Z",
+    "lastChecked": "2026-11-29T00:56:07.562Z",
+    "lastVerified": "2026-11-29T00:56:07.562Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "4adbf022ef1a0ddeeb34f00ea5978d3475b95595a1b9b879202bd7cc2548cf85",
+    "contentHash": "7f086e8f2a5a489a275636768e167514dbdc82e04ef6d69372fc72ff536cf646",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13706,12 +13706,12 @@
     "officialUrl": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-25T11:19:53.110Z",
-    "lastVerified": "2026-11-25T11:19:53.110Z",
+    "lastChecked": "2026-11-29T00:55:48.711Z",
+    "lastVerified": "2026-11-29T00:55:48.711Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-    "contentHash": "8933be30f4de8e955ffe1d4319f706cd72c89bfac72ba670c9c262137de1a735",
+    "contentHash": "4316b7fb491a7f534ae535f5f4704938f818b64582176ae2efba2875c49a550a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

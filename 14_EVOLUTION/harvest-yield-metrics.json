@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T00:47:07.346Z",
-  "total_cycles_completed": 13468,
-  "total_learnings_persisted": 13468,
-  "total_rules_promoted": 12114,
+  "last_updated": "2026-11-29T00:56:08.747Z",
+  "total_cycles_completed": 13470,
+  "total_learnings_persisted": 13470,
+  "total_rules_promoted": 12115,
   "history": [
-    {
-      "timestamp": "2026-11-28T05:24:47.692Z",
-      "repository": "RDFLib/rdflib",
-      "learningId": "learn-github-rdflib-rdflib",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T05:24:58.211Z",
-      "repository": "VectifyAI/PageIndex",
-      "learningId": "learn-github-vectifyai-pageindex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T05:33:42.411Z",
       "repository": "restatedev/restate",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T00:47:07.346Z",
       "repository": "liftbridge-io/liftbridge",
       "learningId": "learn-github-liftbridge-io-liftbridge",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T00:55:49.401Z",
+      "repository": "prithivMLmods/Gender-Classifier-Mini",
+      "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T00:56:08.747Z",
+      "repository": "ytsaurus/ytsaurus",
+      "learningId": "learn-github-ytsaurus-ytsaurus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

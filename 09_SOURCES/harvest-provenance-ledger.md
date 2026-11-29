@@ -14238,3 +14238,5 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `7314757b` | Multi-dimensional audit evidence | 2026-11-29T00:38:07.270Z |
 | `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-11-29T00:46:57.397Z |
 | `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `0f7a8df8` | Multi-dimensional audit evidence | 2026-11-29T00:47:07.340Z |
+| `learn-huggingface-prithivmlmods-gender-classifier-mini` | `https://huggingface.co/prithivMLmods/Gender-Classifier-Mini` | `hf-prithiv` | Multi-dimensional audit evidence | 2026-11-29T00:55:49.396Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `6f193cbc` | Multi-dimensional audit evidence | 2026-11-29T00:56:08.742Z |

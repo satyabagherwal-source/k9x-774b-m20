@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-1119",
-    "timestamp": "2026-11-27T04:18:16.317Z",
-    "repository": "Cactus-Compute/whistle",
-    "learningId": "learn-huggingface-cactus-compute-whistle",
-    "contentHash": "8123072c0a3e8da5656d884d5135d4c31f7a990985b20b2b496970426aac9eef",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-16UC",
-    "timestamp": "2026-11-27T04:18:23.844Z",
-    "repository": "callstack/agent-device",
-    "learningId": "learn-github-callstack-agent-device",
-    "contentHash": "8e4886c885a0138baf923cc9bf5ea29ab0b02686a3f02447d42fad2a93b775a9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-1CZ0",
     "timestamp": "2026-11-27T04:18:31.788Z",
     "repository": "arangodb/arangodb",
@@ -7490,6 +7460,36 @@
     "repository": "liftbridge-io/liftbridge",
     "learningId": "learn-github-liftbridge-io-liftbridge",
     "contentHash": "b61255d39140408d25ae6191349a60c4c6d94b4f614b8c717ad79b6bec19d3bc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-ODQN",
+    "timestamp": "2026-11-29T00:55:49.391Z",
+    "repository": "prithivMLmods/Gender-Classifier-Mini",
+    "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
+    "contentHash": "4316b7fb491a7f534ae535f5f4704938f818b64582176ae2efba2875c49a550a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-OSO1",
+    "timestamp": "2026-11-29T00:56:08.737Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "7f086e8f2a5a489a275636768e167514dbdc82e04ef6d69372fc72ff536cf646",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
