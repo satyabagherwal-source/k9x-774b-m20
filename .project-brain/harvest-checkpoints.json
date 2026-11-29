@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T18:47:30.377Z",
+  "last_updated": "2026-11-29T18:55:36.230Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10446,14 +10446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-onejs-one",
-      "content_hash": "368bc90fc5d647df624c41dd83323efe6e33c75afb3a7cf39b15b6e535dde37a",
-      "verified_at": "2026-11-22T08:09:29.345Z",
+      "content_hash": "e4f8a1d1cd507af39351f742e6b6a3d3590125d5342edcda7b3f0938af0410da",
+      "verified_at": "2026-11-29T18:55:36.230Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-22T08:09:29.345Z"
+      "last_updated": "2026-11-29T18:55:36.230Z"
     },
     "influxdata/influxdb": {
       "repository": "influxdata/influxdb",
@@ -19131,14 +19131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ifm-pan2",
-      "content_hash": "70fbc8823b2f82934c9dffa9e1e7f91b593b760e2892e1b53b69e7691e6445f7",
-      "verified_at": "2026-11-26T06:18:14.448Z",
+      "content_hash": "3da01d664da5103827877947d99b9010b5935417d8c131263929747db67d23f0",
+      "verified_at": "2026-11-29T18:55:28.619Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T06:18:14.448Z"
+      "last_updated": "2026-11-29T18:55:28.619Z"
     },
     "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF": {
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",

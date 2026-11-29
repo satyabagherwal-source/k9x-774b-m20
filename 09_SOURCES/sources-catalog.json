@@ -6923,10 +6923,10 @@
     "repository": "onejs/one",
     "platform": "github",
     "sourceUrl": "https://github.com/onejs/one",
-    "sourceVersion": "23a33ef5",
+    "sourceVersion": "5fdd2055",
     "license": "NOASSERTION",
-    "contentHash": "368bc90fc5d647df624c41dd83323efe6e33c75afb3a7cf39b15b6e535dde37a",
-    "lastHarvestedAt": "2026-11-22T08:09:29.335Z",
+    "contentHash": "e4f8a1d1cd507af39351f742e6b6a3d3590125d5342edcda7b3f0938af0410da",
+    "lastHarvestedAt": "2026-11-29T18:55:36.224Z",
     "learningId": "learn-github-onejs-one"
   },
   "influxdata-influxdb": {
@@ -12695,8 +12695,8 @@
     "sourceUrl": "https://huggingface.co/IFM/PAN2",
     "sourceVersion": "hf-ifm-pan2",
     "license": "Open-Source",
-    "contentHash": "70fbc8823b2f82934c9dffa9e1e7f91b593b760e2892e1b53b69e7691e6445f7",
-    "lastHarvestedAt": "2026-11-26T06:18:14.434Z",
+    "contentHash": "3da01d664da5103827877947d99b9010b5935417d8c131263929747db67d23f0",
+    "lastHarvestedAt": "2026-11-29T18:55:28.612Z",
     "learningId": "learn-huggingface-ifm-pan2"
   },
   "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {

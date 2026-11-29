@@ -14384,3 +14384,5 @@
 | `CYCLE-20261129-N7XP` | `2026-11-29T18:38:40.621Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11265` | Yes (`9f12f8c3...`) |
 | `CYCLE-20261129-YI9R` | `2026-11-29T18:47:27.231Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md` | Yes (`425df97e...`) |
 | `CYCLE-20261129-YKOQ` | `2026-11-29T18:47:30.363Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11266` | Yes (`ba260ea1...`) |
+| `CYCLE-20261129-8TPD` | `2026-11-29T18:55:28.609Z` | `IFM/PAN2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ifm-pan2-learnings.md` | Yes (`3da01d66...`) |
+| `CYCLE-20261129-8ZKS` | `2026-11-29T18:55:36.220Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11267` | Yes (`e4f8a1d1...`) |

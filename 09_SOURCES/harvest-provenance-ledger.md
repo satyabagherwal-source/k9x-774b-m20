@@ -14417,3 +14417,5 @@ Every entry in this ledger must capture:
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `cf91b003` | Multi-dimensional audit evidence | 2026-11-29T18:38:40.625Z |
 | `learn-huggingface-autotrust-autotrust-decider-pro-vision-27b` | `https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-29T18:47:27.236Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `08a35a08` | Multi-dimensional audit evidence | 2026-11-29T18:47:30.367Z |
+| `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-11-29T18:55:28.612Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `5fdd2055` | Multi-dimensional audit evidence | 2026-11-29T18:55:36.224Z |

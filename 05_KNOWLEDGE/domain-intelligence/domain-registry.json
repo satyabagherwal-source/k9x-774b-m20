@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T18:47:41.081Z",
+  "last_updated": "2026-11-29T18:55:42.516Z",
   "total_records": 2967,
   "domains": {
     "A": {
@@ -15758,8 +15758,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e2d2a015beb508737771b325d0390217afdaba079444c1e0b1a1a6acbfe06d89",
-      "created_at": "2026-11-29T18:47:41.081Z"
+      "content_hash": "e73084f7551ea51070cf1169e60257c2537325562f985ded41f59045847eb16d",
+      "created_at": "2026-11-29T18:55:42.516Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19071,8 +19071,8 @@
       "title": "Architecture Intelligence: onejs/one Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-onejs-one-architecture-intelligence-onejs-one-core-invariants.md",
       "repository": "onejs/one",
-      "content_hash": "16a2ce7218b86acf7dd529332a7e33e4e1bef62b9867a454c9b73a2dd33b16ca",
-      "created_at": "2026-11-22T08:09:29.832Z"
+      "content_hash": "0b6926b5e9b06619b9255461d7e4feff64cb0c87befcdf5e2387de3eaa8aa58d",
+      "created_at": "2026-11-29T18:55:36.685Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-o": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-o",
@@ -19131,8 +19131,8 @@
       "title": "Architecture Intelligence: onejs-one-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-onejs-one-learnings-architecture-intelligence-onejs-one-learnings-core-invariant.md",
       "repository": "onejs-one-learnings",
-      "content_hash": "0d00acc695df0870af34a72324de9c38029ef6e96bee0434b7b60a737076e264",
-      "created_at": "2026-11-22T08:09:35.052Z"
+      "content_hash": "d14a61773be9b5acdef9347e516784157bba987a010595a9496e1abba072820e",
+      "created_at": "2026-11-29T18:55:41.534Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants",
@@ -24765,8 +24765,8 @@
       "title": "Research & Knowledge Intelligence: IFM/PAN2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ifm-pan2-research-knowledge-intelligence-ifm-pan2-core-invariants.md",
       "repository": "IFM/PAN2",
-      "content_hash": "8f3815ccd3cc9aefebe5e40ab9829df4e8e69aa05d3c9f57ec8bb162153b3fb9",
-      "created_at": "2026-11-26T06:18:14.654Z"
+      "content_hash": "7eb54f1cb2e6996ab8886797d48a48a1aefedda3e801a0593097057f4cdcb6db",
+      "created_at": "2026-11-29T18:55:28.826Z"
     },
     "domain_intelligence-content-information-intelligence-vectifyai-pageindex-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vectifyai-pageindex-core-invariants",
@@ -24825,8 +24825,8 @@
       "title": "Research & Knowledge Intelligence: hf-ifm-pan2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ifm-pan2-learnings-research-knowledge-intelligence-hf-ifm-pan2-learnings-core.md",
       "repository": "hf-ifm-pan2-learnings",
-      "content_hash": "1ee3d8904da9343eea293c06aba4541ecf02d818ebb3252b32199c3d703f47ba",
-      "created_at": "2026-11-26T06:18:34.101Z"
+      "content_hash": "93f5b0ac1908ec3cf5d65c70c0aa9d9d52431b3086204ce9a21cd35157f4100f",
+      "created_at": "2026-11-29T18:55:40.829Z"
     },
     "domain_intelligence-content-information-intelligence-vectifyai-pageindex-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vectifyai-pageindex-learnings-core-invariants",

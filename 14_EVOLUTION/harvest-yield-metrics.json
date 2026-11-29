@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T18:47:30.373Z",
-  "total_cycles_completed": 13635,
-  "total_learnings_persisted": 13635,
-  "total_rules_promoted": 12205,
+  "last_updated": "2026-11-29T18:55:36.228Z",
+  "total_cycles_completed": 13637,
+  "total_learnings_persisted": 13637,
+  "total_rules_promoted": 12206,
   "history": [
-    {
-      "timestamp": "2026-11-28T22:47:20.869Z",
-      "repository": "trinodb/trino",
-      "learningId": "learn-github-trinodb-trino",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T22:47:22.936Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T23:01:12.913Z",
       "repository": "inclusionAI/LingSante-3.1-air-VL",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-29T18:47:30.373Z",
       "repository": "meta/folly",
       "learningId": "learn-github-meta-folly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T18:55:28.617Z",
+      "repository": "IFM/PAN2",
+      "learningId": "learn-huggingface-ifm-pan2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T18:55:36.228Z",
+      "repository": "onejs/one",
+      "learningId": "learn-github-onejs-one",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
