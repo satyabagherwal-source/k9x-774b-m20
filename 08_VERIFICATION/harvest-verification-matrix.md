@@ -14323,3 +14323,6 @@
 | `CYCLE-20261129-XUVM` | `2026-11-29T11:47:02.674Z` | `arxanas/git-branchless` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11235` | Yes (`103abef4...`) |
 | `CYCLE-20261129-D2JX` | `2026-11-29T12:26:52.077Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`6fe8a8d2...`) |
 | `CYCLE-20261129-J77U` | `2026-11-29T12:31:38.058Z` | `tencent/Qwen3.8-27B-DSpine-b16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-qwen3.8-27b-dspine-b16-learnings.md` | Yes (`3a443c9e...`) |
+| `CYCLE-20261129-P9WY` | `2026-11-29T13:04:21.106Z` | `VideoRebirthAI/hyperflow-h3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md` | Yes (`f683993f...`) |
+| `CYCLE-20261129-PL1G` | `2026-11-29T13:04:35.524Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11236` | Yes (`94243e44...`) |
+| `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T13:05:15.331Z` | `pingcap-autoflow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-7F6CA261` [Domain K] | Yes (`33bd3cb2...`) |

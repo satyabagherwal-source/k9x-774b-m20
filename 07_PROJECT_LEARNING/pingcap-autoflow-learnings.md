@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-autoflow-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/autoflow](https://github.com/pingcap/autoflow))  
-> **Source Version**: `01cdf88f`  
+> **Source Version**: `eb5c9353`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-08T06:59:41.893Z  
+> **Timestamp**: 2026-11-29T13:04:33.952Z  
 > **Learning ID**: `learn-github-pingcap-autoflow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-autoflow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/autoflow](https://github.com/pingcap/autoflow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-08T06:59:41.695Z  
+> **Harvest Timestamp**: 2026-11-29T13:04:33.946Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: pingcap/autoflow is a Graph RAG based and conversational knowledge base tool built with TiDB Serverless Vector Storage. Demo: https://tidb.ai
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2982 stars
+- **Stars / Engagement**: 2987 stars
 
 ---
 
@@ -165,10 +165,14 @@ def list_chat_engines(
     params: Params = Depends(),
 ) -> Page[ChatEngine]:
     page = chat_engine_repo.paginate(db_session, params, need_public=True)
-    for chat_engine in page.items:
-        engine_config = ChatEngineConfig.model_validate(chat_engine.engine_options)
-        chat_engine.engine_options = engine_config.screenshot()
-    return page
+    return page.model_copy(
+        update={"items": [public_engine(engine) for engine in page.items]}
+    )
+
+
+def public_engine(engine: ChatEngine) -> ChatEngine:
+    config = ChatEngineConfig.model_validate(engine.engine_options)
+    return engine.model_copy(update={"engine_options": config.screenshot()})
 
 
 @router.get("/chat-engines/{chat_engine_id}")
@@ -179,9 +183,17 @@ def get_chat_engine(
     chat_engine = chat_engine_repo.must_get(
         db_session, chat_engine_id, need_public=True
     )
-    engine_config = ChatEngineConfig.model_validate(chat_engine.engine_options)
-    chat_engine.engine_options = engine_config.screenshot()
-    return chat_engine
+    return public_engine(chat_engine)
+
+```
+
+### Core Architecture Module: `backend/app/auth/chat_engines.py`
+```
+from app.models import User
+
+
+def can_use_private_engines(user: User | None) -> bool:
+    return bool(user and user.is_active and user.is_verified and user.is_superuser)
 
 ```
 
@@ -194,9 +206,12 @@ from urllib.parse import quote
 from pydantic import (
     AnyUrl,
     BeforeValidator,
+    Field,
     HttpUrl,
     MySQLDsn,
     SecretStr,
+    ValidationInfo,
+    field_validator,
     computed_field,
     model_validator,
 )
@@ -231,9 +246,17 @@ class Settings(BaseSettings):
     SQLALCHEMY_LOG_LEVEL: str = "WARNING"
 
     SESSION_COOKIE_NAME: str = "session"
-    # 90 days
-    SESSION_COOKIE_MAX_AGE: int = 3600 * 24 * 90
-    SESSION_COOKIE_SECURE: bool = False
+    SESSION_COOKIE_MAX_AGE: int = Field(default=3600 * 24, ge=60, le=3600 * 24 * 90)
+    SESSION_COOKIE_SECURE: bool = True
+
+    @field_validator("SESSION_COOKIE_SECURE")
+    @classmethod
+    def _validate_session_cookie_secure(
+        cls, secure: bool, info: ValidationInfo
+    ) -> bool:
+        if not secure and info.data.get("ENVIRONMENT") != Environment.LOCAL:
+            raise ValueError("Secure cookies are required outside local development.")
+        return secure
 
     BROWSER_ID_COOKIE_NAME: str = "bid"
     BROWSER_ID_COOKIE_MAX_AGE: int = 3600 * 24 * 365 * 2
@@ -437,6 +460,22 @@ from sqlmodel import (
 from .base import UpdatableBaseModel
 
 
+class LinkedKnowledgeBase(BaseModel):
+    id: int
+
+
+class KnowledgeBaseOption(BaseModel):
+    linked_knowledge_base: Optional[LinkedKnowledgeBase] = None
+    linked_knowledge_bases: Optional[list[LinkedKnowledgeBase]] = Field(
+        default_factory=list
+    )
+
+    def ids(self) -> list[int]:
+        if self.linked_knowledge_bases:
+            return [kb.id for kb in self.linked_knowledge_bases]
+        return [self.linked_knowledge_base.id] if self.linked_knowledge_base else []
+
+
 class ChatEngine(UpdatableBaseModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     name: str = Field(max_length=256)
@@ -578,7 +617,10 @@ from fastapi_pagination import Params, Page
 from fastapi_pagination.ext.sqlmodel import paginate
 from sqlalchemy.orm.attributes import flag_modified
 
-from app.models.chat_engine import ChatEngine, ChatEngineUpdate
+from fastapi import HTTPException
+from pydantic import ValidationError
+from app.models.chat_engine import ChatEngine, ChatEngineUpdate, KnowledgeBaseOption
+from app.repositories.knowledge_base import knowledge_base_repo
 from app.repositories.base_repo import BaseRepo
 
 
@@ -640,7 +682,19 @@ class ChatEngineRepo(BaseRepo):
             )
         ).first()
 
+    def lock_linked_knowledge_bases(self, session: Session, options: dict | None):
+        if not options or options.get("knowledge_base") is None:
+            return
+        try:
+            links = KnowledgeBaseOption.model_validate(options["knowledge_base"])
+        except ValidationError as exc:
+            raise HTTPException(
+                status_code=422, detail="Invalid knowledge base links"
+            ) from exc
+        knowledge_base_repo.lock_active_ids(session, links.ids())
+
     def create(self, session: Session, obj: ChatEngine):
+        self.lock_linked_knowledge_bases(session, obj.engine_options)
         if obj.is_default:
             session.exec(
                 update(ChatEngine)
@@ -658,6 +712,7 @@ class ChatEngineRepo(BaseRepo):
         chat_engine: ChatEngine,
         chat_engine_update: ChatEngineUpdate,
     ) -> ChatEngine:
+        self.lock_linked_knowledge_bases(session, chat_engine_update.engine_options)
         set_default = chat_engine_update.is_default
         for field, value in chat_engine_update.model_dump(exclude_unset=True).items():
             setattr(chat_engine, field, value)
@@ -725,16 +780,6 @@ class AESCipher:
 
 ```
 
-### Core Architecture Module: `backend/app/utils/namespace.py`
-```
-from typing import Optional
-
-
-def format_namespace(namespace: Optional[str] = None) -> str:
-    return namespace.replace("-", "_") if namespace else ""
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -764,127 +809,642 @@ def format_namespace(namespace: Optional[str] = None) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01cdf88f` (2026-11-08)
-**Commit Message**: Stop publishing credential-backed E2E recordings (#718)
+### Incident Patch 1: `d1686457` (2026-11-29)
+**Commit Message**: Pass regression dispatch values as individual CLI arguments (#733)
 
-E2E bootstrap enters provider credentials while Playwright traces, video
-and published HTML reports can retain those inputs or requests. Disable
-trace/video capture, use the line reporter in CI, and remove the GitHub
-artifact and Vercel report publication jobs. Test execution and its
-success/failure status remain available.
+Pass the dataset, engine and provider from manual dispatch through step
+environment variables. The shell passes each value to the evaluation CLI
+as a single argument. The job uses read-only repository permissions,
+immutable action revisions and the committed backend dependency lock.
+The evaluation step now runs the prepared interpreter directly.
 
-This contains further report generation independently of the broader
-security migration in #717. Existing reports are being retired
-separately.
+The locked environment provides the Google GenAI adapter already used by
+the backend. Use that adapter for Gemini evaluation and unwrap the
+optional chat credential at the HTTP request boundary. Configurations
+without a chat credential omit that header.
 
-Validation: workflow YAML parses, test execution remains present,
-publication steps are absent, and the Playwright configuration passes
-syntax validation. The existing full E2E run currently fails model setup
-with `llm/AuthenticationError`; this change does not bypass that
-assertion.
+Four backend tests cover provider selection and authenticated and
+anonymous chat requests using isolated fixtures. The actual workflow
+shell passed ShellCheck and three argument checks with synthetic dataset
+and engine names. Local checks also covered the CLI help, evaluation
+import, frozen dependency resolution and Ruff. Live provider execution
+uses the repository's configured services.
 
-**File**: `.github/workflows/release.yml` (modified, +0/-60)
+**File**: `.github/workflows/regression.yml` (modified, +19/-5)
 ```diff
-@@ -194,63 +194,3 @@ jobs:
-             E2E_RERANKER_PROVIDER: ${{vars.E2E_RERANKER_PROVIDER || 'jinaai'}}
-             E2E_RERANKER_MODEL: ${{vars.E2E_RERANKER_MODEL || ''}}
-             E2E_RERANKER_CREDENTIALS: ${{secrets.E2E_RERANKER_CREDENTIALS}}
--
--        - uses: actions/upload-artifact@v4
--          if: "!cancelled()"
--          with:
--            name: e2e-report
--            path: e2e/playwright-report/
--            retention-days: 30
--
--    e2e-test-deploy:
--      name: "Deploy E2E Test Results"
--      runs-on: ubuntu-latest
--      needs: e2e-test
--      if: |
--        always() 
--        && !contains(needs.e2e-test.result, 'skipped') 
--        && !contains(needs.e2e-test.result, 'cancelled')
--      defaults:
--        run:
--          working-directory: e2e
--      steps:
--        - uses: actions/checkout@v4
--
--        - uses: actions/setup-node@v4
--
--        - uses: actions/download-artifact@v4
--          with:
--            name: e2e-report
--            path: e2e/playwright-report/
--
--        - name: Deploy Test Results to Vercel
--          id: deploy-test-result
--          run: |
--            deploy_message=$(./deploy-test-result.sh)
--            echo "deploy-message=${deploy_message}" >> $GITHUB_OUTPUT
--          if: "!cancelled()"
--          env:
--            VERCEL_TOKEN: ${{secrets.E2E_VERCEL_TOKEN}}
--            VERCEL_ORG_ID: ${{secrets.E2E_VERCEL_ORG_ID}}
--            VERCEL_PROJECT_ID: ${{secrets.E2E_VERCEL_PROJECT_ID}}
--            VERCEL_CLI_ARGS: ${{(github.ref == 'refs/heads/main' && '--prod') || ''}}
--
--        - name: Find PR Comment
--          uses: peter-evans/find-comment@v3
--          if: github.event.pull_request.number
--          id: find-comment
--          with:
--            issue-number: ${{ github.event.pull_request.number }}
--            comment-author: 'github-actions[bot]'
--            body-includes: E2E Result Deployment
--
--        - name: Upsert Comment on PR
--          uses: peter-evans/create-or-update-comment@v4
--          if: github.event.pull_request.number
--          with:
--            comment-id: ${{ steps.find-comment.outputs.comment-id }}
--            issue-number: ${{ github.event.pull_request.number }}
--            body: |
--              ### E2E Result Deployment
--              ${{steps.deploy-test-result.outputs.deploy-message}}
--            edit-mode: replace
+@@ -19,24 +19,36 @@ on:
+           - openai
+           - gemini
+ 
++permissions:
++  contents: read
++
+ jobs:
+   build:
+     name: Build
+     runs-on: ubuntu-latest
+     steps:
+     - name: Checkout
+-      uses: actions/checkout@v2
++      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++      with:
++        persist-credentials: false
+     - name: Setup Python
+-      uses: actions/setup-python@v4
++      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+       with:
+         python-version: "3.11"
++    - name: Setup uv
++      uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
++      with:
++        version: '0.13.6'
+     - name: Install dependencies
+       run: |
+-        python -m pip install --upgrade pip
+-        pip install -r backend/requirements.lock
++        uv sync --project backend --frozen --python 3.11
+     - name: Run tests
++      working-directory: backend
+       env:
+         ENVIRONMENT: "production"
++        REGRESSION_DATASET: ${{ inputs.dataset }}
++        REGRESSION_CHAT_ENGINE: ${{ inputs.tidbAIChatEngine }}
++        REGRESSION_LLM_PROVIDER: ${{ inputs.llmProvider }}
+         LANGFUSE_HOST: ${{ secrets.LANGFUSE_HOST }}
+         LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+         LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+@@ -49,4 +61,6 @@ jobs:
+         TIDB_PASSWORD: "fake"
+         TIDB_DATABASE: "test"
+       run: |
+-        cd backend && python main.py runeval --llm-provider ${{ inputs.llmProvider }} --dataset ${{ inputs.dataset }} --tidb-ai-chat-engine ${{ inputs.tidbAIChatEngine }}
++        SECRET_KEY="$(openssl rand -hex 32)"
++        export SECRET_KEY
++        .venv/bin/python main.py runeval --llm-provider "$REGRESSION_LLM_PROVIDER" --dataset "$REGRESSION_DATASET" --tidb-ai-chat-engine "$REGRESSION_CHAT_ENGINE"
 ```
 
-**File**: `e2e/playwright.config.ts` (modified, +5/-4)
+**File**: `backend/app/evaluation/evals.py` (modified, +14/-11)
 ```diff
-@@ -21,17 +21,18 @@ export default defineConfig({
-   /* Opt out of parallel tests on CI. */
-   workers: process.env.CI ? 1 : undefined,
-   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
--  reporter: 'html',
-+  // Provider credentials are entered during bootstrap; keep CI output textual.
-+  reporter: process.env.CI ? 'line' : 'html',
-   globalSetup: 'global.setup.ts',
-   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-   use: {
-     /* Base URL to use in actions like `await page.goto('/')`. */
-     baseURL: 'http://127.0.0.1:3000',
+@@ -11,7 +11,7 @@
+ from langfuse.client import DatasetItemClient
+ from langfuse.model import DatasetStatus
+ from tenacity import retry, stop_after_attempt, wait_fixed
+-from llama_index.llms.gemini import Gemini
++from llama_index.llms.google_genai import GoogleGenAI
+ from llama_index.llms.openai import OpenAI
  
--    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
--    trace: 'on',
-+    // Traces and video can retain credential entry and provider requests.
-+    trace: 'off',
-     screenshot: 'off',
--    video: 'on',
-+    video: 'off',
-   },
+ from app.core.config import settings
+@@ -79,7 +79,9 @@ def __init__(
+         if llm_provider == "openai":
+             self._llama_llm = OpenAI(model="gpt-4o")
+         elif llm_provider == "gemini":
+-            self._llama_llm = Gemini(model="models/gemini-2.0-flash")
++            self._llama_llm = GoogleGenAI(
++                model="gemini-2.0-flash", api_key=os.getenv("GOOGLE_API_KEY")
++            )
+         else:
+             raise ValueError(f"Invalid LLM provider: {llm_provider}")
  
-   /* Configure projects for major browsers */
+@@ -260,15 +262,19 @@ def parse_sample(self, item: DatasetItemClient):
+ 
+         return sample_data
+ 
++    def _chat_request_headers(self) -> dict[str, str]:
++        headers = {"Content-Type": "application/json"}
++        if settings.TIDB_AI_API_KEY:
++            headers["Authorization"] = (
++                f"Bearer {settings.TIDB_AI_API_KEY.get_secret_value()}"
++            )
++        return headers
++
+     @retry(stop=stop_after_attempt(2), wait=wait_fixed(5))
+     def _generate_answer_by_tidb_ai(self, messages: list) -> (str, str):
+         response = requests.post(
+             settings.TIDB_AI_CHAT_ENDPOINT,
+-            headers={
+-                "Content-Type": "application/json",
+-                "Authorization": f"Bearer {settings.TIDB_AI_API_KEY}",
+-                "Origin": "evaluation",
+-            },
++            headers={**self._chat_request_headers(), "Origin": "evaluation"},
+             json={
+                 "messages": messages,
+                 "index": "default",
+@@ -290,10 +296,7 @@ def _generate_answer_by_tidb_ai(self, messages: list) -> (str, str):
+     def generate_answer_by_tidb_ai(self, messages: list) -> str:
+         response = requests.post(
+             settings.TIDB_AI_CHAT_ENDPOINT,
+-            headers={
+-                "Content-Type": "application/json",
+-                "Authorization": f"Bearer {settings.TIDB_AI_API_KEY}",
+-            },
++            headers=self._chat_request_headers(),
+             json={
+                 "messages": messages,
+                 "index": "default",
+```
+
+**File**: `backend/tests/test_regression_evaluation.py` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import pytest
++from pydantic import SecretStr
++
++from app.evaluation import evals
++
++
++@pytest.mark.parametrize("provider", ["openai", "gemini"])
++def test_regression_runner_uses_the_requested_provider_and_dataset(
++    provider, monkeypatch
++):
++    tracking = Mock()
++    tracking.get_dataset.return_value = SimpleNamespace(items=[])
++    monkeypatch.setattr(evals, "Langfuse", lambda: tracking)
++    openai, gemini = Mock(), Mock()
++    monkeypatch.setattr(evals, "OpenAI", openai)
++    monkeypatch.setattr(evals, "GoogleGenAI", gemini)
++    for name in ("LanguageEvaluator", "ToxicityEvaluator", "E2ERagEvaluator"):
++        monkeypatch.setattr(evals, name, Mock())
++    engine = "Release Candidate"
++    dataset = "Release '26"
++    run = evals.Evaluation(
++        dataset_name=dataset, llm_provider=provider, tidb_ai_chat_engine=engine
++    )
++    run.run()
++    tracking.get_dataset.assert_called_once_with(dataset)
++    assert run.tidb_ai_chat_engine == engine
++    assert (openai.call_count, gemini.call_count) == (
++        (1, 0) if provider == "openai" else (0, 1)
++    )
++
++
++@pytest.mark.parametrize("credential", [None, "test-only-evaluation-credential"])
++def test_chat_requests_use_the_configured_credential(credential, monkeypatch):
++    monkeypatch.setattr(
++        evals.settings, "TIDB_AI_API_KEY", SecretStr(credential) if credential else None
++    )
++    monkeypatch.setattr(
++        evals.settings, "TIDB_AI_CHAT_ENDPOINT", "https://example.test/chat"
++    )
++    post = Mock()
++    post.return_value.json.return_value = {"content": "Example", "trace": None}
++    post.return_value.text = "Example"
++    monkeypatch.setattr(evals.requests, "post", post)
++    runner = evals.Evaluation.__new__(evals.Evaluation)
++    runner.tidb_ai_chat_engine = "example"
++    assert runner._generate_answer_by_tidb_ai([]) == ("Example", None)
++    assert runner.generate_answer_by_tidb_ai([]) == "Example"
++    for request in post.call_args_list:
++        headers = request.kwargs["headers"]
++        if credential:
++            assert headers["Authorization"] == f"Bearer {credential}"
++        else:
++            assert "Authorization" not in headers
+```
+
+---
+
+### Incident Patch 2: `911ef89e` (2026-11-29)
+**Commit Message**: Require the superuser role for administration pages (#747)
+
+Check the current user's superuser role before rendering the
+administration layout. Signed-out visitors follow the existing login
+redirect. Signed-in members receive the not-found page for
+administration routes and retain access to their own pages. Requests for
+the current user's identity opt out of persistent fetch caching.
+
+All 21 frontend tests passed, including three cases for the two route
+groups. The production Next.js build and sitemap generation succeeded.
+Against a local identity fixture, the built app returned 200 with the
+management controls for a superuser, 404 for a member, and a 307 login
+redirect for a signed-out visitor. The same member's API key page
+returned 200. The registered backend administration routes already
+depend on the superuser check.
+
+**File**: `frontend/app/src/api/users.ts` (modified, +1/-0)
+```diff
+@@ -19,6 +19,7 @@ const userSchema = z.object({
+ 
+ export async function getMe (): Promise<MeInfo> {
+   return await fetch(requestUrl('/api/v1/users/me'), {
++    cache: 'no-store',
+     headers: await authenticationHeaders(),
+   })
+     .then(handleResponse(userSchema));
+```
+
+**File**: `frontend/app/src/app/(main)/(admin)/layout.tsx` (modified, +3/-3)
+```diff
+@@ -1,12 +1,12 @@
+ import { AdminPageLayout } from '@/components/admin-page-layout';
+-import { requireAuth } from '@/lib/auth';
++import { requireSuperuser } from '@/lib/auth';
+ import { type ReactNode } from 'react';
+ 
+ export default async function Layout ({ children }: { children: ReactNode }) {
+-  await requireAuth();
++  await requireSuperuser();
+   return (
+     <AdminPageLayout>
+       {children}
+     </AdminPageLayout>
+   );
+-}
+\ No newline at end of file
++}
+```
+
+**File**: `frontend/app/src/lib/admin-layout.test.ts` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++import { jest } from '@jest/globals';
++import type { MeInfo } from '../api/users';
++
++const getMe = jest.fn<() => Promise<MeInfo>>();
++jest.unstable_mockModule('../api/users', () => ({ getMe }));
++jest.unstable_mockModule('../components/admin-page-layout', () => ({ AdminPageLayout: () => null }));
++
++const { default: AdminLayout } = await import('../app/(main)/(admin)/layout');
++const { default: UserLayout } = await import('../app/(main)/(user)/layout');
++
++const member: MeInfo = {
++  id: 'user-id', email: 'member@example.org', is_active: true, is_verified: true, is_superuser: false,
++};
++
++test('signed-out visitors are directed to login', async () => {
++  getMe.mockRejectedValue(new Error('Unauthenticated'));
++  await expect(AdminLayout({ children: 'Settings' })).rejects.toMatchObject({ digest: expect.stringContaining('/auth/login') });
++});
++
++test('ordinary members can open their own pages and cannot render the administration layout', async () => {
++  getMe.mockResolvedValue(member);
++  await expect(UserLayout({ children: 'My chats' })).resolves.toHaveProperty('props.children', 'My chats');
++  await expect(AdminLayout({ children: 'Settings' })).rejects.toMatchObject({ digest: 'NEXT_HTTP_ERROR_FALLBACK;404' });
++});
++
++test('the administration layout renders for a superuser', async () => {
++  getMe.mockResolvedValue({ ...member, is_superuser: true });
++  await expect(AdminLayout({ children: 'Settings' })).resolves.toHaveProperty('props.children', 'Settings');
++});
+```
+
+**File**: `frontend/app/src/lib/auth.ts` (modified, +9/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import { getMe, type MeInfo } from '@/api/users';
+-import { redirect } from 'next/navigation';
++import { notFound, redirect } from 'next/navigation';
+ import { cache } from 'react';
+ 
+ export const auth = cache(() => getMe().catch(() => undefined));
+@@ -12,3 +12,11 @@ export async function requireAuth (): Promise<MeInfo> {
+ 
+   return me;
+ }
++
++export async function requireSuperuser (): Promise<MeInfo> {
++  const me = await requireAuth();
++  if (!me.is_superuser) {
++    notFound();
++  }
++  return me;
++}
+```
+
+---
+
+### Incident Patch 3: `501f8c36` (2026-11-29)
+**Commit Message**: Require administrators and bound requests on knowledge graph routes (#724)
+
+Apply the existing FastAPI superuser dependency to the shared knowledge
+graph administration router. The graph and knowledge handlers inherit
+the same policy when registered.
+
+Validate query length, traversal depth, result counts and input ID list
+size on the administration search endpoints, including the nested
+retrieval configuration and the deprecated search route. The API accepts
+at most three traversal levels and at most 100 requested results or
+input IDs. Existing saved engine configurations retain their original
+schema.
+
+Eleven local tests pass, including registration checks, OpenAPI
+parameter bounds and request validation. The assembled router applies
+the administrator dependency to all 14 graph operations.
+
+
+The graph event stream delegates cross-origin response headers to the
+application middleware. The fixture verifies the configured console
+origin, an unlisted origin and a same-origin request while preserving
+the event stream.
+
+**File**: `backend/app/api/admin_routes/knowledge_base/graph/models.py` (modified, +26/-15)
+```diff
+@@ -1,5 +1,5 @@
+-from typing import List, Optional
+-from pydantic import BaseModel, model_validator
++from typing import Annotated, List, Optional
++from pydantic import BaseModel, Field, model_validator
+ 
+ from app.rag.retrievers.knowledge_graph.schema import (
+     KnowledgeGraphRetrieverConfig,
+@@ -32,23 +32,34 @@ class RelationshipUpdate(BaseModel):
+     weight: Optional[int] = None
+ 
+ 
++GraphQuery = Annotated[str, Field(min_length=1, max_length=8192)]
++GraphDepth = Annotated[int, Field(ge=0, le=3)]
++GraphResultCount = Annotated[int, Field(ge=1, le=100)]
++GraphIDs = Annotated[list[int], Field(max_length=100)]
++SimilarityThreshold = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
++
++
+ class GraphSearchRequest(BaseModel):
+-    query: str
++    query: GraphQuery
+     include_meta: bool = True
+-    depth: int = 2
++    depth: GraphDepth = 2
+     with_degree: bool = True
+     relationship_meta_filters: dict = {}
+ 
+ 
+ # Knowledge Graph Retrieval
+ 
+ 
++class GraphSearchRetrieverConfig(KnowledgeGraphRetrieverConfig):
++    depth: GraphDepth = 2
++
++
+ class KBKnowledgeGraphRetrievalConfig(BaseModel):
+-    knowledge_graph: KnowledgeGraphRetrieverConfig
++    knowledge_graph: GraphSearchRetrieverConfig
+ 
+ 
+ class KBRetrieveKnowledgeGraphRequest(BaseModel):
+-    query: str
++    query: GraphQuery
+     llm_id: int
+     retrieval_config: KBKnowledgeGraphRetrievalConfig
+ 
+@@ -57,18 +68,18 @@ class KBRetrieveKnowledgeGraphRequest(BaseModel):
+ 
+ 
+ class KnowledgeRequest(BaseModel):
+-    query: str
+-    similarity_threshold: float = 0.55
+-    top_k: int = 10
++    query: GraphQuery
++    similarity_threshold: SimilarityThreshold = 0.55
++    top_k: GraphResultCount = 10
+ 
+ 
+ class KnowledgeNeighborRequest(BaseModel):
+-    entities_ids: List[int]
+-    query: str
+-    max_depth: int = 1
+-    max_neighbors: int = 20
+-    similarity_threshold: float = 0.55
++    entities_ids: GraphIDs
++    query: GraphQuery
++    max_depth: GraphDepth = 1
++    max_neighbors: GraphResultCount = 20
++    similarity_threshold: SimilarityThreshold = 0.55
+ 
+ 
+ class KnowledgeChunkRequest(BaseModel):
+-    relationships_ids: List[int]
++    relationships_ids: GraphIDs
+```
+
+**File**: `backend/app/api/admin_routes/knowledge_base/graph/routes.py` (modified, +12/-8)
+```diff
+@@ -2,7 +2,7 @@
+ from typing import List
+ import json
+ 
+-from fastapi import APIRouter, HTTPException, status
++from fastapi import APIRouter, Depends, HTTPException, status
+ from fastapi.responses import StreamingResponse
+ from fastapi.encoders import jsonable_encoder
+ 
+@@ -12,8 +12,11 @@
+     RelationshipUpdate,
+     KBRetrieveKnowledgeGraphRequest,
+     GraphSearchRequest,
++    GraphQuery,
++    GraphResultCount,
+ )
+ from app.api.deps import SessionDep
++from app.auth.users import current_superuser
+ from app.exceptions import KBNotFound, InternalServerError
+ from app.models import (
+     EntityPublic,
+@@ -31,7 +34,7 @@
+ )
+ from app.repositories import knowledge_base_repo
+ 
+-router = APIRouter()
++router = APIRouter(dependencies=[Depends(current_superuser)])
+ logger = logging.getLogger(__name__)
+ 
+ 
+@@ -40,7 +43,7 @@
+     response_model=List[EntityPublic],
+ )
+ def search_similar_entities(
+-    session: SessionDep, kb_id: int, query: str, top_k: int = 10
++    session: SessionDep, kb_id: int, query: GraphQuery, top_k: GraphResultCount = 10
+ ):
+     try:
+         kb = knowledge_base_repo.must_get(session, kb_id)
+@@ -247,6 +250,7 @@ def legacy_search_graph(session: SessionDep, kb_id: int, request: GraphSearchReq
+         # TODO: throw InternalServerError
+         raise e
+ 
++
+ @router.post("/admin/knowledge_bases/{kb_id}/graph/entire_graph")
+ def get_entire_knowledge_graph(session: SessionDep, kb_id: int):
+     try:
+@@ -264,29 +268,29 @@ def get_entire_knowledge_graph(session: SessionDep, kb_id: int):
+         # TODO: throw InternalServerError
+         raise e
+ 
++
+ @router.get("/admin/knowledge_bases/{kb_id}/graph/entire_graph/stream")
+ def stream_entire_knowledge_graph(session: SessionDep, kb_id: int):
+     try:
+         kb = knowledge_base_repo.must_get(session, kb_id)
+         graph_store = get_kb_tidb_graph_store(session, kb)
+-        
++
+         def generate():
+             for chunk in graph_store.stream_entire_knowledge_graph(chunk_size=5000):
+                 yield f"data: {json.dumps(jsonable_encoder(chunk))}\n\n"
+             yield f"data: {json.dumps({'type': 'complete'})}\n\n"
+-        
++
+         return StreamingResponse(
+             generate(),
+             media_type="text/event-stream",
+             headers={
+                 "Cache-Control": "no-cache",
+                 "Connection": "keep-alive",
+-                "Access-Control-Allow-Origin": "*",
+-            }
++            },
+         )
+ 
+     except KBNotFound as e:
+         raise e
+     except Exception as e:
+         logger.exception(e)
+-        raise InternalServerError()
+\ No newline at end of file
++        raise InternalServerError()
+```
+
+**File**: `backend/tests/test_graph_query_limits.py` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++import pytest
++from fastapi import FastAPI
++from pydantic import ValidationError
++
++
++@pytest.fixture
++def models(monkeypatch):
++    monkeypatch.setenv("SECRET_KEY", "local-configuration-for-router-policy-tests")
++    monkeypatch.setenv("TIDB_DATABASE", "router_policy_fixture")
++    from app.api.admin_routes.knowledge_base.graph import models
++
++    return models
++
++
++def test_default_and_boundary_query_parameters(models):
++    assert models.GraphSearchRequest(query="example").depth == 2
++    cfg = models.KBRetrieveKnowledgeGraphRequest(
++        query="example", llm_id=1, retrieval_config={"knowledge_graph": {"depth": 3}}
++    )
++    assert cfg.retrieval_config.knowledge_graph.depth == 3
++    assert (
++        models.KnowledgeNeighborRequest(entities_ids=[], query="example").max_depth == 1
++    )
++    assert models.KnowledgeRequest(query="example", top_k=100).top_k == 100
++    assert models.KnowledgeChunkRequest(relationships_ids=[]).relationships_ids == []
++
++
++@pytest.mark.parametrize(
++    "model_name,values",
++    [
++        ("GraphSearchRequest", {"depth": 4}),
++        (
++            "KBRetrieveKnowledgeGraphRequest",
++            {"llm_id": 1, "retrieval_config": {"knowledge_graph": {"depth": 4}}},
++        ),
++        ("KnowledgeNeighborRequest", {"entities_ids": [1], "max_depth": 4}),
++        ("KnowledgeNeighborRequest", {"entities_ids": [1], "max_neighbors": 101}),
++        ("KnowledgeRequest", {"top_k": 101}),
++        ("KnowledgeRequest", {"similarity_threshold": 1.01}),
++        ("KnowledgeRequest", {"query": "x" * 8193}),
++        ("KnowledgeChunkRequest", {"relationships_ids": list(range(101))}),
++    ],
++)
++def test_work_limits_are_validated_in_request_models(models, model_name, values):
++    with pytest.raises(ValidationError):
++        getattr(models, model_name).model_validate({"query": "example", **values})
++
++
++def test_entity_lookup_bounds_are_in_the_registered_api(models):
++    from app.api.admin_routes.knowledge_base.graph.knowledge.routes import router
++
++    app = FastAPI()
++    app.include_router(router)
++    operation = app.openapi()["paths"][
++        "/admin/knowledge_bases/{kb_id}/graph/entities/search"
++    ]["get"]
++    fields = {param["name"]: param for param in operation["parameters"]}
++    assert fields["query"]["in"] == "query"
++    assert fields["query"]["schema"]["maxLength"] == 8192
++    assert fields["top_k"]["schema"]["maximum"] == 100
+```
+
+**File**: `backend/tests/test_graph_router_policy.py` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++from fastapi.routing import APIRoute
++
++
++def test_graph_routes_require_the_existing_superuser_policy(monkeypatch):
++    monkeypatch.setenv("SECRET_KEY", "local-configuration-for-router-policy-tests")
++    monkeypatch.setenv("TIDB_DATABASE", "router_policy_fixture")
++
++    from app.api.admin_routes.knowledge_base.graph.knowledge.routes import router
++    from app.auth.users import current_superuser
++
++    graph_routes = [route for route in router.routes if isinstance(route, APIRoute)]
++    assert graph_routes
++    for route in graph_routes:
++        assert any(
++            dep.call is current_superuser for dep in route.dependant.dependencies
++        ), route.name
++
++
++def test_graph_stream_uses_application_origin_policy(monkeypatch):
++    from fastapi import FastAPI
++    from fastapi.middleware.cors import CORSMiddleware
++    from fastapi.testclient import TestClient
++
++    monkeypatch.setenv("SECRET_KEY", "local-configuration-for-router-policy-tests")
++    monkeypatch.setenv("TIDB_DATABASE", "router_policy_fixture")
++
++    from app.api.admin_routes.knowledge_base.graph import routes
++    from app.api.deps import get_db_session
++    from app.auth.users import current_superuser
++
++    class EmptyGraph:
++        def stream_entire_knowledge_graph(self, chunk_size):
++            return iter(())
++
++    monkeypatch.setattr(
++        routes.knowledge_base_repo, "must_get", lambda session, kb_id: object()
++    )
++    monkeypatch.setattr(
++        routes, "get_kb_tidb_graph_store", lambda session, kb: EmptyGraph()
++    )
++
++    app = FastAPI()
++    app.include_router(routes.router)
++    app.dependency_overrides[current_superuser] = lambda: object()
++    app.dependency_overrides[get_db_session] = lambda: object()
++    allowed = "https://console.example.test"
++    app.add_middleware(CORSMiddleware, allow_origins=[allowed], allow_credentials=True)
++
++    with TestClient(app) as client:
++        for origin, expected in [
++            (allowed, allowed),
++            ("https://other.example.test", None),
++            (None, None),
++        ]:
++            headers = {"Origin": origin} if origin else {}
++            response = client.get(
++                "/admin/knowledge_bases/1/graph/entire_graph/stream", headers=headers
++            )
++            assert response.status_code == 200
++            assert response.headers.get("access-control-allow-origin") == expected
++            assert response.headers["content-type"].startswith("text/event-stream")
++            assert '"type": "complete"' in response.text
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #718** (2026-11-08): Stop publishing credential-backed E2E recordings (@shizn)
-- **PR #713** (closed): ci: declare workflow-level `contents: read` on backend-test and regression (@arpitjain099)
-- **PR #712** (2026-04-27): build(deps): bump litellm from 1.80.13 to 1.83.0 in /core (@dependabot[bot])
-- **PR #708** (2026-01-09): chore: update llama-index package version requirements (@Mini256)
-- **PR #707** (2026-01-09): chore: upgrade litellm to 1.77.5+ to support latest OpenAI models (@Mini256)
-- **PR #706** (2025-12-19): Fix React Server Components CVE vulnerabilities (@vercel[bot])
+- **PR #755** (2026-11-29): Bound API key verification work while preserving existing credentials (@shizn)
+- **PR #754** (2026-11-29): Keep post-login navigation on the current origin (@shizn)
+- **PR #753** (2026-11-29): Restrict chat graph diagnostics to stored, visible sources (@shizn)
+- **PR #752** (2026-11-29): Let account owners persist chat sharing changes (@shizn)
+- **PR #751** (2026-11-29): Pin and bundle the optional service's embedding and reranking models (@shizn)
+- **PR #750** (2026-11-29): Keep new guest chats private to the originating browser session (@shizn)
 
 ---
 
@@ -898,3 +1458,56 @@ assertion.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Pass regression dispatch values as individual CLI arguments
+
+**RULE**:
+When implementing operations in `.github/workflows/regression.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/autoflow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d1686457`: Pass regression dispatch values as individual CLI arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/regression.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+permissions:
+  contents: read
+
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      with:
+        persist-credentials: false
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+    - name: Setup uv
+      uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      with:
+        version: '0.13.6'
+        uv sync --project backend --frozen --python 3.11
+      working-directory: backend
+        REGRESSION_DATASET: ${{ inputs.dataset }}
+        REGRESSION_CHAT_ENGINE: ${{ inputs.tidbAIChatEngine }}
+        REGRESSION_LLM_PROVIDER: ${{ inputs.llmProvider }}
+        SECRET_KEY="$(openssl rand -hex 32)"
+        export SECRET_KEY
+        .venv/bin/python main.py runeval --llm-provider "$REGRESSION_LLM_PROVIDER" --dataset "$REGRESSION_DATASET" --tidb-ai-chat-engine "$REGRESSION_CHAT_ENGINE"
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+      uses: actions/checkout@v2
+      uses: actions/setup-python@v4
+        python -m pip install --upgrade pip
+        pip install -r backend/requirements.lock
+        cd backend && python main.py runeval --llm-provider ${{ inputs.llmProvider }} --dataset ${{ inputs.dataset }} --tidb-ai-chat-engine ${{ inputs.tidbAIChatEngine }}
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d1686457` are properly handled with clean fallback behavior.

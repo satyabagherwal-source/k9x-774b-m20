@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T12:31:44.794Z",
-  "total_records": 2958,
+  "last_updated": "2026-11-29T13:05:18.585Z",
+  "total_records": 2961,
   "domains": {
     "A": {
       "total": 29,
@@ -1806,7 +1806,7 @@
       ]
     },
     "H": {
-      "total": 728,
+      "total": 730,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2535,7 +2535,9 @@
         "DOM-H-9605378C",
         "domain_intelligence-technical-construction-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core",
         "DOM-H-09734A60",
-        "DOM-H-05D8A2B5"
+        "DOM-H-05D8A2B5",
+        "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants"
       ]
     },
     "I": {
@@ -2784,7 +2786,7 @@
       ]
     },
     "K": {
-      "total": 196,
+      "total": 197,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -2981,7 +2983,8 @@
         "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-core-invariant",
         "domain_intelligence-quality-verification-intelligence-react-hook-form-react-hook-form-learnings-core",
         "DOM-K-B4B5794A",
-        "DOM-K-436E26ED"
+        "DOM-K-436E26ED",
+        "DOM-K-7F6CA261"
       ]
     },
     "L": {
@@ -9691,8 +9694,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "564a2be422e46afd6ee3ce2ef470feac89d85313b2e4c1c25b619e7f98dc9f70",
-      "created_at": "2026-11-29T12:31:44.794Z"
+      "content_hash": "550f53a413eac5e1efb8429205fa4cca63cad3f9b39babfa726d631cd2c2654c",
+      "created_at": "2026-11-29T13:05:18.585Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -22912,8 +22915,8 @@
       "title": "Research & Knowledge Intelligence: VideoRebirthAI/hyperflow-h3-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-videorebirthai-hyperflow-h3-flash-research-knowledge-intelligence-videorebirt.md",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
-      "content_hash": "e5b84d0c8c8a6ff0cb1e8c534fe5e32b73f5044c76c6b185471dca731cbf055e",
-      "created_at": "2026-11-26T02:38:11.094Z"
+      "content_hash": "415f72eac9d30137ce3bd0b37920cb2b94eefd5f165878808b62aaa7a22a9211",
+      "created_at": "2026-11-29T13:04:21.450Z"
     },
     "domain_intelligence-architecture-intelligence-nsh07-tomato-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nsh07-tomato-core-invariants",
@@ -22972,8 +22975,8 @@
       "title": "Research & Knowledge Intelligence: hf-videorebirthai-hyperflow-h3-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-videorebirthai-hyperflow-h3-flash-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-videorebirthai-hyperflow-h3-flash-learnings",
-      "content_hash": "f8c92d8bbf236a682064b84710430a0197ee80f39435da4528228d218a1abaf0",
-      "created_at": "2026-11-26T02:38:23.013Z"
+      "content_hash": "a2026723e2dfdaf9c160154ee4970a2a41ac2e1648f0dafa0d7c11f85fbaab5d",
+      "created_at": "2026-11-29T13:04:39.846Z"
     },
     "domain_intelligence-architecture-intelligence-nsh07-tomato-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nsh07-tomato-learnings-core-invariants",
@@ -50418,6 +50421,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T09:42:34.407Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: pingcap/autoflow Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pingcap-autoflow-technical-construction-intelligence-pingcap-autoflow-core-invar.md",
+      "repository": "pingcap/autoflow",
+      "content_hash": "ee7d70979e37015c87d57eb36695d20c563afa00e019b845a54353c130c4a28b",
+      "created_at": "2026-11-29T13:04:36.195Z"
+    },
+    "DOM-K-7F6CA261": {
+      "record_id": "DOM-K-7F6CA261",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Pass regression dispatch values as individual CLI arguments",
+      "content": "When implementing operations in `.github/workflows/regression.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/autoflow. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "33bd3cb273071aafd818c67793f6b84170a8f5c016a6ee184d6d8df451f79868",
+      "summary": "Prevents defects observed in production commit `d1686457`: Pass regression dispatch values as individual CLI arguments. Unvalidated executio -> When implementing operations in `.github/workflows/regression.yml`, engineers MUST enforce rigorous boundary validation, safe state transiti",
+      "provenance": {
+        "source_uri": "project://pingcap-autoflow/pingcap-autoflow-learnings.md",
+        "source_version": "eb5c9353",
+        "observed_at": "2026-11-29T13:04:33.952Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pingcap-autoflow)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of pingcap-autoflow"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-29T13:05:15.285Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: pingcap-autoflow-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pingcap-autoflow-learnings-technical-construction-intelligence-pingcap-autoflow-.md",
+      "repository": "pingcap-autoflow-learnings",
+      "content_hash": "4cc265ff07e6cece4c90b8fe7a744b5a3a79844a5760c235d187c705bb4301f0",
+      "created_at": "2026-11-29T13:05:17.088Z"
     }
   }
 }

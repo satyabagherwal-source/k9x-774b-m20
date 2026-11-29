@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T12:31:45.109Z",
-  "total_verified_learnings": 9155,
+  "last_updated": "2026-11-29T13:05:18.898Z",
+  "total_verified_learnings": 9156,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27512,
+  "total_items": 27519,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "564a2be422e46afd6ee3ce2ef470feac89d85313b2e4c1c25b619e7f98dc9f70",
+      "content_hash": "550f53a413eac5e1efb8429205fa4cca63cad3f9b39babfa726d631cd2c2654c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T12:31:44.794Z"
+      "persisted_at": "2026-11-29T13:05:18.585Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "74690f254b3d39b048673c85baf907fb08e9b5adf99506bf2b00d87feb2931a1",
+      "content_hash": "f9a127e13bf113417316f3c61e553e7a2a06675dcbadd00a37f0276e0fbdc6b7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T12:31:45.109Z"
+      "persisted_at": "2026-11-29T13:05:18.898Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -254828,7 +254828,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "ed205455312dcaad10faf7b6153b8abad74e6c535aa8e9f95fddc7afdba3966c",
+      "content_hash": "f683993fa2884674e8bea36b3f8c420fd8212a6706f498855cc6f567e9935e07",
       "dossier_path": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "promoted_rules": [],
@@ -254837,7 +254837,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T02:38:10.625Z",
+      "verified_at": "2026-11-29T13:04:20.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254854,9 +254854,9 @@
       "title": "Research & Knowledge Intelligence: VideoRebirthAI/hyperflow-h3-flash Core Invariants",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "e5b84d0c8c8a6ff0cb1e8c534fe5e32b73f5044c76c6b185471dca731cbf055e",
+      "content_hash": "415f72eac9d30137ce3bd0b37920cb2b94eefd5f165878808b62aaa7a22a9211",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T02:38:11.094Z"
+      "persisted_at": "2026-11-29T13:04:21.450Z"
     },
     "learn-github-nsh07-tomato": {
       "learning_id": "learn-github-nsh07-tomato",
@@ -254959,9 +254959,9 @@
       "title": "Research & Knowledge Intelligence: hf-videorebirthai-hyperflow-h3-flash-learnings Core Invariants",
       "repository": "hf-videorebirthai-hyperflow-h3-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8c92d8bbf236a682064b84710430a0197ee80f39435da4528228d218a1abaf0",
+      "content_hash": "a2026723e2dfdaf9c160154ee4970a2a41ac2e1648f0dafa0d7c11f85fbaab5d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T02:38:23.013Z"
+      "persisted_at": "2026-11-29T13:04:39.846Z"
     },
     "candidate_directive-concurrency-remove-state-read-on-io-thread": {
       "item_id": "candidate_directive-concurrency-remove-state-read-on-io-thread",
@@ -362827,13 +362827,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JC6R-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QI05-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "df3657c1d949b921d3d0e8c2e0c1f3caba3bf3d3ce540f4d6d0df5e23059f549",
+      "content_hash": "049528eccff6fc0879ea1c30676161b919bb48387dbacf36319f4ae0637c8fda",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T12:31:44.505Z"
+      "persisted_at": "2026-11-29T13:05:18.261Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -378594,6 +378594,113 @@
       "content_hash": "06cf44871b56d0596782cf694b72209302ede34da9375461b50ab78040866285",
       "domain_letter": "H",
       "persisted_at": "2026-11-29T12:31:43.106Z"
+    },
+    "learn-github-pingcap-autoflow": {
+      "learning_id": "learn-github-pingcap-autoflow",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "pingcap/autoflow",
+      "repository": "pingcap/autoflow",
+      "slug": "pingcap-autoflow",
+      "platform": "github",
+      "source_url": "https://github.com/pingcap/autoflow",
+      "source_version": "eb5c9353",
+      "content_hash": "94243e44c50b8edf6929fc0ab58fa1ecaee27352fa6cc3eec9940972860ca097",
+      "dossier_path": "07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11236,
+          "title": "Pass regression dispatch values as individual CLI arguments",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-11-29T13:04:35.196Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11236": {
+      "learning_id": "rule-11236",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11236,
+      "title": "Pass regression dispatch values as individual CLI arguments",
+      "source_url": "https://github.com/pingcap/autoflow",
+      "source_version": "eb5c9353",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T13:04:35.196Z"
+    },
+    "candidate_directive-pass-regression-dispatch-values-as-individual-cli-arguments": {
+      "item_id": "candidate_directive-pass-regression-dispatch-values-as-individual-cli-arguments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QGV0-pass-regression-dispatch-values-as-individual-cli-arguments.md",
+      "title": "Pass regression dispatch values as individual CLI arguments",
+      "repository": "pingcap-autoflow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eab0b11e745ec1efc38e6faf026266b0b4da96defa3cb9b0ec1cc2c328fff106",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T13:05:16.764Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pingcap-autoflow-technical-construction-intelligence-pingcap-autoflow-core-invar.md",
+      "title": "Technical Construction Intelligence: pingcap/autoflow Core Invariants",
+      "repository": "pingcap/autoflow",
+      "source_version": "eb5c9353",
+      "content_hash": "ee7d70979e37015c87d57eb36695d20c563afa00e019b845a54353c130c4a28b",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T13:04:36.195Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-autoflow": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-autoflow",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/pingcap-autoflow-verification-protocol-empirical-defect-shield-for-pingcap-autof.md",
+      "title": "Verification Protocol: Empirical Defect Shield for pingcap/autoflow",
+      "repository": "pingcap/autoflow",
+      "source_version": "eb5c9353",
+      "content_hash": "44de2ae2208a83115950f79bd292dbbcbcf2d99f2f4ce870b54dcf2d7af4510e",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T13:04:36.478Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pingcap-autoflow-learnings-technical-construction-intelligence-pingcap-autoflow-.md",
+      "title": "Technical Construction Intelligence: pingcap-autoflow-learnings Core Invariants",
+      "repository": "pingcap-autoflow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4cc265ff07e6cece4c90b8fe7a744b5a3a79844a5760c235d187c705bb4301f0",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-29T13:05:17.088Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-autoflow-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-autoflow-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/pingcap-autoflow-learnings-verification-protocol-empirical-defect-shield-for-pin.md",
+      "title": "Verification Protocol: Empirical Defect Shield for pingcap-autoflow-learnings",
+      "repository": "pingcap-autoflow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "af9061f71bc3a90458512a1f117c96e97a3cca7fab21fef4296ef0ba749812b0",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T13:05:17.403Z"
     }
   },
   "ai-builder-brain": {

@@ -2643,10 +2643,10 @@
     "repository": "pingcap/autoflow",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/autoflow",
-    "sourceVersion": "01cdf88f",
+    "sourceVersion": "eb5c9353",
     "license": "Apache-2.0",
-    "contentHash": "e63145c7481148cbe92679e7424f612d0e8efe867e647895480f256224b24d20",
-    "lastHarvestedAt": "2026-11-08T06:59:42.175Z",
+    "contentHash": "94243e44c50b8edf6929fc0ab58fa1ecaee27352fa6cc3eec9940972860ca097",
+    "lastHarvestedAt": "2026-11-29T13:04:35.529Z",
     "learningId": "learn-github-pingcap-autoflow"
   },
   "saadeghi-daisyui": {
@@ -12275,8 +12275,8 @@
     "sourceUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
     "sourceVersion": "hf-videorebirthai-hyperflow-h3-flash",
     "license": "Open-Source",
-    "contentHash": "ed205455312dcaad10faf7b6153b8abad74e6c535aa8e9f95fddc7afdba3966c",
-    "lastHarvestedAt": "2026-11-26T02:38:10.868Z",
+    "contentHash": "f683993fa2884674e8bea36b3f8c420fd8212a6706f498855cc6f567e9935e07",
+    "lastHarvestedAt": "2026-11-29T13:04:21.111Z",
     "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash"
   },
   "hf-comfy-org-minimax-h3-image": {

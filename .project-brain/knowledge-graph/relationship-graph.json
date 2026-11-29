@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-29T09:42:34.451Z",
+  "updated_at": "2026-11-29T13:05:15.327Z",
   "statistics": {
-    "total_nodes": 623,
-    "total_edges": 242,
+    "total_nodes": 624,
+    "total_edges": 243,
     "domain_distribution": {
       "D": 364,
       "M": 1,
       "H": 129,
       "J": 23,
-      "K": 39,
+      "K": 40,
       "L": 9,
       "G": 1,
       "F": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 238,
+      "CONSTRAINED_BY_ARCHITECTURE": 239,
       "VERIFIED_BY_TEST": 2,
       "STYLED_BY_DESIGN": 2
     }
@@ -13894,6 +13894,29 @@
       ],
       "created_at": "2026-11-29T09:42:34.451Z",
       "updated_at": "2026-11-29T09:42:34.451Z"
+    },
+    "DOM-K-7F6CA261": {
+      "id": "DOM-K-7F6CA261",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Pass regression dispatch values as individual CLI arguments",
+      "summary": "Prevents defects observed in production commit `d1686457`: Pass regression dispatch values as individual CLI arguments. Unvalidated executio -> When implementing operations in `.github/workflows/regression.yml`, engineers MUST enforce rigorous boundary validation, safe state transiti",
+      "confidence": 0.7,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://pingcap-autoflow/pingcap-autoflow-learnings.md",
+        "source_version": "eb5c9353",
+        "observed_at": "2026-11-29T13:04:33.952Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pingcap-autoflow)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-11-29T13:05:15.327Z",
+      "updated_at": "2026-11-29T13:05:15.327Z"
     }
   },
   "edges": [
@@ -16316,6 +16339,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-0F21444C [D] with Domain M",
       "created_at": "2026-11-28T22:37:21.601Z"
+    },
+    {
+      "id": "EDGE-21A7BA984D27",
+      "sourceId": "DOM-K-7F6CA261",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-7F6CA261 [K] with Domain G",
+      "created_at": "2026-11-29T13:05:15.327Z"
     }
   ]
 }

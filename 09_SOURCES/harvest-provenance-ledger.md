@@ -14356,3 +14356,6 @@ Every entry in this ledger must capture:
 | `learn-github-arxanas-git-branchless` | `https://github.com/arxanas/git-branchless` | `de489187` | Multi-dimensional audit evidence | 2026-11-29T11:47:02.677Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1092a785` | Multi-dimensional audit evidence | 2026-11-29T12:26:52.083Z |
 | `learn-huggingface-tencent-qwen3-8-27b-dspine-b16` | `https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16` | `hf-tencent` | Multi-dimensional audit evidence | 2026-11-29T12:31:38.064Z |
+| `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-11-29T13:04:21.111Z |
+| `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `eb5c9353` | Multi-dimensional audit evidence | 2026-11-29T13:04:35.529Z |
+| `learn-dom-k-7f6ca261` | `project://pingcap-autoflow` | `eb5c9353` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md` | 2026-11-29T13:05:15.331Z |

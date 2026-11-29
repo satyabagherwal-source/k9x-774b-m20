@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-11-29T11:47:12.604Z",
+  "updated_at": "2026-11-29T13:05:16.355Z",
   "stats": {
-    "total_discovered": 11249,
-    "approved_pending_harvest": 10676,
+    "total_discovered": 11258,
+    "approved_pending_harvest": 10684,
     "harvested_count": 0,
-    "rejected_count": 573,
+    "rejected_count": 574,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 10700,
+      "COMMUNITY_AND_EXPERT": 10709,
       "OFFICIAL_DOCUMENTATION": 303,
       "STANDARDS_AND_SPECIFICATIONS": 167,
       "ENGINEERING_BLOGS": 7,
@@ -243496,6 +243496,197 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/arxanas-git-branchless-learnings.md",
         "fileName": "arxanas-git-branchless-learnings.md"
+      }
+    },
+    "SRC-FB5F4880D72B": {
+      "id": "SRC-FB5F4880D72B",
+      "url": "https://github.com/pingcap/autoflow",
+      "title": "https://github.com/pingcap/autoflow",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:05:15.399Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-01E89764B6DC": {
+      "id": "SRC-01E89764B6DC",
+      "url": "https://tidb.ai/",
+      "title": "https://tidb.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:05:15.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-55398EEA6AAA": {
+      "id": "SRC-55398EEA6AAA",
+      "url": "http://{self.domain/",
+      "title": "http://{self.domain/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-11-29T13:05:15.646Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-AC19AB78ED6C": {
+      "id": "SRC-AC19AB78ED6C",
+      "url": "https://{self.domain/",
+      "title": "https://{self.domain/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:05:15.766Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-7D856E404C16": {
+      "id": "SRC-7D856E404C16",
+      "url": "https://tidb.ai/api/v1/chats",
+      "title": "https://tidb.ai/api/v1/chats",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:05:15.884Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-D74D39EF6D02": {
+      "id": "SRC-D74D39EF6D02",
+      "url": "https://github.com/pydantic/pydantic/issues/8061",
+      "title": "https://github.com/pydantic/pydantic/issues/8061",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:05:16.001Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-F6F2B2D3A084": {
+      "id": "SRC-F6F2B2D3A084",
+      "url": "https://example.test/chat",
+      "title": "https://example.test/chat",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:05:16.121Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-1FA5F5A0DFFF": {
+      "id": "SRC-1FA5F5A0DFFF",
+      "url": "https://console.example.test/",
+      "title": "https://console.example.test/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:05:16.238Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-B3177945710F": {
+      "id": "SRC-B3177945710F",
+      "url": "https://other.example.test/",
+      "title": "https://other.example.test/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-11-29T13:05:16.355Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
       }
     }
   }

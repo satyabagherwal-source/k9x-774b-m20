@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T12:31:38.071Z",
-  "total_cycles_completed": 13578,
-  "total_learnings_persisted": 13578,
-  "total_rules_promoted": 12172,
+  "last_updated": "2026-11-29T13:04:35.536Z",
+  "total_cycles_completed": 13580,
+  "total_learnings_persisted": 13580,
+  "total_rules_promoted": 12173,
   "history": [
-    {
-      "timestamp": "2026-11-28T19:44:59.706Z",
-      "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-      "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-28T19:45:10.800Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-28T19:53:56.551Z",
       "repository": "reflection/Beam-1.0-501B-A23B",
@@ -1403,6 +1389,20 @@
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
       "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T13:04:21.118Z",
+      "repository": "VideoRebirthAI/hyperflow-h3-flash",
+      "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T13:04:35.536Z",
+      "repository": "pingcap/autoflow",
+      "learningId": "learn-github-pingcap-autoflow",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

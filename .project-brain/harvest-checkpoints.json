@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T12:31:38.076Z",
+  "last_updated": "2026-11-29T13:04:35.540Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4101,14 +4101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-autoflow",
-      "content_hash": "e63145c7481148cbe92679e7424f612d0e8efe867e647895480f256224b24d20",
-      "verified_at": "2026-11-08T06:59:42.184Z",
+      "content_hash": "94243e44c50b8edf6929fc0ab58fa1ecaee27352fa6cc3eec9940972860ca097",
+      "verified_at": "2026-11-29T13:04:35.540Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-08T06:59:42.184Z"
+      "last_updated": "2026-11-29T13:04:35.540Z"
     },
     "saadeghi/daisyui": {
       "repository": "saadeghi/daisyui",
@@ -18471,14 +18471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "ed205455312dcaad10faf7b6153b8abad74e6c535aa8e9f95fddc7afdba3966c",
-      "verified_at": "2026-11-26T02:38:10.883Z",
+      "content_hash": "f683993fa2884674e8bea36b3f8c420fd8212a6706f498855cc6f567e9935e07",
+      "verified_at": "2026-11-29T13:04:21.122Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T02:38:10.883Z"
+      "last_updated": "2026-11-29T13:04:21.122Z"
     },
     "Comfy-Org/MiniMax-H3-Image": {
       "repository": "Comfy-Org/MiniMax-H3-Image",

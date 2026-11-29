@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T10:51:32.528Z",
-    "lastVerified": "2026-11-29T10:51:32.528Z",
+    "lastChecked": "2026-11-29T13:04:32.673Z",
+    "lastVerified": "2026-11-29T13:04:32.673Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T12:31:41.246Z",
-    "lastVerified": "2026-11-29T12:31:41.246Z",
+    "lastChecked": "2026-11-29T13:04:39.257Z",
+    "lastVerified": "2026-11-29T13:04:39.257Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -257,9 +257,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-11-28T15:27:42.796Z",
+    "lastChecked": "2026-11-29T13:04:25.181Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-11-28T15:27:42.796Z"
+    "lastVerified": "2026-11-29T13:04:25.181Z"
   },
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
@@ -368,8 +368,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-29T05:37:34.349Z",
-    "lastVerified": "2026-11-29T05:37:34.349Z",
+    "lastChecked": "2026-11-29T13:04:27.664Z",
+    "lastVerified": "2026-11-29T13:04:27.664Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -3081,11 +3081,21 @@
     "revisionIdentifier": "434832d4"
   },
   "pingcap-autoflow": {
-    "name": "autoflow",
+    "name": "pingcap/autoflow",
     "officialUrl": "https://github.com/pingcap/autoflow",
-    "lastChecked": "2026-11-28T13:39:46.217Z",
-    "revisionIdentifier": "01cdf88f",
-    "lastVerified": "2026-11-28T13:39:46.217Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-11-29T13:04:33.946Z",
+    "lastVerified": "2026-11-29T13:04:33.946Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pingcap-autoflow",
+    "contentHash": "94243e44c50b8edf6929fc0ab58fa1ecaee27352fa6cc3eec9940972860ca097",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -5851,9 +5861,9 @@
   "itinance-react-native-fs": {
     "name": "react-native-fs",
     "officialUrl": "https://github.com/itinance/react-native-fs",
-    "lastChecked": "2026-11-27T03:24:49.974Z",
+    "lastChecked": "2026-11-29T13:04:22.812Z",
     "revisionIdentifier": "64aa755c",
-    "lastVerified": "2026-11-27T03:24:49.974Z"
+    "lastVerified": "2026-11-29T13:04:22.812Z"
   },
   "gocd-gocd": {
     "name": "gocd/gocd",
@@ -8234,9 +8244,9 @@
   "ouch-org-ouch": {
     "name": "ouch",
     "officialUrl": "https://github.com/ouch-org/ouch",
-    "lastChecked": "2026-11-28T06:21:55.044Z",
+    "lastChecked": "2026-11-29T13:04:17.671Z",
     "revisionIdentifier": "6df14b05",
-    "lastVerified": "2026-11-28T06:21:55.044Z"
+    "lastVerified": "2026-11-29T13:04:17.671Z"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
     "name": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -14626,12 +14636,12 @@
     "officialUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T02:38:10.162Z",
-    "lastVerified": "2026-11-26T02:38:10.162Z",
+    "lastChecked": "2026-11-29T13:04:20.207Z",
+    "lastVerified": "2026-11-29T13:04:20.207Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-    "contentHash": "ed205455312dcaad10faf7b6153b8abad74e6c535aa8e9f95fddc7afdba3966c",
+    "contentHash": "f683993fa2884674e8bea36b3f8c420fd8212a6706f498855cc6f567e9935e07",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
