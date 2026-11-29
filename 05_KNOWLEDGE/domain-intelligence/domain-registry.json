@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T23:02:15.330Z",
+  "last_updated": "2026-11-29T23:11:37.699Z",
   "total_records": 2982,
   "domains": {
     "A": {
@@ -8869,8 +8869,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "cff7c71e49cc7f5c2957b778da57696365dcd450a11a2b5c170c5605b3692f83",
-      "created_at": "2026-11-28T19:45:11.227Z"
+      "content_hash": "2d969015e4bceaf1803896b943103a5763063f93fae809bd4b5f1ecd33bc792c",
+      "created_at": "2026-11-29T23:11:32.468Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -13896,8 +13896,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "734c2ee1ec8038c5375a97a0635efef0f5544f5473939a7bed78e5e1d535fc25",
-      "created_at": "2026-11-28T19:45:15.248Z"
+      "content_hash": "1fe56c0d2e37ef6adcfd5b530d0c7c6612b6cd63480f10aa3622bf3a22dc12b0",
+      "created_at": "2026-11-29T23:11:36.597Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -27969,8 +27969,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "ae09b98e88f957b3b9fc8975a18c19f096b919d6e36ccba1fa137d0cf4c8e492",
-      "created_at": "2026-11-29T22:18:41.609Z"
+      "content_hash": "71cce90baac5a4aba7022356b833795c4f7e7c069fa35b709f78bdc47bf9a606",
+      "created_at": "2026-11-29T23:11:37.699Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -29986,8 +29986,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-R1",
-      "content_hash": "4c271503532701eeeecd59463db73940f473d048418def9218dd2273b5b54df5",
-      "created_at": "2026-11-26T10:40:51.544Z"
+      "content_hash": "9f672e9d1bbe0b0c6e4f90c936a5a9ac866c014573850079ed527195e6282c18",
+      "created_at": "2026-11-29T23:11:20.170Z"
     },
     "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants",
@@ -30004,8 +30004,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
-      "content_hash": "d9931ad035af4bfbb2525fe6cc14e00819227fe946dddc13dd982d2203370891",
-      "created_at": "2026-11-26T10:41:11.316Z"
+      "content_hash": "79ec63f7ed0e20655727508ca12fe07529ddf1b45574a8ea2298f9894114e5db",
+      "created_at": "2026-11-29T23:11:35.789Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants",

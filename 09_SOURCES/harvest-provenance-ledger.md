@@ -14478,3 +14478,5 @@ Every entry in this ledger must capture:
 | `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `58f61d0f` | Multi-dimensional audit evidence | 2026-11-29T23:00:48.610Z |
 | `learn-dom-d-e4fa6356` | `project://ajeetdsouza-zoxide` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md` | 2026-11-29T23:01:30.025Z |
 | `learn-dom-d-31aeec28` | `project://msasikanth-twine` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/msasikanth-twine-learnings.md` | 2026-11-29T23:02:14.461Z |
+| `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-11-29T23:11:19.927Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `16ffe73e` | Multi-dimensional audit evidence | 2026-11-29T23:11:32.010Z |

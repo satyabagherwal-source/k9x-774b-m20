@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261127-6VJ3",
-    "timestamp": "2026-11-27T23:30:33.375Z",
-    "repository": "ShiftHackZ/SDAI-KMP",
-    "learningId": "learn-github-shifthackz-sdai-kmp",
-    "contentHash": "8c37a9bff060d8c0c67c6168ae2e82f2ea071edf3cb9b1693e299e7fc9d9b1c4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261127-70Q8",
-    "timestamp": "2026-11-27T23:30:40.112Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "fcf6cc008bbb49bd6a114d1422a4e0ef7721d3dbbd903ea49a10d41a19c66feb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261127-HYYN",
     "timestamp": "2026-11-27T23:39:11.039Z",
     "repository": "Sentinel7/h3",
@@ -7492,6 +7462,36 @@
     "contentHash": "320a56cf79bdd76da2a7be6ca80b7f99f477ac4cc23e021a0118c871c9f89869",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-DUUP",
+    "timestamp": "2026-11-29T23:11:19.921Z",
+    "repository": "deepseek-ai/DeepSeek-R1",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
+    "contentHash": "82de649c34871ee4acea5f47b3f0a4d0d94ef37f424e3b49f4af60aae437e359",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261129-E46E",
+    "timestamp": "2026-11-29T23:11:32.006Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "35cc3611b616747fa3f531a36d47aaaa985f67a727854ddb45b309eb85dae5f9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

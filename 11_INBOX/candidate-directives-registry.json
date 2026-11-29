@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T22:50:55.678Z",
+  "last_updated": "2026-11-29T23:11:37.492Z",
   "directives": [
     {
       "id": "CD-001",
@@ -33608,11 +33608,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-I5P6",
+      "id": "CD-E8ES",
       "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-I5P6-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-E8ES-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
@@ -81746,6 +81746,35 @@
       "source_repo": "dosco-graphjin",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-870F37-the-data-agent-is-told-why-its-final-was.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-E7KC",
+      "directive_title": "feature/captiveportal: run detection once per network or connectivity change",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E7KC-feature-captiveportal-run-detection-once-per-network-or-connectivity-change.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-32B371",
+      "directive_title": "feature/captiveportal: run detection once per network or connectivity change",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-32B371-feature-captiveportal-run-detection-once.md",
+      "staged_date": "2026-11-29"
+    },
+    {
+      "id": "CD-REV-E5707B",
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E5707B-soft-deactivation-fix-interrupted-catch-.md",
       "staged_date": "2026-11-29"
     }
   ]

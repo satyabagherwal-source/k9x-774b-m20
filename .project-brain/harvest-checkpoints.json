@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T23:00:48.621Z",
+  "last_updated": "2026-11-29T23:11:32.018Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -290,14 +290,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "content_hash": "8796b0db3a0a82e71a41ba26968cfcffcb5cd5d247408a1fb0f3e1b890bd4d0d",
-      "verified_at": "2026-11-26T10:40:51.261Z",
+      "content_hash": "82de649c34871ee4acea5f47b3f0a4d0d94ef37f424e3b49f4af60aae437e359",
+      "verified_at": "2026-11-29T23:11:19.935Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T10:40:51.261Z"
+      "last_updated": "2026-11-29T23:11:19.935Z"
     },
     "moonshotai/Kimi-K3": {
       "repository": "moonshotai/Kimi-K3",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "2925f9ac0f39e0f598aeb7a01747070d1c0ee9fdebdf6a35cd884d27ca30963f",
-      "verified_at": "2026-11-28T19:45:10.803Z",
+      "content_hash": "35cc3611b616747fa3f531a36d47aaaa985f67a727854ddb45b309eb85dae5f9",
+      "verified_at": "2026-11-29T23:11:32.017Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T19:45:10.803Z"
+      "last_updated": "2026-11-29T23:11:32.017Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",

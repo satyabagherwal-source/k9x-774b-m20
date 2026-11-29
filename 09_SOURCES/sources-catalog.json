@@ -265,8 +265,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
     "sourceVersion": "hf-deepseek-ai-deepseek-r1",
     "license": "Open-Source",
-    "contentHash": "8796b0db3a0a82e71a41ba26968cfcffcb5cd5d247408a1fb0f3e1b890bd4d0d",
-    "lastHarvestedAt": "2026-11-26T10:40:51.241Z",
+    "contentHash": "82de649c34871ee4acea5f47b3f0a4d0d94ef37f424e3b49f4af60aae437e359",
+    "lastHarvestedAt": "2026-11-29T23:11:19.927Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-r1"
   },
   "hf-moonshotai-kimi-k3": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "14779136",
+    "sourceVersion": "16ffe73e",
     "license": "BSD-3-Clause",
-    "contentHash": "2925f9ac0f39e0f598aeb7a01747070d1c0ee9fdebdf6a35cd884d27ca30963f",
-    "lastHarvestedAt": "2026-11-28T19:45:10.795Z",
+    "contentHash": "35cc3611b616747fa3f531a36d47aaaa985f67a727854ddb45b309eb85dae5f9",
+    "lastHarvestedAt": "2026-11-29T23:11:32.010Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

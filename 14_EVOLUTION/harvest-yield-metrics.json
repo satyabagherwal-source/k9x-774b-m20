@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T23:00:48.617Z",
-  "total_cycles_completed": 13692,
-  "total_learnings_persisted": 13692,
-  "total_rules_promoted": 12233,
+  "last_updated": "2026-11-29T23:11:32.015Z",
+  "total_cycles_completed": 13694,
+  "total_learnings_persisted": 13694,
+  "total_rules_promoted": 12234,
   "history": [
-    {
-      "timestamp": "2026-11-29T02:50:42.847Z",
-      "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-      "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T02:50:56.942Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T03:05:38.538Z",
       "repository": "LiquidAI/LFM3-1.7B-GGUF",
@@ -1403,6 +1389,20 @@
       "repository": "msasikanth/twine",
       "learningId": "learn-github-msasikanth-twine",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T23:11:19.932Z",
+      "repository": "deepseek-ai/DeepSeek-R1",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-29T23:11:32.015Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

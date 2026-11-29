@@ -14445,3 +14445,5 @@
 | `CYCLE-20261129-0BQ5` | `2026-11-29T23:00:48.605Z` | `msasikanth/twine` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/msasikanth-twine-learnings.md` | Yes (`320a56cf...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T23:01:30.025Z` | `ajeetdsouza-zoxide` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E4FA6356` [Domain D] | Yes (`b2372023...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T23:02:14.461Z` | `msasikanth-twine` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-31AEEC28` [Domain D] | Yes (`c5bd9714...`) |
+| `CYCLE-20261129-DUUP` | `2026-11-29T23:11:19.921Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`82de649c...`) |
+| `CYCLE-20261129-E46E` | `2026-11-29T23:11:32.006Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11293` | Yes (`35cc3611...`) |

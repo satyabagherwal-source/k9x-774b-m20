@@ -58,8 +58,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-11-29T22:27:34.551Z",
-    "lastVerified": "2026-11-29T22:27:34.551Z",
+    "lastChecked": "2026-11-29T23:11:31.371Z",
+    "lastVerified": "2026-11-29T23:11:31.371Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T23:00:53.360Z",
-    "lastVerified": "2026-11-29T23:00:53.360Z",
+    "lastChecked": "2026-11-29T23:11:35.379Z",
+    "lastVerified": "2026-11-29T23:11:35.379Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -887,12 +887,12 @@
     "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T10:40:50.266Z",
-    "lastVerified": "2026-11-26T10:40:50.266Z",
+    "lastChecked": "2026-11-29T23:11:19.207Z",
+    "lastVerified": "2026-11-29T23:11:19.207Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
-    "contentHash": "8796b0db3a0a82e71a41ba26968cfcffcb5cd5d247408a1fb0f3e1b890bd4d0d",
+    "contentHash": "82de649c34871ee4acea5f47b3f0a4d0d94ef37f424e3b49f4af60aae437e359",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -1735,8 +1735,8 @@
     "officialUrl": "https://github.com/googleworkspace/cli",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T18:58:20.418Z",
-    "lastVerified": "2026-11-28T18:58:20.418Z",
+    "lastChecked": "2026-11-29T23:11:16.522Z",
+    "lastVerified": "2026-11-29T23:11:16.522Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-googleworkspace-cli",
@@ -2278,22 +2278,21 @@
     "lastVerified": "2026-11-29T18:38:29.065Z"
   },
   "tailscale-tailscale": {
-    "name": "tailscale",
+    "name": "tailscale/tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-29T18:30:15.989Z",
-    "lastVerified": "2026-11-29T18:30:15.989Z",
+    "lastChecked": "2026-11-29T23:11:30.751Z",
+    "lastVerified": "2026-11-29T23:11:30.751Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "2925f9ac0f39e0f598aeb7a01747070d1c0ee9fdebdf6a35cd884d27ca30963f",
+    "contentHash": "35cc3611b616747fa3f531a36d47aaaa985f67a727854ddb45b309eb85dae5f9",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "14779136"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -4105,9 +4104,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-11-29T00:38:09.502Z",
+    "lastChecked": "2026-11-29T23:11:23.846Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-11-29T00:38:09.502Z"
+    "lastVerified": "2026-11-29T23:11:23.846Z"
   },
   "llphant-llphant": {
     "name": "LLPhant",
@@ -6314,12 +6313,12 @@
     "revisionIdentifier": "39fc33be"
   },
   "starrocks-starrocks": {
-    "name": "StarRocks/starrocks",
+    "name": "starrocks",
     "officialUrl": "https://github.com/StarRocks/starrocks",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-11-28T23:19:05.393Z",
-    "lastVerified": "2026-11-28T23:19:05.393Z",
+    "lastChecked": "2026-11-29T23:11:28.995Z",
+    "lastVerified": "2026-11-29T23:11:28.995Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-starrocks-starrocks",
@@ -6328,7 +6327,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "34874b56"
   },
   "nezhahq-nezha": {
     "name": "nezhahq/nezha",
@@ -8608,9 +8608,9 @@
   "kotlin-kmp-production-sample": {
     "name": "kmp-production-sample",
     "officialUrl": "https://github.com/Kotlin/kmp-production-sample",
-    "lastChecked": "2026-11-27T11:33:45.800Z",
+    "lastChecked": "2026-11-29T23:11:21.495Z",
     "revisionIdentifier": "b0bed628",
-    "lastVerified": "2026-11-27T11:33:45.800Z"
+    "lastVerified": "2026-11-29T23:11:21.495Z"
   },
   "pamburus-hl": {
     "name": "hl",

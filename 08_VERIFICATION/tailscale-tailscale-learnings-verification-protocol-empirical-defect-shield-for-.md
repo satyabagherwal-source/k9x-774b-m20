@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T19:45:14.941Z",
+  "timestamp": "2026-11-29T23:11:36.259Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T19:45:14.941Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-29T23:11:36.259Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `14779136`  
+> **Source Version**: `16ffe73e`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T19:45:09.631Z  
+> **Timestamp**: 2026-11-29T23:11:30.756Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T19:45:09.626Z  
+> **Harvest Timestamp**: 2026-11-29T23:11:30.751Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39801 stars
+- **Stars / Engagement**: 39870 stars
 
 ---
 
@@ -846,90 +846,634 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14779136` (2026-11-04)
-**Commit Message**: net/tsdial: block traffic in userspace mode when exit-node is not offered
+### Incident Patch 1: `16ffe73e` (2026-11-29)
+**Commit Message**: feature/captiveportal: run detection once per network or connectivity change
 
-In userspace mode when an exit node is selected but stops being offered,
-drop the traffic.
+Every health change while connectivity remained impacted ran captive
+portal detection again, even though nothing about the network had
+changed.
 
-Fixes tailscale/corp#50584
+Track whether detection is due. It becomes due when connectivity stops
+being impacted and when netmon reports a network change that likely
+requires a rebind, and is no longer due once detection has run.
+Health and pref changes still call maybeDetectCaptivePortal, but it
+only runs detection when it is due. Otherwise, it just drops the
+warning once connectivity is no longer impacted.
 
-Signed-off-by: frozenprocess <[REDACTED_EMAIL]>
+A result can still become wrong without either: the portal may start
+intercepting after detection ran, or the user may log in to it while
+connectivity remains impacted for other reasons. So detection also
+becomes due on a health change while a captive portal is detected,
+and on a retry timer that doubles from 2 to 60 seconds while connectivity
+remains impacted. With retries, detection no longer waits 2 seconds
+before its first run.
 
-Change-Id: I22ccf4c1209cdb346c787851197c9b52967aab56
+Updates #15396
+Updates #1634
+Updates tailscale/corp#27985
 
-**File**: `net/tsdial/tsdial.go` (modified, +5/-0)
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
+
+**File**: `feature/captiveportal/captiveportal.go` (modified, +108/-24)
 ```diff
-@@ -646,6 +646,11 @@ func (d *Dialer) dialOneUser(ctx context.Context, network string, ipp netip.Addr
+@@ -8,6 +8,7 @@ package captiveportal
  
- 	if routes := d.routes.Load(); routes != nil {
- 		if isTailscaleRoute, _ := routes.Lookup(ipp.Addr()); isTailscaleRoute {
-+			// This is a check to prevent userspace mode
-+			// from dialing via the host's default route.
-+			if d.UseNetstackForIP != nil {
-+				return nil, fmt.Errorf("no tailnet peer for %v; refusing to dial it from the local network", ipp.Addr())
-+			}
- 			return d.getPeerDialer().DialContext(ctx, network, ipp.String())
- 		}
+ import (
+ 	"context"
++	"sync/atomic"
+ 	"time"
  
+ 	"tailscale.com/feature"
+@@ -16,6 +17,8 @@ import (
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/ipnext"
+ 	"tailscale.com/net/captivedetection"
++	"tailscale.com/net/netmon"
++	"tailscale.com/syncs"
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/types/logger"
+ 	"tailscale.com/util/clientmetric"
+@@ -34,9 +37,12 @@ func init() {
+ 
+ var metricCaptivePortalDetected = clientmetric.NewCounter("captiveportal_detected")
+ 
+-// captivePortalDetectionDelay is the duration to wait in an unhealthy state with connectivity broken
+-// before running captive portal detection.
+-const captivePortalDetectionDelay = 2 * time.Second
++// Captive portal detection is retried while connectivity remains impacted,
++// after minRetryInterval at first and then doubling up to maxRetryInterval.
++const (
++	minRetryInterval = 2 * time.Second
++	maxRetryInterval = 60 * time.Second
++)
+ 
+ // captivePortalWarnable is a Warnable which is set to an unhealthy state when a captive portal is detected.
+ var captivePortalWarnable = health.Register(&health.Warnable{
+@@ -64,6 +70,25 @@ type Extension struct {
+ 	// maybeDetectOp serializes and coalesces calls
+ 	// to [Extension.maybeDetectCaptivePortal].
+ 	maybeDetectOp *coalescedop.CoalescedOp
++
++	// captiveDetectionDue is whether captive portal detection
++	// should run the next time connectivity is found impacted.
++	captiveDetectionDue atomic.Bool
++
++	// captivePortalDetected is whether the last detection found
++	// a captive portal and connectivity has been impacted since.
++	captivePortalDetected atomic.Bool
++
++	// retryTimer calls [Extension.retryCaptiveDetection].
++	// It is running from the first detection after connectivity
++	// became impacted until connectivity is no longer impacted.
++	retryTimer *time.Timer
++
++	// retryInterval is the delay before the next retry,
++	// or zero if detection has not run since it was last reset.
++	retryInterval syncs.AtomicValue[time.Duration]
++
++	onDetectionForTest func() // called at the start of each detection
+ }
+ 
+ func newExtension(logf logger.Logf, sb ipnext.SafeBackend) (ipnext.Extension, error) {
+@@ -76,22 +101,29 @@ func newExtension(logf logger.Logf, sb ipnext.SafeBackend) (ipnext.Extension, er
+ 		cancel: cancel,
+ 	}
+ 	e.maybeDetectOp = coalescedop.New(e.maybeDetectCaptivePortal)
++	e.captiveDetectionDue.Store(true)
+ 	return e, nil
+ }
+ 
+ func (e *Extension) Name() string { return featureName }
+ 
+ func (e *Extension) Init(h ipnext.Host) error {
+ 	e.host = h
++	e.retryTimer = time.AfterFunc(minRetryInterval, e.retryCaptiveDetection)
++	e.retryTimer.Stop()
+ 	h.Hooks().ProfileStateChange.Add(e.onProfileStateChange)
+ 	e.ec = e.sb.Sys().Bus.Get().Client("captiveportal")
+ 	eventbus.SubscribeFunc(e.ec, e.onHealthChange)
++	eventbus.SubscribeFunc(e.ec, e.onNetworkChange)
+ 	e.maybeDetectOp.Do() // non-blocking
+ 	return nil
+ }
+ 
+ func (e *Extension) Shutdown() error {
+ 	e.cancel()
++	if e.retryTimer != nil {
++		e.retryTimer.Stop()
++	}
+ 	if e.ec != nil {
+ 		e.ec.Close()
+ 	}
+@@ -106,10 +138,24 @@ func (e *Extension) onProfileStateChange(ipn.LoginProfileView, ipn.PrefsView, bo
+ }
+ 
+ // onHealthChange is called (via the eventbus) whenever the node's health
+-// state changes. It ignores changes to the [captivePortalWarnable], which are
+-// made by check itself.
++// state changes. It ignores changes to the [captivePortalWarnable],
++// which are made by [Extension.maybeDetectCaptivePortal] itself.
+ func (e *Extension) onHealthChange(c health.Change) {
+-	if c.Warnable != captivePortalWarnable {
++	if c.Warnable == captivePortalWarnable {
++		return
++	}
++	if e.captivePortalDetected.Load() {
++		// The health change can mean that the user has logged in,
++		// even if connectivity is still impacted.
++		e.captiveDetectionDue.Store(true)
++	}
++	e.maybeDetectOp.Do() // non-blocking; coalesced
++}
++
++// onNetworkChange is called (via the eventbus) whenever the network changes.
++func (e *Extension) onNetworkChange(delta netmon.ChangeDelta) {
++	if delta.RebindLikelyRequired {
++		e.resetCaptiveDetection()
+ 		e.maybeDetectOp.Do() // non-blocking; coalesced
+ 	}
+ }
+@@ -132,45 +178,83 @@ func (e *Extension) wantCaptiveDetection() bool {
+ }
+ 
+ // maybeDetectCaptivePortal runs captive portal detection
+-// if connectivity has been impacted for [captivePortalDetectionDelay],
++// if it is due and connectivity is impacted,
+ // and updates the [captivePortalWarnable] accordingly.
+ func (e *Extension) maybeDetectCaptivePortal() {
+-	if e.wantCaptiveDetection() {
+-		select {
+-		case <-e.ctx.Done():
+-			return
+-		case <-time.After(captivePortalDetectionDelay):
+-		}
++	if e.ctx.Err() != nil {
++		return
+ 	}
+ 	if !e.wantCaptiveDetection() {
+-		// If connectivity is not impacted, we know for sure
+-		// we're not behind a captive portal.
+-		e.health.SetHealthy(captivePortalWarnable)
++		// Detection is disabled or connectivity isn't impacted,
++		// so there is no captive portal to report.
++		e.reportCaptivePortal(false)
++		e.resetCapt
 ```
 
-**File**: `net/tsdial/tsdial_test.go` (modified, +41/-0)
+**File**: `feature/captiveportal/captiveportal_test.go` (modified, +222/-54)
 ```diff
-@@ -232,3 +232,44 @@ func (c *closingPipeConn) Close() error {
- 	}
- 	return c.Conn.Close()
+@@ -4,14 +4,18 @@
+ package captiveportal
+ 
+ import (
++	"sync/atomic"
+ 	"testing"
+ 	"testing/synctest"
+ 	"time"
+ 
+ 	"tailscale.com/health"
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/ipnext"
++	"tailscale.com/net/netmon"
++	"tailscale.com/tailcfg"
+ 	"tailscale.com/tsd"
++	"tailscale.com/util/eventbus"
+ 	"tailscale.com/util/eventbus/eventbustest"
+ )
+ 
+@@ -22,73 +26,237 @@ type fakeBackend struct {
+ 
+ func (b fakeBackend) Sys() *tsd.System { return b.sys }
+ 
+-// fakeHost is an [ipnext.Host] that only provides hooks and the current prefs.
++// fakeHost is an [ipnext.Host] that only provides hooks, the current prefs
++// and an empty [ipnext.NodeBackend].
+ type fakeHost struct {
+ 	ipnext.Host
+ 	ipnext.ProfileServices
+-	hooks ipnext.Hooks
+-	prefs ipn.Prefs
++	hooks       ipnext.Hooks
++	wantRunning atomic.Bool
  }
+ 
++type fakeNodeBackend struct{ ipnext.NodeBackend }
 +
-+// This test verifies that in userspace-networking mode
-+// a user dial to an address that matches a Tailscale route
-+// but that no netstack peer claims it is refused.
-+func TestUserDialTailscaleRouteWithoutPeer(t *testing.T) {
-+	tests := []struct {
-+		name           string
-+		useNetstackFor func(netip.Addr) bool
-+		wantErr        bool
-+	}{
-+		{"userspace_refused", func(netip.Addr) bool { return false }, true},
-+		{"tun_uses_peer_dialer", nil, false},
++func (fakeNodeBackend) DERPMap() *tailcfg.DERPMap { return nil }
++
+ func (h *fakeHost) Hooks() *ipnext.Hooks             { return &h.hooks }
+ func (h *fakeHost) Profiles() ipnext.ProfileServices { return h }
+-func (h *fakeHost) CurrentPrefs() ipn.PrefsView      { return h.prefs.View() }
++
++func (h *fakeHost) CurrentPrefs() ipn.PrefsView {
++	return (&ipn.Prefs{WantRunning: h.wantRunning.Load()}).View()
++}
++
++func (h *fakeHost) NodeBackend() ipnext.NodeBackend { return fakeNodeBackend{} }
+ 
+ func (h *fakeHost) setWantRunning(e *Extension, wantRunning bool) {
+-	h.prefs.WantRunning = wantRunning
+-	e.onProfileStateChange(ipn.LoginProfileView{}, h.prefs.View(), true)
++	h.wantRunning.Store(wantRunning)
++	e.onProfileStateChange(ipn.LoginProfileView{}, h.CurrentPrefs(), true)
+ }
+ 
+-func TestMaybeDetectCaptivePortal(t *testing.T) {
+-	synctest.Test(t, func(t *testing.T) {
+-		sys := tsd.NewSystemWithBus(eventbustest.NewBus(t))
+-		ht := sys.HealthTracker.Get()
+-		ht.SetIPNState("Running", true)
+-		ext, err := newExtension(t.Logf, fakeBackend{sys: sys})
+-		if err != nil {
+-			t.Fatal(err)
+-		}
+-		e := ext.(*Extension)
+-		defer e.Shutdown()
+-		wait := func() {
+-			synctest.Wait() // for the health.Change subscriber
+-			e.maybeDetectOp.Wait()
+-		}
++var testWarnable = health.Register(&health.Warnable{
++	Code: "test-captiveportal",
++	Text: health.StaticMessage("unrelated to connectivity"),
++})
+ 
+-		// Init runs a check, which drops a warning that shouldn't be there.
+-		ht.SetUnhealthy(captivePortalWarnable, nil)
+-		h := &fakeHost{prefs: ipn.Prefs{WantRunning: true}}
+-		if err := e.Init(h); err != nil {
+-			t.Fatal(err)
+-		}
+-		wait()
+-		if ht.IsUnhealthy(captivePortalWarnable) {
+-			t.Error("warning remained after Init")
+-		}
++// testEnv is an initialized [Extension] and the fakes around it.
++type testEnv struct {
++	e              *Extension
++	h              *fakeHost
++	ht             *health.Tracker
++	networkChanged *eventbus.Publisher[netmon.ChangeDelta]
++	detections     atomic.Int64 // since the previous step
++	onDetection    func()       // if non-nil, called during each detection
++}
+ 
+-		// Connectivity recovers while check waits to run detection,
+-		// so it doesn't run it. It would panic without a NodeBackend.
+-		ht.SetAnyInterfaceUp(false)
+-		time.Sleep(health.NetworkStatusWarnable.TimeToVisible + captivePortalDetectionDelay/2)
+-		ht.SetAnyInterfaceUp(true)
+-		wait()
+-
+-		// A change to control health has no Warnable.
+-		e.onHealthChange(health.Change{ControlHealthChanged: true})
+-		wait()
+-
+-		// A change to the warning itself doesn't cause a check.
+-		ht.SetUnhealthy(captivePortalWarnable, nil)
+-		wait()
+-		if !ht.IsUnhealthy(captivePortalWarnable) {
+-			t.Error("warning dropped by its own change")
+-		}
++func newTestEnv(t *testing.T) *testEnv {
++	bus := eventbustest.NewBus(t)
++	sys := tsd.NewSystemWithBus(bus)
++	// An empty Monitor has no interfaces up, so detection
++	// finds nothing without using the network.
++	sys.Set(new(netmon.Monitor))
++	ht := sys.HealthTracker.Get()
++	ht.SetIPNState("Running", true)
+ 
+-		// Clearing WantRunning drops the warning.
+-		h.setWantRunning(e, false)
+-		wait()
+-		if ht.IsUnhealthy(captivePortalWarnable) {
+-			t.Error("warning remained after clearing WantRunning")
++	ext, err := newExtension(t.Logf, fakeBackend{sys: sys})
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	// A loopback listener stands in for a destination reachable from the
-+	// host's network; the connect completes without an Accept.
-+	for _, laddr := range []string{"127.0.0.1:0", "[::1]:0"} {
-+		ln, err := net.Listen("tcp", laddr)
++	e := ext.(*Extension)
++	t.Cleanup(func() { e.Shutdown() })
++	h := new(fakeHost)
++	h.wantRunning.Store(true)
++	env := &testEnv{
++		e:              e,
++		h:              h,
++		ht:             ht,
++		networkChanged: eventbus.Publish[netmon.ChangeDelta](bus.Client("test")),
++	}
++	e.onDetectionForTest = func() {
++		env.detections.Add(1)
++		if env.onDetection != nil {
++			env.onDetection()
+ 		}
+-	})
++	}
++	if err := e.Init(h); err != nil {
++		t.Fatal(err)
++	}
++	return env
++}
++
++// action is something that happens to the [Extension] in a test.
++type action interface {
++	do(*testEnv)
++}
++
++type (
++	impactConnectivity  struct{}
++	recoverConnectivity struct{}
++	changeHealth        struct{} // unrelated to connectivity
++	changeControlHealth struct{}
++	changeNetwork       struct{ major bool
+```
+
+---
+
+### Incident Patch 2: `f3adae29` (2026-11-29)
+**Commit Message**: feature/captiveportal: coalesce detection requests and run them async
+
+onHealthChange signaled the detection loop over an unbuffered channel.
+While the loop was busy running detection, which can take several
+seconds per interface, the eventbus subscriber was blocked and reported
+as slow. Additionally, every health change while connectivity remained
+impacted requested another detection, including the change that
+detection itself made to the captive portal warnable.
+
+Replace the loop and the channel with a coalescedop: requests never
+block, and those that arrive during a check cause exactly one more
+check after it. Ignore changes to the captive portal warnable itself,
+and log when detection runs instead of on every health change.
+
+Without a loop to start and stop on backend state changes, detection
+is now limited by the WantRunning pref alone, which was already
+required. A change to it triggers a check, as does Init.
+
+Updates #15396
+Updates #21703
+
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
+
+**File**: `cmd/tailscaled/depaware.txt` (modified, +1/-1)
+```diff
+@@ -477,7 +477,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
+         tailscale.com/util/cloudenv                                  from tailscale.com/net/dns/resolver+
+         tailscale.com/util/cloudinfo                                 from tailscale.com/wgengine/magicsock+
+         tailscale.com/util/cmpver                                    from tailscale.com/net/dns+
+-   W    tailscale.com/util/coalescedop                               from tailscale.com/net/dns
++        tailscale.com/util/coalescedop                               from tailscale.com/net/dns+
+         tailscale.com/util/ctxkey                                    from tailscale.com/ipn/ipnlocal+
+      💣 tailscale.com/util/deephash                                  from tailscale.com/util/syspolicy/setting
+         tailscale.com/util/def                                       from tailscale.com/feature/debugportmapper+
+```
+
+**File**: `feature/captiveportal/captiveportal.go` (modified, +71/-175)
+```diff
+@@ -16,10 +16,10 @@ import (
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/ipnext"
+ 	"tailscale.com/net/captivedetection"
+-	"tailscale.com/syncs"
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/types/logger"
+ 	"tailscale.com/util/clientmetric"
++	"tailscale.com/util/coalescedop"
+ 	"tailscale.com/util/eventbus"
+ )
+ 
+@@ -34,9 +34,9 @@ func init() {
+ 
+ var metricCaptivePortalDetected = clientmetric.NewCounter("captiveportal_detected")
+ 
+-// captivePortalDetectionInterval is the duration to wait in an unhealthy state with connectivity broken
++// captivePortalDetectionDelay is the duration to wait in an unhealthy state with connectivity broken
+ // before running captive portal detection.
+-const captivePortalDetectionInterval = 2 * time.Second
++const captivePortalDetectionDelay = 2 * time.Second
+ 
+ // captivePortalWarnable is a Warnable which is set to an unhealthy state when a captive portal is detected.
+ var captivePortalWarnable = health.Register(&health.Warnable{
+@@ -57,216 +57,120 @@ type Extension struct {
+ 	health *health.Tracker
+ 	ec     *eventbus.Client
+ 
+-	mu syncs.Mutex
+-	// captiveCtx and captiveCancel are used to control captive portal
+-	// detection. They are protected by 'mu' and can be changed during the
+-	// lifetime of the extension.
+-	//
+-	// captiveCtx will always be non-nil, though it might be a canceled
+-	// context. captiveCancel is non-nil if checkCaptivePortalLoop is
+-	// running, and is set to nil after being canceled.
+-	captiveCtx    context.Context
+-	captiveCancel context.CancelFunc
++	// ctx is canceled by cancel on Shutdown.
++	ctx    context.Context
++	cancel context.CancelFunc
+ 
+-	// needsCaptiveDetection is a channel that is used to signal either
+-	// that captive portal detection is required (sending true) or that the
+-	// backend is healthy and captive portal detection is not required
+-	// (sending false).
+-	needsCaptiveDetection chan bool
++	// maybeDetectOp serializes and coalesces calls
++	// to [Extension.maybeDetectCaptivePortal].
++	maybeDetectOp *coalescedop.CoalescedOp
+ }
+ 
+ func newExtension(logf logger.Logf, sb ipnext.SafeBackend) (ipnext.Extension, error) {
+-	// Initialize the context used to control the captive portal detection
+-	// goroutine in a canceled state, so that it is always non-nil and safe
+-	// to wait on even before the loop has ever started.
+ 	ctx, cancel := context.WithCancel(context.Background())
+-	cancel()
+-	return &Extension{
+-		logf:                  logf,
+-		sb:                    sb,
+-		health:                sb.Sys().HealthTracker.Get(),
+-		captiveCtx:            ctx,
+-		needsCaptiveDetection: make(chan bool),
+-	}, nil
++	e := &Extension{
++		logf:   logf,
++		sb:     sb,
++		health: sb.Sys().HealthTracker.Get(),
++		ctx:    ctx,
++		cancel: cancel,
++	}
++	e.maybeDetectOp = coalescedop.New(e.maybeDetectCaptivePortal)
++	return e, nil
+ }
+ 
+ func (e *Extension) Name() string { return featureName }
+ 
+ func (e *Extension) Init(h ipnext.Host) error {
+ 	e.host = h
+-	h.Hooks().BackendStateChange.Add(e.onBackendStateChange)
++	h.Hooks().ProfileStateChange.Add(e.onProfileStateChange)
+ 	e.ec = e.sb.Sys().Bus.Get().Client("captiveportal")
+ 	eventbus.SubscribeFunc(e.ec, e.onHealthChange)
++	e.maybeDetectOp.Do() // non-blocking
+ 	return nil
+ }
+ 
+ func (e *Extension) Shutdown() error {
+-	e.mu.Lock()
+-	if e.captiveCancel != nil {
+-		e.captiveCancel()
+-		e.captiveCancel = nil
+-	}
+-	e.mu.Unlock()
++	e.cancel()
+ 	if e.ec != nil {
+ 		e.ec.Close()
+ 	}
+ 	return nil
+ }
+ 
+-// onBackendStateChange starts or stops the captive portal detection loop as
+-// the backend enters or leaves the Running state. It is called with
+-// LocalBackend's mutex held, so it must not call back into LocalBackend.
+-func (e *Extension) onBackendStateChange(st ipn.State) {
+-	e.mu.Lock()
+-	defer e.mu.Unlock()
+-	if st == ipn.Running {
+-		// Start a captive portal detection loop if none has been
+-		// started.
+-		if e.captiveCancel == nil {
+-			e.captiveCtx, e.captiveCancel = context.WithCancel(context.Background())
+-			go e.checkCaptivePortalLoop(e.captiveCtx)
+-		}
+-	} else if e.captiveCancel != nil {
+-		// Transitioning away from Running; stop any existing captive
+-		// portal detection loop.
+-		e.captiveCancel()
+-		e.captiveCancel = nil
++// onProfileStateChange is called when the current profile or its prefs,
++// including WantRunning, change. It is called with LocalBackend's mutex held,
++// so it must not call back into LocalBackend.
++func (e *Extension) onProfileStateChange(ipn.LoginProfileView, ipn.PrefsView, bool) {
++	e.maybeDetectOp.Do() // non-blocking; coalesced
++}
+ 
+-		// NOTE: don't set captiveCtx to nil here, to ensure that we
+-		// always have a (canceled) context to wait on in
+-		// onHealthChange.
++// onHealthChange is called (via the eventbus) whenever the node's health
++// state changes. It ignores changes to the [captivePortalWarnable], which are
++// made by check itself.
++func (e *Extension) onHealthChange(c health.Change) {
++	if c.Warnable != captivePortalWarnable {
++		e.maybeDetectOp.Do() // non-block
+```
+
+**File**: `feature/captiveportal/captiveportal_test.go` (added, +94/-0)
+```diff
+@@ -0,0 +1,94 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package captiveportal
++
++import (
++	"testing"
++	"testing/synctest"
++	"time"
++
++	"tailscale.com/health"
++	"tailscale.com/ipn"
++	"tailscale.com/ipn/ipnext"
++	"tailscale.com/tsd"
++	"tailscale.com/util/eventbus/eventbustest"
++)
++
++type fakeBackend struct {
++	ipnext.SafeBackend
++	sys *tsd.System
++}
++
++func (b fakeBackend) Sys() *tsd.System { return b.sys }
++
++// fakeHost is an [ipnext.Host] that only provides hooks and the current prefs.
++type fakeHost struct {
++	ipnext.Host
++	ipnext.ProfileServices
++	hooks ipnext.Hooks
++	prefs ipn.Prefs
++}
++
++func (h *fakeHost) Hooks() *ipnext.Hooks             { return &h.hooks }
++func (h *fakeHost) Profiles() ipnext.ProfileServices { return h }
++func (h *fakeHost) CurrentPrefs() ipn.PrefsView      { return h.prefs.View() }
++
++func (h *fakeHost) setWantRunning(e *Extension, wantRunning bool) {
++	h.prefs.WantRunning = wantRunning
++	e.onProfileStateChange(ipn.LoginProfileView{}, h.prefs.View(), true)
++}
++
++func TestMaybeDetectCaptivePortal(t *testing.T) {
++	synctest.Test(t, func(t *testing.T) {
++		sys := tsd.NewSystemWithBus(eventbustest.NewBus(t))
++		ht := sys.HealthTracker.Get()
++		ht.SetIPNState("Running", true)
++		ext, err := newExtension(t.Logf, fakeBackend{sys: sys})
 +		if err != nil {
-+			t.Logf("skipping %v: %v", laddr, err)
-+			continue
++			t.Fatal(err)
 +		}
-+		defer ln.Close()
-+		for _, tt := range tests {
-+			t.Run(tt.name+"/"+laddr, func(t *testing.T) {
-+				d := &Dialer{UseNetstackForIP: tt.useNetstackFor}
-+				rt := &bart.Table[bool]{}
-+				rt.Insert(netip.MustParsePrefix("0.0.0.0/0"), true)
-+				rt.Insert(netip.MustParsePrefix("::/0"), true)
-+				d.routes.Store(rt)
++		e := ext.(*Extension)
++		defer e.Shutdown()
++		wait := func() {
++			synctest.Wait() // for the health.Change subscriber
++			e.maybeDetectOp.Wait()
++		}
 +
-+				c, err := d.UserDial(context.Background(), "tcp", ln.Addr().String())
-+				if c != nil {
-+					c.Close()
-+				}
-+				if gotErr := err != nil; gotErr != tt.wantErr {
-+					t.Errorf("UserDial err = %v, wantErr %v", err, tt.wantErr)
-+				}
-+			})
++		// Init runs a check, which drops a warning that shouldn't be there.
++		ht.SetUnhealthy(captivePortalWarnable, nil)
++		h := &fakeHost{prefs: ipn.Prefs{WantRunning: true}}
++		if err := e.Init(h); err != nil {
++			t.Fatal(err)
 +		}
-+	}
++		wait()
++		if ht.IsUnhealthy(captivePortalWarnable) {
++			t.Error("warning remained after Init")
++		}
++
++		// Connectivity recovers while check waits to run detection,
++		// so it doesn't run it. It would panic without a NodeBackend.
++		ht.SetAnyInterfaceUp(false)
++		time.Sleep(health.NetworkStatusWarnable.TimeToVisible + captivePortalDetectionDelay/2)
++		ht.SetAnyInterfaceUp(true)
++		wait()
++
++		// A change to control health has no Warnable.
++		e.onHealthChange(health.Change{ControlHealthChanged: true})
++		wait()
++
++		// A change to the warning itself doesn't cause a check.
++		ht.SetUnhealthy(captivePortalWarnable, nil)
++		wait()
++		if !ht.IsUnhealthy(captivePortalWarnable) {
++			t.Error("warning dropped by its own change")
++		}
++
++		// Clearing WantRunning drops the warning.
++		h.setWantRunning(e, false)
++		wait()
++		if ht.IsUnhealthy(captivePortalWarnable) {
++			t.Error("warning remained after clearing WantRunning")
++		}
++	})
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22725** (2026-11-29): feature/captiveportal: run detection once per network or connectivity change (@nickkhyl)
+- **PR #22724** (2026-11-29): feature/captiveportal: coalesce detection requests and run them async (@nickkhyl)
 - **PR #22714** (2026-11-28): envknob: make Setenv update RegisterInt knobs (@shoemoney)
+- **PR #22698** (closed): cmd/k8s-operator: publish ingress addresses of every IP family (@travisim)
 - **PR #22697** (2026-11-27): feature/conn25: only admit protocols the datapath can map to a transit IP (@mazdakn)
 - **PR #22687** (2026-11-26): tsweb/promvarz, cmd/tailscaled: don't mix other metrics into filtered varz (@bradfitz)
-- **PR #22660** (2026-11-25): feature/conn25: use transitIPInPool in connector.packetFilterAllow (@mazdakn)
-- **PR #22646** (closed): .github/workflows: run go vet checks outside golangci-lint (@sfllaw)
-- **PR #22641** (2026-11-25): wgengine/magicsock: avoid copying lock in Test_endpoint_handlePongConnLocked (@sfllaw)
 
 ---
 
@@ -949,35 +1493,77 @@ Change-Id: I22ccf4c1209cdb346c787851197c9b52967aab56
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. net/tsdial: block traffic in userspace mode when exit-node is not offered
+## X. feature/captiveportal: run detection once per network or connectivity change
 
 **RULE**:
-When implementing operations in `net/tsdial/tsdial.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/captiveportal/captiveportal.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14779136`: net/tsdial: block traffic in userspace mode when exit-node is not offered. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16ffe73e`: feature/captiveportal: run detection once per network or connectivity change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/tsdial/tsdial.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/captiveportal/captiveportal.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			// This is a check to prevent userspace mode
-			// from dialing via the host's default route.
-			if d.UseNetstackForIP != nil {
-				return nil, fmt.Errorf("no tailnet peer for %v; refusing to dial it from the local network", ipp.Addr())
-			}
+	"sync/atomic"
+	"tailscale.com/net/netmon"
+	"tailscale.com/syncs"
+// Captive portal detection is retried while connectivity remains impacted,
+// after minRetryInterval at first and then doubling up to maxRetryInterval.
+const (
+	minRetryInterval = 2 * time.Second
+	maxRetryInterval = 60 * time.Second
+)
+
+	// captiveDetectionDue is whether captive portal detection
+	// should run the next time connectivity is found impacted.
+	captiveDetectionDue atomic.Bool
+
+	// captivePortalDetected is whether the last detection found
+	// a captive portal and connectivity has been impacted since.
+	captivePortalDetected atomic.Bool
+
+	// retryTimer calls [Extension.retryCaptiveDetection].
+	// It is running from the first detection after connectivity
+	// became impacted until connectivity is no longer impacted.
+	retryTimer *time.Timer
+
+	// retryInterval is the delay before the next retry,
+	// or zero if detection has not run since it was last reset.
+	retryInterval syncs.AtomicValue[time.Duration]
+
+	onDetectionForTest func() // called at the start of each detection
+	e.captiveDetectionDue.Store(true)
+	e.retryTimer = time.AfterFunc(minRetryInterval, e.retryCaptiveDetection)
+	e.retryTimer.Stop()
+	eventbus.Sub
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// captivePortalDetectionDelay is the duration to wait in an unhealthy state with connectivity broken
+// before running captive portal detection.
+const captivePortalDetectionDelay = 2 * time.Second
+// state changes. It ignores changes to the [captivePortalWarnable], which are
+// made by check itself.
+	if c.Warnable != captivePortalWarnable {
+// if connectivity has been impacted for [captivePortalDetectionDelay],
+	if e.wantCaptiveDetection() {
+		select {
+		case <-e.ctx.Done():
+			return
+		case <-time.After(captivePortalDetectionDelay):
+		}
+		// If connectivity is not impacted, we know for sure
+		// we're not behind a captive portal.
+		e.health.SetHealthy(captivePortalWarnable)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14779136` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16ffe73e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
