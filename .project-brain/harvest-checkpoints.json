@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-29T21:16:39.393Z",
+  "last_updated": "2026-11-29T21:31:39.093Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -995,14 +995,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-minimax-h3",
-      "content_hash": "359fdfa8ee5667525a12dabf1b21885590a344dfcd632f9d49bcf2d2bbf2cb75",
-      "verified_at": "2026-11-26T08:36:29.921Z",
+      "content_hash": "112b4de67bccab4b072f9debc39537b601515f8d3fc37b4ae545dee4585263af",
+      "verified_at": "2026-11-29T21:31:23.857Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T08:36:29.921Z"
+      "last_updated": "2026-11-29T21:31:23.857Z"
     },
     "timm/mobilenetv3_small_100.lamb_in1k": {
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
-      "verified_at": "2026-11-28T21:39:21.397Z",
+      "content_hash": "92214b32eb0d90634096b9ba676a25530cf07daab043bdf32e82d0eacfe2d091",
+      "verified_at": "2026-11-29T21:31:39.093Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T21:39:21.397Z"
+      "last_updated": "2026-11-29T21:31:39.093Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",
@@ -11106,14 +11106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-mole",
-      "content_hash": "2a5861a12ce17665e313738b4e8cc478d8c2f6d03788a4b7d6237c3a6a2e0816",
-      "verified_at": "2026-11-27T09:44:45.925Z",
+      "content_hash": "9df6fecc250a34fd465fb33b7ba2a202e6e1611cb907ea082fb740ddb58ee51e",
+      "verified_at": "2026-11-29T21:31:32.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T09:44:45.925Z"
+      "last_updated": "2026-11-29T21:31:32.033Z"
     },
     "siderolabs/talos": {
       "repository": "siderolabs/talos",

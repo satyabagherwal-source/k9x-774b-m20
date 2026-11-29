@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-29T21:16:45.097Z",
-  "total_records": 2969,
+  "last_updated": "2026-11-29T21:31:47.508Z",
+  "total_records": 2971,
   "domains": {
     "A": {
       "total": 29,
@@ -2793,7 +2793,7 @@
       ]
     },
     "K": {
-      "total": 198,
+      "total": 200,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -2992,7 +2992,9 @@
         "DOM-K-B4B5794A",
         "DOM-K-436E26ED",
         "DOM-K-7F6CA261",
-        "DOM-K-E8AAC15D"
+        "DOM-K-E8AAC15D",
+        "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-tw93-mole-learnings-core-invariants"
       ]
     },
     "L": {
@@ -12150,8 +12152,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-research-knowledge-intelligence-comfy-org-minimax-h3-cor.md",
       "repository": "Comfy-Org/MiniMax-H3",
-      "content_hash": "81b27dca5420e87e6f93f1c107655376443c21055771541ec05bd0d1df5a411f",
-      "created_at": "2026-11-26T08:36:30.137Z"
+      "content_hash": "eacb4820740826560731522d0901f4bc0490f5f15290716ddbdb04d9e2be7134",
+      "created_at": "2026-11-29T21:31:24.171Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -12228,8 +12230,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-minimax-h3-learnings",
-      "content_hash": "6e5ad1ee12b878c38376ed75d3cddcc1614edb54450b67ce8d842b85d9963b5e",
-      "created_at": "2026-11-26T08:36:49.317Z"
+      "content_hash": "cfe6b170c1fd0a9ada955de47176fd66f3931a15e3d79df802ef028622d3b27a",
+      "created_at": "2026-11-29T21:31:43.378Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -30892,8 +30894,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "36c4470769bb7ea0d17bfd497b67ce361e216f5719e2814d89d87e0dabd243ed",
-      "created_at": "2026-11-28T21:39:21.927Z"
+      "content_hash": "605065f8b4bef6af2085b6300d32432eee6d74c672a2fc9a2092bba200baeb8a",
+      "created_at": "2026-11-29T21:31:39.704Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -30919,8 +30921,8 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-learnings-architecture-intelligence-sqlpage-sqlpage-learnings-co.md",
       "repository": "sqlpage-sqlpage-learnings",
-      "content_hash": "e0e17a43cbd8a9eaf5f18d9e70bc57a52fccafd73d31141f4a88a941519493ec",
-      "created_at": "2026-11-28T21:39:28.270Z"
+      "content_hash": "98528496c4bc05bc53dd00ba48b98752e4d8b5bde38a5a32cd019a3b5eeddc66",
+      "created_at": "2026-11-29T21:31:47.508Z"
     },
     "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants",
@@ -50685,6 +50687,24 @@
       "repository": "sxyazi-yazi-learnings",
       "content_hash": "8f0d0db9b161904b29c3a86d6ab7dcc882619f2e70e36e90fb90945e13972911",
       "created_at": "2026-11-29T20:46:54.687Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: tw93/Mole Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tw93-mole-quality-verification-intelligence-tw93-mole-core-invariants.md",
+      "repository": "tw93/Mole",
+      "content_hash": "c177ec9f123217cbe5179b1aafe2b22d5cbe5d2d3486d52cc0afb73c7e0f4fc2",
+      "created_at": "2026-11-29T21:31:32.695Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-tw93-mole-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: tw93-mole-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tw93-mole-learnings-quality-verification-intelligence-tw93-mole-learnings-core-i.md",
+      "repository": "tw93-mole-learnings",
+      "content_hash": "163f9679e9b0aaef150cf52fe4ad696b12cbdfa7e8ec838b2700702c1d806e1e",
+      "created_at": "2026-11-29T21:31:44.629Z"
     }
   }
 }

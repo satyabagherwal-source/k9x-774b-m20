@@ -765,8 +765,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceVersion": "hf-comfy-org-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "359fdfa8ee5667525a12dabf1b21885590a344dfcd632f9d49bcf2d2bbf2cb75",
-    "lastHarvestedAt": "2026-11-26T08:36:29.906Z",
+    "contentHash": "112b4de67bccab4b072f9debc39537b601515f8d3fc37b4ae545dee4585263af",
+    "lastHarvestedAt": "2026-11-29T21:31:23.846Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "b503e9ae",
+    "sourceVersion": "de9ed800",
     "license": "MIT",
-    "contentHash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
-    "lastHarvestedAt": "2026-11-28T21:39:21.387Z",
+    "contentHash": "92214b32eb0d90634096b9ba676a25530cf07daab043bdf32e82d0eacfe2d091",
+    "lastHarvestedAt": "2026-11-29T21:31:39.082Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {
@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "3da229e1",
+    "sourceVersion": "c6f5d7eb",
     "license": "GPL-3.0",
-    "contentHash": "2a5861a12ce17665e313738b4e8cc478d8c2f6d03788a4b7d6237c3a6a2e0816",
-    "lastHarvestedAt": "2026-11-27T09:44:45.912Z",
+    "contentHash": "9df6fecc250a34fd465fb33b7ba2a202e6e1611cb907ea082fb740ddb58ee51e",
+    "lastHarvestedAt": "2026-11-29T21:31:32.022Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {

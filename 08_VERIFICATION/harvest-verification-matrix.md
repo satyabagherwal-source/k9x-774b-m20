@@ -14414,3 +14414,6 @@
 | `CYCLE-20261129-A4TX` | `2026-11-29T21:16:27.765Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`b51fa00e...`) |
 | `CYCLE-20261129-A98M` | `2026-11-29T21:16:33.478Z` | `arkivanov/Decompose` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10864` | Yes (`1ee35b23...`) |
 | `CYCLE-20261129-ADSI` | `2026-11-29T21:16:39.378Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11278` | Yes (`5b693ff4...`) |
+| `CYCLE-20261129-TC8X` | `2026-11-29T21:31:23.841Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`112b4de6...`) |
+| `CYCLE-20261129-TIK1` | `2026-11-29T21:31:32.017Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11279` | Yes (`9df6fecc...`) |
+| `CYCLE-20261129-TO05` | `2026-11-29T21:31:39.077Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11280` | Yes (`92214b32...`) |

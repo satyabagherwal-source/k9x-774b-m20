@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-29T21:16:44.877Z",
+  "last_updated": "2026-11-29T21:31:47.212Z",
   "directives": [
     {
       "id": "CD-001",
@@ -81432,6 +81432,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-29",
       "domain_letter": "M"
+    },
+    {
+      "id": "CD-TIUD",
+      "directive_title": "several words name one app before they name several",
+      "source_repo": "tw93/Mole",
+      "source_commit": "c6f5d7eb",
+      "staged_file": "11_INBOX/candidate-directives/CD-TIUD-several-words-name-one-app-before-they-name-several.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-TUA4",
+      "directive_title": "embedded page URLs and credit the map tiles",
+      "source_repo": "sqlpage-sqlpage-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TUA4-embedded-page-urls-and-credit-the-map-tiles.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TS24",
+      "directive_title": "uninstall): several words name one app before they name several",
+      "source_repo": "tw93-mole-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TS24-uninstall-several-words-name-one-app-before-they-name-several.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-E6D8D3",
+      "directive_title": "embedded page URLs and credit the map tiles",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sqlpage-sqlpage",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E6D8D3-embedded-page-urls-and-credit-the-map-ti.md",
+      "staged_date": "2026-11-29"
     }
   ]
 }

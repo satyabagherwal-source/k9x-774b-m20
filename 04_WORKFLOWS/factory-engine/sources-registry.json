@@ -76,12 +76,12 @@
     "officialUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-11-26T08:36:26.116Z",
-    "lastVerified": "2026-11-26T08:36:26.116Z",
+    "lastChecked": "2026-11-29T21:31:22.917Z",
+    "lastVerified": "2026-11-29T21:31:22.917Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-minimax-h3",
-    "contentHash": "359fdfa8ee5667525a12dabf1b21885590a344dfcd632f9d49bcf2d2bbf2cb75",
+    "contentHash": "112b4de67bccab4b072f9debc39537b601515f8d3fc37b4ae545dee4585263af",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -93,8 +93,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-29T21:16:42.837Z",
-    "lastVerified": "2026-11-29T21:16:42.837Z",
+    "lastChecked": "2026-11-29T21:31:42.817Z",
+    "lastVerified": "2026-11-29T21:31:42.817Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -288,9 +288,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-11-29T20:46:49.697Z",
+    "lastChecked": "2026-11-29T21:31:35.377Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-11-29T20:46:49.697Z"
+    "lastVerified": "2026-11-29T21:31:35.377Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -682,8 +682,8 @@
     "officialUrl": "https://github.com/iii-hq/iii",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T17:09:47.037Z",
-    "lastVerified": "2026-11-28T17:09:47.037Z",
+    "lastChecked": "2026-11-29T21:31:20.315Z",
+    "lastVerified": "2026-11-29T21:31:20.315Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iii-hq-iii",
@@ -1385,9 +1385,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-11-29T16:26:57.163Z",
+    "lastChecked": "2026-11-29T21:31:30.219Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-11-29T16:26:57.163Z"
+    "lastVerified": "2026-11-29T21:31:30.219Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3397,9 +3397,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-11-28T23:01:17.291Z",
+    "lastChecked": "2026-11-29T21:31:27.697Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-11-28T23:01:17.291Z"
+    "lastVerified": "2026-11-29T21:31:27.697Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -5635,14 +5635,14 @@
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-28T21:39:19.965Z",
-    "lastVerified": "2026-11-28T21:39:19.965Z",
+    "lastChecked": "2026-11-29T21:31:37.497Z",
+    "lastVerified": "2026-11-29T21:31:37.497Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
+    "contentHash": "92214b32eb0d90634096b9ba676a25530cf07daab043bdf32e82d0eacfe2d091",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8168,14 +8168,14 @@
     "officialUrl": "https://github.com/tw93/Mole",
     "sourceType": "github",
     "technology": "Shell",
-    "lastChecked": "2026-11-27T09:44:44.641Z",
-    "lastVerified": "2026-11-27T09:44:44.641Z",
+    "lastChecked": "2026-11-29T21:31:30.425Z",
+    "lastVerified": "2026-11-29T21:31:30.425Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tw93-mole",
-    "contentHash": "2a5861a12ce17665e313738b4e8cc478d8c2f6d03788a4b7d6237c3a6a2e0816",
+    "contentHash": "9df6fecc250a34fd465fb33b7ba2a202e6e1611cb907ea082fb740ddb58ee51e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

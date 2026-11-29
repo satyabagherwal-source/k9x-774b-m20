@@ -14447,3 +14447,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-11-29T21:16:27.770Z |
 | `learn-github-arkivanov-decompose` | `https://github.com/arkivanov/Decompose` | `a39ecc8b` | Multi-dimensional audit evidence | 2026-11-29T21:16:33.483Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `2b377f36` | Multi-dimensional audit evidence | 2026-11-29T21:16:39.384Z |
+| `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-11-29T21:31:23.846Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `c6f5d7eb` | Multi-dimensional audit evidence | 2026-11-29T21:31:32.022Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `de9ed800` | Multi-dimensional audit evidence | 2026-11-29T21:31:39.082Z |

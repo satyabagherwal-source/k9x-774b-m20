@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-29T21:16:45.333Z",
+  "last_updated": "2026-11-29T21:31:47.783Z",
   "total_verified_learnings": 9157,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27633,
+  "total_items": 27640,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218976,7 +218976,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
       "source_version": "hf-comfy-org-minimax-h3",
-      "content_hash": "359fdfa8ee5667525a12dabf1b21885590a344dfcd632f9d49bcf2d2bbf2cb75",
+      "content_hash": "112b4de67bccab4b072f9debc39537b601515f8d3fc37b4ae545dee4585263af",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md",
       "promoted_rules": [
@@ -219001,7 +219001,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T08:36:29.635Z",
+      "verified_at": "2026-11-29T21:31:23.492Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219018,9 +219018,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "repository": "Comfy-Org/MiniMax-H3",
       "source_version": "hf-comfy-org-minimax-h3",
-      "content_hash": "81b27dca5420e87e6f93f1c107655376443c21055771541ec05bd0d1df5a411f",
+      "content_hash": "eacb4820740826560731522d0901f4bc0490f5f15290716ddbdb04d9e2be7134",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T08:36:30.137Z"
+      "persisted_at": "2026-11-29T21:31:24.171Z"
     },
     "learn-github-vercel-labs-agent-desktop": {
       "learning_id": "learn-github-vercel-labs-agent-desktop",
@@ -219310,9 +219310,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "repository": "hf-comfy-org-minimax-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e5ad1ee12b878c38376ed75d3cddcc1614edb54450b67ce8d842b85d9963b5e",
+      "content_hash": "cfe6b170c1fd0a9ada955de47176fd66f3931a15e3d79df802ef028622d3b27a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T08:36:49.317Z"
+      "persisted_at": "2026-11-29T21:31:43.378Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "item_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -246513,8 +246513,8 @@
       "slug": "tw93-mole",
       "platform": "github",
       "source_url": "https://github.com/tw93/Mole",
-      "source_version": "3da229e1",
-      "content_hash": "2a5861a12ce17665e313738b4e8cc478d8c2f6d03788a4b7d6237c3a6a2e0816",
+      "source_version": "c6f5d7eb",
+      "content_hash": "9df6fecc250a34fd465fb33b7ba2a202e6e1611cb907ea082fb740ddb58ee51e",
       "dossier_path": "07_PROJECT_LEARNING/tw93-mole-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-mole-learnings.md",
       "promoted_rules": [
@@ -246547,6 +246547,11 @@
           "number": 10872,
           "title": "route Bitdefender VPN to its uninstaller and guard extension and AI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11279,
+          "title": "several words name one app before they name several",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246554,7 +246559,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T09:44:45.639Z",
+      "verified_at": "2026-11-29T21:31:31.685Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246608,10 +246613,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/tw93-mole-agent-contract-tw93-mole-autonomous-specialist-persona.md",
       "title": "Agent Contract: tw93/Mole Autonomous Specialist Persona",
       "repository": "tw93/Mole",
-      "source_version": "3da229e1",
-      "content_hash": "5c504bbc6c31259cdadd5fb6c68a4c43b15934960af23cbacd35d0f6a69210ef",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-27T09:44:46.588Z"
+      "source_version": "c6f5d7eb",
+      "content_hash": "d34af7f216007bd1159d9dbb827560e1518cebfc82d1351aec1efd2abefe9af2",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T21:31:32.996Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole",
@@ -246620,10 +246625,10 @@
       "relative_path": "08_VERIFICATION/tw93-mole-verification-protocol-empirical-defect-shield-for-tw93-mole.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Mole",
       "repository": "tw93/Mole",
-      "source_version": "3da229e1",
-      "content_hash": "3e48ad23e689fd353786dd99c88c0f6fa62ea53af00d44b473b51eef30a759ba",
+      "source_version": "c6f5d7eb",
+      "content_hash": "797e2df7e14c6056bb26ef89c9fee876879cef5cba1605c9119d4bd971cae747",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T09:44:46.763Z"
+      "persisted_at": "2026-11-29T21:31:33.266Z"
     },
     "rule-8569": {
       "learning_id": "rule-8569",
@@ -246823,9 +246828,9 @@
       "title": "Agent Contract: tw93-mole-learnings Autonomous Specialist Persona",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "61af9fdde2f5879c1dcfa5498d148eba329439676de5015adf2b044c89902df7",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-27T09:45:00.958Z"
+      "content_hash": "060c84da949bf431e4a96db605dfacf958621904ee7bd59fb2442a76f8ba7533",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T21:31:44.906Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole-learnings",
@@ -246835,9 +246840,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-mole-learnings",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c281353fef308d0a4f06cd40c8ca74c2eae4e2dfc176e5408d8fa181c4d013b",
+      "content_hash": "1f393ee38be1760fafb169dbeaae4408b0a14f67a0452a6299fa1751892be86e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T09:45:01.136Z"
+      "persisted_at": "2026-11-29T21:31:45.157Z"
     },
     "candidate_directive-ci-retry-transient-package-download-failures": {
       "item_id": "candidate_directive-ci-retry-transient-package-download-failures",
@@ -292079,8 +292084,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "b503e9ae",
-      "content_hash": "84804e5bb3cf95a6827a0ec134363a0056c63769a0f0df9e16e5da02e0b000e9",
+      "source_version": "de9ed800",
+      "content_hash": "92214b32eb0d90634096b9ba676a25530cf07daab043bdf32e82d0eacfe2d091",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -292123,6 +292128,11 @@
           "number": 11152,
           "title": "Update CHANGELOG.md entry guidelines",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11280,
+          "title": "embedded page URLs and credit the map tiles",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292130,7 +292140,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T21:39:21.050Z",
+      "verified_at": "2026-11-29T21:31:38.750Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292172,10 +292182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "repository": "sqlpage/SQLPage",
-      "source_version": "b503e9ae",
-      "content_hash": "36c4470769bb7ea0d17bfd497b67ce361e216f5719e2814d89d87e0dabd243ed",
+      "source_version": "de9ed800",
+      "content_hash": "605065f8b4bef6af2085b6300d32432eee6d74c672a2fc9a2092bba200baeb8a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:39:21.927Z"
+      "persisted_at": "2026-11-29T21:31:39.704Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage",
@@ -292184,10 +292194,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "b503e9ae",
-      "content_hash": "880a90a2e70ccbac35dd9570d3a84044cc100d568aac1e6b5a19567bdc3348fa",
+      "source_version": "de9ed800",
+      "content_hash": "025e9ef2db7776c38107a7a826f154b50467d821c3422025962239cf30557dd4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:39:22.167Z"
+      "persisted_at": "2026-11-29T21:31:39.988Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -292323,9 +292333,9 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0e17a43cbd8a9eaf5f18d9e70bc57a52fccafd73d31141f4a88a941519493ec",
+      "content_hash": "98528496c4bc05bc53dd00ba48b98752e4d8b5bde38a5a32cd019a3b5eeddc66",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:39:28.270Z"
+      "persisted_at": "2026-11-29T21:31:47.508Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage-learnings",
@@ -292335,9 +292345,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage-sqlpage-learnings",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "181bca938dd7d22335fba5dcedc833cdbde10c56acd55da5012c397ee3b8e1a6",
+      "content_hash": "fbe24797e16914538a03cc7b98617d8469c96ae8311432839d9eb099404e3229",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T21:39:28.509Z"
+      "persisted_at": "2026-11-29T21:31:47.783Z"
     },
     "rule-9146": {
       "learning_id": "rule-9146",
@@ -380377,6 +380387,94 @@
       "content_hash": "6b90d2d54c57e026337af485b4195bfe55ece7b1c29a9f4517a5bce750641f46",
       "domain_letter": "M",
       "persisted_at": "2026-11-29T21:16:44.877Z"
+    },
+    "rule-11279": {
+      "learning_id": "rule-11279",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11279,
+      "title": "several words name one app before they name several",
+      "source_url": "https://github.com/tw93/Mole",
+      "source_version": "c6f5d7eb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T21:31:31.685Z"
+    },
+    "candidate_directive-several-words-name-one-app-before-they-name-several": {
+      "item_id": "candidate_directive-several-words-name-one-app-before-they-name-several",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TIUD-several-words-name-one-app-before-they-name-several.md",
+      "title": "several words name one app before they name several",
+      "repository": "tw93/Mole",
+      "source_version": "c6f5d7eb",
+      "content_hash": "e45137636a930a6a6737a6b25a1863831e24b5a5a57cd0564a4ae6171ba8313e",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T21:31:32.397Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tw93-mole-quality-verification-intelligence-tw93-mole-core-invariants.md",
+      "title": "Quality & Verification Intelligence: tw93/Mole Core Invariants",
+      "repository": "tw93/Mole",
+      "source_version": "c6f5d7eb",
+      "content_hash": "c177ec9f123217cbe5179b1aafe2b22d5cbe5d2d3486d52cc0afb73c7e0f4fc2",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T21:31:32.695Z"
+    },
+    "rule-11280": {
+      "learning_id": "rule-11280",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11280,
+      "title": "embedded page URLs and credit the map tiles",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "de9ed800",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-29T21:31:38.750Z"
+    },
+    "candidate_directive-embedded-page-urls-and-credit-the-map-tiles": {
+      "item_id": "candidate_directive-embedded-page-urls-and-credit-the-map-tiles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TUA4-embedded-page-urls-and-credit-the-map-tiles.md",
+      "title": "embedded page URLs and credit the map tiles",
+      "repository": "sqlpage-sqlpage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c75db8e7b9caba8a43659d38b6a114eff01d6303e0538b633aa0c5033715d418",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-29T21:31:47.212Z"
+    },
+    "candidate_directive-uninstall-several-words-name-one-app-before-they-name-several": {
+      "item_id": "candidate_directive-uninstall-several-words-name-one-app-before-they-name-several",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TS24-uninstall-several-words-name-one-app-before-they-name-several.md",
+      "title": "uninstall): several words name one app before they name several",
+      "repository": "tw93-mole-learnings",
+      "source_version": "HEAD",
+      "content_hash": "86bd49a3591ca27d5639b660f168d6f7669d8f8792058aaabed7ff3fb5997ea0",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T21:31:44.339Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-tw93-mole-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tw93-mole-learnings-quality-verification-intelligence-tw93-mole-learnings-core-i.md",
+      "title": "Quality & Verification Intelligence: tw93-mole-learnings Core Invariants",
+      "repository": "tw93-mole-learnings",
+      "source_version": "HEAD",
+      "content_hash": "163f9679e9b0aaef150cf52fe4ad696b12cbdfa7e8ec838b2700702c1d806e1e",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-29T21:31:44.629Z"
     }
   },
   "ai-builder-brain": {
